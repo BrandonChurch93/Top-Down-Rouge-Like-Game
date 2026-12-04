@@ -5,7 +5,7 @@
 // draws, or parts from what it measures (BODIES_WRITE=1 writes it, and the run after it holds it: the name
 // reads the file as the module loads; BODIES_SAY=1 says the measures).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/index';
@@ -16,6 +16,9 @@ import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
 import { regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
 import { bodyTopL, bodyTopOf, topAmong } from '../../../src/world/bodies/top';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 /** Moments looked at in one tick of the rules, and the place of L a kept number is rounded up at: counts of this test's looking and writing, not numbers of the game. */
 const STEPS = 4;

@@ -4,6 +4,7 @@
 // but reduced while Reduce Motion is active and the player's is not off"). The words are the plan's row's own
 // choices, read from the data; none is typed here. The level's own scene needs a browser: the page's check
 // (tests/app/page-check.mjs) holds that it was told, at boot and at each change.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { choicesOf } from '../../src/app/store';
 import { noWorld, WorldBoot } from '../../src/app/world';

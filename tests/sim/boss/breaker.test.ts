@@ -3,7 +3,7 @@
 // the Smash, the Quake and its gap, Wrong Foot (ogre.wrongfoot_turn_deg, ogre.wrongfoot_window_s,
 // ogre.wrongfoot_open_s), and an open boss taking open_bonus_boss.
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, at, bossBody, bossFixture, enter, events, hazard, hit, inside, momentOf, moments, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, until, untilPhase } from './helpers';
 import { breakerSeams, breakerSign } from '../../../src/sim/boss/breaker';
 import { WRONG_FOOT_KEY, wrongFoot, wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
@@ -11,6 +11,14 @@ import { breakerSigns } from '../../../src/sim/boss/roles';
 import { bossSignature, levels, views } from '../../../src/data/index';
 import type { LevelId } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
 const HIT = 10;

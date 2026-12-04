@@ -37,11 +37,56 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 export const RINGS = {
   /** The line of a ring piece (the dash's ring) lies this many of the part's size from its middle as painted (assets-src/fx-rings/cut.py, REACH). */
   reach: 3.5,
-  /** A glint from tip to tip, in the item's size (the reach a pickup is taken at): a gem's is the smaller, there are many. */
-  gem: { across: 2, from: 0.6, alpha: 0.8 },
-  pickup: { across: 3, from: 0.6, alpha: 1 },
-  /** A chest's starburst from tip to tip, in the item's size; it turns a little as it opens. */
-  chest: { across: 3.6, from: 0.5, alpha: 1, turn: 0.04 },
+  // A GEM AND A PICKUP TAKEN, A CHEST DROPPED, REDRAWN INSIDE LR290 AND LR328 (the lead's ruling of Dec 3, 2026,
+  // 12:32 PM MT: "a glint with a halo over the field is glow on the floor" stands as the pick). A thing taken
+  // is gone from the floor, so no light lies there: flecks rise from its place, things in motion (LR328 (2)).
+  // A chest dropped is a thing on the floor: its starburst belongs to it (LR328 (3)).
+  // MENDED BY THE MANAGER'S WORD BUILD-37 13 (the lead, Dec 3, 2026, 10:48 PM MT): "a take is read at game size
+  // in a crowd: size and an inked edge do that, not a halo; a gem's stays the smallest"; "a pickup is told from a
+  // gem by its FORM, not by colour and count alone"; "the chest's burst is not lost among the sparks of the death
+  // that dropped it (after them or over them, your pick)". So the three are PAINT with a dark edge, no light:
+  // pieces cut by script from the kept original with their haze left out (assets-src/fx-rings/cut.py, INKED).
+  // MENDED AGAIN BY THE LEAD'S EYE (Dec 4, 2026, 12:13 AM MT; the fact corrected by me at 12:44 AM: the scene lays
+  // its marks OVER the bodies, src/scenes/level/model.ts l.1477, so paint laid on the knight hides him where light
+  // only brightened): (i) the chips and the crown lie "at his feet ... or over the horse's legs only"; (ii) "the
+  // crown's middle stays empty of the chips"; (iii) the chest's burst "must not cover the chest's own picture
+  // (above it or round it)": ABOVE it is my pick.
+  /**
+   * A gem taken: the fewest and the smallest: three blue four-pointed chips that rise a little from just above
+   * its place and stay low: the upper tip of a chip's paint reaches no higher than the horse's legs stand
+   * (not his body, not the knight).
+   */
+  gem: { piece: 'chip', count: 3, stagger: 0.25, across: 0.9, spread: 0.18, from: 0.15, to: 0.28, rise: 0.15, alpha: 1, tint: 0xffffff, paint: true },
+  /**
+   * How high the horse's legs stand above the knight's place, in the size of a loose thing's item: no chip's
+   * upper tip and no tick's tip is laid higher (PICK, read by eye on a still of the knight STANDING, the dev page's
+   * rider halted, tick 2594, wide: the lower line of the horse's belly 27 px above his place as drawn, the item
+   * 32 px; at a gallop the belly hangs lower, about 21 px on tick 782 of replays/la1-1-none-seed-0.json, and a
+   * tip may touch its rim for the tick or two before he has ridden on: said on the sheet).
+   */
+  feet: { legs: 0.85 },
+  /**
+   * A pickup taken: ANOTHER FORM, a crown of `count` gold ticks round an empty middle (the thing is gone), each
+   * `long` of the item's size, pointing away from the middle, its foot `from` out at its birth and `to` at its
+   * end (things in motion: LR328 (2)); the crown's middle lies `drop` BELOW the place, at the knight's feet,
+   * so that its upper ticks reach the horse's legs and no higher; the crown is turned `turn` of a step, so that
+   * no tick points straight up: a gem's chips, taken on the same tick at the same place, rise through that gap
+   * and never stand in the crown's empty middle; whole until `holds` of the life, then fading.
+   */
+  pickup: { piece: 'tick', count: 6, long: 0.8, from: 0.3, to: 0.7, drop: 0.6, turn: 0.5, holds: 0.45 },
+  /**
+   * A chest dropped: the inked gold starburst ABOVE the chest (it must not cover the chest's own picture),
+   * `across` from tip to tip in the item's size, its middle `lift` of the item's size up from the chest's
+   * place: its lowest tip stands no lower than the shut chest's upper edge, `clear` of the item's size up from
+   * the chest's place (PICK, read from the frames the pack makes of assets-src/props-la1/, la1/pack.json after
+   * `npm run art`: the tallest shut chest, the boss's, stands 0.42 L above its place by hL x ay, the item is
+   * 0.6 L; a chest the rider touched within the ring's life stands open and taller, and its lid may then be
+   * crossed by the lowest tip); it turns a little.
+   * AFTER THE DEATH'S SPARKS (my pick of the two): paint with an edge, whole until `holds` of the life, when the
+   * sparks of the death that dropped it are spent, and fading to the life's end. Gold flecks rise from the chest.
+   */
+  chest: { piece: 'star', across: 2.4, lift: 1.9, clear: 0.7, holds: 0.8, turn: 0.04 },
+  chestFlecks: { piece: 'spark', count: 8, stagger: 0.4, across: 0.5, spread: 0.6, from: 0.3, to: 1, rise: 1.6, alpha: 1, tint: 0xffffff },
   // A HEAL, A LEVEL AND A REVIVE, REDRAWN INSIDE LR290 AND LR328 (game-plan/LEAD-RULINGS.md l.377: danger alone
   // owns the closed loop, the moving front and glow on the floor; l.415 (2): "A harmless effect that spreads is
   // things in motion (puffs, flecks), never a line or band that travels"; (3): "Glow and light sit on a thing or
@@ -73,30 +118,51 @@ export const RINGS = {
 
 /** The fade of a light over its life: whole at its birth, gone at its end, quicker at first. */
 const fade = (t: number): number => { const left = 1 - clamp01(t); return left * left; };
-/** A light that opens: from `from` of its size to the whole, slower at the end. */
 /**
  * Reduce Motion is on (src/contracts/world.ts, WorldFlags.reduceMotion, typed there from SCENE 29 rev 9 on;
  * a plain number here until that line is on main; a bit of the contract, no number of the game). PICK (the
  * lead's order of Dec 3, 2026, 2:40 PM MT: "under Reduce Motion it does not grow or travel"): a light whose
- * item carries the bit is laid at its whole size from its first tick, does not turn, and its motes stand
- * where they are born; all of it fades as it does without the bit. The starbursts of a level and of a
+ * item carries the bit does not turn, and its motes and flecks stand where they are born; nothing of these
+ * lights grows; all of it fades as it does without the bit. The starbursts of a level and of a
  * revive never grew or travelled and are the same either way. The scene sets the bit on the item of every
  * ring, spark and burst while the option is on (src/scenes/level/model.ts, STILLED; on main from T35 on).
  */
 export const REDUCE_MOTION = 4096;
-const open = (t: number, from: number): number => { const left = 1 - clamp01(t); return from + (1 - from) * (1 - left * left); };
 
-function lay(sink: WorldSink, name: string, f: FrameFacts, x: number, y: number, k: number, rot: number, alpha: number, tint: number = WHITE): void {
+function lay(sink: WorldSink, name: string, f: FrameFacts, x: number, y: number, k: number, rot: number, alpha: number, tint: number = WHITE, light = true): void {
   if (alpha <= 0 || !(k > 0)) return;
-  sink.picture(name, x, y, f.wL * k, f.hL * k, rot, tint, alpha, f.ax, f.ay, true);
+  sink.picture(name, x, y, f.wL * k, f.hL * k, rot, tint, alpha, f.ax, f.ay, light);
 }
 
 /** A glint or the starburst laid `across` of the item's size from tip to tip (the piece's own width as packed). */
-function across(sink: WorldSink, book: FrameBook, piece: string, item: WorldItem, share: number, rot: number, alpha: number): void {
+function across(sink: WorldSink, book: FrameBook, piece: string, item: WorldItem, share: number, rot: number, alpha: number, light = true): void {
   const name = `${RINGS_PART}/${piece}`;
   const f = book(name);
   if (!f || !(f.wL > 0)) return;
-  lay(sink, name, f, item.x, item.y, (item.size * share) / f.wL, rot, alpha);
+  lay(sink, name, f, item.x, item.y, (item.size * share) / f.wL, rot, alpha, WHITE, light);
+}
+
+/** Whole until `holds` of the life, then fading to its end. */
+const held = (t: number, holds: number): number => (t <= holds ? 1 : fade((t - holds) / (1 - holds)));
+
+/**
+ * A pickup taken: a crown of inked ticks round an empty middle, paint. Each tick's foot moves out from `from`
+ * to `to` of the item's size, quicker at first; under Reduce Motion it stands at `to` and only fades.
+ */
+function crown(sink: WorldSink, book: FrameBook, item: WorldItem, c: typeof RINGS.pickup, t: number, brightness: number, still: boolean): void {
+  const name = `${RINGS_PART}/${c.piece}`;
+  const f = book(name);
+  if (!f || !(f.hL > 0) || t >= 1) return;
+  const k = (item.size * c.long) / f.hL;
+  const alpha = held(t, c.holds) * brightness;
+  const out = still ? c.to : c.from + (c.to - c.from) * (1 - (1 - t) * (1 - t));
+  const at = (out + c.long / 2) * item.size;
+  const cy = item.y + c.drop * item.size;
+  // the piece points up the screen as cut: the first tick stands `turn` of a step from straight up, the others follow round
+  for (let i = 0; i < c.count; i++) {
+    const turn = ((i + c.turn) / c.count) * TURN;
+    lay(sink, name, f, item.x + Math.sin(turn) * at, cy - Math.cos(turn) * at, k, turn, alpha, WHITE, false);
+  }
 }
 
 /** The item with its place `lift` of its size up the screen: the knight's body stands up from his place. */
@@ -106,7 +172,7 @@ const lifted = (item: WorldItem, lift: number): WorldItem => ({ ...item, y: item
 const STEP = (Math.sqrt(5) - 1) / 2;
 const frac = (v: number): number => v - Math.floor(v);
 
-type Motes = { readonly piece: string; readonly count: number; readonly stagger: number; readonly across: number; readonly spread: number; readonly from: number; readonly to: number; readonly rise: number; readonly alpha: number; readonly tint: number };
+type Motes = { readonly piece: string; readonly count: number; readonly stagger: number; readonly across: number; readonly spread: number; readonly from: number; readonly to: number; readonly rise: number; readonly alpha: number; readonly tint: number; readonly paint?: boolean };
 
 /**
  * Motes rising on the knight: things in motion on a body, light (LR328 (2), (3)). The place and the birth of
@@ -124,7 +190,7 @@ function motes(sink: WorldSink, book: FrameBook, item: WorldItem, m: Motes, t: n
     const x = item.x + (frac((i + 0.5) * STEP) * 2 - 1) * m.spread * item.size;
     const y = item.y - (m.from + frac((i + 0.5) * STEP * STEP) * (m.to - m.from) + (still ? 0 : m.rise * (1 - (1 - own) * (1 - own)))) * item.size;
     // whole at its birth and gone at its end, and the later a mote is born the fainter: the whole light fades with its life
-    lay(sink, name, f, x, y, k, 0, (1 - own * own) * (1 - t * t) * m.alpha * brightness, m.tint);
+    lay(sink, name, f, x, y, k, 0, (1 - own * own) * (1 - t * t) * m.alpha * brightness, m.tint, m.paint !== true);
   }
 }
 
@@ -154,17 +220,17 @@ export function ringLight(look: RingLook, book: FrameBook, settings: SettingsOf,
     if (!(item.size > 0) || !(unitL > 0)) return;
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
-    const gone = fade(t) * brightness;
     const still = (item.flags & REDUCE_MOTION) !== 0;
     switch (look) {
       case 'gem':
-        across(sink, book, 'gem', item, RINGS.gem.across * (still ? 1 : open(t, RINGS.gem.from)), 0, gone * RINGS.gem.alpha);
+        motes(sink, book, item, RINGS.gem, t, brightness, still);
         return;
       case 'pickup':
-        across(sink, book, 'pickup', item, RINGS.pickup.across * (still ? 1 : open(t, RINGS.pickup.from)), 0, gone * RINGS.pickup.alpha);
+        crown(sink, book, item, RINGS.pickup, t, brightness, still);
         return;
       case 'chest':
-        across(sink, book, 'burst', item, RINGS.chest.across * (still ? 1 : open(t, RINGS.chest.from)), still ? 0 : t * RINGS.chest.turn * TURN, gone * RINGS.chest.alpha);
+        across(sink, book, RINGS.chest.piece, lifted(item, RINGS.chest.lift), RINGS.chest.across, still ? 0 : t * RINGS.chest.turn * TURN, held(t, RINGS.chest.holds) * brightness, false);
+        motes(sink, book, item, RINGS.chestFlecks, t, brightness, still);
         return;
       case 'heal':
         motes(sink, book, item, RINGS.heal, t, brightness, still);

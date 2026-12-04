@@ -9,6 +9,10 @@ import { rideSuite } from './ride-suite';
 // MEASURED, Dec 3, 2026, 3:38 AM MT by this sandbox's clock, the four rides of lands 5 to 8 run side by side:
 // the ride of LA8.10 took 4.91 s, its replay 4.59 s, the 50 locks of addendum 009's rule 8 1.49 s; vitest's
 // own limit of one test is 5 s. Since LORD 009 the suite gives its two rides 60 s of their own (ride-suite.ts).
-vi.setConfig({ testTimeout: 120_000 });
+// Raised again, Dec 4, 2026 (the lead's rule of 1:22 AM MT: "at least 240,000 for a test that rides the real
+// loop"), and named. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole npm test: this file's longest test
+// took 7,422 ms. The suite's own limit of its rides (ride-suite.ts, RIDE_MS) is the first lords' agent's.
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 rideSuite(8);

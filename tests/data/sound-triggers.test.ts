@@ -7,6 +7,10 @@ import views from '../../src/data/views.json';
 
 const prov = provenance as unknown as { where: string; map: string; triggers: Record<string, { file: string; line: number }>; cues: Record<string, { file: string; line: number; field: string; how: string; whereLines?: number[]; mapLines?: number[] }> };
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the sound triggers', () => {
   it('gives every cue of the sound list at least one line of a listed trigger, with its plan file and line', () => {
     const ids = Object.keys(soundCues);
@@ -24,7 +28,7 @@ describe('the sound triggers', () => {
     }
     expect(soundTriggers.counts.lines).toBe(lines);
     for (const t of soundTriggers.triggers) expect(prov.triggers[t.name]!.file).toBe(prov.where);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws on a cue or a trigger the data does not hold, and says which cues are keyed by their own words', () => {
     expect(() => soundTriggerLines('no such cue of the plan')).toThrow(/hold no cue/);
@@ -35,7 +39,7 @@ describe('the sound triggers', () => {
     expect(SOUND_KEY_ANY).toBe(soundTriggers.any);
     expect(SOUND_KEY_JOIN).toBe(soundTriggers.join);
     expect(SOUND_KEY_ANY).not.toBe(SOUND_KEY_JOIN);
-  });
+  }, READS_MADE_DATA_MS);
   it('keys the tell of a signature by the signature, and the last beat of a tell by the cue (O818)', () => {
     // "tell of the signature <name>, after W2": the attack is the signature; the kit card says when.
     const cue = soundCues as unknown as Record<string, { group: string; plays_when: string }>;
@@ -61,7 +65,7 @@ describe('the sound triggers', () => {
       expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
       expect(lines[0]!.key.split(SOUND_KEY_JOIN)[1], id).toBe(id);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('fires a named elite\'s own moment at the same beat of each body the map lays as a member of the cue', () => {
     // L078 (the copy's step): the Huntsman first, then the three regulars of his land that carry Fae Glamour, by the
@@ -78,7 +82,7 @@ describe('the sound triggers', () => {
       expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
       expect(prov.cues[id]!.mapLines!.length, id).toBe(lines.length - 1);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('fires a cue of a fall whose links may be cut while the caster lives at the fall and, after it, at the beat of the same bodies', () => {
     // A cue with a line of a fall and a line of a beat of a body (E087, mapper's row O738): the beats stand after
@@ -98,5 +102,32 @@ describe('the sound triggers', () => {
       expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
       expect(prov.cues[id]!.mapLines!.length, id).toBe(falls.length);
     }
-  });
+  }, READS_MADE_DATA_MS);
+
+  it('keys a signature named first, before a bracket with a kit card, by the signature; and a strike only when a signature marks it by the cue (O868, O881)', () => {
+    const cue = soundCues as unknown as Record<string, { group: string; name: string; plays_when: string }>;
+    const signatures = new Set(Object.values((views as unknown as { bossSignatures: { bosses: Record<string, { name: string }> } }).bossSignatures.bosses).map((b) => b.name));
+    const boss = (id: string): boolean => cue[id]!.group === 'B' && /\(LA\d\): /.test(cue[id]!.name);
+    // "start of the tell of <signature> (third shot of M2)": the attack is the signature; the kit card says where.
+    const first = /^(?:start of )?(?:the )?tell of (?:the )?([^,(:]+?) \(([^)]*)\)/i;
+    const named = Object.keys(cue).filter((id) => boss(id) && first.test(cue[id]!.plays_when) && signatures.has(first.exec(cue[id]!.plays_when)![1]!.trim()) && /\b(?:B|M|Bo|S|W|R|G)\d\b/.test(first.exec(cue[id]!.plays_when)![2]!) && !/\blast beat of\b/.test(cue[id]!.plays_when));
+    expect(named.length).toBeGreaterThan(0);
+    for (const id of named) {
+      const lines = soundTriggerLines(id);
+      expect(lines.map((l) => l.trigger), id).toEqual(['attackBeat']);
+      expect(lines[0]!.key.split(SOUND_KEY_JOIN).slice(1), id).toEqual([first.exec(cue[id]!.plays_when)![1]!.trim(), 'tell']);
+      expect(soundCueIsLoose(id), id).toBe(false);
+    }
+    // "strike of ..., only when ... <signature>": not every strike carries it; the cue keys it.
+    const only = (id: string): RegExpExecArray | null => /\bonly when\b(.*)$/i.exec(cue[id]!.plays_when.split(':')[0]!);
+    const signed = Object.keys(cue).filter((id) => boss(id) && /^(?:the )?(?:strike|landing|release|bursts?|blast)s? of /i.test(cue[id]!.plays_when) && only(id) !== null && [...signatures].some((name) => only(id)![1]!.includes(name)));
+    expect(signed.length).toBeGreaterThan(0);
+    for (const id of signed) {
+      const lines = soundTriggerLines(id);
+      expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
+      expect(lines[0]!.key.split(SOUND_KEY_JOIN)[1], id).toBe(id);
+      expect(soundCueIsLoose(id), id).toBe(true);
+      expect(prov.cues[id]!.how, id).toMatch(/only when a signature/);
+    }
+  }, READS_MADE_DATA_MS);
 });

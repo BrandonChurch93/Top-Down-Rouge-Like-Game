@@ -489,6 +489,21 @@ export interface WeaponsModule {
    * `hardSlowS` seconds, on locomotion only, the strongest slow standing. `source` is the pickup's kind word.
    */
   freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
+  /**
+   * R111 (kit/REQUESTS.md; the weapons' builder's row of Dec 4, 2026, 12:27 PM MT with the lords' builder's
+   * yes; the manager's BUILD-57, question 4: "Bleed and Burn end on the lord at each gate"), for the lords
+   * (ENEMIES-lords.md l.38, "cancel every tell, strike, pool, helper and old-phase damage over time on the
+   * lord"): every Bleed and every Burn that stands on this body ends now. No tick of them is paid after the
+   * call, on this tick or later; the shared key `burning` goes with the Burn. Nothing else on the body
+   * ends (Chill, a Freeze, Rot, Shock, a root, a slow, the Chain, a card's mark). It sends no event and
+   * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
+   * own step while their tick loop runs; a body that is gone or unknown is passed by. It is the weapons'
+   * because the Bleed and the Burn stand in their status bag, which no other module reads (as `freeze`).
+   * WHO CALLS IT: the lords' frame in its gate alone, today (src/sim/boss/lords/frame.ts, gate()), as
+   * `ctx.modules.weapons.endDots?.(state, ctx, body.id)`; a second caller is a new row. No state field, no
+   * event, no hashed key. Absent = nothing ends, as before.
+   */
+  endDots?(state: State, ctx: Ctx, enemyId: number): void;
 }
 
 /**
@@ -616,6 +631,20 @@ export interface EnemiesModule {
    * move, using actual clipped travel").
    */
   landRuleEnded?(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void;
+  /**
+   * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
+   * and its word of 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places
+   * count as taken from the tell on)"), for the director: the count of bodies the summons that stand have
+   * promised and not yet borne, one for each place a cast has told, from the tick of its tell to the tick of
+   * its birth. The director holds that room under its caps: the room of an event that falls due and the
+   * count at which the arrivals stop are lower by it. A promise is dropped, and the count falls on that
+   * tick, when the body is born, when its caster is gone, and when the caster ends the cast itself. Reads
+   * only; moves nothing and draws no number of a stream.
+   * Optional as every call added after the first contract, with the state alone (it asks nothing of a
+   * context); absent is 0: a module that summons nothing holds no word, and the stub holds none. The
+   * director reads this word and no bag of a body's `ai`.
+   */
+  promisedBirths?(state: State): number;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */

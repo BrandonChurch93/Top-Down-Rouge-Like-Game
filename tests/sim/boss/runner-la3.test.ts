@@ -5,7 +5,7 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Smuggler's loop
 // run through the role (the last describe), which asks `landing` at R3's lock and lays the ring, to prove
 // the ring and the catch are played.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Vec } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit } from '../../../src/sim/boss/runner';
@@ -14,6 +14,15 @@ import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-hel
 import type { RoleFixture } from './role-helpers';
 import { momentOf, moments } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<RunnerKit>;
 type Circle = { kind: 'circle'; x: number; y: number; r: number };

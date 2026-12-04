@@ -1036,6 +1036,7 @@ NOT DONE: nothing here fills or reads either field of the world's item (the scen
 - A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
 
 NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.
+NOT DONE: nothing here fills or reads either field (the scene's revs, the painters' revs).
 
 ## For the walls' trial: the hand-in `155b71f2` and its merge over the landed t38 (`agent/integration`, on main `20f1bbd5`; Dec 4, 2026, 4:16 AM MT)
 
@@ -1072,3 +1073,100 @@ The lead's ask of 4:21 AM MT and his two orders of 4:46 AM MT. The bed's two wid
 MEASURED on a scratch never pushed (`6fa4bfb4`: this branch's `6e5faafb` + DV34 `6cdf8a28` + the rider's `32295f08`), 5:04:21 to 5:07:06 AM MT: tsc exit 0; `run-held.test.ts`, `ring-frame.test.ts`, `run-wide.test.ts`, `run-wide-block.test.ts` and `limits.test.ts`: 5 files passed; 82 tests: 70 passed, 0 failed, 12 skipped. The stand in the held window: the ground above the ring's highest point from -0.0609 to 0.5939 L (the room 0.64 L), the lower edge from -0.6908 to -0.0360 L past its lowest point (the frame lacks 0.7369 L), the zoom 1.25 in each of 4,555 watched ticks. The two wide runs there: the lock's zoom 1.1313 and 1.2323 under the cap 1.25.
 
 NOT DONE: on this branch alone `run-held.test.ts` stays red until the main it is merged with holds the rider's rev of 019 (the walls' landing); a held window whose outer ring fits and whose frame alone misses is not ridden (the rider's own tests hold it).
+
+## For t39: `WorldPainter.dimInMark` (R88; `agent/contract-t39`; Dec 4, 2026, 5:59 AM MT)
+
+The lead's ruling of 5:57 AM MT on the scene's line of the 40 percent rule inside a danger mark (game-plan/BALANCE-weapons.md l.1206, l.1208). `src/contracts/world.ts`, lent for it: `WorldPainter` is a function with one optional word, `readonly dimInMark?: true`; a bare function is a painter as before. The effects' painter sets it on the listed looks, the scene reads it off the answer of `lookFor` (a stand-in is never listed). The form alone: the rule is built by the two after t39.
+
+MEASURED: red first by tsc on the test alone (`tests/sim/contract/world-dim-in-mark.test.ts`: TS2339 three times, TS2578 once); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 3 tests passed.
+
+## For t39: `eventNotHeld`'s third why, the burst's `state`, and `WorldItem.keptUntil` (R94; `agent/contract-t39`; Dec 4, 2026, 9:02 AM MT)
+
+- `noRoom` (`04165fca`, a merge of `agent/contract-noroom` `8f915d61`; kit/addenda/023 rule 2, "counted not held, under a name of its own"): `NOT_HELD_WHYS` holds a third word; the bed's reader `heldFaults` takes it as no fault on any level. It rides only in a trial that holds the enemies' O1041 `6f6a1498`: without that rev tsc is red at four places of the director's tests.
+- `WorldItem.state` on a burst (`cce2da43`; a doc line of `src/contracts/world.ts`, lent by the lead at 6:26 AM MT): the id of the mutation line whose circle lay about the fallen body. No type moved.
+- `WorldItem.keptUntil` (R94, the lead's ruling of 8:47 AM MT on the scene's pick; `src/contracts/world.ts`, lent for it): on a kept shape alone, the last tick the scene lists it, beside `endAt`, the last tick it was in the rules' list; the sentence on a kept shape names R91's sort (a mutation line's circle of one tick, listed as long as a burst). The form alone: the scene lays it red first, the effects' painter reads it.
+
+MEASURED: `keptUntil` red first by tsc on the test alone (`ad935619`: 12 errors, TS2339 and TS2353, all in `tests/sim/contract/world-kept-until.test.ts`); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 4 tests passed.
+
+MEASURED ahead of the gates' landing, a whole run ALONE, niced, on a scratch never pushed (`c03468d9`: main `5a9039bf` + the gates' trial `2bc2c8fd`, `3e54b684`, `c3ccd9b0`, `7d720607` + this branch's `04165fca` + DV38 `1053bcfa` + SCENE 41 `7b4d4479` + RIDER 22 `d4dade31` + the enemies' `6f6a1498`), 8:31:47 to 8:59:50 AM MT: `npm test` exit 1; 914 files: 913 passed, 1 failed; 13,544 tests: 13,464 passed, 1 failed, 6 expected fail, 59 skipped, 14 todo. The one red is `tests/world/sheets/held.test.ts` ("the source assets-src/rider/rim/... is not in pack.json; run npm run art"): the knight's rim frames are in the union and the sheets' pack of them is not. `npm run build` exit 0: 3,493 files, 100,214,506 bytes. That run does not hold `keptUntil`.
+
+NOT DONE: the whole run on the gates-landed main; the union needs the sheets' rev that packs the knight's frames.
+
+## For t39: the hand-in `1216cd6e` and its two whole runs on the gates-landed main (`agent/contract-t39`; Dec 4, 2026, 12:43 PM MT)
+
+`1216cd6e` = this branch's `028c227a` + a merge of the gates-landed main `c4e49921` + a merge of `agent/contract-knight` `e35df71d` (one conflict, in this file, joined both sides); the tree's code is unmoved since `028c227a`. It rides the larger trial as the contract's rev by the lead's ruling of 11:03 AM MT.
+
+MEASURED, each a whole run ALONE, niced, on a scratch never pushed:
+- `64ac02fb` (the union as the lead named it at 10:30 AM MT: main `c4e49921` + `1216cd6e` + DV38 `1053bcfa` + WORLD 21 `a2e3bfdb` + RIDER 23 `b1e35821` + B REACH 1 `c6592b7f` + SCENE 44 `aec9c50d` + rev O `2b5696b2` + O1041 `6f6a1498`), 10:33:49 to 11:02:34 AM MT: `npm test` exit 1; tsc 0; 930 files: 929 passed, 1 failed; 13,727 tests: 13,647 passed, 1 failed, 6 expected fail, 59 skipped, 14 todo. The one red: `tests/world/floors/walls.test.ts` (R80, l.257). Cause, by a second union: SCENE 44 does not hold SCENE 36 to 41.
+- `0bec6872` (that + SCENE 41 `7b4d4479`), 11:03:49 to 11:32:37 AM MT: `npm test` exit 0; 935 of 935 files; 13,749 tests: 13,670 passed, 0 failed, 6 expected fail, 59 skipped, 14 todo. `npm run build` exit 0: 3,645 files, 105,507,847 bytes; paths not relative 0; outside addresses 0. Beside this run: one clock read and one `git ls-remote`.
+
+## For the round after the larger trial: the tray's foot, the promised room, a told facing side, what cuts a mark's paint (`agent/contract-round`, on the trial's head `0592589f`; Dec 4, 2026, 12:43 PM MT)
+
+The branch: `1216cd6e` + the round + a merge of `origin/trial/t39` `0592589f` (no conflict). Each word is in `src/sim/contract/README.md` under its own heading; each was written red first.
+
+| Row | The word | Where | Held by |
+|---|---|---|---|
+| R96 | `ViewSize.hudTray?`, the input `view`'s `hudTray?`, `state.view.base.hudTray?`, `hudFoot(state)` | `types.ts`, `inputs.ts`, `state.ts`, `hash.ts`, `src/sim/loop/sim.ts` | `tests/sim/contract/hud-tray.test.ts` (11), `tests/sim/loop/view-tray.test.ts` (3) |
+| R97 | `EnemiesModule.promisedBirths?(state)` | `modules.ts` | `tests/sim/contract/enemies-promised.test.ts` (3) |
+| R101 | the input `{ type: 'face'; side?: 1 \| -1 }`, `Rider.faceTold?`, `setFaceTold` | `inputs.ts`, `types.ts`, `state.ts`, `src/sim/loop/sim.ts` | `tests/sim/loop/face.test.ts` (7) |
+| R95 | `WorldItem.paintCut?` (`ring`, `boxes`, `wedges`) | `src/contracts/world.ts`, lent by name | `tests/sim/contract/world-paint-cut.test.ts` (8) |
+| R104 | one paragraph of the doc over `WorldItem.state`: `stateSince`, `until` on kind status | `src/contracts/world.ts` | no test of the contract's: the scene's own |
+
+Who builds on them: the screens send `hudTray` and `face`; the rider and field agent read `hudFoot` and hold the told side in step 5 (R102; its pick: on the tick the side is taken away he keeps it until he next rides sideways past the dead zone); the enemies fill `promisedBirths` and the director moves its stand-in to it; the scene fills `paintCut` and the marks' painter reads it.
+
+The stored rides: `tests/sim/integration/stored-rides.test.ts` (11 tests). Each stored ride of `replays/` and `judged/` gives neither word (no window with a tray, no input `face`); the shortest one of this tree's data set is played anew on the real loop and meets every checkpoint's hash and its end. Red by a mutation (`baseOf` writing `hudTray` always): 1 failed. With them: `tests/sim/contract/hud-tray.test.ts` ("is hashed only where it is given"), `tests/sim/loop/view-tray.test.ts` ("the hash of a ride made anew carries the tray where its window sends it, and only there"), `tests/sim/loop/face.test.ts` ("the hash carries a told side where one stands, and only there").
+
+MEASURED:
+- The nine stored rides on the round before the head's data (`99ea66d6` = `1216cd6e` + the round; data set `95cd29a3`, the rides' own): `nice -n 15 node tools/replay.mjs`, 12:01:26 to 12:07:31 PM MT, exit 0, 9 of 9 equal at every checkpoint and at the end. On that tree the test's one play ran and passed (11 of 11).
+- The whole run on `78462005` (the round + the trial's head; data set `71663691`), ALONE, niced, 12:08:30 to 12:42:10 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 991 files: 990 passed, 1 failed; 14,805 tests: 14,723 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (2,006.70 s). The one red file is `tests/bots/bar-view.test.ts`, 5 of 17: the riders', known on the head and mended in `eeb09f67` (the lead's mail of 12:31 PM MT); not in this branch by the lead's word. Beside the run: two clock reads.
+- `npm run build` on `78462005`, 12:42:27 to 12:42:40 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative 0; outside addresses 0.
+
+PICK, new in the round: `tests/sim/integration/stored-rides.test.ts`: where no stored ride is of the tree's data set the one play is skipped by name (on the head the nine are of the main before it, so it is among the 58 skipped); it runs again when the capture's builder has made them anew.
+
+NOT DONE: the nine stored rides on the head (they are of another data set there, and the loop refuses them); H13's sentence over `enemyHit` and the two comments of BUILD-55 point 5 (BUILD-53 to 56 are not on the head); R110 and R111, the rev after this one.
+
+## For the round after the larger trial, one rev more: F3's wait and a lord's gate (`agent/contract-wait`, over the round's hand-in `1a85d219`; Dec 4, 2026, 1:19 PM MT)
+
+Two words of the lead's BUILD-57 (the letter is not on the head yet: STATED from the lead's mails of 12:17, 12:24 and 12:30 PM MT), each written red first (tsc: 17 lines of the two tests before the words). Both are in `src/sim/contract/README.md` under their own headings.
+
+| Row | The word | Where | Who writes, who reads | Held by |
+|---|---|---|---|---|
+| R110 | `state.boss.regenHeld?: true`, `isRegenHeld(state)` | `types.ts` (BossFight), `state.ts` | the lords write it in the Winter Sovereign's F3 wait; the rider reads it in `rider.regen` | `tests/sim/contract/boss-regen-held.test.ts` (3) |
+| R111 | `WeaponsModule.endDots?(state, ctx, enemyId)` | `modules.ts` | the weapons fill it; the lords' frame calls it in its gate | `tests/sim/contract/weapons-end-dots.test.ts` (3) |
+
+MEASURED on `20c8e6c2` (the code of this hand-in):
+- `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 47 files, 441 passed, 0 failed.
+- The whole run, ALONE, niced, 12:46:37 to 1:19:16 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 993 files: 992 passed, 1 failed; 14,811 tests: 14,729 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (1,951.48 s). The one red file is `tests/bots/bar-view.test.ts`, 5 of 17: the riders', red on the head itself, mended in `eeb09f67`. Beside the run: one clock read.
+- `npm run build`, 1:19:22 to 1:19:35 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative 0; outside addresses 0.
+
+No PICK in this rev: where the key sits and its name are the lead's order to the contract; the call's shape is its asker's row.
+
+NOT MEASURED: the nine stored rides on this tree (they are of another data set on the head). Neither word is written or called by any module yet: no ride can move by this rev alone.
+
+NOT DONE, the rev after: R113 (`enemyHit`'s `from`), the doc lines of `src/contracts/world.ts` for R106 and R105, `flies` on Enemy (the scene's row for BUILD-57 9 (e)); H13's sentence and BUILD-55 point 5's two comments.
+
+## One rev more over F3's wait: the place a foe's blow came from, and three doc lines (`agent/contract-hit-from`, over `1b83ee76`; Dec 4, 2026, 1:57 PM MT)
+
+The lead's order of 1:09 PM MT and its lending of `src/contracts/world.ts` by name at 1:14 PM MT. Red first: the first commit of this branch is the test alone (tsc: 6 lines of it before the word).
+
+| Row | What | Where | Who writes, who reads | Held by |
+|---|---|---|---|---|
+| R113 | `from?: Vec` on the event `enemyHit`: on a hit with `source: 'enemy'` alone, the place the blow came from; absent else | `src/sim/contract/events.ts` | whoever lands the hit (the enemies, the boss) fills it; the scene turns the spark by it | `tests/sim/contract/enemy-hit-from.test.ts` (2) |
+| R106 | doc: `bounds` stands on the ground's item and on a gate's too | `src/contracts/world.ts` | the scene writes; the floors' painter reads | the scene's `tests/scenes/level/ground-bounds.test.ts` (its `e450684b`, not on this tree) |
+| R105 | doc: a dead body's item keeps `stunned` where the body showed 'frozen' at its last living tick | `src/contracts/world.ts` | the scene writes; the bodies' painter reads | the scene's `tests/scenes/level/dead-frozen.test.ts` (the same) |
+| BUILD-57 9 (e) | a flier: NO NEW WORD. `Enemy.pose === 'air'` stands since contract 3 (E3) | `types.ts` (EnemyPose); the head of `solids.ts` brought in line | the body's owner writes; the scene reads | the standing tests of the pose |
+
+MEASURED on `e05bf756` (the code of this hand-in):
+- `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 48 files, 443 passed, 0 failed (on the tree before the last comment lines; the whole run below is on the sha).
+- The whole run, ALONE, niced, 1:23:55 to 1:56:23 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 994 files: 993 passed, 1 failed; 14,813 tests: 14,731 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (1,941.00 s). The one red file is `tests/bots/bar-view.test.ts` (5 of 17), the riders', mended in `eeb09f67`, which this base does not hold. Beside it: two clock reads and one read of the log's tail.
+- `npm run build`, 1:56:29 to 1:56:41 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative in `index.html` 0; outside addresses in the `.js`, `.html`, `.css` and `.json` files 0 (the font's licence text `dist/assets/ui/fonts/OFL.txt` names two and loads nothing).
+
+A PICK ended, none made: the comment at the head of `src/sim/contract/solids.ts` said as a PICK of contract 2 that no flag for a flier is on a body; E3 gave the word, so the mark is taken away. `work/PICKS.md` (the lead's) lists it at l.397 still, and the lines of the two marks under it in that file move by three.
+
+FAULTS found, not the contract's to mend:
+- No line of `src/sim/boss` writes `Enemy.pose` on a body: a boss aloft (the Skylord, `own.air` in its bag) does not say 'air', though E3's words name "a boss aloft".
+- No sender fills `enemyHit.from` yet (the enemies' `damage` and its sender for a body that hurt another; `boss.damage`): until one does, the scene's `NO_BLOW_ANGLE` stands.
+
+NOT MEASURED: the nine stored rides on this tree (another data set on the head). No ride can move by this rev: one optional key no module writes, and comments.
+
+NOT DONE: H13's sentence over `enemyHit` and BUILD-55 point 5's two comments, the plan lines of BUILD-53 to 58 in the docs of R97, R110 and R111 (the letters are not on this base).

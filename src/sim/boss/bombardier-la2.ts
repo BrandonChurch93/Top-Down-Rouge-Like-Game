@@ -127,6 +127,22 @@ export function backdraftBloom(): Signature<BombardierSeams> {
       },
 
       /**
+       * Sees (l.86): "Hear a two-note sigh at blast". "strike of the last Bo1 Spore Lob, only when its ring
+       * carries the second striped rim of Backdraft Bloom: at the blast, laid over `cap pop`"
+       * (game-plan/sound/cues.tsv, B093): said on the tick that ring bursts, the tick the role's sender says
+       * its strike, where the rim stands on it. Asked after the role's clocks on every tick (`lays`), so a
+       * ring a stun cleared on its tick, which bursts no more, says nothing. It lays no ground.
+       */
+      lays(state, ctx, fight, body) {
+        const own = bombardierOwn(fight);
+        const last = bombardierKit(ctx.data, LAND).lob.count - 1;
+        const tick = state.clock.tick;
+        const rimmed = (x: number, y: number) => own.neutral.some((m) => m.kind === 'circle' && m.x === x && m.y === y);
+        if (own.blasts.some((b) => b.attack === 'lob' && b.nth === last && b.lit && b.liveAt === tick && rimmed(b.x, b.y))) sayMoment(ctx, body, 'B093');
+        return null;
+      },
+
+      /**
        * Each tick, of every live cloud.
        * Happens (l.87): "The cloud also kills her Briar Thralls on contact".
        * PICK (l.87 "on contact" names no measure; as the role's own measure of a helper a blast catches,

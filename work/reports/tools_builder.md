@@ -1,5 +1,238 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE T38 ON THE LANDED MAIN 20f1bbd5, THE LANDS ON 5a9039bf, M15'S FALSE RED, ONE SUM FOR TWO KINDS OF node_modules (Dec 4, 2026, 4:11 to 9:10 AM MT)
+
+### The gate, whole (OWED O941, O1026)
+
+- MEASURED, alone (nothing beside it on the machine but my reads of its output file), on a detached tree of
+  20f1bbd537436b05142e0382ac900c2ad0f3337e with a real node_modules: `npm run build` exit 0 (4:11:23 to 4:11:37
+  AM MT); `node tools/walk.mjs` exit 0 (to 4:22:28 AM; 1,068 stills, 47 of 47 screens, 4 windows);
+  `node tools/playproof.mjs --lands` exit 1 (to 4:33:31 AM); `npm run gate -- --phase 2` 4:33:32 to 8:26:42 AM
+  MT, exit 1. The site of that build: 3,493 files, 100,185,294 bytes, sha256
+  7d7a14328a1f0d1b804e4522c4f61efc328af7a5ca11be8c1b88b8417131c203.
+- THE TABLE, 37 lines: 29 PASS (M1, M2, M3, M4, M7, M8, M9, M10, M11, M12.1 to M12.14, M12.16, M12.17, M13,
+  WALK, MARKS, FLOOR), 6 FAIL (M5, M6, M15, LEVELS, LANDS, JUDGED), 1 NOT GREEN (PLAY), 1 NOT DUE (M12.15),
+  0 NOT BUILT. Against GATE T36 (on 6546cfec): M12.14 went from NOT BUILT to PASS (the icon's file is there);
+  M5 and M15 are new reds.
+- M5 FAIL (the riders, H), by the table alone: `npm run bots -- --check` exit 1; 60 of 60 rides of LA1.1 reach
+  an end with no error (56 clear, 4 death), 60 of 60 replays play again exactly; the committed bots/out/LA1.1.md
+  line 3 names data 882170ab990b, the run 9c91791ba5a8. STATED (read, not run): line 3 on main 5a9039bf still
+  names 882170ab990b, and the data of that main is 95cd29a31726.
+- M6 FAIL by the reader that was landed on 20f1bbd5: phone ordinary 151 of 150 (LA8.7). See foot line 2.
+- M15 FAIL, MINE, a false red: see the next section. The sizes hold: the largest tracked file is 14.150 MiB
+  against repo.maxFileMb 50; 9,532 of 63,358 tracked files are checked out and were sized.
+  NOT MEASURED: the 53,826 files not checked out (the host's listing was refused by the proxy).
+- LEVELS FAIL (the riders, H): 79 of the 80 levels ridden to the level's own end in every ride. LA3.6, seed 0,
+  window phoneUpright, throws at 7:00: "the run reached no end in 288000 calls of step() (wave clock 420 s,
+  phase live)", bots/play.ts l.84. In T36 the one level was LA1.6, which reaches its end now.
+- PLAY NOT GREEN: my clone's record out/work/playproof/phase-2.json is of another build (commit 2a04a57a). The
+  capture's record alone counts; with the reader landed since (2de066ce) this line reads NOT RUN.
+- JUDGED FAIL (the lead's list): kit/PROGRESS.md, Judged list, reads none; 22 of the 70 views of
+  config/showcase.json are set, each with a committed replay that passes M4; 48 are not set.
+- M10 PASS: 1,083 of the 1,356 cues fired at least once across 320 rides; 273 not reached; 0 outside the list.
+- FOOT LINE 1, LANDS: 0 of 8 on 20f1bbd5 (LA1 72 of 126 checkpoints equal, LA2 71 of 124, LA3 67 of 128, LA4 70
+  of 121, LA5 66 of 128, LA6 67 of 125, LA7 64 of 127, LA8 64 of 126), by the known cause (rev 6130aeb1 and the
+  capture's loadReplay, which never turned playback on), no rule of the game.
+- FOOT LINE 2, M6 by the reader of 2de066ce (not on 20f1bbd5, landed with the walls) over the same records
+  (out/work/bots/levels.json and out/work/bots/LA1.1/run.json of this gate), no second ride: PASS. The
+  director's count beside the cap: computer ordinary 202 of 300 (LA8.7), computer event 247 of 450 (LA8.7), ipad
+  ordinary 219 of 220 (LA5.7), ipad event 223 of 300 (LA7.7), phone ordinary 150 of 150 (LA2.10), phone event
+  191 of 220 (LA4.7). All bodies alive, judged by nothing: phone ordinary 151 (LA8.7), 1 over the cap, of them
+  the boss's 0 and parts 1.
+- The whole output is kept on my machine (/tmp/g/gate-T38-20f1bbd5.txt) and went to the lead by mail at 8:28 AM MT.
+
+### The lands on the main that holds the capture's mend (OWED O992)
+
+- MEASURED, alone, on a detached tree of 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (it holds the walls' landing
+  878347f4 and the capture's mend f00e5946, both by `git merge-base --is-ancestor`), a real node_modules:
+  `npm run build` exit 0 and `node tools/playproof.mjs --lands` exit 0, 8:28:34 to 8:39:58 AM MT: LANDS PASS, 8
+  of 8 lands ridden whole on data 95cd29a31726 (rider all, seed 20261202, window wide), each to clear with the
+  page's state equal by checkpoints (LA1 at step 39018, LA2 39315, LA3 39461, LA4 40004, LA5 40076, LA6 41230,
+  LA7 41250, LA8 41291).
+
+### M15's false red, and its mend (the lead's YES of 8:47 AM MT)
+
+- The fault: the search for a key or a password read the boss's constant PASS, set to the data's name
+  courtier.arch_pass_s (src/sim/boss/marksman-la7.ts l.94 and tests/sim/boss/marksman-la7.test.ts l.45), as
+  "a password, secret, token or key set to a value". No secret is there.
+- The mend: the search is moved out of the run into tools/lib/gate2.mjs (`KEY_PATTERNS`, `keysIn`), where a
+  test can read it, and stays as wide as it was. A hit of that one kind is dropped only where the quoted value
+  is a key of src/data/settings.json; the search then goes on to the next. The other way (a bare `pass` no
+  longer read as a secret's name) narrows the search and is not taken. PICK, at `keysIn`.
+- RED FIRST, MEASURED: `npx vitest run tests/tools/gate2.test.ts -t "M15, the search"` with the names not yet
+  read: 2 failed, 3 passed; with the mend: 5 passed.
+- MEASURED over every tracked text of main 5a9039bf that this clone holds (6,873 files, the function called by
+  a script of mine, not the gate's own line): with the names of the data 0 found; without them the same 2.
+- NOT DONE: M15 read again by a gate. It reads with the next gate.
+
+### One sum for a real node_modules and for a linked one (OWED O1014; vite.config.ts lent for the one line)
+
+- The finding (MEASURED on 43ae4af6, 3:38 to 3:44 AM MT): 3,485 files, 99,157,478 bytes either way. With a
+  real node_modules the sum is bf6d156db21540c99517b653d3b97b8edbde0ceb5bb514fbb7d6fc892d1c0d84 (the lead's
+  lines, byte for byte); with node_modules a link to another tree's it is
+  2ac9791bbef05ed6ab8176b8f0afc9ed6ae912321e8e3e75d4afd210982a2136. Five lines differ: the chunk of the
+  picture library has another hash in its name (assets/lib-CkwHH8Mi.js against lib-zymBlSed.js, the bytes
+  equal), and the game's, the window's and the page's scripts and index.html differ only where they name it.
+- The cure: `resolve: { preserveSymlinks: true }` in vite.config.ts, the one line lent by the lead at 3:46 AM MT.
+- The test, tests/tools/build-same.test.ts: it bundles this tree on its real node_modules, then lays a second
+  tree under out/work/build-same/ (a real copy of every file at the top of the tree and of every file of the
+  tree the first bundle read, node_modules as a link to this tree's: what a worktree is, less what no bundle
+  reads) and bundles that. Each bundle is a process of its own that stands in its tree, by this tree's
+  vite.config.ts, writing nothing. The two lists of names and sums are held equal, and the one sum. Its limit
+  is a named number of its own, two times 240,000 ms. The second tree is checked against the free room first
+  (twice its size) and removed at the end.
+- RED FIRST, MEASURED on 5a9039bf, alone: without the line 1 failed, five files differ, the same five kinds
+  as on 43ae4af6 (assets/game, assets/index, assets/lib, assets/window, index.html; 53 s); with the line
+  1 passed (50 s).
+- Two things learned on the way. MEASURED 8:50 AM MT: two trees bundled by one process never agree, with the
+  line or without it, since the bundler names a chunk by where its modules stand as seen from the folder the
+  process stands in; a tree bundled twice by one process agrees with itself. So each tree has its own process.
+  MEASURED 8:56 AM MT: a second tree made of hard links moves the change time of every tracked file, and the
+  next `git status` reads them all again (over a minute in this clone). So the second tree is made of copies.
+- The rule stays (the manager's BUILD-46, 3): what Brandon is handed and what is released is built on a real
+  node_modules of a clean install. The test only holds that a linked folder gives the same sum.
+- The real folder's sum with the line against the same main without it, the whole run, tsc and the build: in
+  the mail of the hand-in, with the counts.
+
+### PICKS of this rev
+
+- tools/lib/gate2.mjs, `keysIn`: what reads as a key or a password (kit/07-QUALITY-BAR.md l.47 does not say).
+
+## THE LANDS' RED ON 43ae4af6, THE HALVING, NAMED LIMITS (Dec 4, 2026, 1:29 to 2:20 AM MT)
+
+### The landed t37, main 43ae4af6: build, walk, lands, and a gate stopped by order
+
+- MEASURED, alone, on a detached tree of 43ae4af65b8599bed82c3db995d1442215cdc460: `npm run build` exit 0
+  (1:29:16 to 1:29:28 AM MT); `node tools/walk.mjs` exit 0 (1:29:28 to 1:39:31 AM; 1,068 stills, 47 of 47
+  screens, 4 windows); `node tools/playproof.mjs --lands` exit 1 (1:39:31 to 1:49:40 AM): 0 of 8 lands, each
+  "the page does not meet the replay's checkpoints on the way to step N": LA1 72 of 126 equal, LA2 71 of 124,
+  LA3 67 of 128, LA4 70 of 121, LA5 66 of 128, LA6 67 of 125, LA7 64 of 127, LA8 64 of 126. Rider all, seed
+  20261202, window wide, data 882170ab990b; the site 3,485 files, 99,157,478 bytes, sha256
+  bf6d156db21540c99517b653d3b97b8edbde0ceb5bb514fbb7d6fc892d1c0d84. On 6546cfec at 10:41 PM MT: 8 of 8.
+- The gate on 43ae4af6 was started at 1:49:40 AM and STOPPED at about 2:00:35 AM MT by the lead's order of
+  1:55 AM MT. It printed no row. NOT DONE: a gate on 43ae4af6 (OWED O941); the next whole gate is on the landed t38.
+
+### The halving (the lead's order of 1:55 AM MT, stopped by his mail of 2:08 AM MT)
+
+- The chain: `git log --first-parent --reverse 6546cfec..43ae4af6`, 31 commits. Each step, alone: a detached
+  tree, `npm run build` (exit 0 each time), `node tools/playproof.mjs --lands LA7`. package-lock.json did not
+  move in the range.
+- MEASURED: step 16, 44247580 (Merge DV30): FAIL, 64 of 127 equal. Step 8, 9b40b87e (Merge SCENE 31): FAIL, 64 of
+  127. Step 4, c574dff5eba7a014320d5cc03d13733dc567b134 (Merge CONTRACT e58ffb5d): PASS, LA7.1 clear at step
+  41801, the page's state equal by checkpoints: the last good. Step 6,
+  bcb922b603d72a243e960324450c4368cbf3c875 (Merge SCENE rev 14): FAIL, 64 of 127: the first known bad.
+- NOT RUN: step 5, d3d2da8c89e18b55a25a87c84e590eb2b4ecbac1 (Merge WORLD 16 39007fc5).
+- MEASURED (`git merge-base --is-ancestor`): the rev the capture's agent found, 6130aeb1cb20c1e84a2020ef5c212f9b6cecbdaf
+  ("The top strip is one number per window per kind of bar"), enters main's first-parent chain in step 5, inside
+  39007fc5, and is not held by step 4. The halving's open pair (5 or 6) holds it: the two readings agree.
+- STATED (the lead's mail of 2:08 AM MT, the capture's finding, not run by me): the app tells the rules a new top
+  strip by an input when the kind of bar changes, skipped only under playback; the capture's loadReplay never
+  turns playback on, so the page adds one input the file does not hold and every tool that plays a file by
+  loadReplay parts there. No rule of the game and no fault of the lands' tool. The capture mends it.
+- NOT DONE: my own reading of the first unequal checkpoint (the two hashes, the step, the level's clock). The
+  eight bad page replays of 43ae4af6 are kept on my machine (/tmp/g/bis/bad-43ae4af6).
+- Owed by the lead's mail: `--lands` alone, 8 lands, on the main that holds the capture's mend, one line. Until
+  then the LANDS row of a gate is expected red by this cause and stands as a foot line of the gate's table.
+
+### What the rev gained after b64d46c7
+
+- A named limit in each file of tests/tools (the lead's rule 1 of 1:22 AM MT; OWED O948): `FILE_LIMIT_MS`, 60,000
+  ms, set by `vi.setConfig({ testTimeout })` at the head of the 16 files. No test of tests/tools rides the real
+  loop (STATED: none imports src/sim or bots/). A test with a limit of its own keeps it.
+- M6 and addendum 017 (on main since f7132890): the reader already does rule 4 (both counts printed, the
+  director's judged). Added, red first: where all bodies pass the cap the line says by how many and prints the
+  record's `ofBoss` and `parts` of its highest count, "all bodies 151 (LA8.7), 1 over the cap, of them the
+  boss's 1 and parts 0"; nothing is judged by them. PICK: tools/lib/gate2.mjs readM6.
+- M9, for the manager's BUILD-41C 2 (b). The plan's number: the list pipeline/GROUND-MARKS.tsv, 228 cards, 203
+  with a mark and 25 with none. The reader's count before the change (the gate on main fc03d98d): 203 and 25,
+  228 of 228 cards played, and FAIL by one fault: the bosses' printed line "M9: marks laid in pieces ...", which
+  holds neither count phrase, was called a line with no pair. After (MEASURED, the gate on 6546cfec): the same
+  203 and 25, 228 of 228, PASS, that line named beside the count. The change is in the reader (4cf68c2c: a
+  line with neither phrase counts no card and fails nothing; 2351c10b: the six counted lines are held in the
+  tests, one taken out is red). No count moved and no card of the game changed: the row was cured in the reader,
+  which had not miscounted and had faulted a line that counts no card.
+
+## GATE T36, PLAY NOT RUN and M6 BOTH COUNTS (Dec 3, 2026, 9:57 PM to Dec 4, 1:45 AM MT)
+
+### The gate on the landed t36
+
+- MEASURED: `npm run gate -- --phase 2` on 6546cfec403412ef2f077727b3f299e6ae50f65c (main 36e6bd11 with the
+  gate's rev for t37), Dec 3, 9:57:43 PM to Dec 4, 1:27:37 AM MT, exit 1. 37 lines: 31 PASS, 3 FAIL, 1 NOT BUILT,
+  1 NOT GREEN, 1 NOT DUE. The output was mailed whole (1:30 AM MT).
+- PASS: M1 (npm run build exit 0, 14.0 s; npm test exit 0, 775 files, 11,694 passed, 1 expected fail, 51
+  skipped, 9 todo, 1,302.0 s), M2 (2,310 parts), M3, M4 (7 committed replays), M5 (LA1.1: 60 of 60 rides to an
+  end, 60 of 60 replays equal), M7, M8, M9 (203 tests; FAIL on T34 by the line that holds no count, mended by
+  4cf68c2c and 2351c10b), M10 (1,067 of 1,356 cues fired at least once across 320 rides, 289 not reached, 0
+  outside the list), M11, M12.1 to M12.13, M12.16, M12.17, M13, M15, WALK (182 of 182 screens and windows), LANDS
+  (8 of 8), MARKS (347 pictures), FLOOR (3 pairs).
+- M6 FAIL, 1 fault (2 on T34): phone ordinary 151 of 150 (LA8.7). The others: computer ordinary 202 of 300,
+  computer event 247 of 450, ipad ordinary 219 of 220, ipad event 221 of 300, phone event 191 of 220. All bodies
+  are counted, whoever lays them: the reading before BUILD-41B.
+- LEVELS FAIL: 79 of 80 levels to their own end in every ride, 319 of 320 rides. LA1.6, phoneUpright, seed 0:
+  "the run reached no end in 288000 calls of step() (wave clock 600 s, phase live)", bots/play.ts l.84, fights
+  warned and met 0, 1 and 2, killed 0 and 1. Its other three windows clear at 10:00. LA1.10 and LA5.9 (T34's two)
+  are clear in all four windows. The ride was sent whole to the riders' agent at 1:31 AM MT.
+- JUDGED FAIL: 15 of 70 views set, the Judged list of kit/PROGRESS.md reads none (the lead's).
+- M12.14 NOT BUILT: assets-src/ui-kit/icon/store/app-icon-1024.png is not in main's tree (it comes through the
+  sheets' painter's WORLD rev). M12.15 NOT DUE (Phase 6).
+- PLAY NOT GREEN: the clone's record is T34's (commit 2a04a57a, a site of 3,338 files); the fresh build is
+  3,428 files, 95,428,797 bytes, sha256 6b6e79965aca7cd3e8ff73bb5f4ad8c5beb0fc3351fa3d561379d0388d95eb0c.
+- Beside the gate, MEASURED on the same clone: `node tools/walk.mjs` 10:27:04 to 10:41:34 PM MT, exit 0, 1,068
+  stills, 47 of 47 screens in 4 windows; `node tools/playproof.mjs --lands` 10:41:34 to 10:52:04 PM MT, exit 0,
+  8 of 8 lands. The gate read both records at its end as "on this build".
+- A FAULT OF MINE: the walk rebuilt dist/ at about 10:27 PM MT, while the gate was in M4. tools/browser.mjs
+  builds when dist/ is older than its sources, and the gate's M3 (`npm run data`) had written src/data/*.ts
+  again after M1's build. M4 reads no dist, and the gate's sum of the build (taken after M1) equals the sum of
+  dist/ after the rebuild (WALK and LANDS read "on this build", PLAY prints the same sum), so the two builds
+  were equal byte for byte and no row is touched. From now on the order is build, walk, lands, then the gate,
+  with nothing beside it. The levels' ride took 96 minutes (83 on T34): my scratch tests ran beside its start.
+
+### PLAY reads NOT RUN (the lead's ruling of Dec 3, 10:33 PM MT; for t39 by the lead's mails of 11:02 PM and 1:22 AM)
+
+- The ruling: the proof of play has one maker, the capture agent, by both routes; the gate reads its record by
+  path and by the commit it was made on, reads NOT RUN with the cause quoted when the record is of another
+  main, and rides nothing of its own.
+- tools/gate.mjs `readPlay`: no record, or a record whose site sum is not the fresh build's, reads `NOT RUN`
+  (`PLAY_NOT_RUN`). The line opens `not run on this main: "<cause>"`: the record's path, its site sum and the
+  commit it was made on as the record has it, with whether this tree holds that commit (`held`, asked of git
+  by `holdsCommit`), beside the fresh build's sum. Then the one maker, `--play-record <file>` as the way the
+  record comes, and the maker's command. It no longer says "Run:". A record that cannot be read and a gate
+  with no fresh build stay NOT GREEN: they are the gate's own lack.
+- The last line: `summary2` (tools/lib/gate2.mjs) and `summary` (phases 0 and 1) count a line NOT RUN as red
+  (exit 1) and name it apart, "not run: PLAY", only when there is one.
+- Red first: MEASURED 6 failed of 111 in tests/tools/gate.test.ts and gate2.test.ts before the change.
+- MEASURED on T36's clone (T34's record against the build of 6546cfec): the old reader NOT GREEN, the new one
+  NOT RUN, `not run on this main: "out/work/playproof/phase-2.json is of another build: its dist is 3338
+  files, 93543785 bytes, sha256 79a9f51a... (made on commit 2a04a57aea9a8515181a14e531e8d099bf6ff921, which
+  this tree holds); the sum of dist/ ... of the fresh build: 3428 files, 95428797 bytes, sha256 6b6e7996..."`.
+- PICKS (tools/gate.mjs readPlay): the state's word and where it stands in the last line; a record that cannot
+  be read stays NOT GREEN; the commit is said as the record has it, with `held` beside it.
+
+### The walk's list (tools/walk-not-owed.tsv)
+
+- The two rows of remap_keys on the phones are gone: their layouts are in src/ui/layouts/remap_keys/ and the
+  gate named both rows "past and excusing nothing". The list holds 6 rows, all `always` (app_icon and
+  kit_swatch on the three device windows). The test of the committed list names the six.
+
+### M6 prints both counts and judges the director's (the manager's BUILD-41B, 2 (b); the lead's mail of 1:12 AM MT)
+
+- tools/lib/gate2.mjs `capsSeen` takes `laid` and `laidLevel` from a row of the riders' `caps` that has them;
+  `readM6` prints, a row and a kind, "the director's N of CAP (level); all bodies M (level)" and judges the
+  director's count alone: over the cap is FAIL, all bodies over the cap fail nothing ("the verdict by the
+  letter is dropped"). A `laid` that is no whole number, or over the `highest` of its own record, is a fault.
+- While no record carries `laid` the line reads NOT BUILT, owed by the riders (H2), with all bodies printed
+  beside the caps and nothing judged. Once one record carries it, a row and kind without it is red.
+- Red first: MEASURED 4 failed of the 7 tests of M6 before the change.
+- MEASURED on T36's record (out/work/bots/levels.json): NOT BUILT, "computer ordinary: the director's not in
+  the record; all bodies 202 (LA8.7), the cap 300 | ... | phone ordinary: ... all bodies 151 (LA8.7), the cap
+  150 | ...".
+- PICK (tools/lib/gate2.mjs readM6): the field's name, `caps[].laid` with `laidLevel`. The lead ruled YES at
+  1:32 AM MT; the riders' agent takes the names (1:35 AM MT) and writes them in its rev for t39.
+- PICK (tools/lib/gate2.mjs capsSeen; the riders' mail of 1:45 AM MT): the record of main 43ae4af6 already
+  holds the same count as `caps[].director` with `directorLevel` (STATED by the riders, read at
+  bots/levels-ride.ts l.501 to l.518). The reader takes `director` where a row has no `laid`, so the row is
+  judged on the record of today and on the riders' next one. It goes when their rev has landed.
+
 ## PLAY ROUTES, M9 CONDITION and M12.14 ICON (Dec 3, 2026, 9:37 to 9:42 PM MT; the lead's mail of 9:17 PM MT)
 
 - PLAY ROUTES (3a34968c; the lead's order (2)). The gate's PLAY row passed on T34's main on a record of one

@@ -3,14 +3,16 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { lookFor } from '../../world/index';
-import { ALPHA, BRACKET, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
+import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
+// On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
+import { gateWidthL } from './kinds';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -397,6 +399,9 @@ function health(it: DrawItem, s: PartSink): void {
 }
 
 function rider(it: DrawItem, s: PartSink): void {
+  // The ring of his safety (kinds.ts, RIDER_FORM; R85): the picture is his painter's, and the scene lays
+  // nothing of it on the floor (game-plan/LEAD-RULINGS.md l.377, LR290 (1)).
+  if (it.form === RIDER_FORM.safetyRing) return;
   const r = it.size;
   const half = it.size2;
   const f = it.facing;
@@ -517,6 +522,23 @@ function rectEdge(s: PartSink, x: number, y: number, half: number, r: number, tu
     sideLine(s, x - uy * (r - w / 2) * side, y + ux * (r - w / 2) * side, 2 * half, w, turn, colour, alpha, broken);
     sideLine(s, x + ux * (half - w / 2) * side, y + uy * (half - w / 2) * side, 2 * r, w, turn + Math.PI / 2, colour, alpha, broken);
   }
+}
+
+/**
+ * The hole of a mark that has one (kinds.ts, DrawItem.hole; kit/REQUESTS.md R81), as the stand-in reads it:
+ * the four sides of its rectangle, each a thin pale line inside it, laid over the mark's own parts. Pale,
+ * the notice's colour, and never the danger's (game-plan/boss-cards/LA7-gloaming-glade.md l.53: "The strip's
+ * edges are drawn with a thin ivory line, never the danger colour"). A hole with no length lays nothing.
+ * PICK (the same line, "left unfilled behind it"; the stand-in's parts are whole shapes laid over each
+ * other and none takes a rectangle out of another): the stand-in still FILLS inside the hole and only lines
+ * it, so the safe strip is shown by its edges and not by bare floor; wrong toward danger only, and only
+ * where no painter of the marks answers. To undo: this function, when a part can be cut.
+ */
+function holeEdge(it: DrawItem, s: PartSink): void {
+  const hole = it.hole;
+  if (hole === undefined || hole.size2 <= 0 || hole.size <= 0) return;
+  const line = Math.max(hole.size * RATIO.warningEdge, lineFloorL(s));
+  rectEdge(s, (hole.x + hole.x2) / 2, (hole.y + hole.y2) / 2, hole.size2, hole.size, hole.angle, line, COLOUR.warning, ALPHA.warningEdge, false);
 }
 
 /**
@@ -988,11 +1010,42 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
  * painter and is not widened here): a wall and a gate are drawn by the stand-in as a Long solid is where
  * they have a spine, as a Small where they are round. Neither is asked of a painter (casesOf does not list
  * them) and neither has a stand-in id of its own: the Long solid's line of standins.ts says them.
- * A gate (BALANCE-feel.md l.307) is drawn as the wall it stands in, with nothing that tells it from the
- * wall: no rule of today lays one, and before this row a solid of the class stopped the draw with an error.
+ * A gate (BALANCE-feel.md l.307) is drawn as the wall it stands in, and told from it (gateOpening below).
  * To undo: drop the class from EDGE_SOLIDS.
  */
 const EDGE_SOLIDS: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
+
+/**
+ * What tells a gate from the wall it stands in (the lead's order of Dec 4, 2026, 6:17 AM MT: "a GATE's
+ * stand-in is told from the wall it stands in, so that the eye sees where a Plunderer leaves ... the plainest
+ * form that reads at 100 percent in the four windows"; the manager's BUILD-49 35, 1): over the wall's own
+ * stand-in, a dark opening and pale bars across it.
+ * PICK (game-plan/BALANCE-feel.md l.307, "permanent NPC-only barred perimeter gates (`escape_gate_width_L =
+ * 2.0 L` ...)", names the gate barred and its width and no picture of it; the contract's Solid of the class
+ * gate holds a shape and no opening):
+ *  - the opening lies on the solid's middle, along its spine: the plan's width, `escape_gate_width_L`, and
+ *    never longer than the solid itself along that line (its spine and its two round ends); a round one has
+ *    no line and takes x. Across, it is the solid's own depth, which on a walled map runs from the bound's
+ *    line to the far side of the wall the rules hold;
+ *  - the bars (standin-style.ts, GATE) run across that depth, evenly along the width, as a grate seen from
+ *    above: light and dark by turns, which nothing else of the wall is.
+ * It moves no rule and no ride: the stand-in is drawn, never read. A gate a lord's ring clears sinks as the
+ * wall does, with no opening (no rule clears one). To undo: drop the call in solid().
+ */
+function gateOpening(it: DrawItem, s: PartSink): void {
+  const half = Math.hypot(it.x2, it.y2);
+  const ux = half > 0 ? it.x2 / half : 1;
+  const uy = half > 0 ? it.y2 / half : 0;
+  const turn = Math.atan2(uy, ux);
+  const wide = Math.min(gateWidthL(), (half + it.size) * 2);
+  const deep = it.size * 2;
+  s.add('box', it.x, it.y, wide, deep, turn, COLOUR.gateOpening, 1);
+  const pitch = wide / GATE.bars;
+  for (let n = 0; n < GATE.bars; n++) {
+    const at = -wide / 2 + pitch * (n + 1 / 2);
+    s.add('box', it.x + ux * at, it.y + uy * at, pitch * GATE.barShare, deep, turn, COLOUR.gateBar, 1);
+  }
+}
 
 function solid(it: DrawItem, s: PartSink): void {
   const row = EDGE_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
@@ -1018,6 +1071,7 @@ function solid(it: DrawItem, s: PartSink): void {
   const y = it.y - r * RATIO.solidLift;
   solidFoot(s, it.x, y, it.x2, it.y2, top, COLOUR.solidTop, 1);
   row(it, s, it.x, y, top);
+  if (it.look === MAP_GATE) gateOpening(it, s);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1121,8 +1175,8 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
-  warning: { standIns: ['level.warning'], parts: warning },
-  hazard: { standIns: ['level.hazard'], parts: hazard },
+  warning: { standIns: ['level.warning'], parts: (it, s) => { warning(it, s); holeEdge(it, s); } },
+  hazard: { standIns: ['level.hazard'], parts: (it, s) => { hazard(it, s); holeEdge(it, s); } },
   gem: { standIns: ['level.gem'], parts: gem },
   coin: { standIns: ['level.coin'], parts: coin },
   pickup: { standIns: ['level.pickup'], parts: pickup },
@@ -1229,13 +1283,17 @@ const everyForm = (): boolean => true;
  * PICK (src/sim/field/solids.ts l.168, "the pillar's class is 'small'"; src/sim/contract/types.ts l.874): the
  * class `pillar` is drawn by this table and listed by no rule of today, so no land in hand can show it and
  * it is asked for only with no land. To undo: drop the filter of the row `solid` below.
+ * PICK (kinds.ts, RIDER_FORM; kit/REQUESTS.md R85: the ring of the knight's safety is an item of kind `rider`
+ * with a form of its own, and the row's stand-in lays nothing for it): that form is no case here. A case
+ * holds a row's stand-in ids until it has a painter (standInsWhy), and no stand-in is drawn for the ring, so
+ * the knight's id leaves with the knight's own painter. To undo: name both forms in the row `rider` below.
  * PICK (src/scenes/level/model.ts, hazard: a shot's form is its hazard's phase): a shot is asked for in both
  * phases, though one in flight is `live`; a painter named for every form of a look answers both.
  */
 export function casesOf(kind: ItemKind, land?: string): [string, string][] {
   switch (kind) {
     case 'ground': return pairs(land === undefined ? GROUND_LOOKS : GROUND_LOOKS.filter((look) => look === land), ['']);
-    case 'rider': return [['', '']];
+    case 'rider': return [['', RIDER_FORM.own]];
     case 'solid': return pairs(land === undefined ? SOLID_CLASSES : SOLID_CLASSES.filter((cls) => cls !== UNLISTED_SOLID), ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);

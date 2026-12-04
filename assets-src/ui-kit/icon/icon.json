@@ -2,6 +2,7 @@
   "note": "Written by `python3 assets-src/ui-kit/icon/make.py`; never by hand. The app's icon: the master (the original everywhere but its grey mask, the take there) and the exports of the ruling's list, each by its bytes and sha256. `ships` is the file's place under assets/ui/ in the built site; a file without it stays beside the sources (the stores' files).",
   "ruling": "game-plan/LEAD-RULINGS.md l.216 (LR159); the list: game-plan/SCREENS-menus.md l.428",
   "status": "not approved",
+  "use": "A WORKING PICTURE, NOT APPROVED, shown to Brandon as that. The icon goes into nothing sold and no store listing before Brandon has named the account's plan; nothing more is generated for it before then; it is outside the look sample of Decision 132 (Partner's ruling, by the lead's mail of Dec 4, 2026, 2:03 AM MT).",
   "keep_radius_px": 490,
   "grey": "#797773",
   "corner_px": 320,
@@ -42,6 +43,20 @@
     "foreground_share": 0.833,
     "foreground_px": 360,
     "background": "#05080D"
+  },
+  "monochrome": {
+    "ink_px": 39770,
+    "slit_px": 1286,
+    "generated": false,
+    "made": "by code and a mask cut by hand from the original (CUT, SLIT, BACK, BEVOR of make.py, in px of the original): the helm with its plume, the eye slit a hole; nothing of it is generated",
+    "finding": {
+      "dark": 70,
+      "haze": 150,
+      "join_px": 8,
+      "clean_px": 3,
+      "piece_px": 400,
+      "soft_px": 2
+    }
   },
   "part": {
     "name": "app.icon",
@@ -94,9 +109,9 @@
         432,
         432
       ],
-      "bytes": 2092,
-      "sha256": "2ad11bd01de1c88fba5415601741593d69230cdca9c82cc511411e488b604485",
-      "for": "Android adaptive icon, monochrome: the helmet's silhouette in one colour, laid as the foreground is"
+      "bytes": 3435,
+      "sha256": "a496352f80df690d2f6f90d2f3339f278154765e23dfe442a4b619435c6a0201",
+      "for": "Android adaptive icon, monochrome: the silhouette of the helm with its plume in one colour, the eye slit a hole, laid as the foreground is"
     },
     {
       "file": "icon/web/icon-maskable-512.png",

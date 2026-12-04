@@ -3,6 +3,7 @@
 // lists, "copy what you keep", reached through an optional member). The app lays no edge arrow of its own on a
 // body named there (src/ui/edge-marker.ts, guideMarkers; src/app/world.ts, cuedOf): one cue where both would say it.
 // The scene here is made up: the level's own needs a browser.
+import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { cuedOf } from '../../src/app/world';

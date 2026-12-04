@@ -2,6 +2,569 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 10:32 AM MT: the gates landed (main c4e49921): merged into agent/rider-field-flip, tsc and the quick list alone; the final sha for the larger trial
+
+The lead's landing mail of 10:30 AM: main = c4e49921194f085fe13acf34129f40f56903ac34. Merged into agent/rider-field-flip with no conflict (merge commit 48dd0e1f, with the trailer); the merge moves no file of src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field, and not src/data/MANIFEST.json (the gates' rev of the field was in this branch already).
+
+MEASURED on 48dd0e1f, alone on this machine (a finished probe's process of 9:24 AM still stood beside a first tsc at 10:30:54; killed, and tsc run again alone; the first is thrown away):
+
+- `npx tsc --noEmit -p .`: exit 0 (10:31:10 to 10:31:18 AM).
+- `npx vitest run tests/sim/rider tests/sim/field`: exit 0; 58 of 58 files; 1,139 passed, 4 expected fail, 1 todo, 0 failed; 38.05 s (10:31:18 to 10:31:59 AM).
+
+STATED: it moves no stored ride (the flip's code is geometry.ts and way-out.ts for a holed mark; the reach rev is tests alone; every stored ride is of LA1.1, an Open Field).
+
+NOT DONE: no whole run on this main (none asked of me by the landing mail). R96, R102 and the slow share's throw: after the larger trial, on the lead's order.
+
+## Dec 4, 2026, 9:58 AM MT: the lead's five points of 9:56 AM (BUILD-55 and the mouse), answered by mail at 9:57 AM; nothing built
+
+STATED (read, not run), unless marked:
+
+- The gates land as tried (the lead's ruling of 9:34 AM on my 9:32 answer); the Hellhound of step 10,774 was asked of the enemies' builder, whose measure (its mail of 9:52 AM, passed on by the lead) is that a body's slide over a joint of two pieces differs from a flat face's by 1.4e-3 to 4.4e-3 L along the wall in 4 steps.
+- A slow patch whose share is 0 or less (BUILD-55 point 6 g): caught nowhere today. src/sim/rider/words.ts l.51 to l.60 (slowShare) passes over it (the PICK at l.46); the contract's addHazard checks no share. My pick for a red-first rev after the larger trial, in my folder: slowShare throws on a live slow patch whose share is absent, 0 or less, or above 1, and the PICK goes. Not ruled yet.
+- Mouse steering (after the larger trial, the screens'): the two words it leans on are right: the distances are from rider.pos; the steer's length is the tilt and speedShareOfTilt (src/sim/rider/index.ts l.570) makes the speed, steer_min_speed_ratio just past the dead zone. R102 (the told side held while it stands) is mine, after the trial.
+- The joint: as ordered; new with the gates' rev on the Courtyard's sides (two joints a gate); not seen (the knight is held by the bounds; a body's 4.4e-3 L is about 0.35 px on the wide window); no test of mine holds a slide over a joint equal to a flat face's (tests/sim/field/gates.test.ts l.244 and l.275 hold the pieces' ends and the side covered whole). My pick: no fault.
+- The fence on ABOUT_HIM_FRAMES: a thing the player reads about the knight is not put on the list without the manager's word.
+- MEASURED: `git merge-base --is-ancestor e71ad1fc c6592b7f` says yes; the diff between the two is this report file alone.
+
+NOT DONE: the final sha of this branch, at the lead's landing mail of the gates' main. R96, R102 and the catch of a slow patch's share: after the larger trial, on the lead's order.
+
+## Dec 4, 2026, 9:33 AM MT: the lead's question on the gates' landing (LA6.5 seed 3, tick 20,524): no hole; the test rider's input parts, the rules hold the knight alike
+
+The lead's mail of 9:21 AM: on the trial's tree the weapons' builder's ride (LA6.5 seed 3, rider all, evolved Snares from tick 0) first parts at tick 20,524 with my merge (ccb478aa, of 3e54b684): the knight along the parapet at y -10.64, x about -23.4. Asked: what stands there, what halved his stride on main, why not with my rev, planned or a hole. Answered by mail at 9:32 AM. No code of the repo moved; nothing but this entry is committed. The probes are throwaway files under /tmp/o-box (probe.mjs to probe5.mjs, the trees tm and tg), never committed.
+
+MEASURED (two scratch trees of main 878347f4 and of my 3e54b684, node_modules linked: probes, no proof and no gate; the rides between 9:24 and 9:31 AM by the clock, two side by side at a time; the weapons' builder's script handed by its mail of 9:27 AM, ridden through the loader of tools/load-ts.mjs with the rider's input and his reading printed at ticks 20,518 to 20,540):
+
+- The ride is the weapons' builder's to the digit: main x -23.41238226 at tick 20,524; mine -23.43723727, and -23.57501682 at tick 20,527; y -10.64 on both throughout; every number equal through tick 20,523.
+- What stands there: the Bridge's north parapet (the state's -y, face at y -11; he rides touching it, the face plus rider_body_radius_L) at the gate N-1 (middle x -24, opening -25 to -23). On main the list holds two wall stretches of half-length 12 joined at x -24 (ids 4 and 11). On mine it holds one solid of class gate (id 13, spine -25.75 to -22.25) and the wall's two pieces of half-length 10.25 ending where it begins.
+- What halved the stride: the test rider's stick. Through tick 20,522 his velocity is (-3.2527, 0) L/s at mountSpeed 4.6: a heading 45 degrees into the wall, slid along it by the tangent rule (BALANCE-feel.md l.330), so 0.0542 L a tick was not the whole stride (0.0767). Then one input, steer (-383, -924), 67.5 degrees into the wall: velocity (-1.7614, 0), 0.02936 L a tick. Main sends it at tick 20,523, mine at tick 20,526; no other input on either tree in ticks 20,518 to 20,540.
+- Why three ticks apart: his look ahead (bots/solids.ts, slideTo: each tried place put out of each solid in turn). At tick 20,523 the places of the headings into the wall end at x -25.5316, -25.1094, -24.4073 on main (headings 9, 10, 11) and at -25.4849, -25.0094, -24.2632 on mine: over main's joint of two round ends the reckoned slide is longer than along one flat face. His goal lay 0.03 L beside him (wanted (-23.3618, -10.6272), he at (-23.3830, -10.64)), so the headings' costs are near each other. With my rev the same joints lie at x -22.25 and -25.75 (headings 13 and 14 there: -22.8047 and -21.8971 on mine, -22.5029 and -21.7567 on main).
+- The rules: the knight reads neither wall nor gate on a level with bounds (src/sim/rider/index.ts, solidsAbout and heldByBounds; tests/sim/rider/map-walls.test.ts l.184). On a ride of my own (LA6.5 seed 3, rider all, no Snares; main ends `clear` at tick 42,165 after 43,380 steps) main's inputs played again on my tree give the same knight (x, y, health) to the last digit for 10,846 steps.
+- In that replay an enemy parts first, at step 10,774 (tick 10,453): the Hellhound id 979, radius 0.24, at (21.259, -10.491) on main and (21.267, -10.463) on mine; over the next two steps it goes on toward the parapet on main (y -10.519, -10.547) and rides along it on mine (y -10.463). It passes no wall on either tree.
+- The same ride by the rider's own mind (no replay) parts at step 7,912 by his input: steer (924, -383) on main, (707, -707) on mine, at x 21.19 beside the gate N1.
+
+STATED: the cut is the planned one (BALANCE-feel.md l.307; the lead's order of Dec 4, 12:18 AM MT; held by tests/sim/field/gates.test.ts l.187, l.244 and l.275, and tests/sim/integration/gates.test.ts l.58).
+
+UNKNOWN: the line by which the Hellhound chooses differently. My reading, not run: the enemies' own way round a solid (src/sim/enemies/index.ts l.879 to l.914: firstHit ahead, the nearer free side) reads the parapet's pieces, whose ends moved. The enemies' builder's to confirm.
+
+Since the last entry, STATED: the lead's ruling of 8:58 AM took the tray's way as I wrote it (R96, for the contract round after the larger trial; nothing built). The screens' name `hudTray` (9:02 AM) and the contract's shape with the one reader `hudFoot(state)` (its mail, answered yes at 9:14 AM with one ask: that it read state.view.base alone).
+
+My fault: a low mail to the weapons' builder was headed 9:33 AM without a clock read; the clock stood at 9:32.
+
+## Dec 4, 2026, 8:57 AM MT: B REACH 1's whole run (one red, the sheets', known); the plume at the tray (BUILD-53 point 3): the way picked
+
+**THE WHOLE RUN of B REACH 1, ALONE** (beside it on my machine: files read with rg and sed, three mails; no
+test, tsc or build), `nice -n 15 npm test`, 8:29:40 to 8:55:54 AM MT, on the union 70f84544 (dk-run, never
+pushed) = agent/rider-field-flip e71ad1fc + A's agent/contract-gate 2bc2c8fd + D's agent/enemies-gate
+c3ccd9b0 + RIDER 23 0b0ca6e9 + DV38 1053bcfa + WORLD 20 6f99d685, all merged clean; tsc 0 before it.
+MEASURED: EXIT 1; 890 files passed, 1 failed (891); 13,358 passed, 1 failed, 6 expected fail, 52 skipped,
+13 todo (13,430); 1,566.05 s. `npm run build` after it: EXIT 0.
+- THE ONE RED: tests/world/sheets/held.test.ts, "is named by the packer with its reason, and its frames are
+  in no pack of the game": `checkAll(...).faults` holds 25 lines, each "public/assets/common: the source
+  assets-src/mount-destrier/rim/... has changed since the pack; run npm run art". It is my union's make, not
+  a rev's fault: the union carries the knight's painter's 25 changed sources with WORLD 20's pack, and the
+  lead's list of 7:17 AM says RIDER 22 rides "once WORLD 21 has packed its 25 frames". Not mine, not pinned,
+  not chased.
+- Every file of tests/sim/rider and tests/sim/field passed in it, tests/sim/rider/knight-reach.test.ts and
+  camera-knight-clear.test.ts among them, on the tree with the painter's ABOUT_HIM_FRAMES and the pack that
+  holds the fleck's frame.
+
+**THE PLUME AT THE TRAY** (the lead's mails of 8:47 and 8:53 AM; the manager's BUILD-53 point 3: "at a wall
+no part of the painted knight lies under any piece of the top interface, the weapons' tray included. The
+way is the owner's"). The tray's hang under the plain bar's strip, the screens' builder's measure on its rev
+09390440 (STATED by me): wide 71.5 px, iPad 80, sideways phone 73.5, upright phone 0; under the deeper bars
+less (wide dread 24.5, Runner 19, Twins 13.5, lord 12; iPad dread 21; sideways dread 13.5; the rest inside).
+THE WAY PICKED, mailed to the lead (all STATED: read in src/sim/rider/index.ts `heldAtEdge` and
+src/ui/hud-top.ts; nothing built or run; not built before the gates land):
+- hudTop stays what it is, the strip's foot: the ring's fit, the zoom, 019's hold, the marks and the edge
+  markers read it. The view carries a second number, the tray's foot where it hangs lower than the strip,
+  and one reader takes it: the hold at a top wall (`heldAtEdge`'s `strip`) reads the lower of the two feet,
+  across the whole width.
+- The cost in view: the hold is a clamp, so nothing moves until he rides to a top wall; there the window may
+  stand higher by the hang (wide 71.5 px = 0.89 L, 6.6 % of the height; iPad 80 px, 5.2 %; sideways phone
+  73.5 px, 6.2 %; upright 0). It only loosens the top clamp: no ring that fits is cut by it.
+- What moves: one optional number on RunStart.view and the input view (the contract's), sent by the screens;
+  one max in the camera; camera-knight-clear's count (1) reads the lower of the two feet; no stored ride by
+  the camera (all are la1-1, no wall).
+- Not picked: hudTop taking the tray (every boss fight loses 71.5 to 80 px of ring room in three windows;
+  all stored rides and 019's table move); the tray moved inside the strip (the screens' composed tray loses
+  71.5 to 80 px for a corner one max clears).
+
+**A fault of mine.** My mail to the lead on the tray says "8:57 AM MT (clock read)"; the clock was not read
+for it. It went out between 8:53 and 8:56 AM (the lead's mail it answers is of 8:53; the next clock I read
+after it said 8:56:16).
+
+## Dec 4, 2026, 8:28 AM MT: B REACH 1, the helper of the painted knight's reach leaves out what his painter lays about him (the lead's order of 8:19 AM, ruled wider at 8:23 AM)
+
+**The order.** 13 tests of tests/sim/rider/camera-knight-clear.test.ts red in the larger trial's union
+("expected 1.86 to be greater than 2.992"), named as the ring's segments counted as his reach; mend
+tests/sim/rider/knight-reach.ts by the painter's exported names; say why the reach read 2.99 L.
+
+**RED FIRST and WHICH IT WAS (MEASURED, dk-run, never pushed).**
+- Flip f0ae9671 + RIDER 22 d4dade31 + DV38 1053bcfa (b1c15000), 8:20 AM: camera-knight-clear GREEN, 75 passed,
+  1 todo. The pack there holds no aura frame, so the painter lays none.
+- The same + WORLD 20 6f99d685 for its pack (c9f7c767), 8:20 AM: 13 failed, 62 passed, 1 todo.
+- A probe (a throwaway test, not committed: every frame's highest corner through the risen moment):
+  `mount-destrier/aura-fleck` in his OWN item tops at 2.9923 L (laid at y -2.8869 L); `rider/edge-knight`
+  1.3770 L; `mount-destrier/aura-segment`, painted for the item of the form SAFETY_RING, 1.5696 L. So it was
+  NOT the segment (RIDER 22 lays it only for the scene's second item or by a proof page's hand; the helper
+  never painted it) and NOT a wrong box (1.5 L and half the segment's thickness is right). It was the FLECK:
+  `flecksAt` stands `fleckOfRing` of them on the ring's line, 1.5 L from his place, and lifts each up to
+  rider_picture_reach_up_L (1.4 L); one born on the ring's far side reaches 2.99 L. Mailed to the lead as
+  B REACH 0 at 8:24 AM with the pick that a fleck is not his reach.
+- RULED by the lead, 8:23 AM (its clock): "a fleck of the rise is NOT the knight's reach. The count is of
+  what is laid ON him ... What the painter lays ABOUT him (the shadow, the ring's segment, the flecks) is
+  left out"; the list's name ABOUT_HIM_FRAMES; and the guard (below).
+
+**WHAT IS BUILT** (tests only; no file under src/).
+- tests/sim/rider/knight-reach.ts: `aboutHim`, the frames left out: the painter's one list ABOUT_HIM_FRAMES
+  where it exports one, else its exported SHADOW_FRAME, SEGMENT_FRAME and FLECK_FRAME, each where it exists
+  (read through the module's names, so the file compiles on main, on RIDER 22 and on RIDER 23 alike). No
+  frame's name is typed. `reachSink` (the sink and its tally), `reachOf` and `knightReach` take the set left
+  out (the painter's by default); `KnightReach.about` counts the pictures left out.
+- tests/sim/rider/knight-reach.test.ts, new, 12 tests: the names are the painter's and the shadow is one; a
+  picture of a listed frame far above him is no reach; a picture of one of his own frames there is;
+  standing, the shadow alone is left out; and THE GUARD the lead asked ("the list names no frame of his body
+  or his mount, and that the plain reach and the count of moments stand as before"): riding, standing, after
+  a hit, in the fall and risen under Reduce Motion, of the frames the painter lays in his own item the list
+  names the shadow and no other (5 tests); the plain, the hit's and the fall's reach and the count of moments
+  are the same as with the shadow alone left out; risen, the aura's reach is his plain reach or more.
+  Red first for the new file: it reads names the helper did not have (no compile) before the mend.
+- STATED to the knight's painter (8:26 AM), what the guard holds it to: no fleck and no segment in his own
+  item without the rise or under Reduce Motion. Its answer (8:27 AM): RIDER 23 lays none there; the list
+  stands at agent/world-rider-22 0b0ca6e98a8b5e330e63f1ae10db51a73d7cd722, held by its own
+  tests/world/rider/about-him.test.ts.
+
+**MEASURED.**
+- BEFORE, on c9f7c767 (8:20 AM): camera-knight-clear 13 failed, 62 passed, 1 todo.
+- AFTER, on bd2f195e = c9f7c767 + the mend's first commit ae6bc302 (8:25 to 8:26 AM, alone): tsc 0;
+  `npx vitest run tests/sim/rider`: 37 files passed of 37; 858 passed, 4 expected fail, 1 todo; 0 failed.
+- On the branch alone, ae6bc302 (8:26 to 8:27 AM): tsc 0; `npx vitest run tests/sim/rider tests/sim/field`:
+  58 files passed of 58; 1,139 passed, 4 expected fail, 1 todo.
+- With the painter's list, on 50e8866a = 1ee70340 (the mend's second commit: the guard reads its two reaches
+  once, as the file is read) + RIDER 23 0b0ca6e9 + DV38 1053bcfa + WORLD 20 6f99d685 (8:27:53 to 8:28:19 AM,
+  alone): tsc 0; `npx vitest run tests/sim/rider tests/world/rider/about-him.test.ts`: 38 files passed of
+  38; 863 passed, 4 expected fail, 1 todo; 0 failed. (The painter measured 11 red there without the mend,
+  REACH.most 2.0037 L: its measure, STATED by me.)
+- No whole run of this rev (none was asked for a test helper's mend).
+
+**PICKS.** None stands: the one reading (the fleck left out) was ruled by the lead before the commit.
+
+**NOT DONE.** The merge of the gates-landed main when the lead names it. BUILD-42 (a): nothing built.
+
+## Dec 4, 2026, 7:48 AM MT: B FLIP 1 handed in (for t39): its whole run alone on a union with the landed main 878347f4 and the gates' three revs
+
+**What stands.** `agent/rider-field-flip` 7220f4f38fb78485851e810e49df5d82dc99a983 = the flip's code 480fb93d
+(src/sim/rider/geometry.ts, src/sim/rider/way-out.ts, tests/sim/rider/holed.test.ts; the entry of 5:11 AM
+below) + the gates' rev 3e54b684 (which holds the landed main 878347f4) + a merge of origin/main 5a9039bf
+(BUILD-47 to BUILD-52 and addenda 022 and 023: files under kit/addenda/ and work/manager/ alone, read by
+`git diff --name-only 84d4bf84 HEAD`). This entry's commit lies on top and holds this file alone.
+
+**The union the whole run rode** (dk-run, never pushed): 11922c132f9a71be2e5d15c2c97d80de9e597a84 =
+agent/rider-field-flip 84d4bf84 (480fb93d + gates 3e54b684) + A's agent/contract-gate ec907f99 + D's
+agent/enemies-gate e5b47251, both clean. It holds main 878347f4. It does NOT hold the contract's t39
+(`Hazard.shape` as HazardShape): with that candidate the tree does not compile until the other owners' flips
+stand (the probe of 5:10 AM: 584 errors, none in src/sim/rider/, src/sim/field/ or their tests). So this run
+says: the flip's code is whole and harms nothing on the gates' main. That the rider answers a holed shape is
+said by tests/sim/rider/holed.test.ts (15 tests, red first 14 of 15), which reads the shapes by structure.
+
+**MEASURED.**
+- THE WHOLE RUN, ALONE (beside it on my machine: one grep of its own log, mail read; no test, tsc or build),
+  `nice -n 15 npm test` on 11922c13, 7:19:55 to 7:46:34 AM MT, EXIT 0: 886 files passed of 886; 13,267 passed,
+  6 expected fail, 52 skipped, 13 todo (13,338); 1,590.96 s. `npm run build` after it, EXIT 0 (7:47 AM).
+  tsc on 11922c13 before it: 0.
+- On 7220f4f3 (the merge of main 5a9039bf), alone, 7:47:28 to 7:48:12 AM: `npx tsc --noEmit -p .` 0;
+  `npx vitest run tests/sim/rider tests/sim/field`: 57 files passed of 57; 1,127 passed, 4 expected fail,
+  1 todo; EXIT 0.
+- A's and D's gates' tips moved after the union was made (origin/agent/contract-gate 2bc2c8fd,
+  origin/agent/enemies-gate c3ccd9b0 at 7:47 AM): not read and not run by me.
+
+**A stored ride.** STATED: the flip moves none. On this main no hazard carries a hole, and with a shape of
+no hole the two files answer as before (the green whole run reads the stored rides of this main).
+
+**Read on main, for me:** BUILD-47 32, 3: addendum 019 is taken as measured, no mend, nothing further owed.
+The Moth's lane and the reach on LA1.10 (BUILD-47 32, 10) name the test rider's policy (bots/, the riders'),
+not src/sim/rider/: STATED as my reading; nothing built for it.
+
+**PICKS.** None: the flip holds no pick (the entry of 5:11 AM).
+
+**NOT DONE.** The merge of the gates-landed main when the lead names it (tsc and the quick list alone, the
+final sha in one line). BUILD-42 (a): nothing built.
+
+## Dec 4, 2026, 7:19 AM MT: the gates' rev on the landed main 878347f4 (the walls landed), for the gates' trial
+
+`agent/rider-field-gates` 9378fe22b30a1d18fb07d0d92e7ccbd9af975868 = c0737387 + a merge of origin/main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (clean). This entry's commit lies on top of it and holds this file
+alone. MEASURED on 9378fe22, alone (nothing beside it on my machine), 7:17:57 to 7:18:44 AM MT: `npx tsc
+--noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`: 56 files passed of 56; 1,112 passed,
+4 expected fail, 1 todo; EXIT 0. No second whole run was asked and none was ridden: the whole run stands as
+of the entry below (10e0357e, on trial/tw bc913752).
+
+A stored ride: my rev moves none. STATED: the three stored rides and the six judged rides of this main
+(replays/la1-1-*.json, judged/la1-1-*.json; the capture's d6142293, read by `git show --stat`) are all of
+LA1.1, an Open Field, where no wall and no gate stands; the gates' rev changes the solids of walled fields
+alone. Not measured by a replay on this tree (no ride was asked of me).
+
+Planning pictures (the lead's point 10): none. No picture is made, cut, packed or carried by me in any tree.
+
+## Dec 4, 2026, 5:51 AM MT: the gates' rev on the walls' trial (origin/trial/tw bc913752), its whole run alone on the union of the three gates' revs (the lead's order of 5:19 AM)
+
+**What stands.** `agent/rider-field-gates` d6cfe3d35a18def89c83f439ab22a441e3802b75 = 3c39527c + a merge of
+origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b (clean; no file of mine in conflict). This entry's
+commit lies on top of it and holds this file alone.
+
+**The union the whole run rode** (dk-run, never pushed): 10e0357ee5e9f27e35b7a8c19e62f7eb19626bab =
+d6cfe3d3 + A's agent/contract-gate 8a2a5d2ed91327c51fd86bd811a0e8a0408058f4 (clean) + D's agent/enemies-gate
+868d2bcf4219db0c9cb15787f8f5234d786ea3fe. D's tip did not merge clean over trial/tw: one conflict,
+src/sim/enemies/plunderer.ts, the head comment alone (l.2 to l.15). In the scratch alone I kept both comment
+blocks; no line of code was touched. D was told in one line (5:25 AM) and has settled it on its own branch.
+
+**Tips that moved while it ran.** A's tip is now ec907f99 (8a2a5d2e + trial/tw); D's is e5b47251 (868d2bcf +
+trial/tw, the comment by hand, and D's report). MEASURED 5:49 AM: the union of d6cfe3d3 with those two tips,
+fe9f5ce333bbc946cf0d8ae6aeefee252c9fc56a (dk-run, never pushed), differs from 10e0357e under src/ and tests/
+in the head comment of src/sim/enemies/plunderer.ts alone (`git diff --stat scratch/gates-tw HEAD`: that file
+and work/reports/enemies_builder.md). The whole run was not ridden again on fe9f5ce3: tsc and the quick list
+were (below).
+
+**MEASURED.**
+- On d6cfe3d3 (5:20 to 5:21 AM): `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`:
+  56 files passed; 1,112 passed, 4 expected fail, 1 todo.
+- THE WHOLE RUN, ALONE, on 10e0357e: `nice -n 15 npm test`, 5:22:32 to 5:48:34 AM MT, EXIT 0: 885 files passed
+  of 885; 13,252 passed, 6 expected fail, 52 skipped, 13 todo (13,323); 1,556.24 s. `npm run build` after it,
+  EXIT 0 (5:48:48 AM). Beside it on my machine: reading with git and rg, one mail, no test, no tsc, no build.
+- No test that reads the stored rides went red on this union (the lead named them as allowed reds until the
+  capture's commit stands: none came).
+- On fe9f5ce3 (5:49:17 to 5:49:58 AM, alone): tsc 0; `npx vitest run tests/sim/rider tests/sim/field
+  tests/sim/integration/gates.test.ts tests/sim/contract/gate.test.ts tests/sim/enemies/plunderer`: 60 files
+  passed; 1,139 passed, 4 expected fail, 2 todo. The same counts as on 10e0357e (5:21 to 5:22 AM).
+
+**O1023 (the four red tests of tests/sim/rider/walls-clip.test.ts against the contract's gates).** Mended by
+fbb7aaa5 and held by every tip after it. MEASURED: A's run of 4:00 AM on 39417e77 (22 passed, 1 todo: A's
+measure, STATED by me); my whole run of 4:44 to 5:08 AM on 60ad7105 (876 of 876); this whole run (885 of 885).
+The row closes when the gates land.
+
+**The lead's two lines.**
+1. Is a rev of another owner needed in the gates' trial beside the three? `clipsMark(solid)` is the
+   contract's: src/sim/contract/solids.ts l.113 (A's, in agent/contract-gate), true for a map's wall and for a
+   gate (SOLID_STOPS, l.74 and l.75). src/scenes/level/wall-clip.ts is the scene's (F's); on trial/tw and on
+   this union its l.95 still reads `solid.class !== 'wall'` by hand, so the picture of a clipped mark is not
+   cut at a gate while the game's reading (clipCuts of the contract's clip.ts) is. MEASURED 5:50 AM: `rg -n
+   "clipsMark|stopsShot\(" src` finds no reader outside src/sim/contract/, and `git grep clipsMark` finds none
+   under src/scenes on any origin/agent/scene* or capture branch. So the one line at l.95 is owed by the scene
+   and stands on no branch. No test is red for it (the whole run is green): the difference is a picture's, on
+   a walled level, where a clipped mark reaches over a gate (the picture shows the mark beyond the gate, the
+   game does not hurt there). STATED, the enemies' too: src/sim/enemies/elites/play.ts l.332 and
+   src/sim/enemies/shards.ts l.62 ask `class === 'wall'` by hand, so an elite's shot is not ended at a gate
+   (it leaves the field through the gap); D's to rule.
+2. Does my gates' rev move a stored ride? STATED: no. The nine stored rides are LA1.1, an Open Field: no wall
+   and no gate stands on it, and the gates' rev changes the solids of walled fields alone (Courtyard and
+   Bridge levels). MEASURED in so far as the whole run above, which reads the stored rides, is green with it.
+
+**PICKS.** None new.
+
+**NOT DONE.** The merge of the landed main (at the landing mail: tsc and the quick list alone, the final sha
+in one line). The flip (agent/rider-field-flip d39165de): its merge of this tip and of t39's main, its whole
+run, its hand-in. BUILD-42 (a): nothing built.
+
+## Dec 4, 2026, 5:11 AM MT: B FLIP 1, the rider answers a shape with a hole (for t39; not handed in)
+
+Orders: the contract's mail of 1:55 AM (THE FLIP: Hazard.shape and LaidShape.shape become HazardShape, for t39; the probe is never committed; "mail the LEAD your sha and the probe's count").
+
+- THE SHA: agent/rider-field-flip 480fb93d743cc1f7fb43dfc09e1374ae7578e474, on top of the gates' 3c39527c (so on the walls, 019 and the landed main 20f1bbd5); pushed 5:10 AM MT. NOT handed in: its whole run waits for the main t39 is built on.
+- RED FIRST. tests/sim/rider/holed.test.ts, new, 15 tests. MEASURED 5:09 AM MT on 3c39527c with the test alone laid in: 14 failed of 15.
+- WHAT IS BUILT. src/sim/rider/geometry.ts: `shapeTouchesRider`, `shapeGap` and `shapeAway` take a HazardShape and answer the hole by the contract's one rule (`isHoled`, `touchesHoled`, `wholeOf` of src/sim/contract/shapes.ts): the whole touches him and he does not lie wholly inside the hole where he is on this tick; `holeRoom` and `holeRide` read the hole's box as a length (the contract's bodyInBox by its own arithmetic). src/sim/rider/way-out.ts: the way out reads a hole as a way (a clear disk on the strip's middle line). So his hits (step 10), the slow patch over him and the way out's two readings of a place all answer the hole in one place.
+- MEASURED 5:09 to 5:10 AM MT on 480fb93d's tree: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 57 files, 57 passed; 1,127 passed, 4 expected fail, 1 todo.
+- THE PROBE (never committed: the contract's two lines turned by a script, `shape: AnyShape` to `shape: HazardShape` in Hazard of src/sim/contract/types.ts and in LaidShape of src/sim/contract/modules.ts, then `git checkout src/sim/contract`). MEASURED 5:10 AM MT: `npx tsc --noEmit -p .` exit 1, 584 lines of error in the whole tree, 0 of them in src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field (`rg "sim/rider|sim/field"`: no line). The most are the boss's and the enemies' tests (tests/sim/boss/lords/pharaoh-cards.test.ts 65, baron-cards 43, warden-cards 38; src/sim/enemies/elites/play.ts 11; src/sim/enemies/landrule.ts 5): theirs, told to nobody by me but the lead.
+- PICKS: none.
+- NOT DONE: the flip's whole run and hand-in (t39).
+
+
+## Dec 4, 2026, 5:09 AM MT: 019 rides the walls' trial; its whole run on the union with the landed main; B GATES 1 on top of it, the gates' whole run
+
+Orders: the lead's mails of 4:10 AM (t38 landed, main 20f1bbd5; the walls' close 4:40 AM; then the gates' trial with "B's gates fbb7aaa5 or its successor", then t39) and 4:21 AM (RULED: addendum 019 rides the walls' trial as agent/rider-field-hold 32295f08 in 5ecc1377's place; 09656e93 is not needed, "run nothing on it"); the contract's mails of 2:54 AM (agent/contract-gate cfc6ca20: the bed's gates; "NOT measured on a field that hands gates on: yours to say on your merge"), 4:04 AM and 4:41 AM (its word on the two bed tests went to the lead).
+
+- THE THIRD WHOLE RUN OF 019, ALONE, on the union with the landed main. MEASURED 4:17:01 to 4:40:29 AM MT in the clone on 470236797f9523e5225f321c965387cb9c9914d1 (never pushed: origin/main 20f1bbd5, DV34 a18fda51, the contract's 155b71f2, agent/rider-field-hold at 15f70d61, the code of 32295f08), `nice -n 15 npm test`: 873 files, 873 passed, 0 failed; tests 13,100 passed, 6 expected fail, 52 skipped, 12 todo; 1,400.52 s; exit 0. `npm run build` after it: exit 0 (4:40:44 AM MT). Beside it, in the other clone: git alone (the merge of main into the walls' branch, the merge of 32295f08 into the gates' branch, two pushes); no test, tsc or build.
+- agent/rider-field-walls 09656e93211d71090ebc475983b88148c54894ff (5ecc1377 with main 20f1bbd5 merged) was pushed at 4:19 AM MT as the walls' successor in case 019 did not ride. By the lead's ruling it is NOT needed and nothing was run on it: UNMEASURED, handed in nowhere.
+- A CORRECTION to the entry below: it says the landed main's nine rides were read "at 4:18 AM MT"; the clock read 4:17 AM MT.
+- B GATES 1, what it is (7945cd6f, on the contract's words FieldGate of agent/contract-gate; the lead's order of 12:18 AM, BALANCE-feel.md l.307): src/sim/field/solids.ts, wallsOfMap: a wall's spine ends its own radius short of a gate's opening; the gate is ONE solid of class 'gate', passableBy GATE_PASSER, as deep as the wall, its flat face on the bound's line, its spine that radius past the opening on each side. Courtyard: each side is wall, gate, wall; ids after the pillars: the 8 pieces by side (x0, x1, y0, y1), then G1 to G4. Bridge: the stretch k runs from the gate k to the gate k + 1, the gate k has its own cell id. `gatesNear(state, ctx, pos, reach)` (src/sim/field/index.ts carries it): the gates whose middle lies within the reach, in gatesOf's order, each with its solid's id and its middle exactly on its bound's line; pure.
+- RED FIRST (MEASURED before the build, as 7945cd6f's message holds it): tests/sim/field/gates.test.ts 15 failed of 16, and 4 of tests/sim/rider/walls-clip.test.ts on the merge of the contract's words. The contract's own measure of 4:00 AM MT (its mail of 4:04 AM): fbb7aaa5 mends all four.
+- RED CONTROLS, 7 (`python3 /tmp/o-box/controls-gates.py`, MEASURED 2:06 AM MT on 7945cd6f, each one line of src/sim/field/solids.ts turned and tests/sim/field/gates.test.ts with map-walls.test.ts run, 37 tests): the wall runs whole through the gate: 3 failed; the wall's spine ends at the opening's edge, not its radius short: 4; the gate names no passer: 2; the gate is laid as a wall: 9; gatesNear takes the box, not the reach: 3; a gate's solid id is another's: 2; the gate's middle off the line: 12. None stayed green.
+- WHAT MOVES WITH IT: on the walled levels (the Walled Courtyard, levels 3, 6, 9; the Bridge, 5, 8) the solids' list and so the state's hash from the first tick: every ride of those levels, none of which is stored today (the nine stored rides are LA1.1's, an Open Field: STATED).
+- THE SUCCESSOR OF fbb7aaa5: agent/rider-field-gates 3345060976e847a4001515011df73ff63eb434f2 = fbb7aaa5 with agent/rider-field-hold 32295f08 merged (the walls' mend B ROOM 2, addendum 019, the landed main 20f1bbd5), no conflict; pushed after the measure below, NOT handed in. MEASURED 4:41 AM MT on its tree (no DV34; the contract's words as 357edf87): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 56 files, 56 passed; 1,112 passed, 4 expected fail, 1 todo.
+- THE GATES' UNION (never pushed): 60ad7105fbc1251ca9b9b84278b28163b8d9eba0 = origin/main cdde0066, DV34 6cdf8a28, the contract's a5513d97 and its agent/contract-gate cfc6ca20, my 33450609 (the walls' trial's list as the lead's mail of 4:21 AM names A's and the data's, with the gate's two), no conflict. MEASURED 4:42 to 4:44 AM MT: tsc exit 0; my quick list with tests/sim/integration/gates.test.ts, run-wide.test.ts, run-wide-block.test.ts and tests/scenes/level/ring-spot.test.ts: 60 files, 60 passed; 1,152 passed, 4 expected fail, 8 skipped, 2 todo.
+- THE CONTRACT'S BED GATES ON A FIELD THAT HANDS GATES ON (its question of 2:54 AM): tests/sim/integration/gates.test.ts of cfc6ca20 passes on that union, 4 tests, 3 passed and its own 1 todo. MEASURED 4:44 AM MT.
+- THE GATES' WHOLE RUN, ALONE. MEASURED 4:44:47 to 5:08:17 AM MT in the clone on 60ad7105, nothing beside it but reading, this entry's draft and one throwaway test's text (unrun), `nice -n 15 npm test`: 876 files, 876 passed, 0 failed; tests 13,125 passed, 6 expected fail, 52 skipped, 13 todo; 1,402.98 s; exit 0. `npm run build` after it: exit 0 (5:08:41 AM MT). It is the run BEFORE the walls' landing: the hand-in's own run follows on the main the walls land on.
+- O1046 (BUILD-46 10, the row asked: larger text on a nearly square window). MEASURED 5:08 AM MT by a throwaway test (not committed; ringFit, viewOf, hudTopShareOf) on the union 60ad7105, at each of the game's text sizes (textScales: 100, 125, 150 percent) and under both kinds of bar: the strip's px are THE SAME at 125 and 150 percent as at 100 in every window run (hudTopShareOf gives the same number: the composed block's foot does not move with the text size), so no state moves with the text. An upright iPad 1536x2048, a square 1080x1080, a hair upright 1070x1080, a hair wide 1090x1080 and a nearly square 1200x1080 FIT whole at all three sizes (the least to spare: 2.152 L, the hair upright one under the bar with a row of words, its cap 1.00). Every width from 600 to 1920 px at 1080 high: under the plain bar all FIT; under the bar with a row of words 600 to 1791 FIT and 1792 to 1920 are HELD. So the reading and the letter part in NO window run: every held window is wider than tall, a computer's or the sideways phone's.
+- PICKS: none new in the gates' rev (the contract's part 2 settles its readings; they are said in comments).
+- NOT DONE: the hand-in of the gates (it waits for the walls' landing: main merged, tsc, the quick list, a whole run on a union with that main, the full sha by mail); the flip's mend (t39).
+
+## Dec 4, 2026, 4:17 AM MT: B HOLD 1, addendum 019 (a standard ring held at the cap): red first, built, its whole run alone, the table, which rides move
+
+Orders: the lead's mails of 2:57 AM (addendum 019 on main 6ca6efbc: "ORDERED: yours, red first"; owed with it: the table of windows, the clear rectangles, stills and a clip, which rides move), 3:17 AM (the question ruled as a working reading; the rule and the tests it moves ride one trial; the clip) and 3:35 AM (BUILD-43 point 2; stills (i) to (iv) and the table (v); which strip the stored rides hold).
+
+- THE BRANCH: agent/rider-field-hold, on top of the walls' hand-in 5ecc1377. The code and the tests are 226fcc00, 73b6e5d0, 6d167584 and 21edfeeb; 15f70d611609d7debd7cf5b3f2c2e9fa83fc6fad merges the landed main into them; this entry rides on top of that in a commit that holds no code, and its full sha is in my mail.
+- RED FIRST. tests/sim/rider/camera-held.test.ts, new. MEASURED 3:13 AM MT on the walls' tip 5ecc1377 with the test alone laid in: 20 failed of 33.
+- WHAT IS BUILT, src/sim/rider/index.ts. `RingFit.held` (at ringFit): boss_camera_fit is on, the ring's radius is `boss_arena_radius_L`, the outer ring fits the window's width at the window's cap, and the frame of addendum 018 (the outer ring and the room) does not fit the HUD-clear rectangle's height at the cap. In `camera`, for a held ring: the zoom is the cap; the centre is the ring's on both axes (no blend toward him, no lead, no keeping of him inside: rule 3); `cam.up` is the stand of rule 2, (clear - outer) / 2 + across * (outer + room - clear), where clear is the HUD-clear height at the cap and across is his place across the floor, 0 at the floor's lower edge (his body's radius inside it) and 1 at its upper edge, held at 0 and 1 past them. So at the lower edge the ring's lower edge lies on the clear rectangle's lower edge, and at the upper edge the frame's upper edge lies on the clear rectangle's upper edge. No clock, no ease of its own: it is where he is. `cam.ax, cam.ay` stay the ring's shown spot (addendum 007, rule 6), and the ease in and the way back go to `cam.up` and from it as B ROOM 2 built them. A lord's ring, the Runner's, an upright phone and a miss by the width stay with l.176 (rule 4), untouched.
+- THE READING, as the lead ruled it (3:17 AM, point 3): held is judged by the WIDTH at the cap, not by a device's name (the rules' state holds a window's sides and no name). It is written at ringFit as a reading with rule 1's and rule 4's lines and the ruling cited. Held by test: tests/sim/rider/camera-held.test.ts, "the reading by the judged windows' names": wide, ipad and phoneSideways come out as rule 1 says under the plan's share and under both kinds of bar; phoneUpright is never held and misses by its width.
+- MY OWN TESTS THAT MOVED, and why (no test weakened: each asks the new rule where it asked the old, and asks the old where the old still stands). camera.test.ts: l.176's blend and keeping are asked of a lord's ring and of a ring three times the standard (rule 4) instead of a standard ring in a held window; `lost`, `drift`, `heldRing` name which windows are held; the two "moves no more" tests bind the window's move by his step times the drift in a held window (rule 2: the view moves with him and no faster than he crosses). camera-knight-clear.test.ts: in a held window his lowest stand is 018's place and at the floor's top the room above him is the whole room (rule 2's two ends). camera-clear-hold.test.ts (g): the ring's part outside the clear rectangle is bound by what the frame lacks. camera-shown.test.ts and knight-room.ts: `heldAtCap`, `frameLack`, `holdUp`, `liftOf(data, view, r, from)` give the tests the stand from the settings. Seen only on the union (the made data of DV34 holds the room, so the plan's sideways phone is held there): 7 and then 2 more of camera.test.ts and camera-clear-hold.test.ts, moved the same way (73b6e5d0, 6d167584).
+- MEASURED, the branch tree alone (no DV34: the room is 0), 3:49 AM MT on 21edfeeb: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 54 files, 54 passed; 1,089 passed, 1 todo.
+- THE UNIONS (never pushed): origin/trial/t38 aeaaa6a4, DV34 a18fda51, the contract's 155b71f2 and this branch; the three import-line conflicts of the walls' entry, settled the same way.
+- THE FIRST WHOLE RUN, ALONE. MEASURED 3:24:56 to 3:48:21 AM MT in the clone (gc.auto 0) on b881538c27f768bc9a27d73c3f12b4f34da571cc (this branch at 6d167584), no test, tsc or build beside it in either clone (I read files, wrote one test's text unrun and mailed), `nice -n 15 npm test`: 873 files, 873 passed, 0 failed; tests 13,059 passed, 6 expected fail, 52 skipped, 12 todo; 1,397.74 s; exit 0. `npm run build` after it: exit 0.
+- THE SECOND WHOLE RUN, ALONE, on the tip that is handed in. MEASURED 3:50:51 to 4:14:12 AM MT in the clone on 44a067ba01b22f1feb267da3bc91cbe0254f1ca5 (origin/trial/t38, DV34, the contract's 155b71f2, this branch at 21edfeeb), no test, tsc or build beside it (I read files, wrote this entry's draft, mailed, and ran one `git fetch` and `git diff --stat` in the other clone), `nice -n 15 npm test`: 873 files, 873 passed, 0 failed; tests 13,100 passed, 6 expected fail, 52 skipped, 12 todo; 1,395.16 s; exit 0. `npm run build` after it: exit 0 (4:14:34 AM MT).
+- THE LANDED MAIN 20f1bbd5 (t38; the lead's mail of 4:10 AM MT) is merged into this branch: 15f70d611609d7debd7cf5b3f2c2e9fa83fc6fad, never rebased; the three import-line conflicts of my camera tests settled by hand, both sides kept; the tree differs from origin/main in my own paths alone (MEASURED: `git diff --cached --name-status origin/main`, 21 paths, all of src/sim/rider, src/sim/field, tests/sim/rider, tests/sim/field and this file). MEASURED 4:15 AM MT on that tree (no DV34): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 55 files, 55 passed; 1,096 passed, 4 expected fail, 1 todo. MEASURED 4:16 AM MT on the union with THIS main (47023679, never pushed: origin/main 20f1bbd5, DV34 a18fda51, the contract's 155b71f2, this branch at 15f70d61; no conflict): tsc exit 0; the same list: 55 files, 55 passed; 1,096 passed, 4 expected fail, 1 todo.
+- THE THIRD WHOLE RUN, ALONE, on the union with THIS main (47023679): started 4:17:02 AM MT; it runs as this entry is written and should end near 4:41 AM MT; its count is mailed to the lead and written into the next entry.
+- WHAT THE LANDED MAIN HOLDS OVER origin/trial/t38 (MEASURED: `git diff --name-status origin/trial/t38 origin/main`): the nine rides made anew, config/showcase.json, the kit's and the work's papers; no code.
+- THE CONTRACT'S TWO BED TESTS AND THE SCENE'S ring-spot.test.ts pass UNTOUCHED under the rule: both whole runs hold them (873 of 873). The frame fits in their windows (the wide window under the plan's share, zoom 1.1314, and under the plain bar, 1.2323), so no ring is held there. The contract was told the sums at 3:25 AM MT and the result after the run.
+- PICKS, 3 new, all in src/sim/rider/index.ts: (1) held is judged by the width at the cap (addendum 019, rules 1 and 4; since ruled a working reading by the lead); (2) no ring is held with boss_camera_fit off (the addendum speaks of the zoom at the cap; with the option off no window zooms to its cap); (3) his place across the floor is read from the ring's shown spot (rule 2 says "the floor"; addendum 007 rule 6 puts the drawn ring and the wall a glide apart at the most).
+
+THE TABLE (v), by my own functions (ringFit, viewOf, hudTopShareOf; a throwaway test, not committed), MEASURED 3:50 AM MT (the judged windows and the odd ones, on the union 44a067ba) and 4:17 AM MT (the heights, on the union 47023679) on the union (the room 0.64 L, the outer ring 12.8 L, the frame 13.44 L, the cap 1.25, the upright cap 1.00, text 100 percent). A window 1920 px wide, by its height:
+
+| Bar | Heights, px | State | Strip, px | The frame lacks, L | The outer ring lacks, L |
+|---|---|---|---|---|---|
+| plain | 400 to 952 | HELD, the outer ring misses too | 76.9 to 182.9 | 5.143 to 0.641 | 4.503 to 0.001 |
+| plain | 953 to 1049 | HELD, the outer ring whole | 183.1 to 201.5 | 0.634 to 0.004 | none |
+| plain | 1050 to 3796 | FITS (018, the frame whole; zoom 1.2498 down to 1.00) | 201.7 to 207.5 | none | none |
+| plain | 3797 and up (to 6000 run) | MISSES BY ITS WIDTH (l.176; upright, the cap 1.00) | 207.5 | none | none; the width is short |
+| row of words | 400 to 1089 | HELD, the outer ring misses too | 98.9 to 267.0 | 5.709 to 0.649 | 5.069 to 0.009 |
+| row of words | 1090 to 1157 | HELD, the outer ring whole | 267.0 | 0.640 to 0.004 | none |
+| row of words | 1158 to 3796 | FITS (018, the frame whole; zoom 1.2496 down to 1.00) | 267.0 | none | none |
+| row of words | 3797 and up (to 6000 run) | MISSES BY ITS WIDTH (l.176; upright, the cap 1.00) | 267.0 | none | none; the width is short |
+
+Every height from 400 to 6000 px was run, one px apart; no other state came out and the window rule threw at none. So 1920x1080 fits under the plain bar (0.193 L to spare) and is held under the bar with a row of words; 1920x970 is held under both (the frame lacks 0.520 L under the plain bar, the outer ring whole; 1.401 L under the row of words).
+
+The judged windows, under the plan's share, the plain bar and the bar with a row of words (strip px; the HUD-clear rectangle at the cap in L; state):
+
+| Window | Strip | px | Clear at the cap, L | Ring needs | Frame needs | Zoom | State |
+|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | plan 12.00% | 129.6 | 30.000 x 14.850 | 1.0774 | 1.1313 | 1.1313 | fits, 1.410 L to spare |
+| wide 1920x1080 | plain bar 19.21% | 207.5 | 30.000 x 13.633 | 1.1736 | 1.2323 | 1.2323 | fits, 0.193 L to spare |
+| wide 1920x1080 | row of words 24.72% | 267.0 | 30.000 x 12.703 | 1.2595 | 1.3225 | 1.25 | HELD: the frame lacks 0.737 L, the outer ring 0.097 L |
+| ipad 2048x1536 | plan 11.00% | 169.0 | 25.981 x 17.342 | 1.0000 | 1.0000 | 1.0000 | fits, 3.902 L to spare |
+| ipad 2048x1536 | plain bar 20.57% | 316.0 | 25.981 x 15.477 | 1.0338 | 1.0855 | 1.0855 | fits, 2.037 L to spare |
+| ipad 2048x1536 | row of words 26.89% | 413.0 | 25.981 x 14.246 | 1.1231 | 1.1793 | 1.1793 | fits, 0.806 L to spare |
+| phoneSideways 2556x1179 | plan 14.00% | 165.1 | 33.129 x 13.142 | 1.2175 | 1.2784 | 1.25 | HELD: the frame lacks 0.298 L, the outer ring whole |
+| phoneSideways 2556x1179 | plain bar 24.05% | 283.5 | 33.129 x 11.607 | 1.3785 | 1.4474 | 1.25 | HELD: the frame lacks 1.833 L, the outer ring 1.193 L |
+| phoneSideways 2556x1179 | row of words 31.42% | 370.5 | 33.129 x 10.479 | 1.5268 | 1.6032 | 1.25 | HELD: the frame lacks 2.961 L, the outer ring 2.321 L |
+| phoneUpright 1179x2556 | plan 16.00% | 409.0 | 12.225 x 22.263 | 1.0470 | 1.0470 | 1.00 | l.176: the width is 0.575 L short |
+| phoneUpright 1179x2556 | plain bar 22.48% | 574.5 | 12.225 x 20.546 | 1.0470 | 1.0470 | 1.00 | l.176: the width is 0.575 L short |
+| phoneUpright 1179x2556 | row of words 23.83% | 609.0 | 12.225 x 20.188 | 1.0470 | 1.0470 | 1.00 | l.176: the width is 0.575 L short |
+
+WHERE THE READING AND THE LETTER COULD PART (a window that is none of the three named and still fits by width). MEASURED the same way, under both kinds of bar: an upright iPad 1536x2048 (the frame fits whole, 3.257 and 2.958 L to spare: no hold asked, no parting); a square window 1080x1080, a nearly square one 1200x1080 and a tall one 800x1080 (the frame fits whole, 4.6 L and more to spare); a narrow tall one 540x1080 (the width is 0.072 L short: l.176 by both). NONE PARTS among these. STATED, by the sums: every view is 324 L squared at 1.00x, so a window taller than wide that holds the ring's width has 18 L and more of height, and its strip would have to pass 4.56 L (a quarter of it) before the frame missed by height; no bar of the two does that at 100 percent. UNKNOWN: larger text sizes on a nearly square upright window (not run).
+
+WHICH STRIP THE STORED RIDES HOLD (the lead's point 4), read from each record's own start.view (no record holds an input `view` after it), on origin/trial/t38's records and again at 4:18 AM MT on the landed main's nine, made anew on aeaaa6a4, the same numbers: replays/la1-1-none-seed-0, la1-1-all-seed-0, la1-1-none-seed-3 and the two judged wide rides hold w 24, h 13.5, hudTop 2.59375 L = 207.5 px of 1080: Node's plain bar (tools/lib/judged-ride.mjs l.29 to 35, hudTopShare with the kind left at 'bar'), so their numbers are 1.1736 bare and 1.2323 with the room. NONE holds the plan's 129.6 px strip (1.0775 to 1.1314). The judged ipad ride holds 3.2070 of 15.5885 L = 316.0 px; the judged sideways phone 2.9396 of 12.2250 L = 283.5 px; the two judged upright phones 5.9570 of 26.5031 L = 574.5 px.
+
+WHICH STORED AND JUDGED RIDES MOVE UNDER 019 (beside what 018 and DV34 move, named in the entry of 2:15 AM). STATED from the records' views and the table: the wide rides (207.5 px) and the ipad ride fit whole and are not held: 019 moves none of them. The upright phone's stay with l.176. The judged sideways phone's ride (judged/la1-1-none-seed-20261202-phone-sideways.json, 283.5 px) is HELD at both of LA1.1's rings, with DV34 and without it (the outer ring itself misses there): its hashes move from the first tick the old blend would have moved the window. NOT MEASURED by a replay: on the union the made data is DV34's and every stored ride is of another data set, and the capture makes the rides anew at the walls' push. In the PAGE the wide window moves too: src/app/core.ts tells the bar's kind by the input view, a level's last fight and a lord's carry the bar with a row of words (267.0 px on 1920x1080), and there the standard ring is held; no stored ride was recorded so.
+
+THE CLEAR RECTANGLES of the iPad and the two phones under each kind of bar are the table's fourth column.
+
+STILLS AND FILM: named in one mail to the scene's builder and the capture's builder at 3:54 AM MT (LA1.1 seed 0, the last boss under the 267.0 px block on 1920x1080 at the floor's lower edge, middle and upper edge; LA1.5's last fight, the Dread one; LA1.1's first boss in 1920 by 970; the film and the clip from the lower wall to the upper and round or back; the sideways phone). I cannot record pixels; they make them as built on main and under the rule and send them to the lead.
+
+- A FAULT OF MINE IN A MAIL: the mail to the contract with the sums said 3:27 AM MT; the clock was not read for it (it was near 3:25).
+- NOT DONE: the merge of the landed main into the walls' branch and into this one (at t38's landing mail); the gates' whole run and hand-in (the gates' trial; whether the contract's cfc6ca20 bed's gates pass on a field that hands gates on); the flip's mend (t39); larger text sizes in the table.
+
+## Dec 4, 2026, 3:10 AM MT: the walls' whole run on the ruled union; a third red found there and mended on my side (B ROOM 2); the walls' tip for the walls' trial
+
+Orders: the lead's mails of 1:52 AM and 2:14 AM (the walls' whole run alone on the never-pushed union of origin/trial/t38 with DV34 a18fda51, the contract's words and my walls' tip; the contract's two reds named by file and no other red excused; "mail the one full sha with the count"); the contract's mail of 2:24 AM (the bed's two mended, tests alone: agent/integration 155b71f2).
+
+- THE FIRST WHOLE RUN, ALONE. MEASURED 2:15:21 to 2:38:48 AM MT in the clone (gc.auto 0), nothing beside it, on the scratch union d6043921 (origin/trial/t38 aeaaa6a4, DV34 a18fda51, the contract's f92913df, my walls' 0a5ec3b6; never pushed), `nice -n 15 npm test`: 872 files: 869 passed, 3 failed; tests 13,022 passed, 3 failed, 6 expected fail, 52 skipped, 12 todo; 1,400.79 s. `npm run build` after it: exit 0. The three: tests/sim/integration/run-wide.test.ts "the zoom is the table's" and tests/sim/integration/run-wide-block.test.ts l.63 (the contract's two, excused by the lead's word and since mended by their owner in 155b71f2), and a THIRD, not excused: tests/scenes/level/ring-spot.test.ts l.179 (the scene's: the drawn ring lies on the camera's aim), y 0.0667 against −0.2533, apart by 0.32 L, half the room.
+- THE THIRD RED WAS MINE. B ROOM 1 laid the lift into the camera's aim (`cam.ay`), so with the room the aim stood half the room above the spot the ring is drawn at, against kit/addenda/007, rule 6 ("the faint ring and the camera's aim are one spot") and against my own doc of CameraOwn. No test of mine asked the aim itself; the scene's did.
+- THE MEND, B ROOM 2: b07b3c1d4fa5d6bcfdcee7839adb79f27ce54197 on agent/rider-field-walls (pushed 2:41 AM MT). src/sim/rider/index.ts: `cam.ax, cam.ay` stay the ring's shown spot to the bit; the lift is kept beside it as `cam.up` (half the room shown), set on every tick of a ring, kept after the fight with the spot for the way back, and held ONLY while it is some length: without the setting the camera's part carries no new key, so no hash moves without DV34. The window's place is the same sum as before, in the same order (`cam.ay - up - strip / 2`). The scene's test is untouched.
+- RED FIRST. tests/sim/rider/camera-shown.test.ts, a new test (the aim is the spot the ring is drawn at on every tick of a warning and of the fight after it, with the setting and without it, over the plan's windows; in one window at the least the room lifts the window). MEASURED 2:40 AM MT on 0a5ec3b6: 1 failed of 16 ("Computer 16:9, tick 51"). After the mend, MEASURED 2:41 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 53 files, 53 passed; 1,015 passed, 1 todo.
+- THE SECOND UNION (never pushed): 5f4270bb91d156b7737f50c3b54722e566a4ab03 = origin/trial/t38 aeaaa6a4, DV34 a18fda51, the contract's 155b71f2 (the mended bed, in f92913df's place), my walls' b07b3c1d. The merge of my tip conflicts in three of my test files, import lines alone (camera-shown.test.ts, camera-walls.test.ts, camera.test.ts: the limits' line of t38 beside the room's line of this branch); both sides' lines are kept. They will meet the same way at the landing; mine to settle on the hand-in. MEASURED 2:42 to 2:45 AM MT in focus: tsc exit 0; tests/scenes/level/ring-spot.test.ts with the rider's and the field's: 55 files, 55 passed; 1,025 passed, 4 expected fail, 1 todo; tests/sim/integration/run-wide.test.ts and run-wide-block.test.ts: 2 files, 2 passed; 34 passed, 8 skipped.
+- THE SECOND WHOLE RUN, ALONE. MEASURED 2:45:23 to 3:09:23 AM MT in the clone on 5f4270bb, nothing beside it in either clone (reading and mail alone), `nice -n 15 npm test`: 872 files, 872 passed, 0 failed; tests 13,026 passed, 6 expected fail, 52 skipped, 12 todo; 1,433.32 s; exit 0. `npm run build` after it: exit 0.
+- PICKS: none new (the walls' three and B ROOM's two stand as ruled).
+- ADDENDUM 019 (the lead's order of 2:57 AM MT, a standard ring held at the cap): read whole at 2:59 AM MT. It is built as a rev of its own on top of this tip, so this hand-in does not wait for it.
+- NOT DONE: addendum 019's rev; the merge of the landed main into this branch and the hand-in by full sha (at the landing mail); the gates' whole run (the gates' trial); the flip's mend (t39).
+
+## Dec 4, 2026, 2:15 AM MT: B ROOM's own tests hold before and after DV34; what DV34 turns red outside my folders; the plan's table under addendum 018
+
+Orders: the lead's mail of 1:52 AM (0bb74637 rides t38 as my one sha; next: B WALLS + B ROOM with DV34 for the walls' trial, the limits on the files that live only here, the whole run alone on a scratch union with origin/trial/t38; (c) one line, STATED, on the stored rides); BUILD-42 (1:41 AM).
+
+- THE FAULT FOUND IN MY OWN TESTS. With the setting of addendum 018 in the made data (DV34: agent/data-views 76fe504b), 33 of my tests went red: 24 of tests/sim/rider/camera.test.ts and 9 of tests/sim/rider/camera-shown.test.ts. They held the fight's zoom at the plan's table and the ring's centre on the middle of the HUD-clear rectangle. MEASURED 1:53 AM MT by the setting laid into src/data/settings.json in the working tree alone (the lines of DV34; never committed; the file restored, `cmp` equal).
+- THE MEND, tests alone: 73786902 on agent/rider-field-walls (pushed 1:57 AM MT). tests/sim/rider/knight-room.ts carries the setting's name, the data with it (ROOMY) and without it (BARE), the room, and `liftOf`: half the room shown, by which the ring's centre lies under the rectangle's middle. camera.test.ts: `Window.zoom` stays the plan's "Zoom applied" (the zoom with no room), still held to two places by `ringFit(BARE, ...)`; the fight's zoom is `fightZoom(w)` = ringFit over the made data, held exactly, never less than the bare one, the same where the ring does not fit; top to bottom every "stands on the ring" line takes the lift; side to side nothing moved. camera-shown.test.ts: `offTheSpot` takes the lift. camera-knight-clear.test.ts reads the shared file. No test is weakened: each line holds what it held while the data makes no room, and the rule of the addendum when it does.
+- MEASURED 1:54 to 1:57 AM MT, `npx vitest run tests/sim/rider tests/sim/field`: with today's data 53 files, 53 passed; 1,014 passed, 1 todo; with the setting laid in (the made data holds it: `madeHolds` true, the room 0.64 L) 53 files, 53 passed; 1,014 passed, 1 todo. `npx tsc --noEmit` exit 0.
+- THE PLAN'S TABLE UNDER ADDENDUM 018 (for the manager; MEASURED by a throwaway test with the setting laid in, the plan's own HUD shares, the 6 L ring): Computer 16:9: bare 1.0775 (the table's 1.08x), with the room 1.1314, the room whole (0.64 L). iPad 4:3: 1.0000 both, the room whole (the spare is more than the room). Upright phone: no fit, 1.00, no room. Sideways phone: bare 1.2175 (the table's 1.22x), with the room the cap 1.2500, 0.3417 L of the 0.64 L shown. The addendum says "No value of the plan changes": BALANCE-feel.md l.141 and the sideways row then read the zoom with no room. My tests hold both: the table over BARE, the rule over the made data.
+- WHAT DV34 WITH B ROOM TURNS RED OUTSIDE MY FOLDERS. A scout, NOT a count (worked beside): the clone on walls 73000f93 with the setting laid in, `nice -n 15 npx vitest run`, from 1:51 AM MT. Read so far: tests/sim/integration/run-wide.test.ts "from the ease's end to the fight's end the zoom is the table's" and tests/sim/integration/run-wide-block.test.ts l.58 "the zoom is what the ring needs over the composed block" (the contract's bed; mailed to its agent at 2:08 AM MT with the sums). The scout was stopped at 2:14 AM MT, at 152 of 810 files, when origin/trial/t38 (aeaaa6a4) was pushed: to that point those two files were its only reds. It is no count and no clearance of the other 658 files: the whole run alone on the union (RULED by the lead at 2:14 AM MT: trial/t38 + DV34 a18fda51 + the contract's f92913df + this branch, the contract's two named by file and no other red excused) is the judge and is in the next entry.
+- (c), STATED: the lock under addendum 018 moves the hashes of every stored ride that reaches a boss's ring in a window where the ring fits, from the warning's first tick of zoom (view.zoom, view.w, view.h, view.y are in the state): computer 16:9, sideways phone, iPad (there the zoom stays and the window lifts 0.32 L). Upright phone: nothing moves. B ROOM without DV34 moves none (the room is 0).
+- BUILD-42 (a), STATED (read, not run): the data's own tests hold the setting at the addendum's number (tests/data/addenda-settings.test.ts of DV34 reads every line of an addendum's list and holds settingNumber(name) to it), so by the lead's word nothing is built; my `it.todo` of camera-knight-clear.test.ts stands until the lead says.
+
+## Dec 4, 2026, 1:50 AM MT: t37 landed; B CARRY 2 and B PREV 2 handed in for t38; the whole run alone; every test file names its limit; the 6 L ring under the 267 px block
+
+Orders: the lead's mails of 1:22 AM (t37 landed, origin/main 43ae4af6; the close 1:52 AM; the three rules: a named limit for every test, a whole run is alone, gc off), 1:26 AM, 1:29 AM (8c1e4413 rides in the carry's place if green; the limits commit after the run) and 1:41 AM (BUILD-42: both picks of B ROOM stand; addendum 018 on main f7132890; one sha of mine rides, my word by 2:07 AM).
+
+- B CARRY 2: agent/rider-field 57e8f95fda811ba70db9992650b3c57f19e96b59 = 7382682f (the carry 5f758333 and the 7 ride files' limits) with origin/main 43ae4af6 merged, no conflict. MEASURED 1:22 AM MT, alone: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 49 files, 49 passed; 869 passed; 27.5 s. It holds B CLIP WHOLE 2bb456f1 (MEASURED: `git merge-base --is-ancestor 2bb456f1 57e8f95f`).
+- B PREV on the landed main: agent/rider-field-prev 8c1e4413af796edea547e9430e83b5dc6fc68450 = 38058250 with 57e8f95f merged. MEASURED 1:23 AM MT: tsc exit 0; the same list: 50 files, 50 passed; 876 passed, 4 expected fail; 25.6 s.
+- THE WHOLE RUN, ALONE. MEASURED 1:23:41 to 1:46 AM MT in the clone (gc.auto 0) on 8c1e4413, nothing beside it and the tree untouched, `nice -n 15 npm test`: 810 files, 810 passed, 0 failed; tests 12,148 passed, 5 expected fail, 52 skipped, 9 todo; 1,324.2 s; exit 0. `npm run build` after it: exit 0.
+- THROWN AWAY by the rule of 1:22 AM (a whole run is alone), both named: the carry's on the scratch union 59754e03 (809 files, 807 passed, 2 time limits of tests/sim/weapons under my load) and B PREV's on the scratch union 974c01ee (12:42 to 1:05 AM, 810 of 810): I worked beside each.
+- THE LIMITS, tests alone: agent/rider-field-prev 0bb74637cce08ae9c2a309cbee41b7738566bad6 on top of 8c1e4413. `tests/sim/rider/ride-limit.ts` gains TEST_LIMIT_MS (60,000 ms) beside RIDE_LIMIT_MS (240,000 ms); the 42 test files that stood on vitest's own 5,000 ms each set it by one line, `vi.setConfig({ testTimeout: TEST_LIMIT_MS })`; the 8 that ride the real loop (createSim) held RIDE_LIMIT_MS already, keg-staff among them since 7382682f (STATED: J's run that saw 6,614 ms was on a tree before it). MEASURED 1:46 to 1:47 AM MT on its tree: tsc exit 0; 50 files, 50 passed; 876 passed, 4 expected fail; 26.0 s. Control: the limit at 1 ms, two files: 109 failed of 125 (27 lines "timed out in 1ms" and their tests); restored, cmp equal.
+- HANDED IN at 1:48 AM MT as the one sha of mine for t38: 0bb74637 (the clip, the carry, B PREV and the limits).
+- THIS BRANCH (the walls, with B ROOM): 57e8f95f merged (662179e9), and the same limits here (bf9f8162): the 42 files word for word and the 4 that live here alone (46 files and ride-limit.ts, the same bytes as 0bb74637's). MEASURED 1:48 to 1:49 AM MT: tsc exit 0; 53 files, 53 passed; 1,014 passed, 1 todo; 30.0 s. NOT DONE: its whole run (asked alone, on the union with the landed t38, DV34 and the walls' words).
+
+THE LINE ASKED IN BUILD-41B 5 (the lead's mail of 1:12 AM), MEASURED 1:16 AM MT by a throwaway test (not committed; the real rider and field, wide 1920 by 1080, a 6 L ring locked on open ground, the strip set to the block's px): under the 267.0 px block there is NO LOCK up and down. The ring needs 1.2595 against the cap 1.25: the zoom goes to the cap, the window locks on the ring side to side only and up and down follows the knight as for a ring that does not fit. The clear rectangle is 12.703 L high for a 12.8 L outer ring, 0.097 L short. Off the clear rectangle: knight at the ring's middle, 0.566 L of floor above; at the top of the floor, 2.397 L of floor below; at the bottom, 4.232 L of floor above. Under 260.8 px it locks whole at exactly 1.2500; under today's 207.5 px at 1.1736. Nothing built (the lead, 1:26 AM).
+
+THE GATE'S WORDS: the contract's agent pushed agent/contract-gate 5286aed75f4998aac53557079fc28728ced784e1 at 1:36 AM (not handed in). NOT DONE: the gate's rev of the field (the gates' trial, behind the walls').
+
+## Dec 4, 2026, 1:08 AM MT: B PREV's whole run on the union; the quick list on the walls' tip with B ROOM
+
+- B PREV (agent/rider-field-prev 3805825009aa01c1f14c90fabe91a67e1cf2cfd9). MEASURED 12:42 to 1:05 AM MT in the clone, on the scratch union 974c01ee92e1a8271185ba3f46c9e36682c626bf (38058250 merged with origin/trial/t37 8bfbdb14; never pushed), `nice -n 15 npm test`: 810 files, 810 passed, 0 failed; tests 12,148 passed, 5 expected fail, 52 skipped, 9 todo; 1,388.5 s; EXIT 0. `npm run build` after it: EXIT 0. Light side runs of single files ran beside it at nice 19 (B ROOM's test and its controls). NOT DONE: the landed main merged into it (the landing mail is not yet come).
+- The walls' tip with B ROOM (361f667e62e85ca9764dfcf9e39e37f1f29aa091). MEASURED 1:06 AM MT, `nice -n 15 npx vitest run tests/sim/rider tests/sim/field`: 53 files, 53 passed; 1,014 passed, 1 todo; 30.1 s. NOT DONE: its whole run (asked on the union with the landed main, DV34 and the walls' words).
+
+## Dec 4, 2026, 12:58 AM MT: B ROOM 1 (BUILD-41A, the knight under the bar): a fitted ring's lock frames the ring and the knight's room
+
+Order: the lead's mail of Dec 4, 2026, 12:44 AM MT (the manager's ruling BUILD-41A quoted in it; "a rev of its own on top of your walls' branch (B ROOM), red first, for the WALLS' trial"); the lead's mail of 12:56 AM (both picks yes; it rides the walls' trial with B WALLS, after DV34). Commit 384aa63f2dac52d3d2fbfc610a0188e6368abf0c on agent/rider-field-walls. NOT yet handed in.
+
+WHAT IT HOLDS (src/sim/rider/index.ts):
+- `ringFit`: whether a ring fits is judged as before, by the outer ring alone, at no more than the window's cap. Where it fits, the height asked is the outer ring and the knight's room; the zoom is the least that holds that box in the HUD-clear rectangle, never past the cap. A ring that does not fit zooms as before. `RingFit.room` is new.
+- `knightRoom`: the setting `rider_picture_reach_up_L`, read by its name, less boss_arena_band_L less rider_body_radius_L; never under 0.
+- `camera`: where the ring fits, the spot the window stands on (cam.ay) lies above the ring's middle by half the room this tick's zoom gives over the outer ring: min(room, clear height at the zoom less the outer ring), never under 0. So at the box's zoom the whole room is above the ring and the ring's lower edge on the clear rectangle's lower edge; at the cap the ring is whole, its lower edge on that edge, and what room there is lies above; while the zoom still holds no more than the ring, nothing is lifted. No new state: the spot is set anew on every tick of a ring and blends out with the ease back as before.
+
+THE ASK, MEASURED 12:52 AM MT (ringFit over the four windows of config/showcase.json at the riders' strips, first text scale, and the manager's window; a throwaway test, not committed; the setting carried at the manager's 1.40):
+| window | base at 1.00x, L | strip, L | zoom today | zoom under the rule | cap | locks | room shown, L |
+| wide | 24.0000 by 13.5000 | 2.5938 | 1.1736 | 1.2323 | 1.25 | yes, as today | 0.6400 |
+| ipad | 20.7846 by 15.5885 | 3.2070 | 1.0338 | 1.0855 | 1.25 | yes, as today | 0.6400 |
+| phoneUpright | 12.2250 by 26.5031 | 5.9570 | 1.0000 | 1.0000 | 1.00 | no, as today | none (no lock) |
+| phoneSideways | 26.5031 by 12.2250 | 2.9396 | 1.2500 | 1.2500 | 1.25 | no, as today | none (no lock) |
+| a computer's window of 1920 by 970 | 25.3243 by 12.7940 | 2.4581 | 1.2384 | 1.2500 (the box would ask 1.3003) | 1.25 | yes, as today | 0.1199 |
+The manager's sums (room 0.64 L; 1.232 on the computer, 1.085 on the iPad) hold.
+
+THE TEST (tests/sim/rider/camera-knight-clear.test.ts, 76 tests where it had 58). MEASURED 12:51 to 12:55 AM MT, `nice -n 19 npx vitest run tests/sim/rider/camera-knight-clear.test.ts`: RED FIRST on the tree before the rule (src/sim/rider/index.ts stashed): 30 failed, 45 passed, 1 todo. With the rule: 75 passed, 1 todo.
+- The ten tests that were expected to fail are plain: through the warning, the fight at the top of the ring's floor and the way back, his pivot never stands less than his plain reach under the strip's lower side (both walled maps and open ground, wide and ipad). They count him riding and standing, by (v) of the ruling: after a hit, under the aura and in the fall he stands higher and no zoom is spent on it. Read from the painter: plain 1.37699, hit 1.61976, aura 1.62101, fall 1.69163.
+- The ten pins of the depth as built now pin the box: his least depth is the setting (band, body and room), and the zoom's slack over the box where the width holds the zoom.
+- (2) is named "counted to the boss's death" (BUILD-41A (c)); the 73 ticks after it are left.
+- The setting holds the plain reach of every mount that has a play picture: today the one the painter paints (`MOUNT` of src/world/rider). STATED: read in the painter; a second mount is one more reach in knight-reach.ts.
+- The table of the windows, 6 tests: a window that locks today locks still (the four and the flatter one); the zoom where it fits is min(max(need, box), cap); where it does not fit, min(need, cap) as before; in the showcase's fitting windows the cap does not stop the box; the flatter window locks today and under the rule, at the cap, with some room and less than the room asked; the stand-in.
+- The lock at the cap, on the made-up flatter window (the showcase's computer width by 970, the manager's own): at rest the zoom is the cap, the outer ring's lower edge is on the clear rectangle's lower edge, the room above is what the cap leaves, the ring is whole side to side; at the top of that ring's floor his depth is the band, his body and that room, less than the setting (the cap's limit, said).
+- The lock at rest in wide and ipad: the box framed. No jump: through the warning and the lock (wide, ipad, the flatter window) no step of the window's middle is more than the smoothstep's steepest share of its way, and it stands still once the ease is over.
+- CONTROLS, MEASURED 12:53 AM MT, each red and restored (cmp equal): no lift, 24 failed; the whole room lifted at the cap, 2 failed; the cap not kept, 12 failed. The hold's 8 controls (`/tmp/o-box/controls-hold.py`, 12:56 to 12:58 AM MT, the three camera files of the hold): red 63, 1, 12, 64, 2, 10, 17, 64 of 133.
+- MEASURED 12:54 AM MT: the five camera files (tests/sim/rider/camera*.test.ts): 5 files, 258 passed, 1 todo. `npx tsc --noEmit` exit 0.
+
+PICKS (2, both src/sim/rider/index.ts; both taken by the lead at 12:56 AM, (b) "for now and said to the manager"):
+- (a) STAND-IN at `REACH_UP`: the name is not yet one of the data's names (addendum 018, DV34), so it is cast to one; a data set that holds no such setting asks no room and the lock stands as built, so no fight throws and no stored view moves before the setting is made. To undo the day the data makes it: drop the cast and `made`.
+- (b) at the lift in `camera`: where the width or 1.00x holds the zoom with height to spare, the room above the ring is the room asked and the rest of the spare is shared above and below. To undo: lay the whole spare above.
+THE ONE NUMBER CARRIED: `CARRIED_UP` in the test alone, the manager's 1.40, read only while the made data holds no such name; from that day the data's number is read and the line goes.
+
+NOT DONE: the rider and field quick list and the whole run on this tip (to be made on the union with the landed main, DV34 and the walls' words, by the lead's mail of 12:56 AM); work/CAMERA.md's words for the box (not mine); the name in SettingName (the data's).
+
+## Dec 4, 2026, 12:43 AM MT: the manager's two counts held in the repo; A FINDING, the knight at the top of a ring that fits; way (A) measured; walledLevel; the walls' whole run; the ride tests' limits; the prev finding (its own branch)
+
+Orders: the lead's mails of Dec 4, 2026, 12:13 AM (BUILD-40), 12:18 AM (the gate's rev, the shared test), 12:23 AM (the scene's finding), 12:30 AM (the limits; the line for the manager), 12:34 AM (the prev mend goes in t39).
+
+THE WALLS' WHOLE RUN. MEASURED 12:08 to 12:36 AM MT in the clone, on the scratch union 719cbb6daebf00bae7a78660b8b0328dc3d3afb1 (ed0ace3c merged with origin/trial/t37 8bfbdb14; never pushed): `nice -n 15 npm test`: 814 files, 814 passed; 12,289 tests: 12,226 passed, 1 expected fail, 52 skipped, 10 todo; 1,438.9 s. `npm run build`: EXIT 0. NOT IN THAT RUN (made after it started): the two files of (j) (96b57e25), walledLevel (d9dfc3c5), the limits (4c0c5fbc). The whole run on the merge with the landed main names them.
+
+(i) THE TWO COUNTS IN THE REPO: `tests/sim/rider/camera-knight-clear.test.ts` (96b57e25), 58 tests, none of the earlier 54. MEASURED 12:20 AM MT: red first on the tree before the hold (07f8bd0d's src/sim/rider/index.ts): 32 failed of 58. With the hold: 48 passed, 10 expected fail. The 8 red controls of the hold run over the three files: all red (55, 1, 12, 56, 2, 6, 17, 56 failed).
+- (1), no part of the painted knight above the strip's lower side, out of a fight at the top wall: 8 tests (the Walled Courtyard and the Bridge by the four windows of config/showcase.json at the riders' strips), a short ride up to the wall and along it. Green.
+- (1) in a fight where the ring does not fit (phoneUpright, phoneSideways): 8 tests. Green.
+- (2), a locked ring at the top wall: 16 tests: the ring's outer edge and its floor against the strip's lower side; where the ring fits no floor is under the strip, and it fits exactly where ringFit says. Green.
+- The reach's facts, 3 tests: the wall's overscan and his body together are more than his most reach; camera_ring_knight_min_edge_L is more than it; the painter painted every moment asked.
+(ii) THE REACH IS READ, NOT TYPED: `tests/sim/rider/knight-reach.ts` paints the knight by the knight painter's own code (riderPainter, riderPlan of src/world/rider) over public/assets/common/pack.json: 65,798 moments, 0 empty. MEASURED: plain 1.37699 L, after a hit 1.61976 L, with the aura 1.62101 L, the fall 1.69163 L: the painter's own four of its mail of Dec 3, 11:42 PM MT to its rounding.
+
+A FINDING, MEASURED by those tests (not the hold's and not the wall's; the same on open ground, LA1.1 too). Where the ring fits by the height (wide and ipad at the showcase's strips) the window stands on the ring and shows its outer edge and no more (BALANCE-feel.md l.176), so the knight at the top of the ring's floor has his pivot the band and his body, 0.40 + 0.36 = 0.760 L, under the strip's lower side, against a painted reach of 1.377 L plain, 1.621 L after a hit or with the aura, 1.692 L in the fall: 0.617 L to 0.932 L of him above it. The rides of the 12:10 AM entry gave 0 only because the test rider never rode the top 0.93 L of a fitted floor (the least depth was 1.741 L).
+- HELD SO: 10 `it.fails` tests ("WANTED, NOT SO TODAY": wide and ipad on both walled maps and on open ground) and 10 plain tests that hold the depth as built (the band and the body, to the rounding). The lead's word of 12:30 AM: the pick stands, the camera is left as built, nothing of the three ways is built until the manager's word.
+- THE THREE WAYS (each needs the reach as a named setting of the plan: the rules read src/data alone): (A) the fit by the height asks the outer ring plus the reach less the band less the body; (B) the zoom stays and the window is moved up while he needs it, the ring's lower edge cut by up to 0.93 L; (C) leave it.
+- WAY (A) AT THE PLAIN REACH, MEASURED 12:31 AM MT (ringFit over the four windows, a throwaway test, not committed): wide 1.1736 today, 1.2302 under (A), cap 1.25: fits. ipad 1.0338 today, 1.0836, cap 1.25: fits. phoneUpright needs 1.047 by its width against its cap 1.00: no fit today and none under (A). phoneSideways needs 1.379 today and 1.445 under (A) against 1.25: no fit either way. No window shows less of the ring's floor; wide and ipad show 0.617 L more ground above the ring (across: 1.358 L and 1.036 L more) and every picture 4.8 percent smaller. What it leaves: after a hit or with the aura 0.24 L of him, in the fall 0.31 L, above the strip's lower side at the top of a fitted floor. At the hit's reach wide needs 1.2525, past its cap: the ring would stop fitting there (ipad 1.103, fits).
+
+BUILD-40 1 (c), in one line: YES today: the way out gathers every hazard of state.hazards that hurts, wherever it lies, and holds the wall by state.field.bounds (src/sim/rider/way-out.ts: gather, inWalls); tests/sim/rider/way-out.test.ts l.260 (a shape against a wall of the map). NOT MEASURED with a mark of D's own making.
+
+`walledLevel(level)` and `shapeOfLevel(level)` in src/sim/field/maps.ts (d9dfc3c5), for D's shared test: the level's number in its land alone, no field built; throws for a level the plan gives no shape. MEASURED 12:26 AM MT: tests/sim/field/map-walls.test.ts, 21 passed: equal to `boundsOf(state, ctx) !== null`, to state.field.bounds and to "walls are laid" on every level of every land (80), both answers met. One red control (the Bridge left out: 1 failed).
+
+D'S HOLE (its mail of 12:09 AM): the walls are laid only where the field's window touches them, so a body outside the window is held by no wall. The window is left as it is; D holds its bodies by state.field.bounds at the end of the enemies' move.
+
+THE RIDE TESTS' LIMITS (the lead's word of 12:30 AM; 7382682f on agent/rider-field, merged here at 4c0c5fbc): `tests/sim/rider/ride-limit.ts` (240 s) and one line, `vi.setConfig({ testTimeout: RIDE_LIMIT_MS })`, in the 7 files of mine that ride the real loop: tests/sim/field/keg-staff, keg-standard, court-ride, lands-ride (its own 216 s raised to the same), loop; tests/sim/rider/death-moment, ridge-ride. Six had vitest's 5 s. No ride and no expect moved. MEASURED 12:33 AM MT: 7 files, 29 passed, 20.9 s; a control at 1 ms over two of them: 8 of 8 red (the line bites). The two limits that fell in the carry's whole run are tests/sim/weapons/censer.real.test.ts and plague_mire.real.test.ts: not mine, not touched.
+
+THE SCENE'S FINDING, prev off pos while the world is held: its own branch, `agent/rider-field-prev` 3805825009aa01c1f14c90fabe91a67e1cf2cfd9 (on agent/rider-field 7382682f; for t39).
+- THE CAUSE: in the settling (the fly-in after a Clear) the loop runs no step 5, only settleCamera (src/sim/loop/sim.ts settleTick), so rider.prev kept the place the last stride began at on every tick of it. In main since the first loop (5e6a5a41, Dec 3).
+- THE MEND: settleCamera lays rider.prev on rider.pos. PICK: rider.vel is left as it stood (the word names no speed).
+- MEASURED 12:36 AM MT, red first: tests/sim/rider/prev-at-rest.test.ts 2 failed of 11 (a ride that ends by a Clear, over every tick of victory_settle_s and after the end; settleCamera alone). With the mend: 7 passed, 4 expected fail. tests/sim/rider and tests/sim/field: 50 files, 876 passed, 4 expected fail, 30.5 s. tsc clean.
+- WHICH CHECKPOINTS MOVE, MEASURED 12:37 to 12:41 AM MT (`node tools/replay.mjs`): 4 of 7 equal. Three move, each at its last checkpoint alone, `end`: replays/la1-1-all-seed-0.json (129 of 129), replays/la1-1-none-seed-0.json (116 of 116), judged/la1-1-none-seed-20261202-phone-sideways.json (119 of 119). The settling makes no checkpoint of its own, and no step before the first tick of the settling moves. The ride that ends by death and the three clears where he stood still at the Clear (judged ipad, phone-upright, wide) do not move.
+- THE OTHER HELD STATES (a hand, the revive prompt, Pause, the death moment): FOUND in all four: under a closed gate no tick of the world runs and no module is called, so prev stays where the last tick's stride began. NOT MENDED, a PICK in the test's head: 4 pins as built and 4 `it.fails`. Why: the rules would need a call from the loop at a closing gate (at a Pause nothing of mine runs at all); every beforeHand, beforeChest, pause and revivePrompt checkpoint would move; every enemy's prev stands the same way. STATED, not run (src/app/game.ts l.560, src/scenes/level/model.ts l.982): the drawing takes the frame's alpha under a closed gate as well, so one line of the drawing (a world that stands is drawn at alpha 1) covers the knight and every body. Asked of the lead.
+- The contract's words for settleCamera (src/sim/contract/modules.ts l.282, "and nothing else") are asked of the contract's builder for t39.
+- Its whole run on the scratch union with trial/t37 (974c01ee): started 12:42 AM MT; NOT MEASURED at this entry. It will name the tests that go red by the three moved rides.
+
+THE GATE'S REV (the contract's mail of 12:38 AM): YES to its three points; my laying: one solid of class 'gate' a gate, the wall's depth, its flat face on the bound's line across the width and a radius past it each side; the Courtyard's whole sides cut at their gates; `gatesNear` from gatesOf with the solid's id by its place. NOT BUILT: after the walls' whole run on the landed main and the contract's sha.
+
+PICKS of this entry: 1 new in tests/sim/rider/camera-knight-clear.test.ts (the camera left as built); on the prev branch 1 in src/sim/rider/index.ts (rider.vel left) and 1 in tests/sim/rider/prev-at-rest.test.ts (the closed gate left as built).
+
+## Dec 4, 2026, 12:10 AM MT: BUILD-39 1, the camera's hold at a wall reads the HUD-clear rectangle (the kit's addendum 016); the manager's three measures; B CARRY's whole run on the scratch union
+
+The order: the lead's mail of Dec 3, 2026, 11:30 PM MT (BUILD-39 1 from the manager, (c) to (j)); its record is kit/addenda/016-the-hold-under-the-strip.md, laid on main at c4b8418a (STATED: read at 12:08 AM MT; its rules 1 to 5 are what is built). It rides the walls' trial with my laying, not t38.
+
+- The commit: ed0ace3cb3b5bcc7bbdf863fcc4e520489037de4 on `agent/rider-field-walls`, on 07f8bd0d. Three files: `src/sim/rider/index.ts`, `tests/sim/rider/camera-clear-hold.test.ts` (new), `tests/sim/rider/camera-walls.test.ts`.
+- What it holds, a line a thing:
+  - `heldAtEdge(ctx, at, span, lo, hi, strip = 0)`: on the `lo` side the least centre is lo less the overscan plus half the span less the strip, so the window stops when the wall's inner face stands camera_wall_overscan_L under the strip's lower side ((c), rule 1). The `hi` side and the side-to-side axis are as before (no strip passed).
+  - Where the HUD-clear rectangle is larger than the map and the overscan on both sides, that rectangle stands on the map's middle line: the centre is the middle less half the strip ((c), rule 3). The PICK of the middle line is kept, read on that rectangle.
+  - The strip is the camera's one number: in the step base.hudTop times this tick's zoom (the `strip` the camera already had), at the start base.hudTop (the zoom is 1 there). No new input, no contract word ((e), rule 2).
+  - The hold stays the last word, after the keeping of l.176 ((f), rule 4): the order of the code is not moved. STATED, no new test of mine for (f) beyond those that stood (tests/sim/rider/camera-walls.test.ts, the ring fight at a wall).
+  - The comment's line of (g) is changed: no ring is placed with the strip in mind; the old PICK sentence about a ring cut by the strip is gone.
+  - (h), what is painted past the top wall, is the scene's; nothing of mine.
+- MEASURED, red first, 11:35 PM MT: `npx vitest run tests/sim/rider/camera-clear-hold.test.ts tests/sim/rider/camera-walls.test.ts` before the code: 22 failed of 54 (14 of the new file's 32; 8 of camera-walls' 22 with its expects moved). With the code, 11:36 PM MT: 54 passed. With the three tests added at 11:44 PM MT (below): 57 passed, 0 failed; `npx tsc --noEmit` clean.
+- The new file's tests, by clause: (c) the top side per walled map and window of the plan's table, the bottom side unchanged, side to side unchanged, the clear rectangle on the middle line; (d) the upright phone on the Bridge, his arithmetic computed from the data (the window's height, the strip's share, bridge_width_L, the overscan) and the window standing at both walls, out of the PICK; (g) a ring that lies inside the bounds and fits the clear rectangle, whole in it at each wall, each corner and the middle, in every window in which it fits; (e) no jump through a fight, per window; and, added after the controls, per window that zooms out: on the way back from a fight by the top wall, while the window is still zoomed out, the wall stands the overscan under the strip's lower side as that zoom has it.
+- (g) PROVEN, not broken: in every window of the plan's table in which the plan's ring fits (Computer, iPad, Sideways phone at the table's shares) the ring's outer edge (boss_arena_radius_L plus boss_arena_band_L) is cut on no side at the walls, the corners and the middle of both walled maps.
+- MY OWN TESTS MOVED, one file: tests/sim/rider/camera-walls.test.ts. Its up-and-down expects asked the window's own top edge the overscan past the top wall; the rule moves that line, so they read the clear rectangle now (helpers stripOf, leastY, mostY, tall, heldY, pastY, atEdgeY). Side to side and the bottom side: not moved. No test of another owner moved.
+- MEASURED, 8 red controls (`python3 /tmp/o-box/controls-hold.py`, 11:38 to 11:44 PM MT: one line of heldAtEdge or of its two calls changed at a time, the two files run, the file put back and compared equal), each red, with the count that failed: (1) the least reads no strip: 21; (2) the middle line reads no strip: 1; (3) the middle line less the whole strip: 12; (4) the step's hold reads no strip: 22; (5) the start's hold reads no strip: 2; (6) the step's hold reads the strip at 1.00x, not at the zoom: 0 AT FIRST (a hole in the tests: found, three tests added, then 2 failed); (7) the bottom side moves by the strip too: 17; (8) the strip put on the top side, not taken off: 22.
+- MEASURED, the focused run with the code, 11:36 to 11:41 PM MT (before the three tests were added): `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts`: 93 files, 1,414 passed, 0 failed, 30 skipped, 1 todo, 291 s.
+- MEASURED, (i), 11:45 to 11:50 PM MT on ed0ace3c: `node tools/replay.mjs`: 7 of 7 replays equal at every checkpoint and at the end (all of LA1.1). STATED: the rides of the walled levels (3, 5, 6, 8, 9) move with the camera and with the walls; the riders' tables of those levels are made anew once, by their owner, in the walls' trial.
+- NOT MEASURED YET at this entry: the whole `npm test` and `npm run build` on the walls with the hold (running on the scratch union with trial/t37 since 12:08 AM MT; the next entry or the hand-in names it).
+
+THE MANAGER'S ASK (j), rule 7 of addendum 016. MEASURED 11:50 PM to 12:05 AM MT on ed0ace3c (the walls laid, the hold built, D's rules not in): `node /tmp/o-box/hold-diag.mjs LA1.6 20261202` and `LA1.5 20261202`, a measure outside the repo. Each level ridden whole to its Clear by the kept-alive test rider in each of the 4 windows of config/showcase.json, the window's view by the riders' own rule (bots/levels-ride.ts `rideWindows` with src/ui/hud-top.ts `hudTopShareOf` and src/ui/window-rule.ts, text at 100%). Read after each step of the sim: the view, his pivot (state.rider.pos), the fight. The strip's lower side is view.y less half view.h plus base.hudTop times the zoom. Read at ticks, not between them (the scene blends between two ticks: not measured).
+
+The painted knight's reach above his pivot is the knight painter's (its mail of Dec 3, 2026, 11:42 PM MT, MEASURED by it on the painter at 9ea2e911 over the committed pack, in L, the same at every zoom): 1.377 L standing or riding, 1.620 L after a hit or with the aura, 1.692 L in the fall of the death moment. A tick counts for (1) where his pivot is less than the reach under the strip's lower side; counted at each of the three, and the greatest holds the others.
+
+| Level | Window | Ticks | Of them in a fight | (1) ticks above the strip's lower side, field / fight, at 1.692 L | His pivot's least depth under it, field / fight | Locked ticks | Of them the ring fits, fight on | (2) of those, floor under the strip | (3) L between the row's lower side and the strip's at 1.00x (strip less row) |
+|---|---|---|---|---|---|---|---|---|---|
+| LA1.6 | wide | 43,101 | 6,173 | 0 / 0 | 1.860 / 2.966 | 5,593 | 3,292 | 0 | 0.881 (2.594 less 1.713) |
+| LA1.6 | ipad | 41,677 | 4,666 | 0 / 0 | 2.080 / 3.957 | 4,106 | 1,889 | 0 | 1.157 (3.207 less 2.050) |
+| LA1.6 | phoneUpright | 52,506 | 15,578 | 0 / 0 | 1.860 / 6.158 | 15,038 | 0 | 0 | 2.038 (5.957 less 3.919) |
+| LA1.6 | phoneSideways | 42,654 | 5,644 | 0 / 0 | 3.306 / 3.307 | 5,104 | 0 | 0 | 1.073 (2.940 less 1.866) |
+| LA1.5 | wide | 42,682 | 5,651 | 0 / 0 | 1.860 / 1.803 | 5,111 | 5,038 | 0 | 0.881 |
+| LA1.5 | ipad | 43,226 | 6,214 | 0 / 0 | 1.860 / 1.741 | 5,654 | 5,581 | 0 | 1.157 |
+| LA1.5 | phoneUpright | 42,505 | 5,555 | 0 / 0 | 1.860 / 2.832 | 4,975 | 0 | 0 | 2.038 |
+| LA1.5 | phoneSideways | 42,920 | 5,889 | 0 / 0 | 1.864 / 3.402 | 5,329 | 0 | 0 | 1.073 |
+
+- (1): 0 on all 8 rides, in fights and out, at 1.377 L, 1.620 L and 1.692 L alike. The thinnest: 1.741 L of depth against 1.692 L of reach (LA1.5, ipad, in a fight), 0.049 L.
+- (2): 0 on all 8 while the fight is on. "The ring fits" is `ringFit` of the rider on the window's base and the ring's radius (both ways). On both phones no ring of these rides fits at the showcase windows' shares, so the count asks nothing there.
+- (2b), NOT 0 AND NOT THE HOLD: for the 73 ticks after a boss dies the state still holds the ring as locked (stage 'dead') while the camera has let the ring go and goes back to him (src/sim/rider/index.ts, the ring of the camera is none at stage 'dead'; built before this order). In those ticks the ring's floor is under the strip on LA1.6 wide 42 ticks, ipad 49; LA1.5 wide 58 (deepest 5.04 L); LA1.5 ipad 0 there, and 41 ticks past a side edge (LA1.6 wide 8). Put to the lead with my pick: leave it (the fight is over and the ring's wall is down).
+- (3): the strip is base.hudTop of the window's view; the row is `hudRowShare` of src/ui/hud-top.ts times the window's height at 1.00x.
+- UNKNOWN: the same three with D's rules in (the fliers held); with a rider that can die (the fall's 1.692 L is counted, but the kept-alive rider never falls); under Reduce Motion.
+
+B CARRY'S WHOLE RUN ON THE SCRATCH UNION. MEASURED, 11:32 PM to 12:00 AM MT, in a second clone on `scratch/carry-t37` 59754e03add25a70000b1c22b61d1774d7eeb32a (origin/agent/rider-field 5f758333c9a5b122f469ad7da0d495f464a36e12 merged with origin/trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90; never pushed): `nice -n 15 npm test`: 809 files, 807 passed, 2 failed; 12,203 tests, 12,139 passed, 2 failed, 1 expected fail, 52 skipped, 9 todo; 1,679 s; the plan-values check and tsc before vitest passed (vitest ran). `npm run build`: EXIT 0.
+- The 2 reds are time limits (72 s each), with my own rides and the replays running beside the run on the two cores: tests/sim/weapons/censer.real.test.ts "owned at rank 1 from the start > the ride", 87.1 s; tests/sim/weapons/plague_mire.real.test.ts "owned at its evolved form from the start > the ride", 81.1 s. MEASURED again alone, 12:05 to 12:07 AM MT, the same tree: `nice -n 15 npx vitest run` of the two files: 2 files, 8 passed, 0 failed; the four rides 19.2 s to 26.3 s. No fault by the rule of the time limit; a clean whole run is made again if the wait allows.
+
+## Dec 3, 2026, 11:30 PM MT: B WALLS, the field lays the map's walls as solids; the knight stays held by the bounds alone; not yet on the landed main, no whole run yet
+
+The order: the lead's rulings of 10:49 PM MT (the walls' seam, points 1 to 7, the order A then B then D, what a hand-in measures) and 10:51 PM MT (my laying and both picks taken; the two needs of F and D), on the contract's words at agent/integration c51780b3 and 4c236cdb273e3210292e388260702cb4085c78f2. Listed in one trial with D's rules or not at all (the lead's (b)).
+
+- The branch: `agent/rider-field-walls` (one history: it holds `agent/rider-field` 5f758333 whole, so B CARRY is under it). It is apart so that B CARRY can be listed alone; `agent/rider-field` takes it when B CARRY is in. The history on 5f758333: c061f5b1 (the tests, red first), 585057d6 (the laying and the rider's filter), 35da9c03 and 8dfdb922 (the merges of the contract's c51780b3 and 4c236cdb, the trailer on each), 3db0179d (the filter with no condition, A FAULT, mended in the next commit; five of the field's own tests), and the mend (the filter where the state has bounds; tests/sim/rider/bounds.test.ts).
+- What it holds, a line a thing:
+  - `src/sim/field/solids.ts`, `wallsOfMap`: on a walled map a solid of class 'wall' for each bound that is no null, a capsule past the bound with its flat inner face exactly on the bound's line. They come into `state.field.solids` and `field.solidsNear` through `solidsOfCells`. An Open Field lays none. No 'gate' in this cut: a wall is whole through each gate's place (the contract's part 2 (iii)).
+  - Walled Courtyard: four walls, ids courtyard_pillar_count + 0 to 3 in the order of the bounds (x0, x1, y0, y1), each spine past both corners by the wall's depth, so each corner's square is wall too.
+  - Bridge: none across it. Each parapet by stretches of bridge_escape_gate_spacing_L from one gate's middle to the next of that parapet (`bridgeGateX` of maps.ts, which `gatesOf` reads now too), so the later gates fall on the joints; ids cellId(k, -1) north, cellId(k, 1) south.
+  - `touches`: a wall is in the window where its box touches the window's rectangle: a long one by its nearest part, not by its middle (the need of F and D).
+  - `freePlace` leaves the walls to the bounds (`heldIn`), as before the laying: a thing lies against a wall's face with no clearance pad from the wall as a solid.
+  - The rider (`src/sim/rider/index.ts` `solidsAbout` and `ofMapEdge`; `src/sim/rider/way-out.ts` `solidsAbout`): where the state has bounds, a solid of class 'wall' or 'gate' is none of his solids. holdInWalls, freeAt and the camera read `state.field.bounds` as before. HOW THE RIDER IS HELD, in one line: by the bounds, never by the solid. With no bounds in the state a solid of those classes holds him as any solid does: no level lays one so, only a test (see the fault below).
+- MEASURED, red first: tests/sim/field/map-walls.test.ts before the code: 10 of 19 failed; tests/sim/rider/map-walls.test.ts before the filter: 8 of 14 failed (the walls laid and read by him as solids: his trace moved). With the code: the four files of the walls (mine two, the contract's tests/sim/integration/walls.test.ts and tests/sim/contract/walls.test.ts): 50 passed, 0 failed, 1 todo (the contract's).
+- A FAULT OF MINE, found by D (11:28 PM MT) and mended: 3db0179d left the classes 'wall' and 'gate' out of his solids with no bounds in the state too, and tests/sim/enemies/sand-ridges.test.ts l.436 (the land rules': two walls made by the test on a ground with no bounds, the ridge the plug of the doorway between them, read by his way out) went red: 1 failed of 43. My focused run did not hold that folder. The mend is the filter as first built (where the state has bounds). MEASURED after it, 11:30 PM MT: `npx vitest run tests/sim/rider/bounds.test.ts tests/sim/rider/map-walls.test.ts tests/sim/enemies/sand-ridges.test.ts`: 3 files, 61 passed, 0 failed; `npx tsc --noEmit` clean. Its expect is not moved.
+- MY OWN TEST MOVED with the mend, one: tests/sim/rider/bounds.test.ts, "with no bounds in the state no wall holds him, on a Walled Courtyard too". It rode a real Courtyard with the bounds taken from the state and asked that he rides out. The field now lays the yard's wall as a solid, so it asks three things: with the bounds he stands at the wall less his body, as before; with none, the wall as a solid stops him there (to the rounding, and not a body short of it); with none and the walls taken from the field's `solidsNear`, he rides out, as before (the field's own doors are not asked).
+- MEASURED, 20 red controls (`python3 /tmp/o-box/controls-walls.py`, 11:19 PM MT, and 14 to 17, 19 and 20 again on the mend at 11:30 PM MT with the two files above beside the four: one line of the code changed at a time, the four files run, the file put back and compared equal), each red, with the count of tests that failed: (1) freePlace reads the walls as any solid: 1; (2) the depth is another setting: 3; (3) the spine past a corner by r only: 1; (4) the spine stops at the corner: 2; (5) the wall on the ground's side of the bound: 7; (6) the wall's middle on the bound: 7; (7) a wall taken by its middle: 5; (8) the south parapet's joints as the north's: 1; (9) both parapets share ids: 1; (10) the Courtyard's walls from id 0: 2; (11) the Courtyard lays none: 12; (12) the Bridge lays none: 10; (13) the wall's class is 'long': 14; (14) step 5 reads the walls: 6; (15) the way out reads the walls: 2; (16) the way out reads the gates: 1; (17) step 5 reads the gates: 2; (18) one stretch too few at each end of the window: 5; (19) step 5 leaves the walls out with no bounds too: 3; (20) the way out leaves them out with no bounds too: 1 (sand-ridges l.436).
+- MEASURED on 3db0179d's tree (before the mend), 11:10 to 11:14 PM MT: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/data/addenda-settings.test.ts tests/bots/replays.test.ts`: 94 files, 1,388 passed, 0 failed, 30 skipped, 1 todo, 236 s.
+- MEASURED, the stored replays, 11:16 to 11:19 PM MT: `node tools/replay.mjs`: 7 of 7 replays equal at every checkpoint and at the end (3 of replays/, 4 of judged/, all of LA1.1: an Open Field lays nothing).
+- MEASURED, the lead's rides (c), seed 20261202, each ridden whole to its Clear by the kept-alive test rider in the wide window, WITH MY LAYING AND WITHOUT D'S RULES (`node /tmp/o-box/ride-walls.mjs LEVEL 20261202`, a measure outside the repo: it wraps createSim's step as bots/levels-ride.ts does and reads, each tick, every body alive against state.field.bounds, and each body's first place against state.field.solids), 11:22 to 11:27 PM MT:
+
+  | Ride | Tree | Ticks | Bodies | Middle ever past a bound | of them, by body | Born past a bound | Never came in | First seen inside a solid |
+  |---|---|---|---|---|---|---|---|---|
+  | LA1.6, Walled Courtyard | 3db0179d, walls | 42,764 | 5,702 | 28 (599 body-ticks, deepest 4.26 L) | carrion crow swarm 28 | 0 | 0 | 5, each a carrion crow over a pillar; in a wall 0 |
+  | LA1.6 | 5f758333, no walls | 41,553 | 6,246 | 83 (5,088 body-ticks) | crow 50, gargoyle hound 18, crossbowman 8, boar raider 4, rammer 3 | 31 | 1 (a crow) | 0 |
+  | LA1.5, Bridge | 3db0179d, walls | 43,037 | 5,904 | 15 (1,644 body-ticks, deepest 4.05 L) | carrion crow swarm 15 | 15 | 0 | 0 |
+  | LA1.5 | 5f758333, no walls | 43,298 | 5,698 | 54 (5,633 body-ticks) | crow 32, crossbowman 10, hound 9, boar raider 2, rammer 1 | 33 | 2 (crows) | 0 |
+
+  The reading: with the walls laid, no ground body's middle passes a wall and none is shut out, by the enemies' rules as they stand (they read every solid of the field). The carrion crows alone pass: the 28 and the 15 are D's to stop (stopsFlier, fliersSolids). The lead's count "past a wall: 0" is therefore NOT met by my laying alone, as his order (b) foresees. STATED, not measured: that the carrion crow is the one flier of these two levels (read from the body's name; the contract's Enemy holds no word for a flier).
+  The ride of both levels moves with the laying (ticks, bodies, kills): every committed table of a ride of a walled level is the RIDERS' to make again.
+- NOT MEASURED: the whole `npm test` and `npm run build` on this rev. The whole run is made on a scratch union with trial/t37 (the lead's mail of 11:29 PM MT), after B CARRY's.
+- PICKS, new, named as picks, both taken by the lead at 10:51 PM MT:
+  - src/sim/field/solids.ts, `WALL_DEPTH`: the wall's depth = camera_wall_overscan_L (BALANCE-feel.md l.304 and l.306 give the faces and no depth; l.175).
+  - src/sim/rider/index.ts, at `heldByBounds` and `ofMapEdge`: the knight is held by the bounds alone; where the state has bounds the classes 'wall' and 'gate' are none of his solids.
+- Readings said in comments and not marked (the contract's part 2 settles them): the Courtyard's spine past a corner by the depth ("by its r or more"); the Bridge's joints at the gates' middles; the ids by place.
+- NOT DONE: no 'gate' is laid (the later cut); the field's own doors `walls()` and `gates()` stand as they were; `freePlaceAlong` does not leave the walls out (STATED: its one caller asks it on an Open Field).
+- MY OWN TESTS MOVED, five, and why: tests/sim/field/pillars.test.ts, walls.test.ts, court-ride.test.ts, bridge.test.ts and solids.test.ts each read every solid of a Courtyard or a Bridge as a pillar or a prop of the ground. Each now sets the class 'wall' apart and asks of the rest what it asked before (court-ride also asks that walls are there: more than none). What the walls themselves owe is held by tests/sim/field/map-walls.test.ts. No expect of another owner's test moved.
+
 ## Dec 3, 2026, 10:55 PM MT: B CARRY, the rider's side of the door that moves the knight (O885); not yet on the landed main
 
 The order: the lead's mail of 10:33 PM MT (the door, rulings (a) (b) (c)), the contract's words at agent/integration 18918e446757b0da6e67b0f3b441e98b1f28222b, the lead's rulings of 10:48 PM MT ("the door's free place is YOUR freeAt"; "wayOut while a carry stands: NULL ... a PICK of the lead") and of 10:51 PM MT ("hand it in for t38 as a rev that holds 18918e44... by a merge, listed after the CONTRACT's rev, with its own whole run on the landed main after my landing mail").

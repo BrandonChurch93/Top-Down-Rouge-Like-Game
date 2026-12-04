@@ -2,6 +2,211 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 10:38 AM MT: the gates landed; main c4e49921 merged; the final sha for the larger trial
+
+THE LEAD, 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the larger trial's
+list (it names PACKS 061594d5) closes at 11:15 AM MT; "EVERY OWNER of a listed rev: merge this main into it,
+tsc, your quick list alone, and mail me the FINAL FULL SHA by the close, with one line on whether it moves a
+stored ride. A whole run is asked only where this mail says so" (none is asked of this rev).
+MERGED, 10:30 AM MT: 6bd66005e58d3216e7997f56d3ad9224dbf1954d = 2fe892d8 + main c4e49921, no conflict, never
+rebased. The ledger made anew: no file moved (240 pictures, peak 219.1 MB of 300 MB).
+MEASURED on 6bd66005's tree, node_modules a real folder of the clone, each alone:
+- tsc 0; the quick list 19 files, 106 tests passed, 0 failed (10:31 AM MT).
+- `npm run build` exit 0, then `npm run seams`, 10:31:26 to 10:38:09 AM MT: 7 commands, 7 passed, 0 failed;
+  388.5 s (lost-context 47.1 s, picture-memory 250.0 s, stand-in 77.6 s).
+NO WHOLE RUN on this main (not asked). The last whole run of this code is on bedcd39f (the walls' main
+878347f4), 7:18:54 to 7:45:32 AM MT: 884 files passed, 0 failed; 13,218 tests passed (the entry below).
+IT MOVES NO STORED RIDE: over main it holds ten files of tests/doorways/, src/app/doorways/seams.json (seam
+8's words and proofs; no file of code or of tests names it: MEASURED by `git grep` on this head, which finds
+kit/PROGRESS.md alone) and this file: MEASURED by diff against main c4e49921. No path under src/ but that one,
+none under replays/, judged/ or src/data/.
+PICKS: 0.
+
+## Dec 4, 2026, 7:52 AM MT: the walls landed; main 878347f4 merged; the whole run and the seams on the union
+
+THE LEAD, 4:46 AM MT: "PACKS 061594d5d892f1b3b4d08ab329f840b4540059ef TAKEN for t39; no merge of main's record
+files is wanted under it." THE LEAD, 7:17 AM MT: the walls are landed, main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703; "merge origin/main now"; for t39 "when I name the gates-landed main,
+each owner merges it, runs tsc and its quick list alone, and mails the final full sha."
+MERGED, 7:18 AM MT: bedcd39f7115ee3d394d900a99e962224c099ca5 = 061594d5 + main 878347f4, no conflict, never
+rebased (the merge's message was written anew once before its push; nothing pushed was moved). The ledger made
+anew: no file moved (240 pictures, peak 219.1 MB of 300 MB).
+MEASURED on bedcd39f's tree, node_modules a real folder of the clone:
+- tsc 0; the quick list 19 files, 106 tests passed, 0 failed (7:18 AM MT).
+- `npm test`, niced, alone (nothing of mine beside it; no read of its log before its end), 7:18:54 to 7:45:32
+  AM MT: exit 0: 884 test files passed, 0 failed; 13,218 tests passed, 0 failed, 51 skipped, 12 todo, 6
+  expected fail.
+- `npm run build` exit 0, then `npm run seams`, alone, 7:45:36 to 7:52:14 AM MT: 7 commands, 7 passed, 0
+  failed; 383.5 s (lost-context 47.1 s, picture-memory 247.0 s, stand-in 75.3 s).
+THE LEAD'S POINT 10 of 7:17 AM MT (pictures carried from references/ or research/), answered 7:19 AM MT: none;
+agent/packs over main holds tests/doorways/, src/app/doorways/seams.json and this file alone (MEASURED by diff:
+0 picture files) and does not hold agent/world-kit 78b3b5b8 (MEASURED by ancestry). Ended by the lead's mail of
+7:23 AM MT; nothing of it touches this branch.
+NOT HANDED IN ANEW: 061594d5 stands taken for t39; the final sha comes at the gates-landed main (merge, tsc,
+the quick list alone).
+PICKS: 0.
+
+## Dec 4, 2026, 4:42 AM MT: T38 landed; main 20f1bbd5 merged; the whole run on the union; handed in for t39
+
+THE LEAD, 4:10 AM MT: T38 is landed, main 20f1bbd537436b05142e0382ac900c2ad0f3337e (it holds PACKS 3b488c61:
+MEASURED by ancestry); "A hand-in is a full sha in its owner's own mail, with a whole run on a union with THIS
+main."
+MERGED, 4:10 AM MT: 31598ea8fef9d9828c9bfb67269f210cf96ed23c = b0b1a4a1 + main 20f1bbd5, no conflict, never
+rebased. The ledger made anew (`node src/app/doorways/picture-memory.mjs`): no file moved; 240 pictures, peak
+219.1 MB of 300 MB (the base 140.3 MB, the kept bytes 7.5 MB, LA1 71.2 MB; the menus 55 pictures, 28.2 MB).
+MEASURED on 31598ea8's tree, node_modules a real folder of the clone (the lead's rule 8):
+- tsc 0; the quick list 19 files, 106 tests passed, 0 failed (4:10 AM MT).
+- `npm test`, niced, alone (one `date` and one read of the log's tail at 4:27 AM MT; the scratch /tmp/t38s lay
+  idle), 4:11:06 to 4:34:39 AM MT: exit 0: 868 test files passed, 0 failed; 12,875 tests passed, 0 failed, 51
+  skipped, 9 todo, 6 expected fail. tests/world/kit/ui_kit.icon.test.ts (the lead's point 9) did not red.
+- `npm run build` exit 0, then `npm run seams`, alone, 4:34:49 to 4:41:24 AM MT: 7 commands, 7 passed, 0
+  failed; 381.9 s (lost-context 46.5 s, picture-memory 246.1 s, stand-in 75.7 s with its new line 6; its PASS
+  lines were not counted in this run, exit code 0).
+WHAT THE REV HOLDS OVER MAIN 20f1bbd5 (tests/doorways/ and src/app/doorways/seams.json alone, and this file):
+- 81f8a677 (O1008): the three played checks take any screen of LIVE_SCREENS (src/ui/flow.ts, read by name),
+  asked by the screens' agent; green alone and, on scratches, with its ca3228f6 and 7463b135.
+- ca54d1ce (O619): the stand-in check's line 6 (no painted frame holds the menus' pictures and a land's
+  together), its judging held by a test of its own, a test of the run under Mount won, seam 8's words.
+It needs no other agent's sha. The gate's time: seam 8's same command (75.7 s here; 73.0 to 84.9 s before).
+O732, WHAT IS LEFT AFTER 3b488c61 (asked by the mapper, 4:31 AM MT; the rev is on main with T38): nothing of
+mine to build. NOT DONE and not mine to do alone: (1) the check plays the Main menu after a ride left by Pause,
+Leave, End the run (the Defeat screen stands), Main menu; a menu after a ride WON (the Victory's road) is NOT
+PLAYED by the clock (no won ride is played on a page opened as a person opens it); (2) the Upgrades, the Defeat
+screen's other way out, holds no picture of a size the count can tell: the check proves nothing there; which
+other screens the count is blind on is UNKNOWN; (3) a real card and a phone: UNKNOWN until Brandon plays.
+O619, WHAT IS LEFT: a second land beside the first (waits on a second land's sheets); Mount won on the built
+page (NOT PLAYED; held by tests/doorways/mount-won-hold.test.ts on the game's own states); a phone (Brandon's).
+PICKS: 0.
+
+## Dec 4, 2026, 3:56 AM MT: O619, "a land loaded under" a menu: measured, a line of the stand-in check, a test of Mount won; the screens' 7463b135 played
+
+THE LEAD'S ORDER, 3:19 AM MT (OWED 48: O619 waits on nothing). My line back, 3:22 AM MT: of the row's three
+leftovers (b) "a land loaded under Mount won" is mine and first; (a) "a second land beside the first" waits on a
+second land's sheets under public/ (only LA1 ships: MEASURED in pipeline/PICTURE-MEMORY.tsv on main 43ae4af6,
+groups base 177, menus 54, LA1 2); (c) a phone is Brandon's device.
+WHAT THE QUESTION IS: the ledger's peak is the base, the kept bytes and the HEAVIER of the menus and a land,
+never both. A page that held the menus' pictures and a land's at once would hold more than the ledger says
+(base 139.6 + kept 7.1 + menus 27.1 + LA1 71.3 = 245.1 MB against the ledger's 218.0 MB; a sum of the ledger's
+own numbers, not a measure).
+READ: src/app/game.ts asks the menus' pictures only where no run stands (`refresh`: `if (core.state() ===
+null)`) and tells the kit `run` at a run's beginning (`core.onRun`), where the land is begun (src/app/world.ts).
+MEASURED FIRST, by a probe (a copy of the stand-in check with the count added, not committed), the wide window,
+main 43ae4af6's built page: 0 frames of 38 and of 29 held both; the page's own count, kept at every upload,
+peaked at 117.8 and 122.1 MB, the same as its heaviest painted frame (so nothing between two frames stood
+higher).
+CUT, ca54d1cee6e4b701c9c5af519e412505554772d6 (5476abf6 + one commit):
+- tests/doorways/stand-in-check.mjs, LINE 6: at every painted frame the lands' own textures are counted beside
+  the menus' (told by the sizes no other picture has: 4096x4060 and 1094x1094 are LA1's alone, MEASURED); from
+  a ride's first press to the menu after it no frame may hold both, and the land's must have been seen held
+  (else the line proves nothing and is red). One line more before the windows: the ledger holds lands' pictures
+  the count can tell. No other line changed.
+- tests/doorways/held-together.mjs (new, with .d.mts) and its test (3 tests, 60,000 ms): the judging on made
+  rows; a frame without a count is a throw. RED FIRST, MEASURED 3:24 AM MT: 1 file failed (no module), then 3
+  passed.
+- tests/doorways/mount-won-hold.test.ts (new, 2 tests, RIDE_MS 240,000; each about 1.1 s here): a whole first
+  level ridden as tests/app/mount-road.test.ts rides it; a run stands under Mount won over a lord's Victory and
+  under the Victory it returns to, until Mount won's CONTINUE; none stands under Mount won from Main's VIEW
+  VICTORY. GREEN AT ITS FIRST RUN: it holds what stands; no red was made (the road is the screens').
+- src/app/doorways/seams.json: seam 8's words and proofs.
+MEASURED on ca54d1ce's tree (main 43ae4af6's code), 3:25 to 3:29 AM MT: the stand-in check 54 PASS, 0 FAIL (45
++ 1 + 8): in each window and ride 0 of 27 to 34 frames held both, 7 to 17 held the land's, 10 to 19 the menus';
+THE RED CONTROL of the wired line (the menus' sizes counted as a land's too; a copy, not committed; the wide
+window): 2 FAIL, exit 1 (11 of 36 and 20 of 31 frames); tsc 0; the quick list 19 files, 106 tests passed, 0
+failed.
+MEASURED on a scratch, never pushed: 5842bb40 = origin/trial/t38 aeaaa6a4 + 81f8a677 + ca54d1ce, no conflict.
+`npm test`, niced, alone (one `date` and one read of the log's tail at 3:50 AM MT), 3:29:46 to 3:53:07 AM MT:
+exit 0: 868 test files passed, 0 failed; 12,875 tests passed, 0 failed, 51 skipped, 9 todo, 6 expected fail.
+Then, alone, 3:53 to 3:54 AM MT: build exit 0; the stand-in check 54 PASS, 0 FAIL (0 of 28 to 33 frames held
+both).
+SO, O619 (b): under Mount won over a lord's Victory a land IS held (the run stands), the menus' pictures are
+not; the ledger's peak counts exactly that. On the page the rule is measured on the roads the check walks.
+NOT PLAYED on the page: Mount won itself (no ride of a lord's level is carried as a replay). UNKNOWN: a second
+land, a real card, a phone. The frames are few on the software card (27 to 38 a ride).
+THE SCREENS' 7463b135 (its mail of 3:23 AM MT: the lesson cut short comes again; my sight 1 was its fault,
+mended red first, STATED by it). Scratch ddfbca23 = b263ada4 + 7463b135, never pushed, built there. MEASURED
+3:23 to 3:25 AM MT: stand-in 45 PASS, 0 FAIL, Pause pressed on `teach_captions/teach_ride` in BOTH rides of each
+window; lost-context 21 PASS, 0 FAIL (`teach_captions` at step 266, `pause` at the loss, step 273). NOT ALONE: a
+one-file vitest ran twice beside the stand-in check. Told to it, 3:30 AM MT.
+THE MAPPER, 3:26 AM MT (OWED 49): row O1008 is 81f8a677's hand-in at T38's landing.
+NOT HANDED IN: the wait rule holds; ca54d1ce holds 81f8a677; at the landing mail: merge, tsc, the quick list,
+the full sha by mail.
+PICKS: 0.
+
+## Dec 4, 2026, 3:14 AM MT: the three played checks on the screens' rev of the ride's lesson (ca3228f6)
+
+The screens' agent mailed its sha at 3:08 AM MT: origin/agent/screens ca3228f609b61a6d8fff4dc5419cfb8ee0eafb49
+(STATED by it: pushed, not handed in; 4 tests of the binder's file wait on another agent's mend, none of mine).
+SCRATCH, never pushed: b263ada4 = 610123e0 (origin/trial/t38 aeaaa6a4 + PACKS 81f8a677) + ca3228f6, no
+conflict; built there, exit 0. MEASURED, one at a time, nothing beside, 3:08 to 3:12 AM MT:
+- lost-context check: 21 PASS, 0 FAIL. The first ride stood on `teach_captions` at step 276; at the loss (step
+  283) the screen is `pause`, the rules' last input `background`; after one fresh press the steps go 283 to 627
+  and 3 of 3 checkpoints equal the headless twin's. The tightened line (none of the live screens at the loss) is
+  so measured on the lesson's screen.
+- stand-in check (with `trace`): 45 PASS, 0 FAIL. Pause was pressed on `teach_captions/teach_ride` in the first
+  ride of each of the four windows, on `hud/hud_wave` in the second.
+- self-pause probe (2 rides a window, 10 s): every ride begins on `teach_captions`; 3 of 8 rides laid Pause with
+  no press (wide ride 2 at 4.23 s, ipad ride 2 at 2.55 s, phoneUpright ride 1 at 3.55 s; longest frame gaps 500
+  to 967 ms: the stall rule on the software card, the lead's question as before).
+SIGHTS told to the screens' agent (3:13 AM MT), no fault claimed: (1) a first ride left by Pause about 2.5 s in
+(the lesson not shown out) is followed by a second ride, begun through the menus, that opens on `hud` with no
+lesson; (2) with no steer the lesson still stood after 10 s by the clock (157 to 231 steps on the software
+card).
+NOT MEASURED on b263ada4: no whole run, no tsc (the rev is the screens' to hand in; its own 4 reds are STATED
+by it). UNKNOWN: a real card, a phone.
+ANSWERS the 3:02 AM entry's UNKNOWN: 81f8a677 and ca3228f6 are green together on the three; 81f8a677 is green
+alone.
+
+## Dec 4, 2026, 3:02 AM MT: the played checks take any live screen (asked by the screens' agent); a candidate for t39
+
+ASKED, 2:24 AM MT, by the screens' agent (G): its rev of the ride's lesson (TEACH FLOW, not pushed then) makes a
+first ride from the Title stand on `teach_captions` before `hud`; my played checks named `hud` alone.
+CUT, 81f8a677f7e33be2ba42143a3029da0b72943c58 (478dadd4 + one commit, tests/doorways/ alone):
+- tests/doorways/live-screens.mjs (new, with its .d.mts): reads the list `LIVE_SCREENS` of src/ui/flow.ts from
+  its text by the list's name (a node check cannot import that file); no id is typed. A text without the list,
+  an empty list or one that holds anything but plain ids throws aloud.
+- tests/doorways/live-screens.test.ts (new, 3 tests, READ_MS 60,000): the reading is the export, id for id and
+  in order; the three refusals. RED FIRST, MEASURED 2:25 AM MT: 1 file failed (the module not there), then 3
+  passed.
+- stand-in-check.mjs: Pause is pressed on whichever live screen is laid (a road's step may name several screens
+  of which any one will do). No line of the proof changed.
+- lost-context-check.mjs: TIGHTENED: at the loss the screen is none of the live screens (before: not `hud`).
+- self-pause-probe.mjs: the ride begins at the first live screen laid.
+MEASURED on 81f8a677 (main 43ae4af6's code, where a ride stands on `hud`), 2:26 to 2:29 AM MT, one at a time:
+lost-context 21 PASS, 0 FAIL ("the screen is pause, none of the live ride's"); stand-in 45 PASS, 0 FAIL; the
+probe ran (1 ride a window, 5 s: Pause laid with no press in 2 of 4 rides, on the software card; a sight, no
+line of a proof); tsc 0; the quick list 17 files, 101 tests passed, 0 failed.
+MEASURED on a scratch, never pushed: 610123e0 = origin/trial/t38 aeaaa6a4 (holds PACKS 3b488c61) + 81f8a677,
+no conflict. `npm test`, niced, alone (the log read once by a grep, 2:47 AM MT), 2:30:45 to 2:54:13 AM MT: exit
+0: 866 test files passed, 0 failed; 12,870 tests passed, 0 failed, 51 skipped, 9 todo, 6 expected fail. Then,
+alone, 2:54 to 3:01 AM MT: `npm run build` exit 0; `npm run seams` PASS, 7 of 7, 387.8 s (picture check 248.1 s,
+stand-in 76.7 s, lost-context 46.3 s, context page 12.1 s, hidden page 3.4 s, hostcheck 1.0 s, touch wordings
+0.1 s). SIGHT on that scratch: the ledger is current; 240 pictures, peak 219.1 MB of 300 MB (base 140.3 MB,
+kept 7.5 MB, LA1 71.2 MB; the menus 55 pictures, 28.2 MB): 80.9 MB left.
+UNKNOWN until the screens' sha is mailed: the three on a ride that stands on `teach_captions` (to be played on
+a scratch of it). No red control of the tightened line was made: no build here leaves a live screen standing at
+a loss.
+ORDER, told to G (2:30 AM MT, low): mine is green without its rev; it can land before or with it.
+NOT HANDED IN: the wait rule holds; at T38's landing mail: merge the landed main, tsc and the quick list, the
+full sha by mail.
+PICKS: 0.
+
+## Dec 4, 2026, 1:55 AM MT: PACKS 3b488c61 handed in, rev 29 of t38's list; its whole run
+
+HANDED IN, 1:32 AM MT: PACKS 3b488c61f5701c0d33c02070671f1e5e3c05765f (the entry below is its tree's; the sha
+that entry left to the mail is this one). In t38's list as rev 29 of 33 (the lead, 1:53 AM MT; the trial runs on
+main f7132890 = 43ae4af6 with addenda 017 and 018).
+MEASURED on 3b488c61 (holds main 43ae4af6), niced (nice -n 15), alone, 1:31:54 to 1:54:29 AM MT: `npm test` exit
+0: 807 test files passed, 0 failed; 12,105 tests passed, 0 failed, 51 skipped, 9 todo, 1 expected fail; tsc 0
+inside it; vitest's own time 1,347.55 s. ALONE: no run, build or check beside it; I read its log twice by a grep
+(1:40 and 1:48 AM MT). The count is the one the lead named for the landed main (807 files, 12,105 passed): the
+rev adds no test. Mailed to the lead at 1:55 AM MT, inside the count's window (until 2:07 AM MT).
+SAID STRAIGHT: the commit's title of 3b488c61 says "every test"; two tests of tests/doorways/phone.test.ts that
+neither step the core nor read a file stand on vitest's default. Told to the lead with my pick (leave them).
+THE WAIT RULE NOW (the lead, 1:53 AM MT): nothing more for t38; trial/t38 is merged only on a scratch that is
+never pushed; at the landing mail (not before about 3:25 AM MT): merge the landed main, tsc and the quick list,
+the full sha with both counts named by tree. pipeline/PICTURE-MEMORY.tsv is a file the landing makes anew: a rev
+of mine that touches it keeps the old rule (a whole run on the merge).
+
 ## Dec 4, 2026, 1:32 AM MT: T37 landed; main 43ae4af6 merged; O732's row and the named limits for t38
 
 MERGED: origin/main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37 landed, the lead 1:22 AM MT) into agent/packs,

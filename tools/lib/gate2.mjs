@@ -389,24 +389,57 @@ export function capsOfData(settings, rows = CAP_ROWS, kinds = CAP_KINDS) {
  */
 export function capsSeen(record, from) {
   const out = [];
-  for (const c of Array.isArray(record?.caps) ? record.caps : []) out.push({ row: c?.row, kind: c?.kind, highest: c?.highest, cap: c?.cap, level: c?.level ?? null, from });
+  for (const c of Array.isArray(record?.caps) ? record.caps : []) {
+    /** @type {{ row: any, kind: any, highest: any, cap: any, level: any, from: any, laid?: any, laidLevel?: any, ofBoss?: any, parts?: any }} */
+    const seen = { row: c?.row, kind: c?.kind, highest: c?.highest, cap: c?.cap, level: c?.level ?? null, from };
+    // The bodies the director lays: carried only by a record that has the field (null there: no step of the kind).
+    // PICK (the riders' mail of Dec 4, 2026, 1:45 AM MT: the record of main 43ae4af6 holds the same count as
+    // `director`, with `directorLevel`, and their rev for t39 names it `laid`; "a reader of laid ?? director
+    // reads both records"): `director` is read where the row has no `laid`, until the riders' rev lands.
+    if (c && Object.hasOwn(c, 'laid')) Object.assign(seen, { laid: c.laid, laidLevel: c.laidLevel ?? null });
+    else if (c && Object.hasOwn(c, 'director')) Object.assign(seen, { laid: c.director, laidLevel: c.directorLevel ?? null });
+    // Of `highest`, the bodies of the boss and the parts, where the record says them (addendum 017, rules 2 and 3).
+    if (c && Object.hasOwn(c, 'ofBoss')) seen.ofBoss = c.ofBoss;
+    if (c && Object.hasOwn(c, 'parts')) seen.parts = c.parts;
+    out.push(seen);
+  }
   return out;
 }
 
 /**
- * M6 at Phase 2: the test scene as before, and for each row and each kind of cap the highest count of
- * enemies alive that the riders saw, beside the cap.
+ * M6 at Phase 2: the test scene as before, and for each row and each kind of cap two counts the riders saw:
+ * the highest count of the bodies the director lays, which is judged against the cap, and the highest count of
+ * all bodies alive, which is printed beside it and judged by nothing.
  * PICKS (kit/07-QUALITY-BAR.md l.38, row M6, "the highest count seen in each window beside its cap"; the lead's
  * ruling of Dec 3, 2026, 12:27 AM MT, M6: "for the rows computer, ipad and phone, ordinary and event"): the
  * counts are read from the field `caps` of the riders' records of this run (the run of M5 and the ride of the levels);
  * the cap a record names must be the data's setting of that name; a row and kind no record measured reads
  * NOT BUILT while no record carries the field at all, and FAIL once one does.
- * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number | null, cap: number, level: string | null, from: string }[] }} m
+ * PICKS (the manager's BUILD-41B of Dec 4, 2026, 1:08 AM MT, 2 (b), as the lead mailed it at 1:12 AM MT: "THE
+ * GATE prints BOTH counts (all bodies alive; the bodies the director lays) and JUDGES THE DIRECTORS against the
+ * cap of the row the window takes; the verdict by the letter is dropped"): the director's count is the field
+ * `laid` of the same row of `caps` (its level `laidLevel`, else the row's `level`), a name of this reader's
+ * until the riders say theirs; while no record carries `laid` the line reads NOT BUILT, owed by the riders,
+ * with all bodies printed and nothing judged by them; once one record carries it, a row and kind without it is
+ * not measured and red. A `laid` over the `highest` of its own record is a fault of the record.
+ * kit/addenda/017-the-bodies-a-cap-counts.md, rule 4, says the same: "M6 is read of the director's count. The
+ * gate and the riders' table print both counts, the director's and every body alive, and judge the director's."
+ * PICK (the same addendum, rule 4: all bodies over the cap are "no fault of M6 where rules 2 and 3 account for
+ * all of what is over"; the record names of its highest count the bodies of the boss, `ofBoss`, and the parts,
+ * `parts`, and no helper apart): where all bodies pass the cap the line says by how many and prints the two
+ * numbers the record gives; the reader judges nothing by them, the account is read by a person.
+ * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number | null, laid?: number | null, laidLevel?: string | null, ofBoss?: number | null, parts?: number | null, cap: number, level: string | null, from: string }[] }} m
  */
 export function readM6(m) {
   const faults = [];
   const parts = [];
   const unmeasured = [];
+  const at = (level) => (level ? ` (${level})` : '');
+  const carried = m.seen.some((s) => s.laid !== undefined);
+  // All bodies over the cap: by how many, and what the record says of them (the boss's bodies, the parts).
+  const over = (top, cap) => (top.highest > cap
+    ? `, ${top.highest - cap} over the cap${isCount(top.ofBoss) && isCount(top.parts) ? `, of them the boss's ${top.ofBoss} and parts ${top.parts}` : ''}`
+    : '');
   if (!m.scene.ok) faults.push('the test scene does not hold its cap');
   for (const row of Object.keys(m.caps)) {
     for (const kind of Object.keys(m.caps[row])) {
@@ -421,11 +454,21 @@ export function readM6(m) {
       const top = of.reduce((a, b) => (b.highest > a.highest ? b : a));
       const otherCap = of.find((s) => s.cap !== cap);
       if (otherCap) faults.push(`${row} ${kind}: ${otherCap.from} holds the cap ${otherCap.cap} where ${name} is ${cap}`);
-      if (top.highest > cap) faults.push(`${row} ${kind}: ${top.highest} alive passes ${name} ${cap}${top.level ? ` (level ${top.level})` : ''}`);
-      parts.push(`${row} ${kind} ${top.highest} of ${cap}${top.level ? ` (${top.level})` : ''}`);
+      // All bodies alive are printed and judged by nothing; the director's are judged against the cap.
+      if (!carried) { parts.push(`${row} ${kind}: the director's not in the record; all bodies ${top.highest}${at(top.level)}, the cap ${cap}`); continue; }
+      const lays = of.filter((s) => s.laid !== null && s.laid !== undefined);
+      if (lays.length === 0) { unmeasured.push(`${row} ${kind}, the director's`); continue; }
+      const badLaid = lays.find((s) => !isCount(s.laid));
+      if (badLaid) { faults.push(`${row} ${kind}: ${badLaid.from} gives no whole count of the director's`); continue; }
+      const more = lays.find((s) => s.laid > s.highest);
+      if (more) faults.push(`${row} ${kind}: ${more.from} says ${more.laid} laid by the director where ${more.highest} bodies are alive`);
+      const topLaid = lays.reduce((a, b) => (b.laid > a.laid ? b : a));
+      const laidAt = topLaid.laidLevel ?? topLaid.level;
+      if (topLaid.laid > cap) faults.push(`${row} ${kind}: ${topLaid.laid} laid by the director passes ${name} ${cap}${laidAt ? ` (level ${laidAt})` : ''}`);
+      parts.push(`${row} ${kind}: the director's ${topLaid.laid} of ${cap}${at(laidAt)}; all bodies ${top.highest}${at(top.level)}${over(top, cap)}`);
     }
   }
-  const text = `${m.scene.text}; the riders, highest count of enemies alive beside the cap of the row: ${parts.length ? parts.join('; ') : 'none measured'}` +
+  const text = `${m.scene.text}; the riders, a row and a kind of cap: the highest count of the bodies the director lays beside the cap, which is judged, and of all bodies alive, which is judged by nothing: ${parts.length ? parts.join(' | ') : 'none measured'}` +
     `${unmeasured.length ? `; not measured: ${unmeasured.join(', ')}` : ''}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
   if (faults.length) return { state: 'FAIL', text };
@@ -434,6 +477,7 @@ export function readM6(m) {
       ? { state: 'NOT BUILT', text: `not built: no record of the riders carries the counts by row (the field \`caps\`); ${text}. Owner: the riders (H2)` }
       : { state: 'FAIL', text };
   }
+  if (!carried) return { state: 'NOT BUILT', text: `not built: no record of the riders carries the count of the bodies the director lays (the field \`laid\` of \`caps\`); ${text}. Owner: the riders (H2)` };
   return { state: 'PASS', text };
 }
 
@@ -1124,6 +1168,62 @@ export function readJudged(m) {
 }
 
 // ===================================================================================================
+// M15: the search for a key or a password in one tracked text.
+// ===================================================================================================
+
+/** The kind of the last pattern: a name that reads as a secret's, set to a quoted value. */
+export const KEY_SET_TO_VALUE = 'a password, secret, token or key set to a value';
+
+/**
+ * The kinds of secret the gate searches a tracked text for, each with its pattern. Each pattern is written so
+ * that its own source text does not match it. The last one keeps the quoted value as its group 1.
+ */
+export const KEY_PATTERNS = [
+  ['a private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+  ['a GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/],
+  ['an API key of the sk- kind', /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{32,}\b/],
+  ['an AWS access key', /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
+  ['a Slack token', /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/],
+  ['a Google API key', /\bAIza[0-9A-Za-z_-]{35}\b/],
+  ['a Perplexity API key', /\bpplx-[A-Za-z0-9]{40,}\b/],
+  ['an address with a password in it', /\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@'"]+:[^\s/@'"]{3,}@[A-Za-z0-9.-]+/],
+  [KEY_SET_TO_VALUE, /\b(?:pass(?:word|wd)?|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)["']?\s*[:=]\s*["']([A-Za-z0-9+/_\-.=]{12,})["']/i],
+];
+
+/**
+ * The first secret of each kind in one text: its kind and its line.
+ *
+ * PICK (kit/07-QUALITY-BAR.md l.47, M15: "No key or password is tracked"; the line does not say what reads as
+ * one). The search stays as wide as it was: a name that reads as a secret's (pass, secret, token, a key) set
+ * to a quoted value of twelve letters or more. A hit of that last kind is dropped only where the quoted value
+ * is a name of the data (a key of src/data/settings.json, given here as `names`): the name of a setting is
+ * public and is no secret, and the search goes on past it to the next. MEASURED on main 20f1bbd5, Dec 4, 2026:
+ * the constant PASS of the boss's file src/sim/boss/marksman-la7.ts, set to the data's name
+ * courtier.arch_pass_s, read as a password and M15 was red by it. The other way, a bare `pass` no longer read
+ * as a secret's name, narrows the search and is not taken.
+ * @param {string} text
+ * @param {Set<string> | null} [names] the names of the data's settings
+ * @returns {{ what: string, line: number }[]}
+ */
+export function keysIn(text, names = null) {
+  const hits = [];
+  const lineOf = (index) => text.slice(0, index).split('\n').length;
+  for (const [what, re] of KEY_PATTERNS) {
+    if (what !== KEY_SET_TO_VALUE) {
+      const m = re.exec(text);
+      if (m) hits.push({ what, line: lineOf(m.index) });
+      continue;
+    }
+    for (const m of text.matchAll(new RegExp(re.source, `${re.flags.replace('g', '')}g`))) {
+      if (names && names.has(m[1])) continue;
+      hits.push({ what, line: lineOf(m.index) });
+      break;
+    }
+  }
+  return hits;
+}
+
+// ===================================================================================================
 // The last line.
 // ===================================================================================================
 
@@ -1138,10 +1238,12 @@ export function summary2(lines, words) {
   const notBuilt = ids('NOT BUILT');
   const notGreen = [...ids('NOT GREEN'), ...ids('NOT CHECKED')];
   const notDue = ids('NOT DUE');
-  const red = failed.length + notBuilt.length + notGreen.length;
-  const line = `gate: phase 2, ${words.checks}: ${failed.length ? 'FAIL' : notBuilt.length ? 'NOT BUILT' : notGreen.length ? 'NOT GREEN' : 'PASS'}` +
+  // Not run on this main (PLAY, whose proof another makes): red, and named apart.
+  const notRun = ids('NOT RUN');
+  const red = failed.length + notBuilt.length + notGreen.length + notRun.length;
+  const line = `gate: phase 2, ${words.checks}: ${failed.length ? 'FAIL' : notBuilt.length ? 'NOT BUILT' : notGreen.length || notRun.length ? 'NOT GREEN' : 'PASS'}` +
     ` (${red} red of ${lines.length} lines)` +
-    `; fail: ${failed.join(', ') || 'none'}; not built: ${notBuilt.join(', ') || 'none'}; not green: ${notGreen.join(', ') || 'none'}` +
+    `; fail: ${failed.join(', ') || 'none'}; not built: ${notBuilt.join(', ') || 'none'}; not green: ${notGreen.join(', ') || 'none'}${notRun.length ? `; not run: ${notRun.join(', ')}` : ''}` +
     `; pass: ${ids('PASS').join(', ') || 'none'}${notDue.length ? `; not due: ${notDue.join(', ')}` : ''}; ${words.rest}`;
   return { line, code: red ? 1 : 0 };
 }
