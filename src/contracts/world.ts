@@ -246,11 +246,23 @@ export interface WorldItem {
    * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
    * knight's facing of the same tick; 1 on every other shape.
    * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
-   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S), with `endAt`
-   * the last tick it was in the list and `t` 1: a painter fades it by `sink.now` less `endAt`. `endAt` is
-   * absent while it is in the list. `liveAt` is absent.
+   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but one sort
+   * (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its last is listed on the very
+   * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
+   * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
+   * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
    */
   readonly shape?: string | undefined;
+  /**
+   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
+   * `endAt` is the last tick it was in the RULES' list; this is the end of the time the scene lists it on,
+   * whichever length of the scene's that is, so a painter reads a kept shape's life from the item and knows
+   * no length of the scene's: the share of its kept time that is spent is `sink.now` less `endAt` over
+   * `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`. Never before `endAt`; where the two are
+   * one tick the kept time has no length and is spent whole (a reader divides by nothing). Absent while the
+   * shape is in the rules' list, and on every other kind.
+   */
+  readonly keptUntil?: number | undefined;
   /**
    * kinds hazard and warning: the kind of the printed footprint the mark is drawn from, as the rules' contract
    * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
