@@ -1,0 +1,21 @@
+{
+  "what": "The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: `shown` while the menus stand with every screen shown, `ride` in a ride begun after that. Made by `node tests/doorways/picture-memory-check.mjs --write` on the built page; never edited by hand. pipeline/PICTURE-MEMORY.tsv counts the heaviest window of each state.",
+  "windows": {
+    "wide": {
+      "shown": 35508244,
+      "ride": 33148948
+    },
+    "ipad": {
+      "shown": 56789012,
+      "ride": 53905428
+    },
+    "phoneUpright": {
+      "shown": 35197448,
+      "ride": 33624584
+    },
+    "phoneSideways": {
+      "shown": 57298952,
+      "ride": 55726088
+    }
+  }
+}
