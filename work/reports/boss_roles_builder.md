@@ -36,7 +36,7 @@ beat's first tick and fills to the tell's end); `lands` (a neutral `also` mark o
 tells ground to come: the lock counts it in its one way-out check). Of a `Ground`: `told` (laid live on
 the tick it is answered, only on a place told: HOOK 2, below); `mark` (the footprint's family, one word for
 all its marks), `shared` (its `once` marks share one hit), `travels` (its last mark goes along its lane, as
-a roll or as a shot): THE DOORS AFTER HOOK 2, below.
+a roll or as a shot; a list of ways: one for each of its last marks, AFTER HOOK 3 below): THE DOORS AFTER HOOK 2, below.
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
@@ -48,6 +48,49 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## AFTER HOOK 3 (Dec 4, 2026, 12:57 AM MT): for t39
+
+Commits over 8ae826ad (hook 3's frozen lineage); none of this is in hook 3's hand-in.
+
+| What | Asked by | Red, mend | What it is |
+| --- | --- | --- | --- |
+| `Ground.travels` as a list | SIGNS A, 12:30 AM MT (the Ricochet's two shards, LA5-frostpeak-pass.md l.55) | 8fc06b22, 77a154ef | beat.ts: `travels?: Travel | readonly Travel[]`; a list is one Travel for each of the ground's LAST marks in their order (a Travel more than there are marks is none); the marks before them stay; with `shared` all are the first mark's group. One Travel alone is as before. |
+| SIGNS B's c5449a86 merged | SIGNS B, 12:48 AM MT | 1e9f502e (the merge) | bombardier-la8.test.ts: the haul's leading edge is a test (the todo of l.256 turned); bombardier-la8.ts words only. |
+
+MEASURED on 1e9f502e (12:53 to 12:56 AM MT, alone): tests/sim/boss + engine-math + no-clock + tests/sound: 169 files,
+168 passed, 1 failed (beats.test.ts, the moment B643 of runner-la2.ts; cured where trial/t37's data is);
+3,075 passed, 10 skipped, 9 todo; 193.16 s; tsc clean. NOT MEASURED: a whole run with these.
+
+## HOOK 3 (Dec 4, 2026, 12:52 AM MT): Follow Her Through handed; the doors after hook 2 with their whole run
+
+Handed: `agent/boss-2` 06dc9c08f0994e6ffbb1c02fe9cd64b61d3ce6f8 (this report's commit is over it and holds no code). It
+holds hook 2 (cbdd467b) whole, the doors of the section below (all of them: `target` of the hot slab,
+`unseen`, `groundLaid`, `ended`, `drops`, `Ground.mark`, `Ground.shared`, `keeps`, `from`, `Ground.travels`,
+`staggersInStand`), and two merges of the cards' owners:
+
+- SIGNS B's b2451e1960ee0bfa6021aa253f094c497a8a4165: card 5, Follow Her Through (marksman-la7.ts, land 7,
+  key `marksman.la7`), with the rider's own probe for the place he comes out at and on door B5 (`unseen`);
+  skylord-la6.ts answers `target` (the hot slab's part).
+- SIGNS A's 0b2422acf18c6f98381a683fb26a0c7a193f4958: Thorn Stakes answers `ended` (marksman-la2.ts).
+
+The hook: the merge of b2451e19 was the red (MEASURED: roles-table.test.ts 3 red, roles-wired.test.ts 3 red:
+marksman-la7.ts handed to no role); 150ff8cb, the mend, hands `followHerThrough()` to the Marksman in roles.ts and
+names it in the two table tests (HELD 'Follow Her Through', MAKER 'followHerThrough', its line of vi.mock).
+The Marksman holds six cards now (lands 1, 2, 3, 6, 7, 8), the Bombardier five (1, 2, 3, 7, 8). No card
+that is off was turned on. owed.json by the sound's own tool: it falls by exactly one line, B298 (the cue
+Follow Her Through plays, `DOUBLE` of marksman-la7.ts), MEASURED by the diff on the branch and again on the
+scratch union.
+
+MEASURED, the whole run on the scratch union 712ce7d5 (= scratch 9ec33c34 [cbdd467b + trial/t37 8bfbdb14]
++ 06dc9c08, owed.json by the tool; never pushed), alone, 12:28 to 12:51 AM MT: plan-values ok, tsc clean,
+vitest 818 files all passed; 12,411 passed, 1 expected fail, 51 skipped, 10 todo; 1,383.26 s; build exit 0.
+NOT MEASURED: 06dc9c08 on the landed main (owed at the landing mail: the merge, a whole run, the full sha).
+NOT IN IT: SIGNS B's c5449a86 (the haul's leading edge as a test; mailed 12:48 AM MT, after this run began)
+and `Ground.travels` as a list (SIGNS A, 12:30 AM MT): the next hook's.
+
+STATED by SIGNS B, 12:48 AM MT: the haul-back's leading edge alone hurting is what LA8 l.113 asks; the door
+stays in the haul.
 
 ## THE DOORS AFTER HOOK 2 (Dec 4, 2026, 12:25 AM MT): for hook 3, not for t38 unless handed with a whole run
 

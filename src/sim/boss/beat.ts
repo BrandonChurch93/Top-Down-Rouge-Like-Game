@@ -193,8 +193,10 @@ export interface Ground {
    * laneTold), the signature's to give as every mark is; it is told and checked so, and in its life it hurts
    * only where it is on the tick (ENEMIES-bosses.md l.155, l.156). `lifeS` is the time it takes the lane.
    * It is no ground that stays: no lingering clock is laid on it.
+   * A list (SIGNS A, the Ricochet's two shards, LA5-frostpeak-pass.md l.55): one Travel for each of the
+   * LAST marks, in their order; a Travel more than there are marks is none.
    */
-  travels?: Travel;
+  travels?: Travel | readonly Travel[];
 }
 
 /**
@@ -654,6 +656,12 @@ export function beats(host: BeatHost) {
     return true;
   }
 
+  /** A ground's ways as a list: one way alone is a list of one, none is an empty list. */
+  function waysOf(travels: Ground['travels']): readonly Travel[] {
+    if (travels === undefined) return [];
+    return 'from' in travels ? [travels] : travels;
+  }
+
   /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
   function layGround(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): { ids: number[]; liveAt: Tick; endAt: Tick } | null {
     const own = host.bag(fight);
@@ -677,14 +685,22 @@ export function beats(host: BeatHost) {
       liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
     }));
     // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
-    // The mark that travels (Ground.travels): the last. It is no ground that stays.
-    const way = ground.travels;
-    const goer = way ? laid[laid.length - 1]! : null;
-    const travel = way ? { x0: way.from.x + 0, y0: way.from.y + 0, x1: way.to.x + 0, y1: way.to.y + 0, length: dist(way.from, way.to), wideL: way.wideL, shot: way.as === 'shot' } : null;
-    if (!ground.once) lingering(ctx, laid.filter((h) => h !== goer));
-    if (ground.shared === true) for (const h of laid) if (ground.once || h === goer) h.group = laid[0]!.id;
+    // The marks that travel (Ground.travels): the last, one for each way given. They are no ground that stays.
+    const ways = waysOf(ground.travels).slice(0, laid.length);
+    const first = laid.length - ways.length;
+    const travelOf = (nth: number) => {
+      const way = nth >= first ? ways[nth - first] : undefined;
+      return way ? { x0: way.from.x + 0, y0: way.from.y + 0, x1: way.to.x + 0, y1: way.to.y + 0, length: dist(way.from, way.to), wideL: way.wideL, shot: way.as === 'shot' } : null;
+    };
+    if (!ground.once) lingering(ctx, laid.slice(0, first));
+    if (ground.shared === true) laid.forEach((h, nth) => {
+      if (ground.once || nth >= first) h.group = laid[0]!.id;
+    });
     if (ground.mark !== undefined) for (const h of laid) h.mark = { kind: ground.mark, shape: { ...h.shape }, from: tick };
-    for (const h of laid) own.ground.push(h === goer && travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });
+    laid.forEach((h, nth) => {
+      const travel = travelOf(nth);
+      own.ground.push(travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });
+    });
     return { ids: laid.map((h) => h.id), liveAt, endAt };
   }
 
