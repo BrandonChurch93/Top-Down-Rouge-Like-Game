@@ -57,13 +57,13 @@ in its four corners (the round ends).
 
 | Card | The card's lane | The told shape | Told: beyond start / end | What hurts | Hurts: beyond start / end |
 | --- | --- | --- | --- | --- | --- |
-| S1 Swoop, S4 Cross Swoop (l.431, l.464) | 1.8 L wide, ring wall to ring wall (12 L) | capsule on the whole line, radius 0.9; its mark `stampede` carries the same capsule | 0.9 / 0.9, both beyond the ring's wall | the leading 1.8 L (`leadingBand`), a capsule along the lane | 1.633 / 0: on the dive's first ticks the band's back lies behind the wall it starts at |
+| S1 Swoop, S4 Cross Swoop (l.432, l.465) | 1.8 L wide, ring wall to ring wall (12 L) | capsule on the whole line, radius 0.9; its mark `stampede` carries the same capsule | 0.9 / 0.9, both beyond the ring's wall | the leading 1.8 L (`leadingBand`), a capsule along the lane | 1.633 / 0: on the dive's first ticks the band's back lies behind the wall it starts at |
 | S2 Block Drop's rolling drum, land 4 (LA4-scorched-wastes.md l.123) | 3.0 L long, 1.0 L wide, from where the block lands | capsule on the whole line, radius 0.5 | 0.5 / 0.5 | a capsule over the way rolled in the tick, radius 0.5 | 0.5 / 0.417 |
-| M1 Fan Volley, M2 Tracking Burst, M4 Bolt Wall (l.314, l.327, l.348) | 0.25 L wide, from the bow to the ring wall (6.2 to 10.6 L in the rides) | capsule on the whole line, radius 0.125 | 0.125 / 0.125 | a capsule over the part flown in the tick, radius 0.125 | 0.125 / 0.125 |
-| R2 Knife Flick (l.567) | 0.25 L wide, from the body's edge to the first wall | capsule on the whole line, radius 0.125 | 0.125 / 0.125 | as the bolts | 0.125 / 0.125 |
-| R3 Wheel and Gore (l.577) | 1.4 L wide, 5 L long | capsule drawn in by 0.7 at both ends, radius 0.7 | 0 / 0 | the leading 1 L (`leadingBand`, l.155) | 0.861 / 0: on the charge's first ticks the band's back lies behind the lane's start, over the boar |
-| Bo2 Fuse Roll (l.385) | 1.0 L wide, 7 L long | capsule drawn in by 0.5 at both ends, radius 0.5 | 0 / 0 | the leading 1 L (`leadingBand`) | 0.947 / 0: as the Gore, over the Bombardier |
-| W4 Muster Line (l.521, l.524) | a row 1.2 L deep, wall to wall, one gap 2.1 L wide | two capsules, one a side of the aisle, radius 10.6 | into the aisle 0; 10.6 beyond the ring's two walls along the march | two capsules across the march, radius 0.6, depth 1.2 | into the aisle 0 (the round end touches its edge); 0.6 beyond the ring's wall at the row's far ends; depth 1.2, the card's |
+| M1 Fan Volley, M2 Tracking Burst, M4 Bolt Wall (l.315, l.328, l.349) | 0.25 L wide, from the bow to the ring wall (6.2 to 10.6 L in the rides) | capsule on the whole line, radius 0.125 | 0.125 / 0.125 | a capsule over the part flown in the tick, radius 0.125 | 0.125 / 0.125 |
+| R2 Knife Flick (l.568) | 0.25 L wide, from the body's edge to the first wall | capsule on the whole line, radius 0.125 | 0.125 / 0.125 | as the bolts | 0.125 / 0.125 |
+| R3 Wheel and Gore (l.578) | 1.4 L wide, 5 L long | capsule drawn in by 0.7 at both ends, radius 0.7 | 0 / 0 | the leading 1 L (`leadingBand`, l.155) | 0.861 / 0: on the charge's first ticks the band's back lies behind the lane's start, over the boar |
+| Bo2 Fuse Roll (l.386) | 1.0 L wide, 7 L long | capsule drawn in by 0.5 at both ends, radius 0.5 | 0 / 0 | the leading 1 L (`leadingBand`) | 0.947 / 0: as the Gore, over the Bombardier |
+| W4 Muster Line (l.522, l.524) | a row 1.2 L deep, wall to wall, one gap 2.1 L wide | two capsules, one a side of the aisle, radius 10.6 | into the aisle 0; 10.6 beyond the ring's two walls along the march | two capsules across the march, radius 0.6, depth 1.2 | into the aisle 0 (the round end touches its edge); 0.6 beyond the ring's wall at the row's far ends; depth 1.2, the card's |
 
 Not a lane or a line with a length and a width, by their shapes in the same rides: S2 Block Drop (circle),
 S3 Rookery Call (ring), R1 the caltrops (circles), R4 Cart Fishtail (sector), Bo1, Bo3, Bo4 (circles), M3
