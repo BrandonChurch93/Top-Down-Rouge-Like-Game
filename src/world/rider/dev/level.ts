@@ -16,9 +16,11 @@ import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
-import { install, lookFor, packOf } from '../../index';
+import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, installRider } from '../index';
+import { CAPE, FLASH_LINE, installRider, riderPlan } from '../index';
+import type { Proof } from '../index';
+import { settingNumber } from '../../../data/index';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -44,6 +46,46 @@ let door: WorldDoor | null = null;
 let stop: { at: number; again: number; last: InputEvent | null } | null = null;
 /** What happened to the rider on the way: the ticks of his hits and of his turns, for the proof's choice of a clip. */
 const seen = { hits: [] as number[], turns: [] as number[], halts: [] as number[], starts: [] as number[] };
+/**
+ * ?reduce=on: Reduce Motion as the app sets it on both sides (src/contracts/level-scene.ts, setReduceMotion): the
+ * scene is told, and the rules are given the option with the inputs of the first step. The ride is then MY OWN
+ * RIDE, the replay's inputs with that option before them, and not the recorded one.
+ * ?reduce=rules: the rules are given the option and the scene is not told, which the app never does: for a sheet
+ * alone, the same ride as ?reduce=on drawn in the form of full motion beside it.
+ */
+const reduceAsked = new URLSearchParams(window.location.search).get('reduce');
+const reduce = reduceAsked === 'on' || reduceAsked === 'rules';
+const reduceScene = reduceAsked === 'on';
+scene.setReduceMotion(reduceScene);
+
+/**
+ * A rise and a fall for the proof's pictures, said as the scene will say them (agreed with the scene's builder,
+ * Dec 3, 2026): no replay of this tree rises or falls on a tree whose scene says the words. `rise`: the tick a
+ * revive is taken to have happened; the rider's item then says `state` 'risen' with that `stateSince` and
+ * `until` = that tick and `revive_safety_s`, while the world's tick is before `until`; the world rides on.
+ * `fall`: the gate's ticks since the run's end; while it is a number the item says `state` 'down' with the
+ * flag `down`, and the painter is given these ticks as the sink's `sinceEnd`; the page steps nothing then, as
+ * the game's world stands still in the death moment.
+ * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
+ */
+const moment = { rise: null as number | null, fall: null as number | null };
+const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
+// Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
+// the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
+// value by the page's hand. `flashingBy` says which, and the proof's sheet carries it.
+const flashingWord = flashingAsked === 'reduced' || flashingAsked === 'off' ? flashingAsked : null;
+const tell = (scene as { setFlashing?: (word: string | null) => void }).setFlashing;
+const flashingBy = flashingWord === null ? 'none asked' : typeof tell === 'function' ? "the scene's setFlashing" : "the page's hand";
+if (flashingWord !== null && typeof tell === 'function') tell.call(scene, flashingWord);
+const proof: Proof = {
+  ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
+  alter: (item, now) => {
+    if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
+    const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
+    return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
+  },
+  sinceEnd: () => moment.fall ?? undefined,
+};
 
 function need(): Sim {
   if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
@@ -77,6 +119,7 @@ const riderLevel = {
     seen.halts.length = 0;
     seen.starts.length = 0;
     scene.reset();
+    scene.setReduceMotion(reduceScene);
     return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
   },
   /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
@@ -85,7 +128,8 @@ const riderLevel = {
     while (played < Math.min(to, steps) && sim.state.run.end === null) {
       const facing = sim.state.rider.facing;
       const stood = Math.hypot(sim.state.rider.vel.x, sim.state.rider.vel.y) === 0;
-      const whole = inputs.get(played) ?? [];
+      const asIs = inputs.get(played) ?? [];
+      const whole = reduce && played === 0 ? [{ type: 'options', reduceMotion: true } as InputEvent, ...asIs] : asIs;
       const given = stop === null || played < stop.at ? whole : [
         ...whole.filter((i) => i.type !== 'steer'),
         ...(played === stop.at ? [{ type: 'steer', x: 0, y: 0 } as InputEvent] : played === stop.again && stop.last ? [stop.last] : []),
@@ -133,11 +177,83 @@ const riderLevel = {
     // ?cape=bare lays the cape without the rig's edge, for the pair shown to Brandon (CapeLook); else the game's own
     // ?hurt=off lays no outline of the hurt: the flash as it was before rule 7 of addendum 012, for the still beside it
     const asked = new URLSearchParams(window.location.search);
-    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off');
+    // ?line=edge keeps the rig's dark edge over the hit's white shape (FlashLine); else the game's own
+    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off', asked.get('line') === 'edge' ? 'edge' : FLASH_LINE, proof);
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], rider: lookFor('rider', '', '') !== null, named };
+  },
+  /**
+   * After the run's end: `n` more steps of the rules with no input, the scene ticked with each, as the app's
+   * loop goes on through the death moment (the world's clock stands, the gate's ticks go on). Answers what the
+   * rider's item of the scene's list would be read by: the ticks of the world and of the gate.
+   */
+  after(n: number): { tick: number; gateTick: number; end: string | null; flashingBy: string } {
+    const sim = need();
+    if (sim.state.run.end === null) throw new Error('the run has not ended: after() steps past an end only');
+    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, end: String(sim.state.run.end.route ?? 'ended'), flashingBy };
+  },
+  /**
+   * MY OWN RIDE to the revive prompt (a ride whose start bought the Revive): step on until the rules open it,
+   * `limit` steps at most. Answers where the rules stand then.
+   */
+  toPrompt(limit: number): { step: number; found: boolean; end: string | null; tick: number; gateTick: number; hp: number; reviveLeft: number } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    const open = (): boolean => sim.state.run.overlay !== null && sim.state.run.overlay.kind === 'revive';
+    while (!open() && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
+    return { step: played, found: open(), end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, hp: sim.state.rider.hp, reviveLeft: sim.state.rider.reviveLeft };
+  },
+  /** `n` steps of the rules with no input (a prompt standing, or a run ended), the scene ticked with each. */
+  idle(n: number): { tick: number; gateTick: number; overlay: string | null } {
+    const sim = need();
+    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
+  },
+  /**
+   * The revive prompt answered, as the app answers it: no input until the prompt takes one (its guard), then
+   * Rise again (true) or Fall (false) on one step. Answers the rules' ticks, whether `revived` was sent, and
+   * the tick the rise's safety ends.
+   */
+  answer(rise: boolean): { tick: number; gateTick: number; waited: number; revived: boolean; ended: string | null; safetyUntil: number; hp: number } {
+    const sim = need();
+    const overlay = sim.state.run.overlay;
+    if (overlay === null || overlay.kind !== 'revive') throw new Error('no revive prompt stands');
+    let waited = 0;
+    while (sim.state.run.gateTick < overlay.inputFrom) { scene.tick(sim.state, sim.step([]).events); waited += 1; }
+    const report = sim.step([{ type: 'prompt', prompt: 'revive', rise } as InputEvent]);
+    scene.tick(sim.state, report.events);
+    return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, waited, revived: report.events.some((e) => e.type === 'revived'), ended: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), safetyUntil: sim.state.rider.reviveSafetyUntil, hp: sim.state.rider.hp };
+  },
+  /** My own ride goes on: the last steering before the stick was let go is given anew on the next step (see `stop`). Call after `letGo`. */
+  rideOn(): { again: number; steer: { x: number; y: number } | null } {
+    if (stop === null) throw new Error('the stick was not let go');
+    stop = { ...stop, again: played };
+    return { again: played, steer: stop.last && stop.last.type === 'steer' ? { x: stop.last.x, y: stop.last.y } : null };
+  },
+  /**
+   * My own ride on (the replay's inputs as they stand, the stick as it was let go) until the world's tick is
+   * `tick`, `limit` steps at most: a step under an overlay (a hand of cards) is no tick of the world.
+   */
+  toTick(tick: number, limit: number): { step: number; tick: number; end: string | null; overlay: string | null } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    while (sim.state.clock.tick < tick && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
+    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
+  },
+  /** Who gave the value of ?flashing= to the picture: the scene's own setFlashing, or the page's hand. */
+  flashingBy(): string { return flashingBy; },
+  /** From the world's tick as it stands, the rider's item says a rise (see `moment`). Answers that tick and the safety's ticks. */
+  rise(): { tick: number; ticks: number } {
+    moment.rise = need().state.clock.tick;
+    return { tick: moment.rise, ticks: settingNumber('revive_safety_s') * stepHz() };
+  },
+  /** The rider's item says the fall, `since` ticks of the gate after the run's end; null: no fall. Answers the death moment's ticks. */
+  fall(since: number | null): { ticks: number } {
+    moment.fall = since;
+    return { ticks: riderPlan().deathTicks };
   },
   /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels. */
   show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number } } {

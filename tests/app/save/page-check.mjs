@@ -24,6 +24,8 @@ const reply = oneLine('kit/addenda/012-sizes-and-lengths.md', /^- `take_over_rep
 const REPLY_S = Number(reply[1]);
 const lacking = { account_schema_version: Number(versions[1]), run_schema_version: Number(versions[2]), wallet_gold_max: Number(bound[1].replace(/,/g, '')), take_over_reply_s: REPLY_S };
 const MS_PER_S = 1000;
+/** A key of a ride's record in the browser's storage: the one name of a build before addendum 015, or a writer's own. */
+const RIDE_KEY = /\.run(\.[^.]+)?\.[ab]$/;
 
 const out = at('out', 'work', 'save-page');
 rmSync(out, { recursive: true, force: true });
@@ -59,7 +61,8 @@ try {
   const ridden = await page.evaluate((n) => window.saveCheck.ride(n), stretch + Math.floor(stretch / 2));
   say(begun.saved && ridden.keptAt > 0 && ridden.keptAt < ridden.steps && ridden.keptTick > 0, `a ride ${begun.runId} of ${ridden.steps} steps, its last checkpoint kept at step ${ridden.keptAt} (tick ${ridden.keptTick})`);
   const keys = await page.evaluate(() => window.saveCheck.keys());
-  say(Object.keys(keys).some((k) => k.endsWith('run.a') || k.endsWith('run.b')), `the browser's storage holds ${JSON.stringify(keys)} (letters a key)`);
+  // The ride lies under the name of its writer's token (kit/addenda/015-the-save-at-the-hiding.md, rule 3); a build before it wrote the one name.
+  say(Object.keys(keys).some((k) => RIDE_KEY.test(k)), `the browser's storage holds ${JSON.stringify(keys)} (letters a key)`);
   await page.close();
 
   page = await open();
@@ -127,13 +130,19 @@ try {
   const later = await otherPage.evaluate((l) => window.saveCheck.open(l, true), lacking);
   say(later.local === 'migrated', `a later build (both versions one higher, with its migrators) opens this profile as "${later.local}"`);
   await otherPage.evaluate((seed) => window.saveCheck.begin(seed), SEED);
+  // Every record of the storage, letter for letter. A launch is a taking (kit/addenda/015-the-save-at-the-hiding.md,
+  // rule 4): the token is this page's own and the ride's record lies under it, so the token is left out
+  // here and the ride's key is read without its writer's name; the records themselves may not differ by a letter.
+  const records = (tab) => tab.evaluate(() => Object.entries(localStorage).filter(([key]) => !key.endsWith('claim')).map(([key, value]) => [key.replace(/\.run\.[^.]+\./, '.run.'), value]).sort());
+  const laterRecords = await records(otherPage);
   const laterKeys = await otherPage.evaluate(() => window.saveCheck.keys());
   await otherPage.reload();
   await otherPage.waitForFunction(() => window.saveCheck !== undefined);
   const older = await otherPage.evaluate((l) => window.saveCheck.open(l), lacking);
   const olderKeys = await otherPage.evaluate(() => window.saveCheck.keys());
-  say(older.local === 'newer' && older.run.kind === 'none' && JSON.stringify(olderKeys) === JSON.stringify(laterKeys),
-    `this build, shown the later build's profile and ride, says "${older.local}", offers no ride and leaves the storage as it was (${JSON.stringify(olderKeys)})`);
+  say(older.local === 'newer' && older.run.kind === 'none' && laterRecords.some(([key]) => RIDE_KEY.test(key)) && JSON.stringify(await records(otherPage)) === JSON.stringify(laterRecords)
+    && Object.keys(olderKeys).length === Object.keys(laterKeys).length,
+    `this build, shown the later build's profile and ride, says "${older.local}", offers no ride and leaves every record of the storage as it was, letter for letter, the ride's under this page's own token (${JSON.stringify(laterKeys)} to ${JSON.stringify(olderKeys)})`);
   await otherPage.evaluate(() => window.saveCheck.deleteAll());
   await otherPage.reload();
   await otherPage.waitForFunction(() => window.saveCheck !== undefined);
@@ -268,19 +277,46 @@ try {
   say(cGuard.status === 'saved' && cGuardPaid === true && wrote.saved.every((saved) => saved === false) && wrote.read === wrote.before && wrote.read !== tokenGuard
     && aRefused.status === 'elsewhere' && aRefused.paused === true && aRefused.events[aRefused.events.length - 1] === 'lost' && (await keysNow(tabA)) === keysGuard,
     `the guard at the write: the first tab's first task after its silence was its own click and its change of the wallet, and in that task it still read its own token (${wrote.read}; the storage held ${tokenGuard}): the browser's answer refused both, the storage stands as the third tab left it, letter for letter, and the first tab reads ("${aRefused.status}")`);
-  // What no guard stops, measured and not judged (the open item of SAVES 10): the same, with the tab's own
-  // going out of sight as its first task. That write may not wait for the browser (a page that ends runs no
-  // later task), so the token alone is checked.
+  // 8. kit/addenda/015-the-save-at-the-hiding.md, rule 9: "the stores' agent's control in a real browser,
+  // red without the cure". The same silence, with the tab's own going out of sight as its first task. That
+  // write may not wait for the browser (rule 1: "begun in that task and asks the browser nothing first"; a
+  // page that ends runs no later task), so the token alone is read, and the page that was silent still
+  // reads its own there. The third tab has taken the claim meanwhile and saved its ride by a click. The old
+  // tab's write lands; it lands on the old tab's own name (rule 2), and the ride the storage's token names
+  // stands as the third tab left it, to a page that opens now.
+  // RED WITHOUT THE CURE, MEASURED on SAVES 10's src/app/save (5594a18d) under this file: the old tab's write
+  // lands on the one name and the page that opens is offered the old tab's ride.
   const aOnceMore = await tabA.evaluate(() => window.saveCheck.takeOver());
   await tabA.evaluate(() => window.saveCheck.resume());
-  await tabA.evaluate((n) => window.saveCheck.ride(n), Math.floor(stretch / 2));
+  const aLast = await tabA.evaluate((n) => window.saveCheck.ride(n), Math.floor(stretch / 2));
   const going = firstTask('leave');
   const cHole = await tabC.evaluate(() => window.saveCheck.takeOver());
-  const keysHole = await keysNow(tabC);
+  const cClicked = await tabC.evaluate(() => window.saveCheck.click());
+  const entriesOf = (tab) => tab.evaluate(() => Object.entries(localStorage).sort());
+  const heldByC = await entriesOf(tabC);
   const tokenHole = await tokenNow();
+  const stillSilent = await Promise.race([going.then(() => false), new Promise((done) => setTimeout(() => done(true), 0))]);
   const went = await going;
-  const overwritten = (await keysNow(tabC)) !== keysHole;
-  console.log(`save page-check: NOTE  not guarded (${aOnceMore.status}, ${cHole.status}): the first tab's first task after its silence was its own going out of sight; it read the token ${went.read} where the storage held ${tokenHole}, its save answered ${JSON.stringify(went.saved)}, and the ride's record of the third tab was ${overwritten ? 'WRITTEN OVER' : 'not written over'}`);
+  await tabA.waitForFunction(() => window.saveCheck.state().status === 'elsewhere');
+  const after = await entriesOf(tabC);
+  // What the old tab's write changed in the storage, key by key.
+  const was = new Map(heldByC);
+  const changed = after.filter(([key, value]) => was.get(key) !== value).map(([key]) => key);
+  const gone = heldByC.map(([key]) => key).filter((key) => !after.some(([k]) => k === key));
+  const tabD = await tab();
+  const dOpened = await tabD.evaluate((l) => window.saveCheck.open(l), lacking);
+  say(aOnceMore.status === 'saved' && cHole.status === 'saved' && cClicked === true && stillSilent === true && went.read === went.before && went.read !== tokenHole,
+    `the first tab's first task after its silence was its own going out of sight: the third tab had taken the claim and saved its ride (the storage held the token ${tokenHole}), and in that task the first still read its own (${went.read}); its save answered ${JSON.stringify(went.saved)}`);
+  say(changed.length > 0 && changed.every((key) => RIDE_KEY.test(key) && key.includes(went.read)) && gone.length === 0,
+    `its write landed, and on its own name alone: changed ${JSON.stringify(changed)}, removed ${JSON.stringify(gone)}; the account's record, the token and the third tab's ride stand letter for letter`);
+  say(dOpened.status === 'elsewhere' && dOpened.run.kind === 'ready' && dOpened.hash === cHole.hash && dOpened.run.why === 'pick' && dOpened.hash !== aLast.hash,
+    `a page that opens now is shown the ride the token's holder saved (hash ${dOpened.hash}, saved for "${dOpened.run.kind === 'ready' ? dOpened.run.why : ''}"), not the one the old tab wrote at its hiding (the third tab holds hash ${cHole.hash}; the old tab rode on to ${aLast.hash})`);
+  // The next taking finds the names of the holders before it and removes them (rule 5).
+  const dTook = await tabD.evaluate(() => window.saveCheck.takeOver());
+  const tokenD = await tokenNow();
+  const rideKeys = (await entriesOf(tabD)).map(([key]) => key).filter((key) => RIDE_KEY.test(key));
+  say(dTook.status === 'saved' && dTook.run.kind === 'ready' && dTook.hash === cHole.hash && rideKeys.length > 0 && rideKeys.every((key) => key.includes(tokenD)),
+    `the page that takes the claim next brings that ride under its own name and removes the names of the holders before it: the storage's rides are ${JSON.stringify(rideKeys)} under the token ${tokenD}`);
   await shared.close();
 
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);

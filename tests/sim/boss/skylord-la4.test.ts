@@ -11,9 +11,11 @@ import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, buckTheDowndraft, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
-import { at, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
+import type { SimEvent } from '../../../src/sim/contract/index';
+import { at, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { radians } from './helpers';
+import { momentOf, moments, radians } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<SkylordKit>;
 type Sector = { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number };
@@ -26,6 +28,19 @@ const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
 const HALF = radians(n('greatroc.gust_cone_deg')) / 2;
 const CLEAR = n('greatroc.gust_clear_L');
 const far = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
+/**
+ * The step of the Roc's search for a clear bearing, the signature's PICK (BUILD-31 item 4 (c): "the step of
+ * the search is yours"): the angle the rider's half width fills at the clear approach's end, by the two names.
+ */
+const STEP = n('rider_body_radius_L') / CLEAR;
+/** The turn from one bearing to another, the short way round. */
+const off = (to: number, from: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
+/** How far a point is from a segment. */
+function fromLine(p: P, a: P, b: P): number {
+  const len = far(a, b);
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / (len * len)));
+  return far(p, { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+}
 
 /** The Roc: the Skylord's role with the Wastes' signature. */
 function roc(strong = false) {
@@ -57,6 +72,41 @@ function blowing(share = 1 + NEAR): Roc {
   return r;
 }
 const chest = (r: Roc): P => ({ x: downdraftOwn(r.f.fight).x, y: downdraftOwn(r.f.fight).y });
+/** The rider's bearing from the Roc. */
+const bearing = (r: Roc) => Math.atan2(r.f.state.rider.pos.y - r.f.body.pos.y, r.f.state.rider.pos.x - r.f.body.pos.x);
+/**
+ * The clear approach of l.131 by the test's own geometry: from the chest at this bearing the ring wall is no
+ * nearer than greatroc.gust_clear_L, nor a wall of the map, and no round solid lies on the line that far.
+ */
+function clearAt(r: Roc, dir: number): boolean {
+  const ring = r.f.fight.ring!;
+  const tip = at(r.f.body.pos, dir, r.f.body.radius);
+  const end = at(tip, dir, CLEAR);
+  if (far(end, ring) > ring.r) return false;
+  // A wall of the map (contract 3, S3: state.field.bounds), where the ring lies across one.
+  const b = r.f.state.field.bounds ?? null;
+  if (b !== null && ((b.x0 !== null && end.x < b.x0) || (b.x1 !== null && end.x > b.x1) || (b.y0 !== null && end.y < b.y0) || (b.y1 !== null && end.y > b.y1))) return false;
+  return solidsOf(r.f.state).every((s) => s.shape.kind !== 'circle' || fromLine(s.shape, tip, end) > s.shape.r);
+}
+/** The bearing nearest his that has the clear approach, a step at a time to either side; null when none has. */
+function nearestClear(r: Roc, his: number): number | null {
+  if (clearAt(r, his)) return his;
+  for (let k = 1; k * STEP <= Math.PI; k++) {
+    for (const side of [k, -k]) if (clearAt(r, his + side * STEP)) return his + side * STEP;
+  }
+  return null;
+}
+/** Round pillars of the field set about the Roc so that no bearing has the clear approach. */
+function hem(r: Roc): void {
+  const half = CLEAR / 4;
+  const away = r.f.body.radius + CLEAR / 2;
+  // Near enough to each other that every line from its middle crosses one.
+  const count = Math.ceil(Math.PI / Math.asin(half / away)) + 1;
+  r.f.state.field.solids = Array.from({ length: count }, (_, i) => {
+    const mid = at(r.f.body.pos, (i / count) * 2 * Math.PI, away);
+    return { id: i + 1, class: 'pillar' as const, shape: solidCircle(mid.x, mid.y, half) };
+  });
+}
 /** The rider put `away` from the chest, `turn` off the cone's middle line. */
 const ridesUp = (r: Roc, away: number, turn = 0) => rideTo(r.f, at(chest(r), downdraftOwn(r.f.fight).dir + turn, away));
 
@@ -64,7 +114,7 @@ describe('Buck the Downdraft: its place', () => {
   it('is the Skylord\'s signature of land 4, under its own key, and lays its state there at the fight\'s start', () => {
     const r = roc();
     expect(r.sign).toMatchObject({ land: LAND, role: 'Skylord', name: BUCK_THE_DOWNDRAFT, key: BUCK_THE_DOWNDRAFT_KEY });
-    expect(downdraftOwn(r.f.fight)).toMatchObject({ outside: false, bucked: false });
+    expect(downdraftOwn(r.f.fight)).toMatchObject({ outside: false, bucked: false, shown: false });
     expect(JSON.parse(JSON.stringify(r.f.fight.own[BUCK_THE_DOWNDRAFT_KEY]))).toEqual(r.f.fight.own[BUCK_THE_DOWNDRAFT_KEY]);
   });
 });
@@ -93,7 +143,9 @@ describe('Buck the Downdraft: Sees (l.128)', () => {
     expect(beat.tellS).toBeFalsy();
     expect(beat.strikeS).toBeFalsy();
     expect(beat.openS).toBeFalsy();
-    expect(downdraftOwn(again.f.fight)).toMatchObject({ x: cone.x, y: cone.y, dir: cone.dir });
+    expect(downdraftOwn(again.f.fight)).toMatchObject({ x: cone.x, y: cone.y, dir: cone.dir, shown: true });
+    // The rider's bearing has the clear approach: the Roc turns nothing.
+    expect(downdraftOwn(again.f.fight).turn).toBeFalsy();
     expect(downdraftOwn(r.f.fight).dir).toBeCloseTo(0, 12);
   });
 
@@ -158,28 +210,79 @@ describe('Buck the Downdraft: Never (l.131)', () => {
     expect(beat.marks.every((m) => m.class === null)).toBe(true);
   });
 
-  it('never aimed into the wall with less than greatroc.gust_clear_L of clear approach: then there is no downdraft', () => {
-    for (const [share, blows] of [[1 - NEAR, false], [1 + NEAR, true]] as const) {
+  /** What a locked, shown cone must be: one neutral cone from the chest at the bearing nearest the rider's that is clear. */
+  function shownAt(r: Roc, his: number, what: string): Sector {
+    const beat = r.beat(r.afterCry())!;
+    // The red control is what was built before: no downdraft where the rider's bearing fails l.131.
+    expect(beat, what).not.toBeNull();
+    expect(beat.marks, what).toHaveLength(1);
+    expect(beat.marks[0]!.class).toBeNull();
+    const cone = beat.marks[0]!.shape as Sector;
+    expect(off(cone.dir, nearestClear(r, his)!), what).toBeCloseTo(0, 9);
+    expect(clearAt(r, cone.dir), what).toBe(true);
+    expect(beat.face).toBe(cone.dir);
+    expect(far(cone, at(r.f.body.pos, cone.dir, r.f.body.radius))).toBeCloseTo(0, 9);
+    expect(cone.rOuter).toBe(n('greatroc.gust_len_L'));
+    expect(cone.halfAngle).toBeCloseTo(HALF, 12);
+    expect(beat.recoveryS).toBe(n('greatroc.gust_s'));
+    expect(downdraftOwn(r.f.fight)).toMatchObject({ x: cone.x, y: cone.y, dir: cone.dir, shown: true });
+    expect(downdraftOwn(r.f.fight).turn).toBeCloseTo(off(cone.dir, his), 9);
+    return cone;
+  }
+
+  it('never aimed into the wall with less than greatroc.gust_clear_L of clear approach: where the rider\'s bearing fails it, the Roc turns to the bearing nearest his that has it, locked and shown (HIS RULING, BUILD-31 item 4 (c))', () => {
+    for (const [share, turned] of [[1 - NEAR, true], [1 + NEAR, false]] as const) {
       const r = roc();
       const ring = r.f.fight.ring!;
       const place = at(ring, 0, ring.r - r.f.body.radius - CLEAR * share);
       r.f.body.pos.x = place.x;
       r.f.body.pos.y = place.y;
       rideTo(r.f, at(place, 0, r.f.body.radius));
-      expect(r.beat(r.afterCry()) !== null, `at ${share} of the clear approach`).toBe(blows);
+      const his = bearing(r);
+      expect(clearAt(r, his), `at ${share} of the clear approach`).toBe(!turned);
+      const cone = shownAt(r, his, `at ${share} of the clear approach`);
+      const turn = off(cone.dir, his);
+      expect(Math.abs(turn) > 0, `at ${share} of the clear approach`).toBe(turned);
+      if (!turned) continue;
+      // A whole count of steps, and every count below it fails to either side.
+      const count = Math.round(Math.abs(turn) / STEP);
+      expect(Math.abs(turn)).toBeCloseTo(count * STEP, 9);
+      for (let k = 0; k < count; k++) expect(clearAt(r, his + k * STEP) || clearAt(r, his - k * STEP), `${k} steps`).toBe(false);
+      // The wall is the same to either side here: of two bearings as near, the one counted first (its PICK).
+      expect(clearAt(r, his - turn)).toBe(true);
+      expect(turn).toBeGreaterThan(0);
     }
   });
 
-  it('nor into a pillar (LA4 l.131): a solid on the cone\'s middle line nearer its chest than greatroc.gust_clear_L, and there is no downdraft; one a hair beyond it, or beside the line, and it blows', () => {
+  it('nor into a wall of the map (LA4 l.131 \'a wall\'; a Walled Courtyard\'s wall where the ring lies across it): with the map\'s wall on the rider\'s bearing nearer its chest than greatroc.gust_clear_L it turns to the nearest clear bearing; a hair beyond it, and it blows straight at him', () => {
+    for (const [share, turned] of [[1 - NEAR, true], [1 + NEAR, false]] as const) {
+      const r = roc();
+      const ring = r.f.fight.ring!;
+      r.f.body.pos.x = ring.x;
+      r.f.body.pos.y = ring.y;
+      // The map's wall to its right, far inside the ring's own: the ring wall is clear on every bearing.
+      r.f.state.field.bounds = { x0: null, x1: ring.x + r.f.body.radius + CLEAR * share, y0: null, y1: null };
+      rideTo(r.f, at(ring, 0, r.f.body.radius));
+      const his = bearing(r);
+      expect(far(at(at(ring, his, r.f.body.radius), his, CLEAR), ring)).toBeLessThan(ring.r);
+      expect(clearAt(r, his), `at ${share} of the clear approach`).toBe(!turned);
+      const cone = shownAt(r, his, `at ${share} of the clear approach`);
+      // The red control is what was built before: the ring's wall alone was asked, and the cone blew into the map's.
+      expect(Math.abs(off(cone.dir, his)) > 0, `at ${share} of the clear approach`).toBe(turned);
+    }
+  });
+
+  it('nor into a pillar (LA4 l.131): with a solid on the rider\'s bearing nearer its chest than greatroc.gust_clear_L it turns off it to the nearest clear bearing; one a hair beyond it, or beside the line, and it blows straight at him', () => {
     const half = n('rider_body_radius_L');
-    // How far the pillar's near edge is from the chest, in shares of the clear approach; how far its middle is off the line; does it blow.
-    for (const [share, beside, blows] of [[1 - NEAR, 0, false], [1 / 2, 0, false], [1 + NEAR, 0, true], [1 / 2, half + NEAR, true]] as const) {
+    // How far the pillar's near edge is from the chest, in shares of the clear approach; how far its middle is off the line; does it blow straight.
+    for (const [share, beside, straight] of [[1 - NEAR, 0, false], [1 / 2, 0, false], [1 + NEAR, 0, true], [1 / 2, half + NEAR, true]] as const) {
       for (const how of ['a pillar of the field', 'a barrier, as the role\'s fallen block'] as const) {
         const r = roc();
         const ring = r.f.fight.ring!;
         r.f.body.pos.x = ring.x;
         r.f.body.pos.y = ring.y;
         rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL));
+        const his = bearing(r);
         const tip = at(ring, 0, r.f.body.radius);
         const on = at(tip, 0, CLEAR * share + half);
         const mid = at(on, Math.PI / 2, beside);
@@ -187,9 +290,94 @@ describe('Buck the Downdraft: Never (l.131)', () => {
         if (how === 'a pillar of the field') r.f.state.field.solids = [{ id: 1, class: 'pillar', shape }];
         else r.f.ctx.modules.field.raise!(r.f.state, r.f.ctx, { shape, until: r.f.state.clock.tick + r.f.ctx.ticks(n('greatroc.gust_s')), owner: 'boss', ownerId: r.f.body.id, passUntilClear: true });
         expect(solidsOf(r.f.state)).toHaveLength(1);
-        expect(r.beat(r.afterCry()) !== null, `${how}, its edge at ${share} of the clear approach, ${beside} beside the line`).toBe(blows);
+        const what = `${how}, its edge at ${share} of the clear approach, ${beside} beside the line`;
+        const cone = shownAt(r, his, what);
+        expect(off(cone.dir, his) === 0, what).toBe(straight);
       }
     }
+  });
+
+  it('of two bearings as near, the other where the first is not clear', () => {
+    const half = n('rider_body_radius_L');
+    const r = roc();
+    const ring = r.f.fight.ring!;
+    r.f.body.pos.x = ring.x;
+    r.f.body.pos.y = ring.y;
+    rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL));
+    const his = bearing(r);
+    const pillar = (dir: number, id: number) => {
+      const mid = at(at(ring, dir, r.f.body.radius), dir, CLEAR / 2 + half);
+      return { id, class: 'pillar' as const, shape: solidCircle(mid.x, mid.y, half) };
+    };
+    r.f.state.field.solids = [pillar(his, 1)];
+    const first = shownAt(r, his, 'one pillar');
+    expect(off(first.dir, his)).toBeGreaterThan(0);
+    r.f.state.field.solids = [pillar(his, 1), pillar(first.dir, 2)];
+    const second = shownAt(r, his, 'a second on the bearing it turned to');
+    expect(off(second.dir, his)).toBeCloseTo(-off(first.dir, his), 9);
+  });
+
+  it('it turns as far as half a turn: with only the bearing behind it clear, the cone is shown there', () => {
+    const r = roc();
+    const ring = r.f.fight.ring!;
+    r.f.body.pos.x = ring.x;
+    r.f.body.pos.y = ring.y;
+    rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+    const his = bearing(r);
+    hem(r);
+    // The pillars behind it are taken away: the ones whose middle is nearer the point behind it than their own width.
+    const behind = at(r.f.body.pos, his + Math.PI, r.f.body.radius + CLEAR / 2);
+    r.f.state.field.solids = (r.f.state.field.solids ?? []).filter((s) => s.shape.kind !== 'circle' || far(s.shape, behind) > s.shape.r * 2);
+    const want = nearestClear(r, his)!;
+    expect(Math.abs(off(want, his))).toBeGreaterThan(Math.PI / 2);
+    const cone = shownAt(r, his, 'the bearing behind it');
+    expect(Math.abs(off(cone.dir, his))).toBeGreaterThan(Math.PI / 2);
+  });
+
+  it('no cone only where no bearing is clear, and then the takeoff stays whole: no mark, the two wingbeats of greatroc.gust_s, no Stall (HIS RULING, BUILD-31 item 4 (c), (d))', () => {
+    for (const how of ['the ring wall on every side', 'pillars on every side'] as const) {
+      const r = roc();
+      const ring = r.f.fight.ring!;
+      r.f.body.pos.x = ring.x;
+      r.f.body.pos.y = ring.y;
+      if (how === 'pillars on every side') hem(r);
+      else ring.r = r.f.body.radius + CLEAR * (1 - NEAR);
+      rideTo(r.f, at(r.f.body.pos, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+      expect(nearestClear(r, bearing(r)), how).toBeNull();
+      const beat = r.beat(r.afterCry())!;
+      // The red control is what was built before: nothing, and the wingbeats were not played.
+      expect(beat, how).not.toBeNull();
+      expect(beat.name).toBe(BUCK_THE_DOWNDRAFT);
+      expect(beat.marks).toHaveLength(0);
+      expect(beat.recoveryS).toBe(n('greatroc.gust_s'));
+      expect(beat.tellS).toBeFalsy();
+      expect(beat.strikeS).toBeFalsy();
+      expect(beat.openS).toBeFalsy();
+      expect(beat.instead).toBe(false);
+      expect(beat.helpers).toBeNull();
+      expect(downdraftOwn(r.f.fight).shown).toBe(false);
+      // No downdraft to come up: a rider from outside the ring at its chest stalls nothing.
+      expect(r.tick(now(r))).toBeNull();
+      rideTo(r.f, at(r.f.body.pos, 0, r.f.body.radius));
+      expect(r.tick(now(r))).toBeNull();
+      expect(downdraftOwn(r.f.fight).bucked).toBe(false);
+    }
+  });
+
+  it('a downdraft after one with no cone is shown again', () => {
+    const r = roc();
+    const ring = r.f.fight.ring!;
+    r.f.body.pos.x = ring.x;
+    r.f.body.pos.y = ring.y;
+    rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+    hem(r);
+    expect(r.beat(r.afterCry())!.marks).toHaveLength(0);
+    r.f.state.field.solids = [];
+    expect(r.beat(r.afterCry())!.marks).toHaveLength(1);
+    expect(downdraftOwn(r.f.fight)).toMatchObject({ shown: true, outside: false, bucked: false });
+    expect(r.tick(now(r))).toBeNull();
+    ridesUp(r, 0);
+    expect(r.tick(now(r))).not.toBeNull();
   });
 });
 
@@ -237,5 +425,149 @@ describe('Buck the Downdraft, through the role', () => {
       expect(r.f.state.clock.tick - from).toBe(r.f.ctx.ticks(n('greatroc.stall_open_s')));
       until(r.f, () => bag(r).attack === 'swoop', 'the second dive');
     }
+  });
+
+  /** The Roc run to its cry's own recovery: the joint of the downdraft is next. */
+  function atCryEnd(): Roc {
+    const r = roc();
+    untilPhase(r.f, 'recovery', 'call');
+    return r;
+  }
+
+  it('no bearing clear at the cry\'s end: no cone, and the takeoff plays whole: greatroc.gust_s (and the first loop\'s longer tell), no mark, not open, no Stall for a rider at its chest, and the loop goes on (HIS RULING, BUILD-31 item 4 (d))', () => {
+    const r = atCryEnd();
+    hem(r);
+    rideTo(r.f, at(r.f.body.pos, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+    // The red control is what was built before: the rest follows the cry and the wingbeats are never played.
+    until(r.f, () => inBeat(r) || bag(r).phase === 'rest', 'the cry\'s recovery ends');
+    expect(inBeat(r)).toBe(true);
+    expect(downdraftOwn(r.f.fight).shown).toBe(false);
+    expect(bag(r).inter!.neutral).toHaveLength(0);
+    let hazards = 0;
+    let open = 0;
+    const from = r.f.state.clock.tick;
+    // He was outside S3's ring on the takeoff's first tick, and now rides to its chest.
+    tick(r.f);
+    rideTo(r.f, at(r.f.body.pos, 0, r.f.body.radius));
+    until(r.f, () => {
+      hazards += standing(r.f).filter((h) => h.attack === BUCK_THE_DOWNDRAFT).length;
+      open += r.f.fight.open ? 1 : 0;
+      return !inBeat(r);
+    }, 'the takeoff ends');
+    expect(r.f.state.clock.tick - from).toBe(r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0)) + r.f.ctx.ticks(n('greatroc.gust_s')));
+    expect(hazards).toBe(0);
+    expect(open).toBe(0);
+    expect(downdraftOwn(r.f.fight).bucked).toBe(false);
+    r.f.state.field.solids = [];
+    until(r.f, () => bag(r).attack === 'swoop', 'the second dive');
+  });
+
+  it('a pillar on the rider\'s bearing at the cry\'s end: the cone is shown turned off it, and the rider who comes up the turned cone stalls it (HIS RULING, BUILD-31 item 4 (c))', () => {
+    const half = n('rider_body_radius_L');
+    const r = atCryEnd();
+    rideTo(r.f, at(r.f.body.pos, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+    const his = bearing(r);
+    const mid = at(at(r.f.body.pos, his, r.f.body.radius), his, CLEAR / 2 + half);
+    r.f.state.field.solids = [{ id: 1, class: 'pillar', shape: solidCircle(mid.x, mid.y, half) }];
+    const want = nearestClear(r, his)!;
+    expect(Math.abs(off(want, his))).toBeGreaterThan(0);
+    // The red control is what was built before: no downdraft, the rest follows the cry.
+    until(r.f, () => inBeat(r) || bag(r).phase === 'rest', 'the cry\'s recovery ends');
+    expect(inBeat(r)).toBe(true);
+    const own = downdraftOwn(r.f.fight);
+    expect(own.shown).toBe(true);
+    expect(off(own.dir, want)).toBeCloseTo(0, 9);
+    expect(own.turn).toBeCloseTo(off(want, his), 9);
+    const shown = bag(r).inter!.neutral;
+    expect(shown).toHaveLength(1);
+    expect((shown[0] as Sector).dir).toBe(own.dir);
+    expect(bag(r).aim).toBe(own.dir);
+    // He stands outside the ring at his own bearing, not in the cone: he rides round into it and up it.
+    tick(r.f);
+    expect(own.outside).toBe(true);
+    expect(r.f.fight.open).toBe(false);
+    ridesUp(r, 0);
+    until(r.f, () => r.f.fight.open || !inBeat(r), 'it opens');
+    expect(own.bucked).toBe(true);
+    const from = r.f.state.clock.tick;
+    until(r.f, () => !r.f.fight.open, 'the opening ends');
+    expect(r.f.state.clock.tick - from).toBe(r.f.ctx.ticks(n('greatroc.stall_open_s')));
+  });
+});
+
+describe('Buck the Downdraft, its moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const bag = (r: Roc) => skylordOwn(r.f.fight);
+  const inBeat = (r: Roc) => bag(r).phase === 'beat' && bag(r).attack === BUCK_THE_DOWNDRAFT;
+  /** The moment the data keys to the Roc whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (r: Roc, words: RegExp) => momentOf(r.f as unknown as BossFixture, words);
+  const saidAt = (r: Roc, moment: string) => moments(r.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const STALL = /the takeoff breaks/;
+
+  it('the wing stall: said on the tick the takeoff breaks and the Stall opening starts, once', () => {
+    const r = roc();
+    const stall = cue(r, STALL);
+    until(r.f, () => inBeat(r), 'the downdraft');
+    rideTo(r.f, at(r.f.body.pos, downdraftOwn(r.f.fight).dir, r.f.kit.call.radiusL * (1 + NEAR)));
+    tick(r.f);
+    expect(downdraftOwn(r.f.fight).outside).toBe(true);
+    expect(saidAt(r, stall)).toEqual([]);
+    ridesUp(r, 0);
+    until(r.f, () => r.f.fight.open, 'it opens');
+    const broke = r.f.state.clock.tick;
+    expect(saidAt(r, stall)).toEqual([broke]);
+    until(r.f, () => bag(r).attack === 'swoop', 'the second dive');
+    expect(saidAt(r, stall)).toEqual([broke]);
+  });
+
+  type Said = Extract<SimEvent, { type: 'attackBeat' }>;
+  /** The beats said under the downdraft's name. */
+  const takeoffs = (r: Roc) => r.f.ctx.events.filter((e): e is Said => e.type === 'attackBeat' && e.attack === BUCK_THE_DOWNDRAFT);
+
+  it('the takeoff\'s beat is said by the signature, the cone being no hazard (rule 2): once a downdraft, on its first tick, as a tell that hurts nothing, at the Roc, with the tick the wingbeats begin; and again at the next loop\'s', () => {
+    const r = roc();
+    until(r.f, () => {
+      if (inBeat(r)) return true;
+      expect(takeoffs(r)).toEqual([]);
+      return false;
+    }, 'the downdraft');
+    const told = r.f.state.clock.tick;
+    // The role adds the first loop's longer tell to a beat with no tell: the wingbeats begin after it.
+    const begins = told + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0));
+    expect(takeoffs(r)).toHaveLength(1);
+    expect(takeoffs(r)[0]).toMatchObject({ tick: told, id: r.f.body.id, body: r.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: { ...r.f.body.pos }, liveAt: begins });
+    const loop = bag(r).loop;
+    until(r.f, () => !inBeat(r), 'the downdraft ends');
+    expect(standing(r.f).filter((h) => h.attack === BUCK_THE_DOWNDRAFT)).toHaveLength(0);
+    expect(takeoffs(r)).toHaveLength(1);
+    until(r.f, () => bag(r).loop > loop && inBeat(r), 'the next loop\'s downdraft');
+    const again = r.f.state.clock.tick;
+    expect(takeoffs(r).map((e) => e.tick)).toEqual([told, again]);
+    expect(takeoffs(r)[1]!.liveAt).toBe(again + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0)));
+  });
+
+  it('a takeoff with no cone is said the same (HIS RULING, BUILD-31 item 4 (d): the takeoff stays whole); a joint that is not the cry\'s end says nothing', () => {
+    const r = roc();
+    const ring = r.f.fight.ring!;
+    r.f.body.pos.x = ring.x;
+    r.f.body.pos.y = ring.y;
+    hem(r);
+    rideTo(r.f, at(r.f.body.pos, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+    expect(r.beat({ ...r.afterCry(), next: 'tell' })).toBeNull();
+    expect(takeoffs(r)).toEqual([]);
+    const beat = r.beat(r.afterCry())!;
+    expect(beat.marks).toHaveLength(0);
+    const t = r.f.state.clock.tick;
+    expect(takeoffs(r)).toHaveLength(1);
+    expect(takeoffs(r)[0]).toMatchObject({ tick: t, hazard: -1, class: 'none', beat: 'tell', pos: { ...r.f.body.pos }, liveAt: t + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0)) });
+  });
+
+  it('a takeoff that stays whole says nothing: the rider away from the chest through the wingbeats', () => {
+    const r = roc();
+    const stall = cue(r, STALL);
+    until(r.f, () => inBeat(r), 'the downdraft');
+    rideTo(r.f, at(chest(r), downdraftOwn(r.f.fight).dir + Math.PI, r.f.kit.call.radiusL));
+    until(r.f, () => !inBeat(r), 'the downdraft ends');
+    expect(downdraftOwn(r.f.fight).bucked).toBe(false);
+    expect(saidAt(r, stall)).toEqual([]);
   });
 });

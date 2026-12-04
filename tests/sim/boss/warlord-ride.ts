@@ -80,6 +80,11 @@ export interface RideFacts {
   onPointTicks: number;
   /** The times the standard's body was killed by another module, round the frame's hand for a part (the field's Powder Keg). */
   lost: number;
+  /**
+   * The times the role found the standard's body gone while it stood and made it again, by its own count
+   * (WarlordOwn.standardCaught; BUILD-33 point 7): the most the fight's bag held over the ride.
+   */
+  caught: number;
 }
 
 /** A rider of the bed who, while the standard is a target, rides at the pole's foot. */
@@ -126,7 +131,7 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
   const state = sim.state;
   const facts: RideFacts = {
     form, rider: name, seed, level: where.level, fight: who, end: 'no fight', endedAtS: -1, fightFrom: -1, fightTicks: 0, carried: [], standardR: 0, chiefR: 0,
-    bars: [], hits: [], chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0, lost: 0,
+    bars: [], hits: [], chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0, lost: 0, caught: 0,
   };
   if (options.from === 'fight' || options.skip === true) state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
   if (options.from === 'fight') state.clock.wave = ticksOf(row.fights[who]!.atS) - 1;
@@ -173,6 +178,8 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
       facts.carried = state.build.weapons.map((w) => `${w.item} ${w.rank}${w.form === 'base' ? '' : ` ${w.form}`}`);
     }
     if (state.clock.tick !== tick) facts.fightTicks += 1;
+    // The role's own count of its net's catches, as the step left it.
+    facts.caught = Math.max(facts.caught, warlordOwn(fight).standardCaught);
     // The hits of this step, on the standard's body and on the Warchief's.
     // A hit no weapon dealt has no weapon's id (CONTRACT 3B: enemyHit's `weapon` is null there): it is counted
     // as the others are, under null.

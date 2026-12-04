@@ -26,13 +26,14 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `ticks.ts` | `ticksOf(seconds)` (LR86), `ticksOfMs`, `stepHz`, `stepSeconds`, `maxStepsPerFrame` (ruling O9) |
 | `steps.ts` | `STEPS`: the order of a tick, with the registry functions each step runs |
 | `modules.ts` | `Ctx`, one interface a module, `Modules` (the registry), the shapes that pass between modules |
-| `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId` |
+| `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId`; `waveDamageMult(state, ctx)`: the one reading of `wave_dmg_land_mult` and `lord_wave_dmg_land_mult` for the run's level (BALANCE.md l.254 to l.261), called by the rider's `classDamage` and the boss's `rawOf` |
 | `hash.ts` | `hashState(state)` and its rule |
 | `state.ts` | `makeState(start, seed, capRow)`, `newSaveStart`, `capRowOf`, `takeId`, `addEnemy`, `addHazard`, `enemyById`, `sharedStatus`, `noteDeparture`, `gateClosed` |
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
 | `stubs.ts` | A stub of every module and `stubModules()` |
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
 | `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `solidTouch`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
+| `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
 
@@ -579,3 +580,133 @@ Its first caller is the boss, for a gem's place "moved straight toward the ring'
 `WEAPON_BEATS` gains one name, `'volley'`: the tick The Wild Hunt's two arrows leave. The Hunt has two attacks and each tells its own start (`game-plan/SOUND.md` l.318, l.350, l.351, l.1775, l.1807): a falcon's dive sends `'fire'` on the tick it begins (W044, the dive's cue for all three weapons of its row), the arrows send `'volley'` (W076, the Hunt's alone), and a dive that lands sends `'land'` (W077) as before. One PICK, marked in `events.ts`: the dive keeps `'fire'` and the arrows take the new name, so no row of the sound's table moves but W076.
 
 Owed by their owners on this cut: C's senders, three lines on the tree 3B was cut on (the sound agent's measure of Dec 3, 2026, mailed by the lead at 10:41 AM MT: on a scratch ride the Hunt's 846 `'fire'` are all sent at the arrows' cycle start, none on a tick arrows left, and no dive's start sends anything): `'volley'` on the tick the arrows are loosed (`src/sim/weapons/the_wild_hunt.ts`, where `loosed` turns true, not the cycle's start); `'fire'` on the tick a falcon begins its dive (`src/sim/weapons/storm_falcons.ts` l.231; the `quiet` switch of l.58 to l.65 and its PICK go, and the Hunt's `quiet: true`); and the arrows' cycle start sends no beat (`cycle(..., null)`). And the sound's table (`tests/sound/gen/pairing-gen.ts`, `W076: 'volley'`), with the manager's test: on a ride with the Wild Hunt W044 is asked for at a dive's start and at no pair of arrows, W076 the other way round, with a red control.
+
+### CONTRACT 3C: a shape with a hole (Dec 3, 2026; on CONTRACT 3B `3619d19e`, main `2b954df4`)
+
+The lead's order of 11:02 AM MT, the manager's BUILD-30, 3 ("no reader can skip the hole in silence"), and the boss's wish of 9:24 AM MT. The plan has one hole: the Standing Stone's strip in the Breaker's Quake (`game-plan/boss-cards/LA7-gloaming-glade.md` l.53 "clipped at the stone ... and left unfilled behind it, in a strip `boggart.lee_width_L` = 2.1 L wide", l.54 "the band passes on both sides of the stone and the strip behind it stays safe"). Until a hazard may carry it, the boss lays the band in pieces that share a `group` and the scene narrows a lane: both are stand-ins, named as such by their owners.
+
+This cut lays the type and its rule and flips nothing. It breaks nobody: no line of any other folder changes meaning, and tsc holds what it held.
+
+| What | Where |
+|---|---|
+| `HoledShape { kind: 'holed', of: AnyShape, hole: BoxShape }`: the whole shape and the box cut out of it. No member of `AnyShape`, on purpose | `types.ts` |
+| `HazardShape = AnyShape \| HoledShape`: what `Hazard.shape` will be. Read by nothing yet | `types.ts` |
+| `shapeHoled(of, hole)`, `isHoled(shape)` | `shapes.ts` |
+| `bodyInBox(box, x, y, r)`: a round body wholly inside a box, its rim on an edge counting as inside | `shapes.ts` |
+| `touchesHoled(shape, x, y, r, touches)`: THE RULE, laid over the reader's own test of the whole shape | `shapes.ts` |
+| `wholeOf(shape)`: the whole shape, the hole filled | `shapes.ts` |
+
+THE RULE. A round body touches a shape with a hole when it touches the whole shape and does not lie wholly inside the hole. The body is the reader's own (the rider's hurt circle, `rider_hurt_radius_L`, for the hit; `LEAD-RULINGS.md` LR333: the hit is a touch of that circle on the shape that hurts), at the place it holds on this tick. So a body with any part of it over the strip's edge and on the band is hit, and the floor that is seen clear is narrower than the hole by the painted outset on each side (l.53: a strip 2.1 L wide shows 1.16 L of clear floor, `mark_paint_outset_L` taken off each side by the painter, as on every mark).
+
+How a reader looks. A reader handed a `HazardShape` cannot pass it to a line written for an `AnyShape`: tsc refuses it (`tests/sim/contract/contract3c.test.ts` holds that with `@ts-expect-error`). Two ways compile, and each is said by name:
+
+1. It tests the hole: `isHoled(shape) ? touchesHoled(shape, x, y, r, (whole) => ownTest(whole)) : ownTest(shape)`. The rider's hit, a gate rider's danger, an enemy that must not stand in a band.
+2. It fills the hole: `wholeOf(shape)`. For a reach, a bound, a cull, or a reader that takes the hole for no shelter. Filling is wrong toward danger only: it never shows or counts a safe place that is not one. `rg "wholeOf\(" src bots` is the list of the readers that fill.
+
+The painter is the third kind of reader and has no rule here: the whole shape is drawn as its family is, and the hole's two long edges are drawn with a thin ivory line, never the danger colour (l.53); where the painted outset closes a hole narrower than twice the outset the footprint is painted closed (`LEAD-RULINGS.md` LR490 (12)). A printed footprint (`HazardMark.shape`) stays an `AnyShape` in this cut; the painter reads the hole from the hazard's own shape (the boss's word, below).
+
+PICKS of this cut, each marked where it stands:
+
+| # | The pick | To undo |
+|---|---|---|
+| 1 | The hole is a box, and a shape holds one hole (`of` is no holed shape): the plan's only hole is a straight strip | widen `hole` in `types.ts`, and the one test of `shapes.ts` |
+| 2 | The kind's word is `'holed'`; the fields are `of` and `hole`, both whole shapes of the contract | the names in `types.ts` and `shapes.ts` |
+| 3 | The test is "touches the whole and is not wholly inside the hole", not the true cut of two shapes. It differs only for a body across an edge of the hole where the whole shape lies inside the hole alone (an end of the strip), and there it says a hit: it never spares a body the true cut would hit (held on a grid of places by the test) | `touchesHoled` alone |
+| 4 | RULED, no pick any more (the lead's order of Dec 3, 2026, 4:12 PM MT; BUILD-32B 3 (c)): a box of no length is its middle point alone, with no width, as the rider's readers read it (`src/sim/rider/geometry.ts`, `boxTouchesRider`). It holds a body of no radius on that point and no other body. Before the ruling the pick was that it holds no body at all | one `if` of `bodyInBox` |
+
+The boss's word on the form (its mail of Dec 3, 2026, after reading `a14f166a`; STATED, nothing run by it): yes to all four. (1) One hole, a box, is enough: its Quake is one sector in the strike and one in the tell, and the strip is one `shapeBox` from the stone's far side to the ring wall, half of `boggart.lee_width_L` wide; the tell and the strike carry the same made box. (2) The rule is the plan's reading: the wedge it lays today spares a sliver beside the strip that l.53 does not. (3) The tantrum's "inside the strip" (l.54) will ask `bodyInBox(hole, x, y, rider_hurt_radius_L)`, the very question the hit asks; its PICK, listed in its rev of the flip. (4) The painter reads the hole from `Hazard.shape`; `HazardMark.shape` stays an `AnyShape` (its Quake lays no mark of its own). Its way-out check takes `wholeOf` on purpose (l.53: the strip is no way out, LR29 is checked on the kit's gap).
+
+THE FLIP (`Hazard.shape: HazardShape`) is not in this cut. It rides the cut where a probe of it prints no line that is another owner's. MEASURED on this tree with the one word flipped, Dec 3, 2026, 11:17 AM MT (`npx tsc --noEmit -p .`): 459 lines in 63 files, one of them the scene's line of 3B. By folder: `src/sim/boss/lords` 6 lines in 6 files, `src/sim/boss` 3 in 3, `src/sim/rider` 4 in 3, `src/sim/enemies/elites` 5 in 1, `src/sim/enemies` 4 in 3, `src/scenes` 3 in 2, `bots` 1 in 1: 26 lines of code. The other 433 are tests (`tests/sim/boss/lords` 272 in 15, `tests/sim/boss` 136 in 18, the enemies' 16 in 7, the rider's 4, the scene's 2, the riders' 2, mine 1), nearly all one test file's own helper typed `AnyShape` and handed `h.shape` many times: widening the helper's one parameter, or one `wholeOf`, cures a file. The 26 lines of code are the readers' list.
+
+### R71: the neutral families of a printed footprint (Dec 3, 2026; on CONTRACT 3C `ffb7d698`)
+
+The scene's form of 11:38 AM MT and the lead's order of 12:03 PM MT. The plan words four neutral broken marks that hurt nobody, and `HazardMark.kind` had no word for them, so the scene could only draw every hazard with an effect as one plain neutral look. No field is new.
+
+| What | Where |
+|---|---|
+| `DANGER_MARK_KINDS`: `cone`, `lane`, `ring`, `boltLine`, `fissure`, `clamp`, `stampede`, the families the kind had | `types.ts` |
+| `NEUTRAL_MARK_KINDS`: `spark`, `aura`, `spot`, `bracket`, the four new words | `types.ts` |
+| `HAZARD_MARK_KINDS`: `none`, then the danger families, then the neutral ones; `HazardMark.kind` is a word of it | `types.ts` |
+| `isDangerMarkKind(kind)`, `isNeutralMarkKind(kind)`; `neutralMarkStrays(hazard)`: THE RULE as a function | `marks.ts` |
+
+The four words, each a look of the plan:
+
+| Word | The plan |
+|---|---|
+| `spark` | `ENEMIES-behaviours.md` l.303: "a neutral broken spark at the death point", "a growing neutral spark" |
+| `aura` | `ENEMIES-behaviours.md` l.784, l.785: "broken neutral aura"; `ENEMIES-elites.md` l.568, the Captain's rally aura |
+| `spot` | `ENEMIES-behaviours.md` l.378: "neutral broken circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child |
+| `bracket` | `ENEMIES-behaviours.md` l.562: "neutral broken tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket" |
+
+THE RULE. A neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its word). Such a hazard never hurts (step 10 skips it) and is no danger mark, so a reader that meets a neutral word need not ask whether the hazard under it can hurt. The maker of a hazard with an effect writes `mark` with the word and the shape that is drawn; a hazard with an effect and no mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may carry `none`, and a danger word on it is not ruled here.
+
+Who holds it. `neutralMarkStrays(hazard)` is true for a hazard that breaks the rule. The bed (`tests/sim/integration/marks.ts`) asks it of every hazard at every tick of every ride, with the word's place in `HAZARD_MARK_KINDS`, and a ride with one such hazard is red by a fault that names the hazard, its attack and the word. Every ride prints a line: the hazards that carried a mark, by its word, how many carried a neutral word, and how many of those had no effect. The red control is a test of the bed itself (`tests/sim/integration/marks.test.ts`): a ride on the contract's stubs in which a hazard with no effect is laid under a neutral word is red by that fault, and the same ride with an effect is green.
+
+What it costs the readers. MEASURED on this tree (`npx tsc --noEmit -p .`): one new line, `tests/world/marks/footprints.test.ts` l.13, where the marks' painter holds a record of every kind on purpose ("a kind the contract gains is red at tsc until it stands here"). That line and the painter's answer for the four words are the marks' painter's. No other reader of `HazardMark['kind']` breaks: a list of some kinds stays a list of some kinds.
+
+PICK of this cut, marked in `types.ts`: the four words are the scene's, one a look of the plan; the plan names the looks and no list of them. To undo: the words in `types.ts`, and the painters' rows under them.
+
+Not in this cut: no maker writes a neutral word yet (the Volatile's spark, the War Banner's aura, the summoners' spots, the Sand Ridge's and the Cantor's bracket are their owners'), and the scene's reading of the words is the scene's.
+
+### R74: the bed holds a solid to be to its barrier (Dec 3, 2026; on R71 `d324357b`)
+
+The lead's order of 12:16 PM MT, on the riders' question of 12:06 PM MT: a rider that reads `solidsOf(state)` alone reads a Sand Ridge only if its maker raised the barrier. The word stands above ("A hazard that will be a solid": the hazard's shape is the very footprint of the barrier its maker raises through the field at `liveAt`; `liveAt` and `endAt` are the ticks that barrier stands from and until; the key raises nothing). No line of the contract changes with this cut. What is new is who holds the word:
+
+- The bed (`tests/sim/integration/solid-to-be.ts`) asks at every tick of every ride, of every hazard whose `effect` is `'solid'`, whose phase is `live` and whose time holds this tick (`liveAt` to before `endAt`): does a barrier of `state.field.barriers` stand under it? A barrier is the hazard's wall when its `until` is the hazard's `endAt` and the middle of the hazard's shape lies in it or on its rim. No shape is compared field by field: a hazard's capsule is two ends, a solid's a middle and a half vector, and the sums between them need not come back to the last bit.
+- A hazard that stands so with no wall is a fault that names the hazard, its attack and its ticks. In its tell, spent, or past its end it owes nothing (a ridge that crumbles is spent on that tick).
+- Every ride prints a line: the hazards of effect solid it showed, those that stood live, those live with no barrier under them.
+- The red control is a test of the bed itself (`tests/sim/integration/solid-to-be.test.ts`): a ride on the contract's stubs whose maker writes the hazard and raises nothing is red by that fault; the same ride with the barrier raised through `field.raise` is green.
+
+A maker's own way of raising (the place it tests, the crumble) is the maker's. A reader of the wall reads `solidsOf(state)` or `field.solidsNear`, never the hazard, once it is live.
+
+### R73: a called guard's post (Dec 3, 2026; on R74 `cd5e18b9`; addendum 014, rules 8 and 10)
+
+The scaffold's and the enemies' ask through the mapper (12:09 PM MT), the lead's order of 12:10 PM MT. The plan: `game-plan/boss-cards/LA8-dawnreach-terrace.md` l.170, l.171 (the called guards take posts on a square; a guard whose post lies within 2 L of the knight waits where it is); `kit/addenda/014-the-hierarchs-standard.md`, rule 8 (the square is laid about the standard's place and stays there).
+
+- One optional field of `Enemy`, beside E7's `takenMult` and `holdAttackUntil`: `post?: EnemyPost`, `{ x, y, face: Vec, clear: boolean }`. `(x, y)` is the place the guard walks to and stands on. `face` is the outward unit vector of its side, one of the four exact compass values (`COMPASS_FACES` of `post.ts`: parts 0, 1 or -1, never a minus zero). `clear` is false while the post lies within `hierarch.post_clear_L` of the knight: the guard waits where it is. Absent = none: the normal chase.
+- Who writes it: the boss alone (`src/sim/boss/warlord-la8.ts`), in `boss.move`, on each living guard with a post in a standing square, every tick; it deletes the key on the tick the square breaks. Who reads it: `enemies.move`, one tick later (step 6 calls `enemies.move` before `boss.move`). No event and no call go with it.
+- `post.ts`: `COMPASS_FACES`, `isCompassFace(face)`, `postStrays(post)` (the words `place`, `face`, `clear` for what a post breaks of its form; none for a whole one).
+- The hash and a save need no line: a body's keys are hashed as they stand, so a post moves the hash while it stands and the hash comes back when the key is deleted (deleted, not set to undefined: rule 5 leaves both out of the hash, and a save drops both, but `'post' in enemy` is the reader's cheap test). A post is plain numbers and a boolean and goes through a save whole (`tests/sim/contract/r73.test.ts`).
+- The bed holds it on every ride (`tests/sim/integration/posts.ts`): a post is set, changed and taken off only while a function of the module `boss` is the innermost one running (the bed's spy looks before and after every call of a module, the calls inside calls too; the loop's own code between calls is another hand); a body that leaves the field with its post is no write; a body that comes to the field with one is its maker's write. At each tick's end every post that stands is whole by `postStrays`. Every ride prints a line: the bodies that carried a post, the writes by function, those by another hand, the posts not whole.
+- The red controls are tests of the bed (`tests/sim/integration/posts.test.ts`): rides on the contract's stubs where the enemies set the post, or change it, or the field takes it off, are red by that fault and name the function; the same where the writer calls into the boss before it gives back; a post of the boss's with a minus zero in its face is red.
+
+Not held, because the state does not say it: that the body is a guard of a standing square, that the place is a post of that square, and that `clear` agrees with the distance to the knight. Those are the boss's own tests.
+
+R73 joins addendum 014's set (the stores' agent, the second boss agent, the enemies' agent): all or none. Alone it changes no rule: no module of this tree writes or reads the key.
+
+### The page out of sight and the focus lost: two inputs (Dec 3, 2026; on R73 `0f1fc065`; the lead's order of 12:10 PM MT, a fault against the plan's words)
+
+The plan: `game-plan/GAME-PLAN-exact-rules.md` l.195 (I6: "When visibility goes to background, save and pause live play every time ... For ordinary focus loss while still visible, `Pause on focus loss` controls whether live play pauses; always clear stale input"), l.121 (H2: a checkpoint at Pause and at background), `GAME-PLAN-settings.md` l.56 ("backgrounding always saves and pauses"), `BALANCE-feel.md` l.412 (a stalled frame). The fault: the loop asked the switch `pause_on_focus_loss` of the input `background` too, under a PICK; with the switch off a page gone out of sight would neither pause nor save. Agreed by mail with the screens' agent (its form of 12:13 PM MT): two inputs, not one with a word.
+
+- `{ type: 'background' }`: the page is out of sight (the tab hidden, the app in the background). Pause and the checkpoint `background`, every time, whatever the switch says; under a Pause that stands it checkpoints again. The PICK came out of `src/sim/loop/sim.ts`.
+- `{ type: 'focusLost' }`, new: the page is still seen and lost the focus, or a frame stalled (the accumulator's `stalled`). Where `pause_on_focus_loss` is on it is the input `pause` to the letter (Pause, and Pause's checkpoint if none stood); where it is off it does nothing. The loop reads the switch from the data (`data.on`), as the accumulator does.
+- One PICK (`src/sim/loop/sim.ts`, at `focusLost`; exact-rules l.195, I6 "always clear stale input" names no hand): the loop moves no stick at either input; the page clears the stale input with a `steer` at rest.
+- No new checkpoint word, no new key of the state, no line of the hash: a recorded run holds the input by its name and plays again equal (`tests/sim/loop/background.test.ts`).
+- With the plan's data (the switch on) `background` does to the letter what it did: no replay that holds one moves. A page that gave `background` for a stalled frame gives `focusLost` from now on, and then the checkpoint of that call is `pause`, not `background`.
+
+### The solids' helper makes no object where a solid is far (Dec 3, 2026; on main `470a8a74`; the weapons' agent's measure of 12:18 PM MT)
+
+No rule moves and no answer moves: `src/sim/contract/solids.ts` does the same sums in the same order and gives the same numbers to the last bit. What changed is how it is written. `outFrom` made an object for every solid asked, `enterBox` a list of two lists for its axes, `enterShape` an object and a list; the ways round ask them for every solid of the window at every step of every ground body, and nearly every answer is "far". Now:
+
+- `fromSpine` (not exported) gives outFrom's distance alone; `solidGap`, `pushOut`, `solidTouch`, `slideStep` and `enterShape` ask it first and ask `outFrom` for the way out only when the body is pushed.
+- `moveRound` asks pushOut's own test first and leaves the place as it is for a solid the body is clear of.
+- `enterBox` writes its two axes out; `enterShape` keeps its frame in plain numbers; `firstHit` and `moveRound` walk the list by its index.
+
+How it is held: `tests/sim/contract/solids-slow.ts` is the helper as main `470a8a74` had it, word for word, and `tests/sim/contract/solids-same.test.ts` asks every exported function of both with the same cases and compares the eight bytes of every number. A change of a solid's rule is made in both files in one rev.
+
+### The walls' clip: `Hazard.clip` (Dec 3, 2026; on `e16c82c2`, main `fc03d98d`; the elites' line, the lead's ruling of 5:27 and 5:31 PM MT)
+
+The plan (game-plan/ENEMIES-elites.md): l.20 "danger marks and projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls, Heavy once"; l.390 "pulsing Hit once over 0.14 s clipped at walls"; l.479 "0.14 s active Graze pulse clipped at walls". Before this a hazard hurt by its whole shape, through a wall.
+
+What is new, all additive (absent = as before; no run moves; a state with no such hazard hashes as it did):
+
+- `Hazard.clip?: HazardClip`, and `HAZARD_CLIPS`, the list of its words: one word, `'walls'`. Its maker writes the key and nothing else: no second shape.
+- What it means: a hazard that carries it does not hurt, and is no danger to the way out, at a place whose line of no width from the shape's centre is cut by a solid of class `'wall'`; the scene cuts the mark's picture at the same walls. Never a pillar, a prop, a gate or a barrier.
+- The ONE reading, `clip.ts`, so the three readers cannot part: `clippedAt(state, hazard, x, y)` for a reader that asks one place (the rider's step 10 asks his ground pivot, `state.rider.pos`); `clipWalls(state)` once and `clipCuts(walls, hazard, x, y)` for a reader that asks many places in a tick (the way out, the scene's cut). Both are `firstHit` of `solids.ts` with radius 0 from `clipCentre(hazard.shape)` to the place, against `solidsOf(state)` of class `'wall'` alone. False for a hazard with no key.
+- `clipCentre(shape)`: a circle's or a ring's own `x`, `y` (the lead's pick, named to the manager: the point the wall shadows from is the shape's centre), and a sector's own origin `x`, `y` (the manager's BUILD-36A of 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc is cut from the planted staff's place, one point for the whole tell and the pulse, and the veteran's second wedge from the same staff); `null` for a capsule and a box, for which no word names a centre. The key on such a shape cuts nothing and reads as no key (a PICK in `clip.ts`).
+- The guard `clipStrays(hazard)`: true for a word that is not of the list, or the key on a shape with no centre. `isHazardClip(word)` is the guard of the word alone. A maker's test asks `clipStrays` of every hazard it lays with the key.
+- Edges, as `firstHit` reads them: a centre that stands inside a wall is cut from every place; a place inside a wall's own body is cut; a line that runs exactly along a wall's edge is at the mercy of the rounding.
+
+Who does what: the rider reads it in step 10 and in the way out (red tests first: behind a wall inside a clipped disk, not hurt and no danger; behind a pillar, hurt; no key, as before); the scene cuts the picture by the same reading; the elites write the key on Belly Belch, Ashen Finality and Closing Rim Echo once it is on main. Until the rider's rev lands, a hazard with the key hurts as one without it.
+
+How it is held: `tests/sim/contract/clip.test.ts` (16 tests; the sector's is the sixteenth, red first): the one word and the type; no key cuts nothing and hashes as before, and the real rider behind a wall inside a disk with no key is hurt; a wall cuts and no other class of solid does, a barrier among them; the places before, beside and behind a wall; a ring from its middle; a sector from its origin, opening toward the wall and away from it; the line's no width; a grid of places against the distance from four round walls to the line, worked in the test; the guard on every kind of shape.

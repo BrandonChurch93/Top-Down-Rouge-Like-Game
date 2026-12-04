@@ -32,6 +32,11 @@ import { readPicks, PickError } from './picks.mjs';
 import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
+import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
+import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
+import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
+import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
+import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
@@ -288,6 +293,23 @@ export function buildData(root, opt = {}) {
     views.values.fieldNumberSizes = sizes.value;
     views.provenance.fieldNumberSizes = { ...sizes.provenance, sha256: sources[sizes.file].sha256 };
     views.counts.views++;
+    // What a key of a composed element stands at when the element does not give it: the schema's own row.
+    const defaultsWhere = 'pipeline/compose-defaults.where.tsv';
+    try {
+      const d = readComposeDefaults((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
+        { path: defaultsWhere, text: fs.readFileSync(path.join(root, defaultsWhere), 'utf8') });
+      views.values.composeDefaults = d.value;
+      views.provenance.composeDefaults = { ...d.provenance, sha256: Object.fromEntries(d.files.map((f) => [f, sources[f].sha256])) };
+      views.counts.views++;
+    } catch (e) { if (e instanceof ComposeDefaultError) throw new BuildError(e.message); throw e; }
+    // The two lists the line rule holds in the record's own code: the little words and the sentence keys.
+    try {
+      const b = readLineBreakRules((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
+        { ...words.strings, ...otherWords.strings }, { ...words.provenance, ...otherWords.provenance });
+      views.values.lineBreakRules = b.value;
+      views.provenance.lineBreakRules = { ...b.provenance, sha256: Object.fromEntries(b.files.map((f) => [f, sources[f].sha256])) };
+      views.counts.views++;
+    } catch (e) { if (e instanceof LineBreakRuleError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 
@@ -325,6 +347,40 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // The child a body of the rosters leaves when it dies, by the body's own lines (views.rosterChildren).
+  try {
+    const r = readRosterChildren(firstRun.rosters.values, firstRun.rosters.provenance);
+    views.values.rosterChildren = r.value;
+    views.provenance.rosterChildren = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof RosterChildError) throw new BuildError(e.message); throw e; }
+  // What the table of the land rules gives beside each cap: the shares, the starts a minute, the levels and the
+  // numbers of the review (views.landRuleTargets).
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view landRuleTargets: the plan holds no file ${behavioursFile}`);
+    const r = readLandRuleTargets({ file: behavioursFile, lines: md.lines, headings: md.headings, tables: md.tables }, settings);
+    views.values.landRuleTargets = r.value;
+    views.provenance.landRuleTargets = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof LandRuleTargetError) throw new BuildError(e.message); throw e; }
+  // The minute pattern inside a level: the slots of every row of the two runs, in written order, with the words
+  // of each row that are rules (views.minutePattern); a cell's prose beside its slots by the hand rows of
+  // pipeline/minute-pattern.where.tsv, each held against the plan's own line.
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view minutePattern: the plan holds no file ${behavioursFile}`);
+    const minuteWhere = 'pipeline/minute-pattern.where.tsv';
+    const rosterRoles = [...new Set(firstRun.rosters.values.lands.flatMap((land) => land.bodies.map((body) => body.fields.Behaviour?.raw)).filter(Boolean))];
+    const r = readMinutePattern({ file: behavioursFile, lines: md.lines, headings: md.headings, tables: md.tables }, settings,
+      { path: minuteWhere, text: fs.readFileSync(path.join(root, minuteWhere), 'utf8') }, rosterRoles);
+    views.values.minutePattern = r.value;
+    views.provenance.minutePattern = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof MinutePatternError) throw new BuildError(e.message); throw e; }
   // The two sentences of every Bestiary entry, from the three places the plan keeps them in, under one name
   // (views.bestiaryWords), and the lords' three class words in capitals.
   const bestiaryWords = (() => {
@@ -552,7 +608,7 @@ export function buildData(root, opt = {}) {
   // What ends each loop: the sound owner's rules over the starts, with pipeline/sound-ends.where.tsv.
   const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
   const soundEnds = readSoundEnds({ rows: cues.rows, order: cues.order, prov: cues.provenance, musicOrder: music.order }, soundTriggers.value,
-    { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') });
+    { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') }, kitCards.values);
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;

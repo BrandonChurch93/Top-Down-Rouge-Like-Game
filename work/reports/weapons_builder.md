@@ -2,6 +2,280 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 13 (Dec 3, 2026, 4:04 PM MT): the helper's fire_beat.test.ts through this branch, main f7c9f80a merged; and the riders' own rides of the evolved Snares
+
+The code of the rev is 504a0670 (WEAPONS 12 27f3970b + the Snares' report 8b9de1bb + the helper's test file f71c3732 + the merge of main f7c9f80a). The commit that adds this section holds this report alone.
+
+What it holds beyond WEAPONS 12:
+- tests/sim/weapons/fire_beat.test.ts, new, 17 tests, the helper's file of WEAPONS-2 2341889b taken unchanged (`git diff 2341889b f71c3732 -- tests/sim/weapons/fire_beat.test.ts` is empty; MEASURED). OWED O26: each of the helper's six weapon files (saints_ray, rime_glaive, rune_stones, storm_falcons, the_wild_hunt, stormward_snares) says `fire` and every beat names its slot's item, index and form; the four that start on the cooldown's clock (frame.ts `cycle`) say one `fire` for each attack the slot counts, where the knight stands. No file of src/ moved. The helper's report is its own (work/reports/weapons_helper.md on agent/weapons-2), not taken.
+- The merge of main f7c9f80a (t33d landed), by the lead's mail of 3:30 PM MT. After it `git diff --stat HEAD origin/main` names my files alone: 7 of src/sim/weapons and tests/sim/weapons, and this report.
+
+MEASURED:
+- Between the helper's mail of 3:11 PM MT and 3:12 PM MT (clock read at the end), on the tree of f71c3732 (the file staged, committed after the runs): `npx vitest run tests/sim/weapons/fire_beat.test.ts`: 1 file, 17 passed. Red control of mine: `cycle` of frame.ts saying no beat: 14 failed, 3 passed (the three whose `fire` is their own call and not the cycle's: the Falcons at both rows and the Hunt); restored, `git diff --stat src/sim/weapons` empty. `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 43 files, 1324 passed, 0 failed.
+- 3:20 to 3:39 PM MT, a whole run on the old main (local scratch 1d36937a = 27f3970b + 08e5cea9 + ccc28a11 + 2a21a346 + f71c3732): npm test exit 1 by the four named world reds alone (tests/world/marks/marks.test.ts 3, tests/world/sheets/door.test.ts 1); 627 files, 9615 passed, 4 failed, 1 expected fail, 47 skipped, 14 todo; build exit 0. Superseded by the next line.
+- 3:45 to 4:04 PM MT, THE WHOLE RUN OF THE REV, niced, alone, on local scratch 6e1fc899 (parents: trial/t34 5e001e6f and 504a0670; never pushed), as the lead's mail of 3:40 PM MT asks: tsc --noEmit 0 errors; `npm test` exit 0: 708 files passed, 10,864 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo, 1113 s; `npm run build` exit 0, dist/ 3,338 files, 93,544,266 bytes. The 30 facts lines of the real rides, sorted and compared by cmp: identical to WEAPONS 12's (and so to WEAPONS 11's).
+- tsc on 504a0670 itself (agent/weapons, main merged): 0 errors. A whole run on 504a0670 alone was begun at 3:39 PM MT (clock read) and stopped by me after the lead's mail of 3:40 PM MT and before 3:45 PM MT (the minute not read) for the run above; it gave no count.
+
+Also MEASURED in this stretch, for other agents' revs (mailed to the lead at the time):
+- The land rules' rev 7 067bd0de (2:43 to 2:50 PM MT, scratch 0f7b644a + 08e5cea9 + ccc28a11 + 2a21a346 + 067bd0de, tsc 0): the profile of iron_bulwark.real "rank 1": rosterBody 4.00 s to 0.01 s own time, carriesGlamour 0.27 s to 0.00 s; bodies.ts + glamour.ts + landrule.ts 7.24 s to 2.46 s with formation.ts and ruleland.ts; 4.8 s given back of 59.8 s. The 17 real rides 66 passed, 1 skipped; the 30 facts lines identical.
+- The enemies' 3a263ae7 (3:13 to 3:20 PM MT, scratch f71c3732 + the three cures + 3a263ae7, tsc 0): the 17 real rides 66 passed, 0 failed, 1 skipped; the 30 facts lines identical to WEAPONS 12's. No test of mine expects a regular moved by a push in its tell, and no ride moved.
+
+The riders' own rides of the evolved Snares (STATED: the riders' agent's mail of 3:51 PM MT and its correction of 3:52 PM MT; its tree 65bfea22, its probe; not run by me):
+- No ride of the gate holds the Snares at all: LA1.1, seeds 0 to 19, the three riders, 40 distinct rides, 0 with iron_snares. Its reason, STATED: every rider starts as a new save's first Ride (bots/riders.ts `riderStart`: poolUnlocks [], loan null) and the Snares are a found weapon (GAME-PLAN-systems.md l.154), so no hand deals them; the same holds on every level.
+- With `poolUnlocks: ['iron_snares']` put into the start, the same rides: 16 of 40 hit with the Snares, 5 evolve them by the cards, 4 hold them evolved through the Siege-Breaker Ogre's fight. On the Ogre: none seed 8: 64 of 289 hits, 852 damage in 888 ticks; all seed 8: 30 of 218, 378 in 644 ticks; all seed 11: 39 of 228, 537 in 534 ticks; all seed 16: 7 of 146, 86 in 975 ticks. By the loop's 60 ticks a second (my reckoning from its ticks, not its number): 57.6, 35.2, 60.3 and 5.3 a second; my own 22 fights of the Ogre gave 27.9 a second pooled, 0.0 to 59.8. The fifth ride fused the Snares away (Stormward Snares) before the Ogre. In all five the first boss, the Giant Boar Raider, was fought with the base Snares.
+- So the two readings agree in size, and the riders' adds one fact mine could not: as the riders stand, the evolved Snares are in none of the gate's rides.
+
+PICKS: none new; 99 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`).
+
+NOT DONE: the Unbroken Charge's tells (contract3.test.ts l.505; the lead: the fusion stays without tells); the per-body read left in `showStatuses`; the ridge's four picks wait on the manager (the Volley's burst past the ridge, a stone's returns still paid, Sunderlance's line a thrust, a ball on its chain swung); the Snares on a boss beyond LA1.1 and LA1.10.
+
+## BUILD-32 point 2 (g), the manager's ASK (Dec 3, 2026, 3:10 PM MT): what the evolved Iron Snares do to a boss over the riders' whole fights
+
+Asked by the manager in BUILD-32 ("what the evolved Snares do to a boss over the riders' whole fights, not the bed's boss that stands on the knight") and given to me by the lead at 2:39 PM MT ("the riders' agent gives the rides, you read the hits"). No rule moved and nothing is tuned; this commit holds the report alone, no code and no test.
+
+Where the rides came from (STATED, and a stand-in): the riders' agent had not answered when the line was ready (asked by mail; the stamp 2:50 PM on that mail was typed by me and is wrong, it left at about 2:41 PM). So the rides are mine, played by the riders' own mind: a scratch file, printed whole at the foot of this section and committed nowhere, that makes the loop's `createSim` with the riders' start (`riderStart` of bots/riders.ts), steers every step by `decide` of bots/policy.ts with `makeMind` as bots/command.ts l.280 makes it, and plays to the run's end, as `playRun` does. One thing is not the riders': the knight holds `iron_snares` from the first tick (rank `rank_cap`, form evolved or base), put into the build as tests/sim/weapons/real_ride.ts puts it. The seeds are the riders' (from the model's first seed, 0, on). The riders `none` and `expected` ride the same runs on a new save (bots/README.md), so `none` and `all` are the two that differ.
+
+MEASURED on 27f3970b (agent/weapons, the scratch file its one untracked file), 2:52 PM to 3:09 PM MT, all rides to their end without a throw (40 of 40 tests passed; 39 rides cleared the level, 1 of the rank 5 rides of `none` ended in death):
+- `MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,...,11 npx vitest run tests/sim/weapons/zz_maw.test.ts`: 12 passed.
+- the same with `MAW_RIDERS=none`: 12 passed.
+- `MAW_FORM=base` with `all` and with `none`, the same 12 seeds: 12 and 12 passed. In these the rider evolved the Snares by his own cards before 31 of the 44 fights the Snares were still held in, so they give a second sample of the Maw and a small one of rank 5.
+- `MAW_LEVEL=LA1.10 MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3`: 4 passed (three fights a ride, the last the lord Castellan Vane).
+
+What is counted: a fight is from the first tick the boss's stage is past `warning` to its end; the Snares' damage is the sum of `enemyHit` events on the boss's body whose `weapon` is `iron_snares` (bites and the Bleed they lay), "by all" the sum of every `enemyHit` on it; the three places are the boss's own on each world tick: its hurt circle touches the trigger circle of a jaw that waits, or it is nearer the knight than every waiting jaw, or farther. A fight before which the Snares had been fused away (Stormward Snares) is left out: 7 fights in all. In "share" and "a second" the first number is the pool's, the bracket holds the median of the fights and the least and most.
+
+| Rides | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.1, carried evolved, rider all | giant_boar_raider | 12 | 0 | 3120 of 21009 | 14.9% (14.0; 6.7 to 31.5) | 26.2 (22.9; 13.7 to 48.7) | 9.9 | 47 | 3.1% | 29.3% | 67.5% |
+| LA1.1, carried evolved, rider all | siege_breaker_ogre | 11 | 2 | 4633 of 48966 | 9.5% (8.7; 0.0 to 22.6) | 29.3 (32.5; 0.0 to 59.8) | 14.4 | 34 | 3.0% | 24.9% | 71.9% |
+| LA1.1, carried evolved, rider none | giant_boar_raider | 12 | 1 | 5455 of 21092 | 25.9% (30.1; 0.0 to 45.2) | 24.1 (24.4; 0.0 to 36.6) | 18.9 | 98 | 4.2% | 24.0% | 71.7% |
+| LA1.1, carried evolved, rider none | siege_breaker_ogre | 11 | 0 | 6899 of 49005 | 14.1% (10.5; 6.7 to 25.8) | 27.0 (24.0; 10.2 to 42.0) | 23.2 | 80 | 3.5% | 21.2% | 75.5% |
+| LA1.1, carried evolved, both riders | giant_boar_raider | 24 | 1 | 8575 of 42101 | 20.4% (16.9; 0.0 to 45.2) | 24.8 (24.2; 0.0 to 48.7) | 14.4 | 145 | 3.8% | 25.8% | 70.2% |
+| LA1.1, carried evolved, both riders | siege_breaker_ogre | 22 | 2 | 11532 of 97971 | 11.8% (10.1; 0.0 to 25.8) | 27.9 (29.8; 0.0 to 59.8) | 18.8 | 114 | 3.3% | 22.6% | 74.1% |
+| evolved by his own hand | giant_boar_raider | 12 | 0 | 4575 of 21084 | 21.7% (24.4; 2.0 to 42.3) | 27.5 (25.9; 3.6 to 48.9) | 13.8 | 73 | 4.9% | 24.3% | 70.8% |
+| evolved by his own hand | siege_breaker_ogre | 19 | 0 | 10453 of 84341 | 12.4% (12.6; 3.7 to 23.1) | 30.3 (30.2; 6.7 to 64.2) | 18.1 | 101 | 3.6% | 24.6% | 71.8% |
+| rank 5 | giant_boar_raider | 12 | 3 | 1382 of 21070 | 6.6% (4.8; 0.0 to 17.0) | 5.9 (3.6; 0.0 to 19.5) | 19.5 | 75 | 1.8% | 51.5% | 46.7% |
+| rank 5 | siege_breaker_ogre | 1 | 0 | 67 of 4455 | 1.5% (1.5; 1.5 to 1.5) | 2.6 (2.6; 2.6 to 2.6) | 25.7 | 3 | 0.4% | 25.3% | 74.3% |
+| LA1.10, carried evolved, rider all | skull_banner_warchief | 4 | 0 | 1195 of 16347 | 7.3% (6.5; 2.8 to 13.5) | 10.6 (11.4; 4.8 to 13.7) | 28.2 | 21 | 2.1% | 12.4% | 85.4% |
+| LA1.10, carried evolved, rider all | siege_breaker_ogre | 4 | 0 | 2830 of 24520 | 11.5% (11.5; 10.8 to 12.4) | 40.9 (40.0; 34.9 to 54.1) | 17.3 | 20 | 2.6% | 33.8% | 63.6% |
+| LA1.10, carried evolved, rider all | castellan_vane | 3 | 0 | 4987 of 97676 | 5.1% (3.4; 3.3 to 8.5) | 7.7 (6.1; 3.0 to 26.2) | 216.9 | 34 | 1.2% | 9.0% | 89.8% |
+
+What it says:
+- The Maw does hit a boss in a rider's fight. Carried evolved on LA1.1, both riders, 46 fights: about 25 to 28 a second on the boss, 20% of the giant's damage and 12% of the boss's; 3 fights of 46 with none at all. The plan's check row for the evolved Snares (BALANCE-weapons.md l.650) has 26.9 a second for a boss in reach and 21.5 for the boss in the model; the rides' numbers hold the build's own cards and relics, the check's do not, so the two are of one size and not one measure.
+- The bed's 0.0 is the bed's knight, not the Maw: he rides onto the boss and stays, so the ring lies round both. A rider moves, and the boss comes to him over the jaws laid a drop before: the boss is nearer the knight than every waiting jaw for about a quarter of a fight (23% to 26%), farther for about three quarters, and on a jaw's trigger 3% to 4% of the time.
+- Against rank 5 in the same fights (small: 12 fights of the giant, 1 of the boss): 5.9 a second and 6.6% of the giant's damage, 3 fights of 12 with none. In the riders' fights the evolved Snares do about four times what rank 5 does to the giant, where the bed read the other way round (rank 1: 56.3 to the boss; evolved: 0.0).
+- Over a whole ride the Snares give 28% to 29% of all damage (carried evolved, LA1.1); on the boss their share is lower, as a trap's would be.
+- Where it is weakest: the lord of LA1.10 (3 fights of about 217 s): 7.7 a second, 5.1% of his damage, and he is farther than every jaw 90% of the time. A boss who keeps his distance meets few jaws. The Warchief of the same level: 10.6 a second, 7.3%.
+
+For the manager's two levers (BUILD-32: "the ring's radius, or what springs a jaw"), what the rides show and no more: the case her lines do not fit (a boss inside the ring touches none) is a quarter of a rider's fight on LA1.1, not the whole of it; the fights with no Snare damage are 3 of 46.
+
+NOT DONE: no ride of the riders' own command with the Snares evolved by the cards alone from a first-rank start (the riders' agent is asked); one level of ten of the first land but for the four rides of LA1.10; no other land; no split of bites from Bleed.
+
+The scratch file (tests/sim/weapons/zz_maw.test.ts while it ran; deleted after; not in the tree):
+
+```ts
+// SCRATCH (never committed): the evolved Iron Snares carried from the start through a whole level, steered by
+// the riders' own mind (bots/policy.ts, decide), and what its jaws do to each boss of the level's fights.
+import { appendFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { buildModules, createSim } from '../../../src/sim/index';
+import type { Modules, Slot, WeaponsModule } from '../../../src/sim/index';
+import { weapons } from '../../../src/sim/weapons/index';
+import { settingNumber } from '../../../src/data/index';
+import { decide, makeMind } from '../../../bots/policy';
+import { riderStart } from '../../../bots/riders';
+import type { RiderName } from '../../../bots/plan';
+import { readCardScore, readRecipes } from '../../../bots/plan';
+import { STEP_GUARD } from '../../../bots/play';
+import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
+import { buildText, data, modelText, systemsText } from '../../bots/files';
+import { firstRideStart } from '../../../src/sim/contract/index';
+import type { LevelId } from '../../../src/sim/contract/index';
+
+const ITEM = 'iron_snares';
+const FORM = (process.env['MAW_FORM'] ?? 'evolved') as 'evolved' | 'base';
+const RANK = settingNumber('rank_cap');
+const LEVEL = (process.env['MAW_LEVEL'] ?? 'LA1.1') as LevelId;
+const RIDERS = (process.env['MAW_RIDERS'] ?? 'all').split(',') as RiderName[];
+const SEEDS = (process.env['MAW_SEEDS'] ?? '1').split(',').map(Number);
+const OUT = process.env['MAW_OUT'] ?? '/tmp/maw.txt';
+const score = readCardScore(modelText).value;
+const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
+const facts = levelFactsOf(LEVEL, data);
+const hz = data.stepHz;
+
+function carrying(): WeaponsModule {
+  return {
+    ...weapons,
+    init(state, ctx) {
+      weapons.init(state, ctx);
+      const slot: Slot = { item: ITEM, rank: RANK, form: FORM, since: state.clock.tick, own: {} };
+      state.build.weapons.push(slot);
+      weapons.rebuild(state, ctx);
+    },
+  };
+}
+
+interface Fight { form: string; boss: string; from: number; ticks: number; hits: number; dmg: number; all: number; hp: number; inside: number; band: number; outside: number; sprung: number; stage: string }
+
+describe('the Maw against the riders\' bosses (scratch)', () => {
+  for (const rider of RIDERS) for (const seed of SEEDS) {
+    it(`${LEVEL} ${rider} seed ${seed}`, () => {
+      const modules: Modules = { ...buildModules(), weapons: carrying() };
+      const start = riderStart(rider, { level: LEVEL, view: firstRideStart(data).view, modelWay: false, data });
+      const sim = createSim(structuredClone(start), seed, 'computer', modules);
+      const state = sim.state;
+      const mind = makeMind({ data, seed, score, recipes, modelWay: false, lord: facts.lord });
+      const ring = settingNumber('w_snares_trigger_radius_L');
+      const fights = new Map<number, Fight>();
+      const sprungSeen = new Set<string>();
+      const guard = facts.lengthS * hz * STEP_GUARD;
+      let steps = 0;
+      let before = 0;
+      while (state.run.end === null && steps < guard) {
+        steps += 1;
+        const b = state.boss;
+        const body = b ? state.enemies.find((e) => e.id === b.enemyId) : undefined;
+        let f: Fight | undefined;
+        if (b && body && b.stage !== 'warning') {
+          f = fights.get(body.id);
+          if (!f) {
+            f = { form: (() => { const w = state.build.weapons.find((x) => x.item === ITEM); return w ? `${w.form}${w.rank}` : 'none'; })(), boss: body.body, from: state.clock.tick, ticks: 0, hits: 0, dmg: 0, all: 0, hp: body.hp, inside: 0, band: 0, outside: 0, sprung: 0, stage: b.stage };
+            fights.set(body.id, f);
+          }
+        }
+        const report = sim.step(decide(state, mind));
+        for (const e of report.events) {
+          if (e.type !== 'enemyHit') continue;
+          const g = fights.get(e.id);
+          if (!g) continue;
+          g.all += e.amount;
+          if (e.weapon === ITEM) { g.hits += 1; g.dmg += e.amount; }
+        }
+        if (f && report.worldTick && state.clock.tick !== before) {
+          before = state.clock.tick;
+          f.ticks += 1;
+          f.stage = state.boss?.stage ?? 'gone';
+          const now = state.enemies.find((e) => e.id === body!.id);
+          const slot = state.build.weapons.find((w) => w.item === ITEM);
+          const snares = ((slot?.own['snares'] ?? []) as unknown as { x: number; y: number; sprungAt: number; born: number; n: number }[]);
+          for (const s of snares) {
+            const key = `${s.born}:${s.n}`;
+            if (s.sprungAt >= 0 && !sprungSeen.has(key)) { sprungSeen.add(key); f.sprung += 1; }
+          }
+          if (now) {
+            // Where the boss stands by the jaws waiting: touching one's trigger, or not; and whether it is
+            // nearer the knight than the nearest waiting jaw is (inside the ring) or farther.
+            const waiting = snares.filter((s) => s.sprungAt < 0);
+            const touch = waiting.some((s) => Math.sqrt((s.x - now.pos.x) * (s.x - now.pos.x) + (s.y - now.pos.y) * (s.y - now.pos.y)) <= ring + now.hurtRadius);
+            const dk = Math.sqrt((now.pos.x - state.rider.pos.x) * (now.pos.x - state.rider.pos.x) + (now.pos.y - state.rider.pos.y) * (now.pos.y - state.rider.pos.y));
+            const jk = Math.min(...waiting.map((s) => Math.sqrt((s.x - state.rider.pos.x) * (s.x - state.rider.pos.x) + (s.y - state.rider.pos.y) * (s.y - state.rider.pos.y))), Infinity);
+            if (touch) f.band += 1; else if (dk < jk) f.inside += 1; else f.outside += 1;
+          }
+        }
+      }
+      const end = state.run.end;
+      const head = `${LEVEL} ${rider} seed ${seed} form ${FORM}: end ${end ? end.route : 'NONE'} at tick ${state.clock.tick} (${(state.clock.tick / hz).toFixed(0)} s), snares in all ${(state.stats.damageByWeapon[ITEM] ?? 0).toFixed(0)} of ${Object.values(state.stats.damageByWeapon).reduce((a, n) => a + n, 0).toFixed(0)}, build ${state.build.weapons.map((w) => `${w.item}:${w.form}${w.rank}`).join(' ')}`;
+      const lines = [...fights.values()].map((g) => `  fight ${g.boss} from ${(g.from / hz).toFixed(0)} s, ${(g.ticks / hz).toFixed(1)} s, last stage ${g.stage}, hp at start ${g.hp.toFixed(0)}: snares ${g.hits} hits ${g.dmg.toFixed(0)} dmg of ${g.all.toFixed(0)} by all (${g.all > 0 ? ((100 * g.dmg) / g.all).toFixed(1) : '0'}%); jaws sprung in the fight ${g.sprung}; boss touching a waiting jaw ${(g.band / hz).toFixed(1)} s, nearer than the nearest waiting jaw ${(g.inside / hz).toFixed(1)} s, farther ${(g.outside / hz).toFixed(1)} s; snares at the fight's start ${g.form}`);
+      appendFileSync(OUT, `${[head, ...lines].join('\n')}\n`);
+      expect(end).not.toBeNull();
+    }, 3_600_000);
+  }
+});
+```
+
+## WEAPONS 12 (Dec 3, 2026, 2:19 PM MT): the Lance's and the Bulwark's tells, the Storm line's arc, the Holy line's glory strikes, as shapes for the scene
+
+By the lead's mail of 1:58 PM MT ("NEXT, in your order, your NOT DONE list: the tells' shapes (Lance, Bulwark), the Storm line's arc, the Holy line's glory strikes"). The rev is the commit that adds this section, on WEAPONS 11 0f7b644a (main 470a8a74 in it). The whole run's numbers are in the mail.
+
+What it holds (files: src/sim/weapons/knight_lance.ts, iron_bulwark.ts, mutation.ts; tests/sim/weapons/contract3.test.ts, mutation.test.ts):
+- knight_lance.ts: from the tick an attack starts to the tick before its hit window opens, the thrust's lane is shown in the phase `tell` (name `tell@<start>`, from the start, until the window's first tick less one): the capsule the lane will be, from the knight as he is on that tick, the jab's or the couched thrust's length and the lane's width. The wind-up's time is the row's `w_lance_windup_s` for a jab and the plan's word `w_lance_couched_hit_from_s` for a couched thrust, scaled as the attack's timings are. The lane that hits (`lane@<start>`) is untouched: its id, its start (the window's first tick) and its geometry are what they were.
+- iron_bulwark.ts: from the tick a wave is called (a pulse, or a block) to the tick before it starts to grow, the whole circle the wave will reach is shown in the phase `tell` (name `tell@<called>`), round the knight as he is on that tick. The wave that hits (`wave@<called>`) is untouched.
+- mutation.ts, Storm: each leap of the arc is a capsule of no radius on the tick of its strike alone (`bolt`): `arc@<tick>` from the knight's place to the first body, `jump<i>@<tick>` from the body the arc leaves to the body it strikes.
+- mutation.ts, Holy: each body Radiant Glory strikes is shown on the tick of the strike alone as a circle at the body's place, as wide as the body is to a hit (`glory<i>@<tick>`).
+- No rule moved: no hit, no status, no beat, no clock is changed. What changes is `state.shapes`, which is in the state's hash: a ride that carries the Lance, the Bulwark, the Storm line at its second stage or the Holy line at its third has another hash than before from the first tick such a shape stands.
+
+PICKS, four, each marked at its line:
+1. knight_lance.ts, `tell@` (BALANCE-weapons.md l.125): the plan names the wind-up's time and no place for it; the tell is the lane the thrust will be. A shape of its own beside the lane, so the lane keeps its start. To undo: the one `show`.
+2. iron_bulwark.ts, `tell@` (BALANCE-weapons.md l.133): the tell is the whole circle the wave will reach (the row's radius), not the 0.3 L it starts from. A shape of its own beside the wave. To undo: the one `show`.
+3. mutation.ts, `bolt` (BALANCE-build.md l.153, l.154; GAME-PLAN-systems.md l.330): a leap has no width in the plan; it is a capsule of no radius, as the Blight Curse's thread. To undo: a width of the data in `r`.
+4. mutation.ts, the glory's circle (BALANCE-build.md l.160; GAME-PLAN-systems.md l.334): the flash has no size in the plan; it is shown as the body it falls on (`hurtRadius`). To undo: a size of the data in `r`.
+
+Why a tell of its own and not one shape with two phases (as the Fireball's blast is): STATED, read in src/scenes/level/model.ts l.1183 and src/world/effects/weapons.ts l.166, l.175: the scene gives a painter `t` as the share of the shape's life from `from` to `until`, and the Lance's and the Bulwark's painters play the thrust and the wave over that share. One shape from the attack's start would stretch both over the wind-up; a second shape leaves the painted thrust and wave as they are.
+
+FOR THE PAINTER (STATED, not run in a picture): weapons.ts l.166 gives every capsule of `knight_lance` to the thrust's painter and l.175 every circle of `iron_bulwark` to the wave's, whatever the phase. Until those two lines pass by an item whose `state` is `tell` (or paint a tell for it), the wind-up's ticks draw the thrust and the wave's whole circle early, and let them go out, before the hit. One line to the effects' painter is sent with this rev.
+
+MEASURED (2:17 PM MT, on the tree of this commit):
+- `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 42 files, 1307 passed, 0 failed (1291 before, 16 new: 12 of the Lance, a jab and a couched thrust at each of its six rows; 2 of the Bulwark, its first rank and its evolved row, a block's wave among them; 1 of the arc at the two stages that have it; 1 of the flash).
+- Red control: with src/sim/weapons of 0f7b644a under the new tests (`git stash push -- src/sim/weapons`, then the sixteen by name), 16 failed of 16; with the change, 16 passed.
+- `npx vitest run tests/scenes/level/weapon-shapes.test.ts tests/sim/integration/contract3-fills.test.ts tests/world/effects tests/sim/contract/contract3.test.ts`: 11 files, 212 passed, 1 expected fail, 0 failed.
+- `npx tsc --noEmit`: the three errors of 0f7b644a that are not the weapons' (src/scenes/level/model.ts l.1266, tests/sim/boss/warlord-ride.ts l.182 and l.187: cured by SCENE 29 rev 6 08e5cea9 and by 2a21a346 of agent/boss-2), none in src/sim/weapons or tests/sim/weapons.
+- PICK marks: 99 in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`), 95 before.
+
+No test weakened: no line of an existing test is changed; the two test files gain tests and three imports (`animScale`, `proseNumber`, `LINE_SLOT`).
+
+NOT DONE:
+- The Unbroken Charge's tells (the fusion keeps the Lance's thrust and the Bulwark's wave). Built and taken out again: the test "unbroken_charge: each jab shows its lane" (contract3.test.ts l.505) asks every capsule of the fusion to be in the phase `live` and counts the capsules' ids against the attacks; a tell of the fusion's lane fails it (MEASURED: 1 failed of 1291 with it in), and that test is not mine to change without the manager's word. My pick: leave the fusion without tells until that word.
+- The per-body read left in `showStatuses` (WEAPONS 11). The ridge question (ENEMIES-behaviours.md l.564) is with the manager; nothing more is built on it.
+
+## WEAPONS 11 (Dec 3, 2026, 12:43 PM MT): a body no weapon has marked is passed by (the weapons' own share of the ride's time)
+
+By the lead's mail of 12:14 PM MT, point 4 ("Your own 1.3 s (showStatuses at frame.ts l.1097, fire) in your next rev"). The rev is the commit that adds this section, on WEAPONS 10 81dcd209. The whole run's numbers are in the mail. Under it in this section: the measure of 12:12 PM MT, the crowd's count of 12:28 PM MT and the correction of 12:30 PM MT, which were mailed short.
+
+What it holds (files: src/sim/weapons/frame.ts, tests/sim/weapons/contract3.test.ts):
+- frame.ts, `tickStatuses`: a body whose status bag is empty (no key at all: `empty`) has its `slowMult` written whole and is passed by. The reading it skips would find no bleed, burn, rot, chill, freeze, shock, root or slow, and would write the same `slowMult`. The setting `status_chill_slow_per_stack` is read once a tick, not once a body.
+- frame.ts, `showStatuses`: a body that showed nothing before, whose `slowMult` is not under the whole, whose bag holds none of the seven marks the function reads (`bare`), and that no hit took the Smite bonus on this tick, is passed by. The reading it skips would build nine falses, find nothing to show, delete an absent `shown` and tell nothing.
+- No rule moved, no number added, no PICK. `fire` (index.ts l.48) is untouched: its "own time" in the profile is tickStatuses and showStatuses, which the engine inlines into it.
+- contract3.test.ts, ONE TEST ADDED, none touched: "a body no weapon has marked", over every weapon at its first rank and its evolved row and every fusion: a body set out of every reach, its `slowMult` written `1 - status_chill_slow_per_stack` by another hand before each tick, has it made whole on every tick, never holds the key `shown`, keeps an empty bag and its hp, is told no `statusLaid`, while other bodies of the same bed are marked (asked: more than none). No number typed. NO RED CONTROL IS POSSIBLE: the change keeps behaviour, so the test passes on the old frame.ts too (MEASURED 12:40 PM MT, old frame.ts checked out, 1 passed; then the new file put back). It stands as the guard of the fast path, not as a proof of a change.
+
+MEASURED, the same game (12:31 to 12:39 PM MT; a scratch test, not committed, run on the new frame.ts and on the old): six rides in the real loop (iron_bulwark, frost_horn, blight_curse, thunder_bell, censer, fireball; rank 1, the bed's first seed), and for each the sha of the replay file's checkpoints, the sha of every event of the ride, the count of `statusLaid`, the body-ticks with `shown`, the enemies' end state and the damage by weapon: the two outputs are identical byte for byte (`cmp /tmp/hn.txt /tmp/ho.txt`, no difference).
+
+MEASURED, the time (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1" --execArgv=--cpu-prof --execArgv=--cpu-prof-dir=/tmp/cp`, the ride and its replay in one profile; own time of the functions of src/sim/weapons/):
+
+| | before (81dcd209) | after (12:41 PM MT) |
+|---|---|---|
+| all of src/sim/weapons/ | 5.30 s of 55.9 s | 3.88 s of 53.6 s |
+| showStatuses | 1.23 s, and 0.26 s its inner function | 0.72 s |
+| fire (the two above inlined) | 0.81 s | 0.49 s |
+| tickStatuses | 0.39 s | 0.25 s |
+
+The test under the profile, after: the ride 26.9 s, its replay 26.1 s. So about 0.7 s of a ride (1.4 s of the ride and its replay) is given back, of the 1.3 s a ride the weapons grew by from T26 to T31. What is left in showStatuses (about 0.35 s a ride) is the reading of every body once a tick (`gone`, the bag, `shown`, `slowMult`); it cannot be less without a list of the marked bodies kept beside the state, which is state the replay would have to carry, so it is NOT DONE and not proposed. One run each; a profile's tenth of a second is the machine's noise.
+
+### The measure of 12:12 PM MT (the lead's mail of 12:03 PM MT): where a first-level ride's time goes
+
+MEASURED 12:03 to 12:12 PM MT, one ride (the Iron Bulwark's rank 1, no replay) under a profile on each tree of main, with a scratch test that counts the bodies (not committed; the tables whole are /tmp/prof-trees.txt on my machine, 628 lines):
+
+| tree of main | ride | body-ticks | most at once | µs a body-tick | the enemies' step | of it the enemies' own code | of it contract/solids.ts | weapons | rider |
+|---|---|---|---|---|---|---|---|---|---|
+| T26 4d7e88cd | 19.4 s | 1,386,897 | 145 | 14.0 | 13.6 s | 6.6 s | 5.5 s | 1.5 s | 0.7 s |
+| T28 b636686e | 19.0 s | 1,386,884 | 145 | 13.7 | 13.2 s | 6.6 s | | 1.5 s | 0.7 s |
+| T29 7fcf9876 | 24.1 s | 1,504,538 | 183 | 16.0 | 16.6 s | 8.4 s | | 2.5 s | 1.0 s |
+| T30 d2f4fe5b | 27.8 s | 1,571,712 | 186 | 17.7 | 19.3 s | 11.0 s | | 2.9 s | 1.2 s |
+| T31 34a176cf | 28.4 s | 1,571,712 | 186 | 18.1 | 19.8 s | 11.2 s | 6.9 s | 2.8 s | 1.3 s |
+
+The Censer's rank 1: 17.4 s on T26 (1,267,137 body-ticks, most 134), 25.8 s on T31 (1,475,396, most 184). The Iron Snares' on T31: 15.2 s.
+- Where it went: of the 9.0 s the ride grew by, 6.2 s is the enemies' step (4.6 s its own code, 1.4 s solids.ts called from it), 1.3 s the weapons, 0.6 s the rider, the rest the loop and the director. The crowd is 13 percent larger in body-ticks; a body-tick costs 29 percent more.
+- The limit: `LIMIT` in the real tests is `(level.lengthS + level.lengthS) * data.stepHz` milliseconds, handed to vitest as the test's timeout. It bounds how long this machine may take to run a ride; no line of the game reads it. So it holds the machine's speed, nothing of the game. My pick, which the lead took (12:14 PM MT): the ride stays as long as it is, the tests are split (WEAPONS 8, 9), no limit is lifted.
+- The top functions on T31, by own time (the lines are of the SOURCE at 34a176cf, corrected at 12:30 PM MT: the profile names the lines of the code as vitest runs it, which differ): contract/solids.ts enterShape l.208 2.6 s, enterBox l.188 1.5 s, moveRound l.137 1.3 s, outFrom l.56 0.9 s; enemies/index.ts move l.1471 1.5 s (its thinking pass, the second `all.forEach`, l.1497), separate l.1334 1.3 s, wayRound l.738 0.9 s, think l.1044 0.8 s, pursue l.1012 0.6 s, and plainZeros l.1450, setPose l.152; enemies/bodies.ts bodyDef l.311 1.0 s; weapons/frame.ts showStatuses 0.6 s (l.1155 at 34a176cf). The rows went to D and to A at 12:19 PM MT with the command, by the lead's yes, no change asked.
+
+### The crowd (the lead's mail of 12:14 PM MT, point 3): at which merge the body-ticks rise
+
+MEASURED 12:17 to 12:28 PM MT, body-ticks alone (no profile) of the same ride on fifteen first-parent merges of T29 and T30 (/tmp/crowd-merges.txt on my machine). The count moves at three merges, and at no other of the fifteen:
+
+| merge | what it lands | owner | body-ticks | most at once | killed |
+|---|---|---|---|---|---|
+| ccc358cd and the three merges before it in T29 | | | 1,386,884 | 145 | 101 |
+| 4296f15d, and the two counted after it in T29 | ELITES 3 4278b00c (BUILD-24, point 2) | agent/elites | 1,504,538 | 183 | 84 |
+| 0cf09df3 | ENEMIES BUDGET 80e4dc5a | agent/enemies | 1,469,050 | 181 | 99 |
+| 9f517be8, the six counted after it in T30, and 81dcd209 | ENEMIES 6 f202dec5 (BUILD-26's points) | agent/enemies | 1,571,712 | 186 | 77 |
+
+- The bodies that come are 519 on every one of the trees, minute by minute the same (60, 74, 95, 111, 172, 7). What differs is how many the rider's bot kills in the fifth minute (70, 45, 62, 49), so how long the hounds live (a hound's mean ticks alive 5,181, 5,873, 5,719, 5,984).
+- Eight seeds on the four trees (the bed's two and 11 to 16; /tmp/crowd-seeds.txt), mean body-ticks: 1,265,666 before ELITES 3; 1,278,469 with it (+1.0 percent); 1,266,615 with ENEMIES BUDGET (+0.1 percent); 1,294,678 with ENEMIES 6 (+2.3 percent). Kills in all: 1,210, 1,082, 1,176, 1,196.
+- My reading, STATED: no merge makes more bodies come. The 13 percent is this one seed's chance (the fight falls otherwise, fewer die); over eight seeds the crowd is within 2.3 percent. UNKNOWN: whether the 2.3 percent is a real drift; eight seeds do not settle it.
+
+PICKS: 95 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`): none new, none gone.
+
+NOT DONE: the list of marked bodies named above (not proposed); shapes for the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes. The ridge question is with the manager.
+
 ## WEAPONS 10 (Dec 3, 2026, 11:13 AM MT): The Wild Hunt tells each of its two attacks' start (BUILD-30, point 1), on CONTRACT 3B 3619d19e
 
 By the manager's BUILD-30, point 1 (10:34 AM MT), the lead's mails of 10:35, 10:41 and 11:02 AM MT and A's of 11:12 AM MT. The rev is the commit that adds this section. Under it: WEAPONS 9 a1636489; the merge of main 34a176cf (a0573166; main was 2b954df4, T31, when the lead wrote, and 34a176cf, the kit landing 32 of two text records, when I fetched); the merge of CONTRACT 3B 3619d19e of agent/integration (67d4fba3), by the lead's order ("on A's 3B sha"), never rebased.

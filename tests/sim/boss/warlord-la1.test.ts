@@ -48,16 +48,50 @@ function strike(f: F, amount: number): number {
   return dealt;
 }
 /**
- * The standard's target circle, in L: the manager's ruling BUILD-21 (Dec 3, 2026, 2:27 AM MT) on LA1 l.148
- * and l.153, by the data's name once the data holds one.
+ * The standard's target circle, in L, by the data's two names (kit/addenda/012-sizes-and-lengths.md, rule 1,
+ * on LA1 l.148 and l.153).
  */
-const RULED = { plain: 0.5, strong: 0.6 };
+const SIZE = { plain: 'warchief.standard_radius_L', strong: 'warchief.standard_radius_strong_L' } as const;
+/**
+ * The fixture's data with the test's own number under one name: a condition the test sets, so that what it
+ * asks (which name a size is read from) does not rest on the two numbers of the data being unlike.
+ */
+function renamed(f: F, name: string, value: number): void {
+  const real = f.ctx.data;
+  (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === name ? value : real.number(asked)) };
+}
 /** The damage that topples the standard: the setting's share of the boss's health. */
 const full = (f: F) => n(f, 'warchief.standard_topple_share') * f.body.maxHp;
 /** The rider rides to a place near the Warlord, in front of it: nearer than the Reave's range. */
 const rideNear = (f: F) => rideTo(f, at(f.body.pos, Math.PI, kitCardNumber('W3', 'When', 'within_L') / 2));
 
 describe('Strike the Standard, Sees (LA1 l.148)', () => {
+  for (const strong of [false, true]) {
+    const mine = strong ? SIZE.strong : SIZE.plain;
+    const other = strong ? SIZE.plain : SIZE.strong;
+    it(`addendum 012, rule 1: the ${strong ? 'three-tier standard of the stronger form' : 'planted standard'} has the target circle ${mine}, read by that name, about the pole's foot`, () => {
+      // On the data as it is: the circle a weapon's hit is tested against, and the body's own.
+      const f = chief(strong);
+      untilPhase(f, 'tell', 'call');
+      expect(n(f, mine)).toBeGreaterThan(0);
+      expect(standard(f).hurtRadius).toBe(n(f, mine));
+      expect(standard(f).radius).toBe(n(f, mine));
+      expect(standard(f).pos).toEqual(own(f).banner);
+      // The test's own number under this form's name: the circle is that number.
+      const g = chief(strong);
+      const wide = n(g, mine) + n(g, other);
+      renamed(g, mine, wide);
+      untilPhase(g, 'tell', 'call');
+      expect(standard(g).hurtRadius).toBe(wide);
+      expect(standard(g).radius).toBe(wide);
+      // The test's own number under the other form's name: this form's circle does not move.
+      const h = chief(strong);
+      renamed(h, other, wide);
+      untilPhase(h, 'tell', 'call');
+      expect(standard(h).hurtRadius).toBe(n(f, mine));
+    });
+  }
+
   it('the planted standard has its own bar, warchief.standard_topple_share of the boss\'s health, and a hit on it fills the bar by its damage', () => {
     const f = chief();
     expect(bar(f)).toEqual({ fell: -1 });
@@ -90,7 +124,7 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       expect(part.form).toBe(PART_FORM);
       // Centre: the pole's foot on the ground, the banner's place.
       expect(part.pos).toEqual(own(f).banner);
-      const ruled = strong ? RULED.strong : RULED.plain;
+      const ruled = n(f, strong ? SIZE.strong : SIZE.plain);
       expect(part.hurtRadius).toBe(ruled);
       expect(part.radius).toBe(ruled);
       // The Warchief's own circles are the boss's in both forms.
@@ -183,8 +217,12 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       first.gone = true;
       first.targetable = false;
       if (how === 'out of the state') f.state.enemies.splice(f.state.enemies.indexOf(first), 1);
+      // Before the catch the role's count is at nothing (BUILD-33 point 7).
+      expect(own(f).standardCaught, how).toBe(0);
       tick(f);
       expect(own(f).toppled, how).toBe(false);
+      // The catch is counted where a test reads it, once: the ticks after it catch nothing more.
+      expect(own(f).standardCaught, how).toBe(1);
       const again = standard(f);
       expect(again.id, how).not.toBe(first.id);
       expect(again.gone, how).toBe(false);
@@ -198,6 +236,7 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       strike(f, (3 * full(f)) / 4);
       tick(f);
       expect(own(f).toppled, how).toBe(true);
+      expect(own(f).standardCaught, how).toBe(1);
     }
   });
 
@@ -352,6 +391,9 @@ describe('Strike the Standard, Happens (LA1 l.149)', () => {
     expect(own(f).toppled).toBe(true);
     expect(own(f).phase).toBe('toBanner');
     expect(bar(f).fell).toBe(1);
+    // BUILD-33 point 7: two bars, two topples and a raising, and the role's net caught nothing: the body
+    // of the standard was never made a second time.
+    expect(own(f).standardCaught).toBe(0);
   });
 
   it('a standard that topples in the loop\'s opening ends the opening; the next loop follows the raising and the land\'s rest', () => {
@@ -458,6 +500,8 @@ describe('Strike the Standard, Never (LA1 l.151)', () => {
     expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
     expect(own(f).phase).toBe('tell');
     expect(own(f).attack).toBe('call');
+    // BUILD-33 point 7: a topple, a Rise again and the standard up again are no catch of the role's net.
+    expect(own(f).standardCaught).toBe(0);
   });
 
   it('when the Warchief dies its standard goes with it, with no kill and no reward', () => {
@@ -468,6 +512,7 @@ describe('Strike the Standard, Never (LA1 l.151)', () => {
     f.role.died!(f.state, f.ctx, f.fight, f.body);
     expect(f.calls.removed).toEqual([id]);
     expect(own(f).standard).toBe(-1);
+    expect(own(f).standardCaught).toBe(0);
     expect(f.state.stats.kills).toBe(kills);
     expect(events(f, 'enemyKilled')).toHaveLength(0);
     expect(f.calls.xp).toHaveLength(0);

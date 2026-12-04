@@ -1,0 +1,123 @@
+// The time limit of each walk of tests/ui that reads every carried file: its own, named here, and sized by the
+// time that walk took on a loaded machine; no one number for all (the lead's ruling of Dec 3, 2026, 1:58 PM MT:
+// "Each walk of tests/ui gets its own time limit, named and sized by its measured time on a loaded machine").
+// A walk whose limit runs out is run again alone on the same tree before it is called red (the same ruling).
+//
+// These are numbers of the tests' own patience, none of the game's.
+
+/**
+ * What each walk took, in ms: the greater of two whole `npm test` on four cores, Dec 3, 2026. The first ran
+ * beside a quick list, stills and three browser checks of the same tree (1:26 to 1:53 PM MT: the loaded
+ * machine; ten files of the run timed out in it); the second alone (1:59 to 2:18 PM MT). The scroll bar's three
+ * were in the second alone. Read from vitest's own line of each test.
+ */
+export const WALK_TOOK_MS = {
+  /** code-marks: every layout that bears a composer's mark draws it inside its cap. */
+  codeMarksInCap: 3_392,
+  /** compose-clip: a word or a mark kept in a window that cuts is drawn no further than the window. */
+  clipInWindow: 2_433,
+  /** compose-controls: the size of a word is its Text size's on every element. */
+  textSizeEveryElement: 1_381,
+  /** compose-dead: every word of a dead state and every `as_label` child. */
+  deadWords: 1_276,
+  /** compose-fade: every carried file, with a fade and with none (the greatest of three taken alone beside a whole test of another tree, 2:43 to 2:45 PM MT). */
+  fadeEveryFile: 4_552,
+  /** compose-frame: each window of the page frame shows its picture at the picture's own size. */
+  frameWindows: 1_004,
+  /** compose-icon: the icon rides on its word. */
+  iconOnWord: 11_841,
+  /** compose-icon: an icon alone has its own box. */
+  iconAlone: 3_274,
+  /** compose-icon: an icon named by a picture path is asked by its part (the greatest of five taken alone, 3:28 to 3:29 PM MT; not yet taken inside a whole test). */
+  iconByPath: 791,
+  /** compose-icon: an icon the record draws by strokes lays no stand-in ring. */
+  iconByStrokes: 8_725,
+  /** compose-icon: a part in a dim state is told whole where the kit has its picture. */
+  iconDimState: 6_153,
+  /** compose-pad: a word with a `pad` is no wider than its box less the pad. */
+  padEveryWord: 1_968,
+  /** compose-room: a word that names top or bottom stands there, every other in the middle. */
+  roomPlace: 3_021,
+  /** compose-room: a word a pane cuts carries the part of it in sight. */
+  roomCutWord: 1_756,
+  /** compose-scroll-bar: each list that scrolls carries one bar by the record's rule. */
+  scrollBarEveryList: 3_508,
+  /** compose-scroll-bar: the bar under a mouse. */
+  scrollBarMouse: 999,
+  /** compose-scroll-bar: a list told to carry no bar draws none. */
+  scrollBarNone: 1_228,
+  /** compose-stepper: every stepper of every carried file (the greater of two taken alone beside a whole test of another tree, 2:36 and 2:38 PM MT). */
+  stepperEveryFile: 2_622,
+  /** compose-treatment: a word the breaker breaks is told its lines. */
+  treatmentLinesTold: 3_806,
+  /** compose-treatment: each word names the treatment its file asks. */
+  treatmentEveryWord: 2_924,
+  /** compose-treatment: a word tells the px of one unit and its line's height. */
+  treatmentUnit: 2_861,
+  /** compose-well: a fill lies in the well of its track's picture. */
+  wellEveryFill: 5_048,
+  /** compose-well: a track with its fill in a list that scrolls. */
+  wellInList: 2_757,
+  /** piece: a part's item carries the layout's unit, slice_pt and floor. */
+  pieceUnit: 5_718,
+  /** piece: an icon standing alone is one item of its own box. */
+  pieceIconAlone: 3_476,
+  /** fit-measure: a miss for every one-line word once its box is as narrow as the word less a hair. */
+  fitMeasureMiss: 1_491,
+
+  // The painter's walks and the Codex's (the third screens agent's rows). Each is the greatest that vitest
+  // printed for the walk in the quick lists of Dec 3, 2026 on a sandbox of two cores, the whole quick list
+  // running beside it (1:46 PM and 2:27 PM MT; paint-beside's is the first screens agent's of 1:26 PM MT).
+  /** paint-clip: each word or mark that carries a clip is drawn under a mask of it. */
+  paintClipMask: 3_862,
+  /** paint-beside: every word that carries an icon is laid as a group, the icon first. */
+  paintBesideGroup: 2_406,
+  /** paint-fill-rows: a fill in the well of a track asks a part the register draws by code. */
+  paintFillRows: 1_733,
+  /** paint-states: how many elements carry each owed pair. */
+  paintStatesOwed: 794,
+  /** paint-icons: how many elements name each icon drawn by strokes. */
+  paintIconsNamed: 757,
+  /** paint-ink: how many drawn parts ask a row in one ink. */
+  paintInkAsked: 782,
+  /** paint-hold-ride: a ride walked in one window, every screen drawn for the pictures it asks. */
+  holdRideWalk: 10_736,
+  /** paint-hold-ride: the red control, the first ride on a register with every row let go. */
+  holdRideRedControl: 762,
+  /** own-words: the Bestiary's page of one kind in one window, every body's own words. */
+  ownWordsBestiary: 1_885,
+  /** own-words: the Armoury in one window, every entry's own words. */
+  ownWordsArmoury: 738,
+  /** own-words: the Armoury's binder lays the road's view in one window. */
+  ownWordsArmouryView: 1_109,
+  /** codex_bestiary: each body on every file of one page kind in one window. */
+  bestiaryEveryBody: 2_254,
+  /** codex_bestiary_unmet: the lock's detail on every file of the plain body's page, a body of every kind. */
+  bestiaryUnmetEveryFile: 15_475,
+  /** codex_bestiary_pairs: every land of the page's kind with every body of the pane's kind on each laid file. */
+  bestiaryPairsEveryLand: 3_938,
+  /** own-words: no head the lists composed is changed by the reach, on every file of the Bestiary. */
+  ownWordsReachComposed: 331,
+  /** paint-filled: every element of every composed file is read for its stepper and its icon's name. */
+  paintFilledNamed: 985,
+  /** paint-hold-ride: three rides with the controller lost, walked in one window (two busy loops beside it, Dec 3, 2026, 3:14 PM MT). */
+  holdRideLost: 3_224,
+  /** paint-hold-ride: two rides of a page that cannot save, walked in one window (the same run). */
+  holdRideUnsaved: 638,
+  /** paint-fade: every carried file whose window names a fade is laid, one mask a window (two busy loops beside it, Dec 3, 2026, 3:28 PM MT). */
+  paintFadeEveryFile: 2_579,
+  /** codex_bestiary: the panel that grows, run alone so that it lays every body on every file of its page itself (two busy loops beside it, Dec 3, 2026, 3:54 PM MT). */
+  bestiaryPanelGrows: 4_135,
+} as const;
+
+export type Walk = keyof typeof WALK_TOOK_MS;
+
+/**
+ * How many times over its loaded time a walk may take. The lead's machine has two cores where these were taken
+ * on four (twice), runs the trial's whole test beside a build (twice again), and a limit that only just holds
+ * is no limit (twice more).
+ */
+export const TIMES_OVER = 2 * 2 * 2;
+
+/** The time limit of a walk, in ms, for the last argument of its `it`. */
+export const patience = (walk: Walk): number => WALK_TOOK_MS[walk] * TIMES_OVER;

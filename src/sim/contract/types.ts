@@ -307,7 +307,9 @@ export interface Rider {
   /**
    * Contract 3 (W5; BALANCE-build.md l.149): the rear hoof point, where the Fire trail is laid. The rider
    * writes it in step 5, after his place is final; the weapons read it. Absent until the rider writes it: a
-   * reader then takes rider.pos. The offset behind his place is a named setting of the data, never typed.
+   * reader then takes rider.pos. The offset behind his place is a named setting of the data, never typed:
+   * `rider_rear_hoof_back_L`, behind his place along his heading, which he keeps while he stands
+   * (kit/addenda/013-the-rear-hoof-point.md, Dec 3, 2026, closing rule 8 of addendum 012).
    */
   rearHoof?: Vec;
   /** The tick of the next food drop and the like are the field's; this bag is the rider module's own. */
@@ -499,6 +501,23 @@ export interface EnemyAct {
   dir: Vec;
 }
 
+/**
+ * R73: where a called guard stands on its boss's square, and which way it looks from there.
+ *  - (x, y): the place the guard walks to and stands on, on the state's ground.
+ *  - face: the outward unit vector of its side of the square, one of the four exact compass values
+ *    (COMPASS_FACES of post.ts): its parts are 0, 1 or -1, and never a negative zero (a minus zero is
+ *    hashed as zero and a save drops its sign: no rule may read the sign of a zero).
+ *  - clear: false while the post lies within `hierarch.post_clear_L` of the knight: the guard waits where it
+ *    is. True: it walks to the post and stands on it.
+ * postStrays(post) of post.ts names what a post breaks of this form; the bed holds it on every ride.
+ */
+export interface EnemyPost {
+  x: number;
+  y: number;
+  face: Vec;
+  clear: boolean;
+}
+
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
   id: number;
@@ -573,6 +592,15 @@ export interface Enemy {
    * no stack; it has no field here.
    */
   holdAttackUntil?: Tick;
+  /**
+   * R73 (boss-cards/LA8-dawnreach-terrace.md l.170, l.171; addendum 014, rule 8; the scaffold's and the
+   * enemies' ask through the mapper, the lead's order of Dec 3, 2026, 12:10 PM MT): the post of a called
+   * guard on a standing square. Absent = none: the normal chase. Written by the boss
+   * (src/sim/boss/warlord-la8.ts) in boss.move on each living guard with a post in a standing square, every
+   * tick, and deleted on the tick the square breaks; no other hand writes it. Read by enemies.move one tick
+   * later (step 6 calls enemies.move before boss.move). No event and no call go with it.
+   */
+  post?: EnemyPost;
   /**
    * E14: the statuses the body shows now, in the order of SHOWN_STATUSES (the draw order), each at most
    * once; absent = none. The weapons write it once a tick in step 7 from their own bag; the scene reads it,
@@ -660,15 +688,83 @@ export interface BoxShape {
 export type AnyShape = Shape | BoxShape;
 
 /**
+ * Contract 3C (the lead's order of Dec 3, 2026, 11:02 AM MT; the manager's BUILD-30, 3; the boss's wish of
+ * 9:24 AM MT; boss-cards/LA7-gloaming-glade.md l.53 "clipped at the stone ... and left unfilled behind it,
+ * in a strip", l.54 "the band passes on both sides of the stone and the strip behind it stays safe"): a
+ * shape with a hole. `of` is the whole shape, as it would hurt with no hole; `hole` is a box cut out of it.
+ * It is no member of AnyShape, on purpose: a reader of an AnyShape is not handed one, so no reader meets a
+ * hole it was not written for. It rides in HazardShape, and tsc sends every reader of a HazardShape to look.
+ * The one rule of what it touches is touchesHoled of shapes.ts, worded there. Make one with shapeHoled.
+ * PICK (LA7-gloaming-glade.md l.53, the only hole of the plan is a straight strip): the hole is a box and
+ * `of` is no holed shape, so a shape holds one hole. To undo: widen `hole`, and the one test of shapes.ts.
+ * PICK (types.ts, BoxShape: "one habit and no field renamed"): the word of the kind is 'holed' and the two
+ * fields are whole shapes of the contract, so a reader's own test of an AnyShape reads `of` as it stands.
+ * To undo: the two names here and in shapes.ts.
+ */
+export interface HoledShape {
+  kind: 'holed';
+  of: AnyShape;
+  hole: BoxShape;
+}
+
+/**
+ * Contract 3C: every shape a hazard may come to carry, the holed one among them. Laid BESIDE AnyShape and
+ * read by nothing yet: `Hazard.shape` stays an AnyShape until every reader of it that is not the
+ * contract's takes this type (the way the box went: contract 3 laid it, 3B flipped the field). A reader
+ * that takes a HazardShape answers the hole in one of two ways, both by name: it tests the hole
+ * (touchesHoled, bodyInBox), or it says that it fills it (wholeOf). There is no third way that compiles.
+ */
+export type HazardShape = AnyShape | HoledShape;
+
+/**
+ * Contract 3 (H7): the footprint families of a danger mark, the words `HazardMark.kind` had before R71 but
+ * for 'none'. A hazard that can hurt names one of these, or 'none'.
+ */
+export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede'] as const;
+export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
+
+/**
+ * R71 (the scene's form of Dec 3, 2026, 11:38 AM MT; the lead's order of 12:03 PM MT): the footprint
+ * families of a mark that hurts nobody, each a word of the plan for a neutral broken mark:
+ *  - 'spark': a neutral broken spark at a point (ENEMIES-behaviours.md l.303: "a neutral broken spark at
+ *    the death point", "a growing neutral spark").
+ *  - 'aura': a broken neutral aura about a body (ENEMIES-behaviours.md l.784, l.785: "broken neutral
+ *    aura"; ENEMIES-elites.md l.568, the Captain's rally aura).
+ *  - 'spot': a neutral broken circle where a body will stand (ENEMIES-behaviours.md l.378: "neutral broken
+ *    circles", "one answering tap per spot"; l.389, l.400: one broken neutral circle a child).
+ *  - 'bracket': a neutral broken bracket that bounds ground (ENEMIES-behaviours.md l.562: "neutral broken
+ *    tan bracket bounds a 1.50 L ridge"; l.606: "a neutral broken ivory file bracket").
+ * THE RULE: a neutral kind stands only on a hazard that has an effect (`Hazard.effect` written, whatever its
+ * word: such a hazard never hurts and is no danger mark). So a reader that meets one of these words on a
+ * mark need not ask whether the hazard can hurt: it cannot. No field is new: the maker of a hazard with an
+ * effect writes `mark` with one of these words and the shape that is drawn; a hazard with an effect and no
+ * mark is drawn as before, plain in the neutral family. The other way is free: a hazard with an effect may
+ * carry 'none', and a danger word on it is not ruled here. neutralMarkStrays of marks.ts is the rule as a
+ * function, and the bed holds every hazard of every ride to it at every tick.
+ * PICK (ENEMIES-behaviours.md l.303, l.378, l.562, l.784: the plan names the four looks and no list of
+ * them): the four words are the scene's, one a look of the plan. To undo: the words here, and the painters'
+ * rows under them.
+ */
+export const NEUTRAL_MARK_KINDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export type NeutralMarkKind = (typeof NEUTRAL_MARK_KINDS)[number];
+
+/** R71: every word of `HazardMark.kind`: 'none', the danger families, the neutral families, in that order. */
+export const HAZARD_MARK_KINDS = ['none', ...DANGER_MARK_KINDS, ...NEUTRAL_MARK_KINDS] as const;
+export type HazardMarkKind = (typeof HAZARD_MARK_KINDS)[number];
+
+/**
  * Contract 3 (H7; ENEMIES-behaviours.md l.81, l.82, l.493; ENEMIES-bosses.md l.465): the printed footprint
  * of a hazard, apart from the shape that hurts. `kind` 'none' says no mark at all (a regular's card, LR467
  * (1)); the other words name the footprint's family. `shape` is what is drawn. `from` is the tick it shows
  * from. `preview` true: it is shown as an outline only and cannot hurt yet (a lane locked and shown from the
  * first moment that fills later); its owner clears the key when the fill starts, so the key may change while
  * the hazard stands. The colour family and whether a card has a mark are read from the data by Hazard.card.
+ * R71: `kind` is a word of HAZARD_MARK_KINDS; a neutral one (NEUTRAL_MARK_KINDS) stands only on a hazard
+ * that has an effect, worded at that list.
  */
 export interface HazardMark {
-  kind: 'none' | 'cone' | 'lane' | 'ring' | 'boltLine' | 'fissure' | 'clamp' | 'stampede';
+  /** R71: 'none', a danger family or a neutral family (HAZARD_MARK_KINDS; the rule of the neutral ones stands there). */
+  kind: HazardMarkKind;
   shape: AnyShape;
   from: Tick;
   preview?: boolean;
@@ -728,6 +824,13 @@ export interface Departure {
 /** H4, H5 and contract 3B: the words of `Hazard.effect`, each worded on the field itself. */
 export const HAZARD_EFFECTS = ['none', 'slow', 'solid'] as const;
 export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
+
+/**
+ * The walls' clip (the elites' line and the lead's ruling of Dec 3, 2026, 5:27 and 5:31 PM MT): the words
+ * of `Hazard.clip`. One word today, 'walls'.
+ */
+export const HAZARD_CLIPS = ['walls'] as const;
+export type HazardClip = (typeof HAZARD_CLIPS)[number];
 
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
@@ -800,7 +903,10 @@ export interface Hazard {
    * Absent until every maker does: the scene then takes the first tick it saw the hazard, as before.
    */
   tellAt?: Tick;
-  /** H7: the printed footprint; absent = as before, the shape itself, from the tell. */
+  /**
+   * H7: the printed footprint; absent = as before, the shape itself, from the tell. R71: a mark of a neutral
+   * kind (NEUTRAL_MARK_KINDS) is written only where `effect` is written.
+   */
   mark?: HazardMark;
   /**
    * H8 (kit/07-QUALITY-BAR.md l.41): the code of the card it plays, the key the data's tables of the cards
@@ -820,6 +926,17 @@ export interface Hazard {
    */
   gapDir?: number;
   gapL?: number;
+  /**
+   * The walls' clip (game-plan/ENEMIES-elites.md l.20 "danger marks and projectiles clip strictly at solid
+   * boundary walls ... never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls"; l.390,
+   * l.479). Absent = as before: the whole shape hurts. 'walls': the hazard does not hurt, and is no danger to
+   * the way out, at a place whose line of no width from the shape's centre (a circle's or a ring's x, y; a
+   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall'; the
+   * scene cuts the mark's picture at the same walls. Its maker writes the key and nothing else: no second
+   * shape. On a capsule or a box the key cuts nothing. The one reading is clippedAt and clipCuts of clip.ts;
+   * the guard of the key is clipStrays there.
+   */
+  clip?: HazardClip;
 }
 
 // ---------------------------------------------------------------------------------------------------

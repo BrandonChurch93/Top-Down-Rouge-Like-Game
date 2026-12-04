@@ -10,10 +10,10 @@ import type { Enemy, InputEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import type { WorldItem } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, RING_COMING, RING_GOING, eliteComingFromL, eliteComingS } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FORMS_WITH_HEALTH, RING_COMING, RING_GOING, eliteComingFromL, eliteComingS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { COLOUR } from '../../../src/scenes/level/standin-style';
+import { COLOUR, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem, rowOf } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
@@ -418,4 +418,115 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
     expect(risen).toBeGreaterThan(1);
     expect(done).toBe(true);
   }, LONG_TEST_MS);
+
+  it('counts the cue\'s time from the first tick a part of him is under the top HUD strip: t 0 while the rules have him on screen and the strip hides the whole of him, then his grace whole; from the rules\' own tick at the other edges and with no strip (RED CONTROL)', () => {
+    // A strip to try: a share of the test's own, no number of the game.
+    const STRIP_SHARE = 0.125;
+    const step = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s') * stepSeconds();
+    for (const strip of [true, false]) {
+      for (const edge of EDGES) {
+        const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
+        const e = eliteOf(state);
+        const base = state.view.base;
+        expect(base.hudTop).toBe(0);
+        if (strip) base.hudTop = base.h * STRIP_SHARE;
+        const v = state.view;
+        const under = v.y - v.h / 2 + base.hudTop * v.zoom;
+        putOut(state, e, edge);
+        const model = new SceneModel();
+        model.tick(state, []);
+        // The first tick a part of his box is under the strip's lower side, with the rules' word for him.
+        let from = -1;
+        let hidden = 0;
+        let ended = false;
+        const most = Math.ceil((outBy(e) + base.hudTop * v.zoom + e.radius + e.radius) / step) + grace + grace;
+        for (let i = 0; i < most && !ended; i++) {
+          walk(state, e, INTO[edge].dx * step, INTO[edge].dy * step);
+          model.tick(state, []);
+          const now = state.clock.tick;
+          if (from < 0 && e.onScreenTick >= 0 && e.pos.y + e.radius > under) from = now;
+          if (e.onScreenTick >= 0 && from < 0) hidden++;
+          for (const alpha of SHARES) {
+            const spent = from < 0 ? 0 : (now + alpha - from) / grace;
+            const got = cues(model, state, alpha);
+            if (spent >= 1) {
+              expect(got, `${edge} tick ${now} share ${alpha}`).toEqual([]);
+              ended = true;
+              continue;
+            }
+            expect(got.length, `${edge} tick ${now} share ${alpha}`).toBe(1);
+            expect(got[0]!.t, `${edge} tick ${now} share ${alpha}`).toBeCloseTo(spent, 12);
+          }
+        }
+        expect(ended, edge).toBe(true);
+        // From above, behind a strip: the rules had him on screen for ticks in which the strip hid the whole
+        // of him, and the cue stood at 0 through them; its time began after the rules' tick and ran whole.
+        // Everywhere else the time is the rules' own: no tick of his was hidden.
+        if (strip && edge === 'up') {
+          expect(hidden).toBeGreaterThan(0);
+          expect(from).toBe(e.onScreenTick + hidden);
+          // As many ticks as the strip is deep at his step, to the tick.
+          expect(hidden).toBeGreaterThanOrEqual(Math.floor((base.hudTop * v.zoom) / step) - 1);
+        } else {
+          expect(hidden, `${edge}, a strip: ${strip}`).toBe(0);
+          expect(from, `${edge}, a strip: ${strip}`).toBe(e.onScreenTick);
+        }
+      }
+    }
+  });
+
+  it('holds the cue clear of the top HUD strip the rules hold (State.view.base.hudTop times the zoom), and says how far over him the top of his health mark is', () => {
+    // A strip and a zoom to try: shares of the test's own, no numbers of the game.
+    const STRIP_SHARE = 0.125;
+    const ZOOMS = [1, 1.5] as const;
+    for (const n of PHASE_1_WINDOWS) {
+      for (const zoom of ZOOMS) {
+        for (const form of ELITE_FORMS) {
+          const state = demoScene(aspectOf(n)).state;
+          const e = eliteOf(state, form);
+          const base = state.view.base;
+          // RED CONTROL: with no strip the cue of one that comes from above lies on the view's own top edge.
+          putOut(state, e, 'up');
+          let model = new SceneModel();
+          model.tick(state, []);
+          expect(base.hudTop).toBe(0);
+          expect(cues(model, state)[0]!.y2).toBe(state.view.y - state.view.h / 2);
+          // The window at 1.00x with a strip, and a zoom that stands: w and h as the loop writes them.
+          base.hudTop = base.h * STRIP_SHARE;
+          state.view.zoom = zoom;
+          state.view.w = base.w * zoom;
+          state.view.h = base.h * zoom;
+          const v = state.view;
+          const under = v.y - v.h / 2 + base.hudTop * zoom;
+          for (const edge of EDGES) {
+            putOut(state, e, edge);
+            model = new SceneModel();
+            model.tick(state, []);
+            const [cue] = cues(model, state);
+            expect([cue!.x, cue!.y]).toEqual([e.pos.x, e.pos.y]);
+            expect([cue!.x2, cue!.y2], `${n} ${form} ${edge} x${zoom}`).toEqual([clamp(e.pos.x, v.x - v.w / 2, v.x + v.w / 2), clamp(e.pos.y, under, v.y + v.h / 2)]);
+            // From above: under the strip, a strip's height in L of the view shown below the view's top.
+            if (edge === 'up') expect(cue!.y2 - (v.y - v.h / 2)).toBeCloseTo(base.hudTop * zoom, 12);
+            // The top of his health mark, over his place: the stand-in's where no painter stands, and over the
+            // middle of the mark the list holds for him.
+            expect(FORMS_WITH_HEALTH).toContain(form);
+            expect(cue!.size2).toBe(healthBarTop(form === 'namedElite', e.radius));
+          }
+          // Inside the view and behind the strip: held under it; inside and clear of it: his own place.
+          for (const [dy, y2] of [[base.hudTop * zoom / 2, under], [base.hudTop * zoom * 2, v.y - v.h / 2 + base.hudTop * zoom * 2]] as const) {
+            putOut(state, e, 'up');
+            e.pos = { x: v.x, y: v.y - v.h / 2 + dy };
+            e.prev = { ...e.pos };
+            model = new SceneModel();
+            model.tick(state, []);
+            const list = copy(model.list(state, 0));
+            const cue = list.find((o) => o.kind === 'ring' && o.look === RING_COMING)!;
+            expect([cue.x2, cue.y2]).toEqual([e.pos.x, y2]);
+            const health = list.find((o) => o.kind === 'health' && o.id === e.id);
+            if (health) expect(cue.size2).toBeGreaterThan(cue.y - health.y);
+          }
+        }
+      }
+    }
+  });
 });

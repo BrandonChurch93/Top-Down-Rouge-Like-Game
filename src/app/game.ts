@@ -11,7 +11,7 @@ import { noInsets } from '../core/window';
 import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { CODE_MARKS, compose } from '../ui/compose';
+import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
@@ -32,20 +32,22 @@ import { createCore, SETTINGS } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { frameClock } from './frame-clock';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
-import { Focus, listsFor, takeIntent } from './inputs/intents';
+import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
-import type { Saves } from './save/index';
+import { watchPageHidden } from './save/index';
+import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
 import { failedPacks, WorldBoot } from './world';
-import type { TakesQuality, WorldReport } from './world';
+import type { TakesFlashing, TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -58,9 +60,19 @@ export interface AppGame extends Game {
   openLive(id: string, moment?: string): void;
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
+  /**
+   * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
+   * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
+   * pictures (`world().holding`).
+   */
+  laid(): string | null;
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
+  /** The choices of the setting Flashing, the setting set (the scene is told at the next drawing), and whether Reduce Motion is active. */
+  flashings(): string[];
+  setFlashing(word: string): void;
+  reduceMotion(): boolean;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -69,10 +81,9 @@ export interface AppGame extends Game {
   pressControl(id: string): boolean;
 }
 
-const MS_PER_S = 1000;
 const S_PER_MIN = 60;
 const LIVE = LIVE_SCREENS;
-const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice'];
+const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
 function readInsets(): Insets {
@@ -120,14 +131,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const doors = createDoorways();
   const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
-  core.onExport = (code) => { void navigator.clipboard?.writeText(code).catch(() => undefined); };
+  // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
+  core.onExport = (code) => {
+    const copy = navigator.clipboard?.writeText(code);
+    if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
+  };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
   // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
   const world = new WorldBoot();
   const tellQuality = (): void => world.quality(scene as TakesQuality, core.store.graphicsQuality());
+  // The word of the player's flashing, after the quality: at boot before the first drawing, and at each change
+  // (the setting's, Reduce Motion's, the device's).
+  const tellFlashing = (): void => world.flashing(scene as TakesFlashing, core.flashing());
   tellQuality();
+  tellFlashing();
   // The kit committed in the tree (src/ui/paint.ts): its pictures load once; the page's `ready` waits for them, so
   // a still taken after it shows the kit as it will stay. A picture that fails stays its stand-in, named in the list.
   const kit = committedKit();
@@ -154,11 +173,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
   let followed: string | null = null;
   let scrollOf = '';
-  let drag: { pointer: number; name: string; y: number } | null = null;
+  /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
+  let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
+  /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
+  let padThere = false;
+  let keysThere = false;
   let dead = false;
-  let lastT: number | null = null;
+  const clock = frameClock();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
@@ -177,6 +200,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
+    world.holds(kit, 'run');
     const entered = world.begin(core.state()!.meta.start.level);
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
@@ -200,6 +224,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function refresh(): void {
+    // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
+    // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
+    // none of the kit's stand-ins; "the menu's first frame waits with the loading look"). The page says it by
+    // `window.game.world().holding`.
+    // PICK (the plan draws no loading look: kit/03-METHOD.md l.184 has only "never stall the frame while
+    // secondary assets load", kit/02-SUBJECT.md l.98 a control's "loading" state): the look is the one this page
+    // has for a screen whose layout has not come, below: the picture of the screen before stays, and nothing of
+    // it can be pressed. No new form is drawn.
+    if (core.state() === null) {
+      const coming = world.holds(kit, 'menus');
+      if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
+      if (world.holding()) { stale = true; return; }
+    }
     const screen = core.screen();
     const lay = core.layout();
     const pct = core.store.textSizePct();
@@ -278,21 +315,49 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
-    if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }
-    const key = JSON.stringify([screen, lay, pct, scrollAt, laid === file ? 0 : laid.elements]);
+    if (stands !== scrollOf) {
+      // A list begins at its top on every screen moment. A place that moves by its file's own word (the World Map
+      // of the phones) stays where it stands through the moments of its screen: a land picked changes the moment,
+      // and "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened
+      // land into view" (src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`).
+      const sameScreen = scrollOf.slice(0, scrollOf.indexOf('/')) === screen.id;
+      const places = sameScreen && composed !== null ? composed.scrolls.filter((sc) => sc.place === true && sc.lead === undefined && scrollAt[sc.name] !== undefined).map((sc) => [sc.name, scrollAt[sc.name]!] as const) : [];
+      scrollOf = stands;
+      scrollAt = Object.fromEntries(places);
+      drag = null;
+    }
+    // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
+    const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, shut: core.shut });
+    // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
+    // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
+    const late = widthsOwed();
+    if (late !== null && !pending.has(late)) { pending.add(late); void late.finally(() => { pending.delete(late); composedKey = ''; }); }
   }
 
   /** The list that scrolls under a point of the canvas, if one stands there. */
   function scrollUnder(p: { x: number; y: number }): Scroll | null {
     if (stale || composed === null) return null;
-    return composed.scrolls.find((sc) => p.x >= sc.rect.x && p.y >= sc.rect.y && p.x < sc.rect.x + sc.rect.width && p.y < sc.rect.y + sc.rect.height) ?? null;
+    const under = composed.scrolls.filter((sc) => p.x >= sc.rect.x && p.y >= sc.rect.y && p.x < sc.rect.x + sc.rect.width && p.y < sc.rect.y + sc.rect.height);
+    // Windows of one map lie over each other: the one whose bar is under the point, else the first.
+    return under.find((sc) => onBar(sc, p)) ?? under[0] ?? null;
+  }
+  /** The window a place is kept under: the list itself, or the one it moves with (Scroll.lead), with how many of that one's pixels one of this one's is. */
+  function keptUnder(sc: Scroll): { name: string; over: number; per: number } {
+    const lead = sc.lead === undefined ? undefined : composed?.scrolls.find((other) => other.name === sc.lead);
+    return lead === undefined || sc.over <= 0 ? { name: sc.name, over: sc.over, per: 1 } : { name: lead.name, over: lead.over, per: lead.over / sc.over };
+  }
+  /** Stand a list at a place of its own pixels, never past an end. */
+  function scrollTo(sc: Scroll, at: number): void {
+    const kept = keptUnder(sc);
+    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, at * kept.per)) };
   }
   /** Move a list by pixels: down the list is positive. It stops at its top and at its last row. */
   function scrollBy(sc: Scroll, by: number): void {
-    scrollAt = { ...scrollAt, [sc.name]: Math.min(sc.over, Math.max(0, (scrollAt[sc.name] ?? 0) + by)) };
+    const kept = keptUnder(sc);
+    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)) };
   }
 
   function paint(alpha: number): void {
@@ -302,6 +367,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // The run was left: its land's pictures are freed.
     if (state === null) world.end();
     tellQuality();
+    tellFlashing();
     const shown = state !== null && !world.entering();
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
@@ -337,6 +403,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   function pollPad(): void {
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
     const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
+    if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
@@ -371,6 +439,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onKeyDown = (e: KeyboardEvent): void => {
     if (e.repeat) { e.preventDefault(); return; }
     lastDevice = 'keys';
+    // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
+    // keys): a keyboard is attached from its first key pressed on this page.
+    if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
     const held = keys.press(e.code);
@@ -398,11 +469,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onPointerDown = (e: PointerEvent): void => {
     lastDevice = 'pointer';
     const p = toCanvas(e);
-    const hit = controlAt(p);
+    const list = scrollUnder(p);
+    // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
+    // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
+    const bar = list !== null && e.pointerType === 'mouse' && onBar(list, p);
+    const hit = bar ? null : controlAt(p);
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
     if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
-    const list = scrollUnder(p);
-    if (list !== null) { drag = { pointer: e.pointerId, name: list.name, y: p.y }; e.preventDefault(); return; }
+    if (list !== null) {
+      if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
+      drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
+      e.preventDefault();
+      return;
+    }
     const win = core.window();
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
@@ -413,7 +492,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
-      if (list !== undefined) scrollBy(list, drag.y - p.y);
+      // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156).
+      if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : list.axis === 'x' ? drag.x - p.x : drag.y - p.y);
+      drag.x = p.x;
       drag.y = p.y;
       return;
     }
@@ -425,7 +506,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
-    scrollBy(list, e.deltaY * core.window().deviceScale);
+    // A wheel that turns one way alone moves a window that pans sideways too.
+    scrollBy(list, (list.axis === 'x' && e.deltaX !== 0 ? e.deltaX : e.deltaY) * core.window().deviceScale);
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {
@@ -434,24 +516,43 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     stick.end();
     core.steer(0, 0);
   };
-  /** The window lost the keyboard: no keyup will come for a key that is down, so no key is held any more. */
-  const onBlur = (): void => { keys.clear(); steerFromKeys(); };
-  /** The game went out of sight (the page hidden, the phone's pause): no key is held, and the rules are told. */
-  const toBackground = (): void => {
-    onBlur();
-    if (core.data.on('pause_on_focus_loss')) core.press({ type: 'background' });
+  /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
+  const letGo = (): void => {
+    keys.clear();
+    if (stick.pointer !== null) stick.end();
+    drag = null;
+    core.steer(0, 0);
   };
-  const onHide = (): void => { if (document.hidden) toBackground(); };
+  /**
+   * The window lost the focus while the page is still seen: the held input goes, and the rules are told a
+   * focus lost, which pauses where the player's switch is on (l.195, I6; core.focusLost).
+   */
+  const onBlur = (): void => { letGo(); core.focusLost(); };
+  /**
+   * The game went out of sight (the page hidden or put away, the phone's pause): the held input goes, the
+   * rules pause and checkpoint in this same task, every time, and the save's `leave` begins the write in it
+   * (kit/addenda/015 rule 1; l.195, I6; l.121, H2). A page with no save pauses and writes nothing.
+   */
+  const keep = (state: Parameters<Saves['leave']>[0], why: string): Promise<Saved> => (saves !== undefined ? saves.leave(state, why) : Promise.resolve({ saved: false }));
+  const toBackground = (): void => {
+    letGo();
+    const paused = core.away();
+    if (paused !== null) void keep(paused.state, paused.why);
+  };
+  /** The page hidden: only the held input goes here; the pause and the save are the watch's (src/app/save/page-hidden.ts, wired at boot). */
+  const onHide = (): void => { if (document.hidden) letGo(); };
+  let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
   const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
   const onPadGone = (): void => { /* seen at the next step by pollPad */ };
 
   function loop(t: number): void {
     if (dead) return;
-    const frameS = lastT === null ? 0 : (t - lastT) / MS_PER_S;
-    lastT = t;
+    // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
+    // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
+    const frameS = clock.next(t, core.state() !== null && !world.entering());
     let alpha = 0;
-    if (core.state() !== null && !world.entering()) {
+    if (frameS !== null) {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       pollPad();
       steerFromKeys();
@@ -459,6 +560,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       alpha = core.frame(frameS);
     } else pollPad();
     paint(alpha);
+    // The land's first picture is waited for until the card has drawn it: what the first drawing costs (the
+    // pictures laid on the card, the programs made) lies in this picture, before the ride's clock begins.
+    if (clock.first() && stage) finish(stage);
     raf = requestAnimationFrame(loop);
   }
 
@@ -477,6 +581,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
     document.addEventListener('visibilitychange', onHide);
+    // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
+    // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
+    stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => core.away(), save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => intent({ kind: 'pause' }), background: toBackground }, doors);
     window.addEventListener('resize', onResize);
@@ -493,7 +600,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     openLive(id, moment) { core.openLive(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
-      return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
+      return oneEach(controlsNow()).map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
     },
     layout() {
       const lay = core.layout();
@@ -520,6 +627,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     setTextSize(pct) { core.setTextSize(pct); },
     graphicsQualities: () => choicesOf('graphics_quality'),
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
+    flashings: () => choicesOf('flashing'),
+    setFlashing(word) { core.store.setSetting('flashing', word); },
+    reduceMotion: () => core.options().reduceMotion,
     state: () => core.state(),
     stateHash: () => core.stateHash(),
     replay: () => core.replay(),
@@ -539,6 +649,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
+    laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
@@ -555,6 +666,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
       document.removeEventListener('visibilitychange', onHide);
+      stopWatch?.();
       stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);

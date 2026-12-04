@@ -1,8 +1,8 @@
 // B1 of work/PHASE-2-MAP.md, 3.1: "a test a pickup". The pickups are the rows of the plan's own table
 // (GAME-PLAN-systems.md l.120 to l.129); each row has one test here of what its row says, on the real field.
 // The rules of each in full (the caps, the schedules, the merges) stay in ground.test.ts and
-// tactical.test.ts. What B1 has still to build stands at the end, skipped by name with its reason; each
-// of those was run once unskipped on a4665707 and was red there for the reason its name gives.
+// tactical.test.ts. What B1 had still to build stands at the end; each of those was run once on a4665707,
+// before it was built, and was red there for the reason its name gives. None is skipped now.
 // No expected number is typed: each is a setting, or a row of the plan.
 import { describe, expect, it } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
@@ -161,7 +161,8 @@ describe('the pickups of the plan, a test a pickup (GAME-PLAN-systems.md l.120 t
 });
 
 // ---------------------------------------------------------------------------------------------------
-// What B1 has still to build. Each is skipped by name, with the reason; the body says what will be held.
+// What B1 had still to build when this file was written: the pillars (B PILLARS) and the solids laid for a
+// time (B BARRIERS) are built, and both tests run.
 
 describe('the pickups on the maps and the ground B1 builds', () => {
   it('on a Walled Courtyard every breakable is laid inside the walls and free of the eight pillars (BALANCE-feel.md l.303, l.304; BALANCE-build.md l.132 "Breakables exist only while legal on playable floor")', () => {

@@ -15,10 +15,12 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/worl
 import { FLAG } from '../../index';
 import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
+import { noteBody } from '../ice';
 import type { CodeMotion } from '../plan';
-import { edgeAndShadow } from '../plan';
+import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
+import { boxOf } from './painter';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
 export interface EliteAttack {
@@ -233,9 +235,10 @@ function towards(to: number, share: number): number {
  * where given, says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
  */
 export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: WorldItem) => EliteMoment = eliteMomentOf): WorldPainter {
-  const look = edgeAndShadow();
+  const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
-    const pose = elitePoseAt(body.clips, moment(item), sink.now ?? 0);
+    const at = moment(item), now = sink.now ?? 0;
+    const pose = elitePoseAt(body.clips, at, now);
     if (pose.alpha <= 0) return;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
@@ -255,6 +258,19 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
-    if ((item.flags & FLAG.flash) !== 0) lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
+    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
+    // shape; under `flashing` reduced the gentle dark tint in its place, for the tint's own time from the hit
+    // where the moment gives the hit's tick, else for the flag's length; under off nothing.
+    if ((item.flags & FLAG.flash) !== 0) {
+      const hit = hitLookOf(sink.flashing);
+      if (hit === 'white') lay(`${body.part}/flash-${pose.frame}`, WHITE, alpha);
+      else if (hit === 'tint' && (at.hitAt === undefined || now - at.hitAt < tint.ticks)) lay(`${body.part}/flash-${pose.frame}`, tint.rgb, alpha * tint.alpha);
+    }
+    // A stunned elite tells the box of the key he stands in (src/world/bodies/ice.ts, noteBody): the scene's
+    // `frozen` item right after him lays the ice block round it. No ice is laid here.
+    if ((item.flags & FLAG.stunned) !== 0) {
+      const [cx, cy, w, h] = boxOf(f, item, scale, tall);
+      noteBody(sink, item.id, cx, cy, w, h, alpha);
+    }
   };
 }

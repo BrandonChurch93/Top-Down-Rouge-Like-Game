@@ -8,7 +8,9 @@ import { readRegister, type KitRegister, type Piece } from '../../src/ui/kit-reg
 import type { Kit } from '../../src/ui/paint';
 import { glowMatrix, lookOf, stateLook, type Look } from '../../src/ui/state-look';
 import type { Rect } from '../../src/ui/window-rule';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+
 
 const STATES: Record<string, unknown> = styles.states;
 const EFFECTS: Record<string, string> = styles.effects;
@@ -129,7 +131,7 @@ describe('the states of the styles', () => {
     }
     for (const [part, states] of OWED) for (const state of states) console.log(`states of the styles: ${part} ${state}: ${count.get(`${part} ${state}`)?.n ?? 0} elements in ${count.get(`${part} ${state}`)?.files.size ?? 0} files`);
     expect(count.size).toBeGreaterThan(0);
-  });
+  }, patience('paintStatesOwed'));
 });
 
 describe('the painter lays a state of the styles on a part\'s own picture', () => {
@@ -245,7 +247,7 @@ describe('the painter lays a state of the styles on a part\'s own picture', () =
     painter.destroy();
   });
 
-  it('no look is laid: with no state, in a state that changes no picture or is no state of the styles, in a state the register draws by another picture, on a picture painted in that state, on a plate painted dead', () => {
+  it('no look is laid: with no state, in a state that changes no picture, in a state the register draws by another picture, on a picture painted in that state, on a plate painted dead', () => {
     const lone = (piece: Piece, label: string): void => {
       const painter = shown(piece);
       expect(kids(painter).map((kid) => [kid.constructor, kid.label, filtersOf(kid)])).toEqual([[pixi.Sprite, label, []]]);
@@ -253,10 +255,14 @@ describe('the painter lays a state of the styles on a part\'s own picture', () =
     };
     lone({ part: PLATE, pt: 1 }, PLATE);
     lone({ part: OTHER, state: plain(), pt: 1 }, OTHER);
-    lone({ part: OTHER, state: 'made up', pt: 1 }, OTHER);
     lone({ part: PLATE, state: plain(), pt: 1 }, OTHER);
     lone({ part: DEAD, state: dim(), pt: 1 }, DEAD);
     for (const [state] of rows()) lone({ part: PAINTED_DEAD[0]!, state, pt: 1 }, PAINTED_DEAD[0]!);
+    // A state that is none of the styles and that the register names no picture for: the stand-in face, no picture of another state.
+    const none = shown({ part: OTHER, state: 'made up', pt: 1 });
+    expect(kids(none).length).toBeGreaterThan(0);
+    expect(kids(none).map((kid) => kid.constructor)).not.toContain(pixi.Sprite);
+    none.destroy();
     // The picture painted in one state still takes another state's look.
     const painter = shown({ part: DEAD, state: glowing(), pt: 1 });
     expect(kids(painter).length).toBe(stateLook(glowing())!.glows.length + 1);

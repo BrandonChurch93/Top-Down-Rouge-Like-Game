@@ -4,7 +4,7 @@
 // ogre.wrongfoot_open_s), and an open boss taking open_bonus_boss.
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts).
 import { describe, expect, it } from 'vitest';
-import { NEAR, at, bossBody, bossFixture, enter, events, hazard, hit, inside, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, hit, inside, momentOf, moments, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, until, untilPhase } from './helpers';
 import { breakerSeams, breakerSign } from '../../../src/sim/boss/breaker';
 import { WRONG_FOOT_KEY, wrongFoot, wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
 import { breakerSigns } from '../../../src/sim/boss/roles';
@@ -150,13 +150,18 @@ describe('Breaker Charge (card B1)', () => {
       // The body is where the pace puts it.
       expect(Math.hypot(b.pos.x - from.x, b.pos.y - from.y)).toBeCloseTo((pace * i) / f.data.stepHz);
       const front = at(b.pos, aim, hurt);
+      // The band is cut at the lane's start (the lead's ruling of Dec 3, 2026, 5:25 PM MT, BUILD-36: "the
+      // Charge's ... leading edge hurts nowhere behind the card's near end (the lane's start); its depth
+      // (boss_leading_edge_L), its width and its place at the body's front are otherwise untouched"): it is as
+      // deep as the front has gone, up to its own depth.
+      const deep = Math.min(edge, (pace * i) / f.data.stepHz);
       // The band at the front hurts, to its depth and no farther back; nothing ahead of the front does.
       expect(inside(h.shape, at(front, aim, -NEAR))).toBe(true);
-      expect(inside(h.shape, at(front, aim, -(edge - NEAR)))).toBe(true);
-      expect(inside(h.shape, at(front, aim, -(edge + NEAR)))).toBe(false);
+      expect(inside(h.shape, at(front, aim, -(deep - NEAR)))).toBe(true);
+      expect(inside(h.shape, at(front, aim, -(deep + NEAR)))).toBe(false);
       expect(inside(h.shape, at(front, aim, NEAR))).toBe(false);
       // As wide as the lane at its middle line.
-      const mid = at(front, aim, -edge / 2);
+      const mid = at(front, aim, -deep / 2);
       expect(inside(h.shape, at(mid, aim + Math.PI / 2, hurt - NEAR))).toBe(true);
       expect(inside(h.shape, at(mid, aim + Math.PI / 2, hurt + NEAR))).toBe(false);
       tick(f);
@@ -213,6 +218,9 @@ describe('Breaker Charge (card B1)', () => {
     expect(own(f).phase).toBe('tell');
     expect(events(f, 'bossOpen').map((e) => (e.type === 'bossOpen' ? e.open : null))).toEqual([true, false]);
     expect(f.state.boss!.open).toBe(false);
+    // The wall's crack is said on the stun's first tick, once (beats.ts, sayMoment; moments.test.ts holds every land's).
+    const crack = momentOf(f, /ogre_wall_crack/);
+    expect(moments(f, crack)).toEqual([{ moment: crack, tick: f.state.clock.tick - stun.ticks }]);
   });
 
   it('the stunned Ogre is open: it takes open_bonus_boss more', () => {
@@ -351,6 +359,10 @@ describe('the opening at the end of the loop', () => {
 });
 
 describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)', () => {
+  /** The plan's own names of its two cues (game-plan/sound/cues.tsv, by src/data/sound.json). */
+  const SHUFFLE = /ogre_shuffle_step/;
+  const STUMBLE = /ogre_stumble_thud/;
+
   /** A share of ogre.wrongfoot_turn_deg turned in each tick, so that a whole window turns `times` the limit. */
   function perTick(f: BossFixture, times: number): number {
     return (radians(f.data.number('ogre.wrongfoot_turn_deg')) * times) / f.ctx.ticks(f.data.number('ogre.wrongfoot_window_s'));
@@ -424,6 +436,76 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     }
     expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     expect(own(f).phase).toBe('tell');
+    // And it shuffles no step: the turn since its last step is the net turn too (the PICK of breaker-la1.ts).
+    expect(moments(f, momentOf(f, SHUFFLE))).toEqual([]);
+  });
+
+  it('what it says (beats.ts, sayMoment): a shuffle step on each tick the turn since the last step reaches ogre.turn_step_deg, and the stumble once, on the tick it trips', () => {
+    const f = ogre();
+    untilPhase(f, 'recovery', 'charge');
+    const stride = radians(f.data.number('ogre.turn_step_deg'));
+    const shuffle = momentOf(f, SHUFFLE);
+    const stumble = momentOf(f, STUMBLE);
+    expect(moments(f, shuffle, stumble)).toEqual([]);
+    const step = perTick(f, 7 / 3);
+    const due: { moment: string; tick: number }[] = [];
+    let turned = 0;
+    while (own(f).phase !== 'earned') {
+      const steps = Math.floor(turned / stride);
+      rideRound(f, away(f), bearing(f) + step);
+      tick(f);
+      turned += step;
+      // The share is chosen so that no whole count of the test's steps lands on a stride itself.
+      expect(Math.abs(turned / stride - Math.round(turned / stride))).toBeGreaterThan(NEAR);
+      if (Math.floor(turned / stride) > steps) due.push({ moment: shuffle, tick: f.state.clock.tick });
+    }
+    // "the third quick step crosses the boots" (the cue's own words): the steps said before it trips.
+    expect(due.length).toBe(Math.floor(radians(f.data.number('ogre.wrongfoot_turn_deg')) / stride));
+    due.push({ moment: stumble, tick: f.state.clock.tick });
+    expect(moments(f, shuffle, stumble)).toEqual(due);
+    // It kneels: nothing is said through the opening, a rider still circling it.
+    until(f, () => {
+      rideRound(f, away(f), bearing(f) + step);
+      return own(f).phase !== 'earned';
+    }, 'the end of the opening');
+    expect(moments(f, shuffle, stumble)).toEqual(due);
+  });
+
+  it('a turn of several strides in one tick says as many steps on that tick; a turn the other way takes steps back', () => {
+    const f = ogre();
+    untilPhase(f, 'recovery', 'charge');
+    const stride = radians(f.data.number('ogre.turn_step_deg'));
+    const shuffle = momentOf(f, SHUFFLE);
+    // Two strides and a half at once (the share is the test's own), under the turn that trips it.
+    const jump = (stride * 5) / 2;
+    expect(jump).toBeLessThan(radians(f.data.number('ogre.wrongfoot_turn_deg')));
+    rideRound(f, away(f), bearing(f) + jump);
+    tick(f);
+    const at2 = f.state.clock.tick;
+    expect(moments(f, shuffle)).toEqual([{ moment: shuffle, tick: at2 }, { moment: shuffle, tick: at2 }]);
+    expect(wrongFootOwn(f.state.boss!).stepped).toBeCloseTo(jump - 2 * stride);
+    // Back by a stride: the half stride left over is spent and half a stride stands the other way. No step.
+    rideRound(f, away(f), bearing(f) - stride);
+    tick(f);
+    expect(moments(f, shuffle)).toHaveLength(2);
+    expect(wrongFootOwn(f.state.boss!).stepped).toBeCloseTo(-stride / 2);
+    // And a stride more that way is a step.
+    rideRound(f, away(f), bearing(f) - stride);
+    tick(f);
+    expect(moments(f, shuffle)).toEqual([{ moment: shuffle, tick: at2 }, { moment: shuffle, tick: at2 }, { moment: shuffle, tick: f.state.clock.tick }]);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
+    // Half a stride stands that way. The next attack is played and the watch starts anew in the rest after
+    // it: what stood is forgotten, and a turn of less than a stride is no step.
+    untilPhase(f, 'tell');
+    untilPhase(f, 'rest');
+    tick(f);
+    const before = moments(f, shuffle).length;
+    expect(Math.abs(wrongFootOwn(f.state.boss!).stepped)).toBeLessThan(stride / 2 - NEAR);
+    rideRound(f, away(f), bearing(f) - (stride * 3) / 4);
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    expect(moments(f, shuffle)).toHaveLength(before);
+    expect(wrongFootOwn(f.state.boss!).stepped).toBeLessThan(-stride / 2);
   });
 
   it('it never trips during a tell, a strike or an opening, nor in the open recovery of the Smash', () => {
@@ -566,7 +648,7 @@ describe('the signatures of the Breaker (breaker.ts; BOSS-CARD-FORMAT.md l.46)',
   it('the state of Wrong Foot is laid on the tick the Ogre stands in the ring, and is plain data', () => {
     const f = ogre();
     const laid = wrongFootOwn(f.state.boss!);
-    expect(laid).toEqual({ face: 0, faceSet: false, turns: [], tripped: false });
+    expect(laid).toEqual({ face: 0, faceSet: false, turns: [], stepped: 0, tripped: false });
     expect(JSON.parse(JSON.stringify(f.state.boss!.own))).toEqual(f.state.boss!.own);
   });
 });

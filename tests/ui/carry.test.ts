@@ -78,7 +78,7 @@ describe('the carried layouts', () => {
       expect(existsSync(here(`${from}/${name}`)), `${name} is in the source ${from}`).toBe(true);
       expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${from}/${name}`));
     }
-  });
+  }, CARRY_MS);
   it('a copy of the build\'s own source is named not approved by file, its moment\'s name says so, and no other copy is', () => {
     const notApproved = names.filter((name) => sums[name]!.notApproved === true);
     expect(notApproved.length).toBeGreaterThan(0);

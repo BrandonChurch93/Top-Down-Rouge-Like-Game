@@ -11,7 +11,7 @@ import { ALWAYS_OPEN, partnerRelic } from '../../../src/sim/cards/pool';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, Sim, State } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
-import { bannerKey, bind, madeChange, screens } from '../../../src/ui/binders/evolution';
+import { KEY_RECIPE, MOMENTS, bannerKey, bind, evolutionOf, madeChange, momentOf, screens } from '../../../src/ui/binders/evolution';
 import { changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -23,7 +23,11 @@ const SEED = 1;
 const CAP = settingNumber('rank_cap');
 const SCREEN = screens[0];
 const folder = new URL(`../../../src/ui/layouts/${SCREEN}/`, import.meta.url);
-const FILES: LayoutFile[] = readdirSync(folder).sort().map((name) => JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile);
+const read = (name: string): LayoutFile => JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile;
+const REST = MOMENTS[MOMENTS.length - 1]!;
+/** The files of the card at rest, and the files of the moments that pass before it, by moment. */
+const FILES: LayoutFile[] = readdirSync(folder).sort().filter((name) => name.startsWith(`${REST}_`)).map(read);
+const BEFORE = MOMENTS.filter((m) => m !== REST).map((moment) => ({ moment, files: readdirSync(folder).sort().filter((name) => name.startsWith(`${moment}_`)).map(read) }));
 
 const FUSION = Object.keys(fusions).find((id) => fusions[id]!.parents.every((p) => ALWAYS_OPEN.includes(p)))!;
 const [PARENT_A, PARENT_B] = fusions[FUSION]!.parents as [DataId, DataId];
@@ -149,5 +153,57 @@ describe('the binder of the resting card of a change', () => {
         expect(banner(elements)).toEqual(banner(file.elements));
       }
     }
+  });
+  it('the reveal is the app\'s: with none given the screen does not show; with one it stands moment by moment, for an evolution alone', () => {
+    const { state } = open([EVOLVE]);
+    const chestId = chestOf(state)!.chestId;
+    expect(evolutionOf(state)).toEqual(changeOf(EVOLVED));
+    expect(momentOf(state, freshRunUi())).toBeNull();
+    MOMENTS.forEach((moment, step) => expect(momentOf(state, { ...freshRunUi(), reveal: { chestId, step } })).toBe(moment));
+    expect(momentOf(state, { ...freshRunUi(), reveal: { chestId, step: MOMENTS.length } })).toBe(REST);
+    expect(momentOf(state, { ...freshRunUi(), reveal: { chestId: chestId + FIRST, step: 0 } })).toBeNull();
+    expect(momentOf(state, { ...freshRunUi(), controllerLost: true, reveal: { chestId, step: 0 } })).toBeNull();
+    // A fusion made is the other screen's.
+    const fused = open([FUSE]).state;
+    expect(evolutionOf(fused)).toBeNull();
+    expect(momentOf(fused, { ...freshRunUi(), reveal: { chestId: chestOf(fused)!.chestId, step: 0 } })).toBeNull();
+    // The folder holds each moment's files and no file of another screen's moment.
+    expect(BEFORE.map((b) => b.files.length)).toEqual(BEFORE.map(() => FILES.length));
+  });
+
+  it('the moments before the card at rest: the weapon and its relic that stays, the name of the weapon made, then its card and its recipe, in every file', () => {
+    const { state } = open([EVOLVE]);
+    const used = [baseName(PARENT_A), relicName(partnerRelic(PARENT_A))];
+    const made = weapons[PARENT_A]!.armoury['Evolved name']!;
+    const fileId = (el: LayoutElement): string => el.picture!.split('/').pop()!.split('.')[0]!;
+    let recipes = 0;
+    for (const { moment, files } of BEFORE) {
+      expect(files.length, moment).toBeGreaterThan(0);
+      for (const file of files) {
+        const before = JSON.stringify(file);
+        const elements = bound(state, file);
+        expect(JSON.stringify(file)).toBe(before);
+        expect(banner(elements)).toEqual([words('run.evolve.title')]);
+        // Skip is the one way on; CONTINUE is the card at rest's alone.
+        expect(visible(elements).filter((el) => el.text_key === 'run.chest.skip').length).toBe(FIRST);
+        expect(visible(elements).filter((el) => el.text_key === 'run.evolve.continue')).toEqual([]);
+        const parts = elements.filter((el) => /^part \d+$/.test(el.name));
+        if (parts.length > 0) {
+          // The two things used, in the data's order: each by its own name and its own picture.
+          expect(parts.map((part) => visible([part]).filter(hasText).map(shown))).toEqual(used.map((name) => [name]));
+          expect(parts.map((part) => visible([part]).filter((el) => el.picture !== undefined).map(fileId))).toEqual([[PARENT_A], [partnerRelic(PARENT_A)]]);
+          // The name of the weapon made stands alone between them.
+          expect(elements.filter(hasText).filter((el) => el.name_id !== undefined || el.text === made).map(shown)).toEqual([made]);
+          continue;
+        }
+        // No parts: the new card springs out, with its picture, its name and the recipe.
+        const card = cardOf(elements);
+        const words_ = visible(card.children ?? []).filter(hasText);
+        expect(words_.map(shown).sort()).toEqual([made, words(KEY_RECIPE, { base_weapon: used[0]!, relic: used[1]! })].sort());
+        for (const el of visible(card.children ?? []).filter((k) => k.picture !== undefined)) expect(fileId(el)).toBe(EVOLVED);
+        recipes += 1;
+      }
+    }
+    expect(recipes).toBeGreaterThan(0);
   });
 });

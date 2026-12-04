@@ -6,14 +6,15 @@
 // item itself; none is typed.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldItem, WorldKind, WorldPainter } from '../../../src/contracts/world';
+import { SHOWN_STATUSES } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, FLAG, STATUS_LOOKS, STATUS_MARKS, blankItem } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FLAG, RING_LOOKS, RING_REVIVE, STATUS_FROZEN, STATUS_LOOKS, STATUS_MARKS, blankItem } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR } from '../../../src/scenes/level/standin-style';
-import { DRAW_TABLE, casesOf, layItem, standInCases, standInIdsLeft, standInsWhy } from '../../../src/scenes/level/table';
+import { BROKEN_RING_SHAPES, DRAW_TABLE, casesOf, layItem, standInCases, standInIdsLeft, standInsWhy } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
@@ -33,7 +34,9 @@ afterEach(() => {
 
 /** The looks a body of the state carries now, in the order of the list of marks, read from the rules' own fields. */
 function carried(state: State, e: Enemy): string[] {
-  const facts: Record<string, boolean> = { slowed: e.slowMult < 1, stunned: e.stunUntil > state.clock.tick, gold: e.carriesGold };
+  // The ice of a Freeze stands in the stun mark's place (kinds.ts, STATUS_FROZEN): the rules' own word of what he shows.
+  const frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
+  const facts: Record<string, boolean> = { slowed: e.slowMult < 1, stunned: e.stunUntil > state.clock.tick && !frozen, gold: e.carriesGold, [STATUS_FROZEN]: frozen };
   return STATUS_LOOKS.filter((look) => facts[look]);
 }
 
@@ -62,7 +65,9 @@ function mark(look: string, over: Partial<DrawItem> = {}): DrawItem {
 
 describe('the status marks of a body, items of their own (R62)', () => {
   it('names one look for each fact, each a bit of the body\'s flags, and asks the table for exactly those', () => {
-    expect(STATUS_LOOKS).toEqual(STATUS_MARKS.map((m) => m.look));
+    // The three that stand for a bit, then the ice of a Freeze, which is a word of the rules' list of what a body shows (R78).
+    expect(STATUS_LOOKS).toEqual([...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN]);
+    expect(SHOWN_STATUSES).toContain(STATUS_FROZEN);
     expect(STATUS_MARKS.map((m) => m.flag)).toEqual([FLAG.slowed, FLAG.stunned, FLAG.carriesGold]);
     expect(new Set(STATUS_LOOKS).size).toBe(STATUS_LOOKS.length);
     for (const land of [undefined, FIRST_LAND]) expect(casesOf('status', land)).toEqual(STATUS_LOOKS.map((look) => [look, '']));
@@ -83,17 +88,20 @@ describe('the status marks of a body, items of their own (R62)', () => {
           expect(marks.map((m) => m.look), `body ${body.id} in ${name}`).toEqual(carried(state, e!));
           for (const m of marks) {
             expect(m).toMatchObject({ id: body.id, x: body.x, y: body.y, size: e!.radius, facing: body.facing, flags: body.flags, form: '', t: 0 });
-            expect(m.flags & STATUS_MARKS.find((s) => s.look === m.look)!.flag).not.toBe(0);
+            const of = STATUS_MARKS.find((s) => s.look === m.look);
+            if (of) expect(m.flags & of.flag).not.toBe(0);
+            // The ice: a stunned body by the rules (a Freeze writes stunUntil), and no stun mark beside it.
+            else expect([m.look, m.flags & FLAG.stunned, marks.some((o) => o.look === 'stunned')]).toEqual([STATUS_FROZEN, FLAG.stunned, false]);
             seen.set(m.look, seen.get(m.look)! + 1);
           }
         }
       }
-      // The demo state holds each fact: none of the three is proven on nothing.
+      // The demo state holds each fact: none of them is proven on nothing.
       for (const look of STATUS_LOOKS) expect(seen.get(look), `${look} in ${name}`).toBeGreaterThan(0);
     }
   });
 
-  it('gives a body with none of the facts no status item, and every fact at once all three in the list\'s order', () => {
+  it('gives a body with none of the facts no status item, and every fact at once all in the list\'s order: the three of the flags (RED CONTROL), and with the rules\' word frozen the ice in the stun mark\'s place, last', () => {
     const { state, model } = shown(PHASE_1_WINDOWS[0]);
     const plain = state.enemies.find((e) => carried(state, e).length === 0)!;
     const full = state.enemies.find((e) => carried(state, e).length > 0)!;
@@ -104,10 +112,20 @@ describe('the status marks of a body, items of their own (R62)', () => {
     full.carriesGold = true;
     const groups = after(copy(model.list(state, 0)));
     expect(groups.find((g) => g.body.id === plain.id)!.marks).toEqual([]);
-    expect(groups.find((g) => g.body.id === full.id)!.marks.map((m) => m.look)).toEqual([...STATUS_LOOKS]);
+    delete full.shown;
+    const marksOf = (): string[] => after(copy(model.list(state, 0))).find((g) => g.body.id === full.id)!.marks.map((m) => m.look);
+    expect(groups.find((g) => g.body.id === full.id)!.marks.map((m) => m.look)).toEqual(STATUS_MARKS.map((m) => m.look));
+    // Another word of the rules' list is no ice: the three stand as they were.
+    full.shown = SHOWN_STATUSES.filter((s) => s !== STATUS_FROZEN);
+    expect(marksOf()).toEqual(STATUS_MARKS.map((m) => m.look));
+    // Frozen: the ice stands in the stun mark's place, after the others; the body's own item keeps the stun's bit.
+    full.shown = [...SHOWN_STATUSES];
+    expect(marksOf()).toEqual(STATUS_LOOKS.filter((look) => look !== 'stunned'));
+    expect(copy(model.list(state, 0)).find((it) => it.kind === 'enemy' && it.id === full.id)!.flags & FLAG.stunned).toBe(FLAG.stunned);
+    delete full.shown;
     // A stun that is over by this tick is none.
     full.stunUntil = state.clock.tick;
-    expect(after(copy(model.list(state, 0))).find((g) => g.body.id === full.id)!.marks.map((m) => m.look)).toEqual(STATUS_LOOKS.filter((look) => look !== 'stunned'));
+    expect(after(copy(model.list(state, 0))).find((g) => g.body.id === full.id)!.marks.map((m) => m.look)).toEqual(STATUS_MARKS.map((m) => m.look).filter((look) => look !== 'stunned'));
   });
 
   it('lists none for an elite going off at a boss\'s warning, whatever he carried', () => {
@@ -139,16 +157,35 @@ describe('the status marks of a body, items of their own (R62)', () => {
     const slowed = one('slowed');
     const stunned = one('stunned');
     const gold = one('gold');
+    const ice = one(STATUS_FROZEN);
+    // The ice: one pale block on the body's place, wider than the body, through which the body is seen.
+    expect(ice).toMatchObject({ x: at.x, y: at.y, colour: COLOUR.ice, shape: 'box' });
+    expect(ice.sx).toBeGreaterThan(at.size * 2);
+    expect(ice.sy).toBeGreaterThan(at.size * 2);
+    expect(ice.alpha).toBeLessThan(1);
     // The slowed ring lies about the body, wider than it; the stun mark over its top; the gold dot within it.
     expect(slowed).toMatchObject({ x: at.x, y: at.y, colour: COLOUR.slow });
     expect(slowed.sx).toBeGreaterThan(at.size);
+    // A harmless cue (LEAD-RULINGS.md l.377, LR290 (2); the manager's BUILD-31, 8 (d)): the slow's ring is
+    // separated segments, no closed line. RED CONTROL: the closed thin line it was laid with is none of them.
+    expect(BROKEN_RING_SHAPES).toContain(slowed.shape);
+    expect(BROKEN_RING_SHAPES).not.toContain('edgeThin');
+    expect(BROKEN_RING_SHAPES).not.toContain('edge');
+    // The scene's other harmless cues that are ring-shaped, the stand-ins of the row `ring` (a pickup taken,
+    // a heal, a level, a chest, a rise): the same rule, one part each (the lead's yes of Dec 3, 2026, 12:58 PM MT).
+    for (const look of RING_LOOKS) {
+      const rec = recorder();
+      expect(layItem({ ...blankItem(), kind: 'ring', look, size: at.size, t: 0.5 }, rec.sink), look).toBe(false);
+      // A revive's dashes are floor paint: its floor item lays them, the item over the knight lays nothing (revive-floor.test.ts).
+      expect(rec.parts.map((part) => BROKEN_RING_SHAPES.includes(part.shape as (typeof BROKEN_RING_SHAPES)[number])), look).toEqual(look === RING_REVIVE ? [] : [true]);
+    }
     expect(stunned).toMatchObject({ x: at.x, colour: COLOUR.stun });
     expect(stunned.y).toBeLessThan(at.y - at.size);
     expect(gold).toMatchObject({ x: at.x, colour: COLOUR.goldCarrier });
     expect(Math.abs(gold.y - at.y) + gold.sy).toBeLessThan(at.size);
     for (const look of STATUS_LOOKS) {
-      expect(one(look).alpha).toBe(1);
-      expect(one(look, FLAG.untargetable).alpha).toBeLessThan(1);
+      if (look !== STATUS_FROZEN) expect(one(look).alpha).toBe(1);
+      expect(one(look, FLAG.untargetable).alpha).toBeLessThan(one(look).alpha);
     }
     // A look the scene does not know is a loud error, not a blank.
     expect(() => layItem(mark('burning'), recorder().sink)).toThrow(/burning/);

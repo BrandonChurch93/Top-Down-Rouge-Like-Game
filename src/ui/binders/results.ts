@@ -62,7 +62,9 @@ function bindResults(elements: LayoutElement[], state: State): void {
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
-  const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name));
+  // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
+  // no place of its own (counted as one, every second weapon was handed to a plate and never shown).
+  const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   rows.forEach((row, i) => {
     const got = dealt[i];
@@ -89,10 +91,30 @@ function bindResults(elements: LayoutElement[], state: State): void {
   // next level's Loadout and the Upgrades (src/app/core.ts; game-plan/GAME-PLAN-exact-rules.md l.89, F6; l.174).
   // A lord's level (contract 3, B4: the state holds the lord whose victory locked, stats.lordKilled): the main
   // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
-  // STAND-IN: it is dim. What it opens (the mount's reveal on a first win, else the World Map) asks whether
-  // the win is the first, which is the account's and which no save keeps yet.
-  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) { el.text_key = CONTINUE; el.off = true; }
+  // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
+  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
 }
+/** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
+const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
+/** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
+const FIELD_DIM = 'victory';
 export const bind: Binder = (elements, { state }) => {
-  if (state !== null) bindResults(elements, state);
+  if (state === null) return;
+  bindResults(elements, state);
+  // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
+  // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
+  // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the
+  // knight here"): Defeat's layout lays a plain floor and these placeholders in the place of a painting no pack
+  // holds. The lead's ruling of Dec 3, 2026, 5:46 PM MT (E): on Victory and Defeat no row named PLACEHOLDER is
+  // drawn over the ended run; the stilled field shows dimmed under the panel.
+  // PICK (game-plan/SCREENS-run.md l.850, "Dimmed moody Borderland Keep field", gives the dim no strength): the
+  // dim is Victory's own, the one layer of the record laid over an ended field; the first owed ground is its place.
+  let dimmed = false;
+  for (const el of elements) {
+    if (el.bleed !== true || !OWED_GROUND.test(el.name)) continue;
+    if (dimmed || el.name === 'backdrop') { el.hidden = true; continue; }
+    delete el.fill; delete el.stroke; delete el.children;
+    el.dim = FIELD_DIM;
+    dimmed = true;
+  }
 };

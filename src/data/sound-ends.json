@@ -1,14 +1,14 @@
 {
   "counts": {
-    "byHand": 13,
+    "byHand": 14,
     "byTrigger": {
       "app.goldCount": 1,
       "app.screen": 9,
       "attackBeat": 6,
-      "bossBeat": 2,
+      "bossBeat": 4,
       "bossKilled": 2,
       "enemyBeat": 4,
-      "hazardEnded.owner": 3,
+      "hazardEnded.owner": 1,
       "lastGone.body": 35,
       "lastGone.form": 1,
       "lordKilled": 3,
@@ -23,7 +23,7 @@
       "weaponFired.last": 1,
       "weaponLaidDown": 3
     },
-    "lines": 241,
+    "lines": 242,
     "loops": 83
   },
   "ends": {
@@ -273,8 +273,8 @@
     ],
     "B314": [
       {
-        "key": "enemy_la7_deaths_head_moth|B314",
-        "trigger": "hazardEnded.owner"
+        "key": "enemy_la7_deaths_head_moth|cloudGone",
+        "trigger": "bossBeat"
       },
       {
         "key": "enemy_la7_deaths_head_moth",
@@ -307,8 +307,12 @@
     ],
     "B358": [
       {
-        "key": "enemy_la8_gold_seam_titan|B358",
-        "trigger": "hazardEnded.owner"
+        "key": "enemy_la8_gold_seam_titan|B359",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la8_gold_seam_titan|B666",
+        "trigger": "bossBeat"
       },
       {
         "key": "enemy_la8_gold_seam_titan",
@@ -321,7 +325,7 @@
     ],
     "B368": [
       {
-        "key": "enemy_la8_arbiter_of_rays|B368",
+        "key": "enemy_la8_arbiter_of_rays|Fall Back",
         "trigger": "hazardEnded.owner"
       },
       {

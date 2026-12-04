@@ -10,8 +10,9 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, spawnMarginL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
+import { healthHalfWideL } from './field';
 import type { MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
@@ -125,6 +126,19 @@ export const NEUTRAL_LOOK = 'neutral';
 /** The looks whose item says its geometry in `shape` and not in the look's own word. */
 const SHAPE_SAID: readonly string[] = [SOLID_LOOK, NEUTRAL_LOOK];
 /**
+ * The neutral families of a printed footprint, as the rules' contract words them from R71 on
+ * (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS; the item carries the word in `mark`, as it carries every
+ * footprint's kind). Each is a form of the broken mark (brokenMark): a spark, an aura and a spot on a whole
+ * circle, a bracket on a lane. tests/world/marks/looks.test.ts holds this list against the contract's.
+ */
+export const NEUTRAL_WORDS = ['spark', 'aura', 'spot', 'bracket'] as const;
+export type NeutralWord = (typeof NEUTRAL_WORDS)[number];
+/** The forms of a broken mark: its footprint's plain rim in pieces, or one of the neutral families. */
+type Form = 'plain' | NeutralWord;
+/** The families that are a form of a whole circle alone. */
+const CIRCLE_WORDS: readonly string[] = ['spark', 'aura', 'spot'] satisfies readonly NeutralWord[];
+
+/**
  * Every look of the row `warning` this file has a case for: the shapes of an event's mark, the entry mark, a
  * solid's mark and the mark of a hazard with another effect. tests/world/marks/looks.test.ts holds it
  * against the scene's own list (kinds.ts, WARNING_LOOKS) and is red where the two part.
@@ -180,6 +194,26 @@ function cardFor(it: WorldItem): Card {
     console.warn(`The marks have no shape for the look "${it.look}"${said ? ` of the shape "${it.shape ?? ''}"` : ''} of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
   }
   return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
+}
+
+/**
+ * The form a mark that hurts nobody is painted in. The word of its footprint decides where the footprint has
+ * that form: `spark`, `aura` and `spot` on a whole circle, `bracket` on any shape (a lane wears the bracket,
+ * another shape its rim in pieces). With no such word a thing that will stand solid wears the bracket (the
+ * Sand Ridges, before their maker writes the word) and every other the plain rim. A circle's word on a
+ * shape that is no whole circle is never thrown for: the look's own form is drawn and the word is said once.
+ */
+function formOf(it: WorldItem, card: Card): Form {
+  const word = it.mark;
+  if (word !== undefined && CIRCLE_WORDS.includes(word)) {
+    if (card.kind === 'round' && !(card.hole > 0)) return word as NeutralWord;
+    const key = `${it.kind} ${it.look} ${word} ${it.shape ?? ''}`.trimEnd();
+    if (!unknown.has(key)) {
+      unknown.add(key);
+      console.warn(`The marks have no ${word} on the shape "${it.shape ?? ''}" (the row ${it.kind}, look "${it.look}"): the look's own broken rim is drawn in its place (src/world/marks/paint.ts, formOf).`);
+    }
+  }
+  return word === 'bracket' || it.look === SOLID_LOOK ? 'bracket' : 'plain';
 }
 
 /**
@@ -411,19 +445,18 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * which hurt nobody, wear the look `entry` and are a neutral cue; the tell of a thing that will stand
  * solid, which hurts nobody, wears the look `solid` and is a broken tan bracket; and the mark of a hazard
  * with another effect (none: a Dead Fuse, a rally; slow until its maker writes its look), which hurts no
- * rider, wears the look `neutral` and is its footprint's rim in separated neutral pieces.
+ * rider, wears the look `neutral` and is its footprint's rim in separated neutral pieces, or, where its
+ * footprint's word names one (the contract's R71: spark, aura, spot, bracket; the item's `mark`), that
+ * family's own form.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
   if (it.look === ENTRY_LOOK) {
     entryMark(it, sink);
     return;
   }
-  if (it.look === SOLID_LOOK) {
-    brokenMark(cardFor(it), sink, SOLID.tan, true);
-    return;
-  }
-  if (it.look === NEUTRAL_LOOK) {
-    brokenMark(cardFor(it), sink, NEUTRAL.inner, false);
+  if (it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
+    const card = cardFor(it);
+    brokenMark(card, sink, it.look === SOLID_LOOK ? SOLID.tan : NEUTRAL.inner, formOf(it, card), it.t, it.form === 'live');
     return;
   }
   paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
@@ -456,32 +489,44 @@ function cueArc(c: CueLine, x: number, y: number, r: number, from: number, to: n
 
 /**
  * A mark that hurts no rider, as the broken rim of its footprint: the tell of a thing that will stand solid
- * (`bracket`: game-plan/ENEMIES-behaviours.md l.562, the Sand Ridges: "neutral broken tan bracket bounds a
- * 1.50 L ridge ... No arrows, red fill or glow spilling outside the footprint"; "Keep the bracket static",
- * l.563) and the mark of a hazard with another effect (the look `neutral`). Every piece is a line with the
- * cue's graphite edge on both sides (GAME-PLAN-settings.md l.120) and `inner` between them: a solid's tan
- * (numbers.ts, SOLID; the lead's ruling of Dec 3, 2026, 11:34 AM MT: "the pieces tan, the edge as your
- * other marks carry it"), a neutral's off-white. No wash, no fill, no front, no glow, no arrow, no closed
- * outline and no point at an origin (l.119; LEAD-RULINGS.md l.377, LR290 (1) and (2)); not grown, and every
- * line lies inside the footprint (settings l.138: "Harmless cues are not grown"). It is steady: nothing of
- * it changes with the item's `t`, its form or the moment.
- *   - a lane of a solid (the ridge: a box, given as the capsule that lies in it): a square bracket at each
- *     end of the rectangle that holds the capsule, its back the whole end and an arm along each long side
- *     (numbers.ts, BRACKET), the two open toward each other with the long middle bare between them;
- *   - a lane of a neutral: a dash in the middle of each half of each straight side, its ends bare;
- *   - a circle, and a ring on its outer rim and, where its band has room, on its hole's: separated arcs, the
- *     cue's own (CUE; LR290 (2): "A ring-shaped cue is broken into separated segments");
- *   - a wedge: separated pieces that never meet, an arc in the middle of each half of its rim (and of its
- *     hole's rim, where the band has room) and a dash in the middle of each side; its corners and its apex
- *     are bare, so that no two pieces stand as an arrow head.
+ * (game-plan/ENEMIES-behaviours.md l.562, the Sand Ridges: "neutral broken tan bracket bounds a 1.50 L ridge
+ * ... No arrows, red fill or glow spilling outside the footprint"; "Keep the bracket static", l.563) and the
+ * mark of a hazard with another effect (the look `neutral`). Every piece is a line with the cue's graphite
+ * edge on all its sides (GAME-PLAN-settings.md l.120) and `inner` within: a solid's tan (numbers.ts, SOLID;
+ * the lead's ruling of Dec 3, 2026, 11:34 AM MT: "the pieces tan, the edge as your other marks carry it"),
+ * a neutral's off-white. No wash, no fill, no front, no glow, no arrow, no closed outline and no point at an
+ * origin (l.119; LEAD-RULINGS.md l.377, LR290 (1) and (2)); not grown, and every line lies inside the
+ * footprint (settings l.138: "Harmless cues are not grown").
+ * The forms (formOf), each steady but where the plan words a motion:
+ *   - `bracket` on a lane (the ridge: a box, given as the capsule that lies in it): on the rectangle that
+ *     holds the capsule, at each end the back across the whole end and, parted from it by a gap, a dash along
+ *     each long side (numbers.ts, BRACKET; the lead's ruling of 12:16 PM MT): no piece has a corner, so none
+ *     is an arrow head at any angle, and the long middle is bare. Steady (l.563).
+ *   - `plain` on a lane: a dash in the middle of each half of each straight side, its ends bare. Steady.
+ *   - `plain` and `bracket` on a circle, and on a ring on its outer rim and, where its band has room, on its
+ *     hole's: separated arcs, the cue's own (CUE; LR290 (2): "A ring-shaped cue is broken into separated
+ *     segments"). On a wedge: separated pieces that never meet, an arc in the middle of each half of its rim
+ *     (and of its hole's rim, where the band has room) and a dash in the middle of each side; its corners
+ *     and its apex are bare, so that no two pieces stand as an arrow head. Steady.
+ *   - `spark` on a whole circle (ENEMIES-behaviours.md l.303; numbers.ts, SPARK): separate strokes on the
+ *     bearings of a star, long and short by turns, none reaching the centre; they grow in the tell ("a
+ *     growing neutral spark") and are whole in the strike.
+ *   - `aura` on a whole circle (ENEMIES-behaviours.md l.784; ENEMIES-elites.md l.43; numbers.ts, AURA):
+ *     short segments with bare notches between them, the rim running out to its radius over the tell
+ *     ("expands with notched shield-rim ticks"), whole in the strike.
+ *   - `spot` on a whole circle (ENEMIES-behaviours.md l.367, l.378; numbers.ts, SPOT): the cue's three arcs,
+ *     turning and drawing in over the tell ("broken rings rotate toward the centres").
+ * `t` is the share of the tell gone and `live` the strike, as the item says them: no clock of the painter's.
  */
-function brokenMark(card: Card, sink: WorldSink, inner: number, bracket: boolean): void {
+function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: number, live: boolean): void {
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, false, sink.pixelL);
   const line = (room: number): CueLine | null => {
     const wide = Math.min(w.dark * CUE.widthInDarks, room * BRACKET.mostOfRoom);
     return wide > 0 ? { wide, dark: Math.min(w.dark, wide / CUE.widthInDarks), outer: layer(sink, NEUTRAL.outer, 1), inner: layer(sink, inner, 1) } : null;
   };
+  /** How far a motion of the tell has run: the share of the tell gone, the whole of it in the strike. */
+  const run = live ? 1 : t > 0 ? Math.min(t, 1) : 0;
   if (card.kind === 'lane') {
     const dx = card.x2 - card.x;
     const dy = card.y2 - card.y;
@@ -493,28 +538,46 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, bracket: boolean
     const h = len / 2 + card.r;
     const c = line(Math.min(card.r, h));
     if (!c) return;
-    if (!bracket) {
+    if (form !== 'bracket') {
       // The straight sides alone, which lie in a round-ended lane too: a dash in the middle of each half.
-      const run = (len / 2) * BRACKET.along;
-      if (!(run > 0)) return;
+      const dash = (len / 2) * BRACKET.along;
+      if (!(dash > 0)) return;
       for (const sx of [-1, 1]) {
-        for (const sy of [-1, 1]) cuePiece(c, mx, my, ux, uy, sx * (len / 4 - run / 2), sx * (len / 4 + run / 2), sy * (card.r - c.wide / 2));
+        for (const sy of [-1, 1]) cuePiece(c, mx, my, ux, uy, sx * (len / 4 - dash / 2), sx * (len / 4 + dash / 2), sy * (card.r - c.wide / 2));
       }
       return;
     }
-    const along = h * BRACKET.along;
-    // A bracket is one piece: every dark first, then the tan, so that no edge crosses it at its corners.
-    for (const [lay, short, wide] of [[c.outer, 0, c.wide], [c.inner, c.dark, c.wide - c.dark * 2]] as const) {
-      if (!(wide > 0)) continue;
-      const box = (cx: number, cy: number, lx: number, ly: number): void => {
-        if (lx > 0 && ly > 0) lay('box', mx + ux * cx - uy * cy, my + uy * cx + ux * cy, lx, ly, Math.atan2(uy, ux));
-      };
-      for (const sx of [-1, 1]) {
-        // the back: the whole end, across
-        box(sx * (h - c.wide / 2), 0, wide, card.r * 2 - short * 2);
-        // the arms: along each long side from the corner toward the middle
-        for (const sy of [-1, 1]) box(sx * (h - (along + short) / 2), sy * (card.r - c.wide / 2), along - short, wide);
-      }
+    // The dash ends short of the middle by half the bare floor the two brackets keep between them.
+    const near = c.wide * (1 + BRACKET.gap);
+    const dash = Math.min(c.wide * BRACKET.dash, h - near - (c.wide * BRACKET.bare) / 2);
+    for (const sx of [-1, 1]) {
+      // the back: the whole end, across
+      cuePiece(c, mx + ux * sx * (h - c.wide / 2), my + uy * sx * (h - c.wide / 2), -uy, ux, -card.r, card.r, 0);
+      // the dashes: along each long side, a gap from the back, so that no piece has a corner
+      if (dash > c.dark * 2) for (const sy of [-1, 1]) cuePiece(c, mx, my, ux, uy, sx * (h - near - dash), sx * (h - near), sy * (card.r - c.wide / 2));
+    }
+    return;
+  }
+  const whole = card.kind === 'round' && !(card.hole > 0);
+  if (whole && form === 'spark') {
+    // The strokes are no wider than the floor between two of them at their inner ends.
+    const from = card.r * SPARK.from;
+    const c = line(Math.min(card.r, (TURN * from) / SPARK.rays));
+    if (!c) return;
+    for (let i = 0; i < SPARK.rays; i++) {
+      const a = CUE.firstDeg * RAD + (TURN * i) / SPARK.rays;
+      const to = from + (card.r * (i % 2 === 0 ? SPARK.long : SPARK.short) - from) * (SPARK.grown + (1 - SPARK.grown) * run);
+      if (to - from > c.dark * 2) cuePiece(c, card.x, card.y, Math.cos(a), Math.sin(a), from, to, 0);
+    }
+    return;
+  }
+  if (whole && form === 'aura') {
+    const r = card.r * (AURA.from + (1 - AURA.from) * run);
+    const c = line(r);
+    if (!c) return;
+    for (let i = 0; i < AURA.segments; i++) {
+      const a = AURA.firstDeg * RAD + (TURN * i) / AURA.segments;
+      cueArc(c, card.x, card.y, r - c.wide / 2, a, a + AURA.segmentDeg * RAD);
     }
     return;
   }
@@ -525,6 +588,12 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, bracket: boolean
       cueArc(c, card.x, card.y, r, mid - half, mid + half);
     }
   };
+  if (whole && form === 'spot') {
+    const r = card.r * (1 - (1 - SPOT.close) * run);
+    const c = line(r);
+    if (c) arcs(r - c.wide / 2, TURN * SPOT.turn * run, c);
+    return;
+  }
   if (card.kind === 'round' || card.half >= Math.PI) {
     const band = card.hole > 0 ? card.r - card.hole : card.r;
     const c = line(band);
@@ -543,13 +612,13 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, bracket: boolean
   // arc in its own middle and each side one dash in its middle, so that the corners, the rim's middle and
   // the apex are bare.
   const turn = card.half * BRACKET.along;
-  const run = deep * BRACKET.along;
+  const along = deep * BRACKET.along;
   for (const side of [-1, 1]) {
     const a = card.dir + side * card.half;
     const mid = card.dir + (side * card.half) / 2;
     // The side's dash lies on the wedge's own side of its edge: to the right of the way out for the side
     // that is turned on from the middle, to the left for the other.
-    cuePiece(c, card.x, card.y, Math.cos(a), Math.sin(a), hole + (deep - run) / 2, hole + (deep + run) / 2, -side * (c.wide / 2));
+    cuePiece(c, card.x, card.y, Math.cos(a), Math.sin(a), hole + (deep - along) / 2, hole + (deep + along) / 2, -side * (c.wide / 2));
     cueArc(c, card.x, card.y, card.r - c.wide / 2, mid - turn / 2, mid + turn / 2);
     if (hole > 0 && deep > c.wide * 2) cueArc(c, card.x, card.y, hole + c.wide / 2, mid - turn / 2, mid + turn / 2);
   }
@@ -636,9 +705,10 @@ export const COMING_LOOK = 'coming';
 /**
  * The row `ring`, the look `coming`: the gold edge cue of an elite that comes back after a middle boss
  * (game-plan/ENEMIES-bosses.md l.71). The going's heads, pointing the way he comes (`angle`); `size` is his
- * radius; `x2`, `y2` his drawn place held to the view. While he is outside the view the heads lie just
- * inside the edge he comes through; once he is in, ahead of his painted body and clear of it. Steady: nothing
- * changes with `t` or with the moment.
+ * radius; `x2`, `y2` his drawn place held to the view, under the top strip. While he is outside it the heads
+ * lie just inside the edge he comes through; once he is in, ahead of his painted body and clear of it, and beyond
+ * the top of his health mark where the list hands it (`size2`). Steady: nothing changes with `t` or with
+ * the moment.
  */
 export function coming(it: WorldItem, sink: WorldSink): void {
   heads(it, sink, true);
@@ -660,15 +730,28 @@ function heads(it: WorldItem, sink: WorldSink, edged: boolean): void {
   const ax = Math.cos(it.angle);
   const ay = Math.sin(it.angle);
   let first = half + wide / 2 + arm * Math.cos(turn);
+  // How far a head's point lies beyond the hindmost paint of that head along his way: the far corner of
+  // an arm's square end.
+  const inset = arm * Math.cos(turn) + (wide / 2) * Math.sin(turn);
+  // His health mark (numbers.ts, COMING.clearInLines): `size2` is how far over his place its top is, 0
+  // where he has none or the list hands none. Its top edge lies `over` above the middle of his painted body
+  // and reaches `reach` to each side; the farthest of it along his way is `reach * |ax| - over * ay`, and
+  // the first head's hindmost paint lies beyond that, so no head of the cue lies on the mark whatever the
+  // way he comes. Coming down the mark is behind the line his body already holds and nothing moves; level
+  // to a side, a mark no wider than his body is long moves the cue by less than its own line.
+  const over = it.size2 - half;
+  if (over > 0) {
+    const reach = healthHalfWideL(r) || half;
+    first = Math.max(first, reach * Math.abs(ax) - over * ay + inset + wide * COMING.clearInLines);
+  }
   if (edged) {
     // The edge he comes through: his place held to the view. Where it is his own place he is inside.
+    // The first head's hindmost paint then lies on the edge.
     const ex = it.x2 - it.x;
     const ey = it.y2 - it.y;
     const far = Math.hypot(ex, ey);
-    // How far a head's point lies beyond the hindmost paint of that head along his way: the far corner of
-    // an arm's square end. The first head's hindmost paint then lies on the edge.
-    const inset = arm * Math.cos(turn) + (wide / 2) * Math.sin(turn);
-    if (far > 0 && far <= (spawnMarginL() + r) * COMING.edgeReach) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
+    // A list that hands no second place leaves it at the ground's own zero (numbers.ts, COMING).
+    if (far > 0 && (it.x2 !== 0 || it.y2 !== 0)) first = Math.max(first, ex * ax + (ey + half) * ay + inset);
   }
   // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
   // A line runs from half its width beyond the head's point (the two square ends close the point at the

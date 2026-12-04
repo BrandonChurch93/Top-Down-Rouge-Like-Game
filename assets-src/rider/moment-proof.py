@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""The sheets of RIDER 12 (work/manager/BUILD-31.md): the hit under the three values of Flashing, the golden aura
+of a rise, the fall of the death moment. Each is cut from pictures of the level in the wide window, at the
+level's own pixels, made by src/world/rider/dev/proof.mjs; the words on a sheet are laid by this script.
+
+  flashing <hit> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --strip <hit-1> --ticks 8 --only [--flashing reduced|off]
+      python3 assets-src/rider/hurt-proof.py keep <on|reduced|off> <hit> flashing        (after each of the three)
+  aura <step> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --strip <step-1> --rise <step> --ticks 124 --only
+      python3 assets-src/rider/hurt-proof.py keep rise <step> aura
+  revive <step> "<words of the tree>"
+  end <step> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json --last 8,3   (the ticks round the end of the rise's safety)
+      node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json [--reduce on]   (a ride whose start bought the Revive)
+  fall <step> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --death <step> --ages 0,8,16,24,32,40,70,108     (a death by the rules; the scene says `down` and `sinceEnd`)
+      or, on a tree whose scene says neither: --fall <step> --ages ...                    (the world stood still by the page's hand)
+
+No number of the game is typed here: the lengths are read by name from src/data, the cap from src/world/rider/rig.json.
+"""
+import json, os, sys
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+BAR, GROUND = 30, (18, 20, 16)
+mode, at, tree_words = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+settings = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))
+prose = json.load(open(os.path.join(ROOT, 'src/data/views.json')))['prose']
+rig = json.load(open(os.path.join(ROOT, 'src/world/rider/rig.json')))
+hz = settings['sim_step_hz']['value']
+font = ImageFont.truetype(FONT, 15)
+
+def new(w, h):
+    sheet = Image.new('RGB', (w, h), GROUND)
+    return sheet, ImageDraw.Draw(sheet)
+def bar(d, w, y, words):
+    if d.textlength(words, font=font) > w - 16: sys.exit(f'these words are wider than the sheet by {d.textlength(words, font=font) - w + 16:.0f} px: {words}')
+    d.text((8, y + BAR // 2), words, font=font, fill=(232, 230, 222), anchor='lm')
+def kept(folder, which, step, w, h, lift=0, left=0):
+    im = Image.open(os.path.join(ROOT, f'out/work/rider/hurt/{folder}/{which}/{step:05d}.png'))
+    cx, cy = im.width // 2 - left, im.height // 2 - lift
+    return im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2))
+def save(sheet, words):
+    name = f'Dusk Knight - {words} - {sheet.width}x{sheet.height}.png'
+    sheet.save(os.path.join(HERE, 'proof', name))
+    print(name)
+
+if mode == 'flashing':
+    flash = round(prose['flash_hit_pulse_s']['value'] * hz)
+    cap = round(rig['look']['flashCap'] * 100)
+    shown = list(range(flash * 2))
+    CW, CH, BIG, BW, BH = 320, 200, 4, 160, 150
+    rows = [('on', f'FLASHING ON: the flat white figure for the flash\'s {flash} ticks, the outline round it. Ticks after the hit: {shown[0]} to {shown[-1]} ({hz} a second). 100 percent of the wide window.'),
+            ('reduced', f'FLASHING REDUCED: the pulse capped. The white shape is laid at {cap} percent (look.flashCap of rig.json: the painter\'s pick, Brandon\'s lever), so his own colours stand under it.'),
+            ('off', 'FLASHING OFF: never a white shape. The outline and the recoil tell the hit.')]
+    W = CW * len(shown)
+    H = (BAR + CH) * len(rows) + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    for r, (which, words) in enumerate(rows):
+        bar(d, W, r * (BAR + CH), words)
+        for i, t in enumerate(shown):
+            sheet.paste(kept(f'h{at}-flashing', which, at + t, CW, CH), (i * CW, r * (BAR + CH) + BAR))
+    y = (BAR + CH) * len(rows)
+    bar(d, W, y, f'{BIG}00 percent, tick 1 after the hit. Left on, middle reduced, right off. A FRESH EYE WOULD FAULT: reduced reads as a paler knight more than as a flash; off, the hit is told by the line and the throw alone.')
+    for i, (which, _) in enumerate(rows):
+        sheet.paste(kept(f'h{at}-flashing', which, at + 1, BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, y + BAR))
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f'Knight hit under the three values of Flashing, replay la1-1-none-seed-0 hit at step {at}')
+elif mode == 'aura':
+    life = round(settings['revive_safety_s']['value'] * hz)
+    ticks = [0, 2, 6, life // 4, life // 2, life * 3 // 4, life - 1, life]
+    CW, CH, BIG, BW, BH = 240, 200, 4, 240, 170
+    late = life * 5 // 6
+    W = CW * len(ticks)
+    H = BAR + CH + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    bar(d, W, 0, f'THE GOLDEN AURA OF A RISE, on his own picture, nothing of it on the floor: widest on the tick of the rise, drawn in. Ticks after it: {", ".join(str(t) for t in ticks)} ({hz} a second). 100 percent.')
+    for i, t in enumerate(ticks):
+        sheet.paste(kept(f'h{at}-aura', 'rise', at + t, CW, CH), (i * CW, BAR))
+    bar(d, W, BAR + CH, f'{BIG}00 percent. Left tick 2, right tick {late}. Gone on tick {life}, the end of revive_safety_s. A FRESH EYE WOULD FAULT: over grass the added gold reads yellow more than gold; a soft halo round a crisp rig; it is the elite\'s rim gold.')
+    for i, t in enumerate((2, late)):
+        sheet.paste(kept(f'h{at}-aura', 'rise', at + t, BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, BAR + CH + BAR))
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f'Golden aura after a rise, own ride of la1-1-none-seed-0 risen at step {at} by the proof page')
+elif mode == 'fall':
+    folder = os.path.join(ROOT, 'out/work/rider/fall')
+    fact = json.load(open(os.path.join(folder, 'fall.json')))
+    ages, death = fact['ages'], round(fact['deathTicks'])
+    cx, cy = round(fact['rider']['x']), round(fact['rider']['y'])
+    CW, CH, ACROSS, BIG, BW, BH, LEFT, LIFT = 480, 300, 4, 3, 212, 150, 50, 55
+    large = [ages[0], min(ages, key=lambda a: abs(a - death * 2 / 9)), ages[-1]]   # the first, one in the air, the last
+    W = CW * ACROSS
+    down = -(-len(ages) // ACROSS)
+    H = BAR + CH * down + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    def cut(age, w, h):
+        im = Image.open(os.path.join(folder, f'{age:05d}.png')).convert('RGB')
+        return im.crop((cx - LEFT - w // 2, cy - LIFT - h // 2, cx - LEFT + w // 2, cy - LIFT + h // 2))
+    bar(d, W, 0, f'THE FALL{" WITH REDUCE MOTION ON (it plays the same)" if fact.get("reduce") == "on" else ", A WORKING PICTURE"}: the horse rears, the knight is thrown and lies. Ticks since the end: {", ".join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still.')
+    for i, age in enumerate(ages):
+        sheet.paste(cut(age, CW, CH), ((i % ACROSS) * CW, BAR + (i // ACROSS) * CH))
+    y = BAR + CH * down
+    bar(d, W, y, f'{BIG}00 percent: ticks {", ".join(str(a) for a in large)}. A FRESH EYE WOULD FAULT: on tick 0 he is at once in the thrown pose (pop); one painted pose in the air, turned; a step of shape where he lands; the horse has two rearing keys.')
+    gap = (W - BW * BIG * len(large)) // (len(large) + 1)
+    for i, age in enumerate(large):
+        sheet.paste(cut(age, BW, BH).resize((BW * BIG, BH * BIG), Image.LANCZOS), (gap + i * (BW * BIG + gap), y + BAR))
+    bar(d, W, H - BAR, tree_words)
+    how = f"ended by death at step {fact['step']}" if fact.get('endRoute') == 'death' else f'stood still at step {at}'
+    if fact.get('reduce') == 'on': how = 'with Reduce Motion on ' + how
+    save(sheet, f'Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 {how}')
+elif mode == 'revive':
+    # the revive prompt and the rise by the rules: out/work/rider/revive/ of `proof.mjs --revive <step>`
+    folder = os.path.join(ROOT, 'out/work/rider/revive')
+    fact = json.load(open(os.path.join(folder, 'revive.json')))
+    ages, ticks = fact['promptAges'], fact['riseTicks']
+    if 'lastTicks' in fact:
+        # a run with --last: of the ticks round the safety's end this sheet keeps its last tick and the tick it ends (the sheet of `end` holds each)
+        ticks = [t for t in ticks if t not in fact['lastTicks'] or t in (fact['life'] - 1, fact['life'])]
+    cx, cy = round(fact['riseRider']['x']), round(fact['riseRider']['y'])
+    reduce = fact.get('reduce') == 'on'
+    CW, CH, BIG, BW, BH, LIFT = 240, 200, 4, 240, 170, 30
+    across = max(len(ages), len(ticks))
+    W = CW * across
+    H = (BAR + CH) * 2 + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    def cut(name, w, h, lift=LIFT):
+        im = Image.open(os.path.join(folder, name)).convert('RGB')
+        return im.crop((cx - w // 2, cy - lift - h // 2, cx + w // 2, cy - lift + h // 2))
+    bar(d, W, 0, f'UNDER THE REVIVE PROMPT (the world stands; the prompt itself is the screens\' and not on this page): steps of the gate since it opened: {", ".join(str(a) for a in ages)}. He is still and faint, in his own colours. 100 percent.')
+    for i, a in enumerate(ages):
+        sheet.paste(cut(f'prompt-{a:05d}.png', CW, CH), (i * CW, BAR))
+    bar(d, W, BAR + CH, f'THE RISE BY THE RULES{", REDUCE MOTION ON: one reach" if reduce else ""}: the golden aura on his own picture. The world\'s ticks after the rise: {", ".join(str(t) for t in ticks)} (the last is the tick the safety ends: gone). The burst and the ring on the floor are the effects\'.')
+    for i, t in enumerate(ticks):
+        sheet.paste(cut(f'rise-{t:05d}.png', CW, CH), (i * CW, BAR + CH + BAR))
+    large = [ticks[1], ticks[len(ticks) // 2], ticks[-3]]
+    y = (BAR + CH) * 2
+    bar(d, W, y, f'{BIG}00 percent: ticks {", ".join(str(t) for t in large)} after the rise.')
+    gap = (W - BW * BIG * len(large)) // (len(large) + 1)
+    for i, t in enumerate(large):
+        sheet.paste(cut(f'rise-{t:05d}.png', BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (gap + i * (BW * BIG + gap), y + BAR))
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f"Revive prompt and rise by the rules{' with Reduce Motion on' if reduce else ''}, own ride of {os.path.basename(fact['replay'])[:-5]} fallen at step {fact['prompt']['step']}")
+elif mode == 'end':
+    # the last ticks of the safety of a rise by the rules: out/work/rider/revive/ of `proof.mjs --revive <step> --last <before>,<after>`
+    folder = os.path.join(ROOT, 'out/work/rider/revive')
+    fact = json.load(open(os.path.join(folder, 'revive.json')))
+    ticks, life = fact['lastTicks'], fact['life']
+    cx, cy = round(fact['riseRider']['x']), round(fact['riseRider']['y'])
+    reduce = fact.get('reduce') == 'on'
+    large = [t for t in ticks if life - 2 <= t <= life + 1]
+    CW, CH, BIG, BW, BH, LIFT = 180, 180, 3, 180, 160, 30
+    W = max(CW * len(ticks), BW * BIG * len(large))
+    H = BAR + CH + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    def cut(name, w, h, lift=LIFT):
+        im = Image.open(os.path.join(folder, name)).convert('RGB')
+        return im.crop((cx - w // 2, cy - lift - h // 2, cx + w // 2, cy - lift + h // 2))
+    bar(d, W, 0, f"THE END OF THE GOLDEN AURA, A RISE BY THE RULES{', REDUCE MOTION ON' if reduce else ''}: the world's ticks after the rise, {ticks[0]} to {ticks[-1]}, each one. The safety (revive_safety_s) ends on tick {life}: the aura stands on {life - 1} and is gone on {life}. 100 percent.")
+    for i, t in enumerate(ticks):
+        sheet.paste(cut(f'rise-{t:05d}.png', CW, CH), (i * CW, BAR))
+    bar(d, W, BAR + CH, f"{BIG}00 percent: ticks {', '.join(str(t) for t in large)}. A FRESH EYE WOULD FAULT: it ends at once, from its least reach to nothing in one tick (a pop).")
+    for i, t in enumerate(large):
+        sheet.paste(cut(f'rise-{t:05d}.png', BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, BAR + CH + BAR))
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f"Golden aura ends with the safety of a rise by the rules{' with Reduce Motion on' if reduce else ''}, own ride of {os.path.basename(fact['replay'])[:-5]} fallen at step {fact['prompt']['step']}")
+else:
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end <step> "<words of the tree>"')

@@ -37,6 +37,38 @@ function unpack(text: string | null): { count: number; body: string } | null {
 
 const keyOf = (name: string, place: string): string => name + MARK + place;
 
+/** What one place of a thing holds: its key, and the record where the text reads whole (null: it does not). */
+export interface Placed {
+  key: string;
+  text: string;
+  kept: Kept | null;
+}
+
+/** Every place of a thing that holds a text, in the places' order: the whole records and the texts that do not read whole. */
+export async function placesOf(door: SaveDoor, name: string): Promise<Placed[]> {
+  const found: Placed[] = [];
+  for (const place of PLACES) {
+    const key = keyOf(name, place);
+    const text = await door.read(key);
+    if (text === null) continue;
+    const got = unpack(text);
+    found.push({ key, text, kept: got === null ? null : { ...got, place } });
+  }
+  return found;
+}
+
+/** The keys a thing is kept under. */
+export const keysOf = (name: string): string[] => PLACES.map((place) => keyOf(name, place));
+
+/** The name of the thing a key is a place of; null when the key is no place of a thing. */
+export function nameOfKey(key: string): string | null {
+  for (const place of PLACES) {
+    const end = MARK + place;
+    if (key.length > end.length && key.endsWith(end)) return key.slice(0, key.length - end.length);
+  }
+  return null;
+}
+
 export interface Slot {
   /** The newest whole record; null when neither place holds one. `torn` says a place held text that did not read whole. */
   read(): Promise<{ kept: Kept | null; torn: boolean }>;

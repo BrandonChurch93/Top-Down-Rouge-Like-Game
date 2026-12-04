@@ -24,6 +24,8 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
+import { GROUND_SHAPE_LOOKS, ITEM_KINDS, shapeCases } from '../../../scenes/level/kinds';
+import { LANDS } from '../../floors/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -31,12 +33,17 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { MUTATION_FIRE, trailFire } from '../mutations';
-import { RING_LOOKS } from '../rings';
+import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { STATUS_KIND, STATUS_LOOKS } from '../status';
+import { STRIKE, SWING_KIND } from '../swing';
+import { SMITE } from '../smite';
+import { ticksOf } from '../../../sim/contract/ticks';
+import { enemyAttackNumber } from '../../../data/index';
 import type { RingLook } from '../rings';
+import { laidOnBareFloor } from './measure';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -62,6 +69,8 @@ let lastStamp: { x0: number; y0: number; x1: number; y1: number; way: number } |
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 /** The tick the page's rider begins to weave at; -1: never. The turn of a leg of the weave: two fifths of a round, the star of five points. */
 let weaveFrom = -1;
+/** From this tick the page's rider stands still (`halt`); -1: never. */
+let haltFrom = -1;
 const WEAVE_TURN = (4 * Math.PI) / 5;
 function inputs(state: State, hz: number): InputBody[] {
   const overlay = state.run.overlay;
@@ -95,6 +104,9 @@ function inputs(state: State, hz: number): InputBody[] {
     const a = (weaveFrom / (ROUND_S * hz)) * 2 * Math.PI + leg * WEAVE_TURN;
     return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
   }
+  // `halt`: from that tick the rider steers nowhere and stands (for a still of a close strike that reaches
+  // him: the page's own rider rides off during every tell; another ride from that tick on, said in the facts).
+  if (haltFrom >= 0 && state.clock.tick >= haltFrom) return [{ type: 'steer', x: 0, y: 0 }];
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
   // `+ 0` so that no minus zero goes into an input.
   return [{ type: 'steer', x: Math.round(Math.cos(turn) * STEER_GRID) + 0, y: Math.round(Math.sin(turn) * STEER_GRID) + 0 }];
@@ -109,10 +121,34 @@ let held: number[] = [];
 /** The state the scene is shown: the rules' own, or, for a still of `stunHere`, a copy with those bodies held past now. */
 function shownState(): State {
   const st = need().state;
-  if (!held.length) return st;
+  if (!held.length && !striking && !bare) return st;
   const now = st.clock.tick;
-  return { ...st, enemies: st.enemies.map((e) => (held.includes(e.id) ? { ...e, stunUntil: now + 1 } : e)) } as State;
+  const at = st.rider.pos;
+  // `bare`: the hit shape of a regular's Hook is not shown to the scene, as the scene's next rev lists none (kit/REQUESTS.md R72)
+  const regular = (id: number): boolean => st.enemies.some((e) => e.id === id && e.form === SWING_FORM);
+  // a hazard carries its card's heading up to the comma (as the rules write it: src/sim/enemies/, `attack: heading.split(',')[0]!.trim()`)
+  const hook = HOOK_CARD.split(',')[0]!.trim();
+  const hazards = bare ? st.hazards.filter((h) => !(h.owner === 'enemies' && h.attack === hook && regular(h.ownerId))) : st.hazards;
+  return { ...st, hazards, enemies: st.enemies.map((e) => {
+    if (held.includes(e.id)) return { ...e, stunUntil: now + 1 };
+    if (striking && striking.ids.includes(e.id)) {
+      const dx = at.x - e.pos.x, dy = at.y - e.pos.y, d = Math.hypot(dx, dy) || 1;
+      const since = now - Math.round(striking.share * striking.ticks);
+      return { ...e, act: { state: STRIKE, since, until: since + striking.ticks, card: HOOK_CARD, dir: { x: dx / d, y: dy / d } } };
+    }
+    return e;
+  }) } as State;
 }
+/** True: the scene is shown the state without the hit shapes of the regulars' Hooks (`bareHooks`), for a still alone. */
+let bare = false;
+/** The bodies shown to the scene as striking (`strikeHere`), for a still alone; null in a ride. */
+let striking: { ids: number[]; share: number; ticks: number } | null = null;
+/** The body whose regular's painter the page wrapped (`swings`), and that painter as the bodies' painter named it. */
+const SWING_BODY = 'enemy_la1_boar_raider';
+const SWING_FORM = 'regular';
+let bodyAlone: WorldPainter | null = null;
+/** The knight's painter while the page lays the swings after him (`swings`, `over`). */
+let riderAlone: WorldPainter | null = null;
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call effectsDev.startRun first');
@@ -121,6 +157,17 @@ function need(): Sim {
 
 /** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
 let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
+/** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (the scene of main lists no look `smite` yet). */
+const smiteAt = new Map<string, number>();
+const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
+/** `smites`: 'off', 'event' (the sparks of the hits whose event said smite) or 'all' (every plain spark: not the rules). */
+let smiteMode: 'off' | 'event' | 'big' | 'all' = 'off';
+/** A stand-in ride (`reviveAtLevel`): the scene is handed a `revived` event in the place of each `levelEarned` of the rules' report. */
+let reviveAtLevel = false;
+/** The forms a Smite acts on (src/sim/weapons/frame.ts, isBig: an elite, a named elite, a giant, a boss, a boss's part). */
+const SMITE_FORMS: readonly string[] = ['elite', 'namedElite', 'giant', 'boss', 'part'];
+/** The places of the hits no guard halved on a body of those forms, by the tick of the hit: what `smites('big')` reads. Not the rules' Smite. */
+const bigHitAt = new Map<string, number>();
 
 // ---- the strip ----
 let app: Application | null = null;
@@ -144,6 +191,24 @@ type OpenMoment = { what: 'ball' | 'blast' | 'horn' | 'bulwark' | 'bell' | 'cens
 type StarterMoment = { what: 'lance' | 'flail' | 'arrow' | 'sunder'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
 type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
+/** The rings a sheet asked to see painted as another look (`ringAs`): laid again after every `installEffects()`. */
+const ringsAs = new Map<RingLook, RingLook>();
+/** For a sheet alone (`reduceRings`): every ring is painted from a copy of its item with the bit of Reduce Motion on it. */
+let ringsReduced = false;
+function reRing(): void {
+  for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
+  if (ringsReduced) {
+    for (const look of RING_LOOKS) {
+      const painter = ringPainter(ringsAs.get(look) ?? look, frameInfo);
+      register('ring', look, ANY, (item, sink) => painter({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
+    }
+  }
+  if (smiteMode === 'off') return;
+  const plain = hitSpark(frameInfo, effects, paintedForL());
+  const rays = smiteSparkPainter(frameInfo);
+  register('spark', '', ANY, (item, sink) => { (smiteMode === 'all' || (smiteMode === 'big' ? bigHitAt : smiteAt).has(placeKey(item.x, item.y)) ? rays : plain)(item, sink); });
+}
+
 const effectsDev = {
   width, height,
   /** The app's way in (R8) and the effects beside it; the run's land entered. */
@@ -151,6 +216,7 @@ const effectsDev = {
     const level = levelId(need().state.meta.level);
     door = install(base);
     const named = installEffects();
+    reRing();
     const ready = await door.ready;
     const stood = await door.enter(level);
     // the pack as this branch's sources make it (still.mjs packs assets-src/ into out/work/effects/assets/)
@@ -159,12 +225,13 @@ const effectsDev = {
   },
   /** The effects' lines out of the register (the stand-ins show) or in again. */
   paint(on: boolean): void {
-    if (on) { installEffects(); return; }
+    if (on) { installEffects(); reRing(); return; }
     for (const l of [...weaponLines(() => null), ...mutationLines(() => null)]) unregister('shape', l.look, ANY);
     unregister('trace', ANY, ANY);
     unregister('burst', ANY, ANY);
     unregister('spark', '', ANY);
     unregister('spark', GUARD, ANY);
+    unregister('spark', SMITE, ANY);
     for (const look of RING_LOOKS) unregister('ring', look, ANY);
     for (const look of STATUS_LOOKS) unregister(STATUS_KIND as WorldKind, look, ANY);
   },
@@ -191,7 +258,7 @@ const effectsDev = {
    * refuse by name a file of another data set or format (refuseReplay) before a step is made. The field of
    * view is this window's own, as the capture's `npm run view` has it for a window the replay was not made in.
    */
-  startReplay(file: ReplayFile): { w: number; h: number; steps: number; seed: number } {
+  startReplay(file: ReplayFile, fieldAspect?: number): { w: number; h: number; steps: number; seed: number } {
     const data = buildData();
     refuseReplay(file, data);
     const byTick = new Map<number, InputBody[]>();
@@ -200,7 +267,8 @@ const effectsDev = {
       if (list) list.push(input);
       else byTick.set(input.tick, [input]);
     }
-    run = createSim({ ...file.start, view: viewOf(width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    // `fieldAspect`: the field the replay was ridden in, where the window is another (still.mjs, --field): its inputs are of that field
+    run = createSim({ ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     replayInputs = byTick;
     played = 0;
     scene.reset();
@@ -215,11 +283,19 @@ const effectsDev = {
     for (let steps = 0; steps < 2 * tick + hz; steps++) {
       if (sim.state.clock.tick >= tick) { end = 'reached'; break; }
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
+      // the forms of the bodies before the step: a body a hit kills is gone after it
+      const formOf = new Map<number, string>();
+      for (const e of sim.state.enemies) formOf.set(e.id, e.form);
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
       for (const e of report.events) {
         if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
-        else if (e.type === 'enemyHit') seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
+        else if (e.type === 'enemyHit') {
+          seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
+          // a Smite's hit, as the scene's rev 8 reads it (kinds.ts, SPARK_SMITE: the guard's look where a guard halved it)
+          if (e.guarded !== true && SMITE_FORMS.includes(formOf.get(e.id) ?? '')) { bigHitAt.set(placeKey(e.pos.x, e.pos.y), e.tick); seen.push({ type: 'bigHit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false }); }
+          if (e.smite === true && e.guarded !== true) { smiteAt.set(placeKey(e.pos.x, e.pos.y), e.tick); seen.push({ type: 'smite', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false }); }
+        }
         // the field's small lights: where the scene lays each ring (src/scenes/level/model.ts, onEvent)
         else if (e.type === 'pickupCollected') seen.push({ type: e.kind === 'gem' ? 'gem' : 'pickup', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
@@ -240,7 +316,7 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
-      scene.tick(sim.state, report.events);
+      scene.tick(sim.state, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -292,10 +368,145 @@ const effectsDev = {
     return laid;
   },
   /**
+   * THE SEAM OF R72, STOOD IN BY THE PAGE (the scene lists no `swing` yet): true wraps the regular Boar
+   * Raider's own painter, so that after the body is laid the swing's painter is called with the item the
+   * agreed seam will carry: the body's own item, the kind `swing`, `angle` the locked aim of its act (read
+   * off the state the scene is shown, Enemy.act.dir) and `t` the share of the strike that is spent at
+   * `sink.now`. So the crescent lies right after its body, under the bodies listed later and under the
+   * knight, as agreed. False names the body's own painter again. Answers whether a body's painter stood.
+   * `look`: another try of the picks (depth, tone as a number, share of alpha), for the sheet's row of tries.
+   * `over` true: ANOTHER ORDER than the agreed one, for the sheet alone: the swings are kept until the knight
+   * is laid and drawn right after him (the scene lists the knight after every body, src/scenes/level/model.ts
+   * l.4), as they would lie were they listed after the knight.
+   */
+  swings(on: boolean, look?: { deep: number; tint: number; body: number }, over = false): boolean {
+    if (bodyAlone) register('enemy', SWING_BODY, SWING_FORM, bodyAlone);
+    if (riderAlone) register('rider', ANY, ANY, riderAlone);
+    const body = bodyAlone ?? lookFor('enemy', SWING_BODY, SWING_FORM);
+    const rider = riderAlone ?? lookFor('rider', '', '');
+    bodyAlone = null; riderAlone = null;
+    if (!on) return true;
+    // a scene that lists the kind `swing` itself (SCENE 29 rev 9) has the installed painter: the page lays none of its own
+    if ((ITEM_KINDS as readonly string[]).includes(SWING_KIND)) return false;
+    if (!body || (over && !rider)) return false;
+    bodyAlone = body;
+    const swing = hookSwingPainter(frameInfo, look);
+    const kept: WorldItem[] = [];
+    register('enemy', SWING_BODY, SWING_FORM, (item, sink) => {
+      body(item, sink);
+      if (item.state !== STRIKE || item.deadAt !== undefined) return;
+      const dir = shownState().enemies.find((e) => e.id === item.id)?.act?.dir;
+      if (!dir) return;
+      const since = item.stateSince ?? 0, until = item.until ?? since;
+      const it = { ...item, kind: SWING_KIND as WorldKind, angle: Math.atan2(dir.y, dir.x), t: until > since ? ((sink.now ?? since) - since) / (until - since) : 0 };
+      if (over) kept.push(it); else swing(it, sink);
+    });
+    if (over && rider) {
+      riderAlone = rider;
+      register('rider', ANY, ANY, (item, sink) => { rider(item, sink); for (const it of kept) swing(it, sink); kept.length = 0; });
+    }
+    return true;
+  },
+  /**
+   * For the sheet of R72: on main the scene still paints the hit shape of a regular's Hook as a danger mark
+   * (a filled cone), which the scene's next rev and the enemies' take out ("a hazard of mark kind none is
+   * listed as nothing at all", the lead's order of Dec 3, 2026, 12:18 PM MT). True shows the scene a copy of
+   * the state without those hit shapes, so that the still shows the floor as it will be; the rules' state is
+   * not written. Said in the still's facts.
+   */
+  bareHooks(on: boolean): boolean { bare = on; return bare; },
+  /**
+   * For a sheet alone: the scene's ring of one look is painted by the painter of another (`ringAs('level',
+   * 'revive')`: no ride of the page revives the knight, so a level earned stands in for the place and the
+   * moment of a revive). The same look twice names its own painter again. Said in the still's facts.
+   */
+  ringAs(look: RingLook, as: RingLook): boolean { ringsAs.set(look, as); reRing(); return true; },
+  /**
+   * For a sheet alone, A STAND-IN RIDE: no ride of the page reaches a revive, so from here on the scene is
+   * handed, in a copy of the rules' report, a `revived` event in the place of each `levelEarned`, and lists
+   * what it lists at a revive (from SCENE 29 rev 9: the floor's item under the bodies and the item over the
+   * knight). The rules' state and their report are not written; the level's own light is not laid.
+   */
+  reviveAtLevel(on: boolean): boolean { reviveAtLevel = on; return reviveAtLevel; },
+  /**
+   * For a sheet alone: every ring is painted as under Reduce Motion (rings.ts, REDUCE_MOTION: the bit of
+   * WorldFlags.reduceMotion). The scene's rev 9 sets that bit on the rider's item only; the page lays it on a
+   * copy of each ring's item, as the scene is asked to. Nothing of the state changes.
+   */
+  reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
+  /**
+   * For a sheet alone: the Smite's rays where the scene of main lists a plain spark. 'event': the sparks of
+   * the hits whose event said smite and that no guard halved (what the scene's rev 8, not on main, lists with
+   * the look `smite`); 'big': the sparks of the hits no guard halved on an elite, a giant, a boss or a part,
+   * the bodies a Smite acts on (not the rules: for a ride whose knight holds no weapon of the Smite's rank);
+   * 'all': every plain spark (not the rules: to see many at once); 'off': main as it is.
+   */
+  smites(mode: 'off' | 'event' | 'big' | 'all'): string { smiteMode = mode; if (mode === 'off') installEffects(); reRing(); return smiteMode; },
+  /**
+   * MEASURED off the rules' state at this tick: the living bodies whose own act is in `strike`, all of them
+   * and those of form regular that play the Hook, and of these the ones in the window, each with its id, the
+   * ticks of its strike, its place as a point of this window and how far it stands from the knight in L.
+   */
+  strikes(): { tick: number; striking: number; hooks: number; telling: number; inWindow: { id: number; body: string; since: number; until: number; x: number; y: number; awayL: number; aimDeg: number }[] } {
+    const st = need().state, v = st.view, at = st.rider.pos;
+    const k = Math.max(width / v.w, height / v.h);
+    const live = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0 && e.act);
+    const hooks = live.filter((e) => e.act!.state === STRIKE && e.form === SWING_FORM && e.act!.card === HOOK_CARD);
+    const inWindow = hooks.filter((e) => Math.abs((e.pos.x - v.x) * k) < width / 2 && Math.abs((e.pos.y - v.y) * k) < height / 2)
+      .map((e) => ({ id: e.id, body: String(e.body), since: e.act!.since, until: e.act!.until, x: Math.round(width / 2 + (e.pos.x - v.x) * k), y: Math.round(height / 2 + (e.pos.y - v.y) * k), awayL: Math.hypot(e.pos.x - at.x, e.pos.y - at.y), aimDeg: (Math.atan2(e.act!.dir.y, e.act!.dir.x) * 180) / Math.PI }));
+    return { tick: st.clock.tick, striking: live.filter((e) => e.act!.state === STRIKE).length, hooks: hooks.length, telling: live.filter((e) => e.act!.state === 'tell' && e.form === SWING_FORM && e.act!.card === HOOK_CARD).length, inWindow };
+  },
+  /**
+   * MEASURED over a ride: every tick from the one the run stands at to `to` is ridden and `strikes()` read.
+   * Answers the most regular Hooks in their strike at one tick and the most in tell or strike at one tick
+   * (each with its tick), how many strikes began, and those that began in the window within `nearL` of the
+   * knight (the tick the strike began, its last tick, the body, how far, the aim).
+   */
+  strikeScan(to: number, nearL = 1): { end: string; from: number; to: number; most: number; mostAt: number; mostBusy: number; mostBusyAt: number; began: number; near: { tick: number; until: number; id: number; awayL: number; aimDeg: number; x: number; y: number }[] } {
+    const from = need().state.clock.tick;
+    let most = 0, mostAt = 0, mostBusy = 0, mostBusyAt = 0, began = 0, end = 'reached';
+    const known = new Set<string>();
+    const near: { tick: number; until: number; id: number; awayL: number; aimDeg: number; x: number; y: number }[] = [];
+    for (let t = from + 1; t <= to; t++) {
+      end = this.rideToTick(t).end;
+      if (end !== 'reached') break;
+      const s = this.strikes();
+      if (s.hooks > most) { most = s.hooks; mostAt = s.tick; }
+      if (s.hooks + s.telling > mostBusy) { mostBusy = s.hooks + s.telling; mostBusyAt = s.tick; }
+      const st = need().state;
+      for (const e of st.enemies) {
+        if (!e.act || e.act.state !== STRIKE || e.form !== SWING_FORM || e.act.card !== HOOK_CARD) continue;
+        const key = `${e.id}:${e.act.since}`;
+        if (known.has(key)) continue;
+        known.add(key); began += 1;
+        const w = s.inWindow.find((x) => x.id === e.id);
+        if (w && w.awayL <= nearL) near.push({ tick: s.tick, until: w.until, id: w.id, awayL: w.awayL, aimDeg: w.aimDeg, x: w.x, y: w.y });
+      }
+    }
+    return { end, from, to: need().state.clock.tick, most, mostAt, mostBusy, mostBusyAt, began, near };
+  },
+  /**
+   * For a still of a crowd that strikes at once, which the rules never lay (the plan caps the Hooks in
+   * progress, game-plan/ENEMIES-behaviours.md l.80): the `n` living regular Boar Raiders of the window
+   * nearest the knight are SHOWN to the scene as in the strike of a Hook aimed at him, `share` of the strike
+   * spent, in a copy of the state; the state of the rules is not written. `show` then draws that copy; 0
+   * ends it. Answers the ids.
+   */
+  strikeHere(n: number, share = 0.5): number[] {
+    if (!(n > 0)) { striking = null; return []; }
+    const st = need().state, v = st.view, at = st.rider.pos;
+    const k = Math.max(width / v.w, height / v.h);
+    const inWindow = (e: { pos: { x: number; y: number } }): boolean => Math.abs((e.pos.x - v.x) * k) < width / 2 && Math.abs((e.pos.y - v.y) * k) < height / 2;
+    const ids = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0 && e.form === SWING_FORM && String(e.body) === SWING_BODY && inWindow(e))
+      .sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y)).slice(0, n).map((e) => e.id);
+    striking = { ids, share, ticks: ticksOf(enemyAttackNumber(HOOK_CARD, 'strike_s')) };
+    return ids;
+  },
+  /**
    * For a still of the mark of a stunned body where no ride of the page freezes one: the `n` living bodies
    * in the window nearest the knight are SHOWN to the scene as held for this tick, in a copy of the state
    * (the rules' `stunUntil` set past now in the copy alone, as a Freeze writes it, src/sim/weapons/frame.ts
-   * l.970); the state of the rules is not written. `show` then draws that copy; 0 ends it. Answers the ids.
+   * l.964); the state of the rules is not written. `show` then draws that copy; 0 ends it. Answers the ids.
    */
   stunHere(n: number): number[] {
     const st = need().state, v = st.view, at = st.rider.pos;
@@ -307,13 +518,15 @@ const effectsDev = {
   },
   /** From this tick the page's rider weaves across his own way (`inputs`); -1: never. Said before the run is ridden. */
   weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
+  /** From this tick the page's rider stands still (`inputs`); -1: never. Said before the run is ridden. */
+  halt(fromTick: number): number { haltFrom = fromTick; return haltFrom; },
   /**
    * THE CONTROL of the trail's cap, for a still alone: true names for the fire line's shapes the same painter
    * with every stamp laid whole, as if alone (mutations.ts, `trailFire`, `asOne` false: what the game never
    * asks); false names the game's own lines again.
    */
   trailWhole(on: boolean): void {
-    if (!on) { installEffects(); return; }
+    if (!on) { installEffects(); reRing(); return; }
     const whole = trailFire(frameInfo, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL(), false);
     register('shape', MUTATION_FIRE, ANY, (item, sink) => { if (item.shape === 'capsule') whole(item, sink); });
   },
@@ -390,6 +603,18 @@ const effectsDev = {
     return out;
   },
   /** The things of one kind in the picture last shown that lie in this window, counted by look (the model's own list, read only): where a still of a mark is to be taken. */
+  /** The things of a kind the scene lists in this picture and that lie in the window, each with its look, its place as a point of this window, its share `t` and the knight's place: for a sheet's cut. */
+  placesOf(kind: string): { look: string; px: number; py: number; t: number }[] {
+    const v = need().state.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: { look: string; px: number; py: number; t: number }[] = [];
+    for (const it of (scene as unknown as { model: { out: WorldItem[] } }).model.out) {
+      if (it.kind !== kind) continue;
+      const px = Math.round(width / 2 + (it.x - v.x) * k), py = Math.round(height / 2 + (it.y - v.y) * k);
+      if (px >= 0 && px < width && py >= 0 && py < height) out.push({ look: it.look, px, py, t: it.t });
+    }
+    return out;
+  },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;
     const k = Math.max(width / v.w, height / v.h);
@@ -399,6 +624,85 @@ const effectsDev = {
       const px = width / 2 + (it.x - v.x) * k, py = height / 2 + (it.y - v.y) * k;
       if (px >= 0 && px < width && py >= 0 && py < height) out[it.look] = (out[it.look] ?? 0) + 1;
     }
+    return out;
+  },
+  /**
+   * A MEASURE, not a picture (the manager's BUILD-33 11 (b), game-plan/BALANCE-weapons.md l.1211: the cap of
+   * `weapon_ground_alpha_max` is on what all the ground effects together lay on one place). The picture of
+   * this tick is drawn four times: on a floor of flat white and of flat black, each with the knight's ground
+   * shapes (the scene's GROUND_SHAPE_LOOKS) and without them. Only where the floor is BARE without the
+   * shapes (the white floor at full white and the black floor at no light, in every channel: nothing else
+   * lies on it, no body, no shadow, no other light) the share of the floor the shapes take away is their
+   * opacity there: 1 - (white less black with them) / (the whole), a channel at a time; light laid added
+   * counts by what it adds over black. A place another light lies on is no measure: there the white floor
+   * is at full white with the shapes and without, and the shapes' share cannot be told from it (the first
+   * rule of this tool, half the floor showing, read 0.574 where the shapes laid 0.345). Nothing of the state changes; the lines of the register are
+   * put back as they stood. Gives the greatest opacity, by the mean of the three channels and by the
+   * strongest channel, each with its pixel, the count of floor pixels over `cap`, and the ground shapes
+   * listed in this picture by look.
+   */
+  groundSum(): { tick: number; cap: number; mean: number; meanAt: [number, number]; most: number; mostAt: [number, number]; over: number; floor: number; pixels: number; listed: Record<string, number>; rider: [number, number]; pxPerL: number } {
+    const cap = settingNumber('weapon_ground_alpha_max');
+    const lands = [...LANDS];
+    const flat = (colour: number): WorldPainter => (item, sink) => { sink.add('box', item.x, item.y, item.x2 * 2, item.y2 * 2, 0, colour, 1); };
+    const cases = shapeCases().filter(([look]) => GROUND_SHAPE_LOOKS.includes(look));
+    const none: WorldPainter = () => {};
+    const pad = document.createElement('canvas');
+    pad.width = canvas.width; pad.height = canvas.height;
+    const g = pad.getContext('2d', { willReadFrequently: true })!;
+    const read = (colour: number, shapes: boolean): Uint8ClampedArray => {
+      for (const land of lands) register('ground', land, '', flat(colour));
+      for (const [look, form] of cases) { if (shapes) unregister('shape', look, form); else register('shape', look, form, none); }
+      effectsDev.show(0);
+      g.clearRect(0, 0, pad.width, pad.height);
+      g.drawImage(canvas, 0, 0);
+      return g.getImageData(0, 0, pad.width, pad.height).data;
+    };
+    const WHITE_FLOOR = 0xffffff, BLACK_FLOOR = 0x000000;
+    const bw = read(WHITE_FLOOR, true), bb = read(BLACK_FLOOR, true), nw = read(WHITE_FLOOR, false), nb = read(BLACK_FLOOR, false);
+    for (const land of lands) unregister('ground', land, '');
+    for (const [look, form] of cases) unregister('shape', look, form);
+    let mean = 0, meanAt = 0, most = 0, mostAt = 0, over = 0, floor = 0;
+    const n = pad.width * pad.height;
+    for (let i = 0; i < n; i++) {
+      const o = i * 4;
+      let sum = 0, top = 0, shows = true;
+      for (let c = 0; c < 3; c++) {
+        const a = laidOnBareFloor(bw[o + c]!, bb[o + c]!, nw[o + c]!, nb[o + c]!);
+        if (a === null) { shows = false; break; }
+        sum += a;
+        if (a > top) top = a;
+      }
+      if (!shows) continue;
+      floor++;
+      const m = sum / 3;
+      if (m > mean) { mean = m; meanAt = i; }
+      if (top > most) { most = top; mostAt = i; }
+      if (m > cap) over++;
+    }
+    effectsDev.show(0);
+    const st = shownState(), v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const listed: Record<string, number> = {};
+    for (const it of (scene as unknown as { model: { out: { kind: string; look: string }[] } }).model.out) if (it.kind === 'shape' && GROUND_SHAPE_LOOKS.includes(it.look)) listed[it.look] = (listed[it.look] ?? 0) + 1;
+    const at = (i: number): [number, number] => [i % pad.width, Math.floor(i / pad.width)];
+    return { tick: st.clock.tick, cap, mean, meanAt: at(meanAt), most, mostAt: at(mostAt), over, floor, pixels: n, listed, rider: [Math.round(width / 2 + (st.rider.pos.x - v.x) * k), Math.round(height / 2 + (st.rider.pos.y - v.y) * k)], pxPerL: k };
+  },
+  /** The four pictures of `groundSum` at this tick as PNGs, for the proof: white and black floor, with the ground shapes and without. */
+  groundFour(): string[] {
+    const lands = [...LANDS];
+    const flat = (colour: number): WorldPainter => (item, sink) => { sink.add('box', item.x, item.y, item.x2 * 2, item.y2 * 2, 0, colour, 1); };
+    const cases = shapeCases().filter(([look]) => GROUND_SHAPE_LOOKS.includes(look));
+    const none: WorldPainter = () => {};
+    const out: string[] = [];
+    for (const [colour, shapes] of [[0xffffff, true], [0x000000, true], [0xffffff, false], [0x000000, false]] as const) {
+      for (const land of lands) register('ground', land, '', flat(colour));
+      for (const [look, form] of cases) { if (shapes) unregister('shape', look, form); else register('shape', look, form, none); }
+      effectsDev.show(0);
+      out.push(canvas.toDataURL('image/png'));
+    }
+    for (const land of lands) unregister('ground', land, '');
+    for (const [look, form] of cases) unregister('shape', look, form);
     return out;
   },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */

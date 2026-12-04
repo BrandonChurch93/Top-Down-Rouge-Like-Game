@@ -8,10 +8,16 @@
 // Every number is read in kit.ts; this file holds none.
 import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { Barrier, BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
+import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
+import type { Interlude } from './beat';
+import { laneBox, laneKept, laneTold } from './lane';
+import type { Lane } from './lane';
 import { isPart } from './role';
 import type { Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
@@ -121,6 +127,14 @@ export type BossOwn = {
   shown: string;
   /** The ticks a signature added to the recovery of the attack now playing (BreakerSeams.recovering); 0 with none. */
   longer: number;
+  /**
+   * The open phase a signature's stun was laid over (stuns): the phase and the tick it ends, moved on with
+   * `until` by a freeze that holds it. That phase goes on, or ends as itself, when the stun is over. Null
+   * with none.
+   */
+  under: { phase: BossPhase; until: Tick } | null;
+  /** What the fight has said of its marks and of the attack under way (beats.ts, the one sender of the beats). */
+  beats: BeatsOwn;
   /**
    * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
    * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
@@ -244,7 +258,9 @@ function clearField(state: State, ctx: Ctx): void {
  * knight is taken. With none round the whole wall it stands at the marker's point. The same walk round the wall
  * serves a ring that slid at its lock (ringSpot), where the marker's point may be nearer the knight than
  * boss_entry_min_L: a wall point that far from him is always on the marker's side, the knight being
- * boss_arena_slide_keep_inside_L or more inside the wall.
+ * boss_arena_slide_keep_inside_L or more inside the wall. At a map wall he can be less than that inside
+ * (addendum 007, rule 7: "the entry does not count on the 2 L"): the walk goes round the whole wall, and the
+ * wall's far side from him is the radius or more away.
  */
 function entryPlace(state: State, ctx: Ctx, ring: { x: number; y: number; r: number }, side: number, bodyR: number): Vec {
   const most = ring.r - bodyR;
@@ -309,16 +325,49 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * RULED (addendum 007, rule 4; l.78 names no case of no legal spot): where no spot in the slide's reach is free
  * of pockets, the ring takes the spot of the list with the fewest such props, the nearest of those, and the
  * way-out check answers for what is left.
- * OWED (addendum 007, rule 5, the walled fields): the rules' state holds no wall of a map (LA1.1 is an Open
- * Field); what yields at a map wall is built with the first walled level, when the contract carries its walls.
+ * THE WALLED FIELDS (addendum 007, rule 5, on l.78 "If that spot would put the ring through a wall or solid
+ * edge of the map, it slides the shortest way to the nearest legal spot"): with `ground` handed in, the map's
+ * walls (state.field.bounds, contract 3, S3) bound the spots the search may take, in the rule's own order.
+ *  - Kept always: the knight is not moved and his whole body is inside the ring's wall: the middle lies no
+ *    farther from him than the radius less his body's.
+ *  - Kept next: the ring lies whole inside the map's walls, measured at the outer edge of its band
+ *    (`boss_arena_band_L`): the middle keeps the radius and the band from every wall. It gives way only where
+ *    no such spot holds the knight's whole body, and then by the least that holds him: the spot that holds him
+ *    nearest the ground where the ring would lie whole. No prop moves that spot.
+ *  - Kept after those: the 2 L. Where a spot inside the walls gives it, rules 2 and 4 pick among those spots,
+ *    as on the Open Field. Where the map wall leaves none, the ring takes, among the spots inside the walls
+ *    that hold his whole body, the nearest where no prop makes a pocket; with none free of pockets, the one
+ *    with the fewest such props, the nearest of those.
+ * The walls are whole lines, so the list of points grows by the foot of the knight's place on each wall's
+ * line for the middle and by the points where such a line crosses another edge, and the search ends as before.
+ * PICK (addendum 007, rule 5, names no map narrower than a ring with its band; the plan's two walled maps
+ * are wider than every ring, BALANCE-feel.md l.304 and l.306): between two walls nearer each other than the
+ * ring with its band is wide, the middle is held to the line midway between them, as the field holds a thing
+ * wider than its ground (src/sim/field/maps.ts, "put on the middle line").
  */
-export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number): Vec {
-  let best = { x: knight.x, y: knight.y };
+export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null): Vec {
+  // Where the middle may lie along each way for the ring to be whole inside the walls.
+  const room = ground === null ? null : { x: wallRoom(ground.bounds.x0, ground.bounds.x1, r + ground.bandL), y: wallRoom(ground.bounds.y0, ground.bounds.y1, r + ground.bandL) };
+  const inWalls = (p: Vec): boolean => room === null || (p.x >= room.x.lo - EDGE && p.x <= room.x.hi + EDGE && p.y >= room.y.lo - EDGE && p.y <= room.y.hi + EDGE);
+  // The spot inside the walls nearest the knight: his own place where the ring round him lies whole inside.
+  const first = room === null ? { x: knight.x, y: knight.y } : { x: Math.min(room.x.hi, Math.max(room.x.lo, knight.x)), y: Math.min(room.y.hi, Math.max(room.y.lo, knight.y)) };
+  let nearest = dist(first, knight);
+  let most = Math.max(0, r - keep);
+  if (ground !== null && nearest > most + EDGE) {
+    // The wall leaves no spot that keeps the 2 L: the spots that hold his whole body are looked at instead.
+    most = Math.max(0, r - ground.bodyR);
+    // None of those inside the walls either: the least that holds him, on the way to the nearest that is.
+    if (nearest > most + EDGE) return { x: knight.x + ((first.x - knight.x) / nearest) * most, y: knight.y + ((first.y - knight.y) / nearest) * most };
+  }
+  let best = first;
   let fewest = pocketProps(solids, best, r, clear);
   if (fewest === 0) return best;
-  let nearest = 0;
-  const reach: Circle = { x: knight.x, y: knight.y, r: Math.max(0, r - keep) };
+  const reach: Circle = { x: knight.x, y: knight.y, r: most };
   const edges: Edge[] = [reach];
+  if (room !== null) {
+    for (const x of [room.x.lo, room.x.hi]) if (Number.isFinite(x)) edges.push({ p: { x, y: knight.y }, e: { x: 0, y: 1 } });
+    for (const y of [room.y.lo, room.y.hi]) if (Number.isFinite(y)) edges.push({ p: { x: knight.x, y }, e: { x: 1, y: 0 } });
+  }
   for (const solid of solids) {
     edges.push(...grownEdges(solid.shape, r));
     for (const end of endsOf(solid.shape)) {
@@ -333,7 +382,7 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
   }
   for (const spot of spots) {
     const d = dist(spot, knight);
-    if (d > reach.r + EDGE) continue;
+    if (d > reach.r + EDGE || !inWalls(spot)) continue;
     const count = pocketProps(solids, spot, r, clear);
     if (count > fewest || (count === fewest && d >= nearest)) continue;
     best = { x: spot.x, y: spot.y };
@@ -344,19 +393,44 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
 }
 
 /**
+ * The walls of a map as a ring's lock reads them (addendum 007, rule 5): the legal ground's edges, the width
+ * of the ring's band outside its wall and the radius of the knight's body.
+ */
+export interface RingGround { bounds: Bounds; bandL: number; bodyR: number }
+
+/**
+ * Where a ring's middle may lie along one way of the map for the ring to keep `margin` (its radius and its
+ * band) from both walls: no end where that way has no wall; the line midway where the two walls leave no room
+ * (the PICK of ringSpot).
+ */
+function wallRoom(least: number | null, most: number | null, margin: number): { lo: number; hi: number } {
+  const lo = least === null ? -Infinity : least + margin;
+  const hi = most === null ? Infinity : most - margin;
+  if (lo <= hi) return { lo, hi };
+  const mid = (least! + most!) / 2;
+  return { lo: mid, hi: mid };
+}
+
+/**
  * Where the ring would lock if the warning ended on this tick (addendum 007, rules 2 and 6): the knight's
- * place, slid off the solid props that would make a pocket at its wall (ringSpot). The Open Field has no wall
- * and no solid edge of the map; its solid props stay where they stand (l.165; LR71). The props asked for are
+ * place, slid off the solid props that would make a pocket at its wall (ringSpot) and, on a walled map, held
+ * inside the map's walls as addendum 007's rule 5 orders it (state.field.bounds, the field's to write). The
+ * Open Field has no wall and no solid edge of the map; its solid props stay where they stand (l.165; LR71). The props asked for are
  * every one a wall in the slide's reach could meet: the field's own list of the place where it gives one,
  * else the state's list near the view. way_out_clear_L and boss_arena_slide_keep_inside_L are read from the
  * data by name (the kit's wayOutClearL; here).
  */
 function lockSpot(state: State, ctx: Ctx, r: number): Vec {
   const knight = state.rider.pos;
-  if (!RING_SLIDES_OFF_PROPS) return { x: knight.x, y: knight.y };
+  const bounds = state.field.bounds;
+  const ground: RingGround | null = bounds === undefined ? null : { bounds, bandL: proseNumber('boss_arena_band_L'), bodyR: ctx.data.number('rider_body_radius_L') };
+  if (!RING_SLIDES_OFF_PROPS && ground === null) return { x: knight.x, y: knight.y };
   const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
-  const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - keep) ?? solidsOf(state);
-  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep);
+  // The props a ring in reach can touch: at a map wall the reach is the radius less his body's (rule 5).
+  const inside = ground === null ? keep : Math.min(keep, ground.bodyR);
+  // With the slide off the props switched off, the ring still yields at a map wall (l.78 names the wall).
+  const props = RING_SLIDES_OFF_PROPS ? ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - inside) ?? solidsOf(state) : [];
+  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep, ground);
 }
 
 /**
@@ -478,7 +552,7 @@ function hazardOf(state: State, own: BossOwn): Hazard | undefined {
 }
 
 /**
- * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.152).
+ * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.153, the Origin line).
  * PICK (the same line names "the front edge of the body" and no radius): the edge is the hurt radius from the centre.
  */
 function front(boss: Enemy, aim: number): Vec {
@@ -499,10 +573,20 @@ function toRingWall(ring: { x: number; y: number; r: number }, from: Vec, aim: n
 /**
  * The leading edge of a travelling body: a band as wide as the lane and boss_leading_edge_L deep at its front (l.155).
  * PICK (the same line gives the depth and no shape): a capsule across the lane, its radius half the depth.
+ * `ran` is how far the front has gone from the lane's start. The band is cut at the lane's start (the lead's
+ * ruling of Dec 3, 2026, 5:25 PM MT, by the manager's BUILD-36, point one: "the Charge's and the Twin's
+ * leading edge hurts nowhere behind the card's near end (the lane's start); its depth (boss_leading_edge_L),
+ * its width and its place at the body's front are otherwise untouched"; l.153, the lane starts at the body's
+ * front): until the front is the band's depth past the start, the band is as deep as the front has gone, and
+ * its shape is that of a lane so long (lane.ts, laneTold).
  */
-function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
+function leadingEdge(boss: Enemy, aim: number, kit: Kit, ran: number): Shape {
   const r = kit.leadingEdgeL / 2;
   const f = front(boss, aim);
+  if (ran < kit.leadingEdgeL) {
+    const back = Math.max(0, ran);
+    return laneTold({ x0: f.x - cos(aim) * back, y0: f.y - sin(aim) * back, x1: f.x, y1: f.y, r: boss.hurtRadius });
+  }
   // The band's middle line lies half its depth behind the front; its ends stop short of the lane's sides by
   // the cap's radius, so the shape is as wide as the lane.
   const cx = f.x - cos(aim) * r;
@@ -1072,8 +1156,19 @@ function fanMark(fan: Shape & { kind: 'sector' }): (fromDamage: number) => Kept 
   };
 }
 
-/** A lane (the Charge's capsule): the lane grown by the distance has two sides and two round ends. */
-function laneMark(lane: Shape & { kind: 'capsule' }): (fromDamage: number) => Kept {
+/**
+ * A lane as its card draws it (the Charge's, a lunge's): its rectangle grown by the distance as a true
+ * offset, two sides, two flat ends and four round corners (lane.ts, laneKept; the manager's ruling BUILD-36).
+ */
+function laneMark(lane: Lane): (fromDamage: number) => Kept {
+  return (fromDamage) => laneKept(lane, fromDamage, EDGE);
+}
+
+/**
+ * A capsule of the contract's shapes (a role's mark, role.ts, Frame.wayOut): the capsule grown by the
+ * distance has two sides and two round ends.
+ */
+function capsuleMark(lane: Shape & { kind: 'capsule' }): (fromDamage: number) => Kept {
   return (fromDamage) => {
     const r = lane.r + fromDamage;
     const length = hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
@@ -1150,13 +1245,19 @@ function pieceMark(piece: Shape & { kind: 'sector' }): (fromDamage: number) => K
   };
 }
 
-/** The mark of one shape of the contract, as the way-out check reads it. */
-function shapeMark(shape: Shape): (fromDamage: number) => Kept {
+/**
+ * The mark of one shape of the contract, as the way-out check reads it. A box (the contract's AnyShape; the
+ * lead's word of Dec 3, 2026, 5:27 PM MT: "opened so a box can be laid and checked") is read as the lane it
+ * is: its rectangle grown as a true offset (laneMark).
+ */
+function shapeMark(shape: AnyShape): (fromDamage: number) => Kept {
   switch (shape.kind) {
+    case 'box':
+      return laneMark({ x0: shape.x - shape.hx, y0: shape.y - shape.hy, x1: shape.x + shape.hx, y1: shape.y + shape.hy, r: shape.w });
     case 'circle':
       return roundMark({ x: shape.x, y: shape.y, r: shape.r });
     case 'capsule':
-      return laneMark(shape);
+      return capsuleMark(shape);
     case 'ring':
       return bandMark(shape);
     case 'sector':
@@ -1171,16 +1272,21 @@ function shapeMark(shape: Shape): (fromDamage: number) => Kept {
  * meet at an angle (the two sides of a fan wider than a half turn): every crossing of two of the edges is a
  * corner of the whole.
  */
-function shapesMark(shapes: readonly Shape[]): (fromDamage: number) => Kept {
+function shapesMark(shapes: readonly AnyShape[]): (fromDamage: number) => Kept {
+  return marksAsOne(shapes.map((shape) => shapeMark(shape)), shapes.length > 1 || shapes.some((shape) => shape.kind === 'sector'));
+}
+
+/** Marks checked as one (shapesMark): `cross` where the edges of the whole may meet at an angle. */
+function marksAsOne(marks: readonly ((fromDamage: number) => Kept)[], cross: boolean): (fromDamage: number) => Kept {
   return (fromDamage) => {
-    const each = shapes.map((shape) => shapeMark(shape)(fromDamage));
+    const each = marks.map((mark) => mark(fromDamage));
     const edges: Edge[] = [];
     const corners: Vec[] = [];
     for (const kept of each) {
       edges.push(...kept.edges);
       corners.push(...kept.corners);
     }
-    if (shapes.length > 1 || shapes.some((shape) => shape.kind === 'sector')) {
+    if (cross) {
       for (let i = 0; i < edges.length; i++) for (let k = i + 1; k < edges.length; k++) corners.push(...edgesCross(edges[i]!, edges[k]!));
     }
     return { edges, corners, counts: (p) => each.every((kept) => kept.counts(p)) };
@@ -1223,10 +1329,23 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
  * When of its added attack does not hold and its inherited move cannot start either (beginStep).
  */
 function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
+  bossOwn(fight).attack = '';
+  restBegins(state, ctx, fight);
+}
+
+/**
+ * A rest of the loop begins, the land's rest long. Its moment is said for the body whose cue is keyed to it
+ * (beats.ts, `sayMoment`; B241, the Giant Frost Draugr's groan, game-plan/sound/cues.tsv: "the rest (pose 2,
+ * the slow chest heave), once in a rest").
+ * PICK (the cue's words name "a rest" and not the rest after a Rise again, ENEMIES-bosses.md l.196 "returns
+ * to its rest pose"): the moment is said for a rest of the loop, and not after a Rise again. To undo: the
+ * same call in `rest`.
+ */
+function restBegins(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
-  own.attack = '';
   own.phase = 'rest';
   own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
+  if (own.beats.who !== null) sayMoment(ctx, own.beats.who, 'B241');
 }
 
 /** The aim a tell locks: at the rider; the body's last facing when he stands on its very centre. */
@@ -1245,9 +1364,9 @@ function tellOf(kit: Kit, own: BossOwn, card: AttackTimes): number {
 
 /**
  * The fan of a Giant Hook or a Giant Shield Shove aimed along an angle, as long as the card's reach. The
- * Hook's is from the body's front (l.152 "a lane, cone or line starts at the front edge of the boss's body").
+ * Hook's is from the body's front (l.153 "a lane, cone or line starts at the front edge of the boss's body").
  * PICK (ENEMIES-behaviours.md l.193, the Giant Shield Shove, "2.25 L long, 70-degree stationary Cone at the
- * body's feet", against ENEMIES-bosses.md l.152, the front edge, of which l.150 says "A card says so when it
+ * body's feet", against ENEMIES-bosses.md l.153, the front edge, of which l.150 says "A card says so when it
  * differs"): the Shove's fan is from the body's feet, its centre, as its card writes it and as the Giant
  * Cut-in's lane is. To undo: one word in fanFrom.
  */
@@ -1355,14 +1474,23 @@ function lungeFrom(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: 
   return { x: from.x, y: from.y, aim, travel };
 }
 
+/** A lunge's lane as its card draws it: square-ended from the feet to the lunge's end, as wide as the card says. */
+function lungeLane(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): Lane {
+  const end = along(l, l.travel);
+  return { x0: l.x, y0: l.y, x1: end.x, y1: end.y, r: card.wideL / 2 };
+}
+
 /**
  * The shape a lunge's lane is told by, and so the ground its lunge may hurt on: the lane's width, its two
  * ends rounded inside the lane's length.
- * PICK (the contract's Hazard.shape holds no box; the lane as the plan draws it is in Hazard.mark): a
- * capsule as wide as the lane that does not reach past either end of it.
+ * STAND-IN (lane.ts, laneTold; the manager's ruling BUILD-36 names this pick the stand-in of every lane until
+ * each reader of a hazard's shape takes the contract's box; the lane as the plan draws it is in Hazard.mark):
+ * a capsule as wide as the lane that does not reach past either end of it. A lane shorter than it is wide
+ * holds no such capsule: its shape is laneTold's, across it.
  */
 function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; travel: number }): Shape & { kind: 'capsule' } {
   const r = card.wideL / 2;
+  if (l.travel < r + r) return laneTold(lungeLane(card, l));
   const a = along(l, inLane(l.travel, r, 0));
   const b = along(l, inLane(l.travel, r, l.travel));
   return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
@@ -1377,6 +1505,9 @@ function lungeTold(card: LungeLane, l: { x: number; y: number; aim: number; trav
  */
 function lungeBody(card: LungeLane, l: LungeTold, s0: number, s1: number): Shape {
   const r = card.deepL / 2;
+  // A lane shorter than the body is deep holds no such body: the whole of the lane's told shape hurts, and
+  // nothing beyond the lane's two ends (GAME-PLAN-settings.md l.133; the ruling's point one).
+  if (l.travel < r + r) return lungeTold(card, l);
   const a = along(l, inLane(l.travel, r, s0));
   const b = along(l, inLane(l.travel, r, s1));
   return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
@@ -1462,7 +1593,7 @@ function lungeHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move:
   const away = dist(rider, boss.pos);
   if (away < c.fromL || away > c.toL) return false;
   const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, lungeAim(state, kit, own, boss, move));
-  return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeTold(c, l)));
+  return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeLane(c, l)));
 }
 
 /**
@@ -1599,7 +1730,7 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
   const aim = dist(rider, from) > 0 ? atan2(rider.y - from.y, rider.x - from.x) : last.aim;
   const tellS = tellOf(kit, own, p);
   const l = lungeFrom(state, ctx, fight, boss, p, from, aim);
-  if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeTold(p, l)))) {
+  if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) {
     own.chainOff = true;
     return;
   }
@@ -1609,15 +1740,23 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
 /**
  * The damage of a class on this level before armour (Hazard.raw, the contract's revision 1, line 8): the
  * class's number of land 1, level 1 (BALANCE.md l.83 to l.86, the settings graze, hit, heavy, crushing) times
- * the level's and the land's damage steps.
+ * the level's and the land's damage steps, times the land's own factor on a boss's strikes (BALANCE.md l.254
+ * "lands 4 to 8 carry one extra factor each ... Lands 1 to 3 are 1 in every row"): `boss_hit_land_mult` on a
+ * level with no lord (l.260 "Strikes of middle and last bosses, levels 1 to 9"), `lord_hit_land_mult` on the
+ * level a lord fights on (l.263 "Strikes of the lord and of the lord level's two middle bosses (land 1: 1.08,
+ * LR58)"). Both rows are read through the data's view of the plan's table (`landMult`), for every land.
  * PICK (game-plan/BALANCE.md l.93 "Later levels and lands multiply them (section 5)"): the two steps
- * level_dmg_step and land_dmg_step only, as the rider module reads a hazard that names no damage; the tuning
- * of lands 4 to 8 (boss_hit_land_mult) is outside Phase 1.
+ * level_dmg_step and land_dmg_step, as the rider module reads a hazard that names no damage.
+ * PICK (game-plan/BALANCE.md l.260 names "middle and last bosses"; l.232 a giant fights "as an early boss"):
+ * a giant's strikes take the land's factor as every other fight of this module does. To undo: hand the
+ * fight's kind in and leave the factor out for a giant.
  */
 function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
   const { land, level } = state.meta.level;
   const n = ctx.data.number;
-  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1));
+  const lordLevel = ctx.data.level(state.meta.start.level).fights.some((f) => f.row.lord === true);
+  const strikes = landMult(lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', land);
+  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)) * strikes;
 }
 
 /**
@@ -1665,6 +1804,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   const tellS = tellOf(kit, own, card);
   let strikeS = card.strikeS ?? 0;
   let shape: Shape;
+  // The card's rectangle of a run, kept on its hazard as its printed footprint (layTell).
+  let printed: Lane | null = null;
   switch (attack) {
     case 'cutin':
     case 'ram': {
@@ -1673,7 +1814,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check on the plain attack itself (l.145): no run, or no place clear of the lane in reach,
       // and the giant rests. A lunge of an inherited slot comes here checked, on this tick and for this lane
       // (lungeHolds).
-      if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeTold(c, l))))) return restInstead(state, ctx, fight);
+      if (l === null || (!checked && !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(c, l))))) return restInstead(state, ctx, fight);
       return startLunges(state, ctx, fight, boss, c, l, tellS);
     }
     case 'pounce': {
@@ -1683,7 +1824,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // attack, which is checked in its turn.
       // PICK (LR29 names a mark that leaves no way out, and no line a first lane that the wall or a solid
       // leaves no run of): the same, the plain attack in its place.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeTold(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lungeLane(p, l)))) return startTell(state, ctx, fight, boss, plainOf(own));
       return startLunges(state, ctx, fight, boss, p, l, tellS);
     }
     case 'wallbreaker': {
@@ -1692,7 +1833,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check (LR29) of the lane and its end ring as one mark: no place clear of both in reach,
       // and the giant plays its plain attack, which is checked in its turn.
       // PICK (as for card G2's first lane): a lane that the wall or a solid leaves no run of is the same.
-      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, shapesMark([lungeTold(w, l), endRingOf(kit, l)]))) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (l === null || !wayOut(state, ctx, fight, kit, rider, tellS, marksAsOne([laneMark(lungeLane(w, l)), shapeMark(endRingOf(kit, l))], true))) return startTell(state, ctx, fight, boss, plainOf(own));
       startLunges(state, ctx, fight, boss, w, l, tellS);
       return layEndRing(state, ctx, fight, boss, own.chain[0]!);
     }
@@ -1739,7 +1880,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       strikeS = own.lane / kit.breaker.charge.paceLs;
       // The way-out check on the plain attack itself (l.145): no place clear of the lane in reach, and the Ogre rests.
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return restInstead(state, ctx, fight);
-      shape = lane;
+      shape = laneTold(lane);
+      printed = lane;
       break;
     }
     case 'twin': {
@@ -1751,7 +1893,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The way-out check (LR29): no place clear of the first lane in reach, and the Ogre plays its plain
       // attack, which is checked in its turn.
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return startTell(state, ctx, fight, boss, plainOf(own));
-      shape = lane;
+      shape = laneTold(lane);
+      printed = lane;
       break;
     }
     case 'smash': {
@@ -1779,7 +1922,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       return;
     }
   }
-  layTell(state, ctx, fight, boss, card, shape, tellS, strikeS, attack === 'charge' || attack === 'twin');
+  layTell(state, ctx, fight, boss, card, shape, tellS, strikeS, printed);
 }
 
 /**
@@ -1805,11 +1948,13 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
 /**
  * A tell begins: its mark is laid for the seconds of the tell, and the strike that follows it is as long as given.
  * A run's lane (`printed`: the Breaker Charge, both runs of the Twin Charge) is kept on the hazard as its
- * printed footprint, the contract's Hazard.mark, with the tick its tell began: over the strike the hazard's
- * shape becomes the leading body, and the scene still holds the lane to paint ahead of the body and clear
- * behind it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). No rule reads the mark.
+ * printed footprint, the contract's Hazard.mark, with the tick its tell began: the card's rectangle as the
+ * contract's box (lane.ts, laneBox; the ruling BUILD-36, point three). Over the strike the hazard's shape
+ * becomes the leading body, and the scene still holds the lane to paint ahead of the body and clear behind
+ * it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). The frame's own rules do not read the
+ * mark; a land's signature reads the lane off it (lane.ts, laneOfMark).
  */
-function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: Shape, tellS: number, strikeS: number, printed = false): void {
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: AnyShape, tellS: number, strikeS: number, printed: Lane | null = null): void {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -1818,7 +1963,7 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
   const hazard = addHazard(state, {
     ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
     raw: rawOf(state, ctx, card.class), own: {},
-    ...(printed ? { tellAt: tick, mark: { kind: 'lane' as const, shape: { ...shape }, from: tick } } : {}),
+    ...(printed ? { tellAt: tick, mark: { kind: 'lane' as const, shape: laneBox(printed), from: tick } } : {}),
   });
   own.hazard = hazard.id;
   own.phase = 'tell';
@@ -1844,7 +1989,7 @@ function solidsFor(state: State, boss: Enemy): readonly Solid[] {
  * length or to the ring wall if that is nearer. It writes the lane's length and whether it ends in a wall to
  * the bag. Null where a solid leaves no run to tell.
  */
-function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape & { kind: 'capsule' }) | null {
+function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): Lane | null {
   const own = bossOwn(fight);
   const c = kitFor(state, ctx).breaker.charge;
   const f = front(boss, own.aim);
@@ -1876,7 +2021,8 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): (Shape 
   // with the knight behind it never walked again: MEASURED on the bed, 24,104 ticks against one solid.
   // To undo: drop the line.
   if (met !== null && own.lane < c.paceLs / ctx.data.stepHz) return null;
-  return { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
+  // The card's rectangle: from the body's front (l.153), the lane's length long, as wide as the body (l.260).
+  return { x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
 }
 
 /**
@@ -1903,7 +2049,7 @@ function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     own.until = state.clock.tick + ctx.ticks(card.recoveryS);
     return;
   }
-  layTell(state, ctx, fight, boss, card, lane, tellS, own.lane / kit.breaker.charge.paceLs, true);
+  layTell(state, ctx, fight, boss, card, laneTold(lane), tellS, own.lane / kit.breaker.charge.paceLs, lane);
 }
 
 /** The attack of a place of the loop begins (ENEMIES-bosses.md l.253 the Breaker; l.614 a giant). */
@@ -1985,8 +2131,7 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
     return;
   }
   if (skipRest) return beginStep(state, ctx, fight, boss, own.step + 1);
-  own.phase = 'rest';
-  own.until = tick + ctx.ticks(kit.restS);
+  restBegins(state, ctx, fight);
 }
 
 /** Helpers enter at the marks when the Warcry strikes (card G1; l.105 to l.108). */
@@ -2074,6 +2219,7 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   own.until += 1;
   own.from += 1;
   own.since += 1;
+  if (own.under !== null) own.under.until += 1;
   if (fight.open) fight.openUntil += 1;
   return true;
 }
@@ -2225,22 +2371,62 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
 }
 
 /**
- * A tell of the Breaker, tick by tick: the land's signature may stun it (breaker.ts, BreakerSeams.stunned;
- * land 8: Loose Drum, breaker-la8.ts). The shared rule on interrupts (ENEMIES-bosses.md l.161): "if the boss
- * is stunned ... its marks not yet live are cleared; marks already striking finish". The mark of the tell is
- * spent, and the Breaker stands open as after an opening the rider earned; the loop goes on from the attack's
- * place, its rest used up. Gives true when it was stunned.
+ * The land's signature is asked whether it stuns the Breaker now (breaker.ts, BreakerSeams.stunned; land 8:
+ * Loose Drum, breaker-la8.ts). The signature answers once for each stun: who asks takes it.
+ */
+function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: BreakerSignature; openS: number } | null {
+  const sign = signOf(state);
+  const got = sign?.seams.stunned?.(state, ctx, fight, boss) ?? null;
+  return sign === null || got === null ? null : { sign, openS: got.openS };
+}
+
+/**
+ * A stun of the Breaker by its land's signature, asked on every tick that is not a strike's, after the
+ * tick's own turn of the loop: so a mark that goes live on this tick is live, and its strike is played out
+ * (ENEMIES-bosses.md l.161 "marks already striking finish"; l.164 "A mark and its strike never come apart");
+ * the stun that waited is taken on the tick after the strike's last. The manager's ruling of Dec 3, 2026
+ * (BUILD-31, item 6 c): "the stagger begins on the hit's tick, or on the tick after a live strike's last. If
+ * the Titan is open then, or an opening would begin then, it is open until the later of the two ends; the
+ * times are not added. It clears the marks not yet live on that tick (l.57) and no tell that begins later."
+ *  - In a tell: the tell's marks are spent, the attack is not played, and the Breaker stands open in its
+ *    place; the loop goes on from the attack's place, its rest used up.
+ *  - In a rest or a recovery that is not open: it stands open in place of the rest, as after an opening the
+ *    rider earned (`earns`).
+ *  - Open (the loop's opening, an open recovery, a Wall Stun, the first tick of each included): the stun is
+ *    laid over that opening. It stays open to the later of the two ends, and the opening it was laid over
+ *    ends as itself (nextPhase, 'earned'): no place of the loop is used up and no tell is cleared.
+ *  - Open by a stun already (`earned`): that one runs to the later of the two ends.
+ * Gives true when it was stunned.
+ * PICK (the ruling names how long it is open and no pose; LA8-dawnreach-terrace.md l.60 "4, it plants its
+ * feet with a grinding thud (the stagger ends)"): a stun laid over an opening shows the stun's own pose for
+ * the stun's own seconds, and the rest of a longer opening shows that opening's pose again. To undo: keep
+ * the phase and move its end, in place of `under`.
  */
 function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
-  const sign = signOf(state);
-  const got = sign?.seams.stunned?.(state, ctx, fight, boss) ?? null;
-  if (sign === null || got === null) return false;
-  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
-  own.hazard = -1;
-  own.pieces = [];
-  own.lee = null;
-  openBy(state, ctx, fight, sign, got.openS);
+  if (own.phase === 'entry' || own.phase === 'strike' || own.phase === 'sign') return false;
+  const got = stunOf(state, ctx, fight, boss);
+  if (got === null) return false;
+  if (fight.open) {
+    const end = state.clock.tick + ctx.ticks(got.openS);
+    if (own.phase === 'earned') {
+      own.until = Math.max(own.until, end);
+    } else {
+      own.under = { phase: own.phase, until: own.until };
+      own.phase = 'earned';
+      own.until = end;
+    }
+    own.sign = got.sign.name;
+    fight.openUntil = Math.max(fight.openUntil, end);
+    return true;
+  }
+  if (own.phase === 'tell') {
+    for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+    own.hazard = -1;
+    own.pieces = [];
+    own.lee = null;
+  }
+  openBy(state, ctx, fight, got.sign, got.openS);
   return true;
 }
 
@@ -2318,6 +2504,9 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.from = tick;
       own.until = hazard ? hazard.endAt : tick;
       if (own.attack === 'warcry') callHelpers(state, ctx, fight);
+      // "the Quake Stomp band travels" (game-plan/sound/cues.tsv, B440, the family ground_rumble): the tick
+      // the band goes live and starts outward. Said for the bodies whose cue is keyed to it (beats.ts).
+      if (own.attack === 'quake') sayMoment(ctx, boss, 'B440');
       if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
       return;
     }
@@ -2335,11 +2524,24 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         own.phase = 'wallStun';
         own.until = tick + ctx.ticks(kit.breaker.wallStunS);
         setOpen(state, ctx, fight, true, own.until);
+        // "a Breaker Charge reaches the ring wall" (game-plan/sound/cues.tsv: B507 the Ogre's wall crack, B083
+        // the Sentinel's hedge creak, B553 the Colossus's bell on the pilings, B454 the family wall_crack):
+        // the Wall Stun's first tick. Each is said for the body whose cue is keyed to it (beats.ts).
+        sayMoment(ctx, boss, 'B507', 'B083', 'B553', 'B454');
         if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'wallStun');
         return;
       }
       // The first run of a Twin Charge stopped short of the wall: the second lane appears at once (l.292).
-      if (own.attack === 'twin' && own.run === 0) return secondRun(state, ctx, fight, boss);
+      if (own.attack === 'twin' && own.run === 0) {
+        // PICK (the manager's ruling of Dec 3, 2026, BUILD-31 item 6 c, "the stagger begins ... on the tick
+        // after a live strike's last ... It clears the marks not yet live on that tick" names no second run,
+        // whose lane would be told on that tick; ENEMIES-bosses.md l.296 has a Wall Stun after the first run
+        // cancel the second "before its lane shows"): a stun that waited out the first run begins here, the
+        // second run is not told, and the loop goes on as after the Twin Charge. To undo: these two lines.
+        const got = own.kind === 'breaker' ? stunOf(state, ctx, fight, boss) : null;
+        if (got !== null) return openBy(state, ctx, fight, got.sign, got.openS);
+        return secondRun(state, ctx, fight, boss);
+      }
       // A lunge of a Pounce Chain landed and a further lane is told: it crouches till that lane's tell is
       // over (card G2, l.641 "Between lunges it lands and crouches for 0.15 s"), turned along it.
       const next = own.attack === 'pounce' ? own.chain[own.run + 1] : undefined;
@@ -2405,9 +2607,25 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     case 'wallStun':
       setOpen(state, ctx, fight, false, tick);
       return afterAttack(state, ctx, fight, boss, true);
-    case 'earned':
-      setOpen(state, ctx, fight, false, tick);
+    case 'earned': {
       own.sign = '';
+      const under = own.under;
+      own.under = null;
+      if (under !== null) {
+        // A stun that was laid over an opening is over (stuns): that opening goes on to its own end, or,
+        // that end passed, ends on this tick as itself, so that what followed it follows.
+        // PICK (the manager's ruling of Dec 3, 2026, BUILD-31 item 6 c, names how long the Titan is open
+        // and nothing of the loop; breaker.ts, `earned`, uses the rest up for an opening earned in a rest
+        // or a closed recovery): a stun laid over an open recovery (card B2, the Overhead Smash) leaves the
+        // rest after it in the loop, as one laid over the loop's opening leaves the next loop's first tell.
+        // To undo: end a recovery here by afterAttack with the rest skipped.
+        own.phase = under.phase;
+        own.until = under.until;
+        if (own.until > tick) return;
+        return nextPhase(state, ctx, fight, boss);
+      }
+      setOpen(state, ctx, fight, false, tick);
+      signOf(state)?.seams.closed?.(state, ctx, fight, boss);
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
       // opening, as the loop has no rest there to use up.
@@ -2415,6 +2633,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // manager's ruling on l.145 gives a rest in an attack's place a second rest after it): a trip in the
       // rest that took an attack's place uses the loop's own rest up, as a trip in a recovery does.
       return afterAttack(state, ctx, fight, boss, true);
+    }
     case 'rest':
       if (own.attack === '' && own.step >= FIRST_STEP) {
         // The rest that took an attack's place is over (l.145; restInstead): the loop goes on as after that
@@ -2464,6 +2683,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
   if (frozen(state, fight, boss)) {
+    // A stun begins on a held tick too (stuns: "on the hit's tick"); the Freeze holds it from the next, as
+    // it holds every opening.
+    if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
     boss.vel.x = 0;
     boss.vel.y = 0;
     return;
@@ -2473,6 +2695,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 
   // A Pounce Chain tells its later lanes while the first is told and while it lunges and crouches.
   if (own.attack === 'pounce' && (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'crouch')) showNextLane(state, ctx, fight, boss);
+
+  if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
 
   switch (own.phase) {
     case 'approach':
@@ -2489,9 +2713,6 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
     case 'sign':
       signOf(state)?.seams.beat?.(state, ctx, fight, boss);
       break;
-    case 'tell':
-      if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
-      break;
     case 'strike': {
       const hazard = hazardOf(state, own);
       const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
@@ -2500,7 +2721,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         const stride = own.lane / Math.max(1, own.until - own.from);
         boss.pos.x += cos(own.aim) * stride;
         boss.pos.y += sin(own.aim) * stride;
-        if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit);
+        // How far the front has gone from the lane's start, this tick's stride with it.
+        if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit, stride * (tick - own.from + 1));
       } else if (isLunge(own.attack)) {
         // A lunge: the body travels its lane in the strike's ticks and stands at its end; what hurts is the
         // leading body on the ground it swept in this tick.
@@ -2544,6 +2766,9 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
     type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y },
     // Contract 2: a hit Smite acted on says so, as the weapons marked it; the key is absent on every other.
     ...(hit.smite === true ? { smite: true } : {}),
+    // Contract 3A2 (EnemyHit.shockSpent): a hit that spent a Shock that stood on the body says so, copied
+    // from the request as `smite` is; the key is absent on every other.
+    ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
   });
 }
 
@@ -2591,10 +2816,8 @@ function gotAway(fight: BossFight, role: Role): boolean {
  * half a middle boss's payment (runner.escape_payout_levels) ... The escape itself pays no chest and no gold
  * pile ... Coins it spilled ... still on the ground when it leaves stay there ... The waves and clock resume,
  * and the level goes on." No kill is counted and none is told; the body leaves with no credit.
- * PICK (l.543 "The ring breaks into experience gems worth half a middle boss's payment ... and nothing flies
- * to the knight" names the worth and neither how many gems nor where they lie): one gem of the whole worth,
- * laid on the ground at the ring's middle through field.place, for him to ride over; so many of the rider's
- * level-ups as they stand on this tick. To undo: pay it at once through cards.gainXp, as a death pays.
+ * How many gems and where they lie is the manager's addendum 012, rule 10 (kit/addenda/012-sizes-and-lengths.md;
+ * `ringGems` below); the worth is so many of the rider's level-ups as they stand on this tick, shared evenly.
  * PICK (the same line names what becomes of the coins and not of the marks it laid): every mark of the boss
  * is spent on the tick it leaves, as at a death.
  * PICK (src/sim/contract/types.ts, Stats "the tick each boss's fight began and the tick it died, in fight
@@ -2612,7 +2835,8 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   clearMade(state, ctx, fight, partsOf(state, fight));
   const ring = fight.ring;
   const worth = ctx.data.number('runner.escape_payout_levels') * ctx.modules.cards.xpForNextLevel(state, ctx);
-  ctx.modules.field.place(state, ctx, { kind: 'gem', pos: ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y }, xp: worth });
+  const places = ringGems(state, ctx, ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y });
+  for (const pos of places) ctx.modules.field.place(state, ctx, { kind: 'gem', pos, xp: worth / places.length });
   boss.targetable = false;
   ctx.modules.enemies.remove(state, ctx, boss.id, 'faded');
   departs(state, boss, false, null);
@@ -2622,6 +2846,60 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   if (TELLS_NEW_EVENTS) ctx.emit({ type: 'bossEscaped', fight: fight.fight, card: fight.card, pos: { x: boss.pos.x, y: boss.pos.y } });
   if (TELLS_NEW_EVENTS) ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.checkpoint('runnerExit');
+}
+
+/**
+ * Where the gems lie that a Runner's ring breaks into (kit/addenda/012-sizes-and-lengths.md, rule 10): "The
+ * ring breaks into `runner.escape_gem_count` gems. They lie on the circle where the ring's wall stood, radius
+ * `boss_arena_radius_runner_L` about the ring's middle, evenly spaced, the first at the top. Each carries the
+ * same share of the worth ... A place where no gem may lie is moved straight toward the ring's middle to the
+ * first place where one may." The top is up the screen, where y is least (the contract's ground: y grows
+ * down); the gems are laid from it the way the player sees as clockwise, and the places are the same the
+ * other way round.
+ */
+function ringGems(state: State, ctx: Ctx, middle: Vec): Vec[] {
+  const count = ctx.data.number('runner.escape_gem_count');
+  const r = ctx.data.number('boss_arena_radius_runner_L');
+  const places: Vec[] = [];
+  for (let k = 0; k < count; k++) {
+    // Measured from the top, so the first lies straight above the middle to the bit.
+    const turned = (k / count) * TURN;
+    places.push(gemPlace(state, ctx, middle, { x: middle.x + sin(turned) * r, y: middle.y - cos(turned) * r }));
+  }
+  return places;
+}
+
+/** No measure of the game: how many steps a gem's place may walk toward the ring's middle (gemPlace). */
+const GEM_STEPS = 1 << 12;
+
+/**
+ * A gem's place on the ring's circle, or the first place straight toward the ring's middle where a gem may
+ * lie (addendum 012, rule 10). Where one may lie is the field's to say: a place its `freePlace` gives back
+ * as it is, for a thing of no radius, which is what the field asks of every thing it lays (the contract's
+ * FieldModule). A field with no such call (a stub's) lets a gem lie anywhere.
+ * PICK (kit/addenda/012-sizes-and-lengths.md, rule 10, names the way, "straight toward the ring's middle to
+ * the first place where one may", and the contract's field has no call for the first free place along a
+ * way: the field's own freePlaceAlong, src/sim/field/solids.ts, is not on the contract, and is asked of the
+ * lead): the place walks toward the middle by as far as the field would move it. Out of one solid, or in
+ * from one wall, that is how far the nearest free place lies, so the walk steps over none; where two of
+ * them reach the place at once (no ground of the game by prop_min_gap_L, as the field's freePlace notes) it
+ * may step over a free place narrower than the step. Where the field would move the place by no more than
+ * a rounding the field's place is taken; a walk that comes to the middle, or that has not ended in
+ * GEM_STEPS steps, takes the field's place too. To undo: the one call of the field, once the contract has it.
+ */
+function gemPlace(state: State, ctx: Ctx, middle: Vec, at: Vec): Vec {
+  const free = ctx.modules.field.freePlace;
+  if (free === undefined) return at;
+  let p = at;
+  for (let step = 0; ; step++) {
+    const q = free(state, ctx, p, 0);
+    const off = hypot(q.x - p.x, q.y - p.y);
+    if (off === 0) return p;
+    if (off <= EDGE || step >= GEM_STEPS) return q;
+    const left = hypot(middle.x - p.x, middle.y - p.y);
+    if (left <= off) return free(state, ctx, middle, 0);
+    p = { x: p.x + ((middle.x - p.x) / left) * off, y: p.y + ((middle.y - p.y) / left) * off };
+  }
 }
 
 /** What stands in the list of the bosses' deaths for a fight whose boss got away: no tick (as the stats' other ticks that did not happen). */
@@ -2846,9 +3124,73 @@ function play(state: State, ctx: Ctx): void {
 }
 
 // ---------------------------------------------------------------------------------------------------
+// The beats (beats.ts: the one sender of attackBeat, hazardEnded and bossBeat for a middle boss)
+
+/**
+ * The kit card a role's beat plays in the place of, while that beat's tell, strike or recovery runs; null
+ * where no beat runs, or the beat stands in no card's place.
+ * A signature's beat laid `instead` of an attack of the kit (beat.ts, Beat.instead) is that card played with
+ * the beat's marks: LA5-frostpeak-pass.md l.106 "When she lands for Glacial Breath and Call (S3) ... a 90 deg,
+ * 3.0 L Cone ... with no 360 deg Shockwave ring". The beat's marks carry the beat's name and no card, and the
+ * frame writes no card into Enemy.act for it, so the card's own tell and strike are said here: sound.json B686
+ * "tell of S3 Rookery Call on every member card", B571 "strike of S3 Glacial Breath and Call, with the breath,
+ * only when the breath is not interrupted: the call that brings up to 3 Crag Wyverns".
+ * PICK (sound.json B571 "with the breath, only when the breath is not interrupted"; LA5-frostpeak-pass.md
+ * l.107 lets a blow cut her in the breath too): the card's strike is said where the breath ran through, on
+ * the first tick of the beat's recovery, the tick its helpers are called, never at the breath's first tick.
+ * To undo: say 'strike' for the beat's part `strike` below.
+ * The card is found by the kit's own name of the attack the joint named (the role's kit holds each attack
+ * under the loop's word for it); a joint that names no attack of the kit (`rest`, `perch`) names no card.
+ */
+function stoodFor(state: State, ctx: Ctx, fight: BossFight): Playing | null {
+  const role = roleFor(state, ctx, fight);
+  if (!role) return null;
+  const bag = fight.own[role.key] as unknown as (LoopOwn & { inter?: Interlude | null }) | undefined;
+  const it = bag?.inter;
+  if (!bag || !it || !it.instead || it.part === 'come' || it.part === 'stand') return null;
+  const kit = role.kitOf(ctx.data, state.meta.level.land) as unknown as Record<string, { name?: unknown } | null | undefined>;
+  const attack = Object.hasOwn(kit, it.next) ? kit[it.next]?.name : undefined;
+  if (typeof attack !== 'string') return null;
+  const card = kitCodeOf(attack);
+  if (card === '') return null;
+  return { state: it.part === 'recovery' ? 'recover' : 'tell', card, attack, until: bag.until, standIn: true };
+}
+
+/** What the fight's body plays on this tick, read off the act the frame wrote (showFight), with the kit's own name of the card. */
+function playingOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Playing {
+  const act = body.act;
+  const own = bossOwn(fight);
+  const stood = own.phase === 'role' ? stoodFor(state, ctx, fight) : null;
+  if (stood) return stood;
+  if (!act || act.state === 'move' || act.card === '') return { state: 'move', card: '', attack: '', until: state.clock.tick };
+  // A role's card is a kit card by its code; a giant's and the Breaker's attack is named by the frame's kit
+  // (a giant's inherited move is no kit card: its name is the enemy card's own).
+  const attack = own.phase === 'role' ? kitNameOf(act.card) : own.attack !== '' ? attackOf(kitFor(state, ctx), own.attack).name : '';
+  return { state: act.state, card: attack === '' ? '' : act.card, attack, until: act.until };
+}
+
+/**
+ * One look of the sender, round a step of the module: the marks, and after the frame's own step what the
+ * body plays. `hit` is what an end found at this look is said as (beats.ts): true before a step, where
+ * another module's step ended the mark; false after it.
+ */
+function sayFight(state: State, ctx: Ctx, fight: BossFight, hit: boolean, acts: boolean): void {
+  const own = bossOwn(fight);
+  const mem = own.beats;
+  // A bag that is not this frame's (a lord's fight is the lords' own, lords/frame.ts) holds no memory: nothing is said.
+  if (mem === undefined) return;
+  const body = fight.enemyId >= 0 ? enemyById(state, fight.enemyId) : undefined;
+  if (mem.who === null && body) mem.who = { id: body.id, body: body.body };
+  // The further pieces of a Quake's band are one mark with its first (layPieces): they say nothing of their own.
+  sayMarks(state, ctx, mem, own.pieces, hit);
+  if (acts && body && fight.stage === 'fight') sayAct(ctx, body, mem, playingOf(state, ctx, fight, body));
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The module
 
-export const boss: BossModule = {
+/** The module's steps before their beats are said (`boss`, below, says them round each). */
+const unsaid: BossModule = {
   init(state) {
     state.boss = null;
   },
@@ -2911,6 +3253,8 @@ export const boss: BossModule = {
       since: tick,
       shown: '',
       longer: 0,
+      under: null,
+      beats: beatsBegin(),
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
       ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
@@ -3034,10 +3378,45 @@ export const boss: BossModule = {
     own.endRing = -1;
     own.rose = true;
     own.sign = '';
+    own.under = null;
     if (own.kind === 'breaker') signOf(state)?.seams.rose?.(state, ctx, fight, body);
     body.vel.x = 0;
     body.vel.y = 0;
     own.shown = '';
     showFight(state, ctx, fight);
+  },
+};
+
+/**
+ * The boss module: the frame's steps, with the sender's looks round the three that move a fight (beats.ts).
+ * Before a step the look finds what another module's step ended since the last (the rider's step 10 spends a
+ * mark that landed); after it, what the boss laid, turned live and ended, and what its body plays.
+ */
+export const boss: BossModule = {
+  ...unsaid,
+
+  move(state, ctx) {
+    const fight = state.boss;
+    if (fight) sayFight(state, ctx, fight, true, false);
+    unsaid.move(state, ctx);
+    // A fight the step itself ended (a Runner that got away) says the ends of its marks still.
+    if (fight && state.boss !== fight) sayFight(state, ctx, fight, false, false);
+    if (state.boss) sayFight(state, ctx, state.boss, false, true);
+  },
+
+  damage(state, ctx, enemy, hit): EnemyHitResult {
+    const fight = state.boss;
+    // A hit on the fight's body or on a part of it may end its marks (its death, a role's own reading of the hit).
+    const mine = fight !== null && fight.stage === 'fight' && (enemy.id === fight.enemyId || isPart(fight, enemy));
+    if (mine) sayFight(state, ctx, fight, true, false);
+    const out = unsaid.damage(state, ctx, enemy, hit);
+    if (mine) sayFight(state, ctx, fight, false, false);
+    return out;
+  },
+
+  rest(state, ctx, seconds) {
+    unsaid.rest?.(state, ctx, seconds);
+    // A Rise again: the marks the knight's fall spent and the ones the rest spends end as not hit (beats.ts, PICK).
+    if (state.boss) sayFight(state, ctx, state.boss, false, false);
   },
 };

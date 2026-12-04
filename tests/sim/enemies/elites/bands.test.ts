@@ -197,9 +197,11 @@ describe('the band between cards', () => {
   });
 });
 
-// THE SWITCH `switches.backOffToLeastRange` (src/sim/enemies/elites/play.ts): a rule the plan does not write,
-// the manager's to keep or to strike. An elite whose section names no band backs off to the least range of a
-// first card of his that is ready and names one. A test for each side.
+// THE SWITCH `switches.backOffToLeastRange` (src/sim/enemies/elites/play.ts): a rule the plan does not write.
+// An elite whose section names no band backs off to the least range of a first card of his that is ready and
+// names one. RULED OFF by the manager (BUILD-31, 7b, Dec 3, 2026, 12:23 PM MT: "off. The code and both tests
+// stay. Ground: where the plan wants a body to step back it says so ..., and the sections that name no band
+// have no such word"). A test for each side.
 describe('no band: the least range of a card that is ready (the switch)', () => {
   /** The least range of the elite's first card, in the plan's order, that names one; null when none does. */
   const least = (name: string): number | null => {
@@ -215,15 +217,16 @@ describe('no band: the least range of a card that is ready (the switch)', () => 
     return bed;
   };
   afterEach(() => {
-    switches.backOffToLeastRange = true;
+    switches.backOffToLeastRange = false;
   });
 
-  it('is on, and every elite with no band but the Captain has a card that names a least range', () => {
-    expect(switches.backOffToLeastRange).toBe(true);
+  it('is off, and every elite with no band but the Captain has a card that names a least range', () => {
+    expect(switches.backOffToLeastRange).toBe(false);
     expect(names.filter((n) => !BANDED.includes(n) && least(n) === null)).toEqual(['Ironclad Captain']);
   });
 
   it.each(CLEAR)('on, %s: nearer than the least range of his first ready card he steps directly away at his own gait to it, and stands on its edge', (name) => {
+    switches.backOffToLeastRange = true;
     const from = least(name)!;
     const bed = held(name, half(from));
     const gait = eliteGait(name)!;
@@ -271,6 +274,7 @@ describe('no band: the least range of a card that is ready (the switch)', () => 
   });
 
   it.each(CLEAR)('on, %s in the real module: set down inside that range of a rider who stands, he lays a card', (name) => {
+    switches.backOffToLeastRange = true;
     const cards = all.filter((c) => c.elite === name);
     const bed = makeBed();
     const rider = bed.state.rider.pos;

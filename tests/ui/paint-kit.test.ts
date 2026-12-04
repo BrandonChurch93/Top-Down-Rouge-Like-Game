@@ -7,7 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import type { Item } from '../../src/ui/compose';
 import styles from '../../src/data/ui/styles.json';
-import { addressOf, addressesOf, COMMITTED, COMMITTED_FAULTS, floorOf, floorTiles, lay, NO_KIT, PACK, readRegister, REGISTER_FILE, rowOf, shadowSteps, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
+import { addressOf, addressesOf, COMMITTED, COMMITTED_FAULTS, floorOf, floorTiles, frameIn, lay, NO_KIT, PACK, readRegister, REGISTER_FILE, rowOf, shadowSteps, wellOf, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
 
@@ -83,8 +83,10 @@ describe('the register of the kit (R5)', () => {
     expect(Object.keys(register.parts)).toEqual(['ok']);
     expect(faults.length).toBe(Object.keys(bad.parts).length + 1);
     expect(register.fonts.display).toBeUndefined();
-    // A state that names no part of the register draws the part itself.
-    expect(rowOf(register, piece('ok', 1, ON))?.name).toBe('ok');
+    // A state that names no part of the register draws no picture: the stand-in face, not the part's own picture (another state's).
+    expect(rowOf(register, piece('ok', 1, ON))).toBeNull();
+    expect(lay(register, piece('ok', 1, ON), { x: 0, y: 0, width: 1, height: 1 })).toEqual({ kind: 'stand_in' });
+    expect(rowOf(register, piece('ok', 1))?.name).toBe('ok');
   });
 
   it('names every picture by an address of the site itself', () => {
@@ -135,11 +137,27 @@ describe('how a part is laid in its box (R5), in the four windows', () => {
 
     it(`${family}: a state with a picture of its own is drawn by that one`, () => {
       const on = lay(MADE_UP, piece(FRAME, pt, ON), BOX);
-      const other = lay(MADE_UP, piece(FRAME, pt, NONE), BOX);
-      if (on.kind !== 'slices' || other.kind !== 'slices') throw new Error('stand-in');
+      if (on.kind !== 'slices') throw new Error('stand-in');
       expect(on.part).toBe(FRAME_ON);
       expect(on.address).toBe(addressOf(RAW.parts[FRAME_ON].file));
-      expect(other.part).toBe(FRAME);
+    });
+
+    it(`${family}: a state of the styles with no picture of its own is drawn by the part's own picture; any other state by the stand-in face, never by another state's picture`, () => {
+      // The lead's ruling of Dec 3, 2026, 1:31 PM MT (rowOf's stand-in face). The states of the styles are read by name.
+      const styled = Object.entries(styles.states).filter(([name, row]) => !name.startsWith('_') && typeof row === 'object').map(([name]) => name);
+      expect(styled.length).toBeGreaterThan(0);
+      expect(styled).not.toContain(NONE);
+      expect(styled).not.toContain(ON);
+      for (const state of styled) {
+        const own = lay(MADE_UP, piece(FRAME, pt, state), BOX);
+        expect(own.kind === 'slices' ? own.part : own.kind, state).toBe(FRAME);
+        expect(rowOf(MADE_UP, piece(FRAME, pt, state))?.name, state).toBe(FRAME);
+      }
+      expect(lay(MADE_UP, piece(FRAME, pt, NONE), BOX)).toEqual({ kind: 'stand_in' });
+      expect(rowOf(MADE_UP, piece(FRAME, pt, NONE))).toBeNull();
+      // RED CONTROL: with no state asked the same part is drawn by its own picture.
+      const plain = lay(MADE_UP, piece(FRAME, pt), BOX);
+      expect(plain.kind === 'slices' ? plain.part : plain.kind).toBe(FRAME);
     });
   }
 
@@ -312,6 +330,45 @@ describe('what lies behind a frame (R5: tile or crop, never stretch), in the fou
   it('reads the face\'s features as the styles word them', () => {
     expect(MADE_UP.fonts.display?.features).toBe(styles.features);
     expect(readRegister({ ...RAW, fonts: { display: { family: 'Made Up', file: 'fonts/made-up.ttf', weights: '400 900' } } }).register.fonts.display?.features).toBeUndefined();
+  });
+});
+
+describe('a frame\'s band and corner as a layout draws it (LR481: what a frame holds starts at its band)', () => {
+  const frame = RAW.parts[FLOORED];
+  const withBand = (band_pt: unknown, more: Record<string, unknown> = {}): KitRegister => readRegister({ ...RAW, parts: { [FRAME]: { ...RAW.parts[FRAME], band_pt, ...more } } }).register;
+
+  it('reads the floor\'s inset for the band where the row names no band, at the part\'s corner or at the element\'s own', () => {
+    expect(frameIn(MADE_UP, FLOORED)).toEqual({ corner: frame.slice_pt, band: frame.floor_inset_pt });
+    const asked = frame.slice_pt / 2;
+    expect(frameIn(MADE_UP, FLOORED, asked)).toEqual({ corner: asked, band: frame.floor_inset_pt / 2 });
+  });
+
+  it('reads the row\'s own band where the register names it, the widest where it names one a side, before the floor\'s inset', () => {
+    const band = frame.floor_inset_pt + 1;
+    expect(frameIn(withBand(band), FRAME)).toEqual({ corner: RAW.parts[FRAME].slice_pt, band });
+    expect(frameIn(withBand(band, { floor_inset_pt: frame.floor_inset_pt }), FRAME)?.band).toBe(band);
+    expect(frameIn(withBand([band - 1, band, band - 2, band - 1]), FRAME)?.band).toBe(band);
+    expect(frameIn(withBand(band), FRAME, RAW.parts[FRAME].slice_pt * 2)).toEqual({ corner: RAW.parts[FRAME].slice_pt * 2, band: band * 2 });
+    // A band that is no length is not read: the floor's inset then, or nothing.
+    for (const bad of [-1, 'wide', null, [], ['wide'], Number.NaN]) {
+      expect(frameIn(withBand(bad), FRAME), String(bad)).toBeNull();
+      expect(frameIn(withBand(bad, { floor_inset_pt: frame.floor_inset_pt }), FRAME)?.band, String(bad)).toBe(frame.floor_inset_pt);
+    }
+  });
+
+  it('gives nothing for a frame with neither, a part that is no frame, a part the register does not hold, the register of no pack', () => {
+    expect(frameIn(MADE_UP, FRAME)).toBeNull();
+    expect(frameIn(MADE_UP, PLATE)).toBeNull();
+    expect(frameIn(MADE_UP, PIECE)).toBeNull();
+    expect(frameIn(MADE_UP, NONE)).toBeNull();
+    expect(frameIn(NO_KIT, FLOORED)).toBeNull();
+  });
+
+  it('the committed register names no band of a frame yet: each frame with a floor\'s inset is read by that inset (the PICK of frameIn)', () => {
+    const frames = Object.entries(COMMITTED.parts).filter(([, row]) => row.kind === 'frame');
+    const named = frames.filter(([, row]) => row.band_pt !== undefined).map(([name]) => name);
+    console.log(`frames of the committed register: ${frames.length}; with a band of their own: ${named.length}${named.length > 0 ? ` (${named.join(', ')})` : ''}; read by the floor's inset: ${frames.filter(([name, row]) => row.band_pt === undefined && frameIn(COMMITTED, name) !== null).length}`);
+    for (const [name, row] of frames) if (row.band_pt === undefined && row.floor_inset_pt !== undefined && row.slice_pt !== undefined) expect(frameIn(COMMITTED, name), name).toEqual({ corner: row.slice_pt, band: row.floor_inset_pt });
   });
 });
 

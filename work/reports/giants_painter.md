@@ -1,5 +1,127 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS TOP (one number a body: its highest drawn top, for the scene's health bar; and GIANTS HIT 2 measured whole; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 2:53 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS HIT 2 f443f1dc
+
+- febc9095: `tests/world/bodies/big/keys.test.ts`: the test that hashes a part's sheets takes its own time limit. STATED by the bodies' painter at 2:12 PM MT: it timed out at the runner's limit in 2 of 3 of his loaded runs.
+- The last commit, by the lead's order of 2:35 PM MT (the scene agent's NEED on R12: a raised cleaver or club stands above the class's drawn length, game-plan/BALANCE-feel.md l.233 to l.242, and the health bar lay on it):
+  - `src/world/bodies/big/tops.mjs` (new, a tool) reads every frame of each part pixel by pixel (keys, outline pairs, flash shapes, the Captain's rims) and writes `src/world/bodies/big/tops.json` (new, made): how far the frames reach up from the ground point and out to a side, in pixels of the part and in L, the frame that reaches each, and a mark of the part's anchor, size and every frame file.
+  - `src/world/bodies/big/top.ts` (new): the one number of a part, `partTopL`: the frames' reach with the code's stretch and lean by the plan's limits.
+  - `src/world/bodies/big/index.ts`: `bigTopL(look, form, size?)` and `TOPS` (one line a body: look, form, topL, read at the asking), which the bodies' painter's `bodyTopL(look, form)` reads so that the scene asks one name for every body (his mail of 2:44 PM MT).
+  - UNIT: L above the item's place (item.x, item.y: the ground point every key hangs on by its feet), at the size drawn when the item's size is the body's radius of the data; `size` given, the number grows by size over that radius, as the painter draws.
+- No picture, part, key or pack changed. Nothing reads the number yet: STATED by the lead at 2:45 PM MT, the bar's place is not ruled (on Brandon's list).
+
+### PICK
+
+- The number holds the code's stretch and lean (the lead's word of 2:45 PM MT: "YOUR PICK STANDS"): frames' top times one plus `enemy_squash_height_share`, plus the frames' farthest side times the sine of `enemy_facing_tilt_deg` (game-plan/ENEMIES-animation.md, section 3, the row Regular, read by `codeMotionOfBig`). No pixel of any frame, stretched and leaned within those limits, stands above it; no number of the plan is typed or kept in the made file.
+- The bound is by each frame's box, not by its outline, so that a test can hold it against every frame of the committed sheet without decoding a picture. MEASURED cost: it stands 0.12 to 0.19 L above the exact bound by the outline (Python, every frame's pixels, once), and 0.16 to 0.51 L above the highest picture the painters lay in the test's states.
+
+### MEASURED
+
+- The frames' tops, in L above the ground point (the class's drawn length beside it): Giant Boar Raider 2.385 (1.85), the outline of hook-tell 3; Siege-Breaker Ogre 3.053 (1.85), the outline of smash-tell 3; Ironclad Captain 1.855 (1.35), the rim of rally-strike 3. The one number with the stretch and the lean: 2.765, 3.461, 2.121.
+- `node src/world/bodies/big/tops.mjs --check`: exit 0 in 17 seconds (every frame decoded: 99, 159 and 168); exit 1 on a kept file with one pixel taken off.
+- `tests/world/bodies/big/top.test.ts` (new, 17 tests, under a second): the mark of each part made again from its files is the kept one (red controls: a frame's bytes, a frame gone, the anchor, the size); the frames the file names reach its numbers pixel by pixel; every frame of the part in the committed pack (public/assets/la1/pack.json) stands at or under the frames' top and side, and the named frames stand at them (red controls: the number a pixel lower names the top frame; one frame of the sheet a pack pixel taller is named, alone); every corner of every frame stretched and leaned to the limits and between stands under the number; the painters, through every state of a fight and the death, hit and not, lay no picture above it, show the top frame, and a number a hair under the highest laid is caught; a body of twice the radius is drawn under twice the number and above the single one.
+- Four changes made by hand and taken back, each red: the Ogre's kept top lowered (2 tests), the stretch dropped (3), the lean dropped (3), one byte added to a key file of the Captain (1).
+- On this tree: `nice -n 15 npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped (his keys.test.ts).
+- Added at 3:13 PM MT: the whole `npm test` on d34a109b, the commit that holds the number (nice -n 15, alone): exit 0 in 18.5 minutes; 622 test files passed of 622; 9,548 tests passed, 1 expected fail, 46 skipped, 14 todo; no red. The commit after it changes this report alone.
+- GIANTS HIT 2, as the lead ordered at 2:00 PM MT. The whole `npm test` on f443f1dc (nice -n 15, alone): exit 0 in 18.8 minutes; 621 test files passed of 621; 9,531 tests passed, 1 expected fail, 46 skipped, 14 todo; no red. The level proof on febc9095 (`proof.mjs`, no `--pack made`, the committed replay, data set 4e0298f7, build b7bdb518f, 41,522 steps): exit 0 in 22.7 minutes, 34 pictures written, TO SEE 1 (the Captain's clip, 20 steps with a panel open); every picture byte for byte the committed one of 46281e72 (git sees no change), so none was looked at again.
+
+### Not done
+
+- The build.
+- A tighter number by the frames' outline (see PICK). The scene's lift of the bar is the scene agent's (R12, O721).
+- A frozen and a reduced-hit still of each big body in the level: the lead's YES of 2:00 PM MT, once WORLD 11 is on main.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## Dec 3, 2026, GIANTS HIT 2 (the hit and the stunned body by the bodies' painter's export; holds origin agent/world-bodies d1b766cb; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 1:57 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS PROOF 2 46281e72
+
+- By the lead's word of 1:52 PM MT ("cut it on a branch that holds origin agent/world-bodies d1b766cb, test it there, and hand it to the sheets' painter as a pair with the bodies' rev"): ed8a0671 is the merge of origin agent/world-bodies d1b766cb, which is NOT on main. This rev stands only together with d1b766cb.
+- `src/world/bodies/big/hit.ts` is gone. `painter.ts` (the giant, the Ogre) and `elite.ts` (the Captain) read `hitLookOf` and `reducedHitTint` of `src/world/bodies/plan.ts`: one reading of the word of `flashing` and one tint for every painted body.
+- The tint's time: under reduced the dark shape is laid while `sink.now - hitAt < ticks` of `reducedHitTint()` where the item gives the hit's tick, else for the flag's length; the white shape (on, or no word) stands for the flag's length as before; off lays nothing.
+- A stunned body (the item's flag) tells the box of the key it stands in through `noteBody` of `src/world/bodies/ice.ts`: its middle and sides in L, hung on the feet, mirrored by the facing, the height with the squash, the lean left out (`boxOf`, painter.ts). The scene's item `status`, `frozen` right after it then lays the ice block round the body as drawn (his `frozenMark`). I lay no ice: a stunned boss or elite is not always frozen (the Wall Stun), and the scene's item says which.
+- No part, no key, no pack and no picture of the game changed. One line of the giant's RECIPE.md names the new place of the tint.
+
+### PICK
+
+- The tint's colour and opacity are the bodies' painter's, shared (`edge_dark_rgb`, game-plan/BALANCE-feel.md l.214; `contact_shadow_alpha_pct`, l.216); its time is read by his reader in plan.ts. No number typed here.
+- The box told of a stunned body is the upright key's, lean left out: the ice block has its own lean by the body's id (ice.ts); the plan gives the block no size (his PICK at `frozenMark`, ice.ts l.129).
+
+### MEASURED (on this tree: 46281e72 merged with origin agent/world-bodies d1b766cb, and the change)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 12 files, 212 tests passed, 4 skipped (the skipped are of tests/world/bodies/keys.test.ts, not mine). It holds his frozen.test.ts and painter.test.ts and my five files (86 tests; four new, two in painter.test.ts and two in captain.test.ts, and the test of the word of `flashing` now compares with his `reducedHitTint()`).
+- The new tests: the tint is laid at every tick from the hit below `ticks` and at none from `ticks` on, the white still is; a stunned body paints with a sink that throws at any shape, and his `frozenMark` after it lays its first box at the key's middle with the key's width and the ice's margin, on the other side when mirrored; not stunned, the block lies round the disc of the rules.
+- `node src/world/bodies/big/dev/hit.mjs` (exit 0), then `python3 src/world/bodies/big/dev/hit-proof.py`: the sheet of a hit differs from the committed one in no pixel (PIL, the difference's box is empty); git sees no change of the file.
+- NOT run: the whole `npm test`, the build, the level proof (no picture of it can change by this rev unless a body of mine is hit under reduced or frozen in the replay; UNKNOWN whether the replay freezes one).
+
+### The lead's eye (1:52 PM MT), STATED
+
+- On the hit sheet, on and off read at once on all three; under reduced the darker body is plain on the Raider and the Ogre; on the Captain (dark armour) it can hardly be told from no hit at 100 percent. No change ordered: it goes to the manager with the shared pick.
+- The dark square under the Captain: asked of the scene agent by the lead. R12 (the bar and the number over a body) is the scene agent's with the kit's painter; I mailed the scene agent the stills.
+
+### Not done
+
+- A picture of a frozen big body in the level: the committed replay is the ground of the proof and I did not look for a frozen body of mine in it.
+- The open items of GIANTS PROOF below stand as they are.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+## Dec 3, 2026, GIANTS PROOF (the level proof of the committed replay; a hit by the word of `flashing`; holds main 470a8a74, T32 landed; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 1:04 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS PROOF COMMAND 2 d411ec82
+
+- 9b577223: the three parts' `proof/` made by the one command on the committed replay, as the lead ordered at 9:51 and 11:02 AM MT; `dev/hit.mjs` and `dev/hit-proof.py` (new) and the sheet of a hit they make; `dev/dev.ts`: a figure of a strip may carry the word of `flashing`; the three RECIPEs say the run.
+- 63454e88: the hit by the word of `sink.flashing` (/root/scene_builder's mail of 12:30 PM MT, by the lead's order of 12:10). `src/world/bodies/big/hit.ts` (new), `painter.ts`, `elite.ts`: on, or no word: the white shape as before; reduced: no bright shape, the same shape in the body's dark edge colour at the contact shadow's opacity, laid over the body, times the body's own opacity; off: nothing, whatever the flag says. Nothing is timed here: the flag's length is the scene's.
+- 5eb4a7de: the merge of main d6a3d888 (T31 landed). The last commit: the merge of main 470a8a74 (T32 landed). Both end with the trailer.
+
+### PICK
+
+- The tint of a hit under reduced: colour `edge_dark_rgb` (game-plan/BALANCE-feel.md l.214), opacity `contact_shadow_alpha_pct` (l.216), read by name through `edgeAndShadow()`; no number typed. game-plan/GAME-PLAN-settings.md l.97 gives the tint's time and no strength. /root/bodies_builder's pick and mine alike (his mail of 12:40 PM MT; he mails it to the lead with both names). `hit.ts` holds the bodies of his two functions as he worded them and gives way to an import from `src/world/bodies/plan.ts` once his rev is on main; on main 470a8a74 plan.ts does not hold them yet (MEASURED, searched).
+
+### MEASURED
+
+- The proof: `nice -n 15 node src/world/bodies/big/dev/proof.mjs`, no `--pack made`, on the tree 5eb4a7de (d411ec82 merged with main d6a3d888, which is T31's main 2b954df4 and progress notes). It played `replays/la1-1-none-seed-0.json` of that main (data set 9572e632, build 8aea6fc64, 41,522 steps) with the committed packs of `public/assets/`. Exit 0 in 22.5 minutes; 34 pictures written; lines TO SEE: 1.
+- The moments: the giant, the fourth Giant Hook's tell, step 19715; the Ogre, the fifth tell, a Breaker Charge's, step 40865; the Captain, the second Heavy Cleave's tell, step 7425, his arrival step 5544. Each whole inside all four windows under the top strip; at every window the still as the item says it and the still as the rules say it the same bytes, the stand-in's other bytes. These are the steps the dry run on my own ride of eedeaf51 gave.
+- The one line TO SEE: the Captain's clip holds 20 steps in which the rules stood still, a panel of the game open (the item panel `Hold`); seven tiles of his strip show the panel, not him.
+- The hit: `node src/world/bodies/big/dev/hit.mjs` (24 seconds, exit 0), then `python3 src/world/bodies/big/dev/hit-proof.py`: one sheet, in the giant's proof/.
+- On 9b577223 and again on the merge of main 470a8a74: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies/big tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 98 tests passed. NOT run: the whole `npm test`, the build.
+
+### Added at 1:29 PM MT: the proof again, on the main that holds T32
+
+- MEASURED: the same command on the tree 53714b64 (it holds main 470a8a74): the committed replay of that main (data set 4e0298f7, build b7bdb518f, 41,522 steps), the committed packs (T32 changed 19 files of public/assets/). Exit 0 in 20.7 minutes; 34 pictures written; lines TO SEE: 1, the same one. The same steps, the same places of the bodies, each whole inside all four windows under the top strip, the bytes' test as before.
+- Every picture of proof/ the run makes changed its bytes. MEASURED against the run before, picture by picture: the sheets of every key alone and the Captain's and the Ogre's close looks differ in no pixel by more than a tenth of the range; the stills differ in small patches about the bodies; the strips of the clips differ most. I looked at the three strips, the three upright-phone sheets, the giant's close looks and four of the window sheets: what differs is others' effects about the bodies (a pale blue burst in the giant's and the Ogre's strips); the bodies and what is said below stand. proof/ now holds this run's pictures; the run before is commit 9b577223.
+- The hit sheet made again on this tree (its bytes changed, its look did not).
+- /root/bodies_builder's mail of 1:24 PM MT (agent/world-bodies d1b766cb, not on main): his `reducedHitTint()` now also gives the tint's own time (`reduce_motion_HitFlash_tint_s`), read by a reader of the plan's prose that his rev adds to plan.ts; and a stunned body is to tell its box with `noteBody` of his new ice.ts so that the scene's `frozen` item lays the ice block round it. NOT DONE, both: neither is on main 470a8a74 and I merge no branch of another. Until then a big body's tint under reduced lasts the flag's length, and a frozen big body tells no box. Both are one small rev once his lands: `hit.ts` gives way to his import, the two painters take the time and call `noteBody`.
+
+### What I saw (I looked at every picture the run changed, reduced to fit, and at six frames of each clip)
+
+- The giant: at his approved size in the four windows; the tell's raised cleaver, the cone before him, the ring whole. The health mark stands over the cleaver's tip (R12).
+- The Ogre: the Breaker Charge's tell is his crouch behind the club, the lane laid before him; in the upright phone he is whole and the knight and the flail are in the same picture. The hit number stands over the bar above him (R12). The strip holds white hits, the knight's blows landing through the tell and the run.
+- The Captain: at his approved size, the gold rim whole, among the pack's regulars inside his cone; the lane of another card crosses the picture. In the wide and sideways windows he stands low in the picture, whole. A dark square with a pale edge lies on the ground under him in all four windows: not a frame of this part; UNKNOWN whose (the scene's stand-in of something else, I did not trace it).
+- The hit sheet: on, the white shape; reduced, the body plainly darker and no bright shape; off, the body unchanged. At 100 percent the reduced hit reads as a dimmed body.
+
+### Not done
+
+- (Done at 1:26 PM MT, see above: the proof on main 470a8a74.)
+- The Ogre's Overhead Smash set and his entry set stay from my earlier rides (their RECIPE bullets say which); the run above made his Breaker Charge tell set, which took the names of the earlier Breaker Charge set (the run itself).
+- The fallback (kit/03: whole painted keys with squash and tilt by code after 3 tries): open; the lead's word of 10:02 AM MT: nothing is built on it until Brandon names the account's plan.
+- Open as before: the rim baked at LR175 widths; R12 (the health mark over club and blade); Q7's `bigDeathSpray` is not called; the Captain's veteran ring; the Charge's two long steps alike; the Ogre off the upright phone in many of his tells; the knight over the Ogre through the first Smash; the boss's name and bar over his head in the second loop.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Takes
+
+- None made in this rev. Kept as before: the giant 24, the Ogre 23, the Captain 15.
+
 ## Dec 3, 2026, GIANTS PROOF COMMAND (the three bodies' level proof by one command; holds main d2f4fe5b, T30 landed; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 9:48 AM MT. MEASURED is what I ran on the files; STATED is what another hand said.

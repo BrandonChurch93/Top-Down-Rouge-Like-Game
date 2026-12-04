@@ -33,6 +33,8 @@ export const COLOUR = {
   hpFill: 0xff4040,
   stun: 0xfff36b,
   slow: 0x6bb8ff,
+  /** The ice of a Freeze: pale blue-white, apart from the slow's blue. */
+  ice: 0xcfeeff,
   goldCarrier: 0xffd84a,
   // Hazards: the tell and the strike, by the damage class.
   tell: { Graze: 0xffe27a, Hit: 0xffb347, Heavy: 0xff7a3d, Crushing: 0xff3b3b },
@@ -73,14 +75,20 @@ export const COLOUR = {
   spark: 0xffffff,
   /** A shield spark: steel blue, apart from a hit's white and from every danger's red. */
   sparkGuard: 0x9fd0ff,
+  /** A Smite's spark: pale gold, apart from a hit's white. */
+  sparkSmite: 0xffe9a0,
   burst: 0xffe9c2,
   numberEdge: 0x1a1208,
-  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },
+  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff, reviveFloor: 0xffffff },
 } as const;
 
 export const ALPHA = {
   shadow: 0.35,
   untargetable: 0.45,
+  /** A hit body where the flashes are reduced: its own colours, a little thinner, for the flash's time. */
+  hitTint: 0.7,
+  /** The ice block over a frozen body: the body is seen through it. */
+  ice: 0.45,
   down: 0.4,
   tellEdge: 0.9,
   tellFill: 0.3,

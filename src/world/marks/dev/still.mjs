@@ -1,6 +1,6 @@
 // The proof stills and clips of the marks (Q6), from the game's own page with the painters registered.
 //   node src/world/marks/dev/still.mjs --replay <file> --steps 5850,7400 [--window wide|ipad|phoneUpright|phoneSideways|all]
-//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept] [--interface off] [--out <dir>]
+//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look | --crimson-edge | --swept | --word <w>] [--interface off] [--out <dir>]
 // The page is the game's page (index.html), served by the pinned Vite from the source. Since T29 the app
 // itself calls the world's door at boot (kit/REQUESTS.md R8): it names the marks' painters and loads the packs.
 //   --painted      nothing is put there: the game's own page, the marks on the painted floor with the
@@ -13,6 +13,10 @@
 //   --plan-look    install-plan.ts: the painted floor and the marks as the plan words them.
 //   --crimson-edge install-crimson.ts: the look in use with the approved picture's crimson outer edge.
 //   --swept        install-swept.ts: the game's own page, every lane painted as the footprint `boltLine`.
+//   --word <w>     install-word.ts: the game's own page, every mark of the look `neutral` painted as the
+//                  neutral family <w> (spark, aura, spot, bracket), with [--size <L>] its radius, [--box
+//                  <long>x<thick>] [--turn <deg>] a box in its place, [--as solid] the tan, [--t <share>],
+//                  [--shift <dx>x<dy>] the mark that far (L) from its place.
 // A pack is held back by answering its pack.json with no JSON: the loader of src/world/sheets/load.ts takes
 // that as "no pack lies there", the door answers false and the scene draws its stand-ins; no file is asked
 // for that is not there, so the page logs nothing. The packs are the list of src/world/sheets/packs.json.
@@ -45,13 +49,16 @@ const bare = a.bare !== undefined;
 const planLook = a['plan-look'] !== undefined;
 const crimson = a['crimson-edge'] !== undefined;
 const swept = a.swept !== undefined;
+const word = typeof a.word === 'string' ? a.word : null;
+/** What --word asks of install-word.ts: the words of the command line, written on the page before that file. */
+const wordAsk = word === null ? {} : Object.fromEntries(['word', 'size', 'box', 'turn', 'as', 't', 'shift'].filter((k) => typeof a[k] === 'string').map((k) => [k, String(a[k])]));
 const DEV = '/src/world/marks/dev';
 /** The module put before the app's, or none. */
-const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : null;
+const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : word !== null ? `${DEV}/install-word.ts` : null;
 /** The packs are held back where the ground is to be the stand-in: no word, and --stand-ins. */
-const held = !(painted || bare || planLook || crimson || swept);
+const held = !(painted || bare || planLook || crimson || swept || word !== null);
 const PACKS = JSON.parse(readFileSync(at('src/world/sheets/packs.json'), 'utf8')).packs;
-const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : painted ? '-painted' : '';
+const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : word !== null ? `-${Object.entries(wordAsk).map(([k, v]) => `${k}-${v}`).join('-')}` : painted ? '-painted' : '';
 
 const rules = await openRules();
 let code = 1;
@@ -84,7 +91,7 @@ try {
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => (put === null ? html : html.replace('<script type="module" src="/src/app/main.ts">',
-          `<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
+          `${word === null ? '' : `<script>window.marksWord = ${JSON.stringify(wordAsk)};</script>\n    `}<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
       },
     }],
   });

@@ -1,5 +1,594 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 19 (code 20ecb446 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+For the trial after t35. It is SOUND 18 (b8bb7320, in t35 by the lead's mail of 5:19 PM MT) merged with the landed
+main and one change of a made file. No code of the rules or of the sound moved.
+
+### What it holds
+
+- The merge of main fc03d98d (T34 landed) into agent/sound: 53bfbe1c, by `git merge`, never rebased, never forced
+  (the lead's mail of 5:19 PM MT: "cut every new rev from it").
+- W076 leaves src/sound/pairing-ahead.json: the data's view on main fc03d98d holds it. The file is as the maker
+  makes it (`SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts`), two cues ahead now: E087 (14 lines)
+  and L078 (4 lines). The diff is the W076 row gone and L078's trailing comma.
+- tests/sound/owed.json is main's, byte for byte (`git diff origin/main -- tests/sound/owed.json`: empty): 140 lines
+  in 127 cues, the count my own tool gave before the landing. Not written by me (the lead's ruling of 1:52 PM MT).
+
+### PICKS: 31 marked, none new (STATED: the count is SOUND 18's; this rev adds no code)
+
+### MEASURED
+
+- On 20ecb446 (parents: 53bfbe1c, which is b8bb7320 merged with main fc03d98d), 5:22 PM to 5:41 PM MT:
+  - `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,834 passed, 0 failed, 1 expected fail,
+    47 skipped, 13 todo; 1,087.97 s.
+  - `npm run build`: exit 0; 3,338 files, 93,538,205 bytes in dist.
+  - `nice -n 15 npx tsc --noEmit`: exit 0.
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts` (on the same bytes, a moment
+    before the commit): 11 files, 96 passed, 0 failed, 0 skipped. The pairing's line: 1,356 cues by the data's view,
+    2 ahead of it.
+- The Matriarch's eight rides on the landed main (tests/sound/matriarch.test.ts, the same run; the lead's mail of
+  3:22 PM MT owed them). The first four ticks of each beat:
+  - LA5.4 long, standing, chasing and sweeping alike: breath tell 11 times (639, 1645, 2627, 3609); breath strike 11
+    (711, 1705, 2687, 3669); Call tell 11, on the breath tell's ticks; Call strike 11 (735, 1729, 2711, 3693).
+  - LA5.8 long, 8 of each. Standing: tell 639, 2047, 3407, 4767; breath strike 711, 2107, 3467, 4827; Call strike
+    735, 2131, 3491, 4851. Chasing: tell 639, 2023, 3359, 4695; breath strike 711, 2083, 3419, 4755; Call strike
+    735, 2107, 3443, 4779. Sweeping: tell 639, 2047, 3393, 4754; breath strike 711, 2107, 3453, 4814; Call strike
+    735, 2131, 3477, 4838.
+  - The two kill rides: one tell of each at 639, no strike of either.
+  - B571's UNKNOWN is closed by the third test of that file: a breath cut in its inhale says `Rookery Call|strike`
+    0 times; left alone, 1 time. B230 the inhale and B686 the shriek are asked for on one tick (the lead's ruling).
+- No red control in this rev: no code moved. SOUND 17's stands (the key move put back: 2 failed, 1 passed).
+
+### NOT DONE
+
+- E087 and L078 ride in the ahead file until the data's view has them (mailed to the data at 4:28 PM MT).
+- No sender of `linksSnap` or of `copyStep` is on main fc03d98d: no ride of mine hears E087's four snap lines or
+  L078 yet. UNKNOWN until a sender lands.
+- The list of 140 is lowered only by the trial's run of my tool, or by a sender's rev that runs it (SIGNS B's mail
+  of 4:29 PM MT names 16 lines). Not by my hand.
+- 13 ends no rule of today sends are their owners' (the first boss agent 2, the second 10, SIGNS B 1): STATED,
+  counted earlier today and not counted again on this sha.
+
+## SOUND 18 (code c0c9eda3 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+Takes SOUND 17's place in the trial after t34 (the lead's mail of 4:12 PM MT). It is SOUND 17 and one change.
+
+### What it holds
+
+- L078 widened. HIS RULING (the lead's mail of 4:05 PM MT, (2)): "game-plan/SOUND.md l.1934 names L078 for the Gloam
+  Hound, the Will-o'-Wisp and the Glamour Changeling ... Widen the key in your next rev". Four lines now:
+  `enemyBeat <body>|copyStep` for enemy_la7_huntsman_of_the_glade, enemy_la7_gloam_hound, enemy_la7_will_o_wisp and
+  enemy_la7_glamour_changeling. Maker: tests/sound/gen/pairing-gen.ts (an elite's own moment is its body's and the
+  bodies' of the plan's table of members). No other elite cue moved: the diff of the ahead file is the L078 row.
+  It rides in src/sound/pairing-ahead.json (E087, L078, W076) until the data's view has it. The mapper's row O758.
+- Answered by mail at 4:09 PM MT, no code: E096's loop ends at `attackBeat enemy_la8_marble_acolyte|Geometric
+  Formation|end` (src/sound/ends.json l.50), also at lastGone.body of the Acolyte and at runEnded; A062 stays
+  `attackBeat *|Fae Glamour|strike`.
+- HIS RULING on SOUND 17's question (4:05 PM MT): "E087: your pick stands, all 14."
+
+### PICKS: 31 marked, none new
+
+### MEASURED
+
+- Scratch: trial/t34 5e001e6f merged with agent/sound c4c0f0ca (60fe4a7a, never pushed), with this rev's two files
+  on top, byte-equal to the commit's (`cmp`); 4:07 PM to 4:27 PM MT:
+  - `npx tsc --noEmit`: exit 0 (run with the ahead file as made on t34; the committed file differs by the W076 row).
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files, 96 passed, 0 failed,
+    0 skipped.
+  - `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,834 passed, 0 failed, 1 expected fail,
+    47 skipped, 13 todo; 1,088.86 s.
+  - `npm run build`: exit 0; 3,338 files, 93,538,263 bytes in dist.
+- This branch alone: `SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts` 9 passed, 3 cues ahead. The
+  rest not run again on the branch alone: STATED as in SOUND 17 (93 passed, 3 failed; green only on t34).
+- No red control of its own: the proof is the maker's test ("is the file the maker makes") and the diff.
+
+### NOT DONE
+
+- As in SOUND 17: the landed list's count, the `cloudGone` main sha, W076's row in the ahead file.
+- No sender of `copyStep` is on t34 (the mapper's rev sends it: STATED by the lead's mail), so no ride of mine
+  hears L078 yet.
+
+## SOUND 17 (code c4c0f0ca and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+For the trial after t34 (the lead's mails of 3:22 PM, 3:30 PM and 3:40 PM MT). agent/sound holds main f7c9f80a (T33d
+landed, merge 3572572f) and agent/boss d1bb9a35 (merge b4ec024f). src/data/MANIFEST.json is not moved by me.
+
+### What it holds
+
+- The key move of SOUND 16 is gone (HIS RULING, 3:22 PM MT: "the boss side says 'Rookery Call', NO key move"):
+  `IN_PLACE_OF` and `signatureOf` are out of tests/sound/gen/pairing-gen.ts; B571 and B686 keep the plan's keys.
+- tests/sound/matriarch.test.ts, 3 tests (owed by the same mail: "the eight rides of the Matriarch again ..., the
+  UNKNOWN of B571 closed by a ride that cuts her breath"):
+  1. the pairing keeps the plan's keys: B686 and B571 on `Rookery Call`, B230 on `Interruptible Frost Breath`;
+  2. on each of her eight rides B686 and B230 are asked for on the same ticks (HIS RULING: "yes, both"), and B571
+     only at a strike of the Call, one a breath, after that breath's own strike;
+  3. a breath cut from behind in her inhale asks for no B571; a breath cut on the tick its strike is said asks for
+     none; a breath left alone asks for one.
+- E087 also at an elite's `linksSnap` (asked by the data's owner, his mail of 3:20 PM MT): the cue keeps its ten
+  `enemyKilled.body` lines and gains four, `enemyBeat <body>|linksSnap`, for the Ironclad Captain, the Coven
+  Mire-Witch, the Sun-Priestess and the Chime Caller, in the plan's order. It rides in src/sound/pairing-ahead.json
+  until the data's view has it. Its sender (the elites' rev 15) is not on t34: STATED from the data owner's mail.
+- tests/sound/owed.json on this branch is as at SOUND 15 (654 lines): the trial writes the list on its merged tree.
+
+### The Matriarch's rides (MEASURED on the scratch below, printed by the test)
+
+| Ride | Breath tell | Breath strike | Call tell (B686, with B230) | Call strike (B571) |
+|---|---|---|---|---|
+| LA5.4 standing, chasing, sweeping, long | 11, at 639, 1645, 2627, 3609 | 11, at 711, 1705, 2687, 3669 | 11, same ticks as the breath's tell | 11, at 735, 1729, 2711, 3693 |
+| LA5.4 chasing, kill | 1, at 639 | 0 | 1, at 639 | 0 |
+| LA5.8 standing, long | 8, at 639, 2047, 3407, 4767 | 8, at 711, 2107, 3467, 4827 | 8, same ticks | 8, at 735, 2131, 3491, 4851 |
+| LA5.8 chasing, long | 8, at 639, 2023, 3359, 4695 | 8, at 711, 2083, 3419, 4755 | 8, same ticks | 8, at 735, 2107, 3443, 4779 |
+| LA5.8 sweeping, long | 8, at 639, 2047, 3393, 4754 | 8, at 711, 2107, 3453, 4814 | 8, same ticks | 8, at 735, 2131, 3477, 4838 |
+| LA5.8 chasing, kill | 1, at 639 | 0 | 1, at 639 | 0 |
+
+The table's ticks were printed on the scratch of t33d 50d5c2e4 + 4eaa7c81 + 9b08f66f at 3:27 PM MT; on the t34
+scratch the same test passed and I did not read its print again: the ticks on t34 are STATED, the pass MEASURED.
+
+### PICKS: 31 marked, 1 new
+
+- tests/sound/gen/pairing-gen.ts, E087 (game-plan/SOUND.md l.474 and l.1906; game-plan/sound/coverage.tsv l.1530
+  to l.1534, row ELB:9; game-plan/ENEMIES-elites.md l.37 and l.57). To undo: drop the second half of the line.
+
+### MEASURED
+
+- Scratch 60fe4a7a, never pushed; parents trial/t34 5e001e6f and agent/sound c4c0f0ca; 3:41 PM to 4:01 PM MT:
+  - `npx tsc --noEmit`: exit 0.
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files, 96 passed, 0 failed,
+    0 skipped. The owed list as the trial wrote it: 140 lines in 127 cues (bossBeat 127, attackBeat 13); my own
+    measure of 3:10 PM and 3:25 PM MT was 140 lines too.
+  - `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,834 passed, 0 failed, 1 expected fail,
+    47 skipped, 13 todo; 1,092.75 s.
+  - `npm run build`: exit 0; 3,338 files, 93,538,003 bytes in dist.
+- RED CONTROLS, on the scratch of t33d 50d5c2e4 + 4eaa7c81 + 9b08f66f, 3:27 PM MT: with SOUND 16's key move put
+  back into src/sound/pairing-ahead.json, tests/sound/matriarch.test.ts 2 failed, 1 passed (the keys; the breath cut
+  while live). And on this branch alone, which lacks the first boss agent's 9b08f66f: 2 failed, 1 passed.
+- This branch alone (c4c0f0ca: main f7c9f80a + d1bb9a35, no 9b08f66f, the list not lowered), 3:30 PM MT: tsc
+  exit 0; the focused run 11 files, 93 passed, 3 failed: matriarch.test.ts 2 (they wait on 9b08f66f) and
+  owed.test.ts 1 ("no listed line sounds": 654 lines listed, the trial lowers them). It is green only on t34.
+
+### NOT DONE
+
+- The read of the landed owed.json and the main sha of the `cloudGone` row for the first boss agent: t34 has not
+  landed (main is f7c9f80a at 4:01 PM MT).
+- W076 is still in src/sound/pairing-ahead.json: on t34 the data's view holds it (the pairing test says "1 more of
+  the file the view holds by now"); the maker drops it once that view is on main.
+- The 13 ends still unmet (SOUND 15 below) are their owners'.
+
+## SOUND 16 withdrawn, Dec 3, 2026, 3:23 PM MT (this commit on agent/sound)
+
+HIS RULING (the lead's mail of 3:22 PM MT, on my QUESTION 1): "the boss side says 'Rookery Call', NO key move: the
+plan's keys stand and B571 holds to an uninterrupted breath (SOUND.md l.1144) ... take the IN_PLACE_OF table out
+again ..., do NOT hand in bd77458e; t34 takes SOUND 4eaa7c81 as listed with 9b08f66f, and the trial itself writes
+tests/sound/owed.json on the merged tree". On QUESTION 2 (B230 and B686 on the same tell): "yes, both".
+
+- This commit reverts e246d5f5 whole: `IN_PLACE_OF` and `signatureOf` are gone, src/sound/pairing-ahead.json and
+  tests/sound/owed.json are as at 4eaa7c81. MEASURED: `git diff --cached --quiet 4eaa7c81 -- tests/sound src/sound`
+  exit 0 before the commit. PICKS back to 30 marked.
+- The merge of agent/boss d1bb9a35 (b4ec024f) stays in agent/sound: a pushed merge is not taken back.
+- This tip is RED on its own and is not handed in: with d1bb9a35 and without the first boss agent's 9b08f66f,
+  tests/sound/owed.test.ts fails as the contract agent found at 3:04 PM MT (two silent, the rest sounding and still
+  listed). Not run again on this tip: STATED.
+- STATED (the first boss agent's mail of 3:22 PM MT, his run, not mine): a breath cut on the first tick it is live had
+  said `Interruptible Frost Breath|strike` once and `Rookery Call|strike` never. So the rekey would have sounded B571
+  for a call that never comes. My UNKNOWN of SOUND 16 is closed against my pick.
+
+OWED after t34 lands (the lead, 3:22 PM MT): on the landed main, the Matriarch's eight rides again (the Call's tell
+and strike ticks beside the breath's); a ride that cuts her breath, for B571; SOUND 17 with the table gone.
+
+## SOUND 16 (e246d5f5 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+By the lead's order of 3:07 PM MT. agent/sound now holds agent/boss d1bb9a35 (merge b4ec024f, by that order: "Hand in
+a rev on top of 4eaa7c81 + d1bb9a35"). src/data/MANIFEST.json is not moved by me.
+
+### (a) Which rides asked the Rookery Call of the Crag Wyvern Matriarch, before and now (MEASURED, ~3:09 PM)
+
+The rides are those of tests/sound/bosses.ts (`bossRide`), counted by a scratch test that is not in the repo.
+
+- BEFORE, scratch 160d9688 (trial/t33d 50d5c2e4 + bc031a8c + agent/boss 2cbabb62, no table of roles):
+  `Rookery Call` tell, strike and recovery were said in four long rides. LA5.4 standing: tell at ticks 639, 1651,
+  2639; strike at 705, 1705, 2693. LA5.4 sweeping: tell at 639, 1651, 3602. LA5.8 standing: tell at 639, 2053, 3419;
+  strike at 705, 2107, 3473. LA5.8 sweeping: said too. The chasing long rides and the kill rides: never.
+- NOW, scratch 3a035c00 (trial/t33d 50d5c2e4 + 4eaa7c81 + d1bb9a35): `Rookery Call` in none of the 8 rides.
+  `Interruptible Frost Breath` tell and strike in all 8. LA5.4 long rides: tell at 639, 1645, 2627; strike at 711,
+  1705, 2687. LA5.8 long rides: first tell at 639, first strike at 711. Kill rides: one tell, at 639.
+- The first tell is on the same tick, 639, before and now: the same landing, told under another name. No ride ends
+  early and none steers past it. No recovery under the signature's name was among the beats I counted.
+- Cause, STATED (read, src/sim/boss/skylord-la5.ts on d1bb9a35): the signature gives a beat in place of S3
+  (`instead: true`) and says it as `Interruptible Frost Breath`. No sender of beats.ts was dropped.
+
+### (b) and (c) What the rev holds
+
+- tests/sound/gen/pairing-gen.ts: table `IN_PLACE_OF` (the Matriarch's S3) and `signatureOf`. A kit card a body plays
+  only as its signature is keyed by the signature's name. src/sound/pairing-ahead.json, made by the maker: B571 is
+  now `enemy_la5_crag_wyvern_matriarch|Interruptible Frost Breath|strike`, B686 is `...|Interruptible Frost Breath|tell`.
+- tests/sound/owed.json, made by `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: 654 lines to 140
+  lines in 127 cues (134 of 53 bosses and the 6 keyed to every body; bossBeat 127, attackBeat 13). The five that
+  sounded (B100, B098, B139, B151, B230) are off it. The two silent lines are NOT listed: the list did not move up.
+- Told to the lead for his ruling: with this pick B230 (her inhale, must) and B686 (the family's shriek, must) both
+  sound on the signature's tell, and B571 sounds on every strike of the breath. The plan's "only when the breath is
+  not interrupted" (SOUND.md l.1144) is held only as far as a breath cut before its strike says no strike: UNKNOWN,
+  not measured by a ride that interrupts her.
+
+### PICKS: 31 marked, 1 new
+
+- tests/sound/gen/pairing-gen.ts, `IN_PLACE_OF` (game-plan/SOUND.md l.1144 B571, l.1259 B686;
+  game-plan/boss-cards/LA5-frostpeak-pass.md l.103, l.105 to l.107). To undo: empty the table, make the pairing
+  anew, and the signature's sender says the kit's name too (the other cure, the boss side's).
+
+### MEASURED
+
+- Main clone, e246d5f5 (main 3717e06c + agent/sound + d1bb9a35), 3:10 PM to 3:13 PM:
+  - `SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts`: 1 file, 9 passed; 3 cues ahead of the view.
+  - `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: 4 passed; then the plain test: 6 passed, 140 lines.
+  - RED CONTROL: table emptied and the pairing made anew: plain owed test 1 failed, 5 passed, on exactly B571 and
+    B686 `Rookery Call` ("no line outside the owed list is silent"); the write refused ("the owed list may only
+    fall"), owed.json byte-equal after. Table restored.
+  - `npx tsc --noEmit`: exit 1, 3 errors, none in my folders (src/scenes/level/model.ts l.1266;
+    tests/sim/boss/warlord-ride.ts l.182, l.187).
+  - `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 10 files, 91 passed, 2 failed
+    (tests/sound/hunt.test.ts, which waits on WEAPONS 10; it is in trial/t33d, not yet in main 3717e06c).
+- Scratch 411ca092 (trial/t33d 50d5c2e4 + e246d5f5, never pushed), 3:14 PM to 3:16 PM:
+  - plain `npx vitest run tests/sound/owed.test.ts`: 6 passed, 140 lines, the list as committed, no lowering needed.
+  - `npx tsc --noEmit`: exit 0.
+  - the same focused run: 10 files, 93 passed, 0 failed, 0 skipped.
+  - `npm run build`: exit 0, 3,302 files, 93,232,831 bytes in dist.
+- No whole `npm test` on this rev: UNKNOWN. The last whole run of mine is SOUND 14's on t33d (below).
+
+### NOT DONE
+
+- The data's view still keys B571 and B686 by `Rookery Call` (src/data/sound-triggers.json): they ride in
+  pairing-ahead.json until the view has them; mailed to the data's owner.
+- The ends still unmet (13 lines, SOUND 15 below), the `cloudGone` row's sha on main for the first boss agent, and
+  the read of the landed owed.json after t34.
+
+## SOUND 15 (60e80504 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+Found on putting my count beside the first boss agent's (the lead's mail of 1:52 PM MT: "One line to me if the two
+counts disagree on any line once both are on one tree"). His 140 bossBeat lines owed, mine 134: the 6 between are the
+moments keyed to every body (`bossBeat *|moment`): B007 `*|lastSeconds`, B008 `*|sprint`, B010 `*|B010`, B430
+`*|coins`, B439 `*|gate`, U004 `*|gate`. No middle boss sends one on main (MEASURED: `rg "type: 'bossBeat'" src/sim`
+finds the lords' frame.ts alone), and SOUND 13's list did not hold them: a line was a boss's only by its body or card.
+
+### What it holds
+
+- tests/sound/owed.test.ts: one more list, `every middle boss`, of the pairing's bossBeat lines whose key begins with
+  `*`; a line of it is asked when any ride of any middle boss asks it. The lands' rules keyed the same way under
+  attackBeat (10 lines) are the enemies' and are not held.
+- tests/sound/owed.json: written whole anew (the file removed, then the one command): 8 lines of the file added, the
+  6 lines and their list's two; no other line moved. 654 lines in 496 cues (648 in 490 of 72 bosses, and the 6).
+- src/data/MANIFEST.json not moved. No pick. Nothing played.
+
+### MEASURED
+
+- On the tree of 60e80504 (2:04 to 2:06 PM): before the list was rewritten the plain owed test was red on the 6 (test
+  4), and the write refused them (the red control); after it, `npx vitest run tests/sound/owed.test.ts`: 1 file, 6
+  passed. tsc shows no error in src/sound or tests/sound.
+- Never-pushed scratch d2abcda4 = origin trial/t33d 50d5c2e4 + 60e80504 + J BEATS 2cbabb62 (2:08 to 2:11 PM): the plain
+  owed test red as built (listed lines sound); lowered by the one command: 159 lines in 145 cues, of 58 bosses and the
+  6 (bossBeat 140, attackBeat 19); the plain test after: 6 passed. With the list lowered: tsc exit 0; focused
+  (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 files, 93 passed, 0 failed, 0 skipped. Build
+  not run on this rev (it moves two files of tests/sound).
+- SOUND 14 on the same three (scratch 160d9688, 2:02 PM): lowered to 153 lines in 139 cues of 58 bosses, the same
+  file byte for byte as on the scratch of 1:50 PM.
+- The whole npm test, on that scratch 160d9688 (origin trial/t33d 50d5c2e4 + SOUND 14 bc031a8c + J BEATS 2cbabb62,
+  tests/sound/owed.json lowered and not committed), niced, 2:02 to 2:22 PM: exit 0 (the plan's values, tsc, vitest);
+  659 files, 659 passed; 10,237 tests: 10,175 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo; 1,187.67 s.
+  No red. It is SOUND 14's run: SOUND 15 moves tests/sound/owed.test.ts and owed.json after it, measured by the
+  focused set above, not by a whole run.
+- The two counts on one tree: bossBeat 140 and 140; attackBeat 19 and his 19 (16 signature tells, Powder Ring
+  recovery twice, Briar Snags). No line disagrees.
+
+### The ends of the bosses' loops still unmet after J BEATS 2cbabb62, by owner
+
+MEASURED on d2abcda4 by a scratch test (deleted; its one test ran past the 5 s limit and wrote its file whole): the
+four rides of each of the 120 rows against the end lines of src/sound/ends.json keyed to the body (attackBeat,
+bossBeat, hazardEnded.owner). 14 lines; 1 met, 13 not.
+
+- Met: B368 hazardEnded.owner `enemy_la8_arbiter_of_rays|Fall Back` (both rows of the Arbiter).
+- J (2): B358 at bossBeat `enemy_la8_gold_seam_titan|B359` and `...|B666`.
+- J2 (8): B137 `lock` at Swoop and at Cross Swoop (LA3 Mosquito Queen); `Fuse Roll|end` B443 of three bodies, B584,
+  B603, B670.
+- J2 or the signs, by J's table (2): B038 at bossBeat `enemy_la1_battlement_gargoyle|B045`; B384 at bossBeat
+  `enemy_la8_seraph_of_the_long_watch|B391` (the Dread form's loop takes the plain one's place).
+- SIGNS B (1): B314 at bossBeat `enemy_la7_deaths_head_moth|cloudGone` (and J's sayMoment must let it through, and
+  the data's view take the row).
+- Kind D of the keys mail (`Giant Cut-in|recovery`, B117 and B210): met; neither is in the lowered list.
+
+## SOUND 14 (aabb85ee and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+Asked by the first boss agent's mail of 1:36 PM MT (routed by the lead's order of 12:58 PM MT); no order of the lead.
+Holds main 3717e06c by merge (2f4054e1). src/data/MANIFEST.json not moved. Nothing played; ElevenLabs 0.
+
+### What it holds
+
+- tests/sound/bosses.ts: a fourth rider, `sweeping`: the knight on the line from the body to the ring's middle, at a
+  distance that goes from none to the ring's radius and back (the script's own period; no number of the game). A
+  giant's added card (Pounce Chain, Wall Breaker) finds him inside its When. tests/sound/owed.test.ts rides it for
+  each of the 120 rows beside the three of SOUND 13.
+- src/sound/ends.json (made by tests/sound/gen/ends-gen.ts), three rows, each on the word of the boss's owner:
+  - B358 (Loose Drum's roll): bossBeat `enemy_la8_gold_seam_titan|B359` and `...|B666`; lastGone.body; runEnded.
+    STATED by J (1:36 PM): no hazard ever carries the roll. tests/sound/ends.test.ts holds it (one new test).
+  - B368 (the Arbiter's spark patch): hazardEnded.owner `enemy_la8_arbiter_of_rays|Fall Back`, the kit's name of M3,
+    read from the data. STATED by J2 (1:50 PM by his mail), read from marksman.ts, not measured in a fight.
+  - B314 (the Moth's dust cloud): bossBeat `enemy_la7_deaths_head_moth|cloudGone`. STATED by SIGNS B: the cloud is
+    no hazard and no mark (LA7-gloaming-glade.md l.137), so no hazardEnded ever comes.
+- Keys that stand, by J2's word: `body|Fuse Roll|end` (6 lines) and B137's `lock` (2), said by sayBeat in his files.
+
+### MEASURED
+
+- My branch alone, on 6b4f69a4 (1:42 PM; the two commits after it, to aabb85ee, move only ends-gen.ts and
+  ends.json for B368 and B314, and were not measured alone as a whole): tsc exit 1, 3 errors, none in my folders
+  (src/scenes/level/model.ts l.1266; tests/sim/boss/warlord-ride.ts l.182, l.187); focused (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 10 files, 91 passed, 2 failed (tests/sound/hunt.test.ts, which
+  waits for WEAPONS 10 81dcd209), 0 skipped. The owed list with four rides a row: 648 lines in 490 cues of 72 of 72
+  bosses, unchanged; tests/sound/owed.json untouched.
+- aabb85ee itself: tests/sound/ends.test.ts 1 file, 10 passed; tsc shows no error in src/sound or tests/sound.
+- Never-pushed scratch 4bcd1325 = aabb85ee + WEAPONS 10 81dcd209 + the scene's 08e5cea9 + agent/boss-2 9c8a88a3
+  (1:48 to 1:49 PM): tsc exit 0; focused 10 files, 93 passed, 0 failed, 0 skipped; build exit 0, 2,911 files,
+  77,484,933 bytes.
+- The fall, on never-pushed scratch ef661cb5 = 4bcd1325 + agent/boss 2cbabb62 (J's beats.ts) (1:50 PM): the owed
+  test is red as it must be (test 5: listed lines sound). Lowered by the one command, not committed: 153 lines in
+  139 cues of 58 bosses (bossBeat 134, attackBeat 19), from 648 in 490 of 72. The 19: 16 signature tells, `Powder
+  Ring|recovery` twice (B031, B306), `Briar Snags|tell` (B114).
+- Whole npm test: not run on this rev.
+
+### PICKS: 30 marked, 3 new, all in tests/sound/gen/ends-gen.ts
+
+1. B358: of two drums that roll at once, the first to break ends the loop (SOUND.md l.941, l.942, l.1239).
+2. B368: the first patch's end ends the loop; whether two Fall Backs' patches lie at once is UNKNOWN, J2 measures
+   it when he builds the sends (SOUND.md l.951).
+3. B314: the loop sounds from the first cloud to the last, and ends at a moment named `cloudGone`, no cue's id: no
+   cue of the plan plays at a cloud's life run out (SOUND.md l.897; LA7-gloaming-glade.md l.137, l.138).
+
+### NOT DONE, and who holds it
+
+- tests/sound/owed.json is not lowered: no sender is on main. The lead rules who lowers it (SOUND 13's question).
+- `cloudGone` reaches no ear until three things hold: the data's view takes the row (asked, 1:49 PM), J's
+  sayMoment reads the bossBeat keys of the ends beside the triggers' (asked, 1:49 PM), SIGNS B sends it.
+- The data's src/data/sound-ends.json still has the three rows with the cue's id; mine are ahead of it.
+
+## The keys of the middle bosses against the seam's rules 1 and 2 (the lead's mail of 12:58 PM MT; J's seam mail), Dec 3, 2026, Mountain Time
+
+No code changed. Read and ridden on 9f463c74 (main 470a8a74 with CONTRACT 3B). The scripts were scratch, deleted.
+
+### MEASURED (1:01 to 1:04 PM MT): the 514 attackBeat lines of the 72 middle bodies in src/data/sound-triggers.json
+
+The view's 514 lines are the pairing's 514 (0 only in one). Each line's attack word, against the data
+(attack-cards.json `bosses`, kit-cards.json, the view bossSignatures) and the code's names (src/sim/boss/kit.ts):
+
+- 466 lines: the kit's own name of a card that the body's own boss card lists (tell 239, strike 219, recovery 8).
+- 30 lines: the name of a giant's inherited move as kit.ts has it (Giant Hook, Giant Cut-in, Giant Ram, Giant
+  Shield Shove; tell 16, strike 12, recovery 2).
+- 17 lines: the signature's name of the body's role boss, as the view bossSignatures has it (17 names, all `tell`,
+  all must).
+- 1 line: none of the three. B114 `enemy_la2_giant_briar_thrall|Briar Snags|tell` (must).
+- A land's name of a card: 0 lines. A beat other than tell, strike, recovery: 0 lines.
+
+The same 514 against what each body showed on the rides of tests/sound/bosses.ts (a hazard of owner `boss` under the
+key's attack, new in `tell` or going `tell` to `live`; or Enemy.act in the beat's state with the card):
+442 lines have what rule 1 looks at today (407 a hazard and the act, 7 a hazard alone, 28 the act alone); 72 have
+neither. The 72, by kind:
+
+1. A beat the card never shows, on any body of the role (3 lines). `Powder Ring|recovery`: B031 (should, LA1
+   Powder-Badger), B306 (must, LA7 Spore Duchess): Enemy.act of all 8 Bombardiers goes tell and strike with Bo3 and
+   never recover. `Call to Arms|strike`: B262 (should, LA6 Marshal of Ruin): W1 lays no mark, and Enemy.act of all
+   8 Warlords goes tell and recover with W1 and never strike.
+2. A name that is no kit card's and no signature's (1 line): B114 above. Briar Snags is the land rule of LA2
+   (ENEMIES-rosters.md l.146); src/sim/enemies/landrule.ts lays a snag with owner `enemies`; no hazard of either
+   owner under that name stood in the giant's rides.
+3. A signature's tell with no hazard under the signature's name (16 of the 17 lines; the one that has one is
+   B165 Venom Spray). Rule 2 gives these to sayBeat or to the hazard's name: owed by the signatures' owners.
+4. Not shown by my rides at all, so UNKNOWN: Pounce Chain (G2), 28 lines of 8 giants; Wall Breaker (G3), 13 lines
+   of 3 giants (the fourth, LA8 Giant Dawn Lancer, showed it); the LA1 Fox Plunder-Rider, 11 lines (its
+   Enemy.act was `move` on every tick, no hazard of its own).
+
+As written, rule 1's `kitCard(code).name` gives no name for an inherited move: Enemy.act.card of a giant in its
+inherited move is the plan's heading ("Giant Cut-in, inherited giant Pack Flanker move"), no code of
+kit-cards.json. The hazard's attack is `Giant Cut-in`, as the key. Two lines hang on the act alone:
+`Giant Cut-in|recovery`, B117 and B210 (both must).
+
+### MEASURED: the ends of loops of the 72 bodies in src/data/sound-ends.json (13 lines beside lastGone.body 29)
+
+- attackBeat with a beat the seam names in no rule, 8 lines: `lock` 2 (B137, `enemy_la3_bloodfen_mosquito_queen`
+  at Swoop and at Cross Swoop), `end` 6 (Fuse Roll: B443 of 3 bodies, B584, B603, B670).
+- hazardEnded.owner whose attack word is the cue's id, 3 lines: `enemy_la7_deaths_head_moth|B314` (must),
+  `enemy_la8_gold_seam_titan|B358` (must), `enemy_la8_arbiter_of_rays|B368` (could). Rule 1 says hazardEnded
+  under Hazard.attack, a card's name.
+- bossBeat 2 lines (B038 at B045, B384 at B391): rule 3.
+
+bossBeat in the triggers view: 134 lines of the 72 bodies, every moment a cue's id.
+
+J's mail counts 18 signature names; the data has 17 in these keys, and Briar Snags is the 18th word.
+
+## SOUND 13: the silent cues of the middle bosses as an owed list that only falls; the UNKNOWN three by a ride, Dec 3, 2026, Mountain Time
+
+On the lead's order of 12:48 PM MT. Code sha 9f463c74 (on f998da9d, the merge of main 470a8a74, T32).
+
+### What it holds
+
+- tests/sound/bosses.ts: `middleBosses()` (each card of each land once in its plain form and once in its stronger
+  form where a level holds it: 120 rows of 72 bosses) and `bossRide(row, rider, end)`: the fight in the real boss
+  module (the boss tests' fixture, bossFixture), entered by its warning; a knight who stands or one who chases
+  (he rides where the body was LAG_S ago); `long` (RIDE_S of ticks or to the fight's own end, no blow) or `kill`
+  (to the first opening, a blow of FIRST_BLOW of the body's health, to the opening's end, then a blow of all its
+  health a tick until dead). RIDE_S, LAG_S and FIRST_BLOW are the script's own, no number of the game.
+- tests/sound/owed.test.ts, 6 tests. Each boss is ridden three ways per row (stand, chase, chase and kill); the
+  sound hears the events (signalsOf, cuesOf); a line of the pairing is a boss's when its key begins with the
+  boss's body or is the boss's card; a line no ride asked for is silent.
+  1. every boss stands, has lines, and is killed by the ride that kills;
+  2. no line is of two bosses;
+  3. red control: with bossOpen struck out of the rides, lines fall silent and each is a line of bossOpen;
+  4. no line outside the owed list is silent (a sender was dropped);
+  5. no listed line sounds, and each is a line of its boss (the list is lowered in the rev that brings the sender);
+  6. says what is owed.
+- tests/sound/owed.json: the list, by boss ("LA4 Great Roc": its lines as `cue trigger key`). Made with
+  `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`, which only lowers it: a line that would be added
+  is told and nothing is written.
+
+### MEASURED
+
+- The list (12:55 PM MT, on the tree of 9f463c74): 648 lines in 490 cues of 72 of 72 middle bosses, of 983 lines
+  in 684 cues that are theirs. By trigger: attackBeat 514, bossBeat 134. By tier of cue: must 333, should 154,
+  could 3. The same numbers as the measure of 12:38 PM.
+- The UNKNOWN three, by the rides (312 rides: 120 rows, 72 of them also killed; 16.5 s): all three sound.
+  enemyHit.body: 87 of 87 lines asked (144 enemyHit in the 72 rides that kill). bossKilled: 72 of 72 lines (72
+  of 72 rides killed). bossOpen: 61 of 61 lines, the Runners' with them: each of the 24 rides of a Runner by the
+  chasing knight had its openings; none of the 16 by the standing knight had one (the Runner escapes at 2,009
+  ticks). The other lines asked: ringLocked 71, enemySpawned.body 41, bossEscaped 3.
+- Red controls by hand (12:56 PM MT, undone, the file compared equal after): B183's line taken out of the list:
+  test 4 fails and names it; a line that is none of the pairing put in: test 5 fails and names it; the write mode
+  on the list without B183's line: refuses and names it.
+- On 9f463c74 alone (12:57 PM MT): `nice -n 15 npx tsc --noEmit` exit 1, 3 errors, none in a file of mine:
+  src/scenes/level/model.ts l.1266 and tests/sim/boss/warlord-ride.ts l.182, l.187 (CONTRACT 3B against the tree
+  of main). `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 10 files
+  (9 passed, 1 failed), 92 tests (90 passed, 2 failed, 0 skipped): the 2 are tests/sound/hunt.test.ts, which
+  waits on the weapons' senders (81dcd209).
+- On a scratch never pushed, e6feccf2 = 9f463c74 + the weapons' 81dcd209 + the scene's rev 6 08e5cea9 + the tip
+  of agent/boss-2 9c8a88a3 (it mends warlord-ride.ts; whether T33 holds it is UNKNOWN to me) (12:59 to 1:01 PM
+  MT): tsc exit 0. The same focused run: 10 files passed, 92 tests passed, 0 failed, 0 skipped.
+  `nice -n 15 npm run build` exit 0, 2,911 files, 77,484,883 bytes. Without 9c8a88a3 (d6b7a96b): tsc exit 1 on
+  warlord-ride.ts alone, and the build fails at tsc.
+- Not run: the whole `npm test`.
+
+### PICKS
+
+27 marked, none new.
+
+### NOT DONE
+
+- A sender that tells too often or at the wrong tick is not held: a line counts as asked when it is asked once.
+- The lords are not in the list (the lords' frame sends its beats).
+- A line of a boss whose key begins with neither its body nor its card is not counted its own.
+
+### QUESTION
+
+The list is strict both ways, as tests/engine-math-owed.json is: a rev that brings a sender reddens test 5
+until the list is lowered. The list is in tests/sound/, which only I write. My pick: it stays strict, and I lower
+it in a rev listed beside the sender's; or the lead lets the sender's owner run the one command in his rev.
+
+## B183 and the middle bosses' beats: a measure for the lead (his mail of 12:37 PM MT), Dec 3, 2026, Mountain Time
+
+No code changed. Measured on 339def73 (main 34a176cf with CONTRACT 3B; origin/main d6a3d888 differs in nothing
+under src/sim/boss or src/sim/enemies, by `git diff --stat`). The scratch test is deleted, never committed.
+
+### The answer
+
+B183 does not sound for the Great Roc today. No middle boss sends `attackBeat` or `bossBeat`, so 490 cues are
+silent: 648 lines of the pairing (attackBeat 514 lines in 370 cues, of all 72 middle bosses; bossBeat 134 lines in
+120 cues, of 56 of them), and not one of the 490 has another line. By tier: 333 must, 154 should, 3 could.
+
+### MEASURED (12:38 to 12:42 PM MT, niced)
+
+- The Great Roc's own fight (LA4.3, fight 2) in the real boss module, in the boss tests' fixture
+  (tests/sim/boss/helpers.ts, bossFixture: the other modules are stubs, the knight stands), entered by its
+  warning, 180 s of ticks, 10,621 of them in the fight. Its Enemy.act went S3/tell 11 times, S3/strike 11 times,
+  S3/recover 11 times (S2 11 tells; S1 22 tells). Events sent: bossWarning 1, fieldCleared 1, ringLocked 1,
+  enemySpawned 1, bossOpen 62. attackBeat 0, bossBeat 0. Cues asked: B180 once (the spawn), B514 31 times (the
+  opening). B183 0 times; B181, B185, B432, B653, B654, B704 (attackBeat) and B179, B182, B184 (bossBeat) 0 times.
+- The same for each of the 72 middle bosses (48 of the six roles, 24 giants; the first fight of each, not the
+  stronger form), 180 s of ticks each or to the Runner's escape (2,009 ticks): every one fought, none threw.
+  All events of the 72 fights: bossWarning 72, fieldCleared 72, ringLocked 72, enemySpawned 73, bossOpen 2,851,
+  bossEscaped 8, ringFell 8. attackBeat 0, bossBeat 0, hazardEnded 0, enemyBeat 0.
+- A whole ride of the first level on the real modules of every kind (tests/sound/ride.ts, the every-tick rider,
+  seed 20261202): the Giant Boar Raider's warning at tick 18,000, its body at 18,180, the knight's death at
+  33,227. 290 attackBeat in the ride, of three bodies (enemy_la1_gargoyle_hound 141, enemy_la1_boar_raider 118,
+  enemy_la1_ironclad_captain 31); none of enemy_la1_giant_boar_raider; bossBeat 0.
+
+### STATED (read, not run)
+
+- `attackBeat` is emitted under src/sim/boss only in lords/beats.ts (l.84, l.100); `bossBeat` only in
+  lords/frame.ts (l.524). The roles and the giants emit bossOpen, ringLocked, enemySpawned, fieldCleared,
+  bossWarning, bossEscaped, ringFell, bossKilled, enemyHit, enemyKilled (role.ts, index.ts).
+- The contract names the boss as a sender of both: src/sim/contract/README.md l.420 ("It stands in place of
+  every module's own tell and strike events | enemies, boss") and l.457 ("J, boss, and the lords | ...
+  `attackBeat`, `bossBeat`").
+- What the pairing asks of the sender: `attackBeat` with `body` the boss's body id, `attack` the kit card's or
+  the signature's name as src/data/attack-cards.json holds it, `beat` tell, strike or recovery (273, 231 and 10
+  of the 514 lines); `bossBeat` with `moment` the cue's own id (`enemy_la4_great_roc|B179`).
+- The 10 lines on a recovery: B023, B031, B063, B064, B117 (two), B183, B210 (two), B306.
+
+### Not ridden, so UNKNOWN by a ride
+
+The other lines of the middle bosses' rows that the 72 fights did not ask for: enemyHit.body 87 and bossKilled 72
+(nobody struck in the fixture; the events are emitted in src/sim/boss/index.ts, STATED), and bossOpen 6 (the six
+Runners of lands 1, 2, 4, 5, 6, 8 show no opening before they escape).
+
+### The list: the cues of each middle boss that ask an event nothing sends
+
+- LA1 Battlement Gargoyle (Skylord): attackBeat B039 B040 B041 B042 B426 B687; bossBeat B043 B045 B543 B544
+- LA1 Brigand Quarrelmaster (Marksman): attackBeat B020 B021 B022 B023 B027 B427 B431 B538 B539; bossBeat B024
+- LA1 Fox Plunder-Rider (Runner): attackBeat B055 B056 B057 B058 B059 B062 B063 B446 B453 B547 B689; bossBeat B428
+- LA1 Giant Battering Rammer (giant): attackBeat B073 B074 B075 B076 B077
+- LA1 Giant Boar Raider (giant): attackBeat B064 B065 B066 B067 B451
+- LA1 Giant Gargoyle Hound (giant): attackBeat B069 B070 B071 B441; bossBeat B429
+- LA1 Powder-Badger (Bombardier): attackBeat B028 B029 B030 B031 B036 B037 B438 B443 B542; bossBeat B033 B034 B437 B540
+- LA1 Siege-Breaker Ogre (Breaker): attackBeat B011 B012 B013 B014 B019 B445 B503 B521 B525; bossBeat B016 B017 B429 B507
+- LA1 Skull-Banner Warchief (Warlord): attackBeat B046 B047 B048 B049 B050 B054 B705; bossBeat B051 B052
+- LA2 Briar Huntmistress (Marksman): attackBeat B085 B086 B088 B427 B634 B635 B700 B701; bossBeat B087 B428
+- LA2 Giant Barkskin Treant (giant): attackBeat B118 B119 B121; bossBeat B120
+- LA2 Giant Briar Thrall (giant): attackBeat B111 B112 B114 B452 B646
+- LA2 Giant Dire Wolf (giant): attackBeat B115 B116 B117 B441 B647
+- LA2 Hollow Sentinel (Breaker): attackBeat B080 B081 B082 B629 B630 B631 B632 B677 B678; bossBeat B083 B633
+- LA2 Hollowmoon Owl (Skylord): attackBeat B095 B096 B097 B098 B432 B641 B704; bossBeat B489 B642
+- LA2 Reliquary Hart (Runner): attackBeat B105 B106 B107 B108 B643 B645 B697 B701; bossBeat B644
+- LA2 Rotcap Sporemother (Bombardier): attackBeat B089 B090 B091 B092 B093 B636 B637 B638 B639; bossBeat B094
+- LA2 Wolfmother Thane (Warlord): attackBeat B100 B101 B102 B103 B104
+- LA3 Bloodfen Mosquito Queen (Skylord): attackBeat B137 B138 B139 B142 B143 B432; bossBeat B140 B141
+- LA3 Drowned Bell-Captain (Warlord): attackBeat B144 B145 B147 B557 B558 B688; bossBeat B146 B148
+- LA3 Drowned Colossus (Breaker): attackBeat B122 B123 B125 B126 B552 B678; bossBeat B553
+- LA3 Fen Hydra-Spawn (Marksman): attackBeat B127 B128 B129 B131 B700 B701; bossBeat B130
+- LA3 Giant Bog Drowned (giant): attackBeat B154 B155 B156 B563
+- LA3 Giant Marsh Leech (giant): attackBeat B157 B159 B564; bossBeat B158
+- LA3 Giant Mire Troll (giant): attackBeat B160 B161 B162 B452
+- LA3 Marsh-Gas Ferryman (Bombardier): attackBeat B133 B134 B135 B554 B555 B682 B683 B684; bossBeat B132 B136 B437 B556
+- LA3 Toadback Smuggler (Runner): attackBeat B149 B151 B446 B560 B561 B691 B697 B701 B703; bossBeat B150 B152 B153 B559
+- LA4 Cinder Dung-Roller (Bombardier): attackBeat B175 B176 B438 B443 B651 B684 B702; bossBeat B177 B652
+- LA4 Giant Dune Scorpion (Breaker): attackBeat B163 B164 B165 B168 B648 B649 B697; bossBeat B166 B454 B650
+- LA4 Giant Jackal Raider (giant): attackBeat B208 B209 B210 B441
+- LA4 Giant Sand Skitterer (giant): attackBeat B204 B205 B661; bossBeat B203
+- LA4 Giant Sandstone Golem (giant): attackBeat B214 B215 B218 B663; bossBeat B213
+- LA4 Gold-Thief on a Sand Strider (Runner): attackBeat B197 B200 B453 B657 B658 B659 B689 B690; bossBeat B196 B198 B199 B201 B428 B656 B660
+- LA4 Great Roc (Skylord): attackBeat B181 B183 B185 B432 B653 B654 B704; bossBeat B179 B182 B184
+- LA4 Jackal Sun-Archer (Marksman): attackBeat B169 B170 B171 B427 B680 B681 B699 B700 B701; bossBeat B172 B428
+- LA4 Sand-Khan of the Jackals (Warlord): attackBeat B189 B191 B192 B193 B451 B705; bossBeat B190
+- LA5 Avalanche Ettin (Breaker): attackBeat B219 B221 B445 B565 B614 B697; bossBeat B566
+- LA5 Crag Wyvern Matriarch (Skylord): attackBeat B230 B432 B570 B571 B686 B704 B706; bossBeat B231 B232
+- LA5 Draugr Sled-Robber (Runner): attackBeat B453 B576 B577 B617 B697 B701 B703; bossBeat B239 B428
+- LA5 Frostbow Draugr (Marksman): attackBeat B222 B223 B427 B699; bossBeat B224 B225
+- LA5 Giant Frost Draugr (giant): attackBeat B242 B451 B578; bossBeat B241
+- LA5 Giant Glacial Ram (giant): attackBeat B246 B248 B249 B250; bossBeat B247
+- LA5 Giant Snow Stalker (giant): attackBeat B245 B441 B442 B580
+- LA5 Icebound Mortarman (Bombardier): attackBeat B226 B227 B443 B567 B568 B615 B682 B702; bossBeat B228 B569
+- LA5 Mammoth Bull (Warlord): attackBeat B572 B573 B574 B575 B616 B688 B705; bossBeat B233 B236 B237
+- LA6 Ashen Tithe-Rider (Runner): attackBeat B266 B596 B597 B598 B697 B703; bossBeat B267 B268
+- LA6 Basalt Behemoth (Breaker): attackBeat B444 B581 B582 B583 B697 B698; bossBeat B251 B252 B440
+- LA6 Ember Wyrm (Skylord): attackBeat B432 B433 B589 B704; bossBeat B260 B261 B429 B590
+- LA6 Giant Ash Thrall (giant): attackBeat B269 B451 B599 B600
+- LA6 Giant Hellhound (giant): attackBeat B272 B273 B442
+- LA6 Giant Iron Juggernaut (giant): attackBeat B275 B276 B277 B278; bossBeat B429
+- LA6 Marshal of Ruin (Warlord): attackBeat B262 B451 B591 B592 B593 B594 B688; bossBeat B263 B264
+- LA6 Ruin Arbalester (Marksman): attackBeat B253 B427 B431 B679 B681 B699; bossBeat B254
+- LA6 Twin Forge-Wardens (Bombardier): attackBeat B256 B257 B258 B584 B585 B586 B587 B588 B702
+- LA7 Briar Boggart (Breaker): attackBeat B279 B280 B281 B282 B283 B284 B288 B601 B602 B697; bossBeat B285
+- LA7 Death's-Head Moth (Skylord): attackBeat B311 B312 B313 B315 B432 B606 B704; bossBeat B314 B316 B317 B319
+- LA7 Giant Blackthorn Knight (giant): attackBeat B349 B350 B693; bossBeat B613
+- LA7 Giant Gloam Hound (giant): attackBeat B344 B345 B346 B441; bossBeat B347 B611
+- LA7 Giant Redcap Cutthroat (giant): attackBeat B339 B341 B342 B451 B610
+- LA7 Hob Horse-Thief (Runner): attackBeat B329 B330 B332 B333 B338 B446 B453 B609 B701 B703; bossBeat B334 B428
+- LA7 Hollow Herald (Warlord): attackBeat B323 B328 B607 B608 B703; bossBeat B320 B321 B324 B325 B326
+- LA7 Lantern Courtier (Marksman): attackBeat B289 B291 B292 B293 B427 B679 B680 B681; bossBeat B294 B295 B296 B298 B428
+- LA7 Spore Duchess (Bombardier): attackBeat B299 B300 B301 B304 B306 B308 B309 B603 B604 B605; bossBeat B302 B303 B305 B437
+- LA8 Arbiter of Rays (Marksman): attackBeat B363 B364 B365 B366 B367 B372 B667 B679 B699; bossBeat B368 B369 B370
+- LA8 Giant Brazen Eye-Wheel (giant): attackBeat B414 B416 B417 B692
+- LA8 Giant Dawn Lancer (giant): attackBeat B420 B421 B422 B423
+- LA8 Giant Marble Acolyte (giant): attackBeat B410 B411 B412 B451 B676
+- LA8 Gold-Seam Titan (Breaker): attackBeat B355 B356 B357 B362 B444 B664 B665 B697 B698; bossBeat B358 B359 B440 B666
+- LA8 Hierarch of the Host (Warlord): attackBeat B392 B396 B400 B451 B673 B674; bossBeat B393 B394 B395 B397
+- LA8 Seraph of the Long Watch (Skylord): attackBeat B385 B387 B426 B432 B672 B685 B687; bossBeat B386 B388 B389 B391 B437
+- LA8 Smoke-Chain Bearer (Bombardier): attackBeat B373 B374 B375 B376 B379 B382 B383 B670 B671 B702; bossBeat B377 B378 B668 B669
+- LA8 Treasury Chariot (Runner): attackBeat B402 B404 B405 B409 B446 B453 B675 B701; bossBeat B406 B428
+
 ## SOUND 12, the whole test the lead asked for (his mail of 11:34 AM MT), Dec 3, 2026, Mountain Time
 
 No code changed: SOUND 12 stays 4c7f6474 (code 8995eccd); this head adds these lines only. The lead's answer: C's

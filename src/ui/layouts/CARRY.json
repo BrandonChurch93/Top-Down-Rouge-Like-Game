@@ -86,6 +86,9 @@
       "choice_one_fusion"
     ],
     "evolution": [
+      "evolution_m1",
+      "evolution_m2",
+      "evolution_m3",
       "evolution_m4"
     ],
     "pause": [

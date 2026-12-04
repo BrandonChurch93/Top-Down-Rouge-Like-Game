@@ -2,10 +2,10 @@
 // plays, the host's refusal, a held tick, the leaving, a rush cut at a solid, a group that lands once, a
 // summoner's cap. The places and the times are the cards' own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import type { AnyShape } from '../../../../src/sim/contract/index';
+import type { AnyShape, Solid } from '../../../../src/sim/contract/index';
 import { makeHandBed } from '../handbed';
 import { eliteCards, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
-import { half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
+import { half, idByName, makeEliteBed, runOut, start } from './bed';
 
 const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
 const probeBed = makeEliteBed('Houndmaster');
@@ -212,7 +212,9 @@ describe('the elites\' hand', () => {
     expect(past).toBe(false);
   });
 
-  it('a lash clips at solid masonry: the lane laid ends at the solid, the head stops there, and no ground past it is hurt (l.88)', () => {
+  // "Clips at solid masonry" (l.88): the masonry is the walls (l.20, "never at field pillars"; LR71; the
+  // manager's BUILD-31, item 7c: "a Lash or an orb is held back behind a pillar it would pass").
+  it('a lash clips at a wall: the lane laid ends at it, the head stops there, and no ground past it is hurt; a pillar there and the body\'s own way shut clip nothing (l.88, l.20)', () => {
     const heading = 'Chain-Collar Lash, Houndmaster';
     const n = num(heading);
     // The rider stands in the near half of the card's range; the solid stands between him and the lane's end.
@@ -220,6 +222,7 @@ describe('the elites\' hand', () => {
     const wall = half(near + n('reach_L'));
     const lay = (): ReturnType<typeof makeEliteBed> => {
       const bed = makeEliteBed('Houndmaster');
+      bed.state.field.solids = [];
       bed.rider(near, 0);
       return bed;
     };
@@ -243,41 +246,38 @@ describe('the elites\' hand', () => {
     const farOf = (s: AnyShape): number => (s.kind === 'capsule' ? s.x1 + s.r : NaN);
     expect(farOf(open.hazards()[0]!.shape)).toBeCloseTo(n('reach_L'));
     expect(run(open, atOpen)).toMatchObject({ nearHurt: true, pastHurt: true });
-    // A solid in the lane at the lock: the mark on the ground ends at it, and so does the strike.
+    // A solid of a class whose near edge stands on the lane's centre line at `wall`.
+    const solid = (cls: 'wall' | 'pillar'): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', x: wall + half(n('laneWidth_L')), y: 0, r: half(n('laneWidth_L')) } });
+    // A wall in the lane at the lock: the mark on the ground ends at it, and so does the strike.
     const shut = lay();
-    shut.wall = wall;
+    shut.state.field.solids = [solid('wall')];
     const atShut = start(shut, heading);
     expect(farOf(shut.hazards()[0]!.shape)).toBeCloseTo(wall);
     const cut = run(shut, atShut);
     expect(cut).toMatchObject({ nearHurt: true, pastHurt: false });
     // A clipped lash is no shorter card.
     expect(cut.strike).toBe(shut.cards[atShut]!.acts[0]!.strike);
-    // A solid that rises after the lock (the lane was laid whole) stops the head all the same.
+    // A wall that rises after the lock (the lane was laid whole) stops the head all the same.
     const late = lay();
     const atLate = start(late, heading);
-    late.wall = wall;
+    late.state.field.solids = [solid('wall')];
     expect(run(late, atLate)).toMatchObject({ nearHurt: true, pastHurt: false });
+    // A pillar there clips nothing: the lane is laid whole and the ground past it is hurt.
+    const pillar = lay();
+    pillar.state.field.solids = [solid('pillar')];
+    const atPillar = start(pillar, heading);
+    expect(farOf(pillar.hazards()[0]!.shape)).toBeCloseTo(n('reach_L'));
+    expect(run(pillar, atPillar)).toMatchObject({ nearHurt: true, pastHurt: true });
+    // Nor does a thing that stops the body's own way and is no wall: the lash is no body.
+    const way = lay();
+    way.wall = wall;
+    const atWay = start(way, heading);
+    expect(way.host.way(way.e, n('reach_L'), 0)).toBeLessThan(1);
+    expect(farOf(way.hazards()[0]!.shape)).toBeCloseTo(n('reach_L'));
+    expect(run(way, atWay)).toMatchObject({ nearHurt: true, pastHurt: true });
   });
 
-  it('a card that asks a clear line of sight begins only while no solid stands between the body and the rider (l.85, l.283)', () => {
-    for (const [name, heading] of [['Houndmaster', 'Chain-Collar Lash, Houndmaster'], ['Sun-Priestess', 'Sunburst Split-Orb, Sun-Priestess']] as const) {
-      const n = num(heading);
-      const bed = makeEliteBed(name);
-      const at = bed.cards.findIndex((c) => c.heading === heading);
-      const bag = bed.bag();
-      bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
-      const d = half(n('rangeFrom_L') + n('range_L'));
-      bed.rider(d, 0);
-      bed.wall = half(d);
-      bed.step();
-      expect(bed.bag().card, `${heading}: no card behind a solid`).toBe(-1);
-      expect(bed.hazards().length).toBe(0);
-      bed.wall = null;
-      bed.e.pos = { x: 0, y: 0 };
-      bed.step();
-      expect(bed.bag().card, `${heading}: in sight it begins`).toBe(at);
-    }
-  });
+  // The sight of a card (l.85, l.140, l.283, l.338, l.404, l.483): ./sight.test.ts.
 
   it('a root in a rush halts the body where it stands, clears the lane and ends the card into its recovery (l.20)', () => {
     const heading = 'Triple Briar Lunge, Alpha Dire Wolf';

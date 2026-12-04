@@ -40,13 +40,25 @@
 // it the kit's own off form: the treatment the styles give an off state's label (`states.disabled.label`) on
 // the kit's `button.disabled`. A reckoning from the layout and the kit's faces, the measure on a still apart.
 //
+//
+// THE DEAD PLATES (--dead; KIT 9, the lead's order of Dec 3, 2026, 1:31 PM MT). A plate the record calls painted
+// in the off state already (`painted_as`, research/round7/compose/SCHEMA.md l.555) is drawn whole with the dead
+// label's ink on it. The measure is the screens' own (tests/ui/compose-dead.test.ts l.52 to l.70): the plate's
+// middle row of pixels between its caps, every pixel that is whole, the ink against each; the least of them is
+// held to `contrast.disabled`. That test opens a PNG alone and leaves a WebP "to the kit's own measure": this
+// one. `--dead` measures every such plate of the register and compares with the record
+// assets-src/ui-kit/dead.json; `--dead --write` writes the record. The record holds each plate's sha256, so
+// the test (tests/world/kit/ui_kit.dead.test.ts) holds a WebP on a machine with no Pillow too: the same bytes
+// give the same pixels. A dead plate drawn by code has no picture and is named as not measured.
+//
 // It reads no clock and no random number.
 import { spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { decodePng } from './lib/png.mjs';
-import { LAYOUTS, ROOT, SCREENS, build } from './ui_kit.mjs';
+import { LAYOUTS, ROOT, SCREENS, SRC, build } from './ui_kit.mjs';
 
 const STYLES = 'src/data/ui/styles.json';
 const RULES = 'src/data/ui/rules.json';
@@ -302,7 +314,105 @@ export function kitOff(root = ROOT, made = build(root)) {
   return { part: OFF_PART, treatment, ink: ink ? hex(ink) : null, face: face ? hex(face) : null, ratio: ink && face ? ratio(ink, face) : null, floor: rules.contrast.disabled };
 }
 
+/** The record of the dead plates' measure, under assets-src/ui-kit/: written by `--dead --write`, never by hand. */
+export const DEAD = 'dead.json';
+/** The screens' test whose measure this is. */
+const DEAD_RULE = 'tests/ui/compose-dead.test.ts';
+
+/**
+ * The ink against a plate's middle row of pixels between its caps, every pixel that is whole (the screens' own
+ * measure of a dead plate). `middle` is the middle one of the ratios in order.
+ * @param {{ width: number, height: number, data: Uint8Array }} img
+ * @param {[number, number]} caps the plate's caps, left and right, in pixels
+ * @param {number[]} ink
+ * @returns {{ row: number, pixels: number, least: number | null, middle: number | null, most: number | null }}
+ */
+export function deadRow(img, caps, ink) {
+  const y = Math.floor(img.height / 2);
+  const seen = [];
+  for (let x = caps[0]; x < img.width - caps[1]; x += 1) {
+    const i = (y * img.width + x) * 4;
+    if (img.data[i + 3] === BYTE) seen.push(ratio(ink, [img.data[i], img.data[i + 1], img.data[i + 2]]));
+  }
+  seen.sort((a, b) => a - b);
+  const at = (n) => (seen.length ? seen[n] : null);
+  return { row: y, pixels: seen.length, least: at(0), middle: at(seen.length >> 1), most: at(seen.length - 1) };
+}
+
+/**
+ * Every plate of the register painted in the off state already, measured: the dead label's ink on its middle row.
+ * @returns {{ state: string, treatment: string, ink: string | null, floor: number, rule: string, rows: Record<string, object>, not_measured: { part: string, why: string }[] }}
+ */
+export function deadPlates(root = ROOT, made = build(root)) {
+  const st = readJson(join(root, STYLES));
+  const rules = readJson(join(root, RULES));
+  const treatment = st.states[OFF_STATE]?.label;
+  const t = st.treatments[treatment] ?? {};
+  const [ink] = coloursOf(t.color ?? t.fill ?? '');
+  // `painted_as` stands in the record's row (assets-src/ui-kit/kit.json); the register's row of a picture does not carry it.
+  const kit = readJson(join(root, SRC, 'kit.json')).rows;
+  const rows = {};
+  const not = [];
+  for (const [part, row] of Object.entries(made.register.parts).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (kit[part]?.painted_as !== OFF_STATE) continue;
+    const bytes = made.files.get(row.file);
+    const head = { file: row.file, sha256: createHash('sha256').update(bytes).digest('hex'), size: row.size, caps: row.caps ?? [0, 0] };
+    const img = ink ? pixels(Buffer.from(bytes), row.file) : null;
+    rows[part] = img === null ? { ...head, least: null, why: ink ? 'a WebP, and python3 with Pillow is not on this machine' : `the styles give the state ${OFF_STATE} no label's ink` } : { ...head, ...deadRow(img, head.caps, ink) };
+  }
+  for (const [part, row] of Object.entries(made.register.by_code).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (row.painted_as === OFF_STATE) not.push({ part, why: `drawn by code (${row.kind}): no picture; its face is laid at a share of its alpha over what stands under it, so its ground is the screen's, not the kit's` });
+  }
+  return { state: OFF_STATE, treatment, ink: ink ? hex(ink) : null, floor: rules.contrast.disabled, rule: DEAD_RULE, rows, not_measured: not };
+}
+
+/**
+ * What is wrong between the record and the tree as it stands: a plate with no row or a row with no plate, a row
+ * of other bytes, another ink or floor, a least ratio under the floor, a live measure that is not the record's.
+ * A plate that cannot be read here (`least` null in `live`) is held by the record's sha256 alone.
+ * @param {ReturnType<typeof deadPlates>} live
+ * @param {any} record
+ */
+export function deadFaults(live, record) {
+  const faults = [];
+  const near = (a, b) => Math.abs(a - b) < 1 / 100; // two ratios told apart at the second place, as they are printed
+  if (record === null || typeof record !== 'object' || typeof record.rows !== 'object') return [`${SRC}/${DEAD} is not there or holds no rows (node pipeline/art/ui_kit.contrast.mjs --dead --write)`];
+  if (Object.keys(live.rows).length === 0) faults.push(`no plate of the register is painted as ${live.state}: nothing is measured`);
+  if (record.ink !== live.ink) faults.push(`the dead label's ink is ${live.ink}, and the record was measured with ${record.ink}`);
+  if (record.floor !== live.floor) faults.push(`contrast.disabled is ${live.floor}, and the record holds ${record.floor}`);
+  for (const part of Object.keys(record.rows)) if (!live.rows[part]) faults.push(`${part}: a row of the record, and no plate of the register painted as ${live.state}`);
+  for (const [part, now] of Object.entries(live.rows)) {
+    const held = record.rows[part];
+    if (!held) { faults.push(`${part}: a plate painted as ${live.state} with no row of the record`); continue; }
+    if (held.sha256 !== now.sha256) { faults.push(`${part}: ${now.file} is not the file the record measured (sha256)`); continue; }
+    if (held.caps?.[0] !== now.caps[0] || held.caps?.[1] !== now.caps[1]) faults.push(`${part}: the caps are ${now.caps}, and the record measured between ${held.caps}`);
+    if (typeof held.least !== 'number' || !(held.pixels > 0)) { faults.push(`${part}: the record holds no measure`); continue; }
+    if (held.least < live.floor) faults.push(`${part}: the dead ink reads ${held.least.toFixed(2)} to 1 at the least on its plate, under contrast.disabled ${live.floor}`);
+    if (now.least !== null && (now.pixels !== held.pixels || !near(now.least, held.least) || !near(now.middle, held.middle) || !near(now.most, held.most))) faults.push(`${part}: measured here ${now.pixels} pixels, ${now.least.toFixed(2)}, ${now.middle.toFixed(2)}, ${now.most.toFixed(2)}; the record holds ${held.pixels}, ${held.least.toFixed(2)}, ${held.middle.toFixed(2)}, ${held.most.toFixed(2)}`);
+  }
+  return faults;
+}
+
+function dead(argv) {
+  const live = deadPlates();
+  const path = join(ROOT, SRC, DEAD);
+  const two = (n) => n.toFixed(2);
+  for (const [part, r] of Object.entries(live.rows)) console.log(`ui kit dead plate: ${part} (${r.file}): ${r.least === null ? `not measured: ${r.why}` : `${live.treatment} ${live.ink} on its middle row, ${r.pixels} pixels: least ${two(r.least)}, middle ${two(r.middle)}, most ${two(r.most)} to 1 ${r.least >= live.floor ? 'PASS' : 'MISS'}`} (disabled ${live.floor})`);
+  for (const n of live.not_measured) console.log(`ui kit dead plate: ${n.part}: not measured: ${n.why}`);
+  if (argv.includes('--write')) {
+    const unread = Object.entries(live.rows).filter(([, r]) => r.least === null);
+    if (unread.length) { console.log(`ui kit dead plates: not written: ${unread.map(([p]) => p).join(', ')} not measured`); process.exitCode = 1; return; }
+    const note = `Written by \`node pipeline/art/ui_kit.contrast.mjs --dead --write\`; never by hand. Every plate of the register painted in the off state already (\`painted_as\`), and the dead label's ink on it by the screens' own measure (${DEAD_RULE}): the plate's middle row of pixels (\`row\`) between its caps, every whole pixel, the WCAG ratio of the ink against each; least, middle and most. The ink is styles.json's treatment of \`states.${OFF_STATE}.label\`, the floor rules.json's \`contrast.disabled\`. The sha256 is the shipped file's: tests/world/kit/ui_kit.dead.test.ts holds the record to the files as they stand.`;
+    writeFileSync(path, `${JSON.stringify({ note, ...live }, null, 2)}\n`);
+  }
+  const faults = deadFaults(live, existsSync(path) ? readJson(path) : null);
+  for (const f of faults) console.log(`ui kit dead plates: FAULT ${f}`);
+  console.log(`ui kit dead plates: ${Object.keys(live.rows).length} plates painted as ${live.state}, ${Object.values(live.rows).filter((r) => r.least !== null).length} measured here, ${live.not_measured.length} by code not measured; ${faults.length} faults against ${SRC}/${DEAD}`);
+  if (faults.length) process.exitCode = 1;
+}
+
 function main(argv) {
+  if (argv.includes('--dead')) { dead(argv); return; }
   const screens = argv.filter((a) => !a.startsWith('--'));
   const { words: all, floors } = wordsOf(ROOT, screens.length ? screens : SCREENS);
   const words = all.filter((w) => w.seen);

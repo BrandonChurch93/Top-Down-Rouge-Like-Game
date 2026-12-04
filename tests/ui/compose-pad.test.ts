@@ -9,6 +9,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const NEAR = 6; // digits a place in the window is held to
 function composed(file: LayoutFile, family: Family) {
@@ -59,5 +60,5 @@ describe('the room a word keeps free left and right', () => {
     }
     expect(seen).toBeGreaterThan(0);
     console.log(`compose-pad: ${seen} words of a screen's own elements keep a room`);
-  });
+  }, patience('padEveryWord'));
 });

@@ -10,7 +10,7 @@
 import { AlphaFilter, Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
 import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
-import type { SimEvent, State } from '../../sim/contract/index';
+import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
@@ -19,7 +19,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame } from '../../world/index';
-import { groundAlphaMax, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, groundAlphaMax, groundShownAt, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { inMark, shotClearL } from './in-mark';
@@ -36,6 +36,22 @@ export const GROUND_LAYER = 'ground looks';
 /** True for an item of the list that is laid in the ground looks' layer. */
 function isGroundLook(it: DrawItem): boolean {
   return it.kind === 'shape' && isGroundShape(it.look);
+}
+
+/**
+ * Whether the ground looks' layer is shown once at the most (the game, always) or its parts are laid plainly
+ * at the strengths they asked, as a view with no such layer lays them.
+ */
+let groundCapped = true;
+
+/**
+ * For a dev page's and a test's red control (dev/ground-cap.mjs: "the layer off reads over the cap"; the
+ * lead's order of Dec 3, 2026, 2:51 PM MT): false lays the ground looks plainly, in their own box still, so
+ * that what they are laid at can be measured apart from the rest of the picture; true is the game's.
+ * Nothing of the game calls it.
+ */
+export function setGroundCapped(on: boolean): void {
+  groundCapped = on;
 }
 
 /** No list: between two pictures nothing is being laid. */
@@ -117,6 +133,9 @@ interface Layer {
   head?: Turn;
   /** Whether the picture being laid has opened its ground looks' layer yet. */
   grounded: boolean;
+  /** Of the ground looks' layer: its one filter, and whether it is on the layer now (groundCapped). */
+  cap?: AlphaFilter;
+  capped?: boolean;
 }
 
 function makeLayer(most = 0): Layer {
@@ -137,13 +156,15 @@ export class LevelView implements LevelScene {
   private readonly dynamic = new Map<string, GraphicsContext>();
   private width = 0;
   private height = 0;
+  /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
+  private endGate = -1;
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
@@ -152,6 +173,7 @@ export class LevelView implements LevelScene {
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
+    heightPx: 0,
     now: 0,
   };
   /** The wash's gate (wash.ts), one for both layers: a layer is drawn whole before the other. */
@@ -266,13 +288,14 @@ export class LevelView implements LevelScene {
   }
 
   /**
-   * The word of the player's `flashing`, for the painters (`sink.flashing`; kit/REQUESTS.md, the marks'
-   * painter's row of update 17); null takes it back. Handed by the one who shows the scene, as the palette
-   * is. Not in the contract of the scene yet.
+   * The word of the player's `flashing` (src/contracts/level-scene.ts, setFlashing): for the painters
+   * (`sink.flashing`; kit/REQUESTS.md, the marks' painter's row of update 17) and for the list (model.ts,
+   * setFlashing: which body carries a flash, and the knight's capped pulse); null takes it back. Handed by
+   * the one who shows the scene, as the palette is. A word that is none of the setting's three throws.
    */
   setFlashing(word: string | null): void {
+    this.model.setFlashing(word);
     if (word === null) delete this.sink.flashing;
-    else if (word === '') throw new Error('The flashing is a word of the setting flashing, got an empty one');
     else this.sink.flashing = word;
   }
 
@@ -291,6 +314,28 @@ export class LevelView implements LevelScene {
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
     this.sink.now = state.clock.tick + alpha;
+    // After the run's end the world stands, and `now` with it; the gate counts on (kit/REQUESTS.md R79; the
+    // lead's ruling of Dec 3, 2026, 12:58 PM MT: "sink.now stands with the world; the fall is timed apart by
+    // ONE new optional field on the sink, sinceEnd ... the gate's ticks since the run's end, absent while
+    // the run lives"). The end's own gate tick is the rules': the checkpoint `end` of the state's log
+    // (src/sim/field/index.ts, endRun), so a state this view never saw a tick of says the same.
+    // PICK (the ruling counts in the gate's ticks and names no share between two): the share between two
+    // steps is added, as `now` has it, so a fall moves at every picture. To undo: `+ alpha` here.
+    // PICK (a state made by hand may hold an end and no checkpoint of it): counted then from the gate's
+    // tick at which this view first drew that end. To undo: the three lines of `endGate`.
+    if (state.run.end === null) {
+      this.endGate = -1;
+      delete this.sink.sinceEnd;
+    } else {
+      const at = endGateTick(state);
+      if (at === undefined && this.endGate < 0) this.endGate = state.run.gateTick;
+      this.sink.sinceEnd = state.run.gateTick - (at ?? this.endGate) + alpha;
+    }
+    // The run's cap row (kit/REQUESTS.md R77).
+    // PICK (R77 names "the word of src/core/window.ts"; the scene is handed no window, only its size in
+    // pixels): the rules' own word of it, the row the window rule chose at the run's start and kept to
+    // its end (src/sim/contract/types.ts, CapRow), the same three words. To undo: a word handed by the app.
+    this.sink.capRow = state.meta.capRow.name;
     this.fade(state, alpha);
     this.lay(this.world, this.model.list(state, alpha));
   }
@@ -353,6 +398,7 @@ export class LevelView implements LevelScene {
     this.sink.pixelL = 1 / k;
     // The window's width in the same pixels (kit/REQUESTS.md R47).
     this.sink.widthPx = this.width;
+    this.sink.heightPx = this.height;
     // The shake is the drawing's own (work/CAMERA.md rule 8): the picture moved and rolled about its centre.
     const shake = this.model.shake;
     if (shake.amplitudeL === 0) {
@@ -410,12 +456,18 @@ export class LevelView implements LevelScene {
     if (!ground) {
       ground = makeLayer(groundAlphaMax());
       ground.box.label = GROUND_LAYER;
-      ground.box.filters = [new AlphaFilter({ alpha: ground.most, resolution: 'inherit', antialias: 'inherit' })];
+      // Shown at the cap's floor on a screen's channel, never at a strength a screen rounds up over it
+      // (kinds.ts, groundShownAt). A part's own strength stays its share of the cap itself (`most`).
+      ground.cap = new AlphaFilter({ alpha: groundShownAt(), resolution: 'inherit', antialias: 'inherit' });
       ground.head = this.makeTurn();
       layer.ground = ground;
     }
     if (layer.grounded) return ground;
     layer.grounded = true;
+    if (ground.capped !== groundCapped) {
+      ground.capped = groundCapped;
+      ground.box.filters = groundCapped ? [ground.cap!] : null;
+    }
     ground.used = 0;
     ground.pictures = 0;
     const box = layer.box;
@@ -549,7 +601,7 @@ export class LevelView implements LevelScene {
     if (layer.most > 0) {
       // In the ground looks' layer: no wash, and the part's strength over the most the layer is shown at.
       mark = 0;
-      alpha = Math.min(1, alpha / layer.most);
+      if (groundCapped) alpha = Math.min(1, alpha / layer.most);
     }
     let g = layer.parts[layer.used];
     if (!g) {
@@ -595,7 +647,7 @@ export class LevelView implements LevelScene {
     // ground look's picture that adds light (`add`) is laid in the layer with the others, so it adds to the
     // layer and not to the ground, and the whole stays under the most. It is fainter than it was laid
     // alone on the ground. To undo: lay a picture with `add` in the picture's own layer (`this.world`).
-    if (layer.most > 0) alpha = Math.min(1, alpha / layer.most);
+    if (layer.most > 0 && groundCapped) alpha = Math.min(1, alpha / layer.most);
     const at = layer.used;
     let g = layer.parts[at];
     if (!g) {
@@ -675,6 +727,8 @@ export class LevelView implements LevelScene {
 
   reset(): void {
     this.model.reset();
+    this.endGate = -1;
+    delete this.sink.sinceEnd;
     this.hide(this.world, 0);
     this.world.shown = 0;
     this.world.pictures = 0;

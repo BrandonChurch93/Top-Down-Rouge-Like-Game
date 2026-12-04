@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-gargoyle-hound",
+ "topL": 0.4693,
+ "at": "body-la1-gargoyle-hound/edge-hit-1 as it is packed",
+ "posesL": 0.4687,
+ "framesL": 0.4693,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}

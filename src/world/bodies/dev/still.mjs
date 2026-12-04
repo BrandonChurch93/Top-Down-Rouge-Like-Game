@@ -26,9 +26,19 @@
 //   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
 //                          while it attacks (else he rides his slow round, and no elite of LA1.1 catches him); the run is
 //                          then started with the contract's test switch keptAlive (RunStart, R11): he does not die
+//                          and, while no painted elite lives and a fight's ring holds a giant or a boss, he rides at
+//                          it, so that the fight is won and the level goes on to its later elites
 //   --cross                as --meet, and with the elite of --part he stands through its tell, rides off along the
 //                          line from it through its strike and stands through its recovery, so that a pair that is
 //                          cut in twice finds him in range for its second cut (ENEMIES-behaviours.md l.141, l.147)
+//   --frozen 100           instead of the stills: the run from its start with the starter that chills (--starter, the
+//                          Longbow where none is given), the page's rider kept alive (--meet: the meeting rider); ride to that second, then on to
+//                          the first painted body the rules hold frozen well inside the view: a still with the painter on
+//                          (the ice block) and one with it off (frozen-<window>-<on|off>.png); and the strips of each
+//                          body alone: walking, frozen, frozen and hit, a hit under each word of `flashing`
+//                          (strip-<window>-<short>-ice-<zoom>x.png), and each elite as a veteran with the ring as the
+//                          window hands itself after BUILD-31 8 (a) and by the width alone (…-ring-<ruled|letter>-…);
+//                          FROZEN.json
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -79,6 +89,7 @@ let failed = false;
 const facts = [];
 const deaths = [];
 const acts = [];
+const frozen = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 try {
@@ -107,6 +118,64 @@ try {
         const p = await page.evaluate(([x]) => window.bodiesDev.rideTo(x), [sec]);
         console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}`);
       }
+      await context.close();
+      continue;
+    }
+    if (typeof a.frozen === 'string') {
+      // The ice block (BUILD-31, 8 (d)), the veteran ring by the screen (8 (a)) and the hit under `flashing`.
+      // The run again from its start with the starter that chills (the Longbow: GAME-PLAN-systems.md l.147,
+      // `Chill` from rank 1; at status_chill_stacks_to_freeze stacks the rules freeze the body, l.175), the
+      // page's rider kept alive (his round, or with --meet towards an elite): the rules themselves freeze a
+      // body, the page sets no flag in the level.
+      const from = Number(a.frozen);
+      const within = typeof a.within === 'string' ? Number(a.within) : 240;
+      const only = typeof a.part === 'string' ? a.part : null;
+      const starter = typeof a.starter === 'string' ? a.starter : 'longbow';
+      // the cap row of the window (LR515: the judged windows' rows), which the page hands a strip's sink with the
+      // width and the height; in the level the scene's own sink says height and row since T34's main (R77), and
+      // the page hands nothing there (its runs are all of the row `computer`, and the level names no veteran)
+      const capRow = name === 'wide' ? 'computer' : name === 'ipad' ? 'ipad' : 'phone';
+      const win = { widthPx: width, heightPx: height, capRow };
+      await page.evaluate(([s, st, r]) => { window.bodiesDev.ride(r); window.bodiesDev.startRun('computer', s, true, st); }, [seed, starter, MEET ? 'meet' : 'round']);
+      await page.evaluate((sec) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, from);
+      // a few ticks into its Freeze, so that the still is of ice that stands
+      const INTO = 6;
+      const found = await page.evaluate(([w, i, p]) => window.bodiesDev.rideToFrozen(w, i, p ?? undefined), [within, INTO, only]);
+      if (!found) { failed = true; console.error(`bodies still: ${name}: the rules froze no painted body${only ? ` of ${only}` : ''} well inside the view within ${within} s of second ${from} (starter ${starter})`); }
+      else {
+        for (const mode of ['on', 'off']) {
+          const shot = await page.evaluate(([m, id]) => { window.bodiesDev.paint('on'); window.bodiesDev.show(0); const at = window.bodiesDev.where(id); window.bodiesDev.paint(m); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); return { url, laid, at }; }, [mode, found.id]);
+          const file = `${OUT}/frozen-${name}-${mode}.${STILL_KIND}`;
+          frozen.push({ file, window: name, width, height, capRow, seed, starter, rider: MEET ? 'meet' : 'round', keptAlive: true, tick: found.tick, clockS: found.clockS, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, frozenUntilTick: found.until, frozenInView: found.frozenInView, at: shot.at, pxPerL: found.pxPerL, laid: shot.laid, sha256: save(file, shot.url) });
+        }
+        console.log(`bodies still: ${name}: the rules hold ${found.part} (${found.form}, id ${found.id}) frozen at tick ${found.tick} (to tick ${found.until}); ${found.frozenInView} frozen in the view; ${found.pxPerL.toFixed(2)} px a L`);
+      }
+      // the strips, each body alone at this window's px a L: the body as it walks, frozen, frozen and hit, then
+      // a hit under each word of `flashing` (on, reduced, off)
+      const pxPerL = found ? found.pxPerL : (await page.evaluate(() => window.bodiesDev.rideTo(0))).pxPerL;
+      const all = await page.evaluate(() => window.bodiesDev.bodies);
+      for (const { id, part, elite, clips } of all) {
+        const short = part.replace(/^body-[a-z0-9]+-/, '');
+        const walk = clips.moveStarts.length > 1 ? clips.moveStarts[1] / 2 : clips.move / 2;
+        const moments = [{ walk }, { walk, frozen: true }, { hit: 0, frozen: true }, { hit: 0 }, { hit: 0, flashing: 'reduced' }, { hit: 0, flashing: 'off' }];
+        for (const zoom of [1, 4]) {
+          const st = await page.evaluate(([m, px, z, g, b, w]) => window.bodiesDev.strip(m, px, z, g, 1, b, false, w), [moments, pxPerL, zoom, GROUND, part, win]);
+          const file = `${OUT}/strip-${name}-${short}-ice-${zoom}x.${STILL_KIND}`;
+          frozen.push({ file, window: name, body: id, part, elite, width: st.width, height: st.height, pxPerL, zoom, strip: 'ice', moments, frames: st.frames, shapes: st.shapes, sha256: save(file, st.url) });
+        }
+        if (!elite) continue;
+        // the veteran ring: as the window hands itself after the ruling (width, height, row), and by the width
+        // alone as before it (the letter of LR202)
+        const vet = [{ walk }, { walk: walk + clips.move / 2 }];
+        for (const [label, w] of [['ruled', win], ['letter', width]]) {
+          for (const zoom of [1, 4]) {
+            const st = await page.evaluate(([m, px, z, g, b, ww]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, ww), [vet, pxPerL, zoom, GROUND, part, w]);
+            const file = `${OUT}/strip-${name}-${short}-ring-${label}-${zoom}x.${STILL_KIND}`;
+            frozen.push({ file, window: name, body: id, part, elite, veteran: true, hands: w, width: st.width, height: st.height, pxPerL, zoom, strip: `ring-${label}`, moments: vet, frames: st.frames, sha256: save(file, st.url) });
+          }
+        }
+      }
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
     }
@@ -257,7 +326,8 @@ try {
     await context.close();
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-  if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
+  if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
+  else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
   else if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
   else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   console.log(`bodies still: ${version}, ${drawing}`);

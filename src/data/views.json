@@ -4204,6 +4204,18 @@
       "recipe relic": 2
     }
   },
+  "composeDefaults": {
+    "defaults": {
+      "line_height": {
+        "alsoRaw": "wrapping inside the box (less `pad`) for more, `line-height` 1.2 unless given. This will not change.",
+        "raw": "default 1.2",
+        "value": 1.2
+      }
+    },
+    "order": [
+      "line_height"
+    ]
+  },
   "courtyardPillars": {
     "centre": {
       "x_L": 0,
@@ -6315,6 +6327,227 @@
     },
     "setting": "land_rule_damage_share"
   },
+  "landRuleTargets": {
+    "levels": {
+      "from": 4,
+      "raw": "The table gives starting settings for levels 4 to 10.",
+      "to": 10
+    },
+    "lowLevels": {
+      "cap": 1,
+      "from": 1,
+      "raw": "Levels 1 to 3 use a cap of one across the land",
+      "to": 3
+    },
+    "order": [
+      "Briar Snags",
+      "Lingering Bile",
+      "Sand Ridges",
+      "Shatter Shards",
+      "Cinder Fall",
+      "Fae Glamour",
+      "Geometric Formation"
+    ],
+    "review": {
+      "acolyteFirstHookShare": {
+        "max": 45,
+        "min": 25,
+        "raw": "crediting only that member's first Hook (starting target 25 to 45%)"
+      },
+      "droughtS": {
+        "raw": "repeated droughts over 30 s while carriers are present",
+        "value": 30
+      },
+      "sampleLevels": {
+        "levels": [
+          4,
+          7,
+          10
+        ],
+        "raw": "full portrait runs on levels 4, 7 and 10"
+      }
+    },
+    "rules": {
+      "Briar Snags": {
+        "cap": "LandRule.BriarSnagsCap",
+        "rule": "Briar Snags",
+        "shares": [
+          {
+            "max": 70,
+            "min": 50,
+            "of": "completed carrier attack sequences",
+            "raw": "50 to 70% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 7,
+            "min": 4,
+            "of": null,
+            "raw": "4 to 7"
+          }
+        ]
+      },
+      "Cinder Fall": {
+        "cap": "LandRule.CinderFallCap",
+        "rule": "Cinder Fall",
+        "shares": [
+          {
+            "max": 35,
+            "min": 20,
+            "of": "completed carrier attacks linked to a visible death pulse",
+            "raw": "20 to 35% of completed carrier attacks linked to a visible death pulse"
+          },
+          {
+            "max": 65,
+            "min": 45,
+            "of": "actual carrier deaths show it",
+            "raw": "45 to 65% of actual carrier deaths show it"
+          }
+        ],
+        "starts": [
+          {
+            "max": 6,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 6"
+          }
+        ]
+      },
+      "Fae Glamour": {
+        "cap": "LandRule.FaeGlamourCap",
+        "rule": "Fae Glamour",
+        "shares": [
+          {
+            "max": 50,
+            "min": 30,
+            "of": "completed carrier attacks release from the copy's position",
+            "raw": "30 to 50% of completed carrier attacks release from the copy's position"
+          }
+        ],
+        "starts": [
+          {
+            "max": 8,
+            "min": 4,
+            "of": "copy starts",
+            "raw": "4 to 8 copy starts"
+          },
+          {
+            "max": 5,
+            "min": 3,
+            "of": "shifted releases",
+            "raw": "3 to 5 shifted releases"
+          }
+        ]
+      },
+      "Geometric Formation": {
+        "cap": "LandRule.GeometricFormationCap",
+        "rule": "Geometric Formation",
+        "shares": [
+          {
+            "max": 85,
+            "min": 65,
+            "of": "completed Cantor/Lancer attacks use the grid",
+            "raw": "65 to 85% of completed Cantor/Lancer attacks use the grid"
+          },
+          {
+            "max": 85,
+            "min": 65,
+            "of": "Acolyte file requests enter as files",
+            "raw": "65 to 85% of Acolyte file requests enter as files"
+          }
+        ],
+        "starts": [
+          {
+            "max": 8,
+            "min": 4,
+            "of": null,
+            "raw": "4 to 8"
+          }
+        ]
+      },
+      "Lingering Bile": {
+        "cap": "LandRule.LingeringBileCap",
+        "rule": "Lingering Bile",
+        "shares": [
+          {
+            "max": 60,
+            "min": 40,
+            "of": "completed carrier attack sequences",
+            "raw": "40 to 60% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 5,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 5"
+          }
+        ]
+      },
+      "Sand Ridges": {
+        "cap": "LandRule.SandRidgesCap",
+        "rule": "Sand Ridges",
+        "shares": [
+          {
+            "max": 60,
+            "min": 40,
+            "of": "completed carrier attack sequences",
+            "raw": "40 to 60% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 5,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 5"
+          }
+        ]
+      },
+      "Shatter Shards": {
+        "cap": "LandRule.ShatterShardsCap",
+        "rule": "Shatter Shards",
+        "shares": [
+          {
+            "max": 60,
+            "min": 40,
+            "of": "completed carrier attack sequences",
+            "raw": "40 to 60% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 5,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 5"
+          }
+        ]
+      }
+    }
+  },
+  "lineBreakRules": {
+    "little": [
+      "a",
+      "an",
+      "and",
+      "at",
+      "but",
+      "by",
+      "for",
+      "in",
+      "of",
+      "on",
+      "or",
+      "the",
+      "to"
+    ],
+    "sentenceKeys": [
+      "run.teach.first_chest"
+    ]
+  },
   "lordFights": {
     "file": "game-plan/ENEMIES-lords.md",
     "lords": {
@@ -6725,6 +6958,3073 @@
         }
       }
     }
+  },
+  "minutePattern": {
+    "clauses": [
+      {
+        "name": "Slot order and eligibility",
+        "raw": "Each plus sign adds a slot in left-to-right order. Within a slot, try alternatives left-to-right, preferring roles not scheduled in the previous active block; if none qualifies, retry in written order. Exclude roles without a local roster body, roles not yet taught and a role already chosen earlier in the row. Do not choose the same support (Splitter, Summoner or War Banner) in consecutive blocks. An empty required slot tries an eligible unused Pack Flanker and then Swarmer; once both are already chosen or ineligible, leave it empty. An optional slot with no safe eligible body stays empty. Previously living bodies retain their scripts but do not count as new arrivals. No boss or elite preview alone makes a role eligible."
+      },
+      {
+        "name": "Lesson slots",
+        "raw": "`Lesson A` means the first new regular role in that level's first-meeting entry (Pack Flanker on level 1, because minute zero teaches Swarmer); `Lesson B` means the second. The lesson slot itself may debut that role, never a different untaught one. An event-only lesson does not fill a regular slot. The 18 s `lesson_beat_s` reserves the new role's first display and at most one active warning of that new role, with a familiar Swarmer as its only companion. A timed elite still arrives but cannot steal that first tell place or debut another unlearned move during the beat. A proper elite preview uses its own larger silhouette and full warning. Recolours wait until the plain variant's introductory beat ends."
+      },
+      {
+        "name": "Share accounting",
+        "raw": "Resolve the ordered role slots before choosing the matching balance profile. Then zero any slot a scripted event replaces and renormalize the remaining shares without sliding a later slot into an earlier weight. If no slot remains, pause ordinary arrivals until a legal slot opens. Scheduled bosses, elites, Plunderer and scripted formations use their own clocks; only ordinary wave arrivals earn against these shares. Prior arrivals, summoned adds and split children do not debit these slots. After scaling, for each ordinary arrival pick the eligible slot with the greatest owed count: its normalized share times the next total arrival count in this phase, minus its arrivals so far. Break ties by slot order. When a role's next placement has no legal spawn point, try the next owed legal slot and carry the deficit; if none works, wait. Reset counts at a minute change or when the eligible mix changes."
+      },
+      {
+        "name": "Event-only lessons",
+        "raw": "Crow Sweep on LA1 level 5 and Plunderer on its first levels use their first eligible formation or gold-event time from `BALANCE.md`, not forced entry at minute 1. At that time reserve the same isolated `lesson_beat_s` and only familiar Swarmer pressure. If the start is obstructed, wait for the next safe tick in that event window. Subsequent encounters use the ordinary event clock and the eligible role cap, not a new level lesson."
+      },
+      {
+        "name": "Escalation",
+        "raw": "Start each segment with room to cut an arc. Approach each boss on the densest safe known pairing of the segment, then relax for the rebuild minute. In a new land, bold new art appears without losing the silhouettes of the prior lesson. Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10. An event-only flock or fleeing loot target takes one role place while active. Do not repeat the same support role in consecutive blocks, even if both slots would be allowed; its absence is part of the rhythm."
+      }
+    ],
+    "columns": [
+      {
+        "lengthS": 600,
+        "lengthSetting": "level_length_s",
+        "levels": {
+          "from": 1,
+          "to": 9
+        },
+        "name": "600 s run (levels 1 to 9)"
+      },
+      {
+        "lengthS": 900,
+        "lengthSetting": "lord_level_length_s",
+        "levels": {
+          "from": 10,
+          "to": 10
+        },
+        "name": "900 s run (level 10)"
+      }
+    ],
+    "emptyRequiredSlot": [
+      "Pack Flanker",
+      "Swarmer"
+    ],
+    "lessons": [
+      "Lesson A",
+      "Lesson B"
+    ],
+    "roles": [
+      "Swarmer",
+      "Pack Flanker",
+      "Heavy Shieldbearer",
+      "Telegraphed Charger",
+      "Skirmisher",
+      "Sapper",
+      "Splitter",
+      "Summoner",
+      "War Banner",
+      "Flier",
+      "Burrower",
+      "Plunderer"
+    ],
+    "rows": [
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "Loose",
+                  "stream; settle into reach and follow experience drops"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Loose Swarmer stream; settle into reach and follow experience drops.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "Loose",
+                  "stream; settle into reach and follow experience drops"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Same.",
+            "sameAs": "600 s run (levels 1 to 9)"
+          }
+        ],
+        "clock": "0:00",
+        "startS": 0
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": "Lesson A",
+                        "role": null,
+                        "written": "Lesson A"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Lesson A or Pack Flanker",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Lesson A or Pack Flanker + Swarmer.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Pack Flanker + Swarmer.",
+            "sameAs": null
+          }
+        ],
+        "clock": "1:00",
+        "startS": 60
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "Return to the normal pursuit pair after the lesson"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Pack Flanker. Return to the normal pursuit pair after the lesson.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "alternate approach edges"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Pack Flanker; alternate approach edges.",
+            "sameAs": null
+          }
+        ],
+        "clock": "2:00",
+        "startS": 120
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "In three-boss levels, this is first peak until the 210 s boss"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": "Lesson B",
+                        "role": null,
+                        "written": "Lesson B"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Lesson B or Skirmisher or Sapper",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Lesson B or Skirmisher or Sapper + Swarmer. In three-boss levels, this is first peak until the 210 s boss.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "make the rider leave a settled line"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Skirmisher or Sapper",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Skirmisher or Sapper + Swarmer; make the rider leave a settled line.",
+            "sameAs": null
+          }
+        ],
+        "clock": "3:00",
+        "startS": 180
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "In two-boss levels, this is first peak"
+                ],
+                "rules": [
+                  {
+                    "rule": "afterLessonBeat",
+                    "slot": 3,
+                    "words": "after the lesson beat"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      }
+                    ],
+                    "known": false,
+                    "optional": true,
+                    "raw": "optional Skirmisher or Sapper",
+                    "words": [
+                      "optional"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Pack Flanker + optional Skirmisher or Sapper after the lesson beat. In two-boss levels, this is first peak.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "first peak"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy Shieldbearer"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Heavy Shieldbearer or Skirmisher",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Heavy Shieldbearer or Skirmisher + Pack Flanker, first peak.",
+            "sameAs": null
+          }
+        ],
+        "clock": "4:00",
+        "startS": 240
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": {
+                  "ifScheduled": false,
+                  "words": "first boss then"
+                },
+                "levels": {
+                  "from": 1,
+                  "to": 2
+                },
+                "notes": [
+                  "rebuild"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Flanker"
+                      }
+                    ],
+                    "known": true,
+                    "optional": false,
+                    "raw": "known Heavy or Flanker",
+                    "words": [
+                      "known"
+                    ]
+                  }
+                ]
+              },
+              {
+                "boss": null,
+                "levels": {
+                  "from": 3,
+                  "to": 9
+                },
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "scheduledElite",
+                    "words": "and a scheduled elite within the wave"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Heavy or Flanker",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "In levels 1 and 2 first boss then Swarmer + known Heavy or Flanker rebuild. In levels 3 to 9 Swarmer + Heavy or Flanker and a scheduled elite within the wave.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": {
+                  "ifScheduled": false,
+                  "words": "First boss, then"
+                },
+                "levels": null,
+                "notes": [
+                  "rebuild"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Flanker"
+                      }
+                    ],
+                    "known": true,
+                    "optional": false,
+                    "raw": "known Heavy or Flanker",
+                    "words": [
+                      "known"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "First boss, then Swarmer + known Heavy or Flanker rebuild.",
+            "sameAs": null
+          }
+        ],
+        "clock": "5:00",
+        "startS": 300
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Telegraphed Charger",
+                        "written": "Telegraphed Charger"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Burrower",
+                        "written": "Burrower"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Telegraphed Charger or Flier or Burrower",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": true,
+                    "raw": "optional Pack Flanker",
+                    "words": [
+                      "optional"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Telegraphed Charger or Flier or Burrower + optional Pack Flanker.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Telegraphed Charger",
+                        "written": "Telegraphed Charger"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Burrower",
+                        "written": "Burrower"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Telegraphed Charger or Flier or Burrower",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Telegraphed Charger or Flier or Burrower.",
+            "sameAs": null
+          }
+        ],
+        "clock": "6:00",
+        "startS": 360
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": {
+                  "ifScheduled": true,
+                  "words": "Second middle boss if scheduled, then"
+                },
+                "levels": null,
+                "notes": [
+                  "a light",
+                  "rebuild"
+                ],
+                "rules": [
+                  {
+                    "rule": "otherwisePair",
+                    "words": "Otherwise use that pair as the trough before the final surge"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Flanker"
+                      }
+                    ],
+                    "known": true,
+                    "optional": false,
+                    "raw": "familiar Flanker",
+                    "words": [
+                      "familiar"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Second middle boss if scheduled, then a light Swarmer + familiar Flanker rebuild. Otherwise use that pair as the trough before the final surge.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "oneSupport",
+                    "words": "add only one support"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Splitter",
+                        "written": "Splitter"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Summoner",
+                        "written": "Summoner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "War Banner",
+                        "written": "War Banner"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Splitter, Summoner or War Banner",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Splitter, Summoner or War Banner; add only one support.",
+            "sameAs": null
+          }
+        ],
+        "clock": "7:00",
+        "startS": 420
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "role": "Plunderer",
+                    "rule": "goldEvent",
+                    "words": "A permitted gold event substitutes Plunderer for the last occupied non-Swarmer slot"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Splitter",
+                        "written": "Splitter"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Summoner",
+                        "written": "Summoner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "War Banner",
+                        "written": "War Banner"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Splitter or Summoner or War Banner",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      }
+                    ],
+                    "known": false,
+                    "optional": true,
+                    "raw": "optional Skirmisher or Flier",
+                    "words": [
+                      "optional"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Splitter or Summoner or War Banner + optional Skirmisher or Flier. A permitted gold event substitutes Plunderer for the last occupied non-Swarmer slot.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "scriptedEvent",
+                    "slot": 2,
+                    "words": "A permitted scripted event substitutes for slot two if it has a safe exit"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Skirmisher or Sapper",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Skirmisher or Sapper. A permitted scripted event substitutes for slot two if it has a safe exit.",
+            "sameAs": null
+          }
+        ],
+        "clock": "8:00",
+        "startS": 480
+      },
+      {
+        "cells": [
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "noOptionalSlot",
+                    "words": "with no optional third slot"
+                  },
+                  {
+                    "rule": "noNewRole",
+                    "words": "No new role or closure"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Telegraphed Charger",
+                        "written": "Telegraphed Charger"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Burrower",
+                        "written": "Burrower"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy Shieldbearer"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Telegraphed Charger or Flier or Burrower or Skirmisher or Sapper or Heavy Shieldbearer or Pack Flanker",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Telegraphed Charger or Flier or Burrower or Skirmisher or Sapper or Heavy Shieldbearer or Pack Flanker, with no optional third slot. No new role or closure.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [
+                  "second peak"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Skirmisher or Flier",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Pack Flanker + Skirmisher or Flier, second peak.",
+            "sameAs": null
+          }
+        ],
+        "clock": "9:00",
+        "startS": 540
+      },
+      {
+        "cells": [
+          {
+            "branches": [],
+            "notInRun": false,
+            "only": "Closing fight only",
+            "raw": "Closing fight only.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": {
+                  "ifScheduled": false,
+                  "words": "Second middle boss, then"
+                },
+                "levels": null,
+                "notes": [
+                  "rebuild"
+                ],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Flanker"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Heavy or Flanker",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Second middle boss, then Swarmer + Heavy or Flanker rebuild.",
+            "sameAs": null
+          }
+        ],
+        "clock": "10:00",
+        "startS": 600
+      },
+      {
+        "cells": [
+          {
+            "branches": [],
+            "notInRun": true,
+            "only": null,
+            "raw": "Not in this run.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Burrower",
+                        "written": "Burrower"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Telegraphed Charger",
+                        "written": "Telegraphed Charger"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Flier or Burrower or Telegraphed Charger",
+                    "words": []
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Flier or Burrower or Telegraphed Charger.",
+            "sameAs": null
+          }
+        ],
+        "clock": "11:00",
+        "startS": 660
+      },
+      {
+        "cells": [
+          {
+            "branches": [],
+            "notInRun": true,
+            "only": null,
+            "raw": "Not in this run.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "scheduledElite",
+                    "words": "scheduled elite gives a focus"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "War Banner",
+                        "written": "War Banner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Summoner",
+                        "written": "Summoner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Splitter",
+                        "written": "Splitter"
+                      }
+                    ],
+                    "known": true,
+                    "optional": false,
+                    "raw": "one known War Banner, Summoner or Splitter",
+                    "words": [
+                      "one",
+                      "known"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + one known War Banner, Summoner or Splitter; scheduled elite gives a focus.",
+            "sameAs": null
+          }
+        ],
+        "clock": "12:00",
+        "startS": 720
+      },
+      {
+        "cells": [
+          {
+            "branches": [],
+            "notInRun": true,
+            "only": null,
+            "raw": "Not in this run.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "scriptedEvent",
+                    "slot": 3,
+                    "words": "A permitted scripted event can take slot three instead"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Skirmisher or Sapper",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "War Banner",
+                        "written": "War Banner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Summoner",
+                        "written": "Summoner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Splitter",
+                        "written": "Splitter"
+                      }
+                    ],
+                    "known": false,
+                    "optional": true,
+                    "raw": "optional War Banner or Summoner or Splitter",
+                    "words": [
+                      "optional"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Skirmisher or Sapper + optional War Banner or Summoner or Splitter. A permitted scripted event can take slot three instead.",
+            "sameAs": null
+          }
+        ],
+        "clock": "13:00",
+        "startS": 780
+      },
+      {
+        "cells": [
+          {
+            "branches": [],
+            "notInRun": true,
+            "only": null,
+            "raw": "Not in this run.",
+            "sameAs": null
+          },
+          {
+            "branches": [
+              {
+                "boss": null,
+                "levels": null,
+                "notes": [],
+                "rules": [
+                  {
+                    "rule": "safeGap",
+                    "slot": 4,
+                    "words": "subject to the safe gap"
+                  },
+                  {
+                    "name": "final_wave_quiet_s",
+                    "rule": "quiet",
+                    "value_s": 3,
+                    "words": "No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord cue"
+                  }
+                ],
+                "slots": [
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Swarmer",
+                        "written": "Swarmer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Swarmer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Pack Flanker",
+                        "written": "Pack Flanker"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Heavy Shieldbearer",
+                        "written": "Heavy Shieldbearer"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Pack Flanker or Heavy Shieldbearer",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "Telegraphed Charger",
+                        "written": "Telegraphed Charger"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Flier",
+                        "written": "Flier"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Burrower",
+                        "written": "Burrower"
+                      }
+                    ],
+                    "known": false,
+                    "optional": false,
+                    "raw": "Telegraphed Charger or Flier or Burrower",
+                    "words": []
+                  },
+                  {
+                    "alternatives": [
+                      {
+                        "lesson": null,
+                        "role": "War Banner",
+                        "written": "War Banner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Summoner",
+                        "written": "Summoner"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Splitter",
+                        "written": "Splitter"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Skirmisher",
+                        "written": "Skirmisher"
+                      },
+                      {
+                        "lesson": null,
+                        "role": "Sapper",
+                        "written": "Sapper"
+                      }
+                    ],
+                    "known": false,
+                    "optional": true,
+                    "raw": "optional War Banner or Summoner or Splitter or Skirmisher or Sapper",
+                    "words": [
+                      "optional"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "notInRun": false,
+            "only": null,
+            "raw": "Swarmer + Pack Flanker or Heavy Shieldbearer + Telegraphed Charger or Flier or Burrower + optional War Banner or Summoner or Splitter or Skirmisher or Sapper, subject to the safe gap. No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord cue.",
+            "sameAs": null
+          }
+        ],
+        "clock": "14:00",
+        "startS": 840
+      },
+      {
+        "cells": [
+          {
+            "branches": [],
+            "notInRun": true,
+            "only": null,
+            "raw": "Not in this run.",
+            "sameAs": null
+          },
+          {
+            "branches": [],
+            "notInRun": false,
+            "only": "Lord duel only",
+            "raw": "Lord duel only.",
+            "sameAs": null
+          }
+        ],
+        "clock": "15:00",
+        "startS": 900
+      }
+    ],
+    "runs": [
+      [
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Loose Swarmer stream; settle into reach and follow experience drops.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 0
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Lesson A or Pack Flanker + Swarmer.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Lesson A"
+                },
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 60
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Pack Flanker. Return to the normal pursuit pair after the lesson.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 120
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Lesson B or Skirmisher or Sapper + Swarmer. In three-boss levels, this is first peak until the 210 s boss.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Lesson B"
+                },
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 180
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Pack Flanker + optional Skirmisher or Sapper after the lesson beat. In two-boss levels, this is first peak.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": true,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                }
+              ],
+              "optional": true
+            }
+          ],
+          "startS": 240
+        },
+        {
+          "bossFirst": true,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 2
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "In levels 1 and 2 first boss then Swarmer + known Heavy or Flanker rebuild. In levels 3 to 9 Swarmer + Heavy or Flanker and a scheduled elite within the wave.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": true,
+                  "role": "Heavy Shieldbearer"
+                },
+                {
+                  "known": true,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 300
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": true,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 3,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "In levels 1 and 2 first boss then Swarmer + known Heavy or Flanker rebuild. In levels 3 to 9 Swarmer + Heavy or Flanker and a scheduled elite within the wave.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Heavy Shieldbearer"
+                },
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 300
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Telegraphed Charger or Flier or Burrower + optional Pack Flanker.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Telegraphed Charger"
+                },
+                {
+                  "known": false,
+                  "role": "Flier"
+                },
+                {
+                  "known": false,
+                  "role": "Burrower"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": true
+            }
+          ],
+          "startS": 360
+        },
+        {
+          "bossFirst": true,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": true,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Second middle boss if scheduled, then a light Swarmer + familiar Flanker rebuild. Otherwise use that pair as the trough before the final surge.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": true,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 420
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": {
+            "body": "Plunderer",
+            "kind": "gold",
+            "safeExit": false,
+            "slot": "lastOccupiedNonSwarmer"
+          },
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Splitter or Summoner or War Banner + optional Skirmisher or Flier. A permitted gold event substitutes Plunderer for the last occupied non-Swarmer slot.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Splitter"
+                },
+                {
+                  "known": false,
+                  "role": "Summoner"
+                },
+                {
+                  "known": false,
+                  "role": "War Banner"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Flier"
+                }
+              ],
+              "optional": true
+            }
+          ],
+          "startS": 480
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": true,
+          "noOptionalThird": true,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Telegraphed Charger or Flier or Burrower or Skirmisher or Sapper or Heavy Shieldbearer or Pack Flanker, with no optional third slot. No new role or closure.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Telegraphed Charger"
+                },
+                {
+                  "known": false,
+                  "role": "Flier"
+                },
+                {
+                  "known": false,
+                  "role": "Burrower"
+                },
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                },
+                {
+                  "known": false,
+                  "role": "Heavy Shieldbearer"
+                },
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 540
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 1,
+            "to": 9
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": "Closing fight only",
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Closing fight only.",
+          "safeGap": false,
+          "slots": [],
+          "startS": 600
+        }
+      ],
+      [
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Same.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 0
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Pack Flanker + Swarmer.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 60
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Pack Flanker; alternate approach edges.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 120
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Skirmisher or Sapper + Swarmer; make the rider leave a settled line.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 180
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Heavy Shieldbearer or Skirmisher + Pack Flanker, first peak.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Heavy Shieldbearer"
+                },
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 240
+        },
+        {
+          "bossFirst": true,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "First boss, then Swarmer + known Heavy or Flanker rebuild.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": true,
+                  "role": "Heavy Shieldbearer"
+                },
+                {
+                  "known": true,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 300
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Telegraphed Charger or Flier or Burrower.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Telegraphed Charger"
+                },
+                {
+                  "known": false,
+                  "role": "Flier"
+                },
+                {
+                  "known": false,
+                  "role": "Burrower"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 360
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": true,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Splitter, Summoner or War Banner; add only one support.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Splitter"
+                },
+                {
+                  "known": false,
+                  "role": "Summoner"
+                },
+                {
+                  "known": false,
+                  "role": "War Banner"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 420
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": {
+            "body": null,
+            "kind": "scripted",
+            "safeExit": true,
+            "slot": 2
+          },
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Skirmisher or Sapper. A permitted scripted event substitutes for slot two if it has a safe exit.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 480
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Pack Flanker + Skirmisher or Flier, second peak.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Flier"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 540
+        },
+        {
+          "bossFirst": true,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Second middle boss, then Swarmer + Heavy or Flanker rebuild.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Heavy Shieldbearer"
+                },
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 600
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Flier or Burrower or Telegraphed Charger.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Flier"
+                },
+                {
+                  "known": false,
+                  "role": "Burrower"
+                },
+                {
+                  "known": false,
+                  "role": "Telegraphed Charger"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 660
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": true,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": true,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + one known War Banner, Summoner or Splitter; scheduled elite gives a focus.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": true,
+                  "role": "War Banner"
+                },
+                {
+                  "known": true,
+                  "role": "Summoner"
+                },
+                {
+                  "known": true,
+                  "role": "Splitter"
+                }
+              ],
+              "optional": false
+            }
+          ],
+          "startS": 720
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": {
+            "body": null,
+            "kind": "scripted",
+            "safeExit": false,
+            "slot": 3
+          },
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Swarmer + Skirmisher or Sapper + optional War Banner or Summoner or Splitter. A permitted scripted event can take slot three instead.",
+          "safeGap": false,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "War Banner"
+                },
+                {
+                  "known": false,
+                  "role": "Summoner"
+                },
+                {
+                  "known": false,
+                  "role": "Splitter"
+                }
+              ],
+              "optional": true
+            }
+          ],
+          "startS": 780
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": null,
+          "quietLast": "final_wave_quiet_s",
+          "quietLastS": 3,
+          "raw": "Swarmer + Pack Flanker or Heavy Shieldbearer + Telegraphed Charger or Flier or Burrower + optional War Banner or Summoner or Splitter or Skirmisher or Sapper, subject to the safe gap. No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord cue.",
+          "safeGap": true,
+          "slots": [
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Swarmer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Pack Flanker"
+                },
+                {
+                  "known": false,
+                  "role": "Heavy Shieldbearer"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "Telegraphed Charger"
+                },
+                {
+                  "known": false,
+                  "role": "Flier"
+                },
+                {
+                  "known": false,
+                  "role": "Burrower"
+                }
+              ],
+              "optional": false
+            },
+            {
+              "afterLessonBeat": false,
+              "alternatives": [
+                {
+                  "known": false,
+                  "role": "War Banner"
+                },
+                {
+                  "known": false,
+                  "role": "Summoner"
+                },
+                {
+                  "known": false,
+                  "role": "Splitter"
+                },
+                {
+                  "known": false,
+                  "role": "Skirmisher"
+                },
+                {
+                  "known": false,
+                  "role": "Sapper"
+                }
+              ],
+              "optional": true
+            }
+          ],
+          "startS": 840
+        },
+        {
+          "bossFirst": false,
+          "eliteInWave": false,
+          "event": null,
+          "ifScheduled": false,
+          "levels": {
+            "from": 10,
+            "to": 10
+          },
+          "noNewRole": false,
+          "noOptionalThird": false,
+          "oneSupport": false,
+          "only": "Lord duel only",
+          "quietLast": null,
+          "quietLastS": null,
+          "raw": "Lord duel only.",
+          "safeGap": false,
+          "slots": [],
+          "startS": 900
+        }
+      ]
+    ],
+    "supports": [
+      "Splitter",
+      "Summoner",
+      "War Banner"
+    ]
   },
   "picks": {
     "order": [
@@ -7836,6 +11136,75 @@
       }
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
+  },
+  "rosterChildren": {
+    "bodies": {
+      "Bramble Pod": {
+        "body": "Bramble Pod",
+        "child": "Briarling",
+        "count": 3,
+        "land": 2,
+        "twistWords": "splits into 3 Briarling children",
+        "words": "3 small Briarling children"
+      },
+      "Ember Husk": {
+        "body": "Ember Husk",
+        "child": "Ash Thrall",
+        "count": 2,
+        "land": 6,
+        "twistWords": null,
+        "words": "2 Ash Thrall brood children"
+      },
+      "Frost Revenant": {
+        "body": "Frost Revenant",
+        "child": "Rime Shard",
+        "count": 2,
+        "land": 5,
+        "twistWords": null,
+        "words": "2 Rime Shard children"
+      },
+      "Glamour Changeling": {
+        "body": "Glamour Changeling",
+        "child": "Changeling Shard",
+        "count": 2,
+        "land": 7,
+        "twistWords": null,
+        "words": "2 Changeling Shard children"
+      },
+      "Leech Broodmother": {
+        "body": "Leech Broodmother",
+        "child": "Marsh Leech",
+        "count": 3,
+        "land": 3,
+        "twistWords": "Splits into 3 small Marsh Leech brood children",
+        "words": "3 Marsh Leech children"
+      },
+      "Sand Wraith": {
+        "body": "Sand Wraith",
+        "child": "Dust Shade",
+        "count": 2,
+        "land": 4,
+        "twistWords": null,
+        "words": "2 smaller Dust Shade children"
+      },
+      "Shattered Idol": {
+        "body": "Shattered Idol",
+        "child": "Idol Shard",
+        "count": 2,
+        "land": 8,
+        "twistWords": null,
+        "words": "2 small winged bronze Idol Shard children"
+      }
+    },
+    "order": [
+      "Bramble Pod",
+      "Leech Broodmother",
+      "Sand Wraith",
+      "Frost Revenant",
+      "Ember Husk",
+      "Glamour Changeling",
+      "Shattered Idol"
+    ]
   },
   "runnerLands": {
     "byLand": {

@@ -32,11 +32,17 @@
 //   unseen, each by its run's id with what is still unseen of F6's three: the mount's reveal, the land whose
 //   fog lifts, the ending. PICK: the names `run_id`, `mount`, `land`, `ending`; the plan names none.
 //   OLDEST FIRST IS KEPT BY THE SAVE (F6, l.89: "If several are deferred, show the oldest first"): the
-//   first entry is the oldest presentation owed, and Main's View victory opens it. An account whose
-//   `pending` names a ride before an older one is no account: such a change is refused, and so is such a
-//   code. Who adds a Victory adds it at the end; who has shown one takes it from the front.
-//   PICK (the plan names no measure of "oldest"): the ride begun first, read from the run's id
-//   (run-id.ts: the id carries the count of rides the profile had begun).
+//   first entry is the oldest presentation owed, and Main's View victory opens it. Who adds a Victory adds
+//   it at the end; who has shown one takes it out.
+//   OLDEST MEANS EARNED FIRST (the manager's ruling, BUILD-32 2 (e), Dec 3, 2026: "Where they ever differ,
+//   earning wins: the list stays as it was earned, and no settle and no code is refused for its order
+//   alone"). The list's own order is the order earned; a run's id holds no clock (run-id.ts) and is not
+//   asked. So a stored account or a code is taken with its list as it stands, whatever the counts in its
+//   ids. What is kept is that the list STAYS as earned: a change of this page (`pendingMoved` below) may
+//   add at the end and take out, and may not put a Victory before one that was owed before it. Until
+//   SAVES 12 the measure was the ride begun first, read from the id, and an account out of that order was
+//   refused: that pick is undone by the ruling. A new ride's count is past every count the account holds
+//   (`ridesBegun` below), so a code that names fewer rides than it holds gives no ride an id twice.
 //
 // SAVES 3 (Dec 3, 2026: the ask of the Main menu, work/reports/screens_helper_2.md on agent/screens-2). One
 // key more, which may be left out of a code:
@@ -285,7 +291,6 @@ function receiptFault(id: string, value: unknown, known: KnownIds): string | nul
 function pendingFault(value: unknown, known: KnownIds): string | null {
   if (!Array.isArray(value)) return 'pending is not a list';
   const seen = new Set<string>();
-  let before: number | null = null;
   for (const entry of value) {
     const fault = shapeFault('a pending presentation', entry, {
       run_id: (v) => (isName(v) && !seen.has(v) ? null : `pending names the run ${JSON.stringify(v)} twice, or names none`),
@@ -296,11 +301,8 @@ function pendingFault(value: unknown, known: KnownIds): string | null {
     if (fault !== null) return fault;
     const e = entry as Pending;
     if (e.mount === '' && e.land === '' && !e.ending) return `the pending presentation of ${e.run_id} has nothing unseen`;
-    // Oldest first (F6, l.89): each ride named was begun after the one named before it.
-    const ride = rideOf(e.run_id);
-    if (ride === null) return `pending names ${JSON.stringify(e.run_id)}, which is no id of a ride`;
-    if (before !== null && ride <= before) return `pending is not oldest first: ${e.run_id} stands after a ride begun later`;
-    before = ride;
+    // The run named is a ride of the save's. Its count is not asked: the list's order is the order earned.
+    if (rideOf(e.run_id) === null) return `pending names ${JSON.stringify(e.run_id)}, which is no id of a ride`;
     seen.add(e.run_id);
   }
   return null;
@@ -418,6 +420,50 @@ export function accountFault(value: unknown, rules: SaveRules): string | null {
   const receipts = isObject(value['receipts']) ? value['receipts'] : {};
   for (const entry of (value['pending'] as unknown as Pending[] | undefined) ?? []) {
     if (!(entry.run_id in receipts)) return `the pending presentation of ${entry.run_id} points to no receipt`;
+  }
+  return null;
+}
+
+/**
+ * How many rides the profile has begun, which is the count the next ride's id takes: `rides`, and never
+ * under one past the highest count of a ride the account holds a receipt of.
+ * WHY (SAVES 12, ordered by the lead Dec 3, 2026 over BUILD-32 2 (e)): `rides` of a code is held to a
+ * whole count and no more, so a code may name fewer rides than it holds receipts of. Counted from `rides`
+ * alone the next ride of the same seed would be given the id of a ride already paid, and its settle would
+ * be answered by the old receipt and pay nothing (saves.ts, `settle`: a receipt is paid once).
+ * PICK: the count is raised where it is read, not where the code is read. A code is no account the less
+ * for a low `rides`, and its account goes out again as the code it came in as (M11 of
+ * kit/07-QUALITY-BAR.md l.43, "the export code goes out and comes back equal"); the first ride begun
+ * writes the raised count. A receipt whose key is no id of a ride (`rideOf` null) holds no count.
+ */
+export function ridesBegun(account: Pick<Account, 'rides' | 'receipts'>): number {
+  let begun = account.rides;
+  for (const runId of Object.keys(account.receipts)) {
+    const ride = rideOf(runId);
+    if (ride !== null && ride >= begun) begun = ride + 1;
+  }
+  return begun;
+}
+
+/**
+ * The list of the Victories owed stays as it was earned (F6, l.89; BUILD-32 2 (e)): why a change from one
+ * list to the next moves a Victory, or null when it moves none. A Victory that was owed before keeps its
+ * place among the others that were; one that is new stands after all of them. Taking one out, from the
+ * front or from the middle, moves none.
+ */
+export function pendingMoved(before: readonly Pending[], after: readonly Pending[]): string | null {
+  const was = new Map(before.map((e, i) => [e.run_id, i]));
+  let last = -1;
+  let added: string | null = null;
+  for (const e of after) {
+    const at = was.get(e.run_id);
+    if (at === undefined) {
+      added = e.run_id;
+      continue;
+    }
+    if (added !== null) return `pending is not oldest first: ${added}, earned now, stands before ${e.run_id}, which was owed already`;
+    if (at < last) return `pending is not oldest first: ${e.run_id} is moved behind a Victory earned after it`;
+    last = at;
   }
   return null;
 }

@@ -196,6 +196,52 @@
    "hoof": 0.0712,
    "touch": true,
    "maneRot": 0.4451
+  },
+  "rear-1": {
+   "seat": [
+    -0.3708,
+    -0.7263
+   ],
+   "withers": [
+    -0.2504,
+    -0.8428
+   ],
+   "poll": [
+    -0.1144,
+    -1.1263
+   ],
+   "dock": [
+    -0.6115,
+    -0.5243
+   ],
+   "rise": 0,
+   "lean": 0,
+   "hoof": 0.0712,
+   "touch": true,
+   "maneRot": -0.6771
+  },
+  "rear-2": {
+   "seat": [
+    -0.3551,
+    -0.9129
+   ],
+   "withers": [
+    -0.2891,
+    -1.0411
+   ],
+   "poll": [
+    -0.2347,
+    -1.3809
+   ],
+   "dock": [
+    -0.4949,
+    -0.5886
+   ],
+   "rise": 0,
+   "lean": 0,
+   "hoof": 0.0712,
+   "touch": true,
+   "maneRot": -0.9657
   }
  },
  "mane": [
@@ -226,5 +272,51 @@
   "tail": -1.0,
   "swing": 0.05,
   "cape": -0.6754
+ },
+ "rear": [
+  "rear-1",
+  "rear-2"
+ ],
+ "fall": [
+  "fall-1",
+  "fall-2"
+ ],
+ "fallPlay": {
+  "horse": [
+   [
+    0,
+    "rear-1"
+   ],
+   [
+    0.1,
+    "rear-2"
+   ],
+   [
+    0.6,
+    "rear-1"
+   ],
+   [
+    0.72,
+    "halt"
+   ]
+  ],
+  "fly": 0.3,
+  "land": [
+   -1.05,
+   0.04
+  ],
+  "arc": 0.3,
+  "turn": [
+   0.15,
+   -0.35
+  ]
+ },
+ "look": {
+  "flashCap": 0.45,
+  "auraShare": 0.07,
+  "auraSheen": 0.25,
+  "auraLeast": 2,
+  "auraWide": 3.5,
+  "auraRounds": 3
  }
 }

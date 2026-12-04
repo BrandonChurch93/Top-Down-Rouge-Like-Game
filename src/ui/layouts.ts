@@ -22,6 +22,20 @@ export interface LayoutElement {
   bleed?: boolean;
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
   clip?: boolean | string;
+  /**
+   * On a window whose row scrolls sideways (research/round7/compose/SCHEMA.md l.627): how far in from the
+   * window's left and right edge the row fades out, in the layout's units; 0 is no fade at that side.
+   */
+  fade?: [number, number];
+  /** False: a list that scrolls draws no scroll bar (research/round7/compose/SCHEMA.md l.157; default true). */
+  scrollbar?: boolean;
+  /** The height of a list's rows as the record composed them, its foot's room with them (SCHEMA.md l.154); the composer measures the rows it draws. */
+  content_h?: number;
+  /**
+   * The width of what a window that pans sideways holds (research/round7/compose/SCHEMA.md l.156: "`content_w`,
+   * `scroll_x`: the same sideways (no bar is drawn sideways"), in the layout's units.
+   */
+  content_w?: number;
   pin?: string;
   opacity?: number;
   text_key?: string;
@@ -38,6 +52,12 @@ export interface LayoutElement {
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;
   line_height?: number;
+  /** How the record breaks the words into lines: "sentence", "hl", "dot" (src/data/ui/rules.json; read by src/ui/line-break.ts). */
+  break?: string;
+  /** The words a break of "hl" keeps whole on a line. */
+  hl?: string[];
+  /** The room between letters, in em of the word's size, where the element gives its own (else its style's). */
+  tracking_em?: number;
   /** A frame's band, in units of the layout, where the file gives its own (research/round7/compose, `frame()`). */
   slice_pt?: number;
   /** What lies behind a frame: a floor's name, or false for a hollow frame. */

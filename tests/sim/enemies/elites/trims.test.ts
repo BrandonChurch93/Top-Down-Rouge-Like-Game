@@ -282,10 +282,14 @@ for (const c of CASES) {
       expect(missed, 'the places beside it').toEqual(missed.map(() => false));
       expect(missed.length).toBeGreaterThan(0);
       expect(seen.end - Math.max(...trim.map((l) => l.endAt)), 'the trim\'s recovery').toBe(ticks(c.recovery(n, t)));
-      // One place of the land's count for the card and its trim, given back once.
+      // One place of the land's count for the card and its trim, given back once; a card that leaves the land's
+      // rule passes it to the rule instead (the frame's follow), on a tick as late.
+      const rule = seen.laid.some((l) => l.form === 'patch' && bed.asked.some((a) => a.how === 'follow' && a.tick === l.at));
+      const left = rule ? bed.places.passed : bed.places.gave;
       expect(bed.places.took.length).toBe(1);
-      expect(bed.places.gave.length).toBe(1);
-      expect(bed.places.gave[0]!).toBeGreaterThan(Math.max(...trim.map((l) => l.liveAt)));
+      expect(left.length).toBe(1);
+      expect((rule ? bed.places.gave : bed.places.passed).length).toBe(0);
+      expect(left[0]!).toBeGreaterThan(Math.max(...trim.map((l) => l.liveAt)));
       expect(bed.hazards().filter((h) => h.own['form'] !== 'ridge').length).toBe(0);
       expect(bed.keys().st).toBe('move');
     });
@@ -314,8 +318,10 @@ for (const c of CASES) {
       expect(seen.end - lastOwn).toBe(pause + bed.ctx.ticks(n('recovery_s')));
       // The frame's word for the pause between a card's acts is its 'recover' (the hand's own is 'pivot').
       expect((seen.stages['recover'] ?? 0) - (plain.stages['recover'] ?? 0)).toBe(pause);
+      const rule = seen.laid.some((l) => l.form === 'patch' && bed.asked.some((a) => a.how === 'follow' && a.tick === l.at));
       expect(bed.places.took.length).toBe(1);
-      expect(bed.places.gave.length).toBe(1);
+      expect((rule ? bed.places.passed : bed.places.gave).length).toBe(1);
+      expect((rule ? bed.places.gave : bed.places.passed).length).toBe(0);
     });
 
     it('below the level the data names, the same ride lays the card\'s own marks and no trim', () => {

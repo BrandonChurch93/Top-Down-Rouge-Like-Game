@@ -14,7 +14,7 @@ import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Lane, SkylordSeams } from '../../../src/sim/boss/skylord';
 import { CLAPPER, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordSeams } from '../../../src/sim/boss/warlord';
-import { NEAR, events, fightOf, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { NEAR, boxOfLane, cardLane, events, fightOf, rawOfClass, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture;
@@ -240,6 +240,81 @@ describe.each(CASES)('a beat at a joint of the $name\'s loop', (c) => {
     again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
     expect(marksOf(again.f).every((h) => h.phase === 'spent')).toBe(true);
     expect(bag(again.f)).toMatchObject({ phase: 'rest', inter: null, queued: null, last: '', played: {} });
+  });
+});
+
+describe.each(CASES)('a beat that leaves out what was about to begin (Beat.skip), on the $name', (c) => {
+  /** How many changes of the loop's place a play is read for: a length of the test, more than a loop of every role. */
+  const CHANGES = 24;
+
+  /**
+   * One play: the seam answers its beat once, at the first asking of the joint `at`. Read: every change of
+   * the role's phase, attack, step and loop with its tick; the tick the seam answered on; the bag at the end.
+   */
+  function play(at: string, over: Partial<Beat> | null) {
+    let answered = -1;
+    const seams: BeatSeams = {
+      beat(state, _ctx, _fight, body, joint) {
+        if (over === null || joint.next !== at || answered >= 0) return null;
+        answered = state.clock.tick;
+        return beatOf(body, { marks: [], tellS: 0, strikeS: 0, recoveryS: 0, ...over });
+      },
+    };
+    const f = fixture(c, seams);
+    const drive = driver(c, f);
+    const log: { tick: number; at: string }[] = [];
+    let beats = 0;
+    let was = '';
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && log.length < CHANGES; i += 1) {
+      drive();
+      tick(f);
+      const o = bag(f);
+      if (o.phase === 'beat') beats += 1;
+      const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}`;
+      if (now !== was) log.push({ tick: f.state.clock.tick, at: now });
+      was = now;
+    }
+    expect(log).toHaveLength(CHANGES);
+    return { f, log, beats, answered };
+  }
+
+  it.each([c.first, 'rest', 'opening'])('at the joint of %s: nothing is laid or played, and the loop goes on, on the very tick it was asked, as it does after a beat of no seconds played in that place', (at) => {
+    const skipped = play(at, { skip: true });
+    const played = play(at, {});
+    expect(skipped.answered).toBeGreaterThan(0);
+    expect(played.answered).toBe(skipped.answered);
+    // No tick of a beat, no mark, and its name is not among the played.
+    expect(skipped.beats).toBe(0);
+    expect(played.beats).toBeGreaterThan(0);
+    expect(marksOf(skipped.f)).toHaveLength(0);
+    expect(bag(skipped.f).played['B']).toBeUndefined();
+    expect(bag(skipped.f).inter).toBeNull();
+    // Up to the joint the two plays are one; from it the skipped one runs ahead by the beat's own ticks.
+    const before = (l: { tick: number }[]) => l.filter((x) => x.tick < skipped.answered);
+    expect(before(skipped.log)).toEqual(before(played.log));
+    const beatAt = played.log.findIndex((x) => x.at.startsWith('beat/'));
+    expect(played.log[beatAt]!.tick).toBe(played.answered);
+    const after = played.log.slice(beatAt + 1);
+    const took = after[0]!.tick - played.answered;
+    expect(took).toBe(played.beats);
+    const ahead = skipped.log.filter((x) => x.tick >= skipped.answered);
+    expect(ahead[0]!.tick).toBe(skipped.answered);
+    const both = Math.min(ahead.length, after.length);
+    expect(both).toBeGreaterThan(1);
+    expect(ahead.slice(0, both).map((x) => x.at)).toEqual(after.slice(0, both).map((x) => x.at));
+    expect(ahead.slice(0, both).map((x) => x.tick)).toEqual(after.slice(0, both).map((x) => x.tick - took));
+    // The bag stays a plain record.
+    expect(JSON.parse(JSON.stringify(bag(skipped.f)))).toEqual(bag(skipped.f));
+  });
+
+  it('of a beat played before an attack (instead false) it says nothing: no beat is played and the attack begins as with no signature', () => {
+    const plain = play(c.first, null);
+    const said = play(c.first, { skip: true, instead: false });
+    expect(said.answered).toBeGreaterThan(0);
+    expect(said.beats).toBe(0);
+    expect(said.log).toEqual(plain.log);
+    expect(bag(said.f).played).toEqual(bag(plain.f).played);
   });
 });
 
@@ -774,6 +849,26 @@ describe('the Skylord\'s own seams', () => {
     expect(own(g).blocks).toEqual([]);
   });
 
+  it('before with a place the ring\'s wall keeps its body from (a mark where the rider stood at the wall): it lands at the nearest place inside the wall, stands open, and the attack starts', () => {
+    const seams: SkylordSeams = {};
+    const f = make(seams);
+    const ring = f.fight.ring!;
+    // The rider's body is the smaller: it stands nearer the wall than the Skylord's own body is let.
+    const most = ring.r - f.body.radius;
+    const at = { x: ring.x + ring.r - f.data.number('rider_body_radius_L'), y: ring.y };
+    expect(at.x - ring.x).toBeGreaterThan(most);
+    seams.before = (_s, _c, _f, _b, attack) => (attack === 'swoop' ? { openS: T.open, at } : null);
+    until(f, () => own(f).phase === 'beat', 'the stand before the Swoop');
+    expect(own(f).inter!.to!.x).toBeCloseTo(ring.x + most, 9);
+    expect(own(f).inter!.to!.y).toBeCloseTo(ring.y, 9);
+    // It lands: before the place was brought inside the wall it rode at it for ever, held by the wall.
+    until(f, () => own(f).inter?.part === 'stand', 'the landing');
+    expect(far(f.body.pos, { x: ring.x + most, y: ring.y })).toBeCloseTo(0, 9);
+    expect(f.fight.open).toBe(true);
+    ticks(f, f.ctx.ticks(T.open));
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'swoop' });
+  });
+
   it('laneOf: the lane of a dive is the answer\'s in place of the line through the rider, for the Swoop and for each dive of the Cross Swoop', () => {
     const asked: string[] = [];
     const lanes: Lane[] = [];
@@ -795,8 +890,12 @@ describe('the Skylord\'s own seams', () => {
     expect(asked).toEqual(['swoop 1']);
     expect(own(f).lane).toEqual(across);
     expect(own(f).aim).toBeCloseTo(0, 12);
-    const mark = standing(f)[0]!.shape;
-    expect(mark).toMatchObject({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1 });
+    // The answer's lane is the card's lane of the hazard, end to end: the box in its mark for the paint, and
+    // what is told the STAND-IN inside its two ends (the lead's ruling of the box readers' table, BUILD-36).
+    const dive = standing(f)[0]!;
+    const half = cardLane(dive).r;
+    expect(dive.mark!.shape).toEqual(boxOfLane({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1, r: half }));
+    expect(sameCapsule(dive.shape, toldOfLane({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1, r: half }))).toBe(true);
     untilPhase(f, 'tell', 'cross');
     expect(asked.slice(-2)).toEqual(['cross 1', 'cross 2']);
     expect(own(f).lane).toEqual(across);
@@ -863,6 +962,29 @@ describe('the Warlord\'s own seams', () => {
     expect(f.fight.open).toBe(false);
     until(f, () => own(f).inter?.part === 'stand', 'the stand');
     expect(f.body.pos).toEqual(to);
+    expect(f.fight.open).toBe(true);
+  });
+
+  it('staggers with a place beyond what the ring\'s wall lets its body hold: it runs to the nearest place inside the wall and stands open there', () => {
+    let armed = false;
+    const seams: WarlordSeams = {};
+    const f = make(seams);
+    const ring = f.fight.ring!;
+    const most = ring.r - f.body.radius;
+    const to = { x: ring.x, y: ring.y + ring.r };
+    seams.staggers = () => {
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open, at: to };
+    };
+    untilPhase(f, 'rest');
+    armed = true;
+    tick(f);
+    expect(own(f).inter).toMatchObject({ part: 'come', next: 'rest', instead: true });
+    expect(own(f).inter!.to!.x).toBeCloseTo(ring.x, 9);
+    expect(own(f).inter!.to!.y).toBeCloseTo(ring.y + most, 9);
+    until(f, () => own(f).inter?.part === 'stand', 'the stand');
+    expect(far(f.body.pos, { x: ring.x, y: ring.y + most })).toBeCloseTo(0, 9);
     expect(f.fight.open).toBe(true);
   });
 

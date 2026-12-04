@@ -3,11 +3,14 @@
 // cards and nothing else. The map measured on main 7d93ec3 that 4 of the 32 cards threw and 16 were
 // read as a Rally by a guess; here none throws and every hazard of the body is one of its two cards'.
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
-import type { DataId, Enemy } from '../../../../src/sim/contract/index';
+import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { siteFree } from '../../../../src/sim/enemies/landrule';
+import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { hazardsOf, makeBed } from '../driver';
+import type { Bed } from '../driver';
 import { idByName, walkerOf } from './bed';
 
 const probe = makeBed();
@@ -27,13 +30,16 @@ describe('the named elites in the real module', () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + far, y: rider.y });
-    const seen = new Map<number, { attack: string; elite: boolean }>();
+    const seen = new Map<number, { attack: string; elite: boolean; rest: boolean }>();
     // Long enough for a card and its cooldown: the two cards' cooldowns together.
     const long = cards.reduce((sum, c) => sum + c.cooldown, 0);
     bed.step(long, () => {
-      for (const h of hazardsOf(bed, e)) if (!seen.has(h.id)) seen.set(h.id, { attack: h.attack, elite: h.own['elite'] === true });
+      for (const h of hazardsOf(bed, e)) if (!seen.has(h.id)) seen.set(h.id, { attack: h.attack, elite: h.own['elite'] === true, rest: h.own['rest'] === true });
     });
-    const laid = [...seen.values()];
+    // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest: it
+    // shows nothing and hurts nothing): no card's hazard, and it rests for a land's rule one of the cards lays.
+    for (const r of [...seen.values()].filter((h) => h.rest)) expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), 'a rest is of a rule a card lays').toContain(r.attack);
+    const laid = [...seen.values()].filter((h) => !h.rest);
     expect(laid.length, 'it plays a card').toBeGreaterThan(0);
     for (const h of laid) {
       expect(h.elite, `${h.attack} is the elites' hand's`).toBe(true);
@@ -106,6 +112,99 @@ describe('the named elites in the real module', () => {
     // The zone over, the module's pursuit takes her on, beyond it.
     bed.step(card.rally!.ticks);
     expect(Math.hypot(e.pos.x - staff!.x, e.pos.y - staff!.y)).toBeGreaterThan(tether);
+  });
+
+  // The frame's follow in the real module (../frame.ts, Host.follow; ENEMIES-behaviours.md l.519, "transferring
+  // the parent place when one is still held rather than counting twice"): the Wolf's snag is laid through it,
+  // says the place is its own, and the Wolf holds none from that tick (the module's own note of a body's
+  // place, `ai.place`, is gone); while his lunges were warned he held it.
+  it('the Alpha Dire Wolf\'s Briar Snag is the module\'s follow-up: the place of his card passes to it on the tick it is laid', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const card = all.find((c) => c.heading === heading)!;
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    // Set down beyond the card's range of a rider who stands: his arrival is over before he comes into it
+    // (he begins no attack while he arrives), and he lunges from its far edge.
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L') + eliteNumber(heading, 'range_L'), y: rider.y });
+    const snag = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
+    let held = false;
+    let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);
+    while (!snag() && guard-- > 0) {
+      held = e.ai['place'] !== undefined;
+      bed.step();
+    }
+    const h = snag();
+    expect(h, 'the snag is laid').toBeDefined();
+    expect(h!.tellAt).toBe(bed.state.clock.tick);
+    expect(h!.own['rule']).toBe(card.patch!.of);
+    expect(h!.own['place']).toBe(true);
+    expect(held, 'he held his card\'s place on the tick before').toBe(true);
+    expect(e.ai['place'], 'and holds none now').toBeUndefined();
+    // Nothing of his takes it back while the snag lies and no card of his begins.
+    while (snag() && e.ai['st'] !== 'tell') {
+      expect(e.ai['place']).toBeUndefined();
+      bed.step();
+    }
+  });
+
+  // The rest of the snag's site in the real module (../frame.ts, Host.rest; ENEMIES-behaviours.md l.523, "use
+  // `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another
+  // instance"; ENEMIES-elites.md l.111, "obeying `LandRule.SiteRest`"): the hand asks the module to keep it,
+  // so that the land's own `siteFree` sees it, and keeps no site of it in its bag.
+  it('the Alpha Dire Wolf\'s Briar Snag rests by the module: its footprint is no free site of the land until the rest\'s end after the snag\'s, and the hand\'s bag keeps none', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const card = all.find((c) => c.heading === heading)!;
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L') + eliteNumber(heading, 'range_L'), y: rider.y });
+    const snag = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
+    let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);
+    while (!snag() && guard-- > 0) bed.step();
+    const h = snag();
+    expect(h, 'the snag is laid').toBeDefined();
+    const rests = (): Hazard[] => bed.state.hazards.filter((r) => r.phase !== 'spent' && r.own['rest'] === true && r.own['of'] === h!.id);
+    expect(rests().length).toBe(1);
+    const rest = rests()[0]!;
+    expect(rest.own['rule']).toBe(card.patch!.of);
+    expect(rest.own['site']).toEqual({ ...h!.shape });
+    expect(rest.endAt).toBe(h!.endAt + card.patch!.rest);
+    expect((e.ai['elite'] as { sites?: unknown[] }).sites ?? [], 'the bag keeps no site of a rule\'s patch').toEqual([]);
+    // The Wolf is taken off the field: the rest is the module's and does not go with him.
+    e.gone = true;
+    const end = h!.endAt;
+    const until = rest.endAt;
+    const shape = { ...h!.shape };
+    while (bed.state.clock.tick <= end) bed.step();
+    expect(snag(), 'the snag is over').toBeUndefined();
+    expect(bed.state.clock.tick).toBeLessThan(until);
+    expect(siteFree(bed.state, shape), 'the site rests after the snag').toBe(false);
+    while (bed.state.clock.tick < until) {
+      expect(siteFree(bed.state, shape)).toBe(false);
+      bed.step();
+    }
+    bed.step();
+    expect(siteFree(bed.state, shape), 'the rest is over').toBe(true);
+  });
+
+  // The glyph is "separately named so it never consumes regular `LandRule.BriarSnagsCap`" (ENEMIES-elites.md
+  // l.143): no rule of the land, so the module rests nothing for it (Host.rest: "one that names none is no
+  // rule's effect, and nothing rests") and its site rests in the hand's bag, as before.
+  it('the Elder Briar Witch\'s glyph is no rule of the land: its site rests in the hand\'s bag and the module keeps no rest of it', () => {
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const card = all.find((c) => c.heading === heading)!;
+    expect(card.patch!.rule).toBe(false);
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L'), y: rider.y });
+    const glyph = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
+    let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);
+    while (!glyph() && guard-- > 0) bed.step();
+    const h = glyph();
+    expect(h, 'the glyph is laid').toBeDefined();
+    expect(h!.own['rule']).toBeUndefined();
+    expect(bed.state.hazards.filter((r) => r.own['rest'] === true)).toEqual([]);
+    const at = h!.shape as { x: number; y: number; r: number };
+    expect((e.ai['elite'] as { sites?: unknown[] }).sites).toContainEqual({ x: at.x, y: at.y, r: card.patch!.r, until: h!.endAt + card.patch!.rest });
   });
 
   // Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'): the planted Chime-Staff in the real module,
@@ -185,6 +284,145 @@ describe('the named elites in the real module', () => {
       expect(live, 'the chime pulsed').toBe(true);
       expect(staff.gone).toBe(true);
       expect(e.gone).toBe(false);
+    });
+  });
+
+  // The manager's BUILD-31, item 7d (ENEMIES-elites.md l.390; ENEMIES-behaviours.md l.38): "Ashen Finality
+  // holds an elite place from the lethal hit through its Hit; a place its body's own attack held is free for it
+  // on the lethal tick; with none free it is skipped as the card skips it; it never waits and never goes over
+  // the ceiling." Here in the real module: its kill, its count of the land's places, its asking of the way out.
+  describe('Ashen Finality in the real module: a Level 6 Dread Champion killed', () => {
+    const NAME = 'Dread Champion';
+    const RUSH = 'Twin-Blade Rush, Dread Champion';
+    const veteranCards = (bed: Bed) => eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz, true).filter((c) => c.elite === NAME);
+    const veteran = (): Bed => {
+      const bed = makeBed();
+      bed.state.meta.level = { ...bed.state.meta.level, level: bed.data.number('elite_veteran_from_level') };
+      return bed;
+    };
+    const ceiling = (bed: Bed): number => warningBudget(bed.state.meta.level.land);
+    const death = (bed: Bed) => veteranCards(bed).find((c) => c.death !== null)!.death!;
+    /** The i-th of a row of places far from the rider, the rings of which stand clear of one another. */
+    const far = (bed: Bed, i: number) => ({ x: bed.state.rider.pos.x + eliteNumber(RUSH, 'range_L') * (i + 2), y: bed.state.rider.pos.y });
+    const rings = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['stays'] === true && h.phase !== 'spent');
+    /** The places of the land in use, as the module counts them: the bodies' and the follow-ups'. */
+    const inUse = (bed: Bed): number =>
+      bed.state.enemies.filter((o) => !o.gone && o.ai['place'] !== undefined).length + bed.state.hazards.filter((h) => h.own['place'] === true && h.phase !== 'spent' && bed.state.clock.tick < h.endAt).length;
+    /** A veteran set down and killed where he stands, holding no place: his ring, if one was shown. */
+    const fell = (bed: Bed, i: number): Hazard | undefined => {
+      const e = bed.put(idByName(NAME).id, 'namedElite', far(bed, i));
+      expect(e.ai['place']).toBeUndefined();
+      bed.modules.enemies.kill(bed.state, bed.ctx, e.id, null);
+      return rings(bed).find((h) => h.ownerId === e.id);
+    };
+    /** A veteran in the tell of his rush, his card's place held. */
+    const inTell = (bed: Bed): Enemy => {
+      const rider = bed.state.rider.pos;
+      const e = bed.put(idByName(NAME).id, 'namedElite', { x: rider.x + eliteNumber(RUSH, 'range_L') + eliteNumber(RUSH, 'range_L'), y: rider.y });
+      let guard = veteranCards(bed).reduce((sum, c) => sum + c.cooldown, 0);
+      while (!(e.ai['st'] === 'tell' && e.ai['place'] !== undefined) && guard-- > 0) bed.step();
+      expect(e.ai['place'], 'he holds his card\'s place').toBeDefined();
+      return e;
+    };
+    /** The riders' modules a test wrote a double on: taken off again after each test (the stubs are shared). */
+    const doubled: object[] = [];
+    afterEach(() => {
+      for (const rider of doubled.splice(0)) {
+        delete (rider as { wayOut?: unknown }).wayOut;
+        delete (rider as { tellWayOut?: unknown }).tellWayOut;
+      }
+    });
+    const double = (bed: Bed, open: () => boolean): { asks: number[]; told: string[] } => {
+      const way = { asks: [] as number[], told: [] as string[] };
+      doubled.push(bed.ctx.modules.rider);
+      Object.assign(bed.ctx.modules.rider, {
+        wayOut(state: { hazards: Hazard[]; rider: { pos: { x: number; y: number } }; clock: { tick: number } }) {
+          way.asks.push(state.hazards.filter((h) => h.phase !== 'spent').length);
+          return open() ? { place: { ...state.rider.pos }, at: state.clock.tick, still: true } : null;
+        },
+        tellWayOut: (_state: unknown, outcome: string) => void way.told.push(outcome),
+      });
+      return way;
+    };
+
+    it('the ring is shown and holds a place of the land from the lethal tick through its Hit, and no longer', () => {
+      const bed = veteran();
+      const tick = bed.state.clock.tick;
+      const ring = fell(bed, 0);
+      expect(ring, 'the ring is shown').toBeDefined();
+      expect(ring!.tellAt).toBe(tick);
+      expect(ring!.own['place']).toBe(true);
+      expect(ring!.endAt).toBe(tick + death(bed).tell + death(bed).live);
+      expect(inUse(bed)).toBe(1);
+      let hit = false;
+      while (bed.state.clock.tick < ring!.endAt - 1) {
+        bed.step();
+        expect(inUse(bed)).toBe(1);
+        hit = hit || ring!.phase === 'live';
+      }
+      expect(hit, 'its Hit ran while the place was held').toBe(true);
+      bed.step();
+      expect(inUse(bed)).toBe(0);
+    });
+
+    it('a plain Champion killed leaves none', () => {
+      const bed = makeBed();
+      expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
+      expect(fell(bed, 0)).toBeUndefined();
+      expect(bed.state.hazards.length).toBe(0);
+    });
+
+    it('it never goes over the ceiling and never waits: with every place of the land held the next is skipped, and no ring of it comes later', () => {
+      const bed = veteran();
+      const most = ceiling(bed);
+      for (let i = 0; i < most; i++) expect(fell(bed, i), `ring ${i + 1} of ${most}`).toBeDefined();
+      expect(inUse(bed)).toBe(most);
+      expect(fell(bed, most), 'one over the ceiling').toBeUndefined();
+      expect(rings(bed).length).toBe(most);
+      // The rings end, the places come free: the skipped one is not shown late.
+      bed.step(death(bed).tell + death(bed).live);
+      expect(inUse(bed)).toBe(0);
+      bed.step(death(bed).tell + death(bed).live);
+      expect(bed.state.hazards.filter((h) => h.phase !== 'spent').length).toBe(0);
+      // And a death after them has its ring again.
+      expect(fell(bed, most + 1)).toBeDefined();
+    });
+
+    it('the place his own card held is free for it on the lethal tick: shown with every other place of the land held, the count unchanged', () => {
+      const bed = veteran();
+      const e = inTell(bed);
+      const most = ceiling(bed);
+      for (let i = 1; i < most; i++) expect(fell(bed, i)).toBeDefined();
+      expect(inUse(bed)).toBe(most);
+      bed.modules.enemies.kill(bed.state, bed.ctx, e.id, null);
+      const ring = rings(bed).find((h) => h.ownerId === e.id);
+      expect(ring, 'the ring is shown').toBeDefined();
+      expect(ring!.own['place']).toBe(true);
+      expect(e.ai['place']).toBeUndefined();
+      expect(inUse(bed)).toBe(most);
+      // His own marks ended with him: the ring is all that is left of him.
+      expect(hazardsOf(bed, e).filter((h) => h.phase !== 'spent')).toEqual([ring]);
+    });
+
+    it.each([['holding no place', false], ['holding his card\'s place', true]] as const)('a blocked exit, %s: skipped, asked once with the ring alone on the ground of him, told cancelled, and no place is left held', (_name, held) => {
+      const bed = veteran();
+      const e = held ? inTell(bed) : bed.put(idByName(NAME).id, 'namedElite', far(bed, 0));
+      const way = double(bed, () => false);
+      bed.modules.enemies.kill(bed.state, bed.ctx, e.id, null);
+      expect(rings(bed).length).toBe(0);
+      expect(way.asks).toEqual([1]);
+      expect(way.told).toEqual(['cancelled']);
+      expect(inUse(bed)).toBe(0);
+      bed.step(death(bed).tell + death(bed).live);
+      expect(bed.state.hazards.filter((h) => h.phase !== 'spent').length).toBe(0);
+    });
+
+    it('an open exit: asked once, told begun', () => {
+      const bed = veteran();
+      const way = double(bed, () => true);
+      expect(fell(bed, 0)).toBeDefined();
+      expect(way.asks).toEqual([1]);
+      expect(way.told).toEqual(['begun']);
     });
   });
 });

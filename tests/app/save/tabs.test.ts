@@ -4,303 +4,19 @@
 // claim is no longer live, fall back to the last successful save. Use a shared, exclusive writer claim and
 // an atomic ownership token checked on every write; a suspended old tab cannot write after loss of its
 // claim." The pages of a test share one store and one stand-in of the browser's locks and of its channel
-// (the parts src/app/save/claim.ts names as WebLocks and WebChannel); tests/app/save/page-check.mjs drives
-// the same on two real tabs.
+// (the parts src/app/save/claim.ts names as WebLocks and WebChannel; the stand-in is ./web);
+// tests/app/save/page-check.mjs drives the same on two real tabs.
 import { describe, expect, it, vi } from 'vitest';
 import { createSaves, exportCode, newAccount, pageTimer, settingRules, webClaim, webLine } from '../../../src/app/save/index';
-import type { ClaimEvent, PageTimer, SaveDoor, SaveRules, Saves, Settlement, TabLine, WebChannel, WebLocks, WriterClaim } from '../../../src/app/save/index';
+import type { SaveDoor, SaveRules, Saves, Settlement, WebLocks, WriterClaim } from '../../../src/app/save/index';
 import { bannerOf } from '../../../src/app/trouble';
 import { OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
 import { catalogue, levels } from '../../../src/data/index';
 import { hashState } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
-import { SEED, STRETCH, addendumNotice, addendumReplyS, faultyDoor, lastingStore, newRide, planRules, rideOn } from './kit';
-
-const rules = planRules();
-/** The old tab's time to reply (kit/addenda/012-sizes-and-lengths.md, rule 5), as the save's own reader gives it. */
-const REPLY_S = rules.takeOverReplyS!;
-const LONG = 30_000;
-const CLAIM = 'dusk-knight-test';
-
-/** A turn of the machine's timer: what one page said has reached the others. */
-const turn = (): Promise<void> => new Promise((done) => { setTimeout(done, 0); });
-/** A Take over of these tests answers at once or not at all: one that does not answer fails its test here, and hangs nothing. */
-const ANSWER_MS = 5_000;
-function within<T>(answer: Promise<T>): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('the Take over did not answer')), ANSWER_MS); });
-  return Promise.race([answer, late]).finally(() => clearTimeout(timer));
-}
-
-interface Tab {
-  tabs: { claim: WriterClaim; line: TabLine };
-  /** The page is gone: the browser takes its claim back and it hears nothing more. */
-  end(): void;
-  /** The page is suspended: it holds what it held and hears nothing while it sleeps. */
-  sleep(): void;
-  /** The page is frozen (addendum 012, The fact: "it cannot run any tasks"): what the line and the browser have to tell it waits. */
-  freeze(): void;
-  /**
-   * The frozen page runs again: it hears, in their order, what was said on the line and what the browser had
-   * to tell it. Through these tasks it still reads the store as it stood when it was frozen (MEASURED,
-   * src/app/save/claim.ts, `heard`: the word on the line and, in the page check, the word of the taking); in
-   * what the browser tells it after, an answer among it, as it is.
-   */
-  wake(): Promise<void>;
-  /** This page's view of a store: the store itself, but for a frozen page (see `wake`). What the page writes reaches the store at once. */
-  sees(kept: Map<string, string>): SaveDoor;
-  /**
-   * The wrong order, forced (src/app/save/claim.ts, `heard`: "No rule of the browser promises that order"):
-   * from here on the browser's word that this page's claim was taken, and the store's news, do not reach the
-   * page: it reads the store as it stands now, through every task and after every answer of the browser,
-   * until `news`. What it asks of the browser's locks is still answered as it is.
-   */
-  holdNews(): void;
-  /** The held word of the taking and the store's news reach the page. */
-  news(): void;
-}
-
-interface Web {
-  tab(): Tab;
-  holder(): number | null;
-  /** Every lock the browser holds, as `name=page`, in order of name. */
-  locks(): string[];
-  /** How often a page asked for the lock at all. */
-  asked(): number;
-  /** How often a page took the lock from its holder. */
-  taken(): number;
-  /** The times in seconds every page asked its timer for, in order. */
-  timed(): number[];
-  /** The pages' timers run on by so many seconds. */
-  pass(seconds: number): void;
-}
-
-/** The locks, the channel and the timers of one browser, as its pages see them. */
-function browser(): Web {
-  /** The browser's locks by name: who holds each, and who waits for it. */
-  interface Held { page: number; lost: () => void }
-  interface Lock { held: Held | null; waiting: Array<{ page: number; grant: () => void }> }
-  const all = new Map<string, Lock>();
-  const lockOf = (name: string): Lock => {
-    let lock = all.get(name);
-    if (lock === undefined) { lock = { held: null, waiting: [] }; all.set(name, lock); }
-    return lock;
-  };
-  /** Pages whose word of a taking and whose store's news are held back, with the words held. */
-  const unheard = new Map<number, Array<() => void>>();
-  const ears: Array<{ page: number; listener: (event: { data: unknown }) => void }> = [];
-  const deaf = new Set<number>();
-  const frozen = new Map<number, Array<() => void>>();
-  /** The stores a page looks at, and what a frozen page still reads of them. */
-  const stores = new Map<number, Array<Map<string, string>>>();
-  const stale = new Map<number, Map<Map<string, string>, Map<string, string>>>();
-  const timers: Array<{ at: number; then: () => void; live: boolean }> = [];
-  const timed: number[] = [];
-  let now = 0;
-  let pages = 0;
-  let asked = 0;
-  let taken = 0;
-  const next = (lock: Lock): void => {
-    if (lock.held === null) lock.waiting.shift()?.grant();
-  };
-  /** What the browser's locks hold, as the browser answers it: of every lock held, its name and its page. */
-  const answerNow = (): unknown => ({
-    held: [...all].filter(([, lock]) => lock.held !== null).map(([name, lock]) => ({ name, mode: 'exclusive', clientId: `page-${lock.held!.page}` })),
-    pending: [],
-  });
-  /** What the browser tells a page reaches it when it runs. */
-  const tell = (page: number, word: () => void): void => {
-    const later = frozen.get(page);
-    if (later === undefined) word();
-    else later.push(word);
-  };
-  return {
-    holder: () => lockOf(CLAIM).held?.page ?? null,
-    locks: () => [...all].filter(([, lock]) => lock.held !== null).map(([name, lock]) => `${name}=${lock.held!.page}`).sort(),
-    asked: () => asked,
-    taken: () => taken,
-    timed: () => [...timed],
-    pass(seconds) {
-      now += seconds;
-      for (const timer of timers) {
-        if (!timer.live || timer.at > now) continue;
-        timer.live = false;
-        timer.then();
-      }
-    },
-    tab() {
-      const page = pages++;
-      const locks: WebLocks = {
-        request(name, options, callback) {
-          // (`asked` counts the askings for the claim; a page's own lock, by which it knows itself, is none.)
-          if (name === CLAIM) asked += 1;
-          const lock = lockOf(name);
-          return new Promise((resolve, reject) => {
-            const grant = (): void => {
-              const mine = { page, lost: () => reject(new Error('the lock was taken by another page')) };
-              lock.held = mine;
-              callback(mine).then(() => {
-                if (lock.held === mine) {
-                  lock.held = null;
-                  next(lock);
-                }
-                resolve(undefined);
-              }, reject);
-            };
-            // (query, below, is the browser's answer to a page: a turn later, after what it had to tell before.)
-            if (options.steal === true) {
-              // The browser's way for a holder that no longer responds: the lock is the asker's at once, and
-              // the page that held it is told when it runs.
-              // The asker's callback runs a turn later, as the browser's does, after the queue's own answers.
-              taken += 1;
-              const old = lock.held;
-              lock.held = { page, lost: () => undefined };
-              if (old !== null) {
-                const held = unheard.get(old.page);
-                if (held === undefined) tell(old.page, old.lost);
-                else held.push(old.lost);
-              }
-              setTimeout(grant, 0);
-              return;
-            }
-            if (lock.held === null) return grant();
-            if (options.ifAvailable === true) return void callback(null).then(resolve, reject);
-            const ask = { page, grant };
-            lock.waiting.push(ask);
-            options.signal?.addEventListener('abort', () => {
-              if (!lock.waiting.includes(ask)) return;
-              lock.waiting = lock.waiting.filter((w) => w !== ask);
-              reject(new Error('the wait was left'));
-            });
-          });
-        },
-        // The browser answers what its locks hold when the question reaches it; the page hears it when it runs.
-        query: () => new Promise((answer) => { setTimeout(() => { const now = answerNow(); tell(page, () => answer(now)); }, 0); }),
-      };
-      const channel: WebChannel = {
-        postMessage(message) {
-          for (const ear of ears) {
-            if (ear.page === page || deaf.has(ear.page)) continue;
-            // A frozen page hears the word when it runs again; every other a turn later.
-            const later = frozen.get(ear.page);
-            if (later === undefined) setTimeout(() => ear.listener({ data: message }), 0);
-            else later.push(() => ear.listener({ data: message }));
-          }
-        },
-        addEventListener(_type, listener) {
-          ears.push({ page, listener });
-        },
-      };
-      const timer: PageTimer = (seconds, then) => {
-        timed.push(seconds);
-        const mine = { at: now + seconds, then, live: true };
-        timers.push(mine);
-        return () => { mine.live = false; };
-      };
-      return {
-        tabs: { claim: webClaim(locks, CLAIM, timer), line: webLine(channel) },
-        end() {
-          deaf.add(page);
-          for (const lock of all.values()) {
-            lock.waiting = lock.waiting.filter((w) => w.page !== page);
-            if (lock.held !== null && lock.held.page === page) {
-              lock.held = null;
-              next(lock);
-            }
-          }
-        },
-        sleep() {
-          deaf.add(page);
-        },
-        freeze() {
-          if (frozen.has(page)) return;
-          frozen.set(page, []);
-          stale.set(page, new Map((stores.get(page) ?? []).map((kept) => [kept, new Map(kept)])));
-        },
-        async wake() {
-          const later = frozen.get(page) ?? [];
-          // The row that waited is told task by task, each to its end, and the page reads the old store
-          // through all of it: the store's own news stands behind it. What is told meanwhile joins the row;
-          // each word is a task of its own, as an answer of the browser is.
-          const waited = later.length;
-          for (let i = 0; i < later.length; i++) {
-            later[i]!();
-            await turn();
-            if (i === waited - 1 && !unheard.has(page)) stale.delete(page);
-          }
-          frozen.delete(page);
-          if (!unheard.has(page)) stale.delete(page);
-        },
-        holdNews() {
-          if (unheard.has(page)) return;
-          unheard.set(page, []);
-          if (!stale.has(page)) stale.set(page, new Map((stores.get(page) ?? []).map((kept) => [kept, new Map(kept)])));
-        },
-        news() {
-          const held = unheard.get(page) ?? [];
-          unheard.delete(page);
-          if (!frozen.has(page)) stale.delete(page);
-          for (const word of held) tell(page, word);
-        },
-        sees(kept) {
-          stores.set(page, [...(stores.get(page) ?? []), kept]);
-          const old = (): Map<string, string> | undefined => stale.get(page)?.get(kept);
-          return {
-            read: async (key) => (old() ?? kept).get(key) ?? null,
-            write: async (key, text) => { old()?.set(key, text); kept.set(key, text); },
-            remove: async (key) => { old()?.delete(key); kept.delete(key); },
-          };
-        },
-      };
-    },
-  };
-}
-
-/** A page of the game on a tab: a save, a ride, and the app's part between them. */
-interface Page {
-  saves: Saves;
-  tab: Tab;
-  sim: Sim | null;
-  steps: number;
-  events: ClaimEvent[];
-  begin(): Promise<void>;
-  ride(steps: number): Promise<void>;
-}
-
-async function openPage(door: SaveDoor, tab: Tab, under: SaveRules = rules): Promise<Page> {
-  const saves = createSaves({ door, rules: under, tabs: tab.tabs });
-  const page: Page = {
-    saves,
-    tab,
-    sim: null,
-    steps: 0,
-    events: [],
-    async begin() {
-      page.sim = newRide(SEED + saves.rides());
-      await saves.beginRun(page.sim.saved());
-    },
-    async ride(steps) {
-      const sim = page.sim!;
-      const waits: Promise<unknown>[] = [];
-      rideOn(sim, page.steps, steps, (report) => {
-        if (report.checkpoints.length > 0) waits.push(saves.checkpoint(sim.saved(), report.checkpoints[report.checkpoints.length - 1]!.why));
-      });
-      page.steps += steps;
-      await Promise.all(waits);
-    },
-  };
-  // The app's part when the profile goes to another page: pause the ride and, while it may, give its checkpoint.
-  saves.onClaim(async (event) => {
-    page.events.push(event);
-    if (page.sim === null) return;
-    const report = page.sim.step([{ type: 'background' }]);
-    page.steps += 1;
-    const made = report.checkpoints[report.checkpoints.length - 1];
-    if (event === 'asked') await saves.checkpoint(page.sim.saved(), made === undefined ? 'background' : made.why);
-  });
-  await saves.open();
-  return page;
-}
+import { SEED, STRETCH, addendumNotice, addendumReplyS, faultyDoor, lastingStore, newRide } from './kit';
+import { CLAIM, LONG, REPLY_S, browser, openPage, rules, turn, within } from './web';
+import type { Page, Tab, Web } from './web';
 
 const firstLevel = `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`;
 const firstMount = catalogue['Stable']!.order[0]!;
@@ -666,8 +382,11 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.events).toEqual([]);
   }, LONG);
 
-  it('SAVES 10, the red control: the same wrong order with the guard taken out of the old tab: its checkpoint and its wallet are written over the new writer\'s profile, and the new writer loses the profile at its next change', async () => {
-    // The asking that waited: the old tab's checkpoint lands on the new writer's ride.
+  // (Until addendum 015 this title read: "its checkpoint and its wallet are written over the new writer's
+  // profile". The checkpoint now lands on the old tab's own name, rule 2; the wallet's record keeps its one
+  // name, rule 10, and is written over as before.)
+  it('SAVES 10, the red control: the same wrong order with the guard taken out of the old tab: its checkpoint is written (since addendum 015 to its own name, beside the new writer\'s ride) and its wallet is written over the new writer\'s profile, and the new writer loses the profile at its next change', async () => {
+    // The asking that waited: the old tab's checkpoint is written, on its own name; the new writer's lines all stand.
     const asked = await takenUnheard(false);
     await asked.a.tab.wake();
     await turn();
@@ -676,6 +395,10 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(asked.a.events).toEqual(['asked']);
     expect(whole(asked.store.kept)).not.toEqual(asked.after);
     expect(whole(asked.store.kept).filter((line) => line.startsWith('account'))).toEqual(asked.after.filter((line) => line.startsWith('account')));
+    const landed = whole(asked.store.kept).filter((line) => !asked.after.includes(line));
+    expect(landed.length).toBeGreaterThan(0);
+    expect(landed.every((line) => line.startsWith('run.'))).toBe(true);
+    expect(asked.after.filter((line) => !whole(asked.store.kept).includes(line))).toEqual([]);
 
     // Its own write first: the wallet of the old tab (1) stands where the new writer had paid (30).
     const own = await takenUnheard(false);
@@ -728,7 +451,11 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(whole(store.kept)).not.toEqual(left);
   }, LONG);
 
-  it('SAVES 10, the page that goes out of sight with a wallet the store did not take: the account waits for the browser\'s answer as ever, and the ride\'s record behind it', async () => {
+  // Changed by kit/addenda/015-the-save-at-the-hiding.md, rule 1 ("A page that does not hold the claim, or
+  // that cannot save, pauses and writes nothing"). It was: "SAVES 10, the page that goes out of sight with a
+  // wallet the store did not take: the account waits for the browser's answer as ever, and the ride's record
+  // behind it" (the hiding's pass wrote both once the browser had answered).
+  it('addendum 015, rule 1, the page that goes out of sight under the banner (a wallet the store did not take): it writes nothing, in its task or after the browser\'s answer; memory keeps the wallet and the hiding\'s checkpoint, and Retry save commits both', async () => {
     const store = lastingStore();
     const web = browser();
     const door = faultyDoor(store.door());
@@ -741,38 +468,44 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const before = whole(store.kept);
     a.tab.freeze();
     a.sim!.step([{ type: 'background' }]);
-    let left: { saved: boolean } | null = null;
-    void a.saves.leave(a.sim!.saved(), 'background').then((saved) => { left = saved; });
+    expect(await within(a.saves.leave(a.sim!.saved(), 'background'))).toEqual({ saved: false });
     await turn();
     await turn();
-    expect(left).toBeNull();
     expect(whole(store.kept)).toEqual(before);
     await a.tab.wake();
     await turn();
-    expect(left).toEqual({ saved: true });
+    expect(whole(store.kept)).toEqual(before);
+    expect(a.saves.status()).toBe('cannotSave');
+    expect(a.saves.account().gold).toBe(8);
+    expect((await within(a.saves.retry())).saved).toBe(true);
+    expect(a.saves.status()).toBe('saved');
     const b = await openPage(store.door(), web.tab());
     expect(b.saves.account().gold).toBe(8);
     expect(await b.saves.open()).toMatchObject({ run: { kind: 'ready', why: 'background' } });
   }, LONG);
 
-  it('SAVES 10, what no guard stops (the open item): the wrong order forced and the old tab\'s first task is its own going out of sight: its ride\'s record, and nothing else, is written over the new writer\'s, and stands until the new writer\'s next checkpoint', async () => {
+  // Changed by kit/addenda/015-the-save-at-the-hiding.md, rules 2, 5 and 6: the cure. It was: "SAVES 10, what
+  // no guard stops (the open item): ... its ride's record, and nothing else, is written over the new writer's,
+  // and stands until the new writer's next checkpoint" (a page opened then was offered the old tab's ride).
+  it('addendum 015, the open item of SAVES 10 cured: the wrong order forced and the old tab\'s first task is its own going out of sight: its ride\'s record, and nothing else, is written, to its own name, which no page reads: a page opened then is offered the new writer\'s ride', async () => {
     const { store, web, a, b, sight, after, offered } = await takenUnheard(true);
-    const rideOf = (lines: string[]): string[] => lines.filter((line) => line.startsWith('run'));
-    const restOf = (lines: string[]): string[] => lines.filter((line) => !line.startsWith('run'));
-    expect(rideOf(after).length).toBeGreaterThan(0);
+    const oldToken = (await sight.read('claim'))!;
+    const ownName = (line: string): boolean => line.startsWith(`run.${oldToken}.`);
+    // The taking removed the old tab's name from the store (rule 5).
+    expect(after.filter(ownName)).toEqual([]);
     a.sim!.step([{ type: 'background' }]);
     const left = a.saves.leave(a.sim!.saved(), 'background');
     expect((await within(left)).saved).toBe(true);
     await readsOldToken(store, sight);
-    expect(rideOf(whole(store.kept))).not.toEqual(rideOf(after));
-    expect(restOf(whole(store.kept))).toEqual(restOf(after));
-    // What a player loses: closed here, the next launch is offered the old tab's ride, not the one taken over.
+    expect(whole(store.kept).filter(ownName).length).toBe(1);
+    expect(whole(store.kept).filter((line) => !ownName(line))).toEqual(after);
+    // Closed here, the next launch is offered the ride that was taken over, not the old tab's.
     const next = await openPage(store.door(), web.tab());
     const seen = await next.saves.open();
-    expect(seen.run.kind === 'ready' && hashState(seen.run.state)).toBe(hashState(a.sim!.saved()));
+    expect(seen.run.kind === 'ready' && hashState(seen.run.state)).toBe(hashState(offered));
     expect(hashState(a.sim!.saved())).not.toBe(hashState(offered));
     expect(next.saves.account().gold).toBe(30);
-    // The new writer's next checkpoint stands over it again, and the old tab's next write of any kind asks the browser.
+    // The new writer writes on, and the old tab's next write of any kind asks the browser.
     expect((await b.saves.checkpoint(offered, 'pick')).saved).toBe(true);
     const again = await next.saves.open();
     expect(again.run).toMatchObject({ kind: 'ready', why: 'pick' });

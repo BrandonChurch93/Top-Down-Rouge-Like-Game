@@ -7227,6 +7227,23 @@
     "how": "the setting's text, cut at the commas outside brackets: the words, then the weight",
     "line": 999
   },
+  "composeDefaults": {
+    "file": "research/round7/compose/SCHEMA.md",
+    "how": "each key by its row of pipeline/compose-defaults.where.tsv: the row of the key in the schema's table of keys, and the one other line of the file that says the same; the line of each key stands under keys",
+    "keys": {
+      "line_height": {
+        "alsoLine": 270,
+        "file": "research/round7/compose/SCHEMA.md",
+        "how": "the cell under \"meaning\" of the row of `line_height` in the table of research/round7/compose/SCHEMA.md:119, read as \"default <n>\"; held against the one other line of the file that reads \"`line-height` <n> unless given\" (pipeline/compose-defaults.where.tsv line 2)",
+        "line": 134
+      }
+    },
+    "line": 134,
+    "sha256": {
+      "research/round7/compose/SCHEMA.md": "fcd71a4f59442bf94b65a3aa9064fdc16f4acff0423c9a39904ed40fd1e5369e"
+    },
+    "where": "pipeline/compose-defaults.where.tsv"
+  },
   "courtyardPillars": {
     "agreesWith": {
       "file": "game-plan/BALANCE-feel.md",
@@ -14213,6 +14230,91 @@
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
     "line": 1040
   },
+  "landRuleTargets": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "headingLine": 521,
+    "how": "the table under the heading \"Land rule caps and frequency (D36)\": a rule by its row; cap, the setting the cell names in code marks, its number held against the setting's; shares, every \"<a> to <b>% of <words>\" of the cell \"Target share in normal crowds\", in percent as written; starts, every \"<a> to <b>\" of the cell \"Visible starts per active crowd minute\", with the words of what is counted where the cell gives them; levels, the sentence \"The table gives starting settings for levels <n> to <n>.\" held against the table's second column; lowLevels, the sentence \"Levels <n> to <n> use a cap of <word> across the land\"; review, three sentences of the paragraph under the table that opens \"These are play-review targets\". No number is derived",
+    "levelsLine": 523,
+    "line": 525,
+    "lowLevelsLine": 523,
+    "reviewLine": 535,
+    "rules": {
+      "Briar Snags": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 527
+      },
+      "Cinder Fall": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 531
+      },
+      "Fae Glamour": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 532
+      },
+      "Geometric Formation": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 533
+      },
+      "Lingering Bile": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 528
+      },
+      "Sand Ridges": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 529
+      },
+      "Shatter Shards": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 530
+      }
+    }
+  },
+  "lineBreakRules": {
+    "file": "research/round7/compose/dk/measure.py",
+    "how": "little: the words of the line \"LITTLE = frozenset((...))\", in the order of the letters (asWritten keeps the line's own); sentenceKeys: as sentence_lines() of the record reads them, the keys of the text file with words and no blank that SENTENCE_LINES names or whose cell Fills holds the mark of SENTENCE_LINES_MARK, and every other key of the same words. Read from the record's code as text, never run",
+    "line": 358,
+    "little": {
+      "asWritten": [
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "of",
+        "to",
+        "at",
+        "in",
+        "on",
+        "by",
+        "for"
+      ],
+      "file": "research/round7/compose/dk/measure.py",
+      "line": 358
+    },
+    "sentenceKeys": {
+      "file": "research/round7/compose/dk/strings.py",
+      "keys": {
+        "run.teach.first_chest": {
+          "alsoNamedAt": 908,
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the cell Fills of the key's row holds \"Each sentence starts a line\"",
+          "line": 118
+        }
+      },
+      "mark": "Each sentence starts a line",
+      "markLine": 907,
+      "named": [
+        "run.teach.first_chest"
+      ],
+      "namedLine": 908,
+      "withBlank": []
+    },
+    "sha256": {
+      "research/round7/compose/dk/measure.py": "860c555ed79b6bd908a9e19f0473ff38c88f6f0cc1ede6a3e5d3d2b1593aab15",
+      "research/round7/compose/dk/strings.py": "fd3a818d584b1ff1b07a938e1cc3384856d77a9f990fc833716ac2497b5edf90"
+    }
+  },
   "lordFights": {
     "counts": {
       "entryCards": 2,
@@ -14312,6 +14414,207 @@
     },
     "how": "four sentences of the lords' file, each found by its own words: the two gates' shares, the keys of a gate, the keys of the death, the base rest by land",
     "line": 38
+  },
+  "minutePattern": {
+    "clauses": {
+      "Escalation": 649,
+      "Event-only lessons": 648,
+      "Lesson slots": 646,
+      "Share accounting": 647,
+      "Slot order and eligibility": 645
+    },
+    "columnsLine": 643,
+    "emptyRequiredSlotLine": 645,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "handRows": 40,
+    "headingLine": 641,
+    "how": "the table under the heading \"The minute pattern inside a level\": a row by its start; a cell of a run by its slot expression (\"A + B or C + optional D\": a slot for each plus sign, an alternative for each \"or\" or comma, in written order; a role by its whole name or by the one word of it no other role bears; a lesson by the name the clause gives in code marks) and, for every other word of it, by the hand rows of pipeline/minute-pattern.where.tsv (the plan's line, the column, the words, what they give); a cell that holds a word neither reads stops the build",
+    "lessonsLine": 646,
+    "line": 651,
+    "ownsLine": 643,
+    "rows": [
+      {
+        "line": 653,
+        "whereLines": [
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      {
+        "line": 654,
+        "whereLines": [
+          [],
+          []
+        ]
+      },
+      {
+        "line": 655,
+        "whereLines": [
+          [
+            5
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      {
+        "line": 656,
+        "whereLines": [
+          [
+            7
+          ],
+          [
+            8
+          ]
+        ]
+      },
+      {
+        "line": 657,
+        "whereLines": [
+          [
+            9,
+            10
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      {
+        "line": 658,
+        "whereLines": [
+          [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      {
+        "line": 659,
+        "whereLines": [
+          [],
+          []
+        ]
+      },
+      {
+        "line": 660,
+        "whereLines": [
+          [
+            19,
+            20,
+            21,
+            22
+          ],
+          [
+            23
+          ]
+        ]
+      },
+      {
+        "line": 661,
+        "whereLines": [
+          [
+            24
+          ],
+          [
+            25
+          ]
+        ]
+      },
+      {
+        "line": 662,
+        "whereLines": [
+          [
+            26,
+            27
+          ],
+          [
+            28
+          ]
+        ]
+      },
+      {
+        "line": 663,
+        "whereLines": [
+          [
+            29
+          ],
+          [
+            30,
+            31
+          ]
+        ]
+      },
+      {
+        "line": 664,
+        "whereLines": [
+          [
+            32
+          ],
+          []
+        ]
+      },
+      {
+        "line": 665,
+        "whereLines": [
+          [
+            33
+          ],
+          [
+            34
+          ]
+        ]
+      },
+      {
+        "line": 666,
+        "whereLines": [
+          [
+            35
+          ],
+          [
+            36
+          ]
+        ]
+      },
+      {
+        "line": 667,
+        "whereLines": [
+          [
+            37
+          ],
+          [
+            38,
+            39
+          ]
+        ]
+      },
+      {
+        "line": 668,
+        "whereLines": [
+          [
+            40
+          ],
+          [
+            41
+          ]
+        ]
+      }
+    ],
+    "supportsLine": 645,
+    "where": "pipeline/minute-pattern.where.tsv"
   },
   "picks": {
     "file": "pipeline/picks.where.tsv",
@@ -15419,6 +15722,48 @@
         ]
       }
     }
+  },
+  "rosterChildren": {
+    "bodies": {
+      "Bramble Pod": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 197,
+        "twistLine": 198
+      },
+      "Ember Husk": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 653,
+        "twistLine": null
+      },
+      "Frost Revenant": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 541,
+        "twistLine": null
+      },
+      "Glamour Changeling": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 759,
+        "twistLine": null
+      },
+      "Leech Broodmother": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 309,
+        "twistLine": 310
+      },
+      "Sand Wraith": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 429,
+        "twistLine": null
+      },
+      "Shattered Idol": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 881,
+        "twistLine": null
+      }
+    },
+    "file": "game-plan/ENEMIES-rosters.md",
+    "how": "each body by its own line \"Attack on this body\": \"<n> <words> children\", the count and the name the words write in capitals; where its \"Land twist\" says \"splits into <n> ... children\" the count and the name are held against it (twistLine); a line of the rosters that says \"children\" and is not read so stops the build; the line of each body stands under bodies",
+    "line": 197
   },
   "runnerLands": {
     "byLand": {

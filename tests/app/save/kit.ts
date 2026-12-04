@@ -118,6 +118,94 @@ export function lastingStore(): { kept: Map<string, string>; door(): SaveDoor } 
   return { kept, door: () => memoryDoor(kept) };
 }
 
+/** One page's own copy of a store (kit/addenda/015-the-save-at-the-hiding.md, rule 9). */
+export interface OwnCopy {
+  /** The page's doorway: it reads its own copy alone; what it writes or removes reaches its copy and the store at once. */
+  door: SaveDoor;
+  /** The test says so: the page's copy is the store as it stands now. */
+  upToDate(): void;
+  /** What the page's copy holds of a key. */
+  sees(key: string): string | null;
+}
+
+/**
+ * A store in which every page has its own copy, brought up to date only when the test says so (addendum
+ * 015, rule 9; The fact: "The store has no lock of its own", and a page that ran no task still reads the
+ * store as it stood). A page's copy is the store as it stood when the page was made.
+ */
+export function ownCopies(): { kept: Map<string, string>; page(): OwnCopy } {
+  const kept = new Map<string, string>();
+  return {
+    kept,
+    page() {
+      let mine = new Map(kept);
+      return {
+        door: {
+          read: (key) => Promise.resolve(mine.get(key) ?? null),
+          write: (key, text) => { mine.set(key, text); kept.set(key, text); return Promise.resolve(); },
+          remove: (key) => { mine.delete(key); kept.delete(key); return Promise.resolve(); },
+          names: () => Promise.resolve([...mine.keys()]),
+        },
+        upToDate() { mine = new Map(kept); },
+        sees: (key) => mine.get(key) ?? null,
+      };
+    },
+  };
+}
+
+/**
+ * A doorway whose page can be stopped at one of its own writes or removals. `cutAfter(n)`: the page is gone
+ * once its n-th write or removal from now has reached the store: nothing it asks after that is answered
+ * (`cut` says when). `stallAt(which)`: the first write or removal `which` names reaches the store and its
+ * answer waits (`stalled` says when) until `go`. `changes` and `keys`: how many writes and removals reached
+ * the store through it, and their keys in order.
+ */
+export function haltingDoor(inner: SaveDoor): SaveDoor & { cutAfter(n: number): Promise<void>; stallAt(which: (key: string) => boolean): Promise<void>; go(): void; changes(): number; keys(): string[] } {
+  let left: number | null = null;
+  let gone = false;
+  let told: (() => void) | null = null;
+  let stall: ((key: string) => boolean) | null = null;
+  let stalled: (() => void) | null = null;
+  let go: (() => void) | null = null;
+  let changes = 0;
+  const keys: string[] = [];
+  const never = <T>(): Promise<T> => new Promise<T>(() => undefined);
+  const change = async (key: string, work: () => Promise<void>): Promise<void> => {
+    if (gone) return never();
+    await work();
+    changes += 1;
+    keys.push(key);
+    if (left !== null && --left === 0) {
+      gone = true;
+      told?.();
+      return never();
+    }
+    if (stall !== null && stall(key)) {
+      stall = null;
+      const wait = new Promise<void>((done) => { go = done; });
+      stalled?.();
+      await wait;
+    }
+  };
+  return {
+    read: (key) => (gone ? never() : inner.read(key)),
+    write: (key, text) => change(key, () => inner.write(key, text)),
+    remove: (key) => change(key, () => inner.remove(key)),
+    ...(inner.names === undefined ? {} : { names: () => (gone ? never<string[]>() : inner.names!()) }),
+    cutAfter(n) {
+      left = n;
+      return new Promise<void>((done) => { told = done; });
+    },
+    stallAt(which) {
+      stall = which;
+      return new Promise<void>((done) => { stalled = done; });
+    },
+    go() { go?.(); go = null; },
+    changes: () => changes,
+    keys: () => [...keys],
+  };
+}
+
 /** A slow store: every answer comes a turn of the machine's timer later, and the calls are counted. */
 export function slowDoor(inner: SaveDoor, log: string[] = []): SaveDoor {
   const later = <T>(what: string, work: () => Promise<T>): Promise<T> =>

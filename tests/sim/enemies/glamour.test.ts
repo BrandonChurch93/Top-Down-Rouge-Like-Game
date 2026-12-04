@@ -5,13 +5,14 @@
 // copy is not built and has no test here.
 import { describe, expect, it } from 'vitest';
 import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
-import type { Enemy, EnemyForm, Hazard, Vec } from '../../../src/sim/contract/index';
-import { enemyCards } from '../../../src/data/index';
-import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
-import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
+import type { Enemy, EnemyForm, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, enemyCards, soundTriggerLines, soundTriggers } from '../../../src/data/index';
+import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { carries, ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
+import { onRuleLand } from '../../../src/sim/enemies/ruleland';
 import { bodiesOf, makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -24,6 +25,7 @@ const [HOUND, WISP, CHANGELING] = GLAMOUR_CARRIERS as [string, string, string];
 
 const raw = (field: string): string => enemyCards.find((c) => c.heading === CARD)!.fields[field]!.raw;
 const idOf = (bed: Bed, name: string, land = LAND) => bodyId(bed.data, land, name);
+type BeatEvent = Extract<SimEvent, { type: 'attackBeat' }>;
 const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
 const appearTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().appear);
 const stepTicks = (bed: Bed): number => bed.ctx.ticks(glamourMeasures().step);
@@ -44,6 +46,21 @@ function bedAt(later = true): Bed {
   const own = bed.data.number(CAP);
   for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
   return bed;
+}
+
+/**
+ * Every body of the bed behind a glass that notes each word asked of it (the body's id and the word); the
+ * list of what was asked.
+ */
+function watch(bed: Bed): string[] {
+  const asked: string[] = [];
+  bed.state.enemies = bed.state.enemies.map((e) => new Proxy(e, {
+    get(body, word, self) {
+      asked.push(`${body.id}.${String(word)}`);
+      return Reflect.get(body, word, self) as unknown;
+    },
+  }));
+  return asked;
 }
 
 /** The range of a carrier's own card: from how near to how far its feet may stand from the rider. */
@@ -156,6 +173,51 @@ describe('Fae Glamour: what the rule reads', () => {
     }
     // Each carrier as a regular and as an elite of the enemies, there and back; no other.
     expect(yes).toBe(GLAMOUR_CARRIERS.length * 2 * 2);
+  });
+
+  it('asks the land first: on a level of a land the rule is not of, no call of the rule asks anything of a body (ruleland.ts; l.514, l.517)', () => {
+    // The first Ride: its own bodies and a carrier of each name, each handed to the rule behind a glass.
+    const far = makeBed();
+    expect(onRuleLand(far.state, far.ctx, GLAMOUR_CARRIERS)).toBe(false);
+    for (const name of GLAMOUR_CARRIERS) put(far, name);
+    for (const b of bodiesOf(far)) far.put(b.body, b.form, { x: 0, y: 0 });
+    const host = hostOf(far.state, far.ctx);
+    const asked = watch(far);
+    glamour.tick!(far.state, far.ctx, host);
+    for (const e of far.state.enemies) {
+      expect(glamour.step!(far.state, far.ctx, host, e)).toBe(false);
+      expect(glamour.start!(far.state, far.ctx, host, e, () => null)).toBe(false);
+    }
+    expect(far.state.enemies.length).toBeGreaterThan(GLAMOUR_CARRIERS.length);
+    expect(asked).toEqual([]);
+    // The control: on the rule's land each of the three calls asks a body, one that carries nothing too.
+    const near = bedAt();
+    expect(onRuleLand(near.state, near.ctx, GLAMOUR_CARRIERS)).toBe(true);
+    near.put(bodiesOf(makeBed())[0]!.body, 'regular', { x: 0, y: 0 });
+    const there = hostOf(near.state, near.ctx);
+    const heard = watch(near);
+    const e = near.state.enemies[0]!;
+    glamour.tick!(near.state, near.ctx, there);
+    const atTick = heard.length;
+    expect(atTick).toBeGreaterThan(0);
+    expect(glamour.step!(near.state, near.ctx, there, e)).toBe(false);
+    const atStep = heard.length;
+    expect(atStep).toBeGreaterThan(atTick);
+    expect(glamour.start!(near.state, near.ctx, there, e, () => null)).toBe(false);
+    expect(heard.length).toBeGreaterThan(atStep);
+  });
+
+  it('a carrier on a level of another land keeps its plain attack: no copy beside it; on its own land, one (ruleland.ts, the PICK; l.517)', () => {
+    const ticks = (bed: Bed): number => graceTicks(bed) + appearTicks(bed) + 1;
+    const far = makeBed();
+    const stray = put(far, HOUND);
+    far.step(ticks(far));
+    expect(copies(far, stray)).toEqual([]);
+    expect(glamourStage(stray)).toBe('none');
+    const near = bedAt();
+    const home = put(near, HOUND);
+    near.step(ticks(near));
+    expect(copies(near, home).length).toBe(1);
   });
 
   it('offsets the copy by the greater of GlamourOffset and twice the body radius plus GlamourClearance (l.594)', () => {
@@ -466,6 +528,49 @@ describe('Fae Glamour: what pops the copy and what ends it', () => {
     expect(h.phase).toBe('spent');
     expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
   });
+
+  /** The rule's words for the sound that the bed has heard. */
+  const words = (bed: Bed): BeatEvent[] => bed.events.filter((ev): ev is BeatEvent => ev.type === 'attackBeat' && ev.attack === GLAMOUR_RULE);
+  /** The pop's cue: the one cue of the data whose line is an attack beat of this rule; that line's key, part by part. */
+  const popLine = (): string[] => {
+    const lines = Object.keys(soundTriggers.cues).flatMap((cue) => soundTriggerLines(cue)).filter((l) => l.trigger === 'attackBeat' && l.key.split(SOUND_KEY_JOIN)[1] === GLAMOUR_RULE);
+    expect(lines).toHaveLength(1);
+    return lines[0]!.key.split(SOUND_KEY_JOIN);
+  };
+
+  it('says the pop once, where the copy stood, by the key the data plays the pop\'s cue on: at the rider\'s touch and at a landed hit (contract 3, V1; SOUND.md l.1617)', () => {
+    for (const how of ['touch', 'hit'] as const) {
+      const { bed, e, h } = whole();
+      expect(words(bed), how).toEqual([]);
+      const stood = at(h);
+      if (how === 'touch') rideThrough(bed, stood, copyOffset(e) * 2);
+      else enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.hp / 2, weapon: bed.state.meta.start.loadout.starter, crit: false });
+      bed.step(1);
+      expect(h.own['out'], how).toBe('pop');
+      expect(words(bed), how).toEqual([{ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: stood, tick: bed.state.clock.tick }]);
+      expect(gap(stood, e.pos), how).toBeGreaterThan(e.radius);
+      const said = words(bed)[0]!;
+      const [body, attack, beat] = popLine();
+      expect([body === SOUND_KEY_ANY || body === said.body, attack, beat], how).toEqual([true, said.attack, said.beat]);
+      // Nothing more after it: the copy is gone, and the body is given no second one (l.598).
+      away(bed);
+      bed.step(graceTicks(bed));
+      expect(words(bed), how).toHaveLength(1);
+    }
+  });
+
+  it('says nothing where a copy ends harmlessly or goes with its carrier (l.594, l.598)', () => {
+    const ends = whole();
+    ends.bed.ctx.modules.field.freePlace = (_state, _ctx, p) => ({ x: p.x + ends.e.radius, y: p.y });
+    ends.bed.step(1);
+    expect(ends.h.own['out']).toBe('end');
+    expect(words(ends.bed)).toEqual([]);
+    const dies = whole();
+    enemies.kill(dies.bed.state, dies.bed.ctx, dies.e.id, null);
+    dies.bed.step(1);
+    expect(dies.h.phase).toBe('spent');
+    expect(words(dies.bed)).toEqual([]);
+  });
 });
 
 describe('Fae Glamour: the card\'s attempt', () => {
@@ -586,9 +691,26 @@ describe('Fae Glamour: the card\'s attempt', () => {
 });
 
 describe('Fae Glamour: the step', () => {
+  /** The step's words for the sound that the bed has heard. */
+  const steps = (bed: Bed): SimEvent[] => bed.events.filter((ev) => ev.type === 'enemyBeat' && ev.beat === 'copyStep');
+
+  it('says the step\'s word by the name the contract and the data key it by (events.ts, ENEMY_BEATS; SOUND.md l.575, L078)', () => {
+    const lines = Object.keys(soundTriggers.cues).flatMap((cue) => soundTriggerLines(cue)).filter((l) => l.trigger === 'enemyBeat' && l.key.split(SOUND_KEY_JOIN)[1] === 'copyStep');
+    expect(lines.length).toBeGreaterThan(0);
+    // No word before the step: a copy that only stands says none, nor one that is popped or ends.
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    shown(bed, e);
+    away(bed);
+    bed.step(graceTicks(bed));
+    expect(glamourStage(e)).toBe('copy');
+    expect(steps(bed)).toEqual([]);
+  });
+
   it.each(GLAMOUR_CARRIERS.map((n) => [n]))('%s steps to its copy and tells from there', (name) => {
     const { bed, e, h, point } = stepping(name);
     const from = { ...e.pos };
+    const began = bed.state.clock.tick;
     expect(placeOf(e)).toBeDefined();
     expect(keysOf(e).st).toBe('move');
     const n = stepTicks(bed);
@@ -618,6 +740,10 @@ describe('Fae Glamour: the step', () => {
     expect(keysOf(e).st).toBe('tell');
     expect(placeOf(e)).toBeDefined();
     expect(ruleInPlay(bed.state, GLAMOUR_RULE)).toBe(0);
+    // A copy the body used says no pop (the lead's ruling at glamour.ts, `pop`): the parent's own tell is heard.
+    expect(bed.events.filter((ev) => ev.type === 'attackBeat' && ev.attack === GLAMOUR_RULE)).toEqual([]);
+    // The step said its word once, on the tick it began (P1), and nothing since.
+    expect(steps(bed).map((ev) => ({ ...ev }))).toEqual([{ type: 'enemyBeat', id: e.id, body: e.body, beat: 'copyStep', tick: began }]);
   });
 
   it('carries an elite of the three bodies by the same rule: its copy, its step, its tell from there (l.601)', () => {

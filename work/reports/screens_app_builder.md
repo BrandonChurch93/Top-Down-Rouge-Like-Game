@@ -2,6 +2,594 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev E: the ride no longer pauses itself at its first drawing; MOUNT WON's opener; the edge marker takes a lane laid as a box; Defeat's stand-in ground; the whole run on 457240b0 (main fc03d98d, rev D2 under it). Dec 3, 2026, 6:31 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 457240b02a37d5fdfeb7eebe892f2dbdb91ab900 (rev D2's 24455e05 merged under it: main fc03d98d, rev D c22f118b, G3's 3a740353). The tip adds this section alone.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 24455e05 457240b0 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. Against main: the same 87 of rev C, D and D2. No new repack rides on it.
+
+### What it holds (over 24455e05)
+
+- a6e0ab2b and 457240b0, THE RIDE THAT PAUSED ITSELF (the lead's order of 5:49 PM MT and ruling of 5:55 PM MT; found by the packs' agent, `tests/doorways/self-pause-probe.mjs`, agent/packs b92f4a88).
+  - The cause, READ and MEASURED: the land's first drawing (its pictures laid on the card, the programs made) was done by the ride's first stepped picture; on the software card it took 667 to 1,033 ms, the frame after it was handed to the accumulator whole, and the stall rule (game-plan/BALANCE-feel.md l.412, `src/app/core.ts` `frame`) took a focus lost at step 7 or 8. The page was sent nothing: no blur, resize, visibility change, pointer or key (the probe's own count). It is the build's fault and not the headless page's alone: any card whose first drawing of a land takes more than the stall length meets it.
+  - The mend: `src/app/frame-clock.ts` (new, pure, reads no clock): the first picture after the land has answered is drawn with no step, and the clock handed to the rules begins at the picture after it, at zero. `src/app/game.ts`, `loop`: it asks the clock, and after the land's first picture it waits until the card has drawn it (`finish`, src/core/renderer.ts), so the cost of the first drawing lies in that picture and not one later. The plan's rule is as written: no grace time, no other limit; a frame over the stall length later in the ride pauses it.
+  - Red first: `tests/app/frame-clock.test.ts`, on the loop's clock as it stood: 4 of 5 failed ("expected 1 to be +0": one `focusLost` in the ride's inputs). Now 6 passed. The two tests the lead named: "the frame after the land is entered takes long: no Pause is laid and no tick of the ride is lost" (the ride with the long first drawing ends at the same tick and the same state hash as the ride with a short one) and "a frame just over the stall length at a later step lays Pause still: the plan's rule is kept".
+  - THE PROBE ON THE BUILT PAGE, MEASURED, `node out/work/self-pause-probe.mjs --rides=3 --seconds=12` (the prober's file, laid in the scratch and not committed; the software card, 3 rides in each of the four windows):
+    - Before (the prober, 5:51 PM MT, main's code): 12 of 12 rides laid Pause, each at step 7 or 8.
+    - On a6e0ab2b (the clock alone), 6:00 to 6:03 PM MT: 5 of 12. One at the ride's beginning (phoneSideways, ride 3, step 2: the first drawing's 800 ms came one picture after the picture that asked for it); four in mid-ride.
+    - On 457240b0 (the wait for the card added), 6:04 to 6:07 PM MT: 4 of 12, NONE at the ride's beginning in 12 rides (the first drawing's frames, 517 to 917 ms, are in the rows and paused nothing). wide 0 of 3, iPad 1 of 3, upright phone 2 of 3, sideways phone 1 of 3.
+    - The four that remain, place and length (the lead's point 4; no grace is added): iPad ride 3, 3.52 s into the ride, step 27, after one frame of 683 ms; upright ride 1, 7.53 s, step 104, 633 ms; upright ride 2, 6.63 s, step 86, 617 ms; sideways ride 2, 11.77 s, step 176, 717 ms. The pictures round each are 300 to 350 ms apart: in the three large windows the software card draws about 3 pictures a second (wide: about 5 to 7), so one picture missed is over the stall length. The step differs from ride to ride on the same seed, so it is no moment of the run (STATED from the rows, not proven). This is the plan's rule doing what it says on a card that draws 3 pictures a second.
+  - A PLAYER'S FINGER: the fault at the ride's beginning could be met on a real phone whose first drawing of a land takes over 0.50 s (UNKNOWN whether one does; not measured on a real card); it is mended. The mid-ride pause is met on a real device only where a real frame takes over 0.50 s, which is the plan's own rule (l.412). On a real card: UNKNOWN.
+- `tests/app/map-focus.test.ts`: its walks get their own time limit, `WALK_MS` (the lead's rule of 1:58 PM MT; the time-limit red of rev D2's second list).
+- 293abc84, the edge marker's box (the lead's order of 5:27 PM MT, the box readers' table, "ui edge-marker l.206"). `src/ui/edge-marker.ts`: a stampede's lane laid as a box (contract 3B, `BoxShape`: a middle, a half vector, a half width) has the chevron of the same lane laid as a capsule. A box names no way round, so the lane is run the way of the mark's own `dir` (the director lays it, `src/sim/director/index.ts` l.422), else as the half vector is given. Red first: `tests/ui/edge-marker.test.ts`, 4 new tests (one a window), 4 failed ("expected { names: [], rects: [], turns: [] } to deeply equal ..."), then 32 passed. MEASURED `rg -n "kind === 'capsule'|kind !== 'capsule'" src/ui src/app`: the two lines of `laneEnds` and its caller, no other.
+- 42b0deb3, MOUNT WON's opener, on the seam the stores' agent agreed (its mail of 5:25 PM MT: YES to 1, 2 and 3).
+  - `src/app/settle.ts`: `lordWon(state, end)` names the mount and the land of a lord's first win (the Clear, `stats.lordKilled` held, the ride's `start.clearedBefore` false). The settlement names `mountAwardedId`; `also(draft, receipt)` adds the mount to `unlocks.mounts` where it lacks and one entry `{ run_id, mount, land, ending: false }` at the end of `pending`, where the run has none and one of the two is not ''.
+  - `src/ui/binders/results.ts`: CONTINUE on a lord's level is live.
+  - `src/app/core.ts`: Victory's CONTINUE opens Mount won over the ended run (Back returns to the Victory, exact-rules l.172); its CONTINUE leaves the run and opens the World Map with the fog lifting over the land won; what is seen is emptied, and the emptying that leaves nothing unseen and the taking-out are one `changeAccount`; no write on a read-only page. Main's VIEW VICTORY opens the presentation. A lord's replay (cleared before) awards and owes nothing and goes to the World Map.
+  - `tests/app/mount-road.test.ts` (new, 6 tests), `tests/app/flow.test.ts` (CONTINUE live; with no save it leaves for the World Map).
+- 02ee908b and 624088d7, DEFEAT'S GROUND, A STAND-IN (the lead's ruling of 5:46 PM MT, E). `src/ui/binders/results.ts`: on the Defeat no row named PLACEHOLDER and no plain floor is drawn over the ended run; the stilled field shows dimmed under the panel. (Victory's layouts hold no PLACEHOLDER row: MEASURED by `rg`, Defeat only.)
+  - REGISTERED AS A STAND-IN, the art owed: LR75's Defeat background (the layout's row `PLACEHOLDER backdrop owed: Defeat background (LR75)`, SCREENS-run.md l.856), the left column's Defeat art (`PLACEHOLDER Defeat art`), and on the upright phone `PLACEHOLDER Defeat background: the knight here`. The comment in the binder names them.
+  - The dim's strength: no plan line gives it (SCREENS-run.md l.850, "Dimmed moody Borderland Keep field", names no strength). PICK: Victory's own dim, `dim_layer_victory` of src/data/ui/styles.json (P2-14), laid in the place of the first owed ground.
+  - Red first: `tests/app/results.test.ts`, "lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window" (red twice: "expected [ { kind: 'rect', ... }, ...(1) ] to deeply equal []", then "wide: expected [] to deeply equal [ { kind: 'rect', ...(6) } ]"), now 9 passed. It also holds that no word of the Defeat stands outside the panel's frame, so no word lies on the field.
+  - THE KIT'S CONTRAST MEASURE, run again on the two screens (pipeline/art/ui_kit.contrast.mjs, the measure of tests/world/kit/ui_kit.contrast.test.ts; `node out/work/contrast-count.mjs`, a scratch that prints its counts), MEASURED 5:54 PM MT: Victory 1,061 words in sight, 1,061 measured, 0 off the kit, 0 under the floor (the nearest: NEXT LEVEL 6.58 to 1, asked 3); Defeat 947 words in sight, 947 measured, 0 off the kit, 0 under the floor (the nearest: RETRY 6.58 to 1, asked 3). The measure reads the layouts and the kit's faces; the binder's change moves no word and no face, and every word is inside the panel (the test above), so the grounds it measures are the grounds drawn.
+  - The damage rows' weapon pictures: as said at 5:38 PM MT (they come with the items' pictures under public/assets; none is there yet).
+
+### MEASURED
+
+On 457240b0, in a worktree of its own, niced (`nice -n 15`), 6:07 to 6:31 PM MT (the second register's quick list ran beside it until 6:16 PM):
+- `npm test` (plan-values --check, tsc --noEmit, vitest run): exit 0. 717 test files passed, 0 failed; 10,960 tests passed, 1 expected fail, 45 skipped, 13 todo; 1,284.25 s. tsc 0 (the same command).
+- `npm run build`: exit 0. dist: 3,425 files, 94,835,502 bytes.
+- `npm run hostcheck -- --no-build`: exit 0, its last line "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `node tests/app/page-check.mjs only=live`, `only=fresh`, `only=bar`, `only=menus`, `only=map`: exit 0 each, each "page-check: all passed".
+- THE NEWEST KIT'S REGISTER (the lead's rule of 5:59 PM MT), 457240b0 with the sheets' 06ba4ccb merged over it on a scratch (bb3850f6, never pushed), 6:08 to 6:16 PM MT beside the whole run: tsc 0; the quick list (tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts): 220 files passed, 1 failed; 2,821 tests passed, 1 failed, 1 expected fail, 8 skipped; 472.74 s. The one red a time limit: `tests/ui/binders/upgrades.test.ts` (G2's), "an account shown on another moment's file of its form ...", "Test timed out in 5000ms". Run again on the same tree, the list ended: 15 of 15 passed, that test 1,749 ms. No build and no hostcheck on that scratch.
+- The files of this rev alone, before the run: `tests/app/frame-clock.test.ts` 6 passed; `tests/app/results.test.ts` 9 passed; `tests/app/map-focus.test.ts` 13 passed.
+
+### PICKS (5 new)
+
+- `src/app/settle.ts`: a lord's first win is the ride whose `start.clearedBefore` is false (exact-rules l.89, F6, says "first win" and names no field).
+- `src/app/core.ts`: Main's VIEW VICTORY goes on with the presentation where it stood: the mount's reveal if it is unseen, else the map's (exact-rules l.127, H5; l.89, F6). The saved Victory is not shown again from its receipt.
+- `src/ui/binders/results.ts`: Defeat's dim is Victory's (`dim_layer_victory`; SCREENS-run.md l.850 gives no strength).
+- `src/ui/edge-marker.ts`: a lane laid as a box runs the way of the mark's `dir` (contract 3B's box names no way round).
+- `src/app/frame-clock.ts`: the picture after the land's first drawing is the clock's beginning (zero seconds, no tick); the lead's ruling says "set anew at that frame" (BALANCE-feel.md l.412 names no beginning).
+
+### NOT DONE
+
+- The mid-ride pause on the software card (above): no grace built; the manager's with the numbers above, by the lead's point 4.
+- The probe is not in my tree (it is the prober's, on agent/packs); `finish` at the land's first picture has no test under Node (the page's proof is the probe's count).
+- The lost drawing context (the lead's order of 6:03 PM MT): the rev after this one.
+- `hudTop` with the lord's caption (ruling C) and the sheet of thinning pieces (ruling D): next.
+- `ending` is never written true: the ending and the credits' finale are on no road. `fresh` is not written for a mount won.
+- The saved Victory shown again from its receipt (VIEW VICTORY after the page is closed on the Victory itself).
+- The road on a read-only page (a second tab) is not measured; the code writes nothing there.
+- The test's lord is laid in the state on LA1.1's quiet field: a real lord's level is not ridden to its end in a test of mine.
+- The Defeat's still on the built page was not looked at before the hand-in (it is looked at after it; a word to the lead if it is wrong).
+- The standing list of rev C stands.
+
+## Rev D2: rev D and the cure of the own-words red (G3's, one test file). Dec 3, 2026, 5:58 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Under it 24455e0535a53fcf625b394a8840af38e6b72539 = rev D bc158df7 (code c22f118b) merged with the screens' helper 3's 3a740353602a610470423c08602cd688663dd7a0 (the lead's order of 5:46 and 5:47 PM MT). MEASURED `git diff --stat bc158df7 24455e05`: `tests/ui/own-words.test.ts` and `work/reports/screens_helper_3.md`, nothing else. No line of the game is changed.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only origin/main 24455e05 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 87, all under src/ui/layouts (remap_keys 54, settings 33), the same 87 of rev C and rev D; `src/data/ui/kit_parts.json`, `src/data/ui/styles.json` and `assets-src/ui-kit/`: none.
+
+NO WHOLE RUN (the lead: "No new whole run is asked for a test file alone: the quick list on both registers"). The whole run of the code under it is rev D's (c22f118b, below). MEASURED 5:49 to 5:57 PM MT, the two lists at the same time, niced:
+- Main's register, on 24455e05: `npx tsc --noEmit` 0; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 214 files passed, 0 failed; 2,731 tests passed, 1 expected fail, 4 skipped, 1 todo; 377.78 s; `npm run build` 0; `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- The register that names the bands (the sheets' WORLD 13 rev 2, 06ba4ccb, merged over 24455e05 on a scratch, 3488c08f, never pushed): tsc 0; the same list: 218 files passed, 1 failed; 2,804 tests passed, 1 failed, 1 expected fail, 8 skipped; 387.61 s; build 0; hostcheck exit 0. The one red was a time limit: `tests/app/map-focus.test.ts`, "ipad, 8 lands cleared", "Test timed out in 5000ms" while the two lists ran at once. Run again alone on the same tree (the lead's rule of 1:58 PM MT): `npx vitest run tests/app/map-focus.test.ts`: 13 of 13 passed, that walk 2,618 ms. `tests/ui/own-words.test.ts` passed on both registers.
+- NOT DONE: `tests/app/map-focus.test.ts` has no time limit of its own yet (the rule names the walks of tests/ui; this walk of tests/app is of the same kind). It gets one in the next rev.
+
+## Rev D: the focus kept through a screen's moments; the road walked whole with a controller and with a keyboard; the whole run on c22f118b (main fc03d98d under it). Dec 3, 2026, 5:45 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is c22f118b276d6fcc2b244955ed6eeed1668e8d7d, which holds main fc03d98d, rev C 7c0cfb5c whole, and the capture's 6373e77a (725b9f8d, merged under 737d95b7). The tip adds this section alone.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-status origin/main c22f118b -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit`: 87 files, the same 87 of rev C (remap_keys, settings), none new. Rev D rides wherever rev C rides, with the sheets' register made over ce50827a.
+
+### What it holds (over 7c0cfb5c)
+
+- 737d95b7, `src/app/inputs/intents.ts`: the focus is kept through a screen's moments (a moment changed under the same screen id no longer drops the focus to the first control). `tests/app/map-focus.test.ts`: the focus stays on a locked land picked. `tests/app/road-walk.test.ts`: the road is walked also with a controller attached and with a keyboard attached; Remap keys is reached in all four windows.
+- The merge of agent/capture 6373e77a (the capture's `tests/capture/playproof-ride.test.ts` and its fake game), and of main fc03d98d.
+
+### MEASURED
+
+- The whole run, niced, alone, in a scratch tree at c22f118b (5:22 to 5:44 PM MT). `npm test`: 715 files passed, 0 failed; 10,943 passed, 1 expected fail, 45 skipped, 13 todo (11,002); 1,190.32 s. `npm run build`: exit 0; dist 3,425 files, 94,833,133 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "page-check: all passed", exit 0.
+- Before it, alone: road-walk and map-focus, 29 tests passed (107.69 s).
+
+### PICKS (1, named before)
+
+- `src/app/inputs/intents.ts`: the focus kept through a screen's moments (game-plan/SCREENS-menus.md l.580; the lead's YES of 4:12 PM MT).
+
+### NOT DONE
+
+- MOUNT WON's opener, the edge marker's box and Defeat's ground: built, their whole run is running as this is written (rev E, next section when green).
+- The standing list of rev C stands.
+
+### THE TOP STRIP, measured for the lead's three asks of 5:31 PM MT (answered by mail at 5:38 PM MT)
+
+`hudTop` (RunStart.view.hudTop and the input `view`) is what `src/ui/hud-top.ts` reads: the lowest bottom of the top-pinned pieces of `boss_bar/bar_giant` that are of the row or of the boss's block, slots left out (the manager's ruling of Dec 2, 9:16 PM MT). It moves the camera's clear band: the rules hold the ring inside what is left under it. MEASURED on c22f118b by a walk of the carried layouts through `pinnedRect` in the four windows of config/showcase.json (a test written for the measure and removed; its print is below). Text 100, 125 and 150 give the same strip.
+
+| Window | Row alone | With the boss's block (hudTop told) | Plan's row (BALANCE-feel l.57 to l.60) | The block (plate + bar) | Caption under the bar reaches | Relic slots reach |
+|---|---|---|---|---|---|---|
+| wide 1920x1080 | 137 px, 12.7% (10.6% without Pause) | 207.5 px, 19.2% | 12% = 129.6 px | 91 px | 267 px, 24.7% (+59.5) | 279 px (+71.5), x 20 to 482 |
+| iPad 2048x1536 | 202 px, 13.2% (12.5% without Pause) | 316 px, 20.6% | 11% = 169.0 px | 120 px | 413 px, 26.9% (+97) | 396 px (+80), x 20 to 588 |
+| upright 1179x2556 | 378 px, 14.8% | 574.5 px, 22.5% | 16% = 409.0 px | 181.5 px | 609 px, 23.8% (+34.5) | 504 px (inside) |
+| sideways 2556x1179 | 180 px, 15.3% (13.1% without Pause) | 283.5 px, 24.0% | 14% = 165.1 px | 123 px | 370.5 px, 31.4% (+87) | 357 px (+73.5), x 177 to 711 |
+
+- The row alone is the plan's share within -1.2 to +2.2 points. The difference is the boss's block whole.
+- Landscape: SCREENS-run l.997, l.998, l.1000 lay the block "directly below the parked run clock"; the clock ends at 113.5 / 192 / 154.5 px and the plan's share at 129.6 / 169 / 165 px. The share and a block under the clock cannot both hold. The manager's.
+- Upright: l.999 holds the block in 16%. Built: the first piece stands at 180 px (the island's inset, 177 px) where the plan's grid ends the kill pill by 243 px (built 378 px): 135 px. The name plate is 133.5 px high where the plan's is 47.6 px: 86 px. The bar stands under the plate, 70 px below the slots' bottom, not flush with it.
+- Each of these is a box of the composed layout (research/round7/compose/layouts, carried byte for byte): the composer's or the planning's. `src/ui` adds no height.
+- A FAULT OF THE NUMBER, mine, nothing built for it until the lead says: `hudTop` is read on `bar_giant`, which has no caption; the caption under the bar (phase tag, Level clear) and the phase notches (7 / 9 / 0 / 9 px) reach below the strip told. Counted, the strip is the "Caption" column: further from the plan.
+- For their seconds, below the strip told: the boss warning's banner 33 / 31 / 112.5 / 36 px; the found banner 7.5 / 12 / 105 / 45 px at Text 100 (25.5 / 96 / 205.5 px at 125 in wide, iPad, upright; more at 150).
+- Defeat, wide: the layout's. Row `Defeat panel` [523.5, 93, 1348.5, 939] of 1920 (27.3% to 97.5%); `PLACEHOLDER Defeat art` [0, 0, 503.5, 1080]; `PLACEHOLDER backdrop owed: Defeat background (LR75)`. The damage rows' pictures are `art/cache/<item>.webp` in the layout; MEASURED `git ls-tree -r --name-only HEAD public/assets | rg -i "greatsword|longbow|weapon|relic"`: 0 files, so a dim plate is laid (`src/ui/compose.ts`, STAND-IN).
+
+The pieces pinned to the top in `boss_bar/bar_giant`, Text 100 (pin, name, the layout's box, the rect in px, the bottom's share of the height):
+
+```
+## wide computer 1920x1080
+--- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,1920,1080] -> x 0..1920 y 0.0..1080.0 (100.0%)
+TOP span_top   experience bar                                 box[20,12,1880,27] -> x 20..1900 y 12.0..39.0 (3.6%)
+TOP top_left   health bar                                     box[189,53,303,52] -> x 189..492 y 53.0..105.0 (9.7%)
+TOP top_left   health                                         box[253,53,218,52] -> x 253..471 y 53.0..105.0 (9.7%)
+TOP top_left   level plate                                    box[56,53,176,52] -> x 56..232 y 53.0..105.0 (9.7%)
+TOP top_left   level seal                                     box[20,43,72,72] -> x 20..92 y 43.0..115.0 (10.6%)
+TOP top_left   level                                          box[97,53,114,52] -> x 97..211 y 53.0..105.0 (9.7%)
+TOP top_left   level seal star                                box[39,61,34.5,36] -> x 39..74 y 61.0..97.0 (9.0%)
+TOP top        clock                                          box[887,44.5,146.5,69] -> x 887..1034 y 44.5..113.5 (10.5%)
+TOP top        clock flourish left                            box[820.5,65,55.5,27.5] -> x 821..876 y 65.0..92.5 (8.6%)
+TOP top        clock flourish right                           box[1044.5,65,55.5,27.5] -> x 1045..1100 y 65.0..92.5 (8.6%)
+TOP top_right  gold plate                                     box[1403,53,197.5,52] -> x 1403..1601 y 53.0..105.0 (9.7%)
+TOP top_right  gold icon                                      box[1424,59.5,39,39] -> x 1424..1463 y 59.5..98.5 (9.1%)
+TOP top_right  gold                                           box[1476,53,103.5,52] -> x 1476..1580 y 53.0..105.0 (9.7%)
+TOP top_right  kills plate                                    box[1611.5,53,197.5,52] -> x 1612..1809 y 53.0..105.0 (9.7%)
+TOP top_right  kills icon                                     box[1632.5,59.5,39,39] -> x 1633..1672 y 59.5..98.5 (9.1%)
+TOP top_right  kills                                          box[1684.5,53,103.5,52] -> x 1685..1788 y 53.0..105.0 (9.7%)
+TOP top_left   weapon slot 1                                  box[20,126,72,72] -> x 20..92 y 126.0..198.0 (18.3%)
+TOP top_left   weapon slot 2                                  box[98,126,72,72] -> x 98..170 y 126.0..198.0 (18.3%)
+TOP top_left   weapon slot 3                                  box[176,126,72,72] -> x 176..248 y 126.0..198.0 (18.3%)
+TOP top_left   weapon slot 4                                  box[254,126,72,72] -> x 254..326 y 126.0..198.0 (18.3%)
+TOP top_left   weapon slot 5                                  box[332,126,72,72] -> x 332..404 y 126.0..198.0 (18.3%)
+TOP top_left   weapon slot 6                                  box[410,126,72,72] -> x 410..482 y 126.0..198.0 (18.3%)
+TOP top_left   relic slot 1                                   box[20,207,72,72] -> x 20..92 y 207.0..279.0 (25.8%)
+TOP top_left   relic slot 2                                   box[98,207,72,72] -> x 98..170 y 207.0..279.0 (25.8%)
+TOP top_left   relic slot 3                                   box[176,207,72,72] -> x 176..248 y 207.0..279.0 (25.8%)
+TOP top_left   relic slot 4                                   box[254,207,72,72] -> x 254..326 y 207.0..279.0 (25.8%)
+TOP top_left   relic slot 5                                   box[332,207,72,72] -> x 332..404 y 207.0..279.0 (25.8%)
+TOP top_left   relic slot 6                                   box[410,207,72,72] -> x 410..482 y 207.0..279.0 (25.8%)
+TOP top        boss health bar                                box[647.5,169.5,625,38] -> x 648..1273 y 169.5..207.5 (19.2%)
+TOP top        boss name plate                                box[725,116.5,469.5,53] -> x 725..1195 y 116.5..169.5 (15.7%)
+TOP top        boss name                                      box[678,122.5,564,41] -> x 678..1242 y 122.5..163.5 (15.1%)
+TOP top_right  Pause                                          box[1825,61,76,76] -> x 1825..1901 y 61.0..137.0 (12.7%)
+## ipad ipad 2048x1536
+--- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,1024,768] -> x 0..1024 y 0.0..768.0 (50.0%)
+TOP span_top   experience bar                                 box[10,32,932,17] -> x 20..1884 y 64.0..98.0 (6.4%)
+TOP top_left   health bar                                     box[124,53,200,36] -> x 248..648 y 106.0..178.0 (11.6%)
+TOP top_left   health                                         box[168.5,53,141,36] -> x 337..619 y 106.0..178.0 (11.6%)
+TOP top_left   level plate                                    box[35,53,119,36] -> x 70..308 y 106.0..178.0 (11.6%)
+TOP top_left   level seal                                     box[10,46,50,50] -> x 20..120 y 92.0..192.0 (12.5%)
+TOP top_left   level                                          box[63.5,53,76,36] -> x 127..279 y 106.0..178.0 (11.6%)
+TOP top_left   level seal star                                box[23,58.5,24,25] -> x 46..94 y 117.0..167.0 (10.9%)
+TOP top        clock                                          box[459,46,106.5,50] -> x 918..1131 y 92.0..192.0 (12.5%)
+TOP top        clock flourish left                            box[410.5,61,40.5,20] -> x 821..902 y 122.0..162.0 (10.5%)
+TOP top        clock flourish right                           box[573.5,61,40.5,20] -> x 1147..1228 y 122.0..162.0 (10.5%)
+TOP top_right  gold plate                                     box[670,53,132,36] -> x 1340..1604 y 106.0..178.0 (11.6%)
+TOP top_right  gold icon                                      box[684.5,57.5,27,27] -> x 1369..1423 y 115.0..169.0 (11.0%)
+TOP top_right  gold                                           box[720.5,53,67,36] -> x 1441..1575 y 106.0..178.0 (11.6%)
+TOP top_right  kills plate                                    box[810,53,132,36] -> x 1620..1884 y 106.0..178.0 (11.6%)
+TOP top_right  kills icon                                     box[824.5,57.5,27,27] -> x 1649..1703 y 115.0..169.0 (11.0%)
+TOP top_right  kills                                          box[860.5,53,67,36] -> x 1721..1855 y 106.0..178.0 (11.6%)
+TOP top_left   weapon slot 1                                  box[10,104,44,44] -> x 20..108 y 208.0..296.0 (19.3%)
+TOP top_left   weapon slot 2                                  box[58,104,44,44] -> x 116..204 y 208.0..296.0 (19.3%)
+TOP top_left   weapon slot 3                                  box[106,104,44,44] -> x 212..300 y 208.0..296.0 (19.3%)
+TOP top_left   weapon slot 4                                  box[154,104,44,44] -> x 308..396 y 208.0..296.0 (19.3%)
+TOP top_left   weapon slot 5                                  box[202,104,44,44] -> x 404..492 y 208.0..296.0 (19.3%)
+TOP top_left   weapon slot 6                                  box[250,104,44,44] -> x 500..588 y 208.0..296.0 (19.3%)
+TOP top_left   relic slot 1                                   box[10,154,44,44] -> x 20..108 y 308.0..396.0 (25.8%)
+TOP top_left   relic slot 2                                   box[58,154,44,44] -> x 116..204 y 308.0..396.0 (25.8%)
+TOP top_left   relic slot 3                                   box[106,154,44,44] -> x 212..300 y 308.0..396.0 (25.8%)
+TOP top_left   relic slot 4                                   box[154,154,44,44] -> x 308..396 y 308.0..396.0 (25.8%)
+TOP top_left   relic slot 5                                   box[202,154,44,44] -> x 404..492 y 308.0..396.0 (25.8%)
+TOP top_left   relic slot 6                                   box[250,154,44,44] -> x 500..588 y 308.0..396.0 (25.8%)
+TOP top        boss health bar                                box[312,134,400,24] -> x 624..1424 y 268.0..316.0 (20.6%)
+TOP top        boss name plate                                box[358,98,307.5,36] -> x 716..1331 y 196.0..268.0 (17.4%)
+TOP top        boss name                                      box[329,89.5,366,53] -> x 658..1390 y 179.0..285.0 (18.6%)
+TOP top_right  Pause                                          box[950,37,64,64] -> x 1900..2028 y 74.0..202.0 (13.2%)
+## phoneUpright upright_phone 1179x2556
+--- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,393,852] -> x 0..393 y 0.0..852.0 (33.3%)
+TOP span_top   experience bar                                 box[16,60,309,10] -> x 48..975 y 180.0..210.0 (8.2%)
+TOP top_left   health bar                                     box[91,82,91,21] -> x 273..546 y 246.0..309.0 (12.1%)
+TOP top_left   health                                         box[116.5,82,57.5,21] -> x 350..522 y 246.0..309.0 (12.1%)
+TOP top_left   level plate                                    box[30.5,82,78,21] -> x 92..326 y 246.0..309.0 (12.1%)
+TOP top_left   level seal                                     box[16,78,29,29] -> x 48..135 y 234.0..321.0 (12.6%)
+TOP top_left   level                                          box[47,82,53.5,21] -> x 141..302 y 246.0..309.0 (12.1%)
+TOP top_left   level seal star                                box[23.5,85,14,14.5] -> x 71..113 y 255.0..298.5 (11.7%)
+TOP top        clock                                          box[190,79,52.5,27] -> x 570..728 y 237.0..318.0 (12.4%)
+TOP top_right  gold plate                                     box[250.5,82,74.5,21] -> x 752..975 y 246.0..309.0 (12.1%)
+TOP top_right  gold icon                                      box[256.5,85,14.5,14.5] -> x 770..813 y 255.0..298.5 (11.7%)
+TOP top_right  gold                                           box[274,82,43,21] -> x 822..951 y 246.0..309.0 (12.1%)
+TOP top_right  kills plate                                    box[250.5,105,74.5,21] -> x 752..975 y 315.0..378.0 (14.8%)
+TOP top_right  kills icon                                     box[256.5,108,14.5,14.5] -> x 770..813 y 324.0..367.5 (14.4%)
+TOP top_right  kills                                          box[274,105,43,21] -> x 822..951 y 315.0..378.0 (14.8%)
+TOP top_left   weapon slot 1                                  box[16,117,24,24] -> x 48..120 y 351.0..423.0 (16.5%)
+TOP top_left   weapon slot 2                                  box[42,117,24,24] -> x 126..198 y 351.0..423.0 (16.5%)
+TOP top_left   weapon slot 3                                  box[68,117,24,24] -> x 204..276 y 351.0..423.0 (16.5%)
+TOP top_left   weapon slot 4                                  box[94,117,24,24] -> x 282..354 y 351.0..423.0 (16.5%)
+TOP top_left   weapon slot 5                                  box[120,117,24,24] -> x 360..432 y 351.0..423.0 (16.5%)
+TOP top_left   weapon slot 6                                  box[146,117,24,24] -> x 438..510 y 351.0..423.0 (16.5%)
+TOP top_left   relic slot 1                                   box[16,144,24,24] -> x 48..120 y 432.0..504.0 (19.7%)
+TOP top_left   relic slot 2                                   box[42,144,24,24] -> x 126..198 y 432.0..504.0 (19.7%)
+TOP top_left   relic slot 3                                   box[68,144,24,24] -> x 204..276 y 432.0..504.0 (19.7%)
+TOP top_left   relic slot 4                                   box[94,144,24,24] -> x 282..354 y 432.0..504.0 (19.7%)
+TOP top_left   relic slot 5                                   box[120,144,24,24] -> x 360..432 y 432.0..504.0 (19.7%)
+TOP top_left   relic slot 6                                   box[146,144,24,24] -> x 438..510 y 432.0..504.0 (19.7%)
+TOP top_left   boss health bar                                box[178,175.5,199,16] -> x 534..1131 y 526.5..574.5 (22.5%)
+TOP top_left   boss name plate                                box[178,131,199,44.5] -> x 534..1131 y 393.0..526.5 (20.6%)
+TOP top_left   boss name                                      box[207,134,141,38.5] -> x 621..1044 y 402.0..517.5 (20.2%)
+TOP top_right  Pause                                          box[329,60,48,48] -> x 987..1131 y 180.0..324.0 (12.7%)
+## phoneSideways sideways_phone 2556x1179
+--- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,852,393] -> x 0..852 y 0.0..393.0 (33.3%)
+TOP span_top   experience bar                                 box[59,12,678,10] -> x 177..2211 y 36.0..66.0 (5.6%)
+TOP top_left   health bar                                     box[134.5,26,125.5,21] -> x 404..780 y 78.0..141.0 (12.0%)
+TOP top_left   health                                         box[160.5,26,91,21] -> x 482..755 y 78.0..141.0 (12.0%)
+TOP top_left   level plate                                    box[73.5,26,78.5,21] -> x 221..456 y 78.0..141.0 (12.0%)
+TOP top_left   level seal                                     box[59,22,29,29] -> x 177..264 y 66.0..153.0 (13.0%)
+TOP top_left   level                                          box[90,26,53.5,21] -> x 270..431 y 78.0..141.0 (12.0%)
+TOP top_left   level seal star                                box[66.5,29,14,14.5] -> x 200..242 y 87.0..130.5 (11.1%)
+TOP top        clock                                          box[394,21.5,64,30] -> x 1182..1374 y 64.5..154.5 (13.1%)
+TOP top        clock flourish left                            box[362,30.5,24,12] -> x 1086..1158 y 91.5..127.5 (10.8%)
+TOP top        clock flourish right                           box[466,30.5,24,12] -> x 1398..1470 y 91.5..127.5 (10.8%)
+TOP top_right  gold plate                                     box[566,26,81.5,21] -> x 1698..1943 y 78.0..141.0 (12.0%)
+TOP top_right  gold icon                                      box[574.5,28.5,16,16] -> x 1724..1772 y 85.5..133.5 (11.3%)
+TOP top_right  gold                                           box[596,26,43,21] -> x 1788..1917 y 78.0..141.0 (12.0%)
+TOP top_right  kills plate                                    box[655.5,26,81.5,21] -> x 1967..2211 y 78.0..141.0 (12.0%)
+TOP top_right  kills icon                                     box[664,28.5,16,16] -> x 1992..2040 y 85.5..133.5 (11.3%)
+TOP top_right  kills                                          box[685.5,26,43,21] -> x 2057..2186 y 78.0..141.0 (12.0%)
+TOP top_left   weapon slot 1                                  box[59,59,28,28] -> x 177..261 y 177.0..261.0 (22.1%)
+TOP top_left   weapon slot 2                                  box[89,59,28,28] -> x 267..351 y 177.0..261.0 (22.1%)
+TOP top_left   weapon slot 3                                  box[119,59,28,28] -> x 357..441 y 177.0..261.0 (22.1%)
+TOP top_left   weapon slot 4                                  box[149,59,28,28] -> x 447..531 y 177.0..261.0 (22.1%)
+TOP top_left   weapon slot 5                                  box[179,59,28,28] -> x 537..621 y 177.0..261.0 (22.1%)
+TOP top_left   weapon slot 6                                  box[209,59,28,28] -> x 627..711 y 177.0..261.0 (22.1%)
+TOP top_left   relic slot 1                                   box[59,91,28,28] -> x 177..261 y 273.0..357.0 (30.3%)
+TOP top_left   relic slot 2                                   box[89,91,28,28] -> x 267..351 y 273.0..357.0 (30.3%)
+TOP top_left   relic slot 3                                   box[119,91,28,28] -> x 357..441 y 273.0..357.0 (30.3%)
+TOP top_left   relic slot 4                                   box[149,91,28,28] -> x 447..531 y 273.0..357.0 (30.3%)
+TOP top_left   relic slot 5                                   box[179,91,28,28] -> x 537..621 y 273.0..357.0 (30.3%)
+TOP top_left   relic slot 6                                   box[209,91,28,28] -> x 627..711 y 273.0..357.0 (30.3%)
+TOP top        boss health bar                                box[278,78.5,296,16] -> x 834..1722 y 235.5..283.5 (24.0%)
+TOP top        boss name plate                                box[312.5,53.5,227,25] -> x 938..1619 y 160.5..235.5 (20.0%)
+TOP top        boss name                                      box[294,56,264,19.5] -> x 882..1674 y 168.0..226.5 (19.2%)
+TOP top_right  Pause                                          box[745,12,48,48] -> x 2235..2379 y 36.0..180.0 (15.3%)
+```
+
+## Rev C: G2's REMAP PHONES 1 carried, the road to Remap keys by what is attached, Export's line; the whole run on t34 + 7c0cfb5c. Dec 3, 2026, 5:20 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 7c0cfb5c5c7cf2ef8898e1725f1f39e201d0e173 (rev B 4026d6f2 under it); the branch's tip adds the two report sections alone (MEASURED `git diff --stat 7c0cfb5c <merge>`: 1 file, this report). It takes rev B's place if the lead takes it.
+
+THE WHOLE RUN IS ON trial/t34 5e001e6f, not on main fc03d98d, which was pushed at 5:18 PM MT while the run's last checks ran. MEASURED `git diff --name-only origin/trial/t34 origin/main`: 11 files (judged 5, replays 4, config 1, bots/out 1), none of them mine. A whole run on fc03d98d + this code is not run.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-status 4026d6f2 7c0cfb5c -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit`: 87 files, all added, 54 under `src/ui/layouts/remap_keys` and 33 under `src/ui/layouts/settings`, each the build's own (`_not_approved` in its name). The sha is named to the sheets' painter; G2 STATES its 87 change the built register by nothing (cmp).
+
+### What it holds (over 4026d6f2)
+
+- e49ef9db, the merge of agent/screens-2 cc2659f4 (code 7323b4ba, REMAP PHONES 1). The lead's item of 4:28 PM MT.
+- 8dd721a6, the carry: `node src/ui/carry-screen.mjs remap_keys settings` (remap_keys 18 moments, 108 layouts; settings 29 moments, 284 layouts), the 87 files and the two lists of `src/ui/carry/`.
+- 7c0cfb5c, the road and Export. `src/app/core.ts`: what is attached is told to the road (`setAttached`), and the Controls group is the form by it: no touch, the keys' form; touch with a keyboard, the keys' form of the family; touch with a controller alone, the iPad too, the touch form that holds the controller's rows and REMAP KEYS; touch with neither, the touch form (game-plan/GAME-PLAN-settings.md l.55). `src/app/roads.ts`: the row opens Remap keys on a list the family holds, the build's own on the two phones. `src/app/game.ts`: a controller is attached while the page reads one; a keyboard from its first key pressed. Export: the page tells the road whether the copy was made (`core.exported`); a copy made shows the carried moment `settings/save_export_done` with the line `menu.save.export_done` ("Save code copied.", GAME-PLAN-text.md l.383); a copy refused shows nothing, the manager's to say.
+
+### MEASURED
+
+- The whole run, niced, alone, on a scratch never pushed: 24cbee76, parents trial/t34 5e001e6f and 7c0cfb5c. `npm test`: 714 files passed, 0 failed; 10,927 passed, 1 expected fail, 45 skipped, 13 todo; 1,148.94 s; exit 0. tsc is inside npm test. `npm run build`: 0; dist 3,425 files, 94,833,166 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "all passed".
+- `tests/app/remap-road.test.ts` (new, 5 tests): wide, nothing attached: group_controls_computer, then remap_keys/list. iPad: nothing, group_controls_touch (no row); a keyboard, group_controls_computer; a controller, group_controls_touch_remap_not_approved, then remap_keys/list. The two phones: a keyboard, group_controls_computer_not_approved; a controller, group_controls_touch_remap_not_approved; each then remap_keys/list_not_approved.
+- G2's two reds are green with the carry: `tests/ui/carry.test.ts`, `tests/ui/carry-screen.test.ts` (with road-walk, no-dead-control and road: 5 files, 49 tests passed, alone, before the whole run).
+- Export (`tests/app/no-dead-control.test.ts`, 1 test new): a copy refused leaves the group as it stood and says nothing; a copy made shows the line; Export pressed again keeps it; the group's tab shows the group bare. Red control SEEN: with the answer turned round the test fails ("a copy refused: expected 'save_export_done' to be 'group_save'").
+
+### PICKS (1 new)
+
+- `src/app/game.ts`: a keyboard is attached from its first key pressed on this page (GAME-PLAN-settings.md l.55 says "while a keyboard is attached"; a page has no word for a keyboard that is plugged in and silent).
+
+### NOT DONE
+
+- The copy on a real page's clipboard is not measured (the headless page of the check has none to read back); the road's half is.
+- What is attached is read when the Controls group is opened: a controller that comes while the group shows changes it at its next opening.
+- The road walked whole with a controller and with a keyboard attached, and the focus kept through a screen's moments: built as 737d95b7 on a local branch over the capture's 6373e77a, measured alone (road-walk and map-focus 29 tests passed; four files of the capture and the run 76 passed); the next rev, on main fc03d98d.
+- mount_won's opener: free now (SAVES 12 is on main); the seam with the stores' agent first.
+
+## Rev B: the phones' World Map scrolls and pans; G3's kept bytes and growing panel; the whole run on t34 + 4026d6f2. Dec 3, 2026, 4:59 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 4026d6f2; this commit adds the report alone. It replaces 478ac8d2 (code fe2f4d80) for the trial after t34.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 478ac8d2 4026d6f2 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. No repack rides this rev.
+
+### What it holds (over fe2f4d80)
+
+- d3b821bc, the phones' World Map (the FAULT of the landing: 3 and 2 of 8 lands reached). `src/ui/compose.ts`: a window that scrolls has an axis (`Scroll.axis`), the windows of one file that move the same way by the same length are one, kept under the first's name (`Scroll.lead`), and each control says which list it is in and how far the list must move to show it (`list`, `reach`). The upright phone's two windows ("realm", the painted map, and "realm lands", the controls on it) scroll as one; the sideways phone's three (the painting, the halo, the lands) pan sideways as one, and the file's own pan bar thumb follows the pan. `src/app/game.ts`: a drag moves the map on its axis, the wheel too (deltaX sideways), the focus of the keys and the controller brings its land in sight, the place is kept through the screen's moments. `src/ui/layouts.ts` reads `content_w`.
+- 17b12057, the merge of agent/screens-3 9fff50c6 (code 72a60d68: the kit keeps the bytes of the sheets it fetched, a second hold of the menus fetches 0 files; the Bestiary's panel grows). The lead's item of 4:24 PM MT.
+- 4026d6f2, `tests/app/page-check.mjs`: with the bytes kept the menus' wait is 1 or 2 frames, so the menus arm reads the frames as they come and no longer waits to see the wait.
+
+### MEASURED
+
+- The whole run, niced, alone, on a scratch never pushed: 6d80e6b4, parents trial/t34 5e001e6f and 4026d6f2. `npm test`: 713 files passed, 0 failed; 10,904 passed, 1 expected fail, 45 skipped, 13 todo; 1,156.02 s; exit 0. tsc is inside npm test. `npm run build`: 0; dist 3,338 files, 93,666,185 bytes (`find dist -type f`). `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "all passed", page faults 0.
+- On the branch alone (17b12057, the quick list): 205 files, 204 passed, 1 failed, `tests/world/kit/ui_kit.test.ts`, the repack's red of main (green on t34); 2,563 passed, 1 expected fail, 4 skipped, 1 todo; 196.30 s.
+- The map on the page (`only=map`, the windows asked by `?mode=capture&window=<name>&scene=game`): upright phone, lands LA4 to LA8 out of sight at first; sideways phone, LA3 to LA8; each arrow stands once on each of the 10 controls and each is in sight when it does; the wheel moves the first land by [0, 1080] px upright and [886, 0] sideways; a drag of the ground by [0, 98] and [98, 0]; wide and iPad hold the map whole and move nothing.
+- By the composer (`tests/app/map-focus.test.ts`, 13 tests): "2 windows that scroll as one", "3 windows that pan sideways as one", "1 thumb of a pan bar follows its map". Red controls SEEN: without the scroll told to the composer 7 of the 13 fail; with the thumb left still the thumb's test fails.
+- `tests/ui/compose-scroll-bar.test.ts`: 1,771 lists carry the bar, 33 say no bar, 201 windows pan sideways and carry none (SCHEMA.md l.153 to 157: no bar is drawn sideways).
+- LOOKED AT: the stills `phoneUpright--world_map--focus_last_land--bound.png` and `phoneSideways--...`: the last land in sight under the focus ring; upright, the bar at the right with its thumb at the foot. The sideways still was taken before the thumb followed; not looked at again after.
+
+### PICKS (2 new)
+
+- `src/ui/compose.ts`: windows of one file that move the same way by the same length are one (game-plan/SCREENS-menus.md l.517 names one map that scrolls; the file lays it in two or three windows).
+- `src/app/game.ts`: the map's place is kept through its screen's moments (a locked land picked leaves the map where it stood; the layout file's own `proposals`).
+
+### A side effect, told to G3
+
+The Armoury's sections (22 files) and the Bestiary's land chips (116 files) are rows with `clip: 'x'`, `content_w` and a fade: they pan now too (KNOWN-ITEMS.md l.210, "a chip row that scrolls"), and their place is kept through the screen's moments.
+
+### NOT DONE
+
+- The pan bar is not dragged by itself; the map under it is.
+- The focus kept on its control through a screen's moments (the lead's YES of 4:12 PM MT; over the capture's 6373e77a): the next rev.
+- G2's REMAP PHONES 1 carried, the road by what is attached, Export's line: built (7c0cfb5c on a local branch), its whole run under way when this was written.
+- mount_won's opener: after t34 lands, the seam agreed with the stores' agent first.
+
+## The menus wait for their pictures, one stop for a land, an icon by its part; the whole run on t34 + fe2f4d80; BUILD-32B's lines. Dec 3, 2026, 4:08 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is fe2f4d80; this commit adds the report alone. It replaces 6a2f7ebe for the trial after t34. It holds main f7c9f80a (merge 25726c26) and G3's agent/screens-3 b12a0a11 and d4901926 (merges 0909feb7, 124d2fa1).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): over main the branch differs in 38 files of `src/ui/layouts` (36 of evolution and the two lists), the ones of 87234d42 already named to the sheets' painter, whose repack rides t34 (WORLD 11 rev 2). MEASURED `git diff --name-only origin/trial/t34 8191864a -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. No new repack is asked.
+
+### What it holds (first-parent line over 6a2f7ebe)
+
+- e8633872: an icon a layout names by a kit picture's path is asked by its part (`iconPart`; the seal among them, 12 files); no ring is laid under an arrow the painter fills (`FILLED_ICONS`); the square's PICK names its plan line.
+- 1b8f4a62, THE MENUS' WAIT (the lead's ruling of 3:30 PM MT, the stand-ins after a ride). `src/app/world.ts`: `holds()` gives the kit's promise or null, `holding()` says whether the menus' pictures are still coming, `WorldReport.holding` tells it. `src/app/game.ts`: while the world is holding, no menu is laid; the frame before stays on the canvas and no control answers. THE WORD the prober's check reads: `window.game.world().holding === true` is "the loading look stands"; `window.game.laid()` is the "id/moment" of what is on the canvas; `controls()` is empty while it stands. Told to the packs' agent 3:41 PM MT. The kept bytes are G3's (b55964870 on agent/screens-3 72a60d68e, not in this rev).
+- 104e2d71, THE WORLD MAP (the lead's ask of 3:34 PM MT; the capture's find). Cause, READ: a land is laid twice under one id (its plaque and its flag, `src/ui/binders/world_map.ts`, G2's, by the plan one control); `Focus.move` found where it stood by the id and so always landed on the first of the two, and the step after it was the second box of the same land. Cure: `src/app/inputs/intents.ts` `oneEach()`, one stop per id, in the focus's walk and in `game.controls()`. Test `tests/app/map-focus.test.ts`; the browser's `page-check.mjs only=map`.
+- fe2f4d80: my try at keeping the focus on its control through a screen's moments is taken out again (it turned `tests/capture/playproof.test.ts` red: the capture's follower mirrors the id/moment rule). See NOT DONE.
+
+### MEASURED
+
+- THE WHOLE RUN, scratch 8191864a (never pushed), parents trial/t34 5e001e6f and fe2f4d80; `nice -n 15`, alone in its tree (beside it, in another tree, single test files of rev B); 3:46 to 4:05 PM MT. `npm test`: 713 files passed, 0 failed; 10,898 passed, 1 expected fail, 45 skipped, 14 todo (10,958 in all); 1,125.14 s; exit 0 (plan-values, tsc inside it). `npm run build` exit 0; dist 3,338 files, 93,662,580 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`, `fresh`, `bar`, `menus`, `map`: each `page-check: all passed`.
+- THE QUICK LIST ON THE BRANCH ALONE (fe2f4d80, on main f7c9f80a) has one red that is not this rev's code: `tests/world/kit/ui_kit.test.ts`, "public/assets/ui/kit/register.json / pack.json is not what the sources give now". The branch holds the 38 layout files above and main does not hold their repack; on t34 + this rev the file is green (the whole run above). The quick list was run on 104e2d71's tree (205 files; 2 failed: this one and `tests/capture/playproof.test.ts`, red by my own change, cured by fe2f4d80, after which `tests/capture` alone was run again: 4 files, 72 passed); on fe2f4d80 itself the whole of it is covered by the whole run above and not by a second quick run. `npx tsc --noEmit` 0, build 0, hostcheck PASS on 104e2d71's tree.
+- The menus' wait, `tests/app/world-boot.test.ts` and `only=menus` in a browser: after a ride's Defeat, CONTINUE: 32 of 32 frames with `holding` true, `laid()` `defeat/defeat_standard`, 0 controls; then `main_menu/early_locked` with 7 controls. LOOKED AT: the waiting frame is byte-same as the Defeat frame (`cmp`); no stand-in in the first menu frame.
+- The World Map, `tests/app/map-focus.test.ts` (12 tests, four windows): each id once; Right, Left, Up and Down walk every land in sight, Back and `menu.map.enter`. RED CONTROL, SEEN: without `oneEach` in the walk 12 of 12 fail. In a browser (`only=map`, the computer's window): the same four walks by keys.
+
+### The lead's two lines
+
+- A LOCKED LAND TAKES THE FOCUS AND THE PRESS, by the plan: game-plan/SCREENS-menus.md l.580 ("a locked land shows its lock line in the land tip, in place of the land's action, and opens nothing") and l.517. The build does so: `press()` picks any land, ENTER answers on an open one alone.
+- MOUNT WON IS DUE, and its opener is mine: Victory's CONTINUE on a first lord win (GAME-PLAN-exact-rules.md l.89, F6, and l.172; SCREENS-menus.md l.38). Today it is a stand-in that is off (`src/app/core.ts` l.624, `src/ui/binders/results.ts` l.96). It needs the settlement's mount award and the Victory written into the account's `pending`, which the lead's rule of 12:48 PM MT holds until the stores' cure (SAVES 12, ab594765, on t34) is on main. It is my rev after t34 lands; the seam is agreed with the stores' agent in one line before it.
+
+### BUILD-32B (the lead's mail of 4:05 PM MT), my lines
+
+- 1 (i), Export refused. MEASURED by reading the code that runs (`src/app/game.ts` l.133; `src/app/core.ts` l.493): Export lays the code on the clipboard where the page has one and SHOWS NOTHING, whether the copy was made or refused; the line `menu.save.export_done` is shown by no press (`rg export_done src -g '*.ts'`: the key's type alone), though its moment `settings/save_export_done` is carried in every window. The build so differs from the manager's reading in both halves: no line on a made copy, no code in Import's paste box on a refused one (Import has no paste box yet; its binder is G3's, Settings' is G2's, the seam `core.onExport` is mine). Nothing is built for it until the lead says.
+- 5 (a), the carry in a partial clone. The cure IS IN and on main: 0aa0b848, `src/ui/carry-screen.mjs` l.49 to l.71 asks the server for all the lacking files of a source in one request (MEASURED `git merge-base --is-ancestor 0aa0b848 origin/main`: yes). The test was green in the whole run above (0 failed). `CARRY_MS` is not raised.
+- 2 (j) 6e: nothing new measured; when the dash on Defeat is measured again the tool is named.
+
+### PICKS (3 standing, 1 new)
+
+- NEW, `src/app/game.ts` (refresh): the loading look is the frame before, which stays (kit/03-METHOD.md l.184, kit/02-SUBJECT.md l.98). Easiest to undo: one branch.
+- Standing: the arrow's height half its cell (`src/ui/compose.ts`); the oldest square ends at a return (`src/app/elite-cue.ts`, ENEMIES-bosses.md l.71); Export lays the code on the clipboard (`src/app/core.ts` l.494).
+
+### NOT DONE
+
+- THE PHONES' WORLD MAP neither scrolls (upright) nor pans (sideways) in this rev: 3 and 2 of 8 lands are in sight and walked; the rest cannot be reached there. Rev B (written, its unit test green, its browser check not yet run) moves the map's windows as one by the file's `content_h` / `content_w` and brings the focused land into sight; it follows this rev.
+- THE FOCUS IS THROWN BACK to the first control when a press changes a screen's moment (a locked land picked: the focus stands on LA1 after it). The cure is written and red-controlled, and waits on the capture's follower moving with it (`tests/capture/playproof.test.ts` l.145). QUESTION to the lead, my pick: the focus stays on its control through a screen's moments, and the capture follows.
+- Mount won's opener (above). Remap keys on the phones; the banner's reason line on menus other than those of 12:29; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; two real tabs; Resume and Abandon; Import's paste box (G3's); remapped keys not saved; the Defeat panel stands right of centre on the 1280 by 720 live page (SEEN in the hold still, not looked into).
+
+## The stepper drawn, a cut row's press, the fade told, the square's end; the background handed as its own branch; BUILD-33's six lines and BUILD-32's. Dec 3, 2026, 3:25 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 9cde7f22; this commit adds the report alone. It holds 87234d42 and G3's agent/screens-3 e019d04b (the shaped well of `src/ui/paint.ts`, `tests/ui/paint-hold-ride.test.ts`, its 14 rows of `tests/ui/fit/patience.ts`). Main is 3717e06c still (t33d's landing is not merged here).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT: src/ui/layouts, src/data/ui/kit_parts.json, src/data/ui/styles.json, assets-src/ui-kit): this rev changes none of them, MEASURED `git diff --stat 87234d42 9cde7f22 -- src/ui/layouts src/data assets-src` empty. It changes `src/ui/layouts.ts` (the type of a layout file: one optional key, `fade`), which is no layout. No repack is asked by it. It does ask the kit for three names no register holds yet (below).
+
+### What it holds (first-parent line over 87234d42)
+
+- f3b2161f, four things.
+  - THE STEPPER (BUILD-33 8 (b); the record's rule, research/round7/compose/compose.py l.1320 to l.1329 and l.1374; research/round7/compose/look/stable/RULES.md l.185). Before it the build drew a stepper as its word alone (SEEN on stills of bbef0f35: no plate, no arrow). `src/ui/compose.ts`: a stepper that names no part asks `stepper.plate`; in its two end cells it lays `icon.step_left` and `icon.step_right` in the icons' light colour (styles.json `icon_colors.light`); the cell is the least of the plate's height, `rules.json shapes.<family>.sizes.stepper.h` by the window's scale and half the plate; an arrow that cannot step is drawn at styles.json `states["at end"].opacity`; the word keeps the two cells free where the file gives it no `pad`. Until the kit cuts the two icons each arrow is the stand-in ring. An arrow that cannot step took no press before this rev too.
+  - THE CUT ROW (BUILD-33 8 (c); game-plan/rulings/LR515.md l.17 (f), its last sentence). The hit rectangle of a control its window cuts ends at that window's edge on each side the edge cuts it; a row whole in view is not stopped by its list's window.
+  - THE FADE TOLD (BUILD-33 11 (d); research/round7/compose/SCHEMA.md l.627; KNOWN-ITEMS.md l.210). A window whose row scrolls sideways and names `"fade": [left, right]` tells the painter its box and the two widths on each thing it keeps (`Item.fade`). The composer measures nothing by it and no press changes. THE MASK IS NOT PAINTED: `src/ui/paint.ts` is G3's, told by mail; until it paints, the Bestiary's land row is cut hard as before.
+  - THE SQUARE'S END (the lead's pick of 2:35 PM MT, O717). `src/app/elite-cue.ts`: on the event `eliteReturned` the oldest held square ends, on the tick the scene's coming cue of that elite begins.
+- 9826736a: merge of agent/screens-3 e019d04b.
+- 9cde7f22: `Control.stop` (the edges that cut a control) is told, and two walks of mine follow the two rules above. THE CHANGED EXPECT, said plainly: `tests/ui/touch.test.ts` (M8) no longer asks a touch side of a cut row on the axis its window cuts; it asks that the hit rectangle ends at the cutting edge and is not nothing. 462 live touch things of 16,640 are such rows. Ground: LR515 l.17 (f), "A row that the window cuts is pressed only on the part of it that shows, and its hit rectangle ends at the window's edge", and BUILD-33 8 (c), "For a cut row alone". `tests/ui/compose-icon.test.ts` knows a stepper's two arrows as icons alone.
+
+### MEASURED on 9cde7f22
+
+- `npm test` (whole: plan-values, tsc, vitest; `nice -n 15`; beside it four single-file red controls of a scratch tree and nothing else), 3:06 to 3:25 PM MT: 647 files passed, 0 failed; 9,708 passed, 1 expected fail, 45 skipped, 14 todo (9,768 in all); 1,171.53 s; exit 0. `npx tsc --noEmit` exit 0 (inside it and alone).
+- Before the last commit, on 9826736a, the quick list was RED by my own change and was not handed: 2 files, 8 tests (compose-icon: `icon.step_left` an icon the walk did not know; touch: 7 screens whose cut rows were under a touch side). Both are cured in 9cde7f22 as said above.
+- `npm run build` exit 0; dist 3,234 files, 82,590,948 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`, `only=fresh`, `only=bar`: each `page-check: all passed`.
+- The stepper, `tests/ui/compose-stepper.test.ts` (6 tests): 747 steppers of 209 carried files of save_notices, settings and stable; 379 stand at their first choice, 117 at their last, 251 between; 454 are drawn at their reach.
+- The fade, `tests/ui/compose-fade.test.ts` (4 tests): 138 windows of 138 files of codex_armoury and codex_bestiary tell their fade on 1,264 things; 2,991 files name none and tell none.
+- The touch walk: `M8: touch things tested ipad 6332, sideways_phone 5207, upright_phone 5101 (16640 in all); miss 0`; cut rows 462.
+- Four red controls, each on a scratch tree of 9cde7f22 and put back: the spent arrow not dimmed, compose-stepper 5 of 6 fail; the hit rectangle not ended at the window, compose-controls and touch 10 of 77 fail; the fade not told, compose-fade 4 of 4 fail; the square not ended at the return, elite-cue 1 of 4 fails.
+- LOOKED AT (stills of the built page with the bound screen, iPad): Settings, Display: Flashing, Reduce motion and Damage numbers each stand on a dark plate with a ring in each end cell and the word between, the left ring dim; Stable: the horse cloth's stepper the same, the left ring dim at the first cloth.
+- The named patience, two rows of mine added (ms on a loaded machine, eight times that is the limit): `stepperEveryFile` 2,622; `fadeEveryFile` 4,552.
+
+### THE BACKGROUND: handed as `agent/screens-bg` 17d4830b (2:57 PM MT), taken for t34 (the lead, 2:59 PM MT)
+
+- The line: 87234d42, the merge of c453fd49, the merge of 0bf90158, b634056e THE BACKGROUND, the merge of 87234d42's report, the merge of SAVES 11 whole 0d61317e. It stands on 0d61317e: MEASURED `git merge-base --is-ancestor 0d61317e 17d4830b`. All or none with c453fd49 and SAVES 11.
+- Its commit b634056e touches four files (src/app/core.ts, src/app/game.ts, tests/app/away.test.ts, tests/app/hidden-page-check.mjs) and none of the four places.
+- MEASURED on 17d4830b (2:52 to 2:56 PM MT): quick list 193 files passed, 0 failed; 2,378 passed, 1 expected fail, 4 skipped, 1 todo; exit 0. `node node_modules/vite/bin/vite.js build` exit 0; hostcheck PASS; page-check live, fresh, bar all passed; `node tests/app/hidden-page-check.mjs` ALL PASS, its `red` arm 4 FAILED as it must.
+- `npx tsc --noEmit` there: exit 1 by four lines of c453fd49's revs that are not on main (src/scenes/level/model.ts l.1266; tests/sim/boss/warlord-ride.ts l.182, l.187; tests/world/marks/footprints.test.ts l.13), none in my files; `npm test` and `npm run build` stop at tsc there.
+- MEASURED whole `npx vitest run` on b245b1de (the same tree less SAVES 11's last step), 2:32 to 2:51 PM MT, a type check and single files of another tree beside it: 655 files, 654 passed, 1 failed; 9,807 passed, 1 failed, 1 expected fail, 45 skipped, 14 todo; 1,159.45 s. The one: tests/sim/director/sweep.test.ts "a level with no flock runs its stampede as before", `Test timed out in 5000ms`; run again alone on the same tree, 11 passed. NOT RUN: the whole on 17d4830b itself.
+- SAVES 12 (ab594765, the stores', 2:51 PM MT) is not under it. READ: `tests/app/away.test.ts` names no count of rides; `tests/app/hidden-page-check.mjs` reads a record's `run_id` only to hold it equal to the same ride's earlier record; neither brings a code in. No count of theirs moves with `saves.rides()`.
+
+### THE SQUARE (O717; the lead's question of 2:35 PM MT)
+
+- What it cost: one line of `src/app/elite-cue.ts` and one test.
+- Was it meant to stay: it was meant to stand while the warning stands and to say where the elite went (game-plan/ENEMIES-bosses.md l.71, "withdraws off the screen with an edge cue"). It was not meant to stand beside the same elite's return; that case was not thought of.
+- READ, for the director's owner: `src/sim/director/index.ts` l.666 lays `returnAt: 0` on a withdrawn elite; l.710 brings a held elite back when `tick >= returnAt`; `resume()` l.766 sets it only at a middle boss's death; the early return of l.694 is taken only while the clock is held or a boss's warning is due. So a withdrawn elite can come back while the warning still stands, against l.71 ("After a middle boss dies they come back"). UNKNOWN whether that is what step 21158 showed.
+
+### BUILD-33, the six lines owed
+
+- 6 (e), READ: on a phone the Settings' Controls group has the touch moment alone (`group_controls_touch_*_phone`); no phone layout holds the REMAP KEYS row; `openTo` refuses a screen its family has no layout of (remap_keys: 27 computer and 27 iPad files); the app never asks whether a keyboard or a controller is attached (`settingsMoment` picks by family and `win.touch`). With a keyboard or with a controller: no row is shown and nothing can be pressed.
+- 6 (c), NOT DONE: G2 is asked (2:27 PM MT) to compose remap_keys for the two phones and a phone Controls moment with the row, named `_not_approved`. Mine after it: the carry, `settingsMoment` and the inputs' word of what is attached, the gate walk's two entries.
+- 8 (a), READ: no prompt returns to its opener's opener; the phrase was the walk's bookkeeping (tests/app/road-walk.test.ts l.69 to l.71). The presses that return to the opener: Buy's Cancel and Confirm (buy_confirm.ts l.190, l.196); Refund's Cancel and Confirm (refund_confirm.ts l.66, l.67); Abandon's Cancel (abandon_confirm.ts l.65; its Confirm goes to the ride or to Main); Delete's Cancel at its first step (delete_save.ts l.37; a later step goes one step back, the last confirm to Title); Import's Cancel; the Resume panel's X and Discard; Mount won's Continue. They agree with SCREENS-menus.md l.587, l.585, l.579 and GAME-PLAN-exact-rules.md l.185.
+- 8 (b), BUILT in this rev (above). The arrows are stand-in rings until the kit cuts the two icons.
+- 8 (c), BUILT in this rev (above), tested on made-up lists in the three touch families and held over every carried file by the touch walk.
+- 11 (d). The two contrasts under are one mark: the dash of an empty figure (style `number`) on Defeat, upright phone, `defeat_boss_ring`: 1.91 judged large (asked 3; 35 places) and 2.06 judged normal (asked 4.5; 11 places); ink #f4ecd8; not under a dim layer. I hold it the measure's fault (the same ink on the same panel reads 13.86 on a word), UNKNOWN until measured another way. The Bestiary's land row: SEEN cut hard on the build's still (upright phone, the grid); the record's proof cuts it under the fade: a fault of the build; the composer tells the fade from this rev, the painter's mask is owed by G3. The empty pane on the upright phone: the record's proof shows the body's picture there; the build's pane is a plain plate, no picture of a body being cut yet: not in the record. The padlock: asked by name (`icon.padlock`, codex_bestiary.ts l.726); main's register lacks it, t33d's holds it: to be looked at on a still once that register is under this branch.
+
+### BUILD-32, the points given to me
+
+- Point 0 (the gate's count for land_view): the composer's gate is G2's (`python3 -B pipeline/compose/lay.py land_view --prove`); told G2 between 2:41 and 2:43 PM MT.
+- 1 (g), the Quarrelmaster's word box: G3's, and taken by it (its mail of 2:45 PM MT).
+- 2 (g), `0 (Reduce Motion)`: G2's (`src/ui/binders/settings.ts` l.122, l.148); told G2 between 2:41 and 2:43 PM MT.
+- 2 (e), can begun first and earned first differ today: NO on the road. READ: one tab holds one ride at a time and begins the next only when the last has ended; no ride is resumed yet (ROAD 6 not done), so no older ride can be earned after a newer one; and the road writes no Victory into `pending` yet (the write waits on the stores' cure). With Resume built the plan's own road keeps it so (SCREENS-menus.md l.579: a new ride over a kept one goes through Abandon). The save's own refusal by order is the stores' and is loosened in its SAVES 12 (its mail of 2:51 PM MT).
+
+### PICKS of this rev (2)
+
+- `src/ui/compose.ts`, the stepper: an arrow's height is half its cell. The record has `ah = round(hs * 0.4, 2)` (compose.py l.1324) and no data file holds that share.
+- `src/app/elite-cue.ts`: the square that ends at a return is the oldest held (game-plan/ENEMIES-bosses.md l.71 names no pairing; the event names the returned body, which has a new id). The comment's own line number of the plan is owed in the next rev; the file's head names it.
+
+### NOT DONE
+
+- The fade's mask (G3's painter). The three kit names (`stepper.plate`, `icon.step_left`, `icon.step_right`): asked of the kit's painter and of G3.
+- Remap keys on the phones (waits on G2's layouts). The banner's reason line on the other menus. Two real tabs (owed before Play review 2). The list of the last report stands otherwise.
+
+## BUILD-31 A, the scroll bar and the hold's two calls: no control looks live and does nothing, Defeat acts on a fresh press alone, a list that scrolls carries the plan's one bar, the kit is told the time of its pictures. Dec 3, 2026, 2:26 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is dcc31b5f (bbef0f35 and, over it, the walks' named time limits, files of tests/ui alone); this commit adds the report alone. It holds main 3717e06c and G3's agent/screens-3 5c4fa4ad (the painter's `hold(word)`, `rowOf`'s stand-in face, the glyph rows 6d75453a).
+
+### What it holds (first-parent line over 86bd35c9)
+
+- 0324843b BUILD-31 A. `src/app/core.ts` `Core.shut(control)`: true for a control of the menu showing whose press this page refuses as its save stands; asked of the screen's own reducer, dry (no step is taken). `src/ui/compose.ts` `ComposeOptions.shut`: a shut control is drawn in its disabled state. `Core.saveStands()`: the screen is composed again when the save's standing changes. The Settings of a page that reads only show every row and change none (exact-rules l.129, H6). The Settings' own Export hands the code as the banner's does (l.131 H7, l.133 H8). New tests `tests/app/no-dead-control.test.ts` (5), `tests/app/defeat-fresh.test.ts` (2), `tests/app/stand-ins.ts`; `tests/app/page-check.mjs` section `only=fresh`.
+- 0bc99a9a THE SCROLL BAR (LEAD-RULINGS.md l.391, LR304; research/round7/compose/SCHEMA.md l.157; the record's rule read from compose.py l.1438). `src/ui/compose.ts`: a list of clip y whose rows are longer than its box carries a track at the box's right edge inside it, `rules.json shapes.<family>.scrollbar_w` wide by the window's scale and as high as the box, and a thumb whose length is the box's share of the rows, never under `styles.json scrollbar.min_thumb` by the family's scale, placed by how far the list is scrolled; two pill pieces in the styles' colours; none where the element says `scrollbar: false`. `src/app/game.ts`: a mouse drags the thumb or presses the track and wins over a control under it; a finger on the bar drags the list as before. New test `tests/ui/compose-scroll-bar.test.ts` (4); `page-check.mjs` section `only=bar`. The every-file walks of mine take a named patience (`WALK_MS`, `CARRY_MS`) in place of vitest's 5 s.
+- bbef0f35 THE HOLD's two calls. `src/app/world.ts` `WorldBoot.holds(kit, word)`: `run` at a ride's beginning, `menus` when the ride is left, each once at the change (a Retry tells nothing), not awaited, a failed letting go no fault of the ride. `tests/app/world-boot.test.ts` (2 new).
+- dcc31b5f THE NAMED PATIENCE (the lead's ruling of 1:58 PM MT): `tests/ui/fit/patience.ts` holds what each every-file walk of the composer's tests took on a loaded machine and gives it eight times that (two cores for four, a build beside it, and room: 2 x 2 x 2); the one number for all (`WALK_MS`) is gone from 13 files, 23 walks. The table is below.
+- Merges: main 3717e06c; G3's 1bae0a6e, 5c4fa4ad.
+
+### MEASURED on bbef0f35 (and, where said, on dcc31b5f)
+
+- `npm test` (whole, `nice -n 15`, nothing else running but one type check), 1:59 to 2:18 PM MT, on bbef0f35: 644 files passed, 0 failed; 9,688 passed, 1 expected fail, 45 skipped, 14 todo (9,748 in all); 1,146.51 s; exit 0.
+- On dcc31b5f, which changes files of tests/ui alone: `npx tsc --noEmit` exit 0; `npx vitest run tests/ui` 98 files passed, 0 failed; 1,088 passed; 78.55 s. The whole test was not run again on it; it is run on the background's tip, which holds it (below).
+- Quick list on its tree (the six folders, engine-math, no-clock), nothing else running: 191 files passed, 0 failed; 2,328 passed, 1 expected fail, 4 skipped, 1 todo (2,334 in all); 161.33 s. `npx tsc --noEmit` exit 0. `npm run build` exit 0; dist 3,234 files, 82,589,333 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- In a real browser on the built site: `node tests/app/page-check.mjs only=live` exit 0, 36 PASS lines; `only=fresh` all passed; `only=bar` all passed.
+- Defeat's fresh press (`only=fresh`, wide): controller A held from the ride through the moment is no press on Defeat, let go and pressed it is one; Enter held with its repeats, Space and a click in the moment do nothing; a thumb held where Retry will stand and lifted on Defeat is no press, a tap there is one; 0 page faults. Red control: with the refusal of a repeated key taken out of `src/app/game.ts` the Enter line fails; put back.
+- The scroll bar by `tests/ui/compose-scroll-bar.test.ts`: 1,569 carried files hold a list that scrolls; 1,738 lists carry the bar, 0 say no bar, 92 thumbs stand at the least length. Against the record's own rule (the file's `content_h` over the box): 1,738 lists in both, 338 in neither, 0 here alone, 7 in the record alone (import_save/focus_cancel_ipad_t150 `save rows`; six store/weapons_found_none ipad files' `stock`: there only the foot's room of `content_h` reaches under the box, no row does). Two red controls: a composer that lays no bar fails 3 of the 4 tests, a thumb that never moves fails 2.
+- The scroll bar in the browser (`only=bar`, wide, codex_bestiary/elite_entry): the thumb is 507 px long at x 1865 from y 250; dragged 254 px by the mouse it follows; it stops at the top and at the foot (525 to 1031); a press on the track brings the thumb's middle to the press (777.5 for 778); a finger on the bar dragged up drags the list (the thumb from 250 to 414); 0 page faults.
+- LOOKED AT: stills of the built page with the bound screen, `codex_bestiary/lord_entry` on the sideways phone and `victory/victory_unopened_chests` on the upright phone: the bar stands at the list's right edge inside the frame, a dark track and a light gold thumb; on the Victory the third damage row is cut by the list's edge as a list that scrolls is.
+- The hold's calls: `tests/app/world-boot.test.ts` 11 passed; two red controls (told at every drawing; a rejection let through) each fail one test. NOT MEASURED in a browser: the committed register has no row with a word, so nothing is let go today (G3's own browser check of the painter's half: its mail of 1:50 PM MT).
+- The whole test on 0324843b alone (1:26 to 1:53 PM MT, with my quick lists, stills and browser checks beside it) was RED by time alone: 10 files, 14 tests, every one `Test timed out` (5 s, 72 s, 120 s: tests/sim/weapons real loops, tests/bots/run, first-minute, whole_run, and my compose-well walk); 631 files and 9,649 tests passed. Not handed; the run above is the judge.
+
+### THE BACKGROUND (addendum 015 rule 1): built and measured, on its own line, NOT on this branch
+
+- One commit (4 files: `src/app/core.ts`, `src/app/game.ts`, `tests/app/away.test.ts`, `tests/app/hidden-page-check.mjs`) over dcc31b5f + the contract's c453fd49 + the stores' SAVES 11 0bf90158 (two merges): local sha b634056e. The page out of sight pauses and checkpoints in the task of its hiding, every time, and hands the save's leave that checkpoint. The seam agreed with the stores' agent: `Saves.leave(state, why)` begun in the calling task, answering `{ saved }`; the stores' `watchPageHidden` is wired to `document` visibilitychange and `window` pagehide.
+- MEASURED on b634056e, nothing else running (2:21 to 2:25 PM MT): quick list 193 files passed, 0 failed; 2,367 passed, 1 expected fail, 4 skipped, 1 todo; 162.27 s. `node tests/app/hidden-page-check.mjs` ALL PASS on the built site, its `red` arm 4 FAILED as it must. hostcheck's last line PASS. `page-check.mjs only=live` exit 0 (36 PASS lines), `only=fresh` and `only=bar` all passed. dist 3,231 files, 81,939,745 bytes.
+- `npx tsc --noEmit` there: 4 errors, none in a file of mine and none without c453fd49: src/scenes/level/model.ts l.1266 (`AnyShape` given where `Shape` is asked); tests/sim/boss/warlord-ride.ts l.182, l.187 (`string | null` for `string`); tests/world/marks/footprints.test.ts l.13 (a record that lacks the contract's new shapes). They are the contract's rev against today's scene, boss tests and marks; so `npm run build` stops at its type check and the site above was built by vite alone (`node node_modules/vite/bin/vite.js build`, exit 0).
+- The six time-limit reds of the first measure of this line (taken under my own load, with other runs beside it) are gone in the clean run above.
+- The whole `npm test` on b634056e: started 2:25 PM MT, not ended when this was written; its line is the next section's.
+- Not on agent/screens: no pushed branch of mine holds a rev of another agent that is not on main. It is handed as its own branch (QUESTIONS).
+
+### THE WALKS' TIME LIMITS (`tests/ui/fit/patience.ts`), ms
+
+What each took is the greater of two whole `npm test` on four cores: one beside a quick list, stills and three browser checks (1:26 to 1:53 PM MT, the loaded machine: ten files of that run timed out), one alone (1:59 to 2:18 PM MT). The limit is eight times that.
+
+| Walk | File | Took, loaded | Took, alone | Limit |
+|---|---|---|---|---|
+| codeMarksInCap | code-marks | 2,896 | 3,392 | 27,136 |
+| clipInWindow | compose-clip | 2,433 | 2,064 | 19,464 |
+| textSizeEveryElement | compose-controls | 1,178 | 1,381 | 11,048 |
+| deadWords | compose-dead | 1,205 | 1,276 | 10,208 |
+| frameWindows | compose-frame | 1,004 | 868 | 8,032 |
+| iconOnWord | compose-icon | 11,841 | 2,652 | 94,728 |
+| iconAlone | compose-icon | 3,274 | 1,939 | 26,192 |
+| iconByStrokes | compose-icon | 8,725 | 2,283 | 69,800 |
+| iconDimState | compose-icon | 6,153 | 3,349 | 49,224 |
+| padEveryWord | compose-pad | 1,968 | 1,840 | 15,744 |
+| roomPlace | compose-room | 3,021 | 2,953 | 24,168 |
+| roomCutWord | compose-room | 1,702 | 1,756 | 14,048 |
+| scrollBarEveryList | compose-scroll-bar | not in it | 3,508 | 28,064 |
+| scrollBarMouse | compose-scroll-bar | not in it | 999 | 7,992 |
+| scrollBarNone | compose-scroll-bar | not in it | 1,228 | 9,824 |
+| treatmentLinesTold | compose-treatment | 3,489 | 3,806 | 30,448 |
+| treatmentEveryWord | compose-treatment | 2,924 | 2,677 | 23,392 |
+| treatmentUnit | compose-treatment | 2,861 | 2,845 | 22,888 |
+| wellEveryFill | compose-well | 5,048 (its 5 s ran out) | 4,228 | 40,384 |
+| wellInList | compose-well | 2,547 | 2,757 | 22,056 |
+| pieceUnit | piece | 5,718 | 3,971 | 45,744 |
+| pieceIconAlone | piece | 3,476 | 2,749 | 27,808 |
+| fitMeasureMiss | fit-measure | 1,491 | 1,391 | 11,928 |
+
+- Left as they were: the carry's `CARRY_MS` and `CHECK_MS` (120 s each, named, the lead's word not to raise them); `tests/ui/carry.test.ts` took 6,308 loaded.
+- Not mine: the walks of G3 (paint-clip 3,116, paint-beside 2,406, paint-fill-rows 1,549, own-words 1,786) and of G2's binders (codex_bestiary_unmet 13,810, codex_bestiary_pairs 3,905, upgrades 2,215), loaded ms as vitest printed them; G3 was asked for named limits by mail.
+
+### PICKS (8 new)
+
+- `src/app/core.ts`, Export: the Settings' Export hands the code as the banner's offer does, and is dead with no save or on a page that reads only (exact-rules l.129 to l.133).
+- `src/app/core.ts`, read only: every Settings row that would set a value, Import, Delete and Export are shut; the rail, Back and the banner's offer stay (l.129, H6).
+- The banner is laid only where a composed file holds it (Title, Main, the Settings' two moments); elsewhere the dead controls are dimmed and no reason line is drawn (laying it would cover the header: a new form).
+- `src/ui/compose.ts`, the thumb's colour: the styles' gradient is drawn as its first colour, the composer's standing rule for a gradient.
+- `src/ui/compose.ts`, the bar's length: by the rows as drawn, not the file's `content_h` (1,430 of 1,738 lists then have a thumb a little longer than the record's, by the foot's room).
+- `src/ui/compose.ts` `barTo`: a press on the track brings the thumb's middle under the pointer (the plan names no rule for it).
+- `src/app/game.ts`: a mouse on the bar wins over a control whose reach lies under it.
+- `tests/ui/fit/patience.ts`: eight times the loaded time (the ruling names no factor).
+- Standing: `LINE_HEIGHT = 1.2` typed until the data's DV25 f8693a64 (`composeDefault('line_height')`) is on main; the arrows' half strength; `calmFlashing`; the rule 4 and rule 9 picks.
+
+### NOT DONE
+
+- The background on this branch (above).
+- "The banner its reason line" on the menus other than Title, Main and Settings.
+- The scroll bar: a moment's own `scroll` offset in a file is not honoured (a list opens at its top); a sideways list has no bar (the record gives none); world_map's `clip: true` lists do not scroll.
+- The hold: a screen opened inside a ride (Pause's Settings, a confirm) will draw a menus-only part as its plain plate once the register has words (on WORLD 10's register: scroll.track, scroll.thumb, button.danger, chip, icon.tick, field.text); the cure is in the register's words, told to the kit's painter by G3 and to the packs' agent by me.
+- Dead in every standing still: the paste box of Import takes no press.
+- Unchanged from the section below: rule 9's gaps; Resume and Abandon; the lord's CONTINUE; `well_mask`; two real tabs; `Item.shade`; the controller's default; remapped keys not saved; the Victory's weapon icons dark; the knight's fall standing still until the scene's rev 8 lands; 15 icon names a ring.
+
+### QUESTIONS, each with my pick
+
+- How the background is handed for t34. My pick: one branch `agent/screens-bg` = this tip + the merges of c453fd49 and 0bf90158 + the one background commit, pushed when its whole test has ended; all or none with those two. agent/screens itself stays whole without them, so the rest can land if either falls out.
+- The reason line on the other menus. My pick: wait for the planner's composed files that hold the banner there; the controls are dimmed now.
+
+## WORDS 2 and the rules of addendum 012, a rev after t33's: the record's line ends told word by word, arrows only off the screen, the flashing's word to the scene, a row a weapon on the results, the death moment and the reveals. Dec 3, 2026, 1:19 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 86bd35c9; this commit adds the report alone. It holds main 470a8a74 (T32 landed, addendum 015) and G3's agent/screens-3 62463c9b.
+
+### What it holds (first-parent line over WORDS 1 2c7b2bee)
+
+- cc49a91b ARROWS: an elite's or a chest's guide arrow shows only while its centre is off the screen (the lead's ruling); under the top strip counts as off. `src/ui/edge-marker.ts`, its tests.
+- 462eab7b WORDS: a text item tells the room between its letters (`tracking`, in em, the element's `tracking_em` or its style's) and names the layout's `break` and `hl`. `src/ui/compose.ts`.
+- 6f90e23b FLASHING: the level's scene is told the word of the player's flashing at boot and at each change (`src/app/world.ts` `TakesFlashing`, a stand-in until the scene's `setFlashing` of agent/scene-29 is on main; `src/app/core.ts` `flashing()`): the middle word while Reduce Motion is active and the player's is not the last.
+- 7e04f6b8 RESULTS: each weapon of the run stands in its own row of Damage by weapon; a row's plate is no place. `src/ui/binders/results.ts`, its tests.
+- b4444f1a (the content of b8b87622 laid over main 470a8a74) addendum 012 rules 4 and 9: the defeat screen opens when the death moment (`death_moment_s`) ends, counted by the steps of the page's loop; the reveal of an evolution and of a fusion plays Moments 1, 2 and 3 by themselves, each for its setting's length, Moment 4 stands until CONTINUE, Skip lands on Moment 4. `src/app/core.ts`, `src/ui/flow.ts`, the evolution and fusion binders' moments, `tests/app/death-moment.test.ts`, `tests/app/reveal.test.ts`.
+- 86bd35c9 LINE BREAKS called: the composer asks the record's line ends of each word of G3's breaker (`src/ui/line-break.ts` `linesTold`) and tells them as a list beside the word (`told?: readonly string[]`); the word's `text` is never changed. Where the widths' table has not come the screen is composed again when it has (`src/app/game.ts`). One home for the line height (`LINE_HEIGHT`, `src/ui/own-words.ts`).
+- Merges: G3's cebbb6f8, e1a31b4f, 62463c9b; main 470a8a74.
+
+### The seam of the told lines, changed once
+
+- The first seam (the word's `text` with line feeds in it and `told: true`) turned the quick list red: about 30 test files hold a word's `text` equal to the words as given, and the text then changed with a table that comes late. Changed to the list beside `text`, agreed with G3 (12:48, 12:54 PM MT); G3's painter took the list and dropped the `true` arm (agent/screens-3 1bae0a6e, after this rev).
+- MEASURED by `tests/ui/compose-treatment.test.ts` (its own line): 25,852 words told their lines, 30,942 left to the painter, over 3,129 layout files. G3's measure after the call (its mail of 1:09 PM MT, not run by me): 3 of 56,794 words break otherwise than the record, the three beside an icon.
+
+### MEASURED on 86bd35c9
+
+- `npm test` (whole, `nice -n 15`), 12:57 to 1:18 PM MT, other runs of mine beside it: 639 files passed, 0 failed; 9,656 passed, 1 expected fail, 45 skipped, 14 todo (9,716 in all); 1,219.58 s; exit 0.
+- On its tree before the last line of patience in `tests/ui/piece.test.ts`: quick list (the six folders, engine-math, no-clock) 186 files passed, 0 failed; 2,296 passed, 1 expected fail, 4 skipped, 1 todo; 158.22 s. `npx tsc --noEmit` exit 0. `npm run build` exit 0; dist 3,234 files, 82,584,700 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`: exit 0, 36 PASS.
+- The rules' tests after they were laid over main (death-moment, reveal, the evolution binder, flow, run-screens, results): 6 files, 65 passed.
+
+### The Victory on the tip (the lead's 12:37 and 12:48 PM MT), LOOKED AT
+
+- Stills of the built page, `victory/victory_unopened_chests`, wide and upright phone: the pennant, the gold strip, the three stat icons and the stat plates all draw (the kit's six Victory parts are in the landed register of 74 parts).
+- Faults SEEN there, not cured: the weapon icons of the damage rows are dark squares; on the upright phone the third row is cut by the list, which scrolls and has no scroll bar yet (LR304, below).
+
+### BUILD-31, MEASURED by a walk of the menus on the real save (wide, a profile with gold and the earned doors; the walk is now `tests/app/no-dead-control.test.ts`, in the next rev)
+
+- A page that saves: 63 places. A page whose storage refuses: 63 places, no control dead that the saving page answers; the banner on the Title and Main only.
+- A page that reads only: 23 places; one control live and dead, Delete Save's `menu.save.delete_btn` on its second step; the Settings' rows change on the page and are written nowhere (the stores' finding); the banner on the Title and Main only.
+- Dead in every standing: the Settings' own Export (`menu.settings.export`); the paste box of Import (`import_save`).
+
+### PICKS (4 new)
+
+- `src/ui/compose.ts`, `told`: a word's `text` never depends on the widths' table; the lines are a list beside it (the easiest to undo: the painter wraps as before where no list is given).
+- `src/app/core.ts`, rule 4: the screen under the death moment is the HUD as it stood (addendum 012 rule 4 names no screen).
+- `src/app/core.ts`, rule 9: the moments are counted in the steps of the page's loop, as the death moment is; while Pause or a lost controller stands the count stands.
+- `src/app/core.ts`, rule 9: with Quick Chests on no reveal starts (SCREENS-run.md l.633, l.677 give the reveal to the full chest).
+- Standing: `LINE_HEIGHT = 1.2` typed until the data lays a row (asked of the data's agent 12:36 PM MT); the arrows' "dimmer" at half strength; `calmFlashing`.
+
+### NOT DONE
+
+- The background (addendum 015 rule 1): built and measured on a local branch over the contract's c453fd49 and the stores' SAVES 11 0bf90158, neither on main; handed for the trial of the stores' cure, not pushed (the data's rule: no pushed branch holds a rev that is not on main).
+- BUILD-31's builds (the dead controls dimmed by one rule, the Settings' Export, Defeat's fresh press proved on three devices): built on a local line over this rev, next rev. The banner on the menus other than the Title and Main, and the scroll bar (LR304): not built.
+- Rule 9: no tap-anywhere Skip; no sounds; the vortex, the flash and the rays are PLACEHOLDER; a reveal is not restored on resume.
+- Resume and Abandon (ROAD 6); the lord's CONTINUE (Mount won); the loader's release by hold; the fill in `well_mask`; take over with two real tabs; `Item.shade`; the controller's default; remapped keys are not saved.
+- The scene's rev 8 (agent/scene-29 05e31912, not on main) times the knight's fall by the gate's tick after the end: this app steps no gate after the end, so the fall will stand still until the app's step is changed; to do when that rev is on main.
+- 15 icon names with no picture stay a ring; G3's UNKNOWN (the HUD's numbers 3 px higher on the proof).
+
+### Slips of mine this stretch
+
+- Two times were written in mails before the clock was read (corrected in the next mail each time); the clock is read before every time now.
+- A fast-forward of G3's head on a local line was amended with a merge message by mistake; put back at once, never pushed.
+
 ## WORDS 1, a rev after t33's: a word names its treatment, its unit and its line's height; G3's painter lays the outline and the ramp, and stands a word where the record stands it. Dec 3, 2026, 12:21 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It is CARRY 7 fb20c4c9 with the commits below, up to fe418fb6; this commit adds the report alone. It holds main d6a3d888 (through G3's 631a69267).

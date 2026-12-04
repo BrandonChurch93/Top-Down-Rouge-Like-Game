@@ -4,6 +4,7 @@
 // A part the register does not name is drawn as the stand-in of compose.ts, as before. Nothing is asked of
 // the disk at run time: the register is read when the site is built, so with no register.json the built site
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
+import styles from '../data/ui/styles.json';
 import { glyphRuns } from './icon-strokes';
 import type { Rect } from './window-rule';
 
@@ -39,6 +40,8 @@ export interface KitPart {
   floor?: string;
   floor_inset_pt?: number;
   inner_shadow_pt?: number;
+  /** How far a frame's band reaches in from its edge, in pt as drawn at its `slice_pt`: one number, or one a side (the record's key, research/round7/compose/dk/widgets.py l.2568, `ROW_BAND_PT`). No row of the committed register names it yet. */
+  band_pt?: number | number[];
   floor_fill?: string;
   px_per_pt?: number;
   middle?: string;
@@ -62,6 +65,11 @@ export interface KitPart {
    */
   ink?: boolean;
   ink_colour?: string;
+  /**
+   * When the picture is held in memory (KIT 7, the kit's painter's mail of Dec 3, 2026, 12:31 PM MT): "menus"
+   * is a picture no screen of a ride draws, let go while a ride runs; "run", any other word and none stay.
+   */
+  hold?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -247,13 +255,31 @@ export type Laid =
 const STAND_IN: Laid = { kind: 'stand_in' };
 const NO_BLEED: Sides = { left: 0, top: 0, right: 0, bottom: 0 };
 
-/** The row that draws a part in a state: the state's own row where the register names one, else the part's. */
+/** The states the styles make on a part's own picture by a glow or a filter, or leave as it is (src/data/ui/styles.json `states`; src/ui/state-look.ts). */
+const STYLE_STATES: Record<string, unknown> = styles.states;
+const ofStyles = (state: string): boolean => Object.hasOwn(STYLE_STATES, state) && isObject(STYLE_STATES[state]);
+
+/**
+ * The row that draws a part in a state, or null: the stand-in face is drawn.
+ *  no state: the part's own row.
+ *  a state the part's row names a picture for: that picture's row; null where the register has no such row.
+ *  a state of the styles (`focused`, `disabled`, ...): the part's own row, which the painter draws in the
+ *    state's look (the lead's ruling of Dec 3, 2026, 9:21 AM MT, point 2).
+ *  any other state: null. The part's own picture is the picture of another state of it (a strip asked in
+ *    gold where the kit has painted iron only), and a word made for the state asked would stand on it (the
+ *    lead's ruling of Dec 3, 2026, 1:31 PM MT: "rowOf's stand-in face: YES"; 8:56 AM MT: "NO fallback in
+ *    rowOf [...] the plain plate is the honest sign that a piece is missing").
+ */
 export function rowOf(register: KitRegister, piece: Piece): { name: string; row: KitPart } | null {
   const row = register.parts[piece.part];
   if (row === undefined) return null;
-  const to = piece.state !== undefined ? row.states?.[piece.state] : undefined;
-  const other = to !== undefined ? register.parts[to] : undefined;
-  return to !== undefined && other !== undefined ? { name: to, row: other } : { name: piece.part, row };
+  if (piece.state === undefined) return { name: piece.part, row };
+  if (row.states !== undefined && Object.hasOwn(row.states, piece.state)) {
+    const to = row.states[piece.state]!;
+    const other = register.parts[to];
+    return other !== undefined ? { name: to, row: other } : null;
+  }
+  return ofStyles(piece.state) ? { name: piece.part, row } : null;
 }
 
 /** How the part of an element is drawn in its box: by its picture where the register has one, else as the stand-in. */
@@ -471,6 +497,22 @@ export function addressesOf(register: KitRegister): string[] {
   return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
 }
 
+/** The two times of the pictures' holding: a ride, and everything outside one. */
+export type Hold = 'run' | 'menus';
+/** The word of a row whose picture is let go while a ride runs. */
+const MENUS_ONLY: Hold = 'menus';
+
+/**
+ * The addresses held at a time, sorted: outside a ride every picture of the register; in a ride every picture
+ * but those that only rows of hold "menus" read (a picture a row of another hold reads too stays: a copy of it).
+ */
+export function heldIn(register: KitRegister, word: Hold): string[] {
+  const all = addressesOf(register);
+  if (word === MENUS_ONLY) return all;
+  const stays = new Set(Object.values(register.parts).filter((row) => row.hold !== MENUS_ONLY).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
+  return all.filter((address) => stays.has(address));
+}
+
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
 export interface FloorTile { source: Rect; rect: Rect; flipX: boolean; flipY: boolean }
 
@@ -521,6 +563,31 @@ export function floorTiles(size: readonly [number, number], tile: number, rect: 
     }
   }
   return tiles;
+}
+
+/**
+ * A frame as a layout draws it, in the layout's units: `corner`, the side of its corner slices (the element's own
+ * `slice_pt`, else the part's), and `band`, how far its band reaches in from its outer edge at that corner: the
+ * row's own `band_pt` where the register names it (the widest where it names one a side), else the floor's
+ * inset. Null: no such part, not a frame, or a frame with neither.
+ * RULED (the lead, Dec 3, 2026, 3:44 PM MT, point (a)): the band is AS DRAWN; a row's `band_pt` is a list of four
+ * in the order left, top, right, bottom, each the reach of the band in px on the cut picture times `slice_pt`
+ * over the top slice (the scale the frame is drawn at, `lay`), and the bound takes the widest of the four.
+ * PICK, until the register on main names `band_pt` (the kit's painter's, asked): the floor's inset is read for
+ * the band. WRONG BY 3.71 pt on panel.frame: MEASURED on kit/panel.frame.webp, Dec 3, 2026, the record's own
+ * way of reading (dk/widgets.py l.2579, `band_pt`: from the middle of each edge inward to where the piece is
+ * clear): 48, 48, 49 and 47 px left, top, right and bottom, which at 29 pt over a top slice of 100 px are 13.92,
+ * 13.92, 14.21 and 13.63 pt; the floor's inset is 10.5. (This note said 11.46 pt until b12a0a11d: wrong, a
+ * division by the corner's width in place of the scale.)
+ */
+export function frameIn(register: KitRegister, part: string, slicePt?: number): { band: number; corner: number } | null {
+  const row = register.parts[part];
+  if (row === undefined || row.kind !== 'frame' || row.slice_pt === undefined) return null;
+  const told = (Array.isArray(row.band_pt) ? row.band_pt : [row.band_pt]).filter(isPlain);
+  const own = told.length > 0 ? Math.max(...told) : row.floor_inset_pt;
+  if (!isPlain(own)) return null;
+  const corner = slicePt ?? row.slice_pt;
+  return { corner, band: own * (corner / row.slice_pt) };
 }
 
 /** The floor behind a frame's element, or null: no frame, a hollow frame, a frame that paints its own middle, a box with no room. */

@@ -1,7 +1,7 @@
 // The painted rider: the knight on the Destrier, laid in layers in the place of the scene's stand-in
-// (kind `rider`). Painted keys: the horse's body and legs (six of a gallop, two of a halt), the mane and the
-// tail (three each), the knight's upper body with his lance (one), the cape streaming (three) and hanging
-// (three); kit/03 l.96, game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules
+// (kind `rider`). Painted keys: the horse's body and legs (six of a gallop, two of a halt, two of the rear of
+// the death moment), the mane and the tail (three each), the knight's upper body with his lance (one), his fall
+// (two), the cape streaming (three) and hanging (three); kit/03 l.96, game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules
 // and by the rider's speed, lifts and leans the knight with the horse's stride, mirrors and squashes the turn
 // (`facing_flip_s`), throws him back on a hit (`rider_hit_recoil_L` over `rider_hit_recoil_s`), and lays the
 // contact shadow and the outline pair (LR323, LR113, LR114; game-plan/BALANCE-feel.md, Mounted rider edge and
@@ -10,7 +10,7 @@
 // It keeps no memory and reads no clock but `sink.now`: the same run gives the same pictures, live or replayed.
 // Where the layers join is rig.json, made from the pictures by assets-src/rider/build-rig.py.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { settingNumber } from '../../data/index';
+import { proseNumber, settingNumber } from '../../data/index';
 import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
 import { lineColour, lineNumber, regularClipTable } from '../bodies/plan';
@@ -31,6 +31,11 @@ const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
   haltTurn: { tail: number; swing: number; cape: number };
+  /** The death moment: the horse's rearing keys, the knight's two keys of the fall, and how they play (rig-marks.json, `fall.play`). */
+  rear: string[]; fall: string[];
+  fallPlay: { horse: [number, string][]; fly: number; land: number[]; arc: number; turn: number[] };
+  /** The painter's picks of the look, each Brandon's lever (rig-marks.json, `look`). */
+  look: { flashCap: number; auraShare: number; auraSheen: number; auraLeast: number; auraWide: number; auraRounds: number };
 };
 
 const WHITE = 0xffffff;
@@ -41,8 +46,10 @@ const TURN = Math.PI * 2;
 const MID_TICK = 0.5;
 /** How many times a layer's shape is laid round its place for a line of the hurt's outline: a count of lays, not a number of the game. */
 const RING_LAYS = 12;
-/** The middle between two widths, as a share. */
+/** The half of a sum: the middle between two widths, not a number of the game. */
 const HALF = 0.5;
+/** A thrown thing's rise over its flight is s(1 - s), a quarter at the middle: times this it is 1 there. Not a number of the game. */
+const ARC_PEAK = 4;
 
 /** What the rider's painter reads of the plan, each by its name. */
 export interface RiderPlan {
@@ -55,11 +62,19 @@ export interface RiderPlan {
   flipTicks: number;
   recoilTicks: number;
   recoilL: number;
+  /** `reduce_motion_rider_hit_jolt_L`: the throw of a hit while Reduce Motion is on (GAME-PLAN-settings.md l.97). */
+  steadyJoltL: number;
   shadowWL: number;
   shadowRgb: number;
   shadowAlpha: number;
   /** The share a rider at no health is drawn at. */
   downAlpha: number;
+  /** `death_moment_s` in ticks: the length of the fall (kit/addenda/012-sizes-and-lengths.md, rule 4). */
+  deathTicks: number;
+  /** The hit's flash in the rules' ticks: `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96), for the fall alone. */
+  flashTicks: number;
+  /** The golden aura after a rise; see `riderPlan`. */
+  aura: AuraPlan;
   /** The hurt's outline (kit/addenda/012-sizes-and-lengths.md, rule 7); see `riderPlan`. */
   hurt: HurtPlan;
 }
@@ -79,6 +94,19 @@ export interface HurtPlan {
   safetyTicks: number;
 }
 
+/** The golden aura of the safety after a rise (game-plan/SCREENS-run.md l.1130, l.1143): reaches in L, a colour, two shares. */
+export interface AuraPlan {
+  /** How far outside his paint the aura reaches at its least and at the tick of the rise. */
+  leastL: number;
+  wideL: number;
+  gold: number;
+  /** The share of one lay round him, and the share of gold added over his own layers (rig.json, `look`). */
+  share: number;
+  sheen: number;
+  /** How many rounds of lays lie round him, the outermost at the reach, the others at even shares of it inward. */
+  rounds: number;
+}
+
 let plan: RiderPlan | null = null;
 export function riderPlan(): RiderPlan {
   if (plan) return plan;
@@ -94,6 +122,7 @@ export function riderPlan(): RiderPlan {
     flipTicks: settingNumber('facing_flip_s') * hz,
     recoilTicks: settingNumber('rider_hit_recoil_s') * hz,
     recoilL: settingNumber('rider_hit_recoil_L'),
+    steadyJoltL: proseNumber('reduce_motion_rider_hit_jolt_L'),
     shadowWL: lineNumber('contact_shadow_w_L'),
     shadowRgb: lineColour('contact_shadow_rgb'),
     shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
@@ -117,6 +146,20 @@ export function riderPlan(): RiderPlan {
       dark: lineColour('edge_dark_rgb'),
       safetyTicks: settingNumber('safety_after_hit_s') * hz,
     },
+    deathTicks: settingNumber('death_moment_s') * hz,
+    flashTicks: proseNumber('flash_hit_pulse_s') * hz,
+    aura: (() => {
+      // PICK (game-plan/SCREENS-run.md l.1130, `glowing with a clear golden safety aura`; l.1143, it `wraps the
+      // mount itself`; the manager's BUILD-31 (e): golden, on the mount's own picture, nothing of it on the
+      // floor as a closed loop or a glow. The plan names no colour and no width of it): the gold is the one gold
+      // the plan's lines name, `elite_rim_gold_rgb`; the aura hugs his contour and reaches `look.auraLeast`
+      // times as far as the hurt's outline at its widest (never under once, so it is never the thinner of the
+      // two pictures of a safety), and `look.auraWide` times at the tick of the rise. To change it for Brandon's eye:
+      // `look` of rig-marks.json.
+      const outline = lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L')
+        + lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L') + lineNumber('edge_ivory_L');
+      return { leastL: outline * RIG.look.auraLeast, wideL: outline * RIG.look.auraWide, gold: lineColour('elite_rim_gold_rgb'), share: RIG.look.auraShare, sheen: RIG.look.auraSheen, rounds: RIG.look.auraRounds };
+    })(),
   };
   return plan;
 }
@@ -149,23 +192,21 @@ export interface RiderMoment {
    */
   end: number | undefined;
   /**
-   * True while Reduce Motion is on: the outline holds one width and he is not thrown (GAME-PLAN-settings.md
-   * l.96, l.97; addendum 012 rule 7). The scene's word for it (R63, SCENE 29) is the bit `reduceMotion` of the
+   * True while Reduce Motion is on: the outline holds one width, the aura one reach, and his throw is
+   * `reduce_motion_rider_hit_jolt_L` (GAME-PLAN-settings.md l.96, l.97; addendum 012 rule 7). The scene's word for it (R63, SCENE 29) is the bit `reduceMotion` of the
    * item's `flags`.
    */
   steady: boolean;
 }
 export function momentOf(item: WorldItem): RiderMoment {
   // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
-  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`, and on a tree whose `FLAG`
-  // (src/world/sheets/words.ts, the sheets' owner's) holds no `reduceMotion` no item is steady: he pulses and is
-  // thrown under every setting. The bit is read by its name and never typed here, so both end by themselves
-  // when the scene's rev and the sheets' word are on one tree. To undo then: the cast below, for `world.FLAG`'s own name.
-  const bit = (world.FLAG as { reduceMotion?: number }).reduceMotion;
+  // gives no `endAt` the outline lasts `safety_after_hit_s` from `hitAt`. The bit `reduceMotion` is the sheets'
+  // word's own name since main f7c9f80a (src/world/sheets/words.ts); on a tree whose scene does not set it no
+  // item is steady: he pulses and is thrown under every setting.
   return {
     speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
     from: item.turnFrom, end: item.endAt,
-    steady: bit !== undefined && (item.flags & bit) !== 0,
+    steady: (item.flags & world.FLAG.reduceMotion) !== 0,
   };
 }
 
@@ -195,6 +236,13 @@ export interface RiderPose {
   dy: number;
   /** The width of the pale line of the hurt's outline, in L; 0 where none is laid. */
   hurt: number;
+  /** How far the golden aura of a rise reaches outside his paint, in L; 0 where none is laid. */
+  aura: number;
+  /**
+   * The death moment: the knight out of the saddle. `key` one of the fall's two, laid at `at` (L from the
+   * rider's place, for a rider looking right) turned by `rot`. Null at every other time.
+   */
+  fall: { key: string; at: number[]; rot: number } | null;
 }
 
 /**
@@ -204,11 +252,10 @@ export interface RiderPose {
  * widest on the tick of the hit and draws in to its least width as the safety runs out, fast at first and
  * slowly at the last, so its width tells how much of the safety is left; on the tick the safety ends it is
  * gone. It changes its width only and never its brightness, so it is no flash (GAME-PLAN-systems.md l.608).
- * `steady` (Reduce Motion): one width from its first tick to its last (GAME-PLAN-settings.md l.96).
- * PICK (the rule says `one strength` and not which): the middle between the least and the widest.
- * PICK (GAME-PLAN-settings.md l.97, `a steady 0.15 s outline tint` in the recoil's place; the lead's word of
- * 10:26 AM MT, Dec 3, 2026): this one steady outline for the whole safety is that tint; no second, shorter one
- * is drawn. Whether a second is meant is the manager's to say.
+ * PICK (rule 7: with Reduce Motion on it `holds one strength from its start to its end`; the manager's
+ * BUILD-31 (c), Dec 3, 2026: one steady outline for the whole safety): `steady` holds one width from the hit
+ * to the safety's end, the middle between the least and the widest, and ends in a cut. Nothing of it is timed
+ * by `reduce_motion_rider_hit_tint_s`. To change that width: the line that returns it.
  */
 export function hurtWidth(m: RiderMoment, now: number, h: HurtPlan): number {
   if (m.hitAt === undefined) return 0;
@@ -219,20 +266,69 @@ export function hurtWidth(m: RiderMoment, now: number, h: HurtPlan): number {
   return h.leastL + (h.peakL - h.leastL) * left * left;
 }
 
-export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item)): RiderPose {
+/**
+ * The golden aura's reach at a moment: laid while the rider's item says `state` 'risen' (the scene's word while
+ * the rules hold the safety of a rise: `until` = the rules' `rider.reviveSafetyUntil`, `stateSince` = the tick
+ * of `revived`; src/contracts/world.ts, agreed with the scene's builder Dec 3, 2026). PICK (SCREENS-run.md
+ * l.1130 gives its length, `revive_safety_s`, and no motion): it stands widest on the tick of the rise and
+ * draws in to its least as the safety runs out, as the hurt's outline does, so its reach tells how much is
+ * left; on the tick `until` it is gone. `steady` (Reduce Motion), and wherever the scene gives no `stateSince`:
+ * one reach, the middle, from start to end.
+ */
+export function auraReach(item: WorldItem, steady: boolean, now: number, a: AuraPlan): number {
+  if (item.state !== 'risen') return 0;
+  if (item.until !== undefined && !(now < item.until)) return 0;
+  if (steady || item.until === undefined || item.stateSince === undefined || !(item.until > item.stateSince)) return (a.leastL + a.wideL) * HALF;
+  const left = Math.min(Math.max((item.until - now) / (item.until - item.stateSince), 0), 1);
+  return a.leastL + (a.wideL - a.leastL) * left * left;
+}
+
+/**
+ * The death moment (kit/addenda/012-sizes-and-lengths.md, rule 4: it lasts `death_moment_s` from the tick of
+ * the lethal hit with no revive left, or from the press of Fall; game-plan/SOUND.md M013, M014: the horse
+ * rears, the knight falls from the saddle). The item says that it is: `state` 'down' (the scene's word, agreed
+ * Dec 3, 2026: only once the run has ended by a death). Its age is `sinceEnd`, the sink's ticks of the gate
+ * since the run's end (the lead's ruling of Dec 3, 2026, R79): the world stands still in the moment
+ * (work/manager/BUILD-31.md, item 3 (a)), so `sink.now` stands too and times nothing here. The share of the
+ * moment that is spent picks the horse's key and where the knight is: thrown from the saddle of the first
+ * rearing key along an arc to the ground behind the horse, then lying there. Where the sink gives no
+ * `sinceEnd`, and when the moment is spent: its last picture (PICK: a rear that never comes down would read
+ * as a stuck picture, kit/FAULTS.md "motion that stutters or floats"). How it plays is the painter's eye
+ * (rig-marks.json, `fall.play`), no number of the game.
+ */
+export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks: number): { state: string; key: string; at: number[]; rot: number } | null {
+  if (item.state !== 'down') return null;
+  const play = RIG.fallPlay;
+  const t = sinceEnd === undefined || !(deathTicks > 0) ? 1 : Math.min(Math.max(sinceEnd / deathTicks, 0), 1);
+  let horse = play.horse[0]![1];
+  for (const [from, key] of play.horse) if (t >= from) horse = key;
+  const state = horse === 'halt' ? RIG.halt[0]! : horse;
+  const s = play.fly > 0 ? Math.min(t / play.fly, 1) : 1;
+  if (s >= 1) return { state, key: RIG.fall[RIG.fall.length - 1]!, at: [play.land[0]!, play.land[1]!], rot: 0 };
+  const from = RIG.states[RIG.rear[0]!]!.seat;
+  return {
+    state, key: RIG.fall[0]!,
+    at: [from[0]! + (play.land[0]! - from[0]!) * s, from[1]! + (play.land[1]! - from[1]!) * s - play.arc * ARC_PEAK * s * (1 - s)],
+    rot: play.turn[0]! + (play.turn[1]! - play.turn[0]!) * s,
+  };
+}
+
+export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
   const down = (item.flags & world.FLAG.down) !== 0;
-  const halted = down || m.speed === 0;
+  const fall = fallAt(item, sinceEnd, p.deathTicks);
+  const halted = down || fall !== null || m.speed === 0;
   const seconds = now / stepHz();
   let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0;
   if (halted) {
-    const step = down ? 0 : seconds * p.haltRate;
-    state = RIG.halt[Math.floor(step) % RIG.halt.length]!;
+    const still = down || fall !== null;
+    const step = still ? 0 : seconds * p.haltRate;
+    state = fall ? fall.state : RIG.halt[Math.floor(step) % RIG.halt.length]!;
     mane = RIG.mane[0]!;
     tail = RIG.tail[pingPong(step, RIG.tail.length)]!;
     cape = RIG.capeHang[pingPong(step + 1, RIG.capeHang.length)]!;
     // the tail is turned down and the cape is the painted hanging one; both swing a little by the tick, so a
     // halt is never a still picture
-    const swing = down ? 0 : Math.sin(seconds * p.haltRate / RIG.halt.length * TURN) * RIG.haltTurn.swing;
+    const swing = still ? 0 : Math.sin(seconds * p.haltRate / RIG.halt.length * TURN) * RIG.haltTurn.swing;
     tailRot = RIG.haltTurn.tail + swing;
     capeRot = -swing;
   } else {
@@ -273,19 +369,28 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     const w = from + item.facing * 2 * t;
     if (Math.floor(now) >= m.since && w * item.facing < 1) width = w;
   }
-  // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
+  // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`.
+  // PICK (GAME-PLAN-settings.md l.97; the lead's word of 12:37 PM MT, Dec 3, 2026): with Reduce Motion on the
+  // throw is the plan's own for it, `reduce_motion_rider_hit_jolt_L`, in the recoil's place over the same
+  // ticks, and nothing is timed by `reduce_motion_rider_hit_tint_s`. To undo: `far`'s first line.
   let dx = 0, dy = 0;
-  if (m.hitAt !== undefined && p.recoilTicks > 0 && !m.steady) {
+  if (m.hitAt !== undefined && p.recoilTicks > 0) {
     const t = (now - m.hitAt) / p.recoilTicks;
     if (t >= 0 && t < 1) {
-      const far = p.recoilL * (1 - t);
+      const far = (m.steady ? p.steadyJoltL : p.recoilL) * (1 - t);
       dx = Math.cos(item.angle) * far;
       dy = Math.sin(item.angle) * far;
     }
   }
   // a rider at no health has no safety to show
-  const hurt = down ? 0 : hurtWidth(m, now, p.hurt);
-  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt };
+  const aura = down || fall ? 0 : auraReach(item, m.steady, now, p.aura);
+  // PICK (rule 7 of kit/addenda/012-sizes-and-lengths.md, l.42: the outline is of `the safety which that hit
+  // starts`; the hit that felled him starts none, and through the safety of a rise no hit lands,
+  // game-plan/GAME-PLAN-exact-rules.md l.95, G2): while the aura stands it is the safety's picture, and no
+  // outline of a hit is laid over it (seen on a rise by the rules: a white line of a hit round a rising
+  // knight for the hit's safety). To undo: `|| aura > 0`.
+  const hurt = down || fall || aura > 0 ? 0 : hurtWidth(m, now, p.hurt);
+  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy, hurt, aura, fall: fall ? { key: fall.key, at: fall.at, rot: fall.rot } : null };
 }
 
 /**
@@ -300,17 +405,80 @@ export type CapeLook = 'edged' | 'bare';
 export const CAPE: CapeLook = 'edged';
 
 /**
- * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
- * looks; `hurt` false lays no outline of the hurt (the proof's still of the flash as it was, dev/level.ts).
+ * How the hurt's outline meets the hit's white shape while the item carries `flash` (RIDER 11). `pale`: the
+ * white shape whole, and the outline's pale line lies against it: at the size of the game the two read as one
+ * fatter white shape for the flash's ticks (kit/FAULTS.md, one thing reads as another). `edge`: each layer's
+ * own dark edge (its `edge-` key, the rig's one outline) is laid over its white shape, so the white shape keeps
+ * his contour and the pair of lines lies as on every other tick.
+ * A third way was tried and is not taken (the lead, 12:37 PM MT, Dec 3, 2026): the pair turned for the flash's
+ * ticks, dark inside and pale outside. The three beside each other: assets-src/rider/proof, `Hurt outline in
+ * the flash three ways`.
+ * RULED (the lead, 12:37 PM MT, Dec 3, 2026): `pale` stands. The manager's BUILD-31 (d): the flash may cover
+ * the outline for its ticks so long as the outline is there when the flash ends; the fatter flash is the
+ * painter's to cure or leave, judged in motion at play speed. `edge` stays one line away.
  */
-export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true): WorldPainter {
-  return (item: WorldItem, sink: WorldSink): void => {
+export type FlashLine = 'pale' | 'edge';
+/** THE ONE LINE: write 'edge' here to keep the rig's dark edge over the hit's white shape. */
+export const FLASH_LINE: FlashLine = 'pale';
+
+/**
+ * What the hit's white shape is laid at, as a share of it: the setting `flashing` in the scene's words
+ * (GAME-PLAN-settings.md l.36; the manager's BUILD-31 (b), Dec 3, 2026; agreed with the scene's builder).
+ * on: the item carries `flash` for `flash_hit_pulse_s`, and the white shape is laid whole. reduced: it carries
+ * `hitTint` for the same ticks and never `flash`: the pulse is capped, the white shape laid at the share
+ * `look.flashCap` of rig.json, so his own colours stand under it and he is never a flat white figure. off:
+ * neither bit, and nothing is laid over him: the outline of rule 7 and the recoil tell the hit.
+ * PICK (l.36, `reduced caps luminance pulses`, names no cap): the cap is the one key `look.flashCap` of
+ * assets-src/rider/rig-marks.json (build-rig.py writes it into rig.json), Brandon's lever.
+ * `hitTint` is the sheets' word's own name since main f7c9f80a (src/world/sheets/words.ts); on a tree whose
+ * scene does not set it no item is capped.
+ */
+export function flashShare(flags: number, cap: number = world.FLAG.hitTint): number {
+  if ((flags & world.FLAG.flash) !== 0) return 1;
+  return (flags & cap) !== 0 ? RIG.look.flashCap : 0;
+}
+
+/**
+ * A proof page's hand (dev/level.ts); the game gives none. `alter`: the item as the scene will give it (a rise,
+ * a fall), before it is painted. `flashing`: the setting, on a tree whose scene sets `flash` under every value:
+ * `reduced` lays the capped shape wherever the item carries `flash`, `off` lays none. `sinceEnd`: the ticks
+ * since the run's end, where the page's sink carries none.
+ */
+export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; flashing?: 'reduced' | 'off'; sinceEnd?: (now: number) => number | undefined }
+
+/**
+ * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
+ * looks; `hurt` false lays no outline of the hurt (the proof's still of the flash as it was, dev/level.ts);
+ * `line` is one of the two ways the outline meets the white shape (FlashLine); `proof` is a proof page's.
+ */
+export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true, line: FlashLine = FLASH_LINE, proof: Proof = {}): WorldPainter {
+  return (given: WorldItem, sink: WorldSink): void => {
     const p = riderPlan();
-    const pose = poseAt(item, sink.now ?? 0, p);
+    const item = proof.alter ? proof.alter(given, sink.now ?? 0) : given;
+    // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
+    // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.
+    const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? sink.sinceEnd;
+    const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd);
     const join = RIG.states[pose.state];
     if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
-    const alpha = (item.flags & world.FLAG.down) !== 0 ? p.downAlpha : 1;
-    const flash = (item.flags & world.FLAG.flash) !== 0;
+    // PICK (the plan gives the fallen rider no share of alpha; see `downAlpha`): under the revive prompt he is
+    // drawn at that share; in the death moment (`state` 'down') whole, so that the fall is seen.
+    const alpha = (item.flags & world.FLAG.down) !== 0 && !pose.fall ? p.downAlpha : 1;
+    // In the death moment the world's tick stands still, so the scene's bit of the hit that felled him never
+    // ends by it (seen on a death by the rules with the scene's rev 05e31912: a flat white figure through the
+    // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
+    // `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96) and not a tick more; where the sink says no such ticks,
+    // not at all. PICK (BUILD-31 3 (c) and the lead's ruling of `sinceEnd` name no flash in the fall).
+    const spent = pose.fall !== null && !(sinceEnd !== undefined && sinceEnd < p.flashTicks);
+    // The same bit where no hit can be told by the world's ticks (seen on a rise by the rules, the scene's rev
+    // 05e31912). Under the revive prompt the world stands too, and he was a pale white ghost for as long as
+    // the prompt stood; no clock of the sink runs there, so no white shape is laid on a rider at no health.
+    // Through the safety of a rise no hit lands (src/sim/contract/types.ts l.294; GAME-PLAN-exact-rules.md l.95, G2), and the bit is the felling hit's,
+    // left over for the ticks it had not run: he rose as a flat white figure. PICK (no line of the plan names
+    // a flash under the prompt or on a rise): none is laid while the prompt stands or the aura does.
+    const noHit = ((item.flags & world.FLAG.down) !== 0 && pose.fall === null) || pose.aura > 0;
+    const said = spent || noHit ? 0 : flashShare(item.flags);
+    const lit = proof.flashing === 'off' ? 0 : proof.flashing === 'reduced' && said > 0 ? RIG.look.flashCap : said;
     const w = pose.width;
     const side = w < 0 ? -1 : 1;
     // the shadow stays on the rider's place on the ground; the throw of a hit moves the picture only (LR69)
@@ -320,9 +488,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha * alpha, shadow.ax, shadow.ay);
     }
     const x0 = item.x + pose.dx, y0 = item.y + pose.dy;
-    const one = (name: string, at: readonly number[], rot: number, add = false): void => {
+    const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);
-      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, WHITE, alpha, f.ax, f.ay, add ? true : undefined);
+      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, alpha * share, f.ax, f.ay, add ? true : undefined);
     };
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       one(`${part}/${key}`, at, rot);
@@ -334,47 +502,64 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     const here = [0, 0];
-    if (hurt && pose.hurt > 0) {
-      // the hurt's outline, on his own picture and under it: every layer's own shape (its `flash-` frame, the
-      // key in white) laid RING_LAYS times round its place, first in the dark line's colour as far out as the
-      // dark line ends, then in the pale line's as far as the pale line ends. All the dark ones lie under all
-      // the pale ones, so the two lines run round the whole rig and none crosses him; his layers then cover
-      // all of it but what stands outside his own edge. Laid whole (no share of alpha): the lays lie over each
-      // other, and a share would show where.
-      const h = p.hurt;
-      const ring = (far: number, tint: number): void => {
-        const lay = (name: string, at: readonly number[], rot: number): void => {
-          const f = frames(name);
-          if (!f) return;
-          for (let i = 0; i < RING_LAYS; i++) {
-            const a = (i / RING_LAYS) * TURN;
-            sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, 1, f.ax, f.ay);
-          }
-        };
-        lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
-        lay(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
-        lay(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
-        lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
-        lay(`${KNIGHT}/flash-knight`, seat, join.lean);
+    // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
+    // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
+    const ring = (far: number, tint: number, share: number, add = false): void => {
+      const lay = (name: string, at: readonly number[], rot: number): void => {
+        const f = frames(name);
+        if (!f) return;
+        for (let i = 0; i < RING_LAYS; i++) {
+          const a = (i / RING_LAYS) * TURN;
+          sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);
+        }
       };
-      ring(h.fromL + pose.hurt + h.rimL, h.dark);
-      ring(h.fromL + pose.hurt, h.pale);
+      lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
+      lay(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
+      lay(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
+      lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
+      lay(`${KNIGHT}/flash-knight`, seat, join.lean);
+    };
+    if (pose.aura > 0) {
+      // the golden aura of a rise, on his own picture and under all of it, nothing of it on the floor as a
+      // shape of its own: his layers' shapes in gold, laid at a share round him at the aura's reach and at
+      // even shares of it inward, each added to what lies under it (a light, so that it shows on a pale floor
+      // and on a dark one). The lays lie over each other, so the gold is brightest at his contour and thins
+      // outward.
+      for (let k = p.aura.rounds; k >= 1; k--) ring(pose.aura * k / p.aura.rounds, p.aura.gold, p.aura.share, true);
     }
-    layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
-    layer(MOUNT, `horse-${pose.state}`, here, 0, true);
-    layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
-    // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is measured
-    // on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md l.212).
-    // The look `bare` lays the cape without it (CapeLook, above)
-    layer(KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged');
-    layer(KNIGHT, 'knight', seat, join.lean, true);
-    if (flash) {
-      one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
-      one(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
-      one(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
-      one(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
-      one(`${KNIGHT}/flash-knight`, seat, join.lean);
+    if (hurt && pose.hurt > 0) {
+      // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale
+      // line's as far as the pale line ends. All the dark ones lie under all the pale ones, so the two lines
+      // run round the whole rig and none crosses him; his layers then cover all of it but what stands outside
+      // his own edge. Laid whole (no share of alpha): the lays lie over each other, and a share would show where.
+      const h = p.hurt;
+      ring(h.fromL + pose.hurt + h.rimL, h.dark, 1);
+      ring(h.fromL + pose.hurt, h.pale, 1);
     }
+    // what is laid over a layer: the gold of the aura added to it, and the hit's white shape at its share
+    const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
+      if (pose.aura > 0) one(`${part}/flash-${key}`, at, rot, p.aura.sheen, p.aura.gold, true);
+      if (lit > 0) {
+        one(`${part}/flash-${key}`, at, rot, lit);
+        if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
+      }
+    };
+    const rig: [string, string, readonly number[], number, boolean][] = [
+      [MOUNT, pose.tail, join.dock, pose.tailRot, true],
+      [MOUNT, `horse-${pose.state}`, here, 0, true],
+      [MOUNT, pose.mane, join.poll, join.maneRot, true],
+    ];
+    if (pose.fall) {
+      // the death moment: the knight out of the saddle, with his cape and his lance in the key
+      rig.push([KNIGHT, pose.fall.key, pose.fall.at, pose.fall.rot, true]);
+    } else {
+      // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is
+      // measured on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md
+      // l.212). The look `bare` lays the cape without it (CapeLook, above)
+      rig.push([KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged'], [KNIGHT, 'knight', seat, join.lean, true]);
+    }
+    for (const l of rig) layer(...l);
+    for (const l of rig) over(...l);
   };
 }
 
@@ -388,21 +573,23 @@ interface Sheets {
 /**
  * What a proof page asked to see (dev/level.ts): kept, because the app's door names the painter anew with no
  * argument after the page has (src/world/index.ts, `installRider()`). The game asks nothing, and so lays the
- * cape of `CAPE` and the hurt's outline.
+ * cape of `CAPE`, the hurt's outline, and the line of `FLASH_LINE` in the flash.
  */
-const shown: { cape: CapeLook; hurt: boolean } = { cape: CAPE, hurt: true };
+const shown: { cape: CapeLook; hurt: boolean; line: FlashLine; proof: Proof } = { cape: CAPE, hurt: true, line: FLASH_LINE, proof: {} };
 
 /**
  * Name the rider's painter for the pack `common` (kind `rider`, every look, every form). Safe twice; loads
  * nothing: its line stands in the register only while the pack's textures stand, and until then the scene
- * lays its stand-in. Answers how many lines were named. `cape` and `hurt` are a proof page's (see `shown`).
+ * lays its stand-in. Answers how many lines were named. `cape`, `hurt`, `line` and `proof` are a proof page's (see `shown`).
  */
-export function installRider(register: Sheets = world as Sheets, cape?: CapeLook, hurt?: boolean): number {
+export function installRider(register: Sheets = world as Sheets, cape?: CapeLook, hurt?: boolean, line?: FlashLine, proof?: Proof): number {
   if (cape !== undefined) shown.cape = cape;
   if (hurt !== undefined) shown.hurt = hurt;
+  if (line !== undefined) shown.line = line;
+  if (proof !== undefined) shown.proof = proof;
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'rider', any, any, riderPainter(frameInfo, shown.cape, shown.hurt));
+  paint(PACK, 'rider', any, any, riderPainter(frameInfo, shown.cape, shown.hurt, shown.line, shown.proof));
   return 1;
 }

@@ -22,14 +22,14 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
-import { Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
-import { glyphStrokes, iconStrokes, STROKED_ICONS } from './icon-strokes';
-import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
+import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
+import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
-import { rampDown, treatmentDress, type Dress, type Shadow } from './treatment';
+import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -48,6 +48,78 @@ export interface Kit {
   ready: Promise<void>;
   /** The addresses that did not load (each part of them stays its stand-in). */
   faults(): readonly string[];
+  /**
+   * The pictures held from now: `run` at a ride's beginning lets go every picture only the menus draw (the
+   * register's rows of hold "menus"; `heldIn`), `menus` at its end loads them again. Settles when the letting go
+   * and the loading are done; a part asked meanwhile is its stand-in. One call follows another in their order,
+   * the first after the kit is ready. Absent on a kit that loads nothing of its own (a test's).
+   */
+  hold?(word: Hold): Promise<void>;
+  /**
+   * `redraw` is called when pictures are about to be let go, after `texture` has stopped giving them and before
+   * they are destroyed: a painter draws its screen again then, so no sprite on the stage keeps a picture that is
+   * gone. Gives the call that ends the watching.
+   */
+  watch?(redraw: () => void): () => void;
+}
+
+/** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
+export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
+const ASSETS: KitIo = { load: (address) => Assets.load<Texture>(address), unload: (address) => Assets.unload(address) };
+
+/** How a file's bytes are fetched and a picture is made of them: the browser's own; a test gives its own. */
+export interface KitBytes { fetch(address: string): Promise<Blob>; picture(bytes: Blob): Promise<Texture> }
+const BROWSER: KitBytes = {
+  fetch: async (address) => {
+    const got = await fetch(address);
+    if (!got.ok) throw new Error(`${got.status} ${address}`);
+    return got.blob();
+  },
+  // As the canvas's own loader makes a picture of a file (pixi.js, loadTextures): the bitmap as it is, its alpha multiplied in when it is sent to the card.
+  picture: async (bytes) => new Texture({ source: new ImageSource({ resource: await createImageBitmap(bytes), alphaMode: 'premultiply-alpha-on-upload' }) }),
+};
+
+/** A loader that keeps the bytes of some files, with what it has fetched and what it keeps, for a test and the ledger. */
+export interface KeptIo extends KitIo { /** How many times each address was fetched. */ fetched(): ReadonlyMap<string, number>; /** The bytes kept, by address. */ kept(): ReadonlyMap<string, number> }
+
+/**
+ * A loader that fetches a file once (O732: after a ride the Main menu's first frame held none of the menus'
+ * pictures while every one of their files was fetched again; MEASURED by the prober, Dec 3, 2026, 54 files,
+ * 7,060,924 bytes, 34.6 s at 1.6 Mbit/s). The packed bytes of a file `keep` names are kept when its picture is
+ * let go, and the picture is made of them again with no network; a file `keep` does not name is fetched and its
+ * bytes dropped once its picture is made (it is never let go, or is fetched again if it is). Letting a picture
+ * go destroys it and closes its bitmap: the unpacked picture leaves memory, the packed file stays.
+ * The canvas's own `Assets.unload` drops the bytes with the picture, so it cannot do this.
+ */
+export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BROWSER): KeptIo {
+  const held = new Map<string, Blob>();
+  const made = new Map<string, Texture>();
+  const fetched = new Map<string, number>();
+  return {
+    load: async (address) => {
+      let packed = held.get(address);
+      if (packed === undefined) {
+        fetched.set(address, (fetched.get(address) ?? 0) + 1);
+        packed = await bytes.fetch(address);
+        if (keep(address)) held.set(address, packed);
+      }
+      const picture = await bytes.picture(packed);
+      made.set(address, picture);
+      return picture;
+    },
+    unload: (address) => {
+      const picture = made.get(address);
+      made.delete(address);
+      if (picture !== undefined && !picture.destroyed) {
+        const bitmap = picture.source.resource as { close?: () => void } | null;
+        picture.destroy(true);
+        bitmap?.close?.();
+      }
+      return Promise.resolve();
+    },
+    fetched: () => fetched,
+    kept: () => new Map([...held].map(([address, packed]) => [address, packed.size])),
+  };
 }
 
 /** A quarter of a full turn, in the canvas's angles. */
@@ -56,17 +128,25 @@ const QUARTER_TURN = Math.PI / 2;
 /** How many bands the soft edge inside a frame is drawn in (a fineness of the drawing, no number of the game). */
 const SHADOW_STEPS = 12;
 
-/** The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a register with nothing. */
-export function kitOf(register: KitRegister): Kit {
+/**
+ * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
+ * register with nothing, and nothing outside a browser unless `io` is given.
+ */
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null): Kit {
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
   const waits: Promise<void>[] = [];
   const faults: string[] = [];
+  const watchers = new Set<() => void>();
+  const load = (from: KitIo, address: string): Promise<void> => from.load(address).then((texture) => {
+    textures.set(address, texture);
+    stamp += 1;
+    const failed = faults.indexOf(address);
+    if (failed >= 0) faults.splice(failed, 1);
+  }, () => { if (!faults.includes(address)) faults.push(address); });
+  if (io !== null) for (const address of addressesOf(register)) waits.push(load(io, address));
   if (typeof document !== 'undefined') {
-    for (const address of addressesOf(register)) {
-      waits.push(Assets.load<Texture>(address).then((texture) => { textures.set(address, texture); stamp += 1; }, () => { faults.push(address); }));
-    }
     const display = register.fonts.display;
     if (display !== undefined && typeof FontFace !== 'undefined') {
       // The face's own figures are old-style; the screens were composed with the styles' features (lining, tabular).
@@ -78,7 +158,38 @@ export function kitOf(register: KitRegister): Kit {
       }, () => { faults.push(addressOf(display.file)); }));
     }
   }
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready: Promise.all(waits).then(() => undefined), faults: () => faults };
+  const ready: Promise<void> = Promise.all(waits).then(() => undefined);
+  let last = ready;
+  const hold = (word: Hold): Promise<void> => {
+    // A call that failed (a loader that threw) does not stop the calls after it.
+    last = last.catch(() => undefined).then(async () => {
+      if (io === null) return;
+      const held = new Set(heldIn(register, word));
+      const gone = [...textures.keys()].filter((address) => !held.has(address));
+      if (gone.length > 0) {
+        for (const address of gone) textures.delete(address);
+        stamp += 1;
+        for (const redraw of [...watchers]) redraw();
+        await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
+      }
+      await Promise.all([...held].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+    });
+    return last;
+  };
+  const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch };
+}
+
+/**
+ * A browser's loader for a register: the bytes of the pictures a ride lets go (the register's rows of hold
+ * "menus": every address `heldIn` does not hold in a ride) are kept, so the menus come back with no network.
+ * A register that lets nothing go keeps nothing and is loaded by the canvas's own loader, as before.
+ */
+function browserIo(register: KitRegister): KitIo {
+  const stays = new Set(heldIn(register, 'run'));
+  const goes = addressesOf(register).filter((address) => !stays.has(address));
+  // A browser that cannot make a picture of bytes itself is loaded as before (its menus are fetched again).
+  return goes.length === 0 || typeof createImageBitmap !== 'function' ? ASSETS : keptIo((address) => !stays.has(address));
 }
 
 let committed: Kit | null = null;
@@ -104,7 +215,7 @@ const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.
  * lower than the proof's; by this box they stand where the page's own CSS lays them. With no face to measure
  * (`face` null: no canvas) the lines are the canvas's own box, as before.
  */
-export interface LineBox { top: number; height: number }
+export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number }
 export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: { rise: number; fall: number } | null): LineBox {
   const more = line * (Math.max(1, lines) - 1);
   if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
@@ -117,6 +228,27 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   const top = valign === 'top' ? rect.y : valign === 'bottom' ? rect.y + rect.height - h : rect.y + (rect.height - h) / 2;
   const x = align === 'left' ? rect.x : align === 'right' ? rect.x + rect.width - width : rect.x + (rect.width - width) / 2;
   return { x: Math.round(x), y: Math.round(top - box.top * fit) };
+}
+
+/** How a word's lines are made and its letters spaced. */
+export interface Laying { /** The page breaks the lines itself, at the room's width. */ wrap: boolean; /** The word may stand on more lines than one. */ many: boolean; /** Between the letters, in px of the word's size (0: none). */ spacing: number; /** The string the canvas draws: the word's lines with a line end between them where they are told, else its text. */ drawn: string }
+/**
+ * A word whose lines are told (`told`: the record's lines of it, src/ui/line-break.ts, by the composer) is not
+ * wrapped by the page: the canvas would break it by its own measure, at other places. Its `text` stays the words
+ * as given; the lines are drawn, a line end between them. Its letter spacing is its `tracking`, in em of its
+ * size (styles.json `tracking_em`, compose.py l.944 `letter-spacing`).
+ */
+export function layingOf(item: { text: string; lines: number; sizePx: number; told?: readonly string[]; tracking?: number }): Laying {
+  const many = item.lines > 1;
+  const told = item.told;
+  return { wrap: many && told === undefined, many, spacing: (item.tracking ?? 0) * item.sizePx, drawn: told !== undefined ? told.join('\n') : item.text };
+}
+
+/** A shadow of the styles as the canvas casts one: its lengths times `unit` (the word's size for em, the layout's unit for its px), its reach and the way it falls. */
+export interface Soft { color: number; alpha: number; blur: number; distance: number; angle: number }
+export function softOf(shadow: Shadow | null, unit: number): Soft | null {
+  if (shadow === null) return null;
+  return { color: shadow.color.color, alpha: shadow.color.alpha, blur: shadow.blur * unit, distance: Math.hypot(shadow.dx, shadow.dy) * unit, angle: Math.atan2(shadow.dy, shadow.dx) };
 }
 
 /** A face's own rise and fall at a size and weight (the canvas's font line), as the browser lays its lines; null with no canvas to ask. */
@@ -169,14 +301,118 @@ export class Cut extends Container {
   }
 }
 
-/** What is drawn of a fill is shown only inside a shape: the well of its track. The shape is the holder's mask and its last child. */
+/**
+ * What is drawn of a fill is shown only inside a shape: the well of its track. The shape is the holder's last child
+ * and masks it by its own alpha (`by`). The mask is asked by its name and not through `mask`: Pixi masks by alpha
+ * only where the mask is a Sprite (`AlphaMask.test`) and by the drawn boxes of anything else, so a shape laid in
+ * slices, as its track is, would show the fill in its whole box. SEEN so on the experience bar with the kit's own
+ * shape, Dec 3, 2026: the fill's left end stood square across the well's pointed end.
+ */
 export class Shaped extends Container {
+  readonly by: AlphaMask;
   constructor(readonly shape: Container, drawn: readonly Container[]) {
     super();
     for (const one of drawn) this.addChild(one);
     this.addChild(shape);
-    this.mask = shape;
+    this.by = new AlphaMask({ mask: shape });
+    this.addEffect(this.by);
   }
+}
+
+/** A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all). */
+export interface Band { rect: Rect; from: number; to: number }
+
+/**
+ * The bands of the mask of a row that fades at its window's sides (src/ui/compose.ts, `Fade`; research/round7/
+ * compose/SCHEMA.md l.627: "the row is clear at the window's edge and whole at that width inward, in a straight
+ * ramp"): the ramp at the left, the whole middle, the ramp at the right, from `top` down `height`. A side with no
+ * fade has no band; two fades wider than the window between them meet in its middle.
+ */
+export function fadeBands(fade: Fade, top: number, height: number): Band[] {
+  const { x, width } = fade.rect;
+  const asked = Math.max(0, fade.left) + Math.max(0, fade.right);
+  const fit = asked > width && asked > 0 ? width / asked : 1;
+  const left = Math.max(0, fade.left) * fit;
+  const right = Math.max(0, fade.right) * fit;
+  const bands: Band[] = [];
+  if (left > 0) bands.push({ rect: { x, y: top, width: left, height }, from: 0, to: 1 });
+  if (width - left - right > 0) bands.push({ rect: { x: x + left, y: top, width: width - left - right, height }, from: 1, to: 1 });
+  if (right > 0) bands.push({ rect: { x: x + width - right, y: top, width: right, height }, from: 1, to: 0 });
+  return bands;
+}
+
+/** The mask's two inks: none of the row shows under the first, all of it under the second (Pixi's mask reads the red). */
+const CLEAR = 0x000000;
+const WHOLE = 0xffffff;
+const inkOf = (share: number): number => (share > 0 ? WHOLE : CLEAR);
+const bytesOf = (ink: number): number[] => [(ink >> 16) & 0xff, (ink >> 8) & 0xff, ink & 0xff, 0xff];
+
+/**
+ * The two ramps of a mask, as pictures: one row of three dots (clear, whole, clear), and of it the stretch from the
+ * middle of a dot to the middle of the next. Stretched over a band, the picture's own smoothing is the straight
+ * ramp from the one ink to the other, edge to edge. Made of bytes, so it asks no canvas; one for every mask.
+ */
+let rampPictures: { rise: Texture; fall: Texture } | null = null;
+function rampsOf(): { rise: Texture; fall: Texture } {
+  if (rampPictures === null) {
+    const dots = [CLEAR, WHOLE, CLEAR];
+    const source = new BufferImageSource({ resource: new Uint8Array(dots.flatMap(bytesOf)), width: dots.length, height: 1, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
+    const half = 1 / 2;
+    rampPictures = { rise: new Texture({ source, frame: new Rectangle(half, 0, 1, 1) }), fall: new Texture({ source, frame: new Rectangle(1 + half, 0, 1, 1) }) };
+  }
+  return rampPictures;
+}
+
+/**
+ * The holder of the things one window keeps of a row that fades at its sides (`Item.fade`, the same object on each
+ * of them): one mask a window. The things are drawn as they would be without it, each cut word or mark in its own
+ * `Cut`; the mask is the holder's last child (`ramp`), a piece a band of `bands`, and is laid on the holder by its light
+ * (`by`), so nothing is laid over the ground and what lies under the row shows through as it is.
+ * With a window that cuts sideways only, "what hangs out over and under the window (a ring, a glow) stays whole
+ * there and fades with the row at the sides" (the same line): the mask is as high as the things it holds and the
+ * window, and as much again of the window's height over and under them.
+ * PICK (research/round7/compose/SCHEMA.md l.627 names no reach for what hangs out): the window's own height over
+ * and under the things' boxes, for a shadow or a glow the painter lays past a box. Pixi draws the mask into a
+ * picture of its own size on every frame, so it is not made as high as the page.
+ */
+export class Faded extends Container {
+  readonly ramp = new Container();
+  readonly by: AlphaMask;
+  bands: Band[] = [];
+  private top: number;
+  private bottom: number;
+  constructor(readonly fade: Fade) {
+    super();
+    this.top = fade.rect.y;
+    this.bottom = fade.rect.y + fade.rect.height;
+    this.by = new AlphaMask({ mask: this.ramp });
+  }
+  /** One more thing of the row is held: the mask reaches as far up and down as its box. */
+  keep(item: Item): void {
+    this.top = Math.min(this.top, item.rect.y);
+    this.bottom = Math.max(this.bottom, item.rect.y + item.rect.height);
+  }
+  /** The mask laid, after the last thing of the row. */
+  close(): void {
+    const reach = this.fade.rect.height;
+    this.bands = fadeBands(this.fade, this.top - reach, this.bottom - this.top + reach + reach);
+    for (const band of this.bands) {
+      const { x, y, width, height } = band.rect;
+      if (band.from === band.to) { this.ramp.addChild(new Graphics().rect(x, y, width, height).fill(inkOf(band.from))); continue; }
+      const ramp = new Sprite(band.from < band.to ? rampsOf().rise : rampsOf().fall);
+      ramp.position.set(x, y);
+      ramp.width = width;
+      ramp.height = height;
+      this.ramp.addChild(ramp);
+    }
+    this.addChild(this.ramp);
+    this.addEffect(this.by);
+  }
+}
+
+/** What a painter has laid, in its order, with the things a fading row's holder keeps in the holder's place. */
+export function laidOf(root: Container): Container[] {
+  return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
 }
 
 export class ScreenPainter {
@@ -189,7 +425,13 @@ export class ScreenPainter {
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
 
-  constructor(private readonly kit: Kit = committedKit()) {}
+  /** What was shown last, kept so the screen can be drawn again when the kit lets pictures go (`Kit.watch`). */
+  private shown: [Composed | null, Rect | null, { color: number; width: number } | null, readonly Item[]] | null = null;
+  private readonly unwatch: (() => void) | undefined;
+
+  constructor(private readonly kit: Kit = committedKit()) {
+    this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
+  }
 
   /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
@@ -199,6 +441,7 @@ export class ScreenPainter {
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
   show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
+    this.shown = [composed, focus, ring, over];
     const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length, this.kit.stamp()]);
     if (key === this.key) return;
     this.key = key;
@@ -210,11 +453,14 @@ export class ScreenPainter {
         // A holder (a part in a state, a mirrored part, a fill in its well) is let go with what it holds; no word lies in one.
       } else child.destroy({ children: true });
     };
-    for (const child of this.root.removeChildren()) {
+    const free = (child: Container): void => {
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
+      // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
+      if (child instanceof Faded) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
-    }
+    };
+    for (const child of this.root.removeChildren()) free(child);
     this.used.clear();
     if (composed === null) { this.drain(); return; }
     this.lay(composed.items);
@@ -229,20 +475,33 @@ export class ScreenPainter {
 
   /**
    * The items in their order: the shapes that follow one another share one Graphics; a word or a painted part
-   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`).
+   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`). The items that follow
+   * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
   private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
+    let into: Container = this.root;
+    let row: Faded | null = null;
+    const turn = (fade: Fade | undefined): void => {
+      if ((row?.fade ?? undefined) === fade) return;
+      if (row !== null) row.close();
+      row = fade === undefined ? null : new Faded(fade);
+      if (row !== null) this.root.addChild(row);
+      into = row ?? this.root;
+      g = null;
+    };
     const add = (item: Item, made: readonly Container[]): void => {
       g = null;
       const shape = item.kind !== 'text' ? this.wellOver(item) : null;
       const inWell = shape !== null ? [new Shaped(shape, made)] : made;
       const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
-      if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
-      else for (const one of drawn) this.root.addChild(one);
+      if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
+      else for (const one of drawn) into.addChild(one);
     };
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
+      turn(item.fade);
+      (row as Faded | null)?.keep(item);
       if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
@@ -255,9 +514,10 @@ export class ScreenPainter {
         add(item, [own]);
         continue;
       }
-      if (g === null) { g = new Graphics(); this.root.addChild(g); }
+      if (g === null) { g = new Graphics(); into.addChild(g); }
       shape(g, item);
     }
+    turn(undefined);
   }
 
   /**
@@ -361,7 +621,7 @@ export class ScreenPainter {
 
   /**
    * An icon the record draws by strokes (the register's row of kind glyph under `by_code`, else the glyph of
-   * the data), or null: any other part, an icon with no glyph of strokes, or no
+   * the data) or as filled shapes (the data's glyph of an icon of `FILLED_ICONS`), or null: any other part, an icon with no glyph of strokes, or no
    * colour to draw it in. STAND-IN of the label's colour: compose.ts tells the icon's box and no ink; the ink
    * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
    * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
@@ -379,9 +639,15 @@ export class ScreenPainter {
     const code = codeOf(this.kit.register, piece);
     const glyph = code !== null && code.row.kind === 'glyph' ? code.row : null;
     const strokes = glyph !== null ? glyphStrokes(glyph, item.rect) : iconStrokes(piece.part, item.rect);
-    if (strokes === null) return null;
+    // An icon the data draws as filled shapes (a stepper's two arrows): its shapes in the same ink, no line.
+    const shapes = strokes === null && glyph === null ? iconShapes(piece.part, item.rect) : null;
+    if (strokes === null && shapes === null) return null;
     const g = new Graphics();
     g.label = piece.part;
+    if (strokes === null) {
+      for (const points of shapes!) g.poly(points.flat(), true).fill({ color: ink.color, alpha: ink.alpha });
+      return { drawn: g, ring: ring !== null };
+    }
     for (const stroke of strokes) {
       stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
       // The register's row names its ends and joins; the data's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
@@ -480,7 +746,7 @@ export class ScreenPainter {
     // The words' lines, not their canvas, stand beside the icon (the page lays the two on one line).
     const lines = this.boxOf(text);
     const fit = text.scale.y;
-    const at = groupOf(item.rect, room, { width: text.width, height: lines.height * fit }, item.align, item.valign);
+    const at = groupOf(item.rect, room, { width: text.width - (lines.spare ?? 0) * fit, height: lines.height * fit }, item.align, item.valign);
     text.position.set(Math.round(at.words.x), Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
@@ -520,17 +786,17 @@ export class ScreenPainter {
 
   /** A copy of a word's letters in one colour, with a stroke of that colour and a soft shadow where given: a layer of its treatment. From the pool like any word. */
   private copy(item: Item & { kind: 'text' }, layer: string, paint: Paint, stroke: number, shadow: Shadow | null): Text {
-    const wrap = item.lines > 1;
+    const { wrap, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
+    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, layer, paint.color, stroke, shadow, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, spacing]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
-      const soft = shadow === null ? null : { color: shadow.color.color, alpha: shadow.color.alpha, blur: shadow.blur * item.sizePx, distance: Math.hypot(shadow.dx, shadow.dy) * item.sizePx, angle: Math.atan2(shadow.dy, shadow.dx) };
+      const soft = softOf(shadow, item.sizePx);
       text = new Text({
-        text: item.text,
+        text: drawn,
         style: {
           fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: paint.color,
-          align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
+          align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
           ...(stroke > 0 ? { stroke: { color: paint.color, width: stroke } } : {}),
           // The canvas is made wider by the shadow's reach, so its soft edge is not cut.
           ...(soft !== null ? { dropShadow: soft, padding: Math.ceil(soft.blur + soft.distance) } : {}),
@@ -548,37 +814,45 @@ export class ScreenPainter {
 
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
-    const wrap = item.lines > 1;
+    const { wrap, many, spacing, drawn } = layingOf(item);
     const face = this.kit.face();
     // A word of a treatment with a fill is filled with its ramp; any other with its one colour.
     const name = treatmentOf(item);
     const dress: Dress | null = treatmentDress(name);
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
+    // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
+    const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
+    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
         fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
-        align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
+        align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)), letterSpacing: spacing,
       });
-      const laid = CanvasTextMetrics.measureText(item.text, style);
-      const box = lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString));
+      // Measured before the shadow is told: the canvas counts a shadow's reach to the word's width and height.
+      const laid = CanvasTextMetrics.measureText(drawn, style);
+      const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString)), ...(cast !== null ? { spare: cast.distance } : {}) };
+      if (cast !== null) { style.dropShadow = cast; style.padding = Math.ceil(cast.blur + cast.distance); }
       // The ramp runs down the word's lines as the page lays them.
       if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);
-      text = new Text({ text: item.text, style });
+      text = new Text({ text: drawn, style });
       this.boxes.set(text, box);
       text.label = label;
     }
     text.scale.set(1);
     const box = this.boxOf(text);
-    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, text.width) : 1, wrap && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
+    // A browser counts the letter spacing after a line's last letter to the line (dk/measure.py `width`); the canvas does not.
+    const letters = text.width - (box.spare ?? 0) + spacing;
+    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, letters) : 1, many && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
-    const at = wordPlace(item.rect, item.align, item.valign, text.width, box, fit);
+    const at = wordPlace(item.rect, item.align, item.valign, letters * fit, box, fit);
     text.position.set(at.x, at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }
 
   destroy(): void {
+    this.unwatch?.();
+    this.shown = null;
     this.used.clear();
     this.drain();
     this.root.destroy({ children: true });

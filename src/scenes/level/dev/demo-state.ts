@@ -3,7 +3,7 @@
 // runs here. Where a thing lies is the layout of a dev picture (a share of the view), no number of the
 // game; every size of a body and every amount is read from the data.
 import { hashUnit } from '../../../core/rng';
-import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
+import { enemyAttackNumber, proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { addEnemy, addHazard, capRowOf, leftOf, makeFixture, solidCapsule, solidCircle, takeId, ticksOf, viewOf } from '../../../sim/contract/index';
 import type { CapRowName, DamageClass, Enemy, EnemyForm, Shape, SimEvent, State } from '../../../sim/contract/index';
@@ -32,6 +32,10 @@ export interface BodySpec {
   hpClass: string;
   form: EnemyForm;
 }
+
+/** The heading of the Boar Raider's close strike in the data, and which body of the demo's crowd is in it (a plain one of that body). */
+const HOOK_CARD = 'Hook, Swarmer';
+const STRIKER = 12;
 
 /** Put a body on the field, standing, with the radii and the health of its class read from the data. */
 export function placeBody(state: State, spec: BodySpec, x: number, y: number, more: Partial<Enemy> = {}): Enemy {
@@ -110,7 +114,7 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
     ring: { x: 0, y: 0, r: settingNumber('boss_arena_radius_L'), locked: true }, open: false, openUntil: 0, own: {},
   };
 
-  // A small crowd of the two taught bodies about the rider, some hit, slowed, stunned or carrying gold.
+  // A small crowd of the two taught bodies about the rider, some hit, slowed, stunned, frozen or carrying gold.
   for (let i = 0; i < 28; i++) {
     const spec = row[i % 5 < 3 ? 0 : 1]!;
     const ang = hashUnit(i, 1) * Math.PI * 2;
@@ -121,9 +125,18 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
     if (i % 7 === 0) e.carriesGold = true;
     if (i % 9 === 1) e.slowMult = 1 - settingNumber('phial_hard_body_slow');
     if (i % 11 === 2) e.stunUntil = tick * 2;
+    // A frozen body, as the weapons' Freeze leaves one: stunned to the same tick, and shown as frozen.
+    if (i % 13 === 6) { e.stunUntil = tick * 2; e.shown = ['frozen']; }
     if (i % 13 === 3) e.targetable = false;
     if (i % 14 === 4) e.form = 'helper';
     if (i % 14 === 5) e.form = 'event';
+    // One plain Boar Raider half way through the strike of its Hook, aimed at the rider: the swing's item
+    // (kit/REQUESTS.md R72; src/data/enemy-cards.json, the card `Hook, Swarmer`).
+    if (i === STRIKER) {
+      const span = ticksOf(enemyAttackNumber(HOOK_CARD, 'strike_s'));
+      const since = tick - Math.floor(span / 2);
+      e.act = { state: 'strike', since, until: since + span, card: HOOK_CARD, dir: { x: -Math.cos(ang), y: -Math.sin(ang) } };
+    }
   }
 
   // Each hazard shape as a tell and as a strike, in two rows under the rider; a shot in flight.

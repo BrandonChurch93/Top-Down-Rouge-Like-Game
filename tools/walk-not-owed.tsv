@@ -1,0 +1,19 @@
+# The walk's list of what is not owed: the pairs of a composed screen and a window that hold no layout of
+# the window's family and are owed no still by the walk. Read by tools/gate.mjs for its line WALK, through
+# tools/lib/gate2.mjs (readWalk, walkList).
+# The manager's BUILD-33A of Dec 3, 2026, 1:19 PM MT, point 6 (d): the pairs are a list by name; a pair of
+# screen and window with no layout that is not here turns the walk red until it is here with its ground;
+# the rule alone excuses nothing; the manager is told when the list grows.
+# Tab-separated. screen: the folder of src/ui/layouts/. window: the window of config/showcase.json.
+# stands: `always` (no device screen) or `until its layout exists` (owed: the row goes when a layout of
+# the window's family is in the folder). ground: the plan's line or the ruling. A row with no ground
+# excuses nothing.
+screen	window	stands	ground
+app_icon	ipad	always	no device screen: game-plan/SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; game-plan/LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas` (the manager's BUILD-33A, 6 (a))
+app_icon	phoneUpright	always	no device screen: game-plan/SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; game-plan/LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas` (the manager's BUILD-33A, 6 (a))
+app_icon	phoneSideways	always	no device screen: game-plan/SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; game-plan/LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas` (the manager's BUILD-33A, 6 (a))
+kit_swatch	ipad	always	no device screen: game-plan/SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; game-plan/LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas` (the manager's BUILD-33A, 6 (a))
+kit_swatch	phoneUpright	always	no device screen: game-plan/SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; game-plan/LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas` (the manager's BUILD-33A, 6 (a))
+kit_swatch	phoneSideways	always	no device screen: game-plan/SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; game-plan/LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas` (the manager's BUILD-33A, 6 (a))
+remap_keys	phoneUpright	until its layout exists	owed on a phone while a keyboard is attached, or a controller while the controller list stays (game-plan/GAME-PLAN-settings.md l.55 `not by the device's shape (LR394)`; the manager's reading, BUILD-33A, 6 (b) and (c)); its form there, the build's own layout in the form Settings has on that phone (game-plan/rulings/LR489.md l.77 and l.37), is not made yet: research/round7/compose/layouts/remap_keys/ holds no phone layout (game-plan/LEAD-RULINGS.md l.668, LR509 (6) `(the iPad and the computer only)`)
+remap_keys	phoneSideways	until its layout exists	owed on a phone while a keyboard is attached, or a controller while the controller list stays (game-plan/GAME-PLAN-settings.md l.55 `not by the device's shape (LR394)`; the manager's reading, BUILD-33A, 6 (b) and (c)); its form there, the build's own layout in the form Settings has on that phone (game-plan/rulings/LR489.md l.77 and l.37), is not made yet: research/round7/compose/layouts/remap_keys/ holds no phone layout (game-plan/LEAD-RULINGS.md l.668, LR509 (6) `(the iPad and the computer only)`)

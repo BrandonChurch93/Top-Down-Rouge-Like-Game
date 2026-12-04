@@ -5,6 +5,7 @@
 // draws them. The page reads no clock. On `window.bodiesDev`:
 //   startRun, rideTo, show, png   the run and its picture;
 //   rideToAct     on to a painted body that plays its attack card whole, as the rules say it (Enemy.act);
+//   rideToFrozen  on to a painted body that the rules themselves hold frozen (Enemy.stunUntil), for the ice block;
 //   ride(mode)    how the page's rider rides: 'round', 'meet' (towards an elite, so that it plays its card) or
 //                 'cross' (as 'meet', and across the lane of the part named, so that its second cut is in range);
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
@@ -19,22 +20,23 @@
 //                 one figure a moment asked;
 //   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Sprite } from 'pixi.js';
+import { Application, Container, Graphics, Sprite } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
-import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
+import type { CapRowName, EnemyForm, InputBody, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import type { FrameBook } from '../regular';
-import { enemyAttackNumber } from '../../../data/index';
+import { catalogue, enemyAttackNumber } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { enter, entered, frame, frameInfo, register, unregister } from '../../index';
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
-import { regularBody, regularPainter } from '../regular';
+import { frozenOf, regularBody, regularPainter } from '../regular';
+import { FLAG } from '../../index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
 const PACK_BASE = '/out/work/bodies/pack/';
@@ -90,12 +92,27 @@ const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
   p(it, { ...s, picture: (name, ...rest) => { if (h.key === '' && name.startsWith(`${key}/`) && !name.includes('/edge-') && !name.includes('/flash-')) h.key = name.slice(key.length + 1).replace(/^(?:nohead|head)-/, ''); s.picture(name, ...rest); } });
 };
 
+/**
+ * What the page may hand the painters over the scene's own sink: the window's height in device px and its cap
+ * row (`heightPx`, `capRow`; the scene hands both itself since T34's main, kit/REQUESTS.md R77, so the page's
+ * stills hand neither), and a word of the player's `flashing` where one is named. `veteran`: every elite's
+ * item carries the veteran's bit (the first land's levels are under the plan's level of a veteran, so the
+ * rules name none there). Nothing here changes the run.
+ */
+interface PageHands { heightPx?: number; capRow?: WorldSink['capRow']; flashing?: string; veteran?: boolean }
+let hands: PageHands = {};
+const handing = (p: WorldPainter): WorldPainter => (it, s) => {
+  const { veteran, ...more } = hands;
+  p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, Object.keys(more).length ? { ...s, ...more } : s);
+};
+
 /** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's; 'bare' the game's with no outline pair. */
-function paint(mode: 'off' | 'on' | 'hook' | 'bare'): void {
+function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void {
+  hands = page;
   for (const b of BODIES) {
     for (const form of b.forms) {
       if (mode === 'off') unregister('enemy', b.id, form);
-      else register('enemy', b.id, form, counted(b.part, mode === 'hook' ? b.hooking : mode === 'bare' ? b.bare : b.real));
+      else register('enemy', b.id, form, counted(b.part, handing(mode === 'hook' ? b.hooking : mode === 'bare' ? b.bare : b.real)));
     }
   }
 }
@@ -144,7 +161,8 @@ const CROSS_NEAR_L = 0.05;
  * How the page's rider rides. 'round': the slow round, always (no elite of LA1.1 catches him: MEASURED on trial
  * t29b, seed 20261202, the elite Boar Raider born at tick 10800 walked after him to the run's end and never
  * began its card). 'meet': the same round until an elite of a painted body lives, then towards it while it
- * moves and still while it attacks, so that its card is played in the level. Both read the state alone, so a
+ * moves and still while it attacks, so that its card is played in the level; and at a fight's giant or boss
+ * while no such elite lives, so that the level goes on past its ring. Both read the state alone, so a
  * run started again with the same seed and the same word is the same run.
  */
 let rider: 'round' | 'meet' | 'cross' = 'round';
@@ -152,10 +170,13 @@ let rider: 'round' | 'meet' | 'cross' = 'round';
  * 'cross': as 'meet', and with the elite of the part named he does as the card's `Rider answer` says of a pair
  * that is cut in twice (ENEMIES-behaviours.md l.141, l.147: the follow-up is skipped when the range fails at the
  * first landing, and a rider who stands is landed on): still through its tell, off along the line from it
- * through its strike, still through its recovery, so that the second cut is in range and is played. MEASURED on
+ * through its strike, still through its recovery, so that the second cut is in range and is played; and
+ * still while it moves within its card's range of him, so that it begins the card at all. MEASURED on
  * main 7fcf9876, seed 20261202: with 'meet' the elite Gargoyle Hound lands on him and plays one cut alone.
  */
 let crossPart: string | null = null;
+/** The forms whose fight locks a ring (the rules' own words of a body's form, EnemyForm): the meeting rider rides at them. */
+const LORDS: readonly EnemyForm[] = ['giant', 'boss'];
 function ride(mode: 'round' | 'meet' | 'cross', part: string | null = null): void {
   if (mode === 'cross' && part === null) throw new Error("ride('cross') needs the part of the elite that is crossed");
   rider = mode;
@@ -185,6 +206,12 @@ function inputs(state: State, hz: number): InputBody[] {
       const dx = state.rider.pos.x - hd.pos.x, dy = state.rider.pos.y - hd.pos.y, d = Math.hypot(dx, dy);
       const st = hd.act?.state;
       if (st === 'tell' || st === 'recover') return [{ type: 'steer', x: 0, y: 0 }];
+      // While it moves within its card's own range of him he stands, so that it takes its half of his facing
+      // line and its distance by itself (the card's `When`, ENEMIES-behaviours.md l.141: `Cut-in's 0.70 to
+      // 1.60 L range, assigned half`); the range is read by its name from the data. MEASURED on main 470a8a74,
+      // seed 20261202, wide: ridden at to the last, the elite Gargoyle Hounds of ticks 24558 and 33558 stand on
+      // him (0.05 L) and begin no card before they fall; with this, the second begins its pair at tick 33655.
+      if (st !== 'strike' && d <= enemyAttackNumber(b.hook.times.card, 'range_L')) return [{ type: 'steer', x: 0, y: 0 }];
       // through the strike: off along the line from it to him (its own bearing when it stands on him)
       const near = d > CROSS_NEAR_L;
       const ux = st === 'strike' ? (near ? dx / d : hd.act!.dir.x) : -dx / (d || 1);
@@ -199,6 +226,16 @@ function inputs(state: State, hz: number): InputBody[] {
       const dx = el.pos.x - state.rider.pos.x, dy = el.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
       return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
     }
+    // No painted elite lives and a fight's ring holds a giant or a boss: at it, so that the fight is won and the
+    // level goes on to its later elites. MEASURED on main 470a8a74, seed 20261202, wide, the rider kept alive:
+    // on the slow round the Giant Boar Raider of the first quarter is never beaten and the run stands in his
+    // ring to its end (7 bodies from second 400 on, no elite Gargoyle Hound ever); ridden at, he falls at tick
+    // 20058, the first elite Gargoyle Hound arrives at tick 24558 and the level is cleared at tick 42420.
+    const lord = state.enemies.find((e) => !e.gone && LORDS.includes(e.form));
+    if (lord) {
+      const dx = lord.pos.x - state.rider.pos.x, dy = lord.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
+      return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
+    }
   }
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
   // `+ 0` so that no minus zero goes into an input.
@@ -211,11 +248,16 @@ function need(): Sim {
 }
 
 /** Start a run of the real rules in this window's view. */
-function startRun(row: string, seed: number, keptAlive = false): { w: number; h: number } {
+function startRun(row: string, seed: number, keptAlive = false, starter: string | null = null): { w: number; h: number } {
   if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+  // `starter`: another starter weapon of the plan's list, by its data id (RunStart.loadout: a rider may start
+  // with any starter he owns); null: the first ride's own.
+  const first = firstRideStart();
+  if (starter !== null && !catalogue['Armoury and build IDs']!.order.includes(starter)) throw new Error(`"${starter}" is no weapon of the armoury`);
+  const start = starter === null ? first : { ...first, loadout: { ...first.loadout, starter } };
   // `keptAlive`: the contract's own switch of a test (RunStart.keptAlive, R11): the knight's health never falls
   // under 1, so the run does not end by his death; nothing else of the rules reads it. Off unless asked.
-  run = createSim({ ...firstRideStart(), view: viewOf(width / height), ...(keptAlive ? { keptAlive: true } : {}) }, seed, row as CapRowName, buildModules());
+  run = createSim({ ...start, view: viewOf(width / height), ...(keptAlive ? { keptAlive: true } : {}) }, seed, row as CapRowName, buildModules());
   scene.reset();
   chains.clear();
   return { w: run.state.view.w, h: run.state.view.h };
@@ -352,6 +394,41 @@ function rideToAct(seconds: number, cuts: number, part?: string): { found: { tic
   return { found: null, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String((sim.state.run.end as { kind?: unknown }).kind ?? 'ended'), seen, missed };
 }
 
+/**
+ * Ride on, a tick at a time, from where the run stands, until the rules themselves hold a painted body frozen
+ * (Enemy.shown holds `frozen`, E14, and Enemy.stunUntil is past the tick) well inside the view, and
+ * `into` ticks of its Freeze have gone; at most `seconds` more of the rules' clock. "Well inside" and clear
+ * of the knight as rideToDeath's. What was found, or null.
+ */
+function rideToFrozen(seconds: number, into: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; until: number; x: number; y: number; pxPerL: number; frozenInView: number } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const since = new Map<number, number>();
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    const frozen = st.enemies.filter((e) => e.hp > 0 && e.stunUntil > now && e.shown?.includes('frozen') === true && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form)));
+    for (const id of since.keys()) if (!frozen.some((e) => e.id === id)) since.delete(id);
+    for (const e of frozen) {
+      if (!since.has(e.id)) since.set(e.id, now);
+      const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form))!;
+      if (part !== undefined && b.part !== part) continue;
+      // clear of the knight, who stands at the view's middle, by an eighth of the view's shorter side (as rideToDeath)
+      if (now - since.get(e.id)! < into || !inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, until: e.stunUntil, x: e.pos.x, y: e.pos.y, pxPerL: k, frozenInView: frozen.filter(inside).length };
+    }
+  }
+  return null;
+}
+/** The page's framing: the middle share of the view a body must lie in to be well inside it. No number of the game. */
+const INSIDE = 0.7;
+/** The page's framing: the least way from the view's middle, as a share of its shorter side. No number of the game. */
+const CLEAR = 1 / 8;
+
 /** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
 function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; dead: boolean; facing: number; state: string | undefined; until: number | undefined; card: string | undefined; key: string } | null {
   const h = handed.find((it) => it.id === id);
@@ -381,7 +458,12 @@ let app: Application | null = null;
 const row = new Container();
 
 /** One moment of the strip: a tick of the Hook from its tell's start, or a named moment of another clip. */
-type StripMoment = { hook: number } | { walk: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number };
+type StripMoment = ({ hook: number } | { walk: number } | { idle: number } | { arrival: number } | { hit: number } | { death: number }) & {
+  /** The body is frozen at this moment (the item carries `stunned`); the word of the player's `flashing` handed with it. */
+  frozen?: boolean; flashing?: string;
+};
+/** What a strip's sink hands beside the width: the window's height and its cap row, as the scene's does (kit/REQUESTS.md R77). */
+interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['capRow'] }
 
 function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Moment>; now: number; flash: boolean } {
   const { hook, body } = b;
@@ -399,12 +481,14 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
  * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, widthPx = 0): Promise<{ url: string; width: number; height: number; frames: string[] }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number }> {
+  const { widthPx, heightPx, capRow } = typeof win === 'number' ? { widthPx: win, heightPx: undefined, capRow: undefined } : win;
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
   const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1;
   const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow, FOOT = 0.82;
+  let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
   if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
@@ -416,11 +500,28 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     const { at, now, flash } = momentOf(b, m);
     const sink: WorldSink & { pixelL: number; widthPx: number } = {
       now,
+      ...(heightPx === undefined ? {} : { heightPx }),
+      ...(capRow === undefined ? {} : { capRow }),
+      ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
       // the width in device px of the window this strip stands for (R47's `widthPx`, as the scene gives it): 0 where the caller names none
       widthPx,
-      // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene will give it)
+      // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene gives it)
       pixelL: 1 / px,
-      add: () => { /* a painted body lays no shape */ },
+      // the shapes a painted body lays, the boxes and the points of its ice block (ice.ts): a unit square about
+      // its middle and a unit point along its x, as the scene's own (src/scenes/level/shapes.ts l.130, l.131)
+      add: (shape, x, y, sx, sy, rot, colour, alpha) => {
+        if (shape !== 'box' && shape !== 'tri') throw new Error(`the strip draws a painted body's boxes and points alone, got "${shape}"`);
+        const g = shape === 'box'
+          ? new Graphics().rect(-HALF_UNIT, -HALF_UNIT, 1, 1).fill(WHITE_FILL)
+          : new Graphics().poly([HALF_UNIT, 0, -HALF_UNIT, -HALF_UNIT, -HALF_UNIT, HALF_UNIT]).fill(WHITE_FILL);
+        g.position.set(x * px, y * px);
+        g.scale.set(sx * px, sy * px);
+        g.rotation = rot;
+        g.tint = colour;
+        g.alpha = alpha;
+        row.addChild(g);
+        shapes++;
+      },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
         const t = frame(name);
         if (!t) return;
@@ -435,21 +536,25 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
     };
-    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
+    const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
+    if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
     (veteran ? b.veteran! : b.real)(item, sink);
   });
   app.renderer.render(app.stage);
-  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames };
+  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
   const c = big.getContext('2d')!;
   c.imageSmoothingEnabled = false;
   c.drawImage(alone, 0, 0, w * zoom, h * zoom);
-  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames };
+  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes };
 }
 
+/** A unit square's half and a shape's own white, which the tint colours: the strip's drawing, no numbers of the game. */
+const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
+
 const bodiesDev = {
-  load, paint, laid, strip, startRun, ride, rideTo, rideToDeath, rideToAct, where, show, png,
+  load, paint, laid, strip, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

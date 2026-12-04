@@ -78,6 +78,8 @@ type Place = WarlordAttack | 'reaveOrCall';
 export type WarlordPhase =
   /** The tick before its first attack: the entry has ended. */
   | 'start'
+  /** Before its loop: it walks to the one place of its standard (WarlordSeams.place; addendum 014, rule 5). */
+  | 'toPlace'
   | 'tell'
   | 'strike'
   | 'recovery'
@@ -108,8 +110,8 @@ export interface Stagger {
 
 export interface WarlordSeams extends BeatSeams {
   /**
-   * Asked on every tick but in the walk in, a strike, an opening, a stand and the raising of a toppled
-   * standard: an answer staggers it. Its marks that are not yet live are cleared (a call's, a roar's), it
+   * Asked on every tick but in the walk in, the walk to the standard's place (`place`), a strike, an opening,
+   * a stand and the raising of a toppled standard: an answer staggers it. Its marks that are not yet live are cleared (a call's, a roar's), it
    * comes to `at` (where it is, when left out), stands open `openS`, and takes the loop up after what was
    * broken off. With `toppled` the standard lies through the stand (the bag's `toppled`): no guard glows.
    * What else a stagger may take from the guards (LA4-scorched-wastes.md l.158): `noGlow`, the guards whose
@@ -167,6 +169,20 @@ export interface WarlordSeams extends BeatSeams {
    * hit counts: it is no target again before the next tick's `clapper` says so.
    */
   rung?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
+  /**
+   * Asked once, in the role's `begin`, right after the signature's own `begin` (the body stands in the locked
+   * ring): the one place of this Warlord's standard for the whole fight (kit/addenda/014-the-hierarchs-standard.md,
+   * rule 1: "It is found once, when the ring locks, and it holds to the fight's end"). The role keeps it in
+   * its bag (`place`) and never asks again. With a place:
+   *  - rule 5: when the entry's last key ends it walks to the place at Slow, round a solid in its way, and
+   *    starts no attack on the walk (the phase `toPlace`); its loop starts on the tick it stands on the place;
+   *  - rule 7: on the place it stands: `warlord.keep_L` moves it in no rest and in no other state; moved off
+   *    the place, it walks back at Slow in its rests, and nothing of the loop waits for that;
+   *  - rule 9: the banner's place is this place at each Call to Arms, after the Rallying Roar and after the
+   *    Muster Line.
+   * Null, or no seam: the kit's Warlord, which hangs back (l.477) and plants its banner where it stands.
+   */
+  place?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Vec | null;
 }
 
 interface Card {
@@ -316,6 +332,13 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   standard: number;
   standardHp: number;
   standardLay: boolean;
+  /**
+   * How many times this fight the role found the standard's body gone while it stood, and made it again
+   * (BUILD-33 point 7: "each catch is counted where a test can read it"). The role never takes that body
+   * off while the standard stands, so every count is another module's kill that went round the frame's
+   * hand for a part. Nothing of the fight reads it: it is for a test and a measure.
+   */
+  standardCaught: number;
   /** True when what the topple broke off was the loop's opening: the next loop follows the raising. */
   brokeOpening: boolean;
   /** Call to Arms: the entry marks on the ring wall, locked with the tell. */
@@ -355,6 +378,13 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   clapperHp: number;
   /** Muster Line: where along the row the gap's middle is, from the ring's middle, to the left of the march. */
   gap: number;
+  /**
+   * The one place of its standard in this fight (WarlordSeams.place), as the land's signature gave it at the
+   * fight's start; null for the kit's Warlord.
+   */
+  place: { x: number; y: number } | null;
+  /** The walk to the place before the loop: the strides it has taken toward it, in L, whether or not the ground gave way. */
+  walked: number;
   /** Where it walks in this phase. */
   goal: { x: number; y: number };
   /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
@@ -414,6 +444,19 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     own.hazards = [];
   }
 
+  /**
+   * Where the standard's foot goes into the ground: where the Warlord stands (l.491, l.503, l.525); for a
+   * Warlord with a place of its standard, that place (addendum 014, rule 9: "its place is the standard's
+   * place: at each Call to Arms, after the Rallying Roar and after the Muster Line").
+   * PICK (addendum 014, rule 9, names those three plantings; the role plants a held-up banner at two more, a stagger that
+   * cuts a Roar or a Muster Line and a Rise again): the place there too, by the rule's first words, "The
+   * role's banner is this standard, and its place is the standard's place".
+   */
+  function plantAt(own: WarlordOwn, body: Enemy): { x: number; y: number } {
+    const at = own.place ?? body.pos;
+    return { x: at.x, y: at.y };
+  }
+
   function phase(state: State, ctx: Ctx, own: WarlordOwn, name: WarlordPhase, seconds: number): void {
     own.phase = name;
     own.from = state.clock.tick;
@@ -455,8 +498,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const rider = state.rider.pos;
     const c = kit.call;
     own.aim = angleTo(body.pos, rider, own.aim);
-    // "it plants the standard's foot in the ground" (l.491): the banner stands where the Warlord stands.
-    own.banner = { x: body.pos.x, y: body.pos.y };
+    // "it plants the standard's foot in the ground" (l.491): the banner stands where the Warlord stands, or
+    // on the one place of its standard (plantAt).
+    own.banner = plantAt(own, body);
     own.marks = entryMarks(state, fight, kit, own.aim);
     let tellS = tellSeconds(ctx.data, own, c.tellS);
     own.trails = null;
@@ -564,7 +608,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.guardsHeldUntil = tick;
       // A banner held up (the Roar, the Muster Line) stands planted where the Warlord stands.
       if (!own.planted && own.phase !== 'start') {
-        own.banner = { x: body.pos.x, y: body.pos.y };
+        own.banner = plantAt(own, body);
         own.planted = true;
       }
       if (fight.open) setOpen(state, ctx, fight, false, tick);
@@ -572,7 +616,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     },
     busy(_state, fight) {
       const own = warlordOwn(fight);
-      return own.phase === 'start' || own.phase === 'tell' || own.phase === 'strike' || own.phase === 'toBanner' || own.phase === 'raise';
+      // PICK (kit/addenda/014-the-hierarchs-standard.md, rule 5, "Its loop starts on the tick it stands on
+      // the place", names no beat and no stand of a land's signature on the walk): none breaks the walk; a
+      // hit its signature answers on the walk waits, as in a tell, and is played on the tick it stands on
+      // the place.
+      return own.phase === 'start' || own.phase === 'toPlace' || own.phase === 'tell' || own.phase === 'strike' || own.phase === 'toBanner' || own.phase === 'raise';
     },
     // To a stand's place it runs, as it runs to its standard.
     stride: (state, ctx, _fight, body) => (kitFor(state, ctx).runLs * body.slowMult) / ctx.data.stepHz,
@@ -706,19 +754,43 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
 
   /**
    * The row on one side of the gap, its front that far along the march: a band the card's depth deep from
-   * the aisle's edge to beyond the ring wall.
+   * the aisle's edge to the ring's wall, and nothing of it beyond the wall (l.522 "reaches from wall to wall
+   * of the ring wherever it stands", l.524 "where the round wall cuts the row short, those beyond the wall
+   * do not show"; BUILD-36, the lead's word of Dec 3, 2026, 5:25 PM MT: "cut at the wall").
    * PICK (l.524 "The row hurts ... along its whole length ...; the gap does not" names no shape of the row's
    * end at the gap): the band's end at the aisle is round and touches the aisle's edge, so that no part of
    * the row reaches into the gap.
+   * PICK (l.522, l.524 name no shape of the row's end at a round wall; no reader takes a box yet, BUILD-36
+   * 1 (e)): a STAND-IN, a capsule across the march whose far round end touches the wall from inside. At the
+   * march's first ticks the band is as deep as the way its front has gone from the wall behind the Warlord.
+   * Where the wall leaves less room beside the aisle than the band is deep, it is the largest disc that
+   * touches the aisle's edge and the wall; where the aisle's edge lies at or beyond the wall on the row's
+   * middle line, the side has no floor on that tick: a point without size on that edge, which is no floor.
    */
   function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
     const ring = fight.ring!;
-    const r = kit.muster.deepL / 2;
-    const near = gap + side * (kit.muster.gapL / 2 + r);
-    const far = side * Math.max(side * near, ring.r);
-    const a = ringPoint(fight, aim, front - r, near);
-    const b = ringPoint(fight, aim, front - r, far);
-    return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+    // Along the march from the ring's middle: the band from its back to its front, cut at the two walls.
+    const to = Math.min(Math.max(front, -ring.r), ring.r);
+    const from = Math.min(Math.max(front - kit.muster.deepL, -ring.r), to);
+    let r = (to - from) / 2;
+    const along = to - r;
+    // Across the march, counted outward on this side: the aisle's edge, and the farthest middle of a disc
+    // of that radius that lies inside the wall.
+    const edge = side * gap + kit.muster.gapL / 2;
+    let far = Math.sqrt(Math.max(0, (ring.r - r) * (ring.r - r) - along * along));
+    let near = edge + r;
+    if (near > far) {
+      // No room for the band's depth between the aisle's edge and the wall: the disc that touches both.
+      const room = edge + ring.r > 0 ? (ring.r * ring.r - along * along - edge * edge) / ((edge + ring.r) * 2) : 0;
+      r = Math.max(0, Math.min(r, room));
+      near = edge + r;
+      far = near;
+    }
+    // A side that holds the whole ring (an aisle beyond the far wall): from wall to wall.
+    near = Math.max(near, -far);
+    const a = ringPoint(fight, aim, along, side * near);
+    const b = ringPoint(fight, aim, along, side * far);
+    return { kind: 'capsule', x0: a.x + 0, y0: a.y + 0, x1: b.x + 0, y1: b.y + 0, r };
   }
 
   /**
@@ -812,7 +884,19 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const tick = state.clock.tick;
     switch (own.phase) {
       case 'start':
+        // Addendum 014, rule 5: "When the last key ends the Hierarch walks to the standard's place at Slow".
+        if (own.place !== null) {
+          own.goal = { x: own.place.x, y: own.place.y };
+          own.round = noRound();
+          own.walked = 0;
+          own.phase = 'toPlace';
+          own.from = tick;
+          own.until = tick;
+          return;
+        }
         return beginStep(state, ctx, fight, body, 0);
+      case 'toPlace':
+        return;
       case 'tell': {
         for (const h of state.hazards) if (own.hazards.includes(h.id)) h.phase = 'live';
         switch (own.attack) {
@@ -846,14 +930,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           own.gust = 0;
           own.passed = [];
           own.noHaste = false;
-          // "it slams the banner down again" (l.503): the banner stands where the Warlord stands now.
-          own.banner = { x: body.pos.x, y: body.pos.y };
+          // "it slams the banner down again" (l.503): the banner stands where the Warlord stands now, or on
+          // the one place of its standard (plantAt).
+          own.banner = plantAt(own, body);
           own.planted = true;
           return phase(state, ctx, own, 'recovery', kit.roar.recoveryS);
         }
         if (own.attack === 'reave') return phase(state, ctx, own, 'recovery', kit.reave.recoveryS);
-        // "the standard is lowered and planted" (l.525).
-        own.banner = { x: body.pos.x, y: body.pos.y };
+        // "the standard is lowered and planted" (l.525): where it stands, or on the one place (plantAt).
+        own.banner = plantAt(own, body);
         own.planted = true;
         return phase(state, ctx, own, 'recovery', kit.muster.recoveryS);
       case 'recovery':
@@ -975,6 +1060,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
        * keg's one hit of a boss on the part, is the field's to give through `enemies.damage`.
        */
       const stood = own.standard >= 0 && !own.standardLay && own.standardHp > 0 && own.standardHp < spec.full;
+      // The net's catch, counted (BUILD-33 point 7): a body there was, and it is gone with the standard up.
+      if (own.standard >= 0) own.standardCaught += 1;
       part = addPart(state, ctx, body, STANDARD, own.banner, spec.radiusL, spec.full);
       if (stood) part.hp = own.standardHp;
       own.standard = part.id;
@@ -1153,6 +1240,21 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       case 'back':
         if (rideToward(footingOf(state), fight.ring!, body, own.goal, stride, own.round)) after(state, ctx, fight, body);
         break;
+      // Addendum 014, rule 5: the walk to the standard's place, "the way the role already walks to a place:
+      // round a solid that stands in its way (`warlord.ts`, the phase `back`)", at Slow; "Its loop starts on
+      // the tick it stands on the place".
+      // PICK (addendum 014, rule 5, "The walk never holds the fight: where the Hierarch cannot come to the place, the
+      // Builder's pick says when its loop starts, logged"): the loop starts where it stands once the strides
+      // it took toward the place, whether or not the ground gave way to them, add up to the ring's diameter,
+      // the longest straight way a ring holds. A Freeze holds the walk (LR67) and counts no stride; rule 7
+      // brings it to the place in its rests.
+      case 'toPlace': {
+        const ring = fight.ring!;
+        const on = rideToward(footingOf(state), ring, body, own.goal, stride, own.round);
+        own.walked += stride;
+        if (on || own.walked >= ring.r + ring.r) beginStep(state, ctx, fight, body, 0);
+        break;
+      }
       case 'toBanner':
         if (rideToward(footingOf(state), fight.ring!, body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz, own.round)) {
           // At the standard: it heaves the pole upright with its back to the rider, open.
@@ -1162,6 +1264,13 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         }
         break;
       case 'rest':
+        // Addendum 014, rule 7: with a place of its standard "it does not hang back, and `warlord.keep_L`
+        // moves it in no rest and in no other state. ... Where anything has moved it off the place, it walks
+        // back at Slow in its rests, and no tell, strike, recovery or opening waits for that."
+        if (own.place !== null) {
+          if (dist(body.pos, own.place) > 0) rideToward(footingOf(state), fight.ring!, body, own.place, stride, own.round);
+          break;
+        }
         // "hangs back at Slow, keeping 5 L away" (l.477): `warlord.keep_L`, named by the data since DV16.
         if (kit.keepL !== null) {
           const rider = state.rider.pos;
@@ -1214,6 +1323,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         standard: -1,
         standardHp: 0,
         standardLay: false,
+        standardCaught: 0,
         brokeOpening: false,
         marks: [],
         guards: [],
@@ -1229,12 +1339,18 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         clapper: -1,
         clapperHp: 0,
         gap: 0,
+        place: null,
+        walked: 0,
         goal: { x: body.pos.x, y: body.pos.y },
         round: noRound(),
         staggered: false,
         ...beatsOwn(),
       });
-      seamsFor(state)?.begin?.(state, ctx, fight, body);
+      const seams = seamsFor(state);
+      seams?.begin?.(state, ctx, fight, body);
+      // Addendum 014, rule 1: the one place of its standard, asked once and kept to the fight's end.
+      const place = seams?.place?.(state, ctx, fight, body) ?? null;
+      if (place) warlordOwn(fight).place = { x: place.x, y: place.y };
     },
 
     move(state, ctx, fight, body) {
@@ -1250,7 +1366,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         const part = own.inter?.part;
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
         // The land's signature may stagger it; a strike under way is never broken.
-        if (own.phase !== 'start' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat' && own.phase !== 'toBanner' && own.phase !== 'raise') {
+        if (own.phase !== 'start' && own.phase !== 'toPlace' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat' && own.phase !== 'toBanner' && own.phase !== 'raise') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
           if (stagger) {
             bt.stand(state, ctx, fight, body, stagger.openS, stagger.at ?? null, bt.cut(state, ctx, fight, body), true);
@@ -1262,7 +1378,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           }
         }
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
-        else if (own.phase !== 'back' && own.phase !== 'toBanner' && tick >= own.until) next(state, ctx, fight, body);
+        else if (own.phase !== 'back' && own.phase !== 'toBanner' && own.phase !== 'toPlace' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
       // The standard's body, as the tick left the standard.
@@ -1280,6 +1396,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
+      // PICK (kit/addenda/014-the-hierarchs-standard.md, rule 5, "No attack starts on the walk. Its loop
+      // starts on the tick it stands on the place", names no Rise again on the walk): the walk goes on, as
+      // the walk in does (the line above): no loop has begun that a rest could begin again, and no mark of
+      // its own stands to be spent.
+      if (own.phase === 'toPlace') return;
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.gust = 0;
@@ -1293,7 +1414,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // A banner held up, or toppled, when the knight rose stands planted again: held up, where the Warlord
       // stands; toppled, where it stood.
       if (!own.planted) {
-        own.banner = { x: body.pos.x, y: body.pos.y };
+        own.banner = plantAt(own, body);
         own.planted = true;
       }
       if (own.toppled) {

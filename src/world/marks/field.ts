@@ -166,6 +166,17 @@ export function healthTopL(radius: number): number {
   return (track.hL * track.ay * radius) / fieldNumbers().unitL;
 }
 
+/**
+ * Half the width of the painted health mark of a body of the radius `radius` (in L): half the track's width
+ * at `scaleFor(the part, the radius)`. 0 where the pack held has no such picture. For a cue laid clear of
+ * the mark (paint.ts, the heads of an elite's cue).
+ */
+export function healthHalfWideL(radius: number): number {
+  const track = frameInfo(HEALTH_FRAMES.track);
+  if (!track || !(radius > 0)) return 0;
+  return (track.wL * radius) / fieldNumbers().unitL / 2;
+}
+
 // PICK (src/scenes/level/standin-style.ts l.83, `ALPHA.untargetable`: the scene's stand-in draws a body that
 // cannot be aimed at, and its bar, at this strength; no line of the plan sizes it): the painted mark of
 // such a body is as faint as the stand-in's.

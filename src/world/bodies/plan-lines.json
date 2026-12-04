@@ -175,6 +175,12 @@
    "file": "game-plan/ENEMIES-animation.md",
    "line": 32
   },
+  "ice_rgb": {
+   "value": "#A6E9FF",
+   "unit": "rgb",
+   "file": "game-plan/GAME-PLAN-settings.md",
+   "line": 121
+  },
   "enemy_contact_shadow_w_L": {
    "value": 0.75,
    "unit": "L",

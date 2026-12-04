@@ -209,11 +209,24 @@ class Loop implements Sim {
         if (run.pause !== null && run.pause.stage === 'menu') run.pause = null;
         return;
       case 'background':
-        // PICK (game-plan/GAME-PLAN-exact-rules.md l.121 H2 and l.195 I6, against the switch pause_on_focus_loss):
-        // with the switch off the page going to the background neither pauses nor checkpoints.
-        if (!data.on('pause_on_focus_loss')) return;
+        // The page is out of sight (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "When visibility goes to
+        // background, save and pause live play every time"; l.121, H2: a checkpoint at background;
+        // GAME-PLAN-settings.md l.56: "backgrounding always saves and pauses"). No switch is asked here.
         if (run.pause === null) run.pause = { stage: 'menu' };
         ctx.checkpoint('background');
+        return;
+      case 'focusLost':
+        // The page is still seen and lost the focus, or a frame stalled (exact-rules l.195, I6: "For ordinary
+        // focus loss while still visible, `Pause on focus loss` controls whether live play pauses";
+        // GAME-PLAN-settings.md l.56; BALANCE-feel.md l.412, the stall). With the switch on it is the input
+        // `pause` to the letter, Pause's own checkpoint with it (H2); with the switch off it is nothing.
+        // PICK (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "always clear stale input" names no hand): the
+        // loop moves no stick here, with the switch on or off; the page clears it with a `steer` at rest.
+        if (!data.on('pause_on_focus_loss')) return;
+        if (run.pause === null) {
+          run.pause = { stage: 'menu' };
+          ctx.checkpoint('pause');
+        }
         return;
       case 'freeze':
         run.frozen = true;

@@ -1,0 +1,41 @@
+line	column	words	gives
+653	600 s run (levels 1 to 9)	Loose	note
+653	600 s run (levels 1 to 9)	stream; settle into reach and follow experience drops.	note
+653	900 s run (level 10)	Same.	same
+655	600 s run (levels 1 to 9)	Return to the normal pursuit pair after the lesson.	note
+655	900 s run (level 10)	; alternate approach edges.	note
+656	600 s run (levels 1 to 9)	In three-boss levels, this is first peak until the 210 s boss.	note
+656	900 s run (level 10)	; make the rider leave a settled line.	note
+657	600 s run (levels 1 to 9)	after the lesson beat.	afterLessonBeat
+657	600 s run (levels 1 to 9)	In two-boss levels, this is first peak.	note
+657	900 s run (level 10)	, first peak.	note
+658	600 s run (levels 1 to 9)	In levels 1 and 2	levels
+658	600 s run (levels 1 to 9)	first boss then	boss
+658	600 s run (levels 1 to 9)	rebuild.	note
+658	600 s run (levels 1 to 9)	In levels 3 to 9	levels
+658	600 s run (levels 1 to 9)	and a scheduled elite within the wave.	scheduledElite
+658	900 s run (level 10)	First boss, then	boss
+658	900 s run (level 10)	rebuild.	note
+660	600 s run (levels 1 to 9)	Second middle boss if scheduled, then	bossIfScheduled
+660	600 s run (levels 1 to 9)	a light	note
+660	600 s run (levels 1 to 9)	rebuild.	note
+660	600 s run (levels 1 to 9)	Otherwise use that pair as the trough before the final surge.	otherwisePair
+660	900 s run (level 10)	; add only one support.	oneSupport
+661	600 s run (levels 1 to 9)	A permitted gold event substitutes Plunderer for the last occupied non-Swarmer slot.	goldEvent
+661	900 s run (level 10)	A permitted scripted event substitutes for slot two if it has a safe exit.	scriptedEvent
+662	600 s run (levels 1 to 9)	, with no optional third slot.	noOptionalSlot
+662	600 s run (levels 1 to 9)	No new role or closure.	noNewRole
+662	900 s run (level 10)	, second peak.	note
+663	600 s run (levels 1 to 9)	Closing fight only.	only
+663	900 s run (level 10)	Second middle boss, then	boss
+663	900 s run (level 10)	rebuild.	note
+664	600 s run (levels 1 to 9)	Not in this run.	notInRun
+665	600 s run (levels 1 to 9)	Not in this run.	notInRun
+665	900 s run (level 10)	; scheduled elite gives a focus.	scheduledElite
+666	600 s run (levels 1 to 9)	Not in this run.	notInRun
+666	900 s run (level 10)	A permitted scripted event can take slot three instead.	scriptedEvent
+667	600 s run (levels 1 to 9)	Not in this run.	notInRun
+667	900 s run (level 10)	, subject to the safe gap.	safeGap
+667	900 s run (level 10)	No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord cue.	quiet
+668	600 s run (levels 1 to 9)	Not in this run.	notInRun
+668	900 s run (level 10)	Lord duel only.	only

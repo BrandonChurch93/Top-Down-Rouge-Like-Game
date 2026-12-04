@@ -47,6 +47,18 @@ export interface LevelScene {
    * rules; the app sets both from the one value of Settings. Off until it is called.
    */
   setReduceMotion(on: boolean): void;
+  /**
+   * The word of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36: `on`, `reduced`, `off`), as
+   * the app composes it: the player's own, but `reduced` while Reduce Motion is active and the player's is
+   * not `off` (l.96). Called once before the first picture and again at each change, never between; null
+   * takes it back to the setting's start. The scene hands the word to its painters (src/contracts/world.ts,
+   * `PictureSink.flashing`) and reads it for its list: under `off` no body's item carries the flash; under
+   * `reduced` the knight's item carries no flash and, for the flash's ticks, the capped pulse's bit
+   * (WorldFlags.hitTint), and an enemy's flash flag stays for its painter's gentle tint (l.97).
+   * A word that is none of the three throws. Absent on a scene that reads no such word (the lead's order of
+   * Dec 3, 2026, 12:10 PM MT; cut by the scene agent on that word).
+   */
+  setFlashing?(word: string | null): void;
   setDiagnostic(name: SceneDiagnostic): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];

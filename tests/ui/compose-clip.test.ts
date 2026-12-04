@@ -9,6 +9,7 @@ import { designBox, FAMILIES, layoutWindow, referenceInsets, referenceSize, touc
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 /** The parts a made-up box is cut by: a count, not a number of the game. */
 const PARTS = 4;
@@ -79,5 +80,5 @@ describe('a word kept in a window that cuts', () => {
     }
     expect(files).toBeGreaterThan(0);
     console.log(`compose-clip: ${files} carried files hold a window that cuts; ${carrying} words or marks carry a clip`);
-  });
+  }, patience('clipInWindow'));
 });

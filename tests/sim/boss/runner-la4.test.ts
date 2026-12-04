@@ -6,14 +6,16 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Gold-Thief's
 // whole loop run through the role (the last describe), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
-import type { Vec } from '../../../src/sim/contract/index';
+import type { SimEvent, Vec } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY, plungeOwn, sandPlungeCollapse } from '../../../src/sim/boss/runner-la4';
-import { NEAR, at, phaseLog, rideTo, roleFixture, standing, until } from './role-helpers';
+import { NEAR, at, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<RunnerKit>;
 type Circle = { kind: 'circle'; x: number; y: number; r: number };
@@ -134,6 +136,45 @@ describe('Sand-Plunge Collapse: Happens (l.187), Can do (l.188)', () => {
     expect(t.tick(now(t))).not.toBeNull();
     t.beat(t.afterKnives(1));
     expect(t.tick(now(t))).not.toBeNull();
+  });
+
+  it('after a collapse ONE opening, the collapse\'s (HIS RULING, BUILD-31 item 5 (d); l.187, l.192): at the loop\'s opening it answers a beat played instead, of no mark and no seconds, in a first loop too', () => {
+    for (const rose of [false, true]) {
+      const t = thief();
+      // A loop after the first has no longer tell (ENEMIES-bosses.md l.146): the same answer there.
+      runnerOwn(t.f.fight).rose = rose;
+      t.beat(t.afterKnives());
+      ridesIn(t, 0);
+      expect(t.tick(now(t))).not.toBeNull();
+      const beat = t.beat(t.afterDig(0, 'opening'))!;
+      expect(beat, `rose ${rose}`).not.toBeNull();
+      expect(beat.instead).toBe(true);
+      expect(beat.marks).toHaveLength(0);
+      expect(beat.name).toBe('');
+      // The seconds the role will play: its own longer tell of a first loop is taken out.
+      expect(tellSeconds(t.f.data, runnerOwn(t.f.fight), beat.tellS)).toBeFalsy();
+      expect(beat.strikeS).toBeFalsy();
+      expect(beat.recoveryS).toBeFalsy();
+      expect(beat.openS).toBeFalsy();
+      expect(beat.again).toBeFalsy();
+      expect(beat.helpers).toBeNull();
+      expect(beat.under ?? null).toBeNull();
+    }
+  });
+
+  it('the loop\'s own opening stands where the dig was not collapsed, and in a loop that did not dig', () => {
+    const t = thief();
+    expect(t.beat(t.afterDig(0, 'opening'))).toBeNull();
+    t.beat(t.afterKnives());
+    expect(t.beat(t.afterDig(0, 'opening'))).toBeNull();
+    ridesIn(t, 0);
+    expect(t.tick(now(t))).not.toBeNull();
+    // The collapse was loop 0's: another loop's opening is its own.
+    expect(t.beat(t.afterDig(1, 'opening'))).toBeNull();
+    expect(t.beat(t.afterDig(0, 'opening'))).not.toBeNull();
+    // The next loop's dig, not collapsed: its opening is the loop's.
+    t.beat(t.afterKnives(1));
+    expect(t.beat(t.afterDig(1, 'opening'))).toBeNull();
   });
 
   /** A Thief that dug in its loop and was not reached: the role's second ask is next. */
@@ -284,25 +325,56 @@ describe('Sand-Plunge Collapse, through the role', () => {
     expect(bag(t).spilt).toBe(0);
   });
 
-  it('collapsed: it stands open goldthief.collapse_open_s and spills goldthief.collapse.coins; R3 is passed; the loop\'s opening follows and the loop restarts', () => {
+  /**
+   * A collapse played out from the tick it opens to the loop's restart: the ticks it was open, the ticks to
+   * the restart, the phases between.
+   */
+  function collapseOut(t: Thief) {
+    const loop = bag(t).loop;
+    const spilt = bag(t).spilt;
+    chase(t, n(t.f, 'goldthief.burrow_ring_L') / 2);
+    until(t.f, () => t.f.fight.open, 'it opens');
+    const from = t.f.state.clock.tick;
+    let open = 0;
+    const log = phaseLog(t.f, () => {
+      chase(t);
+      if (bag(t).loop > loop) return true;
+      open += t.f.fight.open ? 1 : 0;
+      return false;
+    });
+    return { open, took: t.f.state.clock.tick - from, log, spilt: bag(t).spilt - spilt };
+  }
+
+  it('collapsed: it spills goldthief.collapse.coins and R3 is passed; ONE opening of goldthief.collapse_open_s, no opening of the loop after it, and the loop restarts (HIS RULING, BUILD-31 item 5 (d))', () => {
     for (const strong of [false, true]) {
       const t = atDig(strong);
+      expect(bag(t).loop, 'a first loop: the role lengthens its tells').toBe(0);
+      const first = collapseOut(t);
+      expect(first.spilt).toBe(n(t.f, 'goldthief.collapse.coins'));
+      expect(first.log.some((p) => p.attack === 'gore'), `gore, strong ${strong}`).toBe(false);
+      // The red control is what was built before: the loop's opening of runner.opening_s after the collapse's.
+      expect(first.log.some((p) => p.phase === 'opening'), `the loop's opening, strong ${strong}`).toBe(false);
+      expect(first.open).toBe(t.f.ctx.ticks(n(t.f, 'goldthief.collapse_open_s')));
+      expect(first.took).toBeLessThan(first.open + t.f.ctx.ticks(t.f.kit.openingS));
+      // Nothing closed stands between the opening and the restart but the role's step of a beat: not the
+      // first loop's longer tell (ENEMIES-bosses.md l.146).
+      expect(first.took - first.open).toBeLessThan(t.f.ctx.ticks(n(t.f, 'boss_first_loop_extra_tell_s')));
+      expect(far(t.f.body.pos, t.f.fight.ring!)).toBeLessThanOrEqual(t.f.fight.ring!.r);
+      // The loop after it: the same, and the loop that is not collapsed has its own opening.
+      until(t.f, () => {
+        chase(t);
+        return digging(t);
+      }, 'the next loop\'s dig');
+      const second = collapseOut(t);
+      expect(second.open).toBe(first.open);
+      expect(second.took).toBe(first.took);
+      expect(second.log.some((p) => p.phase === 'opening')).toBe(false);
       const loop = bag(t).loop;
-      const spilt = bag(t).spilt;
-      chase(t, n(t.f, 'goldthief.burrow_ring_L') / 2);
-      until(t.f, () => t.f.fight.open, 'it opens');
-      const from = t.f.state.clock.tick;
-      expect(bag(t).spilt - spilt).toBe(n(t.f, 'goldthief.collapse.coins'));
-      const log = phaseLog(t.f, () => {
+      const plain = phaseLog(t.f, () => {
         chase(t);
         return bag(t).loop > loop;
       });
-      expect(log.some((p) => p.attack === 'gore'), `gore, strong ${strong}`).toBe(false);
-      const opening = log.find((p) => p.phase === 'opening')!;
-      expect(opening.ticks).toBe(t.f.ctx.ticks(t.f.kit.openingS));
-      // Open without a break from the collapse to the loop's restart.
-      expect(t.f.state.clock.tick - from).toBe(t.f.ctx.ticks(n(t.f, 'goldthief.collapse_open_s')) + opening.ticks);
-      expect(far(t.f.body.pos, t.f.fight.ring!)).toBeLessThanOrEqual(t.f.fight.ring!.r);
+      expect(plain.find((p) => p.phase === 'opening')!.ticks).toBe(t.f.ctx.ticks(t.f.kit.openingS));
     }
   });
 
@@ -419,7 +491,7 @@ describe('Sand-Plunge Collapse, through the role', () => {
     expect(check.tellS).toBeCloseTo((dive - lock) / t.f.data.stepHz);
   });
 
-  it('collapsed: no dive follows; the loop\'s opening, and the loop restarts', () => {
+  it('collapsed: no dive follows, and the loop restarts', () => {
     const t = atDig();
     const loop = bag(t).loop;
     chase(t, n(t.f, 'goldthief.burrow_ring_L') / 2);
@@ -444,5 +516,139 @@ describe('Sand-Plunge Collapse, through the role', () => {
       return bag(t).loop > loop + 1;
     }, 'two loops on');
     expect(digs).toBe(1);
+  });
+});
+
+describe('Sand-Plunge Collapse, its beat and its moments said (src/sim/boss/beats.ts, rules 2 and 3 of the seam)', () => {
+  type Said = Extract<SimEvent, { type: 'attackBeat' }>;
+  const bag = (t: Thief) => runnerOwn(t.f.fight);
+  const digging = (t: Thief) => bag(t).attack === SAND_PLUNGE_COLLAPSE;
+  const diving = (t: Thief) => bag(t).attack === SAND_PLUNGE_BREACH;
+  const chase = (t: Thief, away = t.f.kit.gore.withinL / 2) => rideTo(t.f, at(t.f.body.pos, bag(t).head + Math.PI, away));
+  const ringOf = (t: Thief) => standing(t.f).filter((h) => h.attack === SAND_PLUNGE_BREACH);
+  /** The beats said under the dig's name. */
+  const digs = (t: Thief) => t.f.ctx.events.filter((e): e is Said => e.type === 'attackBeat' && e.attack === SAND_PLUNGE_COLLAPSE);
+  /** The moment the data keys to the Gold-Thief whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (t: Thief, words: RegExp) => momentOf(t.f as unknown as BossFixture, words);
+  const saidAt = (t: Thief, moment: string) => moments(t.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const COLLAPSE = /burrow_collapse/;
+  const UNDER = /the Strider gets under/;
+  const BREACH = /only after a dive the rider did not stop/;
+  /** The loop run to the dig's first tick, the rider chasing outside the swirl. */
+  function atDig(): Thief {
+    const t = thief();
+    until(t.f, () => {
+      chase(t);
+      return digging(t);
+    }, 'the dig');
+    return t;
+  }
+  function digEnds(t: Thief): void {
+    until(t.f, () => {
+      chase(t);
+      return !digging(t);
+    }, 'the dig ends');
+  }
+
+  it('the dig\'s tell is said by the signature, the swirl being no hazard: once a dig, on its first tick, as a tell that hurts nothing, at the Strider, with the tick the dig ends; and again at the next loop\'s dig', () => {
+    const t = thief();
+    until(t.f, () => {
+      chase(t);
+      if (digging(t)) return true;
+      expect(digs(t)).toEqual([]);
+      return false;
+    }, 'the dig');
+    const told = t.f.state.clock.tick;
+    const stood = { ...t.f.body.pos };
+    expect(digs(t)).toHaveLength(1);
+    expect(digs(t)[0]).toMatchObject({ tick: told, id: t.f.body.id, body: t.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: stood });
+    let hazards = 0;
+    until(t.f, () => {
+      chase(t);
+      hazards += standing(t.f).filter((h) => h.attack === SAND_PLUNGE_COLLAPSE).length;
+      return !digging(t);
+    }, 'the dig ends');
+    expect(hazards).toBe(0);
+    expect(digs(t)).toHaveLength(1);
+    expect(digs(t)[0]!.liveAt).toBe(t.f.state.clock.tick);
+    const loop = bag(t).loop;
+    until(t.f, () => {
+      chase(t);
+      return bag(t).loop > loop && digging(t);
+    }, 'the next loop\'s dig');
+    expect(digs(t).map((e) => e.tick)).toEqual([told, t.f.state.clock.tick]);
+  });
+
+  it('a joint that digs nothing says nothing: a second ask in the loop, another joint, and once it rides for the gate', () => {
+    const t = thief();
+    expect(t.beat(t.afterKnives(0, 'tell'))).toBeNull();
+    expect(digs(t)).toEqual([]);
+    expect(t.beat(t.afterKnives())).not.toBeNull();
+    expect(digs(t)).toHaveLength(1);
+    expect(t.beat(t.afterKnives())).toBeNull();
+    expect(digs(t)).toHaveLength(1);
+    const gone = thief();
+    runnerOwn(gone.f.fight).leaving = true;
+    expect(gone.beat(gone.afterKnives())).toBeNull();
+    expect(digs(gone)).toEqual([]);
+  });
+
+  it('the burrow collapse: said on the tick the dig is collapsed and it opens, once; no dive is said after it and no breach', () => {
+    const t = atDig();
+    const collapse = cue(t, COLLAPSE);
+    const loop = bag(t).loop;
+    tick(t.f);
+    expect(saidAt(t, collapse)).toEqual([]);
+    chase(t, n(t.f, 'goldthief.burrow_ring_L') / 2);
+    until(t.f, () => t.f.fight.open, 'it opens');
+    const fell = t.f.state.clock.tick;
+    expect(saidAt(t, collapse)).toEqual([fell]);
+    until(t.f, () => {
+      chase(t);
+      return bag(t).loop > loop;
+    }, 'the loop restarts');
+    expect(saidAt(t, collapse)).toEqual([fell]);
+    expect(saidAt(t, cue(t, UNDER))).toEqual([]);
+    expect(saidAt(t, cue(t, BREACH))).toEqual([]);
+  });
+
+  it('undisturbed: it gets under, said once on the dive\'s first stepped tick (PICK: one tick after it went under), and the breach is said once on the tick the ring goes live and it comes up; no collapse is said', () => {
+    const t = atDig();
+    const under = cue(t, UNDER);
+    const breach = cue(t, BREACH);
+    digEnds(t);
+    expect(diving(t)).toBe(true);
+    const went = t.f.state.clock.tick;
+    expect(t.f.body.targetable).toBe(false);
+    tick(t.f);
+    expect(saidAt(t, under)).toEqual([went + 1]);
+    until(t.f, () => {
+      chase(t);
+      if (t.f.body.targetable) return true;
+      expect(saidAt(t, breach)).toEqual([]);
+      return false;
+    }, 'it comes up');
+    const up = t.f.state.clock.tick;
+    expect(ringOf(t)[0]!.phase).toBe('live');
+    expect(saidAt(t, breach)).toEqual([up]);
+    until(t.f, () => {
+      chase(t);
+      return bag(t).attack === 'gore';
+    }, 'R3');
+    expect(saidAt(t, under)).toEqual([went + 1]);
+    expect(saidAt(t, breach)).toEqual([up]);
+    expect(saidAt(t, cue(t, COLLAPSE))).toEqual([]);
+  });
+
+  it('a dive with no way out is not played (l.189): nothing is said of going under or of a breach', () => {
+    const t = atDig();
+    const isRing = (marks: { kind: string }[]) => marks.length === 1 && marks[0]!.kind === 'circle' && (marks[0] as Circle).r === RING;
+    t.f.answer = (marks) => !isRing(marks);
+    until(t.f, () => {
+      chase(t);
+      return bag(t).attack === 'gore';
+    }, 'R3');
+    expect(saidAt(t, cue(t, UNDER))).toEqual([]);
+    expect(saidAt(t, cue(t, BREACH))).toEqual([]);
   });
 });

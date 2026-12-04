@@ -1,0 +1,661 @@
+// Where the lines of a word end, by the record's own rules: a port of research/round7/compose/dk/measure.py
+// (l.184 to l.790: _wrap_ends, _glue, _lay, sentence_break, _sentence_lines, ends_little, _name_cuts,
+// _whole_hyphens, _trials, _turn, _even, _even_ways, by_sentence, line_cap, broken, _broken) and of the path
+// research/round7/compose/compose.py takes to it (text_html l.931, glue_last l.801, the room l.1373). The lead's
+// ruling of Dec 3, 2026, 12:14 PM MT, step 2: "YES, yours, in a new file of your own, src/ui/line-break.ts".
+// The proof is tests/ui/line-break.test.ts: the record's lines of every string of the carried layouts that
+// stands on two lines (tests/ui/breaks/record-lines.json, made by the record's tool), every row equal here.
+//
+// Pure: no clock, no window, nothing of pixi. The widths are the table's (src/ui/face-widths.json through
+// own-words.ts `lineMeasure`); until the table has come the answer is null and the page wraps as it did.
+// No word and no number of the game is typed here: the rules are src/data/ui/rules.json, the styles
+// src/data/ui/styles.json, the names the catalogue's, and the two lists the record's code holds in itself (the
+// little words, the keys marked "each sentence starts a line") are line-break-rules.json, made from the record
+// by tests/ui/breaks/record-lines.py.
+import { catalogue, relics, strings } from '../data/index';
+import rules from '../data/ui/rules.json';
+import styles from '../data/ui/styles.json';
+import made from './line-break-rules.json';
+import type { LayoutElement, LayoutFile } from './layouts';
+import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, over } from './own-words';
+import { sizeAt } from './text-size';
+
+/** A line and its width, in the layout's units. */
+type Line = [string, number];
+/** The words for a browser (a line feed at each forced line end) and their lines. */
+type Laid = [string, Line[]];
+/** The width of one line; `hangs` when a space that hangs follows it (dk/measure.py _w). */
+type Measure = (line: string, hangs?: boolean) => number;
+
+/** What the record's element may carry beside the page's own type (research/round7/compose/SCHEMA.md). */
+type Told = LayoutElement & { break?: string; hl?: string[]; tracking_em?: number; weight?: number; fixed_size?: boolean; padlock?: boolean };
+
+interface Shape { scale?: number; tab_label_inset?: number; sizes: { stepper: { h: number } } }
+const R = rules as unknown as {
+  pair_last_word?: boolean | string; sentence_first?: boolean; sentence_even?: boolean; sentence_line_more?: boolean;
+  separator_dot_rule?: boolean; hyphen_whole?: boolean; label_inset_pt: number; tab_label_inset_pt: number;
+  shapes: Record<string, Shape | undefined>;
+};
+const S = styles as unknown as {
+  styles: Record<string, { scales?: boolean } | undefined>;
+  states?: Record<string, { padlock?: boolean } | string | undefined>;
+};
+
+/** compose.py l.26: the controls whose label keeps the plate's inset. */
+const PAD_ROLES: readonly string[] = ['primary', 'secondary', 'tab', 'small', 'chip', 'field'];
+/** dk/measure.py LITTLE: the little words a line does not end on, where a way without it holds. */
+const LITTLE: ReadonlySet<string> = new Set(made.little);
+
+const DOTS = '\u2022\u00b7';
+const SP = ' ' + NBSP;
+const DASHES = '-\u2013\u2014';
+/** dk/measure.py _DOT: the separator dot, a bullet or a middle dot with a space or a no-break space each side. */
+const DOT = /([ \u00a0][\u2022\u00b7][ \u00a0])/;
+/** dk/measure.py _SENT: a sentence's end before a blank. */
+const SENT = /[.?!]["\u201d\u2019)]?(?= )/;
+const SENT_ALL = /[.?!]["\u201d\u2019)]?(?= )/g;
+const SENT_END = /[.?!]["\u201d\u2019)]?$/;
+/** dk/measure.py _NAME_END: a word that ends on a comma, a semicolon or a colon closes a name as a sentence end does. */
+const NAME_END = /[.?!,;:]["\u201d\u2019)]?$/;
+
+const plain = (s: string): string => s.split(NBSP).join(' ');
+const glued = (s: string): string => s.split(' ').join(NBSP);
+const bare = (s: string): string => s.split(WJ).join('');
+const same = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((x, i) => x === b[i]);
+const rfind = (t: string, c: string, end: number): number => (end <= 0 ? -1 : t.lastIndexOf(c, end - 1));
+const sentenceEnds = (t: string): number[] => [...t.matchAll(SENT_ALL)].map((m) => m.index + m[0].length);
+/** P2C-61 (g): a separator dot right after a forced line end is not drawn. */
+const lessDot = (p: string): string => (p.length > 2 && DOTS.includes(p[0]!) && SP.includes(p[1]!) ? p.slice(2) : p);
+/** The word begins with a capital letter: its first letter or figure is one. */
+const capital = (x: string): boolean => /^\p{Lu}/u.test([...x].find((c) => /[\p{L}\p{N}]/u.test(c)) ?? '');
+
+/** The record's tool would have raised here; compose.py then draws the words as they are. */
+class NotMade extends Error {}
+
+// ---------- the names of the catalogue (dk/strings.py `names`, l.1055)
+
+/** Every shown name the record's `names` holds: the catalogue's tables, the lands' headings, the relics, the mutation stages. */
+export function catalogueNames(): string[] {
+  const out = new Set<string>();
+  for (const [heading, group] of Object.entries(catalogue)) {
+    const land = /(?:^| )LA\d+: (.+)$/.exec(heading);
+    if (land) out.add(land[1]!);
+    const low = group.header.map((h) => h.toLowerCase());
+    const pairs: Array<[string, string]> = [];
+    low.forEach((h, j) => {
+      // dk/strings.py l.1083: an id column is "id" or ends in " id" (the reward's is not one); its name is the next column with "name" in it.
+      if (!(h === 'id' || (h.endsWith(' id') && h !== 'reward id'))) return;
+      const k = low.findIndex((n, q) => q > j && n.includes('name'));
+      if (k >= 0) pairs.push([group.header[j]!, group.header[k]!]);
+    });
+    for (const row of Object.values(group.items as Record<string, Record<string, { raw?: string } | undefined>>)) {
+      for (const [id, name] of pairs) {
+        const n = (row[name]?.raw ?? '').replace(/^`+|`+$/g, '').trim();
+        // the table's own id is the row's key, not a cell of it; a second id (an evolved weapon's) is a cell
+        if ((id === group.idColumn || (row[id]?.raw ?? '') !== '') && n !== '') out.add(n);
+      }
+    }
+  }
+  for (const id of relics.order) out.add(relics.items[id].name);
+  for (const [key, text] of Object.entries(strings as Record<string, string>)) if (/^card\.mutation\.mutation_[a-z0-9_]+\.name$/.test(key)) out.add(text);
+  return [...out].map((n) => plain(n).trim()).filter((n) => n !== '');
+}
+
+/** One pattern for a set of names, the longest first; null where the set is empty. It is tried at a place only (sticky): `spans` walks the text. */
+function patternOf(names: string[]): RegExp | null {
+  const sorted = [...new Set(names)].sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
+  if (sorted.length === 0) return null;
+  return new RegExp('(?:' + sorted.map((n) => n.replace(/[.*+?^${}()|[\]\\\-]/g, '\\$&')).join('|') + ')(?![A-Za-z0-9])', 'y');
+}
+
+/** Python's finditer of `(?<![A-Za-z0-9])(?:names)(?![A-Za-z0-9])`: the spans [start, end) of the names in the text, left to right, none over another. */
+function spans(pattern: RegExp, text: string): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  let at = 0;
+  while (at < text.length) {
+    if (at > 0 && /[A-Za-z0-9]/.test(text[at - 1]!)) { at += 1; continue; }
+    pattern.lastIndex = at;
+    const m = pattern.exec(text);
+    if (m === null || m[0].length === 0) { at += 1; continue; }
+    out.push([at, at + m[0].length]);
+    at += m[0].length;
+  }
+  return out;
+}
+
+let named: { many: RegExp | null; hyphened: RegExp | null } | null = null;
+function names(): { many: RegExp | null; hyphened: RegExp | null } {
+  if (named === null) {
+    const all = catalogueNames();
+    named = { many: patternOf(all.filter((n) => n.includes(' '))), hyphened: patternOf(all.filter((n) => /[A-Za-z]-[A-Za-z]/.test(n))) };
+  }
+  return named;
+}
+
+let markedWords: Set<string> | null = null;
+/** dk/measure.py _marked: do the words carry the mark "each sentence starts a line" (dk/strings.py sentence_lines)? */
+function marked(t: string): boolean {
+  if (markedWords === null) {
+    markedWords = new Set();
+    for (const key of made.sentence_keys) { const text = (strings as Record<string, string>)[key]; if (text !== undefined) markedWords.add(text); }
+  }
+  return markedWords.has(bare(plain(t)));
+}
+
+// ---------- the breaker (dk/measure.py l.184 to l.269)
+
+/** dk/measure.py _wrap_ends: [line, width, where the next line starts] for cleaned words: what a browser does with them and no help. */
+function wrapEnds(t: string, w: Measure, room: number): Array<[string, number, number]> {
+  if (t === '') return [['', 0, 0]];
+  const out: Array<[string, number, number]> = [];
+  const stops = [...breaks(t), t.length];
+  let start = 0;
+  while (start < t.length) {
+    let best: [string, number, number] | null = null;
+    for (const e of stops) {
+      if (e <= start) continue;
+      const line = t.slice(start, e).replace(/ +$/, '');
+      const width = w(line, line.length < e - start);
+      const wide = over(width, room);
+      if (best === null || !wide) best = [line, width, e];          // one word wider than the line stays whole
+      if (wide) break;
+    }
+    out.push(best!);
+    start = best![2];
+  }
+  return out;
+}
+
+const wrap = (t: string, w: Measure, room: number): Line[] => wrapEnds(t, w, room).map(([l, x]) => [l, x]);
+
+const oneWord = (line: string): boolean => { const l = line.replace(/^ +| +$/g, ''); return l !== '' && !l.includes(' ') && !l.includes(NBSP); };
+
+/** dk/measure.py _glue (G2R-13 point 41, P2C-114 (a), P2C-193): a no-break space for the last space, where the last two words hold one line. */
+function glue(t: string, w: Measure, room: number): string {
+  const i = t.lastIndexOf(' ');
+  if (i < 0) return t;
+  if (t.slice(i + 1).includes(NBSP)) return t;
+  let j = rfind(t, ' ', i);
+  let out = t.slice(0, i) + NBSP + t.slice(i + 1);
+  if (i > 0 && DASHES.includes(t[i - 1]!)) {
+    if (j < 0 || j !== i - 2) return t;
+    out = out.slice(0, j) + NBSP + out.slice(j + 1);
+    j = rfind(t, ' ', j);
+  }
+  if (over(w(out.slice(j + 1)), room)) return t;
+  const lw = wrap(out, w, room);
+  if (lw.length >= 3 && oneWord(lw[lw.length - 2]![0])) return t;          // P2C-193: no hole in the middle of a longer paragraph
+  return out;
+}
+
+/** dk/measure.py _lay: the breaker's lines, and P2C-61 (g) on top: a line never begins or ends with the separator dot. */
+function lay(t: string, w: Measure, room: number, pair = false): Laid {
+  const rows: string[] = [];
+  let rest = t;
+  for (;;) {
+    const g = pair ? glue(rest, w, room) : rest;
+    let cut: [number, number] | null = null;
+    if (DOT.test(rest)) {
+      if (pair) {
+        const one = wrap(rest, w, room);
+        if (one.length === 1 && !over(one[0]![1], room)) { rows.push(rest); break; }
+      }
+      for (const [, , e] of wrapEnds(g, w, room).slice(0, -1)) {
+        if (g[e - 1] !== ' ') continue;
+        if (e - 3 > 0 && DOTS.includes(g[e - 2]!) && SP.includes(g[e - 3]!)) { cut = [e - 3, e]; break; }
+        if (e + 2 < g.length && DOTS.includes(g[e]!) && SP.includes(g[e + 1]!) && e - 1 > 0) { cut = [e - 1, e + 2]; break; }
+      }
+    }
+    if (cut === null) { rows.push(g); break; }
+    const head = rest.slice(0, cut[0]);
+    rows.push(pair ? glue(head, w, room) : head);
+    rest = rest.slice(cut[1]);
+  }
+  return [rows.join('\n'), rows.flatMap((r) => wrap(r, w, room))];
+}
+
+const plainLaid = (r: Laid): Laid => [r[0], r[1].map(([l, x]) => [plain(l), x])];
+
+// ---------- the sentence's end (dk/measure.py l.286 to l.349)
+
+/** dk/measure.py sentence_break and _sentence_lines: the words glued so that a browser breaks at the sentence end alone; null where the breaker's lines stand. */
+function sentenceBreak(t: string, w: Measure, room: number): string | null {
+  const n = lay(t, w, room)[1].length;
+  if (n > 2) {
+    let parts: string[] = [];
+    let i = 0;
+    for (const e of sentenceEnds(t)) { parts.push(t.slice(i, e)); i = e + 1; }
+    if (i < t.length) parts.push(t.slice(i));
+    if (parts.length !== n) return null;
+    const g = parts.map(glued).join(' ');
+    parts = parts.map(lessDot);
+    if (parts.some((p) => over(Math.max(w(clean(glued(p))), w(clean(p))), room))) return null;
+    const [words, got] = lay(g, w, room);
+    return same(got.map(([l]) => plain(l)), parts.map(plain)) ? words : null;          // a hyphen inside a sentence lets the browser pull a piece of it up
+  }
+  if (n !== 2) return null;
+  let best: { wa: number; wb: number; g: string } | null = null;
+  for (const e of sentenceEnds(t)) {
+    const a = t.slice(0, e);
+    let b = t.slice(e + 1);
+    if (b === '') continue;
+    const ga = glued(a);
+    let gb = glued(b);
+    const g = ga + ' ' + gb;
+    if (b.length > 2 && DOTS.includes(b[0]!) && SP.includes(b[1]!)) { b = b.slice(2); gb = gb.slice(2); }
+    const wa = Math.max(w(clean(ga)), w(clean(a)));
+    const wb = Math.max(w(clean(gb)), w(clean(b)));
+    if (over(wa, room) || over(wb, room)) continue;
+    const [words, got] = lay(g, w, room);
+    if (!same(got.map(([l]) => plain(l)), [plain(a), plain(b)])) continue;
+    if (best === null || Math.abs(wa - wb) < Math.abs(best.wa - best.wb)) best = { wa, wb, g: words };
+  }
+  return best === null ? null : best.g;
+}
+
+// ---------- the line rule and the names (dk/measure.py l.352 to l.455)
+
+/** dk/measure.py ends_little: does the line end on a little word (the word alone, in any case; not one a no-break space joins to the word before)? */
+function endsLittle(line: string): boolean {
+  const word = line.slice(line.lastIndexOf(' ') + 1);
+  return !word.includes(NBSP) && LITTLE.has(bare(word).toLowerCase());
+}
+
+/** dk/measure.py _name_cuts: for each word, would a line that begins with it part a name? [two capitals, or inside one name of the catalogue]. */
+function nameCuts(tok: readonly string[]): [boolean[], boolean[]] {
+  const k = tok.length;
+  const up = tok.map(capital);
+  const two = tok.map((_, i) => i > 0 && up[i - 1]! && up[i]! && !NAME_END.test(tok[i - 1]!));
+  const whole = [...two];
+  const pattern = names().many;
+  if (pattern !== null && k > 1) {
+    const tk = tok.map(bare);
+    const flat = plain(tk.join(' '));
+    const at: number[] = [];
+    tk.forEach((x, i) => { for (let c = 0; c <= x.length; c++) at.push(i); });
+    for (const [from, to] of spans(pattern, flat)) for (let i = at[from]! + 1; i <= at[to - 1]!; i++) whole[i] = true;
+  }
+  return [two, whole];
+}
+
+/** dk/measure.py _whole_hyphens: a word joiner after each hyphen between two letters inside a name of the catalogue. */
+function wholeHyphens(t: string): string {
+  if (!t.includes('-')) return t;
+  const pattern = names().hyphened;
+  if (pattern === null) return t;
+  let out = '';
+  let i = 0;
+  for (const [from, to] of spans(pattern, plain(t))) {
+    out += t.slice(i, from) + t.slice(from, to).replace(/([A-Za-z])-(?=[A-Za-z])/g, '$1-' + WJ);
+    i = to;
+  }
+  return out + t.slice(i);
+}
+
+interface Trial { names: boolean[] | null; little: boolean; two: boolean }
+/** dk/measure.py _trials: whole names with the line rule; whole names alone; two capitals with the line rule; two capitals alone; the line rule alone; neither. */
+function trials(two: boolean[], whole: boolean[], withNone: boolean): Trial[] {
+  const out: Trial[] = same(whole.map(String), two.map(String)) ? [] : [{ names: whole, little: true, two: false }, { names: whole, little: false, two: false }];
+  out.push({ names: two, little: true, two: true }, { names: two, little: false, two: true }, { names: null, little: true, two: false });
+  if (withNone) out.push({ names: null, little: false, two: false });
+  return out;
+}
+
+/** dk/measure.py _turn: the line rule and the capital line for words that keep the breaker's lines; null where they stand. */
+function turn(p: string, w: Measure, room: number, pair: boolean): Laid | null {
+  if (DOT.test(p)) return null;
+  const [words, base] = lay(p, w, room, pair);
+  const m = base.length;
+  if (m < 2 || words.includes('\n')) return null;
+  const tok = p.split(' ');
+  const k = tok.length;
+  const s0: number[] = [];
+  let at = 0;
+  for (const [l] of base) {          // where each line of the breaker's starts, in words
+    s0.push(at);
+    const want = plain(l);
+    let acc = '';
+    while (at < k && acc.length < want.length) { acc = (acc !== '' ? acc + ' ' : '') + plain(tok[at]!); at += 1; }
+    if (acc !== want) return null;
+  }
+  if (at !== k) return null;
+  if (tok.every(capital)) return null;
+  const [two, cap] = nameCuts(tok);
+  const lit = tok.map((_, i) => i > 0 && endsLittle(tok[i - 1]!));
+  if (!s0.slice(1).some((a) => cap[a]! || lit[a]!)) return null;
+  const ends = [...s0.slice(1), k];
+  const own = new Set(s0.map((a, j) => a + ',' + ends[j]!));
+  const line0: number[] = new Array<number>(k).fill(0);
+  s0.forEach((a, j) => { for (let i = a; i < ends[j]!; i++) line0[i] = j; });
+  const widths = new Map<number, number>();
+  const wide = (a: number, b: number): number => {
+    const key = a * (k + 1) + b;
+    let x = widths.get(key);
+    if (x === undefined) { x = w(tok.slice(a, b).join(' ')); widths.set(key, x); }
+    return x;
+  };
+  const ok = (a: number, b: number): boolean => own.has(a + ',' + b) || ((b - a >= 2 || tok[a]!.includes(NBSP)) && !over(wide(a, b), room));
+  type Way = [number, number, number[]];
+  const less = (a: Way, b: Way | null): boolean => {
+    if (b === null) return true;
+    if (a[0] !== b[0]) return a[0] < b[0];
+    if (a[1] !== b[1]) return a[1] < b[1];
+    for (let i = 0; i < a[2].length && i < b[2].length; i++) if (a[2][i] !== b[2][i]) return a[2][i]! < b[2][i]!;
+    return a[2].length < b[2].length;
+  };
+  /** The way on m lines that moves the fewest words, then the earliest first moved word: the line starts, or null. */
+  const fewest = (shut: boolean[]): number[] | null => {
+    const dp: Array<Array<Way | null>> = Array.from({ length: m + 1 }, () => new Array<Way | null>(k + 1).fill(null));
+    dp[0]![0] = [0, k, []];
+    for (let j = 1; j <= m; j++) {
+      for (let b = j; b <= k; b++) {
+        for (let a = j - 1; a < b; a++) {
+          const before = dp[j - 1]![a]!;
+          if (before === null || shut[a]! || !ok(a, b)) continue;
+          let moved = 0;
+          let first = -1;
+          for (let i = a; i < b; i++) if (line0[i] !== j - 1) { moved += 1; if (first < 0) first = i; }
+          const way: Way = [before[0] + moved, first < 0 ? before[1] : Math.min(before[1], first), [...before[2], a]];
+          if (less(way, dp[j]![b]!)) dp[j]![b] = way;
+        }
+      }
+    }
+    return dp[m]![k] === null ? null : dp[m]![k]![2];
+  };
+  let got: number[] | null = null;
+  for (const trial of trials(two, cap, false)) {
+    const inside = trial.two && !trial.little;          // a turn made for a name alone ends no new line on a little word of a name of the catalogue
+    got = fewest(tok.map((_, i) => (trial.names !== null && trial.names[i]!) || (trial.little && lit[i]!) || (inside && cap[i]! && lit[i]! && !s0.includes(i))));
+    if (got !== null) break;
+  }
+  if (got === null || same(got.map(String), s0.map(String))) return null;
+  const starts = [...got, k];
+  const lines: Line[] = got.map((a, j) => [tok.slice(a, starts[j + 1]!).join(' '), wide(a, starts[j + 1]!)]);
+  // a line of the breaker's own may be wider than the room (one long word): it stands as it stood
+  if (lines.some(([l, x], j) => !own.has(starts[j]! + ',' + starts[j + 1]!) && (wrap(l, w, room).length !== 1 || over(x, room)))) return null;
+  return [lines.map(([l]) => l).join('\n'), lines];
+}
+
+/** dk/measure.py _even_ways: the line starts of the evenest way to set the words on m lines; null where no way holds. */
+function evenWays(k: number, m: number, wide: (a: number, b: number) => number, two: (a: number, b: number) => boolean, room: number, shut: boolean[]): number[] | null {
+  const best = (cap: number, square: boolean): number[] | null => {
+    const cost: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(k + 1).fill(Infinity));
+    const from: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(k + 1).fill(-1));
+    cost[0]![0] = 0;
+    for (let j = 1; j <= m; j++) {
+      for (let b = 1; b <= k; b++) {
+        for (let a = j - 1; a < b; a++) {
+          if (cost[j - 1]![a] === Infinity || !two(a, b) || shut[a]!) continue;
+          const x = wide(a, b);
+          if (over(x, cap)) continue;
+          const c = cost[j - 1]![a]! + (square ? x * x : 0);
+          if (c < cost[j]![b]! - 1e-9) { cost[j]![b] = c; from[j]![b] = a; }
+        }
+      }
+    }
+    if (cost[m]![k] === Infinity) return null;
+    const cuts: number[] = [];
+    let b = k;
+    for (let j = m; j > 0; j--) { const a = from[j]![b]!; cuts.push(a); b = a; }
+    return cuts.reverse();
+  };
+  if (best(room, false) === null) return null;
+  const all = new Set<number>();
+  for (let a = 0; a < k; a++) for (let b = a + 1; b <= k; b++) { const x = wide(a, b); if (!over(x, room)) all.add(x); }
+  const caps = [...all].sort((a, b) => a - b);
+  let lo = 0;
+  let hi = caps.length - 1;          // the narrowest widest line: the least cap that still holds the words on m lines
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (best(caps[mid]!, false) === null) lo = mid + 1;
+    else hi = mid;
+  }
+  return best(caps[lo]!, true);
+}
+
+/** dk/measure.py _even: one sentence on two lines or more, broken evenly inside its own count of lines; null where the breaker's lines stand. */
+function even(p: string, w: Measure, room: number, pair: boolean): Laid | null {
+  if (SENT.test(p) || DOT.test(p)) return null;
+  const [words, base] = lay(p, w, room, pair);
+  const m = base.length;
+  if (m < 2 || words.includes('\n')) return null;
+  const tok = p.split(' ');
+  const k = tok.length;
+  if (k < 2 * m) return null;
+  const widths = new Map<number, number>();
+  const wide = (a: number, b: number): number => {
+    const key = a * (k + 1) + b;
+    let x = widths.get(key);
+    if (x === undefined) { x = w(tok.slice(a, b).join(' ')); widths.set(key, x); }
+    return x;
+  };
+  const two = (a: number, b: number): boolean => b - a >= 2 || tok[a]!.includes(NBSP);          // no line of one word alone (P2C-114 (a))
+  if (tok.every(capital)) return null;
+  const low = tok.map(endsLittle);
+  const [twoCaps, whole] = nameCuts(tok);
+  let got: number[] | null = null;
+  for (const trial of trials(twoCaps, whole, true)) {
+    got = evenWays(k, m, wide, two, room, tok.map((_, i) => i > 0 && ((trial.names !== null && trial.names[i]!) || (trial.little && low[i - 1]!))));
+    if (got !== null) break;
+  }
+  if (got === null) return null;
+  const starts = [...got, k];
+  const lines: Line[] = got.map((a, j) => [tok.slice(a, starts[j + 1]!).join(' '), wide(a, starts[j + 1]!)]);
+  if (same(lines.map(([l]) => plain(l)), base.map(([l]) => plain(l)))) return null;
+  if (lines.some(([l]) => wrap(l, w, room).length !== 1)) return null;
+  return [lines.map(([l]) => l).join('\n'), lines];
+}
+
+function* combinations(of: readonly number[], k: number): Generator<number[]> {
+  const at = Array.from({ length: k }, (_, i) => i);
+  if (k > of.length) return;
+  for (;;) {
+    yield at.map((i) => of[i]!);
+    let i = k - 1;
+    while (i >= 0 && at[i] === i + of.length - k) i -= 1;
+    if (i < 0) return;
+    at[i]! += 1;
+    for (let j = i + 1; j < k; j++) at[j] = at[j - 1]! + 1;
+  }
+}
+
+/** dk/measure.py by_sentence: the sentence-end break for words on any count of lines; null where the breaker's lines stand. */
+function bySentence(t: string, w: Measure, room: number, pair: boolean, maxLines: number | null, evenly: boolean): Laid | null {
+  const base = lay(t, w, room, pair)[1].map(([l]) => plain(l));
+  const n = base.length;
+  const ends = sentenceEnds(t).filter((e) => t.slice(e + 1) !== '');
+  if (n < 2 || ends.length === 0) return null;
+  const layAt = (sub: readonly number[], ev = false): Laid => {
+    const parts: string[] = [];
+    let i = 0;
+    for (const e of sub) { parts.push(t.slice(i, e)); i = e + 1; }
+    parts.push(t.slice(i));
+    const outs = parts.map(lessDot).map((p) => (ev ? (even(p, w, room, pair) ?? turn(p, w, room, pair)) : null) ?? lay(p, w, room, pair));
+    return [outs.map((o) => o[0]).join('\n'), outs.flatMap((o) => o[1])];
+  };
+  const fits = (ls: Line[]): boolean => !ls.some(([, x]) => over(x, room));
+  const widest = (ls: Line[]): number => Math.max(...ls.map(([, x]) => x));
+  if (maxLines !== null && marked(t)) {          // each sentence starts a line (the lead's mail of 3:05 AM MT, Dec 2, 2026, point 6)
+    const all = layAt(ends, evenly);
+    if (n < all[1].length && all[1].length <= maxLines && fits(all[1])) return all;
+  }
+  for (let k = Math.min(ends.length, n - 1); k > 0; k--) {
+    let best: { widest: number; sub: number[]; laid: Laid } | null = null;
+    for (const sub of combinations(ends, k)) {
+      const laid = layAt(sub);
+      if (laid[1].length === n && fits(laid[1]) && (best === null || widest(laid[1]) < best.widest - 1e-9)) best = { widest: widest(laid[1]), sub, laid };
+    }
+    if (best !== null) {
+      if (!evenly) return best.laid;
+      const laid = layAt(best.sub, true);
+      if (!(laid[1].length === n && fits(laid[1]))) throw new NotMade();
+      return laid;
+    }
+  }
+  if (maxLines === null || n + 1 > maxLines) return null;
+  // the sentence ends the breaker's lines part from their sentence: a line (not the last) that ends with the first word of a sentence that goes on
+  const parted = new Set<number>();
+  for (let i = 0; i < n - 1; i++) {
+    const ws = base[i]!.split(' ');
+    if (ws.length >= 2 && SENT_END.test(ws[ws.length - 2]!) && !SENT_END.test(ws[ws.length - 1]!)) {
+      const k = sentenceEnds(base.slice(0, i + 1).join(' ') + ' ').length;
+      if (k > 0 && k <= ends.length) parted.add(ends[k - 1]!);
+    }
+  }
+  if (parted.size === 0) return null;
+  const sub = [...parted].sort((a, b) => a - b);
+  const laid = layAt(sub);
+  if (!(laid[1].length === n + 1 && fits(laid[1]))) return null;
+  if (!evenly) return laid;
+  const evened = layAt(sub, true);
+  if (!(evened[1].length === n + 1 && fits(evened[1]))) throw new NotMade();
+  return evened;
+}
+
+// ---------- the "break" key (dk/measure.py l.688 to l.777)
+
+interface How { how: string | null; hl: readonly string[]; pair: boolean; maxLines: number | null; evenly: boolean }
+
+/** dk/measure.py _broken: broken() for the cleaned words, as they stand. */
+function brokenAsIs(t: string, w: Measure, room: number, by: How): Laid {
+  if (by.how === 'sentence') {
+    const sb = sentenceBreak(t, w, room);
+    if (sb !== null) return [sb, sb.split('\n').flatMap((r) => wrap(r, w, room)).map(([l, x]): Line => [plain(l), x])];
+    const bs = bySentence(t, w, room, by.pair, by.maxLines, by.evenly);
+    if (bs !== null) return plainLaid(bs);
+    if (by.evenly) {          // the line rule reaches every text on two lines or more
+      const tr = turn(t, w, room, by.pair);
+      if (tr !== null) return plainLaid(tr);
+    }
+  } else if (by.how === 'hl') {
+    const tail = by.hl.map((x) => clean(String(x))).map((h, i) => ({ h, i })).sort((a, b) => b.h.length - a.h.length || a.i - b.i).map(({ h }) => h).find((h) => h !== '' && t.endsWith(' ' + h));
+    if (tail !== undefined) {
+      const a = plainLaid(lay(t.slice(0, t.length - tail.length - 1), w, room, by.pair));
+      const b = plainLaid(lay(tail, w, room));
+      return [a[0] + '\n' + b[0], [...a[1], ...b[1]]];
+    }
+  } else if (by.how === 'dot') {
+    const bits = t.split(DOT);          // part, dot, part, dot, part
+    const one = wrap(t, w, room);
+    if (bits.length > 1 && (one.length > 1 || over(one[0]![1], room))) {
+      let rows = [bits[0]!];
+      for (let i = 1; i + 1 < bits.length; i += 2) {
+        const cand = rows[rows.length - 1]! + bits[i]! + bits[i + 1]!;
+        const cw = wrap(cand, w, room);
+        if (cw.length === 1 && !over(cw[0]![1], room)) rows[rows.length - 1] = cand;
+        else rows.push(bits[i + 1]!);
+      }
+      if (by.pair) rows = rows.map((r) => glue(r, w, room));
+      return [rows.join('\n'), rows.flatMap((r) => wrap(r, w, room)).map(([l, x]): Line => [plain(l), x])];
+    }
+  }
+  return plainLaid(lay(t, w, room, by.pair));
+}
+
+/** dk/measure.py broken: a text element's "break" key; the words for a browser and their lines. */
+function broken(text: string, w: Measure, room: number, by: How): Laid {
+  const t = clean(text);
+  const r = brokenAsIs(t, w, room, by);
+  if (by.how === 'sentence' && t.includes('-') && by.evenly && (R.hyphen_whole ?? true)) {          // a hyphened word of a name stays whole
+    const t2 = wholeHyphens(t);
+    if (t2 !== t) {
+      const r2 = brokenAsIs(t2, w, room, by);
+      const l2 = r2[1].map(([l, x]): Line => [bare(l), x]);
+      if (l2.length === r[1].length && !same(l2.map(([l]) => l), r[1].map(([l]) => l)) && !l2.some(([, x]) => over(x, room))) return [r2[0], l2];
+    }
+  }
+  return r;
+}
+
+/** dk/measure.py line_cap: the most lines a text may take by the line more of by_sentence; null for no line more. */
+function lineCap(lines: number | undefined, how: string | undefined, roomH: number, lineH: number): number | null {
+  if (!(how === 'sentence' && lines !== undefined && lines > 0 && R.sentence_line_more === true)) return null;
+  const cap = Math.trunc(lines);
+  return lineH > 0 ? Math.min(cap, Math.floor((roomH + 0.5) / lineH)) : cap;
+}
+
+// ---------- the path of the composer (compose.py text_html l.931, glue_last l.801, the room l.1373)
+
+/** compose.py grows (l.775): the element's `scales`, then the old `fixed_size`, then the style's `scales` (absent: it grows). */
+function grows(el: Told): boolean {
+  if (el.scales !== undefined) return el.scales;
+  if (el.fixed_size === true) return false;
+  return S.styles[el.style ?? '']?.scales ?? true;
+}
+
+/** The words of a text as compose.py's comparison reads them: split at every blank, the joiner no letter, the separator dot left out. */
+const wordsOf = (text: string, dots: boolean): string[] => bare(text).split(/\s+/).filter((q) => q !== '' && !(dots && q.length === 1 && DOTS.includes(q)));
+
+const known = new Map<string, string[]>();
+/** The most answers kept: a count of entries of this module's own memory, no number of the game. */
+const KEPT = 16384;
+
+/**
+ * The lines the record's tool gives the words `said` of an element in its box, in a file composed for a window
+ * and a Text size: the breaker's, the sentence's end, the even break, the line rule, the names kept whole, the
+ * last two words paired, the separator dot not drawn at a line's end. Null where the element's words stand on
+ * one line by the file (the composer does not wrap them), where its style, box or room is not known, or while
+ * the widths' table has not come (own-words.ts `widthsOwed`), or where an icon stands beside the words (the
+ * record's tool does not know that room; the painter does); the page then wraps as it did.
+ * A line holds the string's own letters: a no-break space the string carries stays, a word joiner is left out.
+ */
+export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
+  return told(el, file, said, false);
+}
+
+/** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */
+export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
+  return told(el, file, said, true);
+}
+
+function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean): string[] | null {
+  const e: Told = el;
+  const lines = e.lines ?? 1;
+  if (!(lines > 1 || (file.text_scale > 1 && grows(e)))) return null;          // compose.py l.936: these words do not wrap
+  if (e.style === undefined || S.styles[e.style] === undefined || e.box === undefined || e.size === undefined) return null;
+  const measure = lineMeasure(e.style, e.weight, e.tracking_em);
+  const shape = R.shapes[file.shape];
+  if (measure === null || shape === undefined) return null;
+  const width = e.box[2]!;
+  const height = e.box[3]!;
+  const size = sizeAt(e, file);
+  // compose.py l.1374: the room is the box less its pad; a control with a plate keeps the plate's inset, a stepper its arrows
+  const pad = e.pad ?? (e.role !== undefined && PAD_ROLES.includes(e.role) && e.part !== undefined
+    ? (e.role === 'tab' ? shape.tab_label_inset ?? R.tab_label_inset_pt * (shape.scale ?? 1) : R.label_inset_pt)
+    : e.role === 'stepper' ? Math.min(height, shape.sizes.stepper.h) : 0);
+  const left = typeof pad === 'number' ? pad : pad[0] ?? 0;
+  const right = typeof pad === 'number' ? pad : pad[1] ?? left;
+  // compose.py l.1391: with an icon beside the words (or a padlock, in a state that shows one) the tool does not know the
+  // room; it hands a browser the words as they are and they break as they fall in what the icon leaves. So does the page:
+  // the painter knows its icon's picture and wraps the words in the room that leaves (src/ui/beside.ts `wordsRoom`).
+  const state = e.state === undefined ? undefined : S.states?.[e.state];
+  if (e.icon !== undefined || (typeof state === 'object' && state.padlock === true && e.padlock !== false)) return null;
+  const room = width - left - right;
+  const pairs = R.pair_last_word;
+  const pair = pairs === 'all' || (pairs === true && (e.align ?? 'center') === 'center');
+  const how = !alone && room > 0 ? e.break ?? (R.sentence_first === true ? 'sentence' : null) : null;
+  const dot = !alone && R.separator_dot_rule === true && room > 0 && (said.includes(DOTS[0]!) || said.includes(DOTS[1]!));
+  const cap = how !== null || dot ? lineCap(e.lines, e.break, height, size * (e.line_height ?? LINE_HEIGHT)) : null;
+  const key = [e.style, e.weight, e.tracking_em, size, room, how, (e.hl ?? []).join('\u0001'), pair, dot, cap, alone, said].join('\u0002');
+  const had = known.get(key);
+  if (had !== undefined) return had;
+  const w: Measure = (line, hangs) => measure(line, size, hangs);
+  const fallen = (): string[] => lay(clean(said), w, room)[1].map(([l]) => bare(l));
+  let out: string[];
+  if (alone || (how === null && !dot && (!pair || !(room > 0)))) out = fallen();
+  else {
+    let laid: Laid | null = null;
+    try {
+      laid = how !== null || dot
+        ? broken(said, w, room, { how, hl: e.hl ?? [], pair, maxLines: cap, evenly: R.sentence_even === true })
+        : (() => { const g = glue(clean(said), w, room); return [g, wrap(g, w, room).map(([l, x]): Line => [plain(l), x])] as Laid; })();
+    } catch (fault) {
+      if (!(fault instanceof NotMade)) throw fault;
+    }
+    // compose.py l.840: nothing but the separator dot at a line's end may differ from the words given
+    out = laid !== null && same(wordsOf(plain(laid[0]), how !== null || dot), wordsOf(said, how !== null || dot)) ? laid[1].map(([l]) => bare(l)) : fallen();
+  }
+  if (known.size >= KEPT) known.clear();
+  known.set(key, out);
+  return out;
+}

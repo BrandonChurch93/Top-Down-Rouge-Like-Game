@@ -34,6 +34,7 @@
 import { hypot } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, State, Tick, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -205,6 +206,11 @@ export function crossedGraft(): BreakerSignature {
         // before the Twin Charge; on the plain body, whose loop has no rest after the Quake Stomp, the kit's
         // own opening follows it.
         return crossed ? { openS: ctx.data.number('sentinel.graft.open_s') } : null;
+      },
+      // "end of the Crossed Graft opening (after the 1.8 s hold): the crossed roots give and both hands come
+      // free" (the cue B633, game-plan/sound/cues.tsv): the hold is the one opening this signature earns.
+      closed(_state, ctx, _fight, boss) {
+        sayMoment(ctx, boss, 'B633');
       },
     },
   };

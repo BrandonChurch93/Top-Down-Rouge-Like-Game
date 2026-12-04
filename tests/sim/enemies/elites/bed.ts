@@ -9,7 +9,7 @@
 import { expect } from 'vitest';
 import { catalogue, rosters, SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTriggers } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
-import { addEnemy, makeFixture } from '../../../../src/sim/contract/index';
+import { addEnemy, addHazard, makeFixture } from '../../../../src/sim/contract/index';
 import type { DamageClass, DataId, Enemy, Fixture, Hazard, SimEvent, Vec } from '../../../../src/sim/contract/index';
 import type { CardKeys, Gait, HandSays, Host, Laid } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
@@ -24,13 +24,13 @@ export interface Link { by: number; targets: number[]; until: number; speedOnly:
  * One asking of the way out (src/sim/enemies/frame.ts): by `place` for a card's first warning, by `room` for
  * a later warning of a card under way; the body, or null for a thing that has none; the shapes handed in.
  */
-export interface Ask { tick: number; how: 'place' | 'room'; body: number | null; laid: Laid[] }
+export interface Ask { tick: number; how: 'place' | 'room' | 'follow'; body: number | null; laid: Laid[] }
 
 export interface EliteBed extends Fixture {
   e: Enemy;
   cards: Card[];
   /** The frame's host and the two calls of the land's shared count (the module adds them to the frame in ENEMIES BUDGET). */
-  host: Host & { place(e: Enemy, laid?: () => readonly Laid[]): boolean; free(e: Enemy): void; room(e: Enemy | null, laid: readonly Laid[]): boolean };
+  host: Host & { place(e: Enemy, laid?: () => readonly Laid[]): boolean; free(e: Enemy): void; room(e: Enemy | null, laid: readonly Laid[]): boolean; follow?(e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null };
   /** Every asking of the way out, in order. */
   asked: Ask[];
   /** What the rider's way out answers an asking: true, he keeps one. */
@@ -42,7 +42,8 @@ export interface EliteBed extends Fixture {
   /** The body holds a place of the count. */
   held: boolean;
   /** The ticks a place was taken, given back and refused. */
-  places: { took: number[]; gave: number[]; refused: number[] };
+  /** `stray`: the ticks the hand gave back a place it did not hold (one it had passed on to a follow-up, or none). */
+  places: { took: number[]; gave: number[]; refused: number[]; passed: number[]; stray: number[] };
   /** The body leaves as the module has it leave: the hand's `leave`, and the module frees its place. */
   leave(): void;
   links: Link[];
@@ -66,6 +67,8 @@ export interface EliteBed extends Fixture {
   regular(x: number, y: number): Enemy;
   /** A regular by its shown name. */
   named(name: string, x: number, y: number): Enemy;
+  /** The body is a Small Child from now: the bed's host says so (../frame.ts, Host.small), as the module does of a child its spawnChild made with `small`. */
+  small(o: Enemy): Enemy;
   /** One tick: the clock, the module's flip, the hand's tick, its think (its hold on a held tick), the clean-up. */
   step(n?: number, each?: () => void): void;
   hazards(): Hazard[];
@@ -79,6 +82,11 @@ export interface EliteBed extends Fixture {
 export function gaitWord(land: string, name: string): string | undefined {
   const classes = rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes;
   return (classes?.['speed'] ?? classes?.['gait'])?.class;
+}
+
+/** The roster's word of a body's health class, by its land's code and its shown name. */
+export function healthWord(land: string, name: string): string | undefined {
+  return rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes?.['health']?.class;
 }
 
 /** The first body of a land's roster that walks: its shown name. */
@@ -126,6 +134,7 @@ export function placeHolds(bed: EliteBed): void {
   if (canHurtNow(bed)) expect(bed.held, `a mark that hurts lies and the place is held (tick ${tick})`).toBe(true);
   if (bed.held) expect(bag.card >= 0 || canHurtNow(bed) || bag.later.length > 0, `a place is held for something (tick ${tick})`).toBe(true);
   expect(bag.place, 'the hand\'s own note of its place is the host\'s').toBe(bed.held);
+  expect(bed.places.stray, 'no place is given back that is not held').toEqual([]);
 }
 
 /** The id and the land of a body by its shown name. */
@@ -186,6 +195,8 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
   if (veteran) state.meta.level = { ...state.meta.level, level: data.number('elite_veteran_from_level') };
   const links: Link[] = [];
   const children: Enemy[] = [];
+  // The bodies the bed's host calls a Small Child: the bed's own list, no key of the module's.
+  const smalls = new Set<number>();
   const body = (id: DataId, form: Enemy['form'], x: number, y: number, radius: number): Enemy => addEnemy(state, {
     body: id, role: 'test', hpClass: 'test', form, owner: 'enemies', pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
     radius, hurtRadius: radius, hp: 1, maxHp: 1, spawnTick: state.clock.tick, onScreenTick: state.clock.tick, targetable: true,
@@ -201,7 +212,7 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
     ...f, e, links, unlinks: [], escaped: [], gaits: [], children, says: null, may: true, wall: null, hits: [],
-    room: true, held: false, places: { took: [], gave: [], refused: [] }, asked: [], out: () => true, known: [],
+    room: true, held: false, places: { took: [], gave: [], refused: [], passed: [], stray: [] }, asked: [], out: () => true, known: [],
     leave: () => {
       elites.leave(state, ctx, e);
       bed.held = false;
@@ -232,8 +243,29 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
         bed.asked.push({ tick: state.clock.tick, how: 'room', body: b ? b.id : null, laid: [...laid] });
         return bed.out(laid, 'room');
       },
+      // A land rule's follow-up, as the owner's frame words it (Host.follow; ENEMIES-behaviours.md l.519): the
+      // place first (the body's passes to the effect; a body that holds none needs a free one), then the way
+      // out, asked once of the effect, then the effect stands as given. Null, and nothing laid, on either no.
+      follow: (b, init) => {
+        const tick = state.clock.tick;
+        if (!bed.held && !bed.room) {
+          bed.places.refused.push(tick);
+          return null;
+        }
+        const laid = [{ shape: init.shape, from: init.liveAt, to: init.endAt }];
+        bed.asked.push({ tick, how: 'follow', body: b.id, laid });
+        if (!bed.out(laid, 'follow')) return null;
+        if (bed.held) {
+          bed.held = false;
+          bed.places.passed.push(tick);
+        }
+        return addHazard(state, init);
+      },
       free: () => {
-        if (!bed.held) return;
+        if (!bed.held) {
+          bed.places.stray.push(state.clock.tick);
+          return;
+        }
         bed.held = false;
         bed.places.gave.push(state.clock.tick);
       },
@@ -277,6 +309,7 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
         children.push(child);
         return child;
       },
+      small: (o) => smalls.has(o.id),
     },
     bag: () => bagOf(e, bed.cards.length),
     keys: () => e.ai as unknown as CardKeys,
@@ -285,7 +318,16 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       state.rider.prev = { x, y };
     },
     regular: (x, y) => body(idByName(walkerOf(found.land)).id, 'regular', x, y, radius),
-    named: (name, x, y) => body(idByName(name).id, 'regular', x, y, radius),
+    named: (name, x, y) => {
+      const o = body(idByName(name).id, 'regular', x, y, radius);
+      // The health class the roster names the body, as the module's spawn lays it.
+      o.hpClass = healthWord(idByName(name).land, name) ?? o.hpClass;
+      return o;
+    },
+    small: (o) => {
+      smalls.add(o.id);
+      return o;
+    },
     step: (n = 1, each) => {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;
@@ -499,8 +541,14 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   // after the last on which a mark of it that hurts lay in its tell or live ("through last possible damage");
   // a card of no damage, on the strike's first tick ("Non-damaging buffs count while announced", "active
   // spawn cue").
+  // A card that leaves the land's rule (the Wolf's Briar Snag) gives nothing back: on that tick its place is
+  // the snag's, by the frame's follow (ENEMIES-behaviours.md l.519, "transferring the parent place when one is
+  // still held rather than counting twice").
+  const over = lastHarm >= 0 ? lastHarm + 1 : began + card.acts[0]!.tell;
+  const rule = card.patch !== null && card.patch.rule;
   expect(bed.places.took, 'one place for the whole card').toEqual([began]);
-  expect(bed.places.gave, 'the place is given back at the last possible damage').toEqual([lastHarm >= 0 ? lastHarm + 1 : began + card.acts[0]!.tell]);
+  expect(bed.places.gave, 'the place is given back at the last possible damage').toEqual(rule ? [] : [over]);
+  expect(bed.places.passed, 'the place of a card that leaves the land\'s rule passes to it').toEqual(rule ? [over] : []);
   expect(bed.places.refused).toEqual([]);
   expect(bed.held).toBe(false);
 

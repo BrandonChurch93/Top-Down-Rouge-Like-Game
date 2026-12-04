@@ -459,28 +459,89 @@ describe('the blockout proof', () => {
       expect(g.readWalk({ ...base, record: { dist, stills, pass: false } }).state).toBe('FAIL');
       expect(g.readWalk({ ...base, record: { dist, stills, whole: false } }).state).toBe('FAIL');
     });
-    it('owes a screen in a window only where its folder holds a layout of the window\'s family', () => {
+    it('owes a screen in a window only where its folder holds a layout of the window\'s family, and excuses the pair only by its row of the list', () => {
       const families = [{ window: 'wide', family: 'computer' }, { window: 'phone', family: 'upright_phone' }];
       const files: Record<string, string[]> = { pause: ['pause_build_computer.json', 'pause_build_computer_t125.json', 'pause_build_upright_phone_t150.json'], title: ['title_computer.json'] };
       const layouts = (screen: string) => files[screen] ?? [];
+      const notOwed = [{ screen: 'title', window: 'phone', stands: 'always', ground: 'no device screen: the plan, l.1' }];
+      const listPath = 'tools/walk-not-owed.tsv';
       const noPhoneTitle = stills.filter((s) => !(s.screen === 'title' && s.window === 'phone'));
-      // The title has no phone layout: it is said, counted apart, and the line is green.
-      const read = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, layouts });
+      // The title has no phone layout and a row of the list: it is said, counted apart, and the line is green.
+      const read = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, layouts, notOwed, listPath });
       expect(read.state).toBe('PASS');
       expect(read.text).toContain('3 of 3 screens and windows with every still kept');
-      expect(read.text).toContain('1 not composed for the window, no layout of its family in the screen\'s folder, and not owed: title in phone');
+      expect(read.text).toContain('1 not composed for the window, no layout of its family in the screen\'s folder, and not owed, each by its row of tools/walk-not-owed.tsv: always, 1 (title in phone)');
       // A layout that is there with no still still fails, by a text size's file alone too.
       const noPhonePause = stills.filter((s) => !(s.screen === 'pause' && s.window === 'phone'));
-      expect(g.readWalk({ ...base, record: { dist, stills: noPhonePause, windows: families }, layouts }).text).toContain('1 screen and window with no still: pause in phone');
+      expect(g.readWalk({ ...base, record: { dist, stills: noPhonePause, windows: families }, layouts, notOwed, listPath }).text).toContain('1 screen and window with no still: pause in phone');
       // A family is the whole word: `phone` is not `upright_phone`, `computer` not `supercomputer`.
-      const other = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, layouts: () => ['title_x_upright_phone_extra.json', 'title_supercomputer.json.bak'] });
-      expect(other.text).toContain('and not owed: title in phone');
+      const other = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, layouts: () => ['title_x_upright_phone_extra.json', 'title_supercomputer.json.bak'], notOwed, listPath });
+      expect(other.text).toContain('(title in phone)');
       expect(other.state).toBe('PASS');
-      // With no family in the record, or no reader of the folders, every screen is owed in every window.
-      expect(g.readWalk({ ...base, record: { dist, stills: noPhoneTitle }, layouts }).state).toBe('FAIL');
-      expect(g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families } }).state).toBe('FAIL');
+      // With no family in the record, or no reader of the folders, every screen is owed in every window, and no row is said to be past.
+      const noFamily = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle }, layouts, notOwed, listPath });
+      expect(noFamily.state).toBe('FAIL');
+      expect(noFamily.text).not.toContain('past');
+      expect(g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, notOwed, listPath }).state).toBe('FAIL');
       // A still that is there is counted, whatever the folder holds.
       expect(g.readWalk({ ...base, record: { dist, stills, windows: families }, layouts }).text).toContain('4 of 4 screens and windows');
+    });
+    it('turns red on a pair with no layout that the list does not name with its ground: the rule alone excuses nothing', () => {
+      const families = [{ window: 'wide', family: 'computer' }, { window: 'phone', family: 'upright_phone' }];
+      const files: Record<string, string[]> = { pause: ['pause_computer.json'], title: ['title_computer.json'] };
+      const layouts = (screen: string) => files[screen] ?? [];
+      const listPath = 'tools/walk-not-owed.tsv';
+      const titleRow = { screen: 'title', window: 'phone', stands: 'until its layout exists', ground: 'owed, the layout is not made: the plan, l.2' };
+      const wideOnly = stills.filter((s) => s.window === 'wide');
+      const record = { dist, stills: wideOnly, windows: families };
+      // The red control: two pairs hold no phone layout; one has its row, the other (the one more) has none.
+      const red = g.readWalk({ ...base, record, layouts, notOwed: [titleRow], listPath });
+      expect(red.state).toBe('FAIL');
+      expect(red.text).toContain('1 screen and window with no layout of the window\'s family and no row with its ground in tools/walk-not-owed.tsv: pause in phone');
+      expect(red.text).toContain('until its layout exists, 1 (title in phone)');
+      expect(red.text).toContain('2 of 3 screens and windows with every still kept');
+      // On the list with its ground, the same walk is green; by how long each row stands.
+      const green = g.readWalk({ ...base, record, layouts, notOwed: [titleRow, { screen: 'pause', window: 'phone', stands: 'always', ground: 'no device screen: the plan, l.3' }], listPath });
+      expect(green.state).toBe('PASS');
+      expect(green.text).toContain('2 not composed for the window');
+      expect(green.text).toContain('always, 1 (pause in phone); until its layout exists, 1 (title in phone)');
+      // No list at all, an empty list, and a row with no ground excuse nothing.
+      expect(g.readWalk({ ...base, record, layouts }).state).toBe('FAIL');
+      expect(g.readWalk({ ...base, record, layouts, notOwed: [], listPath }).text).toContain('2 screens and windows with no layout of the window\'s family and no row with its ground');
+      const bare = g.readWalk({ ...base, record, layouts, notOwed: [titleRow, { screen: 'pause', window: 'phone', stands: 'always', ground: ' ' }], listPath });
+      expect(bare.state).toBe('FAIL');
+      expect(bare.text).toContain('1 row of the list with no ground, excusing nothing: pause in phone');
+      // A row past its time (the layout is in the folder now) excuses nothing: the pair is owed its still; a row
+      // of a pair that is walked is named as past and the line stays green.
+      const withLayout = (screen: string) => (screen === 'title' ? ['title_computer.json', 'title_upright_phone.json'] : files[screen] ?? []);
+      const pauseRow = { screen: 'pause', window: 'phone', stands: 'always', ground: 'no device screen: the plan, l.3' };
+      const owedNow = g.readWalk({ ...base, record, layouts: withLayout, notOwed: [titleRow, pauseRow], listPath });
+      expect(owedNow.state).toBe('FAIL');
+      expect(owedNow.text).toContain('1 screen and window with no still: title in phone');
+      expect(owedNow.text).toContain('1 row of the list past and excusing nothing');
+      const walked = g.readWalk({ ...base, record: { dist, stills: stills.filter((s) => !(s.screen === 'pause' && s.window === 'phone')), windows: families }, layouts: withLayout, notOwed: [titleRow, pauseRow, { screen: 'gone', window: 'phone', stands: 'always', ground: 'a screen that left' }], listPath });
+      expect(walked.state).toBe('PASS');
+      expect(walked.text).toContain('2 rows of the list past and excusing nothing (the pair holds a layout or a still now, or is no composed screen and window of the config): title in phone, gone in phone');
+    });
+    it('reads the committed list: every row a screen, a window of the config, how long it stands and a ground, no pair twice', () => {
+      const rows = g.walkList(read('tools/walk-not-owed.tsv')) as Record<string, string>[];
+      const config = JSON.parse(read('config/showcase.json')) as { windows: Record<string, unknown> };
+      const windowsOf = Object.keys(config.windows).filter((k) => config.windows[k] !== null && typeof config.windows[k] === 'object');
+      for (const row of rows) {
+        expect(Object.keys(row)).toEqual(['screen', 'window', 'stands', 'ground']);
+        expect(row.screen).toMatch(/^[a-z0-9_]+$/);
+        expect(windowsOf, `${row.window} is a window of config/showcase.json`).toContain(row.window);
+        expect(['always', 'until its layout exists']).toContain(row.stands);
+        expect(row.ground!.trim().length).toBeGreaterThan(0);
+      }
+      expect(new Set(rows.map((r) => `${r.screen} ${r.window}`)).size).toBe(rows.length);
+      // The list as it stands, by name: a row more is a change of this line too, and the manager is told
+      // (BUILD-33A, 6 (d)). Whether a pair of the tree lacks a row is the gate's line WALK, on the walk's record.
+      expect(rows.map((r) => `${r.screen} in ${r.window}, ${r.stands}`)).toEqual([
+        'app_icon in ipad, always', 'app_icon in phoneUpright, always', 'app_icon in phoneSideways, always',
+        'kit_swatch in ipad, always', 'kit_swatch in phoneUpright, always', 'kit_swatch in phoneSideways, always',
+        'remap_keys in phoneUpright, until its layout exists', 'remap_keys in phoneSideways, until its layout exists',
+      ]);
     });
   });
 

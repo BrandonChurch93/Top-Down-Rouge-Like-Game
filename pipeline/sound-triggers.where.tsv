@@ -315,7 +315,7 @@ weaponBeat	W072	Unbroken Charge: the lance lands and the shield answers	weaponFi
 weaponBeat	W073	Stormward Snares: a snap calls a bolt	weaponFired	snap
 weaponBeat	W074	Frostfire Maelstrom: the ice ring	weaponFired	fire
 weaponBeat	W075	Frostfire Maelstrom: a Frozen foe shatters	weaponFired	shatter
-weaponBeat	W076	The Wild Hunt: two homing arrows	weaponFired	fire
+weaponBeat	W076	The Wild Hunt: two homing arrows	weaponFired	volley
 weaponBeat	W077	The Wild Hunt: a dive marks its target	weaponFired	land
 weaponBeat	W078	Cathedral of Dawn: the star of six beams flashes	weaponFired	fire
 weaponBeat	W079	Comet Flail: the burning comet passes	weaponFired	pass

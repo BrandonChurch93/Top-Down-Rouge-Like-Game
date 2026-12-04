@@ -117,6 +117,11 @@ export interface Moment {
   readonly speed?: number | undefined;
   /** The tick it died. */
   readonly deadAt?: number | undefined;
+  /**
+   * It is held in ice (a Freeze: `it cannot move or attack`, game-plan/GAME-PLAN-systems.md l.175): it stands
+   * in one key with no motion of the code's until it thaws or dies. Absent: it is not.
+   */
+  readonly held?: boolean | undefined;
 }
 
 /** A pose: the key to show and what the code adds. */
@@ -318,6 +323,12 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
     const a = attackOf(clips, at.card);
     if (a) return attackPose(a, at.state, at.until - now, m);
   }
+  // PICK (GAME-PLAN-systems.md l.175, a frozen foe `cannot move or attack and still takes damage`; the plan
+  // names no key of a frozen body; game-plan/ENEMIES-behaviours.md l.65 freezes `a braced silhouette`): held
+  // in ice it stands in the first key of its idle, the key in which it stands, with no breath, no lean and no
+  // recoil from a hit (the hit's flash still shows). An attack it was in stands still by its own clock above
+  // (LR80: a stun moves `until` on).
+  if (at.held === true) return { clip: 'idle', key: 0, t: 0, squash: 0, tilt: 0, alpha: 1 };
   if (at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.hit.ticks) {
     const c = clips.hit, t = now - at.hitAt, back = 1 - easeOut(t / c.ticks);
     return { clip: 'hit', key: keyAt(c, t), t, squash: -sq * back, tilt: -tilt * back, alpha: 1 };

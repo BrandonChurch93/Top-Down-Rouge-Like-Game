@@ -28,7 +28,7 @@
     "left": {
       "entered": false,
       "pictures": 18,
-      "parts": 837
+      "parts": 836
     },
     "bare": {
       "entered": false,
@@ -93,19 +93,18 @@
     }
   },
   "after": {
-    "parts": 503,
+    "parts": 496,
     "pool": 856,
     "dynamicShapes": 9,
-    "pictures": 449,
-    "standIns": 7,
+    "pictures": 443,
+    "standIns": 6,
     "standInIds": [
       "level.enemy",
       "level.enemy.form",
       "level.enemy.flash",
       "level.elite.going",
       "level.shot",
-      "level.weapon.trace",
-      "level.ring"
+      "level.weapon.trace"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -125,13 +124,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door stand-in, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 149380,
-      "sha256": "ab6a2936183fe2d83943a2207e22ee926baf3f0a6b7cf78f8d6a728ccb981009"
+      "bytes": 149381,
+      "sha256": "542ad792f71b42be9af09b4f1162554f2e4e78fe80dde38a29adfc8d6e583133"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 5149291,
-      "sha256": "b0424f0af6a4664ccea5716ff81e8123b2ea8e15f824287bd9864996364da834"
+      "bytes": 5195621,
+      "sha256": "fbd9a8bbca9cc2596d75ccb1419154077b02fec244ed44124ba90c5baac23f2f"
     }
   },
   "outside": 0,

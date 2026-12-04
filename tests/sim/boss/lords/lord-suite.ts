@@ -10,6 +10,7 @@ import type { LordOwn } from '../../../../src/sim/boss/lords/index';
 import { TEST_WEAPON, enter, events, hazards, hit, lordBody, lordFixture, own, rideTo, stepLog, tick, ticks, toPhase, until, untilStep, view, warn } from './helpers';
 import type { LordFixture, StepLine } from './helpers';
 import { SHARED_PHASES, loopSeconds, take, takeWords } from './plan-lords';
+import { planLordHitMult } from './plan-balance';
 
 /** The shares of the plan's words: words of English, no numbers of the game. */
 const SHARES: Record<string, number> = { 'two thirds': 2 / 3, 'one third': 1 / 3 };
@@ -46,8 +47,8 @@ export function lasts(f: LordFixture): number {
 export function rawOf(f: LordFixture, cls: 'Hit' | 'Heavy' | 'Crushing'): number {
   const n = f.data.number;
   const level = f.state.meta.level;
-  const land = f.data.columns('lord_hit_land_mult')[`Land ${level.land}`];
-  return n(cls.toLowerCase() as 'hit') * (1 + n('level_dmg_step') * (level.level - 1)) * (1 + n('land_dmg_step') * (level.land - 1)) * (typeof land === 'number' ? land : 1);
+  // The land's factor off the plan's own lines (BALANCE.md l.254, l.263), not off the data.
+  return n(cls.toLowerCase() as 'hit') * (1 + n('level_dmg_step') * (level.level - 1)) * (1 + n('land_dmg_step') * (level.land - 1)) * planLordHitMult(level.land);
 }
 
 /** Run to the tell of a card, the rider put where `place` puts him on every tick before it. */

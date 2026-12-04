@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
 import { stepSeconds, stubRider } from '../../../src/sim/contract/index';
 import type { Enemy, Fixture, RiderModule } from '../../../src/sim/contract/index';
+import { LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId, power } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -55,6 +56,9 @@ function crowded(fx: WeaponFixture): number {
   expect(f).toBeLessThan(1);
   return f;
 }
+
+/** A leap of the Storm line's arc has no width of its own (mutation.ts, the PICK of `bolt`). */
+const NO_SIZE = 0;
 
 /** The hits a line itself sent (its direct hits and the ticks of its Bleed and Burn). */
 const sent = (fx: WeaponFixture, name: string) => fx.hits.filter((h) => h.weapon === mutationId(name));
@@ -231,6 +235,39 @@ describe('Storm', () => {
     expect(sent(three, 'storm').map((h) => h.enemyId)).toEqual([first.id, ...chain.slice(0, jumps).map((e) => e.id)]);
     expect(sent(three, 'storm').slice(1).every((h) => Math.abs(h.amount - jumpHp! * p3.P) <= Number.EPSILON * jumpHp! * p3.P)).toBe(true);
   });
+
+  it('contract 3: the arc is shown leap by leap on the tick it strikes, from the knight to the first body and from each body to the next', () => {
+    const [period, radius] = tuple('mutation_storm_stormcrest');
+    const [jumps, jumpRadius] = tuple('mutation_storm_living_lightning');
+    for (const stage of [shares.length - 1, shares.length]) {
+      const fx = line('storm', stage);
+      const pw = power(fx.state);
+      const knight = { ...fx.state.rider.pos };
+      still(fx, 0, -(radius! * pw.G) / 2);
+      for (let i = 0; i < jumps! + 1; i++) still(fx, 0, -(radius! * pw.G) / 2 - ((i + 1) * jumpRadius! * pw.G) / 2);
+      const ids = new Set<number>();
+      let leapt = 0;
+      // Two periods: two arcs, each on its own tick.
+      for (let i = 0; i < fx.ctx.ticks(period!) * 2 + 1; i++) {
+        const before = sent(fx, 'storm').length;
+        run(fx, 1);
+        const tick = fx.state.clock.tick - 1;
+        const struck = sent(fx, 'storm').slice(before).map((h) => fx.state.enemies.find((e) => e.id === h.enemyId)!.pos);
+        const leaps = fx.state.shapes.filter((s) => s.weapon === mutationId('storm') && s.shape.kind === 'capsule');
+        expect(leaps.length).toBe(struck.length);
+        leaps.forEach((s, n) => {
+          const leaves = n === 0 ? knight : struck[n - 1]!;
+          expect({ slot: s.slot, form: s.form, from: s.from, until: s.until, phase: s.phase, flight: s.flight }).toEqual({ slot: LINE_SLOT, form: 'base', from: tick, until: tick, phase: 'live', flight: undefined });
+          expect(s.shape).toEqual({ kind: 'capsule', x0: leaves.x, y0: leaves.y, x1: struck[n]!.x, y1: struck[n]!.y, r: NO_SIZE });
+          ids.add(s.id);
+        });
+        leapt += leaps.length;
+      }
+      // The first hit alone at the stage before the last; the first hit and every jump at the last.
+      expect(leapt).toBe((stage === shares.length ? 1 + jumps! : 1) * 2);
+      expect(ids.size).toBe(leapt);
+    }
+  });
 });
 
 describe('a mutation\'s marks and controls under the shared clip f (BLD l.171, l.172)', () => {
@@ -381,6 +418,36 @@ describe('Holy', () => {
     expect(flash.map((h) => h.enemyId)).toEqual([elite.id, ...others.slice(1).map((e) => e.id)]);
     expect(flash[0]!.amount).toBeCloseTo(hp! * pw.P * (1 + settingNumber('status_smite_bonus')));
     expect(flash[1]!.amount).toBeCloseTo(hp! * pw.P);
+  });
+
+  it('contract 3: the flash is shown on each body it strikes, on the tick of the strike alone, as wide as the body is to a hit', () => {
+    const [period, most] = tuple('mutation_holy_radiant_glory');
+    const fx = line('holy', shares.length);
+    const far = fx.state.view.h / 2 - settingNumber('aim_view_margin_L');
+    const size = settingNumber('rider_body_radius_L');
+    const elite = still(fx, 0, far, 'elite');
+    // A body with a size of its own, and more plain bodies than a flash strikes, each at its own place.
+    elite.hurtRadius = size;
+    for (let i = 0; i < most! + 1; i++) still(fx, i * size, -far);
+    const ids = new Set<number>();
+    let flashed = 0;
+    // Two periods: two flashes, each on its own tick.
+    for (let i = 0; i < fx.ctx.ticks(period!) * 2 + 1; i++) {
+      const before = sent(fx, 'holy').length;
+      run(fx, 1);
+      const tick = fx.state.clock.tick - 1;
+      const struck = sent(fx, 'holy').slice(before).map((h) => fx.state.enemies.find((e) => e.id === h.enemyId)!);
+      const marks = fx.state.shapes.filter((s) => s.weapon === mutationId('holy') && s.shape.kind === 'circle');
+      expect(marks.map((s) => s.shape)).toEqual(struck.map((e) => ({ kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.hurtRadius })));
+      for (const s of marks) {
+        expect({ slot: s.slot, form: s.form, from: s.from, until: s.until, phase: s.phase, flight: s.flight }).toEqual({ slot: LINE_SLOT, form: 'base', from: tick, until: tick, phase: 'live', flight: undefined });
+        ids.add(s.id);
+      }
+      if (struck.length > 0) expect(struck[0]!.id).toBe(elite.id);
+      flashed += marks.length;
+    }
+    expect(flashed).toBe(most! * 2);
+    expect(ids.size).toBe(flashed);
   });
 });
 

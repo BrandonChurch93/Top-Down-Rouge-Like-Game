@@ -35,6 +35,60 @@
       "from": "original/t2_rider.png"
     },
     {
+      "name": "fall-1",
+      "file": "keys/fall-1.png",
+      "anchor": [
+        703.5,
+        806.37
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
+      "name": "edge-fall-1",
+      "file": "edge/fall-1.png",
+      "anchor": [
+        703.5,
+        806.37
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
+      "name": "flash-fall-1",
+      "file": "flash/fall-1.png",
+      "anchor": [
+        703.5,
+        806.37
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
+      "name": "fall-2",
+      "file": "keys/fall-2.png",
+      "anchor": [
+        716.63,
+        285.42
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
+      "name": "edge-fall-2",
+      "file": "edge/fall-2.png",
+      "anchor": [
+        716.63,
+        285.42
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
+      "name": "flash-fall-2",
+      "file": "flash/fall-2.png",
+      "anchor": [
+        716.63,
+        285.42
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
       "name": "cape-1",
       "file": "keys/cape-1.png",
       "anchor": [

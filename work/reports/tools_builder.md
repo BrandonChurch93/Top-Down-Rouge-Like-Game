@@ -1,5 +1,224 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## TEST LIMITS (Dec 3, 2026, 4:30 PM MT): every long test of tests/tools names its limit
+
+The lead's mail of 4:18 PM MT: tests/tools/picture-helpers.test.ts "writes files that carry nothing of where
+they came from, and the key apart" ran 7,566 ms against vitest's 5,000 ms in the mapper's whole run on
+trial/t34, a run that was not alone (alone 1,163 ms); each long test is to name its limit.
+
+What was read: the times of every test of tests/tools in a whole npm test that ran alone (the scratch of
+trial/t34 5e001e6f + 494b6e08, 707 files green, below). Nine tests took 350 ms or more; the two that fell took
+675 and 1,163 ms alone, so everything from about a third of a second up is held as long. All nine have a named
+limit now, a minute each, its ground in a comment above the constant; no expect moved.
+
+| file | constant | tests | why they are long | in the whole run alone |
+| --- | --- | --- | --- | --- |
+| parts.test.ts (494b6e08) | SCRIPT_LIMIT_MS | 2 | start pipeline/parts.mjs five and three times | 997, 887 ms |
+| picture-helpers.test.ts | SCRIPT_LIMIT_MS | 5 | start crops, sheet, seq, pack as processes | 1,916, 1,320, 883, 645, 517 ms |
+| gate.test.ts | SCRIPT_LIMIT_MS | 1 | starts tools/gate.mjs once | 647 ms |
+| config-level.test.ts | ENV_LIMIT_MS | 1 | makes the tools' whole env of the repo | 1,760 ms |
+
+- MEASURED on this rev: `npx vitest run` of the four files, 4 files, 83 passed, 0 failed; `npx tsc --noEmit` exit 0.
+- tests/ui/paint-clip.test.ts (5,834 ms in the data agent's whole run on t33d; 3,197 ms in my whole run alone)
+  is not mine: work/reports/screens_helper_3.md names it as that agent's, with src/ui/paint.ts lent for PAINT.
+- No PICK.
+
+### The whole run of 494b6e08 on trial/t34's tip (MEASURED, alone, niced)
+
+Scratch 708c40dd, never pushed: parents trial/t34 5e001e6f and agent/gate 494b6e08. `npx tsc --noEmit` exit 0;
+`npm test` exit 0, 3:59:54 to 4:18:03 PM MT: 707 files passed, 0 failed; 10,892 tests, 10,833 passed (1 of them
+an expected fail), 0 failed, 46 skipped, 13 todo; 1,088.7 s. `npm run build` exit 0: dist 3,338 files,
+93,543,785 bytes. The first run's test of parts.test.ts took 997 ms in it.
+
+## PARTS TEST LIMIT (Dec 3, 2026, 3:59 PM MT): a named limit for the tests that run pipeline/parts.mjs
+
+The lead's mail of 3:40 PM MT: tests/tools/parts.test.ts "writes the first run's list by --first-run alone" ran
+7,119 ms against vitest's 5,000 ms in the second boss agent's whole run under load (alone 675 ms, 17 of 17).
+
+- tests/tools/parts.test.ts: `SCRIPT_LIMIT_MS = 60 * 1000`, with its ground in the comment above it, as
+  tests/sim/boss/wayout.test.ts names `SEARCH_LIMIT_MS`. It is handed to the two tests that start
+  pipeline/parts.mjs as a process of its own: the first run's (five starts) and the one of `--state` (three
+  starts), which has the same cause and would be the next to fall. No expect moved.
+- It is a test's time limit, no number of the game; a minute is a time no run came near, so it only keeps a
+  hanging script from holding the whole run.
+- MEASURED on this rev: `npx vitest run tests/tools/parts.test.ts` 1 file, 17 passed, 0 failed; `npx tsc --noEmit` exit 0.
+- No PICK.
+
+### Walk and lands on the two mains since the gate (MEASURED, my machine, niced, nothing beside them)
+
+| main | my sha | build | dist | walk | lands |
+| --- | --- | --- | --- | --- | --- |
+| 3717e06c (T32 and the kit) | ccb0ea0d | exit 0 | 2,911 files, 77,475,610 bytes, sha256 e45e0606c9a212bf... | exit 0, 932 stills, 47 of 47 screens, 4 windows, 0 failed | exit 0, 8 of 8, 3:26:47 to 3:37:52 PM MT |
+| f7c9f80a (T33D) | 924c37b9 | exit 0 | 3,302 files, 93,183,625 bytes, sha256 a96c21a23a1386695bfc498bc06c992f0d064ed9227a6daff918bcdb2329d96c | exit 0, 1,027 stills, 47 of 47 screens, 4 windows, 0 failed | exit 0, 8 of 8, 3:48:00 to 3:57:58 PM MT |
+
+On f7c9f80a's record the gate's WALK line, read by `readWalk` with tools/walk-not-owed.tsv: PASS, 180 of 180
+screens and windows, the 8 not owed each by its row (always 6, until its layout exists 2). Its red control on
+the same record: the list less its last row gives FAIL, 180 of 181; no list gives FAIL, 180 of 188.
+LA7's land ends on victory/victory_unopened_chests, the seven others on victory/victory_first_clear.
+
+NOT DONE: `node tools/playproof.mjs --gate 2` (the nine pairs) on f7c9f80a; the gate again, which waits for
+the main that t34 lands (the lead's order of 3:30 PM MT).
+
+## GATE T31 (Dec 3, 2026, 3:20 PM MT): the Phase 2 gate, whole, on T31's main
+
+`npm run gate -- --phase 2` on agent/gate 8d4ff261 (GATE ORDER; it holds origin/main 34a176cf, which is
+T31's 2b954df4 and the kit's landing 32), on my machine (4 cores), niced. MEASURED: exit 1, 11:50:12 AM to
+3:16:52 PM MT. 37 lines: 30 PASS, 4 FAIL, 2 NOT BUILT, 0 NOT GREEN, 1 NOT DUE.
+
+What stood beside it, said plainly: the four commands of the levels' ride were held (SIGSTOP) from 1:52:19 to
+2:20:26 PM MT, 1,687 s, while the lead's whole npm test of trial/t33d ran alone, and went on after; the
+ride's "6658.4 s of wall time" holds that pause. The whole npm test of WALK LIST (f9c6cc54) ran beside M5
+from 2:22 to 2:42 PM MT; M5's one fault is the committed table's data hash, not a time.
+
+### Before the gate, on the same build (MEASURED)
+
+- `npm run build` exit 0: dist 2,782 files, 73,300,850 bytes, sha256 46aa29248b8c944364e7c63db511b7ec95716bc52a093c8972571c2cbfc248d3.
+- `node tools/walk.mjs` exit 0: 894 stills of 47 of 47 composed screens in 4 windows, 0 failed.
+- `node tools/playproof.mjs --gate 2` exit 0, 11:15 to 11:40 AM MT: 9 of 9 pairs to the results with the
+  headless replay equal, 162 stills, 1,535 s, drawing software (SwiftShader); record
+  out/work/playproof/phase-2.json of this clone (out/ is not committed; sent to the lead with two stills).
+- `node tools/playproof.mjs --lands` exit 0, 11:40 to 11:50 AM MT: 8 of 8 lands ridden whole.
+
+### The 37 lines, FAIL and NOT BUILT first
+
+| Line | State | Owner | Measure and command (the line as printed, cut at 330 characters; whole in out/work/gate/phase-2.log) |
+|---|---|---|---|
+| M5 | FAIL | the riders (H) | npm run bots -- --check exit code 1; level LA1.1: 60 rides at commit 8d4ff261ef31b8351ecffdbb1b730de08270574a, data 9572e63225dc, table bots/out/LA1.1.md; rides 60; reached an end with no error 60 (58 clear, 2 death); replays of the run that play again exactly 60 of 60 (40 distinct files played once; 20 are copies, byte for ... |
+| M9 | FAIL | the enemies (D): the 7 land rules | 195 tests of npm test in tests/sim/boss/lords/m9-early.test.ts, tests/sim/boss/lords/m9-late.test.ts, tests/sim/boss/m9-roles.test.ts, tests/sim/boss/m9.test.ts and 2 more: 195 passed; M9: the roles' cards (Marksman, Bombardier, Skylord, Warlord, Runner): with a ground mark 58 (the plan's 58), without 2 (the plan's 2); 60 cards ... |
+| LEVELS | FAIL | the riders (H2) | npm run levels -- --out out/work/bots/levels.md exit code 1; 79 of the 80 levels of the data ridden to the level's own end in every ride; 0 ended another way, named; record out/work/bots/levels.json, committed table bots/out/levels.md; 2 faults: 1 level not built, the ride throws: LA1.6 (Seed 0: the run reached no end in 288000 ... |
+| JUDGED | FAIL | the lead; the views' builders and riders | kit/PROGRESS.md, Judged list: none; config/showcase.json: 70 views of the 14 units other than the film, 9 set with seed, level, second and window, 9 with a committed replay that passes M4; 2 faults: kit/PROGRESS.md, Judged list, reads none, 61 views not set: land-1.still1 (seed, level, second), land-1.still2 (seed, level, ... |
+| M12.14 | NOT BUILT | the lead (Phase 4) | not built: seam 14 (game-plan/STORES.md l.181: "The icon exists at 1024 px square with no transparency"): proof none. Owner: the lead (a picture: Phase 4); the plan asks: the file. |
+| FLOOR | NOT BUILT | the marks' painter (Q6) and LA2's floor | not built for LA2: the plan asks the screen on it and the list holds no pair of its (a land comes into the list when its painted floor is on main); 2 pairs of src/world/marks/dev/screens.json, 2 measured, 2 passed (the plan's screen, game-plan/GAME-PLAN-settings.md l.148: the 10th percentile at least 3:1 in colour and in grey, ... |
+| M12.15 | NOT DUE | the film | seam 15 (game-plan/STORES.md l.182: "When the film is recorded, captures of real play are also taken at the stores' sizes"): proof none yet; it is Phase 6's; the plan asks: the files at the sizes of section 9. |
+| M1 | PASS |  | npm run build exit code 0 (9.7 s); npm test exit code 0 (962.3 s, 9138 tests passed); at commit 8d4ff261e, working tree clean; the approved pictures: all 172 hashes equal references/approved/MANIFEST.sha256; log out/work/gate/phase-2.log |
+| M2 | PASS |  | npm run parts -- --check exit code 0; parts/PARTS.json: 2310 parts, and 27 lines kept of parts the data no longer names (marked gone, counted apart) beside the data's 2310 (by kind, register beside data: armour 19/19, attack 87/87, banner 13/13, body 176/176, card_frame 7/7, dye 24/24, evolved_form 18/18, field_chest 2/2, film ... |
+| M3 | PASS |  | npm run data exit code 0 (28.8 s); settings read 1230; settings that differ from the plan plus the overrides 0; rows of pipeline/OVERRIDES.tsv 4; the first tests (the plan's five check scripts and the data against them) 141 passed, 0 failed; src/data/ as committed equals what the run made |
+| M4 | PASS |  | 6 committed replays; npm run replay exit code 0; node tools/determinism.mjs --replays-only exit code 0; the same end at 30, 60, 120 pictures a second; the end hashes of two plays of each, on rules loaded afresh: replays/la1-1-all-seed-0.json d2ec8204e63d40ea = d2ec8204e63d40ea; replays/la1-1-none-seed-0.json f4e3844dc8fc9a4d = ... |
+| M6 | PASS |  | the test scene, frames 0 to 119, highest count of enemies alive beside the cap: wide 1920x1080 450 of 450 (row computer, event cap; ordinary 300); ipad 2048x1536 300 of 300 (row ipad, event cap; ordinary 220); phoneUpright 1179x2556 220 of 220 (row phone, event cap; ordinary 150); phoneSideways 2556x1179 220 of 220 (row phone, ... |
+| M7 | PASS |  | 47 tests of npm test in tests/ui/fit.test.ts: 47 passed; M7: 47 screens, 2692 layouts, 65058 words measured; keys drawn 494; keys not in the text file 0; keys that do not fit 0; ids the build cannot name 0; the plan's check of record, on a copy under out/work/gate/m7 (nothing is written in research/): python3 -m ... |
+| M8 | PASS |  | 49 tests of npm test in tests/ui/touch.test.ts: 49 passed; M8: touch things tested ipad 5273, sideways_phone 4433, upright_phone 4338 (14044 in all); miss 0 |
+| M10 | PASS |  | 669 of the 1356 cues of the list fired at least once across 320 rides (out/work/bots/levels.json); 687 not reached, named in the log (the first: M002, M003, M013, M014 and 683 more); 0 fired that the list does not name |
+| M11 | PASS |  | 57 tests of npm test in tests/app/save/export-code.test.ts, tests/app/save/saves.test.ts, tests/app/save/tabs.test.ts: 57 passed |
+| M12.1 | PASS |  | seam 1 (game-plan/STORES.md l.168: "Every file ships with the game and is loaded by a relative path"): proof npm run hostcheck -- --no-build exit code 0 (the search of the built site for an outside address and the check that every path it loads is relative and in the site; the play itself is M6 and PLAY of this gate, in a ... |
+| M12.2 | PASS |  | seam 2 (game-plan/STORES.md l.169: "The total size is tracked and stays under 200 MB"): proof npm run hostcheck -- --no-build exit code 0 (the size lines of the plan, each beside the measured size of dist/; where the data holds no number the command says so and does not fail); the plan asks: a size line in every build's report. |
+| M12.3 | PASS |  | seam 3 (game-plan/STORES.md l.170: "One doorway for saving, and it waits for an answer"): proof tests/app/save/saves.test.ts (4 tests of npm test, 4 passed); the plan asks: a test that swaps a slow fake store behind the doorway and the game still saves and loads. |
+| M12.4 | PASS |  | seam 4 (game-plan/STORES.md l.171: "One doorway for the phone"): proof tests/doorways/phone.test.ts (1 test of npm test, 1 passed); the plan asks: a list of the doorway's calls, and a test in which each answers no and the game goes on. |
+| M12.5 | PASS |  | seam 5 (game-plan/STORES.md l.172: "The build setting `packs` is off in the showcase build"): proof tests/packs/off-build.test.ts (1 test of npm test, 1 passed); the plan asks: the test `packs_off_build_holds_no_purchase_code` (`PACKS.md` section 2), run on the showcase build. |
+| M12.6 | PASS |  | seam 6 (game-plan/STORES.md l.173: "The simulation is apart from the drawing and plays right at 30, 60 and 120 pictures a second"): proof the line M4 of this gate, which reads PASS (every committed replay played at the three rates by npm run replay); the plan asks: the same recorded run, played at the three speeds, ends with ... |
+| M12.7 | PASS |  | seam 7 (game-plan/STORES.md l.174: "WebGL 2 is the base"): proof tests/core/context.test.ts (10 tests of npm test, 10 passed); and node tests/doorways/lost-context-check.mjs exit code 0 (the owner's check on the built site in the headless browser: its last line reads `lost-context: PASS` and it exits 0 only then (his mail of ... |
+| M12.8 | PASS |  | seam 8 (game-plan/STORES.md l.175: "Sprite sheets are 4096 px a side at most, loaded per land and released"): proof tests/doorways/picture-memory.test.ts (1 test of npm test, 1 passed); and pipeline/PICTURE-MEMORY.tsv (the list made by `node src/app/doorways/picture-memory.mjs` (its `--check` holds it); beside it the test ... |
+| M12.9 | PASS |  | seam 9 (game-plan/STORES.md l.176: "Sound"): proof tests/sound/engine.test.ts (1 test of npm test, 1 passed); the plan asks: a test that covers the screen and uncovers it, with the sound back. |
+| M12.10 | PASS |  | seam 10 (game-plan/STORES.md l.177: "Layout"): proof tests/app/store-seams.test.ts (25 tests of npm test, 25 passed); the plan asks: the four shapes with safe areas forced to test values. |
+| M12.11 | PASS |  | seam 11 (game-plan/STORES.md l.178: "Input"): proof tests/app/store-seams.test.ts (5 tests of npm test, 5 passed); the plan asks: the input test on touch and on a controller. |
+| M12.12 | PASS |  | seam 12 (game-plan/STORES.md l.179: "When the page is hidden the game pauses and saves"): proof tests/app/save/saves.test.ts (2 tests of npm test, 2 passed); and node tests/app/save/hidden-page-check.mjs exit code 0 (the browser's own visibilitychange in a real browser on its own storage, started with no playwright in between ... |
+| M12.13 | PASS |  | seam 13 (game-plan/STORES.md l.180: "Rights"): proof tests/doorways/rights.test.ts (1 test of npm test, 1 passed); the plan asks: the ledger file has a row for every file that ships. |
+| M12.16 | PASS |  | seam 16 (game-plan/STORES.md l.183: "Words"): proof tests/doorways/app-wordings.test.ts (1 test of npm test, 1 passed); and node src/app/doorways/touch-wordings.mjs exit code 0 (the owner's search of the text file for strings that name keys, the mouse, a tab or the browser with no touch and app wording; it exits 0 when every ... |
+| M12.17 | PASS |  | seam 17 (game-plan/STORES.md l.184: "The run save carries `extra_try_used` from day one, false when the Ride starts"): proof tests/app/save/saves.test.ts, tests/sim/rider/rise.test.ts (10 tests of npm test, 10 passed); the plan asks: a test that calls the routine with each source and gets the same rise. |
+| M13 | PASS |  | 29 tests named by game-plan/PACKS.md, section 12: on the showcase build (npm test) 1 green (packs_off_build_holds_no_purchase_code); on the proof build (npm run packs, exit code 0) 28 green of 28 |
+| M15 | PASS |  | largest tracked file assets-src/body-la1-gargoyle-hound/proof/Dusk Knight - Gargoyle Hound and Boar Raider in the level wide with their attacks 5 seconds - 1920x1080.mp4 at 11.665 MiB against repo.maxFileMb 50; 7363 of 61068 tracked files are checked out and were sized (53705 are not checked out in this sparse clone: their ... |
+| WALK | PASS |  | 180 of 180 screens and windows with every still kept: the 47 composed screens of src/ui/layouts/ in the 4 windows (wide, ipad, phoneUpright, phoneSideways), on this build; 8 not composed for the window, no layout of its family in the screen's folder, and not owed: app_icon in ipad, app_icon in phoneUpright, app_icon in ... |
+| PLAY | PASS |  | the record out/work/playproof/phase-2.json is of this build (commit 8d4ff261ef31b8351ecffdbb1b730de08270574a): the sum of dist/ (tools/lib/dist-sum.mjs) of the fresh build: 2782 files, 73300850 bytes, sha256 46aa29248b8c944364e7c63db511b7ec95716bc52a093c8972571c2cbfc248d3; 9 of 9 pairs passed from Main to the results with the ... |
+| LANDS | PASS |  | 8 of the 8 lands of the data ridden whole on this build (LA1 LA1.1 clear; LA2 LA2.1 clear; LA3 LA3.1 clear; LA4 LA4.1 clear; LA5 LA5.1 clear; LA6 LA6.1 clear; LA7 LA7.1 clear; LA8 LA8.1 clear); record out/work/playproof/lands.json |
+| MARKS | PASS |  | 229 pictures read (229 named by a row of ASSETS.md); 178 with a block, 178 of them whole, of their file and signed under the certificate they carry (no root is held: who holds the certificate is not checked); 58 of 58 shipped files traced to marked originals or to code; the refused model: seedream_5; record ... |
+
+### M1's counts and M9's count
+
+- M1 (out/work/gate/phase-2-tests.json): 595 files, 0 failed files; 9,138 passed, 0 failed, 46 skipped,
+  15 todo (9,199); 962.3 s.
+- M9: 195 tests passed. The printed lines: roles 58 and 2 (60 cards); the bosses' loop 44 and 0; the
+  enemies' hands 23 and 7 (30); the elites 23 and 9 (32); the lords of lands 5 to 8, 28 and 2 (30); the
+  lords of lands 1 to 4, 23 and 2 (25). Sum: 199 with a mark, 22 with none, 221 of the list's 228 (203 and
+  25). 7 short, 4 with a mark and 3 with none. STATED, not measured here: they are the 7 land rules of the
+  set `behaviours` (41 on the list), which the rev LAND RULES 7-8 of the enemies carries (it rides t33d).
+- LEVELS: 320 rides, 319 to the level's own end, 1 throws: LA1.6 in phoneUpright, seed 0, "the run reached
+  no end in 288000 calls of step() (wave clock 600 s, phase live)", bots/play.ts l.84. The committed table
+  bots/out/levels.md is T28's: 25 of its lines are not this run's (24 read not built there and reach their
+  end now; LA1.6 the other way).
+
+### Against the gate of T29 (8f201431, 7:53 to 9:02 AM MT)
+
+FAIL 8 to 4, NOT BUILT 7 to 2, NOT GREEN 2 to 0, PASS 19 to 30. Green now and red then: M4, M12.1, M12.2,
+M12.6, M12.7, WALK (FAIL then); M6, M10, M12.17 (NOT BUILT then); PLAY, LANDS (NOT GREEN then). LEVELS and
+JUDGED went from NOT BUILT to FAIL: both are built now and each has faults of its own.
+
+### What went before it today (MEASURED where a command is named)
+
+- GATE PLAY RECORD 8344f6c1: `--play-record <file>` (a record of the nine pairs played elsewhere; its dist
+  sum must equal the fresh build's; the stills are said as kept where it was played). 1 PICK. In t33d.
+- GATE ORDER 8d4ff261: the ride of the levels stands before M5, so a gate rides them once. 1 PICK. In t33d.
+  This gate: M5's command found the record of this tree's src/ and did not ride again.
+- The gate on main 261d92f5 (8344f6c1, with the lead's record of nine pairs): started 9:54:43 AM, stopped by
+  me at 11:10 AM for T31, unfinished: M1 to M4 PASS printed; PLAY read NOT GREEN beside it (the lead's sum
+  07da13f19ca0 against this clone's 8ae588436085).
+- For the lead, 1:52 to 2:20 PM MT, in a clean worktree: trial/t33c c50ac05f stopped 547 files in (its
+  only reds the three known of tests/ui); trial/t33d 50d5c2e4: tsc exit 0, whole npm test exit 0, 656 files,
+  10,130 passed, 0 failed, 1 expected fail, 46 skipped, 14 todo, 1,094 s.
+- Disk: 4.2 GB free of 25 GB after the two worktrees were removed; never under 1 GB (lowest read 1.7 GB).
+
+### NOT DONE
+
+The gate on the newest main. `pictureMemoryPeakBytes` in tools/probe.mjs (carried).
+
+## WALK LIST (Dec 3, 2026, 2:25 PM MT): the eight by name, and a ninth turns the gate's WALK red
+
+The manager's BUILD-33A of Dec 3, 2026, 1:19 PM MT, point 6 (d): "The eight are a list by name. A ninth pair
+of screen and window with no layout turns the walk red until it is on the list with its ground; the rule
+alone excuses nothing. Tell me when the list grows."
+
+### What it holds
+
+- `tools/walk-not-owed.tsv`, new: one row a pair, tab-separated: `screen` (the folder of src/ui/layouts/),
+  `window` (the window of config/showcase.json), `stands` (`always` or `until its layout exists`), `ground`.
+  The eight rows as the file has them:
+  app_icon ipad, app_icon phoneUpright, app_icon phoneSideways, kit_swatch ipad, kit_swatch phoneUpright,
+  kit_swatch phoneSideways (each `always`: no device screen, game-plan/SCREENS-menus.md l.614 and
+  game-plan/LEAD-RULINGS.md l.669, LR510; BUILD-33A, 6 (a)); remap_keys phoneUpright, remap_keys phoneSideways
+  (each `until its layout exists`: owed on a phone while a keyboard or a controller is attached,
+  game-plan/GAME-PLAN-settings.md l.55; the build's own layout in the form Settings has on that phone,
+  game-plan/rulings/LR489.md l.77 and l.37, is not made yet; BUILD-33A, 6 (b) and (c)).
+  MEASURED (git show of the tree, `sed -n <line>p`, `rg`): the quoted words stand at SCREENS-menus.md l.614,
+  LEAD-RULINGS.md l.668 and l.669, GAME-PLAN-settings.md l.55, rulings/LR489.md l.37 and l.77.
+- `tools/lib/gate2.mjs`, `readWalk`: a pair with no still and no layout of the window's family is not owed
+  only where a row of the list names it with a ground; any other pair reads FAIL, named, with the words
+  "the rule alone excuses nothing". The rows are said by how long they stand. No list, an empty list and a
+  row with no ground excuse nothing. `walkList` reads the file as the seams' ledger is read.
+- `tools/gate.mjs`: the line WALK hands the list in (`P.walk.list`); the log keeps its rows.
+- `tools/GATE-2.md`: the row of WALK says the same.
+- `tests/tools/gate2.test.ts`: three tests for two. The rule with the list; the red control (one pair more
+  with no layout and no row: FAIL, named; with its row: PASS; no list, an empty list, a row with no ground:
+  FAIL; a row past its time); the committed list read whole (its columns, a window of the config, how long
+  it stands, a ground, no pair twice, the eight names in order).
+
+### PICK (1, tools/lib/gate2.mjs, `readWalk`)
+
+BUILD-33A, 6 (c) and (d), say when a row stands and not what a row past its time does. A row whose pair
+holds a layout now (or a still, or that names no composed screen or window of the config) excuses nothing
+and is named in the line as past; it does not turn the line red by itself, so that the hand that composes
+the layout is not held by this list. The pair is then owed its still as every composed one. Easy to undo:
+`past` in `readWalk`.
+
+### Where the red is, and where it is not (a question, with my pick)
+
+The red is the gate's line WALK, read on the walk's record. `tools/walk.mjs` is the capture's and is not
+changed: its own exit does not know the list. `npm test` does not turn red on a ninth pair of the tree
+either: a new screen of another hand with no phone layout would then stop a trial on a thing that wants the
+manager's word, not a cure. My pick: the gate's line alone. If the trial is to stop on it too, it is one
+test more over the folders and src/ui/window-rule.ts.
+
+### MEASURED
+
+- The gate's reader on the walk's record of the build of 8d4ff261 (dist sum 46aa29248b8c, 894 stills),
+  `node /tmp/g/walk-read-w6.mjs`: with the list, "WALK PASS 180 of 180 screens and windows with every still
+  kept: ... 8 not composed for the window, no layout of its family in the screen's folder, and not owed, each
+  by its row of tools/walk-not-owed.tsv: always, 6 (app_icon in ipad, app_icon in phoneUpright, app_icon in
+  phoneSideways, kit_swatch in ipad, kit_swatch in phoneUpright, kit_swatch in phoneSideways); until its
+  layout exists, 2 (remap_keys in phoneUpright, remap_keys in phoneSideways)". With the list less its last
+  row: "WALK FAIL 180 of 181 ...; 1 fault: 1 screen and window with no layout of the window's family and no
+  row with its ground in tools/walk-not-owed.tsv: remap_keys in phoneSideways (the rule alone excuses
+  nothing: ...)". With no list: "WALK FAIL 180 of 188", the eight named.
+- The whole npm test, tsc and the build of the rev: in the mail and in the section above this one when it
+  is written; a rev is not mailed red.
+
 ## GATE WALK and SEAMS ROWS (Dec 3, 2026, 9:33 AM MT), on main d2f4fe5b (T30 LANDED)
 
 Three commits on agent/gate over GATE T29 971330f2: 5378dddc (the WALK mend and its tests), the merge of

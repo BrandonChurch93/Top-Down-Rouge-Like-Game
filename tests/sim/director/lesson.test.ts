@@ -9,7 +9,7 @@ import type { Enemy, State } from '../../../src/sim/contract/index';
 import { minutePlan, profilesByMinute, taughtBodies } from '../../../src/sim/director/index';
 import { SWEEP_ROLE, sweepBody } from '../../../src/sim/director/sweep';
 import { warningBudget } from '../../../src/sim/enemies/index';
-import { makeBed, mine } from './driver';
+import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
 
 /** The seed of the ride the lead names (its order of 5:32 AM MT): a seed is no number of the game. */
@@ -154,7 +154,7 @@ describe('the note of the first tell', () => {
     });
     expect(tells).toBeGreaterThan(0);
     expect(bagOf(state).lessonTold).toBeUndefined();
-  });
+  }, RIDE_LIMIT_MS);
 
   it('a beat that begins anew holds no note of the beat before', () => {
     const { bed, minute, beat } = atBeat();
@@ -171,7 +171,7 @@ describe('the note of the first tell', () => {
     expect(bagOf(state).lessonUntil).toBe(state.clock.tick + beat);
     expect(bagOf(state).lessonUntil).toBeGreaterThan(until);
     expect(bagOf(state).lessonTold).toBeUndefined();
-  });
+  }, RIDE_LIMIT_MS);
 });
 
 describe('the event-only lesson (l.648)', () => {
@@ -208,5 +208,5 @@ describe('the event-only lesson (l.648)', () => {
     expect(bag!.lessonRole).toBe(SWEEP_ROLE);
     expect(bag!.lessonTold).toBeUndefined();
     expect(bag!.lessonUntil - formed).toBe(bed.sim.ctx.ticks(proseNumber('lesson_beat_s')));
-  });
+  }, RIDE_LIMIT_MS);
 });

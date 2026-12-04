@@ -35,7 +35,10 @@
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { addHazard } from '../contract/index';
 import type { BossFight, State, Tick } from '../contract/index';
+import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
+import { laneAway, laneBox, laneOfMark, laneTold } from './lane';
+import type { Lane } from './lane';
 import { laySignOwn, signOwn } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -48,8 +51,8 @@ const SMASH = 'smash';
 /** The name its hazard carries. */
 const NAME = 'Cracked Step Plates';
 
-/** A lane on the floor: the Charge's own mark. */
-export type Lane = { x0: number; y0: number; x1: number; y1: number; r: number };
+/** A lane on the floor: the Charge's own, its card's rectangle (lane.ts: the two ends of its middle line and its half width). */
+export type { Lane };
 
 export type Crack = Lane & {
   id: number;
@@ -79,15 +82,12 @@ export function platesOwn(fight: BossFight): PlatesOwn {
   return signOwn<PlatesOwn>(fight, CRACKED_STEP_PLATES_KEY);
 }
 
-/** The square of the distance from a point to a lane's middle line. */
-function awaySq(lane: Lane, x: number, y: number): number {
-  const dx = lane.x1 - lane.x0;
-  const dy = lane.y1 - lane.y0;
-  const long = dx * dx + dy * dy;
-  const t = long === 0 ? 0 : Math.max(0, Math.min(1, ((x - lane.x0) * dx + (y - lane.y0) * dy) / long));
-  const px = lane.x0 + dx * t - x;
-  const py = lane.y0 + dy * t - y;
-  return px * px + py * py;
+/**
+ * True where a ring lies over a plate at all (the pick at the Smash's lock, below): the plate is its lane's
+ * rectangle, square-ended (the manager's ruling BUILD-36: the card binds), and no round end past it.
+ */
+export function underRing(lane: Lane, ring: { x: number; y: number; r: number }): boolean {
+  return laneAway(lane, ring.x, ring.y) < ring.r;
 }
 
 /** Cracked Step Plates, for the frame of the Breaker. */
@@ -106,14 +106,10 @@ export function crackedStepPlates(): BreakerSignature {
         const own = platesOwn(fight);
         own.broke = false;
         for (const c of own.cracks) c.flash = false;
-        if (now.attack === CHARGE && mark.shape.kind === 'capsule') {
-          // "Every Magma Rush (B1) leaves its lane" (l.28): the lane as it is told. The runs of a Twin
-          // Charge are card B4's and leave none.
-          const { x0, y0, x1, y1, r } = mark.shape;
-          own.lane = { x0, y0, x1, y1, r };
-          return;
-        }
-        own.lane = null;
+        // "Every Magma Rush (B1) leaves its lane" (l.28): the lane as it is told, the card's rectangle its
+        // mark carries (lane.ts). The runs of a Twin Charge are card B4's and leave none.
+        own.lane = now.attack === CHARGE ? laneOfMark(mark) : null;
+        if (own.lane !== null) return;
         if (now.attack !== SMASH || mark.shape.kind !== 'circle') return;
         // PICK (l.29 "Riding onto a cooled step plate baits Column Crush (B2) onto it" gives the Smash no
         // rule of choice or of aim of its own, and l.28 "the cooled step plate under the 2 L Landing ring"
@@ -127,10 +123,7 @@ export function crackedStepPlates(): BreakerSignature {
         // not shatter, so that nothing shatters unshown.
         const ring = mark.shape;
         const tick = state.clock.tick;
-        for (const c of own.cracks) {
-          const reach = ring.r + c.r;
-          c.flash = tick >= c.cooledAt && awaySq(c, ring.x, ring.y) < reach * reach;
-        }
+        for (const c of own.cracks) c.flash = tick >= c.cooledAt && underRing(c, ring);
       },
       struck(state, ctx, fight, boss, now) {
         const own = platesOwn(fight);
@@ -143,10 +136,19 @@ export function crackedStepPlates(): BreakerSignature {
           const lane = own.lane;
           const hazard = own.calm ? -1 : addHazard(state, {
             ownerId: boss.id, owner: 'boss', attack: NAME, class: 'Graze', phase: 'live',
-            shape: { kind: 'capsule', x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, r: lane.r },
+            // "nothing of a lane hurts beyond its card's rectangle" (the ruling BUILD-36, point one;
+            // GAME-PLAN-settings.md l.133): the crack hurts by the lane's told shape, which lies in the
+            // rectangle (lane.ts, laneTold, a STAND-IN), and carries the rectangle as its mark for the paint.
+            shape: laneTold(lane),
             liveAt: tick, endAt: hotUntil, once: false, raw: now.raw('Graze'), own: {},
+            mark: { kind: 'lane', shape: laneBox(lane), from: tick },
           }).id;
           own.cracks.push({ ...lane, id: own.next, hotUntil, cooledAt: hotUntil + coolT, hazard, flash: false });
+          // "starts when Magma Rush (B1) has run its lane: the lane hisses hot for 2.0 s, then cools for 2.0 s
+          // into the grey step plate" (the cue B251, game-plan/sound/cues.tsv).
+          // PICK (the cue's words name a lane that hisses hot, and none that is laid cooling after a shatter):
+          // it is said for a crack that burns. To undo: the condition.
+          if (!own.calm) sayMoment(ctx, boss, 'B251');
           own.next += 1;
           own.lane = null;
           return;
@@ -155,6 +157,8 @@ export function crackedStepPlates(): BreakerSignature {
         // The column slams onto a cooled plate: it shatters (l.29), harmless, and is no plate from now on.
         own.cracks = own.cracks.filter((c) => !c.flash);
         own.broke = true;
+        // "loud stone armour crack; signature or counter moment: Cracked Step Plates" (the cue B252).
+        sayMoment(ctx, boss, 'B252');
         // "while cooling any active floor cracks for the rest of that loop" (l.29).
         // PICK (the same words name no time for that cooling): a crack that burns stops hurting on this tick
         // and cools from it for `behemoth.plate_cool_s`, as one whose hot time ran out.

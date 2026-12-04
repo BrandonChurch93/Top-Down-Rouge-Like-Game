@@ -8,7 +8,10 @@ import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject,
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan, WaveBody } from './plan-of-level';
 import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
+import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
+import type { FileBook } from './file-budget';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
+import { ruleActing } from './rule-met';
 import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
 
@@ -123,6 +126,10 @@ interface Own {
   sweepDue?: { size: number; edge: number };
   /** The files sent on this level so far (./file.ts): the next file's number is one more. */
   files?: number;
+  /** The budget of the files on the levels the rule's row holds for (./file-budget.ts); absent on every other. */
+  fileBook?: FileBook;
+  /** True once the land's rule was met on this run and `landRuleMet` said (./rule-met.ts); absent before. */
+  ruleMet?: true;
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -662,6 +669,9 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
   let stopped = 0;
   let count = bodies(state).length;
   const file = fileBody(data, level);
+  // The files' budget (./file-budget.ts): on the row's levels a place opens each pace of the wave clock.
+  const book = file && fileBudgeted(level.level) ? (own.fileBook ??= newFileBook()) : null;
+  if (book) openFilePlaces(book, state.clock.wave, ctx.ticks(filePlaceEveryS()), data.number(FILE_CAP));
   while (own.acc >= 1) {
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
@@ -672,16 +682,23 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
       continue;
     }
-    if (file && slot.body === file.id) {
+    // On the row's levels an arrival asks for a file only while a place of the budget is open (the manager's
+    // BUILD-34, point 1, Dec 3, 2026, 2:20 PM MT: "the director budgets what it asks"; "An Acolyte that asks
+    // for no file enters the ordinary way and is no request"): with none open it is an arrival as any other.
+    if (file && slot.body === file.id && (book === null || book.open > 0)) {
       // PICK (ENEMIES-behaviours.md l.605, "Marble Acolyte may use the waves' rostered column budget", a
       // budget no setting names; the lead's word of Dec 3, 2026, 10:31 AM MT: no number, the pick stands):
-      // the budget is the arrivals the waves owe that body's slot. Each arrival of the slot is a file, as
-      // long as the card lets and the cap has room for; the bodies past the first are taken from the slot's
-      // arrivals to come (the count of arrivals not yet spent goes under nought, and the waves send nothing
-      // until it is paid), so a file adds no body to the level (l.517, "These rules add no spawns by
-      // themselves"; l.523, "do not increase the wave population"). Whether a file marches is the enemies'
-      // (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this branch.
+      // the bodies of a file are the arrivals the waves owe that body's slot. Each arrival of the slot that
+      // asks is a file, as long as the card lets and the cap has room for (on the row's levels it asks only
+      // on an open place, above; on the others each arrival asks); the bodies past the first are taken from
+      // the slot's arrivals to come (the count of arrivals not yet spent goes under nought, and the waves
+      // send nothing until it is paid), so a file adds no body to the level (l.517, "These rules add no
+      // spawns by themselves"; l.523, "do not increase the wave population"). Whether a file marches is the
+      // enemies' (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this
+      // branch.
       const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), ordinaryCap(state) - count));
+      // The place is held from the request until the rule answers (./file-budget.ts, readFileAnswers).
+      if (book) askFile(book, own.files ?? 0, state.clock.tick);
       own.acc -= born - 1;
       own.arrivals[at] = (own.arrivals[at] ?? 0) + born;
       state.director.alive += born;
@@ -736,6 +753,17 @@ export const director: DirectorModule = {
     });
 
     noteLessonTell(state);
+    // The rule's answers to the files asked for, on every tick, a held clock's among them.
+    if (own.fileBook) readFileAnswers(own.fileBook, state.enemies, state.hazards, tick);
+    // The land's rule first acted (./rule-met.ts): said once a run, on every tick alike, a held clock's too.
+    // PICK (src/sim/contract/events.ts, `landRuleMet`: "first acted on this run, on that tick"; the contract
+    // names the director its sender, and the director's one step of a tick stands before the enemies' move,
+    // where a rule acts): the event is said on the tick after the rule's first hazard was laid, one tick
+    // late. To undo: a step of the director after the enemies' move, or the enemies as the sender.
+    if (!own.ruleMet && ruleActing(state.hazards)) {
+      own.ruleMet = true;
+      ctx.emit({ type: 'landRuleMet', land: state.meta.level.land });
+    }
 
     // The elite slots that fall due are noted even while the clock is held: a boss takes priority (LR4).
     for (const slot of state.due.elites) {
@@ -754,7 +782,7 @@ export const director: DirectorModule = {
       const first = own.minute < state.clock.minute;
       own.minute = state.clock.minute;
       own.arrivals = plan.slots.map(() => 0);
-      if (plan.lessonBeat && first) beginLesson(state, ctx, plan.slots[0]!.role);
+      if (plan.lessonRole !== null && first) beginLesson(state, ctx, plan.lessonRole);
     }
 
     // The elites: a held one returns, one every elite_return_gap_s; a due one arrives outside the clear windows.

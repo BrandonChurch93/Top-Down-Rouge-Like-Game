@@ -538,13 +538,18 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     const largeOrder = ['elite', 'giant', 'boss', 'lord'];
     for (const e of [...state.enemies]) {
       if (e.gone || !e.targetable || !inView(state, e.pos, e.radius)) continue;
-      // A boss's part (the Warchief's planted standard) is the boss's to a reader that sorts by form: "aimed
-      // at and hit like the boss", and "boss.damage ... never removes the body by its health"
-      // (src/sim/contract/types.ts l.449 to l.453, B15). So a keg never kills it: it takes one hit, as a boss.
+      // A part is never killed by a keg: it takes one hit, as the body that holds it would. A boss's part (the
+      // Warchief's planted standard) is the boss's to a reader that sorts by form: "aimed at and hit like the
+      // boss", and "boss.damage ... never removes the body by its health". Contract 3A3 (the Chime Caller's
+      // planted Chime-Staff): "an enemies' part is aimed at and hit like the elite that holds it", and "A
+      // reader that sorts by form reads `owner` beside it" (src/sim/contract/types.ts, EnemyForm, 'part'). So
+      // a part of the enemies' takes the elite's pair (the manager's BUILD-33, point 5: the two files agree).
+      // The max health of the hit is the part's own, as it is the standard's.
       // PICK (BALANCE-build.md l.124 names the elite, the giant, the boss and the lord, and no part): a part
-      // takes the boss's pair of keg_large_hit_by_class, the contract's reading; a part whose hpClass is
-      // 'Lord' takes the lord's, as a lord does. To undo: the word 'boss' below.
-      const form = e.form === 'namedElite' ? 'elite' : e.form === 'part' ? 'boss' : e.form;
+      // of the boss's takes the boss's pair of keg_large_hit_by_class, the contract's reading; one whose
+      // hpClass is 'Lord' takes the lord's, as a lord does. To undo: the word 'boss' below.
+      const part = e.form !== 'part' ? null : e.owner === 'enemies' ? 'elite' : 'boss';
+      const form = part ?? (e.form === 'namedElite' ? 'elite' : e.form);
       const large = largeOrder.indexOf(e.hpClass === 'Lord' ? 'lord' : form);
       if (large < 0) ctx.modules.enemies.kill(state, ctx, e.id, null);
       // CONTRACT 2, for a frontal guard: a keg's blast is an area hit and comes from where the keg lay

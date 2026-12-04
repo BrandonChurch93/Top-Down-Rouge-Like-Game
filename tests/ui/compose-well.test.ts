@@ -12,6 +12,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 /** A file composed with its lists moved as `scroll` says: the items, and the lists that scroll. */
 function moved(file: LayoutFile, scroll: Record<string, number>): { items: Item[]; scrolls: { name: string; over: number }[] } {
@@ -92,7 +93,7 @@ describe('a bar\'s fill in its track\'s well', () => {
     console.log(`fills in a well: ${fills} drawn fills in the carried files; ${inWell} lie in the well of the kit's picture of their track (${[...tracksWithWell].sort().join(', ') || 'none'}); ${asBefore} lie as before, their track has no picture with a well (${[...tracksWithout].sort().join(', ') || 'none'})`);
     expect(fills).toBeGreaterThan(0);
     expect(inWell + asBefore).toBe(fills);
-  });
+  }, patience('wellEveryFill'));
 
   it('a track with its fill laid in a list that scrolls: with the list moved the fill tells the rect its track is drawn in, moved as far', () => {
     // No carried file lays a bar in a list that scrolls, so one is made of a carried file: its own track, with its
@@ -139,5 +140,5 @@ describe('a bar\'s fill in its track\'s well', () => {
     console.log(`a bar laid in a list that scrolls: ${made} of ${lists} carried files that hold a bar with a fill and a list that scrolls; ${bars} bars moved with their list, each fill telling its track's rect before and after`);
     expect(made).toBeGreaterThan(0);
     expect(made).toBe(lists);
-  });
+  }, patience('wellInList'));
 });

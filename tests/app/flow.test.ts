@@ -16,7 +16,7 @@ import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
 import { fusions, settingNumbers, weapons } from '../../src/data/index';
 import { FAMILIES } from '../../src/ui/window-rule';
-import { composed, layoutFile, makeCore, quietField, toHand } from './helpers';
+import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand } from './helpers';
 
 /** The events of every step from now on. */
 function listen(core: Core): SimEvent[] {
@@ -320,10 +320,14 @@ describe('the results', () => {
       const id = core.screen().id;
       if (id === 'level_up' && core.act('card:0') === 'none') core.act('run.card.tool_skip');
       if (id === 'evolve_fuse_choice') core.act('card:0');
+      // The reveal of a change made (kit/addenda/012 rule 9): Skip to the card at rest, CONTINUE from it.
+      if (id === 'evolution' || id === 'fusion') core.act(core.screen().moment?.endsWith('_m4') === true ? 'run.evolve.continue' : 'run.chest.skip');
       if (id === 'chest') core.act(core.screen().moment === 'chest_lands' ? 'run.chest.skip' : 'run.chest.collect');
       if (!core.step()) break;
       n += 1;
     }
+    // A ride that ended by a death: the results open when the death moment ends (kit/addenda/012 rule 4).
+    pastDeathMoment(core);
     return core;
   }
   /** The Clear: a whole level with no foe on the field (the Victory route). */
@@ -400,17 +404,22 @@ describe('the results', () => {
     for (const id of ['run.victory.next', 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(controls.some((c) => c.id === id && c.enabled), id).toBe(true);
     expect(goldLines(state)!['run.result.ground_chests']).toBe(r.chestGoldAtEnd);
     // A lord's level (contract 3, B4): with the lord whose victory locked held in the state, the main button
-    // reads CONTINUE in place of NEXT LEVEL (exact-rules F6), and is dim: its road waits for the save.
+    // reads CONTINUE in place of NEXT LEVEL (exact-rules F6), live as NEXT LEVEL is, and NEXT LEVEL takes no
+    // press; where it leads is walked in tests/app/mount-road.test.ts.
     state.stats.lordKilled = { card: fightsOf(state).at(-1)!.card, mount: null, opensLand: null };
     const lord = composed(core).controls;
     expect(lord.map((c) => c.id)).toEqual(controls.map((c) => (c.id === NEXT ? CONTINUE : c.id)));
-    expect(lord.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry', 'run.result.upgrades']);
-    expect(core.act(CONTINUE)).toBe('none');
+    expect(lord.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual([CONTINUE, 'run.result.main_menu', 'run.result.retry', 'run.result.upgrades'].sort());
     expect(core.act(NEXT)).toBe('none');
     const word = [...each(boundLines(core).elements)].find((el) => el.text_key === CONTINUE)!;
     expect(words(word.text_key!, word.vars)).toBe(words(CONTINUE));
     delete state.stats.lordKilled;
     expect(composed(core).controls.map((c) => c.id)).toEqual(controls.map((c) => c.id));
+    // With no save there is no first win to tell: CONTINUE leaves the run for the World Map, as a lord's replay does (F6).
+    state.stats.lordKilled = { card: fightsOf(state).at(-1)!.card, mount: null, opensLand: null };
+    expect(core.act(CONTINUE)).toBe('screen');
+    expect(core.state()).toBeNull();
+    expect(core.screen().id).toBe('world_map');
   }, 120_000);
   it('Victory with a chest left unopened: its gold has its own line, Collected is the rest, and the lines add to the total', () => {
     // The chests' module as it stands, with one one-item chest's stored gold left to pay at the Clear (exact-rules D9).

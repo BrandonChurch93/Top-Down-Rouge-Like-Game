@@ -118,6 +118,17 @@ export interface Host {
    */
   cast?(e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null;
   /**
+   * The rest of the site of a rule's effect that a hand laid itself (through `follow` or `cast`), asked by
+   * the hand once the effect is on the ground (ENEMIES-behaviours.md l.523: "use `LandRule.SiteRest` 1.50 s
+   * from the end of the live phase before the same footprint may host another instance (any intersection of
+   * shapes counts as the same site)"). The module keeps the hazard's footprint at rest from the hazard's
+   * `endAt`, as it keeps the sites of the land's own effects (./landrule.ts, restSite), so that every
+   * rule's `siteFree` sees it: the land's and every hand's. The hazard names its rule in `own.rule`; one
+   * that names none is no rule's effect, and nothing rests. The rest shows nothing, hurts nothing and holds
+   * no place of the land.
+   */
+  rest?(e: Enemy, hazard: Hazard): void;
+  /**
    * A carrier's authored attack ended (LandRule.ended): said by a hand of its own file where its card's
    * last strike is over, and passed by the module to every land rule of its list.
    */
@@ -170,6 +181,12 @@ export interface Host {
    * touch only, no card of its own, no experience and no loot); without it, a body as the roster has it.
    */
   spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
+  /**
+   * True for a Small Child (ENEMIES-behaviours.md l.343): a body `spawnChild` made with `small`, and no
+   * other; a child born as its roster has it is none, nor is any body the waves or a fight brought.
+   * Optional in the type alone, as `place` is: a bed of one hand may have none.
+   */
+  small?(e: Enemy): boolean;
   /**
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
@@ -309,5 +326,12 @@ export interface LandRule {
    * not run; the body's touch stands as the module wrote it.
    */
   march?(state: State, ctx: Ctx, host: Host, e: Enemy): boolean;
+  /**
+   * A hazard that carries the rule's name (`own.rule`) is spent and leaves the list at this tick's end:
+   * called in the module's clean-up, once for each, before the spent leave, whoever spent it (the rule, the
+   * module, or another hand after the enemies' move, which the rule's own tick would never see: O771). The
+   * hazard is still on the list; a rest and a claim of the rule's are named too (`own.rest`, `own.claim`).
+   */
+  spent?(state: State, ctx: Ctx, host: Host, h: Hazard): void;
 }
 

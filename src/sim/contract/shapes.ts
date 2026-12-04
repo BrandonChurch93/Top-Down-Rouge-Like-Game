@@ -1,0 +1,70 @@
+// CONTRACT 3C: the shape with a hole (types.ts, HoledShape and HazardShape) and the one rule of what
+// touches it. The contract owns no test of a circle, a ring, a sector, a capsule or a box against a body:
+// each reader has its own, with its own radius and its own sweep. So the rule is laid over the reader's
+// own test of the whole shape, and only the hole is tested here.
+//
+// Pure functions; no rule reads the machine; the only maths is src/core/math.ts.
+import { hypot } from '../../core/math';
+import type { AnyShape, BoxShape, HazardShape, HoledShape } from './types';
+
+/** A shape with a hole: the whole shape and the box cut out of it (shapeBox of state.ts makes the box). */
+export function shapeHoled(of: AnyShape, hole: BoxShape): HoledShape {
+  return { kind: 'holed', of, hole };
+}
+
+/** True for the shape with a hole: the one question a reader of a HazardShape asks first. */
+export function isHoled(shape: HazardShape): shape is HoledShape {
+  return shape.kind === 'holed';
+}
+
+/**
+ * True when a round body, its centre at (x, y) and its radius `r`, lies WHOLLY inside the box: no part of
+ * it over an edge, its rim on an edge counting as inside. No angle is worked: the box carries its half
+ * length as a vector. Which end of the box was handed first to shapeBox makes no difference: the box has a
+ * middle and a half vector, no first end, and a box laid from its far end holds the same bodies.
+ * A box whose half length is zero has no normal, and so no way for its width to lie (types.ts, BoxShape). It
+ * is read as the rider's readers read it (src/sim/rider/geometry.ts, boxTouchesRider and the three beside
+ * it): its middle point alone, with no width. So it holds a body only where that body has no radius and
+ * stands on the very point; a body with a radius is never wholly inside it.
+ * RULED (the lead's order of Dec 3, 2026, 4:12 PM MT, on BUILD-32B 3 (c): "V1's box with no length: yes, if
+ * every reader of the box reads it so"). Until then the pick here was that such a box holds no body at
+ * all, which differed from the rider's reading for the one body of no radius on the point.
+ */
+export function bodyInBox(box: BoxShape, x: number, y: number, r: number): boolean {
+  const len = hypot(box.hx, box.hy);
+  const dx = x - box.x;
+  const dy = y - box.y;
+  if (len === 0) return hypot(dx, dy) + r <= 0;
+  const along = (dx * box.hx + dy * box.hy) / len;
+  const across = (dy * box.hx - dx * box.hy) / len;
+  return Math.abs(along) + r <= len && Math.abs(across) + r <= box.w;
+}
+
+/**
+ * THE RULE of a shape with a hole: a round body touches it when it touches the whole shape and does not
+ * lie wholly inside the hole. `touches` is the reader's own test of an AnyShape against its own body (its
+ * radius, and its sweep where it has one); (x, y) and `r` are that body where it is on this tick.
+ *
+ * Why wholly: the hit rule is a touch of the rider's hurt circle on the shape that hurts (LEAD-RULINGS.md
+ * LR333), and the shape that hurts here is the whole less the hole, so a body with any part outside the
+ * hole and on the whole is hit. The floor that is seen clear is therefore narrower than the hole by the
+ * body on each side (LA7-gloaming-glade.md l.53: a strip 2.1 L wide shows 1.16 L of clear floor).
+ * PICK (LA7-gloaming-glade.md l.53, l.54 say what is safe and name no test): the test is the two above
+ * and not the true cut of two shapes. It differs from the true cut only for a body across an edge of the
+ * hole at a place where the whole shape lies inside the hole alone (an end of the strip), and there it
+ * says a hit where the true cut says none: it never spares a body the true cut would hit. To undo: this
+ * one function.
+ */
+export function touchesHoled(shape: HoledShape, x: number, y: number, r: number, touches: (whole: AnyShape) => boolean): boolean {
+  return touches(shape.of) && !bodyInBox(shape.hole, x, y, r);
+}
+
+/**
+ * The whole shape, the hole filled: every AnyShape as it is, a holed shape as its `of`. For a reader that
+ * wants the shape's reach (a cull, a bound, a far edge), or that takes the hole for no shelter. Filling
+ * the hole is wrong toward danger only: it never shows or counts a safe place that is not one. It is a
+ * choice said by name, so that the list of the readers that fill the hole is one grep of this word.
+ */
+export function wholeOf(shape: HazardShape): AnyShape {
+  return shape.kind === 'holed' ? shape.of : shape;
+}

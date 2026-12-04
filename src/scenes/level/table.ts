@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, FLASHING, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -17,6 +17,11 @@ export const STATIC_SHAPES = [
   'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
 ] as const;
+/**
+ * The line shapes that are no closed line: a ring of separated segments (shapes.ts, dashesOf). A harmless
+ * cue that is ring-shaped is laid with one of these (game-plan/LEAD-RULINGS.md l.377, LR290 (2)).
+ */
+export const BROKEN_RING_SHAPES: readonly StaticShape[] = ['dash'];
 /** The shapes made for their numbers: an annulus by its inner share, a sector by its half angle and inner share. */
 export const DYNAMIC_SHAPES = ['annulus', 'sector'] as const;
 export type StaticShape = (typeof STATIC_SHAPES)[number];
@@ -42,6 +47,11 @@ export interface PartSink {
   /** The length of one device pixel in L, at this picture (the view sets it). Absent or 0: no screen. */
   readonly pixelL?: number;
   /**
+   * The word of the player's `flashing` (src/contracts/world.ts, `flashing`): a stand-in of a hit body reads
+   * it as a painter does. Absent: the setting's start.
+   */
+  readonly flashing?: string;
+  /**
    * The two sizes of a number in the field, in points of the screen, a big hit's and the others', as the app
    * hands them for the window's family (view.ts, resize). Absent: the scene's own two ratios stand.
    */
@@ -62,7 +72,6 @@ export interface PictureSink extends PartSink {
   readonly brightnessPct?: number;
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
-  readonly flashing?: string;
   inMark?: WorldSink['inMark'];
 }
 
@@ -277,8 +286,13 @@ function enemy(it: DrawItem, s: PartSink): void {
   const look = bodyLook(it.look);
   const mark = FORM_MARK[it.form as EnemyForm];
   if (!mark) throw new Error(`The scene has no row for the enemy form "${it.form}" (body ${it.look}, id ${it.id})`);
-  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
-  const flash = (it.flags & FLAG.flash) !== 0;
+  // A hit body by the word of the player's `flashing` (model.ts, setFlashing; game-plan/GAME-PLAN-settings.md
+  // l.36, l.97): on, drawn white; reduced, "a gentle 0.05 s opacity tint with no bright pulse", its own
+  // colours a little thinner; off, as if not hit, whatever flag came.
+  const hit = (it.flags & FLAG.flash) !== 0;
+  const gentle = hit && s.flashing === FLASHING.reduced;
+  const flash = hit && !gentle && s.flashing !== FLASHING.off;
+  const a = (it.flags & FLAG.untargetable ? ALPHA.untargetable : 1) * (gentle ? ALPHA.hitTint : 1);
   const r = it.size;
   if (it.windPart) {
     // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
@@ -333,8 +347,12 @@ function status(it: DrawItem, s: PartSink): void {
   const r = it.size;
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   switch (it.look as StatusLook) {
-    case 'slowed': s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a); break;
+    // A harmless cue (game-plan/LEAD-RULINGS.md l.377, LR290 (2): "A ring-shaped cue is broken into
+    // separated segments", no closed outline, no glow, no fill; the manager's BUILD-31, 8 (d)): dashes.
+    case 'slowed': s.add('dash', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a); break;
     case 'stunned': s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a); break;
+    // The ice of a Freeze (kinds.ts, STATUS_FROZEN): a pale block over the body, through which it is seen.
+    case 'frozen': s.add('box', it.x, it.y, r * 2.4, r * 2.4, 0, COLOUR.ice, a * ALPHA.ice); break;
     case 'gold': s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a); break;
     default: throw new Error(`The scene has no row for the status mark "${it.look}" (body ${it.id}): its rows are ${STATUS_LOOKS.join(', ')}`);
   }
@@ -389,7 +407,9 @@ function rider(it: DrawItem, s: PartSink): void {
   const steel = flash ? COLOUR.flash : COLOUR.knight;
   shadow(it, s, half);
   // The ground ring under him: where the player's eye goes first in a crowd.
-  s.add('edge', it.x, it.y + r * RATIO.shadowDrop, half * RATIO.riderMark, half * RATIO.riderMark * RATIO.shadowY, 0, COLOUR.riderMark, ALPHA.riderMark * a);
+  // Separated dashes, as every harmless thing's ring (LEAD-RULINGS.md l.377, LR290 (1), (2); the lead's ruling
+  // of Dec 3, 2026, 1:52 PM MT: "A stand-in for a harmless thing is held to the same line").
+  s.add('dash', it.x, it.y + r * RATIO.shadowDrop, half * RATIO.riderMark, half * RATIO.riderMark * RATIO.shadowY, 0, COLOUR.riderMark, ALPHA.riderMark * a);
   // The mount, one L from rump to muzzle (the plan's measure, BALANCE-feel.md l.19), seen from the side so
   // that it reads as a horse when small: a long barrel from the rump forward, a neck that rises, a head
   // that ends at the muzzle, an ear, a mane, a tail, and four legs apart, each with a hoof. Every mass and
@@ -480,6 +500,26 @@ function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r:
 }
 
 /**
+ * A lane with square ends (a hazard's row of a box, model.ts: `size2` its half length, `angle` its way, its
+ * middle half way between its two ends; footprint.ts, Lane): its rectangle, from its back flat end on over
+ * the share `t` of its length. Nothing round is laid: what is drawn is the box that hurts.
+ */
+function squareLane(s: PartSink, washed: boolean, it: DrawItem, t: number, colour: number, alpha: number): void {
+  const back = it.size2 * (t - 1);
+  lay(s, washed, 'box', (it.x + it.x2) / 2 + Math.cos(it.angle) * back, (it.y + it.y2) / 2 + Math.sin(it.angle) * back, 2 * it.size2 * t, 2 * it.size, it.angle, colour, alpha);
+}
+
+/** The edge of a rectangle about (x, y), `half` its half length along `turn` and `r` its half width: its two long sides and its two ends, each `w` wide and inside it. */
+function rectEdge(s: PartSink, x: number, y: number, half: number, r: number, turn: number, w: number, colour: number, alpha: number, broken: boolean): void {
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  for (const side of [-1, 1]) {
+    sideLine(s, x - uy * (r - w / 2) * side, y + ux * (r - w / 2) * side, 2 * half, w, turn, colour, alpha, broken);
+    sideLine(s, x + ux * (half - w / 2) * side, y + uy * (half - w / 2) * side, 2 * r, w, turn + Math.PI / 2, colour, alpha, broken);
+  }
+}
+
+/**
  * A hazard by its shape, in two readings. The tell: its edge at full size and a fill that grows to meet it
  * as the tell runs. The strike: the whole shape, bright.
  */
@@ -505,6 +545,12 @@ function hazard(it: DrawItem, s: PartSink): void {
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
+      if (it.size2 > 0) {
+        // A box: its rectangle, and in the tell a fill that grows from its back end to its far end.
+        squareLane(s, washed, it, 1, colour, whole);
+        if (tell && it.t > 0) squareLane(s, false, it, it.t, colour, ALPHA.tellGrow);
+        break;
+      }
       capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole, washed);
       if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
@@ -560,13 +606,17 @@ function warning(it: DrawItem, s: PartSink): void {
       const dx = it.x2 - it.x;
       const dy = it.y2 - it.y;
       const len = Math.hypot(dx, dy);
-      capsule(s, it.x, it.y, it.x2, it.y2, r, c, ALPHA.warningFill);
+      if (it.size2 > 0) {
+        // A box: its rectangle and its two edge lines, each as long as the box.
+        squareLane(s, false, it, 1, c, ALPHA.warningFill);
+        for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 + Math.sin(it.angle) * r * side, (it.y + it.y2) / 2 - Math.cos(it.angle) * r * side, 2 * it.size2, line, it.angle, c, ALPHA.warningEdge);
+      } else capsule(s, it.x, it.y, it.x2, it.y2, r, c, ALPHA.warningFill);
       if (len === 0) break;
       const ux = dx / len;
       const uy = dy / len;
       const turn = Math.atan2(dy, dx);
       // The two edge lines of the lane, and chevrons along its middle the way it runs.
-      for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 - uy * r * side, (it.y + it.y2) / 2 + ux * r * side, len, line, turn, c, ALPHA.warningEdge);
+      if (!(it.size2 > 0)) for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 - uy * r * side, (it.y + it.y2) / 2 + ux * r * side, len, line, turn, c, ALPHA.warningEdge);
       const step = r * RATIO.chevronStep;
       const count = Math.floor(len / step);
       const from = (len - count * step) / 2;
@@ -668,6 +718,11 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
       const dx = it.x2 - it.x;
       const dy = it.y2 - it.y;
       const len = Math.hypot(dx, dy);
+      if (it.size2 > 0) {
+        // A lane with square ends (a box's row): the edge of its rectangle.
+        rectEdge(s, (it.x + it.x2) / 2, (it.y + it.y2) / 2, it.size2, r, it.angle, w, colour, alpha, broken);
+        return true;
+      }
       if (len === 0) {
         arcLine(s, it.x, it.y, r, 0, Math.PI, w, colour, alpha, broken);
         return true;
@@ -700,14 +755,8 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
       if (it.size2 > 0) arcLine(s, it.x, it.y, Math.min(it.size2 + w, r), 0, Math.PI, w, colour, alpha, broken);
       return true;
     case 'box': {
-      const half = Math.hypot(it.x2 - it.x, it.y2 - it.y);
-      const ux = Math.cos(it.angle);
-      const uy = Math.sin(it.angle);
       // Its two long sides and its two ends.
-      for (const side of [-1, 1]) {
-        sideLine(s, it.x - uy * (r - w / 2) * side, it.y + ux * (r - w / 2) * side, 2 * half, w, it.angle, colour, alpha, broken);
-        sideLine(s, it.x + ux * (half - w / 2) * side, it.y + uy * (half - w / 2) * side, 2 * r, w, it.angle + Math.PI / 2, colour, alpha, broken);
-      }
+      rectEdge(s, it.x, it.y, Math.hypot(it.x2 - it.x, it.y2 - it.y), r, it.angle, w, colour, alpha, broken);
       return true;
     }
     default:
@@ -788,7 +837,7 @@ function coin(it: DrawItem, s: PartSink): void {
   s.add('disc', it.x, it.y, r * 1.25, r * 1.25, 0, GEM_EDGE, 1);
   s.add('disc', it.x, it.y, r, r, 0, row.colour, 1);
   if (it.look !== 'coin') s.add('tri', it.x, it.y - r * 1.1, r * 0.9, r * 0.9, -HALF_PI, row.colour, 1);
-  if (it.look === 'purse') s.add('edgeThin', it.x, it.y, r * 1.6, r * 1.6, 0, row.colour, 1);
+  if (it.look === 'purse') s.add('dash', it.x, it.y, r * 1.6, r * 1.6, 0, row.colour, 1);
 }
 
 const PICKUP_ROW: Record<PickupLook, (it: DrawItem, s: PartSink, r: number) => void> = {
@@ -818,7 +867,7 @@ function pickup(it: DrawItem, s: PartSink): void {
   const row = PICKUP_ROW[it.look as PickupLook];
   if (!row) throw new Error(`The scene has no row for the pickup look "${it.look}"`);
   const r = it.size * RATIO.pickup;
-  s.add('edgeThin', it.x, it.y, r * 1.5, r * 1.5, 0, COLOUR.halo, ALPHA.halo);
+  s.add('dash', it.x, it.y, r * 1.5, r * 1.5, 0, COLOUR.halo, ALPHA.halo);
   row(it, s, r);
 }
 
@@ -831,8 +880,11 @@ function chest(it: DrawItem, s: PartSink): void {
   s.add('box', it.x, it.y - r * 0.55, r * 2.0, r * 0.5, 0, COLOUR.chestBand, 1);
   s.add('box', it.x, it.y + r * 0.15, r * 0.18, r * 0.9, 0, COLOUR.chestBand, 1);
   s.add('disc', it.x, it.y - r * 0.2, r * 0.2, r * 0.2, 0, COLOUR.chestLock, 1);
-  if (it.form === 'boss') s.add('edgeThin', it.x, it.y, r * 1.7, r * 1.7, 0, COLOUR.chestBoss, 1);
-  if (it.flags & FLAG.set) s.add('edge', it.x, it.y, r * 1.5, r * 1.5, 0, COLOUR.chestLock, 1);
+  // The rings of a harmless thing's stand-in are separated segments, as every harmless cue's (the lead's
+  // ruling of Dec 3, 2026, 1:52 PM MT: "A stand-in for a harmless thing is held to the same line";
+  // game-plan/LEAD-RULINGS.md l.377, LR290 (2)).
+  if (it.form === 'boss') s.add('dash', it.x, it.y, r * 1.7, r * 1.7, 0, COLOUR.chestBoss, 1);
+  if (it.flags & FLAG.set) s.add('dash', it.x, it.y, r * 1.5, r * 1.5, 0, COLOUR.chestLock, 1);
 }
 
 const PROP_ROW: Record<PropLook, (it: DrawItem, s: PartSink) => void> = {
@@ -940,26 +992,41 @@ function spark(it: DrawItem, s: PartSink): void {
   const a = 1 - it.t;
   // A hit a guard halved: the shield's spark, an upright cross in a ring, steel blue (kinds.ts, SPARK_GUARD).
   if (it.look === SPARK_GUARD) {
-    markLine(s, 'edge', it.x, it.y, d / 2, COLOUR.sparkGuard, a);
+    s.add('dash', it.x, it.y, d / 2, d / 2, 0, COLOUR.sparkGuard, a);
     s.add('box', it.x, it.y, d, d * 0.14, 0, COLOUR.sparkGuard, a);
     s.add('box', it.x, it.y, d, d * 0.14, HALF_PI, COLOUR.sparkGuard, a);
     return;
   }
-  s.add('box', it.x, it.y, d, d * 0.14, 0.785, COLOUR.spark, a);
-  s.add('box', it.x, it.y, d, d * 0.14, -0.785, COLOUR.spark, a);
+  // A hit that took the Smite bonus (kinds.ts, SPARK_SMITE): the cross and an upright cross, pale gold.
+  // PICK (kit/REQUESTS.md R76; parts/PARTS.json): a look of the stand-in `level.weapon.spark`, with no line
+  // of its own in the stand-ins' list, since a new line stands in no register until the pipeline makes it again.
+  const colour = it.look === SPARK_SMITE ? COLOUR.sparkSmite : COLOUR.spark;
+  s.add('box', it.x, it.y, d, d * 0.14, 0.785, colour, a);
+  s.add('box', it.x, it.y, d, d * 0.14, -0.785, colour, a);
+  if (it.look === SPARK_SMITE) {
+    s.add('box', it.x, it.y, d, d * 0.14, 0, colour, a);
+    s.add('box', it.x, it.y, d, d * 0.14, HALF_PI, colour, a);
+  }
 }
 
 function burst(it: DrawItem, s: PartSink): void {
   const r = it.size * (RATIO.burstFrom + (RATIO.burstTo - RATIO.burstFrom) * it.t);
-  s.add('edge', it.x, it.y, r, r, 0, COLOUR.burst, 1 - it.t);
+  s.add('dash', it.x, it.y, r, r, 0, COLOUR.burst, 1 - it.t);
 }
 
 function ring(it: DrawItem, s: PartSink): void {
   if (it.look === RING_GOING || it.look === RING_COMING) return goingCue(it, s);
   const colour = COLOUR.ring[it.look as RingLook];
   if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
+  // PICK (the lead's order of Dec 3, 2026, 1:52 PM MT, splits a revive in two items, its paint on the floor
+  // under every body and the rest over the knight, and says nothing of the stand-in): the stand-in of a
+  // revive is one ring of dashes, which is floor paint, so the item of the floor lays it and the item over
+  // the knight lays nothing of the stand-in. To undo: drop this line (the ring is then laid twice).
+  if (it.look === RING_REVIVE) return;
   const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
-  s.add('edgeThin', it.x, it.y, r, r, 0, colour, 1 - it.t);
+  // A harmless cue that is ring-shaped: separated segments, no closed line (game-plan/LEAD-RULINGS.md
+  // l.377, LR290 (2); BROKEN_RING_SHAPES above).
+  s.add('dash', it.x, it.y, r, r, 0, colour, 1 - it.t);
 }
 
 let numberFace: { big: number; plain: number } | null = null;
@@ -997,6 +1064,9 @@ function number(it: DrawItem, s: PartSink): void {
 // ---------------------------------------------------------------------------------------------------
 // The table
 
+/** The parts of a row with no stand-in: none. */
+function nothing(): void {}
+
 export const DRAW_TABLE: Record<ItemKind, Row> = {
   ground: { standIns: ['level.ground', ...LAND_FLOORS.map((f) => f.standIn)], parts: ground },
   solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
@@ -1011,12 +1081,16 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   enemy: { standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'], parts: enemy },
   // A body's status marks share the stand-in of its hit flash: the one line of the list for both (R62).
   status: { standIns: ['level.enemy.flash'], parts: status },
+  // The swing of a regular's close strike (kinds.ts, SWING_FORMS; R72): no stand-in. With no painter nothing
+  // is laid, as before the kind was: the body's own wind-up and strike are the stand-in's show.
+  swing: { standIns: [], parts: nothing },
   health: { standIns: ['level.enemy.health'], parts: health },
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
   // A weapon's shape shares the trace's stand-in: the two are the one stand-in of a weapon's swing.
   shape: { standIns: ['level.weapon.trace'], parts: weaponShape },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
+  // The weapon's spark (the looks '' and `smite`), then the guard's (standInsOf).
   spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
   // The cue of an elite's going is a look of this row (R36): its stand-in is the going's own.
@@ -1124,6 +1198,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'chest': return pairs([''], CHEST_SOURCES);
     case 'enemy': return bodyCases(land, everyForm);
     case 'status': return pairs(STATUS_LOOKS, ['']);
+    case 'swing': return bodyCases(land, (form) => SWING_FORMS.includes(form));
     case 'health': return bodyCases(land, (form) => FORMS_WITH_HEALTH.includes(form));
     case 'shot': return pairs(DAMAGE_CLASSES.map((cls) => hazardLook(SHOT_SHAPE, cls)), PHASES);
     case 'shape': return shapeCases();
@@ -1139,8 +1214,6 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
 const UNLISTED_SOLID: (typeof SOLID_CLASSES)[number] = 'pillar';
 /** The shape of a shot's hazard (model.ts, hazard). */
 const SHOT_SHAPE: HazardShape = 'capsule';
-/** The looks of a hit's spark as the model writes them, in the order of the row's stand-ins. */
-const SPARK_LOOKS: readonly string[] = ['', SPARK_GUARD];
 
 /** True where every look and form of a kind's row has a painter of src/world/: the row lays no stand-in of its own. */
 export function wholeKindPainted(kind: ItemKind, land?: string): boolean {
@@ -1162,9 +1235,9 @@ function standInsOf(kind: ItemKind, look: string, form: string): readonly string
     case 'ground': return [ids[GROUND_LOOKS.indexOf(look)]!];
     // A pillar is drawn as a Small solid with a mark of its own (SOLID_ROW): it has no stand-in but the Small one's.
     case 'solid': return [SOLID_STAND_IN[look as (typeof SOLID_CLASSES)[number]]];
-    case 'spark': return [ids[SPARK_LOOKS.indexOf(look)]!];
+    case 'spark': return [ids[look === SPARK_GUARD ? 1 : 0]!];
     case 'ring': return [look === RING_GOING || look === RING_COMING ? GOING_STAND_IN : ids[0]!];
-    case 'enemy': return ids.filter((id) => (id !== FORM_STAND_IN || form !== PLAIN_FORM) && (id !== GOING_STAND_IN || ELITE_FORMS.includes(form as EnemyForm)));
+    case 'enemy': return ids.filter((id) => (id !== FORM_STAND_IN || !PLAIN_FORMS.includes(form as EnemyForm)) && (id !== GOING_STAND_IN || ELITE_FORMS.includes(form as EnemyForm)));
     default: return null;
   }
 }
@@ -1174,8 +1247,6 @@ const SOLID_STAND_IN: Readonly<Record<(typeof SOLID_CLASSES)[number], string>> =
 };
 const FORM_STAND_IN = 'level.enemy.form';
 const GOING_STAND_IN = 'level.elite.going';
-/** The form with no mark under the body (FORM_MARK): the stand-in of the forms' marks is never laid for it. */
-const PLAIN_FORM: EnemyForm = 'regular';
 
 /**
  * Every stand-in of the scene with the cases it can be laid for: with a land's code, in the land in hand;

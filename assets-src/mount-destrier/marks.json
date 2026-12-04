@@ -97,6 +97,30 @@
    "original": "assets-src/mount-destrier/original/t3_halt.png",
    "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
+  "assets-src/mount-destrier/keys/horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
+  "assets-src/mount-destrier/edge/horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
+  "assets-src/mount-destrier/flash/horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
+  "assets-src/mount-destrier/keys/horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
+  "assets-src/mount-destrier/edge/horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
+  "assets-src/mount-destrier/flash/horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
   "assets-src/mount-destrier/keys/mane-1.png": {
    "original": "assets-src/mount-destrier/original/t2_mane.png",
    "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"

@@ -7,9 +7,10 @@ word		stopped	stopped
 word		loopWord	loop	
 takenBy	B038	Battlement Gargoyle (LA1): gargoyle_wingbeat	B045	628
 takenBy	B384	Seraph of the Long Watch (LA8): seraph_wingbeat_turn	B391	974
-lasting	B314	Death's-Head Moth (LA7): dust_cloud_hush		897
-lasting	B358	Gold-Seam Titan (LA8): drum_roll_rumble		941
-lasting	B368	Arbiter of Rays (LA8): spark_patch_fizz		951
+endedByMoment	B314	Death's-Head Moth (LA7): dust_cloud_hush	cloudGone	897
+endedBy	B358	Gold-Seam Titan (LA8): drum_roll_rumble	B359	942
+endedBy	B358	Gold-Seam Titan (LA8): drum_roll_rumble	B666	1239
+lastsAs	B368	Arbiter of Rays (LA8): spark_patch_fizz	M3	951
 whileLordLives	D061	Pharaoh of Dust: march between attacks (it floats on a sand vortex)		1345
 cutAtLock	B137	Bloodfen Mosquito Queen (LA3): wing buzz cut		720
 weaponEnd	W022	Rime Glaive: the blade spins out and back	catch	297

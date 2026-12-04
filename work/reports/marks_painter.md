@@ -1,7 +1,493 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes).
+
+## MARKS 17 (Dec 3, 2026, 2:51 to 4:28 PM MT): the four rows owed, on the landed main f7c9f80a
+
+The lead's order of 2:51 PM MT ("rows of yours wait on nothing: OWED rev 15 ... O260 ... O612 ... O658 ...
+O259's rest ... one rev each or together as they fit, each with its test red before"), with his mails of
+3:30 PM MT (main is f7c9f80a: merged, 957481fb, never rebased) and 3:40 PM MT (the whole run on trial/t34's
+tip with the rev, a scratch never pushed). The four are one rev. Code sha b6a8fa6a (55bacdc4 the test,
+6ff85a67 and 9479d8fe the dev tools and the proofs, 7cd58103 and b6a8fa6a proofs alone, over the merge
+957481fb); this report on top. No painter's line of `src/world/marks/*.ts` moved in this rev (MEASURED:
+`git diff 64ec6c8d b6a8fa6a -- src/world/marks/*.ts` is empty): what was owed was a test, the proofs and the
+tools that make them. PICKS: 24, none new (no number of the game is typed). Takes: 0 made, 0 kept.
+
+### O260: the release flash, and a lane cleared behind its leading body
+
+- THE FLASH WAS BUILT, AND READS R29 (MEASURED by reading, and on the stills). `strikesNow` of
+  `src/world/marks/paint.ts` (l.430 to l.432) reads the item's `liveAt` against the sink's `now` and lays the
+  rim's accent for `ACCENT_TICKS`; the row OWED O260 said "of `src/world/marks` only `dev/ticks.mjs` names
+  them", which was true of main d6a3d888 and is not of this main. On the stored ride of main
+  (`replays/la1-1-all-seed-0.json`, the Breaker Charge, tell from step 38252, live 38330 to 38389) the pale
+  accent stands on the rim at the first live step and is gone the step after (MEASURED on the two stills of
+  the picture `rim accent`: 8,937 places of the accent's colour at step 38331, 2,987 at 38332, which are the
+  pale inner line alone). `endAt` is read by no painter of the marks (MEASURED by rg): nothing I paint ends
+  by it.
+- THE LANE IS CUT BY THE SCENE, AND THE PAINTER LAYS WHAT IT IS HANDED (MEASURED by reading
+  `src/scenes/level/footprint.ts`, `CUT_BEHIND = ['lane', 'stampede']` and `keptLane`, and `model.ts`
+  where it lists a live hazard). What was missing was the proof that the paint keeps to the cut. NEW TEST
+  (`tests/world/marks/marks.test.ts`, "a live lane of a run is cleared behind the body that runs it",
+  5 new tests; the marks' five files hold 233):
+  - the scene's words of a lane that is cut (`CUT_BEHIND`) are the marks' square lanes, each of them;
+  - `lane` and `stampede`: at six places of the run no paint lies behind the body's back, the paint reaches
+    the lane's far end, and the hindmost corner of the paint is the back less the outset and never moves
+    back;
+  - RED CONTROL: the same lane handed whole (as before the scene cut it) is painted behind the body at the
+    same places;
+  - in its tell the lane is whole: nothing is cut before the strike.
+  RED BEFORE (MEASURED, 2:54 PM MT): the test's first form failed twice (the two words of the second test);
+  the expected back was the hurt shape's own, and the scene cuts at the farther of the hurt shape's back and
+  the back of the body that runs it. With the back taken so, 5 passed. The fault was the test's, not the
+  paint's: the painter was right before and after.
+- THE PICTURE: `... release flash and lane cleared behind the Breaker Charge stored ride all seed 0 of main
+  f7c9f80a - 2296x2066.png`: steps 38291 (half the tell), 38331 (first live step, the accent), 38332, 38345,
+  38360, 38388, the third row at 300 percent.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; no number: rule 6): the cut end of the lane trails
+  the Ogre's body by about the hurt shape's back, so a strip of lane shows behind his heels (placement);
+  the accent is one step long and may be missed at play speed (legibility); the lane's front is thinner and
+  darker than the approved pale band (off-reference, said since MARKS 4).
+
+### O612: the stills of the game with the coming cue and with the solid's bracket; the whole proof on real cards
+
+- THE WHOLE PROOF, MADE AGAIN on my merge 957481fb of the landed main (main's page and data, the marks'
+  code of MARKS 16) by `dev/proof.mjs` on the stored ride of main (19 files,
+  listed in `assets-src/marks/proof/MADE.txt`; the 20 of main 7fcf987 are taken away): the pairs beside
+  FX6-3, FX6-7, FX6-9 and FX6-5 (three moments each), Ring and Landing ring, the stand-in ground's pair, the
+  four windows, the live stills, the boss's ring, the rim accent, the field number's pair, the clip
+  (5 seconds, 8.3 MB). The contrast screen of LA1 is of this ride now (`dev/screens.json`,
+  `tests/world/marks/screens/`). `npm run mark-floor -- --check` (the measure of a mark against its floor;
+  `npm run marks` is the makers' check of the pictures' marks now), MEASURED 3:59 PM MT:
+  - `mark-floor: PASS  LA1: palette default, outer edge #240812; dark edge 6580 px, pale edge 3199 px; 10th
+    percentile 3.68:1 in colour, 3.67:1 in grey (at least 3); 99.7% of the dark edge has its pale edge
+    within 12 px (at least 95%); overflow not measured here`
+  - `mark-floor: PASS  LA2: ... 3.39:1 in colour, 3.39:1 in grey ...; 100.0% ...`
+  - `mark-floor: PASS  LA8: ... 6.27:1 in colour, 6.25:1 in grey ...; 100.0% ...`
+  - `mark-floor: PASS  3 pairs of src/world/marks/dev/screens.json, 3 measured, 3 passed; 0 faults`
+  - `npm run marks`: `marks: PASS  343 pictures read of this tree (343 named by a row of ASSETS.md, 0 with
+    no row)`.
+- REAL CARDS OF LAND 4 (an own ride: `dev/ride.mjs --level LA4.1`, new; `bots/run.mjs` stops at "the cells
+  table has no row for land 4"; the kept-alive rider of the tests, 39,864 steps, the level cleared; no
+  committed replay, RIDE T28). MEASURED by `dev/ticks.mjs` on it: Sand Ridges (effect `solid`, 45 laid),
+  Horn-Toss Fissure (printed `fissure`, 10), Venom Spray (printed `boltLine`, 16), Obsidian Lance-Charge and
+  Giant Cut-in (printed `lane`). Land 4 has no floor pack and no body pack on this main: the ground and the
+  bodies of these stills are the game's stand-ins (said on the list's line). The picture `... real cards Sand
+  Ridges bracket Fissure strip and Venom Spray round lines own ride LA4.1 on main f7c9f80a - 2024x1776.png`
+  and two whole pages (steps 4105 and 38946).
+  - THE ROUND LINE: built and seen (Venom Spray, eight lines round at both ends).
+  - THE FISSURE STRIP: seen; it is painted as a plain square lane (QUESTION 2).
+  - THE SOLID'S BRACKET: seen on its own hazard for the first time (the Sand Ridges' ridge, 1.50 by 0.45 L).
+  - THE CLAMP BOX: NOT DONE, and not mine to make: no maker writes it (MEASURED by rg on main f7c9f80a:
+    `printedOf` of `src/sim/enemies/elites/play.ts` gives `boltLine`, `lane` and `fissure`; no file of
+    `src/sim` writes the kind `clamp`). The painter's case for it is held by the test of every footprint
+    (`footprints.test.ts`) alone.
+- THE COMING CUE on the landed main (own ride of LA1.1, the rider `none`, 41,603 steps): the picture `...
+  coming cue from above left and below own ride LA1.1 on main f7c9f80a at 300 percent - 2716x1460.png` (a
+  Captain from above, steps 5527 and 5545; a Boar Raider from the left, 10985 and 10999; a Gargoyle Hound
+  from below, 26011 and 26030) and one whole page (step 10999). Main's scene is rev 6: it hands the cue no
+  `size2`, so MARKS 16's rule of the health mark is not at work on main (it is with the scene's rev 8, in
+  t34).
+- WHAT A FRESH EYE WOULD FAULT:
+  - the coming cue on main: from above the app's top bar covers the heads at step 5527 (overlap; the scene's
+    rev 8 and 10 hold the place under the strip); from below the heads lie on his health mark at steps
+    26011 and 26030 and on the app's dark square (overlap; cured by `size2`, t34);
+  - the bracket on land 4's stand-in sand reads grey-brown and small, about 120 by 36 px (contrast,
+    legibility); in the ridge's live time (steps 4127, 4160, 4180: MEASURED on stills) the page shows the
+    same bracket and no picture of a ridge (QUESTION 1);
+  - the Fissure strip reads as one more charge lane (legibility: nothing says "fissure");
+  - Venom Spray's eight washes lie dark where they cross (the wash's cap is the scene's) and the eight round
+    starts run together into one blob at the Toad (overlap).
+
+### O658: the four looks of R71 (spark, aura, spot, bracket), one sheet at play size on the built page
+
+- Built on a scratch never pushed: 866a9555 = MARKS 17's 9479d8fe (holds main f7c9f80a) + the integration's
+  f3288dcb (holds R71 d324357b; the lead's word: R71 is not in t33d). tsc 0 on it (MEASURED). The own ride
+  of LA1.1 made on main plays on it (18 checkpoints met at each still).
+- NO MAKER WRITES A NEUTRAL WORD on that tree (MEASURED by git grep on f3288dcb: the contract and its bed's
+  test name the four, no rule writes one), so `dev/install-word.ts` hands the one neutral mark of the steps,
+  the Captain's third Shield-Wall Rally (circle, 3.00 L, steps 6493 to 6546), on with the asked word; the
+  aura is on its own hazard, the other three at their plan sizes beside the Captain. The bracket on its own
+  hazard is in O612's picture.
+- THE PICTURES (they take the place of MARKS 15's five, which the lead looked at at 1:52 PM MT): `... four
+  neutral families spark aura spot bracket built page of main f7c9f80a with R71 f3288dcb three steps of a
+  tell at 100 and 300 percent - 2214x2040.png` and four whole pages (aura, spark, spot, bracket turned).
+  NONE IS IN A PACK and none is a generated picture: they are code.
+- The bracket's form B as a case of the painter with its test went in with MARKS 15 (c2f193ae: in
+  trial/t34, not on main f7c9f80a: MEASURED by ancestry).
+- WHAT A FRESH EYE WOULD FAULT:
+  - aura: off-white where the cards say bone-gold (BUILD-34's point, Brandon's; nothing built on it); its
+    upper left runs under the app's item squares at this place; a ring of 3 L of pale pieces across a crowd
+    may be read as a danger by its size alone (legibility);
+  - spark: at the end of its growth it is as large as a pack of raiders and has no body at its middle to
+    say whose it is (the Dead Fuse's own tell is 0.10 s, here stretched over 0.90 s);
+  - spot: three pieces about 40 px across; an enemy standing on it hides it (legibility);
+  - bracket: tan on grass reads grey-brown (contrast); turned 35 degrees its edges step at 300 percent.
+
+### O259's rest: the other three shapes' pairs
+
+- DONE on the landed main, each beside its approved moments at the same size and at 300 percent, on the
+  painted floor of LA1: the circle (Overhead Smash, FX6-7 m1 to m3), the sector (Quake Stomp, FX6-9 m1 to
+  m3), the Stampede lane (FX6-5 m1 to m3: moments 1 and 3 are new, `dev/proof.mjs` pairs three now), and
+  Ring with Landing ring; and the lane, circle and sector on the stand-in ground. The four windows and the
+  clip are made again with them; the gold cue of an elite that leaves was done in MARKS 9.
+- NOT BUILT, by rulings that stand: Way A fronts (FX6-2, FX6-4, FX6-6, FX6-8: chevrons, ticks): Way B is the
+  approved way; the Stampede's arrow point (ruled none). FX6-1, the bolt, is a flying shot: Q7's row `shot`,
+  not a mark on the ground (MEASURED: the approved FX6-1 moments show a missile).
+- WHAT A FRESH EYE WOULD FAULT: the Stampede lane has no arrow point and crosses the whole screen (it reads
+  as a band, not as a way); the lane's front is thinner and darker than the approved band.
+
+### The tools (dev, mine)
+
+- `src/world/marks/dev/ride.mjs` (new): rides one level with the tests' kept-alive rider and writes the
+  replay to `out/` (never committed).
+- `src/world/marks/dev/rows.py` (new): lays the hand-made sheets, each caption wrapped under its picture.
+- `dev/ticks.mjs`: lists a hazard's `printed` footprint and its `effect`. `dev/proof.mjs`: keeps the
+  hand-made lines of MADE.txt when it writes the list anew; pairs the Stampede lane at three moments; the
+  field pair's name is under 200 characters.
+- `assets-src/marks/proof/MADE.txt`: every picture of the folder has its line (three lines owed since
+  MARKS 9 are written, their times STATED from the git log).
+
+### One line sent apart (BUILD-32B 4 (e) D.4, the lead's mail of 4:05 PM MT)
+
+Sent at 4:08 PM MT (my mail's head says 4:14: wrong, the clock said 4:08). NO: a square-ended lane is one
+rectangle with square corners that holds the rules' capsule grown by `mark_paint_outset_L`; it differs from
+"the card's rectangle grown by 0.47 L as a true offset with round corners" in its corners (square) and in
+its ends (the rules' capsule hurts r beyond each end of the card's length: Breaker Charge, segment 8.00 L,
+r 0.80 L, so the paint is 10.54 L long where the reading gives 8.94 L). Nothing is built for it.
+
+### MEASURED
+
+- On b6a8fa6a's code (the tree of 9479d8fe; the two commits after it are proofs alone), 3:59 PM MT, niced:
+  `npx tsc --noEmit` 0; `npx vitest run tests/world/marks` 5 files, 233 passed, 0 failed, 0 skipped;
+  `npm run mark-floor -- --check` PASS (lines above); `npm run marks` PASS 343.
+- THE WHOLE RUN, on the scratch bae15eff (never pushed), parents trial/t34 5e001e6f and MARKS 17 b6a8fa6a
+  (a clean merge; my two folders are the same there as on b6a8fa6a: MEASURED by git diff), `nice -n 15`,
+  alone, 4:09 to 4:28 PM MT:
+  `npm test` exit 0: plan-values --check passed, tsc 0, vitest 707 files passed, 0 failed; 10,837 tests
+  passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10,897 in all); 1,110.91 s. `npm run build` exit 0:
+  dist/ holds 3,338 files, 93,543,785 bytes.
+- Counts of my own machine are STATED to the lead; the trial in a fresh clone is the judge.
+
+### NOT DONE
+
+- The Clamp box on a real card: no maker (above).
+- A still with the four neutral families each on its own hazard: no maker writes the words (R71's makers).
+- The coming cue with the health mark's rule on main: waits for the scene's rev 8 to land (t34).
+- A floor of land 4 under the bracket: no floor of land 4 is ordered (floors_builder, 4:06 PM MT).
+
+### QUESTIONS, each with my pick
+
+1. The standing ridge has no picture: through its live time the page shows the bracket alone. MY PICK: the
+   ridge is a solid's picture (the land rule's and the scene's row `solid`), not a mark on the ground; the
+   bracket stays through the live time until one exists.
+2. The Fissure strip's own look (the plan says "Fissure strip", `ENEMIES-behaviours.md` l.467 "a fixed
+   rectangular footprint"). MY PICK: it stays a square lane until a look is approved.
+
+## MARKS 16 (Dec 3, 2026, 1:53 to 2:29 PM MT): the coming cue clear of his health mark, and under the top strip however tall
+
+The lead's order of 1:52 PM MT ("NEXT: one line to me naming what of your part has no rev yet, in your order,
+and start the first of them"). My line of 1:55 PM MT named four; this is the first. Code sha 6797c37e
+(265f6957, ca170674 and 6797c37e over my merge f081fa3d of main 3717e06c); proofs e9ffb738; this report on
+top. Takes: 0 made, 0 kept.
+
+What the rev holds:
+
+- `src/world/marks/paint.ts`, `heads()` (the going's and the coming's heads):
+  - NO HEAD ON HIS HEALTH MARK. The item's `size2` (the scene's rev 8, 05e31912: how far over his place the
+    top of his health mark is; 0 on a form with none) is read. The mark's top edge lies `size2 - half` over
+    the middle of his painted body and reaches `reach` to each side; the farthest of it along his way is
+    `reach x |cos| - over x sin`, and the first head's hindmost paint lies beyond that by one line of the cue
+    (COMING.clearInLines). `reach` is half the painted track's width (field.ts, `healthHalfWideL`, new) and,
+    where the pack held has no such picture, half the length of his painted body. Where `size2` is 0 or no
+    higher than his body's middle, nothing changes; coming down nothing changes; level to a side the cue
+    moves by less than its own line. The going's heads read the same word (the scene hands none there: 0).
+  - UNDER THE TOP STRIP HOWEVER TALL. FOUND on the built page with the scene's rev 8 (MEASURED, own ride,
+    step 21158, the wide window, strip 2.59 L): MARKS 15 took a second place farther than twice the margin
+    and his radius (2.36 L for an elite) for "no edge of his" and laid the heads ahead of his body, so with
+    the place now held under the strip (1.18 L and 2.59 L away) the cue lay behind the app's bar again. The
+    distance rule is gone (`COMING.edgeReach` removed): only a blank second place (both numbers 0, what a
+    list that hands none leaves) is taken for none. With the scene's rev 6 (in t33) nothing changes: its
+    second place is on the view's edge, inside the old reach.
+- `src/world/marks/field.ts`: `healthHalfWideL(radius)`, exported by index.ts too.
+- `src/world/marks/numbers.ts`: `COMING = { clearInLines: 1 }` (PICK 24, with file and line and how to undo
+  it); the note of the removed reach.
+- `tests/world/marks/marks.test.ts` (133 tests, 6 new, 1 rewritten):
+  - no head on his health mark: 48 ways round, coming and going, with no picture of the mark held and with a
+    test pack whose track is wider than his body is long: all of the cue's paint beyond the mark's top edge
+    along his way by a line or more, no corner of it in the mark's band; straight up the lowest paint is one
+    line over the mark's top, to 9 places;
+  - RED CONTROL: with no top handed the heads of an elite coming up lie in that band (the fault that was);
+    a top no higher than his body's middle changes nothing in any of the 48 ways;
+  - coming down nothing moves; level to a side by less than a line; round one turn in 2,048 steps no part
+    jumps and the second head keeps its step;
+  - through the bottom edge, 192 places as he comes in: no paint outside the view, none under the mark's
+    top line, no jump;
+  - under the strip: strips of 1.5 and 4 times the old reach's base, 2.59375 L and 9 L, at every place as
+    he comes down: no paint behind the strip, the first head's hindmost paint on its lower edge while his
+    body is behind it, no jump, the going's heads once he is under it. RED CONTROL in the test's words;
+  - a blank second place is none, wherever he is.
+  - Mutation by hand (MEASURED): with the health rule off, 3 of the 5 new tests red; with MARKS 15's reach
+    back, the strip test red. Both put back.
+
+MEASURED (my machine, niced):
+- On e9ffb738 (code 6797c37e on main 3717e06c): tsc 0; `npx vitest run tests/world/marks`: 5 files, 228
+  passed, 0 failed. Whole `npm test`: 621 files, 621 passed, 0 failed, 0 skipped; 9,591 tests passed, 0 failed, 1 expected fail, 46 skipped, 14 todo; exit 0 (plan-values --check and tsc --noEmit in it). `npm run build`: exit 0.
+- On the scratch 3e3a1681 (6797c37e + scene rev 8 05e31912 + R71 d324357b; local, never pushed): tsc red by
+  the two lines of tests/sim/boss/warlord-ride.ts (182,19) and (187,146), not mine (the lead: cured by
+  b3fcda16); `npx vitest run tests/world tests/scenes tests/capture`: 88 files, 87 passed, 1 failed
+  (tests/world/sheets/door.test.ts, R46, the sheets'); 1,116 passed, 1 failed, 1 expected fail, 4 skipped,
+  1 todo.
+- NOT MEASURED: `npm run marks`, `npm run mark-floor -- --check` (no mark's paint changed); the phone and
+  iPad windows of the cue under the strip (the wide window alone).
+
+PROOF (assets-src/marks/proof/, MADE.txt has the line; all from my own ride of LA1.1 seed 0, rider none,
+made on the scratch, no committed replay; the wide window of the built page):
+- `Dusk Knight - Marks coming cue clear of his health mark MARKS 15 and 16 at 100 and 300 percent own ride
+  step 5545 - 2400x1014.png`
+- `Dusk Knight - Marks coming cue under the top strip MARKS 15 and 16 at 100 and 300 percent own ride step
+  21158 - 2400x1014.png`
+- `Dusk Knight - Marks coming cue through the top edge five steps at 100 percent own ride - 3200x500.png`
+- `Dusk Knight - Marks coming cue of an elite coming up four steps at 200 percent own ride - 2400x840.png`
+- the two whole pages, steps 5545 and 21158, 1920x1080.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; no number):
+- Under the strip the interface's elite edge marker (a dark square, its chevron pointing UP at him) stands
+  right over the gold cue (two chevrons pointing DOWN, the way he comes): two signs for one elite, pointing
+  opposite ways, the square's lower edge lying over the first head's point. At step 5522 (through the
+  bottom edge) the square lies over the cue and over his health mark. The interface's (the lead asked the
+  screens' agent); my pick stays: the marker hidden while that elite's cue is listed.
+- At steps 21170 and 21185 the cue is gone and the square remains: the cue's time (the scene's, from the
+  tick the rules have him on screen) ends while his body is still behind the strip. The scene's to weigh.
+- Over the Captain coming up the heads stand a line clear of the mark: three gold things one over another
+  (heads, health mark, his rim); the heads are the same gold as the health mark's rim and read as part of
+  one stack. Flat hard-edged code paint beside a painted body.
+- The heads through the top lie on the floor's flagstones and over a pickup; they hold against both.
+
+PICKS: 24 in all; new: PICK 24 (numbers.ts, COMING.clearInLines and the mark's width taken where no
+picture is held: ENEMIES-elites.md l.19 and ENEMIES-bosses.md l.71 size no gap between the cue and his
+health mark).
+
+NOT DONE (my line to the lead of 1:55 PM MT, in order)
+- The whole proof on main once the trial has landed (the round line, the Clamp box, the Fissure strip on
+  real cards; `npm run marks` and `npm run mark-floor -- --check` lines).
+- A still of bracket B on land 4's floor: the floors' builder (2:02 PM MT) says none is ordered; on the
+  stand-in ground of LA4 or the approved LA4 picture as a backdrop if the lead wants it today.
+- The four families on their own hazards: no maker of the rules writes a neutral word yet.
+- The aura under all danger marks: the scene's row order, on its list.
+
+QUESTIONS (each with my pick)
+1. The scene: `size2` on the going's item too (my heads read it there as on the coming's). My pick: yes;
+   asked of the scene agent directly.
+2. The cue's time under the strip. My pick: the scene counts the cue's time from the tick his body's top is
+   under the strip, not from the rules' on-screen tick; asked of the scene agent directly.
+3. Bracket B on land 4 today on a stand-in ground or the approved picture. My pick: wait for a floor; the
+   lands 8 and 2 pictures stand.
+
+## MARKS 15 (Dec 3, 2026, 12:16 to 1:08 PM MT): the four neutral families of R71 (spark, aura, spot, bracket); the bracket in form B (PICK 20)
+
+The lead's order of 12:16 PM MT: "B goes in, as your PICK 20 (gap half a line width, dash two and a half), as
+a case of the painter with its test and red control, with R71's bracket ... one rev after MARKS 14 with the
+four words in that record, your answer for each (the four looks, the sheet to me first as you said) and B,
+built on a scratch that holds d324357b, for the same trial as R71: all or none. Hand the sha with tsc 0 and
+your counts."
+
+What the rev holds (code c2f193ae, dfe38ea7 and 1413a297; this report on top):
+
+- `src/world/marks/paint.ts`
+  - `NEUTRAL_WORDS = ['spark', 'aura', 'spot', 'bracket']` (exported, also from index.ts): the contract's
+    R71 words (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS, on agent/integration d324357b).
+  - `formOf(item, card)`: the word reaches the painter on the item's `mark` (src/contracts/world.ts l.222;
+    the scene writes `it.mark = printed.kind` for every hazard with a printed footprint, model.ts l.1387 of
+    42a1bf34). `spark`, `aura`, `spot` on a whole circle paint that family; `bracket`, or the look `solid`
+    with no word, paints the bracket (on a lane the form B, on another shape its rim in pieces as before);
+    every other word, and none, the plain broken rim of MARKS 14. A circle's word on a shape that is no whole
+    circle NEVER THROWS: the look's own rim is drawn and the word is said once (`unknownLooks()` holds
+    `warning <look> <word> <shape>`).
+  - The colour is the look's, not the word's: `solid` tan (SOLID.tan), `neutral` the cue's off-white.
+  - `brokenMark(card, sink, inner, form, t, live)`: the forms. Each piece is the cue's line (graphite edge on
+    all its sides, three dark edges wide), full strength, no wash, no fill, nothing at the centre, never a
+    closed ring, inside the footprint. The motion is read from the item's `t` and `form` alone: no clock.
+    - bracket on a lane, FORM B (PICK 20): each end's back whole across; along each long side a dash parted
+      from the back by half a line width, two and a half line widths long; no piece has a corner; a ridge too
+      short keeps its backs and a bare middle of a line width (BRACKET.bare) and cuts or drops its dashes.
+      Steady (ENEMIES-behaviours.md l.563).
+    - spark (PICK 21; ENEMIES-behaviours.md l.303): eight separate strokes on a star's bearings, long and
+      short by turns (to 0.8 and 0.55 of the radius), from 0.3 of the radius out, none reaching the centre;
+      in the tell they grow from a third of their length to the whole ("a growing neutral spark"), whole in
+      the strike.
+    - aura (PICK 22; research/round6/tools/mark_paint.py l.377 to l.379, FX9-5; ENEMIES-elites.md l.43;
+      ENEMIES-behaviours.md l.784; LR291): twelve segments of 17 degrees with bare notches between them, the
+      rim running out from half its radius to the whole over the tell ("expands with notched shield-rim
+      ticks"), whole in the strike.
+    - spot (PICK 23; ENEMIES-behaviours.md l.367, l.378; mark_paint.py l.372 to l.374, FX9-4): the cue's
+      three arcs of 70 degrees, turning a third of a turn and drawing in to three quarters of the radius over
+      the tell ("broken rings rotate toward the centres"). At its first step it is the plain broken circle.
+- `src/world/marks/numbers.ts`: BRACKET gains `gap: 0.5, dash: 2.5, bare: 1` (PICK 20, the lead's ruling;
+  PICK 18's joined arm is gone, its whole back stays); `SPARK` (PICK 21), `AURA` (PICK 22), `SPOT` (PICK 23),
+  each with the plan's or the fixture's file and line and how to undo it. Shares of paint, no number of the
+  game. PICKS: 23.
+- `tests/world/marks/footprints.test.ts`: the record of l.13 holds the four words. It is typed
+  `Record<MarkKind, true> & Record<string, true>`: a kind the contract gains is still red at tsc until it
+  stands there, and the four stand on main (whose contract has not R71 yet) as on R71. The neutral families
+  have no shape in the data's attack cards and are asked for none; each must stand in the record.
+- `tests/world/marks/looks.test.ts` (74 tests):
+  - the bracket of form B, asked of the look `solid` and of a neutral lane with the word `bracket`: six
+    pieces, each back whole, the gap bare, the dash painted for its length and bare beyond it, the middle
+    bare, NO TWO PIECES TOUCH (`touching`), with its RED CONTROL: the same paint with one dash slid onto its
+    back (MARKS 14's joined arm) is counted as one touching pair by the same count;
+  - a ridge too short for its dashes; the ridge at four bearings is the same bracket turned;
+  - spark, aura, spot: the cue's two colours at full strength at five moments, no wash, no danger colour,
+    inside the footprint, the pale inside the dark; nothing within a quarter of the radius of the centre; on
+    every circle about the centre at least a fifth is bare floor (never a closed ring); each family's motion
+    as the plan words it; no clock (the same paint at any moment of the page);
+  - the three are three looks and none is the plain circle, with its RED CONTROL (a danger's word, a word
+    nobody has and `bracket` on a circle lay the plain circle);
+  - a solid wears its family in tan; a circle's word on a ring, a lane and a wedge never throws, is the
+    look's own rim, and is said once for each;
+  - the painter's words against the contract's NEUTRAL_MARK_KINDS where the contract has the list (R71), held
+    to the four of the lead's mail where it has not (main), with its RED CONTROL (a word more, a word less).
+  - "the guard caught nothing" (the lead's mail of 10:02 AM MT) stands as before for every look, and is
+    asked anew of every neutral word on every shape of the scene's under both looks, at three moments,
+    through the row's own guarded painter: 96 paints, nothing caught, with its RED CONTROL (a painter handed
+    no sink is caught and kept, one fault).
+  - Mutation run by hand before the commit (not kept): the aura's case switched off and the dash a line
+    width longer: 4 tests red (the bracket's two, the aura's, the three looks), 69 green.
+- dev (no part of the game's page): `dev/install-word.ts` and `dev/still.mjs --word <w> [--size] [--box]
+  [--turn] [--as solid] [--t] [--shift]`: the built page with every mark of the look `neutral` handed on
+  with the asked word (no maker writes a neutral word yet: R71); `dev/word-sheet.py` lays the sheet. The
+  asking is written on the page (`window.marksWord`): Vite does not serve a module whose address ends in a
+  number after a dot, which is how the first try painted nothing of the word (seen on the still, mended).
+  The two-form sheet's tools (bracket-forms.ts, its config, bracket-sheet.py) left the tree: they read the
+  joined form from the painter, which lays it no more; they stand at fb55ee6f.
+
+MEASURED on this machine (two cores, niced, one run at a time; the trial in a fresh clone is the judge):
+
+- Code revs, in order: c2f193ae (the painter, the numbers, the tests), dfe38ea7 (dev tools, proofs), 1413a297
+  (the guard's test of the words), f0cd3640 (the merge of main 470a8a74, T32, by the lead's order of 12:48
+  PM MT), 98056cb9 (two tests mended for main 470a8a74, below). Handed: this report's commit on 98056cb9.
+- ON THE SCRATCH 3cf15c0f = 1413a297 + the contract's R71 d324357b + the scene's rev 5 42a1bf34 (main
+  d6a3d888 beneath; a local branch, never pushed): `npx tsc --noEmit` exit 0. The whole `nice -n 15 npm
+  test`: plan-values passed, tsc 0, vitest 606 files, 605 passed, 1 failed; 9,299 passed, 1 failed, 46
+  skipped, 15 todo; exit 1. THE ONE RED, not mine: tests/world/sheets/door.test.ts, "gives every flag a bit of
+  its own, the veteran's with them (kit/REQUESTS.md R46)" (the door's flag list against the scene's
+  reduceMotion; the sheets' WORLD 8 and 9 hold the cure, STATED by Q1 at 11:57 AM and 12:31 PM MT).
+  `npm run -s build` there: exit 0.
+- ON agent/world-marks 98056cb9 (main 470a8a74 beneath, no R71): tsc exit 0; `npx vitest run
+  tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files passed, 238 passed, 0 failed
+  (221 at fb55ee6f). No whole run on it.
+- THE MERGE OF MAIN 470a8a74 TURNED TWO TESTS OF MINE RED (on f0cd3640: 2 failed, 236 passed), both the same
+  thing: T32 landed SCENE 28, whose table lists the looks of the row `ring` and has no `coming` (the gold cue
+  of an elite coming back is SCENE 29's, its word RING_COMING), and my two tests held "where the scene lists
+  the row's looks, mine are in it" (looks.test.ts) and "0 cases is red" (marks.test.ts). Mended in 98056cb9
+  with the pattern of WARNING_SOLID: where the scene has not the word RING_COMING and lists not the look,
+  the marks' `coming` is ahead and asked through its own row; where the scene has the word, its list must
+  hold the look, with a red control. Green on main 470a8a74 alone and with the scene's rev 6.
+- ON THE SCRATCH fd19e382 = 98056cb9 + R71 d324357b + the scene's rev 6 08e5cea9 (main 470a8a74 beneath;
+  never pushed): `npx tsc --noEmit` EXIT 1, TWO LINES, NEITHER MINE: tests/sim/boss/warlord-ride.ts(182,19)
+  and (187,146), "Argument of type 'string | null' is not assignable to parameter of type 'string'" (the
+  Warchief ride that T32 landed, c96595ff, against the contract of d324357b's line). No line of
+  src/world/marks or tests/world/marks. The same two lines stand on a probe of main 470a8a74 + d324357b with
+  nothing of mine (there with a third, src/scenes/level/model.ts(1266,31), which the scene's rev 6 cures).
+  `npx vitest run tests/world tests/scenes tests/capture tests/sim/contract tests/sim/integration
+  tests/engine-math.test.ts tests/no-clock.test.ts` there: 114 files, 113 passed, 1 failed; 1,483 passed, 1
+  failed, 1 expected fail, 33 skipped, 1 todo. The one red is the same door.test.ts R46. No whole run there.
+- The stills: 18 of 18 written with "18 checkpoints met", on the scratch of c2f193ae + d324357b + 42a1bf34
+  with the dev tools of dfe38ea7.
+- NOT RUN on this rev: `npm run marks`, `npm run mark-floor -- --check` (no danger mark's paint changed).
+
+Proofs (assets-src/marks/proof/, each with its line in MADE.txt):
+
+- `Dusk Knight - Marks four neutral families spark aura spot bracket on the built page at three steps of a
+  tell at 100 percent and 300 - 2226x2043.png`: THE SHEET for the lead's look. The game's own page (the
+  painted floor of LA1, the wide window) on the scratch of MARKS 15 + R71 d324357b + the scene's 42a1bf34, at
+  steps 5553, 5578, 5602 of my own ride (no committed replay: RIDE T28). A row a family: spark, aura, spot,
+  bracket level, bracket turned 35 degrees; three cuts at the page's own size, the last again at 300%.
+  The hazard is the Captain's Shield-Wall Rally in every row (the one neutral mark of the ride), handed on by
+  the dev page with the word and, but for the aura, with the family's own size from the plan's line.
+- four whole pages, 1920x1080: the aura late in the rally's tell; the spark and the spot at mid tell; the
+  bracket turned 35 degrees.
+- the two floor pictures of the bracket (lands 8 and 2, 100%) and their 400% cuts, REMADE in form B under
+  their names of MARKS 14.
+
+What a fresh eye would fault (kit/FAULTS.md's kinds; no number given):
+
+- spark. One thing reads as another: eight loose bars in a star are a loading spinner or a sun before they
+  are a spark; long and short by turns is not enough to say "broken". Flat material: the bars are the heavy
+  line of the big cues, at 1.35 L they are as wide as a third of their length. Flicker or pop: its own tell
+  is 0.10 s, six pictures, so "growing" will be a pop (the sheet stretches it over the rally's 0.90 s). At
+  its first step it is eight stubs, a dotted circle.
+- aura. One thing reads as another: twelve even ticks are a clock dial or a dashed line; nothing says
+  shield rim. Does not match the plan's words: off-white, not "warm bone-gold". At 3.00 L it is the largest
+  neutral thing on the page; it starts under the Captain's own body and the page's foot cuts it where the
+  Captain stands low. Bodies and a health mark lie on its ticks (the ticks are the floor's, under them).
+- spot. One thing reads as another: at 0.35 L the three arcs are three fat wedges (the line is 0.138 L of a
+  radius of 0.35 L, as the fixture's 18 px line is), a propeller or a trefoil; turned over a second it will
+  be a spinning fan. Empty or unfinished: no arrival notch. Its bare centre is some twelve pixels at play size.
+- bracket (form B; the faults of 12:15 PM stand): busy; level it is a bar and an equals sign; on the grass of
+  LA1 the tan sinks to a grey brown and the graphite carries the mark, as on land 8; land 4's floor is not here.
+
+NOT DONE:
+
+- No maker writes a neutral word yet (R71), so no ride lays one: every picture of a family is the dev page's
+  word on the rally. The families' own hazards (a Dead Fuse, a child spot, a Sand Ridge) are not seen.
+- The spot's arrival notch (GAME-PLAN-settings.md l.186; mark_paint.py l.375): not painted.
+- The aura's "under all danger marks" (ENEMIES-elites.md l.43) is the scene's order of the rows, not the
+  painter's; the painter lays where the scene lists it.
+- No whole proof on main (after T31); no still of B on land 4's floor (no floor yet); the first head of a
+  coming cue beyond `size2` waits for the scene's next rev.
+- The bracket word on a shape that is no lane (a circle, a ring, a wedge) is the rim in pieces, as MARKS 14:
+  the plan words a bracket for the ridge alone.
+
+QUESTIONS, each with my pick:
+
+1. The aura's colour: the plan says "warm bone-gold" (ENEMIES-elites.md l.43) and the data holds no such
+   value for a cue; gold is the elite's coming cue. PICK: the cue's off-white until a value stands in the
+   data by name; then the colour is one line (paint.ts, warning).
+2. The spot's notch. PICK: none in code paint; if it must be, it is a picture of the effects' part, or the
+   line of the spot is thinned to hold it (a pick of yours).
+3. A circle's word on a lane, a ring or a wedge. PICK: the look's own rim, said once, never thrown.
+4. The spark's growth on a tell of six pictures. PICK: keep (from a third to the whole).
+5. Still open from MARKS 14: the interface's elite marker over the gold cue (asked of the screens agent).
+
+## After MARKS 14 (Dec 3, 2026, 12:10 to 12:20 PM MT): the bracket in two forms at four angles, for the lead's choice
+
+The lead's order of 12:10 PM MT (MARKS 14 4e111960 received): "Paint both, yours and this, level and at three
+angles between, on the floors you have, at 100 and 400 percent on one sheet, say which reads as a bracket at
+every angle, and bring it; the one that does goes in with R71's bracket, not before."
+The painter is NOT changed: src/world/marks/paint.ts and numbers.ts are as 4e111960 (a5b800cd) has them.
+
+WHAT IT HOLDS
+- src/world/marks/dev/bracket-forms.ts (+ its config) and dev/bracket-sheet.py: the sheet's tool. Row A is the
+  painter's own bracket, laid by the painter. Row B is the lead's form (the back across each end; a dash along
+  each long side, parted from the back by a gap; no piece has a corner), built by the tool from the painter's
+  own line, read from the parts the painter laid (0.138 L wide, graphite edge 0.046 L, the tan between), so
+  the rows differ in form alone. The gap and the dash's length come from the command line, in line widths.
+- dev/lay-parts.ts: the reading of parts onto a floor, taken out of solid-on-floor.ts so both tools use one.
+  MEASURED: solid-on-floor.ts writes the same bytes as before (sha256 eabd5e775f3b of its .bin, both).
+- The sheet and its two 100 percent cuts in assets-src/marks/proof/ (MADE.txt): `Dusk Knight - Marks solid
+  bracket in two forms joined and parted level and at three angles on the floors of lands 8 and 2 at 100 and
+  400 percent - 3523x2920.png`; `... on the land 8 floor at 100 percent - 695x348.png`; `... land 2 ...`.
+
+WHAT I SEE (LOOKED AT by me at 100 and 400 percent, both floors; no number)
+- A, joined: level and at 22.5 degrees two square brackets. At 45 degrees each piece is a chevron with a blunt
+  nose, an arrow head pointing outward; at 67.5 degrees nearly so. It does not read as a bracket at every angle.
+- B, parted, gap half a line, dash two and a half lines: at all four angles a back with two dashes, the corner
+  bare; no piece and no pair reads as an arrow head, and the three pieces of an end hold together as one
+  bracket broken at its corners. B is the one that reads as a bracket at every angle. MY PICK of its two
+  measures (to become PICK 20 when it goes in with R71's bracket): gap 0.5, dash 2.5 line widths. Looked at
+  and let go: gap 1 with dash 2 (the six pieces scatter into dashes, the fault of MARKS 13 again); gap 0.35
+  (at 100 percent the corner closes on the dark floor and the chevron is back).
+- What a fresh eye would fault in B: six dark-edged pieces on a ridge of 1.50 L are busy; level it can be read
+  as a bar and an equals sign; on land 2 the graphite sinks into the floor and the tan pieces stand as loose
+  sticks; on land 8 the graphite outweighs the tan; heavy and flat, hard-edged code paint; neither floor is
+  land 4, the ridge's own.
+
+MEASURED on this commit (dev tools and report only; no code of the painter or of a test changed):
+`npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts`:
+7 files passed, 0 failed; 221 tests passed, 0 failed. The whole npm test was NOT run on it: it is handed to no trial (4e111960 stays MARKS 14's sha).
+
+NOT DONE: B as a case of the painter with its test (with R71's `bracket`, by the lead's word). Else as MARKS 14.
 
 ## MARKS 14 (Dec 3, 2026, 11:34 AM to 12:12 PM MT): the tan bracket that reads as a bracket; the look `neutral`; three faults of the cue `coming`
 

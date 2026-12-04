@@ -41,7 +41,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
-  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2,
+  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
 
@@ -67,7 +67,7 @@ export const PHASE2 = {
   ride: { script: 'levels', own: 'bots/levels.mjs', record: `${BOTS_OUT}/levels.json`, table: 'bots/out/levels.md', out: `${BOTS_OUT}/levels.md` },
   // The list of ground marks, card by card, laid by the data (the manager's answer of the same hour, E).
   groundMarks: 'pipeline/GROUND-MARKS.tsv',
-  walk: { tool: 'tools/walk.mjs', command: 'node tools/walk.mjs', record: 'out/work/walk/walk.json', screens: 'src/ui/layouts' },
+  walk: { tool: 'tools/walk.mjs', command: 'node tools/walk.mjs', record: 'out/work/walk/walk.json', screens: 'src/ui/layouts', list: 'tools/walk-not-owed.tsv' },
   lands: { option: '--lands', tool: 'tools/playproof.mjs', command: 'node tools/playproof.mjs --lands', record: `${PLAYPROOF_OUT}/lands.json` },
   packs: { script: 'packs', words: ['node', 'tools/packs.mjs'], tool: 'tools/packs.mjs', record: 'out/work/packs/packs.json' },
   seams: { plan: 'game-plan/STORES.md', ledger: 'tools/store-seams.tsv' },
@@ -953,8 +953,10 @@ if (two) {
     const windows = Object.keys(cfg.windows).filter((k) => cfg.windows[k] !== null && typeof cfg.windows[k] === 'object');
     const rec = readRecord(P.walk.record);
     const layouts = (screen) => { try { return readdirSync(at(P.walk.screens, screen)); } catch { return []; } };
-    const read = readWalk({ built: exists(P.walk.tool), path: P.walk.record, record: rec, command: P.walk.command, screens, windows, exists, fresh, freshNote, layouts });
-    log.push(`===== WALK, ${mt()}`, JSON.stringify({ screens, windows, record: rec }, null, 1));
+    // The list of what is not owed, by name (the manager's BUILD-33A, 6 (d)): no file is no row, and the rule alone excuses nothing.
+    const notOwed = existsSync(at(P.walk.list)) ? walkList(readFileSync(at(P.walk.list), 'utf8')) : [];
+    const read = readWalk({ built: exists(P.walk.tool), path: P.walk.record, record: rec, command: P.walk.command, screens, windows, exists, fresh, freshNote, layouts, notOwed, listPath: P.walk.list });
+    log.push(`===== WALK, ${mt()}`, JSON.stringify({ screens, windows, notOwed, record: rec }, null, 1));
     say('WALK', read.state, read.text);
   }
   {

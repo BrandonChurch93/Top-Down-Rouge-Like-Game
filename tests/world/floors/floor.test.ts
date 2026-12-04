@@ -265,6 +265,75 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       }
     }
   });
+
+  it('lays no two of a kind with `apartL` nearer than that, box to box (floor pass 5: the paving lies loosely, never one group on another)', () => {
+    const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
+    const apart = DECALS.filter((k) => k.apartL !== undefined);
+    expect(apart.map((k) => k.name)).toContain('paving');
+    for (const kind of apart) {
+      // Its widest and its highest picture fit in one cell with `apartL`: then only a cell's eight neighbours can lie too near.
+      expect(kind.turns, kind.name).toBe('none');
+      for (const f of kind.frames) {
+        expect(sizes[f]!.wL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+        expect(sizes[f]!.hL + kind.apartL!, f).toBeLessThanOrEqual(kind.cellL);
+      }
+      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)));
+      expect(mine.length).toBeGreaterThan(1000);
+      // By the cell of its middle: every pair within two cells (a middle on a cell's very side may be counted to
+      // either cell by the division's rounding).
+      const cells = new Map<string, FloorPart[]>();
+      for (const d of mine) {
+        const k = `${Math.floor(d.x / kind.cellL)},${Math.floor(d.y / kind.cellL)}`;
+        cells.set(k, [...(cells.get(k) ?? []), d]);
+      }
+      let pairs = 0;
+      let nearest = Infinity;
+      for (const d of mine) {
+        const ix = Math.floor(d.x / kind.cellL), iy = Math.floor(d.y / kind.cellL);
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            for (const o of cells.get(`${ix + dx},${iy + dy}`) ?? []) {
+              if (o === d) continue;
+              pairs++;
+              // The clear ground between the two boxes: along x or along y, the larger of the two.
+              const gx = Math.abs(o.x - d.x) - (Math.abs(o.sx) + Math.abs(d.sx)) / 2;
+              const gy = Math.abs(o.y - d.y) - (o.sy + d.sy) / 2;
+              nearest = Math.min(nearest, Math.max(gx, gy));
+            }
+          }
+        }
+      }
+      expect(pairs).toBeGreaterThan(1000);
+      expect(nearest, kind.name).toBeGreaterThanOrEqual(kind.apartL!);
+    }
+  });
+
+  it('stands a kind that roams on no grid: its middles lie all over their cells (floor pass 5; before, each worn path lay mid cell)', () => {
+    const roam = DECALS.filter((k) => k.roam);
+    expect(roam.map((k) => k.name).sort()).toEqual(['paving', 'wear']);
+    for (const kind of roam) {
+      // What lies under another kind's decals lies at that decal's place, not in a cell of this kind.
+      const over = new Set<string>();
+      for (const top of DECALS) {
+        if (!top.under?.some((f) => kind.frames.includes(f))) continue;
+        for (const d of all) if (top.frames.includes(d.frame.slice(PART.length + 1))) over.add(`${d.x},${d.y}`);
+      }
+      const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && !over.has(`${d.x},${d.y}`));
+      expect(mine.length).toBeGreaterThan(1000);
+      for (const axis of ['x', 'y'] as const) {
+        const tenths = new Array<number>(10).fill(0);
+        for (const d of mine) {
+          const at = d[axis] / kind.cellL;
+          tenths[Math.min(9, Math.floor((at - Math.floor(at)) * 10))]!++;
+        }
+        // Each tenth of the cell's side holds its tenth of the middles, give or take half of it.
+        for (const n of tenths) {
+          expect(n / mine.length, `${kind.name} ${axis}`).toBeGreaterThan(0.05);
+          expect(n / mine.length, `${kind.name} ${axis}`).toBeLessThan(0.15);
+        }
+      }
+    }
+  });
 });
 
 describe('the painter of the ground', () => {
@@ -365,5 +434,58 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
   // finds the unjoined take 9 once the decals lie on it (found false: its fine rank 0.98 lies under its bound,
   // the lead's reading on WORLD 5 a126f7e6), so that dummy was taken out of floor_pixels.py and the line
   // `seam_with_decals.pass` above has no dummy of its own.
-  it.todo('a meter that tells the tool\'s take 9 laid without its join with the decals on: the sixth dummy, a seam must be found');
+  // PAID at FLOOR 8 (Dec 3, 2026): floor_pixels.py holds a second seam meter that reads only the base well clear
+  // of the decals (`seam_local`), and the dummy is back, in each of the four windows. The line above that reads
+  // `seam_with_decals.pass` stays as it is; this holds the new meter and its dummy.
+  it('a meter that tells the tool\'s take 9 laid without its join with the decals on: the sixth dummy, a seam must be found', () => {
+    interface Line { axis: string; at: number; read: boolean; step: number; bound: number; pass: boolean }
+    interface Size { one_tile_apart: number; any_other_two_most: number; found: boolean }
+    interface Strips { period_px: number; x?: Record<string, Size> & { strip_px: [number, number] }; y?: Record<string, Size> & { strip_px: [number, number] } }
+    const r = JSON.parse(readFileSync(join(HERE, 'readings.json'), 'utf8')) as {
+      floor: Record<string, { seam_with_decals_local: { pass: boolean; lines: number }; seam_with_decals_local_lines: Line[]; strips_with_decals?: Strips }>;
+      dummies: Record<string, { found: boolean; windows?: Record<string, Record<string, { found: boolean; lines?: Line[] }>> }>;
+      mirrored_reading: Record<string, { strips_one_tile_apart: Strips; fold: Record<string, Record<string, { found: boolean }>> }>;
+    };
+    interface Lay { width: number; height: number; pxPerL: number; cx: number; cy: number; tileL: number; quality: string }
+    const lays = (JSON.parse(text) as { layouts: Record<string, Lay> }).layouts;
+    // the kept floor, with the decals on, in every layout: every tile line is read and none is a seam
+    expect(Object.keys(r.floor).sort()).toEqual(Object.keys(lays).sort());
+    for (const [name, v] of Object.entries(r.floor)) {
+      expect(v.seam_with_decals_local.pass, name).toBe(true);
+      expect(v.seam_with_decals_local.lines, name).toBeGreaterThan(0);
+      expect(v.seam_with_decals_local_lines).toHaveLength(v.seam_with_decals_local.lines);
+      for (const l of v.seam_with_decals_local_lines) { expect(l.read, `${name} ${l.axis} ${l.at}`).toBe(true); expect(l.step, `${name} ${l.axis} ${l.at}`).toBeLessThanOrEqual(l.bound); }
+    }
+    // six dummies now, every one found (the older line above asks for five or more and is not touched)
+    expect(Object.keys(r.dummies)).toHaveLength(6);
+    const sixth = Object.entries(r.dummies).filter(([k]) => k.includes('hard seam'));
+    expect(sixth).toHaveLength(1);
+    expect(sixth[0]![1].found).toBe(true);
+    // LR330, point 1: "a dummy with a hard seam is in the set and every reader must find it": in each of the
+    // four windows, by the seam meter (the take and a slope) and by the strips (the take)
+    const windows = sixth[0]![1].windows!;
+    const corner = Object.entries(lays).filter(([, l]) => l.cx === 0 && l.cy === 0 && l.quality === 'high').map(([n]) => n);
+    expect(Object.keys(windows).sort()).toEqual(corner.sort());
+    expect(new Set(corner.map((n) => `${lays[n]!.width}x${lays[n]!.height}`)).size).toBe(FOUR.length);
+    for (const [name, readers] of Object.entries(windows)) {
+      expect(Object.keys(readers), name).toHaveLength(3);
+      for (const [reader, got] of Object.entries(readers)) expect(got.found, `${name}: ${reader}`).toBe(true);
+      // found by a line that reads over its bound, not by a line that could not be read
+      for (const got of Object.values(readers)) for (const l of got.lines ?? []) { expect(l.read).toBe(true); expect(l.step).toBeGreaterThan(l.bound); }
+    }
+    // STRIPS (the manager's BUILD-32, 2 (k)): the two strips one tile apart are read in each of the four windows
+    // with the decals on. It is a reading and no pass line (floor_pixels.py, STRIPS): what is held here is that
+    // it was read, on strips of the window's own pixels, and what it says is in readings.json for every window.
+    for (const name of corner) {
+      const st = r.floor[name]!.strips_with_decals!;
+      const lay = lays[name]!;
+      expect(st.period_px, name).toBe(Math.round(lay.tileL * lay.pxPerL));
+      expect(st.x !== undefined || st.y !== undefined, name).toBe(true);
+      if (st.x) expect(st.x.strip_px).toEqual([lay.width - st.period_px, lay.height]);
+      if (st.y) expect(st.y.strip_px).toEqual([lay.width, lay.height - st.period_px]);
+      // the same floor laid mirrored was read the same way (the lead's order of 3:07 PM MT)
+      expect(r.mirrored_reading[name]!.strips_one_tile_apart.period_px, name).toBe(st.period_px);
+      expect(Object.keys(r.mirrored_reading[name]!.fold).length, name).toBeGreaterThan(0);
+    }
+  });
 });

@@ -13,6 +13,30 @@
    "sheetSha256": "3984bb90266456ef1b21f3284e6ba5fd06f5477937be6b8bc900d118c944ecea",
    "openGapPx": 1537
   },
+  "fall-1": {
+   "sheet": "assets-src/rider/original/t4_fall.png",
+   "box": [
+    565,
+    128,
+    1214,
+    642
+   ],
+   "scale": 2.18888,
+   "sheetSha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745",
+   "openGapPx": 2237
+  },
+  "fall-2": {
+   "sheet": "assets-src/rider/original/t4_fall.png",
+   "box": [
+    1069,
+    601,
+    1658,
+    775
+   ],
+   "scale": 2.18888,
+   "sheetSha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745",
+   "openGapPx": 2602
+  },
   "cape-1": {
    "sheet": "assets-src/rider/original/t1_rider.png",
    "box": [

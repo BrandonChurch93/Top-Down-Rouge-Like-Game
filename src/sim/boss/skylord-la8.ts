@@ -43,8 +43,9 @@
 // - The head as a solid (l.141 "solid"): only the field writes solids (the role's own WAITS, skylord.ts), so
 //   the head stops nobody yet. Nothing of this file changes when it does.
 // - The headless poses (l.143) and the hand's picture (l.141): the picture's.
-import type { BossFight, Ctx, Json } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Json, Vec } from '../contract/index';
 import { CLOCKWISE, rightOf } from '../contract/index';
+import { sayMoment } from './beats';
 import { rad } from './kit';
 import { chord, dist, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
@@ -72,6 +73,10 @@ export type HeadOwn = {
   hand: number | null;
   /** The number of the head it last reached for and could not take; -1 before the first. */
   reached: number;
+  /** The steps of the diameter the hand last stepped on to; -1 before the first. */
+  stepped: number;
+  /** The number of the head, reached for in vain, whose end was last seen (a new head formed, or it was lifted for a drop); -1 before the first. */
+  formed: number;
 };
 
 export function headOwn(fight: BossFight): HeadOwn {
@@ -85,6 +90,19 @@ export function diameter(ctx: Ctx, fight: BossFight, steps: number): Lane | null
   return chord(ring, ring, SOUTH + CLOCKWISE * steps * rad(ctx.data.number('seraph.dive_step_deg')));
 }
 
+/**
+ * Where the Seraph stands to reach for its head: the head's own place, or, where that lies nearer the ring's
+ * wall than its body's radius, the place on the line from the ring's middle to the head that far inside
+ * the wall (the same hold the role's own step puts on its body, role.ts, holdInRing).
+ */
+function overHead(fight: BossFight, body: Enemy, head: Vec): Vec {
+  const ring = fight.ring;
+  const out = ring ? dist(head, ring) : 0;
+  const most = ring ? ring.r - body.radius : 0;
+  if (ring && out > most && out > 0) return { x: ring.x + ((head.x - ring.x) / out) * most + 0, y: ring.y + ((head.y - ring.y) / out) * most + 0 };
+  return { x: head.x + 0, y: head.y + 0 };
+}
+
 /** Keep the Head, for the Skylord's role: `skylord(frame, [keepTheHead()])`. */
 export function keepTheHead(): Signature<SkylordSeams> {
   return {
@@ -94,7 +112,7 @@ export function keepTheHead(): Signature<SkylordSeams> {
     key: KEEP_THE_HEAD_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: HeadOwn & Record<string, Json> = { turn: 0, told: [0, 0], dived: false, hand: null, reached: -1 };
+        const own: HeadOwn & Record<string, Json> = { turn: 0, told: [0, 0], dived: false, hand: null, reached: -1, stepped: -1, formed: -1 };
         laySignOwn(fight, KEEP_THE_HEAD_KEY, own);
       },
 
@@ -110,7 +128,7 @@ export function keepTheHead(): Signature<SkylordSeams> {
        * PICK (l.141 "From the end of each dive" to "before its tell"): no hand lies while a dive attack is
        * told or flown: its own lanes are marked then, and the hand comes back at the dive's end.
        */
-      tick(_state, _ctx, fight) {
+      tick(_state, ctx, fight, body) {
         const own = headOwn(fight);
         const role = skylordOwn(fight);
         const dives = role.attack === 'swoop' || role.attack === 'cross';
@@ -120,6 +138,22 @@ export function keepTheHead(): Signature<SkylordSeams> {
           own.dived = true;
         }
         own.hand = own.dived && !under ? own.turn : null;
+        // "watch_hand_tick ... the end of each Clockwise Dive (and of the second lane of a Cross Dive): the
+        // watch hand steps on to the next diameter, 45 degrees clockwise" (the cue B386): the first tick
+        // the hand lies along a diameter it did not lie along before. A hand that comes back to the lane
+        // it lay along (a dive told and never flown) has stepped nowhere and ticks nothing.
+        if (own.hand !== null && own.hand !== own.stepped) {
+          own.stepped = own.hand;
+          sayMoment(ctx, body, 'B386');
+        }
+        // "head_reform_shimmer ... after a failed lift, when the life of the fallen head ends and a new head
+        // forms in its arms" (the cue B389): the first tick the head it reached for in vain is seen to lie
+        // no more: the tick after the role takes it off (it does so inside its own tick, after this seam
+        // was asked). A head lifted for a Head Drop (`before`) forms no new one.
+        if (own.reached !== own.formed && !role.blocks.some((b) => b.id === own.reached)) {
+          own.formed = own.reached;
+          sayMoment(ctx, body, 'B389');
+        }
       },
 
       /**
@@ -147,24 +181,40 @@ export function keepTheHead(): Signature<SkylordSeams> {
        * PICK (l.142 "within ... of the head" names no point of either): the knight's middle from the head's
        * middle, that far or nearer.
        * PICK (l.142 "it hovers low over the head"): it stands at the head's own place.
+       * PICK (l.142 "it hovers low over the head", where the head lies nearer the ring's wall than the
+       * Seraph's body can stand: the head falls where the knight stood, and his body is the smaller): it
+       * stands at the place nearest the head that the ring lets its body stand on (`overHead`). The role
+       * comes to the place it is given and stands only once it is there (beat.ts, stand), and the ring holds
+       * its body its own radius inside the wall, so a place beyond that is never reached and the fight
+       * would hang there (MEASURED Dec 3, 2026 on the roles' M9, tests/sim/boss/m9-roles.test.ts).
        * PICK (l.142 names no fate of a head that lies when a Head Drop comes round, which a Rise again in
        * the flight after a Head Drop or soon after a reach brings about): there is one head (l.142 "a new
        * head forms" only when the old one's life ends), so the head on the floor is lifted for the drop,
        * with no reach: the reach is earned in the rest after a Head Drop and nowhere else.
        */
-      before(state, ctx, fight, _body, attack) {
+      before(state, ctx, fight, body, attack) {
         const own = headOwn(fight);
         const blocks = skylordOwn(fight).blocks;
         if (attack === 'drop') {
           const lying = blocks[0];
+          // The head it could not take is lifted after all: no new head forms (the cue B389, at `tick`).
+          if (lying && lying.id === own.reached) own.formed = own.reached;
           return lying ? { take: lying.id } : null;
         }
         // The head it has not yet come for (the heads' numbers grow as they fall).
         const head = blocks.find((b) => b.id > own.reached);
         if (!head) return null;
+        // "seraph_reach_hum ... the rest after Head Drop: from the pose where it drops low and reaches down,
+        // held through the 2.0 s it hovers open when the knight stands within 1.2 L of the head" (the cue
+        // B388).
+        // PICK (the cue begins at the pose of the reach, which the Seraph takes whether or not it can lift
+        // the head, and names the hover only as the time the hum is held through): it is said on the tick
+        // the Seraph comes for its head in the rest after a Head Drop, with the knight near the head or far
+        // from it. To undo: say it in the branch of the hover alone.
+        sayMoment(ctx, body, 'B388');
         if (dist(state.rider.pos, head) <= ctx.data.number('seraph.guard_range_L')) {
           own.reached = head.id;
-          return { openS: ctx.data.number('seraph.reach_open_s'), at: { x: head.x + 0, y: head.y + 0 } };
+          return { openS: ctx.data.number('seraph.reach_open_s'), at: overHead(fight, body, head) };
         }
         return { take: head.id };
       },

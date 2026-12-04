@@ -9,7 +9,7 @@ import type { Drum } from '../../../src/sim/boss/breaker-la8';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, body, bossBody, bossFixture, enter, hazard, hit, own, planNumber, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, body, bossBody, bossFixture, enter, events, hazard, hit, momentOf, moments, own, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = looseDrum();
@@ -113,6 +113,60 @@ function titanAhead(f: BossFixture, ticksAway: number): void {
   const b = bossBody(f);
   b.pos = { x: dr.x - half(f) - b.radius - stride(f) * (ticksAway + 0.5), y: dr.y };
   b.prev = { ...b.pos };
+}
+
+/** The ticks of the stagger (l.57). */
+function staggerTicks(f: BossFixture): number {
+  return f.ctx.ticks(f.data.number('titan.drum_stagger_open_s'));
+}
+
+/** The knight pushes the one drum and it breaks on the Titan, put in its way, on the tick this ends on. */
+function strikes(f: BossFixture): number {
+  pushWest(f);
+  titanAhead(f, 0);
+  tick(f);
+  expect(d(f).drums).toHaveLength(0);
+  expect(d(f).brokeOn).toBe('titan');
+  expect(d(f).brokeAt).toBe(f.state.clock.tick);
+  return f.state.clock.tick;
+}
+
+/** The Titan stands staggered and open, the stagger begun on this tick. */
+function staggered(f: BossFixture): void {
+  expect(d(f).hit).toBe(false);
+  expect(own(f).phase).toBe('earned');
+  expect(own(f).sign).toBe('Loose Drum');
+  expect(f.state.boss!.pose).toBe('drumStagger');
+  expect(f.state.boss!.open).toBe(true);
+  expect(own(f).until).toBe(f.state.clock.tick + staggerTicks(f));
+}
+
+/**
+ * The opening is over on the next tick: the Titan put on the ring's middle and the rider east of it, the
+ * loop's first Charge is told on it, and its lane goes live and is run. Gives the lane.
+ */
+function chargeTold(f: BossFixture, loop: number): void {
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f);
+  b.pos = { x: ring.x, y: ring.y };
+  b.prev = { ...b.pos };
+  rideTo(f, { x: ring.x + ring.r / 2, y: ring.y });
+  tick(f);
+  expect(f.state.boss!.open).toBe(false);
+  expect(own(f).phase).toBe('tell');
+  expect(own(f).attack).toBe('charge');
+  expect(own(f).loop).toBe(loop);
+  const lane = hazard(f);
+  expect(lane.phase).toBe('tell');
+  expect(lane.tellAt).toBe(f.state.clock.tick);
+  untilPhase(f, 'strike', 'charge');
+  expect(f.state.clock.tick).toBe(lane.liveAt);
+  expect(lane.phase).toBe('live');
+}
+
+/** The freeze of the tests: the time a Freeze holds a boss, as the weapons would give it (LR67). */
+function freezeTicks(f: BossFixture): number {
+  return f.ctx.ticks(f.data.number('status_freeze_s') * f.data.number('boss_freeze_resistance'));
 }
 
 describe('Loose Drum: wired (LA8-dawnreach-terrace.md l.55)', () => {
@@ -382,6 +436,108 @@ describe('Loose Drum: the push and the roll (l.57, l.59)', () => {
     expect(d(f).hit).toBe(false);
   });
 
+  it('it breaks on a pillar in its way, as on the ring of light (l.27): gone on the tick it meets it, the pillar stays, nobody is staggered', () => {
+    const run = (withPillar: boolean): { on: string; x: number } => {
+      const f = titan();
+      smashed(f);
+      const dr = drum(f);
+      const ring = f.state.boss!.ring!;
+      const b = bossBody(f);
+      b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
+      // A round pillar on the drum's roll line, west of it: as wide as the drum is across.
+      const pillar = { id: 1, class: 'pillar' as const, shape: { kind: 'circle' as const, x: dr.x - half(f) * 6, y: dr.y, r: half(f) } };
+      if (withPillar) f.state.field.solids = [pillar];
+      pushWest(f);
+      until(f, () => {
+        b.pos = { x: ring.x, y: ring.y - ring.r / 2 };
+        return d(f).drums.length === 0;
+      }, 'the drum breaks');
+      expect(d(f).brokeAt).toBe(f.state.clock.tick);
+      expect(d(f).hit).toBe(false);
+      expect(own(f).phase === 'earned').toBe(false);
+      if (withPillar) {
+        expect(f.state.field.solids).toEqual([pillar]);
+        // It met the pillar on this tick and had not the tick before.
+        const met = (x: number): number => solidGap(drumShape(f.ctx, { x, y: d(f).brokeY, rollsX: true }), pillar.shape.x, pillar.shape.y, pillar.shape.r);
+        expect(met(d(f).brokeX)).toBeLessThanOrEqual(0);
+        expect(met(d(f).brokeX + stride(f))).toBeGreaterThan(0);
+      }
+      return { on: d(f).brokeOn, x: d(f).brokeX };
+    };
+    const stopped = run(true);
+    const free = run(false);
+    expect(stopped.on).toBe('solid');
+    // With no pillar the same drum rolls on past that place, to the ring of light.
+    expect(free.on).toBe('ring');
+    expect(free.x).toBeLessThan(stopped.x);
+  });
+
+  it('what it says (beats.ts, sayMoment): the roll on the tick the push starts it, once; the break on the tick it breaks on the ring of light or on a body, and the shins where it breaks on the Titan, one of the two and never both; a drum nobody pushes says nothing', () => {
+    const ROLL = /drum_roll_rumble/;
+    const SHINS = /drum_hit_shins/;
+    const BREAK = /reaches the ring of light or a helper and breaks/;
+    const names = (f: BossFixture): string[] => [momentOf(f, ROLL), momentOf(f, SHINS), momentOf(f, BREAK)];
+    const aside = (f: BossFixture): void => {
+      const ring = f.state.boss!.ring!;
+      bossBody(f).pos = { x: ring.x, y: ring.y - ring.r / 2 };
+    };
+    {
+      // On the ring of light.
+      const f = titan();
+      const [roll, , breaks] = names(f);
+      smashed(f);
+      expect(moments(f, ...names(f))).toEqual([]);
+      aside(f);
+      pushWest(f);
+      const pushed = f.state.clock.tick;
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: pushed }]);
+      until(f, () => {
+        aside(f);
+        return d(f).drums.length === 0;
+      }, 'the drum breaks');
+      expect(d(f).brokeOn).toBe('ring');
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: pushed }, { moment: breaks, tick: d(f).brokeAt }]);
+      expect(d(f).brokeAt).toBe(f.state.clock.tick);
+    }
+    {
+      // On a body in its way.
+      const f = titan();
+      const [roll, , breaks] = names(f);
+      smashed(f);
+      const dr = drum(f);
+      aside(f);
+      body(f, { x: dr.x - half(f) * 4, y: dr.y });
+      pushWest(f);
+      const pushed = f.state.clock.tick;
+      until(f, () => {
+        aside(f);
+        return d(f).drums.length === 0;
+      }, 'the drum breaks');
+      expect(d(f).brokeOn).toBe('body');
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: pushed }, { moment: breaks, tick: f.state.clock.tick }]);
+    }
+    {
+      // On the Titan.
+      const f = titan();
+      const [roll, shins] = names(f);
+      smashed(f);
+      untilPhase(f, 'rest', 'smash');
+      const broke = strikes(f);
+      expect(moments(f, ...names(f))).toEqual([{ moment: roll, tick: broke - 1 }, { moment: shins, tick: broke }]);
+      until(f, () => own(f).loop === 1, 'the next loop');
+      expect(moments(f, ...names(f))).toHaveLength(2);
+    }
+    {
+      // A drum whose time runs out unrolled.
+      const f = titan();
+      smashed(f);
+      until(f, () => d(f).drums.length > 0, 'the drum lies');
+      until(f, () => d(f).drums.length === 0, 'the drum is gone');
+      expect(d(f).brokeAt).toBe(-1);
+      expect(moments(f, ...names(f))).toEqual([]);
+    }
+  });
+
   it('a rolling drum never hurts the knight: it is no hazard, and a knight in its way neither stops nor breaks it', () => {
     const f = titan();
     smashed(f);
@@ -506,10 +662,212 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(own(f).phase).toBe('strike');
     expect(mark.phase).toBe('live');
     until(f, () => own(f).phase !== 'strike', 'the strike ends');
+    // The tick after the strike's last: the mark is spent on it, and the stagger begins on it.
     expect(f.state.clock.tick).toBe(mark.endAt);
-    until(f, () => !d(f).hit, 'the stagger is taken');
+    expect(mark.phase).toBe('spent');
+    staggered(f);
+    // The Quake Stomp was played: its place is used up, and the loop's own opening follows the stagger.
+    const end = own(f).until;
+    until(f, () => own(f).phase !== 'earned', 'the stagger ends');
+    expect(f.state.clock.tick).toBe(end);
+    expect(own(f).phase).toBe('opening');
+  });
+
+  it('a mark that goes live on the hit\'s tick is live: its strike is played out, and the stagger begins on the tick after its last', () => {
+    const f = titan();
+    smashed(f);
+    untilPhase(f, 'tell', 'quake');
+    const mark = hazard(f);
+    until(f, () => mark.liveAt - f.state.clock.tick <= 2, 'two ticks before the Quake Stomp goes live');
+    pushWest(f);
+    titanAhead(f, 0);
+    tick(f);
+    expect(f.state.clock.tick).toBe(mark.liveAt);
+    expect(d(f).brokeOn).toBe('titan');
+    expect(d(f).hit).toBe(true);
+    expect(mark.phase).toBe('live');
+    expect(own(f).phase).toBe('strike');
+    until(f, () => own(f).phase !== 'strike', 'the strike ends');
+    expect(f.state.clock.tick).toBe(mark.endAt);
+    staggered(f);
+  });
+
+  it('an open Titan, early in the loop\'s opening: the stagger begins on the hit\'s tick, the Titan is open to the opening\'s own end, the later of the two, and the next loop\'s Charge is told then and played', () => {
+    const f = titan();
+    smashed(f);
+    untilPhase(f, 'opening');
+    const end = own(f).until;
+    const loop = own(f).loop;
+    const opens = events(f, 'bossOpen').length;
+    const at = strikes(f);
+    const stop = at + staggerTicks(f);
+    // The premise, of the data: the opening is longer than the stagger by more than the two ticks of the push.
+    expect(end).toBeGreaterThan(stop);
+    staggered(f);
+    expect(f.state.boss!.openUntil).toBe(end);
+    const amount = bossBody(f).hp / 8;
+    expect(hit(f, amount).dealt).toBeCloseTo(amount * (1 + f.data.number('open_bonus_boss')));
+    until(f, () => own(f).phase !== 'earned', 'the stagger ends');
+    expect(f.state.clock.tick).toBe(stop);
+    // The rest of the opening: open, and no attack told.
+    expect(own(f).phase).toBe('opening');
+    expect(own(f).sign).toBe('');
+    expect(f.state.boss!.pose).toBe('opening');
+    expect(f.state.boss!.open).toBe(true);
+    expect(f.state.boss!.openUntil).toBe(end);
+    expect(hit(f, amount).dealt).toBeCloseTo(amount * (1 + f.data.number('open_bonus_boss')));
+    until(f, () => f.state.clock.tick === end - 1, 'the last tick of the opening');
+    expect(own(f).phase).toBe('opening');
+    expect(f.state.boss!.open).toBe(true);
+    expect(events(f, 'bossOpen')).toHaveLength(opens);
+    chargeTold(f, loop + 1);
+    expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
+  });
+
+  it('an open Titan, late in the loop\'s opening: it is open to the stagger\'s end, the later of the two, the times not added, and the next loop\'s Charge is told then and played', () => {
+    const f = titan();
+    smashed(f);
+    until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 3, 'three ticks before the opening ends');
+    const end = own(f).until;
+    const loop = own(f).loop;
+    const opens = events(f, 'bossOpen').length;
+    const at = strikes(f);
+    expect(at).toBeLessThan(end);
+    const stop = at + staggerTicks(f);
+    expect(stop).toBeGreaterThan(end);
+    staggered(f);
+    expect(f.state.boss!.openUntil).toBe(stop);
+    expect(stop).toBeLessThan(end + staggerTicks(f));
+    // Through the opening's own end and on to the stagger's: open, staggered, nothing told.
+    until(f, () => f.state.clock.tick === stop - 1, 'the last tick of the stagger');
     expect(own(f).phase).toBe('earned');
-    expect(own(f).until).toBe(f.state.clock.tick + f.ctx.ticks(f.data.number('titan.drum_stagger_open_s')));
+    expect(f.state.boss!.open).toBe(true);
+    expect(own(f).loop).toBe(loop);
+    expect(f.state.hazards.some((h) => h.owner === 'boss' && h.phase !== 'spent')).toBe(false);
+    expect(events(f, 'bossOpen')).toHaveLength(opens);
+    chargeTold(f, loop + 1);
+    expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
+  });
+
+  it('in the open recovery of the Overhead Smash: open to the later end, the times not added, and the rest and then the Quake Stomp follow, the Quake Stomp played', () => {
+    const f = titan();
+    smashed(f);
+    expect(f.state.boss!.open).toBe(true);
+    const end = own(f).until;
+    const opens = events(f, 'bossOpen').length;
+    const at = strikes(f);
+    expect(at).toBeLessThan(end);
+    const stop = at + staggerTicks(f);
+    const later = Math.max(end, stop);
+    staggered(f);
+    expect(f.state.boss!.openUntil).toBe(later);
+    expect(later).toBeLessThan(end + staggerTicks(f));
+    until(f, () => !f.state.boss!.open, 'the Titan is open no more');
+    expect(f.state.clock.tick).toBe(later);
+    expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
+    // The rest after the Smash is taken whole, and the Quake Stomp is told after it and goes live.
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).attack).toBe('smash');
+    expect(own(f).until).toBe(later + f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[LAND - 1]!));
+    const rest = own(f).until;
+    untilPhase(f, 'tell', 'quake');
+    expect(f.state.clock.tick).toBe(rest);
+    const mark = hazard(f);
+    untilPhase(f, 'strike', 'quake');
+    expect(mark.phase).toBe('live');
+  });
+
+  it('in a Wall Stun: open to the later end, the times not added, and what follows a Wall Stun follows', () => {
+    const f = titan(true);
+    const ring = f.state.boss!.ring!;
+    smashed(f);
+    // The Twin Charge told from the ring's middle at a rider north of it: its first run ends in the wall.
+    lock(f, 'quake', 'twin', { x: ring.x, y: ring.y }, { x: ring.x, y: ring.y - ring.r / 2 });
+    expect(own(f).toWall).toBe(true);
+    untilPhase(f, 'wallStun');
+    expect(f.state.boss!.open).toBe(true);
+    const end = own(f).until;
+    expect(end).toBe(f.state.clock.tick + f.ctx.ticks(f.data.number('breaker.wall_stun_s')));
+    const opens = events(f, 'bossOpen').length;
+    const at = strikes(f);
+    expect(at).toBeLessThan(end);
+    const later = Math.max(end, at + staggerTicks(f));
+    staggered(f);
+    expect(f.state.boss!.openUntil).toBe(later);
+    expect(later).toBeLessThan(end + staggerTicks(f));
+    until(f, () => f.state.clock.tick === later - 1, 'the last tick it is open by the two');
+    expect(f.state.boss!.open).toBe(true);
+    expect(own(f).phase === 'earned' || own(f).phase === 'wallStun').toBe(true);
+    expect(events(f, 'bossOpen')).toHaveLength(opens);
+    tick(f);
+    // A Wall Stun after the first run: the second is cancelled and the loop goes on to its opening (l.296).
+    expect(own(f).phase).toBe('opening');
+    expect(own(f).until).toBe(later + f.ctx.ticks(f.data.number('boss_opening_s')));
+    expect(f.state.hazards.some((h) => h.owner === 'boss' && h.phase !== 'spent')).toBe(false);
+  });
+
+  it('in the first run of a Twin Charge: the run is played out, the stagger begins on the tick after its last, the second run is not told, and the loop\'s opening follows the stagger', () => {
+    const f = titan(true);
+    const ring = f.state.boss!.ring!;
+    smashed(f);
+    // Told from the ring's north edge at a rider south of it: the lane ends short of the far wall.
+    const edge = ring.r - bossBody(f).radius - NEAR;
+    lock(f, 'quake', 'twin', { x: ring.x, y: ring.y - edge }, { x: ring.x, y: ring.y });
+    expect(own(f).toWall).toBe(false);
+    untilPhase(f, 'strike', 'twin');
+    expect(own(f).run).toBe(0);
+    const lane = hazard(f);
+    pushWest(f);
+    titanAhead(f, 0);
+    tick(f);
+    expect(d(f).brokeOn).toBe('titan');
+    expect(d(f).hit).toBe(true);
+    expect(own(f).phase).toBe('strike');
+    expect(lane.phase).toBe('live');
+    const marks = f.state.hazards.length;
+    until(f, () => own(f).phase !== 'strike', 'the first run ends');
+    expect(f.state.clock.tick).toBe(lane.endAt);
+    expect(lane.phase).toBe('spent');
+    staggered(f);
+    // No second lane was laid, on this tick or after.
+    expect(own(f).run).toBe(0);
+    expect(f.state.hazards.length).toBeLessThanOrEqual(marks);
+    const end = own(f).until;
+    until(f, () => own(f).phase !== 'earned', 'the stagger ends');
+    expect(f.state.clock.tick).toBe(end);
+    expect(own(f).phase).toBe('opening');
+    expect(f.state.hazards.length).toBeLessThanOrEqual(marks);
+  });
+
+  it('a Titan held by a Freeze is staggered on the hit\'s tick all the same, and the Freeze holds the stagger and the opening under it from the next tick', () => {
+    const f = titan();
+    smashed(f);
+    untilPhase(f, 'opening');
+    const end = own(f).until;
+    const loop = own(f).loop;
+    pushWest(f);
+    titanAhead(f, 0);
+    // Held from the next tick on: the tick the drum breaks on it is a held one.
+    bossBody(f).stunUntil = f.state.clock.tick + freezeTicks(f);
+    const hold = freezeTicks(f) - 1;
+    expect(hold).toBeGreaterThan(1);
+    tick(f);
+    const at = f.state.clock.tick;
+    expect(d(f).brokeOn).toBe('titan');
+    expect(d(f).brokeAt).toBe(at);
+    staggered(f);
+    // The opening under it was held on that tick, as a held opening is.
+    expect(f.state.boss!.openUntil).toBe(end + 1);
+    expect(end + 1).toBeGreaterThan(at + staggerTicks(f));
+    until(f, () => own(f).phase !== 'earned', 'the stagger ends');
+    // Each further held tick moved the stagger's end and the opening's on alike.
+    expect(f.state.clock.tick).toBe(at + staggerTicks(f) + hold - 1);
+    expect(own(f).phase).toBe('opening');
+    expect(own(f).until).toBe(end + hold);
+    expect(f.state.boss!.openUntil).toBe(end + hold);
+    until(f, () => f.state.clock.tick === end + hold - 1, 'the last tick of the opening');
+    expect(f.state.boss!.open).toBe(true);
+    chargeTold(f, loop + 1);
   });
 
   it('each drum rolls once and staggers once: with no second drum the loop goes on untroubled', () => {
@@ -557,6 +915,35 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     const over = lane(true);
     expect(over.lane).toBe(clear.lane);
     expect(over.toWall).toBe(clear.toWall);
+  });
+
+  it('a Charge that runs over a lying drum leaves it lying: the Titan\'s body goes through it, and the drum neither rolls nor breaks nor staggers it', () => {
+    const f = titan();
+    smashed(f);
+    const dr = drum(f);
+    until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the opening');
+    const b = bossBody(f);
+    // The Titan west of the drum, its body a hair off the drum's side; the rider east, past the drum.
+    b.pos = { x: dr.x - half(f) - b.radius - NEAR, y: dr.y };
+    b.prev = { ...b.pos };
+    rideTo(f, { x: dr.x + half(f) + knight(f) * 2, y: dr.y });
+    tick(f);
+    expect(own(f).attack).toBe('charge');
+    expect(Math.cos(own(f).aim)).toBeGreaterThan(0);
+    untilPhase(f, 'strike', 'charge');
+    let through = 0;
+    while (own(f).phase === 'strike' && d(f).drums.length === 1) {
+      if (solidGap(drumShape(f.ctx, dr), b.pos.x, b.pos.y, b.radius) < 0) through += 1;
+      expect(dr.way).toBe(0);
+      expect(barriers(f).some((x) => x.id === dr.solid)).toBe(true);
+      expect(d(f).hit).toBe(false);
+      tick(f);
+    }
+    // The drum lay under the run to the end of its own time, and the run went on.
+    expect(through).toBeGreaterThan(0);
+    expect(d(f).brokeOn).toBe('');
+    expect(own(f).phase).toBe('strike');
+    expect(f.state.clock.tick).toBeGreaterThanOrEqual(dr.until);
   });
 
   it('READING: how long after a Smash ends the next Charge is told, against the drum\'s time on the floor', () => {

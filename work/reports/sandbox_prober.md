@@ -2,6 +2,318 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 5:07 PM MT: the stand-in check of O732, green with the cure, red without it
+
+THE FILE: tests/doorways/stand-in-check.mjs (`node tests/doorways/stand-in-check.mjs`; `trace` tells each step's
+time; `--window=<name>` rides one window). In no list the gate runs (tools/store-seams.tsv is not touched): on
+this branch alone, which holds the release and not the cure, it is RED, and a red check is not wired.
+WHAT IT DOES: the built page as a person opens it (the clock's drive), the four judged windows, the browser's
+cache off. A ride from the Title; when the land stands the network is slowed (1.6 Mbit/s, 150 ms, Chrome's own
+emulation); the presses of a person, each on the screen that is laid: Pause, Leave, End the run, End the run,
+Main menu. A second ride through the menus (Level select, Enter, Start, Ride out), left the same way. Every
+painted frame is read: screen, laid(), world().holding, the count of controls, the count of the menus' own
+textures. Five lines for each ride: the pictures were let go; no file of the menus asked of the server from the
+ride's beginning; no frame laid as the menu with fewer of the menus' textures than it holds when it stands;
+while the hold is waited for, the frame before stays and no control; the hold answers and the menu stands with
+pictures. A menu is not taken as standing while a file of the menus is on its way. Each wait is a condition
+under the far limit of the clock (900 s), as in the picture check.
+GREEN, MEASURED 5:04 to 5:06 PM MT, scratch cf9918df never pushed (trial/t34 5e001e6f + PACKS b0e53427 +
+agent/screens-3 74d5133f, merged with no conflict; `npm run build` exit 0): 45 PASS, 0 FAIL, 73 s (and 45 PASS
+twice at 5:00 PM MT, on the draft before its last change). In the four windows and both rides: 0 files asked again (54 at the first load); 0 of 10 or
+11 frames of the Main menu with a stand-in; holding seen in 1 frame, laid defeat/defeat_standard, 0 controls;
+the Main menu's first frame after the press, ms: wide 1276 and 989, iPad 1977 and 1321, phone upright 1581 and
+1101, phone sideways 2033 and 1295 (the second ride asks no layout of the server; the Defeat screen is kept
+meanwhile and nothing can be pressed). The time is not the hold's (one frame): it is the composing and the
+frames of a software card at these sizes. UNKNOWN on a real card and a phone.
+RED CONTROL, MEASURED 5:02 to 5:04 PM MT on this branch's own build (the release without the cure), the wide
+window: 54 files asked again in each ride; 362 of 377 frames laid as the Main menu hold fewer than its 5
+textures, for 34.6 s (the 3:27 PM measure, to the tenth); last line `stand-in: FAIL`, exit 1.
+THREE THINGS FOUND ON THE WAY (each cost a hung first draft, none is in the file now):
+1. `window.game.openScreen('main_menu')` with no moment throws "has no layout": the check walks the played road
+   only.
+2. The Upgrades (the Defeat screen's other way out) holds no picture of a size the count can tell: the check
+   could prove nothing there, so both rides end on the Main menu. Screens the count is blind on: UNKNOWN which
+   others; the picture check's list of the menus' own sizes (36 of them) is the limit of this method.
+3. THE RIDE PAUSES ITSELF, MEASURED: on the played page the Pause screen is laid with no press. A probe of three
+   rides at 1179 by 2556 with no press and no slowing: Pause laid 6.5 s into the ride, 11.5 s into it, and not
+   within 15 s. In the check's runs: iPad and phone upright, some runs, within 2 s of the ride's beginning; never
+   seen in the wide window. CAUSE UNKNOWN; my reading, not proved: the page takes far-apart frames (a software card at
+   these sizes) for a page gone to the background. The check takes a screen further down its road as reached.
+   Told to the lead as a sight, not a fault: on a real card the frames are not far apart.
+SEAM 8's words name the check and both measures.
+
+## Dec 3, 2026, 3:45 PM MT: main and WORLD 11 rev 2 merged, the ledger made anew, the kept bytes counted
+
+MERGES (the lead's 3:07 and 3:30 PM MT orders): 17c35727 = origin/main f7c9f80a (T33d) into agent/packs;
+f7f071a1 = the sheets' WORLD 11 rev 2 f53d2864 into agent/packs. pipeline/PICTURE-MEMORY.tsv was in conflict
+both times and was made anew by `node src/app/doorways/picture-memory.mjs`, no side picked; `--check` PASS.
+THE LEDGER THERE (MEASURED, before the kept bytes): 174 pictures; `# sum base 118 files 101.3 MB`,
+`# sum menus 54 files 27.1 MB`, LA1 2 files 71.2 MB; peak 172.6 MB of 300 MB. It EQUALS the contract agent's
+reading, line for line.
+THE KEPT BYTES (d947c05c; the lead's ruling of 3:30 PM MT): the ledger has a sixth column `bytes_kept`, for a
+picture of the menus the file's own length as it lies under public/, else 0; a line `# kept` (54 files, 7.1 MB =
+7,060,924 bytes); the peak is the base + the kept bytes + the heaviest of the menus and each land = 179.6 MB of
+300 MB (101.3 + 7.1 + 71.2). The kept bytes stand in the peak at every time, beside a land too, since the kit
+keeps them through the ride. tests/doorways/picture-memory.test.ts: the kept bytes are read from the files, not
+typed; a kept byte on a row that is not of the menus is not counted; RED CONTROL: the same rows stand under the
+danger line with one kept byte fewer and are refused at it. RED CONTROL OF THE CODE: with the kept bytes taken
+out of the peak's sum, 3 of the 8 tests go red (MEASURED, then put back).
+NOT BUILT here: the keeping itself (the third screens agent's, in KitIo) and the waiting first frame (the screens'
+agent's). The ledger counts the bytes ahead of the code. If the kit keeps bytes of other files too (the run's),
+the ledger is short by those: told to the third screens agent (keep only what a hold can release).
+THE CHECK ON THIS TREE (MEASURED 3:37 to 3:42 PM MT, `npm run build` exit 0, then
+node tests/doorways/picture-memory-check.mjs, four cores): 42 PASS, 0 FAIL, last line `picture-memory: PASS`.
+The menus held 45, 40, 30, 35 textures; 0 held in the run in the four windows (at the first count); the page's
+peaks 203.4, 209.0, 184.2, 205.5 MB; loaded again at the second showing, 24.5 to 37.5 s after the run.
+THE PAGE'S COUNT AND THE LEDGER'S: the page counts 203 to 209 MB in the run where the ledger says 179.6 MB. The
+check's own words: the page counts the pictures it makes itself (text, drawn plates) besides the files. Both
+stand under the danger line; the two are not the same sum and are not to be read as one. Whether the page's
+count holds the menus' pictures a moment beside the land (the release answers after the land is loaded) is
+UNKNOWN from these lines: the check counts at its askings, not at every frame.
+SEAM 8's words (src/app/doorways/seams.json) are written anew to this state, with the open fault O732.
+THE SCREENS' WORD FOR THE WAITING FRAME (STATED by the screens' agent, 3:41 PM MT, not pushed yet):
+`window.game.world().holding === true` from the telling of `menus` until the kit answered; meanwhile
+`window.game.laid()` is the screen before and `window.game.controls()` is empty. My stand-in check will hold:
+no painted frame whose laid() is a menu's while fewer of the menus' textures are held than when settled, and
+no file of the menus asked from the server after a ride. NOT BUILT until their revs are pushed.
+
+## Dec 3, 2026, 3:27 PM MT: stand-ins a person sees after a ride, MEASURED (the lead's ruling of 3:07 PM MT, O732)
+
+THE SCRATCH (a worktree in /tmp, never pushed): trial t33d 50d5c2e4 + agent/screens 87234d42 + the sheets' WORLD 11
+rev 2 f53d2864 + PACKS fa1570cc, the ledger made anew by its script: 174 pictures; base 118 files 101.3 MB,
+menus 54 files 27.1 MB, LA1 2 files 71.2 MB; peak 172.6 MB of the danger line; `--check` PASS. These are the
+contract agent's numbers, line for line. `npm run build` exit 0.
+THE PROBE (a scratch script, not committed): the built page as a person opens it (the address alone, played by
+the clock, no capture mode), headless Chromium, software WebGL 2, a window of 1280 by 720, the browser's cache
+off from the page's first request. A ride is begun from the Title; after 3 s of it the network is slowed (Chrome's
+own emulation, the speed below); then the presses a person makes: Pause, Leave, End the run, End the run again
+(the Defeat screen stands, the ride still in hand), Main menu. At every frame the page paints, the probe reads
+the screen's name, whether a ride is in hand, the count of textures of the menus' own sizes (the page's own
+count, as in the picture check) and a picture of the canvas; the menus' picture files asked from the server are
+timed from outside.
+WHAT IS PAINTED (seen in the stills): the Defeat screen is whole (it asks no picture of the menus). The Main
+menu's first frame comes about 150 ms after the press and holds NONE of the menus' pictures: the Level select,
+Upgrades, Stable and Codex icons are plain rings, the three small buttons (Store, Stable, Codex) are flat dark
+plates, the gold panel and the tag are their stand-ins. The pictures then come in one after another as their
+files arrive. Stills: /tmp/standin-stills (not committed).
+HOW LONG, from the Main menu's first painted frame until it holds what it holds when settled (5 textures of the
+menus' own sizes for its 8 parts of the menus), cache off, 18 to 19 frames a second on that screen:
+  network                               stand-ins painted for    frames    all 54 files in after
+  not slowed (the machine's own server)  1.0 s                    13        0.9 s
+  10 Mbit/s down, 40 ms latency          5.8 s                    104       5.7 s
+  1.6 Mbit/s down, 150 ms latency        34.6 s                   659       35.6 s
+The kit asks all 54 files of the menus again at once (7,060,924 bytes), not the next screen's first, so the
+time is the whole hold's download. With the cache on, the machine's own server (no caching headers) is asked
+again all the same (1.0 s not slowed; not settled in 30 s at 1.6 Mbit/s). UNKNOWN: the real host's headers
+(vercel.json names none; a static host that answers "ask again each time" costs 54 round trips at each ride's
+end), a real device, a hardware GPU.
+WHICH SCREENS: MEASURED the Main menu after Defeat. By the register (READ, public/assets/ui/kit/register.json of
+f53d2864): every menu screen that asks a picture of the menus shows its stand-ins if it is opened while the
+loading goes on (main_menu 8 parts, stable 13, codex_achievements 16, land_view 8, loadout 7, outfitter 7,
+store 4, world_map 4, and others). Defeat, Victory, Mount won, Pause, Settings, Level up, the chest, the Title
+ask only pictures held in the run: no stand-in there.
+A SECOND FAULT OF THE SAME KIND, READ, not measured: the part `badge` has the hold "menus" and is asked by
+`evolve_fuse_choice` and `fusion`, which src/app/game.ts l.79 names among the screens of the hand inside a ride
+(HAND). While the word is "run" that part is its stand-in for as long as those screens stand. The register's
+word is the kit's painter's.
+THE CURE, not built (src/app/game.ts and src/ui/paint.ts are the screens agents'): see the mail to the lead of
+this hour; my check for it is owed once the page has a word for "the loading look stands".
+
+## Dec 3, 2026, 3:20 PM MT: the check's waits made conditions under a far limit (the lead's ask of 2:48 PM MT)
+
+WHAT 051f1f71 WAITED: for "loaded again", at most 40 showings (a count), a rest of 250 ms between two. A showing
+is itself long (each screen's first moment, 44 to 47 moments: about 12 to 19 s on four cores, about 43 s on two),
+so the count was hard to outrun, but it was a count. For "released" it waited NOT AT ALL: the count was read
+after the ride's three drawn seconds, and `Kit.hold('run')` gives the pictures back in its own time (a promise):
+that line a slow machine could outrun.
+NOW (tests/doorways/picture-memory-check.mjs): `PATIENCE_MS` (900,000 ms, the check's own, no number of the
+game). Each wait asks how far the page is from the line's own count (0: it holds), again after a rest of 250 ms,
+until it holds. A wait is given up only on an asking begun after PATIENCE_MS has passed on the page's clock
+that came no nearer than the asking before it; so an asking's own length never ends a wait, and a machine still
+coming nearer is waited for. A wait given up spends the patience of the waits after it (a red check is not made
+to wait again in every window). The released line: the ride stands and is drawn until none of the menus'
+pictures is held; the line names what was held at the first count; the peak is the page's own since its
+beginning, so anything held beside the land meanwhile is in it. No line asks less than before.
+tests/doorways/lost-context-check.mjs: the two limits of the wait for the browser's "context restored" (5 s
+each) are the named `PATIENCE_MS` (120,000 ms); the wait ends at the browser's word as before.
+MEASURED, scratch never pushed (t33d 50d5c2e4 + PACKS c372a968 + screens bbef0f35 + these two files), niced:
+- four cores, 3:07:57 to 3:13:01 PM MT (304 s): exit 0, 42 PASS, 0 FAIL. Released: 0 held at the first count in
+  the four windows (the ride drawn once more, 222 to 337 ms). Loaded again at the second showing: wide 42 of 42
+  in 24.5 s, iPad 40 of 40 in 38.1 s, upright phone 30 of 30 in 34.4 s, sideways phone 35 of 35 in 33.6 s.
+- pinned to two cores (taskset, another run on the other two), 2:58 to 3:07 PM MT, the wide window only (the
+  run was stopped after it to free the machine): released PASS (0 held, 1,276 ms); loaded again PASS at the
+  THIRD showing, 129.9 s after the ride was left. So on two cores the kit's loading ended inside the second
+  showing, 43 to 86 s after the ride: a limit of two minutes checked after an asking (my first draft) would
+  have been red on a slower machine; hence the rule above.
+- the giving up, a scratch copy of the check with the condition made impossible and a patience of 2 s, two
+  windows, 3:13 to 3:17 PM MT: the first window gave up at the third asking (52 s), the second window's patience
+  read 0 ms: the branch runs and ends.
+- on this head (no pack names a hold): tsc 0; `npm run seams` PASS, 6 of 6, 59.8 s (lost-context 17 PASS; the
+  picture check 25 PASS and the NOTE line).
+NOT MEASURED: the whole check on two cores (about 9 minutes for the wide window alone here; the lead times it).
+
+## Dec 3, 2026, 2:46 PM MT: the menus' release, proved on a scratch of trial t33d (the lead's order of 1:58 PM MT)
+
+The scratch (a worktree in /tmp, never pushed, removed after): origin trial/t33d 50d5c2e4 (main 3717e06c and
+the trial's merges; it holds WORLD 10 rev 2 d867e296, which packs KIT 7) + PACKS + origin agent/screens
+bbef0f35 (it holds the third screens agent's 5c4fa4ad on agent/screens-3, `Kit.hold`, and the screens agent's
+two calls, `world.holds(kit, 'run' | 'menus')` in src/app/game.ts). One conflict, pipeline/PICTURE-MEMORY.tsv,
+made again by its script.
+
+FIRST RUN, with PACKS 2c96f700, 2:01 to 2:05 PM MT: 38 PASS, 4 FAIL. Released: PASS in the four windows (0
+textures of the menus' own sizes held in the run). Red: "loaded again when the menus stand again", 0 held in
+the four windows. READ in src/ui/paint.ts: `Kit.hold('menus')` loads the pictures again in its own time (a
+promise; "a part asked meanwhile is its stand-in") and the page gives no word of the loading's end; my check
+showed the screens at once after the run. The fault was my check's.
+MENDED (c372a968, on my merge c0a08d51 of main 3717e06c): the showing after the run is each screen's first
+moment, made again after a rest (250 ms, at most 40 times: the check's own patience, no number of the game)
+until it holds as many textures of the menus' own sizes as the same showing held before the run; the line
+asks that count, not "more than none".
+
+MEASURED on the scratch 6dbac87c (t33d 50d5c2e4 + PACKS c372a968 + screens bbef0f35), headless Chromium,
+software WebGL 2, runs niced:
+- the ledger: 174 pictures; base 101.5 MB, menus 54 pictures 27.1 MB, LA1 71.2 MB; peak 172.7 MB of the
+  danger line; `--check` PASS.
+- `node tests/doorways/picture-memory-check.mjs`, 2:07 to 2:11 PM MT: exit 0, 42 PASS, 0 FAIL, no NOTE.
+  window         held while the menus stand     released in the run   page's peak   loaded again
+  wide           45 textures (265 moments)      PASS, 0 held          203.6 MB      PASS, 42 of 42, 2nd showing
+  iPad           40 textures (45 moments)       PASS, 0 held          209.1 MB      PASS, 40 of 40, 2nd showing
+  upright phone  30 textures (44 moments)       PASS, 0 held          184.3 MB      PASS, 30 of 30, 2nd showing
+  sideways phone 35 textures (44 moments)       PASS, 0 held          205.6 MB      PASS, 35 of 35, 2nd showing
+  The land's lines as before (LA1's 2 sheets, 71.2 MB, loaded, released to the byte, loaded again). The page's
+  peak is the count of every texture (the words' and the run's own too), so it stands above the ledger's
+  172.7 MB, which counts picture files only; it is under the danger line in the four windows.
+- `npm run seams`, 2:13 to 2:19 PM MT: PASS, 6 of 6 commands, 0 failed, 0 not built, 354.8 s. My check alone
+  took 310.1 s of it (18 s before: the second page shows 265 moments in the wide window and each screen's
+  first moment three times in every window).
+- tsc exit 0; `npm run build` exit 0, 3,338 files, 93,646,181 bytes.
+- whole `npm test` (niced, 2:19 to 2:38 PM MT, 1,169 s): 666 files, 665 passed, 1 failed; 10,202 tests passed,
+  1 failed, 1 expected fail, 46 skipped, 14 todo (10,264). THE ONE RED, by file and name:
+  tests/world/kit/ui_kit.test.ts > the interface kit, sliced for the HUD, the Level up screen, the chest
+  opening, Victory, Defeat and Pause > holds what lies in public/assets/ui/, where it lies there, to the
+  sources as they are now.
+  WHOSE, MEASURED 2:42 to 2:43 PM MT (that one file on each sha of the scratch chain, a second worktree in
+  /tmp, removed after): t33d 50d5c2e4 alone 20 of 20 green; + PACKS (eedb013c) 20 of 20 green; + agent/screens
+  bbef0f35 (952b4e00) 1 red, the same; + PACKS c372a968 (6dbac87c) 1 red, the same. It is not of PACKS: the
+  screens' newer layouts ask the part icon.skip from one screen more (`evolution`), and the packed register
+  in public/assets/ui/ was made before them.
+  CURE, MEASURED 2:43 PM MT on the scratch, not committed anywhere (the kit's painter's files): `npm run kit`
+  ("182 parts on 171 pictures, 6 by code, 1 lacking, 175 files, 22520586 bytes") moves 2 files:
+  public/assets/ui/kit/register.json +1 line (`"evolution"` in one `asked_by`) and public/assets/ui/pack.json
+  2 lines (the register's bytes and sha256); every row of `sheets[]` keeps its file and its hold word (compared
+  row by row); after it tests/world/kit and tests/doorways/picture-memory.test.ts: 8 files, 66 passed, 0 failed
+  (the ledger is still current). NOT rerun after that repack: the browser check and the whole run (no picture
+  and no hold word moved).
+- on my own head c372a968 (main 3717e06c merged; no pack names a hold there), 2:39 to 2:41 PM MT: quick list
+  16 files, 97 passed, 0 failed (tests/engine-math.test.ts and tests/no-clock.test.ts in it); `npm run packs`
+  PASS, 56 tests in 9 files; `npm run seams` PASS, 6 of 6, 61.1 s (the check: 25 PASS and the NOTE line).
+  After the words of seam 8 were made current (src/app/doorways/seams.json, this rev; no code): tests/doorways
+  with the two named files 6 files, 35 passed; tsc exit 0; `npm run seams` PASS, 6 of 6, 72.4 s.
+NOT MEASURED: agent/screens moved on to 87234d42 after bbef0f35; nothing of it was run here.
+SEEN, not mine to settle: after a ride the menus' pictures are stand-ins until the kit has loaded them again
+(here the second showing, one rest of 250 ms after the first, held them all; UNKNOWN on a device). The screens
+agent's word (1:24 PM MT): no land is loaded under Mount won nor under any menu (game.ts ends the world at
+every drawn frame with no ride in hand); under Pause and its Settings the ride stands and the land stays.
+
+## Dec 3, 2026, 1:18 PM MT: tests of the wired door (the real pack pages behind the real core)
+
+G's wiring is on main (src/app/game.ts hands `createDoorways().packPages` to `createCore`; the core tells the
+pages of a ride's start and end). tests/app/doors.test.ts (G's) hands the core pages that only note. New, mine:
+tests/packs/wired-door.test.ts, 4 tests, the real pages on the test adapter's store behind the real core
+(game-plan/PACKS.md l.169, "A run in flight keeps what it began with"):
+- a pack approved while a ride is in flight is not in that ride (`core.packThings()`), is in the menus at
+  once, is in the next ride; its notice waits for the first menu screen after the run, and is given once;
+- a pack refunded while a ride is in flight stays in that ride to its end and is gone from the next;
+- every way out of a ride tells the pages once (the Title shown from outside, a fixed moment shown from
+  outside, a live screen opened from outside, the run ended and its results left), and the same way with no
+  ride on hand tells them nothing;
+- a ride begun over a ride in flight ends the first before the second starts.
+RED CONTROLS, MEASURED 1:16 PM MT on scratch edits of src/app/core.ts, put back at once (never committed):
+`endPacksRun()` taken out of leaveRun: 3 of the 4 red; taken out of openLive: the ways-out test red.
+MEASURED on 1f21153c (= d975e516 + the report + this one test file; no file of src/ changed), 1:16 to 1:17 PM
+MT, niced: tsc exit 0; tests/packs + tests/doorways + tests/app/doors.test.ts + tests/engine-math +
+tests/no-clock: 16 files, 97 passed, 0 failed; `npm run packs` PASS, 56 of 56 in 9 files (it counts the new
+file); tests/tools + tests/world/marks (the tests that read the tree's files): 20 files, 462 passed, 0 failed.
+NOT MEASURED: a whole `npm test` on this rev (the last whole run is d975e516's, above).
+
+## Dec 3, 2026, 1:14 PM MT: the two holds of the picture ledger (the lead's order of 12:03 PM MT)
+
+RULED by the lead (not a pick): the kit's pictures are held in two holds; the ledger's peak is the base and the
+heaviest of (the menus, each land), read from the pack's field and from no typed list.
+The field, agreed by mail with the kit's painter (12:05 PM MT) and the sheets' painter (12:10 PM MT): `hold`,
+values "run" and "menus", on each picture's row of `sheets[]` of a pack.json under public/ (the kit's:
+public/assets/ui/pack.json; the world packs carry none, common stays the base, a land's sheets stay its land's).
+
+What the rev holds (the code is 8e55a9de; d975e516 holds main 470a8a74, T32, and row 8 made current on it):
+- src/app/doorways/picture-memory.mjs (+ .d.mts): `holdsOf` reads `sheets[].hold` of every pack.json under
+  public/; `groupOf` (a land's code in the path wins; "menus" without a land is the group `menus`; else the
+  base); `sum`: groups base, menus, each land; peak = base + the heaviest of the menus and each land. Faults: a
+  word that is no hold; a picture marked menus and counted with a land or the base; "run" on a land's sheet; a
+  picture grouped menus without the field. A picture without the field counts as before.
+  The count the page keeps (`window.__pictureMemory`) now also holds `held`: the sizes of the textures held now.
+- pipeline/PICTURE-MEMORY.tsv, made by the script: a `# sum menus` line; today 55 pictures, base 53 files
+  55.6 MB, menus 0, LA1 2 files 71.2 MB, peak 126.8 MB of the plan's danger line. Nothing moved (no pack names
+  the hold on main).
+- tests/doorways/picture-memory.test.ts (M12.8): 8 tests, 2 new: the peak by the two holds read from a pack's
+  field (a made folder of pictures and a pack.json), and the red control (a picture marked menus and counted
+  beside a land goes red; so does every hold that is no hold).
+- tests/doorways/picture-memory-check.mjs: the same proof in a browser for the menus as for a land, on a second
+  page of each window, by the page's own count. FOUND while proving it: the page shows only what a screen asks,
+  so the Title alone holds no picture of the menus (my first lines asked the Title and were wrong). The check
+  now shows every moment that has a layout (`window.game.moments()`, no list typed: all of them in the first
+  window, each screen's first moment in the others), counts the menus' textures by the sizes no other picture
+  has, rides the run (none may be held), holds the peak of that page under the danger line, and shows the
+  screens again (held again). While no pack marks a picture menus it prints one NOTE line and proves nothing
+  of the menus.
+- src/app/doorways/seams.json row 8: the two holds, what is measured, what is NOT DONE.
+
+MEASURED on a scratch tree of the kit's painter's KIT 7 (agent/world-kit 596cad74, /tmp only, packed there by
+`npm run kit`, never merged, removed after), 12:35 to 12:42 PM MT, my ledger and my check copied in:
+- the ledger: 174 pictures; base 101.4 MB, menus 54 pictures 27.1 MB, LA1 71.2 MB; peak 172.6 MB (the base
+  and LA1), PASS. The kit's painter's own sum (its mail of 12:31 PM MT): 172.6 MB in a run, 54 pictures and
+  27.1 MB of menus. Equal. The 8 ledger tests pass there.
+- the check: 38 PASS, 4 FAIL, exit 1. Held while the menus stand: PASS (wide 226 moments shown, 40 textures
+  of the menus' own sizes, 119.1 MB held in all; iPad 45 moments, 35; upright phone 44, 27; sideways 44, 30).
+  Released when the land is loaded: FAIL in the four windows (the same 40, 35, 27, 30 textures held in the
+  run), as it must be: no loader releases by hold (src/ui/paint.ts, the screens agent's). The page's own peak
+  with the menus shown and the land then loaded: 204.6, 202.0, 189.5, 191.9 MB (under the danger line). So the
+  page today holds every picture it has shown: more than the ledger's peak of 172.6 MB on that tree.
+- so: once the kit's packed pictures are on main, `npm run seams` is red on M12.8 until the loader releases
+  the menus' hold. The kit's rev and the loader land together, or the gate is red between them.
+An earlier probe (12:09 PM MT, this tree, two Title pictures of the kit marked menus by hand, put back after):
+the ledger moved them (menus 2 pictures, 1.4 MB), the first lines held on the Title PASS and released FAIL.
+
+MEASURED on d975e516 (4 cores, runs niced, one at a time), 12:51 PM to 1:13 PM MT:
+- whole `npm test` on d975e516, 12:54 to 1:13 PM MT: exit 0; 620 files, 620 passed, 0 failed; 9,567 tests:
+  9,506 passed, 0 failed, 1 expected fail, 46 skipped, 14 todo; 1,144.5 s. No red.
+- tsc exit 0; tests/packs + tests/doorways + tests/engine-math + tests/no-clock: 14 files, 87 passed, 0 failed
+  (the 15 files and 95 tests of 9:17 AM MT held tests/core/context.test.ts too); `npm run build` exit 0, 2,911
+  files, 77,475,610 bytes; `npm run packs` PASS, 52 of 52 in 8 files; `picture-memory.mjs --check` PASS (70
+  pictures; base 68 files 68.3 MB, menus 0, LA1 2 files 71.2 MB; peak 139.6 MB of the danger line, the trial
+  t32's figure); `touch-wordings.mjs --check` current.
+- `npm run seams` on c5d07021 (the merge of T32; d975e516 adds seams.json's row 8 only), 12:52 PM MT: PASS, 6
+  of 6 commands, 0 failed, 0 not built, 61.4 s: hostcheck (M12.1, M12.2); my lost-context check (M12.7) exit
+  0, 17 PASS lines, 0 FAIL (wide: the picture after the return is the twin's byte for byte, sha256
+  0ecf102ad089 both; played: steps 363 to 695, 3 of 3 checkpoints equal); V1's context-page-check (M12.7);
+  my picture-memory check (M12.8) exit 0, 25 PASS lines, 0 FAIL, 1 NOTE (no pack names the hold; the page's
+  count peaks at 91.0 MB wide, 93.1 MB iPad; LA1's 2 sheets, 71.2 MB, loaded, released to the byte, loaded
+  again); the save's hidden-page check (M12.12); touch-wordings (M12.16).
+- An earlier whole run, on fdf5bac2 (main d6a3d888, before the check's second page), 12:13 to 12:33 PM MT: 595
+  files, 593 passed, 2 failed; 9,133 passed, 2 failed, 46 skipped, 15 todo. Both reds were timeouts of files
+  that are not mine, under the load of the whole run: tests/ui/carry.test.ts "the carry writes nothing under
+  pipeline/compose/ ..." (120 s) and tests/ui/piece.test.ts "a part's item carries the layout's unit ..."
+  (5 s). Run alone on the same sha both files passed (10 passed, 2 skipped). Neither came back in the whole
+  run on d975e516. A second whole run, on bbef4c50, was stopped after 5 minutes when T32 landed.
+- Merges: main 5f905426 at bbef4c50 (no conflict); main 470a8a74 (T32) at c5d07021, one conflict,
+  pipeline/PICTURE-MEMORY.tsv, made again by its script on the merged tree; the trailer on both.
+
+NOT DONE: the menus' release in a browser on main (waits for the kit's packed pictures and the loader's
+release by hold); tests of the wired door (G's createDoorways is on main); seam 8's peak on the measurement's
+results screen (the tools agent's page); the seams of T32 are measured above.
+UNKNOWN: whether a land is still loaded under Mount won (the screens agent's fact; core frees the land only
+when no run stands); a second land beside the first (one land's sheets ship); a phone.
+PICKS: 14, unchanged; none new (the holds are RULED).
+
 ## Dec 3, 2026, 9:17 AM MT: on T30 (main d2f4fe5b); seams.json row 7 made current (for T32)
 
 Main d2f4fe5b merged at db252cc4, 9:13 AM MT, no conflict, the trailer on the merge. PACKS b3ed1a1c is in T31's

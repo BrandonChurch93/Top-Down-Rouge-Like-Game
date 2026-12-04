@@ -15,6 +15,8 @@
 // victory and defeat, the run's two ends, since KIT 5; pause since KIT 6).
 // And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
 // And the names the plan's part list builds a thing from that no carried layout names (BUILT): the knob.
+// Since KIT 12 the stepper's plate and its two arrows too, the right arrow a piece of its own: the left one's
+// picture mirrored (binds.json; assets-src/ui-kit/pieces/make.py).
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -26,9 +28,9 @@
 // `kind` frame, plate or piece, `slice` and `slice_pt`, `caps`, `states`, `from`; `originals{}` path to sha256;
 // `fonts`). A row is written only when its file is written too. Beside these it holds `frame` (the part's box
 // on its file), what the record says more of the part (`floor`, `floor_inset_pt`, `floor_fill`,
-// `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink`, `status`;
+// `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink`, `status`, `painted_as`;
 // the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
-// picture, see WELLS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
+// picture, see WELLS below; and of a frame `band_pt`, how far its painted band reaches in from each edge as drawn, see BANDS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
 // And on every row with a `file`, `hold`: `run` or `menus`, when the picture is held (see HOLDS below); the same
 // word stands on the picture's row of pack.json's `sheets`, where the ledger of picture memory reads it. Two rows
@@ -83,8 +85,14 @@ export const AHEAD = [
  * rev 4, `knob.round`: the knob of the Slider and of the Toggle (asked by the screens' painter, G3, by mail of
  * Dec 3, 2026, 10:44 AM MT, with bar.groove.track; the lead's yes of 11:14 AM MT). The things it is built into
  * are read from the list (the register's `built_into`), not typed.
+ * KIT 12, the stepper (asked by the screens' agent, G, by mail of Dec 3, 2026, 3:08 PM MT: from its rev the
+ * composer draws a stepper by the record's rule, research/round7/compose/compose.py l.1320 to l.1329, and asks
+ * these three names where a stepper's layout names no part): `stepper.plate` and the two arrows. The list
+ * writes an icon by its words, not by its name ("the `step left` and `step right` icons"): BUILT_AS gives
+ * the list's word for such a name, and the things are read by it.
  */
-export const BUILT = ['knob.round'];
+export const BUILT = ['knob.round', 'stepper.plate', 'icon.step_left', 'icon.step_right'];
+export const BUILT_AS = { 'icon.step_left': 'step left', 'icon.step_right': 'step right' };
 export const BUILT_LIST = 'src/data/ui/kit_parts.json';
 export const LAYOUTS = 'src/ui/layouts';
 /**
@@ -163,8 +171,26 @@ const MADE = 'made/part.json';
  */
 export const WELLS = 'wells/wells.json';
 export const WELL_FILE = (name) => `kit/${name}.well.png`;
-/** What a row of the register carries over from the record as it stands. */
-const CARRIED = ['turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+/**
+ * The bands of the frames (KIT 13; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT, on
+ * the third screens agent's question: "THE BAND IS AS DRAWN ... band_pt is a list of four numbers in pt in the
+ * order left, top, right, bottom"). How far a frame's painted band reaches in from its edge, read on the frame's
+ * cut picture by assets-src/ui-kit/bands/make.py with the record's own walk and written to its index; this
+ * script puts it on the frame's row: `band_pt` (the four, in pt at the row's `slice_pt`: the reach in px times
+ * `slice_pt` over the top slice), `band_px` (the four reaches in px, where the picture could be read) and
+ * `band_from` ("picture": read; "record": a frame whose middle is painted cannot be read and keeps its own
+ * band_pt of the record, four times). A frame that cannot be read and has no band_pt in the record names none
+ * of the three (KIT 14; the lead's ruling of 5:36 PM MT: "a number that is not the band as drawn is not
+ * written"): its reader takes the record's floor inset, as before there was a band.
+ */
+export const BANDS = 'bands/bands.json';
+/**
+ * What a row of the register carries over from the record as it stands. `painted_as` (the record's word of a
+ * picture that is a state already, research/round7/compose/SCHEMA.md l.555: a dead plate): the lead's yes of
+ * Dec 3, 2026, 2:01 PM MT, and the screens' agent's of 2:03 PM MT (its painter reads the word of a row and lays
+ * that state's filter on it no second time).
+ */
+const CARRIED = ['painted_as', 'turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
@@ -344,9 +370,10 @@ export function asksOf(root = ROOT) {
   // The names the plan's part list builds a thing from (BUILT): no screen asks them; the things are read from the list.
   const builds = BUILT.length ? readJson(join(root, BUILT_LIST)).built_from_parts ?? [] : [];
   for (const name of BUILT) {
-    const into = builds.filter((b) => typeof b.built_from === 'string' && b.built_from.includes(`\`${name}\``)).map((b) => b.thing).sort();
+    const word = BUILT_AS[name] ?? name;
+    const into = builds.filter((b) => typeof b.built_from === 'string' && b.built_from.includes(`\`${word}\``)).map((b) => b.thing).sort();
     if (into.length === 0) throw new Error(`BUILT names ${name}, which ${BUILT_LIST} builds nothing from`);
-    const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
+    const a = asks.get(name) ?? { name, what: BUILT_AS[name] ? 'icon' : 'part', states: [], screens: [] };
     a.built_into = into;
     asks.set(name, a);
   }
@@ -454,7 +481,8 @@ export function take(root = ROOT, rev = 'origin/main') {
       row.original = b.piece;
       row.take = b.take;
       // The take is the marked original the shipped file is traced to (tools/marks.mjs, rule 3): its sha256 is held beside the piece's.
-      row.take_sha256 = sha256(readFileSync(join(dir0, b.take)));
+      // (Or, of a mirrored piece, the kit's own picture it is the mirror of: a file of this take.)
+      row.take_sha256 = sha256(files.get(b.take) ?? readFileSync(join(dir0, b.take)));
     } else throw new Error(`${BINDS}: ${bound} names neither a file of the kit (source) nor a piece and its take`);
     row.size = sizeOf(bytes, row.original);
     row.sha256 = sha256(bytes);
@@ -569,6 +597,24 @@ export function build(root = ROOT) {
   const lacking = [];
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
   const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
+  const bands = existsSync(join(root, SRC, BANDS)) ? readJson(join(root, SRC, BANDS)).rows ?? {} : {};
+  /** The band of a frame: its row of the bands' index, held to the picture and the scale it was read on. */
+  const bandOf = (name) => {
+    const b = bands[name];
+    const row = kit.rows[name];
+    const again = `run ${SRC}/bands/make.py`;
+    if (!b) { faults.push(`${name}: a frame with no row in ${SRC}/${BANDS} (${again})`); return null; }
+    if (b.of !== row.original || b.of_sha256 !== row.sha256) faults.push(`${name}: its band was read on another picture than the frame's (${SRC}/${BANDS}: ${again})`);
+    if (b.slice_pt !== row.slice_pt || b.top !== row.slice.top) faults.push(`${name}: its band was laid on another scale than the frame's slice_pt over its top slice (${SRC}/${BANDS}: ${again})`);
+    const four = (v) => Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === 'number' && n > 0);
+    if (b.from === 'none') {
+      if (b.band_pt !== null || b.px !== null) { faults.push(`${name}: its row of ${SRC}/${BANDS} names no band and holds one (${again})`); return null; }
+      return {};
+    }
+    if (b.from !== 'picture' && b.from !== 'record') { faults.push(`${name}: its row of ${SRC}/${BANDS} says its band is from ${JSON.stringify(b.from)}, which is neither the picture nor the record (${again})`); return null; }
+    if (!four(b.band_pt) || (b.from === 'picture') !== four(b.px)) { faults.push(`${name}: its row of ${SRC}/${BANDS} holds no four numbers (${again})`); return null; }
+    return { band_pt: b.band_pt, ...(b.px ? { band_px: b.px } : {}), band_from: b.from };
+  };
   /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
   const ownerOf = new Map();
   for (const name of Object.keys(kit.rows).sort()) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
@@ -642,6 +688,7 @@ export function build(root = ROOT) {
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    if (kind === 'frame') Object.assign(out, bandOf(name) ?? {});
     if (row.kind !== kind) out.kit_kind = row.kind;
     const mask = wellOf(name);
     if (mask) {
@@ -742,7 +789,7 @@ export function build(root = ROOT) {
   faults.push(...rampFaultsOf(byCode));
   const register = {
     version: VERSION,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`; of a frame `band_pt`, how far its painted band reaches in from the left, the top, the right and the bottom edge in pt at its `slice_pt`, as drawn), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
     record: kit.record,
     screens: kit.screens,
     originals: sorted(originals),
@@ -763,7 +810,6 @@ export function build(root = ROOT) {
   const sheets = [];
   const frames = {};
   const packOriginals = { ...originals };
-  const texts = {};
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
     sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}) });
@@ -775,12 +821,15 @@ export function build(root = ROOT) {
       packOriginals[from] = font.sha256;
       continue;
     }
-    // A licence's text: a byte copy written by this script, a text and no picture. `npm run marks` takes only a
-    // picture or a typeface for an original (tools/marks.mjs), so its frame names none and stands under the
-    // part made by code; what it is a copy of, with the sha256, stands in `texts` below, and the kit's test
-    // holds the bytes.
+    // A licence's text: a byte copy written by this script, a text and no picture. `npm run marks` holds it as a
+    // text original (tools/marks.mjs l.43 to l.47, R49 of kit/REQUESTS.md): its frame names the text kept beside
+    // the sources, and `originals` holds that text's sha256, as for the face. The kit's test holds the bytes.
     const licence = licences.get(path);
-    if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
+    if (licence) {
+      frames[`${path.slice(path.lastIndexOf('/') + 1)}/whole`] = { sheet: at, from: [licence.from] };
+      packOriginals[licence.from] = licence.sha256;
+      continue;
+    }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
     const track = wellFiles.get(path);
     if (track) { const [w, h] = own(kit.rows[track]); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
@@ -790,10 +839,9 @@ export function build(root = ROOT) {
   }
   const pack = {
     packer: PACKER,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of; `texts` names a shipped text that is a byte copy of a text kept beside the sources (the face\'s licence), which is no original of a picture. The screens read kit/register.json, not this file.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face\'s licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.',
     sources: { [`${SRC}/${MADE}`]: sha256(readFileSync(join(root, SRC, MADE))), [`${SRC}/kit.json`]: sha256(readFileSync(join(root, SRC, 'kit.json'))) },
     originals: sorted(packOriginals),
-    texts: sorted(texts),
     sheets,
     frames,
   };
@@ -830,7 +878,7 @@ export function listOf(register) {
   const lines = [];
   const rows = Object.entries(register.parts);
   lines.push(`PARTS (${rows.length}):`);
-  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
+  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt, ${r.band_pt ? `band ${r.band_px ? `${r.band_px.join(' ')} px, ` : ''}${r.band_pt.join(' ')} pt (${r.band_from})` : 'band not read, none named'}` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
   const code = Object.keys(register.by_code);
   lines.push(`BY CODE (${code.length}): ${code.join(', ')}`);
   lines.push(`LACKING (${register.lacking.length}):`);

@@ -260,11 +260,8 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
       // SAVES 4: an upgrade and a single purchase the data does not hold, each named in the other's place, a rank past the last, no whole rank, a purchase twice.
       { ...sample, ranks: { no_upgrade: 1 } }, { ...sample, ranks: { [SINGLES[0]!]: 1 } }, { ...sample, ranks: { [UPGRADES[0]!]: MOST + 1 } }, { ...sample, ranks: { [UPGRADES[0]!]: 0.5 } }, { ...sample, ranks: [] },
       { ...sample, purchases: ['no_purchase'] }, { ...sample, purchases: [UPGRADES[0]!] }, { ...sample, purchases: [SINGLES[0]!, SINGLES[0]!] },
-      // SAVES 6: a ride's id that points to no receipt; a receipt's run that is no id of a ride; of two Victories owed, the newer before the older.
+      // SAVES 6: a ride's id that points to no receipt; a receipt's run that is no id of a ride.
       { ...sample, pending: [{ ...waits, run_id: 'r9-s9' }] }, { ...sample, receipts: { a_run: { ...receipt, run_id: 'a_run' } }, pending: [{ ...waits, run_id: 'a_run' }] },
-      { ...two, pending: [{ ...waits, run_id: later }, waits] },
-      // Two rides of one count: no profile begins two rides at once.
-      { ...sample, receipts: { [run]: receipt, 'r0-s2': { ...receipt, run_id: 'r0-s2' } }, pending: [waits, { ...waits, run_id: 'r0-s2' }] },
       // SAVES 3: the doors earned. A name with no lock line in the data, a door twice, no list, no name.
       { ...sample, doors: ['no_door'] }, { ...sample, doors: [DOOR, DOOR] }, { ...sample, doors: DOOR }, { ...sample, doors: [1] },
     ];
@@ -272,6 +269,15 @@ describe('M11: the order of the checks before an import\'s preview (LR85; game-p
     expect(refused({ ...paid, pending: [waits], revealed: [foundWeapon], fresh: [foundWeapon, catalogue['Stable']!.order[0]!], last_land: levels[0]!.code! })).toMatchObject({ ok: true });
     // Two Victories owed, the older first, is an account; so is the same receipt with nothing owed.
     expect(refused({ ...two, pending: [waits, { ...waits, run_id: later }] })).toMatchObject({ ok: true });
+    // SAVES 12 (the manager's ruling, BUILD-32 2 (e): "no settle and no code is refused for its order
+    // alone"): the list's own order is the order earned, and the counts in the ids are not asked. Until
+    // SAVES 12 these two stood among the refused above: of two Victories owed, the ride begun later named
+    // first; and two rides of one count (a code with a low `rides` makes such a pair).
+    // What holds the thing after: tests/app/save/saves.test.ts, "a code whose Victories owed do not stand by
+    // the counts of their ids ..." (no change of the page moves a Victory owed) and "a code that names
+    // fewer rides than it holds receipts of ..." (no new ride is given a count the account holds).
+    expect(refused({ ...two, pending: [{ ...waits, run_id: later }, waits] })).toMatchObject({ ok: true, account: { pending: [{ run_id: later }, { run_id: run }] } });
+    expect(refused({ ...sample, receipts: { [run]: receipt, 'r0-s2': { ...receipt, run_id: 'r0-s2' } }, pending: [waits, { ...waits, run_id: 'r0-s2' }] })).toMatchObject({ ok: true, account: { pending: [{ run_id: run }, { run_id: 'r0-s2' }] } });
     expect(refused({ ...sample, receipts: { a_run: { ...receipt, run_id: 'a_run' } } })).toMatchObject({ ok: true });
     // Every upgrade at its last rank and at none, and every single purchase, is an account.
     expect(refused({ ...sample, ranks: Object.fromEntries(UPGRADES.map((id, i) => [id, i % 2 === 0 ? MOST : 0])), purchases: [...SINGLES] })).toMatchObject({ ok: true });

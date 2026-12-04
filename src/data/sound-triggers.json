@@ -11375,7 +11375,7 @@
     ],
     "W076": [
       {
-        "key": "the_wild_hunt|fire",
+        "key": "the_wild_hunt|volley",
         "trigger": "weaponFired"
       }
     ],

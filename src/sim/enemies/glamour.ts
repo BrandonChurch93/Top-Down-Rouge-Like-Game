@@ -19,7 +19,8 @@
 // NOT BUILT HERE: a weapon's touch on the copy (l.597, "a swept rider weapon hitbox touching that circle
 // ... pops it"): the weapons aim at bodies and the copy is none; it is with the contract's owner. The
 // outline's threads, ribbons and wisps (l.595, l.598), the step's body keys (l.596), the sounds: the
-// picture's and the sound's. The named elites' use of the rule (l.601): their own cards'.
+// picture's and the sound's (the rule sends two words for the sound: the pop's, `pop` below, and the
+// step's, in `start`). The named elites' use of the rule (l.601): their own cards'.
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
@@ -29,6 +30,7 @@ import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
 import { carries, onFloor, ruleCap, ruleInPlay } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
+import { onRuleLand } from './ruleland';
 
 const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
 /** The rule's name, as the plan's table has it (l.514). */
@@ -44,8 +46,9 @@ export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp
 
 /**
  * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
- * rule is asked of every body on every tick on every land, and the name's test walks the catalogue and the
+ * rule is asked of every body on every tick on its land, and the name's test walks the catalogue and the
  * rosters (landrule.carries, rosterBody). Nothing of a run stands here: the data's own answer, read once.
+ * On a level of another land the rule's calls ask the land first and no body at all (ruleland.ts).
  */
 const kept = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
 
@@ -195,6 +198,23 @@ function drop(state: State, e: Enemy, how: 'pop' | 'end' | 'used'): void {
 }
 
 /**
+ * The copy pops (l.597: "a rider or weapon touch pops it"; "A landed rider-weapon hit on the real carrier
+ * also pops its copy"): the word of it for the sound, then the drop. The lead's ruling of Dec 3, 2026,
+ * 4:05 PM MT: an attackBeat 'strike' with the rule's name, the class 'none', the hazard -1, the carrier's
+ * number and its data id, at the copy's place, "on the tick a false copy is popped and at no other end of
+ * a copy (used, timed out: nothing)". The data keys the pop's cue so (src/data/sound-triggers.json, A062,
+ * `*|Fae Glamour|strike`; game-plan/SOUND.md l.1617, "a false copy pops"; l.2532, "the false copy appears
+ * in silence ...; its pop has a sound"). A pop is no strike by the contract's words (events.ts, "on the
+ * tick the hazard goes live or the shot leaves"): it is sent so because the sound's key is so (the same
+ * ruling).
+ */
+function pop(state: State, ctx: Ctx, e: Enemy): void {
+  const h = copyOf(state, e);
+  if (h) ctx.emit({ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack: GLAMOUR_RULE, class: 'none', beat: 'strike', pos: centre(h) });
+  drop(state, e, 'pop');
+}
+
+/**
  * Where a body's copy would first stand (l.594): "beside the carrier perpendicular to its recent movement,
  * on the side assigned at spawn ... If moving direction is zero, use the last facing".
  * PICK (the module gives each body a side at its birth, one of two, and the plan names neither): the side
@@ -259,12 +279,12 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   const h = copyOf(state, e);
   if (!h || h.shape.kind !== 'circle') return drop(state, e, 'end');
   if (stage === 'copy' && k.st !== 'move') return drop(state, e, 'end');
-  if (e.hp < hpWas) return drop(state, e, 'pop');
+  if (e.hp < hpWas) return pop(state, ctx, e);
   const r = h.shape.r;
   const from = { x: h.shape.x, y: h.shape.y };
   const to = stage === 'copy' ? { x: e.pos.x + note.ox, y: e.pos.y + note.oy } : from;
   const rider = state.rider;
-  if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return drop(state, e, 'pop');
+  if (nearest(rider.prev.x - from.x, rider.prev.y - from.y, rider.pos.x - to.x, rider.pos.y - to.y) <= r + ctx.data.number('rider_body_radius_L')) return pop(state, ctx, e);
   if (host.way({ ...e, pos: from }, to.x - from.x, to.y - from.y) < 1) return drop(state, e, 'end');
   if (!onFloor(state, ctx, to, r) || !wholeInView(state, to, r) || crowded(state, to, r, h.id)) return drop(state, e, 'end');
   h.shape = { kind: 'circle', x: to.x, y: to.y, r };
@@ -281,6 +301,8 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
  * ground asks again on the next tick.
  */
 function tick(state: State, ctx: Ctx, host: Host): void {
+  // The land first (ruleland.ts): on a level of another land nothing is asked of a body.
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS)) return;
   const all = state.enemies.filter((e) => !e.gone && carriesGlamour(ctx, e));
   if (all.length === 0) return;
   all.sort((a, b) => a.onScreenTick - b.onScreenTick || a.id - b.id);
@@ -337,7 +359,7 @@ function tick(state: State, ctx: Ctx, host: Host): void {
  * without a completed step, this body cannot attempt another copy", l.594).
  */
 function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean {
-  if (!carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'copy') return false;
@@ -364,6 +386,12 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
   if (!takePlace(host, e, () => shapes)) return false;
   note.st = STAGES.indexOf('step');
   note.left = Math.max(1, ctx.ticks(glamourMeasures().step));
+  // The step's word for the sound (contract 3, V2, events.ts, ENEMY_BEATS 'copyStep'; SOUND.md l.575, L078,
+  // "the Fae Glamour copy takes its step and has not been popped"; l.1934 names the three carriers; the
+  // lead's ruling of Dec 3, 2026, 4:05 PM MT: "id the carrier's number, body its data id").
+  // PICK (l.575 names the step and no key of it; l.596 gives it three, P1 to P3): on the tick the step
+  // begins, P1, once; the copy stands then, looked at on this tick. To undo: send it from `step` at 'used'.
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'copyStep' });
   // P1 (l.596, "plants the real leading foot and turns its full body toward the copy"): the body stands
   // this tick, turned to the copy; its walk is the next `GlamourStep` of ticks.
   face(e, at);
@@ -391,7 +419,7 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
  * (l.597): the copy is looked at before the body moves.
  */
 function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
-  if (!carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'step') return false;

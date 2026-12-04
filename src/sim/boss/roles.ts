@@ -1,6 +1,10 @@
 // The roles of the kit that the frame of src/sim/boss/index.ts plays through the seam of role.ts: the
-// Skylord, the Warlord and the Runner, each with its land 1 signature, and the Marksman and the Bombardier
-// with their plain kits (the bosses' second hand). The frame hands in its own hand (Frame: the way-out
+// Skylord, the Warlord and the Runner, each with the signature of every land (a file a land,
+// <role>-la<land>.ts; a role picks by the fight's land, role.ts, seamsOf), and the Marksman and the Bombardier
+// with their plain kits (the bosses' second hand). Two tests read the folder and hold the table against it:
+// tests/sim/boss/roles-wired.test.ts (the roles': in a fight of a land its role reads that file's seams and
+// no other's) and tests/sim/boss/roles-table.test.ts (a signature file handed to no role is red).
+// The frame hands in its own hand (Frame: the way-out
 // check, the damage of a class, a helper on its mark) and reads here which role a row of the level's fights
 // names. A role not listed here is not built: the frame throws for its fight.
 //
@@ -19,17 +23,38 @@ import { marksman } from './marksman';
 import type { Frame, Role, RoleName } from './role';
 import { runner } from './runner';
 import { headOff } from './runner-la1';
+import { brambleCutoff } from './runner-la2';
+import { committedLanding } from './runner-la3';
+import { sandPlungeCollapse } from './runner-la4';
+import { cutLoose } from './runner-la5';
+import { moltenTrail } from './runner-la6';
+import { pinTheShadow } from './runner-la7';
+import { rails } from './runner-la8';
 import { skylord } from './skylord';
 import { stoneOnStone } from './skylord-la1';
+import { bareWingVolley } from './skylord-la2';
+import { feedingReach } from './skylord-la3';
+import { buckTheDowndraft } from './skylord-la4';
+import { interruptibleFrostBreath } from './skylord-la5';
+import { shatterTheHotSlab } from './skylord-la6';
+import { lostInTheDust } from './skylord-la7';
+import { keepTheHead } from './skylord-la8';
 import { warlord } from './warlord';
 import { strikeTheStandard } from './warlord-la1';
+import { brokenHuntCount } from './warlord-la2';
+import { emptyBankClapper } from './warlord-la3';
+import { outriderFork } from './warlord-la4';
+import { platformCrew } from './warlord-la5';
+import { emptyTheBanner } from './warlord-la6';
+import { betweenTheStilts } from './warlord-la7';
+import { breakTheSquare } from './warlord-la8';
 
 /** The roles built, by the word the level's row gives them, on a frame's hand. */
 export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
   return {
-    Skylord: skylord(frame, [stoneOnStone()]),
-    Warlord: warlord(frame, [strikeTheStandard()]),
-    Runner: runner(frame, [headOff()]),
+    Skylord: skylord(frame, [stoneOnStone(), bareWingVolley(), feedingReach(), buckTheDowndraft(), interruptibleFrostBreath(), shatterTheHotSlab(), lostInTheDust(), keepTheHead()]),
+    Warlord: warlord(frame, [strikeTheStandard(), brokenHuntCount(), emptyBankClapper(), outriderFork(), platformCrew(), emptyTheBanner(), betweenTheStilts(), breakTheSquare()]),
+    Runner: runner(frame, [headOff(), brambleCutoff(), committedLanding(), sandPlungeCollapse(), cutLoose(), moltenTrail(), pinTheShadow(), rails()]),
     Marksman: marksman(frame),
     Bombardier: bombardier(frame),
   };

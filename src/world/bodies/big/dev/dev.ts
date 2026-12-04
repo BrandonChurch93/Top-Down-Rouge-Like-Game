@@ -161,8 +161,11 @@ function fight(): Record<string, unknown> | null {
 let app: Application | null = null;
 const row = new Container();
 
-/** One figure of a strip: the moment handed to the painter, the tick it is drawn at, and whether the flash is on. */
-export interface StripMoment { at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; label: string }
+/**
+ * One figure of a strip: the moment handed to the painter, the tick it is drawn at, whether the flash is on, and
+ * the word of the player's `flashing` its sink carries (none: the sink carries no word, as before).
+ */
+export interface StripMoment { at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string }
 
 /** Every key of a named elite at the middle of its time, clip by clip. */
 function eliteMoments(body: EliteBody): StripMoment[] {
@@ -241,6 +244,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
   list.forEach((m, i) => {
     const sink: WorldSink = {
       now: m.now,
+      ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
       add: () => { /* a painted body lays no shape */ },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
         const t = frame(name);

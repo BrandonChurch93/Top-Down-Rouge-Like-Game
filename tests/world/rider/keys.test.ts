@@ -27,10 +27,14 @@ describe('the keys of the knight on the Destrier', () => {
 
   it('hold every frame the painter lays: each key, its outline pair and its white shape', () => {
     const names = (m: Part) => new Set(m.frames.map((f) => f.name));
-    const horse = [...rig.gallop, ...rig.halt].map((s) => `horse-${s}`);
+    const horse = [...rig.gallop, ...rig.halt, ...rig.rear].map((s) => `horse-${s}`);
     for (const key of [...horse, ...rig.mane, ...rig.tail]) for (const pre of ['', 'edge-', 'flash-']) expect(names(mount), `${pre}${key}`).toContain(`${pre}${key}`);
-    for (const key of ['knight', ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'edge-', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
-    expect(Object.keys(rig.states).sort()).toEqual([...rig.gallop, ...rig.halt].sort());
+    for (const key of ['knight', ...rig.fall, ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'edge-', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
+    expect(Object.keys(rig.states).sort()).toEqual([...rig.gallop, ...rig.halt, ...rig.rear].sort());
+    // the death moment plays on keys the rig holds
+    expect(rig.rear.length).toBeGreaterThan(0);
+    expect(rig.fall).toHaveLength(2);
+    for (const [, key] of rig.fallPlay.horse as [number, string][]) expect(['halt', ...rig.rear]).toContain(key);
   });
 
   it('leave the narrow gaps open (BALANCE-feel l.214): the cut says, for every key with an edge, how many pixels of gap it left unfilled, and the legs, the hair and the knight have some', () => {
@@ -51,7 +55,7 @@ describe('the keys of the knight on the Destrier', () => {
     // the stride has keys on the ground and keys in the air
     expect(onHoof.length).toBeGreaterThanOrEqual(2);
     expect(onHoof.length).toBeLessThan(rig.gallop.length);
-    for (const k of [...rig.gallop, ...rig.halt]) {
+    for (const k of [...rig.gallop, ...rig.halt, ...rig.rear]) {
       if (states[k]!.touch) expect(states[k]!.hoof, k).toBeCloseTo(standing, 3);
       else expect(states[k]!.hoof, k).toBeLessThan(standing);
     }

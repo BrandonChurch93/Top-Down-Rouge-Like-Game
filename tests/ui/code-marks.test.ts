@@ -10,6 +10,7 @@ import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import widths from '../../src/ui/face-widths.json';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const missing = (widths as unknown as { missing: string[] }).missing;
 const marks: string[] = Object.values(CODE_MARKS);
@@ -49,5 +50,5 @@ describe('the marks the face lacks are drawn by code', () => {
     }
     console.log(`code marks: ${caps} caps of ${files} layouts bear a mark the face lacks, each drawn by code`);
     expect(caps).toBeGreaterThan(0);
-  });
+  }, patience('codeMarksInCap'));
 });

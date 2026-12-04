@@ -16,6 +16,7 @@ import type { Family, TouchFamily } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { sizeAt as measured } from './fit/measure';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const shapes = (rules as unknown as { shapes: Record<Family, { sizes: Record<string, unknown> }> }).shapes;
 const scales = rules.text_scales;
@@ -76,6 +77,46 @@ describe('a control of a list that scrolls', () => {
       expect(moved.drawn.height).toBeCloseTo(h * lay.pxPerUnit);
       expect(moved.drawn.y + moved.drawn.height).toBeCloseTo(moves!.rect.y + moves!.rect.height);
     });
+    it(`${family}: a low row the window cuts is grown by the touch rule no further than the edge that cuts it; a low row whole in view grows past the window`, () => {
+      const min = touchMin(family);
+      const box = designBox(family);
+      // Rows three quarters as high as a touch asks, a row's height apart, so each has room to grow; a list's window that cuts the last by a quarter.
+      const h = (min.height / PARTS) * (PARTS - 1);
+      const part = h / PARTS;
+      const row = (name: string, y: number) => ({ name, role: 'row', part: 'row', box: [0, y, min.width * PARTS, h] });
+      const window = h + h + h + h + h - part;
+      const at = box.y + min.height;
+      const list = { name: 'list', clip: 'y', box: [box.x, at, min.width * PARTS, window], children: [row('whole', 0), row('middle', h + h), row('cut', h + h + h + h)] };
+      const { made, lay } = composed([list], family);
+      const by = Object.fromEntries(made.controls.map((c) => [c.name, c]));
+      const top = at * lay.pxPerUnit;
+      const foot = top + window * lay.pxPerUnit;
+      const need = min.height * lay.pxPerUnit;
+      for (const name of ['whole', 'middle', 'cut']) expect(by[name]!.enabled && !by[name]!.unseen, name).toBe(true);
+      // The cut row: the part that shows, and a hit box that ends at the window's foot, though the rule would grow it past.
+      const cutRow = by['cut']!;
+      expect(cutRow.drawn.y + cutRow.drawn.height).toBeCloseTo(foot);
+      expect(cutRow.drawn.height).toBeCloseTo((h - part) * lay.pxPerUnit);
+      expect(cutRow.hit.y + cutRow.hit.height).toBeLessThanOrEqual(foot + EPS);
+      expect(cutRow.hit.y + cutRow.hit.height).toBeCloseTo(foot);
+      expect(cutRow.hit.y).toBeLessThan(cutRow.drawn.y);
+      // A row whole in view at the window's top: grown to the touch's size, past the window's top edge, which is no stop for it.
+      const wholeRow = by['whole']!;
+      expect(wholeRow.drawn.y).toBeCloseTo(top);
+      expect(wholeRow.hit.height).toBeCloseTo(need);
+      expect(wholeRow.hit.y).toBeLessThan(top - EPS);
+      expect(by['middle']!.hit.height).toBeCloseTo(need);
+      // The same list moved by a quarter of a row: now the first row is the cut one, and its hit box begins at the window's top.
+      const moved = composed([list], family, scales[0]!, { [list.name]: part * lay.pxPerUnit }).made.controls;
+      const first = moved.find((c) => c.name === 'whole')!;
+      expect(first.drawn.y).toBeCloseTo(top);
+      expect(first.drawn.height).toBeCloseTo((h - part) * lay.pxPerUnit);
+      expect(first.hit.y).toBeGreaterThanOrEqual(top - EPS);
+      expect(first.hit.y + first.hit.height).toBeGreaterThan(first.drawn.y + first.drawn.height);
+      const last = moved.find((c) => c.name === 'cut')!;
+      expect(last.drawn.height).toBeCloseTo(h * lay.pxPerUnit);
+      expect(last.hit.height).toBeCloseTo(need);
+    });
     it(`${family}: cut by three quarters by a box that never moves, a control is none`, () => {
       const min = touchMin(family);
       const box = designBox(family);
@@ -100,14 +141,16 @@ describe('the kinds of control the plan sizes', () => {
     it(`${family}: each takes a press, but the toggle, which its row takes`, () => {
       const min = family === 'computer' ? { width: 1, height: 1 } : touchMin(family as TouchFamily);
       for (const role of Object.keys(shapes[family].sizes)) {
-        const { made } = composed([{ name: `One ${role}`, role, box: [0, 0, min.width * PARTS, min.height] }], family);
+        const { made, lay } = composed([{ name: `One ${role}`, role, box: [0, 0, min.width * PARTS, min.height] }], family);
         if (role === 'toggle') expect(made.controls, role).toEqual([]);
         else if (role === 'stepper') {
           expect(made.controls.map((c) => c.id), role).toEqual(STEPPER_ENDS.map((end) => `one_stepper:${end}`));
           const [less, more] = made.controls as [typeof made.controls[number], typeof made.controls[number]];
-          // Each arrow is a cell as wide as the plate is high, at the plate's two ends.
-          for (const arrow of [less, more]) expect(arrow.drawn.width, role).toBeCloseTo(arrow.drawn.height);
-          expect(more.drawn.x + more.drawn.width - less.drawn.x, role).toBeCloseTo(less.drawn.width * PARTS);
+          // Each arrow is a cell as wide as the plate is high, at the plate's two ends; where the plate is higher than
+          // the family's stepper stands, as wide as that (rules.json sizes.stepper.h; the record's compose.py l.1324).
+          const standard = (shapes[family].sizes['stepper'] as { h: number }).h * lay.pxPerUnit;
+          for (const arrow of [less, more]) expect(arrow.drawn.width, role).toBeCloseTo(Math.min(arrow.drawn.height, standard));
+          expect(more.drawn.x + more.drawn.width - less.drawn.x, role).toBeCloseTo(min.width * PARTS * lay.pxPerUnit);
         } else expect(made.controls.map((c) => c.id), role).toEqual([role === 'pause' ? 'pause' : `one_${role}`]);
       }
     });
@@ -141,7 +184,7 @@ describe('the size a word is drawn at', () => {
     }
     expect(asked).toBeGreaterThan(0);
     expect(grown).toBeGreaterThan(0);
-  });
+  }, patience('textSizeEveryElement'));
 
   for (const family of FAMILIES) {
     it(`${family}: a word that grows is drawn larger at each Text size after the first, by its own share or the shape's cap; one that does not grow keeps its size`, () => {

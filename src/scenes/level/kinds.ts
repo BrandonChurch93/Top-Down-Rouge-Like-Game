@@ -3,12 +3,12 @@
 import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, DamageClass, EnemyForm, Hazard, SolidClass, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'health', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'swing', 'health', 'rider',
   'shot', 'shape', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -37,6 +37,12 @@ export const FLAG = {
   veteran: 2048,
   /** Reduce Motion is on: on the rider's item, in every picture drawn while the option is on (kit/REQUESTS.md R63). */
   reduceMotion: 4096,
+  /**
+   * The knight's capped pulse of a hit, where the flashes are reduced (kit/REQUESTS.md R75; the name and the
+   * bit agreed with the knight's painter on Dec 3, 2026): on the rider's item, in the flash's place and for
+   * its ticks (model.ts, setFlashing).
+   */
+  hitTint: 8192,
 } as const satisfies WorldFlags;
 
 /**
@@ -242,16 +248,22 @@ export function bodyIds(): string[] {
  * game-plan/GAME-PLAN-catalogue.md l.218: the word before the colon).
  * PICK (GAME-PLAN-catalogue.md l.218; src/sim/contract/types.ts l.454, "a lord is form 'boss'"): the data has
  * no table of the forms a body can be listed in, so the kind word is read the widest way the rules allow: a
- * Regular as itself, as an elite, as a boss's helper and as an event's body; a Named elite, a Giant, a Boss
- * and a Lord each in the one form of that name. Too wide keeps a stand-in on the list a little longer; too
- * narrow would take one off that can still show. To undo: the rows below, or a table of the data in their place.
+ * Regular as itself, as an elite, as a boss's helper, as an event's body and as a body another summoned
+ * (`child`, CONTRACT 3, E2; game-plan/ENEMIES-rosters.md l.198); a Named elite and a Giant each in the one
+ * form of that name; a Boss and a Lord as the boss and as its part that is a target (`part`, CONTRACT 3, B15:
+ * "drawn by its `body`"; src/sim/boss/role.ts, addPart: a part carries its boss's id). Too wide keeps a
+ * stand-in on the list a little longer; too narrow would take one off that can still show. To undo: the
+ * rows below, or a table of the data in their place.
+ * HELD FROM THE OTHER SIDE (the manager's BUILD-33, point 3): tests/scenes/level/forms-held.test.ts plays the
+ * stored rides and a ride of each land headless and turns red on a pair of body and form the rules put on
+ * the field that these rows lack.
  */
 const FORMS_OF_KIND: Readonly<Record<string, readonly EnemyForm[]>> = {
-  'Regular': ['regular', 'elite', 'helper', 'event'],
+  'Regular': ['regular', 'elite', 'helper', 'event', 'child'],
   'Named elite': ['namedElite'],
   'Giant': ['giant'],
-  'Boss': ['boss'],
-  'Lord': ['boss'],
+  'Boss': ['boss', 'part'],
+  'Lord': ['boss', 'part'],
 };
 
 export interface LandBody {
@@ -296,7 +308,6 @@ export function bodyLook(body: string): BodyLook {
   return look;
 }
 
-/** Every form of the contract. The draw table has a mark for each (table.ts, FORM_MARK). */
 /**
  * The forms whose stand-in shows a wind-up by code (the lead's order of Dec 3, 2026, 5:17 AM MT, on the
  * manager's BUILD-24 point 1: a regular and an elite). A giant and a boss lay ground marks and wait for
@@ -358,7 +369,10 @@ export function windShare(state: string, since: number, until: number, at: numbe
   return v === 0 ? 0 : -lastKeyTravel(v);
 }
 
-export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event'] as const satisfies readonly EnemyForm[];
+/** Every form of the contract. The draw table has a mark for each (table.ts, FORM_MARK). */
+export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event', 'child', 'part'] as const satisfies readonly EnemyForm[];
+/** The forms with no mark of a form under the stand-in's body (table.ts, FORM_MARK): the plain body, a summoned child, a part. */
+export const PLAIN_FORMS: readonly EnemyForm[] = ['regular', 'child', 'part'];
 
 /** The forms of an elite: the bodies that go off at a boss's warning (eliteGoing). */
 export const ELITE_FORMS: readonly EnemyForm[] = ['elite', 'namedElite'];
@@ -395,8 +409,35 @@ export const STATUS_MARKS = [
   { look: 'stunned', flag: FLAG.stunned },
   { look: 'gold', flag: FLAG.carriesGold },
 ] as const;
-export type StatusLook = (typeof STATUS_MARKS)[number]['look'];
-export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => STATUS_MARKS.map((m) => m.look))();
+/**
+ * The look of the status item of a frozen body (kit/REQUESTS.md R78; the lead's word of Dec 3, 2026, 12:48 PM
+ * MT: "list the frozen body's fact for the bodies' painter ... no new word of the contract if what stands
+ * can say it"): the row `status` says it. A body whose rules' `Enemy.shown` holds this word (E14,
+ * src/sim/contract/types.ts: written by the weapons while their Freeze stands; a lord's hold writes
+ * `stunUntil` alone and no such word) gets one item of this look right after it, as every status mark: the
+ * body's id, drawn place, radius, facing and flags. It stands for no bit of the flags.
+ * PICK (a Freeze writes the body's `stunUntil` too, src/sim/weapons/frame.ts, freeze and freezeFrom, so a
+ * frozen body is a stunned one; no line of the plan says whether the ice and the stun's mark are both
+ * shown): one cue for the one fact: on a frozen body the item `frozen` stands in the place of the item
+ * `stunned`; FLAG.stunned stays on the body's own item. To undo: the line of model.ts that skips it.
+ */
+export const STATUS_FROZEN = 'frozen' satisfies ShownStatus;
+export type StatusLook = (typeof STATUS_MARKS)[number]['look'] | typeof STATUS_FROZEN;
+export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN])();
+
+/**
+ * The swing of a regular's close strike (kit/REQUESTS.md R72; game-plan/ENEMIES-behaviours.md l.84, "One thin
+ * crescent at the edge follows the swing"; the seam agreed with the effects' painter on Dec 3, 2026, 12:22
+ * PM MT; the line of WorldKind lent by the lead's mail of 1:52 PM MT): one item of the kind `swing` for each
+ * living body of these forms whose own act is in this state, right after its body and its status marks.
+ * `look` the body's id of the data, `form` its form, `x`, `y` its drawn place, `size` its radius, `angle`
+ * the locked aim of the act, `facing` the body's, `state`, `stateSince`, `until` and `card` the act's, `t`
+ * the share of the strike that is spent, `flags` the body's. The row has no stand-in: with no painter
+ * nothing is laid, as before the kind was (a regular's close strike lays no ground mark and no red on the
+ * body, game-plan/LEAD-RULINGS.md l.590, LR467 (1) point 3 and (2)).
+ */
+export const SWING_FORMS: readonly EnemyForm[] = ['regular'];
+export const SWING_STATE: EnemyAct['state'] = 'strike';
 
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
@@ -654,7 +695,15 @@ export function propLook(kind: string): PropLook {
 export const CHEST_SOURCES = ['elite', 'boss', 'war'] as const;
 
 /** What a ring of the scene's own marks. */
-const RING_LOOK_WORDS = ['pickup', 'gem', 'heal', 'level', 'chest', 'revive'] as const;
+const RING_LOOK_WORDS = ['pickup', 'gem', 'heal', 'level', 'chest', 'revive', 'reviveFloor'] as const;
+/**
+ * The look of a revive's paint on the floor (the lead's order of Dec 3, 2026, 1:52 PM MT: "They are floor
+ * paint: laid under every body"; the effects' painter's word of 1:58 PM MT): a second item of the event
+ * `revived`, with the place, the size, the time and the following of `revive`, listed with the ground's own
+ * things, under every body and the knight. `revive` stays where it was, over him.
+ */
+export const RING_REVIVE = 'revive';
+export const RING_REVIVE_FLOOR = 'reviveFloor';
 export type RingLook = (typeof RING_LOOK_WORDS)[number];
 /**
  * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
@@ -758,6 +807,22 @@ export function groundAlphaMax(): number {
   return most;
 }
 
+/** The whole of a screen's channel in steps: a picture is shown in 8 bits a channel. A fact of the screen, no number of the game. */
+export const CHANNEL_WHOLE = 255;
+
+/**
+ * The strength the ground looks' one layer is shown at (view.ts, GROUND_LAYER): the most (groundAlphaMax)
+ * brought down to a whole step of a screen's channel. By the letter of game-plan/BALANCE-weapons.md l.1211
+ * ("never draw above this opacity anywhere") and the lead's order of Dec 3, 2026, 4:28 PM MT ("90 of 255 IS
+ * above. The ground layer is shown so that the greatest on bare floor reads 89 of 255 or less (a floor, not
+ * a round ...)"): a layer shown at the cap itself hides the cap's share of a whole channel, which is no
+ * whole number of steps, and the screen rounds it, on some pixels up; at the floor it hides a whole number
+ * of steps on every pixel, and that number is not over the cap.
+ */
+export function groundShownAt(): number {
+  return Math.floor(groundAlphaMax() * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Sizes read from the data
 
@@ -821,6 +886,18 @@ export function isBigHit(h: HitFacts): boolean {
 
 /** The look of the spark of a hit a guard halved (model.ts and table.ts): the shield's, in place of the plain one. */
 export const SPARK_GUARD = 'guard';
+
+/**
+ * The look of the spark of a hit that took the Smite bonus (kit/REQUESTS.md R76; the lead's ruling of Dec 3,
+ * 2026, 12:37 PM MT: "the spark of a hit whose event says smite is listed with the look smite"): the event's
+ * `smite` (src/sim/contract/events.ts, enemyHit). Its rays are the effects' painter's.
+ * PICK (game-plan/ENEMIES-behaviours.md l.163 orders the shield spark on a blocked front hit; no line says
+ * which spark a hit shows that a guard halved and that is a Smite's too): the guard's, as before this look;
+ * `smite` stands where the look was none. To undo: the order of the two in model.ts, onEvent, enemyHit.
+ */
+export const SPARK_SMITE = 'smite';
+/** The looks of a hit's spark as the model writes them: none, the guard's, the Smite's. */
+export const SPARK_LOOKS: readonly string[] = ['', SPARK_GUARD, SPARK_SMITE];
 
 /**
  * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look
@@ -892,6 +969,23 @@ export function numberFloorPt(): number {
 export function riderFlashS(): number {
   return proseNumber('flash_hit_pulse_s');
 }
+
+/**
+ * The three words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36: "`on`, `reduced`,
+ * `off`"): the first is the setting's start, read from the data; the other two are the plan's words.
+ */
+export const FLASHING = { on: settingWord('flashing'), reduced: 'reduced', off: 'off' } as const;
+/** The three, as a list: a word handed to the scene is one of them (model.ts, setFlashing). */
+export const FLASHING_WORDS: readonly string[] = [FLASHING.on, FLASHING.reduced, FLASHING.off];
+
+/**
+ * The words of the rider's item's `state` (model.ts, the rider; the lead's ruling of Dec 3, 2026, 12:37 PM
+ * MT; the manager's BUILD-31, 2 (e) and 3 (c)): `risen` while the safety of a rise runs (`until` the tick it
+ * ends), `down` from the end of a run by death (`stateSince` that tick). Absent at every other time.
+ * PICK of the two words, agreed with the knight's painter by mail: the plan names the aura
+ * (game-plan/SCREENS-run.md l.1130) and the fall, and no word of a list.
+ */
+export const RIDER_STATE = { risen: 'risen', down: 'down' } as const;
 
 /**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
@@ -1004,3 +1098,17 @@ export function arenaWallRisesS(): number {
 export function arenaBandFadesS(): number {
   return proseNumber('boss_arena_band_fades_s');
 }
+
+/**
+ * The gate's tick at which the run ended, by the rules' own log: the last checkpoint written for the end
+ * (src/sim/contract/types.ts, Checkpoint and CheckpointWhy; src/sim/field/index.ts, endRun). Undefined
+ * where the run lives or the log holds none.
+ */
+export function endGateTick(state: State): number | undefined {
+  if (state.run.end === null) return undefined;
+  const points = state.log.checkpoints;
+  for (let i = points.length - 1; i >= 0; i--) if (points[i]!.why === END_CHECKPOINT) return points[i]!.gateTick;
+  return undefined;
+}
+/** The word of the checkpoint a run's end writes. */
+export const END_CHECKPOINT = 'end' satisfies CheckpointWhy;

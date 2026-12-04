@@ -8,12 +8,32 @@
 // the cue and the line of game-plan/SOUND.md the reading rests on. When the plan's row no longer bears that
 // name, or that line is no row of the sound list any more, the build stops by name; a loop whose start no rule
 // answers stops the build too, and no end is fallen back to.
+//
+// A boss's moment that lasts, and ends before the body does, says its end in a row of its own kind:
+//   lastsAs        the lasting thing is the hazard of a card of the boss kit, whose code stands in the cue's own row
+//                  of the plan ("ground effect that stays (M3)"): it ends at `hazardEnded.owner`, keyed by the body
+//                  and the card's own name, read from the kit cards (the word a hazard carries is its attack's);
+//   endedBy        another cue of the same body, on the plan's row of that cue, is the moment that ends the loop
+//                  (the Loose Drum's roll ends where the drum breaks): `bossBeat`, keyed by the body and that cue;
+//   endedByMoment  a moment of the boss's own that is no cue of the plan: `bossBeat`, keyed by the body and the
+//                  moment's short name.
+// PICK of the sound's owner (agent/sound, tests/sound/gen/ends-gen.ts, ENDED_BY), ruled yes by the lead on
+// Dec 3, 2026, 1:58 PM MT: the short name of a moment of the kind endedByMoment (`cloudGone`, the Moth's last
+// cloud gone) is no word of the plan. The plan names the loop (game-plan/SOUND.md l.897) and no end of it; the
+// name stands in the where file as the contract's bossBeat has its short names, and in no setting.
 import { parseTsv } from './util.mjs';
 
 export class SoundEndError extends Error {}
 
 const HEADER = ['kind', 'cue', 'name', 'value', 'plan_line'];
-const KINDS = ['takenBy', 'lasting', 'whileLordLives', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops'];
+const KINDS = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'whileLordLives', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops'];
+/** The kinds whose row carries a value. */
+const VALUED = ['takenBy', 'lastsAs', 'endedBy', 'endedByMoment', 'weaponEnd'];
+/** The kinds a loop may have more than one row of, each of another value. */
+const MANY = ['endedBy', 'endedByMoment'];
+const MOMENT = /^[a-z][A-Za-z]*$/;
+/** The body a cue's name speaks of: the words before the first colon. */
+const bodyOf = (name) => name.split(':')[0];
 const WORDS = ['end', 'lock', 'surface', 'under', 'stopped', 'loopWord'];
 const ROW = /^\| ([A-Z]\d+) \|/;
 
@@ -22,8 +42,9 @@ const ROW = /^\| ([A-Z]\d+) \|/;
  * @param {{any: string, join: string, triggers: {name: string}[], cues: Record<string, {trigger: string, key: string}[]>}} triggers the sound triggers
  * @param {{path: string, text: string}} plan game-plan/SOUND.md
  * @param {{path: string, text: string}} where
+ * @param {{cards: Record<string, {name: string}>}} kitCards the cards of the boss kit
  */
-export function readSoundEnds(cues, triggers, plan, where) {
+export function readSoundEnds(cues, triggers, plan, where, kitCards) {
   const tsv = parseTsv(where.text);
   if (tsv.header.join('\t') !== HEADER.join('\t')) throw new SoundEndError(`${where.path}: the header must be ${HEADER.join(', ')}`);
   const planLines = plan.text.split('\n');
@@ -34,12 +55,26 @@ export function readSoundEnds(cues, triggers, plan, where) {
     if (!KINDS.includes(kind)) throw new SoundEndError(`${at}: "${kind}" is no kind of row`);
     if (!(cue in cues.rows)) throw new SoundEndError(`${at}: "${cue}" is no cue of the plan's sound list`);
     if (cues.rows[cue].name !== name) throw new SoundEndError(`${at}: the plan's row ${cue} no longer bears the name "${name}" (it reads "${cues.rows[cue].name}"): the end read by hand is of other words`);
-    if (by[kind].has(cue)) throw new SoundEndError(`${at}: ${cue} has two rows of the kind ${kind}`);
+    const had = by[kind].get(cue) ?? [];
+    if (had.length > 0 && (!MANY.includes(kind) || had.some((h) => h.value === value))) throw new SoundEndError(`${at}: ${cue} has two rows of the kind ${kind}${MANY.includes(kind) ? ` and the value "${value}"` : ''}`);
     const n = Number(planLine), row = Number.isInteger(n) && n > 0 ? ROW.exec(planLines[n - 1] ?? '')?.[1] : undefined;
     if (!row || !(row in cues.rows)) throw new SoundEndError(`${at}: line ${planLine} of ${plan.path} is no row of the sound list any more (the reading of ${cue} rests on it)`);
     if (kind === 'takenBy' && !(value in cues.rows)) throw new SoundEndError(`${at}: "${value}" is no cue of the plan's sound list`);
-    if ((kind === 'takenBy' || kind === 'weaponEnd') === (value === '')) throw new SoundEndError(`${at}: a row of the kind ${kind} ${value === '' ? 'needs' : 'takes no'} value`);
-    by[kind].set(cue, { value, line: r.line, plan: { file: plan.path, line: n, row } });
+    if (VALUED.includes(kind) === (value === '')) throw new SoundEndError(`${at}: a row of the kind ${kind} ${value === '' ? 'needs' : 'takes no'} value`);
+    if (kind === 'lastsAs') {
+      if (!kitCards?.cards || !(value in kitCards.cards)) throw new SoundEndError(`${at}: "${value}" is no card of the boss kit`);
+      if (row !== cue || !planLines[n - 1].includes(`(${value})`)) throw new SoundEndError(`${at}: line ${planLine} of ${plan.path} no longer names the kit card (${value}) in the row of ${cue}: the lasting thing is of another card`);
+    }
+    if (kind === 'endedBy') {
+      if (!(value in cues.rows)) throw new SoundEndError(`${at}: "${value}" is no cue of the plan's sound list`);
+      if (row !== value) throw new SoundEndError(`${at}: line ${planLine} of ${plan.path} is the row of ${row} and not of ${value}: the cue that ends ${cue} stands elsewhere`);
+      if (bodyOf(cues.rows[value].name) !== bodyOf(name)) throw new SoundEndError(`${at}: the cue ${value} ("${cues.rows[value].name}") is of another body than ${cue}: it cannot end that loop`);
+    }
+    if (kind === 'endedByMoment') {
+      if (value in cues.rows || !MOMENT.test(value)) throw new SoundEndError(`${at}: "${value}" is no short name of a moment (a cue of the list goes in a row of the kind endedBy)`);
+      if (row !== cue) throw new SoundEndError(`${at}: line ${planLine} of ${plan.path} is the row of ${row} and not of ${cue}: the reading of the moment rests on the loop's own row`);
+    }
+    by[kind].set(cue, [...had, { value, line: r.line, plan: { file: plan.path, line: n, row } }]);
   }
   for (const w of WORDS) if (!W[w]) throw new SoundEndError(`${where.path}: no word row "${w}"`);
   const names = new Set(triggers.triggers.map((t) => t.name));
@@ -57,7 +92,9 @@ export function readSoundEnds(cues, triggers, plan, where) {
     for (const l of triggers.cues[cue]) if (l.trigger === 'app.screen') musicScreens.set(l.key, [...(musicScreens.get(l.key) ?? []), cue]);
   }
   const usedRows = new Set();
-  const hand = (kind, cue) => { const h = by[kind].get(cue); if (h) usedRows.add(`${kind} ${cue}`); return h; };
+  /** Every row of a kind for a loop, marked as used. */
+  const hands = (kind, cue) => { const list = by[kind].get(cue) ?? []; for (const h of list) usedRows.add(`${kind} ${cue} ${h.value}`); return list; };
+  const hand = (kind, cue) => hands(kind, cue)[0];
 
   /** The ends that answer one start line of a loop, with the words of the rule. */
   const endsOfLine = (cue, start) => {
@@ -74,9 +111,13 @@ export function readSoundEnds(cues, triggers, plan, where) {
       case 'enemySpawned.body': { const t = hand('takenBy', cue); return [t ? 'the last body of the kind is gone, or the loop that takes its place starts' : 'the last body of the kind is gone', [pair('lastGone.body', first), ...(t ? [pair('bossBeat', first, t.value)] : []), RUN_ENDS]]; }
       case 'enemySpawned.form': return ['the last body of the form is gone', [pair('lastGone.form', first), RUN_ENDS]];
       case 'bossBeat': {
-        // A boss's lasting thing ends at its hazard's end, named by its owner; a lord's lasting thing with the lord.
-        const l = hand('lasting', cue), w = hand('whileLordLives', cue);
-        return [l ? 'the boss\'s lasting thing ends at its hazard\'s end, before the body does' : w ? 'for as long as the lord lives' : 'the body of the moment is gone', [...(l ? [pair('hazardEnded.owner', start.key)] : []), ...(w ? [pair('lordKilled', ANY)] : []), pair('lastGone.body', first), RUN_ENDS]];
+        // A boss's lasting thing ends at its hazard's end, under the name of the hazard's card, or at the moment
+        // that ends it; a lord's lasting thing with the lord. The order is the sound owner's.
+        const a = hand('lastsAs', cue), by2 = [...hands('endedBy', cue), ...hands('endedByMoment', cue)], w = hand('whileLordLives', cue);
+        const words = [a ? 'the boss\'s lasting thing ends at the end of its hazard, named by its kit card, before the body does' : null,
+          by2.length ? 'the boss\'s lasting thing ends at the moment that ends it, before the body does' : null, w ? 'for as long as the lord lives' : null].filter(Boolean);
+        return [words.length ? words.join(', and ') : 'the body of the moment is gone',
+          [...(a ? [pair('hazardEnded.owner', first, kitCards.cards[a.value].name)] : []), ...by2.map((m) => pair('bossBeat', first, m.value)), ...(w ? [pair('lordKilled', ANY)] : []), pair('lastGone.body', first), RUN_ENDS]];
       }
       case 'attackBeat': { const c = hand('cutAtLock', cue); return [c ? 'the cut at the lock of the attack\'s tell' : 'the attack\'s own end', [pair('attackBeat', first, parts[1], c ? W.lock : W.end), pair('lastGone.body', first), RUN_ENDS]]; }
       case 'enemyBeat':
@@ -118,10 +159,10 @@ export function readSoundEnds(cues, triggers, plan, where) {
     if (ends[cue].length === 0) throw new SoundEndError(`The loop ${cue} has no end: its starts name none`);
     lines += ends[cue].length;
     const plans = [];
-    for (const k of KINDS) { const h = by[k].get(cue); if (h && usedRows.has(`${k} ${cue}`)) { whereLines.push(h.line); plans.push(h.plan); } }
+    for (const k of KINDS) for (const h of by[k].get(cue) ?? []) if (usedRows.has(`${k} ${cue} ${h.value}`)) { whereLines.push(h.line); plans.push(h.plan); }
     provenance[cue] = { ...cues.prov[cue], field: 'loop', how: `the loop's starts (the sound triggers), each answered by its end: ${how.join('; ')}`, ...(whereLines.length ? { whereLines, plan: plans } : {}) };
   }
-  for (const k of KINDS) for (const cue of by[k].keys()) if (!usedRows.has(`${k} ${cue}`)) throw new SoundEndError(`${where.path}:${by[k].get(cue).line}: the row ${k} ${cue} answers no start of that loop any more`);
+  for (const k of KINDS) for (const [cue, list] of by[k]) for (const h of list) if (!usedRows.has(`${k} ${cue} ${h.value}`)) throw new SoundEndError(`${where.path}:${h.line}: the row ${k} ${cue} answers no start of that loop any more`);
   const byTrigger = {};
   for (const cue of loops) for (const t of new Set(ends[cue].map((l) => l.trigger))) byTrigger[t] = (byTrigger[t] ?? 0) + 1;
   const counts = { loops: loops.length, lines, byHand: usedRows.size, byTrigger };

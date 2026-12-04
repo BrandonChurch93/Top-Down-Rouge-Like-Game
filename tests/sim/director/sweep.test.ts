@@ -10,7 +10,7 @@ import { crowSweep } from '../../../src/sim/enemies/crow';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from '../enemies/handbed';
-import { makeBed, mine } from './driver';
+import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
 
 const bed0 = makeHandBed([crowSweep]);
@@ -227,7 +227,7 @@ describe('the stampede\'s turn on a level with a Crow Sweep, in the director\'s 
     // The lane is the flock's own mark (the card's name), laid for the stampede's warning; no lane of a
     // stampede of the waves was ever laid.
     expect(bed.events.some((e) => e.type === 'enemySpawned' && e.form === 'event' && e.body !== body.id)).toBe(false);
-  });
+  }, RIDE_LIMIT_MS);
 
   it('marks the flock\'s lane for the stampede\'s warning from the tick it forms', () => {
     const bed = makeBed({ start: { level: id } });
@@ -246,15 +246,35 @@ describe('the stampede\'s turn on a level with a Crow Sweep, in the director\'s 
     bed.toWave(data.number('ev_stampede_first_s') + data.number('ev_stampede_warn_s'), clear);
     expect(laid).toBeGreaterThan(0);
     expect(liveAt - laid).toBe(bed.sim.ctx.ticks(data.number('ev_stampede_warn_s')));
-  });
+  }, RIDE_LIMIT_MS);
 
-  it('a level with no flock runs its stampede as before', () => {
+  // One ride in three tests, each a part of it, so that each stays well under the runner's own limit on a
+  // loaded machine (the mapper's O696; as one test it took 3,783 ms inside a whole run), and each part names
+  // the folder's limit of a ride beside (the lead's rule of Dec 3, 2026, 2:59 PM MT; ./driver.ts). MEASURED
+  // inside two whole runs of Dec 3, 2026 (the second with other work beside it): 990 and 876 ms; 1,197 and
+  // 1,119 ms; 1,828 and 1,863 ms.
+  describe('a level with no flock runs its stampede as before', () => {
     const plain = levels.find((l) => sweepBody(data, l) === null)!;
     const bed = makeBed({ start: { level: `${plain.landCode}.${plain.level}` as LevelId } });
+    const first = data.number('ev_stampede_first_s');
     let lane = false;
-    bed.toWave(data.number('ev_stampede_first_s') + data.number('ev_stampede_warn_s'), (state) => {
+    const watch = (state: typeof bed.state): void => {
       if (state.hazards.some((h) => h.attack === 'Stampede lane')) lane = true;
-    });
-    expect(lane).toBe(true);
+    };
+
+    it('half the way to the first stampede: no lane yet', () => {
+      bed.toWave(first / 2, watch);
+      expect(lane).toBe(false);
+    }, RIDE_LIMIT_MS);
+
+    it('three quarters of the way: no lane yet', () => {
+      bed.toWave((first * 3) / 4, watch);
+      expect(lane).toBe(false);
+    }, RIDE_LIMIT_MS);
+
+    it('by the end of the first stampede\'s warning its lane was on the ground', () => {
+      bed.toWave(first + data.number('ev_stampede_warn_s'), watch);
+      expect(lane).toBe(true);
+    }, RIDE_LIMIT_MS);
   });
 });

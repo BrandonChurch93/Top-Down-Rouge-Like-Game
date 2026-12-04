@@ -3,9 +3,9 @@
   "screens": [
     {
       "land": "LA1",
-      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 marked own ride on main 7fcf987 step 40779 wide window - 1920x1080.png",
-      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 bare own ride on main 7fcf987 step 40779 wide window - 1920x1080.png",
-      "made": "node src/world/marks/dev/proof.mjs --replay <a ride of LA1.1> --ride \"<whose ride, on which main>\": the Breaker Charge's lane at half its tell on the painted floor of LA1.1, the interface off, marked (still.mjs --painted) and bare (--bare). These two are of LA1.1 own ride on main 7fcf987."
+      "marked": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 marked stored ride all seed 0 of main f7c9f80a step 38291 wide window - 1920x1080.png",
+      "bare": "tests/world/marks/screens/Dusk Knight - Marks screen LA1 bare stored ride all seed 0 of main f7c9f80a step 38291 wide window - 1920x1080.png",
+      "made": "node src/world/marks/dev/proof.mjs --replay <a ride of LA1.1> --ride \"<whose ride, on which main>\": the Breaker Charge's lane at half its tell on the painted floor of LA1.1, the interface off, marked (still.mjs --painted) and bare (--bare). These two are of LA1.1 stored ride all seed 0 of main f7c9f80a."
     },
     {
       "land": "LA2",

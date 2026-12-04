@@ -5,12 +5,15 @@ import { proseNumber, settingNumber, settingWord } from '../../../src/data/index
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
+import * as sceneKinds from '../../../src/scenes/level/kinds';
+import { CUT_BEHIND, keptLane } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
-import { health, number } from '../../../src/world/marks/field';
+import { FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, health, healthHalfWideL, number } from '../../../src/world/marks/field';
+import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
 import { count, grid, inPart, item, outside, recorder, type Part } from './raster';
 
 const n = paintNumbers();
@@ -621,7 +624,12 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     const isList = listed.every(([l, f]) => !l.includes('\u0000') && !f.includes('\u0000'));
     // A kind whose looks are no list of the scene (`ring`: its looks are words of the contract) is asked for
     // the one look this part registers, read from its own row.
-    const cases: [string, string][] = isList ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
+    // The gold cue of an elite coming back is SCENE 29's (its word RING_COMING): a base whose scene lists the
+    // row's looks and has not that word yet (main from T32 to T33: SCENE 28 alone) lists no `coming`, and the
+    // marks' row is then ahead of the scene's list and asked for its own look. Where the scene has the word,
+    // its list must hold the look, and a look the list holds not is 0 cases and red.
+    const ahead = isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look);
+    const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
       const caught = painterFaults().length;
@@ -708,6 +716,86 @@ describe('the ends of a lane by the kind of its printed footprint', () => {
     expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBeGreaterThan(0);
     expect(count(round.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
     expect(count(round.parts, -r * 0.9, -r * 0.9)).toBe(0);
+  });
+});
+
+// game-plan/ENEMIES-animation.md l.113: "A travelling body keeps its speed ... the lane behind it is cleared".
+// The scene hands a live lane of a run from the back of its leading body to its far end
+// (src/scenes/level/footprint.ts, keptLane, CUT_BEHIND; kit/REQUESTS.md R29 and R53): the painter lays the
+// lane it is handed, so the floor behind the body carries no paint of the mark and the floor ahead all of it.
+describe('a live lane of a run is cleared behind the body that runs it', () => {
+  const whole = { x0: -3, y0: 2, x1: 9, y1: 7, r: 0.8 };
+  const len = Math.hypot(whole.x1 - whole.x0, whole.y1 - whole.y0);
+  const ux = (whole.x1 - whole.x0) / len;
+  const uy = (whole.y1 - whole.y0) / len;
+  /** A place of the floor by how far along the lane it is from its first end and how far beside its axis. */
+  const at = (along: number, beside = 0): [number, number] => [whole.x0 + ux * along - uy * beside, whole.y0 + uy * along + ux * beside];
+  /** The run at a place along the lane: the short shape that hurts about the body, and the body's circle. */
+  const run = (along: number) => {
+    const [bx, by] = at(along);
+    const hurt = { kind: 'capsule', x0: bx - ux * 0.25, y0: by - uy * 0.25, x1: bx + ux * 0.25, y1: by + uy * 0.25, r: 0.4 } as const;
+    const body = { x: bx, y: by, r: 0.6 };
+    const kept = keptLane(whole, hurt, body);
+    // The farther back of the two: the back of what hurts and the back of the body's circle.
+    return { kept, back: Math.min(along - 0.25 - hurt.r, along - body.r) };
+  };
+  const live = (l: { x0: number; y0: number; x1: number; y1: number; r: number }, mark: string): WorldItem =>
+    ({ ...item('hazard', { look: 'capsule.Hit', form: 'live', t: 1, x: l.x0, y: l.y0, x2: l.x1, y2: l.y1, size: l.r }), mark, liveAt: 500, endAt: 560 }) as WorldItem;
+  const painted = (it: WorldItem): Part[] => {
+    const rec = recorder(1 / 32, 520);
+    hazard(it, rec.sink);
+    return rec.parts;
+  };
+  const grow = paintNumbers().outsetL;
+
+  it('the scene\'s words of a lane that is cut are the marks\' square lanes', () => {
+    expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
+    for (const mark of CUT_BEHIND) expect(cardOf(live(whole, mark)), mark).toMatchObject({ kind: 'lane', square: true });
+  });
+
+  for (const mark of ['lane', 'stampede']) {
+    it(`${mark}: no paint behind the body's back at any place of its run, all of the mark ahead of it`, () => {
+      let last = -Infinity;
+      for (const along of [0.3, 2, 4.5, 7, 9.5, 11.5]) {
+        const { kept, back } = run(along);
+        const parts = painted(live(kept, mark));
+        expect(parts.length, `${along}`).toBeGreaterThan(0);
+        // Behind: from just beyond the mark's own outset back to the lane's first end and past it, across its width.
+        for (let d = back - grow - 0.02; d > -whole.r - grow - 0.5; d -= 0.11) {
+          for (const beside of [0, whole.r * 0.6, -whole.r * 0.95]) expect(count(parts, ...at(d, beside)), `${along} behind ${d} ${beside}`).toBe(0);
+        }
+        // Ahead: the body's own ground and all the ground still to be struck, to the far end.
+        for (let d = Math.max(back, -whole.r) + 0.02; d < len + whole.r; d += 0.11) {
+          for (const beside of [0, whole.r * 0.6, -whole.r * 0.95]) expect(count(parts, ...at(d, beside)), `${along} ahead ${d} ${beside}`).toBeGreaterThan(0);
+        }
+        // The paint's hindmost corner is the body's back, grown by the mark's outset, and it never moves back.
+        let hindmost = Infinity;
+        for (const q of parts) {
+          if (q.shape !== 'box') continue;
+          for (const [a, b] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] as const) {
+            const cx = q.x + Math.cos(q.rot) * a * q.sx - Math.sin(q.rot) * b * q.sy;
+            const cy = q.y + Math.sin(q.rot) * a * q.sx + Math.cos(q.rot) * b * q.sy;
+            hindmost = Math.min(hindmost, (cx - whole.x0) * ux + (cy - whole.y0) * uy);
+          }
+        }
+        expect(hindmost, `${along}`).toBeCloseTo(Math.max(back, -whole.r) - grow, 6);
+        expect(hindmost, `${along}`).toBeGreaterThanOrEqual(last);
+        last = hindmost;
+      }
+    });
+  }
+
+  it('RED CONTROL: the lane handed whole (as before the scene cut it) is painted behind the body at the same places', () => {
+    const { back } = run(7);
+    const parts = painted(live(whole, 'lane'));
+    for (const d of [back - grow - 0.02, back - 2, 0.5]) expect(count(parts, ...at(d)), `${d}`).toBeGreaterThan(0);
+  });
+
+  it('in its tell the lane is whole: nothing is cut before the strike', () => {
+    const tell = { ...live(whole, 'lane'), form: 'tell', t: 0.5 } as WorldItem;
+    const parts = painted(tell);
+    expect(count(parts, ...at(-whole.r * 0.5))).toBeGreaterThan(0);
+    expect(count(parts, ...at(len + whole.r * 0.5))).toBeGreaterThan(0);
   });
 });
 
@@ -920,17 +1008,156 @@ describe('the gold edge cue of an elite coming back', () => {
     expect(laid(cue(9, 6, 0, { size: 0 }))).toEqual([]);
   });
 
-  it('takes a second place that is no edge of his for none: the heads then lie ahead of his body', () => {
-    const far = (spawnMarginL() + r) * COMING.edgeReach;
-    // A list that hands no second place (0, 0) of an elite far from the ground's corner.
-    const none = item('ring', { look: COMING_LOOK, form: 'elite', x: 9, y: 6, size: r, angle: Math.PI, facing: 1, t: 0 });
-    expect(Math.hypot(none.x - none.x2, none.y - none.y2)).toBeGreaterThan(far);
-    expect(laid(none)).toEqual(laid(none, going));
-    // One step beyond the reach is none; one step inside it is his edge.
-    const beyond = cue(-far - 0.01, 6, 0);
-    expect(laid(beyond)).toEqual(laid(beyond, going));
-    const within = cue(-far + 0.01, 6, 0);
-    expect(laid(within)).not.toEqual(laid(within, going));
+  it('takes a list that hands no second place for none: the heads then lie ahead of his body', () => {
+    // A blank item's second place (0, 0), of an elite anywhere.
+    for (const [x, y] of [[9, 6], [0.3, 0.2], [-40, 55]] as const) {
+      const none = item('ring', { look: COMING_LOOK, form: 'elite', x, y, size: r, angle: Math.PI, facing: 1, t: 0 });
+      expect([none.x2, none.y2]).toEqual([0, 0]);
+      expect(laid(none)).toEqual(laid(none, going));
+    }
+  });
+
+  it('lies under the top strip of the app while he is behind it, however tall the strip: the second place is the scene\'s', () => {
+    // The scene holds his place under the strip (its rev 8: never above the view's top and hudTop x zoom).
+    // RED CONTROL: until MARKS 16 a second place farther than twice the margin and his radius was taken
+    // for none, and under a strip the cue lay behind the app's bar: each strip here is past that reach.
+    const down = Math.PI / 2;
+    for (const strip of [out * 1.5, 2.59375, out * 4, 9]) {
+      expect(out + strip).toBeGreaterThan(out * 2);
+      let last: Part[] | null = null;
+      const step = out / 64;
+      for (let d = 0; d <= out + strip + half * 4; d += step) {
+        const y = -out + d;
+        const parts = laid(cue(9, y, down, { y2: Math.max(y, strip) }));
+        const least = Math.min(...parts.flatMap((p) => corners(p).map(([, cy]) => cy)));
+        // No paint behind the strip, and while his body is behind it the first head's hindmost paint is on its lower edge.
+        expect(least, `${strip} ${d}`).toBeGreaterThan(strip - 1e-9);
+        if (y + half < strip) expect(least, `${strip} ${d}`).toBeCloseTo(strip, 9);
+        if (last) parts.forEach((p, i) => expect(Math.hypot(p.x - last![i]!.x, p.y - last![i]!.y), `${strip}`).toBeLessThan(step + 1e-9));
+        last = parts;
+      }
+      // Once he is under the strip the heads are the going's, ahead of his body.
+      const inside = cue(9, strip + half * 4, down, { y2: strip + half * 4 });
+      expect(laid(inside)).toEqual(laid(inside, going));
+    }
+  });
+
+  // The heads clear of his health mark (numbers.ts, COMING.clearInLines; the scene's rev 8: `size2` of the
+  // cue's item is how far over his place the top of his health mark is).
+  describe('no head lies on his health mark', () => {
+    const WAYS = 48;
+    const ways = Array.from({ length: WAYS }, (_, i) => -Math.PI + (i * 2 * Math.PI) / WAYS);
+    // A mark over his painted body, as the scene measures it: its top a way over the body's top.
+    const top = half * 2 + r * 0.6;
+    const at: [number, number] = [9, 6];
+    const wide = (parts: Part[]): number => Math.max(...parts.filter((p) => p.colour === rim.darkRgb).map((p) => p.sy));
+    /** The least of the cue's paint along his way, from the middle of his painted body. */
+    const hindmost = (parts: Part[], angle: number): number => {
+      let least = Infinity;
+      for (const p of parts) for (const [cx, cy] of corners(p)) least = Math.min(least, (cx - at[0]) * Math.cos(angle) + (cy - (at[1] - half)) * Math.sin(angle));
+      return least;
+    };
+    /** The most of the mark's top edge along his way, from the middle of his painted body. */
+    const markAlong = (reach: number, angle: number): number => reach * Math.abs(Math.cos(angle)) - (top - half) * Math.sin(angle);
+    /** Whether any corner of the cue's paint lies in the band of the mark: as wide as `reach`, from his body's top to the mark's top. */
+    const onMark = (parts: Part[], reach: number): boolean => parts.some((p) => corners(p).some(([cx, cy]) => Math.abs(cx - at[0]) < reach && cy > at[1] - top && cy < at[1] - half * 2));
+
+    const whatever = (reach: number, name: string) => {
+      for (const angle of ways) {
+        for (const by of [coming, going]) {
+          const parts = laid(cue(at[0], at[1], angle, { size2: top }), by);
+          expect(parts.length, name).toBe(GOING.heads * 2 * 2);
+          // All of the cue lies beyond the mark's top edge along his way, by a line of its own or more.
+          expect(hindmost(parts, angle), `${name} ${angle}`).toBeGreaterThan(markAlong(reach, angle) + wide(parts) * COMING.clearInLines - 1e-9);
+          expect(onMark(parts, reach), `${name} ${angle}`).toBe(false);
+        }
+      }
+      // Straight up the first head's lowest paint is a line of the cue over the mark's top, and no farther.
+      const up = laid(cue(at[0], at[1], -Math.PI / 2, { size2: top }));
+      const lowest = Math.max(...up.flatMap((p) => corners(p).map(([, cy]) => cy)));
+      expect(lowest, name).toBeCloseTo(at[1] - top - wide(up) * COMING.clearInLines, 9);
+    };
+
+    it('with no picture of the mark held: taken as wide as his painted body is long, whatever the way he comes or goes', () => {
+      expect(healthHalfWideL(r)).toBe(0);
+      whatever(half, 'stand-in');
+    });
+
+    it('with the mark\'s pictures held: as wide as the track is painted', () => {
+      const unitL = settingNumber(FIELD_UNIT_SETTING);
+      const frame = (w: number, h: number): FrameInfo => ({ sheet: 0, x: 0, y: 0, w, h, wL: (w / 50) * unitL, hL: (h / 50) * unitL, ax: 0.5, ay: 0.5 });
+      const pack: PackJson = {
+        pack: 'test-coming', packer: 1, format: 'png', pxPerL: 50 / unitL, sheets: [],
+        parts: { [FIELD_PART]: { sizeL: unitL, unitL, setting: FIELD_UNIT_SETTING, pxPerL: 50 / unitL } },
+        frames: { [HEALTH_FRAMES.track]: frame(200, 30), [HEALTH_FRAMES.fill]: frame(180, 16), [HEALTH_FRAMES.rim]: frame(200, 30) },
+        looks: [], sources: {}, originals: {}, memoryBytes: 0,
+      };
+      try {
+        hold(pack);
+        // Half the track's width at this radius: the frame's width in L is for a body of the part's unit.
+        expect(healthHalfWideL(r)).toBeCloseTo(((200 / 50) * r) / 2, 9);
+        expect(healthHalfWideL(r)).toBeGreaterThan(half);
+        expect(healthHalfWideL(0)).toBe(0);
+        whatever(healthHalfWideL(r), 'painted');
+      } finally {
+        drop(pack);
+      }
+      expect(healthHalfWideL(r)).toBe(0);
+    });
+
+    it('RED CONTROL: with no top handed the heads of an elite coming up lie on that mark; a top no higher than his body\'s middle changes nothing', () => {
+      const up = -Math.PI / 2;
+      const none = laid(cue(at[0], at[1], up));
+      expect(onMark(none, half)).toBe(true);
+      expect(hindmost(none, up)).toBeLessThan(markAlong(half, up));
+      for (const angle of ways) {
+        const bare = laid(cue(at[0], at[1], angle));
+        expect(laid(cue(at[0], at[1], angle, { size2: half })), `${angle}`).toEqual(bare);
+        expect(laid(cue(at[0], at[1], angle, { size2: half * 0.3 })), `${angle}`).toEqual(bare);
+      }
+    });
+
+    it('coming down nothing moves, level to a side less than a line of the cue; the heads keep their step and move without a jump as his way turns', () => {
+      for (const angle of [Math.PI / 2, 0.9, 2.3]) expect(laid(cue(at[0], at[1], angle, { size2: top })), `${angle}`).toEqual(laid(cue(at[0], at[1], angle)));
+      // Level, a mark as wide as his body is long ends where his body's half length ends: the line kept
+      // clear of it moves the cue by less than its own width.
+      for (const angle of [0, Math.PI]) {
+        const bare = laid(cue(at[0], at[1], angle));
+        const parts = laid(cue(at[0], at[1], angle, { size2: top }));
+        parts.forEach((p, i) => {
+          expect(p.y, `${angle}`).toBeCloseTo(bare[i]!.y, 9);
+          expect(Math.abs(p.x - bare[i]!.x), `${angle}`).toBeLessThan(wide(parts) * COMING.clearInLines);
+        });
+      }
+      // The farthest the cue is ever pushed: straight up. Round one turn in small steps no part moves by
+      // more than the turn of its own place and the change of the push allow.
+      const turnStep = (2 * Math.PI) / 2048;
+      let last: Part[] | null = null;
+      for (let a = -Math.PI; a <= Math.PI; a += turnStep) {
+        const parts = laid(cue(at[0], at[1], a, { size2: top }));
+        if (last) parts.forEach((p, i) => expect(Math.hypot(p.x - last![i]!.x, p.y - last![i]!.y), `${a}`).toBeLessThan(turnStep * (top + half * 4)));
+        last = parts;
+        // The second head is one step beyond the first, as ever.
+        const dark = parts.filter((p) => p.colour === rim.darkRgb);
+        expect(Math.hypot(dark[2]!.x - dark[0]!.x, dark[2]!.y - dark[0]!.y), `${a}`).toBeCloseTo(r * GOING.stepR, 9);
+      }
+    });
+
+    it('through the bottom edge the heads stay wholly inside the view and clear of the mark as he comes in', () => {
+      const up = -Math.PI / 2;
+      let last: Part[] | null = null;
+      const step = out / 64;
+      for (let d = 0; d <= out * 3; d += step) {
+        const y = view.h + out - d;
+        const parts = laid(cue(9, y, up, { size2: top }));
+        for (const p of parts) for (const [, cy] of corners(p)) {
+          expect(cy).toBeLessThan(view.h + 1e-9);
+          expect(cy).toBeLessThan(y - top - wide(parts) * COMING.clearInLines + 1e-9);
+        }
+        if (last) parts.forEach((p, i) => expect(Math.hypot(p.x - last![i]!.x, p.y - last![i]!.y)).toBeLessThan(step + 1e-9));
+        last = parts;
+      }
+    });
   });
 });
 

@@ -1,5 +1,211 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 15 (the lead's mail of 5:19 PM MT: main fc03d98d merged; the last cast out)
+
+Start: 2:32 AM MT (the lead's mail). Written at 5:41 PM MT, 909 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture, no new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- Main fc03d98d (trial t34 landed) merged in (2a15f66f; a merge, no rebase, no force; no conflict).
+- THE LAST CAST OUT (bcca9811): `sinceEnd` is read as `sink.sinceEnd`, `WorldSink`'s own name on this main (`src/contracts/world.ts` l.302). No cast of the scene's or the sheets' words is left in `src/world/rider/index.ts`. The stopgap PICK of RIDER 12 for it is ended.
+- RECIPE: the two lines that named the casts say now what stands. The fallback where an item carries no `endAt` stays, as a PICK and no longer a stopgap: the contract does not owe `endAt` (`src/world/rider/index.ts` l.202).
+- The fade of the aura's end is NOT built (the lead's word of 4:24 PM MT: the one-tick end stays and goes to Brandon's eye).
+
+### MEASURED
+
+- MEASURED, the whole run, niced (`nice -n 15`), alone, in a thrown-away worktree of bcca9811 (main fc03d98d merged; its `assets-src` this clone's by a link): `npm run art` exit 0, no file under `public/` or `src/` changed by it; `npm test`: 707 files, 707 passed, 0 failed, 0 skipped; tests 10,834 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10,894); exit 0; 5:21 to 5:40 PM MT. `npm run build` exit 0. Nothing of `public/assets/` nor of `src/world/sheets/packs.json` differs from main fc03d98d on this branch. The commit after bcca9811 holds the RECIPE's two lines and this report alone.
+- MEASURED in the clone on bcca9811: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 8 passed, 0 failed, 0 skipped; tests 69 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0.
+- MEASURED, one red control, put back after: `sink.sinceEnd` not read: `npx vitest run tests/world/rider/painter.test.ts`: 2 failed, 34 passed.
+- Not measured: no picture made on this main; the sheets of RIDER 14 are of trial/t34 5e001e6f, which main now holds.
+
+### PICKS (none new; lines in `index.ts` now: l.152, l.202, l.255, l.272, l.295, l.373, l.387, l.431, l.464, l.471, l.477, as named under RIDER 14)
+
+### NOT DONE
+
+- The three other windows of the rise and of the fall; a clip of the rise at play speed.
+- (d), the fatter flash: left as in RIDER 12.
+
+### QUESTIONS: none.
+
+## Dec 3, 2026, RIDER 14 (the lead's mails of 3:30 and 3:40 PM MT: main f7c9f80a merged; the casts on this main; a sheet whose last ticks show the aura ended; the whole run on trial/t34 with this rev)
+
+Start: 2:32 AM MT (the lead's mail). Written at 4:11 PM MT, 819 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- Main f7c9f80a (trial t33d landed) merged in (7522b2ae; a merge, no rebase, no force).
+- THE CASTS ON THIS MAIN: two of the three are taken out (1353df61). `reduceMotion` and `hitTint` are read by the sheets' word's own names, `world.FLAG.reduceMotion` (`momentOf`) and `world.FLAG.hitTint` (`flashShare`): `src/world/sheets/words.ts` on this main types both. The tests no longer branch on a `FLAG` without them. THE THIRD STAYS: `sinceEnd` is still read through a cast (`src/world/rider/index.ts` l.461), because `WorldSink` of `src/contracts/world.ts` on main f7c9f80a does not name it (SCENE 29 rev 8 is on trial/t34, not on main, and this branch merges main only). To undo when it lands: the cast, for `sink.sinceEnd`.
+- THE AURA'S END IN A PICTURE, each tick, full motion: a new sheet. The aura stands on tick 118 after the rise and is gone on 119, the tick `until`.
+- THE RISE SHEET ANEW, full motion, one ride with the sheet of the end; the sheet of step 9043 is taken out (an effects' burst and a cone lay over its ticks 118 and 119).
+- The proof page: `proof.mjs --revive ... --last <before>,<after>` (every tick round the safety's end) and `--on yes` (from the rise he rides on, the last steering before the stick was let go given anew: `riderLevel.rideOn`, `src/world/rider/dev/level.ts`); `moment-proof.py end`.
+- WHY HE RIDES ON: on the first try (he stood still after the rise; main f7c9f80a with the scene's rev 05e31912; not kept) those who felled him struck on the very tick the safety ended, so tick 119 showed the white figure of a hit with its outline and no gold: the aura's end by the rules, but under a hit. Ridden on, nothing lies over him on ticks 117 to 120 but his own weapon's cone beside him.
+
+### The pictures (each seen at its full size; the words on them are laid by the script, none stands in the game's picture)
+
+- `assets-src/rider/proof/Dusk Knight - Golden aura ends with the safety of a rise by the rules, own ride of la1-1-all-seed-0 fallen at step 9148 - 2520x750.png`: the world's ticks 109 to 122 after the rise at 100 percent, each one; ticks 117, 118, 119, 120 at 300 percent.
+- `... Revive prompt and rise by the rules, own ride of la1-1-all-seed-0 fallen at step 9148 - 2160x1200.png`: row 1, under the prompt, steps 0, 1, 2, 3, 4, 30, 120 of the gate; row 2, ticks 0, 2, 6, 29, 59, 89, 99, 118, 119 after the rise; below, ticks 2, 59, 99 at 400 percent.
+- Where they were made: on a scratch never pushed, 6a7abab6 of this branch merged with trial/t34 5e001e6f (it holds SCENE 29 rev 8 05e31912 and WORLD 11 rev 2 f53d2864); the pack by `npm run art` there, which changed no file of that tree; the wide window. MY OWN RIDE: `replays/la1-1-all-seed-0.json` (its start bought the Revive), its inputs to step 600, the stick let go; the revive prompt at step 9148, the rules' tick 6302, health 0, one charge; answered Rise again; risen at tick 6303, the safety until 6422; ridden on from the rise. The data set of trial/t34 is not the replay's (`sameData: false` in the page's facts).
+- The two Reduce Motion sheets of RIDER 13 stand as they are (the scene's rev 8 on main 3717e06c).
+- In the pictures and NOT the painter's: the bursts, rings, cones, lightning and a number (the effects' and the screens').
+
+### MEASURED
+
+- MEASURED, the whole run owed for the trial after t34, niced (`nice -n 15`), alone, in a scratch worktree never pushed and thrown away after: scratch 9a23869a, whose parents are 58966c70 (itself 6a7abab6 of this branch merged with trial/t34 5e001e6f, no conflict) and 48bb0740, this rev's code and pictures; so its tree is 48bb0740 with trial/t34 5e001e6f. `npm run art` exit 0 and no file of the tree changed by it; `npm test`: 707 files, 707 passed, 0 failed, 0 skipped; tests 10,834 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10,894); exit 0; 3:51 to 4:10 PM MT. `npm run build` exit 0. Nothing of `public/assets/` nor of `src/world/sheets/packs.json` is committed by this branch. The commit after 48bb0740 holds this report alone.
+- MEASURED in the clone on 48bb0740 (main f7c9f80a merged): `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 8 passed, 0 failed, 0 skipped; tests 69 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0. The two of `hurt.test.ts` that were skipped until main held the scene's Reduce Motion bit and `endAt` now run.
+- MEASURED, red controls, 2 new, each a one-line break of `src/world/rider/index.ts` put back after, `npx vitest run tests/world/rider/painter.test.ts tests/world/rider/hurt.test.ts`, each red: the bit `reduceMotion` not read (`steady: false`): 2 failed, 37 passed; the bit `hitTint` not read (`flashShare` gives 0 without `flash`): 3 failed, 36 passed. RIDER 13's three stand as measured there.
+- MEASURED from the proof page on the scratch: the ride's steps and ticks as said above (`revive.json` of the page; not committed). MEASURED by eye on the sheets: the gold round him on every tick from 109 to 118, none on 119, 120, 121, 122; no white figure and no white line on any tick shown.
+- Not measured: the three other windows; a rise in a lord's land; SCENE 29 rev 9 dc5147cc (its fetch did not fit this machine's disk before the clone was made anew; the sheets are of rev 8, which trial/t34 holds).
+- THE MACHINE: the clone had grown to 16 GB of fetched objects and the disk was full at 3:35 PM MT (a fetch failed for want of space; no file of the tree was lost, every commit was on origin). The clone was made anew at 3:42 PM MT (blobless, the same sparse list, `merge.renames false` so that a merge fetches no pictures of folders not checked out); HEAD the same sha before and after.
+
+### PICKS (none new; RIDER 13's 3 and RIDER 12's 9 stand, their lines in `index.ts` now: l.152 the aura's gold, l.255 the one width, l.272 the aura's reach, l.295 the fall's last picture, l.373 the jolt, l.387 no hit's outline while the aura stands, l.431 the cap, l.465 the fall whole, l.472 the fall's flash by `sinceEnd`, l.478 no white shape under the prompt or in a rise; stopgaps: l.202 the outline's length where the scene gives no `endAt`, l.458 `sinceEnd` through a cast)
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- The aura ends at once, from its least reach to nothing in one tick (flicker or pop); plain on the new sheet.
+- On the rise's first ticks the effects' burst lies over him and the aura is first seen clearly some ticks in; at tick 99 of this ride a weapon's lightning tints him blue and violet, so the gold reads weaker there (one thing reads as another; the effects').
+- As before: the aura reads yellow more than gold on grass; it wears the elite's gold.
+
+### NOT DONE
+
+- The cast of `sinceEnd`, until `WorldSink` on main names it.
+- The three other windows of the rise and of the fall; a clip of the rise at play speed.
+- (d), the fatter flash: left as in RIDER 12.
+
+### QUESTIONS (each with my pick)
+
+1. The aura's end is a pop. My pick: leave it for Brandon's eye on the new sheet; a fade over the last ticks is a key of `look` and a few lines if he wants it.
+
+## Dec 3, 2026, RIDER 13 (the lead's NOT DONE of 2:00 PM MT, in its order: a rise by the rules in a picture; the aura and the fall under Reduce Motion; whether the flash also stands under the revive prompt. Rides WORLD 12)
+
+Start: 2:32 AM MT (the lead's mail). Written at 2:39 PM MT, 727 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- THE RISE BY THE RULES IN A PICTURE. The riders' agent was NOT asked: no committed replay holds a rise, and one came of MY OWN RIDE. `replays/la1-1-all-seed-0.json` has the Revive bought at its start; its inputs to step 600, then the stick let go for good: the revive prompt at step 9043 (the rules' tick 6302, health 0, one charge), answered Rise again on the next step, risen at tick 6303, the safety until 6422 (`revive_safety_s`); the data set the same as the replay's. The proof page's new mode: `proof.mjs --revive <step> --replay <file> [--prompt ...] [--ages ...] [--reduce on] [--flashing ...]` (`src/world/rider/dev/level.ts`: `toPrompt`, `idle`, `answer`, `toTick`).
+- THE ANSWER TO THE UNKNOWN: YES, the scene's bit `flash` stands under the revive prompt (MEASURED by eye on the first sheets of that ride, the scene's rev 05e31912): the world stands there too, so he was a pale white ghost for as long as the prompt stood; and the bit ran out its left-over ticks on the rise, so he rose as a flat white figure inside his aura.
+- MENDED (b9397d46; test first, red before): no white shape of a hit while the item is `down` with no fall (the prompt), nor while the aura stands (`riderPainter`, the line of `noHit`).
+- FOUND on the same ride and MENDED (589e0823; test first, red before): the felling hit's outline, a fat white line, lay round the rising knight for the hit's own safety. While the aura stands, no outline of a hit is laid (`poseAt`, the line of `hurt`). The test of the aura that asked for a hit's outline over it now asks for none.
+- THE AURA UNDER REDUCE MOTION IN A PICTURE: one reach from the first tick of the rise to the last, gone on the tick the safety ends.
+- THE FALL UNDER REDUCE MOTION IN A PICTURE: it plays the same (a PICK, below). Made with Flashing `reduced`, the value the app gives by itself under Reduce Motion (`game-plan/GAME-PLAN-settings.md` l.36, l.96): on ticks 0, 1 and 2 he is the capped tint, a paler knight in his own colours, never a flat white figure.
+- Told to the scene's builder by mail (2:19 PM MT): the bit under the prompt and on the rise, and `hitAt` told through the rise; both mended on my side, nothing asked of it for my picture. Its answer: SCENE 29 rev 9 dc5147cc (STATED, below).
+
+### The pictures (each seen at its full size; the words on them are laid by the script, none stands in the game's picture)
+
+- `assets-src/rider/proof/Dusk Knight - Revive prompt and rise by the rules, own ride of la1-1-all-seed-0 fallen at step 9043 - 2160x1200.png`: row 1, under the prompt, steps 0, 1, 2, 3, 4, 30, 120 of the gate; row 2, ticks 0, 2, 6, 29, 59, 89, 99, 118, 119 after the rise; below, ticks 2, 59, 99 at 400 percent.
+- `... Revive prompt and rise by the rules with Reduce Motion on, own ride of la1-1-all-seed-0 fallen at step 9013 - 2160x1200.png`: the same rows; with Reduce Motion given to the rules the ride is another (the prompt at step 9013, tick 6556; risen at 6557, the safety until 6676).
+- `... Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 with Reduce Motion on ended by death at step 7303 - 1920x1440.png`: ticks 0, 1, 2, 3, 8, 16, 24, 32, 40, 56, 70, 108 since the end; ticks 0, 24, 108 at 300 percent (the death at step 7303, the world's tick standing at 4950, the gate from 7303 to 7411).
+- Where they were made: on a scratch never pushed, this branch (589e0823 for the two rise sheets; the fall's with the painter of b9397d46, which the later mend does not touch: a fall lays no outline of a hit) merged with SCENE 29 rev 8 05e31912 of agent/scene-29, the two bits `reduceMotion` and `hitTint` added to the sheets' `FLAG` by hand there, the pack made there by `npm run art`; the wide window. The scratch is deleted.
+- The sheet of RIDER 12 `... Golden aura after a rise, own ride of la1-1-none-seed-0 risen at step 150 by the proof page - 1920x970.png` stays as the picture of the page's hand; the two sheets above are the rules'.
+- In those pictures and NOT the painter's: the burst and the dashed ring on the floor at the rise, and the spark on the saddle cloth that stands through the prompt and through the death moment (the effects' pictures; the last stands with the world's tick as the flash bit did).
+
+### MEASURED
+
+- MEASURED, the whole test at f205c4b2 (this rev's code and pictures; the commit after it is this report alone; main 3717e06c is merged in it and has not moved), in a thrown-away worktree of that sha after `npm run art`, niced, nothing of `public/assets/` committed: `npm test` (the plan's values check, `tsc --noEmit`, `vitest run`): 621 files, 620 passed, 1 failed; tests 9,519 passed, 1 failed, 1 expected fail, 48 skipped, 14 todo; `npm run build` exit 0. The one failure is `tests/doorways/picture-memory.test.ts` M12.8, the ledger file: the pack `common` grows by RIDER 12's twelve frames, which are in WORLD 11 and not yet on main. MEASURED there: after `node src/app/doorways/picture-memory.mjs` (`picture-ledger: PASS`) that file passes 6 of 6; the ledger is the sheets' painter's and is not committed here.
+- MEASURED in the clone on f205c4b2: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 67 passed, 0 failed, 2 skipped (the two of `hurt.test.ts` that wait for the scene's rev on main); `npx tsc --noEmit` exit 0. (The run was on the tree of 589e0823; f205c4b2 adds three pictures and RECIPE.md alone.)
+- MEASURED, red controls, 3 new (17 with RIDER 12's 14), each a one-line break of `src/world/rider/index.ts` put back after, `npx vitest run tests/world/rider/painter.test.ts`, each red: `noHit` without the prompt's half (1 test failed of 36); `noHit` without the aura's half (1); `hurt` without `|| aura > 0` (2).
+- MEASURED from the proof page on the scratch: the two rides' steps and ticks as said above (`revive.json`, `fall.json` of the page; not committed). The scene's own `setFlashing` was given the value on each. MEASURED by eye on the sheets: under the prompt he is faint in his own colours on every step shown; on the rise no white figure and no white line on any tick shown; the aura there on every tick shown to 118 and none on 119 (plain on the Reduce Motion sheet; on the other an effects' burst lies over him on 118 and 119); under Reduce Motion the aura of one reach; in the fall under Reduce Motion with Flashing reduced the capped tint on ticks 0, 1, 2 and none on 3.
+- Not measured: Reduce Motion with Flashing `on` by the player's own choice on the tree of this rev (the sheets of it were made before the outline's mend and are not kept); a rise in a lord's land; the three other windows (the sheets are of the wide window).
+- STATED by the scene's builder (its mail of 2:31 PM MT; not measured by me): SCENE 29 rev 9, dc5147cc on agent/scene-29, ends the rider's bits `flash` and `hitTint` by the gate's ticks while the world stands and clears them at `revived`; `hitAt` stays through the rise, and my painter's rule is the place for that. My two mends stand with it and without it; the three sheets are of rev 8.
+
+### PICKS (3 new; RIDER 12's 9 and 3 stopgaps stand, their lines in `index.ts` now: l.152 the aura's gold, l.257 the one width, l.274 the aura's reach, l.297 the fall's last picture, l.375 the jolt, l.433 the cap, l.467 the fall whole, l.474 the fall's flash by `sinceEnd`; stopgaps l.202 `reduceMotion`, l.435 `hitTint`, l.460 `sinceEnd`)
+
+1. No white shape of a hit under the revive prompt nor through the safety of a rise (no line of the plan names a flash there; `src/sim/contract/types.ts` l.294 and `game-plan/GAME-PLAN-exact-rules.md` l.95, G2: through that safety no hit lands): `src/world/rider/index.ts` l.480. To undo: the line of `noHit`.
+2. No outline of a hit while the aura stands (`kit/addenda/012-sizes-and-lengths.md` l.42, rule 7: the outline is of `the safety which that hit starts`; the felling hit starts none; G2): `index.ts` l.389. To undo: `|| aura > 0`.
+3. Under Reduce Motion the fall plays the same (`game-plan/GAME-PLAN-settings.md` l.97 names, of the rider, the hit's jolt alone; addendum 012 l.39, rule 4, and BUILD-31 3 (c) name no other form): no line of code; said in `assets-src/rider/RECIPE.md`, The fall.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- Under the prompt he sits upright on a standing horse, faint: a knight at no health who has not fallen (one thing reads as another; the plan gives him no fallen pose under the prompt, and the fall is the death moment's).
+- On the rise the effects' burst covers him whole on the first ticks, so the aura is first seen clearly some ticks in; the burst is as large with Reduce Motion on as off (the effects' owner's).
+- The aura reads yellow more than gold on grass; on the pale worn path it reads as a pale halo; it wears the elite's gold (one thing reads as another); it ends at once on the safety's last tick (flicker or pop), with Reduce Motion on and off.
+- The fall under Reduce Motion is as much motion as without it: a rear, a throw, a landing (a fresh eye that asked for less motion would fault it); its faults are the fall's own, as in RIDER 12.
+
+### NOT DONE
+
+- The three other windows of the rise and of the fall; a clip of the rise at play speed.
+- The three casts (`reduceMotion`, `hitTint`, `sinceEnd`) stay until WORLD 9 or 11 and SCENE 29 rev 8 are on main.
+- (d), the fatter flash: left as in RIDER 12.
+
+### QUESTIONS (each with my pick)
+
+1. Under Reduce Motion the fall plays the same. My pick: keep; a held last picture in its place (he lies at once) is one line if Brandon wants less motion there.
+2. No white shape and no outline of a hit under the prompt and through a rise. My pick: stands; the aura is that safety's one picture.
+3. The effects' burst on the rise is as large with Reduce Motion on, and the hit's spark stands through the prompt and the death moment. Not mine; my pick: one line each to the effects' owner through you.
+
+## Dec 3, 2026, RIDER 12 (BUILD-31 by Brandon's authority: one steady outline for the whole safety, the hit under the three values of Flashing, the golden aura of a rise, the fall as a working picture; the lead's mails of 12:29, 12:37, 12:48 and 12:58 PM MT; branch agent/world-rider, main 3717e06c merged)
+
+Start: 2:32 AM MT (the lead's mail). Written at 1:57 PM MT, 685 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: 2 made, 2 kept (`assets-src/mount-destrier/original/t4_rear.png`, `assets-src/rider/original/t4_fall.png`, both `gpt_image_2_6_flare`, both seen at their full size, no letter or number on either). Takes in all: 10 made, 10 kept in whole or in part: the mount 6 of the 12 a piece allows, the rider 4 of 12. No piece is at its tripwire. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+RIDER 11 (807a6bce, the two-step form of the steady outline) was never handed; its form is taken out again here.
+
+### What this rev holds
+
+- ONE WIDTH for the whole safety under Reduce Motion (BUILD-31 (c); `kit/addenda/012-sizes-and-lengths.md` l.42, rule 7): `hurtWidth` in `src/world/rider/index.ts`; no pulse, no step; the throw under Reduce Motion is `reduce_motion_rider_hit_jolt_L` in the recoil's place (the lead's (6)); nothing is timed by the 0.15 s of `game-plan/GAME-PLAN-settings.md` l.97. The floor ring is not mine and none is laid by this painter.
+- THE HIT UNDER THE THREE VALUES OF FLASHING (BUILD-31 (b); settings l.36): `flashShare`. on: the scene's bit `flash`, the flat white figure. reduced: the scene's bit `hitTint` (8192) and never `flash`: the white shape laid at THE CAP, so he is never a flat white figure. off: neither bit, never a white shape; the outline and the recoil tell the hit.
+- THE CAP, Brandon's lever: one key, `look.flashCap` = 0.45, `src/world/rider/rig.json` l.315 (written by `assets-src/rider/build-rig.py` from `assets-src/rider/rig-marks.json` l.372). No row of the data.
+- THE GOLDEN AURA of a rise (BUILD-31 (e); `game-plan/SCREENS-run.md` l.1130, l.1143): while the item says `state` 'risen', until `until`; made of his own layers' shapes laid round their places in gold, added as light, and a sheen over his layers: on the mount's own picture, turning and narrowing with him; no ring, loop or glow laid on the floor as a shape of its own.
+- THE FALL, a working picture (BUILD-31 3 (c); addendum 012 l.39, rule 4): while the item says `state` 'down'; its age is the sink's `sinceEnd` (the lead's ruling of 12:58 PM MT, R79; the form agreed with the scene's builder by mail), over `death_moment_s`; the horse rears on two new keys and comes down, the knight is thrown on one new key and lies on a second. Both takes made, as ruled (3).
+- FOUND AND MENDED on the first death by the rules: the world's tick stands in the death moment, so the scene's bit `flash` of the hit that felled him never ends, and he was a flat white figure through the whole fall. In the fall the white shape is now timed by `sinceEnd`: `flash_hit_pulse_s` and not a tick more.
+- Eight new keys for the pack (asked of the sheets' painter with this rev): the mount's `horse-rear-1`, `horse-rear-2`, the rider's `fall-1`, `fall-2`, each with its `edge-` and `flash-` key (`npm run art` packs them from the two folders; this branch commits nothing of `public/assets/` nor `src/world/sheets/packs.json`).
+- The proof page (`src/world/rider/dev/level.ts`, `proof.mjs`): `?flashing=` is told to the scene by its own `setFlashing` where the tree's scene has it (else shown to the painter by the page's hand; the page says which); `--rise`, `--death` (a death by the rules, then the rules stepped on), `--fall` (the page's hand), `--movie` (a clip at the game's speed). `assets-src/rider/moment-proof.py` lays the three sheets.
+
+### The pictures (each seen at its full size; the words on them are laid by the scripts, none stands in the game's picture)
+
+- `assets-src/rider/proof/Dusk Knight - Knight hit under the three values of Flashing, replay la1-1-none-seed-0 hit at step 4366 - 1920x1350.png`: ticks 0 to 5 after the hit, the three values, and tick 1 at 400 percent.
+- Three clips at play speed, steps 4336 to 4485, 60 pictures a second: `... Knight hit at play speed with the hurt outline, Flashing on|reduced|off, replay la1-1-none-seed-0 steps 4336 to 4485 - 1920x1080.mp4`.
+- `... Golden aura after a rise, own ride of la1-1-none-seed-0 risen at step 150 by the proof page - 1920x970.png`.
+- `... Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 ended by death at step 5339 - 1920x1440.png` and `... - 1920x1080.mp4` (the moment and a second after).
+- `... Hurt outline in Reduce Motion beside full motion, own ride of la1-1-none-seed-0 with Reduce Motion on hit at step 3178 - 1920x1880.png`: the sheet of 9761d6e4 put back, the same bytes; the one width of this rev is the form of that sha (STATED of the picture: not made again on this rev).
+- Where they were made. The Flashing sheet, the clips and the fall: on a scratch never pushed, this branch (060b9310, the fall 5cb28ebe) merged with SCENE 29 rev 8 05e31912 of agent/scene-29, the two bits `reduceMotion` and `hitTint` added to the sheets' `FLAG` by hand there (WORLD 9 is not on main), the pack made there by `npm run art`. On main 470a8a74 alone the scene's white stands on all six ticks shown, so the sheet cannot be true there. The aura: on this branch on main 470a8a74; no replay holds a rise, so the item says it by the proof page's hand.
+
+### MEASURED
+
+- MEASURED, the whole test at 165c22c4 (this rev's code and pictures; the two commits after it are the merge of main 3717e06c, one file of research/, and this report), in a thrown-away worktree of that sha after `npm run art`, niced, nothing of `public/assets/` committed: `npm test` (the plan's values check, `tsc --noEmit`, `vitest run`) exit 1: 621 files, 620 passed, 1 failed; 9,581 tests: 9,517 passed, 1 failed, 1 expected fail, 48 skipped, 14 todo. `npm run build` exit 0. THE ONE FAILURE is `tests/doorways/picture-memory.test.ts` M12.8, `the ledger file is current`: the eight new keys and their pairs are 12 new frames of the pack `common` (124 to 136), its sheet grows from 2048x1756 to 2048x1832, and `pipeline/PICTURE-MEMORY.tsv` on main says the old size. That file and `public/assets/` are the sheets' painter's, made with the pack; neither is mine to commit. MEASURED in the same worktree: after `node src/app/doorways/picture-memory.mjs` there (thrown away with it) the ledger differs in three lines (the sheet's height, the base's sum 68.3 to 68.9 MB, the peak 139.6 to 140.2 MB of 300) and that file's tests pass, 6 of 6. So the whole test is green only once WORLD's next rev holds this rev's pack and the ledger made anew.
+- MEASURED in the clone on 8a71cdd7 (165c22c4 with main 3717e06c merged; the commit after it changes this report alone): `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 65 passed, 0 failed, 2 skipped (the two of `hurt.test.ts` that wait for the scene's rev on main); `npx tsc --noEmit` exit 0.
+- MEASURED, red controls, 14, each a one-line break of `src/world/rider/index.ts` put back after, `npx vitest run tests/world/rider/painter.test.ts tests/world/rider/hurt.test.ts` on the tree of 5cb28ebe (the code of this rev), each red: the steady width set to the widest (1 test failed); the recoil kept under Reduce Motion (1); the cap set to the whole (1); a white shape under any bit (3); the aura held at its widest (1); the aura's rounds not laid (1); the aura laid as paint, not light (1); the fall's white shape left to the scene's bit (1); the flash's length a tick longer than its name gives (1); no sheen (1); the death's length typed, a tick off (2); the fall timed by the world's tick (2); the first picture where the sink says no `sinceEnd` (1); the fall drawn faint (2).
+- MEASURED from the proof page on the scratch: the committed replay's hit at step 4366. MEASURED by eye on the sheet's pictures: with Flashing on the white figure on ticks 0, 1 and 2 after the hit and on none after; with reduced the capped shape on the same three; with off none. The value was given by the scene's own `setFlashing` (the page's line: `flashing by the scene's setFlashing`; for `on` none was asked, which is the scene's default).
+- MEASURED from the proof page on the scratch, the fall: MY OWN RIDE (the committed replay's inputs, the stick let go for good at step 4410) ended by the route `death` at step 5339, health 0; through the moment the world's tick stood at 5070 while the gate's went 5339 to 5447; the scene said `state` 'down' and `sinceEnd`. `death_moment_s` is 108 ticks, `flash_hit_pulse_s` 3, `revive_safety_s` 120 at 60 a second, each read by its name.
+- MEASURED by `assets-src/rider/contrast-pass.py` after the rig was written anew: the rider's edge passes on all nine floor patches of LA1 (`assets-src/rider/proof/contrast.json`).
+- STATED, not measured: the rise by the rules (no ride of mine holds one); the aura under Reduce Motion in a picture (tested by `painter.test.ts`, not pictured).
+
+### PICKS (9, and 2 new stopgaps; each with the plan's or the kit's line and the line that holds it)
+
+1. THE CAP 0.45 (settings l.36 names no number): `src/world/rider/rig.json` l.315; `index.ts` l.428. Why: under half, so more of what the eye gets is his own colour than the white and he stays a knight; over a third, so the hit still reads as a pulse beside `off`. The painter's eye on the sheet, not a measure.
+2. The one steady width is the middle of the outline's least and widest (rule 7, l.42, names no width): `index.ts` l.257.
+3. Under Reduce Motion the throw is `reduce_motion_rider_hit_jolt_L` (settings l.97; the lead's YES): `index.ts` l.375.
+4. The aura's gold is `elite_rim_gold_rgb`, the one gold the plan's lines name (SCREENS-run.md l.1130, l.1143 give no colour): `index.ts` l.152.
+5. The aura's reach, share, sheen and rounds: `look.auraWide` 3.5 and `look.auraLeast` 2 times the hurt outline's widest reach, `look.auraShare` 0.07 a lay, `look.auraSheen` 0.25, `look.auraRounds` 3, added as light: `rig.json` l.316 to l.320; `index.ts` l.274. Brandon's levers.
+6. The fall's play (rule 4 gives the length alone): shares of the moment in `assets-src/rider/rig-marks.json` l.338, `fall.play`.
+7. Where the sink says no `sinceEnd`, and when the moment is spent: the fall's last picture: `index.ts` l.297.
+8. The fall is drawn whole, not at the faint share of the fallen rider: `index.ts` l.462.
+9. In the fall the white shape is timed by `sinceEnd` for `flash_hit_pulse_s` (settings l.96): `index.ts` l.469. To undo, should the scene end its bit by the gate's ticks: that one line, for `flashShare(item.flags)`.
+- (d), the fatter flash: LEFT, not cured (`assets-src/rider/RECIPE.md`, The hurt's outline, `In motion`). The manager's word is that the flash may cover the outline for its three ticks so long as the outline is there when the flash ends; it is there on tick 3. STATED: I cannot watch a clip at its speed; this is judged on the clip's pictures tick by tick, and the three clips are for Brandon's eye. The cure, should he fault it, is one line: `FLASH_LINE` to `edge`.
+- STOPGAP: `hitTint` is read by its name through a cast until the sheets' `FLAG` on main names it: `index.ts` l.430; to undo: the cast in `flashShare`, for `world.FLAG.hitTint`.
+- STOPGAP: `sinceEnd` is read through a cast until `WorldSink` on main names it (SCENE 29 rev 8): `index.ts` l.455; to undo: the cast in `riderPainter`, for `sink.sinceEnd`.
+- The stopgap of RIDER 9 stands (`reduceMotion` through a cast, `index.ts` l.202).
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- Flashing on: he is a flat white figure for three ticks (one thing reads as another); ruled so. Reduced: at the cap he reads as a paler knight more than as a flash. Off: a hit taken inside a standing outline changes little.
+- The aura: its gold is the elite's rim gold, so a risen knight and an elite wear one gold (one thing reads as another); added as light on green grass it reads yellow more than gold; it is a soft halo round a crisp painted rig and lies over the floor's pixels beside him, though it is cut from his own shapes and moves and turns with him; it ends at once on the tick the safety ends (flicker or pop).
+- The fall: for the flash's three ticks horse and knight are one white shape; then he is at once in the thrown pose (flicker or pop); in the air he is one painted pose, moved and turned (motion that floats); where he lands the thrown key is changed for the lying one, a step of shape and place; the horse has two rearing keys and comes down in one step (motion that stutters); both new keys are softer than the riding keys (blurry, at a large size); the shadow stays under the horse and the lying knight has none; the scene's own sparks and its ring stand frozen over him through the moment (the scene's).
+- The steady outline is gone at once on the safety's last tick (flicker or pop); the ruled form.
+
+### NOT DONE
+
+- The whole test is not green on this branch alone: the ledger of picture memory waits for the pack with the new keys (see MEASURED). Asked of the sheets' painter with this rev.
+- A rise by the rules in a picture; the aura under Reduce Motion in a picture.
+- The fall under Reduce Motion: it plays the same (no line of the plan or of BUILD-31 names another form).
+- UNKNOWN: whether the scene's bit `flash` also stands under the revive prompt, where the world stands too; no ride of mine holds a prompt. If it does, the fallen knight is a faint white shape there until the prompt is answered: the scene's bit.
+- The three casts go when WORLD 9 and SCENE 29 rev 8 are on main.
+- Brandon's held items stand as they were (cape pair, stop strip and clip, MO1-1, the pale lance).
+
+### QUESTIONS (each with my pick)
+
+- The aura lies over the floor's pixels beside him as a halo cut from his own shapes. Is that `on the mount's own picture` (BUILD-31 (e))? My pick: YES, keep; the levers are `look.aura*`.
+- The aura's gold is the elite's rim gold. My pick: keep until Brandon sees the sheet.
+- The scene's bit `flash` never ends while the world stands (the death moment). My pick: my painter's line stands (pick 9); the scene's builder is told, his to end the bit by the gate's ticks or leave it.
+
 ## Dec 3, 2026, RIDER 10 (T31's queue: the cast of `turnFrom` out, the sheet of turns made anew; the hurt's outline beside the plan's flash on the scene's rev 4; the lead's mail of 11:02 AM MT; branch agent/world-rider, main 34a176cf merged)
 
 Start: 2:32 AM MT (the lead's mail). Written at 11:34 AM MT, 542 minutes since the start, of which about 201 I stood still (5:23 to 6:12; 6:22 to 7:30; 8:22 to 9:13; 10:31 to 11:04, with nothing ordered; my mail of the pictures said 220, which was wrong). No take was made in this rev; takes stand at 8 made, 8 kept (mount 5 of 12, rider 3 of 12). Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

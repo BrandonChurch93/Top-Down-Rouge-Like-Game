@@ -30,6 +30,21 @@ export function listsFor(on: { list?: string; reach?: number } | undefined, at: 
   return on?.list === undefined || on.reach === undefined ? null : { ...at, [on.list]: on.reach };
 }
 
+/**
+ * One of each control: a control a layout gives two places to press (the World Map's land: its plaque and its
+ * flag, src/ui/binders/world_map.ts) is one stop of the focus and one row of the page's list, at the first
+ * of its places that takes a press, else its first. The pointer presses every place (src/app/game.ts, under).
+ */
+export function oneEach<C extends { id: string; enabled: boolean; unseen?: boolean }>(controls: readonly C[]): C[] {
+  const takes = (c: C): boolean => c.enabled && c.unseen !== true;
+  const by = new Map<string, C>();
+  for (const c of controls) {
+    const was = by.get(c.id);
+    if (was === undefined || (!takes(was) && takes(c))) by.set(c.id, c);
+  }
+  return [...by.values()];
+}
+
 /** The focus of the keys and the controller: the id of a control of the screen showing. */
 export class Focus {
   private id: string | null = null;
@@ -40,20 +55,28 @@ export class Focus {
    */
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
-    const kept = `${screen.id}/${screen.moment}` === this.screen && this.id !== null && live.some((c) => c.id === this.id);
+    // PICK (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and the
+    // map stays; no line says where the focus stands after a press that changes the moment of a screen and
+    // leaves the screen; the lead's YES of Dec 3, 2026, 4:12 PM MT): a new screen takes its first control that
+    // takes a press; a new moment of the same screen keeps the control if it still takes a press, else the
+    // first. The capture's follower keeps the same rule (src/capture; tests/capture/playproof.test.ts asks this
+    // Focus which rule it keeps).
+    const kept = screen.id === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
     // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
     return kept ? this.id : (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
-  /** The control in focus: kept while the screen stands; on a new screen, the first control that takes a press. */
+  /** The control in focus: kept while the screen stands, through its moments; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     this.id = this.peek(screen, controls);
-    this.screen = `${screen.id}/${screen.moment}`;
+    this.screen = screen.id;
     return this.id;
   }
   move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
-    const live = controls.filter((c) => c.enabled && c.id !== 'pause');
+    // One stop for a control, however many places it is pressed at: a step by the id's place in the list would
+    // else land on the second place of the same control and never leave it.
+    const live = oneEach(controls.filter((c) => c.enabled && c.id !== 'pause'));
     const now = this.on(screen, controls);
     if (now === null || live.length < 2) return false;
     const i = live.findIndex((c) => c.id === now);
@@ -91,7 +114,8 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'banish': return HAND.includes(screen.id) ? core.act('run.card.tool_banish') : 'none';
     case 'hold': return screen.id === 'level_up' ? core.act('run.card.tool_hold') : 'none';
     case 'skip':
-      if (screen.id === 'chest') return core.act('run.chest.skip');
+      // The chest's reveal, and the reveal of the change it made (SCREENS-run.md l.633, l.677): the one Skip.
+      if (screen.id === 'chest' || screen.id === 'evolution' || screen.id === 'fusion') return core.act('run.chest.skip');
       return screen.id === 'level_up' ? core.act('run.card.tool_skip') : 'none';
     case 'tab':
       // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.

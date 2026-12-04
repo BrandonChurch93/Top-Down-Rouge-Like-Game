@@ -1,0 +1,50 @@
+{
+  "note": "Written by `node pipeline/art/ui_kit.contrast.mjs --dead --write`; never by hand. Every plate of the register painted in the off state already (`painted_as`), and the dead label's ink on it by the screens' own measure (tests/ui/compose-dead.test.ts): the plate's middle row of pixels (`row`) between its caps, every whole pixel, the WCAG ratio of the ink against each; least, middle and most. The ink is styles.json's treatment of `states.disabled.label`, the floor rules.json's `contrast.disabled`. The sha256 is the shipped file's: tests/world/kit/ui_kit.dead.test.ts holds the record to the files as they stand.",
+  "state": "disabled",
+  "treatment": "disabled",
+  "ink": "#b9b1a1",
+  "floor": 3,
+  "rule": "tests/ui/compose-dead.test.ts",
+  "rows": {
+    "button.disabled": {
+      "file": "kit/button.disabled.png",
+      "sha256": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
+      "size": [
+        2083,
+        210
+      ],
+      "caps": [
+        44,
+        44
+      ],
+      "row": 105,
+      "pixels": 1995,
+      "least": 7.769114569339095,
+      "middle": 8.092470761967277,
+      "most": 8.42297364288683
+    },
+    "button.disabled.run970": {
+      "file": "kit/button.disabled.run970.webp",
+      "sha256": "4dc9156c69622ebbb3b0e86d80437d15b38d63206530d33565a09a6b3b8c76af",
+      "size": [
+        2080,
+        214
+      ],
+      "caps": [
+        178,
+        178
+      ],
+      "row": 107,
+      "pixels": 1724,
+      "least": 7.233872690597963,
+      "middle": 7.826099577894142,
+      "most": 8.200574218668699
+    }
+  },
+  "not_measured": [
+    {
+      "part": "button.tool.spent",
+      "why": "drawn by code (dashed): no picture; its face is laid at a share of its alpha over what stands under it, so its ground is the screen's, not the kit's"
+    }
+  ]
+}

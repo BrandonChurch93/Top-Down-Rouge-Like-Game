@@ -16,7 +16,7 @@ import { runnerOwn } from '../../../src/sim/boss/runner';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { levels } from '../../../src/data/index';
 import type { AnyShape, Enemy, EnemyHit, LevelId, Shape } from '../../../src/sim/contract/index';
-import { TEST_WEAPON, body as otherBody, bossFixture, catalogueId, enter, events, hit, tick, until, warn } from './helpers';
+import { NEAR, TEST_WEAPON, body as otherBody, bossFixture, catalogueId, enter, events, hit, tick, until, warn } from './helpers';
 import type { BossFixture } from './helpers';
 import { awayFrom, fightOf, inside, roleFixture, tick as roleTick } from './role-helpers';
 
@@ -277,7 +277,8 @@ describe('the two ends of a Runner (ENEMIES-bosses.md l.543, l.544; BALANCE.md l
       expect(f.calls.chests).toEqual([]);
       const gems = f.calls.placed.filter((t) => t.kind === 'gem');
       expect(gems.reduce((sum, g) => sum + (g.kind === 'gem' ? g.xp : 0), 0)).toBeCloseTo(f.data.number('runner.escape_payout_levels') * f.xpNeed);
-      for (const g of gems) expect(Math.hypot(g.pos.x - ring.x, g.pos.y - ring.y)).toBeLessThanOrEqual(ring.r);
+      // On the circle where the ring's wall stood or inside it (addendum 012, rule 10; escape-gems.test.ts holds the places).
+      for (const g of gems) expect(Math.hypot(g.pos.x - ring.x, g.pos.y - ring.y)).toBeLessThan(ring.r + NEAR);
       expect(f.calls.placed.some((t) => t.kind === 'coin' && t.line === 'boss_gold_pile')).toBe(false);
       // Half a middle boss's payment, as the plan words it.
       expect(f.data.number('runner.escape_payout_levels') * FORMS.length).toBe(f.data.number('boss_payout_levels'));

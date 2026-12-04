@@ -494,6 +494,9 @@ export function storeSeams(text, section = 4) {
   return seams;
 }
 
+/** The rows of the walk's list of what is not owed (tools/walk-not-owed.tsv): read as the seams' ledger is. */
+export const walkList = (tsv) => seamsLedger(tsv);
+
 /** The rows of the seams' ledger (tools/store-seams.tsv): tab-separated, a header line, `#` lines are words. */
 export function seamsLedger(tsv) {
   const lines = String(tsv).split('\n').filter((l) => l.trim() !== '' && !l.startsWith('#'));
@@ -810,7 +813,18 @@ export function otherBuild(record, fresh, freshNote = '') {
  * key remap has no phone layout, the app icon and the kit's swatch are the computer's alone. Such a screen
  * and window is said and counted apart, never as a still that lacks. With no family in the record, or no
  * reader of the folders, every screen is owed in every window as before. Easy to undo: `composedFor`.
- * @param {{ built: boolean, path: string, record: any, command: string, screens: string[], windows: string[], exists: (p: string) => boolean, fresh: any, freshNote?: string, layouts?: (screen: string) => string[] }} m
+ * The list (the manager's BUILD-33A of Dec 3, 2026, 1:19 PM MT, point 6 (d): "The eight are a list by name.
+ * A ninth pair of screen and window with no layout turns the walk red until it is on the list with its
+ * ground; the rule alone excuses nothing"): a screen and window with no layout of the family and no still
+ * is not owed only where a row of `notOwed` (tools/walk-not-owed.tsv) names the pair with a ground; any
+ * other reads FAIL, named. The rows are said by how long they stand (point 6 (c): the key remap's two
+ * "stand until that layout exists, and say so").
+ * PICK (BUILD-33A, 6 (c) and (d), which say when a row stands and not what a row past its time does): a row
+ * whose pair holds a layout now, or that names no composed screen or no window of the config, excuses
+ * nothing and is named in the line as past; it does not turn the line red by itself, so that the hand
+ * that composes the layout is not held by this list (the pair is then owed its still as every composed one).
+ * Easy to undo: `past`.
+ * @param {{ built: boolean, path: string, record: any, command: string, screens: string[], windows: string[], exists: (p: string) => boolean, fresh: any, freshNote?: string, layouts?: (screen: string) => string[], notOwed?: Record<string, string>[], listPath?: string }} m
  */
 export function readWalk(m) {
   if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no walk of every composed screen yet (${m.command}, which writes ${m.path}). Owner: the capture (I1)` };
@@ -833,6 +847,13 @@ export function readWalk(m) {
   const gone = [];
   const notComposed = [];
   let kept = 0;
+  const unlisted = [];
+  const stands = new Map();
+  const used = new Set();
+  const listPath = m.listPath ?? 'the list of what is not owed';
+  const listed = Array.isArray(m.notOwed) ? m.notOwed : [];
+  const rows = new Map(listed.filter((r) => r && r.screen && r.window && String(r.ground ?? '').trim() !== '').map((r) => [`${r.screen} ${r.window}`, r]));
+  const noGround = listed.filter((r) => r && r.screen && r.window && String(r.ground ?? '').trim() === '').map((r) => `${r.screen} in ${r.window}`);
   const families = new Map((Array.isArray(m.record.windows) ? m.record.windows : []).filter((w) => w && typeof w.family === 'string' && w.family !== '').map((w) => [w.window, w.family]));
   const composedFor = (screen, window) => {
     const family = families.get(window);
@@ -842,7 +863,12 @@ export function readWalk(m) {
   for (const screen of m.screens) {
     for (const window of m.windows) {
       const of = have.get(`${screen} ${window}`) ?? [];
-      if (of.length === 0 && !composedFor(screen, window)) { notComposed.push(`${screen} in ${window}`); continue; }
+      if (of.length === 0 && !composedFor(screen, window)) {
+        const row = rows.get(`${screen} ${window}`);
+        if (row) { notComposed.push(`${screen} in ${window}`); stands.set(row.stands || 'always', [...(stands.get(row.stands || 'always') ?? []), `${screen} in ${window}`]); used.add(row); }
+        else unlisted.push(`${screen} in ${window}`);
+        continue;
+      }
       const bad = of.find((s) => typeof s.still !== 'string' || s.fault);
       if (of.length === 0 || bad) { lacking.push(`${screen} in ${window}${bad?.fault ? ` (${String(bad.fault).slice(0, 60)})` : ''}`); continue; }
       const lost = of.filter((s) => !there(s.still));
@@ -851,13 +877,19 @@ export function readWalk(m) {
     }
   }
   const faults = [];
+  const pairs = (n) => `${n} ${n === 1 ? 'screen and window' : 'screens and windows'}`;
   if (m.record.pass === false) faults.push('the walk\'s own record says it did not pass');
   if (m.record.whole === false) faults.push('the record is of a part of the walk');
   if (m.screens.length === 0) faults.push('src/ui/layouts/ holds no composed screen');
-  if (lacking.length) faults.push(`${plural(lacking.length, 'screen and window')} with no still: ${list(lacking, 5)}`);
+  if (lacking.length) faults.push(`${pairs(lacking.length)} with no still: ${list(lacking, 5)}`);
+  if (unlisted.length) faults.push(`${pairs(unlisted.length)} with no layout of the window's family and no row with its ground in ${listPath}: ${list(unlisted, 8)} (the rule alone excuses nothing: a layout in the screen's folder, or a row of the list with its ground, and the manager told)`);
+  // A row is past only where the folders and the families were read: with neither, no row is asked at all.
+  const past = m.layouts && families.size ? [...rows.values()].filter((r) => !used.has(r)).map((r) => `${r.screen} in ${r.window}`) : [];
   if (gone.length) faults.push(`${plural(gone.length, 'still')} named and gone: ${list(gone, 3)}`);
   const text = `${kept} of ${m.screens.length * m.windows.length - notComposed.length} screens and windows with every still kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build` +
-    `${notComposed.length ? `; ${notComposed.length} not composed for the window, no layout of its family in the screen's folder, and not owed: ${list(notComposed, 8)}` : ''}; record ${m.path}` +
+    `${notComposed.length ? `; ${notComposed.length} not composed for the window, no layout of its family in the screen's folder, and not owed, each by its row of ${listPath}: ${[...stands].map(([word, names]) => `${word}, ${names.length} (${list(names, 8)})`).join('; ')}` : ''}` +
+    `${past.length ? `; ${plural(past.length, 'row')} of the list past and excusing nothing (the pair holds a layout or a still now, or is no composed screen and window of the config): ${list(past, 8)}` : ''}` +
+    `${noGround.length ? `; ${plural(noGround.length, 'row')} of the list with no ground, excusing nothing: ${list(noGround, 8)}` : ''}; record ${m.path}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
   return { state: faults.length ? 'FAIL' : 'PASS', text };
 }

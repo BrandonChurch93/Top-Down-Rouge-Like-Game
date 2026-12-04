@@ -7,7 +7,7 @@ import type { Container, Texture } from 'pixi.js';
 import type { WorldKind, WorldPainter } from '../../../src/contracts/world';
 import { dataTableIds, fusions, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_COMING, RING_GOING, RING_LOOKS, SOLID_CLASSES, SPARK_GUARD, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
+import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_COMING, RING_GOING, RING_LOOKS, SOLID_CLASSES, SPARK_LOOKS, STATUS_LOOKS, STATUS_MARKS, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -140,9 +140,9 @@ describe('the picture seam of a level\'s scene', () => {
     // The hit flash is the painter's: the scene lays nothing for it.
     expect(lay({ flags: FLAG.flash }).parts).toEqual([]);
     // The bits a painter reads are the scene's own: every bit src/world/ names is the scene's bit of that
-    // name (the veteran's, R46, and Reduce Motion's, R63, are the scene's and the contract's; src/world/
-    // takes each up when its painter reads it).
-    const NOT_YET_OF_THE_WORLD: readonly string[] = ['veteran', 'reduceMotion'] satisfies (keyof typeof FLAG)[];
+    // name (the veteran's, R46, Reduce Motion's, R63, and the knight's capped pulse, R75, are the scene's and
+    // the contract's; src/world/ takes each up when its painter reads it).
+    const NOT_YET_OF_THE_WORLD: readonly string[] = ['veteran', 'reduceMotion', 'hitTint'] satisfies (keyof typeof FLAG)[];
     expect({ ...FLAG }).toMatchObject({ ...WORLD_FLAG });
     expect(Object.keys(FLAG).filter((k) => !(k in WORLD_FLAG)).every((k) => NOT_YET_OF_THE_WORLD.includes(k))).toBe(true);
     // No two bits are one.
@@ -263,7 +263,7 @@ describe('the picture seam of a level\'s scene', () => {
     for (const [look, form] of casesOf('shape')) expect(form === 'fusion', `${look} ${form}`).toBe(Object.hasOwn(fusions, look));
     for (const line of lines) expect(casesOf('shape').filter(([look]) => look === line).map(([, form]) => form)).toEqual(['base']);
     expect(looksOf('trace')).toEqual(Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot)));
-    expect(looksOf('spark')).toEqual(['', SPARK_GUARD].sort());
+    expect(looksOf('spark')).toEqual([...SPARK_LOOKS].sort());
     expect(looksOf('ring')).toEqual([...RING_LOOKS, RING_GOING, RING_COMING].sort());
     for (const cue of [RING_GOING, RING_COMING]) expect(casesOf('ring').filter(([look]) => look === cue).map(([, form]) => form)).toEqual([...ELITE_FORMS]);
     expect(casesOf('number')).toEqual([['', '']]);

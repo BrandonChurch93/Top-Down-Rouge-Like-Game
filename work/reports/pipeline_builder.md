@@ -2,6 +2,200 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV28 (the minute pattern inside a level), written Dec 3, 2026, 5:40 PM MT
+
+One ask: the lead's order of 4:57 PM MT ("a new view ... the minute pattern inside a level, game-plan/ENEMIES-behaviours.md l.641 to l.668"), the shape by the enemies' agent's mail of 5:05 PM MT. Branch agent/data-views: 86074bf9 (the work), e9252fda (the merge of origin/main fc03d98d), then this report.
+
+### What it holds
+
+- `views.minutePattern` and `minuteRows(column: 'run' | 'lord'): readonly MinuteRow[]` (src/data/index). Reader pipeline/lib/minutepattern.mjs (MinutePatternError), hand rows pipeline/minute-pattern.where.tsv (40).
+- `columns` (2): the header's own words of l.651, each with `lengthS` (600, 900: read from the header and held against the setting), `lengthSetting` (`level_length_s`, `lord_level_length_s`: the code marks of l.643), `levels` (1 to 9; 10 to 10: read from the header and held against the sentence of l.643).
+- `roles` (12): the headings of the file with a card of their own name. `lessons` (2): the code marks of the clause "Lesson slots" (l.646). `supports` (3) and `emptyRequiredSlot` (2: Pack Flanker, Swarmer): the clause "Slot order and eligibility" (l.645). `clauses` (5): l.645 to l.649, whole.
+- `rows` (16, 0 s to 900 s): a cell for each run, as written: parts by levels, slots in written order, alternatives in written order, optional, known, the boss that comes first, the rules, the notes; "Same.", a row of no arrivals, "Not in this run."
+- `runs` (12 rows and 16 rows): the enemies' agent's MinuteRow, field for field, plus `only` (the words of a row of no arrivals) and `quietLastS` (the row's own seconds beside the name `final_wave_quiet_s`).
+- What moves: views.json, provenance/views.json, views.ts, MANIFEST.json. No name is renamed, no entry already there changes shape or kind, settings.json does not move.
+- Tests new: pipeline/tests/minutepattern.test.mjs (5), tests/data/minute-pattern.test.ts (5). pipeline/README.md: the section "The minute pattern inside a level".
+
+### The rows laid by hand (the order's "each such row is named in your report")
+
+The reader takes by itself, in every cell: the slot expression ("A + B or C + optional D", the words optional, one, known, familiar; a role by its whole name or by the one word of it no other role bears; a lesson by its name), the row's start and its clock. It parses no other prose. Every other word of a cell is a hand row: the plan's line, the column, the exact words, what they give. Three rows need none: l.654 (60 s), l.659 (360 s), and the 900 s run's cell of l.664 (660 s). All the others, by the plan's line (L = the 600 s run, R = the 900 s run; where file's line in brackets):
+
+- l.653 (0 s): L "Loose" and "stream; settle into reach and follow experience drops." notes [2, 3]; R "Same." same [4].
+- l.655 (120 s): L "Return to the normal pursuit pair after the lesson." note [5]; R "; alternate approach edges." note [6].
+- l.656 (180 s): L "In three-boss levels, this is first peak until the 210 s boss." note [7]; R "; make the rider leave a settled line." note [8].
+- l.657 (240 s): L "after the lesson beat." afterLessonBeat, of the slot before it [9]; "In two-boss levels, this is first peak." note [10]; R ", first peak." note [11].
+- l.658 (300 s): L "In levels 1 and 2" levels [12], "first boss then" boss [13], "rebuild." note [14], "In levels 3 to 9" levels [15], "and a scheduled elite within the wave." scheduledElite [16]; R "First boss, then" boss [17], "rebuild." note [18].
+- l.660 (420 s): L "Second middle boss if scheduled, then" bossIfScheduled [19], "a light" note [20], "rebuild." note [21], "Otherwise use that pair as the trough before the final surge." otherwisePair [22]; R "; add only one support." oneSupport [23].
+- l.661 (480 s): L "A permitted gold event substitutes Plunderer for the last occupied non-Swarmer slot." goldEvent [24]; R "A permitted scripted event substitutes for slot two if it has a safe exit." scriptedEvent [25].
+- l.662 (540 s): L ", with no optional third slot." noOptionalSlot [26], "No new role or closure." noNewRole [27]; R ", second peak." note [28].
+- l.663 (600 s): L "Closing fight only." only [29]; R "Second middle boss, then" boss [30], "rebuild." note [31].
+- l.664 (660 s): L "Not in this run." notInRun [32].
+- l.665 (720 s): L "Not in this run." notInRun [33]; R "; scheduled elite gives a focus." scheduledElite [34].
+- l.666 (780 s): L "Not in this run." notInRun [35]; R "A permitted scripted event can take slot three instead." scriptedEvent [36].
+- l.667 (840 s): L "Not in this run." notInRun [37]; R ", subject to the safe gap." safeGap, of the slot before it [38]; "No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord cue." quiet [39].
+- l.668 (900 s): L "Not in this run." notInRun [40]; R "Lord duel only." only [41].
+
+No row is left out: 16 rows of the table, 32 cells, each read whole. No number is typed: the levels of a part ("levels 1 and 2", "levels 3 to 9"), the slot of a scripted event ("slot two", "slot three"), the role a gold event brings and the role it rules out, and the 3 s of the quiet end are read from the hand row's words, which the reader holds against the plan's line.
+
+### How it goes red
+
+- A hand row whose words the plan's line no longer holds: "the cell no longer holds the words ... of pipeline/minute-pattern.where.tsv:<line>". MEASURED in pipeline/tests/minutepattern.test.mjs for each of the 40 hand rows in turn (one letter of its words changed in the plan's line: the build stops and names the plan's line or the hand row), and for each of the 40 left out in turn.
+- A word of a cell that neither a slot nor a hand row holds: the words are read as a slot and are no role ("is no role of the file's headings and no word of one"), or would be a second slot expression, or "a word would be lost". MEASURED for a role misspelt in each of the 15 rows that name one.
+- A role no body of the rosters bears, a column whose length is not its setting's, a setting that is gone, a hand row that gives nothing of the list, a hand row at no cell, a start not after the row before it, a row of no arrivals that is not the run's last: each MEASURED there.
+- The plan itself is not edited to show it (it is the planning record): data --check runs this reader on the plan's lines, so a changed line is one of the faults above, or a changed value, which --check also shows as a file that differs.
+
+### Decisions (what, why, file and line)
+
+- Two forms in one view: `rows` (the table as written, with every word) and `runs` (the rows as the enemies' agent's reader walks them). Why: the order asks for "each row and each column: the slots in written order ... and the row's words that are rules"; the enemies' agent asks for a flat list by run. `runs` is made from `rows` in the reader (pipeline/lib/minutepattern.mjs, the block "The rows of each run"), so the two cannot differ.
+- `only` and `quietLastS` are added to the asked MinuteRow. Why: the order names "the closing rows 'Closing fight only' and 'Lord duel only'" as words the view holds; and `final_wave_quiet_s` is no setting of src/data/settings.json (the name stands in code marks in l.667 only), so the row's own "3 s" is the one place its seconds can be read without typing them.
+- "Heavy" and "Flanker" (l.658, l.660, l.663) are read as Heavy Shieldbearer and Pack Flanker: the one role of the file's headings that bears the word. `written` keeps the cell's word in `rows`.
+- `known` is a mark of the slot ("known Heavy or Flanker" l.658, "one known War Banner, Summoner or Splitter" l.665, "familiar Flanker" l.660: "familiar" is read as "known", as the enemies' agent asked); in `runs` every alternative of the slot carries it. `rows` keeps the slot's own word in `words`.
+- `oneSupport` in `runs`: the words "add only one support" (l.660 R) or a slot that says "one" before its alternatives (l.665 R), as the enemies' agent asked. In `rows` the two stay apart (a rule; a word of the slot).
+- `event.slot` of the gold event is the key `lastOccupiedNon<role>`, the role read from the words "non-Swarmer slot"; its type in views.ts is made from the data.
+- The words "rebuild.", "a light", ", first peak." and the like are `notes`: words of pace, no rule a reader of slots needs; they are kept whole in `rows` and in `raw`.
+- The clauses "Share accounting", "Event-only lessons" and "Escalation" (l.647 to l.649) are carried whole in `clauses` and not parsed: the order asks for the rows.
+
+### MEASURED
+
+- On 86074bf9 (holds origin/main f7c9f80a): npm run data exit 0, 0 settings differ, pipeline tests 162 pass, 0 fail (157 before: 5 new); npm run data:check equals a fresh build, 99 files; plan-values --check exit 0; tsc --noEmit exit 0; the quick list (tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui tests/engine-math.test.ts tests/no-clock.test.ts): 414 files passed, 0 failed; 6,422 passed, 14 skipped, 10 todo; npm run build exit 0; npm run hostcheck PASS.
+- On e9252fda (parents 86074bf9 and origin/main fc03d98d, no conflict): npm run data exit 0, 0 settings differ, 162 pipeline tests pass, the tree clean after it; npm run data:check equals a fresh build, 99 files; plan-values --check exit 0; touch-wordings --check exit 0; tsc --noEmit exit 0; the whole npm test, niced, alone: exit 0, 709 files passed, 0 failed; 10,838 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo (10,899), 1,093.71 s; npm run build exit 0; npm run hostcheck PASS (largest file 11.61 MiB).
+- The data set: sha256 6bdb4e7aedb45edcd28b4827a24b256886cc842098379c8ef8bc987e41627d63 (DV27: 4477112b...). It moves by this view alone.
+- The view: 16 rows of 2 runs; 12 rows in the run of levels 1 to 9 (the 300 s row twice), 16 in the run of level 10; 12 roles; 40 hand rows.
+- STATED by the lead (5:19 PM MT): main fc03d98d measured 707 files, 10,832 passed in its fresh clone; my run counts 2 files, 6 passed and 1 skipped more. This rev adds 1 file of 5 tests to vitest (tests/data/minute-pattern.test.ts; the pipeline's 5 run in npm run data). The other file, the sixth test and the skip are not traced: UNKNOWN, the trial judges.
+
+### NOT DONE
+
+- DV29: E087's four lines `enemyBeat <elite body>|linksSnap` (local 0a000414) and L078's four lines `enemyBeat <la7 body>|copyStep` (SOUND.md l.1934), after SOUND 18 b8bb7320 is on main and an hour after this rev's hand-in.
+- The numbers of the clauses l.647 to l.649 as fields of this view (they are settings already where the plan names one).
+- Still open from before: other schema defaults (lines, pad, gap); `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; an Overrides view; the forms table.
+
+## DV27 (the two lists of the line rule), written Dec 3, 2026, 4:04 PM MT
+
+One ask: the lead's ruling of 1:58 PM MT on the third screens agent's question ("src/ui/line-break-rules.json, 13 little words and 1 sentence key made from the record, moves to src/data by your maker: YES, as a data rev of yours after its LINE BREAKS 1bae0a6e2 is on main"). Branch agent/data-views: DV26 b2ff0f35, commit 069777cb, a merge of origin/main f7c9f80a (e253afcf), and this report.
+
+### What it holds
+
+- `views.lineBreakRules = { little: string[], sentenceKeys: TextKey[] }` (no accessor: two lists, read as they stand). Reader pipeline/lib/linebreakrules.mjs (LineBreakRuleError), no where file.
+  `little`: the words of the one line `LITTLE = frozenset((...))` of research/round7/compose/dk/measure.py (l.358), in the order of the letters; the provenance keeps the line's own order (`asWritten`).
+  `sentenceKeys`: what dk/strings.py sentence_lines() gives, by the same reading: a key of the text file with words and no blank to fill that is named in the line `SENTENCE_LINES = {...}` (l.908) or whose cell Fills holds the mark of the line `SENTENCE_LINES_MARK = '...'` (l.907, "Each sentence starts a line"), and every other key of the same words. Today one key, `run.teach.first_chest` (game-plan/GAME-PLAN-text.md l.118, also named at l.908).
+- Both files are of the planning record and are read from the plan's commit, never run; their sha256 stand in the provenance. A line that no longer reads so, a key the text file does not hold, a word written twice, a key named there with a blank to fill: each stops the build by name. No word and no key is typed.
+- What moves: views.json, provenance/views.json, views.ts (one line of the views' type), MANIFEST.json. No name is renamed, no entry already there changes shape or kind, settings.json does not move.
+- Tests new: pipeline/tests/linebreakrules.test.mjs (3), tests/data/line-break-rules.test.ts (2). pipeline/README.md: the section "The two lists of the line rule".
+
+### Decisions (what, why, file and line)
+
+- The view keeps the names `little` and `sentenceKeys`; the screens' file says `sentence_keys`. Why: the views of src/data are in camel case throughout (pipeline/lib/indexts.mjs, the views' type); the plan's prose gives neither name in code marks, so the manager's third rule asks for none.
+- `little` is sorted, as the screens' file has it (tests/ui/breaks/record-lines.py --fixture sorts it); the record's own order is kept beside it in the provenance. Why: a set has no order in the record's code, and the list the screens hold today is the sorted one.
+- src/ui/line-break-rules.json and src/ui/line-break.ts are not touched: they are the third screens agent's, and the swap of the import is his (on trial/t34's tree: src/ui/line-break.ts l.18; tests/ui/line-break.test.ts l.8).
+
+### MEASURED
+
+- On e253afcf (holds origin/main f7c9f80a): npm run data exit 0, 0 settings differ, pipeline tests 157 pass, 0 fail; npm run data:check equals a fresh build, 99 files; plan-values --check exit 0; tsc --noEmit exit 0; the quick list (tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui, engine-math, no-clock) exit 0: 413 files passed, 0 failed; 6,417 passed, 14 skipped, 10 todo (661 s); npm run build exit 0; npm run hostcheck PASS.
+- On a never-pushed scratch 92853c6f, parents origin trial/t34 5e001e6f and e253afcf (no conflict): LINE BREAKS 1bae0a6e2 is in it; npm run data:check equals a fresh build, 99 files; the view equals src/ui/line-break-rules.json of that tree (13 little words, 1 sentence key, 0 differ); tsc --noEmit exit 0; the whole npm test (niced, alone, 1,099 s) exit 0: 708 files, 708 passed, 0 failed; 10,833 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo.
+- Before it, on a never-pushed scratch 8d2639cf (trial/t33d 50d5c2e4 + 069777cb): the whole npm test exit 1: 660 files, 659 passed, 1 failed; 10,140 passed, 1 failed. The red: tests/ui/paint-clip.test.ts, "in every carried file with a window that cuts: each word or mark that carries a clip is drawn under a mask of it, and no other", timed out at the default 5,000 ms (5,834 ms). The same test alone on that tree: passed in 3,772 ms; in the whole run on 92853c6f the file passed (3 tests, 3,967 ms); in DV26's whole run the test took 2,991 ms. It reads no file of mine. It is a test near its time limit under a whole niced run, said here for its owner.
+- 1bae0a6e2 is not on origin/main f7c9f80a (read at 4:04 PM MT); it is in trial/t34 5e001e6f (through the screens' 87234d42).
+
+### Data set
+
+sha256 `4477112bf688e44dc428fcd0c45b12e9962a756280bf5ac8a10fff0b4213cc10` (DV26: `850ac3a4...`). The same on 069777cb, on e253afcf and on the scratch.
+
+### Other things of this hour (no move of the data set)
+
+- The manager's ruling BUILD-32 2 (d), mailed by the lead at 3:07 PM MT: (b) and (c) stand and nothing changes. (a), addendum 012 rule 9: the data as built meets it. MEASURED: src/data/settings.json holds transformation.moment_1_s 1.2, transformation.moment_2_s 1.2, transformation.moment_3_s 1 since 7027b110 (on main), read from kit/addenda/012-sizes-and-lengths.md l.16 to l.18; they equal length_s of R023, R024, R026 and R025 in src/data/sound.json. No file of src/ or tests/ outside src/data named them on 069777cb.
+- The sound's two keys of 3:16 PM MT (B571, B686 to `Interruptible Frost Breath`): not built; the lead ruled no key move (STATED by the sound's owner, 3:29 PM MT), and the view's two rows stand.
+- The mapper's row O738 (E087 hears no link cut while its caster lives): the lines are the sound's maker's to say first (a line the view gains before the maker makes it turns tests/sound/pairing.test.ts red). The sound's owner gave them at 3:29 PM MT: the ten `enemyKilled.body` lines unchanged, then `enemyBeat <body>|linksSnap` for enemy_la1_ironclad_captain, enemy_la3_coven_mire_witch, enemy_la4_sun_priestess, enemy_la8_chime_caller. BUILT on a local branch that is not pushed (0a000414 over 069777cb): a `beat` row of pipeline/sound-triggers.where.tsv for E087; the reader gives a cue of a fall with such a row, after the lines of the fall, that beat of the members the map lays in another group than the cue's own (game-plan/sound/coverage.tsv l.1531 to l.1534, group L, whose ground is ENEMIES-elites.md l.37 and l.57, no death), and stops by name when the map lays none there. MEASURED there: npm run data 0 differ, pipeline tests 158 pass, data:check 99 files, the cue's 14 lines equal the sound owner's list, data set `fd4c1c19...`. NOT handed in: it follows SOUND 17 onto main and is the next move of the data set (DV28), no sooner than one hour after this one.
+
+### NOT DONE
+
+- The swap in src/ui/line-break.ts and tests/ui/line-break.test.ts to the view, and the end of src/ui/line-break-rules.json: the third screens agent's.
+- DV28 (E087's four lines), as said above.
+- Still open from before: the other defaults of the composer's schema (lines, pad, gap; not asked); `ettin.chunk.count`; the numbers only mark_paint.py holds; the rules of what a lesson shows; 8 rows of the appendix with a word for a value; a view of the Overrides; the table of the forms.
+
+## DV26 (the ends of three bosses' lasting loops; the targets of the land rules), written Dec 3, 2026, 3:00 PM MT
+
+Two asks in one move of the data set. Branch agent/data-views: DV25 f8693a64, a merge of origin/main 3717e06c (de6718bf), commit 48488ac6, and this report.
+
+### What it holds
+
+- The ends of three loops of a boss's moment, as their senders say them (asked by the sound's owner, 1:49 PM MT; the lead's ruling of 1:58 PM MT). The kind `lasting` of pipeline/sound-ends.where.tsv, which gave `hazardEnded.owner` with the cue's id (a key no sender says), is no kind any more. Three kinds take its place (pipeline/lib/soundends.mjs):
+  `lastsAs` (value a kit card's code, which must stand in round marks in the loop's own row of game-plan/SOUND.md): B368 ends at `hazardEnded.owner enemy_la8_arbiter_of_rays|Fall Back`; "Fall Back" is the name of the kit card M3 in src/data/kit-cards.json, read, never typed (SOUND.md l.951, "ground effect that stays (M3)").
+  `endedBy` (value another cue of the list, on that cue's own row, of the same body; a loop may have several): B358 ends at `bossBeat enemy_la8_gold_seam_titan|B359` and `...|B666` (SOUND.md l.941, l.942, l.1239).
+  `endedByMoment` (value a short name that is no cue): B314 ends at `bossBeat enemy_la7_deaths_head_moth|cloudGone` (SOUND.md l.897; game-plan/boss-cards/LA7-gloaming-glade.md l.137, l.138).
+  Each of the three still ends at `lastGone.body <body>` and at `runEnded *`, in that order.
+- `views.landRuleTargets`, accessor `landRuleTarget(rule)` (asked by the lead, 2:23 PM MT, on the manager's BUILD-34 point 1 (b)): what the table under "Land rule caps and frequency (D36)" (game-plan/ENEMIES-behaviours.md l.521 to l.535) gives beside each cap, for all seven rows: `cap` (the setting's name), `shares` (percent as written), `starts` (a minute); `levels` 4 to 10 (l.523, held against the table's second column, l.525); `lowLevels` 1 to 3 with cap 1 (l.523, "a cap of one"); `review.acolyteFirstHookShare` 25 to 45, `review.droughtS` 30, `review.sampleLevels` 4, 7, 10 (l.535). Reader pipeline/lib/landruletargets.mjs; no where file (the words read are the reader's patterns, and no number stands in them).
+- What moves: sound-ends.json and its provenance (three loops; counts.lines 242, counts.byHand 14, byTrigger bossBeat 4, hazardEnded.owner 1), views.json, provenance/views.json, views.ts (one view, one accessor, three types added), MANIFEST.json. No name is renamed, no entry already there changes shape or kind, settings.json does not move.
+- Tests new or longer: pipeline/tests/soundends.test.mjs (+1), pipeline/tests/landruletargets.test.mjs (3), tests/data/sound-ends.test.ts (+1), tests/data/land-rule-targets.test.ts (3). pipeline/README.md: two sections.
+
+### Decisions (what, why, file and line)
+
+- Three kinds of row and not three special cases in code. Why: the manager's rule (a view names its file, its line and how it was read, and stops by name). Each kind checks its own ground: the card's code in the plan's row; the ending cue's own row and body; a moment's name that is no cue. pipeline/lib/soundends.mjs, the block after the row checks.
+- PICK listed in pipeline/lib/soundends.mjs (the head comment): the short name `cloudGone` is no word of the plan. It is the sound owner's pick (agent/sound, tests/sound/gen/ends-gen.ts, ENDED_BY), ruled yes by the lead; it stands in pipeline/sound-ends.where.tsv l.10 and in no setting.
+- The land rule targets are a view for all seven rows, not the Formation's alone. Why: one table, one reading; the other six rows read by the same two patterns with no special case. The row is not by level (the table has one span, levels 4 to 10), so nothing is laid by level.
+- A share stays in percent (65, not 0.65) and a span keeps both ends. Why: the lead's word, "as the plan's words give them ... no number is derived by you".
+- `cap` is the setting's name and not its number. Why: the number has one home (settings.json); the reader holds the cell's number against it and stops when they differ.
+- `lowLevels.cap` reads the word "one" by a list of count words in the reader, the same list the readers of the lord fights and of the elite numbers have (zero to twelve; the place in the list is the number). No digit is typed for it.
+
+### MEASURED
+
+- On 48488ac6 (holds origin/main 3717e06c): npm run data exit 0, 1,240 settings read, 0 differ, pipeline tests 154 pass, 0 fail; npm run data:check equals a fresh build, 99 files; plan-values --check exit 0; tsc --noEmit exit 0; npm run build exit 0; npm run hostcheck PASS.
+- On 48488ac6, the quick list (tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui, engine-math, no-clock): 392 files, 391 passed, 1 failed; 6,040 passed, 2 failed, 14 skipped, 10 todo. The red: tests/sound/pairing.test.ts, 2 tests ("every cue ahead of the data's view is in the file, and the file holds no line the maker does not make"; "is the data's view with the cues ahead laid over, line for line"). It is DV25's W076 on main without SOUND 12 339def73, not this rev's change.
+- The view against the sound's own file: the 83 loops of src/data/sound-ends.json equal src/sound/ends.json of agent/sound 4eaa7c81, line for line and in order (0 differ).
+- On a never-pushed scratch 3e6a66a3 = origin trial/t33d 50d5c2e4 + 48488ac6 (no conflict; it holds SOUND 12): npm run data:check 99 files equal; tsc --noEmit exit 0; the whole npm test (niced, alone, 1,076 s) exit 0: 659 files, 659 passed, 0 failed; 10,139 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo. No line of the log reads FAIL.
+
+### Data set
+
+sha256 `850ac3a4f170e9b4bd8e73bedb85cc22447df74d179d658750e03bb2f0265e71` (DV25: `040f25b8...`).
+
+### A fault of mine
+
+- My mail of 2:26 PM MT named the accessor of the cap as setting('LandRule.GeometricFormationCap'). There is no such export: it is settingNumber('LandRule.GeometricFormationCap'). Corrected in the mail of this rev.
+
+### NOT DONE
+
+- src/ui/line-break-rules.json into src/data by my maker: after LINE BREAKS 1bae0a6e2 is on main (the lead's ruling, 1:58 PM MT).
+- As before: the other schema defaults (lines, pad, gap; not asked); `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; an Overrides view; the forms table.
+
+## DV25 (a word's default line height; the child of a roster body; W076 on the volley), written Dec 3, 2026, 1:22 PM MT
+
+Three asks in one move of the data set. Branch agent/data-views: DV24 f1ed3a93 (its final head holds main d6a3d888; the block below says ba580d08, written before two kit-only merges), commit fb7d5dcb, a merge of origin/main 470a8a74 (T32 landed; merged, never rebased) and commit 43769785, then this report. src/data/MANIFEST.json MOVES: data set sha256 `040f25b820e066256872aed506f3ed199db74207dc086d6632a2e13f2a326d42` (DV24: c7e1bc39).
+
+It rides after SOUND 12 339def73 (in t33): the view's W076 is the sound's key, and tests/sound/pairing.test.ts on main as it stands (the sound's maker of before SOUND 12) holds W076 on `fire`.
+
+### What it holds
+
+- `views.composeDefaults` (asked by the screens and app agent, 12:37 PM MT, on the lead's ruling of 12:29 PM MT): what a key of a composed element stands at when the element does not give it. One key today, `line_height`, value 1.2, read by `composeDefault('line_height')`. Read from research/round7/compose/SCHEMA.md l.134 (the row of `` `line_height` `` in the table of keys, the cell under "meaning": "default 1.2") and held against l.270 ("`line-height` 1.2 unless given"); both lines are kept whole in the view (`raw`, `alsoRaw`), the provenance names the file and both lines, and the file is a source of MANIFEST.json (read from the plan commit where a clone does not hold it). pipeline/compose-defaults.where.tsv names the key, the file, the column and the words of the two lines with <n> where the number stands; it holds no number, and a number in it stops the build. New reader pipeline/lib/composedefaults.mjs.
+- `views.rosterChildren` (asked by the elites' agent, 12:55 PM MT, on BUILD-31 item 7a): the child a roster body leaves when it dies, read by `rosterChild(body)`: `{ land, body, child, count, words, twistWords }`, null where the body's lines name none. Seven bodies (game-plan/ENEMIES-rosters.md): Bramble Pod, Briarling, 3 (l.197, held against l.198); Leech Broodmother, Marsh Leech, 3 (l.309, held against l.310); Sand Wraith, Dust Shade, 2 (l.429); Frost Revenant, Rime Shard, 2 (l.541); Ember Husk, Ash Thrall, 2 (l.653); Glamour Changeling, Changeling Shard, 2 (l.759); Shattered Idol, Idol Shard, 2 (l.881). New reader pipeline/lib/rosterchildren.mjs; no where file (every body of the rosters is read).
+- W076 keyed `the_wild_hunt|volley` (weaponFired) in src/data/sound-triggers.json: one cell of pipeline/sound-triggers.where.tsv (l.318), as SOUND 12 has it in its maker (the manager's BUILD-30 point 1; CONTRACT 3B, 'volley' in WEAPON_BEATS). The lead, 11:45 AM MT: "stands, with the next move of the view".
+- What moves: views.json, provenance/views.json, views.ts (two views, two accessors, four types added), sound-triggers.json (one key), MANIFEST.json (counts.views 44, one more source). No name is renamed, no entry already there changes shape or kind; settings.json, rosters.json, ui/rules.json and index.ts are as they were.
+- Tests new: pipeline/tests/composedefaults.test.mjs (2), pipeline/tests/rosterchildren.test.mjs (2), tests/data/compose-defaults.test.ts (3), tests/data/roster-children.test.ts (3). Each fault is made from the plan's own text; no value is typed. pipeline/tests/views.test.mjs: the two views named among those readViews does not make.
+- pipeline/README.md: two sections and one line of the hand-typed files.
+
+### Decisions (what, why, file and line)
+
+- The line height is a view of its own, not a row of src/data/ui/rules.json. Why: rules.json is research/round7/compose/rules.json carried whole (pipeline/lib/build.mjs, the list `uiFiles`), and the default stands in the schema, not in the rules; a key added to the carried file would be the data's word in the plan's file. The name kept is the schema's own, `line_height` (SCHEMA.md l.134, in code marks).
+- The child is a view of its own, not a field on the roster body's entry as the elites' agent picked. Why: the hard rule (no entry already in a made file changes shape; agents' tests hold entries equal). `rosterChild(body)` gives what the field would.
+- The child's name is the words of "<n> <words> children" that are written with capitals. Why: the seven lines write the phrase seven ways ("3 small Briarling children", "2 smaller Dust Shade children", "2 Ash Thrall brood children", "2 small winged bronze Idol Shard children"), and in each the small words are a look and the capitals a name; the words read are kept whole beside the name (`words`), and a phrase with no capitals stops the build. pipeline/lib/rosterchildren.mjs, the pattern PHRASE.
+- kit/addenda/015-the-save-at-the-hiding.md (on main with T32) lists no setting (no line "- `name` = value"): no row of pipeline/addenda.where.tsv is made for it. MEASURED by reading the file's headings and list lines.
+
+### MEASURED on 43769785 (the tree holds origin/main 470a8a74)
+
+- npm run data: exit 0; 1,240 settings read, 0 differ; pipeline tests 150 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: exit 0. tsc --noEmit: exit 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui tests/engine-math.test.ts tests/no-clock.test.ts: 391 files, 390 passed, 1 failed; 6,036 tests passed, 2 failed, 14 skipped, 10 todo; 640 s. The one red file is tests/sound/pairing.test.ts (2 tests): the sound's maker on main gives W076 `fire`, the view `volley`; cured by SOUND 12.
+- npm run build: exit 0, dist/ 2,911 files; npm run hostcheck: PASS.
+- With SOUND 12 339def73 and WEAPONS 10 81dcd209 on a never-pushed local merge (tmp/dv25-sound12, 6966e9a2): data:check exit 0; npx vitest run tests/sound tests/data, the three Wild Hunt and contract tests of tests/sim/weapons, tests/engine-math.test.ts, tests/no-clock.test.ts: 48 files, 48 passed; 517 tests passed, 0 failed. The sound's line: "1356 cues by the data's view; 0 ahead of it (31 more of the file the view holds by now)".
+- With SOUND 12 alone (no WEAPONS 10), on the commit before the roster view: tests/sound/hunt.test.ts is red (2 tests: the Hunt does not tell 'volley' without the weapons' rev) and tsc gives 3 errors in src/scenes/level/model.ts and tests/sim/boss/warlord-ride.ts. UNKNOWN whether those three are of CONTRACT 3B without its pairs (not looked into; the files are not the data's and DV25 alone is tsc 0).
+
+### PICKS
+
+None new (no comment of this rev opens a sentence with the word).
+
+### NOT DONE
+
+- A whole npm test on this rev: not run (UNKNOWN; the trial is the judge).
+- Other defaults of the schema's keys (`lines`, `pad`, `gap`): not asked, not laid; each is one row of pipeline/compose-defaults.where.tsv where the schema says it in two places.
+- Still open from before: `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; an Overrides view; the forms table (not in the plan; the scene's PICK, with the manager).
+
 ## DV24 (addendum 013's setting), written Dec 3, 2026, 11:38 AM MT
 
 The lead's order of 11:34 AM MT: the one setting of kit/addenda/013-the-rear-hoof-point.md, laid as addendum 012's nine were. Branch agent/data-views: DV23 7b122c42, the report commit 06afc04e, a merge of origin/main ba580d08 (T31's main 2b954df4 and the commits after it, addendum 013 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 c7e1bc39ca014f476dac871fbabab4697d83b793d1dd14bedde271f1a4c7c0f6 (DV23: 4e0298f7).

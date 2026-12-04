@@ -5,12 +5,12 @@
 // in, when it is shown and when not, and the tantrum a knight in the strip earns. Every expected number is
 // read from the settings, the kit's cards or off the kit's own marks.
 import { describe, expect, it } from 'vitest';
-import { kitCardNumber, levels } from '../../../src/data/index';
+import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../src/data/index';
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { Barrier, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, held, hit, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
+import type { AnyShape, Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = standingStone();
@@ -87,6 +87,18 @@ function stone(f: BossFixture): Barrier {
   return b;
 }
 
+/** The beats said under the signature's own name (beats.ts, sayBeat): the stone's glint. */
+function glints(f: BossFixture): SimEvent[] {
+  return events(f, 'attackBeat').filter((e) => e.type === 'attackBeat' && e.attack === SIGN.name);
+}
+
+/** The glint of the stone that stands, as it is said: a tell of no hazard and no class, at the stone, with no tick of a strike. */
+function glintOf(f: BossFixture, tick: number): SimEvent {
+  const b = bossBody(f);
+  const st = stone(f).shape;
+  return { type: 'attackBeat', id: b.id, hazard: -1, body: b.body, attack: SIGN.name, class: 'none', beat: 'tell', pos: { x: st.x, y: st.y }, tick } as SimEvent;
+}
+
 describe('Standing Stone: wired (LA7-gloaming-glade.md l.52)', () => {
   it('the Breaker of land 7 carries it, and its fight begins with no stone on the floor', () => {
     const sign = breakerSigns().find((x) => x.land === LAND);
@@ -125,6 +137,37 @@ describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
     expect(f.state.hazards.filter((h) => h.phase !== 'spent')).toHaveLength(1);
     // It stands clear of the Boggart that drove it in.
     expect(solidGap(b.shape, bossBody(f).pos.x, bossBody(f).pos.y, bossBody(f).radius)).toBeGreaterThanOrEqual(0);
+  });
+
+  it('what it says (beats.ts, sayBeat): the stone\'s glint, a tell under the signature\'s name, on the tick it is driven in, once a stone; the data keys a cue to it', () => {
+    const f = boggart();
+    smashLocked(f);
+    until(f, () => {
+      if (own(f).phase === 'tell') expect(glints(f)).toEqual([]);
+      return own(f).phase === 'strike';
+    }, 'the Smash\'s strike');
+    const planted = f.state.clock.tick;
+    expect(glints(f)).toEqual([glintOf(f, planted)]);
+    // The plan's sound list keys a cue to this very beat of this body.
+    const key = [bossBody(f).body, SIGN.name, 'tell'].join(SOUND_KEY_JOIN);
+    expect(Object.values(soundTriggers.cues).flat().filter((l) => l.trigger === 'attackBeat' && l.key === key)).toHaveLength(1);
+    // The stone stands to the loop's end and glints no second time; the next loop's stone glints anew.
+    until(f, () => own(f).loop === 1, 'the next loop');
+    expect(glints(f)).toHaveLength(1);
+    until(f, () => barriers(f).length > 0, 'the next loop\'s stone');
+    expect(glints(f)).toHaveLength(2);
+    expect(glints(f)[0]!.tick).toBe(planted);
+    expect(glints(f)[1]).toEqual(glintOf(f, f.state.clock.tick));
+  });
+
+  it('a field that raises no stone: nothing stands, and no glint is said', () => {
+    const f = boggart();
+    (f.ctx.modules.field as { raise?: unknown }).raise = undefined;
+    smashLocked(f);
+    untilPhase(f, 'strike', 'smash');
+    expect(barriers(f)).toHaveLength(0);
+    expect(s(f).solid).toBe(-1);
+    expect(glints(f)).toEqual([]);
   });
 
   it('it never falls or moves: it stands where it landed through the Smash\'s recovery, the rest, the Quake and the opening, and the Boggart hauls it out as the opening ends', () => {
@@ -213,8 +256,7 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     const west = ring.x - ring.r + bossBody(f).radius;
     lock(f, 'charge', 'charge', { x: west, y: ring.y }, { x: west + away, y: ring.y });
     expect(own(f).step).toBe(1);
-    const mark = hazard(f).shape;
-    if (mark.kind !== 'capsule') throw new Error('the Charge has no lane');
+    const mark = laneOf(hazard(f));
     return { x1: mark.x1, y1: mark.y1 };
   }
 
@@ -256,6 +298,22 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     expect(solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius)).toBeGreaterThanOrEqual(0);
     tick(f);
     expect(stone(f).passing ?? []).toEqual([]);
+  });
+
+  it('what it says: the glint on the tick the run ends and the stone is driven in at the lane\'s end; a run into the ring wall says none', () => {
+    const f = boggart();
+    secondCharge(f, f.data.number('breaker.smash.range_L') + NEAR);
+    until(f, () => {
+      if (own(f).phase !== 'recovery') expect(glints(f)).toEqual([]);
+      return own(f).phase === 'recovery';
+    }, 'the Charge\'s recovery');
+    expect(glints(f)).toEqual([glintOf(f, f.state.clock.tick)]);
+    const g = boggart();
+    const ring = g.state.boss!.ring!;
+    lock(g, 'charge', 'charge', { x: ring.x, y: ring.y }, { x: ring.x + ring.r - g.data.number('rider_body_radius_L'), y: ring.y });
+    untilPhase(g, 'wallStun');
+    until(g, () => own(g).loop === 1, 'the next loop');
+    expect(glints(g)).toEqual([]);
   });
 
   it('a run that ends in the ring wall takes the Wall Stun and plants no stone: none stands in that loop', () => {
@@ -324,8 +382,7 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     expect(own(f).phase).toBe('tell');
     const stop = { ...body.pos };
     expect(solidGap(st, stop.x, stop.y, body.radius)).toBeCloseTo(0, NEAR);
-    const mark = hazard(f).shape;
-    if (mark.kind !== 'capsule') throw new Error('the second run has no lane');
+    const mark = laneOf(hazard(f));
     // From the Boggart's front where it stopped, along its aim at him.
     const aim = Math.atan2(f.state.rider.pos.y - stop.y, f.state.rider.pos.x - stop.x);
     expect(mark.x0).toBeCloseTo(stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'), NEAR);
@@ -342,6 +399,10 @@ const BAND = { fromL: kitCardNumber('B3', 'Strike', 'from_L'), toL: kitCardNumbe
 /** The grain of the grids the tests below look at the floor by: limits of the test, no numbers of the game. */
 const GRAIN_L = BAND.thickL / 8;
 const GRAIN_TURNS = 360;
+/** The grain of the lines the clear floor seen is measured on: finer, so a ring's narrowest place is met. */
+const FINE_L = GRAIN_L / 2;
+/** The time a test that measures the floor place by place may take: a test's own clock, no number of the game. */
+const FLOOR_MS = 60_000;
 
 function halfL(f: BossFixture): number {
   return f.data.number('boggart.lee_width_L') / 2;
@@ -395,6 +456,28 @@ function byStrip(lee: { x: number; y: number; dir: number }, p: Vec): { along: n
   const dx = p.x - lee.x;
   const dy = p.y - lee.y;
   return { along: dx * Math.cos(lee.dir) + dy * Math.sin(lee.dir), across: dy * Math.cos(lee.dir) - dx * Math.sin(lee.dir) };
+}
+
+/**
+ * How far a place lies from a shape of a tell, nothing inside it: a circle, a ring, or a piece of a ring
+ * between two straight sides (the sector of the contract), each by its own lines and arcs, with no sampling.
+ */
+function fromShape(shape: AnyShape, p: Vec): number {
+  if (shape.kind === 'circle') return Math.max(0, Math.hypot(p.x - shape.x, p.y - shape.y) - shape.r);
+  if (shape.kind !== 'sector' && shape.kind !== 'ring') throw new Error(`a tell piece of the Quake is no ${shape.kind}`);
+  const d = Math.hypot(p.x - shape.x, p.y - shape.y);
+  const radial = Math.max(shape.rInner - d, d - shape.rOuter, 0);
+  if (shape.kind === 'ring') return radial;
+  const off = Math.atan2(Math.sin(Math.atan2(p.y - shape.y, p.x - shape.x) - shape.dir), Math.cos(Math.atan2(p.y - shape.y, p.x - shape.x) - shape.dir));
+  if (Math.abs(off) <= shape.halfAngle) return radial;
+  // Outside its two sides: the nearer of the two straight sides, each from the inner arc to the outer.
+  let least = Infinity;
+  for (const side of [-1, 1]) {
+    const a = shape.dir + side * shape.halfAngle;
+    const t = Math.max(shape.rInner, Math.min(shape.rOuter, (p.x - shape.x) * Math.cos(a) + (p.y - shape.y) * Math.sin(a)));
+    least = Math.min(least, Math.hypot(p.x - (shape.x + Math.cos(a) * t), p.y - (shape.y + Math.sin(a) * t)));
+  }
+  return least;
 }
 
 /** True where a place lies in the kit's gap, by an angle's slack inside its edges or outside them. */
@@ -501,6 +584,9 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     lay(f);
     const lee = { ...s(f).lee! };
     const tells = marks(f, 'tell').map((h) => ({ ...h, shape: { ...h.shape } }));
+    // The band's own hazard, and how many ends were said before this Quake's.
+    const first = hazard(f);
+    const endsBefore = events(f, 'hazardEnded').length;
     // The narrowest floor the tell shows clear behind the stone, across the strip: at the inner edge of each
     // ring of the mark, where its wedge, as wide as the strip at the ring's outer edge, is narrowest.
     let narrowest = lee.halfL * 2;
@@ -513,6 +599,40 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
       }
       narrowest = Math.min(narrowest, width);
     }
+    // THE CLEAR FLOOR SEEN (the manager's BUILD-33, point 11 (a); BALANCE-feel.md l.189: a mark that can hurt
+    // is painted as its shape grown outward by mark_paint_outset_L on every side, a true offset, and a safe
+    // wedge shrinks by the same). The rules hold no outset: the paint is the picture's. Measured here on the
+    // tell's own shapes: a place is seen clear where it lies farther than the outset from every piece of the
+    // tell. Across the strip, on straight lines a fine grain apart from the stone's far side to the band's end,
+    // the width seen clear and the width the rule leaves unhurt, the least of each by ring of the mark.
+    const outset = f.data.number('mark_paint_outset_L');
+    const painted = (p: Vec): boolean => tells.some((t) => fromShape(t.shape, p) <= outset);
+    const seenByRing: { rule: number; seen: number }[] = [];
+    let firstSeen = -1;
+    for (let along = lee.fromL + NEAR; along < BAND.toL; along += FINE_L) {
+      let rule = 0;
+      let seen = 0;
+      for (const side of [-1, 1]) {
+        let across = 0;
+        while (across < lee.halfL * 2 && !held(tells, inStrip(f, along, side * across))) across += NEAR;
+        rule += across;
+        across = 0;
+        while (across < lee.halfL * 2 && !painted(inStrip(f, along, side * across))) across += NEAR;
+        seen += across;
+      }
+      // The paint takes its outset or more from each side of what the rule leaves.
+      expect(seen).toBeLessThanOrEqual(Math.max(0, rule - 2 * outset) + 2 * NEAR);
+      // The strip's near end: the band in front of the stone's far side is painted an outset into the strip,
+      // right across it. The first line that is seen clear at all is kept, and the rings are read past it.
+      if (seen > 0 && firstSeen < 0) firstSeen = along - lee.fromL;
+      if (along < lee.fromL + outset) continue;
+      const ring = Math.floor((along - lee.fromL) / BAND.thickL);
+      const was = seenByRing[ring] ?? { rule, seen };
+      seenByRing[ring] = { rule: Math.min(was.rule, rule), seen: Math.min(was.seen, seen) };
+    }
+    expect(firstSeen).toBeGreaterThan(0);
+    expect(firstSeen).toBeLessThanOrEqual(outset + GRAIN_L);
+    console.log(`READING LA7 strip, the clear floor seen (${what}): the paint's outset ${outset.toFixed(2)} L a side; the strip's near end is painted across by the band in front of the stone, the first line seen clear ${firstSeen.toFixed(3)} L behind the stone's far side; past one outset behind it, by ring of the mark from the stone's far side, the least width the rule leaves unhurt and the least seen clear: ${seenByRing.map((w, k) => `ring ${k + 1} ${w.rule.toFixed(3)} L, seen ${w.seen.toFixed(3)} L`).filter((_, k) => seenByRing[k] !== undefined).join('; ')}; the least seen ${Math.min(...seenByRing.filter((w) => w !== undefined).map((w) => w.seen)).toFixed(3)} L; the strip's rule width ${(lee.halfL * 2).toFixed(3)} L, less two outsets ${(lee.halfL * 2 - 2 * outset).toFixed(3)} L`);
     // Under the strip's width, and no narrower than the strip's width times the radius of the stone's far
     // side over the radius of the first ring's outer edge.
     expect(narrowest).toBeLessThan(lee.halfL * 2);
@@ -587,10 +707,19 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(marks(f, 'live')).toHaveLength(0);
     expect(marks(f, 'tell')).toHaveLength(0);
     expect(own(f).pieces).toEqual([]);
+    // The band is one mark, however many pieces it was laid as and however many of them were new on a tick of
+    // its strike (beats.ts): one tell and one strike, under its own hazard, and one end; no piece says a beat.
+    const beats = events(f, 'attackBeat').flatMap((e) => (e.type === 'attackBeat' ? [e] : []));
+    expect(beats.filter((e) => e.hazard === first.id).map((e) => e.beat)).toEqual(['tell', 'strike']);
+    const pieces = f.state.hazards.filter((h) => h.group === first.id && h.id !== first.id);
+    expect(pieces.length).toBeGreaterThan(tells.length - 1);
+    for (const piece of pieces) expect(beats.filter((e) => e.hazard === piece.id)).toEqual([]);
+    const ends = events(f, 'hazardEnded').slice(endsBefore).flatMap((e) => (e.type === 'hazardEnded' ? [e] : []));
+    expect(ends.map((e) => e.attack)).toEqual([first.attack]);
     // And the strip is shown no longer.
     expect(s(f).lee).toBeNull();
     expect(own(f).lee).toBeNull();
-  });
+  }, FLOOR_MS);
 
   it('a strip that lies on the edge of the kit\'s gap: the band\'s piece beside the gap is new on every tick of the strike, and no floor the tell shows clear at the gap\'s edge is hurt, to the last bit', () => {
     // The gap's middle sits breaker.quake.gap_offset_deg round from the line to the rider, on one side or the
@@ -834,6 +963,30 @@ describe('Standing Stone: the tantrum (l.54, l.55, l.57)', () => {
       return own(f).loop === 1;
     }, 'the next loop');
     expect(seen).toEqual(['recovery', 'opening', 'tell']);
+  });
+
+  it('what it says (beats.ts, sayMoment): the tantrum\'s pound on the tick the tantrum begins, once; with the knight outside the strip none', () => {
+    const f = boggart();
+    const pound = momentOf(f, /boggart_tantrum_pound/);
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    const inStripNow = inStrip(f, lee.fromL + lee.halfL, 0);
+    strike(f, () => inStripNow);
+    until(f, () => {
+      if (own(f).phase === 'recovery') expect(moments(f, pound)).toEqual([]);
+      return own(f).phase !== 'recovery';
+    }, 'the end of the Quake\'s recovery');
+    expect(own(f).phase).toBe('earned');
+    const from = f.state.clock.tick;
+    expect(moments(f, pound)).toEqual([{ moment: pound, tick: from }]);
+    until(f, () => own(f).loop === 1, 'the next loop');
+    expect(moments(f, pound)).toEqual([{ moment: pound, tick: from }]);
+    const g = boggart();
+    sheltered(g);
+    const out = outside(g);
+    strike(g, () => out);
+    until(g, () => own(g).loop === 1, 'the next loop');
+    expect(moments(g, pound)).toEqual([]);
   });
 
   it('the tick the band passes the stone decides: inside on that tick alone earns it, inside on every tick but that one does not', () => {

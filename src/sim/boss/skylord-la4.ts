@@ -22,20 +22,23 @@
 //                    before the opening" (the role's loop of the stronger form).
 //
 // What it gives the role: a beat at the joint after S3 (the neutral cone, no tell and no strike, the two
-// wingbeats as its recovery), and on each tick of it whether the rider bucked the downdraft (`beatTick`: the
-// beat ends, the Roc stands open).
-// Its state: whether the rider has been outside S3's ring in this downdraft, whether it was settled.
+// wingbeats as its recovery; the cone turned to the nearest clear bearing where the rider's is not clear, and
+// the wingbeats with no cone where none is), and on each tick of it whether the rider bucked the downdraft
+// (`beatTick`: the beat ends, the Roc stands open).
+// Its state: the cone as locked, whether one is shown and how far it was turned from the rider's bearing,
+// whether the rider has been outside S3's ring in this downdraft, whether it was settled.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS: nothing. S2's rolling drum (l.128 "S2 ... keeps its 3.0 L rolling column drum", `greatroc.roll_*`)
 // is the land's own S2, the role's kit, not this signature's, and the role builds it (skylord.ts, `drop.roll`).
-import { atan2, cos, hypot, sin } from '../../core/math';
+import { PI, atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
-import type { BossFight, Json, Shape, Vec } from '../contract/index';
+import type { BossFight, Enemy, Json, Shape, State, Vec } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, laySignOwn, signOwn, toRingWall, unitOf } from './role';
-import type { Signature } from './role';
+import { angleTo, laySignOwn, signOwn, tellSeconds, toFirstWall, unitOf } from './role';
+import type { Beat, Signature } from './role';
 import { skylordKit, skylordOwn } from './skylord';
 import type { SkylordSeams } from './skylord';
 
@@ -52,6 +55,10 @@ export type DowndraftOwn = {
   x: number;
   y: number;
   dir: number;
+  /** True when this takeoff shows a cone; false where no bearing had the clear approach (l.131). */
+  shown: boolean;
+  /** How far the cone was turned from the rider's bearing, in radians, the short way round; 0: not turned. */
+  turn: number;
   /** True once the rider was outside S3's ring on a tick of this downdraft. */
   outside: boolean;
   /** True once this downdraft was bucked. */
@@ -60,6 +67,69 @@ export type DowndraftOwn = {
 
 export function downdraftOwn(fight: BossFight): DowndraftOwn {
   return signOwn<DowndraftOwn>(fight, BUCK_THE_DOWNDRAFT_KEY);
+}
+
+/**
+ * Never (l.131): "never aims the Sand Downdraft straight into a wall or pillar with less than 2.0 L of clear
+ * approach". The chest at a bearing, where that bearing has the clear approach; null where it has not.
+ * PICK (l.131 names no measure of "straight into"): along the cone's middle line from the chest, the first
+ * wall no nearer than `greatroc.gust_clear_L` and no solid on the line that far. The first wall is the
+ * ring's, or a wall of the map where the ring lies across one (a Walled Courtyard, a Bridge: the role's
+ * `toFirstWall`, contract 3, S3; l.131 says "a wall" and names neither).
+ * PICK (l.131 "a wall or pillar" names no list): every solid the contract gives (solidsOf: the field's solids
+ * and its barriers, the Skylord's fallen blocks among them, which the role raises).
+ * PICK (l.128 "directly ahead of its chest" names no point): the chest is the point of its body's edge on
+ * the bearing's line.
+ */
+function chestAt(state: State, fight: BossFight, body: Enemy, face: number, clearL: number): Vec | null {
+  const u = unitOf(face);
+  const chest: Vec = { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
+  if (toFirstWall(state.field.bounds ?? null, fight.ring!, chest, face) < clearL) return null;
+  if (firstHit(solidsOf(state), chest.x, chest.y, chest.x + u.x * clearL, chest.y + u.y * clearL)) return null;
+  return chest;
+}
+
+/**
+ * HIS RULING (the manager, BUILD-31 item 4 (c), Dec 3, 2026, 12:23 PM MT; l.128 "in one shown direction
+ * directly ahead of its chest", l.131 forbids an aim and does not take the signature away, LR29 looks for a
+ * place first): where the rider's bearing fails l.131 the Roc turns to the bearing nearest his that has the
+ * clear approach, locked and shown; no cone only where no bearing is clear.
+ * How far the cone is turned from the rider's bearing, in radians, and the chest there; null where no bearing
+ * is clear.
+ * PICK (BUILD-31 item 4 (c) "the step of the search is yours"; l.131 names none): the bearings tried are his
+ * own and then a step at a time to either side of it, up to half a turn; the step is the angle the rider's
+ * half width (`rider_body_radius_L`) fills at the clear approach's end (`greatroc.gust_clear_L`), so that no
+ * approach he could ride up lies between two bearings tried.
+ * PICK (two bearings as near, one to each side; BUILD-31 item 4 (c) "the bearing nearest his" names
+ * neither, nor does l.131): the one counted first, toward the greater angle.
+ */
+function turnOf(state: State, fight: BossFight, body: Enemy, his: number, clearL: number, step: number): { turn: number; chest: Vec } | null {
+  const straight = chestAt(state, fight, body, his, clearL);
+  if (straight) return { turn: 0, chest: straight };
+  for (let k = 1; k * step <= PI; k++) {
+    for (const turn of [k * step, -k * step]) {
+      const chest = chestAt(state, fight, body, his + turn, clearL);
+      if (chest) return { turn, chest };
+    }
+  }
+  return null;
+}
+
+/** The two wingbeats (l.128 "beats its vast wings twice in place for `greatroc.gust_s`"), with these marks. */
+function wingbeats(body: Enemy, marks: Beat['marks'], face: number | null, gustS: number): Beat {
+  return {
+    name: BUCK_THE_DOWNDRAFT,
+    marks,
+    clearOf: null,
+    tellS: 0,
+    strikeS: 0,
+    recoveryS: gustS,
+    openS: 0,
+    instead: false,
+    by: body.id,
+    face,
+    helpers: null,
+  };
 }
 
 /** Buck the Downdraft, for the Skylord's role: `skylord(frame, [buckTheDowndraft()])`. */
@@ -71,7 +141,7 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
     key: BUCK_THE_DOWNDRAFT_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: DowndraftOwn & Record<string, Json> = { x: 0, y: 0, dir: 0, outside: false, bucked: false };
+        const own: DowndraftOwn & Record<string, Json> = { x: 0, y: 0, dir: 0, shown: false, turn: 0, outside: false, bucked: false };
         laySignOwn(fight, BUCK_THE_DOWNDRAFT_KEY, own);
       },
 
@@ -83,15 +153,14 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
        * no tell of its own and no strike: the cone warns of nothing. The role still adds the first loop's
        * longer tell to every beat (tellSeconds), so a first loop's downdraft blows that much longer, and may
        * be bucked through it (said to the roles' owner).
-       * PICK (l.128 "in one shown direction directly ahead of its chest" names neither): the direction is
-       * from the Roc toward the rider on the beat's first tick, locked; the chest is the point of its body's
-       * edge on that line.
-       * PICK (l.131 "never aims ... straight into a wall or pillar with less than 2.0 L of clear approach"
-       * does not say what it does instead): with less than `greatroc.gust_clear_L` from the chest to the
-       * ring wall along the cone's middle line, or with a solid on that line nearer than that, there is no
-       * downdraft.
-       * PICK (l.131 "a wall or pillar" names no list): every solid the contract gives (solidsOf: the
-       * field's solids and its barriers, the Skylord's fallen blocks among them, which the role raises).
+       * PICK (l.128 "in one shown direction directly ahead of its chest" names none): the direction is from
+       * the Roc toward the rider on the beat's first tick, where that bearing has the clear approach of
+       * l.131 (`chestAt`); where it has not, the nearest bearing that has (HIS RULING, `turnOf`). Locked.
+       * HIS RULING (BUILD-31 item 4 (d); l.124 "wingbeat takeoff, `greatroc.gust_s`", SOUND.md l.766): with
+       * no cone the takeoff stays whole: the same beat with no mark, the two wingbeats over
+       * `greatroc.gust_s`.
+       * PICK (l.128 names the cone's direction, and BUILD-31 item 4 (d) no facing for a takeoff with no
+       * cone): it faces as it stands.
        */
       beat(state, ctx, fight, body, joint) {
         const clearL = ctx.data.number('greatroc.gust_clear_L');
@@ -99,11 +168,21 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         const own = downdraftOwn(fight);
         own.outside = false;
         own.bucked = false;
-        const face = angleTo(body.pos, state.rider.pos, skylordOwn(fight).aim) + 0;
-        const u = unitOf(face);
-        const chest: Vec = { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
-        if (toRingWall(fight.ring!, chest, face) < clearL) return null;
-        if (firstHit(solidsOf(state), chest.x, chest.y, chest.x + u.x * clearL, chest.y + u.y * clearL)) return null;
+        const gustS = ctx.data.number('greatroc.gust_s');
+        // The takeoff's beat (l.128): the cone hurts nothing, so the beat lays no hazard, the looking of
+        // beats.ts sees none, and this file says it (the seam of beats.ts, rule 2), cone or no cone. A beat
+        // of no danger mark always fits (beat.ts, fits), so it is laid on this tick; `liveAt` is the tick
+        // the wingbeats begin: the beat has no tell but the first loop's longer one, which the role adds.
+        // No line of the data keys it today: the takeoff's boom (game-plan/sound/cues.tsv l.495, B183) is
+        // keyed to the cry's recovery, the role's.
+        sayBeat(ctx, body, BUCK_THE_DOWNDRAFT, 'none', 'tell', body.pos, state.clock.tick + ctx.ticks(tellSeconds(ctx.data, skylordOwn(fight), 0)));
+        const his = angleTo(body.pos, state.rider.pos, skylordOwn(fight).aim) + 0;
+        const aim = turnOf(state, fight, body, his, clearL, ctx.data.number('rider_body_radius_L') / clearL);
+        own.shown = aim !== null;
+        own.turn = aim ? aim.turn : 0;
+        if (!aim) return wingbeats(body, [], null, gustS);
+        const chest = aim.chest;
+        const face = his + aim.turn;
         own.x = chest.x;
         own.y = chest.y;
         own.dir = face;
@@ -116,19 +195,7 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
           dir: face,
           halfAngle: rad(ctx.data.number('greatroc.gust_cone_deg')) / 2,
         };
-        return {
-          name: BUCK_THE_DOWNDRAFT,
-          marks: [{ class: null, shape: cone }],
-          clearOf: null,
-          tellS: 0,
-          strikeS: 0,
-          recoveryS: ctx.data.number('greatroc.gust_s'),
-          openS: 0,
-          instead: false,
-          by: body.id,
-          face,
-          helpers: null,
-        };
+        return wingbeats(body, [{ class: null, shape: cone }], face, gustS);
       },
 
       /**
@@ -139,11 +206,13 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
        * middle than the cry's ring reaches (the kit's S3) on a tick of this downdraft.
        * PICK (l.129 "charges straight up the blowing Sand Downdraft" names no measure): on the tick he comes
        * within reach of the chest, his middle is inside the cone (its edge lines inside).
+       * With no cone there is no downdraft to charge up, and the takeoff stays whole (HIS RULING, BUILD-31
+       * item 4 (d)): no Stall.
        */
       beatTick(state, ctx, fight, body, now) {
         if (now.name !== BUCK_THE_DOWNDRAFT) return null;
         const own = downdraftOwn(fight);
-        if (own.bucked) return null;
+        if (own.bucked || !own.shown) return null;
         const rider = state.rider.pos;
         if (hypot(rider.x - body.pos.x, rider.y - body.pos.y) > skylordKit(ctx.data, LAND).call.radiusL) own.outside = true;
         if (!own.outside) return null;
@@ -155,6 +224,8 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         const turn = atan2(sin(off), cos(off));
         if ((turn < 0 ? -turn : turn) > rad(ctx.data.number('greatroc.gust_cone_deg')) / 2) return null;
         own.bucked = true;
+        // "the takeoff breaks and the 2.0 s Stall opening starts" (game-plan/sound/cues.tsv, B184).
+        sayMoment(ctx, body, 'B184');
         return { openS: ctx.data.number('greatroc.stall_open_s'), coins: 0, skip: 0, slowTo: null };
       },
     },

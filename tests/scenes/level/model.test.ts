@@ -3,18 +3,18 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
-import { rowOf } from '../../../src/scenes/level/table';
+import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
+import { DRAW_TABLE, rowOf, standInCases } from '../../../src/scenes/level/table';
 import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
   trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 
@@ -41,14 +41,23 @@ describe('the model of a level\'s scene', () => {
       const dev = demoScene(aspectOf(name));
       const model = new SceneModel();
       shown(model, dev);
-      const list = copy(model.list(dev.state, 0.5));
+      const all = copy(model.list(dev.state, 0.5));
+      // The striking part of a stand-in's body that winds up is laid apart, over the rider (model.ts, winders):
+      // one such body is in the demo state, in its strike; its part is no body of its own.
+      const parts = all.filter((it) => it.windPart);
+      expect(parts.length).toBe(dev.state.enemies.filter((e) => e.act !== undefined).length);
+      expect(parts.length).toBeGreaterThan(0);
+      for (const part of parts) expect(all.indexOf(part)).toBeGreaterThan(all.findIndex((it) => it.kind === 'rider'));
+      const list = all.filter((it) => !it.windPart);
       expect(list[0]!.kind).toBe('ground');
       for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
       const bodies = list.filter((it) => it.kind === 'enemy');
+      // A body in its tell or its strike lies after the others (model.ts, winds); among each, by y.
+      const winds = (it: DrawItem): number => (it.wind !== 0 ? 1 : 0);
       for (let i = 1; i < bodies.length; i++) {
         const p = bodies[i - 1]!;
         const q = bodies[i]!;
-        expect(q.y > p.y || (q.y === p.y && q.id > p.id)).toBe(true);
+        expect(winds(q) > winds(p) || (winds(q) === winds(p) && (q.y > p.y || (q.y === p.y && q.id > p.id)))).toBe(true);
       }
       // Every kind the scene knows is in the demo state: none is left undrawn by the stills.
       expect(new Set(list.map((it) => it.kind))).toEqual(new Set(ITEM_KINDS));
@@ -62,7 +71,8 @@ describe('the model of a level\'s scene', () => {
     const model = new SceneModel();
     for (let i = 0; i < 3; i++) model.tick(run.dev.state, run.step());
     const state = run.dev.state;
-    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).map((it) => [`${it.kind}:${it.id}`, it]));
+    // By kind and id; a body's status marks by their look too (a body may carry more than one).
+    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).map((it) => [it.kind === 'status' ? `${it.kind}:${it.id}:${it.look}` : `${it.kind}:${it.id}`, it]));
     const zero = at(0);
     const zeroCam = { ...model.camera };
     const one = at(1);
@@ -217,7 +227,22 @@ describe('the model of a level\'s scene', () => {
     const list = copy(model.list(dev.state, 0));
     expect(list.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(FLAG.flash);
     expect(list.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
-    expect(list.find((it) => it.kind === 'spark')!.look).not.toBe(SPARK_GUARD);
+    expect(list.find((it) => it.kind === 'spark')!.look).toBe('');
+    expect(SPARK_LOOKS).toEqual(['', SPARK_GUARD, SPARK_SMITE]);
+
+    // A hit that took the Smite bonus (kit/REQUESTS.md R76): the Smite's spark, with the body's flash as at
+    // every hit; the event's word alone says it (absent and false are no, the RED CONTROL above and here).
+    const sparkOf = (over: Partial<Extract<SimEvent, { type: 'enemyHit' }>>): DrawItem => {
+      const m = new SceneModel();
+      m.tick(dev.state, [{ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos }, ...over }]);
+      return copy(m.list(dev.state, 0)).find((it) => it.kind === 'spark')!;
+    };
+    expect(sparkOf({ smite: false }).look).toBe('');
+    expect(sparkOf({ crit: true }).look).toBe('');
+    expect(sparkOf({ smite: true }).look).toBe(SPARK_SMITE);
+    expect(sparkOf({ smite: true, crit: true }).look).toBe(SPARK_SMITE);
+    // A Smite's hit that a guard halved shows the guard's spark (kinds.ts, SPARK_SMITE, the PICK).
+    expect(sparkOf({ smite: true, guarded: true }).look).toBe(SPARK_GUARD);
 
     // A hit a guard halved: the shield's spark, and no flash of the body (ENEMIES-behaviours.md l.163).
     const guardedHit: SimEvent = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, guarded: true, pos: { ...plain.pos } };
@@ -230,6 +255,17 @@ describe('the model of a level\'s scene', () => {
     // The two sparks are two pictures: the shield's has a ring, the plain one has none.
     const shapes = (it: DrawItem): string[] => { const out: string[] = []; rowOf(it.kind).parts(it, { add: (shape) => { out.push(shape); } }); return out; };
     expect(shapes(guardList.find((it) => it.kind === 'spark')!)).not.toEqual(shapes(list.find((it) => it.kind === 'spark')!));
+    // The Smite's stand-in is a third picture: the plain cross and an upright cross over it, in another colour.
+    const colours = (it: DrawItem): number[] => { const out: number[] = []; rowOf(it.kind).parts(it, { add: (_shape, _x, _y, _sx, _sy, _rot, colour) => { out.push(colour); } }); return out; };
+    const smiteSpark = sparkOf({ smite: true });
+    expect(shapes(smiteSpark).length).toBe(shapes(list.find((it) => it.kind === 'spark')!).length * 2);
+    expect(new Set(colours(smiteSpark))).toEqual(new Set([COLOUR.sparkSmite]));
+    expect(colours(list.find((it) => it.kind === 'spark')!)).not.toContain(COLOUR.sparkSmite);
+    // Each look of a spark stands under one stand-in: the guard's under its own, the plain one and the Smite's
+    // under the weapon's (the Smite's has no line of its own in the list).
+    const [ofWeapon, ofGuard] = DRAW_TABLE.spark.standIns;
+    expect(DRAW_TABLE.spark.standIns.length).toBe(new Set(SPARK_LOOKS.map((look) => look === SPARK_GUARD)).size);
+    expect(SPARK_LOOKS.map((look) => [...standInCases()].filter(([, cases]) => cases.some(([kind, l]) => kind === 'spark' && l === look)).map(([id]) => id))).toEqual(SPARK_LOOKS.map((look) => [look === SPARK_GUARD ? ofGuard : ofWeapon]));
   });
 
   it('runs a tell from the tick the hazard was first seen to the tick it strikes', () => {

@@ -27,23 +27,28 @@ const EM = 'em';
 const DOWN = '180deg'; // CSS: from the top to the foot
 const isPlain = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
-/** A length of the styles in em: a bare 0, or a number with `em`. Null for any other unit (a px is the layout's, not the word's). */
-function emOf(word: string): number | null {
-  const n = Number(word.endsWith(EM) ? word.slice(0, -EM.length) : word);
-  if (!Number.isFinite(n) || (!word.endsWith(EM) && n !== 0)) return null;
+const PX = 'px';
+/** A length of the styles in a unit: a bare 0, or a number with the unit's name. Null for any other unit. */
+function lengthOf(word: string, unit: string): number | null {
+  const n = Number(word.endsWith(unit) ? word.slice(0, -unit.length) : word);
+  if (!Number.isFinite(n) || (!word.endsWith(unit) && n !== 0)) return null;
   return n;
 }
 
-/** `<x> <y> <blur> <colour>` as CSS writes a shadow, its lengths in em. */
-export function shadowOf(css: string): Shadow | null {
+function shadowIn(css: string, unit: string): Shadow | null {
   const colourAt = css.search(/#|rgba?\(/);
   if (colourAt < 0) return null;
   const color = parsePaint(css.slice(colourAt));
-  const lengths = css.slice(0, colourAt).trim().split(/\s+/).map(emOf);
+  const lengths = css.slice(0, colourAt).trim().split(/\s+/).map((word) => lengthOf(word, unit));
   const [dx, dy, blur] = lengths;
   if (color === null || lengths.length !== ['x', 'y', 'blur'].length || dx === null || dy === null || blur === null || dx === undefined || dy === undefined || blur === undefined || blur < 0) return null;
   return { dx, dy, blur, color };
 }
+
+/** `<x> <y> <blur> <colour>` as CSS writes a shadow, its lengths in em (a layered treatment's `base_shadow`: of the word's own size). */
+export const shadowOf = (css: string): Shadow | null => shadowIn(css, EM);
+/** The same with its lengths in px (a one-colour treatment's `shadow`): px of the layout, one layout unit each, not of the window. */
+export const layoutShadowOf = (css: string): Shadow | null => shadowIn(css, PX);
 
 /** The parts of a list CSS parts by commas, a comma inside brackets left alone. */
 function partsOf(list: string): string[] {
@@ -144,6 +149,20 @@ export function treatmentDress(name: string | undefined): Dress | null {
   if (name === undefined || !Object.hasOwn(rows, name)) return null;
   if (!read.has(name)) read.set(name, dressOf(rows[name]));
   return read.get(name)!;
+}
+
+/**
+ * The shadow of a word in a treatment of one colour (a row with no `fill` and a `shadow`; compose.py l.1513,
+ * `text-shadow`), its lengths in layout units; null where the row has a fill, writes none, or one not readable.
+ */
+const shadows = new Map<string, Shadow | null>();
+export function treatmentShadow(name: string | undefined): Shadow | null {
+  if (name === undefined || !Object.hasOwn(rows, name)) return null;
+  if (!shadows.has(name)) {
+    const row = rows[name] as { fill?: unknown; shadow?: unknown } | undefined;
+    shadows.set(name, row !== undefined && row.fill === undefined && typeof row.shadow === 'string' ? layoutShadowOf(row.shadow) : null);
+  }
+  return shadows.get(name)!;
 }
 
 /** The names of the styles' treatments, as written. */

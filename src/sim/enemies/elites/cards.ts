@@ -9,7 +9,8 @@
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
-import type { DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
+import { shapeBox } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 
@@ -25,6 +26,11 @@ export interface Lock {
   vx: number; vy: number;
   /** For a mark that follows a shot (`Mark.ends`): how far that shot's middle went, when a wall ended it short of its length. */
   far?: number;
+  /**
+   * For a card whose rings are clamped to clear ground (`Card.clear`): how far ahead of the rider each ring
+   * lies on his bearing, in the order of `Clear.rings`, written by ./play.ts on the tick of the lock.
+   */
+  at?: number[];
 }
 
 /** How a live mark's shape moves from tick to tick. Kept in `Hazard.own.m`. */
@@ -34,8 +40,9 @@ export type Motion =
   | { k: 'body'; r: number; lead: number; ox: number; oy: number; ux: number; uy: number; len: number }
   /** A head that runs `len` L from (x, y) along (ux, uy) while the mark is live; `back` L of it trails. A shot, a lash. */
   /**
-   * `clip`: the lane ends at the first solid in it ("Clips at solid masonry", l.88). `open` is then the
-   * length that was clear when the mark was laid, written by ./play.ts; absent, the whole `len`.
+   * `clip`: the lane ends at the first wall on its centre line ("Clips at solid masonry", l.88; l.20: never at
+   * a pillar). `open` is then the length that was clear when the mark was laid, written by ./play.ts; absent,
+   * the whole `len`.
    */
   /**
    * `walls`: a shot. It ends at the first boundary wall on its line, and at a solid laid for a time that stops
@@ -50,8 +57,14 @@ export type Motion =
 /** A lane as its card words it: from (x, y) along (ux, uy), `len` L long and `wide` L wide. */
 export interface Line { x: number; y: number; ux: number; uy: number; len: number; wide: number }
 
-/** `line`: the lane of a mark that stands, kept so that ./play.ts can lay it no farther than its first wall. */
-export interface Laid { shape: Shape; motion: Motion; line?: Line }
+/**
+ * `line`: the lane of a rush, a lash or a strip as its card words it, kept so that ./play.ts can lay a strip no
+ * farther than its first wall and can print the card's rectangle (`rect`) beside the shape that hurts. A shot
+ * has none: its line is the ground its disk sweeps.
+ * `shape` is an AnyShape so that a lane may be handed on as the contract's box the day the STAND-IN ends
+ * (`lane` below); today every maker of this file gives a Shape.
+ */
+export interface Laid { shape: AnyShape; motion: Motion; line?: Line }
 
 /** One mark of an act. Times in ticks. `cls` null: a neutral mark that never hurts. */
 export interface Mark {
@@ -115,6 +128,19 @@ export interface Look {
   lock(): Lock;
 }
 
+/**
+ * Rings locked ahead of the rider on his bearing and "clamped to valid clear ground ensuring `EscapeGap`
+ * sideways (2.1 L to another damage shape, 1.63 L to a solid)" (ENEMIES-elites.md l.218; l.224 "always
+ * verifying a clean sideways exit of the same width"): how far ahead the card locks each, in the order of its
+ * marks, each ring's radius, the two widths and the step a ring is moved back by. ./play.ts `clamped`.
+ */
+export interface Clear {
+  rings: { ahead: number; r: number }[];
+  toDamage: number;
+  toSolid: number;
+  step: number;
+}
+
 export interface Summon {
   /** The child's name in the catalogue, in the elite's own land. */
   child: string;
@@ -126,38 +152,45 @@ export interface Summon {
 }
 
 /**
- * The bodies a rally links, as its When line names them: the gaits (the roster's class words) and whether the
- * body is of the caster's own land.
+ * The bodies a rally links, as its When line names them: the gaits (the roster's class words), whether the
+ * body is of the caster's own land, and the bodies the line lists by name.
  */
 export interface Whom {
   /** Null: the line names no gait. */
   gaits: readonly string[] | null;
   ownLand: boolean;
+  /**
+   * The shown names the line lists in its brackets, and no other body is linked; null: the line lists none.
+   * A name no body of the catalogue bears is a child's, as its parent's roster lines name it (./play.ts, `named`).
+   */
+  names: readonly string[] | null;
 }
 
 /** "eligible unlinked walking regular" (l.42): a walker of any land. */
-const WALKERS: Whom = { gaits: ['Walk'], ownLand: false };
+const WALKERS: Whom = { gaits: ['Walk'], ownLand: false, names: null };
 /**
  * "eligible walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)" (l.119): the Weald is the
- * Alpha's own land.
- * PICK (l.119 names three bodies in brackets after "walking or running Weald regular"; the Briarling is a child,
- * which waits on the form `child`): the brackets are read as examples, and the gait and the land decide. To
- * undo: a list of names beside `gaits`.
+ * Alpha's own land, and the brackets are the card's list (the manager's BUILD-31, item 7a: "Pack Snarl links
+ * Briar Thrall, Dire Wolf and Briarling and no other"). The Briarling is a Bramble Pod's child
+ * (ENEMIES-rosters.md l.198, "splits into 3 Briarling children on death"), which the shared rally leaves out
+ * (ENEMIES-behaviours.md l.414, "pets or children") and this card names. The names are held to the data's
+ * When line of the card by tests/sim/enemies/elites/rallies.test.ts.
  */
-const OWN_WALKERS_AND_RUNNERS: Whom = { gaits: ['Walk', 'Run'], ownLand: true };
+const SNARL_PACK: Whom = { gaits: ['Walk', 'Run'], ownLand: true, names: ['Briar Thrall', 'Dire Wolf', 'Briarling'] };
 /**
  * "at least one unlinked mire regular is inside 3.00 L" (l.206, the toll's gate): the mire is the Witch's own
  * land, and the line names no gait. Whom the toll links is `WALKERS` above: "snapshots up to 5 eligible walking
  * regulars inside 3.00 L" (l.206), "up to 5 walking regulars inside 3.00 L gain" (l.209), no land named.
  */
-const OWN_REGULARS: Whom = { gaits: null, ownLand: true };
+const OWN_REGULARS: Whom = { gaits: null, ownLand: true, names: null };
 /**
  * "eligible unlinked walking desert regular" (l.272); "eligible unlinked walking LA8 statue regular" (l.551):
  * the desert and LA8 are each the caster's own land.
- * PICK (l.551 says "statue regular" and the roster names no body a statue by a field; ENEMIES-rosters.md l.900:
- * "every living statue on the terrace"): every regular of LA8 is a statue. To undo: a list of names here.
+ * RULED (the manager's BUILD-32, 2 (f): "`statue regular`: yes to every regular of land 8, with the Marching
+ * Rally's own list kept (l.551; ENEMIES-behaviours.md l.414)"): every regular of LA8 is a statue; the list of
+ * l.414 is `NO_RALLY`, the parent and the gait in play.ts `eligibleNear`.
  */
-const OWN_WALKERS: Whom = { gaits: ['Walk'], ownLand: true };
+const OWN_WALKERS: Whom = { gaits: ['Walk'], ownLand: true, names: null };
 
 export interface Rally {
   /** Whom it links. */
@@ -296,8 +329,14 @@ export interface Card {
   forms: string;
   /** What of the card waits for CONTRACT 3 or for a name of the data. */
   waits: string[];
+  /** Rings locked ahead of the rider that are clamped to clear ground (l.218); absent: the card has none. */
+  clear?: Clear;
   acts: Act[];
-  /** "With clear line of sight" (l.85, l.283): the card begins only while nothing solid stands between the body and the rider. */
+  /**
+   * "With clear line of sight" (l.85, l.283), "centre sightline" (l.140, l.338, l.483), "unobstructed sightline"
+   * (l.404): the card begins only while nothing that would clip its attack stands between the body and the
+   * rider (./play.ts, inSight; the manager's BUILD-31, item 7c).
+   */
   sight: boolean;
   /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
   rest: number;
@@ -366,9 +405,16 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
  * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
  * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
  * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
- * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots"). The corners stay round until a
- * hazard may hold the contract's box (types.ts, "Hazard.shape stays a Shape in this cut"): a round corner cuts
- * the lane short there and never reaches past it. To undo: `lane`.
+ * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots").
+ * STAND-IN (the manager's BUILD-36 of Dec 3, 2026, 4:54 PM MT, "a lane hurts, is checked for a way out and is
+ * painted as its card's rectangle, square at its two ends"; the lead's order of 5:27 PM MT, point 1: "UNTIL I
+ * MAIL THAT THE TABLE READS RIGHT FOR EVERY READER, NO HAZARD THAT HURTS IS LAID AS A BOX ON MAIN ... what
+ * hurts, what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
+ * reaches past neither end of the card (the four corners short) ...; the card's rectangle is carried in the
+ * hazard's mark as a box for the paint"): `lane` is that capsule and `rect` that rectangle. A round corner
+ * cuts the lane short there and never reaches past it, so the paint shows no less than what hurts. To end the
+ * stand-in: `lane` gives `rect`'s box (and a head's part of it), and nothing else of this folder changes
+ * (./play.ts knows a lane by `long`, a capsule or a box). To undo: `lane`.
  * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its front
  * edge is at `to`, and it is never less deep than it is wide, since a round head cannot be.
  * PICK (no card words a lane shorter than it is wide; one cut by a wall may be): such a lane is a round as
@@ -380,6 +426,18 @@ export function lane(x: number, y: number, ux: number, uy: number, len: number, 
   const b = inside(to - r);
   const a = Math.min(inside(from + r), b);
   return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+}
+/**
+ * A lane as its card draws it: the rectangle from its origin to its length, its width across, square at its two
+ * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark` beside the STAND-IN that hurts (`lane`).
+ * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
+ */
+export function rect(l: Line): BoxShape {
+  return shapeBox(l.x, l.y, l.x + l.ux * l.len, l.y + l.uy * l.len, l.wide / 2);
+}
+/** A lane with a head that moves along it (a rush, a lash): the stand-in that is told, and the card's lane. */
+function run(x: number, y: number, ux: number, uy: number, len: number, wide: number): Pick<Laid, 'shape' | 'line'> {
+  return { shape: lane(x, y, ux, uy, len, wide), line: { x, y, ux, uy, len, wide } };
 }
 /**
  * The ground a disk of radius `r` sweeps as its middle goes from `from` to `to` along a line from (x, y):
@@ -400,6 +458,8 @@ function cone(x: number, y: number, ux: number, uy: number, r: number, wholeDeg:
 }
 
 const STAND: Motion = { k: 'stand' };
+/** The places of Mire Grasp's rings in its lock's list (`Lock.at`, `Clear.rings`): the order of its marks. */
+const [RING1, RING2, RING3] = [0, 1, 2] as const;
 
 interface MarkInit {
   form: Form;
@@ -462,6 +522,7 @@ interface CardInit {
   patch?: Patch;
   prop?: Prop;
   trim?: string;
+  clear?: Clear;
 }
 
 /** The ticks of a number of seconds: ctx.ticks. */
@@ -481,6 +542,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
+      ...(c.clear ? { clear: c.clear } : {}),
     });
   };
   /**
@@ -537,7 +599,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: n('reach_L'),
       marks: [mark({
         form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
       })],
     };
   };
@@ -624,7 +686,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       },
       marks: [mark({
         form: 'lash', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L'), r: t.n('trimLaneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L'), r: t.n('trimLaneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
       })],
     }] : [];
     add({
@@ -633,7 +695,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({
           form: 'lash', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')),
-          make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
+          make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
         })],
       }, ...snap],
       when: (look) => (inRange(h, look) ? look.lock() : null),
@@ -656,7 +718,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
         form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
     add({
@@ -669,7 +731,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
     });
     const s = 'Pack Snarl, Alpha Dire Wolf';
-    rallyCard(s, 117, OWN_WALKERS_AND_RUNNERS, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
+    rallyCard(s, 117, SNARL_PACK, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
   }
 
   // 4. Elder Briar Witch (l.130).
@@ -698,7 +760,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: trimCls(h, t), group: 2, tell: ticks(t.n('trimTell_s')), live: ticks(n('travel_s')), make: wand(side, t.n('trimOriginSide_L')) })),
     }] : [];
     add({
-      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging + Hex-Cross Root Glyph', ...(t ? { trim: t.name } : {}),
+      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging + Hex-Cross Root Glyph', sight: true, ...(t ? { trim: t.name } : {}),
       waits: ['the glyph\'s fade (glyphFade_s, l.143): the scene\'s, a hazard holds no phase after live'],
       // "One separately named elite-only Hex-Cross Root Glyph" (l.143): its own name and its own cap.
       // PICK (l.143 "distinct crossed-X ... root glyph ... 0.90 L across" gives one size and no width of an
@@ -799,9 +861,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     });
     const g = 'Mire Grasp, Coven Mire-Witch';
     const m = (k: string): number => eliteNumber(g, k);
-    const ring = (ahead: string, tell: string): Mark => mark({
+    // A ring lies where its lock says (`Lock.at`, the card's distance clamped to clear ground, l.218), and at
+    // the card's own distance on a lock that says none.
+    const ring = (i: number, ahead: string, tell: string): Mark => mark({
       form: 'disk', cls: cls(g), tell: ticks(m(tell)), live: ticks(m('strike_s')),
-      make: (l) => ({ shape: disk(l.ax + l.vx * m(ahead), l.ay + l.vy * m(ahead), m('reach_L')), motion: STAND }),
+      make: (l) => ({ shape: disk(l.ax + l.vx * (l.at?.[i] ?? m(ahead)), l.ay + l.vy * (l.at?.[i] ?? m(ahead)), m('reach_L')), motion: STAND }),
     });
     // "Level 6 veteran trim adds Three-Ring Snare: locks a third staggered 1.35 L Landing ring at W1 onset 2.80 L
     // along the same bearing with a 1.55 s tell ... and a dedicated third 0.14 s Strike impact beat S3b at 1.55 s
@@ -811,14 +875,23 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const t = trimOf(g);
     const third: Mark[] = t ? [mark({
       form: 'disk', cls: t.cls ?? cls(g), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
-      make: (l) => ({ shape: disk(l.ax + l.vx * t.n('trimAlong_L'), l.ay + l.vy * t.n('trimAlong_L'), t.n('trimRing_L')), motion: STAND }),
+      make: (l) => ({ shape: disk(l.ax + l.vx * (l.at?.[RING3] ?? t.n('trimAlong_L')), l.ay + l.vy * (l.at?.[RING3] ?? t.n('trimAlong_L')), t.n('trimRing_L')), motion: STAND }),
     })] : [];
+    // "Clamped to valid clear ground ensuring `EscapeGap` sideways (2.1 L to another damage shape, 1.63 L to a
+    // solid), per LR471 (13) point 11" (l.218): the two widths are the data's by their own names (BALANCE.md,
+    // `EscapeGap` and `way_out_solid_L`).
+    // PICK (l.218 says "clamped" and names no step): a ring is moved back by the plan's own measure of clear
+    // ground, `ClearancePad` (ENEMIES-behaviours.md l.39). To undo: `step`.
+    const clear: Clear = {
+      rings: [{ ahead: m('ahead_L'), r: m('reach_L') }, { ahead: m('ahead2_L'), r: m('reach_L') }, ...(t ? [{ ahead: t.n('trimAlong_L'), r: t.n('trimRing_L') }] : [])],
+      toDamage: settingNumber('EscapeGap'), toSolid: settingNumber('way_out_solid_L'), step: settingNumber('ClearancePad'),
+    };
     // The strike runs from the first ring's beat to the end of the last ring's (l.220, l.221).
     const last = t ? ticks(t.n('trimTell_s')) + ticks(t.n('trimStrike_s')) : ticks(m('tell2_s')) + ticks(m('strike_s'));
     add({
       heading: g, line: 215, form: 'disk', forms: t ? 'disk x3, remote, staggered' : 'disk x2, remote, staggered', ...(t ? { trim: t.name } : {}),
-      waits: ['the rings moved to clear ground (l.218, "clamped"): they are asked their way out where they lock, and the start is held while there is none'],
-      acts: [{ tell: ticks(m('tell_s')), strike: last - ticks(m('tell_s')), rush: 0, marks: [ring('ahead_L', 'tell_s'), ring('ahead2_L', 'tell2_s'), ...third] }],
+      waits: [], clear,
+      acts: [{ tell: ticks(m('tell_s')), strike: last - ticks(m('tell_s')), rush: 0, marks: [ring(RING1, 'ahead_L', 'tell_s'), ring(RING2, 'ahead2_L', 'tell2_s'), ...third] }],
       when: (look) => (inRange(g, look) ? look.lock() : null),
     });
   }
@@ -848,7 +921,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
         form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
     add({
@@ -982,7 +1055,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts.push({ tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0, marks: degs.map((deg) => shard(deg, cls(h), 1, ticks(n('tell_s')))) });
     }
     add({
-      heading: h, line: 336, form: 'shot', forms: t ? `shots x${rays}, a fan in two waves` : `shots x${rays}, a fan`, waits: [], ...(t ? { trim: t.name } : {}),
+      heading: h, line: 336, form: 'shot', forms: t ? `shots x${rays}, a fan in two waves` : `shots x${rays}, a fan`, waits: [], sight: true, ...(t ? { trim: t.name } : {}),
       acts,
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
@@ -1048,7 +1121,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       ];
     }
     add({
-      heading: h, line: 402, form: 'shot', forms: t ? 'shots x3, one after another, then a ring where the third ends' : 'shots x3, one after another', ...(t ? { trim: t.name } : {}),
+      heading: h, line: 402, form: 'shot', forms: t ? 'shots x3, one after another, then a ring where the third ends' : 'shots x3, one after another', sight: true, ...(t ? { trim: t.name } : {}),
       // l.405: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
       rest: ticks(n('gap_s')), from: 'start',
       waits: [],
@@ -1135,7 +1208,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const m = (k: string): number => eliteNumber(v, k);
     const turns = [-m('outer_deg'), -m('inner_deg'), m('inner_deg'), m('outer_deg')].map(radians);
     add({
-      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch',
+      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch', sight: true,
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: turns.map((a) => mark({ form: 'shot', cls: cls(v), group: 1, tell: ticks(m('tell_s')), live: ticks(m('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, m('travel_L'), m('shot_L')); } })),
