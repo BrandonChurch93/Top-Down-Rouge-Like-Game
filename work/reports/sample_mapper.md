@@ -6,6 +6,58 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LORD 5-8 rev 23 (branch agent/lords-58-slabs): the Dawn Archon's R4 Marble Sentence, a slab is the whole square (O526); my rows of OWED rev 98 ruled (Dec 4, 2026, 4:10 PM MT)
+
+THE HAND-IN: origin/agent/lords-58-slabs f6ff4a86d7206a22ca71e091bcbbec30f5c13502. It holds this round's
+head origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by the merge 8b2b8060 (so main a5415529).
+This entry is NOT in that sha: it stands on agent/land-rules-grace, over the grace order's entries, so that
+the report keeps one history and the handed sha cannot meet the enemies' 6fed38f9 (which holds those
+entries) in this file. Over 19c2c122 the handed sha moves three paths of the game, all mine
+(src/sim/boss/lords/archon.ts, src/sim/boss/lords/late.ts, tests/sim/boss/lords/archon-cards.test.ts) and
+this report's entry of 12:01 PM (19e307b0, the same commit the enemies' sha holds).
+
+- THE ORDER (STATED, the lead's mails of 3:20 and 3:27 PM MT): take a row of mine that waits on nothing or
+  a fault a player would see; "O526 (the Marble Sentence's four slabs as squares) is the right thing to
+  take: red first, one sha over 19c2c122, whole run alone".
+- THE FAULT (STATED by the card, ENEMIES-lords.md l.697: "four adjacent 2.25 L square slabs"; MEASURED by
+  the red tests): a slab was the circle inside its square, a PICK made while the contract held no
+  rectangle. The board's middle and every slab's corners hurt nobody. The wait is over: Hazard.shape is an
+  AnyShape and the lords' frame lays a box (MEASURED by reading 19c2c122: types.ts l.786; frame.ts `lay`).
+- RED FIRST, f76f02e8: three new tests of archon-cards.test.ts, MEASURED red, each for its own reason: the
+  slab's four corners (expected 'box', got 'circle'); the hurt at the board's outer corners and beside its
+  middle through the pair's beat (expected true, got false); the rider on a first-pair slab's outer corner
+  through the first beat (expected 1 hit, got 0).
+- THE MEND, f6ff4a86: archon.ts `board` lays each slab as the contract's box of the card's side
+  (geometry.ts `laneBox`, the first lords' builder's, called and not changed). late.ts `firstLegal` takes
+  any shape of the contract (its type alone). The hazard carries no `mark` of its own, as before.
+- EXPECTS OF MY OWN MOVED, with the PICK they pinned: the helper `middles` asserted kind 'circle' and the
+  radius; it reads the box and its two halves. The by-hand test's own model of the board was of circles; it
+  is of squares. No expect of another owner's test is moved.
+- MEASURED, a reading no test asserts (the by-hand test's own line, 432 places by 5 lengths of tell): with
+  circles the diagonal layout was laid 20 times and 868 asks had no layout with room; with squares 32 and
+  1,156. At the card's own tell every place has room in the gate-aligned layout (asserted, green): a
+  knight's way off a square board is longer than off four circles, and only the shortened tells feel it.
+- MEASURED on f6ff4a86, alone (nothing beside it on my machine but one loop that read the log's last word
+  every 20 s): the whole npm test 3:32:06 to 4:09:15 PM MT: 1,047 files passed of 1,047; 16,670 tests:
+  16,572 passed, 6 expected fail, 0 failed, 77 skipped, 15 todo; exit 0. npm run build 4:09:15 to 4:09:38
+  PM MT: exit 0. Before it: tsc 0; tests/sim/boss/lords alone: 64 files, 926 passed, 0 failed.
+- PICKS: none new; one undone (the circle). Raised limits: none. Stored or judged rides moved: none red in
+  the whole run. src/data/MANIFEST.json not moved by me.
+- NOT DONE: a mark of the slab's own (`Hazard.mark`): none is laid, as before; what the scene paints for a
+  box with no mark is not read by me (UNKNOWN). O131 (a lane's round ends): the contract's wait is over, but
+  the lanes' hurt is the frame's capsule by the lead's rule of Dec 3, 5:27 PM MT (geometry.ts l.91 to l.95:
+  the box is the mark, the capsule hurts): the first lords' builder's file and the lead's rule, not mine.
+- MY ROWS, RULED by the lead at 3:27 PM MT (STATED): closed: O822, O986, O548, my part of O563, O1159,
+  O710, O762; not owed: O504; O525 stays open until the ball's keys are painted ("keep the mark in the
+  code"); O444 and O374: no change of the lords' cards, the frame's soft shove (O132) parts them. The proofs
+  went to the mapper by mail at 3:33 PM MT.
+- STATED by the contract's builder (3:28 PM MT): R89's four optional calls of EnemiesModule (landRuleAim,
+  landRuleStart, landRuleCarry, landRuleEnded) are on agent/contract-letters f52fa1bd; "nothing owed now
+  (the lead orders its building)". Not read by me yet.
+- MY DISK: 272 M were free after the checkout of the round's head; I deleted the picture sources
+  (assets-src) of three old copies of the tree outside git (/home/user/workspace/dk-dev, dk-dev2, dk-dev3,
+  of Dec 3; no work of mine in those folders): 3.3 G free before the run.
+
 ## The larger trial landed: revs 20 (keep) and 22 are in main; the grace order rides the enemies' hand-in for the round after (Dec 4, 2026, 2:40 PM MT)
 
 - STATED (the lead's landing mail, 2:39 PM MT): main is a54155291fac91162d53f0ffaf8e611070722d58 since
