@@ -1,0 +1,36 @@
+{
+  "part": "fx-pulse",
+  "pack": "common",
+  "size": {
+    "px": 440.5,
+    "L": 1.75,
+    "pick": "game-plan/BALANCE-build.md l.148: Steel 3, Ironclad, `mutation_steel_ironclad`, its second number: the pulse's radius, 1.75 L. The number is the second of a tuple, which no single setting holds; 440.5 px is the radius of the brightest round cut.py MEASURED on the take (pieces/index.json, radiusPx). tests/world/effects/keys.test.ts reads both and fails if either parts from this line."
+  },
+  "anchor": [
+    458.0,
+    458.0
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "crescent-1",
+      "file": "pieces/crescent-1.png",
+      "from": "original/t1_pulse.png"
+    },
+    {
+      "name": "crescent-2",
+      "file": "pieces/crescent-2.png",
+      "from": "original/t1_pulse.png"
+    },
+    {
+      "name": "crescent-3",
+      "file": "pieces/crescent-3.png",
+      "from": "original/t1_pulse.png"
+    },
+    {
+      "name": "crescent-4",
+      "file": "pieces/crescent-4.png",
+      "from": "original/t1_pulse.png"
+    }
+  ]
+}

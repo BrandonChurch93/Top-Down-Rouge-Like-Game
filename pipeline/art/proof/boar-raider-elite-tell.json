@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider elite\" --replay replays/la1-1-none-seed-3.json --teller elite --forms regular,event,helper,elite --to 230",
-  "tree": "2d08091f4a53ea6752020343c5ad91f28a2e30aa",
-  "head": "2d08091f4a53ea6752020343c5ad91f28a2e30aa",
+  "tree": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
+  "head": "d2ba4593cf997eaef2b19a5d1647a55d117ab14d",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -14,7 +14,7 @@
   "ride": {
     "actsOfTheForm": 2,
     "replay": "replays/la1-1-none-seed-3.json",
-    "sha256": "38fdff1f9e97541d5b5d7d98ea8284c3978276764839107e4e47b5a9bfab6b82",
+    "sha256": "2ed82ea83e5fbf2bb5d2bdd32d7d923d98b9b307d61bd915323351c221077846",
     "steps": 13429,
     "checkpoints": {
       "passed": 40,
@@ -128,29 +128,47 @@
     ]
   },
   "walker": {
-    "id": 907,
+    "id": 900,
     "form": "regular",
     "state": null,
     "stateSince": null,
     "until": null,
     "card": null,
-    "x": -1.9712666078354035,
-    "y": -11.677075046306157,
+    "x": -1.781880454361176,
+    "y": -16.100226887024064,
     "size": 0.2,
     "facing": -1,
-    "px": 1025.3523978728065,
-    "py": 848.9494189153104,
+    "px": 1040.5032901507448,
+    "py": 495.0972716578778,
     "rPx": 16,
     "share": null,
     "frames": [
       "body-common/shadow",
-      "body-la1-boar-raider/move-2",
-      "body-la1-boar-raider/edge-move-2"
+      "body-la1-boar-raider/move-1",
+      "body-la1-boar-raider/edge-move-1"
     ]
   },
+  "walkersMeasured": [
+    {
+      "id": 907,
+      "px": 1555
+    },
+    {
+      "id": 900,
+      "px": 1770
+    },
+    {
+      "id": 897,
+      "px": 1568
+    },
+    {
+      "id": 902,
+      "px": 1536
+    }
+  ],
   "file": "pipeline/art/proof/Dusk Knight - Boar Raider elite in a tell beside one walking through the door, seed 3 tick 11637 - 1920x1080.png",
-  "bytes": 5297363,
-  "sha256": "3820c646f5bc615c5ba40064738f94da9592f518fd0aba9ade6423e3c7221a5b",
+  "bytes": 5298209,
+  "sha256": "2f51d0b43e04e78c7a2cd3a0fd5c59374214b0058fae3e7e69b310f7cd1cb576",
   "outside": 0,
   "errors": [],
   "drawn": {
@@ -158,33 +176,33 @@
     "teller": {
       "box": [
         1126,
-        569,
+        566,
         1232,
         702
       ],
-      "pixels": 8629
+      "pixels": 8793
     },
     "walker": {
       "box": [
-        1005,
-        803,
-        1049,
-        854
+        1020,
+        447,
+        1064,
+        501
       ],
-      "pixels": 1555
+      "pixels": 1770
     },
     "cuts": [
       [
         1024,
-        480,
+        479,
         1334,
-        790
+        789
       ],
       [
-        872,
-        673,
-        1182,
-        983
+        887,
+        319,
+        1197,
+        629
       ]
     ],
     "side": 310,

@@ -1,0 +1,726 @@
+{
+  "part": "body-la3-giant-marsh-leech",
+  "pack": "la3",
+  "size": {
+    "px": 492,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.240: Giant, drawn length 1.85 L, and no setting holds it; 492 px is the Giant Marsh Leech's length, nose to tail tip, in the reference pose (the kept look, passed-in/look-giant-marsh-leech-crop.png, asked again as the first figure of every sheet) as original/t1_move.png paints it, to which build.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    512,
+    740
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "pace-1",
+      "file": "keys/pace-1.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "pace-2",
+      "file": "keys/pace-2.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "pace-3",
+      "file": "keys/pace-3.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-3",
+      "file": "keys/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "open-2",
+      "file": "keys/open-2.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "cutin-tell-1",
+      "file": "keys/cutin-tell-1.png",
+      "from": "original/t1_cutintella.png"
+    },
+    {
+      "name": "cutin-tell-2",
+      "file": "keys/cutin-tell-2.png",
+      "from": "original/t1_cutintella.png"
+    },
+    {
+      "name": "cutin-tell-3",
+      "file": "keys/cutin-tell-3.png",
+      "from": "original/t1_cutintellb.png"
+    },
+    {
+      "name": "cutin-tell-4",
+      "file": "keys/cutin-tell-4.png",
+      "from": "original/t1_cutintellb.png"
+    },
+    {
+      "name": "cutin-strike-1",
+      "file": "keys/cutin-strike-1.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "cutin-strike-2",
+      "file": "keys/cutin-strike-2.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "cutin-strike-3",
+      "file": "keys/cutin-strike-3.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "cutin-recovery-1",
+      "file": "keys/cutin-recovery-1.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "cutin-recovery-2",
+      "file": "keys/cutin-recovery-2.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "cutin-recovery-3",
+      "file": "keys/cutin-recovery-3.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "pounce-tell-1",
+      "file": "keys/pounce-tell-1.png",
+      "from": "original/t1_pouncetella.png"
+    },
+    {
+      "name": "pounce-tell-2",
+      "file": "keys/pounce-tell-2.png",
+      "from": "original/t1_pouncetella.png"
+    },
+    {
+      "name": "pounce-tell-3",
+      "file": "keys/pounce-tell-3.png",
+      "from": "original/t1_pouncetellb.png"
+    },
+    {
+      "name": "pounce-tell-4",
+      "file": "keys/pounce-tell-4.png",
+      "from": "original/t1_pouncetellb.png"
+    },
+    {
+      "name": "pounce-strike-1",
+      "file": "keys/pounce-strike-1.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "pounce-strike-2",
+      "file": "keys/pounce-strike-2.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "pounce-strike-3",
+      "file": "keys/pounce-strike-3.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "pounce-travel-1",
+      "file": "keys/pounce-travel-1.png",
+      "from": "original/t1_pouncetravel.png"
+    },
+    {
+      "name": "pounce-crouch-1",
+      "file": "keys/pounce-crouch-1.png",
+      "from": "original/t1_pouncetravel.png"
+    },
+    {
+      "name": "pounce-recovery-1",
+      "file": "keys/pounce-recovery-1.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "pounce-recovery-2",
+      "file": "keys/pounce-recovery-2.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "pounce-recovery-3",
+      "file": "keys/pounce-recovery-3.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-pace-1",
+      "file": "edge/pace-1.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "edge-pace-2",
+      "file": "edge/pace-2.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "edge-pace-3",
+      "file": "edge/pace-3.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-3",
+      "file": "edge/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "edge-open-2",
+      "file": "edge/open-2.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-cutin-tell-1",
+      "file": "edge/cutin-tell-1.png",
+      "from": "original/t1_cutintella.png"
+    },
+    {
+      "name": "edge-cutin-tell-2",
+      "file": "edge/cutin-tell-2.png",
+      "from": "original/t1_cutintella.png"
+    },
+    {
+      "name": "edge-cutin-tell-3",
+      "file": "edge/cutin-tell-3.png",
+      "from": "original/t1_cutintellb.png"
+    },
+    {
+      "name": "edge-cutin-tell-4",
+      "file": "edge/cutin-tell-4.png",
+      "from": "original/t1_cutintellb.png"
+    },
+    {
+      "name": "edge-cutin-strike-1",
+      "file": "edge/cutin-strike-1.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "edge-cutin-strike-2",
+      "file": "edge/cutin-strike-2.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "edge-cutin-strike-3",
+      "file": "edge/cutin-strike-3.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "edge-cutin-recovery-1",
+      "file": "edge/cutin-recovery-1.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "edge-cutin-recovery-2",
+      "file": "edge/cutin-recovery-2.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "edge-cutin-recovery-3",
+      "file": "edge/cutin-recovery-3.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "edge-pounce-tell-1",
+      "file": "edge/pounce-tell-1.png",
+      "from": "original/t1_pouncetella.png"
+    },
+    {
+      "name": "edge-pounce-tell-2",
+      "file": "edge/pounce-tell-2.png",
+      "from": "original/t1_pouncetella.png"
+    },
+    {
+      "name": "edge-pounce-tell-3",
+      "file": "edge/pounce-tell-3.png",
+      "from": "original/t1_pouncetellb.png"
+    },
+    {
+      "name": "edge-pounce-tell-4",
+      "file": "edge/pounce-tell-4.png",
+      "from": "original/t1_pouncetellb.png"
+    },
+    {
+      "name": "edge-pounce-strike-1",
+      "file": "edge/pounce-strike-1.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "edge-pounce-strike-2",
+      "file": "edge/pounce-strike-2.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "edge-pounce-strike-3",
+      "file": "edge/pounce-strike-3.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "edge-pounce-travel-1",
+      "file": "edge/pounce-travel-1.png",
+      "from": "original/t1_pouncetravel.png"
+    },
+    {
+      "name": "edge-pounce-crouch-1",
+      "file": "edge/pounce-crouch-1.png",
+      "from": "original/t1_pouncetravel.png"
+    },
+    {
+      "name": "edge-pounce-recovery-1",
+      "file": "edge/pounce-recovery-1.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "edge-pounce-recovery-2",
+      "file": "edge/pounce-recovery-2.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "edge-pounce-recovery-3",
+      "file": "edge/pounce-recovery-3.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-move-1",
+      "file": "flash/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-2",
+      "file": "flash/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-3",
+      "file": "flash/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-pace-1",
+      "file": "flash/pace-1.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "flash-pace-2",
+      "file": "flash/pace-2.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "flash-pace-3",
+      "file": "flash/pace-3.png",
+      "from": "original/t1_pace.png"
+    },
+    {
+      "name": "flash-entry-1",
+      "file": "flash/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-2",
+      "file": "flash/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-3",
+      "file": "flash/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-rest-1",
+      "file": "flash/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-rest-2",
+      "file": "flash/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-rest-3",
+      "file": "flash/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-open-1",
+      "file": "flash/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "flash-open-2",
+      "file": "flash/open-2.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "flash-flinch-1",
+      "file": "flash/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flash-flinch-2",
+      "file": "flash/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flash-flinch-3",
+      "file": "flash/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flash-cutin-tell-1",
+      "file": "flash/cutin-tell-1.png",
+      "from": "original/t1_cutintella.png"
+    },
+    {
+      "name": "flash-cutin-tell-2",
+      "file": "flash/cutin-tell-2.png",
+      "from": "original/t1_cutintella.png"
+    },
+    {
+      "name": "flash-cutin-tell-3",
+      "file": "flash/cutin-tell-3.png",
+      "from": "original/t1_cutintellb.png"
+    },
+    {
+      "name": "flash-cutin-tell-4",
+      "file": "flash/cutin-tell-4.png",
+      "from": "original/t1_cutintellb.png"
+    },
+    {
+      "name": "flash-cutin-strike-1",
+      "file": "flash/cutin-strike-1.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "flash-cutin-strike-2",
+      "file": "flash/cutin-strike-2.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "flash-cutin-strike-3",
+      "file": "flash/cutin-strike-3.png",
+      "from": "original/t1_cutinstrike.png"
+    },
+    {
+      "name": "flash-cutin-recovery-1",
+      "file": "flash/cutin-recovery-1.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "flash-cutin-recovery-2",
+      "file": "flash/cutin-recovery-2.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "flash-cutin-recovery-3",
+      "file": "flash/cutin-recovery-3.png",
+      "from": "original/t1_cutinrecovery.png"
+    },
+    {
+      "name": "flash-pounce-tell-1",
+      "file": "flash/pounce-tell-1.png",
+      "from": "original/t1_pouncetella.png"
+    },
+    {
+      "name": "flash-pounce-tell-2",
+      "file": "flash/pounce-tell-2.png",
+      "from": "original/t1_pouncetella.png"
+    },
+    {
+      "name": "flash-pounce-tell-3",
+      "file": "flash/pounce-tell-3.png",
+      "from": "original/t1_pouncetellb.png"
+    },
+    {
+      "name": "flash-pounce-tell-4",
+      "file": "flash/pounce-tell-4.png",
+      "from": "original/t1_pouncetellb.png"
+    },
+    {
+      "name": "flash-pounce-strike-1",
+      "file": "flash/pounce-strike-1.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "flash-pounce-strike-2",
+      "file": "flash/pounce-strike-2.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "flash-pounce-strike-3",
+      "file": "flash/pounce-strike-3.png",
+      "from": "original/t1_pouncestrike.png"
+    },
+    {
+      "name": "flash-pounce-travel-1",
+      "file": "flash/pounce-travel-1.png",
+      "from": "original/t1_pouncetravel.png"
+    },
+    {
+      "name": "flash-pounce-crouch-1",
+      "file": "flash/pounce-crouch-1.png",
+      "from": "original/t1_pouncetravel.png"
+    },
+    {
+      "name": "flash-pounce-recovery-1",
+      "file": "flash/pounce-recovery-1.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "flash-pounce-recovery-2",
+      "file": "flash/pounce-recovery-2.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "flash-pounce-recovery-3",
+      "file": "flash/pounce-recovery-3.png",
+      "from": "original/t1_pouncerecovery.png"
+    },
+    {
+      "name": "flash-death-1",
+      "file": "flash/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-2",
+      "file": "flash/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-3",
+      "file": "flash/death-3.png",
+      "from": "original/t1_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la3_giant_marsh_leech",
+      "form": "giant",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3"
+        ],
+        "pace": [
+          "pace-1",
+          "pace-2",
+          "pace-3"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2",
+          "rest-3"
+        ],
+        "open": [
+          "open-1",
+          "open-2"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "cutin-tell": [
+          "cutin-tell-1",
+          "cutin-tell-2",
+          "cutin-tell-3",
+          "cutin-tell-4"
+        ],
+        "cutin-strike": [
+          "cutin-strike-1",
+          "cutin-strike-2",
+          "cutin-strike-3"
+        ],
+        "cutin-recovery": [
+          "cutin-recovery-1",
+          "cutin-recovery-2",
+          "cutin-recovery-3"
+        ],
+        "pounce-tell": [
+          "pounce-tell-1",
+          "pounce-tell-2",
+          "pounce-tell-3",
+          "pounce-tell-4"
+        ],
+        "pounce-strike": [
+          "pounce-strike-1",
+          "pounce-strike-2",
+          "pounce-strike-3"
+        ],
+        "pounce-travel": [
+          "pounce-travel-1"
+        ],
+        "pounce-crouch": [
+          "pounce-crouch-1"
+        ],
+        "pounce-recovery": [
+          "pounce-recovery-1",
+          "pounce-recovery-2",
+          "pounce-recovery-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}
