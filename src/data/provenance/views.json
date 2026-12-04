@@ -13825,6 +13825,37 @@
     "how": "the setting's text; the length of a list is the minutes its label names",
     "line": 975
   },
+  "hitFlashMostPerS": {
+    "file": "game-plan/BALANCE-feel.md",
+    "how": "one count in a second for each word the row of the setting flashing gives in code marks: the number of the plan's words the where table names for it, or none where the plan's own words for that word say so",
+    "line": 466,
+    "setting": {
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 466,
+      "name": "flashing"
+    },
+    "where": "pipeline/hit-flash-most.where.tsv",
+    "words": {
+      "off": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "none: the plan's words \"`off` removes all flashes\" on a line of the setting's own",
+        "line": 36,
+        "words": "removes all flashes"
+      },
+      "on": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the number of the plan's words named flashes_max_per_s: the plan's words \"avoid ><n> flashes/s over\" (pipeline/views.where.tsv line 130)",
+        "line": 353,
+        "prose": "flashes_max_per_s"
+      },
+      "reduced": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the number of the plan's words named flash_vignette_pulse_max_per_s: the plan's words \"boss warning edge vignette pulse (up to <n>/s)\" (pipeline/views.where.tsv line 67)",
+        "line": 96,
+        "prose": "flash_vignette_pulse_max_per_s"
+      }
+    }
+  },
   "inheritedAttacks": {
     "cards": {
       "Giant Ram, inherited giant Telegraphed Charger move": {
@@ -15340,6 +15371,12 @@
         "how": "the plan's words \"boss warning edge vignette pulse (up to <n>/s)\" (pipeline/views.where.tsv line 67)",
         "line": 96,
         "words": "boss warning edge vignette pulse (up to 1/s)"
+      },
+      "flashes_max_per_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"avoid ><n> flashes/s over\" (pipeline/views.where.tsv line 130)",
+        "line": 353,
+        "words": "avoid >3 flashes/s over"
       },
       "front_surround_min_px": {
         "file": "game-plan/GAME-PLAN-settings.md",

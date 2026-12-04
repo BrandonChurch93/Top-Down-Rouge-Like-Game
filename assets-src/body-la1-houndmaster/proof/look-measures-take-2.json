@@ -1,0 +1,73 @@
+{
+ "take": "original/t2_look.png",
+ "takeSha256": "ee98c71648b50b555b029c5da83c0791528c9a937963c1ad38a2cbe1cc667ab3",
+ "tree": "TREE: d2eee4e2e89a24305d944c8b353d498665420c48, with 6 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 1.35,
+ "still": {
+  "file": "out/work/family/fight0-wide-item.png",
+  "sha256": "a978a926f62c3c8c33f3ead3c6e37f607e2f429634102c5a49c780bf3d334b2a",
+  "replay": "la1-1-none-seed-0",
+  "tick": 18339
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    198,
+    703
+   ],
+   "luminance": 0.2686728556897943
+  },
+  "darkest": {
+   "atPx": [
+    825,
+    736
+   ],
+   "luminance": 0.19755005351417732
+  }
+ },
+ "cutsSearched": 457,
+ "sizes": {
+  "the game's still": {
+   "pxPerL": 64.91815476190476,
+   "planPx": 87.6,
+   "approvedPx": 88,
+   "cellPx": 131,
+   "takePx": [
+    [
+     89,
+     88
+    ],
+    [
+     82,
+     85
+    ],
+    [
+     97,
+     83
+    ]
+   ]
+  },
+  "the pack": {
+   "pxPerL": 98.534446,
+   "planPx": 133.0,
+   "approvedPx": 133,
+   "cellPx": 200,
+   "takePx": [
+    [
+     136,
+     133
+    ],
+    [
+     124,
+     128
+    ],
+    [
+     147,
+     125
+    ]
+   ]
+  }
+ },
+ "sheet": "Dusk Knight - Work In Progress - Houndmaster look between his attacks, take 2, at the game size on land 1's painted floor beside EN3-2, 100 percent and 300 - 1622x1932.jpg",
+ "bytes": 892853
+}

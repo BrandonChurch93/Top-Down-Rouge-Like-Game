@@ -27,7 +27,7 @@ import * as sceneKinds from '../../../../src/scenes/level/kinds';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
 import type { WorldItem } from '../../../../src/contracts/world';
-import { ANY, enter, install, lookFor, packOf, paint } from '../../../../src/world/index';
+import { ANY, enter, install, lookFor, packOf, paint, register, unregister } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudRowShare, hudTopShareOf } from '../../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../../src/ui/window-rule';
@@ -36,6 +36,8 @@ import type { WallSide } from '../../../../src/world/floors/walls';
 
 /** The plan's word for the walled square (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
 const COURTYARD = 'Walled Courtyard';
+/** The plan's word for the map that is open along x and walled above and below (GAME-PLAN-systems.md l.443, l.450; BALANCE-feel.md l.306). */
+const BRIDGE = 'Bridge';
 /** The part of the working pictures (assets-src/walls-la1/part.json, in the land's pack since BUILD-47). */
 const WALLS_PART = 'walls-la1';
 
@@ -55,12 +57,12 @@ function sceneWalls(): SceneWalls {
   return k as SceneWalls;
 }
 
-/** The number of the first level whose map shape is the Courtyard, from the plan's table. */
-function firstCourtyard(): number {
+/** The number of the first level whose map shape is `shape` (the Courtyard, the Bridge), from the plan's table. */
+function firstOfShape(shape: string): number {
   const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'));
   if (!table) throw new Error('the plan has no table of the map shapes (GAME-PLAN-systems.md, How the ten levels differ)');
-  const row = table.rows.find((r) => r[table.header.indexOf('Map shape')] === COURTYARD);
-  if (!row) throw new Error(`the plan's table of the map shapes has no ${COURTYARD}`);
+  const row = table.rows.find((r) => r[table.header.indexOf('Map shape')] === shape);
+  if (!row) throw new Error(`the plan's table of the map shapes has no ${shape}`);
   return Number(row[table.header.indexOf('Level')]);
 }
 
@@ -118,11 +120,11 @@ function composedShares(): { strip: number; row: number } {
 
 const wallsDev = {
   width, height,
-  /** Start a run of the real rules at the first land's first Walled Courtyard, in this window's view. */
-  startRun(row: string, seed: number): { level: string; view: { w: number; h: number }; bounds: Bounds } {
+  /** Start a run of the real rules at the first land's first Walled Courtyard (`bridge`: its first Bridge), in this window's view. */
+  startRun(row: string, seed: number, bridge = false): { level: string; view: { w: number; h: number }; bounds: Bounds } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     sceneWalls();
-    const level = levelId({ land: levels[0]!.number, level: firstCourtyard() });
+    const level = levelId({ land: levels[0]!.number, level: firstOfShape(bridge ? BRIDGE : COURTYARD) });
     run = createSim({ ...firstRideStart(), level, view: viewOf(width / height, undefined, composedShares().strip) }, seed, row as CapRowName, buildModules());
     shown = null;
     scene.reset();
@@ -135,13 +137,27 @@ const wallsDev = {
    * lengths and the seconds are the rider's way, no number of the game.
    */
   rideToCorner(inX: number, inY: number, nearL: number, seconds: number, right = false, lower = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
-    const sim = need();
     const b = ground();
     const edge = right ? b.x1 : b.x0;
     const bound = lower ? b.y1 : b.y0;
     if (edge === null || bound === null) throw new Error('the legal ground has no such corner');
+    return wallsDev.rideTo({ x: right ? edge - inX : edge + inX, y: lower ? bound - inY : bound + inY }, nearL, seconds);
+  },
+  /**
+   * The Bridge's ride (its ground is open along x: Bounds, null): from where the knight stands `alongX` L
+   * along the way and to `inY` L inside the upper wall (`lower`: the lower wall). The lengths are the
+   * rider's way, no number of the game.
+   */
+  rideAlong(alongX: number, inY: number, nearL: number, seconds: number, lower = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+    const b = ground();
+    const bound = lower ? b.y1 : b.y0;
+    if (bound === null) throw new Error('the legal ground has no such wall');
+    return wallsDev.rideTo({ x: need().state.rider.pos.x + alongX, y: lower ? bound - inY : bound + inY }, nearL, seconds);
+  },
+  /** Ride toward `goal` until the knight is `nearL` from it or `seconds` of the rules' clock are over. */
+  rideTo(goal: { x: number; y: number }, nearL: number, seconds: number): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+    const sim = need();
     const hz = settingNumber('sim_step_hz');
-    const goal = { x: right ? edge - inX : edge + inX, y: lower ? bound - inY : bound + inY };
     let end = 'stepCap';
     for (let steps = 0; steps < 2 * seconds * hz; steps++) {
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
@@ -224,6 +240,77 @@ const wallsDev = {
     });
     const stood = await enter(pack, base);
     return { stood, wall: lookFor('solid', names.MAP_WALL, '') !== null };
+  },
+  /**
+   * A STAND-IN OF THIS PAGE for a fill the scene does not hold yet (the floors' ask of Dec 4, 2026, for
+   * kit/REQUESTS.md: the ground's item carries the legal ground as a wall's item does): from now the game's
+   * painter of this level's ground is handed its item with the state's own `field.bounds` on it, and nothing
+   * else of the item is changed. What it then lays is read back from the DRAWN picture alone. After `world`.
+   */
+  deck(): { ground: boolean; bounds: Bounds } {
+    const level = levelId(need().state.meta.level);
+    const land = level.split('.')[0] ?? '';
+    const game = lookFor('ground', land, '');
+    if (game !== null) paint(packOf(level), 'ground', land, ANY, (item, sink) => game({ ...item, bounds: need().state.field.bounds } as WorldItem, sink));
+    return { ground: game !== null, bounds: { ...ground() } };
+  },
+  /**
+   * The gates of the rules as the scene lists them at this picture (the scene's word of Dec 4, 2026, 10:13 AM MT:
+   * each an item of its own, kind `solid`, look `gate`): one picture is drawn with a painter of this page named
+   * for them that lays nothing and writes down what it was handed; then the register is as it was. Read only.
+   */
+  gatesListed(): { x: number; y: number; x2: number; y2: number; size: number; id: number }[] {
+    const before = lookFor('solid', 'gate', '');
+    const got: { x: number; y: number; x2: number; y2: number; size: number; id: number }[] = [];
+    register('solid', 'gate', ANY, (item) => { got.push({ x: item.x, y: item.y, x2: item.x2, y2: item.y2, size: item.size, id: item.id }); });
+    scene.draw(shown ?? need().state, 1);
+    if (before !== null) register('solid', 'gate', ANY, before); else unregister('solid', 'gate', ANY);
+    return got;
+  },
+  /** Stand for `seconds` of the rules' clock (no steer; an open reward answered as on the ride): what the knight's arms fell drops where it fell. */
+  stand(seconds: number): { clockS: number; tick: number; gems: number; pickups: number; enemies: number } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    const until = sim.state.clock.tick + seconds * hz;
+    for (let steps = 0; steps < 2 * seconds * hz && sim.state.clock.tick < until && sim.state.run.end === null; steps++) {
+      const report = sim.step(overlayInputs(sim.state) ?? [{ type: 'steer', x: 0, y: 0 }]);
+      scene.tick(sim.state, report.events);
+    }
+    shown = null;
+    return { clockS: sim.state.clock.tick / hz, tick: sim.state.clock.tick, gems: sim.state.field.gems.length, pickups: sim.state.field.pickups.length, enemies: sim.state.enemies.length };
+  },
+  /** What lies and stands on the ground at this tick, by the rules' own state: gems, gold, pickups and bodies. Read only. */
+  thingsNow(): { rider: { x: number; y: number }; gems: { x: number; y: number; tier: number }[]; coins: { x: number; y: number }[]; pickups: { x: number; y: number; kind: string }[]; bodies: { x: number; y: number; body: string; radius: number }[] } {
+    const st = need().state;
+    return {
+      rider: { x: st.rider.pos.x, y: st.rider.pos.y },
+      gems: st.field.gems.map((g) => ({ x: g.pos.x, y: g.pos.y, tier: g.tier })),
+      coins: st.field.coins.map((c) => ({ x: c.pos.x, y: c.pos.y })),
+      pickups: st.field.pickups.map((q) => ({ x: q.pos.x, y: q.pos.y, kind: q.kind })),
+      bodies: st.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y, body: String(e.body), radius: e.radius })),
+    };
+  },
+  /**
+   * STAND-INS OF THIS PAGE, for a sheet that must show a gem and a pickup at named places on a ground: the scene
+   * is shown a COPY of the state that holds these gems and pickups beside the run's own (the rules' state is
+   * not touched, and nothing here is a rule: a stand-in gem holds no experience the rules would count). They
+   * are drawn by the game's own painters. Where they stand in the picture is read back from the DRAWN picture
+   * alone (the still with them against the still without). `false` takes them away again.
+   */
+  things(lay: { gems: { x: number; y: number; tier: number }[]; pickups: { x: number; y: number; kind: string }[] } | false): number {
+    const st = need().state;
+    if (lay === false) { shown = null; scene.tick(st, []); return 0; }
+    const top = Math.max(0, ...st.field.gems.map((g) => g.id), ...st.field.pickups.map((q) => q.id), ...st.enemies.map((e) => e.id));
+    const gems = lay.gems.map((g, i) => ({ id: top + 1 + i, pos: { x: g.x, y: g.y }, xp: 0, tier: g.tier }));
+    const pickups = lay.pickups.map((q, i) => ({ id: top + 1 + gems.length + i, pos: { x: q.x, y: q.y }, kind: q.kind, amount: 0 }));
+    shown = { ...st, field: { ...st.field, gems: [...st.field.gems, ...gems], pickups: [...st.field.pickups, ...pickups] } } as State;
+    scene.tick(shown, []);
+    return gems.length + pickups.length;
+  },
+  /** The view the next picture is drawn in (the held one, else the run's own): its middle and its size in L. Read only. */
+  viewNow(): { x: number; y: number; w: number; h: number } {
+    const v = (shown ?? need().state).view;
+    return { x: v.x, y: v.y, w: v.w, h: v.h };
   },
   /** One picture on the canvas; what the scene's view counted for it. */
   show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[]; walls: number; carried: number } {

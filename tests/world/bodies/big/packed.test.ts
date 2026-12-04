@@ -1,0 +1,59 @@
+// A big body the game names has its frames in the pack on disk. The door (src/world/index.ts, `stand`)
+// registers every line named for a pack that stands, and a painter whose frames no pack holds lays nothing
+// (src/world/sheets/pack.ts, `lay`): such a body would not be seen at play. So a line whose pack is on the
+// game's list while its frames are not in that pack waits (WAITING, src/world/bodies/big/index.ts) and this
+// file fails where one does not.
+import { describe, expect, it, vi } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { BODIES, LINES, WAITING } from '../../../../src/world/bodies/big/index';
+
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of Dec 4, 1:22 AM MT:
+ * at least 60,000 ms for a test that reads a pack). It is a limit of the machine's time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+const ROOT = join(__dirname, '../../../..');
+const read = <T>(file: string): T => JSON.parse(readFileSync(join(ROOT, file), 'utf8')) as T;
+const KEYS = read<{ parts: Record<string, { pack: string; look: string; form: string }> }>('src/world/bodies/big/keys.json').parts;
+const ON_DISK = read<{ packs: string[] }>('src/world/sheets/packs.json').packs;
+const partOf = (look: string, form: string): string | undefined => Object.keys(KEYS).find((p) => KEYS[p]!.look === look && KEYS[p]!.form === form);
+const packFrames = new Map<string, Set<string>>();
+function framesOf(pack: string): Set<string> | null {
+  if (!ON_DISK.includes(pack)) return null;
+  const file = `public/assets/${pack}/pack.json`;
+  if (!existsSync(join(ROOT, file))) return null;
+  let held = packFrames.get(pack);
+  if (!held) { held = new Set(Object.keys(read<{ frames: Record<string, unknown> }>(file).frames)); packFrames.set(pack, held); }
+  return held;
+}
+const partFrames = (part: string): string[] => read<{ frames: { name: string }[] }>(`assets-src/${part}/part.json`).frames.map((f) => `${part}/${f.name}`);
+
+describe('the big bodies the game names and the packs on disk', () => {
+  it('knows the part of every line by its look and form', () => {
+    for (const l of LINES) expect(partOf(l.look, l.form), l.look).toBeDefined();
+  });
+
+  it('names no line whose pack is on the game\'s list and does not hold every frame of its part', () => {
+    const lacking: string[] = [];
+    let read = 0;
+    for (const l of BODIES) {
+      const held = framesOf(l.pack);
+      if (!held) continue; // the door never asks for a pack that is not on the list: the stand-in shows
+      read += 1;
+      const missing = partFrames(partOf(l.look, l.form)!).filter((f) => !held.has(f));
+      if (missing.length) lacking.push(`${l.look} (${l.form}): ${missing.length} frames of its part are not in pack ${l.pack}, the first ${missing[0]}`);
+    }
+    expect(lacking).toEqual([]);
+    expect(read).toBeGreaterThan(0);
+  });
+
+  it('holds in WAITING only lines of a pack on the game\'s list', () => {
+    for (const w of WAITING) {
+      const line = LINES.find((l) => l.look === w.look && l.form === w.form)!;
+      expect(ON_DISK, `${w.look} waits for ${line.pack}`).toContain(line.pack);
+    }
+  });
+});

@@ -169,9 +169,14 @@ describe('the walls of a walled map, from the legal ground of the state (a stand
         const ids = walls.map((w) => w.id);
         expect(new Set(ids).size).toBe(ids.length);
         for (const so of state.field.solids ?? []) expect(ids).not.toContain(so.id);
-        // With the solids: after the ground, under every mark of a danger and every body.
+        // The map's edge (kit/REQUESTS.md R99; edge-order.test.ts): after the ground and every mark of a
+        // danger, which lie on the floor at its foot, and under every body.
+        const firstWall = list.findIndex((it) => it.kind === 'solid');
         const lastWall = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid');
-        for (const kind of ['warning', 'hazard', 'enemy', 'rider'] as const) {
+        for (const kind of ['warning', 'hazard'] as const) {
+          for (const it of list.filter((i) => i.kind === kind)) expect(list.indexOf(it), kind).toBeLessThan(firstWall);
+        }
+        for (const kind of ['enemy', 'rider'] as const) {
           const first = list.findIndex((it) => it.kind === kind);
           if (first >= 0) expect(first).toBeGreaterThan(lastWall);
         }

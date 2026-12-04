@@ -210,3 +210,76 @@ describe('a card of no damage holds its place while announced', () => {
     });
   }
 });
+
+// The HUD's guard for a start by a body that still holds its place (src/sim/enemies/frame.ts, Host.clear:
+// "for a card's START by a body that still holds its place of the land, where `place` is not asked again (a
+// start while its last card's marks still warn ...)", "`laid`: the shapes the card would lay that hurt",
+// "False: it does not begin on this tick. Nothing is taken, noted or told: the body is not ready, and asks
+// again on a later tick"; ENEMIES-behaviours.md l.37: "Attack attempts blocked by walls, obscured by UI, or
+// denied by pacing do not enter wind-up"). The bed's host lends no such word of its own; a test here lends it.
+describe('a start by a body that still holds its place asks the HUD\'s guard (Host.clear)', () => {
+  /** A test of this file's that plays a card out has its own limit (the lead's three rules of Dec 4, 2026, 1:22 AM MT). */
+  const LIMIT_MS = 60_000;
+  const CLEAVE = 'Glacial Cleave, Frost Giant Jarl';
+  const DRAG = 'Frost-Wake Drag, Frost Giant Jarl';
+  /** Where the Cleave's "When" has the rider (./bed, PLAYS: as in the card's own test). */
+  const near = (n: (key: string) => number): number => half(n('range_L'));
+
+  /**
+   * The Jarl's Glacial Cleave played to its recovery's end, a mark of it that hurts still on the ground (the
+   * place is his yet), the rider where the Drag's "When" has him, and the Drag ready on the next tick.
+   */
+  const lingering = (): { bed: EliteBed; drag: number } => {
+    const bed = bedFor(CLEAVE, near);
+    start(bed, CLEAVE);
+    const most = bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
+    for (let i = 0; i < most && bed.bag().card >= 0; i++) bed.step();
+    expect(bed.bag().card).toBe(-1);
+    expect(canHurtNow(bed), 'a mark of the Cleave hurts after the card has ended').toBe(true);
+    expect(bed.held).toBe(true);
+    expect(bed.bag().place).toBe(true);
+    bed.rider(bed.e.pos.x + mid((key) => eliteNumber(DRAG, key)), bed.e.pos.y);
+    return { bed, drag: ready(bed, DRAG) };
+  };
+
+  it('the control, a host that lends no such word: the Drag begins on the place the body holds, and the way out is asked', () => {
+    const { bed, drag } = lingering();
+    const took = [...bed.places.took];
+    bed.step();
+    expect(bed.bag().card).toBe(drag);
+    expect(bed.places.took).toEqual(took);
+    expect(bed.asked[bed.asked.length - 1]!.how).toBe('room');
+  }, LIMIT_MS);
+
+  it('the guard says no: the card does not begin and lays nothing, the way out is not asked, and the body asks again on every tick; the guard says yes: it begins on that tick, on the place it held', () => {
+    const { bed, drag } = lingering();
+    const clears: { tick: number; laid: number }[] = [];
+    let lets = false;
+    bed.host.clear = (_e, laid) => {
+      clears.push({ tick: bed.state.clock.tick, laid: laid.length });
+      return lets;
+    };
+    const took = [...bed.places.took];
+    const asked = bed.asked.length;
+    const drags = (): number => bed.hazards().filter((h) => h.card === DRAG).length;
+    const from = bed.state.clock.tick + 1;
+    // Two ticks under the guard's no, the Cleave's mark still on the ground (the place is still his).
+    bed.step();
+    bed.step();
+    expect(canHurtNow(bed)).toBe(true);
+    expect(bed.bag().card).toBe(-1);
+    expect(drags()).toBe(0);
+    expect(clears.map((c) => c.tick)).toEqual([from, from + 1]);
+    // What the guard is handed: the shapes the card would lay that hurt.
+    for (const c of clears) expect(c.laid).toBeGreaterThan(0);
+    expect(bed.asked.length, 'the way out is not asked of a card the guard refused').toBe(asked);
+    expect(bed.places.took).toEqual(took);
+    expect(bed.held).toBe(true);
+    lets = true;
+    bed.step();
+    expect(bed.bag().card).toBe(drag);
+    expect(drags()).toBeGreaterThan(0);
+    expect(bed.places.took, 'no second place is asked').toEqual(took);
+    expect(bed.asked[bed.asked.length - 1]!.how).toBe('room');
+  }, LIMIT_MS);
+});

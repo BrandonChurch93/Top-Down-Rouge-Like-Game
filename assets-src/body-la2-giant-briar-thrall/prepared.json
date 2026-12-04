@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 13 takes made, 37 keys cut of 37 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la2_giant_briar_thrall",
  "name": "Giant Briar Thrall",
  "land": 2,
@@ -49,6 +49,28 @@
   }
  },
  "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-briar-thrall-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "f9910f8303a4b2c6df92a58425a6266b201b5df4ccc004f6fcfc917f302c0df8",
+  "box": [
+   45,
+   0,
+   1233,
+   1151
+  ],
+  "w": 1236,
+  "h": 1199,
+  "bytes": 1412122,
+  "sha256": "cd1092321d306c21f15b4177e65eabe7d0504978c13550af0b6b0ad56a9e92ad",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 1,
+   "bottom": 0
+  }
+ },
  "gait": {
   "card": "Walk",
   "rest": "Walk",
@@ -162,7 +184,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the walk, the card's gait",
@@ -190,7 +212,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the entry",
@@ -217,7 +239,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the rest between attacks",
@@ -243,7 +265,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the opening pose, winded",
@@ -270,7 +292,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the flinch",
@@ -298,7 +320,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Hook",
@@ -324,7 +346,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the strike of the inherited Giant Hook",
@@ -361,7 +383,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of the inherited Giant Hook",
@@ -388,7 +410,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Warcry Rally",
@@ -413,7 +435,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the release of Warcry Rally",
@@ -440,7 +462,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of Warcry Rally",
@@ -467,7 +489,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-briar-thrall-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the death",
@@ -484,6 +506,83 @@
    "background": "transparent"
   }
  ],
+ "built": {
+  "keys": 37,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-strike-2",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "cry-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-strike-2",
+   "hook-strike-3",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "hook-tell-4",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cryrecovery.png",
+   "original/t1_crystrike.png",
+   "original/t1_crytell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookrecovery.png",
+   "original/t1_hookstrike.png",
+   "original/t1_hooktell.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 4,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "hook-tell": 4,
+   "hook-strike": 3,
+   "hook-recovery": 3,
+   "cry-tell": 4,
+   "cry-strike": 2,
+   "cry-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-briar-thrall-crop.png",
+   "measure": "height",
+   "px": 531,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -508,6 +607,282 @@
    "sha256": "f9910f8303a4b2c6df92a58425a6266b201b5df4ccc004f6fcfc917f302c0df8",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no weapon, the eye sockets alone glow, no red. MEASURED: no solid pixel on a canvas edge; its highest twig ends one row under the top."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:32 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1899977,
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7",
+   "kept": true,
+   "why": "KEPT: five figures apart, the look's own pose first, then the walk's four keys (contact, passing, contact, passing) at one scale, the crown at one height; reads as the look's body in every key. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2001,
+   "h": 786,
+   "bytes": 1777551,
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2001x786 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2128921,
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1967,
+   "h": 799,
+   "bytes": 2026547,
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). The two winded keys stoop with the arms hung to the ground; the head reads smaller by the bow, the feet are the same size as the reference pose (seen). MEASURED: the tool gave 1967x799 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2040574,
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hooktell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 2081458,
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb",
+   "kept": true,
+   "why": "KEPT: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookstrike",
+   "w": 1983,
+   "h": 793,
+   "bytes": 1748292,
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 1983x793 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookrecovery",
+   "w": 2017,
+   "h": 780,
+   "bytes": 1804604,
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2017x780 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crytell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1930965,
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303",
+   "kept": true,
+   "why": "KEPT: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crystrike",
+   "w": 2017,
+   "h": 780,
+   "bytes": 1895560,
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e",
+   "kept": true,
+   "why": "KEPT: 3 figures apart, the look's own pose first, then 2 keys of the release of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2017x780 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cryrecovery",
+   "w": 2067,
+   "h": 761,
+   "bytes": 1965980,
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2067x761 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:40 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2066,
+   "h": 761,
+   "bytes": 1383869,
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1",
+   "kept": true,
+   "why": "KEPT: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at half size, on the strips' plain ground). MEASURED: the tool gave 2066x761 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [
@@ -550,5 +925,5 @@
   "rest-3"
  ],
  "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
- "sentence": "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan."
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 }
