@@ -192,6 +192,19 @@ function middleOf(safe: SafeRect, side: Side): Pinned {
 
 const num = (h: Hazard, key: string): number | null => (typeof h.own[key] === 'number' ? (h.own[key] as number) : null);
 
+/**
+ * The two ends of a lane's middle line, in the order it is run. A capsule's are its own two ends (what travels
+ * is two ends: where it was, where it is). A box stands on a middle and a half vector (contract 3B: a hazard's
+ * shape may be a box, src/sim/contract/types.ts, BoxShape), which names no way round: the lane is run the way of
+ * the mark's own `dir` where the mark carries one (the director's, src/sim/director/index.ts), else as the half
+ * vector is given.
+ */
+function laneEnds(shape: Extract<Hazard['shape'], { kind: 'capsule' | 'box' }>, dir: number | null): [{ x: number; y: number }, { x: number; y: number }] {
+  if (shape.kind === 'capsule') return [{ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 }];
+  const way = dir !== null && shape.hx * cos(dir) + shape.hy * sin(dir) < 0 ? -1 : 1;
+  return [{ x: shape.x - way * shape.hx, y: shape.y - way * shape.hy }, { x: shape.x + way * shape.hx, y: shape.y + way * shape.hy }];
+}
+
 /** The chevrons of the event marks that stand in the state, as elements to lay over the HUD. */
 export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
   const view = state.view;
@@ -203,8 +216,9 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
   for (const h of state.hazards) {
     if (h.phase !== 'tell') continue;
     const event = h.own['event'];
-    if (event === 'stampede' && h.shape.kind === 'capsule') {
-      const pin = entryOf(safe, { x: h.shape.x0, y: h.shape.y0 }, { x: h.shape.x1, y: h.shape.y1 });
+    if (event === 'stampede' && (h.shape.kind === 'capsule' || h.shape.kind === 'box')) {
+      const [from, to] = laneEnds(h.shape, num(h, 'dir'));
+      const pin = entryOf(safe, from, to);
       if (pin !== null) add(pin);
     } else if (event === 'ring' && h.shape.kind === 'ring') {
       const gapDir = num(h, 'gapDir');
