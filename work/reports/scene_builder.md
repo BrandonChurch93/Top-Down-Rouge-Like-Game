@@ -22,8 +22,13 @@ steps.test.ts opens work/PHASE-1-MAP.md, which did not move). I did not merge it
 handed sha is the one the run was made on. NOT MEASURED: a whole run on the union with ad9e467e.
 
 PICKS, MEASURED (`node tools/picks.mjs`, the scene's rows of work/PICKS.md counted, the file put back): 108
-(105 before): model.ts (the ring's place among the floor paint), table.ts (the ring's form is no case of the
-stand-ins), in-mark.ts (the paint beside a cut sector's sides).
+(105 before), each by its line at 6ea7523e: src/scenes/level/model.ts l.1329 (the ring's place among the floor
+paint), src/scenes/level/table.ts l.1252 (the ring's form is no case of the stand-ins), src/scenes/level/
+in-mark.ts l.149 (the paint beside a cut sector's sides).
+TAKEN (the lead, 5:21 AM MT): 6ea7523e for t39 in 99baba95's place; no second whole run for the twelve files;
+R85 rides t39 only if the knight's rev and A's contract-knight are handed in before its list closes (the lead
+says by 7:30 AM); if not, on his word, one rev of SCENE 33 to 38 and R87 without R85. Nothing prepared for
+that case.
 
 ### SCENE 39, R85: the ring of the knight's safety is an item of its own (3f56efe8a55c3f7341399ec03d1ec128cf2edee6)
 
