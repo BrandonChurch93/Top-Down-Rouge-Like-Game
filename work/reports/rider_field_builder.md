@@ -2,6 +2,45 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 7:49 AM MT: B FLIP 1 handed in (for t39): its whole run alone on a union with the landed main 878347f4 and the gates' three revs
+
+**What stands.** `agent/rider-field-flip` 7220f4f38fb78485851e810e49df5d82dc99a983 = the flip's code 480fb93d
+(src/sim/rider/geometry.ts, src/sim/rider/way-out.ts, tests/sim/rider/holed.test.ts; the entry of 5:11 AM
+below) + the gates' rev 3e54b684 (which holds the landed main 878347f4) + a merge of origin/main 5a9039bf
+(BUILD-47 to BUILD-52 and addenda 022 and 023: files under kit/addenda/ and work/manager/ alone, read by
+`git diff --name-only 84d4bf84 HEAD`). This entry's commit lies on top and holds this file alone.
+
+**The union the whole run rode** (dk-run, never pushed): 11922c132f9a71be2e5d15c2c97d80de9e597a84 =
+agent/rider-field-flip 84d4bf84 (480fb93d + gates 3e54b684) + A's agent/contract-gate ec907f99 + D's
+agent/enemies-gate e5b47251, both clean. It holds main 878347f4. It does NOT hold the contract's t39
+(`Hazard.shape` as HazardShape): with that candidate the tree does not compile until the other owners' flips
+stand (the probe of 5:10 AM: 584 errors, none in src/sim/rider/, src/sim/field/ or their tests). So this run
+says: the flip's code is whole and harms nothing on the gates' main. That the rider answers a holed shape is
+said by tests/sim/rider/holed.test.ts (15 tests, red first 14 of 15), which reads the shapes by structure.
+
+**MEASURED.**
+- THE WHOLE RUN, ALONE (beside it on my machine: one grep of its own log, mail read; no test, tsc or build),
+  `nice -n 15 npm test` on 11922c13, 7:19:55 to 7:46:34 AM MT, EXIT 0: 886 files passed of 886; 13,267 passed,
+  6 expected fail, 52 skipped, 13 todo (13,338); 1,590.96 s. `npm run build` after it, EXIT 0 (7:47 AM).
+  tsc on 11922c13 before it: 0.
+- On 7220f4f3 (the merge of main 5a9039bf), alone, 7:47:28 to 7:48:12 AM: `npx tsc --noEmit -p .` 0;
+  `npx vitest run tests/sim/rider tests/sim/field`: 57 files passed of 57; 1,127 passed, 4 expected fail,
+  1 todo; EXIT 0.
+- A's and D's gates' tips moved after the union was made (origin/agent/contract-gate 2bc2c8fd,
+  origin/agent/enemies-gate c3ccd9b0 at 7:47 AM): not read and not run by me.
+
+**A stored ride.** STATED: the flip moves none. On this main no hazard carries a hole, and with a shape of
+no hole the two files answer as before (the green whole run reads the stored rides of this main).
+
+**Read on main, for me:** BUILD-47 32, 3: addendum 019 is taken as measured, no mend, nothing further owed.
+The Moth's lane and the reach on LA1.10 (BUILD-47 32, 10) name the test rider's policy (bots/, the riders'),
+not src/sim/rider/: STATED as my reading; nothing built for it.
+
+**PICKS.** None new (the flip's are in the entry of 5:11 AM).
+
+**NOT DONE.** The merge of the gates-landed main when the lead names it (tsc and the quick list alone, the
+final sha in one line). BUILD-42 (a): nothing built.
+
 ## Dec 4, 2026, 7:19 AM MT: the gates' rev on the landed main 878347f4 (the walls landed), for the gates' trial
 
 `agent/rider-field-gates` 9378fe22b30a1d18fb07d0d92e7ccbd9af975868 = c0737387 + a merge of origin/main
