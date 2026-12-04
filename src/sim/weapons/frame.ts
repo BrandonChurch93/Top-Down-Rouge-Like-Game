@@ -1092,9 +1092,17 @@ export function tickStatuses(state: State, ctx: Ctx): void {
   const now = state.clock.tick;
   const tickS = num('status_dot_tick_s');
   const every = ctx.ticks(tickS);
+  const slowAStack = num('status_chill_slow_per_stack');
+  // What the reading below leaves a body whose bag is empty: no stack, no slow, no root.
+  const unslowed = Math.max(0, 1 - Math.max(0 * slowAStack, 0, 0));
   for (const e of state.enemies) {
     if (e.gone) continue;
     const s = bag(e);
+    // The common body of a crowd: nothing in its bag, so nothing ticks and nothing ends.
+    if (empty(s)) {
+      e.slowMult = unslowed;
+      continue;
+    }
     if (s.bleed) {
       for (const d of s.bleed) {
         if (e.gone || e.hp <= 0) break;
@@ -1138,7 +1146,7 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     if (s.rootUntil !== undefined && s.rootUntil <= now) delete s.rootUntil;
     // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.172).
     const stacks = s.chillShare ? s.chillShare.reduce((sum, x) => sum + x, 0) : s.chill?.length ?? 0;
-    const chill = stacks * num('status_chill_slow_per_stack');
+    const chill = stacks * slowAStack;
     const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);
     e.slowMult = Math.max(0, 1 - loss);
   }
@@ -1147,6 +1155,18 @@ export function tickStatuses(state: State, ctx: Ctx): void {
 /** Before the weapons tick: no hit has taken the Smite bonus yet. */
 export function openSmites(): void {
   smitten = [];
+}
+
+/** True for a status bag with nothing in it at all: the bag of a body no weapon has marked, or marks no more. */
+function empty(s: StatusBag): boolean {
+  for (const _ in s) return false;
+  return true;
+}
+
+/** True for a status bag that holds none of the marks a body shows (showStatuses reads the same fields). */
+function bare(s: StatusBag): boolean {
+  return s.bleed === undefined && s.burn === undefined && s.chill === undefined && s.frozenUntil === undefined
+    && s.rot === undefined && s.shock === undefined && s.rootUntil === undefined;
 }
 
 /**
@@ -1164,6 +1184,9 @@ export function showStatuses(state: State, ctx: Ctx): void {
   for (const e of state.enemies) {
     if (e.gone) continue;
     const s = bag(e);
+    // The common body of a crowd: no mark in its bag, no slow, no Smite on this tick, and nothing shown
+    // before. The whole reading below would find nothing to show and nothing to tell of it; it is passed by.
+    if (e.shown === undefined && !(e.slowMult < 1) && bare(s) && !smitten.includes(e.id)) continue;
     const before = e.shown ?? [];
     const holds: Record<ShownStatus, boolean> = {
       bleed: s.bleed?.some((d) => d.until > now) === true,
