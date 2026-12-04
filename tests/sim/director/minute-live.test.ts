@@ -9,7 +9,7 @@ import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData, SimEvent } from '../../../src/sim/contract/index';
 import {
   GOLD_EVENT, LESSON_COMPANION, LIVE_NONE, goldLessonLevel, goldRunner, goldTimesS, lessonBeatS, liveNow, liveShares, minutePlan, mixOf, newRoles, quietAt,
-  rowsOfLevel, taughtBodies, walledLevel,
+  rowsOfLevel, taughtBodies,
 } from '../../../src/sim/director/index';
 import type { LiveNow, MinutePlan } from '../../../src/sim/director/index';
 import { SWEEP_ROLE, sweepBody } from '../../../src/sim/director/sweep';
@@ -259,15 +259,15 @@ describe('what the director reads of the field for the shares (liveNow)', () => 
 });
 
 describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s own run', () => {
-  // The manager's reading (BUILD-40 point 3; the lead's word (b) of Dec 4, 2026, 12:18 AM MT): the beat is held
-  // at his first gold time on the first level that sends him, the first from his first meeting whose map lays
-  // no wall; a level after it that sends him holds none.
+  // THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT, "beat back on level 6"): the beat is held at
+  // his first gold time on the level whose roster first meets him (l.648), walls or none; a level after it
+  // that sends him holds none.
   const met = all.find((l) => {
     const runner = goldRunner(data, l);
     return runner !== null && newRoles(data, l).includes(taughtBodies(data, l).find((b) => b.id === runner.id)!.role);
   })!;
   const first = all.find((l) => l.landCode === met.landCode && l.level === goldLessonLevel(data, met.landCode))!;
-  const later = all.find((l) => l.landCode === first.landCode && l.level > first.level && !walledLevel(l.level))!;
+  const later = all.find((l) => l.landCode === first.landCode && l.level > first.level && goldRunner(data, l) !== null)!;
 
   interface Ride { end: Record<string, unknown>; counts: { before: number; at: number; cameNow: number } | null; beatTicks: number; spawned: { tick: number; wave: number; body: string; form: string }[]; started: { wave: number; kind: string }[]; bag: Record<string, unknown> | null; beat: string[] }
   /** A level ridden from its start to the end of the beat after its first gold time; the ordinary bodies are taken off as they come, so the field stays thin. */
@@ -302,9 +302,7 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
   it('the plan gives a level that first meets a gold runner, the first level that sends him, and one after it that does', () => {
     expect(met).toBeDefined();
     expect(first).toBeDefined();
-    expect(first.level).toBeGreaterThanOrEqual(met.level);
-    expect(walledLevel(first.level)).toBe(false);
-    for (let n = met.level; n < first.level; n++) expect(walledLevel(n), `level ${n}`).toBe(true);
+    expect(first.level).toBe(met.level);
     expect(later).toBeDefined();
     expect(goldTimesS(first).length).toBeGreaterThan(0);
   });
