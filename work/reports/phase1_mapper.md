@@ -1,5 +1,25 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 39: T35 landed (main 5c18b0b9, then 7a5b39ce), t36 started; the pass over the landing (Dec 3, 2026, 8:08 PM MT, read from the clock)
+
+OWED rev 39 is `ea534048` on `agent/phase2-map` (`work/OWED.md` alone, pushed 8:07 PM MT; MEASURED by `git ls-remote`: ea5340488e96ef8f9918f7593771fde7fa92d28d). Main is 7a5b39ce (MEASURED at the fetch of 7:45 PM MT): T35's landing 5c18b0b9 (its own time 7:41:46 PM MT) and the lead's push of `kit/PROGRESS.md` over it (32 files: `kit/` 3, `work/lead/` 11, `work/manager/` 18). **`src/data/MANIFEST.json` MOVED by the merge of main 5c18b0b9 alone.** Merges, each with the trailer once: `agent/phase2-map` ee331519 (main 5c18b0b9) and f7de009d (main 7a5b39ce); `agent/parts` 55e7ecfe and e6816856.
+
+- Counts (MEASURED by the script): 564 open rows of 849 ids; 13 closed (O8 O26 O255 O587 O631 O680 O731 O757 O759 O763 O765 O769 O805), 2 new (O848, O849), 34 moved to another wait, 101 open rows changed. By wait: nothing 245, the lead 153, another owner 107, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 38 held 575 open: nothing 223, the lead 183, another owner 110.
+- The moves: the lead to nothing 20, another owner to nothing 5, another owner to the lead 3 (O673 O705 O802), the lead to another owner 3 (O9 O296 O749), nothing to another owner 2 (O847 O818), nothing to the lead 1 (O819).
+- Section 2.2 is written anew: the 19 merges of T35 from `git log --first-parent fc03d98d..5c18b0b9` (21 commits: the merges, 391bf78d the ledger of picture memory, 5c18b0b9 the by-path commit), each on main by ancestry; t36's 18 revs by the lead's mail of 7:43 PM MT, none on main; 8 revs a row names that are not in t36's list. Section 2.4 measures each branch against seven landings.
+- MEASURED: `trial/t35` 5cf870e5 is no ancestor of main; 5c18b0b9 differs from it in 11 files (`replays/` 4, `judged/` 5, `bots/out/LA1.1.md`, `config/showcase.json`), which equal the riders' 727fad83 and 08b6141e and the capture agent's c293954e by path. The screens' rev B 0d2ba88c is not on main; it is in the screens' rev E 45b4e7a3, in t36's list.
+- Read for it: the added lines of I's report (PLAYPROOF 4, 7:37 PM MT, `agent/capture` 266cb382); the lead's mail of 7:43 PM MT; the data's mail to me of 7:54 PM MT (STATED; its report at 5c59e0ea is a head after my fetch and is not read).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (49 pieces of the rows and 9 of the generator's new text, 0 not found), the generator's asserts. No `npm test`, no `tsc`, no build: the rev changes `work/OWED.md` alone, and the branch differs from main 7a5b39ce in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone (MEASURED by `git diff --name-only`).
+
+PICKS: 0.
+
+NOT DONE: the 18 files BUILD-22 to BUILD-36A are on main 7a5b39ce and are not read into the rows yet (the next rev); the kit agent's mail of 8:02 PM MT on O238 is not laid; no `trial/t36` was on origin at the fetch of 7:45 PM MT.
+
+A FAULT OF MINE, caught before any push: a script of mine for this rev asserted that `trial/t35` 5cf870e5 is an ancestor of main 5c18b0b9. MEASURED, it is not (the lead merges anew at a landing, as at T34). The assert failed and was set right; no pushed file ever said it.
+
+QUESTIONS to the lead, each with my pick: O841, who makes the stored rides anew when J LANES lands (pick: the capture agent); O819's two cues, the plan's own wording by the data's answer (pick: the plan's line stands, both marked not owed on the lead's word).
+
 ## OWED rev 38: WORLD 15 in work with the 54 item icons; GIANTS STATE not taken; the register's count ruled (Dec 3, 2026, 7:29 PM MT, read from the clock)
 
 OWED rev 38 is `5d452aff` on `agent/phase2-map` (`work/OWED.md` alone, pushed 7:28 PM MT; MEASURED by `git ls-remote`: 5d452aff6e4140cb97819052007150129a64e5ff). Main is still fc03d98d (MEASURED by a fetch at 7:28 PM MT); `trial/t35` is at 5cf870e5 still, read only; `trial/t36` is not on origin at the fetch of 7:25 PM MT. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
