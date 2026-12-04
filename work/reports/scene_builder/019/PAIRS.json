@@ -1,0 +1,50 @@
+[
+ {
+  "case": "i",
+  "name": "LOWER",
+  "differ": 586528,
+  "of": 2073600
+ },
+ {
+  "case": "i",
+  "name": "MIDDLE",
+  "differ": 439204,
+  "of": 2073600
+ },
+ {
+  "case": "i",
+  "name": "UPPER",
+  "differ": 613063,
+  "of": 2073600
+ },
+ {
+  "case": "ii",
+  "name": "MIDDLE",
+  "differ": 655516,
+  "of": 2073600
+ },
+ {
+  "case": "ii",
+  "name": "UPPER",
+  "differ": 652245,
+  "of": 2073600
+ },
+ {
+  "case": "iii",
+  "name": "LOWER",
+  "differ": 117364,
+  "of": 1862400
+ },
+ {
+  "case": "iii",
+  "name": "MIDDLE",
+  "differ": 232550,
+  "of": 1862400
+ },
+ {
+  "case": "iii",
+  "name": "UPPER",
+  "differ": 263199,
+  "of": 1862400
+ }
+]

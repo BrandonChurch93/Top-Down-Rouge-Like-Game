@@ -1,0 +1,229 @@
+[
+ {
+  "tree": "asbuilt",
+  "case": "i",
+  "name": "LOWER",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": [
+   0,
+   2
+  ],
+  "bandBottom": null,
+  "floorTopState": -2.4,
+  "floorBottomState": 765.6
+ },
+ {
+  "tree": "asbuilt",
+  "case": "i",
+  "name": "MIDDLE",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": [
+   205,
+   235
+  ],
+  "bandBottom": [
+   992,
+   1023
+  ],
+  "floorTopState": 229.1,
+  "floorBottomState": 997.1
+ },
+ {
+  "tree": "asbuilt",
+  "case": "i",
+  "name": "UPPER",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": null,
+  "bandBottom": null,
+  "floorTopState": 464.1,
+  "floorBottomState": 1232.1
+ },
+ {
+  "tree": "asbuilt",
+  "case": "ii",
+  "name": "MIDDLE",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": [
+   204,
+   234
+  ],
+  "bandBottom": [
+   992,
+   1022
+  ],
+  "floorTopState": 229.7,
+  "floorBottomState": 997.7
+ },
+ {
+  "tree": "asbuilt",
+  "case": "ii",
+  "name": "UPPER",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": null,
+  "bandBottom": [
+   1013,
+   1043
+  ],
+  "floorTopState": 250.8,
+  "floorBottomState": 1018.8
+ },
+ {
+  "tree": "asbuilt",
+  "case": "iii",
+  "name": "LOWER",
+  "strip": 186.4,
+  "H": 970,
+  "bandTop": [
+   193,
+   222
+  ],
+  "bandBottom": null,
+  "floorTopState": 210.9,
+  "floorBottomState": 945.5
+ },
+ {
+  "tree": "asbuilt",
+  "case": "iii",
+  "name": "MIDDLE",
+  "strip": 186.4,
+  "H": 970,
+  "bandTop": [
+   186,
+   215
+  ],
+  "bandBottom": [
+   940,
+   969
+  ],
+  "floorTopState": 210.9,
+  "floorBottomState": 945.5
+ },
+ {
+  "tree": "asbuilt",
+  "case": "iii",
+  "name": "UPPER",
+  "strip": 186.4,
+  "H": 970,
+  "bandTop": null,
+  "bandBottom": [
+   940,
+   969
+  ],
+  "floorTopState": 210.9,
+  "floorBottomState": 945.5
+ },
+ {
+  "tree": "rule",
+  "case": "i",
+  "name": "LOWER",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": [
+   261,
+   291
+  ],
+  "bandBottom": null,
+  "floorTopState": 286.4,
+  "floorBottomState": 1054.4
+ },
+ {
+  "tree": "rule",
+  "case": "i",
+  "name": "MIDDLE",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": [
+   284,
+   315
+  ],
+  "bandBottom": [
+   1072,
+   1079
+  ],
+  "floorTopState": 310.1,
+  "floorBottomState": 1078.1
+ },
+ {
+  "tree": "rule",
+  "case": "i",
+  "name": "UPPER",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": null,
+  "bandBottom": null,
+  "floorTopState": 333.6,
+  "floorBottomState": 1101.6
+ },
+ {
+  "tree": "rule",
+  "case": "ii",
+  "name": "MIDDLE",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": [
+   285,
+   315
+  ],
+  "bandBottom": null,
+  "floorTopState": 310.1,
+  "floorBottomState": 1078.1
+ },
+ {
+  "tree": "rule",
+  "case": "ii",
+  "name": "UPPER",
+  "strip": 267.0,
+  "H": 1080,
+  "bandTop": null,
+  "bandBottom": null,
+  "floorTopState": 333.6,
+  "floorBottomState": 1101.6
+ },
+ {
+  "tree": "rule",
+  "case": "iii",
+  "name": "LOWER",
+  "strip": 186.4,
+  "H": 970,
+  "bandTop": [
+   201,
+   229
+  ],
+  "bandBottom": null,
+  "floorTopState": 217.9,
+  "floorBottomState": 945.7
+ },
+ {
+  "tree": "rule",
+  "case": "iii",
+  "name": "MIDDLE",
+  "strip": 186.4,
+  "H": 970,
+  "bandTop": [
+   210,
+   238
+  ],
+  "bandBottom": [
+   956,
+   969
+  ],
+  "floorTopState": 233.8,
+  "floorBottomState": 961.6
+ },
+ {
+  "tree": "rule",
+  "case": "iii",
+  "name": "UPPER",
+  "strip": 186.4,
+  "H": 970,
+  "bandTop": null,
+  "bandBottom": null,
+  "floorTopState": 249.4,
+  "floorBottomState": 977.3
+ }
+]

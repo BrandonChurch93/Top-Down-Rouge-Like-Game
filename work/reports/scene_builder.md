@@ -3,6 +3,126 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## Addendum 019's field stills in the repo, the Cross Swoop's second lane, SCENE 43 and 44, the Smite's flash (written Dec 4, 8:59 AM MT by my clock)
+
+### (1) Addendum 019's three sheets and their scripts, committed at the lead's word of 8:55 AM (no rev, no whole run)
+
+WHERE: work/reports/scene_builder/019/ (PICK of place: the lead's word was "under your work folder on your
+branch"; the folder beside this file is the reading easiest to undo). The three sheets, PNG, bytes as mailed at
+8:54 AM (sha256 from the files in their place):
+ - sheet i   da4d3be00e5a50034d9654d4ddc41d59e23e844860142e1d740e0bfb6f9090f1  960,373 B  1920x1722
+ - sheet ii  66d566e89b0244b7cadc1a13e7901658a866d0ceb9843890651381a3c43e3fde  613,371 B  1920x1148
+ - sheet iii ab24345b0460d669ba4168e028e38f84657975fb5898c9e3ec51fc8022966a85  816,167 B  1920x1557
+and 019-field.mjs (the ride and the stills), apply-dev-door.py (lays the dev door on a scratch tree, never
+committed into src/), sheet.py (proves each pair differs, then writes the sheet), FACTS-asbuilt.json,
+FACTS-rule.json, PAIRS.json, RING-ROWS.json. The single stills (16 marked, 16 bare) stay in out/work/scene/019/
+on the build machine: they are not in the repo. The scripts read tools/lib.mjs by a path from out/work/scene/019/
+and are kept here as they ran: to run them again, copy the folder to out/work/scene/019/ of a scratch tree.
+
+HOW: AS BUILT is main cdde0066; UNDER THE RULE is trial/tw bc913752 (read only, never merged). Each tree plays
+the capture's stored replays through a dev door on the scene's dev page; every checkpoint of each file is the
+file's own (MEASURED by the door: createSim is given the file's buildCommit; without it 0 checkpoints matched,
+a fault of my first door, mended before any still).
+
+MEASURED (python3 sheet.py, exit 0; PAIRS.json): 8 pairs of 8 differ between the two trees, bare still against
+bare still, pixel by pixel: (i) LOWER 586,528, MIDDLE 439,204, UPPER 613,063 of 2,073,600; (ii) MIDDLE 655,516,
+UPPER 652,245 of 2,073,600; (iii) LOWER 117,364, MIDDLE 232,550, UPPER 263,199 of 1,862,400.
+MEASURED (FACTS-*.json): (i) as built the view's middle runs 7.288 L up and down over the ride, under the rule
+0.738 L. (ii) as built, UPPER, at a map wall the knight's top stands 82.8 px above the top strip's line; under
+the rule 0.0 px. (iii) at 1920x970 as built the zoom is locked at 1.2384 and the knight's top stands 39.2 px
+above the line; under the rule the zoom is 1.25 and the view runs 0.520 L.
+
+FAULTS OF THE SHEETS, said in the mail too: (i) and (ii) are two different rides (the trees' rules differ, so
+the stored inputs lead to different places): the pair shows the camera, not one moment twice. In (ii) the
+rule's ride has no map wall in view, so its 0.0 px is not a wall's case. In (iii) the LOWER still is shaken by
+6.7 px. The top strip's line is drawn from the state (hudTop x zoom: 267.0 px at wide, 186.4 px at 1920x970),
+not from a drawn interface: the dev page draws none.
+
+### (2) The Cross Swoop's second lane (the preview that turns live) on the upright phone: a measure, no rev
+
+ASKED: the lead, 7:47 and 8:47 AM: "Ride that one lane on the upright phone on the same scratch ... with the
+same pairs; a line and a still, no rev unless it fails." It does not fail.
+
+HOW: the same door as the Moth's lane below, on a scratch tree at SCENE 44 (aec9c50d), with two more words:
+the attack's name and "previews count". `node out/work/scene/moth/moth-lane.mjs --windows phoneUpright
+--attack "Cross Swoop" --which 1 --preview`: real rules, LA7.7, seed 1, the dev rider, the contract's test
+switch keptAlive ON, the upright phone (1179x2556, 3 px a point, 96.44 px a L), stand-in bodies. The lane is the
+second boxed lane of the attack "Cross Swoop" in the ride: hazard 193, mark kind `stampede`, 10.7651 L long,
+1.8 L wide; mark.from 13644 with mark.preview true, tellAt 13769 (preview false from here), liveAt 13853,
+endAt 13918. The Moth of LA7.7 on seed 1 is the form that has the Cross Swoop (MEASURED: it came).
+
+MEASURED, the list, all 273 ticks (LOG-LA7.7-seed1-CrossSwoop-lane1-standin-phoneUpright.json):
+ - the preview, 124 ticks (13645 to 13768): the item is listed whole (0 to 10.7651 L) in 124 of 124.
+ - the warning, 84 ticks (13769 to 13852): whole in 84 of 84. No tick of the 273 without an item: the lane does
+   not blink where the preview turns to the warning or the warning to the strike.
+ - the strike, 65 ticks (13853 to 13917): the far end is the lane's far end in 65 of 65; the near end is the
+   back of the hurt shape in 65 of 65 and never moves back (whole in the first 10, where the hurt shape's back
+   still lies before the lane's start). At 13853: 0 to 10.765. At 13885: 3.665 to 10.765 (his middle at
+   4.565). At 13917: 8.965 to 10.765.
+
+MEASURED, the drawn picture (FACTS-LA7.7-seed1-CrossSwoop-lane1-standin.json; each still twice in one state,
+with the lane's hazard and with it dropped; the script fails on a pair that does not differ: 4 pairs of 4
+differ; 0 page errors, 0 outside requests):
+
+    still (tick)              cut at    ahead of the cut, differing   behind the cut, differing
+    preview middle (13706)    0         172,617 of 180,227            none behind
+    warning middle (13811)    0         177,536 of 180,227            none behind
+    strike, first (13853)     0         146,933 of 180,228            none behind
+    dive middle (13885)       3.665 L   91,755 of 118,863             18 of 61,366
+
+WHAT I SEE in the four stills (looked at each): preview middle: the second lane lies pale and dull across the
+ring from lower left to upper right while the first lane, orange, is still live with the Moth on it at the
+left edge; the two cross near the knight. Warning middle: the second lane is orange, the Moth sits on it drawn
+see-through, the lane showing through him. Strike, first tick: the lane whole and orange, the Moth at its
+upper end. Dive middle: orange from the Moth to the lower end, plain grass behind him, the cut a straight edge
+across the lane just behind his body. FAULTS AND LIMITS: stand-in bodies only (no painted twin was run for
+this lane); one window, as asked; keptAlive ON; the dev page draws no interface, so nothing here says what the
+top strip covers on the phone; a thin orange line runs from the Moth toward the knight in the dive's still, not
+of the lane (UNKNOWN which item draws it; 991 differing pixels lie off the lane in that pair, 6,873 at the
+strike's first tick, which I did not trace).
+
+### (3) SCENE 43 (c924c086), TAKEN 8:13 AM, and SCENE 44 (aec9c50d), received 8:47 AM in SCENE 43's place in the larger trial
+
+SCENE 43, agent/scene-burst-word c924c086af681c5d4a28e9501518cc7e2a1a0058 (code 4aae5bb7, then main 5a9039bf
+merged, the merge carrying the trailer): model.ts `lineAbout` sets a burst's `state` to the mutation line's id
+where the rules' shape is a line's (PICK, listed); tests/scenes/level/burst-line.test.ts. MEASURED red first 2
+failed, 2 passed; after 4 passed. Whole run on 4aae5bb7, 7:42:17 to 8:09:20 AM: 882 of 882 files, 13,213
+passed, 0 failed, 6 expected fail, 52 skipped, 12 todo; build exit 0.
+
+SCENE 44 (R91), agent/scene-burst-word aec9c50d551396a468bc9f645401590296821e35: a mutation line's circle of
+one tick is listed for LIFE_S.burst (18 ticks) where it was SHAPE_KEPT_S (6 after its own, 7 in all): model.ts
+`keptAfter` and `isLineFlash` (a circle whose `until` is its `stateSince`, of a mutation line); kinds.ts, one
+doc line; tests/scenes/level/line-stain.test.ts (2 tests, a named limit of 60,000 ms). MEASURED red first 1
+failed, 1 passed; after 2 passed; quick list 59 files, 379 passed; tsc 0 lines; whole run ALONE 8:17:59 to
+8:44:48 AM: 883 of 883 files, 13,215 passed, 0 failed, 6 expected fail, 52 skipped, 12 todo; build exit 0;
+PICKS 102, 0 new.
+
+READERS OF THE KEPT SHAPE (STATED, read in the code, not measured by a ride): the one-tick circles of lines are
+in src/sim/weapons/mutation.ts: the steel pulse (l.316), the storm's sparks (l.403), the holy glory (l.522, a
+ground look), the blight's puff (l.549) and its spread (l.560).
+ - the capped ground layer: the holy glory is a ground look, so it now stands in the ground layer 18 ticks
+   where it stood 7; the cap's order is not changed.
+ - inMark: reads hazards and warnings, not kept shapes: not changed.
+ - the film's ticks: the painters' own life for these flashes is ticksOf(w_lance_hit_s) = 8 ticks; the scene
+   listed 7 before, so the pulse, the sparks and the puff now show their 8th tick; a stored film that shows one
+   of these flashes moves by that tick. I ran no film against it: UNKNOWN which stored ones show one.
+ - `endAt` on a kept shape is the last tick of the RULES' list (src/contracts/world.ts l.231 to 232), which for
+   these is stateSince; the ticks the scene lists run from stateSince to stateSince + ticksOf(LIFE_S.burst) - 1.
+   A painter cannot read the scene's last tick from the item today: the need is R94 (a field of its own, laid on
+   kept shapes alone, once the contract names it).
+A FAULT I FOUND AND DID NOT MEND (told in the hand-in): at a gate the burst runs by the gate's ticks (stoodFor)
+and the kept shape by the rules' clock, so over a gate the two can part by the gate's length.
+
+MY SLIPS in this round's mails, set right here: one stamp ("8:20") was written without reading the clock; one
+("8:46") was a minute ahead of the clock; and I wrote "MEASURED by reading" of the list above, which is STATED.
+
+### (4) The Smite's white flash on the upright phone's elite at tick 14274 (answered 8:55 AM, by reading)
+
+STATED: the scene leaves a hit's flash out in two cases: the PICK hitFlashMostPerS (one flash a second on one
+body; a flash lasts HitFlash_s, 3 ticks; model.ts l.669), and a guarded hit (ENEMIES-behaviours.md l.163);
+and where flashing is Off. UNKNOWN at the time of the answer which of them held at 14274: the lead asked at
+8:55 AM for the 60 ticks before it to be measured on the stored ride: NOT DONE in this section.
+
 ## The Moth's lane on a real ride of LA7.7: a measure and a still, no rev (written Dec 4, 7:44 AM MT by my clock)
 
 ASKED: BUILD-47 point 3 and BUILD-49 point 2: "what is drawn of the marked lane while he flies it, tick by tick
