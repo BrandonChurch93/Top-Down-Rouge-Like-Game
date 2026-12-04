@@ -45,7 +45,7 @@ import differ as D
 
 PROOF = os.path.join(HERE, 'proof')
 CUT_L = 7.0    # the side of a floor's cut in L: wider than the tallest body of the sheet with its ice (the page refuses a floor that does not cover a still)
-ROOM = 10      # px of floor round what a body, its shadow and its ice change, in a cell at 100 percent
+ROOM = 6       # px of floor round what a body, its shadow and its ice change, in a cell at 100 percent
 CLOSE = 3      # px of floor round the ice of the three rows, in a cell at 300 percent
 NEAR = 1.5     # px: how far the built block's drawn sides may part from the box the page says, turned by its lean, its dark line round it (a pixel's edge either way)
 PAD = 10       # px between the cells
@@ -231,13 +231,12 @@ def sheet(folder):
         "the crown grown from corner to corner); OFFER B, the crystals (the bodies' painter's, after the approved frost FX4-6 and FX4-7: no block, the body in one tall pointed crystal, solid shards grown from the foot beside it and before it). "
         "COLUMNS: " + ', '.join(NAMES[b] for b in bodies) + ", each frozen and standing still.",
         "NOT BUILT IN THE GAME: the two offers are laid by the dev page alone (src/world/bodies/dev/ice-offers.ts) over the box the built block is laid in; the game's ice is the first row until Brandon picks. BY CODE ALONE: boxes and points in the plan's ice colour, "
-        "its ivory line, its dark edge and mixes of them; no generated picture was made for this sheet. Each body is painted by the game's own painter from the pack made of assets-src by the packer; the floors are cuts of the approved land pictures.",
+        "its ivory line, its dark edge and mixes of them; no generated picture was made for this sheet. The bodies are painted by the game's own painters; the floors are cuts of the approved land pictures.",
         f"WHAT A BLOCK COSTS, in shapes on one body: as built {sh['built']}, offer A {sh['cut']}, offer B {sh['crystals']}. A WHOLE FROZEN PACK AT THE CAP ROW (cap_phone, cap_ipad, cap_computer: game-plan/BALANCE.md l.967): "
         f"as built: {pack('built')}; offer A: {pack('cut')}; offer B: {pack('crystals')}. What the scene may draw of shapes in one picture: UNKNOWN (the scene's; not measured here).",
-        f"MEASURED on the stills themselves (assets-src/body-common/ice-proof.py; it stops and writes no sheet on a fail): the three stills of each body on each floor in each window differ pixel for pixel, pair by pair ({pairs} pairs), and each differs from the same body bare; "
+        f"MEASURED on the stills themselves (assets-src/body-common/ice-proof.py; it stops on a fail): the three stills of each body on each floor in each window differ pixel for pixel, pair by pair ({pairs} pairs), and each differs from the same body bare; "
         f"the built block as drawn lies within {worst:.1f} px of the box the page laid it in, turned by its lean, at its left, its right and its foot. The tallest built block as drawn: {NAMES[tallest['body']]}, {S.WINDOWS[tallest['window']]}: "
         f"{tallest['blockDrawnPx']['width']} px wide, {tallest['blockDrawnPx']['height']:.0f} px tall and its crown {tallest['blockDrawnPx']['crownAbovePx']:.0f} px above, at 100 percent.",
-        "A CELL at 100 percent is a cut of the still that holds what the body, its shadow and its ice change of the floor, in any row; at 300 percent the cut holds the ice of the three rows alone (the shadow may leave it), each pixel of the still three by three.",
     ]
     place = lambda w: f'the {S.WINDOWS[w]}' + (' window' if 'phone' not in S.WINDOWS[w] else '')
     first = windows[0]
