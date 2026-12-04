@@ -711,3 +711,11 @@ What is new, all additive (absent = as before; no run moves; a state with no suc
 Who does what: the rider reads it in step 10 and in the way out (red tests first: behind a wall inside a clipped disk, not hurt and no danger; behind a pillar, hurt; no key, as before); the scene cuts the picture by the same reading; the elites write the key on Belly Belch, Ashen Finality and Closing Rim Echo once it is on main. Until the rider's rev lands, a hazard with the key hurts as one without it.
 
 How it is held: `tests/sim/contract/clip.test.ts` (16 tests; the sector's is the sixteenth, red first): the one word and the type; no key cuts nothing and hashes as before, and the real rider behind a wall inside a disk with no key is hurt; a wall cuts and no other class of solid does, a barrier among them; the places before, beside and behind a wall; a ring from its middle; a sector from its origin, opening toward the wall and away from it; the line's no width; a grid of places against the distance from four round walls to the line, worked in the test; the guard on every kind of shape.
+
+### `BossFight.stronger` (Dec 3, 2026, 8:55 PM MT; OWED O722, the lead's yes of 8:33 PM MT)
+
+The plan: game-plan/ENEMIES-bosses.md l.202 "From level 5 of a land on, a boss may come back in its stronger form", l.96 (the word Dread before its name); GAME-PLAN-systems.md l.521 (LR65: a stronger boss form is a further picture inside the body's Bestiary entry). The rules' contract did not say it: the boss kept it in its own `own.strong`, and the event `bossWarning` says `dread` once.
+
+- `BossFight.stronger?: true`: the key alone, cut from CONTRACT 4's list. Absent = the plain form; never `false`. The boss module writes it where the fight is made (its file, its rev, red first). The scene reads it for `WorldItem.picture` (src/contracts/world.ts).
+- It is hashed with the fight (the hash takes the fight whole): a stronger form's fight hashes anew once the boss writes the key. STATED: no stored ride holds such a fight (the three of replays/ and the four of judged/ start level LA1.1; the first stronger form is level 5, ENEMIES-bosses.md l.916).
+- Held by `tests/sim/contract/boss-stronger.test.ts` (2 tests; red first by tsc: five errors TS2339 with no such key).
