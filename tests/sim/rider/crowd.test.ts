@@ -1,12 +1,16 @@
 // S2 of work/PHASE-1-MAP.md: the mount among bodies (BALANCE-feel.md l.249, l.250). Small bodies are
 // friction and never a pin; a Heavy or an Elite is slid round at rider_heavy_block_mult; a giant or a boss
 // keeps the part of his speed along its flank. Every expected number is computed from the settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const FULL = settingNumber('knight_ride_speed_L_s');
 const BODY = settingNumber('rider_body_radius_L');

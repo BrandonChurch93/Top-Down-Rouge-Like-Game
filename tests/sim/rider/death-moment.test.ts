@@ -10,10 +10,14 @@
 // step of runEnded by whoever opens Defeat. To undo: a phase of the run in which the world ticks on, a word
 // of the contract. The moment's length is the data's death_moment_s; it is not read here.
 // The steps after the end and the seeds are the test's own, no numbers of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildModules, createSim } from '../../../src/sim/index';
 import type { InputBody, Sim, StepReport } from '../../../src/sim/index';
 import { BED_SEEDS, realModules, start } from '../integration/bed';
+import { RIDE_LIMIT_MS } from './ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 /** The steps looked at after the end: a length of the test. */
 const AFTER = 8;

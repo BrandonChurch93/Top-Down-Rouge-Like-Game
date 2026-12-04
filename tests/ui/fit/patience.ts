@@ -131,6 +131,13 @@ export const WALK_TOOK_MS = {
   carryNoRootPath: 6_007,
   /** carry: where both sources hold a file of one name the planning's is the copy (skipped where research/ is not checked out; sized as the bytes' walk, which reads the same files once). */
   carryBothSources: 5_061,
+  /**
+   * carry: a copy of the build's own source is named not approved by file (each such copy asked of the disk twice
+   * and held to the build's source to the byte). Sized as the bytes' walk, its fellow, which reads the same disk.
+   * It stood on vitest's own limit and ran out of it in the sheets' painter's loaded whole run of Dec 3, 2026,
+   * 11:31 PM to Dec 4, 12:00 AM MT (STATED by it: alone 2,491 ms; the lead's order of Dec 4, 12:34 AM MT).
+   */
+  carryNotApproved: 5_061,
   /** compose-controls: the Back of every carried file is pressed by the id "back" (beside a whole test of another tree, Dec 3, 2026, 8:53 PM MT). */
   backIdEveryFile: 1_391,
   /** compose-dead: the dead plate of a live plate, read off every carried file (the same run). */

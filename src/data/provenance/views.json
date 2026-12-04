@@ -41,6 +41,118 @@
     }
   },
   "behaviourAttacks": {
+    "behaviourField": {
+      "how": "the one line of words under a behaviour's heading, before its first card, read as a field of each of its cards",
+      "lines": {
+        "Burrower": {
+          "cards": [
+            "Erupt, Burrower",
+            "Double Break, elite Burrower"
+          ],
+          "heading": 460,
+          "line": 462
+        },
+        "Flier": {
+          "cards": [
+            "Dive, Flier",
+            "Echo Dive, elite Flier"
+          ],
+          "heading": 434,
+          "line": 436
+        },
+        "Heavy Shieldbearer": {
+          "cards": [
+            "Shield Shove, Heavy Shieldbearer",
+            "Braced Shove, elite Heavy Shieldbearer",
+            "Giant Shield Shove, inherited giant Heavy Shieldbearer move"
+          ],
+          "heading": 161,
+          "line": 163
+        },
+        "Pack Flanker": {
+          "cards": [
+            "Cut-in, Pack Flanker",
+            "Crossing Pair, elite Pack Flanker",
+            "Giant Cut-in, inherited giant Pack Flanker move"
+          ],
+          "heading": 123,
+          "line": 125
+        },
+        "Plunderer": {
+          "cards": [
+            "Back Kick, Plunderer"
+          ],
+          "heading": 486,
+          "line": 488
+        },
+        "Sapper": {
+          "cards": [
+            "Lit Fuse, Sapper",
+            "Deep Fuse, elite Sapper",
+            "Dead Fuse, Sapper killed by the player or by another Sapper before a live blast"
+          ],
+          "heading": 274,
+          "line": 276
+        },
+        "Skirmisher": {
+          "cards": [
+            "Single Bolt, Skirmisher",
+            "Fan Shot, elite Skirmisher",
+            "Acid Glob and Puddle, LA3 Venom Toad"
+          ],
+          "heading": 236,
+          "line": 238
+        },
+        "Splitter": {
+          "cards": [
+            "Shell Snap, Splitter",
+            "Elite Shell Snap, elite Splitter",
+            "Split, Splitter on death",
+            "Backlog Brood, elite Splitter on death"
+          ],
+          "heading": 311,
+          "line": 313
+        },
+        "Summoner": {
+          "cards": [
+            "Raise, Summoner",
+            "Rank Raise, elite Summoner",
+            "Fairy-ring Raise, LA7 Ring-Weaver",
+            "Fairy-ring Rank Raise, LA7 elite Summoner"
+          ],
+          "heading": 360,
+          "line": 362
+        },
+        "Swarmer": {
+          "cards": [
+            "Hook, Swarmer",
+            "Raking Pair, elite Swarmer",
+            "Giant Hook, inherited giant Swarmer move",
+            "Crow Sweep, Carrion Crow-Swarm event only"
+          ],
+          "heading": 74,
+          "line": 76
+        },
+        "Telegraphed Charger": {
+          "cards": [
+            "Ram, Telegraphed Charger",
+            "Turnback Ram, elite Telegraphed Charger",
+            "Giant Ram, inherited giant Telegraphed Charger move"
+          ],
+          "heading": 199,
+          "line": 201
+        },
+        "War Banner": {
+          "cards": [
+            "Rally, War Banner",
+            "Marching Rally, elite War Banner"
+          ],
+          "heading": 408,
+          "line": 410
+        }
+      },
+      "name": "Behaviour"
+    },
     "cards": {
       "Acid Glob and Puddle, LA3 Venom Toad": {
         "file": "game-plan/ENEMIES-behaviours.md",
@@ -54,7 +166,7 @@
             "read": "Tell#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 166
+              "line": 170
             }
           },
           "poolLive_s": {
@@ -65,7 +177,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 167
+              "line": 171
             }
           },
           "poolTell_s": {
@@ -76,7 +188,7 @@
             "read": "Tell#s2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 165
+              "line": 169
             }
           }
         }
@@ -93,7 +205,7 @@
             "read": "Strike#degree0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 144
+              "line": 148
             }
           },
           "range_L": {
@@ -104,7 +216,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 140
+              "line": 144
             }
           },
           "reach_L": {
@@ -115,7 +227,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 143
+              "line": 147
             }
           },
           "recovery_s": {
@@ -126,7 +238,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 145
+              "line": 149
             }
           },
           "strike_s": {
@@ -137,7 +249,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 142
+              "line": 146
             }
           },
           "tell_s": {
@@ -148,7 +260,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 141
+              "line": 145
             }
           },
           "tougher_burstRest_s": {
@@ -159,7 +271,7 @@
             "read": "Changes#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 146
+              "line": 150
             }
           }
         }
@@ -176,7 +288,7 @@
             "read": "Strike/and (\\w+) new child on the second/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 193
+              "line": 197
             }
           },
           "secondGap_s": {
@@ -187,7 +299,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 191
+              "line": 195
             }
           },
           "secondTell_s": {
@@ -198,7 +310,7 @@
             "read": "Tell#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 192
+              "line": 196
             }
           }
         }
@@ -215,7 +327,7 @@
             "read": "Strike#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 111
+              "line": 115
             }
           },
           "laneWidth_L": {
@@ -226,7 +338,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 108
+              "line": 112
             }
           },
           "limitPerBlock": {
@@ -237,7 +349,7 @@
             "read": "When/(\\w+) sweep per wave block/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 113
+              "line": 117
             }
           },
           "recovery_s": {
@@ -248,7 +360,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 112
+              "line": 116
             }
           },
           "travelReach_L": {
@@ -259,7 +371,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 109
+              "line": 113
             }
           },
           "travelTime_s": {
@@ -270,7 +382,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 110
+              "line": 114
             }
           }
         }
@@ -287,7 +399,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 160
+              "line": 164
             }
           },
           "eliteRadius_L": {
@@ -298,7 +410,7 @@
             "read": "Changes#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 164
+              "line": 168
             }
           },
           "radius_L": {
@@ -309,7 +421,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 162
+              "line": 166
             }
           },
           "strike_s": {
@@ -320,7 +432,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 161
+              "line": 165
             }
           },
           "tougher_radius_L": {
@@ -331,7 +443,7 @@
             "read": "Changes#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 163
+              "line": 167
             }
           }
         }
@@ -348,7 +460,7 @@
             "read": "Tell#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 158
+              "line": 162
             }
           },
           "radius_L": {
@@ -359,7 +471,7 @@
             "read": "Tell#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 157
+              "line": 161
             }
           },
           "range_L": {
@@ -370,7 +482,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 155
+              "line": 159
             }
           },
           "strike_s": {
@@ -381,7 +493,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 159
+              "line": 163
             }
           },
           "tell_s": {
@@ -392,7 +504,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 156
+              "line": 160
             }
           }
         }
@@ -409,7 +521,7 @@
             "read": "When/(\\w+) dive through/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 125
+              "line": 129
             }
           },
           "capLater": {
@@ -420,7 +532,7 @@
             "read": "When/LA\\d, (\\w+) from LA\\d/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 126
+              "line": 130
             }
           },
           "capLaterFromLand": {
@@ -431,7 +543,7 @@
             "read": "When/LA\\d, \\w+ from LA(\\d)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 127
+              "line": 131
             }
           },
           "cooldown_s": {
@@ -442,7 +554,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 116
+              "line": 120
             }
           },
           "descent_s": {
@@ -453,7 +565,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 121
+              "line": 125
             }
           },
           "leadCap_L": {
@@ -464,7 +576,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 118
+              "line": 122
             }
           },
           "lead_s": {
@@ -475,7 +587,7 @@
             "read": "When#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 117
+              "line": 121
             }
           },
           "rangeFrom_L": {
@@ -486,7 +598,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 114
+              "line": 118
             }
           },
           "range_L": {
@@ -497,7 +609,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 115
+              "line": 119
             }
           },
           "recovery_s": {
@@ -508,7 +620,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 123
+              "line": 127
             }
           },
           "ringRadius_L": {
@@ -519,7 +631,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 122
+              "line": 126
             }
           },
           "strike_s": {
@@ -530,7 +642,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 120
+              "line": 124
             }
           },
           "tell_s": {
@@ -541,7 +653,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 119
+              "line": 123
             }
           },
           "tougher_ringRadius_L": {
@@ -552,7 +664,7 @@
             "read": "Changes#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 124
+              "line": 128
             }
           }
         }
@@ -569,7 +681,7 @@
             "read": "When#s2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 71
+              "line": 75
             }
           },
           "digFrom_L": {
@@ -580,7 +692,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 64
+              "line": 68
             }
           },
           "digTo_L": {
@@ -591,7 +703,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 65
+              "line": 69
             }
           },
           "dig_s": {
@@ -602,7 +714,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 67
+              "line": 71
             }
           },
           "range_L": {
@@ -613,7 +725,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 66
+              "line": 70
             }
           },
           "recovery_s": {
@@ -624,7 +736,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 80
+              "line": 84
             }
           },
           "seamBack_L": {
@@ -636,7 +748,7 @@
             "read": "Erupt, Burrower|=seamBack_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 68
+              "line": 72
             }
           },
           "secondSite_L": {
@@ -647,7 +759,7 @@
             "read": "When#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 69
+              "line": 73
             }
           },
           "secondStripLength_L": {
@@ -658,7 +770,7 @@
             "read": "Strike#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 78
+              "line": 82
             }
           },
           "secondStripWidth_L": {
@@ -669,7 +781,7 @@
             "read": "Strike#L3",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 79
+              "line": 83
             }
           },
           "secondTell_s": {
@@ -680,7 +792,7 @@
             "read": "Tell#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 73
+              "line": 77
             }
           },
           "secondTravel_s": {
@@ -691,7 +803,7 @@
             "read": "When#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 70
+              "line": 74
             }
           },
           "strike_s": {
@@ -702,7 +814,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 75
+              "line": 79
             }
           },
           "stripLength_L": {
@@ -713,7 +825,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 76
+              "line": 80
             }
           },
           "stripWidth_L": {
@@ -724,7 +836,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 77
+              "line": 81
             }
           },
           "tell_s": {
@@ -735,7 +847,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 72
+              "line": 76
             }
           },
           "turn_deg": {
@@ -746,7 +858,7 @@
             "read": "Tell#degree0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 74
+              "line": 78
             }
           },
           "windupKeys": {
@@ -757,7 +869,7 @@
             "read": "Frames to draw/^(\\d)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 81
+              "line": 85
             }
           }
         }
@@ -774,7 +886,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 130
+              "line": 134
             }
           },
           "descent_s": {
@@ -785,7 +897,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 136
+              "line": 140
             }
           },
           "leadCap_L": {
@@ -797,7 +909,7 @@
             "read": "Dive, Flier|=leadCap_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 132
+              "line": 136
             }
           },
           "lead_s": {
@@ -809,7 +921,7 @@
             "read": "Dive, Flier|=lead_s",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 131
+              "line": 135
             }
           },
           "rangeFrom_L": {
@@ -820,7 +932,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 128
+              "line": 132
             }
           },
           "range_L": {
@@ -831,7 +943,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 129
+              "line": 133
             }
           },
           "recovery_s": {
@@ -842,7 +954,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 139
+              "line": 143
             }
           },
           "ringRadius_L": {
@@ -853,7 +965,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 137
+              "line": 141
             }
           },
           "secondRingRadius_L": {
@@ -864,7 +976,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 138
+              "line": 142
             }
           },
           "secondTell_s": {
@@ -875,7 +987,7 @@
             "read": "Tell#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 134
+              "line": 138
             }
           },
           "strike_s": {
@@ -886,7 +998,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 135
+              "line": 139
             }
           },
           "tell_s": {
@@ -897,7 +1009,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 133
+              "line": 137
             }
           }
         }
@@ -914,7 +1026,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 183
+              "line": 187
             }
           },
           "boxWidth_L": {
@@ -925,7 +1037,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 184
+              "line": 188
             }
           },
           "cooldown_s": {
@@ -936,7 +1048,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 180
+              "line": 184
             }
           },
           "range_L": {
@@ -947,7 +1059,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 179
+              "line": 183
             }
           },
           "recovery_s": {
@@ -958,7 +1070,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 185
+              "line": 189
             }
           },
           "strike_s": {
@@ -969,7 +1081,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 182
+              "line": 186
             }
           },
           "tell_s": {
@@ -980,7 +1092,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 181
+              "line": 185
             }
           }
         }
@@ -997,7 +1109,7 @@
             "read": "When/(\\w+) active Erupt/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 60
+              "line": 64
             }
           },
           "capLater": {
@@ -1008,7 +1120,7 @@
             "read": "When/, (\\w+) later/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 61
+              "line": 65
             }
           },
           "capThroughLand": {
@@ -1019,7 +1131,7 @@
             "read": "When/through LA(\\d)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 62
+              "line": 66
             }
           },
           "digCooldown_s": {
@@ -1031,7 +1143,7 @@
             "read": "Double Break, elite Burrower|=digCooldown_s",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 49
+              "line": 53
             }
           },
           "digFrom_L": {
@@ -1043,7 +1155,7 @@
             "read": "Double Break, elite Burrower|=digFrom_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 46
+              "line": 50
             }
           },
           "digTo_L": {
@@ -1055,7 +1167,7 @@
             "read": "Double Break, elite Burrower|=digTo_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 47
+              "line": 51
             }
           },
           "dig_s": {
@@ -1067,7 +1179,7 @@
             "read": "Double Break, elite Burrower|=dig_s",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 48
+              "line": 52
             }
           },
           "range_L": {
@@ -1078,7 +1190,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 50
+              "line": 54
             }
           },
           "recovery_s": {
@@ -1089,7 +1201,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 56
+              "line": 60
             }
           },
           "seamBack_L": {
@@ -1100,7 +1212,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 51
+              "line": 55
             }
           },
           "strike_s": {
@@ -1111,7 +1223,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 53
+              "line": 57
             }
           },
           "stripLength_L": {
@@ -1122,7 +1234,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 54
+              "line": 58
             }
           },
           "stripWidth_L": {
@@ -1133,7 +1245,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 55
+              "line": 59
             }
           },
           "tell_s": {
@@ -1144,7 +1256,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 52
+              "line": 56
             }
           },
           "tougher_digCooldown_s": {
@@ -1155,7 +1267,7 @@
             "read": "Changes#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 59
+              "line": 63
             }
           },
           "tougher_stripLength_L": {
@@ -1166,7 +1278,7 @@
             "read": "Changes#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 57
+              "line": 61
             }
           },
           "tougher_stripWidth_L": {
@@ -1177,7 +1289,7 @@
             "read": "Changes#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 58
+              "line": 62
             }
           },
           "windupKeys": {
@@ -1188,7 +1300,7 @@
             "read": "Frames to draw/^(\\d)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 63
+              "line": 67
             }
           }
         }
@@ -1205,7 +1317,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 248
+              "line": 252
             }
           },
           "circleRadius_L": {
@@ -1217,7 +1329,7 @@
             "read": "Raise, Summoner|=circleRadius_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 235
+              "line": 239
             }
           },
           "cooldown_s": {
@@ -1228,7 +1340,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 238
+              "line": 242
             }
           },
           "count": {
@@ -1239,7 +1351,7 @@
             "read": "When/up to (\\w+) of Raise/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 244
+              "line": 248
             }
           },
           "diskAhead_L": {
@@ -1250,7 +1362,7 @@
             "read": "When#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 242
+              "line": 246
             }
           },
           "diskRadius_L": {
@@ -1261,7 +1373,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 241
+              "line": 245
             }
           },
           "fileSpot1_L": {
@@ -1273,7 +1385,7 @@
             "read": "Raise, Summoner|=fileSpot1_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 232
+              "line": 236
             }
           },
           "fileSpot2_L": {
@@ -1285,7 +1397,7 @@
             "read": "Raise, Summoner|=fileSpot2_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 233
+              "line": 237
             }
           },
           "fileSpot3_L": {
@@ -1297,7 +1409,7 @@
             "read": "Raise, Summoner|=fileSpot3_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 234
+              "line": 238
             }
           },
           "liveAdds": {
@@ -1308,7 +1420,7 @@
             "read": "When/at most (\\w+) live children/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 240
+              "line": 244
             }
           },
           "rangeFrom_L": {
@@ -1319,7 +1431,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 236
+              "line": 240
             }
           },
           "range_L": {
@@ -1330,7 +1442,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 237
+              "line": 241
             }
           },
           "recovery_s": {
@@ -1341,7 +1453,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 249
+              "line": 253
             }
           },
           "sideSpotAhead_L": {
@@ -1353,7 +1465,7 @@
             "read": "Raise, Summoner|=sideSpotAhead_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 231
+              "line": 235
             }
           },
           "sideSpot_L": {
@@ -1365,7 +1477,7 @@
             "read": "Raise, Summoner|=sideSpot_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 230
+              "line": 234
             }
           },
           "spotFromRider_L": {
@@ -1376,7 +1488,7 @@
             "read": "When#L3",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 243
+              "line": 247
             }
           },
           "strike_s": {
@@ -1387,7 +1499,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 247
+              "line": 251
             }
           },
           "tell_s": {
@@ -1398,7 +1510,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 246
+              "line": 250
             }
           },
           "thirdSpotAhead_L": {
@@ -1410,7 +1522,7 @@
             "read": "Raise, Summoner|=thirdSpotAhead_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 245
+              "line": 249
             }
           },
           "tougher_cooldown_s": {
@@ -1422,7 +1534,7 @@
             "read": "Raise, Summoner|=tougher_cooldown_s",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 239
+              "line": 243
             }
           }
         }
@@ -1439,7 +1551,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 267
+              "line": 271
             }
           },
           "circleRadius_L": {
@@ -1451,7 +1563,7 @@
             "read": "Raise, Summoner|=circleRadius_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 255
+              "line": 259
             }
           },
           "cooldown_s": {
@@ -1462,7 +1574,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 258
+              "line": 262
             }
           },
           "count": {
@@ -1473,7 +1585,7 @@
             "read": "When/and up to (\\w+) Rank Raise spots/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 262
+              "line": 266
             }
           },
           "diskAhead_L": {
@@ -1484,7 +1596,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 260
+              "line": 264
             }
           },
           "diskRadius_L": {
@@ -1495,7 +1607,7 @@
             "read": "Tell#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 265
+              "line": 269
             }
           },
           "fileSpot1_L": {
@@ -1507,7 +1619,7 @@
             "read": "Raise, Summoner|=fileSpot1_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 252
+              "line": 256
             }
           },
           "fileSpot2_L": {
@@ -1519,7 +1631,7 @@
             "read": "Raise, Summoner|=fileSpot2_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 253
+              "line": 257
             }
           },
           "fileSpot3_L": {
@@ -1531,7 +1643,7 @@
             "read": "Raise, Summoner|=fileSpot3_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 254
+              "line": 258
             }
           },
           "liveAdds": {
@@ -1542,7 +1654,7 @@
             "read": "When/up to (\\w+) live/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 259
+              "line": 263
             }
           },
           "rangeFrom_L": {
@@ -1554,7 +1666,7 @@
             "read": "Rank Raise, elite Summoner|=rangeFrom_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 256
+              "line": 260
             }
           },
           "range_L": {
@@ -1566,7 +1678,7 @@
             "read": "Rank Raise, elite Summoner|=range_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 257
+              "line": 261
             }
           },
           "recovery_s": {
@@ -1577,7 +1689,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 268
+              "line": 272
             }
           },
           "sideSpotAhead_L": {
@@ -1589,7 +1701,7 @@
             "read": "Raise, Summoner|=sideSpotAhead_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 251
+              "line": 255
             }
           },
           "sideSpot_L": {
@@ -1601,7 +1713,7 @@
             "read": "Raise, Summoner|=sideSpot_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 250
+              "line": 254
             }
           },
           "spotFromRider_L": {
@@ -1612,7 +1724,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 261
+              "line": 265
             }
           },
           "strike_s": {
@@ -1623,7 +1735,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 266
+              "line": 270
             }
           },
           "tell_s": {
@@ -1634,7 +1746,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 264
+              "line": 268
             }
           },
           "thirdSpotAhead_L": {
@@ -1646,7 +1758,7 @@
             "read": "Rank Raise, elite Summoner|=thirdSpotAhead_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 263
+              "line": 267
             }
           }
         }
@@ -1790,7 +1902,7 @@
             "read": "When/(\\w+) live fuse through/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 152
+              "line": 156
             }
           },
           "capLater": {
@@ -1801,7 +1913,7 @@
             "read": "When/, (\\w+) from LA\\d only/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 153
+              "line": 157
             }
           },
           "capLaterFromLand": {
@@ -1812,7 +1924,7 @@
             "read": "When/from LA(\\d) only/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 154
+              "line": 158
             }
           },
           "radius_L": {
@@ -1823,7 +1935,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 150
+              "line": 154
             }
           },
           "range_L": {
@@ -1834,7 +1946,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 147
+              "line": 151
             }
           },
           "strike_s": {
@@ -1845,7 +1957,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 149
+              "line": 153
             }
           },
           "tell_s": {
@@ -1856,7 +1968,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 148
+              "line": 152
             }
           },
           "tougher_radius_L": {
@@ -1867,7 +1979,7 @@
             "read": "Changes#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 151
+              "line": 155
             }
           }
         }
@@ -1884,7 +1996,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 39
+              "line": 41
             }
           },
           "linkDuration_s": {
@@ -1895,7 +2007,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 43
+              "line": 45
             }
           },
           "range_L": {
@@ -1906,7 +2018,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 38
+              "line": 40
             }
           },
           "recovery_s": {
@@ -1917,7 +2029,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 45
+              "line": 47
             }
           },
           "refreshAfter_s": {
@@ -1928,7 +2040,29 @@
             "read": "Strike#s2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 44
+              "line": 46
+            }
+          },
+          "riderCircle_L": {
+            "field": "Behaviour",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the first number after the plan's words \"Stop outside the rider's\"",
+            "line": 410,
+            "read": "Behaviour~Stop outside the rider's",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 49
+            }
+          },
+          "seekWithin_L": {
+            "field": "Behaviour",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the first number after the plan's words \"eligible regulars within\"",
+            "line": 410,
+            "read": "Behaviour~eligible regulars within",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 48
             }
           },
           "strike_s": {
@@ -1939,7 +2073,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 42
+              "line": 44
             }
           },
           "targets": {
@@ -1950,7 +2084,7 @@
             "read": "When/up to (\\w+) targets/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 40
+              "line": 42
             }
           },
           "tell_s": {
@@ -1961,7 +2095,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 41
+              "line": 43
             }
           }
         }
@@ -1978,7 +2112,7 @@
             "read": "When/(\\w+) Summoner casting/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 210
+              "line": 214
             }
           },
           "capLater": {
@@ -1989,7 +2123,7 @@
             "read": "When/casting, (\\w+) from LA\\d/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 211
+              "line": 215
             }
           },
           "capLaterFromLand": {
@@ -2000,7 +2134,7 @@
             "read": "When/casting, \\w+ from LA(\\d)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 212
+              "line": 216
             }
           },
           "childGrace_s": {
@@ -2011,7 +2145,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 208
+              "line": 212
             }
           },
           "circleRadius_L": {
@@ -2022,7 +2156,7 @@
             "read": "Tell#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 205
+              "line": 209
             }
           },
           "cooldown_s": {
@@ -2033,7 +2167,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 196
+              "line": 200
             }
           },
           "fileSpot1_L": {
@@ -2044,7 +2178,7 @@
             "read": "When/use ([\\d.]+), [\\d.]+ and/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 202
+              "line": 206
             }
           },
           "fileSpot2_L": {
@@ -2055,7 +2189,7 @@
             "read": "When/use [\\d.]+, ([\\d.]+) and/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 203
+              "line": 207
             }
           },
           "fileSpot3_L": {
@@ -2066,7 +2200,7 @@
             "read": "When/and ([\\d.]+) L along/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 204
+              "line": 208
             }
           },
           "rangeFrom_L": {
@@ -2078,7 +2212,7 @@
             "read": "Rank Raise, elite Summoner|=rangeFrom_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 194
+              "line": 198
             }
           },
           "range_L": {
@@ -2090,7 +2224,7 @@
             "read": "Rank Raise, elite Summoner|=range_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 195
+              "line": 199
             }
           },
           "recovery_s": {
@@ -2101,7 +2235,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 209
+              "line": 213
             }
           },
           "sideSpotAhead_L": {
@@ -2112,7 +2246,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 199
+              "line": 203
             }
           },
           "sideSpot_L": {
@@ -2123,7 +2257,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 198
+              "line": 202
             }
           },
           "spotFromRider_L": {
@@ -2134,7 +2268,7 @@
             "read": "When#L3",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 201
+              "line": 205
             }
           },
           "strike_s": {
@@ -2145,7 +2279,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 207
+              "line": 211
             }
           },
           "tell_s": {
@@ -2156,7 +2290,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 206
+              "line": 210
             }
           },
           "thirdSpotAhead_L": {
@@ -2167,7 +2301,7 @@
             "read": "When#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 200
+              "line": 204
             }
           },
           "tougher_cooldown_s": {
@@ -2178,7 +2312,7 @@
             "read": "Changes#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 197
+              "line": 201
             }
           }
         }
@@ -2264,6 +2398,28 @@
               "line": 34
             }
           },
+          "riderCircle_L": {
+            "field": "Behaviour",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the first number after the plan's words \"Stop outside the rider's\"",
+            "line": 410,
+            "read": "Behaviour~Stop outside the rider's",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 39
+            }
+          },
+          "seekWithin_L": {
+            "field": "Behaviour",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the first number after the plan's words \"eligible regulars within\"",
+            "line": 410,
+            "read": "Behaviour~eligible regulars within",
+            "where": {
+              "file": "pipeline/behaviour-numbers.where.tsv",
+              "line": 38
+            }
+          },
           "strike_s": {
             "field": "Strike",
             "file": "game-plan/ENEMIES-behaviours.md",
@@ -2322,7 +2478,7 @@
             "read": "When/(\\w+) active through/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 93
+              "line": 97
             }
           },
           "capLater": {
@@ -2333,7 +2489,7 @@
             "read": "When/, (\\w+) thereafter/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 94
+              "line": 98
             }
           },
           "capThroughLand": {
@@ -2344,7 +2500,7 @@
             "read": "When/active through LA(\\d)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 95
+              "line": 99
             }
           },
           "cooldown_s": {
@@ -2355,7 +2511,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 84
+              "line": 88
             }
           },
           "frontDepth_L": {
@@ -2366,7 +2522,7 @@
             "read": "Strike#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 89
+              "line": 93
             }
           },
           "laneLength_L": {
@@ -2377,7 +2533,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 87
+              "line": 91
             }
           },
           "laneWidth_L": {
@@ -2388,7 +2544,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 88
+              "line": 92
             }
           },
           "rangeFrom_L": {
@@ -2399,7 +2555,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 82
+              "line": 86
             }
           },
           "range_L": {
@@ -2410,7 +2566,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 83
+              "line": 87
             }
           },
           "recovery_s": {
@@ -2421,7 +2577,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 90
+              "line": 94
             }
           },
           "strike_s": {
@@ -2432,7 +2588,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 86
+              "line": 90
             }
           },
           "tell_s": {
@@ -2443,7 +2599,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 85
+              "line": 89
             }
           },
           "tougher_laneLength_L": {
@@ -2454,7 +2610,7 @@
             "read": "Changes#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 91
+              "line": 95
             }
           },
           "tougher_strike_s": {
@@ -2465,7 +2621,7 @@
             "read": "Changes#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 92
+              "line": 96
             }
           }
         }
@@ -2482,7 +2638,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 228
+              "line": 232
             }
           },
           "circleRadius_L": {
@@ -2494,7 +2650,7 @@
             "read": "Raise, Summoner|=circleRadius_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 218
+              "line": 222
             }
           },
           "cooldown_s": {
@@ -2505,7 +2661,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 221
+              "line": 225
             }
           },
           "count": {
@@ -2516,7 +2672,7 @@
             "read": "When/Up to (\\w+) Fodder/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 224
+              "line": 228
             }
           },
           "fileSpot1_L": {
@@ -2528,7 +2684,7 @@
             "read": "Raise, Summoner|=fileSpot1_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 215
+              "line": 219
             }
           },
           "fileSpot2_L": {
@@ -2540,7 +2696,7 @@
             "read": "Raise, Summoner|=fileSpot2_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 216
+              "line": 220
             }
           },
           "fileSpot3_L": {
@@ -2552,7 +2708,7 @@
             "read": "Raise, Summoner|=fileSpot3_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 217
+              "line": 221
             }
           },
           "liveAdds": {
@@ -2563,7 +2719,7 @@
             "read": "When/`LiveAdds` (\\w+)/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 225
+              "line": 229
             }
           },
           "rangeFrom_L": {
@@ -2574,7 +2730,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 219
+              "line": 223
             }
           },
           "range_L": {
@@ -2585,7 +2741,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 220
+              "line": 224
             }
           },
           "recovery_s": {
@@ -2596,7 +2752,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 229
+              "line": 233
             }
           },
           "sideSpotAhead_L": {
@@ -2608,7 +2764,7 @@
             "read": "Raise, Summoner|=sideSpotAhead_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 214
+              "line": 218
             }
           },
           "sideSpot_L": {
@@ -2620,7 +2776,7 @@
             "read": "Raise, Summoner|=sideSpot_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 213
+              "line": 217
             }
           },
           "spotFromRider_L": {
@@ -2632,7 +2788,7 @@
             "read": "Raise, Summoner|=spotFromRider_L",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 223
+              "line": 227
             }
           },
           "strike_s": {
@@ -2643,7 +2799,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 227
+              "line": 231
             }
           },
           "tell_s": {
@@ -2654,7 +2810,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 226
+              "line": 230
             }
           },
           "thirdSpotAhead_L": {
@@ -2665,7 +2821,7 @@
             "read": "When#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 222
+              "line": 226
             }
           }
         }
@@ -2682,7 +2838,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 172
+              "line": 176
             }
           },
           "boxWidth_L": {
@@ -2693,7 +2849,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 173
+              "line": 177
             }
           },
           "cap": {
@@ -2704,7 +2860,7 @@
             "read": "When/at most (\\w+) active/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 176
+              "line": 180
             }
           },
           "capLater": {
@@ -2715,7 +2871,7 @@
             "read": "When/, (\\w+) from LA\\d onward/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 177
+              "line": 181
             }
           },
           "capLaterFromLand": {
@@ -2726,7 +2882,7 @@
             "read": "When/from LA(\\d) onward/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 178
+              "line": 182
             }
           },
           "cooldown_s": {
@@ -2737,7 +2893,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 169
+              "line": 173
             }
           },
           "range_L": {
@@ -2748,7 +2904,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 168
+              "line": 172
             }
           },
           "recovery_s": {
@@ -2759,7 +2915,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 174
+              "line": 178
             }
           },
           "strike_s": {
@@ -2770,7 +2926,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 171
+              "line": 175
             }
           },
           "tell_s": {
@@ -2781,7 +2937,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 170
+              "line": 174
             }
           },
           "tougher_cooldown_s": {
@@ -2792,7 +2948,7 @@
             "read": "Changes#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 175
+              "line": 179
             }
           }
         }
@@ -2971,7 +3127,7 @@
             "read": "When/Up to (\\w+) active broods/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 190
+              "line": 194
             }
           },
           "childGrace_s": {
@@ -2982,7 +3138,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 189
+              "line": 193
             }
           },
           "childOffset_L": {
@@ -2993,7 +3149,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 186
+              "line": 190
             }
           },
           "rise_s": {
@@ -3004,7 +3160,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 188
+              "line": 192
             }
           },
           "tell_s": {
@@ -3015,7 +3171,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 187
+              "line": 191
             }
           }
         }
@@ -3032,7 +3188,7 @@
             "read": "When#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 98
+              "line": 102
             }
           },
           "frontDepth_L": {
@@ -3043,7 +3199,7 @@
             "read": "Strike#L3",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 106
+              "line": 110
             }
           },
           "laneLength_L": {
@@ -3054,7 +3210,7 @@
             "read": "Strike#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 101
+              "line": 105
             }
           },
           "laneWidth_L": {
@@ -3065,7 +3221,7 @@
             "read": "Strike#L2",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 105
+              "line": 109
             }
           },
           "rangeFrom_L": {
@@ -3076,7 +3232,7 @@
             "read": "When/([\\d.]+) to [\\d.]+ L/",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 96
+              "line": 100
             }
           },
           "range_L": {
@@ -3087,7 +3243,7 @@
             "read": "When#L0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 97
+              "line": 101
             }
           },
           "recovery_s": {
@@ -3098,7 +3254,7 @@
             "read": "Recovery#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 107
+              "line": 111
             }
           },
           "returnLength_L": {
@@ -3109,7 +3265,7 @@
             "read": "Strike#L1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 103
+              "line": 107
             }
           },
           "returnStrike_s": {
@@ -3120,7 +3276,7 @@
             "read": "Strike#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 104
+              "line": 108
             }
           },
           "returnTell_s": {
@@ -3131,7 +3287,7 @@
             "read": "Tell#s1",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 100
+              "line": 104
             }
           },
           "strike_s": {
@@ -3142,7 +3298,7 @@
             "read": "Strike#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 102
+              "line": 106
             }
           },
           "tell_s": {
@@ -3153,7 +3309,7 @@
             "read": "Tell#s0",
             "where": {
               "file": "pipeline/behaviour-numbers.where.tsv",
-              "line": 99
+              "line": 103
             }
           }
         }
@@ -3164,9 +3320,9 @@
       "byName": 0,
       "byPattern": 51,
       "byPlace": 181,
-      "byWords": 0,
+      "byWords": 4,
       "cards": 24,
-      "numbers": 267
+      "numbers": 271
     },
     "file": "game-plan/ENEMIES-behaviours.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
@@ -7221,6 +7377,154 @@
         "line": 317
       }
     ]
+  },
+  "cardOverrides": {
+    "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+    "how": "every `name` = value of the cell \"Overrides\" of each row of a boss card's table of attacks (a cell that opens with \"none\" gives none); the value runs to a semicolon, a comma, a bracket or the cell's end; the kit card by the code that opens the cell \"Kit card\"; the boss by the card's heading as a body of its land's Bestiary; a pair is in place of a setting where the settings hold its name with another value; the header words and the empty word by the rows of pipeline/card-overrides.where.tsv",
+    "line": 108,
+    "pairs": {
+      "enemy_la2_hollowmoon_owl|S2|owl.drop.obstacle_length_L": {
+        "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+        "line": 108
+      },
+      "enemy_la3_fen_hydra_spawn|M3|hydra.fallback.retreat_L": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 54
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.first_globs": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 55
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_globs": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 55
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_volley_s": {
+        "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+        "line": 55
+      },
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 36
+      },
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_tell_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 36
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_len_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 123
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 123
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_width_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 123
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_close_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_len_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_great_roc|S3|greatroc.stall_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 124
+      },
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.flank_range_L": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 65
+      },
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.mirror_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 65
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_open_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 151
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_trail_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 151
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_window_s": {
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "line": 151
+      },
+      "enemy_la5_crag_wyvern_matriarch|S3|matriarch.s3_tell_s": {
+        "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+        "line": 102
+      },
+      "enemy_la6_ashen_tithe_rider|R1|tithe_rider.r1_patch_life_s": {
+        "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+        "line": 152
+      },
+      "enemy_la7_deaths_head_moth|S2|deathshead.cloud_life_s": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 132
+      },
+      "enemy_la7_deaths_head_moth|S2|skylord.block_life_s": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 132
+      },
+      "enemy_la7_lantern_courtier|M2|marksman.burst.line_shape": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 76
+      },
+      "enemy_la7_lantern_courtier|M3|marksman.fallback.travel": {
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "line": 77
+      },
+      "enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 78
+      },
+      "enemy_la8_arbiter_of_rays|M2|marksman.burst.aim": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 79
+      },
+      "enemy_la8_gold_seam_titan|B3|breaker.quake.gaps": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 52
+      },
+      "enemy_la8_seraph_of_the_long_watch|S1|seraph.dive_step_deg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 135
+      },
+      "enemy_la8_seraph_of_the_long_watch|S1|skylord.swoop.aim": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 135
+      },
+      "enemy_la8_seraph_of_the_long_watch|S4|skylord.cross.aim": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 138
+      },
+      "enemy_la8_smoke_chain_bearer|Bo2|bombardier.fuse_roll.return_leg": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 107
+      },
+      "enemy_la8_smoke_chain_bearer|Bo2|chainbearer.haul_tell_s": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 107
+      },
+      "enemy_la8_smoke_chain_bearer|Bo3|bombardier.powder_ring.orientation": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 108
+      },
+      "enemy_la8_treasury_chariot|R4|runner.fishtail.source": {
+        "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+        "line": 195
+      }
+    },
+    "where": "pipeline/card-overrides.where.tsv"
   },
   "cardWeights": {
     "file": "game-plan/BALANCE.md",
@@ -15722,6 +16026,77 @@
         ]
       }
     }
+  },
+  "roleCaps": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the numbers of two sentences of the plan, each standing once in the file: a number word at <w>, figures at <n>; the names are the rows' of the where table",
+    "line": 649,
+    "names": {
+      "capstoneBlockRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 3 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "four",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "capstoneLevels.from": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the figures at place 4 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "8",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "capstoneLevels.to": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the figures at place 5 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "10",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "eventKinds": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the kinds of the where table, each standing in the sentence, in its order",
+        "line": 649,
+        "words": "An event-only flock or fleeing loot target takes one role place while active."
+      },
+      "eventRolePlaces": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 1 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives this number no name in code marks; the name is the one agreed with the enemies agent. The number is the plan's.",
+        "raw": "one",
+        "words": "An event-only flock or fleeing loot target takes one role place while active."
+      },
+      "lessonRegularRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 1 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "two",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "ordinaryBlockRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 2 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "three",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "words": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the two sentences as the plan writes them",
+        "line": 649,
+        "lines": {
+          "caps": 649,
+          "event": 649
+        }
+      }
+    },
+    "where": "pipeline/role-caps.where.tsv"
   },
   "rosterChildren": {
     "bodies": {

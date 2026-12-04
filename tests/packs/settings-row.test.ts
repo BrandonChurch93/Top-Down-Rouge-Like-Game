@@ -1,7 +1,7 @@
 // Settings with its row RESTORE PURCHASES (game-plan/PACKS.md section 7): the seam's call `settingsLayout`
 // hands the Settings binder the Save group as it was composed with the row in it, with the row's state laid
 // on it (src/packs/settings.ts). Proved on the four shapes at the three Text sizes.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { PackWhere } from '../../src/app/doorways/pack-pages';
 import { SETTINGS, SETTINGS_MOMENT } from '../../src/packs/settings';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -10,6 +10,11 @@ import { hasPackLayout } from '../../src/packs/layouts';
 import { words } from '../../src/ui/words';
 import { A, HERE, SHAPES, TEXT_PCTS, allWords, carried, composedFor, each, launched } from './helpers';
 import type { Phone } from './helpers';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const ROW = 'menu.settings.restore';
 const PAUSE: PackWhere = { secondTab: false, fromPause: true };

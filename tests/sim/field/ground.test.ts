@@ -4,7 +4,7 @@
 // marks, a touched chest, food and the breakable props. No expected number is typed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { EnemyHit } from '../../../src/sim/contract/index';
@@ -14,6 +14,10 @@ import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const CAP = settingNumber('gem_merge_over');
 const TOUCH = settingNumber('pickup_collect_radius_L');
