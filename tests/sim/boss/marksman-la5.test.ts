@@ -10,7 +10,7 @@ import { addHazard } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, MarksmanKit, MarksmanVolley } from '../../../src/sim/boss/marksman';
-import type { Ground } from '../../../src/sim/boss/beat';
+import type { Ground, Travel } from '../../../src/sim/boss/beat';
 import { WALL_SHATTER_RICOCHET, WALL_SHATTER_RICOCHET_KEY, ricochetOwn, wallShatterRicochet } from '../../../src/sim/boss/marksman-la5';
 import { flownPart, laneTold, tellSeconds } from '../../../src/sim/boss/role';
 import { NEAR, at, phaseLog, rawOfClass, rideTo, roleFixture, tick, until } from './role-helpers';
@@ -142,9 +142,20 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
       const line = square(d);
       const impact = { x: line.x1, y: line.y1 };
       const ground = d.flown(attack, 0, line)!;
-      expect({ ...ground, marks: [] }).toEqual({ name: WALL_SHATTER_RICOCHET, class: 'Graze', tellS: n(f, 'frostbow.shard_tell_s'), lifeS: n(f, 'frostbow.shard_travel_s'), once: true, shared: true, marks: [] });
+      expect({ ...ground, marks: [], travels: [] }).toEqual({ name: WALL_SHATTER_RICOCHET, class: 'Graze', tellS: n(f, 'frostbow.shard_tell_s'), lifeS: n(f, 'frostbow.shard_travel_s'), once: true, shared: true, marks: [], travels: [] });
       expect(ground.marks).toHaveLength(2);
       [-1, 1].forEach((side, k) => expectCapsule(ground.marks[k]!, laneTold(lineFrom(f, impact, back(line) + side * off(f)), wide(f))));
+      // Each line is a shot's way of its own, in the order of the marks (beat.ts, Ground.travels as a list):
+      // from the impact to the line's end, as wide as the line.
+      const ways = ground.travels as readonly Travel[];
+      expect(ways).toHaveLength(2);
+      [-1, 1].forEach((side, k) => {
+        const lane = lineFrom(f, impact, back(line) + side * off(f));
+        const way = ways[k]!;
+        expect({ ...way, from: 0, to: 0 }).toEqual({ from: 0, to: 0, wideL: wide(f), as: 'shot' });
+        expect(far(way.from, { x: lane.x0, y: lane.y0 })).toBeLessThan(NEAR);
+        expect(far(way.to, { x: lane.x1, y: lane.y1 })).toBeLessThan(NEAR);
+      });
       // No box: a Bolt line is told and hurts as the role's own lines do.
       expect(ground.marks.map((m) => m.kind)).toEqual(['capsule', 'capsule']);
       // Both lead back into the ring.
@@ -254,26 +265,23 @@ describe('Sees, two arrows on one place of the wall: each pair is its own', () =
 });
 
 describe('Happens (l.55): after the tell the two shards streak back along their lines; one that reaches him snaps his string', () => {
-  it('a shard\'s line is told whole to the tick it flies; from that tick it hurts where it is, the part it flies through on the tick, to its line\'s end in frostbow.shard_travel_s; the pair\'s release is said once, on the first tick of its flight', () => {
+  it('the pair\'s release is said once, on the first tick of its flight, frostbow.shard_travel_s long; the signature writes nothing on a line (where a shard hurts on a tick is the role\'s, by the ground\'s ways)', () => {
     const d = draugr();
     const f = d.f;
     const line = square(d);
     const laid = shatter(d, line);
-    const told = laid.map((h) => ({ ...h.shape }));
-    const lanes = mine(f).shards.map((s) => ({ x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, length: s.length }));
+    const told = laid.map((h) => ({ ...h }));
     const { liveAt, endAt } = laid[0]!;
     f.state.clock.tick = liveAt - 1;
     d.tick();
-    expect(laid.map((h) => h.shape)).toEqual(told);
+    expect(laid).toEqual(told);
     expect(said(f, CHIME)).toEqual([]);
-    const span = endAt - liveAt;
-    expect(span).toBe(flight(f));
+    expect(endAt - liveAt).toBe(flight(f));
     for (let t = liveAt; t < endAt; t++) {
       f.state.clock.tick = t;
       d.tick();
-      const was = (long(f) * (t - liveAt)) / span;
-      const is = (long(f) * (t - liveAt + 1)) / span;
-      laid.forEach((h, k) => expect(h.shape).toEqual(flownPart(lanes[k]!, wide(f), was, is)));
+      // By hand no role flies them: the lines are as they were laid, to the last word.
+      expect(laid).toEqual(told);
     }
     expect(said(f, CHIME)).toEqual([liveAt]);
     // Its flight over, it is forgotten.
@@ -283,6 +291,42 @@ describe('Happens (l.55): after the tell the two shards streak back along their 
     expect(said(f, CHIME)).toEqual([liveAt]);
     expect(d.staggers()).toBeNull();
     expect(said(f, SNAP)).toEqual([]);
+  });
+
+  it('through the role, a loop: a shard\'s line is told whole to the tick it flies; from that tick it hurts where it is, the part it flies through on the tick (role.ts, flownPart), to its line\'s end in frostbow.shard_travel_s; the two of a pair are one hit', () => {
+    const d = draugr();
+    const f = d.f;
+    const seen: { id: number; tick: number; phase: string; shape: AnyShape; group: number | undefined; lane: ReturnType<typeof lineFrom>; pair: number; liveAt: number; endAt: number }[] = [];
+    until(f, () => {
+      for (const s of mine(f).shards) {
+        const h = f.state.hazards.find((x) => x.id === s.hazard);
+        if (h) seen.push({ id: h.id, tick: f.state.clock.tick, phase: h.phase, shape: { ...h.shape }, group: h.group, lane: { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, length: s.length }, pair: s.pair, liveAt: s.liveAt, endAt: s.endAt });
+      }
+      if (own(f).loop >= 1) return true;
+      park(f);
+      return false;
+    }, 'a loop');
+    const last = f.state.clock.tick;
+    const told = seen.filter((x) => x.tick < x.liveAt);
+    const flying = seen.filter((x) => x.tick >= x.liveAt);
+    expect(told.length).toBeGreaterThan(0);
+    expect(flying.length).toBeGreaterThan(0);
+    for (const x of told) {
+      expect(x.phase).toBe('tell');
+      expectCapsule(x.shape, laneTold(x.lane, wide(f)));
+    }
+    for (const x of flying) {
+      expect(x.phase).toBe('live');
+      const span = x.endAt - x.liveAt;
+      expect(span).toBe(flight(f));
+      expectCapsule(x.shape, flownPart(x.lane, wide(f), (x.lane.length * (x.tick - x.liveAt)) / span, (x.lane.length * (x.tick - x.liveAt + 1)) / span));
+    }
+    // A shard whose flight was over in the loop flew on every tick of it, and its pair is one group: the first line's.
+    const whole = [...new Set(flying.filter((x) => x.endAt <= last).map((x) => x.id))];
+    expect(whole.length).toBeGreaterThan(0);
+    for (const id of whole) expect(flying.filter((x) => x.id === id)).toHaveLength(flight(f));
+    for (const x of seen) expect(x.group).toBe(Math.min(...seen.filter((y) => y.pair === x.pair).map((y) => y.id)));
+    expect(new Set(seen.map((x) => `${x.pair}/${x.id}`)).size).toBeGreaterThan(new Set(seen.map((x) => x.pair)).size);
   });
 
   it('a shard whose part on a tick reaches his hurt circle, its own half width counted, staggers him: frostbow.rebound_stun_s, open, the snap said once; not on a tick before; a hair beyond its reach, never', () => {
