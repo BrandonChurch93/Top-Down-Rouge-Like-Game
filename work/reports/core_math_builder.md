@@ -1,5 +1,37 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 22 and SOUND 23 on the walls' main, for t39 (Dec 4, 2026; written 7:47 AM MT)
+
+No code of the sound moved since 9608a39b. Two merges of main lie over it: 87a88964 (main 878347f4, the walls
+landed) and a second (main 5a9039bf: BUILD-47 to 52 and addenda 022 and 023, nine files of kit/addenda and
+work/manager, no file the game loads; MEASURED by `git diff --name-only 878347f4 origin/main`).
+
+- The walls' main brought one change into a file of mine by another hand: tests/sound/events.ts, two lines
+  (the name `eventNotHeld` in EVERY_EVENT and one made event in theRest()), commit b1749360, lent by name by
+  the lead (1:41 AM MT) as its message says (STATED). No cue of the plan is paired with that event (MEASURED:
+  `rg eventNotHeld src/sound src/data/sound-triggers.json` finds nothing), so it asks for no sound.
+- tests/sound/owed.json: the sound's own tool (SOUND_OWED_WRITE=1) was run on 87a88964 and moved nothing
+  (MEASURED: `git status --short` empty after it). 74 lines stand.
+- MEASURED, whole run on 87a88964, main clone, niced, alone (nothing beside it on my machine), 7:20:31 to
+  7:46:39 AM MT: `npm test` exit 0, 883 files passed of 883, 13,229 passed, 0 failed, 6 expected fail,
+  52 skipped, 12 todo (1,543.27 s); `npm run build` exit 0 (dist 3,493 files, 100,199,859 bytes);
+  `npx tsc --noEmit` exit 0. Log /tmp/s22-walls.log.
+- MEASURED before it on 87a88964 (7:18 to 7:20 AM MT): tsc exit 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 15 files, 126 passed; the acted rides 38 of 19 acts,
+  38 ask for their cue.
+- The map's rows O605, O751, O821 and O880 (the lead's order of 5:48 AM MT): each is done by SOUND 22 and
+  said so in one line to the lead and to the mapper at 5:49 AM MT. O605's line on W045 is not owed: the plan
+  names the Hunt under W045 (game-plan/SOUND.md l.1776).
+
+### Still open (not mine to commit yet)
+
+- src/sound/pairing-ahead.json (O868, O881) is made anew when DV35 (37eecbdb) and the first signs' B093
+  sender (3b34da89) are on main. MEASURED 5:50 to 5:53 AM MT on a scratch union never pushed (the walls'
+  trial bc913752 + agent/sound 9608a39b + the data's tip f4c4c575 + 3b34da89): before the tools the pairing
+  test is green with 2 lines the view holds by now and the owed test has 1 red (the list is behind); the
+  pairing tool empties the file (B093 and B171 leave), the owed tool takes the Sporemother's one B093 line
+  out; after both the quick list is 15 files, 126 passed, tsc exit 0. No whole run was made on that union.
+
 ## SOUND 22 and SOUND 23, handed in for t39 (Dec 4, 2026; written 4:46 AM MT)
 
 One branch, one sha, two revs, each in commits of its own: SOUND 22 (the cuts c239292b, the rides of O738 and
