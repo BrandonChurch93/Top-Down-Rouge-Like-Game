@@ -3,6 +3,65 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## The scene's final for the larger trial, the gates' landed main, and BUILD-56's lines (written Dec 4, 11:10 AM MT by my clock)
+
+The lead's landing mail of 10:30 AM: main c4e49921194f085fe13acf34129f40f56903ac34 (the gates landed).
+
+THE SHAS, each read with `git rev-parse HEAD` and read back from the remote with `git ls-remote`:
+- 8184343588f38c05cb36b683ca6919a71248696f (agent/scene-burst-word): SCENE 43 and 44 (aec9c50d) merged with
+  c4e49921. MEASURED alone: `npx tsc --noEmit -p .` 0 lines; `nice -n 15 npx vitest run tests/scenes/level`
+  60 of 60 files, 385 passed, 0 failed (10:31:17 to 10:33:01 AM). PICKS 103.
+- 343429a8717e96d6e0a2980af1fc53a673aad6aa (agent/scene-turn-hold): SCENE 33 to 41 (7b4d4479) merged with
+  c4e49921. MEASURED alone: tsc 0; quick list 63 of 63 files, 401 passed, 0 failed (10:36:52 to 10:38:34 AM).
+  PICKS 109.
+- bf0afbc438cf3dd03fd9b9c5eaa72eb4e240b15d (agent/scene-t39-union): THE FINAL, a true merge of the two above
+  (parents 343429a8 and 81843435), the trailer on it, no conflict (kinds.ts and model.ts joined by git).
+  MEASURED alone: tsc 0; quick list 65 of 65 files, 407 passed, 0 failed (10:39:03 to 10:40:44 AM);
+  `nice -n 15 npm test` exit 0: 893 of 893 files, 13,288 passed, 0 failed, 6 expected fail, 52 skipped,
+  13 todo (10:41:49 to 11:08:27 AM, vitest's own 1,590.93 s; /tmp/wholeU.log); `npm run build` exit 0
+  (0 paths not relative, 0 outside addresses; /tmp/buildU.log). Nothing ran beside the whole run. PICKS 110.
+  The lead's word of 11:07 AM: this sha rides the trial.
+- 03e0b2ea8fb1fae0fb3c60e3ac95c01ecf433f3f (agent/scene-solid-anchor): SCENE 45 (cdc9295f) merged with
+  c4e49921, for the round after the trial. MEASURED alone: tsc 0; quick list 61 of 61 files, 391 passed
+  (10:33:42 to 10:35:22 AM). PICKS 105. NOT DONE: no whole run on this merge, and it does not yet hold
+  SCENE 33 to 41.
+
+TWO FAULTS OF MINE, both said to the lead by mail:
+- My 10:35 AM mail said SCENE 41's code was in main already. MEASURED afterwards
+  (`git merge-base --is-ancestor <sha> origin/main`): main held SCENE 42 (7d720607) and nothing of SCENE 33
+  to 41 (6ea7523e and 7b4d4479 are no ancestors of it), and SCENE 43 and 44 were built on the walls' landed
+  main, so aec9c50d did not hold them either. Set right at 10:41 AM with the union above.
+- agent/scene-t39 470feb3f4f373e5093c5e431b20d6faf0971867d is the union's tree (19bfcf20, the same tree as
+  bf0afbc4) on a commit with one parent: I made a branch in the middle of the merge and git dropped the
+  second parent. It stands on the remote, unforced, and is not to be taken.
+
+STORED RIDES: the union moves none. STATED: the scene reads the state and writes none. MEASURED beside it:
+tests/scenes/level/forms-held.test.ts plays the three rides of replays/ by their inputs, green in the whole
+run. The replay tool itself was not run by me.
+
+BUILD-56 AND THE THREE ASKS (the lead's mails of 11:07 and 11:09 AM). All STATED, read in the code; nothing
+of this section is built. Each is a rev after the trial, red first, with SCENE 45 before them.
+- THE THAW. The tick is told with no new word of the rules: 'frozen' in Enemy.shown at the last tick the
+  model saw, gone at this one, on a body still listed. The item `status`/`frozen` carries no tick today
+  (model.ts l.1480 to l.1485: place, radius, facing, flags). To build: `stateSince` (the first tick the
+  scene saw 'frozen' on the body) and `until` (Enemy.stunUntil, the contract's own field; never
+  status.frozenUntil, the weapons' bag) on that item, and one item more, `status`/`thaw`, from the thaw's
+  tick. ASKED of the contract through the lead: a doc line of src/contracts/world.ts (l.199 to l.209) that
+  names kind status for `stateSince` and `until`. PICK to come with the rev: how long `thaw` is listed is
+  the painter's own length, read as a kept shape's is; a body that dies on the thaw's tick gets none.
+  `thaw` is a look added to the list the bodies' tests read: told to the bodies' builder in that rev's mail.
+- MARKS AND ICE. Nothing to build in the list: a mark's item is the same whether the pack is held, and the
+  ice is one item a body at the body's place and radius (tests/scenes/level/status.test.ts l.76, l.104).
+  NOT HELD by a test: that the mark is still seen between held bodies, which is the ice's painted width. A
+  drawn test is owed (a mark between two bodies, free and held, the mark's pixels counted in the gap).
+- THE BREATH. effect_in_mark_alpha is in the data (src/data/settings.json l.1562, 0.40), and
+  shot_clear_radius_L (0.45): no new row. The order picked (R98): bodies, the breath's cone, the ice of
+  every held body in the bodies' order, health marks, the knight, shots, the other weapons' shapes. Cost:
+  a far held body's ice over a nearer body that overlaps it; the cone under the knight.
+- THE RING'S GATES (BossFight.ring.gates, src/sim/contract/types.ts l.1279: dir, open): mine to list, with
+  a stand-in and a look sheet. BOUNDS ON THE GROUND'S ITEM: mine. FLAG.stunned ON A DEAD ITEM: mine, as
+  answered at 10:12 AM.
+
 ## Four lines asked, read only, nothing built (written Dec 4, 10:12 AM MT by my clock)
 
 Asked by the lead at 9:28 and 9:38 AM (owed again at 9:56 AM, point 6), and the contract's word of 9:14 AM.
