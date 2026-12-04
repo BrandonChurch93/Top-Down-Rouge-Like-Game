@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANY, CUE_IDS, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
+import { ANY, CUE_IDS, KEY_JOIN, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { ENDS_FILE, endsText, makeEnds } from './gen/ends-gen';
@@ -125,5 +125,28 @@ describe('what ends each loop of the sound list', () => {
     expect(counter.loops()).toContain(cue);
     expect(counter.eventMoves({ type: 'fused', parents: [evolved, 'another weapon'], into: 'a fusion with no loop', tick: TICK }).end).toContain(cue);
     expect(counter.loops()).not.toContain(cue);
+  });
+
+  // The Loose Drum (tests/sound/gen/ends-gen.ts, ENDED_BY): the word of the boss's owner is that no hazard carries the
+  // roll; the loop of the roll ends at the moment the drum breaks, whichever of its two breaks comes.
+  it('the Loose Drum\'s roll starts at its moment and ends at either break, and at no hazard\'s end', () => {
+    const ROLL = 'B358';
+    const BREAKS = ['B359', 'B666'];
+    const startLine = pairing[ROLL]![0]!;
+    const body = startLine.key.split(KEY_JOIN)[0]!;
+    const moment = (cue: string): SimEvent => ({ type: 'bossBeat', id: 0, body, moment: cue, tick: TICK });
+    expect(ends[ROLL]!.filter((line) => line.trigger === 'hazardEnded.owner')).toEqual([]);
+    for (const end of BREAKS) {
+      const counter = new SoundCounter(start);
+      counter.begin();
+      expect(counter.eventMoves(moment(ROLL)).fire).toContain(ROLL);
+      expect(counter.loops()).toContain(ROLL);
+      expect(counter.eventMoves({ type: 'hazardEnded', attack: ROLL, hit: false, id: 0, body, tick: TICK }).end).not.toContain(ROLL);
+      const moves = counter.eventMoves(moment(end));
+      expect(moves.end).toContain(ROLL);
+      expect(counter.loops()).not.toContain(ROLL);
+      // The break is a cue of its own, played once.
+      expect(counter.counts()[end]).toBe(1);
+    }
   });
 });

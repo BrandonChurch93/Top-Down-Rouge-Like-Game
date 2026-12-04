@@ -16,7 +16,7 @@ import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
 import { fusions, settingNumbers, weapons } from '../../src/data/index';
 import { FAMILIES } from '../../src/ui/window-rule';
-import { composed, layoutFile, makeCore, quietField, toHand } from './helpers';
+import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand } from './helpers';
 
 /** The events of every step from now on. */
 function listen(core: Core): SimEvent[] {
@@ -320,10 +320,14 @@ describe('the results', () => {
       const id = core.screen().id;
       if (id === 'level_up' && core.act('card:0') === 'none') core.act('run.card.tool_skip');
       if (id === 'evolve_fuse_choice') core.act('card:0');
+      // The reveal of a change made (kit/addenda/012 rule 9): Skip to the card at rest, CONTINUE from it.
+      if (id === 'evolution' || id === 'fusion') core.act(core.screen().moment?.endsWith('_m4') === true ? 'run.evolve.continue' : 'run.chest.skip');
       if (id === 'chest') core.act(core.screen().moment === 'chest_lands' ? 'run.chest.skip' : 'run.chest.collect');
       if (!core.step()) break;
       n += 1;
     }
+    // A ride that ended by a death: the results open when the death moment ends (kit/addenda/012 rule 4).
+    pastDeathMoment(core);
     return core;
   }
   /** The Clear: a whole level with no foe on the field (the Victory route). */
