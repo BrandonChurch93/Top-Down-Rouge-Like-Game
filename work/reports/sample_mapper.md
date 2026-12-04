@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LAND RULES 7-8 rev 18b (on agent/land-rules-78), Dec 4, 2026, 3:42 AM MT: the Huntsman's copy test stands him out of his card's range (the second hand's agent's finding)
+## LAND RULES 7-8 rev 18b (on agent/land-rules-78), Dec 4, 2026, 3:40 AM MT: the Huntsman's copy test stands him out of his card's range (the second hand's agent's finding)
 
 On rev 18 (4a202bae). One test of mine moved (tests/sim/enemies/glamour.test.ts); no file of src.
 
