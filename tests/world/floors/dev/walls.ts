@@ -36,6 +36,8 @@ import type { WallSide } from '../../../../src/world/floors/walls';
 
 /** The plan's word for the walled square (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
 const COURTYARD = 'Walled Courtyard';
+/** The plan's word for the map that is open along x and walled above and below (GAME-PLAN-systems.md l.443, l.450; BALANCE-feel.md l.306). */
+const BRIDGE = 'Bridge';
 /** The part of the working pictures (assets-src/walls-la1/part.json, in the land's pack since BUILD-47). */
 const WALLS_PART = 'walls-la1';
 
@@ -55,12 +57,12 @@ function sceneWalls(): SceneWalls {
   return k as SceneWalls;
 }
 
-/** The number of the first level whose map shape is the Courtyard, from the plan's table. */
-function firstCourtyard(): number {
+/** The number of the first level whose map shape is `shape` (the Courtyard, the Bridge), from the plan's table. */
+function firstOfShape(shape: string): number {
   const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'));
   if (!table) throw new Error('the plan has no table of the map shapes (GAME-PLAN-systems.md, How the ten levels differ)');
-  const row = table.rows.find((r) => r[table.header.indexOf('Map shape')] === COURTYARD);
-  if (!row) throw new Error(`the plan's table of the map shapes has no ${COURTYARD}`);
+  const row = table.rows.find((r) => r[table.header.indexOf('Map shape')] === shape);
+  if (!row) throw new Error(`the plan's table of the map shapes has no ${shape}`);
   return Number(row[table.header.indexOf('Level')]);
 }
 
@@ -118,11 +120,11 @@ function composedShares(): { strip: number; row: number } {
 
 const wallsDev = {
   width, height,
-  /** Start a run of the real rules at the first land's first Walled Courtyard, in this window's view. */
-  startRun(row: string, seed: number): { level: string; view: { w: number; h: number }; bounds: Bounds } {
+  /** Start a run of the real rules at the first land's first Walled Courtyard (`bridge`: its first Bridge), in this window's view. */
+  startRun(row: string, seed: number, bridge = false): { level: string; view: { w: number; h: number }; bounds: Bounds } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     sceneWalls();
-    const level = levelId({ land: levels[0]!.number, level: firstCourtyard() });
+    const level = levelId({ land: levels[0]!.number, level: firstOfShape(bridge ? BRIDGE : COURTYARD) });
     run = createSim({ ...firstRideStart(), level, view: viewOf(width / height, undefined, composedShares().strip) }, seed, row as CapRowName, buildModules());
     shown = null;
     scene.reset();
@@ -135,13 +137,27 @@ const wallsDev = {
    * lengths and the seconds are the rider's way, no number of the game.
    */
   rideToCorner(inX: number, inY: number, nearL: number, seconds: number, right = false, lower = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
-    const sim = need();
     const b = ground();
     const edge = right ? b.x1 : b.x0;
     const bound = lower ? b.y1 : b.y0;
     if (edge === null || bound === null) throw new Error('the legal ground has no such corner');
+    return wallsDev.rideTo({ x: right ? edge - inX : edge + inX, y: lower ? bound - inY : bound + inY }, nearL, seconds);
+  },
+  /**
+   * The Bridge's ride (its ground is open along x: Bounds, null): from where the knight stands `alongX` L
+   * along the way and to `inY` L inside the upper wall (`lower`: the lower wall). The lengths are the
+   * rider's way, no number of the game.
+   */
+  rideAlong(alongX: number, inY: number, nearL: number, seconds: number, lower = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+    const b = ground();
+    const bound = lower ? b.y1 : b.y0;
+    if (bound === null) throw new Error('the legal ground has no such wall');
+    return wallsDev.rideTo({ x: need().state.rider.pos.x + alongX, y: lower ? bound - inY : bound + inY }, nearL, seconds);
+  },
+  /** Ride toward `goal` until the knight is `nearL` from it or `seconds` of the rules' clock are over. */
+  rideTo(goal: { x: number; y: number }, nearL: number, seconds: number): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+    const sim = need();
     const hz = settingNumber('sim_step_hz');
-    const goal = { x: right ? edge - inX : edge + inX, y: lower ? bound - inY : bound + inY };
     let end = 'stepCap';
     for (let steps = 0; steps < 2 * seconds * hz; steps++) {
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
