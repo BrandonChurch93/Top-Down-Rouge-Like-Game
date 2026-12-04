@@ -1091,3 +1091,36 @@ MEASURED: `keptUntil` red first by tsc on the test alone (`ad935619`: 12 errors,
 MEASURED ahead of the gates' landing, a whole run ALONE, niced, on a scratch never pushed (`c03468d9`: main `5a9039bf` + the gates' trial `2bc2c8fd`, `3e54b684`, `c3ccd9b0`, `7d720607` + this branch's `04165fca` + DV38 `1053bcfa` + SCENE 41 `7b4d4479` + RIDER 22 `d4dade31` + the enemies' `6f6a1498`), 8:31:47 to 8:59:50 AM MT: `npm test` exit 1; 914 files: 913 passed, 1 failed; 13,544 tests: 13,464 passed, 1 failed, 6 expected fail, 59 skipped, 14 todo. The one red is `tests/world/sheets/held.test.ts` ("the source assets-src/rider/rim/... is not in pack.json; run npm run art"): the knight's rim frames are in the union and the sheets' pack of them is not. `npm run build` exit 0: 3,493 files, 100,214,506 bytes. That run does not hold `keptUntil`.
 
 NOT DONE: the whole run on the gates-landed main; the union needs the sheets' rev that packs the knight's frames.
+
+## For t39: the hand-in `1216cd6e` and its two whole runs on the gates-landed main (`agent/contract-t39`; Dec 4, 2026, 12:43 PM MT)
+
+`1216cd6e` = this branch's `028c227a` + a merge of the gates-landed main `c4e49921` + a merge of `agent/contract-knight` `e35df71d` (one conflict, in this file, joined both sides); the tree's code is unmoved since `028c227a`. It rides the larger trial as the contract's rev by the lead's ruling of 11:03 AM MT.
+
+MEASURED, each a whole run ALONE, niced, on a scratch never pushed:
+- `64ac02fb` (the union as the lead named it at 10:30 AM MT: main `c4e49921` + `1216cd6e` + DV38 `1053bcfa` + WORLD 21 `a2e3bfdb` + RIDER 23 `b1e35821` + B REACH 1 `c6592b7f` + SCENE 44 `aec9c50d` + rev O `2b5696b2` + O1041 `6f6a1498`), 10:33:49 to 11:02:34 AM MT: `npm test` exit 1; tsc 0; 930 files: 929 passed, 1 failed; 13,727 tests: 13,647 passed, 1 failed, 6 expected fail, 59 skipped, 14 todo. The one red: `tests/world/floors/walls.test.ts` (R80, l.257). Cause, by a second union: SCENE 44 does not hold SCENE 36 to 41.
+- `0bec6872` (that + SCENE 41 `7b4d4479`), 11:03:49 to 11:32:37 AM MT: `npm test` exit 0; 935 of 935 files; 13,749 tests: 13,670 passed, 0 failed, 6 expected fail, 59 skipped, 14 todo. `npm run build` exit 0: 3,645 files, 105,507,847 bytes; paths not relative 0; outside addresses 0. Beside this run: one clock read and one `git ls-remote`.
+
+## For the round after the larger trial: the tray's foot, the promised room, a told facing side, what cuts a mark's paint (`agent/contract-round`, on the trial's head `0592589f`; Dec 4, 2026, 12:43 PM MT)
+
+The branch: `1216cd6e` + the round + a merge of `origin/trial/t39` `0592589f` (no conflict). Each word is in `src/sim/contract/README.md` under its own heading; each was written red first.
+
+| Row | The word | Where | Held by |
+|---|---|---|---|
+| R96 | `ViewSize.hudTray?`, the input `view`'s `hudTray?`, `state.view.base.hudTray?`, `hudFoot(state)` | `types.ts`, `inputs.ts`, `state.ts`, `hash.ts`, `src/sim/loop/sim.ts` | `tests/sim/contract/hud-tray.test.ts` (11), `tests/sim/loop/view-tray.test.ts` (3) |
+| R97 | `EnemiesModule.promisedBirths?(state)` | `modules.ts` | `tests/sim/contract/enemies-promised.test.ts` (3) |
+| R101 | the input `{ type: 'face'; side?: 1 \| -1 }`, `Rider.faceTold?`, `setFaceTold` | `inputs.ts`, `types.ts`, `state.ts`, `src/sim/loop/sim.ts` | `tests/sim/loop/face.test.ts` (7) |
+| R95 | `WorldItem.paintCut?` (`ring`, `boxes`, `wedges`) | `src/contracts/world.ts`, lent by name | `tests/sim/contract/world-paint-cut.test.ts` (8) |
+| R104 | one paragraph of the doc over `WorldItem.state`: `stateSince`, `until` on kind status | `src/contracts/world.ts` | no test of the contract's: the scene's own |
+
+Who builds on them: the screens send `hudTray` and `face`; the rider and field agent read `hudFoot` and hold the told side in step 5 (R102; its pick: on the tick the side is taken away he keeps it until he next rides sideways past the dead zone); the enemies fill `promisedBirths` and the director moves its stand-in to it; the scene fills `paintCut` and the marks' painter reads it.
+
+The stored rides: `tests/sim/integration/stored-rides.test.ts` (11 tests). Each stored ride of `replays/` and `judged/` gives neither word (no window with a tray, no input `face`); the shortest one of this tree's data set is played anew on the real loop and meets every checkpoint's hash and its end. Red by a mutation (`baseOf` writing `hudTray` always): 1 failed. With them: `tests/sim/contract/hud-tray.test.ts` ("is hashed only where it is given"), `tests/sim/loop/view-tray.test.ts` ("the hash of a ride made anew carries the tray where its window sends it, and only there"), `tests/sim/loop/face.test.ts` ("the hash carries a told side where one stands, and only there").
+
+MEASURED:
+- The nine stored rides on the round before the head's data (`99ea66d6` = `1216cd6e` + the round; data set `95cd29a3`, the rides' own): `nice -n 15 node tools/replay.mjs`, 12:01:26 to 12:07:31 PM MT, exit 0, 9 of 9 equal at every checkpoint and at the end. On that tree the test's one play ran and passed (11 of 11).
+- The whole run on `78462005` (the round + the trial's head; data set `71663691`), ALONE, niced, 12:08:30 to 12:42:10 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 991 files: 990 passed, 1 failed; 14,805 tests: 14,723 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (2,006.70 s). The one red file is `tests/bots/bar-view.test.ts`, 5 of 17: the riders', known on the head and mended in `eeb09f67` (the lead's mail of 12:31 PM MT); not in this branch by the lead's word. Beside the run: two clock reads.
+- `npm run build` on `78462005`, 12:42:27 to 12:42:40 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative 0; outside addresses 0.
+
+PICK, new in the round: `tests/sim/integration/stored-rides.test.ts`: where no stored ride is of the tree's data set the one play is skipped by name (on the head the nine are of the main before it, so it is among the 58 skipped); it runs again when the capture's builder has made them anew.
+
+NOT DONE: the nine stored rides on the head (they are of another data set there, and the loop refuses them); H13's sentence over `enemyHit` and the two comments of BUILD-55 point 5 (BUILD-53 to 56 are not on the head); R110 and R111, the rev after this one.
