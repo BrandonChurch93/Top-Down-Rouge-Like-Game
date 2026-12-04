@@ -82,7 +82,7 @@
     },
     "music": 24,
     "notParsed": 38,
-    "overrideRows": 5,
+    "overrideRows": 6,
     "ownTables": {
       "byTable": {
         "achievements": 9,
@@ -113,10 +113,10 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1272,
+    "settings": 1273,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
-      "game-plan/BALANCE-feel.md": 128,
+      "game-plan/BALANCE-feel.md": 129,
       "game-plan/BALANCE-weapons.md": 378,
       "game-plan/BALANCE.md": 240,
       "game-plan/ENEMIES-animation.md": 5,
@@ -143,11 +143,11 @@
       "kit/addenda/018-the-knights-room-above-a-ring.md": 1
     },
     "settingsFromAddenda": 11,
-    "settingsFromProse": 147,
+    "settingsFromProse": 148,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1248,
+    "settingsParsed": 1249,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 14,
@@ -298,7 +298,7 @@
       "views": 51
     }
   },
-  "dataSetHash": "e4a6165a44535914f82ed41eb6250cc2d880b0d7cd6f6656d74f5ac3866e1109",
+  "dataSetHash": "40a949b0d4086aa8e3d8e424e983e9f421de03d5e12794b059864303fd0995ea",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -351,7 +351,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "704e5430972acb42756b9748ed0bd3582343e9ae61e510ed023c4d18ba853fe8",
+    "provenance/settings.json": "a3150c4f1feeae9430fdc9f0b62cc79e01b3b0fd2b3c127412c22f5d2a016a8a",
     "provenance/sound-ends.json": "457f4c8a06a00514213bb51e066e5c605fd7737a30ed4dc806a7b6ceb590d8d3",
     "provenance/sound-triggers.json": "d9ab8ee7a8c1c1e4ea85fcbde3cc7d8783ec5d8871ae4ccefd57a2941ff83a1e",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -362,7 +362,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "4c6c62f82e517dfc57f65ec2b5412f931ccd5f121a13cf2ec982903de915d7c7",
+    "settings.json": "5728591e281c27e0c1d1b25dc70a54bb993752715c8d313779da59be75691f1c",
     "sound-ends.json": "82a9f7d4b7ed753ba38082f2a0908bffda7689c01e2cd2f7d74815d0f136b104",
     "sound-triggers.json": "422a046eef7754616ab54c509341f3476cd1828489f7959ed8b2bd6ae9e7ab76",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -392,7 +392,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "c1f0f5142cb08f3b695c859713c40304c00df519677557a0b3b0428b08e1c263",
+  "provenanceHash": "31a84f70de76975c26fbffa6bc29ff82f90881c76b4f42f7bdf9d690ffa9765e",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -729,7 +729,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "465ed4350dd99625d571bf310310f220789112011d6e37cee198e5f462c2d09c",
+    "settings.ts": "c58bfc02b1c3b9e1c1826478b81385be6670a156335209207cd59f48efa5bbb8",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "1dc8d0db1b80f164164af1bb0a3a21bee2408c8b610518680173116198a8d553",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",

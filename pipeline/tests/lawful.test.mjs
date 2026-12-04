@@ -41,7 +41,11 @@ test('lawful: the build and the data\'s check refuse a value a line forbids, lai
   let checked = new Set();
   for (const r of rows) {
     const s = settings[r.setting], p = prov[r.setting];
-    assert.ok(!real.includes(r.setting), `${r.setting} has a line of the real overrides`);
+    // a setting has one line: where a line of the real file names it, the tried line stands in that line's place,
+    // written against the plan's value of that line's record
+    const others = REAL.split('\n').filter((l) => l.split('\t')[0] !== r.setting).join('\n');
+    assert.equal(others !== REAL, real.includes(r.setting), r.setting);
+    const planRaw = p.overridden ? p.overridden.plan_value : s.raw;
     const list = s.kind === 'list';
     // a number is laid whole; of a list the first place is laid through the build, each other place through the check alone
     const laid = (v, place) => (list ? s.value.map((x, i) => (i === place ? v : x)) : v);
@@ -49,7 +53,7 @@ test('lawful: the build and the data\'s check refuse a value a line forbids, lai
     refused(r).forEach((v, i) => {
       const file = path.join(dir, `${r.setting}-${i}.tsv`);
       const text = list ? laid(v, 0).join(', ') : String(v);
-      fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
+      fs.writeFileSync(file, others + [r.setting, p.file, String(p.line), planRaw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
       refuses(() => buildData(ROOT, { overridesFile: file }), named(v, 0));
       for (let place = 1; list && place < s.value.length; place++) {
         const copy = structuredClone(settings);
@@ -98,6 +102,22 @@ test('lawful: every setting the plan\'s class table names for a body\'s health r
   for (; lines[i]?.startsWith('- '); i++) factors.push(...names(lines[i]));
   assert.ok(factors.length > 0, 'the three factors name no setting');
   for (const n of new Set(factors)) assert.ok(lineOf(n).length > 0, `${n} (${file}, the three factors): ${tableName} holds no line for it`);
+});
+
+// The lead's ruling of Dec 4, 2026, 2:02 PM MT: a share of a body's health that is no body's health is held too
+// (a standard's bar, a blast of its own, a spill at every part lost). The names are the plan's own: the
+// settings named a share whose own line of the plan says of whose health it is a share.
+test('lawful: every setting named a share that the plan\'s own line gives as a share of a body\'s health has a line', () => {
+  const OF_A_BODYS_HEALTH = /\bof (?:its|the [^|.;]*?'s) health\b/i;
+  const found = [];
+  for (const [n, s] of Object.entries(settings)) {
+    const p = prov[n];
+    if (!/share/.test(n) || !p?.file || !(s.kind === 'number' || (s.kind === 'list' && s.of === 'number'))) continue;
+    const text = recordText(p.file).split('\n')[p.line - 1] ?? '';
+    if (OF_A_BODYS_HEALTH.test(text)) found.push([n, p]);
+  }
+  assert.ok(found.length > 0, 'no line of the plan gives a share of a body\'s health');
+  for (const [n, p] of found) assert.ok(rows.some((r) => r.setting === n), `${n} (${p.file}:${p.line}, a share of a body's health): ${tableName} holds no line for it`);
 });
 
 test('lawful: a value is held or refused by each word of a rule; a list is held number by number; the faults of a line are named', () => {
