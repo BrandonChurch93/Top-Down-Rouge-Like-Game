@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 37 (R84), SCENE 38 (R81), the merge of the landed main and the whole run for t39 (written Dec 4, 4:40 AM MT by my clock)
+## SCENE 37 (R84), SCENE 38 (R81), the merge of the landed main and the whole run for t39 (written Dec 4, 4:37 AM MT by my clock)
 
 THE CANDIDATE FOR T39: agent/scene-32 59d588e7f7697ee6839e883f8090eee17d34c042, the merge of main
 20f1bbd537436b05142e0382ac900c2ad0f3337e (t38 landed) over 7d8ee32b448771568ff470b161916bf6929bc28a. It holds
@@ -59,7 +59,7 @@ Mailed 3:54 AM: the contract's agent and the marks' painter (the fill's sha and 
 
 ### R80, the three revs of one trial
 
-Mine a12e5224cdb5b4da10940160fdec7b78c7a4ba2 (in 59d588e7); the contract's 63d9779693a8615d922f3cb40a664cc123063307
+Mine a12e52240cdb5b4da10940160fdec7b78c7a4ba2 (in 59d588e7); the contract's 63d9779693a8615d922f3cb40a664cc123063307
 (under 4f8615a4 and 30e4cfbf on agent/contract-t39); the floors' reading at agent/world-floors
 7e6651b837f918056efa2fa5f08722007b1b3e6f (STATED by its mail of 3:23 AM; not run by me).
 
