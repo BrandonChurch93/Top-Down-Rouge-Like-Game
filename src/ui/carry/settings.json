@@ -1,5 +1,14 @@
 {
  "source": "research/round7/compose/layouts",
+ "build": {
+  "source": "pipeline/compose/layouts",
+  "moments": [
+   "focus_group_tab_forced_zero_not_approved",
+   "focus_rail_and_row_forced_zero_not_approved",
+   "group_controls_computer_not_approved",
+   "group_controls_touch_remap_not_approved"
+  ]
+ },
  "moments": [
   "controls_touch_only",
   "focus_group_tab",
@@ -76,6 +85,51 @@
    "sha256": "046ac915092cc942c89dff66b2feae529326bd47dbe1de121fd64b2a69a7f24c",
    "bytes": 20458
   },
+  "focus_group_tab_forced_zero_not_approved_ipad.json": {
+   "sha256": "df71f49546f13e82cd12a904378eae12b5e802a9ae5b6458b6294e97d97088f8",
+   "bytes": 20471,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_ipad_t125.json": {
+   "sha256": "0b8b1b4f201abe16eb367793351e63cf34d6c6a52cf2a7671c99e3b62a2c6b19",
+   "bytes": 20481,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_ipad_t150.json": {
+   "sha256": "b4d3a510c4f01886eb0bf1bac81fd0b5a90166f29b53bf7a4e8c2e51f3095a36",
+   "bytes": 20483,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_sideways_phone.json": {
+   "sha256": "43affe885eafb0c1b515899c6c51a428163291ae3291acba249ad69272c9f89e",
+   "bytes": 19754,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_sideways_phone_t125.json": {
+   "sha256": "ca28485fd9bec576a642137bb9fd5b7e41dd75d3c03cfe190a6658b5c54aa6d6",
+   "bytes": 19755,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_sideways_phone_t150.json": {
+   "sha256": "1c4684da52b7ce80aa469a40912d8c82f5004f01e723e6c38af55076d02a89e3",
+   "bytes": 19755,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_upright_phone.json": {
+   "sha256": "b89fae7ecba725706f33dbcbb6cf984d58d0025019d2607ef3aab465700cb7d6",
+   "bytes": 18736,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_upright_phone_t125.json": {
+   "sha256": "29939113f17c79ddb753242c62b0111d8933e56d4232221e8095864ec5393386",
+   "bytes": 18867,
+   "notApproved": true
+  },
+  "focus_group_tab_forced_zero_not_approved_upright_phone_t150.json": {
+   "sha256": "3990193ddbe2e171187030ef879dc77b9f089c792198443e3c879eb0e6b76be9",
+   "bytes": 18862,
+   "notApproved": true
+  },
   "focus_group_tab_ipad.json": {
    "sha256": "1aa1ea6fb6162eb0e4391fdb6503ff58ee4271f03ba93d5d1fad46b641fe32d6",
    "bytes": 20440
@@ -123,6 +177,51 @@
   "focus_rail_and_row_computer_t150.json": {
    "sha256": "7c414171d53170ef8b2a105869547b0b77e95dc203e3d89fd705c98ede234c5e",
    "bytes": 20487
+  },
+  "focus_rail_and_row_forced_zero_not_approved_ipad.json": {
+   "sha256": "63b195c828e7577333e7b01a5542678e7cf57c830de3c04d5de6dec887835b39",
+   "bytes": 20500,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_ipad_t125.json": {
+   "sha256": "e1f7732f045e1ebe2e24b8086ec7fe4322f9051646244ef3f96e6d397095ea9a",
+   "bytes": 20510,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_ipad_t150.json": {
+   "sha256": "5c243593a5bbe582dfb8e5e7e1d03cea7bb274a2cd29b44fde51beb7cfe8d375",
+   "bytes": 20512,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_sideways_phone.json": {
+   "sha256": "03d972b136f2f6204db9dd83e1e81186ee385643dda238c546e8859dff260edd",
+   "bytes": 19803,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_sideways_phone_t125.json": {
+   "sha256": "a61e3a057fe178666a5c34fc87f567dad00381743000f35016e63ecd38acbfbc",
+   "bytes": 19804,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_sideways_phone_t150.json": {
+   "sha256": "8530332564933f75c763b547675683f433cbaf7bf100bae2ef48fe6d6eeb96bf",
+   "bytes": 19804,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_upright_phone.json": {
+   "sha256": "89a81e55f2d7afa88c0d0df55be5abf1e43f79f1edeea95a0817c468ff2232cc",
+   "bytes": 18739,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_upright_phone_t125.json": {
+   "sha256": "f689ab1881e3493c968bda22e9031e37979f0ccbc9a4d2b648d07825d976b93a",
+   "bytes": 18889,
+   "notApproved": true
+  },
+  "focus_rail_and_row_forced_zero_not_approved_upright_phone_t150.json": {
+   "sha256": "705d0c560dceba32491775389d844e29895efa263de56a50410a595c4e7b51c4",
+   "bytes": 18885,
+   "notApproved": true
   },
   "focus_rail_and_row_ipad.json": {
    "sha256": "0502dee58311776105145490894bedcdc5d9fbca92d7065ea6780f44d7195240",
@@ -184,6 +283,36 @@
    "sha256": "f756f37a971c35ba8a8299f2e404737f0a29f587d171a5a6201ae36ce0ecd9b6",
    "bytes": 11926
   },
+  "group_controls_computer_not_approved_sideways_phone.json": {
+   "sha256": "54f6a1b1bde8d93c978faa1977e21aa5efc1744cbe194d0e4eb502028297545b",
+   "bytes": 11187,
+   "notApproved": true
+  },
+  "group_controls_computer_not_approved_sideways_phone_t125.json": {
+   "sha256": "9a4ba1b674f2d506597b0aac8597d5268c85062a7679aaac818ac0d33b39db53",
+   "bytes": 11188,
+   "notApproved": true
+  },
+  "group_controls_computer_not_approved_sideways_phone_t150.json": {
+   "sha256": "106f10db65acd63c5787953e6c5c0dedf07c8cf259dce39d01fcc4840773ee13",
+   "bytes": 11183,
+   "notApproved": true
+  },
+  "group_controls_computer_not_approved_upright_phone.json": {
+   "sha256": "a35a862494031b80c4bccc537701de5cb5f4d66cfa0e4e62af313769c88f5a20",
+   "bytes": 11402,
+   "notApproved": true
+  },
+  "group_controls_computer_not_approved_upright_phone_t125.json": {
+   "sha256": "ba81b0e921c401709e353749f658d44c87eee4b4a68c46575ffd15122066ba92",
+   "bytes": 11368,
+   "notApproved": true
+  },
+  "group_controls_computer_not_approved_upright_phone_t150.json": {
+   "sha256": "73a242339bfaaeb98fa7648db3f7f8a558d518546ae00d9566ec7c11480aec48",
+   "bytes": 11713,
+   "notApproved": true
+  },
   "group_controls_touch_ipad.json": {
    "sha256": "3eb9bf9f8690350771aae4957351ec61554392e3aac6a1badef154c8c0c598c3",
    "bytes": 16031
@@ -195,6 +324,51 @@
   "group_controls_touch_ipad_t150.json": {
    "sha256": "647e52f3ff0e9e012549735ec91d7d7403566f9be72d86b3a67723de00c2e64c",
    "bytes": 16104
+  },
+  "group_controls_touch_remap_not_approved_ipad.json": {
+   "sha256": "e723be3040b0c18568d1ad4a3487b11152855a0557b536bba9311ba0b25856e9",
+   "bytes": 16340,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_ipad_t125.json": {
+   "sha256": "40737a44d3939b6555a1234e223dc34bc4d46dd20b6294737de0d99a43bd4786",
+   "bytes": 16393,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_ipad_t150.json": {
+   "sha256": "0784ce23834a537c0243d44d633738358492a1c0a493ec7270fa6924800e1d83",
+   "bytes": 16413,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_sideways_phone.json": {
+   "sha256": "9ae95adcb009cf4659b3b268008aeae90b1089af15f143a3416b835fb11dcff9",
+   "bytes": 15624,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_sideways_phone_t125.json": {
+   "sha256": "3c9163ae8fa04df0312a69bd361325ac76740507c48124c5990a75c9f123bb7a",
+   "bytes": 15625,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_sideways_phone_t150.json": {
+   "sha256": "560de2cf4512cd72a917afcd62040748264f3df168c68b69394b8dbd2587276c",
+   "bytes": 15616,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_upright_phone.json": {
+   "sha256": "874367c5eeb1386f82678da5c81b74a2ab73b8f6170b8ddd1f577080478dfbcf",
+   "bytes": 15458,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_upright_phone_t125.json": {
+   "sha256": "0a281cfa4f9a01e3603da1a80b0c96be9a966daf831fc8c48fc38384a0bbb424",
+   "bytes": 15085,
+   "notApproved": true
+  },
+  "group_controls_touch_remap_not_approved_upright_phone_t150.json": {
+   "sha256": "ca00176de69dc624e05a329f13ea468f826023755ce22419a73e48500e4412f3",
+   "bytes": 15436,
+   "notApproved": true
   },
   "group_controls_touch_sideways_phone.json": {
    "sha256": "c7300f2162e1e3db9c29c72250c6b3c4937666a6872b28ca9f49e2ea610843d6",

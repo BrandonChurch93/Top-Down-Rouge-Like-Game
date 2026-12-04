@@ -21,19 +21,31 @@ export interface EliteCues {
 const NONE: readonly Leaving[] = [];
 
 export function createEliteCues(): EliteCues {
-  let held: Leaving[] = [];
+  // The withdrawals of the warning that stands, in the order they left; null for one with no place to show.
+  let held: (Leaving | null)[] = [];
+  let shown: readonly Leaving[] = NONE;
+  const show = (): void => { shown = held.filter((left): left is Leaving => left !== null); };
   return {
     note(state, events) {
-      if (!warningStands(state)) { held = []; return; }
+      if (!warningStands(state)) { held = []; shown = NONE; return; }
       for (const event of events) {
+        // One that comes back while the warning stands: its square ends on the tick its coming cue begins, so no
+        // body bears two signs that point opposite ways (the lead's pick of Dec 3, 2026, 2:35 PM MT, sent to the
+        // manager). The rules give the returned body a new id and hand the held ones back in the order they left
+        // (src/sim/director/index.ts, `heldElites.shift()`, the event eliteReturned on the tick the body is asked
+        // for, which is the tick the scene's cue of his coming begins): the oldest square is the one that ends.
+        // PICK (game-plan/ENEMIES-bosses.md l.71 names no pairing; the event names the new body, not the one
+        // that left): by that order. A withdrawal that left no
+        // square (no record of its place) holds its turn too, so the squares stay in step with the rules' list.
+        if (event.type === 'eliteReturned') { held.shift(); show(); continue; }
         if (event.type !== 'eliteWithdrawn') continue;
         // The place is the body's record of this tick; a body taken off with no record has no place to show.
         const left = state.departed.find((d) => d.enemyId === event.id);
-        if (left === undefined) continue;
-        held.push(leavingOf(state, event.id, left.pos));
+        held.push(left === undefined ? null : leavingOf(state, event.id, left.pos));
+        show();
       }
     },
-    reset() { held = []; },
-    standing: (state) => (warningStands(state) ? held : NONE),
+    reset() { held = []; shown = NONE; },
+    standing: (state) => (warningStands(state) ? shown : NONE),
   };
 }
