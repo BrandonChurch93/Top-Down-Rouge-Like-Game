@@ -124,6 +124,8 @@ BREACH = {'cells': 7, 'share': 0.86, 'wander_l': 1.1, 'low_l': (1.3, 3.4), 'deep
 # iron gate of two leaves, drawn by this script: bars, three rails, spear points. The ground past the wall
 # shows between the bars.
 GATE_SETTING = 'escape_gate_width_L'
+# The name of the setting that says how far past a wall's inner face the camera shows (BALANCE-feel.md l.175, l.460).
+OVERSCAN_SETTING = 'camera_wall_overscan_L'
 GATE = {'pier_margin_px': 9, 'bar_step_px': 30, 'bar_px': 8, 'rail_px': 10, 'spear_px': 18, 'rise_px': 34, 'top_under_px': 26,
         'iron': {'line': [9, 10, 13], 'dark': [33, 36, 43], 'mid': [62, 67, 76], 'light': [112, 119, 128]}}
 # (i) THE FOOT: the shade is the wall's own outline thrown down and to the right (the light of LA1 comes from
@@ -832,6 +834,27 @@ def second_parapet(strip, src, line_rgb, salt):
     return out, {'moved_px': move, 'stubs_gone': gone, 'rows_px': [int(out.shape[0] - band.shape[0]), int(out.shape[0])]}
 
 
+# THE LOWER WALL (the lead's mail of Dec 4, 2026, 6:12 AM MT, point 3, the manager's BUILD-47): BY SCRIPT, NO TAKE,
+# from the pieces in hand: "drawn as this genre draws a near wall: its top along the lower bound, covering no
+# ground a body stands on, the merlons on its outer edge; under the top the face the eye sees from this side,
+# laid from the upper run's stones in another order; then the ground past it."
+#  - 'order': the upper take's three rows joined in another order than the upper run's (0, 1, 2).
+#  - The top (the walk) is the upper run's own course of flags (the rows between the parapet's low course and
+#    the ledge), laid 'walk_bands' times one under the other from the bound's line outward, each moved along
+#    the ring by its share of 'walk_moves'; a dark line and a lit lip at the bound's line ('lip_px').
+#  - The parapet stands on the walk's outer edge: the merlons (some taken away by 'drop_salt') and the low
+#    course between them; a merlon's upper part lies over the walk's last rows.
+#  - Under it the face: the upper run's ledge and the courses under it, then the weeds and the thrown shade.
+#  - The gate's bay in the middle as the upper run's: piers and bars over the wall's whole depth, no walk.
+#  - 'face_more' False: the face is the take's own (the upper run's is made higher); with two bands of walk
+#    the whole wall and 'ground_least_L' of the ground past it lie inside what the camera shows past a wall
+#    (OVERSCAN_SETTING; asserted in build()).
+#  - The two lower corners: the corner take's two towers, each from its roof's far edge at the bound's line
+#    outward (it covers no ground of the field), with other wear than the upper two.
+#  - 'in_part': False until the sheet is answered: the pictures are made and kept in the folder, and no
+#    manifest names them (`--lower` on the command line names them in part.json, for the sheet's stills alone).
+LOWER = {'in_part': False, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low'}
+
 # The longest a piece of a run may be along the run, in px: the sheets' builder's word of Dec 4, 2026, 6:18 AM MT
 # ("Cut each run along its length into pieces of AT MOST 1024 px"): a run in one frame put a sheet of
 # 4096x3552 nearly empty into the land's pack (128.8 MB of picture memory against 71.2 MB, MEASURED).
@@ -1081,7 +1104,7 @@ def build():
         # toward its far end as the runs' does, so that no straight dark edge stands at a tower's foot.
         face_x = tw / 2 + field * side_px / 2
         xs = np.arange(tw + lean, dtype=np.float32)
-        keep = np.clip((xs - face_x) * field / SHADE['soft_px'], 0, 1)
+        keep = np.clip((xs - face_x) * field / SHADE['soft_px'], 0, 1) if field else np.ones_like(xs)   # field 0: a lower tower, its foot on the ground past the wall
         fade = np.clip(1 - np.arange(n, dtype=np.float32) / max(1, n), 0, 1)[:, None] ** TOWER3['shade_fall']
         out[th:, :, 3] = np.clip(sh * keep[None, :] * fade * 255 + 0.5, 0, 255).astype(np.uint8)
         return out, {'piece_box': [int(x0), int(y0), int(x1), int(y1)], 'course_lines_px': courses, 'cut_at_px': int(cut), 'courses': TOWER3['courses'], 'scale': round(k_c, 6),
@@ -1098,6 +1121,96 @@ def build():
     anchor_r = [round(fr['tower_px'][0] / 2 - right.shape[1] / 2, 2), float(fr['tower_px'][1])]
     fr['anchor_px'] = anchor_r
     facts['corner_ur'] = fr
+    # ------------------------------------------------------------------------------------------------
+    # The lower wall's run and its two corners (the pick LOWER).
+    joined_b, joins_b = ring([fitted[i] for i in LOWER['order']], 0, period)
+    if LOWER['face_more']: whole_b, added_b = face_more(joined_b, first)
+    else: whole_b, added_b = joined_b[:first[-1] + 1], [int(first[-1] - first[-2])]      # the take's own face; its lowest course is the gate's sill
+    line_b, hi_b = tones(whole_b)
+    ms_b, l0 = spans(whole_b)                              # the first row the wall fills: the top of the low course between the merlons
+    l1 = min(l for l in first if l > l0 + 8)               # the line under that low course: the parapet ends on it
+    a_b = whole_b[..., 3] >= SOLID
+    lum_b = (whole_b[..., :3].mean(axis=2) * a_b).sum(axis=1) / np.maximum(1, a_b.sum(axis=1))
+    l2 = l1 + 12 + int(np.argmin(lum_b[l1 + 12:(l1 + first[2]) // 2 + 5]))        # the ledge's top line (as breach reads it): the walk's flags end on it
+    pier_b = ms_b[1][1] - ms_b[1][0] + 2 * GATE['pier_margin_px']
+    bay_b = (whole_b.shape[1] / 2 - half_gate - pier_b - 8, whole_b.shape[1] / 2 + half_gate + pier_b + 8)
+    tall_b, gone_b = dropped(whole_b, LOWER['drop_salt'], first, [i for i, (a, b) in enumerate(ms_b) if b > bay_b[0] and a < bay_b[1]], line_b)
+    # Outside the gate's bay: the walk (the flags), the parapet on its outer edge (the merlons and the low
+    # course between them), the face (the ledge and the courses under it).
+    cast_w, la1_low = cast_both(tall_b)
+    cast_w = worn(cast_w, None, LOWER['wear_salt'])
+    parapet, cap, face = cast_w[:l1 + 1], cast_w[l1 + 1:l2 + 1], cast_w[l2 + 1:]
+    cap_h = cap.shape[0]
+    # The walk is no shallower than the gate's piers need (they stand over the wall's whole depth, from the
+    # bound's line): where the bands fall short of that, they are stretched to it.
+    deep = max(LOWER['walk_bands'] * cap_h, l0 + cap_h)
+    assert deep >= l0, (deep, l0)
+    low = np.zeros((deep + (parapet.shape[0] - l0) + face.shape[0], cast_w.shape[1], 4), np.uint8)
+    walk_rows = np.concatenate([np.roll(cap, int(round(LOWER['walk_moves'][i] * cap.shape[1])), axis=1) for i in range(LOWER['walk_bands'])], axis=0)
+    if walk_rows.shape[0] != deep:                     # in the take's own px, before the run is brought down to the game's
+        pre_w = premul(walk_rows)
+        walk_rows = unpremul(np.clip(np.stack([np.asarray(Image.fromarray(pre_w[..., c]).resize((walk_rows.shape[1], deep), Image.LANCZOS)) for c in range(4)], axis=2), 0, 255))
+    low[:deep] = walk_rows
+    low[:2, :, :3] = line_b; low[:2, :, 3] = 255
+    lip = low[2:2 + LOWER['lip_px'], :, :3].astype(np.float32)
+    low[2:2 + LOWER['lip_px'], :, :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
+    over(low, parapet, 0, deep - l0)
+    low[deep - l0 + parapet.shape[0]:] = face
+    # The gate's bay: the upper run's own way (piers, sill, bars) over the wall's whole depth, its foot on the face's foot.
+    bayed_b, gate_b = gate_bay(tall_b, whole_b, ppl_t, line_b, hi_b, added_b[-1])
+    top_of_b = np.full(whole_b.shape[1], -1, int)
+    top_of_b[gate_b['x_l']:gate_b['x_r']] = gate_b['sill_top']
+    cast_g, _ = cast_both(bayed_b)
+    cast_g = worn(cast_g, top_of_b, LOWER['wear_salt'])
+    cast_g, bars_b = gate_bars(cast_g, gate_b)
+    g0, g1 = gate_b['piers'][0]['at_px'][0], gate_b['piers'][1]['at_px'][1]
+    up = low.shape[0] - cast_g.shape[0]
+    assert up >= 0, up
+    low[:, g0:g1] = 0
+    low[up:, g0:g1] = cast_g[:, g0:g1]
+    lw = scaled(low, run_px, int(round(low.shape[0] * k)))
+    hl = lw.shape[0]
+    solid_b = lw[..., 3] >= SOLID
+    # Its shade falls outward, on the ground past it: thrown from the face's own height (the walk lies behind the face's top).
+    face_px = int(round(face.shape[0] * k))
+    high_b = np.where(solid_b.any(axis=0), np.minimum(hl - solid_b.argmax(axis=0), face_px + int(round(parapet.shape[0] * k))), 0)
+    n_b = int(math.ceil(SHADE['per_height'] * high_b.max())) + 2
+    canvas_b = np.zeros((hl + n_b, run_px, 4), np.uint8)
+    canvas_b[:hl] = lw
+    canvas_b[hl:, :, :3] = shade_rgb
+    canvas_b[hl:, :, 3] = np.clip(thrown_shade(high_b, n_b) * 255 + 0.5, 0, 255).astype(np.uint8)
+    weeds_b = 0
+    for c in range(int(run_l / WEEDS['cell_l'])):
+        x_l = (c + share_of(ws + ' low', c, 'at')) * WEEDS['cell_l']
+        if share_of(ws + ' low', c) >= WEEDS['share']: continue
+        tuft(canvas_b, int(x_l * ppl), hl - 3 + int(share_of(ws + ' low', c, 'y') * 13), f'{ws} low {c}', grass)
+        weeds_b += 1
+    # The camera shows no more than OVERSCAN_SETTING past a wall's inner face (game-plan/BALANCE-feel.md l.175):
+    # the whole wall and 'ground_least_L' of the ground past it lie inside that.
+    assert hl / ppl + LOWER['ground_least_L'] <= setting(OVERSCAN_SETTING), (hl / ppl, setting(OVERSCAN_SETTING))
+    files['run_low.png'] = canvas_b
+    anchor_low = [0.0, 0.0]
+    facts['run_low'] = {'from': TAKE_TOP, 'pick': {k_: (list(v) if isinstance(v, tuple) else v) for k_, v in LOWER.items()}, 'joins': joins_b, 'dropped': gone_b,
+                        'rows_src_px': {'low_course_top': int(l0), 'parapet_foot': int(l1), 'ledge_top': int(l2), 'flags': int(cap_h), 'walk': int(deep), 'face': int(face.shape[0])},
+                        'gate': {**gate_b, **bars_b, 'setting': GATE_SETTING, 'cols_px': [int(g0), int(g1)]}, 'toward_la1': la1_low, 'is': read_back(lw), 'weeds': weeds_b,
+                        'scale': round(k, 6), 'wall_px': [int(lw.shape[1]), int(hl)], 'px': [int(canvas_b.shape[1]), int(canvas_b.shape[0])],
+                        'walk_L': round(deep * k / ppl, 4), 'depth_L': round(hl / ppl, 4), 'shown_past_bound_L': setting(OVERSCAN_SETTING), 'ground_shown_L': round(setting(OVERSCAN_SETTING) - hl / ppl, 4), 'foot_px': n_b, 'anchor_px': anchor_low}
+    # The lower corners: each tower from its roof's far edge at the bound's line outward.
+    corner_ll, fll = tower_of(TOWER_PIECE, 'tower ll', left.shape[1], 0)
+    files['corner_ll.png'] = corner_ll
+    fll['anchor_px'] = [anchor[0], 0.0]
+    facts['corner_ll'] = fll
+    corner_lr, flr = tower_of(1 - TOWER_PIECE, 'tower lr', right.shape[1], 0)
+    files['corner_lr.png'] = corner_lr
+    flr['anchor_px'] = [anchor_r[0], 0.0]
+    facts['corner_lr'] = flr
+    lower_frames = [*cut_run(files, facts, 'run_low', 1, anchor_low, TAKE_TOP),
+                    {'name': 'corner_ll', 'file': 'corner_ll.png', 'anchor': fll['anchor_px'], 'from': TAKE_CORNER},
+                    {'name': 'corner_lr', 'file': 'corner_lr.png', 'anchor': flr['anchor_px'], 'from': TAKE_CORNER}]
+    if not (LOWER['in_part'] or '--lower' in sys.argv):
+        for f in lower_frames:
+            if f['name'].startswith('run_low_'): del files[f['file']]      # no manifest names them: the pieces are not kept
+        lower_frames = []
     facts['shade'] = dict(SHADE)
     facts['settled'] = settles
 
@@ -1114,6 +1227,7 @@ def build():
             *cut_run(files, facts, 'run_right', 0, anchor_right, TAKE_LEFT),
             {'name': 'corner_ul', 'file': 'corner_ul.png', 'anchor': anchor, 'from': TAKE_CORNER},
             {'name': 'corner_ur', 'file': 'corner_ur.png', 'anchor': anchor_r, 'from': TAKE_CORNER},
+            *lower_frames,
         ],
     }
     facts['px_per_L'] = round(ppl, 6)

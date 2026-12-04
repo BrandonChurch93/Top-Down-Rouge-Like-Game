@@ -6,6 +6,8 @@
 //   --seconds 40     the most seconds of the rules' clock the ride may take           --seed 20261202
 //   --own-view     the page lays no camera: the picture is the run's own view at the tick the ride ended, as
 //                  the rules of the tree hold it (the wall drawn in the real level); ...-own-... is not in the name
+//   --lower          the lower wall (the greater y): the rider's goal `--in` inside the lower corner, or with
+//                    --gate under the lower wall's middle; with --own-view alone; the files ...-lower-...
 //   --no-walls       the stand-ins and the door alone (before a working picture exists)
 //   --corner right   the upper right corner (else the upper left); its stills are named ...-right-...
 //   --gate           the upper wall's middle, where the Courtyard's gate stands (game-plan/BALANCE-feel.md
@@ -44,7 +46,9 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/walls';
 const PAGE = '/tests/world/floors/dev/walls.html';
 const right = a.corner === 'right';
 const gate = Boolean(a.gate);
-const where = gate ? 'gate-' : right ? 'right-' : '';
+const lower = Boolean(a.lower);
+if (lower && !a['own-view']) { console.error('walls still: --lower is ridden with --own-view (the page lays its camera at an upper corner alone)'); process.exit(1); }
+const where = (lower ? 'lower-' : '') + (gate ? 'gate-' : right ? 'right-' : '');
 /** Where between the tick before and this tick a picture is drawn: at this tick, whole. A share, no number of the game. */
 const ALPHA = 1;
 const withWalls = !a['no-walls'] && existsSync(at(`${WALLS_PART}/part.dev.json`));
@@ -100,7 +104,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.wallsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the walls page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const started = await page.evaluate(([s]) => window.wallsDev.startRun('computer', s), [seed]);
-    const got = await page.evaluate(([x, y, n, sec, r]) => window.wallsDev.rideToCorner(x, y, n, sec, r), [gate ? (started.bounds.x1 - started.bounds.x0) / 2 : inside[0], inside[1], near, seconds, right && !gate]);
+    const got = await page.evaluate(([x, y, n, sec, r, lo]) => window.wallsDev.rideToCorner(x, y, n, sec, r, lo), [gate ? (started.bounds.x1 - started.bounds.x0) / 2 : inside[0], inside[1], near, seconds, right && !gate, lower]);
     if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
     const held = a['own-view'] ? null : await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
     const shots = [];
