@@ -313,10 +313,28 @@
  },
  "look": {
   "flashCap": 0.45,
-  "auraShare": 0.07,
-  "auraSheen": 0.25,
-  "auraLeast": 2,
-  "auraWide": 3.5,
-  "auraRounds": 3
+  "auraFallL": 0.08,
+  "auraCurve": 2,
+  "auraGlaze": 0.85,
+  "auraHigh": 0.5,
+  "auraLow": 0.3,
+  "auraBreathS": 1,
+  "auraOutS": 0.15,
+  "ringSlots": 8,
+  "ringCover": 0.6,
+  "ringAlpha": 1,
+  "ringGold": 1,
+  "ringThin": 0.6,
+  "ringEdge": 0.5,
+  "ringEdgeAlpha": 0.6,
+  "fleckCount": 40,
+  "fleckOfRing": 0.8,
+  "fleckLifeS": 0.9,
+  "fleckLeast": 0.5,
+  "fleckAcrossL": 0.26,
+  "fleckTall": 1.5,
+  "fleckAlpha": 0.9,
+  "fleckLight": 0.6,
+  "fleckGold": 0.2
  }
 }

@@ -368,12 +368,30 @@
   }
  },
  "look": {
-  "note": "the painter's picks of the look that no line of the plan gives a number for; each is Brandon's lever. flashCap: under the setting flashing = reduced, the share of the hit's white shape that is laid over him (GAME-PLAN-settings.md l.36: reduced caps luminance pulses). auraShare: the share of one lay of the golden aura round him after a rise, added as light (the lays lie over each other, so it is brightest at his contour and thins outward). auraSheen: the share of gold added over his own layers while the aura stands. auraLeast and auraWide: how many times the reach of the hurt's outline at its widest the aura reaches at its least (the safety's end) and on the tick of the rise. auraRounds: how many rounds of lays lie round him.",
+  "note": "the painter's picks of the look that no line of the plan gives a number for; each is Brandon's lever. flashCap: under the setting flashing = reduced, the share of the hit's white shape that is laid over him (GAME-PLAN-settings.md l.36: reduced caps luminance pulses). THE GOLD AFTER A RISE AS THE MANAGER RULED IT (work/manager/BUILD-43.md, 5; the lead's mail of Dec 4, 2026, 3:35 AM MT), three parts for the whole safety. (a) HIS BODY, a light that falls inward from his contour: auraFallL, how far inside the contour it falls to nothing, in L, and auraCurve, the power of that fall (2: fast at the contour, slow after, so that it is a light and no line of one width, and a leg keeps its paint along its middle); the rim frames are made with both; auraGlaze, the share of gold laid as paint by a layer's rim frame, steady through the breath, so that the pale line inside his dark edge is gold and not cream at the breath's least too; auraHigh and auraLow, the share of gold added as light by the same frame, breathing from the one to the other once every auraBreathS seconds (the manager's two numbers); auraOutS, the seconds before the safety's end over which all three parts fall straight to nothing (the manager: 0.5 to 0.3 once a second, out over 0.15 s). (b) THE RING: ringSlots segments a turn (the count of the rise's dashes, so each lies in line with one), each ringCover of its slot long, laid as paint at ringAlpha, its colour ringGold of the way from white to the gold; each segment ringThin of the piece's own thickness; under it the same piece ringEdge of that thickness wider all round, in the rig's dark edge colour at ringEdgeAlpha, so that the gold holds on a pale floor. (c) THE FLECKS: fleckCount of them at the most, fleckOfRing of them from the ring's segments and the others from him; each lives fleckLifeS seconds and rises in that time to between fleckLeast and 1 of the height of his picture; fleckAcrossL across at its birth, fleckTall times as tall as wide (a small flame), laid as paint at fleckAlpha and once more as light at fleckLight, its colour fleckGold of the way from white to the gold.",
   "flashCap": 0.45,
-  "auraShare": 0.07,
-  "auraSheen": 0.25,
-  "auraLeast": 2,
-  "auraWide": 3.5,
-  "auraRounds": 3
+  "auraFallL": 0.08,
+  "auraCurve": 2,
+  "auraGlaze": 0.85,
+  "auraHigh": 0.5,
+  "auraLow": 0.3,
+  "auraBreathS": 1,
+  "auraOutS": 0.15,
+  "ringSlots": 8,
+  "ringCover": 0.6,
+  "ringAlpha": 1,
+  "ringGold": 1,
+  "ringThin": 0.6,
+  "ringEdge": 0.5,
+  "ringEdgeAlpha": 0.6,
+  "fleckCount": 40,
+  "fleckOfRing": 0.8,
+  "fleckLifeS": 0.9,
+  "fleckLeast": 0.5,
+  "fleckAcrossL": 0.26,
+  "fleckTall": 1.5,
+  "fleckAlpha": 0.9,
+  "fleckLight": 0.6,
+  "fleckGold": 0.2
  }
 }
