@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
+import { catalogue, dataTableIds, enemyCards, fusions, planTable, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
@@ -1258,14 +1258,41 @@ export function hitFlashS(): number {
 }
 
 /**
- * The most flashes one body shows in a second. PICK (game-plan/GAME-PLAN-settings.md l.96 and l.97 give the
- * flash its length and no rest between two flashes of one body; game-plan/ENEMIES-behaviours.md l.588 says a
- * bright pulse is "never a strobe"): a borrowed cap, the one the same row of the plan gives its other pulse,
- * the boss warning's, "(up to 1/s)". A body hit over and over wears its own colours between two flashes;
- * every hit still leaves its trace, its spark and its number.
+ * The most flashes the plan lets a thing show in a second: "avoid >3 flashes/s over 20% screen" (the cell of
+ * game-plan/GAME-PLAN-settings.md l.353, read from the plan's own table in the data: the number has no name
+ * of its own there yet, which is asked of the lead). Read once.
  */
-export function hitFlashMostPerS(): number {
-  return proseNumber('flash_vignette_pulse_max_per_s');
+let planMostFlashes: number | undefined;
+function planFlashesMostPerS(): number {
+  if (planMostFlashes === undefined) {
+    const cell = planTable('GAME-PLAN-settings').tables.flatMap((t) => t.rows.flat()).find((c) => c.includes('flashes/s'));
+    const read = cell === undefined ? null : />(\d+) flashes\/s/.exec(cell);
+    if (read === null) throw new Error('The plan\'s cell of the most flashes a second (GAME-PLAN-settings.md l.353) is not in the data');
+    planMostFlashes = Number(read[1]);
+  }
+  return planMostFlashes;
+}
+
+/**
+ * The most times one body begins a flash in a second, by the word of the player's `flashing` (the manager's
+ * BUILD-55, by the lead's mail of Dec 4, 2026, 9:56 AM MT: "WITH FLASHING ON A BODY BEGINS A FLASH AT MOST
+ * THREE TIMES IN ANY ONE SECOND; with Flashing reduced once a second, as picked; with Flashing off never",
+ * game-plan/GAME-PLAN-settings.md l.353; the Smite has no case of its own).
+ *  - `on`: the plan's own most (planFlashesMostPerS).
+ *  - `reduced`: the cap the same row of the plan gives its other pulse, the boss warning's, "(up to 1/s)"
+ *    (l.96): the pick the ruling keeps.
+ *  - `off`: none.
+ * No word handed: the setting's start, as the model shows it (model.ts, setFlashing).
+ * PICK (the ruling gives the count in a second and not how the flashes lie in it): an even rest, the second
+ * shared out among the count (model.ts, flashEvery), as the one flash a second was laid before the ruling.
+ * It is stricter than the ruling's letter: two hits nearer than a share show one flash, where the letter
+ * would let a body spend its three at once and then wear its colours for the rest of the second. To undo:
+ * the one line of model.ts, case enemyHit, that asks the rest. A body hit over and over wears its own
+ * colours between two flashes; every hit still leaves its trace, its spark and its number.
+ */
+export function hitFlashMostPerS(word: string = FLASHING.on): number {
+  if (word === FLASHING.off) return 0;
+  return word === FLASHING.reduced ? proseNumber('flash_vignette_pulse_max_per_s') : planFlashesMostPerS();
 }
 
 // ---------------------------------------------------------------------------------------------------
