@@ -25,12 +25,14 @@ import type { Kit } from '../../src/ui/paint';
 import { layoutWindow, referenceInsets, referenceSize, type Family, type Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { boxOf, drawnOf, type Verdict } from './fit/drawn';
+import { patience } from './fit/patience';
 import { layoutsOf, screenFolders } from './fit/walk';
 
 const SEP = ' | ';
 const pairOf = (part: string, state: string): string => `${part}${SEP}${state}`;
 
-interface Tally { elements: number; screens: Set<string>; first: { screen: string; name: string }; why?: string }
+interface At { screen: string; name: string }
+interface Tally { elements: number; screens: Set<string>; files: At[]; why?: string }
 interface Lacking {
   named: number;
   /** The old rule: a row of `register.parts`, and for a state a part named under the row's `states`. */
@@ -45,8 +47,9 @@ interface Lacking {
 }
 
 function add(into: Map<string, Tally>, name: string, screen: string, file: string, why?: string): void {
-  const row = into.get(name) ?? { elements: 0, screens: new Set<string>(), first: { screen, name: file }, ...(why === undefined ? {} : { why }) };
+  const row = into.get(name) ?? { elements: 0, screens: new Set<string>(), files: [], ...(why === undefined ? {} : { why }) };
   row.elements += 1;
+  if (row.files.at(-1)?.screen !== screen || row.files.at(-1)?.name !== file) row.files.push({ screen, name: file });
   row.screens.add(screen);
   into.set(name, row);
 }
@@ -98,7 +101,7 @@ describe('the kit: what the carried layouts name and the register lacks', () => 
     for (const name of found.left.keys()) expect(before.has(name) || found.codedStates.has(name), name).toBe(true);
     console.log([
       `kit_lacking: ${found.named} elements name a part. THE OLD RULE (a row, and a part named for the state): ${before.size} names (${found.parts.size} parts with no row, ${sum(found.parts)} elements; ${found.states.size} states with no part).`,
-      `kit_lacking: THE NEW RULE (O500: a by_code row with paint from its drawer, a styles' own state with a treatment that is not the plain part): ${found.left.size} names left, ${sum(found.left)} elements: ${[...found.left].map(([name, t]) => `${name} (${t.elements}, ${t.why})`).join('; ') || 'none'}.`,
+      `kit_lacking: THE NEW RULE (O500: a by_code row with paint from its drawer, a styles' own state with a treatment that is not the plain part): ${found.left.size} names left, ${sum(found.left)} elements: ${[...found.left].sort((x, y) => y[1].elements - x[1].elements || x[0].localeCompare(y[0])).map(([name, t]) => `${name} (${t.elements}, ${t.why})`).join('; ') || 'none'}.`,
     ].join('\n'));
     if (process.env['PRINT_LACKING'] !== undefined) {
       console.log([
@@ -108,7 +111,7 @@ describe('the kit: what the carried layouts name and the register lacks', () => 
         `left by the new rule: ${found.left.size} (elements, screens, name, the reader's reason)`, ...lines(found.left),
       ].join('\n'));
     }
-  }, 120_000);
+  }, patience('kitLackingCount'));
 });
 
 describe('the reader of what is drawn (tests/ui/fit/drawn.ts), held to the painter', () => {
@@ -140,8 +143,10 @@ describe('the reader of what is drawn (tests/ui/fit/drawn.ts), held to the paint
     };
   });
 
+  /** A carried file, and how far its lists are moved (none: each at its top). */
+  interface Seen extends At { scroll?: Record<string, number> }
   /** One carried file as the app composes it in its own window, with `change` done to each of its elements first. */
-  const composed = (at: { screen: string; name: string }, change?: (el: LayoutElement) => void): Composed => {
+  const composed = (at: Seen, change?: (el: LayoutElement) => void): Composed => {
     const file = structuredClone(layoutsOf(at.screen).find((held) => held.name === at.name)!.file) as LayoutFile;
     const each = (elements: readonly LayoutElement[]): void => { for (const el of elements) { change?.(el); each(el.children ?? []); } };
     each(file.elements);
@@ -149,7 +154,7 @@ describe('the reader of what is drawn (tests/ui/fit/drawn.ts), held to the paint
     const ref = referenceSize(family);
     const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
     return compose(file, layoutWindow(win), {
-      overScene: false, words, nameOf, deviceScale: win.deviceScale,
+      overScene: false, words, nameOf, deviceScale: win.deviceScale, ...(at.scroll === undefined ? {} : { scroll: at.scroll }),
       cut: (part: string): boolean => register.parts[part] !== undefined,
       well: (piece: Piece, rect: Rect): Rect => wellOf(register, piece, rect),
     });
@@ -188,6 +193,22 @@ describe('the reader of what is drawn (tests/ui/fit/drawn.ts), held to the paint
 
   const itemsOf = (made: Composed, part: string, state?: string): { piece: Piece; rect: Rect }[] =>
     made.items.flatMap((item) => (item.kind !== 'text' && item.piece !== undefined && item.piece.part === part && (state === undefined || item.piece.state === state) ? [{ piece: item.piece, rect: item.rect }] : []));
+  /**
+   * The first carried file that lays the part in sight: as it opens, else with one of its lists moved a window's
+   * height at a time (a row of a list may lie under its window's foot). The first file as it opens where none does.
+   */
+  const inSight = (files: readonly At[], part: string, state?: string): Seen => {
+    for (const file of files) if (itemsOf(composed(file), part, state).length > 0) return file;
+    for (const file of files) {
+      for (const list of composed(file).scrolls) {
+        for (let moved = Math.min(list.rect.height, list.over); moved <= list.over; moved = moved < list.over ? Math.min(moved + list.rect.height, list.over) : list.over + 1) {
+          const seen: Seen = { ...file, scroll: { [list.name]: moved } };
+          if (itemsOf(composed(seen), part, state).length > 0) return seen;
+        }
+      }
+    }
+    return files[0]!;
+  };
   const said = (made: Composed, part: string, state: string | undefined, of: (v: ReturnType<typeof drawnOf>) => Verdict | null): Verdict[] =>
     itemsOf(made, part, state).map(({ piece, rect }) => of(drawnOf(register, piece, rect))).filter((v): v is Verdict => v !== null);
 
@@ -195,41 +216,43 @@ describe('the reader of what is drawn (tests/ui/fit/drawn.ts), held to the paint
     const found = measure();
     const out: string[] = [];
     for (const [part, tally] of found.parts) {
-      const made = composed(tally.first);
+      const at = inSight(tally.files, part);
+      const made = composed(at);
       const { all, done } = laid(made);
       const ink = inkOf(all, part);
       done();
       const verdicts = said(made, part, undefined, (v) => v.part);
-      expect(verdicts.length, `${part}: ${tally.first.screen}/${tally.first.name} composes no item of the part`).toBeGreaterThan(0);
+      expect(verdicts.length, `${part}: ${at.screen}/${at.name} composes no item of the part`).toBeGreaterThan(0);
       const drawn = verdicts.some((v) => v.drawn);
-      expect(drawn, `${part} in ${tally.first.screen}/${tally.first.name}: the painter lays ${ink} fills and strokes with ink on a drawing named ${part}; the reader says ${verdicts[0]!.how}`).toBe(ink > 0);
+      expect(drawn, `${part} in ${at.screen}/${at.name}: the painter lays ${ink} fills and strokes with ink on a drawing named ${part}; the reader says ${verdicts[0]!.how}`).toBe(ink > 0);
       // A part the reader calls drawn by code is one of `by_code`: the row is where the drawer's numbers come from.
       if (drawn) expect(register.by_code?.[part], part).toBeDefined();
-      out.push(`${part}: ${ink} with ink, ${verdicts[0]!.how} (${tally.first.screen}/${tally.first.name})`);
+      out.push(`${part}: ${ink} with ink, ${verdicts[0]!.how} (${at.screen}/${at.name})`);
     }
     expect(found.parts.size).toBeGreaterThan(0);
     if (process.env['PRINT_LACKING'] !== undefined) console.log(`kit_lacking (1), the painter's draw calls: ${out.join('; ')}`);
-  }, 120_000);
+  }, patience('kitLackingByCode'));
 
   it('(2) a state with no part named for it: the reader calls it drawn where the painter lays for it what it does not lay for the plain part, and nowhere else', () => {
     const found = measure();
     const out: string[] = [];
     for (const [name, tally] of [...found.states, ...found.codedStates]) {
       const [part, state] = name.split(SEP) as [string, string];
-      const made = composed(tally.first);
+      const at = inSight(tally.files, part, state);
+      const made = composed(at);
       // The same file with this state taken off the part: the part's plain state.
-      const plain = composed(tally.first, (el) => { if (el.part === part && el.state === state) delete el.state; });
+      const plain = composed(at, (el) => { if (el.part === part && el.state === state) delete el.state; });
       const [inState, asPlain] = [laid(made), laid(plain)];
       const more = treatmentOf(inState.all, part, state) - treatmentOf(asPlain.all, part, state);
       inState.done();
       asPlain.done();
       const verdicts = said(made, part, state, (v) => v.state);
-      expect(verdicts.length, `${name}: ${tally.first.screen}/${tally.first.name} composes no item of the part in the state`).toBeGreaterThan(0);
+      expect(verdicts.length, `${name}: ${at.screen}/${at.name} composes no item of the part in the state`).toBeGreaterThan(0);
       const drawn = verdicts.some((v) => v.drawn);
-      expect(drawn, `${name} in ${tally.first.screen}/${tally.first.name}: the painter lays ${more} things for the state that it does not lay for the plain part; the reader says ${verdicts[0]!.how}`).toBe(more > 0);
-      out.push(`${name}: ${more} more than plain, ${verdicts[0]!.how} (${tally.first.screen}/${tally.first.name})`);
+      expect(drawn, `${name} in ${at.screen}/${at.name}: the painter lays ${more} things for the state that it does not lay for the plain part; the reader says ${verdicts[0]!.how}`).toBe(more > 0);
+      out.push(`${name}: ${more} more than plain, ${verdicts[0]!.how} (${at.screen}/${at.name})`);
     }
     expect(found.states.size).toBeGreaterThan(0);
     if (process.env['PRINT_LACKING'] !== undefined) console.log(`kit_lacking (2), the painter's draw calls: ${out.join('; ')}`);
-  }, 120_000);
+  }, patience('kitLackingByState'));
 });

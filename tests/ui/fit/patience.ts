@@ -108,6 +108,12 @@ export const WALK_TOOK_MS = {
   paintFadeEveryFile: 2_579,
   /** codex_bestiary: the panel that grows, run alone so that it lays every body on every file of its page itself (two busy loops beside it, Dec 3, 2026, 3:54 PM MT). */
   bestiaryPanelGrows: 4_135,
+  /** kit_lacking: every element of every carried file is asked of the reader (the greatest of three taken alone, two and three busy loops beside it, Dec 3, 2026, 7:02 to 7:03 PM MT; not yet taken inside a whole test). */
+  kitLackingCount: 984,
+  /** kit_lacking: a carried file of each part with no row is composed and laid (the same three runs). */
+  kitLackingByCode: 594,
+  /** kit_lacking: a carried file of each state with no part named is composed and laid twice, in the state and plain (the same three runs). */
+  kitLackingByState: 1_457,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;
