@@ -165,7 +165,15 @@ export class SceneModel {
   /** An enemy's id to the tick its last hit flash began, by the flash's own count (stoodBefore). */
   private readonly flashAt = new Map<number, number>();
   /** The ticks from one flash of a body to its next, at the least (kinds.ts, hitFlashMostPerS). */
-  private readonly flashEvery = ticksOf(1 / hitFlashMostPerS());
+  /**
+   * The ticks from the start of one flash of a body to the start of its next, by the word of `flashing`
+   * (kinds.ts, hitFlashMostPerS): a second's ticks shared among the word's count, a share rounded up, so no
+   * second holds more starts than the count. `off` has no count: no flash is shown under it.
+   */
+  private readonly flashEveryOn = Math.ceil(ticksOf(1) / hitFlashMostPerS(FLASHING.on));
+  private readonly flashEveryReduced = Math.ceil(ticksOf(1) / hitFlashMostPerS(FLASHING.reduced));
+  /** The longer of the two rests: a stamp older than it holds no flash back under either word. */
+  private readonly flashEveryLongest = Math.max(this.flashEveryOn, this.flashEveryReduced);
   private riderFlashUntil = 0;
   /**
    * The world's tick the scene was last ticked with, and the gate's tick at which it was first seen: while
@@ -618,7 +626,7 @@ export class SceneModel {
     const markTick = flashTick + this.stoodFor(state);
     for (const fx of this.effects) if (markTick - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
-    for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEvery) this.flashAt.delete(id);
+    for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEveryLongest) this.flashAt.delete(id);
 
     // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
     // that left the list is kept on for the scene's short time and then forgotten.
@@ -678,12 +686,15 @@ export class SceneModel {
         break;
       case 'enemyHit': {
         // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
-        // the body's next flash only when the rest of kinds.ts (hitFlashMostPerS) has passed.
+        // the body's next flash only when the rest of the word of `flashing` has passed (kinds.ts,
+        // hitFlashMostPerS; the manager's BUILD-55: three starts a second on, one reduced). Under `off` the
+        // stamp is kept by the lesser count and no flash is listed (list).
         // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
         const guarded = e.guarded === true;
         if (!guarded) this.moments.hit(e.id, e.tick);
-        if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
+        const flashEvery = this.flashing === FLASHING.on ? this.flashEveryOn : this.flashEveryReduced;
+        if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
         // A hit no weapon of the rider dealt (kinds.ts, HIT_BY_ENEMY; kit/REQUESTS.md R109): no trace from the
         // knight, who dealt nothing, no jolt of a weapon's hit, and it is credited to no slot, whatever
         // `weapon` holds; the flash above and the spark stay.
