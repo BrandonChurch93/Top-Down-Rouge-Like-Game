@@ -29,7 +29,12 @@ src/sim/enemies/formation.ts, tests/sim/enemies/formation.test.ts. No file of an
 
 ### MEASURED (on this rev's tree)
 
-- Written in the next commit, which moves this file alone: the whole run is made on this commit's tree.
+- On the tree of e3bc988b (this rev's code; the commit after it moves this file alone), 10:20 PM MT:
+  `npx tsc --noEmit -p .` exit 0; `npm test` exit 0: 775 files, 11,755 tests: 11,694 passed (the one
+  expected fail among them, as vitest counts it), 0 failed, 51 skipped, 10 todo; `npm run build` exit 0.
+- Before the merge, on a scratch never pushed (rev 13 and origin/trial/t36 3e2a662d and this rev's two
+  files), 9:43 PM MT: tsc 0; `npm test` exit 0: 775 files, 11,755 tests: 11,694 passed, 0 failed, 51
+  skipped, 10 todo.
 
 ### PICKS
 
