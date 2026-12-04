@@ -29,18 +29,22 @@ const RIDE = 'run.';
 const local = settingRules().find((r) => !r.portable && typeof r.initial === 'boolean')!;
 /** The keys of a store that hold an account or a ride, under whatever name. */
 const profileKeys = (kept: Map<string, string>): string[] => [...kept.keys()].filter((key) => key.startsWith(ACCOUNT) || key.startsWith(RIDE)).sort();
+/** Whether a key holds an account or a ride under the token of one holder. */
+const under = (token: string) => (key: string): boolean => key.startsWith(ACCOUNT + token + '.') || key.startsWith(RIDE + token + '.');
 /** A doorway that cannot list its keys (src/app/save/doorway.ts: `names` is left out). */
 const bare = (door: SaveDoor): SaveDoor => ({ read: (key) => door.read(key), write: (key, text) => door.write(key, text), remove: (key) => door.remove(key) });
 
-/** A doorway whose removals of an account's or a ride's name fail while the switch is set; its writes and its reads go through. */
-function removalsFail(inner: SaveDoor): SaveDoor & { failing: boolean; refused: string[] } {
-  const door: SaveDoor & { failing: boolean; refused: string[] } = {
-    failing: false,
+/** Whether a key holds an account or a ride, under whatever name. */
+const ofProfile = (key: string): boolean => key.startsWith(ACCOUNT) || key.startsWith(RIDE);
+/** A doorway whose removals of the keys `failing` names fail while it is set; its writes and its reads go through. */
+function removalsFail(inner: SaveDoor): SaveDoor & { failing: ((key: string) => boolean) | null; refused: string[] } {
+  const door: SaveDoor & { failing: ((key: string) => boolean) | null; refused: string[] } = {
+    failing: null,
     refused: [],
     read: (key) => inner.read(key),
     write: (key, text) => inner.write(key, text),
     remove(key) {
-      if (!door.failing || !(key.startsWith(ACCOUNT) || key.startsWith(RIDE))) return inner.remove(key);
+      if (door.failing === null || !door.failing(key)) return inner.remove(key);
       door.refused.push(key);
       return Promise.reject(new Error('the store did not answer a removal'));
     },
@@ -71,12 +75,13 @@ async function leftBehind(lists: boolean): Promise<Left> {
   const door = removalsFail(through());
   const b = await openPage(door, web.tab());
   expect(b.saves.status()).toBe('elsewhere');
-  door.failing = true;
+  door.failing = ofProfile;
   expect(await within(b.saves.takeOver())).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
-  door.failing = false;
+  expect(door.refused.length).toBeGreaterThan(0);
+  door.failing = null;
+  door.refused.length = 0;
   expect(b.saves.account().gold).toBe(WALLET);
   // What the case stands on: removals were refused, and the name of the holder before still holds its account and its ride.
-  expect(door.refused.length).toBeGreaterThan(0);
   expect(store.kept.get(CLAIM_KEY)).not.toBe(before);
   expect(profileKeys(store.kept).some((key) => key.startsWith(ACCOUNT + before + '.'))).toBe(true);
   expect(profileKeys(store.kept).some((key) => key.startsWith(RIDE + before + '.'))).toBe(true);
@@ -117,6 +122,21 @@ describe('Delete save after a taking whose removals failed (GAME-PLAN-settings.m
     const taken = await within(c.saves.takeOver());
     expect(taken).toMatchObject({ status: 'saved', run: { kind: 'none' } });
     expect(c.saves.account().gold).toBe(0);
+  });
+
+  it('a removal that fails at the Delete itself: Delete save answers "not saved", and the launch after it finds the wiped account, wallet 0, not the profile of the holder before; that launch removes the name left behind', async () => {
+    const at = await leftBehind(true);
+    at.door.failing = under(at.before);
+    expect((await at.b.saves.deleteAll()).saved).toBe(false);
+    expect(at.door.refused.length).toBeGreaterThan(0);
+    expect(at.b.saves.status()).toBe('cannotSave');
+    expect(profileKeys(at.store.kept).some(under(at.before))).toBe(true);
+    at.b.tab.end();
+    const next = await openPage(at.store.door(), at.web.tab());
+    const seen = await next.saves.open();
+    expect(seen).toMatchObject({ status: 'saved', run: { kind: 'none' } });
+    expect(next.saves.account().gold).toBe(0);
+    expect(profileKeys(at.store.kept).some(under(at.before))).toBe(false);
   });
 
   it('on a store that cannot list its keys the launch after Delete save is a first launch as well', async () => {
