@@ -978,8 +978,9 @@ export interface Hazard {
    * boundary walls ... never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls"; l.390,
    * l.479). Absent = as before: the whole shape hurts. 'walls': the hazard does not hurt, and is no danger to
    * the way out, at a place whose line of no width from the shape's centre (a circle's or a ring's x, y; a
-   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall'; the
-   * scene cuts the mark's picture at the same walls. Its maker writes the key and nothing else: no second
+   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall', or
+   * by a gate as the wall (clipsMark of solids.ts; the gate's rev); the scene cuts the mark's picture at the
+   * same solids. Its maker writes the key and nothing else: no second
    * shape. On a capsule or a box the key cuts nothing. The one reading is clippedAt and clipCuts of clip.ts;
    * the guard of the key is clipStrays there.
    */
@@ -1081,6 +1082,41 @@ export type SolidShape =
   | { kind: 'capsule'; x: number; y: number; hx: number; hy: number; r: number };
 
 /**
+ * THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT; game-plan/BALANCE-feel.md l.307, "Authored
+ * NPC escape gates (LR71)"; ENEMIES-behaviours.md l.488): one escape gate of a walled map, as the field hands
+ * it on by field.gatesNear. What the FIELD owes of each:
+ *  - `id` is the plan's own name of it where the plan gives one (the Courtyard's G1 to G4), the field's by
+ *    its place else (the Bridge's); the list's ORDER is the authoring order the Plunderer's choice ends on
+ *    (l.488, "then gate authoring order");
+ *  - (x, y) is its middle, exactly ON the line of the bound it stands in (state.field.bounds), and `along`
+ *    the way that wall runs: 'x' for a wall at a y bound, 'y' for a wall at an x bound; `width` is the
+ *    opening along the wall, the middle lying at its half (escape_gate_width_L);
+ *  - `solid` is the id of its ONE Solid: class 'gate', `passableBy` GATE_PASSER, a capsule whose flat inner
+ *    face lies exactly on the bound's line across the whole width, so that the side stays covered whole
+ *    for everybody else (the knight, a ground enemy, a flier, a shot, a clipped mark: SOLID_STOPS). The id
+ *    is the solid's by its place, the same on every tick. The GATE is the map's and the LIST is the
+ *    window's (B's word of Dec 4, 2026, 12:43 AM MT): the solid stands in state.field.solids only while
+ *    the field's window touches it, as a wall does, so a gate named here may have no solid in that list on
+ *    the tick; field.solidsNear gives it at any place;
+ *  - the opening is CLEAR through the wall's whole depth: no wall's shape, a round end among them, reaches
+ *    into the band of the gate's width behind the line, so that a body the gate lets through meets nothing
+ *    else in it. (A wall's spine ends its own radius short of the gate's edge; the gate's own spine covers
+ *    the face that leaves bare.)
+ * What a READER does with it: the enemies steer the escaping Plunderer by the gates' places and ask
+ * stopsGround(solid, GATE_PASSER) for him alone once his clock has run out; "crossing an authored gate"
+ * (l.488) is his centre past the bound's line within the width, the enemies' own rule. The scene may show
+ * a gate from it. Nobody else reads it: to everybody else a gate is the wall.
+ */
+export interface FieldGate {
+  id: string;
+  solid: number;
+  x: number;
+  y: number;
+  along: 'x' | 'y';
+  width: number;
+}
+
+/**
  * Contract 2: one solid prop of the level (BALANCE-feel.md l.316 to l.332). It stops ground bodies only: the
  * knight, ground enemies and bosses. It never stops a shot, a danger mark, a weapon of the player or a
  * flier (l.326), and it stays where it is when a ring forms. It has no health and never leaves, but for a
@@ -1102,9 +1138,9 @@ export type SolidShape =
  *    field's pick: the plan names none;
  *  - on the Bridge a parapet is laid by stretches of bridge_escape_gate_spacing_L along x, each with an id
  *    that is its own by its place;
- *  - in this cut a wall runs WHOLE through a gate's place. The gates of BALANCE-feel.md l.307 come with the
- *    Plunderer's escape: that rev cuts the wall at each gate and lays a solid of class 'gate' in its line
- *    with `passableBy`.
+ *  - until the gate's rev a wall runs WHOLE through a gate's place. With it (BALANCE-feel.md l.307) the field
+ *    cuts the wall at each gate and lays ONE solid of class 'gate' in its line with `passableBy`, and hands
+ *    the gates on by field.gatesNear (FieldGate below says what it owes of each).
  * state.field.bounds stays the ONE statement of the inner faces. A reader holds a body by the solid or by
  * the bounds, never by both.
  */
@@ -1112,7 +1148,10 @@ export interface Solid {
   id: number;
   class: SolidClass;
   shape: SolidShape;
-  /** Contract 3 (S2): who alone passes this solid; absent = none. An escape gate names the escaping Plunderer. */
+  /**
+   * Contract 3 (S2): who alone passes this solid; absent = none. An escape gate names the escaping Plunderer
+   * (GATE_PASSER of solids.ts; stopsGround(solid, GATE_PASSER) is asked only once his escape clock has run out).
+   */
   passableBy?: 'plunderer';
   /**
    * Contract 3 (kit/addenda/009-a-lords-ring.md, rules 2 and 3; the lead's mails of Dec 3, 2026, 3:06 and
