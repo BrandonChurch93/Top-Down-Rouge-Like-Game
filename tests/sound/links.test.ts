@@ -13,12 +13,17 @@
 //     rally link"): the module's own (src/sim/enemies/index.ts, `dies`), on the enemies' own bed
 //     (tests/sim/enemies/driver.ts), by a hit of her whole health through the module's `damage`.
 // Each ride has its red control: the same ride with no body linked, where no snap is said.
+// HIS RULING (the lead's mail of Dec 4, 3:40 AM MT, on the map's row O1009: "YES, your pick: no second ask, on the
+// sound's side"): a body that says the snap of its links and falls on the one tick is heard once. The module
+// says the snap and then the fall (src/sim/enemies/index.ts, `dies` l.648 and `kill` l.2036), and the cue has a
+// line for each; the fall of a body that said its snap on that tick asks for the cue no second time
+// (src/sound/signals.ts, src/sound/pairing.ts). A fall on a later tick than a snap is a second sound.
 // Every number is read from the data by its key.
 import { describe, expect, it, vi } from 'vitest';
-import { cuesOf, newMemory, signalsOf } from '../../src/sound/index';
+import { cueCounts, cuesOf, newMemory, signalsOf } from '../../src/sound/index';
 import { soundTriggers, SOUND_KEY_JOIN } from '../../src/data/index';
 import type { DataId, Enemy, EnemyHit, SimEvent } from '../../src/sim/contract/index';
-import { eliteNumber, elites } from '../../src/sim/enemies/elites/index';
+import { eliteCards, eliteHas, eliteNumber, elites } from '../../src/sim/enemies/elites/index';
 import { enemies } from '../../src/sim/enemies/index';
 import { makeBed } from '../sim/enemies/driver';
 import { half, idByName, makeEliteBed, NEVER, runOut, start as play, walkerOf } from '../sim/enemies/elites/bed';
@@ -128,7 +133,7 @@ function priestess(leaves: boolean): { heard: Heard; let: number; end: number } 
 }
 
 /** The Witch in the real module with a walker of her land beside her (or none): her Toll links it, then she is felled. */
-function witch(ally: boolean): { heard: Heard; linkedAt: number; until: number; fellAt: number; walkerLives: boolean } {
+function witch(ally: boolean): { heard: Heard; linkedAt: number; until: number; fellAt: number; walkerLives: boolean; counted: number } {
   const TOLL = `Drowned Toll, ${WITCH}`;
   const bed = makeBed();
   const found = idByName(WITCH);
@@ -154,7 +159,54 @@ function witch(ally: boolean): { heard: Heard; linkedAt: number; until: number; 
   const result = enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.maxHp, crit: false, weapon: WEAPON });
   expect(result.killed, 'the hit of her whole health fells her').toBe(true);
   bed.events.push(...bed.ctx.takeEvents());
-  return { heard: hear(bed.events, e), linkedAt, until, fellAt, walkerLives: walker !== null && !walker.gone };
+  return { heard: hear(bed.events, e), linkedAt, until, fellAt, walkerLives: walker !== null && !walker.gone, counted: cueCounts(bed.events, start)[SNAP_CUE] ?? 0 };
+}
+
+/**
+ * The Captain in the real module with a walker of his land beside him: his Rally links it, the rider comes into
+ * his Heavy Cleave, its Recovery cuts the link (the way of the owner's last test of
+ * tests/sim/enemies/elites/links-snap.test.ts); a tick later he is felled by a hit of his whole health.
+ */
+function captainFelledLater(): { heard: Heard; cutAt: number; until: number; fellAt: number; counted: number } {
+  const RALLY = `Shield-Wall Rally, ${CAPTAIN}`;
+  const CLEAVE = `Heavy Cleave, ${CAPTAIN}`;
+  const bed = makeBed();
+  const all = eliteCards((sec) => bed.ctx.ticks(sec), bed.data.stepHz);
+  const rally = all.find((c) => c.heading === RALLY)!;
+  const cards = all.filter((c) => c.elite === rally.elite);
+  const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+  const found = idByName(CAPTAIN);
+  const rider = bed.state.rider.pos;
+  const e = bed.put(found.id, 'namedElite', { x: rider.x + far, y: rider.y });
+  const side = half(rally.rally!.reach);
+  const walker = bed.put(idByName(walkerOf(found.land)).id, 'regular', { x: e.pos.x + half(side), y: e.pos.y + side });
+  const live = (): boolean => typeof walker.ai['rallyUntil'] === 'number' && walker.ai['rallyUntil'] > bed.state.clock.tick;
+  // A bound of the test, not of the game: the owner's own, his cards' cooldowns together.
+  const most = cards.reduce((sum, c) => sum + c.cooldown, 0);
+  let linkedAt = -1;
+  let until = -1;
+  let cutAt = -1;
+  let was = false;
+  for (let i = 0; i < most && cutAt < 0; i++) {
+    // Once the walker is linked the rider stands in front of the Captain, half the Cleave's range away.
+    if (linkedAt >= 0) bed.state.rider.pos = { x: e.pos.x - half(eliteNumber(CLEAVE, 'range_L')), y: e.pos.y };
+    bed.step(1, () => {
+      const now = live();
+      if (now && linkedAt < 0) {
+        linkedAt = bed.state.clock.tick;
+        until = walker.ai['rallyUntil'] as number;
+      }
+      if (was && !now && cutAt < 0) cutAt = bed.state.clock.tick;
+      was = now;
+    });
+  }
+  expect(cutAt, 'the link is cut').toBeGreaterThan(linkedAt);
+  bed.step();
+  const fellAt = bed.state.clock.tick;
+  const result = enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.maxHp, crit: false, weapon: WEAPON });
+  expect(result.killed, 'the hit of his whole health fells him').toBe(true);
+  bed.events.push(...bed.ctx.takeEvents());
+  return { heard: hear(bed.events, e), cutAt, until, fellAt, counted: cueCounts(bed.events, start)[SNAP_CUE] ?? 0 };
 }
 
 describe('the snap of a link, heard as E087', () => {
@@ -209,23 +261,32 @@ describe('the snap of a link, heard as E087', () => {
     expect(out.heard.asked).toEqual([]);
   });
 
-  it(`${WITCH}: felled while her Toll's link is live, her links snap and she falls on one tick`, () => {
+  it(`${WITCH}: felled while her Toll's link is live, her links snap and she falls on one tick, and the cue is asked for once`, () => {
     const out = witch(true);
     tell(WITCH, `linked at tick ${out.linkedAt} until ${out.until}, felled at ${out.fellAt}`, out.heard);
     expect(out.linkedAt, 'the walker is linked').toBeGreaterThan(0);
     expect(out.fellAt).toBeLessThan(out.until);
     expect(out.walkerLives).toBe(true);
     expect(out.heard.said).toEqual([out.fellAt]);
-    // As the pairing stands (the ruling's fourteen lines) the snap and the fall are two moments, and each asks:
-    // the cue is asked for twice on the one tick. The plan's row tells one sound ("Every link ... breaks, then the
-    // bearer falls"); whether the fall of a body that snapped on its own tick asks again is not settled there, and
-    // is asked of the lead in SOUND 22's hand-in. This line holds what is measured today.
-    expect(out.heard.asked).toEqual([{ tick: out.fellAt, by: snapKey(out.heard.body) }, { tick: out.fellAt, by: fallKey(out.heard.body) }]);
+    // HIS RULING (O1009): the snap asks; the fall on the same tick asks no second time. One sound, counted once.
+    expect(out.heard.asked).toEqual([{ tick: out.fellAt, by: snapKey(out.heard.body) }]);
+    expect(out.counted).toBe(out.heard.asked.length);
   });
   it(`${WITCH}, red control: felled with no body linked, no snap is said; her fall alone asks for the cue`, () => {
     const out = witch(false);
     expect(out.linkedAt).toBe(-1);
     expect(out.heard.said).toEqual([]);
     expect(out.heard.asked).toEqual([{ tick: out.fellAt, by: fallKey(out.heard.body) }]);
+    expect(out.counted).toBe(out.heard.asked.length);
+  });
+
+  it(`${CAPTAIN}, the ruling's bound: his link cut by his Cleave and he felled a tick later are two sounds, the snap's and the fall's`, () => {
+    const out = captainFelledLater();
+    tell(CAPTAIN, `in the real module, the link cut at tick ${out.cutAt} (until ${out.until}), felled at ${out.fellAt}`, out.heard);
+    expect(out.cutAt).toBeLessThan(out.until);
+    expect(out.fellAt).toBeGreaterThan(out.cutAt);
+    expect(out.heard.said).toEqual([out.cutAt]);
+    expect(out.heard.asked).toEqual([{ tick: out.cutAt, by: snapKey(out.heard.body) }, { tick: out.fellAt, by: fallKey(out.heard.body) }]);
+    expect(out.counted).toBe(out.heard.asked.length);
   });
 });
