@@ -234,11 +234,45 @@ export interface WorldItem {
    * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
    * `clamp`, `stampede`); the item's places and sizes are then that footprint's, not the shape that hurts.
    * Absent where the hazard carries no footprint (it is drawn from the shape that hurts, as before) and on
-   * every other kind. A footprint that is a box (a lane with square ends) is given as the capsule that lies
-   * in it end to end: the rectangle that holds that capsule is the box. A lane of a run that is live is
-   * given from the back of the body that runs it to its far end (the part behind it is cleared).
+   * every other kind. A footprint that is a box (a lane with square ends) is given as the capsule that lies in
+   * it end to end (`x`, `y` and `x2`, `y2` its two ends, `size` its half width) and, with it, `size2`, half
+   * the box's length from flat end to flat end, and `angle`, the way of its length in radians: the rectangle
+   * is the middle between the two ends, `size2` along `angle` either way, `size` across. A box not longer than
+   * it is wide has its two ends at one place, its middle; a painter knows a square lane by `size2 > 0`, never
+   * by its two ends being one place (a square box turned has them a rounding apart). A lane with round ends (a
+   * capsule) has `size2` 0 and `angle` 0. A box with no length is its middle alone, `size` 0 and `size2` 0. A
+   * lane of a run that is live is given from the cut behind the body that runs it to its far end: a round
+   * lane's first end moves; a square lane is the rectangle from the cut to its far flat end, said the same
+   * way, and where nothing is left it is the far end's middle with `size` 0 and `size2` 0.
+   * A hazard with no footprint whose shape that hurts is a box is laid as a lane in the same way: `shape`
+   * capsule, `size2` and `angle` as above.
    */
   readonly mark?: string | undefined;
+  /**
+   * kind hazard, on a mark whose shape is a circle, a ring or a sector and whose hazard carries the walls'
+   * clip (src/sim/contract/types.ts, Hazard.clip; src/sim/contract/clip.ts): what the walls leave of the mark,
+   * as pieces about the item's own `x`, `y`. Absent: the mark is whole (no key, or no wall cuts it). A painter
+   * that does not read it paints the mark whole: more than hurts, never less.
+   * A piece is a wedge from the way `from` to the way `to` that reaches `r` from `x`, `y`. The mark is seen
+   * only at a place that lies in the mark's own shape as the item says it (a ring and a sector no nearer than
+   * `size2`, a sector between its own two sides) AND in a piece's wedge, no farther from `x`, `y` than that
+   * piece's `r`. A place on the side two pieces share lies in both.
+   * Frame: L on the state's ground, y down the screen; `from` and `to` in radians as atan2(y, x) of
+   * src/core/math.ts measures them, the sense of a sector's `angle`; 0 <= `r` <= `size`.
+   * Order: the pieces rise by their way; each `to` is greater than its `from`, and each `from` is the `to` of
+   * the piece before it, the same number: they lie over nothing and leave no gap. A circle, a ring and a
+   * sector whose `arc` is pi or more: once round, the first `from` in [0, 2 pi), the last `to` the first
+   * `from` and a whole turn. A sector whose `arc` is under pi: across its own wedge alone, the first `from` =
+   * `angle` - `arc` and the last `to` = `angle` + `arc` as the item gives them (not brought into [0, 2 pi)).
+   * An empty list: nothing of the mark is seen (its middle stands in a wall).
+   * A piece with `r` = `size` ends at the mark's own rim, and the rim's line belongs there; a piece with less
+   * ends at a wall and carries no rim line. A side that is a sector's own side keeps the sector's side line;
+   * every other side is a seam between two pieces and carries no line.
+   * In front of a wall the pieces are thin slices, each reaching as far as the wall's face lies at the farther
+   * of its two sides: a stair along the wall, a STAND-IN for the wall's own line. It is never less than what
+   * the contract's clipCuts leaves; what it shows more lies in the wall's own body.
+   */
+  readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   /**
    * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
    * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`
