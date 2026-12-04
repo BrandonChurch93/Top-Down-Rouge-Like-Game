@@ -1,6 +1,6 @@
 # Report of core_math_builder (newest on top)
 
-## SOUND 22, in work while t38 runs: not handed in (Dec 4, 2026; written 3:10 AM MT)
+## SOUND 22, in work while t38 runs: not handed in (Dec 4, 2026; written 3:10 AM MT, the rows of OWED 48 added 3:28 AM MT)
 
 ### What it holds
 
@@ -33,6 +33,36 @@
   next loop's first fan and bars its ring, so he stays within card M1's When of her until then.
 - tests/sound/owed.json on the scratch, by the tool (`SOUND_OWED_WRITE=1`): 83 lines in 45 lists (the trial's
   aeaaa6a4) to 74 in 40; fallen: B633, B130, B650, B566, B295, B296, B358, B359, B666.
+
+- THE MAPPER'S ROWS OF OWED 48 (the lead's order of 3:19 AM MT), on agent/sound 2c4ada71, tests only:
+  - O738, tests/sound/links.test.ts, 9 tests: E087 heard at the snap of each of the four elites' links, on the
+    owners' own beds, each with its red control (the same ride with no body linked: no snap, nothing asked).
+    The Ironclad Captain's Heavy Cleave comes to its Recovery (ENEMIES-elites.md l.57), the Chime Caller's staff
+    is broken (l.542), a regular walks out of the Sun-Priestess's zone (l.275): on the elites' bed
+    (tests/sim/enemies/elites/bed.ts), the way of the owner's tests/sim/enemies/elites/links-snap.test.ts. The
+    Coven Mire-Witch's links are cut by her fall alone (l.208): in the real module on the enemies' bed, felled by
+    a hit of her whole health through `enemies.damage`. MEASURED (printed by the test, 3:27 AM MT): the snap said
+    and E087 asked for once on tick 162 (Captain), 102 (Caller), 96 (Priestess; her zone's end 355); the Witch
+    linked at tick 97 until 307, felled at 97.
+  - FOUND by it, MEASURED: at the Witch's fall with a link live E087 is asked for TWICE on the one tick, once by
+    `enemyBeat <body>|linksSnap` and once by `enemyKilled.body <body>`: the module says the snap and then the
+    fall, two moments, and the cue has a line for each (the ruling's fourteen). The engine starts a voice for each
+    (src/sound/engine.ts, `fire`). The same holds for each of the four elites felled while a link is live (STATED
+    from src/sim/enemies/index.ts, `dies`; ridden for the Witch alone). The plan's row tells one sound ("Every
+    link from the bearer to its pack breaks, then the bearer falls"). Not changed here: it would move the counts
+    of E087 in every counted ride (bots/out/levels.md holds one). The test holds what is measured. ASKED of the
+    lead in the hand-in, with my pick: the fall of a body that said its snap on the same tick asks for E087 no
+    second time, on the sound's side, as a rev of its own.
+  - O605, tests/sound/hunt.test.ts, 2 tests more (5): a volley of the Wild Hunt whose foe is gone before its
+    arrows are due, on the weapons' own bed (tests/sim/weapons/helper.ts), read from the slot's own state
+    (`attackNo`, `loosed`) and the contract's shapes. MEASURED (printed, 3:27 AM MT): 1 volley begun, came due,
+    0 arrows, `volley` said at no tick, W076 asked for at no tick; the red control with the foe left: 2 arrows
+    from tick 9, `volley` said and W076 asked for on tick 9, once. The row's two other NOT DONE lines are not
+    touched: W045 at `the_wild_hunt|land` beside W077 (not in the ruling), and ends.ts and triggers.ts not
+    reading the data's views (the mapper's O217).
+- MEASURED on agent/sound 2c4ada71, 3:27 AM MT: `npx tsc --noEmit` exit 0; the quick list (tests/sound,
+  tests/engine-math.test.ts, tests/no-clock.test.ts) 15 files, 125 passed, 0 failed. The whole `npm test` on
+  2c4ada71: NOT run (it is run on the landed merge, as the wait rule says).
 
 ### Measured on the scratch (never pushed, never handed in)
 
