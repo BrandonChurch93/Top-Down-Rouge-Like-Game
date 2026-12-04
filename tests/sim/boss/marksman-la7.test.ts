@@ -19,12 +19,12 @@
 // so these tests stand before DV31 and after it. One test holds the card off while a name is lacking.
 import { describe, expect, it } from 'vitest';
 import { bossAttackCards, bossSignature, kitCard, kitCardNumber, kitNumber, soundCues } from '../../../src/data/index';
-import { addEnemy, addHazard } from '../../../src/sim/contract/index';
+import { CLOCKWISE, addEnemy, addHazard } from '../../../src/sim/contract/index';
 import type { Hazard, HazardEffect, Vec } from '../../../src/sim/contract/index';
 import { HAZARD_EFFECTS } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Leap, MarksmanKit } from '../../../src/sim/boss/marksman';
-import { FOLLOW_KEY, archesOf, followHerThrough, followOwn } from '../../../src/sim/boss/marksman-la7';
+import { FOLLOW_KEY, HOOF_STEP, archesOf, followHerThrough, followOwn } from '../../../src/sim/boss/marksman-la7';
 import { NEAR, rideTo, roleFixture, tick, ticks, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { bareTells, cueAsks, named, saidAt } from './signs-b-helpers';
@@ -100,7 +100,7 @@ const n = (f: F, name: string) => (f.data.number as (name: string) => number)(na
 const now = (f: F) => f.state.clock.tick;
 const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const away = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
-const arches = (f: F) => archesOf(f.fight, f.body.pos);
+const arches = (f: F) => archesOf(f.state, f.ctx, f.fight, f.body);
 /** The ticks of a named time. */
 const t = (f: F, name: string) => f.ctx.ticks(n(f, name));
 /** The ticks of his pass: one at the least (a pass of no tick is no pass). */
@@ -223,7 +223,7 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     const f = courtier();
     expect(f.body.body).toBe(BODY);
     expect(f.fight.own[FOLLOW_KEY]).toBeDefined();
-    expect(sign(f)).toMatchObject({ arch: '', caught: false, formed: [].length, plain: [].length, followed: [].length, refused: [].length, unused: [].length });
+    expect(sign(f)).toMatchObject({ arch: '', caught: false, formed: [].length, plain: [].length, followed: [].length, refused: [].length, unused: [].length, aside: [].length });
     expect(arches(f)).toBeNull();
   });
 
@@ -625,25 +625,145 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     expect(sign(f)).toMatchObject({ formed: [f].length, plain: [].length });
   });
 
-  it('Never: where the rider\'s door says of his exit that it would not take him there, no arches form: it is asked of the exit behind the far arch, and writes nothing', () => {
+  // THE MANAGER'S READING (BUILD-39 4 (b), passed on by the lead Dec 3, 2026, 11:29 PM MT): "the hoof-mark is
+  // drawn at the free place he will in truth come out at (the rider's own freeAt), where that differs from
+  // the point 1.0 L behind her; and the check of l.84 ... reads that same place." The rider's door answers
+  // yes or no of a place (carryFree), so the card finds the place with it.
+  it('Never: where the rider\'s door takes no place of his at the card\'s length from her, from behind her round to either side of her, no arches form: it is asked first of the point behind the far arch, then only of places that far from it, and writes nothing', () => {
     const seen = foreseen();
     const f = courtier();
     const d = door(f, { free: () => false });
     lock(f);
-    expect(d.probes).toHaveLength([f].length);
+    expect(d.probes.length).toBeGreaterThan([f].length);
     expect(d.probes[0]!.to).toEqual(seen.exit);
     expect(d.probes[0]!.by).toBe(f.body.id);
     expect(d.probes[0]!.source).toBe(NAME);
+    const l = leapOf(f);
+    for (const probe of d.probes) {
+      expect(away(probe.to, seen.far)).toBeCloseTo(n(f, BEHIND));
+      // Never before her: no place asked lies nearer the near arch than the far arch does.
+      expect((probe.to.x - seen.far.x) * l.ux + (probe.to.y - seen.far.y) * l.uy).toBeGreaterThan(-NEAR);
+    }
     expect(d.asks).toEqual([]);
     expect(sign(f)).toMatchObject({ formed: [].length, plain: [f].length });
     expect(arches(f)).toBeNull();
-    // A door that takes him: asked the same, and the arches form.
+    // A door that takes him behind her: asked once, of that point, and the arches form.
     const g = courtier();
     const e = door(g);
     lock(g);
     expect(e.probes).toHaveLength([g].length);
+    expect(e.probes[0]!.to).toEqual(seen.exit);
     expect(e.asks).toEqual([]);
     expect(sign(g).formed).toBe([g].length);
+  });
+
+  it.each([
+    ['to the one hand', [NAME].length],
+    ['to the other hand', -[NAME].length],
+  ] as const)('Happens (the manager\'s reading): the point behind the far arch is no place of his (a wall of the test\'s, askew %s): the hoof-mark lies at the nearest place at the same length from her that the rider\'s door takes, the arches form, and the forming\'s check reads that place', (_hand, hand) => {
+    const seen = foreseen();
+    const l0 = { ux: (seen.far.x - seen.near.x) / away(seen.near, seen.far), uy: (seen.far.y - seen.near.y) / away(seen.near, seen.far) };
+    // The wall: no place whose way from the far arch lies within a sixth of a turn of the wall's own way,
+    // which is turned a twelfth of a turn from "behind her" to the hand.
+    const SIXTH = (Math.PI + Math.PI) / [NAME, NAME, NAME, NAME, NAME, NAME].length;
+    const askew = (hand * SIXTH) / [NAME, NAME].length;
+    const turnOf = (p: Vec) => {
+      const dx = p.x - seen.far.x;
+      const dy = p.y - seen.far.y;
+      return Math.atan2(l0.ux * dy - l0.uy * dx, l0.ux * dx + l0.uy * dy);
+    };
+    const walled = (p: Vec) => Math.abs(turnOf(p) - askew) < SIXTH;
+    const f = courtier();
+    const d = door(f, { free: (ask) => !walled(ask.to) });
+    lock(f);
+    expect(walled(seen.exit)).toBe(true);
+    expect(d.probes[0]!.to).toEqual(seen.exit);
+    expect(sign(f)).toMatchObject({ formed: [f].length, plain: [].length });
+    const mark0 = arches(f)!.exit!;
+    expect(mark0).not.toEqual(seen.exit);
+    expect(walled(mark0)).toBe(false);
+    expect(away(mark0, seen.far)).toBeCloseTo(n(f, BEHIND));
+    // The nearest: to the hand away from the wall's lean, no more than one step of the search past the wall's edge.
+    const edge = askew - hand * SIXTH;
+    expect(Math.sign(turnOf(mark0))).toBe(-hand);
+    expect(Math.abs(turnOf(mark0))).toBeGreaterThanOrEqual(Math.abs(edge) - NEAR);
+    expect(Math.abs(turnOf(mark0))).toBeLessThan(Math.abs(edge) + HOOF_STEP + NEAR);
+    // The forming's check reads that place: a mark under it, and no arches; a mark under the point behind her, and arches.
+    const under = courtier();
+    door(under, { free: (ask) => !walled(ask.to) });
+    lock(under, () => mark(under, mark0, NEAR, 'live'));
+    expect(sign(under)).toMatchObject({ formed: [].length, plain: [under].length });
+    const beside = courtier();
+    door(beside, { free: (ask) => !walled(ask.to) });
+    lock(beside, () => mark(beside, seen.exit, NEAR, 'live'));
+    expect(away(mark0, seen.exit)).toBeGreaterThan(footprint(beside) + NEAR);
+    expect(sign(beside)).toMatchObject({ formed: [beside].length, plain: [].length });
+  });
+
+  it('Happens (the manager\'s reading): a wall straight behind her leaves a place to each hand, equally near: the one a clockwise turn from behind her is his', () => {
+    const seen = foreseen();
+    const ux = (seen.far.x - seen.near.x) / away(seen.near, seen.far);
+    const uy = (seen.far.y - seen.near.y) / away(seen.near, seen.far);
+    const base = courtier();
+    // No place more than half the card's length beyond the far arch along her leap.
+    const walled = (p: Vec) => (p.x - seen.far.x) * ux + (p.y - seen.far.y) * uy > n(base, BEHIND) * HALF;
+    const f = courtier();
+    door(f, { free: (ask) => !walled(ask.to) });
+    lock(f);
+    expect(sign(f).formed).toBe([f].length);
+    const mark0 = arches(f)!.exit!;
+    expect(walled(mark0)).toBe(false);
+    // Clockwise as the player sees it is the turn in which the state's angle grows (contract, ground.ts).
+    expect(CLOCKWISE * (ux * (mark0.y - seen.far.y) - uy * (mark0.x - seen.far.x))).toBeGreaterThan([].length);
+  });
+
+  it('Happens (the manager\'s reading): he is carried to the place the hoof-mark showed: with the point behind her no place of his when he rides in, the door is asked to the place found, the entry\'s check reads it, and the fight counts the door as one where the two differ', () => {
+    const ready = () => {
+      const s = standing();
+      const l = leapOf(s.f);
+      const bare = behind(s.f, s.f.body.pos);
+      // From the tick she is out, a wall of the test's stands across the point behind her.
+      const walled = (p: Vec) => (p.x - s.f.body.pos.x) * l.ux + (p.y - s.f.body.pos.y) * l.uy > n(s.f, BEHIND) * HALF;
+      const d = door(s.f, { free: (ask) => !walled(ask.to) });
+      return { ...s, d, bare, walled };
+    };
+    const a = ready();
+    const shown = arches(a.f)!.exit!;
+    expect(shown).not.toEqual(a.bare);
+    expect(a.walled(shown)).toBe(false);
+    expect(away(shown, a.f.body.pos)).toBeCloseTo(n(a.f, BEHIND));
+    rideIn(a.f);
+    expect(a.d.asks).toHaveLength([a.f].length);
+    expect(a.d.asks[0]!.to).toEqual(shown);
+    expect(arches(a.f)!.exit).toEqual(shown);
+    expect(sign(a.f)).toMatchObject({ aside: [a.f].length, refused: [].length });
+    // The check reads the place found: a mark under it shuts the arch; a mark under the point behind her does not.
+    const under = ready();
+    mark(under.f, shown, NEAR, 'live');
+    rideIn(under.f);
+    expect(under.d.asks).toEqual([]);
+    expect(sign(under.f)).toMatchObject({ aside: [].length, refused: [under.f].length });
+    const beside = ready();
+    expect(away(shown, beside.bare)).toBeGreaterThan(footprint(beside.f) + NEAR);
+    mark(beside.f, beside.bare, NEAR, 'live');
+    rideIn(beside.f);
+    expect(beside.d.asks).toHaveLength([beside.f].length);
+    // A door behind her, where the two are one place, is not counted.
+    const plainly = standing();
+    rideIn(plainly.f);
+    expect(plainly.d.asks).toHaveLength([plainly.f].length);
+    expect(sign(plainly.f).aside).toBe([].length);
+  });
+
+  it('Never (the manager\'s reading): while the arch stands, where the rider\'s door takes no place round her the hoof-mark is not drawn, and a knight who rides in finds the arch wilt shut', () => {
+    const { f } = standing();
+    const d = door(f, { free: () => false });
+    expect(arches(f)!.state).toBe('stands');
+    expect(arches(f)!.exit).toBeNull();
+    rideIn(f);
+    expect(d.asks).toEqual([]);
+    expect(sign(f)).toMatchObject({ refused: [f].length, aside: [].length });
+    expect(arches(f)!.state).toBe('wilts');
   });
 
   // Her own body is not asked at the forming: she is not then where she will stand. A leap cut short by a
@@ -675,7 +795,10 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     addEnemy(other.f.state, { ...structuredClone(rest), pos: { ...other.f.body.pos }, prev: { ...other.f.body.pos } });
     followHerThrough().seams.leaps!(other.f.state, other.f.ctx, other.f.fight, other.f.body, other.leap);
     expect(sign(other.f)).toMatchObject({ arch: '', formed: [].length, plain: [other.f].length });
-    expect(other.d.probes).toEqual([]);
+    // The place is found first (the manager's reading: the check reads the place the door takes), by the
+    // one probe of the point behind the far arch; the door is asked to move nobody.
+    expect(other.d.probes).toHaveLength([other.f].length);
+    expect(other.d.asks).toEqual([]);
   });
 
   // "The check is made again at the moment the knight rides into the near arch, on his exact exit point
@@ -880,6 +1003,114 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     expect(arches(f)!.near).toEqual(leapOf(f).from);
     expect(arches(f)!.near).not.toEqual(firstNear);
     expect(d.asks).toHaveLength([f].length);
+  });
+
+  // The manager's reading with the role's own leap and the ring's wall itself (no wall of the test's): her
+  // landing lies `inside_L` of the kit's card M3 inside the wall, and a leap that would end beyond that line
+  // is bent to it (marksman.ts, startFallback). Bent from half a leap inside the line, the point the card's
+  // length behind the far arch lies in the wall for his body.
+  it('Happens (the manager\'s reading), by the ring\'s wall itself: a Fall Back bent to her landing line from half a leap inside it: the point behind the far arch is in the wall for his body; the hoof-mark lies at the nearest place inside it, and following her he is asked to come out there', () => {
+    const f = courtier();
+    const ring = f.fight.ring!;
+    const inside = (p: Vec) => away(p, ring) <= ring.r - n(f, 'rider_body_radius_L');
+    const d = door(f, { free: (ask) => inside(ask.to) });
+    until(f, () => own(f).phase === 'rest', 'her first rest');
+    // The test stands her half a leap inside her landing line, on her own line from the ring's middle.
+    const line = ring.r - kitNumber('M3', 'Tell', 'inside_L');
+    const share0 = (line - LEAP * HALF) / away(f.body.pos, ring);
+    f.body.pos = { x: ring.x + (f.body.pos.x - ring.x) * share0, y: ring.y + (f.body.pos.y - ring.y) * share0 };
+    const her = f.body.pos;
+    const share = (WITHIN * HALF) / away(her, middle(f));
+    rideTo(f, { x: her.x + (middle(f).x - her.x) * share, y: her.y + (middle(f).y - her.y) * share });
+    tick(f);
+    expect(own(f).attack).toBe('fallback');
+    expect(own(f).phase).toBe('tell');
+    const l = leapOf(f);
+    expect(away(l.to, ring)).toBeCloseTo(line);
+    expect(away(l.from, l.to)).toBeCloseTo(LEAP);
+    const bare = behind(f, l.to);
+    expect(inside(bare)).toBe(false);
+    expect(sign(f)).toMatchObject({ formed: [f].length, plain: [].length });
+    const mark0 = arches(f)!.exit!;
+    expect(inside(mark0)).toBe(true);
+    expect(away(mark0, l.to)).toBeCloseTo(n(f, BEHIND));
+    expect(away(mark0, bare)).toBeGreaterThan(NEAR);
+    // The nearest: one step of the search nearer to the point behind her is in the wall.
+    const turn = (p: Vec) => Math.atan2(l.ux * (p.y - l.to.y) - l.uy * (p.x - l.to.x), l.ux * (p.x - l.to.x) + l.uy * (p.y - l.to.y));
+    const back = turn(mark0) - Math.sign(turn(mark0)) * HOOF_STEP;
+    const nearer = {
+      x: l.to.x + (l.ux * Math.cos(back) - l.uy * Math.sin(back)) * n(f, BEHIND),
+      y: l.to.y + (l.ux * Math.sin(back) + l.uy * Math.cos(back)) * n(f, BEHIND),
+    };
+    expect(inside(nearer)).toBe(false);
+    // She comes out; the mark stands where it was drawn (she stands at the far arch), and he follows to it.
+    out(f);
+    expect(arches(f)!.exit).toEqual(mark0);
+    rideIn(f);
+    expect(d.asks).toHaveLength([f].length);
+    expect(d.asks[0]!.to).toEqual(mark0);
+    expect(sign(f)).toMatchObject({ aside: [f].length, refused: [].length });
+  });
+
+  // THE COUNT OF THE MANAGER'S READING, on the fixture's own ground: a door whose free place is the ring's
+  // wall alone (his body's circle inside the locked ring: the one solid of this fixture), and a knight who
+  // closes on her at every rest and follows her through every arch that stands, through the fight's first
+  // loops. Every door of the ride is held to the reading; how many of them differ from the point behind
+  // her is counted by the card itself (`aside`).
+  it('a ride of the fixture with the ring\'s wall for the door: every arch that stands shows its hoof-mark inside the wall, the card\'s length from her, and he is asked to come out exactly there; the doors where that is not the point behind her are counted', () => {
+    const f = courtier();
+    const ring = f.fight.ring!;
+    const inside = (p: Vec) => away(p, ring) <= ring.r - n(f, 'rider_body_radius_L');
+    const d = door(f, { free: (ask) => inside(ask.to) });
+    const LOOPS = [f, f, f, f, f, f, f, f, f, f, f, f].length;
+    let differ = [].length;
+    let walled = [].length;
+    let handled = [].length;
+    // What the hoof-mark showed before the tick last played, and the point straight behind her then.
+    let shown: Vec | null = null;
+    let bare: Vec | null = null;
+    until(f, () => {
+      if (d.asks.length > handled) {
+        // He rode in on the tick just played: he is asked to the place the hoof-mark showed before it.
+        expect(d.asks).toHaveLength(handled + [f].length);
+        const ask = d.asks[handled]!;
+        handled += [f].length;
+        expect(ask.tick).toBe(now(f));
+        expect(ask.to).toEqual(shown);
+        expect(inside(ask.to)).toBe(true);
+        if (!inside(bare!)) walled += [f].length;
+        if (away(ask.to, bare!) > NEAR) differ += [f].length;
+        // The rider's own step, played by the test: he comes out where the door was asked to put him.
+        ticks(f, ask.at - now(f) - [f].length);
+        rideTo(f, ask.to);
+        shown = null;
+        return false;
+      }
+      if (own(f).loop >= LOOPS) return true;
+      const a = arches(f);
+      shown = a === null ? null : a.exit;
+      if (a !== null && a.state !== 'wilts' && a.state !== 'passes') {
+        const her = a.state === 'stands' ? f.body.pos : a.far;
+        bare = behind(f, her);
+        if (a.exit !== null) {
+          expect(inside(a.exit)).toBe(true);
+          expect(away(a.exit, her)).toBeCloseTo(n(f, BEHIND));
+        }
+        // He rides for the near arch's mouth while it stands.
+        if (a.state === 'stands') rideTo(f, a.near);
+      } else if (own(f).phase === 'rest' && a === null) {
+        // He closes on her: her Fall Back locks.
+        const her = f.body.pos;
+        const share = (WITHIN * HALF) / away(her, middle(f));
+        rideTo(f, { x: her.x + (middle(f).x - her.x) * share, y: her.y + (middle(f).y - her.y) * share });
+      }
+      return false;
+    }, 'the end of the ride\'s loops');
+    expect(sign(f).followed).toBe(d.asks.length);
+    expect(sign(f).followed).toBeGreaterThan([f].length);
+    expect(sign(f).aside).toBe(differ);
+    // Each door that differs is one whose point behind her lay in the wall: the reading moves no other.
+    expect(differ).toBe(walled);
   });
 
   // "stronger form adds `double_string_release`" (l.87); cues.tsv B298: "Dread form: release (strike) of M4

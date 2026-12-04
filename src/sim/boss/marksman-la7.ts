@@ -37,6 +37,13 @@
 // lead's ruling of 10:34 PM MT): the marks under his exit, and the bodies, are tested HERE, at the forming
 // and again at the entry, over the larger of his body's circle and his hurt circle (`clear`).
 //
+// WHERE HE COMES OUT (the manager's reading, BUILD-39 4 (b), passed on by the lead Dec 3, 2026, 11:29 PM MT:
+// "l.82 draws the hoof-mark so he sees where he will come out before he chooses to enter. So the hoof-mark
+// is drawn at the free place he will in truth come out at (the rider's own freeAt), where that differs from
+// the point 1.0 L behind her; and the check of l.84 ... reads that same place"): the door answers yes or no
+// of a place and puts him exactly where it is asked to, so the place is found here, with the door's own
+// probe (`placeOf`), and the hoof-mark, both checks and the ask of the door all read that one place.
+//
 // The sounds (l.87; game-plan/sound/cues.tsv): B292 `vine_arch_grow` ("warning (tell) of Follow Her
 // Through") is asked by a tell under this signature's name, said on the tick the arches form. B294
 // `vine_arch_wilt` is said each time the arches wilt (shut in front of him, after the catch, at the 1.5 s,
@@ -60,10 +67,10 @@
 //   and comes out of the far one", l.77; `marksman.fallback.travel` = through the arches): the answer to
 //   `leaps` says `unseen` where the arches formed (`Unseen`, a STAND-IN of the door's own shape). Until the
 //   role reads it she is seen leaping. Nothing of this file changes when the door opens.
-import { hypot } from '../../core/math';
+import { TAU, cos, hypot, sin } from '../../core/math';
 import { bossSignature } from '../../data/index';
 import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
-import { wholeOf } from '../contract/index';
+import { CLOCKWISE, wholeOf } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import { inShape } from './lords/geometry';
 import { marksmanKit, marksmanOwn } from './marksman';
@@ -89,6 +96,13 @@ const MOUTH = 'courtier.arch_mouth_L';
 const PASS = 'courtier.arch_pass_s';
 const BEHIND = 'courtier.arch_exit_behind_L';
 const WILT_S = 'courtier.arch_wilt_s';
+
+/**
+ * The search for his place round her (`placeOf`): the turn of one step, and the steps of a quarter turn.
+ * Limits of this file's search, no measures of the game (role.ts, FREE_TRIES, is such another).
+ */
+const HOOF_STEPS = 12;
+export const HOOF_STEP = TAU / (HOOF_STEPS + HOOF_STEPS + HOOF_STEPS + HOOF_STEPS);
 
 /**
  * What the arches do, as the state keeps it. '' none; `grows` from the forming until she is out of the far
@@ -123,6 +137,8 @@ export type FollowOwn = {
   followed: number;
   refused: number;
   unused: number;
+  /** Of the knight's follows: those where he came out at another place than the point straight behind her. */
+  aside: number;
 };
 
 /**
@@ -156,32 +172,71 @@ export function followOwn(fight: BossFight): FollowOwn {
 }
 
 /**
- * The arches as they stand, `her` the Courtier's place; null while there are none.
+ * The arches as they stand, `body` the Courtier's; null while there are none.
  * PICK (l.83 "his exit point, 1.0 L behind her ... moves with her", and "so he sees where he will come out
  * before he chooses to enter": while she is still in the near arch a point behind her is no place he comes
  * out at): until she is out of the far arch the hoof-mark lies behind the far arch, where she will stand;
  * from then on behind her, wherever she is.
+ * The hoof-mark is the place he would in truth come out at were he to ride in on this tick (`placeOf`, the
+ * manager's reading): asked of the rider's door as the entry asks it, and of nothing else, so the two are
+ * one place. Null where no place of his is found (and while they wilt): no hoof-mark is drawn where no
+ * knight can come out. It writes nothing.
  */
-export function archesOf(fight: BossFight, her: Vec): Arches | null {
+export function archesOf(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Arches | null {
   const own = followOwn(fight);
   if (own.arch === '') return null;
   const near = { x: own.x0, y: own.y0 };
   const far = { x: own.x1, y: own.y1 };
-  const exit = own.arch === 'wilts' ? null
+  const n = numbersOf(ctx);
+  const exit = own.arch === 'wilts' || n === null ? null
     : own.arch === 'passes' ? { x: own.tx, y: own.ty }
-      : exitOf(own, own.arch === 'stands' ? her : far);
-  const state = own.arch === 'grows' && marksmanOwn(fight).phase === 'strike' ? 'travels' : own.arch;
-  return { state, near, far, exit, until: own.until };
+      : placeOf(state, ctx, body, n, own, own.arch === 'stands' ? body.pos : far);
+  const what = own.arch === 'grows' && marksmanOwn(fight).phase === 'strike' ? 'travels' : own.arch;
+  return { state: what, near, far, exit, until: own.until };
 }
 
 /**
- * His exit: behind her.
+ * The point straight behind her.
  * PICK (l.83 "1.0 L behind her" names no line; key pose 1, l.86, "she turns from the far arch and sees the
  * knight come out behind her"): she comes out of the far arch facing back the way she came, so behind her
  * is beyond her on the line from the near arch through the far one.
  */
 function exitOf(own: FollowOwn, her: Vec): Vec {
   return { x: her.x + own.ux * own.behindL + 0, y: her.y + own.uy * own.behindL + 0 };
+}
+
+/**
+ * His exit: the place he would in truth come out at, `her` her place; null where there is none.
+ * The point straight behind her where the rider's door takes it (its own free place for his body: no solid,
+ * no wall of the map, inside a locked ring; modules.ts, carryFree).
+ * PICK (the manager's reading names "the free place he will in truth come out at" and no rule to find it
+ * where the point behind her is none; l.83 keeps him "1.0 L behind her", and her landing lies nearer the
+ * ring's wall than that, kit card M3): else the nearest place AT THAT SAME LENGTH FROM HER that the door
+ * takes, sought by turning round her from straight behind, a step at a time to either hand, as far as a
+ * quarter turn: he comes out the card's length from her, as near behind her as the ground lets him, and
+ * never before her (between her and the near arch). Of two equally near, the one a clockwise turn from
+ * behind her (contract, ground.ts CLOCKWISE). Wrong toward the plain leap and the wilt only where the first
+ * free place lies between two steps.
+ * A rider with no such door (O885 not landed) is asked nothing: the point behind her stands.
+ */
+function placeOf(state: State, ctx: Ctx, body: Enemy, n: Numbers, own: FollowOwn, her: Vec): Vec | null {
+  const door = ctx.modules.rider as unknown as Door;
+  const takes = (to: Vec): boolean => door.carryFree?.(state, ctx, askOf(state, ctx, body, n, to)) !== false;
+  const bare = exitOf(own, her);
+  if (takes(bare)) return bare;
+  for (let k = 1; k <= HOOF_STEPS; k += 1) {
+    for (const hand of [CLOCKWISE, -CLOCKWISE]) {
+      const turn = hand * k * HOOF_STEP;
+      const c = cos(turn);
+      const s = sin(turn);
+      const to = {
+        x: her.x + (own.ux * c - own.uy * s) * own.behindL + 0,
+        y: her.y + (own.ux * s + own.uy * c) * own.behindL + 0,
+      };
+      if (takes(to)) return to;
+    }
+  }
+  return null;
 }
 
 /** The card's numbers; null while the data names one of the four not. */
@@ -264,11 +319,10 @@ function wilt(state: State, ctx: Ctx, body: Enemy, own: FollowOwn, n: Numbers): 
  * is used)" (l.85).
  * PICK (the line names "a live mark" at the forming, and "live or showing" at the entry; the lead's ruling
  * of 10:34 PM MT has one check, "at the forming and again at the entry"): the forming's check is the
- * entry's own, over his footprint at the far arch's middle and at his exit behind it. Wrong toward the plain
+ * entry's own, over his footprint at the far arch's middle and at his exit by it (`placeOf`). Wrong toward the plain
  * leap only. Her own body is not asked of the forming: she stands in the near arch then.
- * PICK (l.83 draws his exit "from the moment the arches form"): where the rider's door says of the exit
- * that it would not take him there (outside the ring, in a solid), no arches form: no hoof-mark is drawn
- * where no knight can come out.
+ * PICK (l.83 draws his exit "from the moment the arches form"): where the rider's door takes no place of
+ * his round the far arch (`placeOf`), no arches form: no hoof-mark is drawn where no knight can come out.
  * A leap of no length (a solid at her back, marksman.ts leapShare) forms none: the two arches would be one.
  * Arches that still wilt when a Fall Back locks are gone with it: this Fall Back's own stand or none.
  */
@@ -289,12 +343,8 @@ function forming(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Le
   own.ux = (leap.to.x - leap.from.x) / length + 0;
   own.uy = (leap.to.y - leap.from.y) / length + 0;
   own.behindL = n.behindL;
-  const exit = exitOf(own, leap.to);
-  const door = ctx.modules.rider as unknown as Door;
-  if (
-    !clear(state, ctx, fight, n, leap.to, body.id) || !clear(state, ctx, fight, n, exit, body.id)
-    || door.carryFree?.(state, ctx, askOf(state, ctx, body, n, exit)) === false
-  ) {
+  const exit = placeOf(state, ctx, body, n, own, leap.to);
+  if (exit === null || !clear(state, ctx, fight, n, leap.to, body.id) || !clear(state, ctx, fight, n, exit, body.id)) {
     own.plain += 1;
     return null;
   }
@@ -307,20 +357,25 @@ function forming(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Le
 
 /**
  * The knight is in the near arch's mouth: "The check is made again at the moment the knight rides into the
- * near arch, on his exact exit point 1.0 L behind her and the whole footprint he arrives in" (l.85). Clear,
- * the rider's door is asked, once; where it takes him, he is on his way. Else "the near arch wilts shut in
+ * near arch, on his exact exit point 1.0 L behind her and the whole footprint he arrives in" (l.85): on the
+ * place the hoof-mark shows on this tick (`placeOf`, the manager's reading). Clear, the rider's door is
+ * asked, once, to that place; where it takes him, he is on his way. Else "the near arch wilts shut in
  * front of him ... and he simply rides on".
  */
 function enter(state: State, ctx: Ctx, fight: BossFight, body: Enemy, own: FollowOwn, n: Numbers): void {
-  const to = exitOf(own, body.pos);
-  const ask = askOf(state, ctx, body, n, to);
+  const to = placeOf(state, ctx, body, n, own, body.pos);
   const door = ctx.modules.rider as unknown as Door;
-  if (clear(state, ctx, fight, n, to, -1) && door.carry?.(state, ctx, ask) === true) {
-    own.arch = 'passes';
-    own.until = ask.at;
-    own.tx = to.x;
-    own.ty = to.y;
-    return;
+  if (to !== null && clear(state, ctx, fight, n, to, -1)) {
+    const ask = askOf(state, ctx, body, n, to);
+    if (door.carry?.(state, ctx, ask) === true) {
+      const bare = exitOf(own, body.pos);
+      if (hypot(to.x - bare.x, to.y - bare.y) > 0) own.aside += 1;
+      own.arch = 'passes';
+      own.until = ask.at;
+      own.tx = to.x;
+      own.ty = to.y;
+      return;
+    }
   }
   own.refused += 1;
   wilt(state, ctx, body, own, n);
@@ -394,10 +449,11 @@ export function followHerThrough(): Signature<MarksmanSeams> {
       begin(_state, _ctx, fight) {
         const own: FollowOwn & Record<string, Json> = {
           arch: '', x0: 0, y0: 0, x1: 0, y1: 0, ux: 0, uy: 0, behindL: 0, until: 0, tx: 0, ty: 0, caught: false, wall: -1,
-          formed: 0, plain: 0, followed: 0, refused: 0, unused: 0,
+          formed: 0, plain: 0, followed: 0, refused: 0, unused: 0, aside: 0,
         };
         laySignOwn(fight, FOLLOW_KEY, own);
       },
+
 
       tick: watch,
 
