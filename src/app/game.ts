@@ -21,6 +21,7 @@ import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layout
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { iconWidth } from '../ui/beside';
 import { wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
@@ -33,6 +34,7 @@ import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { frameClock, onePicture } from './frame-clock';
+import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
@@ -159,6 +161,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
   // A bar's fill lies in the well of its track's picture (SCHEMA.md l.544): read from the same register the painter draws by.
   const well = (piece: Piece, rect: Rect): Rect => wellOf(kit.register, piece, rect);
+  /** How wide the painter draws an icon: the breaker's room beside it (src/ui/compose.ts, ComposeOptions.iconWidth). The register is read when the site is built, so the answer is the same before the pictures load and after. */
+  const iconWide = (piece: Piece, h: number): number => iconWidth(kit.register, piece, h);
   const painter = new ScreenPainter(kit);
   const root = new Container();
   root.addChild(scene.root, painter.root);
@@ -188,6 +192,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   let keysThere = false;
   let dead = false;
   const clock = frameClock();
+  /** The picture's pace under the player's `frame_cap` (src/app/frame-pace.ts). The driven drive has no loop and is paced by its caller alone. */
+  const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
@@ -337,7 +343,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, shut: core.shut });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
@@ -419,7 +425,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     }
     const riding = ground() === 'ride';
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
-    if (read.active) { lastDevice = 'pad'; padSteered = true; }
+    if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
     if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
@@ -450,6 +456,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
     lastDevice = 'keys';
+    core.setRideDevice('keys');
     // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
     // keys): a keyboard is attached from its first key pressed on this page.
     if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
@@ -480,6 +487,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onPointerDown = (e: PointerEvent): void => {
     if (!core.pressed()) return;
     lastDevice = 'pointer';
+    // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
+    // it back", said of the mouse that steers; the mouse does not steer here yet): a pointer pressed in a window
+    // of touch is the touch; in a window with none it is a mouse that steers nothing, and the device stays.
+    if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
@@ -566,7 +577,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // The picture's order is the clock's file's (onePicture): the frame stepped, the picture painted, and the
     // land's first picture waited for until the card has drawn it: what the first drawing costs (the pictures
     // laid on the card, the programs made) lies in that picture, before the ride's clock begins.
-    onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
+    // The player's frame cap (game-plan/GAME-PLAN-settings.md l.42): a frame of the display the pace leaves out
+    // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
+    if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       step: (frameS) => { pollPad(); steerFromKeys(); steerFromTouch(); return core.frame(frameS); },
       idle: pollPad,

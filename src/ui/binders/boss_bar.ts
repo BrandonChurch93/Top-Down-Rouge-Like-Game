@@ -1,13 +1,43 @@
 // The binder of the boss bar: the boss's name over the bar and its health in the bar's fill, over the HUD;
-// at the level's clear the empty bar with the name of the level's last fight. See src/ui/bind.ts for a
-// binder's shape; what the two boss screens share is in ./boss_warning.
-import { enemyById } from '../../sim/contract/index';
+// a lord's phase tag and the hatch on his held fill, a Runner's gate clock; at the level's clear the empty
+// bar with the name of the level's last fight. See src/ui/bind.ts for a binder's shape; what the two boss
+// screens share is in ./boss_warning. Which moment stands is the flow's (src/ui/flow.ts, standingBar).
+import { enemyById, ticksOf } from '../../sim/contract/index';
+import type { State } from '../../sim/contract/index';
 import { settingNumber } from '../../data/index';
 import { bindHud, bossStands, byKey, each, named, setVars, share } from '../bind';
 import type { Binder } from '../bind';
-import { bossName, fightOf, hudKeys } from './boss_warning';
+import type { RunUi } from '../flow';
+import type { LayoutElement } from '../layouts';
+import { fadeShare, fadeTo, plainHud } from '../run-moments';
+import type { RunUiFacts } from '../run-moments';
+import { bossName, fightOf, fightsOf, hudKeys } from './boss_warning';
+import { FADES, STAYS } from './found_banner';
 
 export const screens = ['boss_bar'] as const;
+
+/** The moment of the Runner that got away (game-plan/SCREENS-run.md l.975): the emptied bar, and `{boss} got away.` on the notice plate where its name stood. */
+export const GOT_AWAY = 'bar_runner_got_away';
+const GOT_AWAY_KEY = 'run.boss.escaped';
+/** What goes with the notice's fade: its plate, and the emptied bar under it. */
+const GOT_AWAY_PARTS = ['boss got away (passing notice)', 'boss health bar'];
+/**
+ * The ticks the got-away notice stands from the tick of the escape: rule PN's stay and the fade after it
+ * (SCREENS-run.md l.89: "It stays `found_weapon_banner_s` (4.0 s) and fades over 0.4 s (Screen 16, `How long
+ * it stays`)"), the found banner's own two settings, counted as the banner counts them.
+ */
+const gotAwayEnds = (): number => ticksOf(settingNumber(STAYS)) + ticksOf(settingNumber(FADES));
+/**
+ * The got-away moment where it shows now, or null: over the plain HUD, from the tick the Runner left through
+ * the stay and the fade, by the world's ticks (rule PN: "It never takes focus and never stops the clock"; no
+ * world tick runs under a hand, a chest or Pause, and the notice waits under them as the found banner does).
+ */
+export function gotAwayMoment(state: State, ui: RunUi): string | null {
+  const left = (ui as RunUiFacts).gotAway ?? null;
+  if (left === null || !plainHud(state, ui) || state.boss !== null) return null;
+  const since = state.clock.tick - left.tick;
+  return since >= 0 && since < gotAwayEnds() ? GOT_AWAY : null;
+}
 
 /**
  * How many phases a fight has (contract 3, B1, src/sim/contract/types.ts: "the phase the fight is in, from 1,
@@ -19,7 +49,20 @@ export function phasesOf(boss: { phases?: number } | null, fight: { row: { lord?
   return boss?.phases ?? (fight?.row.lord === true ? settingNumber('lord_phases') : 1);
 }
 
-export const bind: Binder = (elements, { state }) => {
+/**
+ * A mark that lies on a fill and ends where the fill ends (the hatch on a lord's held fill, on a Runner's
+ * paused gate clock): the layout draws it for its sample's amount, so its length is that length by the
+ * amount now over the sample's. A sample of nothing gives no length to go by: the mark is hidden.
+ */
+function followFill(mark: LayoutElement | null, sample: number | undefined, now: number): void {
+  if (mark === null || mark.box === undefined) return;
+  if (sample === undefined || sample <= 0 || now <= 0) { mark.hidden = true; return; }
+  const [x, y, width, height] = mark.box as [number, number, number, number];
+  mark.box = [x, y, (width * now) / sample, height];
+}
+const startsWith = (elements: LayoutElement[], name: string): LayoutElement | null => [...each(elements)].find((el) => el.name.startsWith(name)) ?? null;
+
+export const bind: Binder = (elements, { state, ui }) => {
   // The name stands in the middle of its box, which is the middle of its plate: where the composed box holds
   // two lines (the iPad, the upright phone) and begins above the plate, a name of one line set at the box's
   // top would sit on the plate's top edge. A screen opened from outside at a fixed moment is its file as
@@ -29,12 +72,45 @@ export const bind: Binder = (elements, { state }) => {
   hudKeys(elements);
   bindHud(elements, state);
   const fight = fightOf(state);
-  if (fight !== null) setVars(elements, 'run.boss.bar_name', { boss: bossName(state, fight) });
+  // The name: whole where the layout takes it whole; the card's own where the layout sets `Dread` before it
+  // itself (boss_bar/bar_dread, `run.boss.dread_name`).
+  if (fight !== null) {
+    setVars(elements, 'run.boss.bar_name', { boss: bossName(state, fight) });
+    setVars(elements, 'run.boss.dread_name', { base_boss: fight.card });
+  }
+  // The Runner that got away: its own name in the notice's words (`Dread` before a stronger form, as on its
+  // bar), and the notice's share of showing through its fade.
+  // PICK (game-plan/SCREENS-run.md l.975: the words stand "as the bar empties", then "the bar clears", and no
+  // time is named for the bar alone): the emptied bar stands and fades with the notice, as the composed moment
+  // draws the two together. To undo: take 'boss health bar' out of GOT_AWAY_PARTS.
+  const away = (ui as RunUiFacts).gotAway ?? null;
+  const gone = away === null ? undefined : fightsOf(state)[away.fight];
+  if (away !== null && gone !== undefined && named(elements, GOT_AWAY_PARTS[0]!) !== null) {
+    setVars(elements, GOT_AWAY_KEY, { boss: bossName(state, gone) });
+    const showing = fadeShare(state.clock.tick - away.tick, gotAwayEnds(), ticksOf(settingNumber(FADES)));
+    for (const name of GOT_AWAY_PARTS) { const el = named(elements, name); if (el !== null) fadeTo(el, showing); }
+  }
   // The fill is the boss's body's health of its maximum; with no body standing (it fell, or the level is
   // cleared) the bar is empty, as the layout of bar_level_clear holds it.
   const body = state.boss !== null && bossStands(state) ? enemyById(state, state.boss.enemyId) : undefined;
   const fill = named(elements, 'boss health bar fill');
-  if (fill !== null) fill.amount = body === undefined || body.gone ? 0 : share(body.hp, body.maxHp);
+  const sample = fill?.amount;
+  const health = body === undefined || body.gone ? 0 : share(body.hp, body.maxHp);
+  if (fill !== null) fill.amount = health;
+  // A lord's: the phase he is in of his phases (game-plan/SCREENS-run.md l.974, `run.boss.phase`), and in his
+  // break the hatch over the fill he holds (l.989: "a steady hatch over the held health fill").
+  setVars(elements, 'run.boss.phase', { phase: state.boss?.phase ?? 1, phases: phasesOf(state.boss, fight) });
+  followFill(startsWith(elements, 'Guarded hatch'), sample, health);
+  // A Runner's: what is left of its escape clock (l.975; BossFight.escapeLeft, the ticks left of
+  // runner.escape_s), running or paused, and on the paused clock the hatch to the fill's end.
+  const whole = ticksOf(settingNumber('runner.escape_s'));
+  const left = share(state.boss?.escapeLeft ?? 0, whole);
+  for (const name of ['gate clock fill', 'gate clock (paused) fill']) {
+    const clock = named(elements, name);
+    if (clock === null) continue;
+    followFill(startsWith(elements, 'gate clock hatch'), clock.amount, left);
+    clock.amount = left;
+  }
   // The phase notches are of a fight of more than one phase (a lord's): the composed clear's bar carries
   // them (bar_level_clear), and a boss or a giant that had no phases shows none, at its clear too.
   if (phasesOf(state.boss, fight) <= 1) {

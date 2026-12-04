@@ -3,6 +3,7 @@
 // with its last chip in view, cut by the fade through its word"; the lead's BUILD-33, point 11 (d): the
 // Bestiary's land row is cut under the fade, not hard). The composer tells the painter the window and the two
 // widths on each thing the window keeps and measures nothing by it. No number is typed here.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Composed, Fade } from '../../src/ui/compose';

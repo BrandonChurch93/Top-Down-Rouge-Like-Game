@@ -4,6 +4,7 @@
 // after it (tests/sim/rider/death-moment.test.ts, the rider's builder); the app counts the moment by the steps
 // its loop calls (src/app/core.ts), and the defeat screen is not open while it lasts (src/ui/flow.ts).
 // The length is the data's; the state is brought to the lethal tick by the test's own hand, as the rider's test does.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { ticksOf } from '../../src/sim/index';

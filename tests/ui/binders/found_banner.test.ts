@@ -1,5 +1,6 @@
 // The binder of the found-weapon banner: the weapon the level lends, by name and by picture, for the seconds
 // of its setting, over the run's own HUD. Every expectation is read from the data, the state or the file.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/index';
