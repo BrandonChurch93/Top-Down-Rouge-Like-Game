@@ -2,6 +2,42 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## MOUSE: with Mouse control set to Steer the knight rides toward the pointer; Hold click to steer; the ride's two mouse lessons. On the next round's base, origin/trial/t39 0592589f. Dec 4, 2026, 1:49 PM MT
+
+Ordered by the lead (BUILD-55 A, the ruling of Dec 4, 2026, 9:56 AM MT, on agent/screens-mouse, red first, for the round after the larger trial): the mouse's steer goes in as the input `steer`, as a stick's; the mount is rider.pos; the ramp between the plan's two ends is a marked pick; "a press on a control of the interface never steers"; the rider's own step makes the least speed. FACE (the side) is not in this rev: it is built red first on the contract's R101 (origin/agent/contract-round 1a85d219, named to me at 12:43 PM MT) as the rev after.
+
+Rev: the commit that adds this section, on `agent/screens-mouse` = the merge 9b90b48a8c07a04cd1359e4a5a96b243ac92142d (the tree the whole run below rode; this section is the one file after it, no code) = G3's agent/screens-3 4d1d05b0e (BESIDE and its two rows over my MOUSE LESSONS 71a536523) + rev O + 5ee69a0be (red) + c79407f71 (green) + agent/screens-landrule fd2111b1 (the land's rule, taken by the lead at 1:09 PM MT; it holds origin/trial/t39 0592589f). IT CHANGES src/ui/layouts: the six carried files of `teach_ride_mouse_hold` and `teach_ride_mouse_point` (the computer's family) and CARRY.json. Named to the sheets' painter at 1:06 PM MT for the pack made anew (section 3).
+
+### 1. What the rev holds
+
+- `src/app/inputs/mouse.ts` (new): `groundOf` (a point of the window on the ground, by the view's rectangle), `mouseRamp` (the three numbers, the data's own: `mouse_steer_deadzone_L`, `mouse_steer_full_L`, `steer_full_tilt`), `mouseSteer` (the steer on the contract's grid: none at the dead zone and inside it, the tilt in a line to the full tilt at the full distance, there beyond it; rounded up to the grid, never down). The settings' names are read from the Settings' binder (`NEEDS`), not typed.
+- `src/app/game.ts`: the mouse's place and whether its left button is held ON THE FIELD (a press on a control or on a list of the interface is not held: it never steers); `steerFromMouse` at every step, after the keys' and the touch's; the ride's device told `mouse_hold` or `mouse_point`, so the ride's lesson draws the mouse's own icon; the held button let go with every other held input (focus lost, the page hidden).
+- `tests/app/mouse-steer.test.ts` (new, in `npm test`; the loop's test at 240,000 ms by name): the ramp's two ends and its line, the pointer on the ground at the view's middle and corners, and on the real loop: no ride at the dead zone or inside it, the full speed at the full distance and beyond, slower between. MEASURED red before the mend (5ee69a0be): 2 failed, 2 passed. Green: 4 of 4.
+- `tests/app/page-check.mjs only=mouse` (not in `npm test`; the built live page, the computer's window, real presses and moves of a mouse and nothing else): the route by the mouse alone (the Title's gear, Controls, Mouse control to Steer, the second time Hold click to steer, Back, Ride); the knight stands with the pointer on him and rides at the full speed with the pointer beyond the full distance; with Hold click to steer he rides only while the button is held on the field; a press on Pause opens the Pause and steers nothing.
+- The ride's two mouse lessons (71a536523, G3's 4d1d05b0e): carried, bound, and now on a road: with Mouse control at Steer the lesson of the ride shows the mouse's icon.
+
+### 2. WHOLE RUN, MEASURED
+
+ALONE on my machine (nothing beside it but the waiting loop and file reads: the save's files, the layouts, this report's draft), 1:05:43 to 1:49:22 PM MT, Dec 4, 2026, on the merge 9b90b48a8c07a04cd1359e4a5a96b243ac92142d (pushed; the trial's own pack). `npx tsc --noEmit` 0 (1:05 PM, and again inside `npm test`). `npm test`: 989 files, 987 passed, 2 failed; 14,695 tests passed, 6 failed, 6 expected fail, 55 skipped, 13 todo (14,775); 1,986.86 s; exit 1 by those two files. THE TWO RED FILES: `tests/bots/bar-view.test.ts`, 5 of 17, the riders', the trial's known red (the lead's mail of 12:31 PM MT; not merged here as ordered); and `tests/world/kit/ui_kit.test.ts`, 1 test, the pack (section 3). `npm run build` 0. hostcheck: "PASS: no outside address, every loaded path relative and in the site, no size line failed." page-check on the built page, 0 FAIL in every one: live 40, fresh 3, bar 7, menus 4, map 32, teach 33, fights 140, landrule 180, mouse 50 PASS (14 of them the mouse's own lines, 36 the page's boot in the four windows).
+
+MEASURED on the built page, wide (`out/work/page-mouse.log`): the route by clicks alone ends with the settings `{"mode":"steer","hold":"off"}` and the ride begun; the pointer on the knight (inside 0.5 L): steer 0, 0 and speed 0; the pointer 2.5 L to his right (the full distance is 1.5 L): steer 850, 1 on the grid and speed 4.000000000000001 of a full 4; a press on Pause opens it. With Hold click to steer: the lesson is `teach_ride_mouse_hold`; no button held, no steer; the left button held on the field, steer 850, -1 and the full speed; let go, he stands; a press on Pause opens it and steers nothing (he stands where he stood). Page faults 0. The numbers 0.5, 1.5 and 4 are the data's, read by the check, typed nowhere.
+
+### 3. THE ONE RED THAT WAITS FOR THE SHEETS' PACK
+
+`tests/world/kit/ui_kit.test.ts`, 1 of its tests: "holds what lies in public/assets/ui/, where it lies t..." (public/assets/ui/kit/register.json and pack.json are not what the sources give now). The six carried files of the two mouse lessons name pictures the trial's pack was not made over; the pack is the sheets' painter's to make anew (public/assets is never mine to commit). MEASURED the same by G3 on its own union with the trial's head (12:34 PM MT: the sixth red is this test; on BESIDE alone, without the mouse's files, the file is green). The lead's word: "the mouse rev's one red ... waits for the sheets' next pack". Named to the sheets' painter with the sha at 1:06 PM MT.
+
+### 4. PICKS (2)
+
+- `src/app/inputs/mouse.ts`, `mouseSteer` (game-plan/BALANCE-feel.md l.282 gives the two ends and no curve between them; the lead's ruling of 9:56 AM MT lets it stand as marked): the TILT rises in a line from 0 at the dead zone's edge to `steer_full_tilt` at the full distance. To undo: the one line of the share.
+- `src/app/game.ts`, the press (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns it back"): a pointer pressed in a window of touch is the touch; in a window with none it is a mouse, the ride's device only while Mouse control is Steer; with Mouse control off it steers nothing and the device stays.
+
+### 5. NOT DONE
+
+- FACE (Mouse control set to Face: the side by the pointer; the right stick likewise): the next rev, red first, on the contract's R101.
+- The mouse on a window of touch with a mouse attached (an iPad with a pointer) is not ridden on the page.
+- The frame's pointer outside the window: the pointer's last place stands (no leave is read); under Hold click the button's lift outside the window is heard by the window's own pointerup.
+
+
 ## LAND RULE: the land's rule is told on a real ride (Screen 19). On the next round's base, origin/trial/t39 0592589f. Dec 4, 2026, 1:03 PM MT
 
 Ordered by the lead at 10:30 AM MT, Dec 4, 2026: "(3) The land's rule told on a ride (agent/screens-landrule 5b5d815f): good; its whole run and hand-in now, for the round after the larger trial"; and at 11:58 AM MT: "The base of the next round is the trial's head: origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e ... Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that union, and hand in ONE sha with the run's numbers by 2:15 PM."
