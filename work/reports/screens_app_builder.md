@@ -2,6 +2,67 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Note: the gradients the composer draws as one flat colour (BUILD-39 5), no rev. Dec 3, 2026, 11:43 PM MT
+
+Asked by the lead at 11:30 PM, answered by mail at 11:38 PM and 11:44 PM. No code moved.
+
+MEASURED on the layouts of main 36e6bd11 (`node /tmp/grad2.mjs 4`, a walk of every `.json` under `src/ui/layouts`; the tree walked differs from 36e6bd11 in 8 files of remap_keys, whose count is 68 on both): **17,495 pieces in 2,410 of 3,216 files, 39 of 47 screens**. A piece is an element with no kit part, not hidden, whose `fill` names a gradient and is not an edge fade (those are drawn, `edgeBands`, src/ui/compose.ts). The words' colour ramps are drawn and are not counted. Kinds: rules (4 units thin or less) 16,319; radial 966; other linear 210. The counts are over every file of a screen (its moments, the four windows, the three Text sizes).
+
+What a player sees: a rule's ends hard where they should fade (the 16,319); a flat tint with hard sides where a soft ground is composed (the radial ones and the fog).
+
+SEEN on the built page of 36e6bd11 at the wide window (dk-bg2 at that sha, `npm run build` exit 0, `node out/work/two-stills.mjs main36`):
+- post_revive: NO flat gold box. The layout's aura (24 pieces) stands under the layout's stand-in of the field, which the composer leaves out while a run is on. One aura is seen, the world's own. So 38 screens and 17,471 pieces are what a player can see.
+- world_map (fresh save, seven lands locked): one flat grey sheet with hard sides over all but the first land; the soft edge is a flat band.
+- revive_prompt: a flat red wash over the window and a hard black box round the prompt.
+
+Each screen (count, files, kinds, the pieces that are not rules):
+
+```
+abandon_confirm 228 (36 files): rules 228, radial 0, other 0 | 
+banish_confirm 174 (24 files): rules 174, radial 0, other 0 | 
+boss_warning 48 (24 files): rules 48, radial 0, other 0 | 
+buy_confirm 1627 (132 files): rules 1627, radial 0, other 0 | 
+chest 231 (96 files): rules 171, radial 0, other 60 | Longbow ribbon 12; Knight's Lance ribbon 12; Greatsword ribbon 12; Gilded Spurs ribbon 12; Whetstone ribbon 12
+codex_achievements 477 (42 files): rules 477, radial 0, other 0 | 
+codex_armoury 498 (66 files): rules 498, radial 0, other 0 | 
+codex_bestiary 462 (140 files): rules 462, radial 0, other 0 | 
+controller_lost 147 (24 files): rules 135, radial 12, other 0 | local dim 12
+credits 12 (48 files): rules 12, radial 0, other 0 | 
+defeat 540 (36 files): rules 540, radial 0, other 0 | 
+delete_save 108 (24 files): rules 108, radial 0, other 0 | 
+end_run_confirm 123 (12 files): rules 123, radial 0, other 0 | 
+evolution 48 (48 files): rules 48, radial 0, other 0 | 
+evolve_fuse_choice 63 (36 files): rules 63, radial 0, other 0 | 
+fusion 48 (48 files): rules 48, radial 0, other 0 | 
+import_save 362 (72 files): rules 362, radial 0, other 0 | 
+kit_swatch 18 (3 files): rules 18, radial 0, other 0 | 
+land_view 908 (36 files): rules 440, radial 432, other 36 | fog patch 216; fog drift N 216; fog band 36
+leave_prompt 123 (12 files): rules 123, radial 0, other 0 | 
+level_up 453 (96 files): rules 453, radial 0, other 0 | 
+loadout 144 (24 files): rules 144, radial 0, other 0 | 
+mount_won 168 (96 files): rules 144, radial 24, other 0 | local dim 24
+outfitter 60 (120 files): rules 60, radial 0, other 0 | 
+pause 306 (24 files): rules 306, radial 0, other 0 | 
+post_revive 24 (12 files): rules 0, radial 24, other 0 | safety aura ground glow 12; safety aura rising light 12
+refund_confirm 154 (24 files): rules 154, radial 0, other 0 | 
+remap_keys 1416 (108 files): rules 1416, radial 0, other 0 | 
+restart_confirm 123 (12 files): rules 123, radial 0, other 0 | 
+resume_panel 216 (66 files): rules 216, radial 0, other 0 | 
+revive_prompt 48 (12 files): rules 24, radial 24, other 0 | edge vignette 12; local dim 12
+save_notices 292 (84 files): rules 292, radial 0, other 0 | 
+settings 1422 (284 files): rules 1422, radial 0, other 0 | 
+stable 494 (156 files): rules 494, radial 0, other 0 | 
+store 3828 (362 files): rules 3828, radial 0, other 0 | 
+teach_captions 106 (48 files): rules 106, radial 0, other 0 | 
+upgrades 574 (144 files): rules 574, radial 0, other 0 | 
+victory 486 (36 files): rules 486, radial 0, other 0 | 
+world_map 936 (78 files): rules 372, radial 450, other 114 | fog layer 564
+```
+
+No such piece: app_icon, boss_bar, campaign_ending, found_banner, hud, land_rules, main_menu, title.
+
+RULED (lead, 11:38 PM): the radial drawer is one form: the revive prompt's two and the local dim of controller_lost and mount_won (36 pieces) in one rev, red first, a still before and after of each of the three; the fog (906 radial with post_revive's 24, which need none) after a still; the rules and the 210 linear pieces stay owed with these counts.
+
 ## Rev I: rev H over the landed t36; the reveal flag, the Found tag and the results' reveal lines (E2, E3); O832's test under Node; paint-fill-rows' patience. Dec 3, 2026, 10:23 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 5d1e4c9af51f3299ff97c4a3924428a7f5897482, over rev H (69ef419da3c8d97256a5a81cabece4e47f431bad): 3e380a56 (the patience of paint-fill-rows), 1c9addbd (O832), bc9f9f45 (the reveal flag), 21e7441b (the Found tag and the results' lines), 5d1e4c9a (the merge of the landed main 36e6bd111462ccba22b83b48fbf73dcf288da059, t36; no conflict).
