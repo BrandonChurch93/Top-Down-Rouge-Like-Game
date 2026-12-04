@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 12:56 PM MT, Dec 4: THE HAND-IN'S WHOLE RUN, on 0f15812855b5aff6884af008e99bb6fbe48bee2c (the block below this one is its content). Mailed to the lead 12:54 PM MT with ten proof pictures; one line to the sheets' painter.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- MEASURED, the whole run ALONE (beside it on my machine only the polls of its marker file and, at 12:36 PM, one tail of its log; no tree edit; the tree clean at its end), niced, 12:19:16 to 12:53:17 PM MT: `npm test` 986 files, 984 passed, 2 failed, 0 skipped; 14,783 tests: 14,702 passed, 6 failed, 6 expected fail, 56 skipped, 13 todo; 2033.55 s. `npx tsc --noEmit -p .` exit 0 before it. `npm run build` exit 0 after it (12:53:29 PM).
+- THE TWO RED FILES: `tests/bots/bar-view.test.ts`, 5 of 17 (the riders'; named by the lead's mails of 11:58 AM and 12:31 PM, mended in eeb09f67 which I do not merge: my rev touches nothing under tests/bots); `tests/world/sheets/held.test.ts`, 1 of 3 (37 sources of walls-la1 changed since the pack; the sheets' painter's to pack). `tests/world/kit/ui_kit.icon.test.ts` was green in this run. No test of mine that reads replays/ or judged/ was red.
+- NOT A FAULT, said: a hand-in with a red file of its own cause is this one: held.test.ts reds BECAUSE my sources changed and stays red until the pack; it is not loosened.
+- NEXT (the lead's mail of 12:17 PM MT, BUILD-57 question 1): I paint a ring's gates; a working look on one sheet first, on the palest and the darkest floor, a Runner at the gate to scale; the width a marked pick under one name. A rev of its own, for the round after.
+- Working minutes: 1,473 at 12:56 PM MT.
+
 ## 12:19 PM MT, Dec 4: ONE HAND-IN ON THE TRIAL'S HEAD (the lead's mails of 10:30, 11:07 and 11:58 AM MT): GATES 2, the Bridge's rail, a painter for the rules' gates, the deck B, the wall's pictures whole, the twelfth and the thirteenth sheet. No take this pass but the rail's run.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
