@@ -120,7 +120,7 @@ def main():
     first = level[('wide', 'on')]
     ride = {'round': 'the round rider', 'meet': 'the meeting rider'}[first['rider']] + (' kept alive' if first['keptAlive'] else '')
     lp.save(sheet_of(rows), f"Ice block over a frozen body by code in the four windows, painter on and off, each body frozen, hit and under each flashing, wide at {ZOOM_LEVEL}00 and {ZOOM_STRIP}00 beside FX4-6, seed {frozen['seed']}, {ride}", legend=[
-        "ROWS 1 to 4, top to bottom: " + ', '.join(f"{lp.S.WINDOWS[w]} ({level[(w, 'on')]['pxPerL']:.2f} px a L; tick {level[(w, 'on')]['tick']})" for w in WINDOWS) + ', each at 100 percent of its window.',
+        "ROWS 1 to 4, top to bottom: " + ', '.join(f"{lp.S.WINDOWS[w]} ({lp.S.scale([level[(w, 'on')]])}; tick {level[(w, 'on')]['tick']})" for w in WINDOWS) + ', each at 100 percent of its window.',
         f"COLUMNS of rows 1 to 4, left to right: a cut of the game's own window in the level round a frozen body ({FRAME_W:g} by {FRAME_H:g} lengths of the cut's own frame), painter on; the same cut at the same tick, painter off (the scene's stand-in); then the body alone on the dev page's flat ground, a strip a body: Boar Raider over Gargoyle Hound, then Boar Raider elite over Gargoyle Hound elite.",
         "EACH STRIP, left to right, six moments: " + '; '.join(MOMENTS) + " (the three words of the player's setting for flashing).",
         f"ROW 5: the frost of the approved picture FX4-6 (NOT BUILT; a cut of it, scaled to the row's height: its ice is larger and bluer than the built block); the wide window's cut, painter on, at {ZOOM_LEVEL}00 percent, nearest pixel; the two regulars' strips of the wide window at {ZOOM_STRIP}00 percent.",

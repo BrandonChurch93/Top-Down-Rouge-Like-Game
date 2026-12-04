@@ -264,7 +264,7 @@ function startRun(row: string, seed: number, keptAlive = false, starter: string 
 }
 
 /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
-function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; painted: Record<string, { all: number; inView: number }>; heading: { right: number; left: number }; elitesInView: { id: number; body: string; x: number; y: number }[]; pxPerL: number } {
+function rideTo(seconds: number): { end: string; clockS: number; tick: number; enemies: number; boars: number; boarsInView: number; painted: Record<string, { all: number; inView: number }>; heading: { right: number; left: number }; elitesInView: { id: number; body: string; x: number; y: number }[]; pxPerL: number; basePxPerL: number; zoom: number } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   let end = 'stepCap';
@@ -288,7 +288,7 @@ function rideTo(seconds: number): { end: string; clockS: number; tick: number; e
   }
   const elitesInView = st.enemies.filter((e) => e.form === 'elite' && inView(e)).map((e) => ({ id: e.id, body: e.body, x: e.pos.x - v.x, y: e.pos.y - v.y }));
   const first = painted[BOAR.part]!;
-  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: first.all, boarsInView: first.inView, painted, heading, elitesInView, pxPerL: Math.max(width / v.w, height / v.h) };
+  return { end, clockS: st.clock.tick / hz, tick: st.clock.tick, enemies: st.enemies.length, boars: first.all, boarsInView: first.inView, painted, heading, elitesInView, pxPerL: Math.max(width / v.w, height / v.h), ...zoomOf(v) };
 }
 
 /**
@@ -429,12 +429,22 @@ const INSIDE = 0.7;
 /** The page's framing: the least way from the view's middle, as a share of its shorter side. No number of the game. */
 const CLEAR = 1 / 8;
 
+/**
+ * The camera as the rules hold it at this tick (State.view): the pixels a L of the window with no zoom (the view's
+ * own `base`) and the rules' zoom. In a fight's ring the rules widen the view (src/sim/rider/index.ts, camera):
+ * the pixels a L drawn are then the window's over the zoom, so a proof names the zoom beside the window
+ * (the lead's mail of Dec 4, 2026, 1:48 AM MT).
+ */
+function zoomOf(v: State['view']): { basePxPerL: number; zoom: number } {
+  return { basePxPerL: Math.max(width / v.base.w, height / v.base.h), zoom: v.zoom };
+}
+
 /** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
-function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; dead: boolean; facing: number; state: string | undefined; until: number | undefined; card: string | undefined; key: string } | null {
+function where(id: number): { x: number; y: number; px: number; py: number; pxPerL: number; basePxPerL: number; zoom: number; dead: boolean; facing: number; state: string | undefined; until: number | undefined; card: string | undefined; key: string } | null {
   const h = handed.find((it) => it.id === id);
   if (!h) return null;
   const v = need().state.view, k = Math.max(width / v.w, height / v.h);
-  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
+  return { x: h.x, y: h.y, px: width / 2 + (h.x - v.x) * k, py: height / 2 + (h.y - v.y) * k, pxPerL: k, ...zoomOf(v), dead: h.dead, facing: h.facing, state: h.state, until: h.until, card: h.card, key: h.key };
 }
 
 /** One picture on the canvas; what the scene's view counted for it. */
