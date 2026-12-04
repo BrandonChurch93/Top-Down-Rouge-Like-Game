@@ -142,7 +142,7 @@ describe('the boss\'s marker under the boss\'s bar', () => {
 
 describe('the attack-entry chevrons of an event\'s warning', () => {
   /** A ride with an event's mark laid on the state as the director lays it (src/sim/director/index.ts, markEvent). */
-  function withMark(window: string, mark: (state: State, data: ReturnType<typeof makeCore>['data']) => Pick<Hazard, 'attack' | 'shape' | 'own'>) {
+  function withMark(window: string, mark: (state: State, data: ReturnType<typeof makeCore>['data']) => Pick<Hazard, 'attack' | 'shape' | 'own'> & Partial<Pick<Hazard, 'owner' | 'ownerId'>>) {
     const core = makeCore(window);
     core.act('menu.title.ride');
     core.step();
@@ -164,6 +164,29 @@ describe('the attack-entry chevrons of an event\'s warning', () => {
   const TURN = 360; // degrees in a whole turn: a unit
 
   for (const window of WINDOWS) {
+    // A lane may be laid as a box (contract 3B: Hazard.shape is an AnyShape; the lead's order of Dec 3, 2026,
+    // 5:27 PM MT, "each owner reads its own lines and makes each take a box"): the same lane as a box, its
+    // half vector given either way round, has the same one chevron as the capsule's, by the mark's own `dir`.
+    it(`${window}: a stampede's lane laid as a box has the chevron of the same lane laid as a capsule, whichever way its half vector is given`, () => {
+      SIDES.forEach((_toward, quarter) => {
+        const dir = (TAU * quarter) / SIDES.length;
+        const chevronsOf = (shapeOf: (v: { x: number; y: number; w: number; h: number }, reach: number) => unknown) => {
+          const { state, lay, form, rects } = withMark(window, (st) => {
+            const v = st.view;
+            return { attack: 'Stampede lane', shape: shapeOf(v, v.w + v.h) as never, own: { event: 'stampede', dir } };
+          });
+          const chevrons = entryChevrons(form, state, lay);
+          return { names: chevrons.map((c) => c.name), rects: rects(chevrons), turns: chevrons.map((c) => arrowOf(c).rotate) };
+        };
+        const r = stampedeLaneWidthL() / HALF;
+        const capsule = chevronsOf((v, reach) => ({ kind: 'capsule', x0: v.x - cos(dir) * reach, y0: v.y - sin(dir) * reach, x1: v.x + cos(dir) * reach, y1: v.y + sin(dir) * reach, r }));
+        expect(capsule.names.length).toBe(1);
+        for (const way of [1, -1]) {
+          const box = chevronsOf((v, reach) => ({ kind: 'box', x: v.x, y: v.y, hx: way * cos(dir) * reach, hy: way * sin(dir) * reach, w: r }));
+          expect(box, `the half vector ${way > 0 ? 'along' : 'against'} the run`).toEqual(capsule);
+        }
+      });
+    });
     it(`${window}: a stampede's lane has one chevron where it enters the HUD-safe border, pointing the way it runs`, () => {
       SIDES.forEach((toward, quarter) => {
         // The lane runs toward a side through the middle of the view, from beyond the view to beyond it.
@@ -265,6 +288,58 @@ describe('the attack-entry chevrons of an event\'s warning', () => {
       }
       expect(counts.has(0)).toBe(true);
       expect(counts.has(asked.length)).toBe(true);
+    });
+  }
+
+  // The lead's order of Dec 3, 2026, 8:49 PM MT (BALANCE-feel.md l.105, l.127; ENEMIES-bosses.md l.127): a boss's
+  // or a lord's lane in its tell whose origin lies off the screen has the one chevron where its middle line comes
+  // into the HUD-safe rectangle. The field read is the contract's Hazard.owner ('boss': the module that moves a
+  // boss and a lord alike, src/sim/boss/, src/sim/boss/lords/frame.ts).
+  for (const window of WINDOWS) {
+    it(`${window}: a boss's or a lord's lane in its tell from off the screen has the one chevron a stampede's lane of the same line has`, () => {
+      SIDES.forEach((toward, quarter) => {
+        const dir = (TAU * quarter) / SIDES.length;
+        const laneOf = (v: State['view']): Hazard['shape'] => {
+          const reach = v.w + v.h;
+          return { kind: 'capsule', x0: v.x - cos(dir) * reach, y0: v.y - sin(dir) * reach, x1: v.x + cos(dir) * reach, y1: v.y + sin(dir) * reach, r: stampedeLaneWidthL() / HALF };
+        };
+        const told = (own: Hazard['own'], owner: Hazard['owner']) => {
+          const { state, lay, form, rects, hazard } = withMark(window, (st) => ({ attack: 'A lane', shape: laneOf(st.view), own, owner, ownerId: owner === 'boss' ? 0 : -1 }));
+          const chevrons = entryChevrons(form, state, lay);
+          return { state, lay, form, hazard, marks: eventMarks(state), seen: { names: chevrons.map((c) => c.name), rects: rects(chevrons), turns: chevrons.map((c) => arrowOf(c).rotate) } };
+        };
+        const stampede = told({ event: 'stampede', dir }, 'enemies');
+        expect(stampede.seen.names).toEqual([`${CHEVRON}, ${FROM[toward]}`]);
+        const boss = told({}, 'boss');
+        expect(boss.marks, toward).toBe(true);
+        expect(boss.seen, toward).toEqual(stampede.seen);
+        // For the whole tell, and no longer.
+        boss.hazard.phase = 'live';
+        expect(entryChevrons(boss.form, boss.state, boss.lay), toward).toEqual([]);
+        // An enemy's lane that is no event's has none (BALANCE-feel.md l.105: a regular enemy starts no tell off screen).
+        const enemy = told({}, 'enemies');
+        expect(enemy.marks, toward).toBe(false);
+        expect(enemy.seen.names, toward).toEqual([]);
+      });
+    });
+    it(`${window}: a boss's lane whose origin is on the screen has no chevron: wholly inside, leaving the screen, or begun under the HUD`, () => {
+      SIDES.forEach((_toward, quarter) => {
+        const dir = (TAU * quarter) / SIDES.length;
+        const none = (ends: (v: State['view']) => { x0: number; y0: number; x1: number; y1: number }, why: string): void => {
+          const { state, lay, form } = withMark(window, (st) => ({ attack: 'A lane', shape: { kind: 'capsule', ...ends(st.view), r: stampedeLaneWidthL() / HALF }, own: {}, owner: 'boss', ownerId: 0 }));
+          expect(entryChevrons(form, state, lay), `${why}, quarter ${quarter}`).toEqual([]);
+        };
+        const short = (v: State['view']): number => Math.min(v.w, v.h) / (HALF * SIDES.length);
+        none((v) => ({ x0: v.x, y0: v.y, x1: v.x + cos(dir) * short(v), y1: v.y + sin(dir) * short(v) }), 'wholly inside');
+        none((v) => ({ x0: v.x, y0: v.y, x1: v.x + cos(dir) * (v.w + v.h), y1: v.y + sin(dir) * (v.w + v.h) }), 'from the middle out of the screen');
+      });
+      // Begun on the screen between its edge and the HUD-safe border (half way across the inset), run to the middle.
+      const side = proseNumber('edge_marker_inset_sides_bottom_L');
+      const { state, lay, form } = withMark(window, (st) => {
+        const v = st.view;
+        return { attack: 'A lane', shape: { kind: 'capsule', x0: v.x - v.w / HALF + side / HALF, y0: v.y, x1: v.x, y1: v.y, r: stampedeLaneWidthL() / HALF }, own: {}, owner: 'boss', ownerId: 0 };
+      });
+      expect(entryChevrons(form, state, lay)).toEqual([]);
     });
   }
 
