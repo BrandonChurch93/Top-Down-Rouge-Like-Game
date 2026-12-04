@@ -15,6 +15,10 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, health, healthHalfWideL, number } from '../../../src/world/marks/field';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
 import { count, grid, inPart, item, outside, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const n = paintNumbers();
 const o = n.outsetL;

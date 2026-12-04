@@ -60,6 +60,38 @@ export interface ViewSize {
    * at 1.00x, measured from the window's top. Absent is 0.
    */
   hudTop?: number;
+  /**
+   * R82: the parts of the HUD that lie over the field under the top strip, in L at 1.00x (HudRect). Absent,
+   * or a list that holds none: no part lies over the field. The top strip is no member: `hudTop` stays the
+   * strip's one source.
+   * A window with no such part leaves the key off (the start is hashed as it is handed, state.meta.start).
+   */
+  hudOver?: HudRect[];
+}
+
+/**
+ * R82 (the manager's BUILD-44, 2; the lead's rulings of Dec 4, 2026, 3:35 and 3:41 AM MT; the enemies'
+ * question on game-plan/ENEMIES-behaviours.md l.37, "Attack attempts blocked by walls, obscured by UI, or
+ * denied room do not enter wind-up"): one part of the HUD that lies over the field, as a rectangle of the
+ * window. `part` is the part's name as the screens name it (today `weapons`, the row of the weapon slots, and
+ * `relics`, the row of the relic slots; the screens may add a name). `x`, `y` is its upper left corner from
+ * the window's upper left corner, `w`, `h` its sides, y down the screen: in L at 1.00x on RunStart.view and
+ * in state.view.base, in thousandths of L (whole numbers) on the input `view`, the units of `hudTop` in each.
+ * One rectangle a part a window: a row of slots is the union of its boxes, an empty slot counted (it draws
+ * its box). The screens fill it from their own layout of the window and the Text size, at the start and
+ * whenever it changes; a reader asks hudOverGround of state.ts, the same rectangles on the ground now, and
+ * types no number of its own.
+ * PICK (ENEMIES-behaviours.md l.37 says "obscured by UI" and names no part): the parts handed are those that
+ * stand for the whole run. What lies over the field only for a time (a lesson's plate, a found weapon's
+ * banner, the land's rule, the guide markers at the edges, the touch stick) is not handed. To undo: the
+ * screens add the part under a name of its own; no word here changes.
+ */
+export interface HudRect {
+  part: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 /**
@@ -1344,6 +1376,17 @@ export interface BossFight {
    */
   stronger?: true;
   /**
+   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
+   * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
+   * screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
+   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written
+   * by the boss module where the fight is made, beside `warningUntil`, and never moved after: the clearing
+   * is done on the first tick the clock stands on it or past it (the event fieldCleared says it was). A
+   * reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`.
+   * Absent = not told: the reader counts back as before.
+   */
+  clearAt?: Tick;
+  /**
    * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
    * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
    * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.
@@ -1354,6 +1397,16 @@ export interface BossFight {
    * them (the Twin Forge-Wardens). Absent = the one body of `enemyId`. A helper is never in it.
    */
   enemyIds?: number[];
+  /**
+   * The bodies of the fight that stand open in their own stagger, each by its Enemy id, in id order (the
+   * lead's yes of Dec 4, 2026, 1:29 AM MT; game-plan/boss-cards/LA6-ashen-citadel.md l.82, "earn a 1.5 s open
+   * punish window on the stunned warden"; l.240, "stuns the struck warden open", `warden.crossfire_open_s`;
+   * ENEMIES-bosses.md l.98, the twins' one bar). Written by the boss module while such a body stands open
+   * and taken away when none does: absent = none, never an empty list. `open` stays the loop's opening and
+   * the body of `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open`
+   * is false. The scene flags each body in it as it flags `enemyId` while `open` is true.
+   */
+  openIds?: number[];
   /**
    * B11: the role's pose, a named word for the scene, so that it need not read `own`. Absent or '' = none.
    * Phase 1's words, as the Ogre and the giant write them: 'entry', 'approach', 'tell', 'strike',
@@ -1522,8 +1575,10 @@ export interface State {
    * w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
    * loop writes w and h too, from the base and the zoom that stands, whenever it writes the base, so they
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
+   * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
+   * none; a reader asks hudOverGround of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[] } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of

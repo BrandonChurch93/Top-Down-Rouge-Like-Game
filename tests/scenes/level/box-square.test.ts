@@ -136,6 +136,12 @@ function rowsOf(b: Bed): Map<number, DrawItem[]> {
 }
 const partsOf = (it: DrawItem): Part[] => { const rec = recorder(); rowOf(it.kind).parts(it, rec.sink); return rec.parts; };
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('a box with a length in the picture is its rectangle, square at both ends', () => {
   it('the lattice holds boxes turned and not, longer than wide, square and shorter than wide', () => {
     const all = boxes({ x: 0, y: 0 });
@@ -220,7 +226,7 @@ describe('a box with a length in the picture is its rectangle, square at both en
     expect(round.missed).toBeGreaterThan(0);
     expect(round.over).toBe(0);
     expect(short.over).toBeGreaterThan(0);
-  });
+  }, HEAVY_TEST_MS);
 
   it('a capsule\'s item keeps its round ends in inHazardItem', () => {
     const b = bed();
@@ -318,7 +324,7 @@ describe('a lane with square ends, cleared behind what runs it', () => {
     expect(now.yes).toBeGreaterThan(0);
     expect([now.missed, now.over]).toEqual([0, 0]);
     expect(before.over).toBeGreaterThan(0);
-  });
+  }, HEAVY_TEST_MS);
 
   it('a lane not longer than wide is cut along its own way, though its two ends are one place', () => {
     const b = { x: 0 - U * 4, y: U };

@@ -1,0 +1,15 @@
+Edit the first image. It is a screenshot of a top-down action game in a crisp hand-pixelled 16-bit style, seen steeply from above at dusk: a grass courtyard with a knight on a horse, small enemies, a broken stone pillar, paving stones and flowers.
+
+Keep everything inside the grass courtyard exactly as it is: the knight, the enemies, the pillar, the grass, the paving, the flowers, their places and sizes. Change ONLY the flat grey placeholder bands: the wide band across the top of the picture and the narrow band down the left side. These bands stand for the outer wall of a walled keep courtyard, seen from inside the courtyard, in the same steep view from above as the pillar.
+
+Paint in their place:
+
+1. Along the top: a LOW, WORN but UNBROKEN stone curtain wall that runs the whole width, perfectly straight and level. Its foot stays exactly on the dark line where the grey band meets the grass; do not move that line. From the foot upward: the wall's front face (about five courses of squared, pale warm grey-buff stone blocks with thin dark outlines, about as tall as the lower half of the pillar), then its flat top walk of worn flagstones seen from above, then one row of low, worn battlement merlons along its far edge. Moss and lichen on the top stones, a little ivy hanging down the face here and there, small tufts of grass, a few violet and yellow flowers and a few loose fallen blocks at the foot. On the screen the whole wall is only about as deep as the pillar is tall: it fills the lowest third of the grey band and no more.
+
+2. Behind the wall, in the rest of the top band up to the top edge of the picture: the land outside the keep in the shade of dusk: darker meadow ground with a few dark bushes, calm and low in contrast, nothing bright, no sky, no horizon. The view stays steeply from above. The game's interface will lie over this part.
+
+3. Down the left side: the same wall running from top to bottom, seen from above: only its flat top walk with low merlons along its outer left edge, about as wide as the right two thirds of the grey band; left of it the same dark land outside. Its inner edge stays exactly on the line where the band meets the grass. It hides nothing of the courtyard.
+
+4. Where the two walls meet, in the upper left corner: a low square corner tower's top seen from above, a little wider than the walls, with the same low merlons round it.
+
+The wall throws a narrow soft shadow onto the grass at its foot. Style: match the second image, the game's approved land painting: the same stone as its ruins and as the pillar, crisp pixel work, thin dark outlines, warm low light from the upper left, short soft shadows falling to the lower right, muted dusk colours. No text, no interface, no new characters, no gate, no door. Same framing and same size as the first image.

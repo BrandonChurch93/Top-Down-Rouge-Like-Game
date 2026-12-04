@@ -1,0 +1,194 @@
+{
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider elite\" --replay replays/la1-1-none-seed-3.json --teller elite --forms regular,event,helper,elite --to 230",
+  "tree": "2d08091f4a53ea6752020343c5ad91f28a2e30aa",
+  "head": "2d08091f4a53ea6752020343c5ad91f28a2e30aa",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 3,
+  "tick": 11637,
+  "now": 11637.5,
+  "alpha": 0.5,
+  "ride": {
+    "actsOfTheForm": 2,
+    "replay": "replays/la1-1-none-seed-3.json",
+    "sha256": "38fdff1f9e97541d5b5d7d98ea8284c3978276764839107e4e47b5a9bfab6b82",
+    "steps": 13429,
+    "checkpoints": {
+      "passed": 40,
+      "equal": 40,
+      "of": 47
+    }
+  },
+  "door": {
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true
+  },
+  "watch": {
+    "forms": [
+      "regular",
+      "event",
+      "helper",
+      "elite"
+    ],
+    "ground": "LA1"
+  },
+  "counts": {
+    "parts": 609,
+    "pool": 619,
+    "dynamicShapes": 9,
+    "pictures": 581,
+    "standIns": 6,
+    "standInIds": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.shot",
+      "level.weapon.trace"
+    ]
+  },
+  "tellClip": "windup",
+  "walkClip": "move",
+  "tellersInWindow": 1,
+  "walkersInWindow": 5,
+  "teller": {
+    "id": 818,
+    "form": "elite",
+    "state": "tell",
+    "stateSince": 11606,
+    "until": 11652,
+    "card": "Raking Pair, elite Swarmer",
+    "x": -0.20837774397847078,
+    "y": -13.617521476742596,
+    "size": 0.43,
+    "facing": -1,
+    "px": 1166.3835069813613,
+    "py": 693.7137044803953,
+    "rPx": 34.4,
+    "share": 0.6847826086956522,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/flash-nohead-windup-3",
+      "body-la1-boar-raider-elite/flash-head-windup-3",
+      "body-la1-boar-raider-elite/nohead-windup-3",
+      "body-la1-boar-raider-elite/head-windup-3"
+    ]
+  },
+  "walker": {
+    "id": 907,
+    "form": "regular",
+    "state": null,
+    "stateSince": null,
+    "until": null,
+    "card": null,
+    "x": -1.9712666078354035,
+    "y": -11.677075046306157,
+    "size": 0.2,
+    "facing": -1,
+    "px": 1025.3523978728065,
+    "py": 848.9494189153104,
+    "rPx": 16,
+    "share": null,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-boar-raider/move-2",
+      "body-la1-boar-raider/edge-move-2"
+    ]
+  },
+  "file": "pipeline/art/proof/Dusk Knight - Boar Raider elite in a tell beside one walking through the door, seed 3 tick 11637 - 1920x1080.png",
+  "bytes": 5297363,
+  "sha256": "3820c646f5bc615c5ba40064738f94da9592f518fd0aba9ade6423e3c7221a5b",
+  "outside": 0,
+  "errors": [],
+  "drawn": {
+    "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
+    "teller": {
+      "box": [
+        1126,
+        569,
+        1232,
+        702
+      ],
+      "pixels": 8629
+    },
+    "walker": {
+      "box": [
+        1005,
+        803,
+        1049,
+        854
+      ],
+      "pixels": 1555
+    },
+    "cuts": [
+      [
+        1024,
+        480,
+        1334,
+        790
+      ],
+      [
+        872,
+        673,
+        1182,
+        983
+      ]
+    ],
+    "side": 310,
+    "unlike": 96099
+  },
+  "sheet": "pipeline/art/proof/Dusk Knight - Boar Raider elite in its tell beside one walking at 400 percent, seed 3 tick 11637 - 2488x1382.jpg"
+}

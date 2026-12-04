@@ -4,13 +4,20 @@
 // stretch shorter than it is wide (a lane the wall cuts short) reaches past neither of its ends either.
 // What a test expects is the plan's own line (plan-lords.ts); the lattice's counts are the test's, none of
 // the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Shape } from '../../../../src/sim/contract/index';
 import { boxRound, head, lane, laneBox } from '../../../../src/sim/boss/lords/geometry';
 import { NEAR, at, enter, hazards, inside, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
 import { toTell } from './lord-suite';
 import { take } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const V4 = 'V4. Last Gate, Castellan Vane';
 const B4 = 'B4. Undertow Mooring, The Drowned Baron';

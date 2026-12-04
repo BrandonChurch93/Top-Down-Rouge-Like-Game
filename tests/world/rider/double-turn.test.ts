@@ -6,9 +6,14 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import type { State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { SAFETY_RING, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../scenes/level/run';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file's tests ride the scene's own model on a made state.
+const LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 // THE FLIP'S LENGTH IN THIS FILE IS THE FILE'S OWN HAND'S, ABOVE NO TIME, NOT THE DATA'S (BUILD-38, the manager on
 // Brandon's words of Dec 3, 2026: the data's `facing_flip_s` goes to 0 by a row of pipeline/OVERRIDES.tsv and he is
@@ -37,7 +42,7 @@ function begin(): { model: SceneModel; state: State } {
 function step(model: SceneModel, state: State): WorldItem {
   state.clock.tick++;
   model.tick(state, []);
-  return copy(model.list(state, 0)).find((it) => it.kind === 'rider')! as unknown as WorldItem;
+  return copy(model.list(state, 0)).find((it) => it.kind === 'rider' && it.form !== SAFETY_RING)! as unknown as WorldItem;
 }
 /** The widths the painter lays for the item at a time: one a picture, the shadow first. */
 function widths(item: WorldItem, now: number): number[] {

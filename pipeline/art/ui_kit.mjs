@@ -144,6 +144,34 @@ export const AWAITED = {
   'icon.lesson.mouse': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_point_computer.json',
   'icon.lesson.mouse_hold': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_hold_computer.json',
 };
+/**
+ * Names offered ahead of the layouts that will name them, where the planning record holds no row of the name
+ * and no layout of it (KIT 24; the lead's rulings of Dec 4, 2026, 7:47 and 7:57 AM MT, on the looks he saw): a
+ * carried layout still holds a STAND-IN where the piece will stand, and says so in its own `note`. Each name
+ * with the beginnings of the notes it is offered for: the screens that wait for it are READ from the carried
+ * layouts (every element whose `note` begins so), not typed. Until a carried layout names it as a part, its row
+ * of the register says `awaited_by` with those screens and holds its picture as they will (see HOLDS); from
+ * then on it is asked like every other and says `asked_by`. A name whose stand-in no layout holds any more and
+ * that none names stops the build: it is offered to no one. Each is bound in binds.json, NOT APPROVED.
+ * `chest.front.closed`, `chest.front.open`: the chest seen from the front (the layouts name a file that is not
+ * there, art/cache/standin_chest_front_*.webp, so the game draws no chest). `divider.arm`, `divider.star`: the
+ * pointed divider as three parts in one box, an arm, the star, the arm mirrored by the layout. `well.art.field`:
+ * the picture's field as nine slices, where the layouts draw a tile by code (the chest's and the lessons', and
+ * the low tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
+ * kit's own tile of that state cut and drawn as the field is, where the layouts draw a gold line by code or lay
+ * the padlock on a tile whose rim is drawn by code. A stand-in is known by how its note begins.
+ */
+export const OFFERED = {
+  'chest.front.closed': ['STAND-IN: standin_chest_front_closed'],
+  'chest.front.open': ['STAND-IN: standin_chest_front_open'],
+  'divider.arm': ['STAND-IN: divider.', 'STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`'],
+  'divider.star': ['STAND-IN: divider.', 'STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`'],
+  'well.art.field': ['STAND-IN: well.art.', 'STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art'],
+  'well.art.field.chosen': ['STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code'],
+  'well.art.field.locked': ['STAND-IN for `well.art.locked` on a tile whose rim is drawn by code'],
+};
+/** The kinds a bind may give its row (binds.json, `kind`), each with what it must carry; none given is a piece. */
+export const BOUND_KINDS = { piece: [], plate: ['caps'], frame: ['slice', 'slice_pt'] };
 /** The screen of an awaited name: the folder of the record's layout that names it. */
 export const awaitedScreen = (layout) => layout.split('/').at(-2);
 export const LAYOUTS = 'src/ui/layouts';
@@ -416,10 +444,17 @@ export function asksOf(root = ROOT) {
     if (!a.screens.includes(screen)) a.screens.push(screen);
     asks.set(name, a);
   };
+  /** The screens whose layouts hold the stand-in of an offered name (OFFERED): read from the notes. */
+  const waits = new Map(Object.keys(OFFERED).map((name) => [name, []]));
+  const standIn = (e, screen) => {
+    if (typeof e.note !== 'string') return;
+    for (const [name, notes] of Object.entries(OFFERED)) if (notes.some((n) => e.note.startsWith(n)) && !waits.get(name).includes(screen)) waits.get(name).push(screen);
+  };
   for (const screen of SCREENS) {
     const dir = join(root, LAYOUTS, screen);
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const walk = (e) => {
+        standIn(e, screen);
         if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
         if (typeof e.icon === 'string') icon(e, screen);
@@ -437,7 +472,8 @@ export function asksOf(root = ROOT) {
   // holds no row of an icon's name the composer lays its stand-in, a ring (src/ui/compose.ts, "every other icon
   // is a ring until the kit's icons are cut"), and the ring stood on every screen outside the order.
   // And the names taken ahead of their carried layouts (AWAITED): a carried layout of any screen that names one as a part asks it.
-  const ahead = new Set([...AHEAD, ...Object.keys(AWAITED)]);
+  // And the names offered ahead of them (OFFERED): the same, and the stand-ins they are offered for are read on every screen.
+  const ahead = new Set([...AHEAD, ...Object.keys(AWAITED), ...Object.keys(OFFERED)]);
   const held = new Set(asks.keys());
   const elsewhere = (name, state, screen) => {
     const a = asks.get(name);
@@ -450,6 +486,7 @@ export function asksOf(root = ROOT) {
     const dir = join(root, LAYOUTS, screen);
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const walk = (e) => {
+        standIn(e, screen);
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
         if (typeof e.icon === 'string') icon(e, screen);
@@ -474,6 +511,14 @@ export function asksOf(root = ROOT) {
   for (const [name, layout] of Object.entries(AWAITED)) {
     const a = asks.get(name) ?? { name, what: 'icon', states: [], screens: [] };
     a.awaited = [awaitedScreen(layout)];
+    asks.set(name, a);
+  }
+  // The names offered ahead of the layouts that will name them (OFFERED): awaited by the screens whose layouts
+  // hold the stand-in, until a carried layout names the part.
+  for (const name of Object.keys(OFFERED)) {
+    const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
+    if (a.screens.length === 0 && waits.get(name).length === 0) throw new Error(`OFFERED names ${name}, whose stand-in no carried layout holds and which none names`);
+    a.awaited = waits.get(name).sort();
     asks.set(name, a);
   }
   for (const a of asks.values()) a.states.sort();
@@ -594,7 +639,12 @@ export function take(root = ROOT, rev = 'origin/main') {
   const binds = bindsAll.rows ?? {};
   for (const [bound, b] of Object.entries(binds)) {
     if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
-    const row = { kind: 'piece', status: b.status, bound: b.why };
+    // A bind is a piece where it says no kind; a plate or a frame carries what the painter lays it by (BOUND_KINDS).
+    const boundKind = b.kind ?? 'piece';
+    if (!Object.hasOwn(BOUND_KINDS, boundKind)) throw new Error(`${BINDS}: ${bound} is of the kind ${JSON.stringify(b.kind)}, none a bind gives`);
+    const row = { kind: boundKind, status: b.status, bound: b.why };
+    for (const key of BOUND_KINDS[boundKind]) { if (b[key] === undefined) throw new Error(`${BINDS}: ${bound} is a ${boundKind} with no ${key}`); row[key] = b[key]; }
+    if (boundKind === 'frame' && b.middle !== undefined) row.middle = b.middle;
     let bytes;
     if (typeof b.source === 'string' && b.source.startsWith(KIT_FILES)) {
       bytes = recordFile(root, rev, b.source);
@@ -762,7 +812,9 @@ export function build(root = ROOT) {
   };
   /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
   const ownerOf = new Map();
-  for (const name of Object.keys(kit.rows).sort()) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
+  // (A name offered ahead of its layouts, OFFERED, after every other: an offered row never renames a file the kit ships.)
+  const recordFirst = (a, b) => (Number(Object.hasOwn(OFFERED, a)) - Number(Object.hasOwn(OFFERED, b))) || (a < b ? -1 : a > b ? 1 : 0);
+  for (const name of Object.keys(kit.rows).sort(recordFirst)) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
   /** The shipped masks: path to the track's name. */
   const wellFiles = new Map();
 
@@ -930,6 +982,12 @@ export function build(root = ROOT) {
     const held = kit.awaited?.[name];
     const row = parts[name] ?? byCode[name];
     if (!held || held.layout !== AWAITED[name] || !row) { faults.push(`${name}: taken ahead of its layouts (AWAITED), and kit.json holds no row of it or another layout than ${AWAITED[name]} (run --take)`); continue; }
+    if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
+  }
+  // A name offered ahead of its layouts (OFFERED) says who waits for it the same way: the screens that hold its stand-in.
+  for (const name of Object.keys(OFFERED)) {
+    const row = parts[name];
+    if (!row) { faults.push(`${name}: offered ahead of its layouts (OFFERED), and the kit holds no row of it (bind it in ${SRC}/${BINDS} and run --take)`); continue; }
     if (asks.get(name).screens.length === 0) row.awaited_by = asks.get(name).awaited;
   }
   // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).

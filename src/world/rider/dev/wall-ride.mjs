@@ -1,0 +1,80 @@
+// MY OWN RIDE TO A RISE AT THE TOP WALL, kept as a replay file (the lead's mail of Dec 4, 2026, 8:19 AM MT: `a
+// still of it at the top wall ... how a ring cut by the wall looks`; 8:47 AM: `with the interface ON`). No stored
+// ride rises at a wall: LA1.1 is an open field. This rides a level of a walled map by the rules alone: the
+// start of a stored ride that bought the Revive, its level changed and its view and cap row the window's own
+// (bots/levels-ride.ts, rideWindows, as bots/levels.mjs hands them); the stick held straight up from the first
+// step until he has stood in one place through a whole second of the world's ticks (the wall holds him), then
+// let go; a hand of cards answered by its first card and a chest collected, each on the first step the rules
+// take it; the revive prompt answered Rise again when its guard is over; then `--after` ticks more. The rules
+// hand the ride back as a replay (sim.replay()), which `npm run view` draws in the game's own page.
+//   node src/world/rider/dev/wall-ride.mjs --level LA1.3 [--replay replays/la1-1-all-seed-0.json] [--window wide] [--after 120] [--limit 40000] --out out/work/rider/wall/<name>.json
+// It types no number of the game and reaches no rule and no pixel: a dev tool of the proof.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { args, at } from '../../../../tools/lib.mjs';
+import { openTs } from '../../../../tools/load-ts.mjs';
+
+const a = args();
+if (typeof a.level !== 'string' || typeof a.out !== 'string') {
+  console.error('wall ride: --level <LA<n>.<m>> and --out <file> are needed');
+  process.exit(1);
+}
+const from = typeof a.replay === 'string' ? a.replay : 'replays/la1-1-all-seed-0.json';
+const windowName = typeof a.window === 'string' ? a.window : 'wide';
+const after = typeof a.after === 'string' ? Number(a.after) : 120;
+const limit = typeof a.limit === 'string' ? Number(a.limit) : 40000;
+const ts = await openTs();
+try {
+  const levels = await ts.load('bots/levels-ride.ts');
+  const sim = await ts.load('src/sim/index.ts');
+  const hudTop = await ts.load('src/ui/hud-top.ts');
+  const rule = await ts.load('src/ui/window-rule.ts');
+  const { stepHz } = await ts.load('src/sim/contract/ticks.ts');
+  const grid = await ts.load('src/sim/contract/inputs.ts');
+  const io = { read: (file) => fs.readFileSync(at(file), 'utf8') };
+  const textPct = rule.textScales()[0] * 100;
+  const windowRule = {
+    shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
+    familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
+  };
+  const file = JSON.parse(io.read(from));
+  const data = sim.buildData();
+  const window = levels.rideWindows(sim, io, data, windowRule).find((w) => w.name === windowName);
+  if (!window) throw new Error(`config/showcase.json holds no window "${windowName}"`);
+  const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).trim();
+  const start = { ...structuredClone(file.start), level: a.level, firstRun: false, view: window.view };
+  const made = sim.createSim(start, file.seed, window.capRow, sim.buildModules(), { data, buildCommit: commit });
+  const hz = stepHz();
+  const UP = { type: 'steer', x: 0, y: -(sim.STEER_GRID ?? grid.STEER_GRID) };
+  const state = made.state;
+  let played = 0, stood = 0, wallStep = null, promptStep = null, riseStep = null, last = { x: NaN, y: NaN, tick: -1 };
+  const facts = { level: a.level, window: windowName, from, seed: file.seed, capRow: window.capRow, view: window.view };
+  while (played < limit && state.run.end === null && (riseStep === null || state.clock.tick < facts.riseTick + after)) {
+    const overlay = state.run.overlay;
+    const due = overlay !== null && state.run.gateTick >= overlay.inputFrom;
+    const given = [];
+    if (played === 0) given.push(UP);
+    if (due && overlay.kind === 'hand') given.push({ type: 'pick', position: 0 });
+    else if (due && overlay.kind === 'chest') given.push({ type: 'prompt', prompt: 'chestCollect' });
+    else if (due && overlay.kind === 'revive') { given.push({ type: 'prompt', prompt: 'revive', rise: true }); promptStep = played; }
+    // the wall holds him: one place through a whole second of the world's ticks; the stick is let go on the next step
+    if (wallStep === null && state.clock.tick !== last.tick) {
+      stood = state.rider.pos.x === last.x && state.rider.pos.y === last.y ? stood + 1 : 0;
+      last = { x: state.rider.pos.x, y: state.rider.pos.y, tick: state.clock.tick };
+      if (stood >= hz) { wallStep = played; given.push({ type: 'steer', x: 0, y: 0 }); facts.wall = { step: played, tick: state.clock.tick, x: last.x, y: last.y }; }
+    }
+    const report = made.step(given);
+    played += 1;
+    if (report.events.some((e) => e.type === 'revived')) { riseStep = played; facts.riseStep = played; facts.riseTick = state.clock.tick; facts.riseAt = { x: state.rider.pos.x, y: state.rider.pos.y }; facts.safetyUntil = state.rider.safetyUntil; }
+  }
+  if (wallStep === null) throw new Error(`he came to no wall within ${played} steps (at ${JSON.stringify(state.rider.pos)})`);
+  if (riseStep === null) throw new Error(`no rise within ${played} steps: wall ${JSON.stringify(facts.wall)}, health ${state.rider.hp}, end ${JSON.stringify(state.run.end)}`);
+  facts.steps = played; facts.endTick = state.clock.tick; facts.promptStep = promptStep; facts.end = state.run.end;
+  fs.mkdirSync(path.dirname(at(a.out)), { recursive: true });
+  fs.writeFileSync(at(a.out), `${JSON.stringify(made.replay())}\n`);
+  fs.writeFileSync(at(a.out.replace(/\.json$/, '.facts.json')), `${JSON.stringify(facts, null, 2)}\n`);
+  console.log(`wall ride: ${a.level}, ${windowName}: at the wall on step ${facts.wall.step} (${facts.wall.x.toFixed(2)}, ${facts.wall.y.toFixed(2)} L); risen on step ${riseStep}, tick ${facts.riseTick}, at (${facts.riseAt.x.toFixed(2)}, ${facts.riseAt.y.toFixed(2)}); ${played} steps; replay ${a.out}`);
+} finally {
+  await ts.close();
+}

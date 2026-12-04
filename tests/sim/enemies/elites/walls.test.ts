@@ -4,12 +4,22 @@
 // ends that mark there and no other; a pillar there ends nothing; a solid laid for a time that stops shots
 // (the Sand Ridge, CONTRACT 3 S1) ends a shot and no strip. Every place is made of what the card itself laid
 // on a ride with no wall; no size is typed.
+// A GATE IS AS THE WALL (row O1084; the lead's order of Dec 4, 2026, 5:52 AM MT). The plan: l.20 above ends a
+// shot and a mark at "solid boundary walls"; BALANCE-feel.md l.307 lays "permanent NPC-only barred perimeter
+// gates ... solid to the knight and ordinary enemies" in the line of those walls ("centred on its four
+// walls") and lets a Plunderer alone pass; it names no shot and no mark that goes through one. The contract's
+// table (src/sim/contract/solids.ts SOLID_STOPS, the lead's PICK of Dec 3, 2026, 10:49 PM MT) reads the gate
+// by the wall's row, and its words stopsShot and clipsMark are what the hand asks: no class named by hand.
 import { describe, expect, it } from 'vitest';
+import { GATE_PASSER } from '../../../../src/sim/contract/index';
 import type { Barrier, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, runOut } from './bed';
 import type { EliteBed } from './bed';
+
+/** The clock's limit of each test that rides a gate (a bed, not the real loop). No rule reads it. */
+const LIMIT_MS = 60_000;
 
 const probe = makeEliteBed('Ironclad Captain');
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -94,8 +104,8 @@ function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void,
 }
 
 const along = (l: Line, d: number): Vec => ({ x: l.o.x + l.u.x * d, y: l.o.y + l.u.y * d });
-/** A solid of a class on a line's middle, as wide as the mark. */
-const solidOn = (l: Line, cls: Solid['class']): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', ...along(l, half(l.len)), r: l.r } });
+/** A solid of a class on a line's middle, as wide as the mark. A gate names who passes it, as the contract lays one. */
+const solidOn = (l: Line, cls: Solid['class']): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', ...along(l, half(l.len)), r: l.r }, ...(cls === 'gate' ? { passableBy: GATE_PASSER } : {}) });
 /** True when a line meets the solid set on another line's middle: a strip by its centre line, a shot by its disk. */
 const meets = (l: Line, on: Line): boolean => {
   const c = along(on, half(on.len));
@@ -136,7 +146,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
     const form = formOf(card)!;
     const name = card.heading.slice(0, card.heading.indexOf(','));
 
-    it(`${name} (${form}): a wall on its first ${form}'s line ends that one there and no other`, () => {
+    it.each(['wall', 'gate'] as const)(`${name} (${form}): a %s on its first ${form}'s line ends that one there and no other`, (cls) => {
       const open = ride(card, form);
       const first = open.lines[0]!;
       expect(first.laidLen).toBeCloseTo(first.len);
@@ -147,7 +157,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       expect(first.mark).toBeCloseTo(first.len);
       // A wall on the card's own sight keeps it from beginning: there the wall rises once the card has locked.
       const late = onSight(card, open, first);
-      const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; }, late);
+      const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, cls)]; }, late);
       const cut = walled.lines[0]!;
       // It reaches as far as it is open and no farther, in its tell as in its flight; a shot is over there. A
       // mark laid before the wall rose was laid whole.
@@ -167,7 +177,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
           expect(l.last, `mark ${i}`).toBe(open.lines[i]!.last);
         });
       }
-    });
+    }, LIMIT_MS);
 
     it(`${name} (${form}): a pillar there ends nothing; a solid laid for a time ends a shot when it says so, and never a strip`, () => {
       const open = ride(card, form);
@@ -180,7 +190,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
           expect(l.last, `mark ${i}`).toBe(open.lines[i]!.last);
         });
       };
-      for (const cls of ['small', 'medium', 'long', 'pillar', 'gate'] as const) same(ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, cls)]; }));
+      for (const cls of ['small', 'medium', 'long', 'pillar'] as const) same(ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, cls)]; }));
       same(ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, false)]; }));
       // A thing that stops shots on a shot card's own sight keeps it from beginning, as a wall does.
       const ridge = ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, true)]; }, form === 'shot' && onSight(card, open, first));
@@ -197,6 +207,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
     // The orb flies down the card's own sight, so what stops it rises after the lock (./sight.test.ts).
     expect(onSight(card, open, orb)).toBe(true);
     expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'wall')]; }, true).lines.length).toBe(1);
+    expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'gate')]; }, true).lines.length).toBe(1);
     expect(ride(card, 'shot', (bed) => { bed.state.field.barriers = [barrierOn(orb, true)]; }, true).lines.length).toBe(1);
     expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'pillar')]; }).lines.length).toBe(open.lines.length);
   });

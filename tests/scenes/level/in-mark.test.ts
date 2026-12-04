@@ -3,17 +3,24 @@
 // (game-plan/BALANCE-weapons.md l.1208 to l.1210; game-plan/BALANCE-feel.md l.206). A mark counts from its
 // tell on (the lead's ruling of Dec 3, 2026, 7:22 AM MT). Every length is read from the data; the shapes are
 // checked against the rules' own test of a shape (src/sim/rider/geometry.ts) with a rider of no radius.
+// R87 (kit/REQUESTS.md; the lead's ruling of Dec 4, 2026, 4:18 AM MT): a danger mark is answered AS PAINTED,
+// the card's shape grown outward by `mark_paint_outset_L` on every side, a true offset with round corners
+// (game-plan/BALANCE-feel.md l.189). A true offset by a length is every place a round of that radius about it
+// touches the shape, so the rules' own test with a rider of that radius is the judge; a lane the marks paint
+// with square ends is the rectangle that holds it (src/world/marks/paint.ts, squareEnded), grown the same.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';
-import type { Hazard, Shape, State } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, Shape, State } from '../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { inMark, shotClearL } from '../../../src/scenes/level/in-mark';
+import { inMark, inPaintedMark, markOutsetL, shotClearL } from '../../../src/scenes/level/in-mark';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
+import { paintNumbers } from '../../../src/world/marks/numbers';
+import { squareEnded } from '../../../src/world/marks/paint';
 import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
 
 type ViewModule = typeof import('../../../src/scenes/level/view');
@@ -44,7 +51,7 @@ function bare(): State {
   return state;
 }
 
-function mark(state: State, shape: Shape, phase: Hazard['phase'], more: Partial<Hazard> = {}): Hazard {
+function mark(state: State, shape: Hazard['shape'], phase: Hazard['phase'], more: Partial<Hazard> = {}): Hazard {
   const tick = state.clock.tick;
   return addHazard(state, {
     ownerId: -1, owner: 'enemies', attack: 'a test mark', class: 'Hit', phase, shape,
@@ -71,36 +78,117 @@ function grid(cx: number, cy: number): [number, number][] {
   return out;
 }
 
+/**
+ * The shape the marks paint for a hazard's shape before it is grown: a lane with square ends (the marks' own
+ * word, squareEnded, of a hazard that names no footprint, and their switch squareLanes) is the rectangle that
+ * holds the capsule, as a box of the contract; every other shape is itself.
+ */
+function paintedOf(shape: Shape): AnyShape {
+  if (shape.kind !== 'capsule' || !(paintNumbers().squareLanes && squareEnded(undefined))) return shape;
+  const dx = shape.x1 - shape.x0;
+  const dy = shape.y1 - shape.y0;
+  const len = Math.hypot(dx, dy);
+  const half = len / 2 + shape.r;
+  return { kind: 'box', x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2, hx: (dx / len) * half, hy: (dy / len) * half, w: shape.r };
+}
+
 describe('R50: a place inside a drawn enemy danger mark, or near a drawn enemy missile', () => {
   it('reads the missile\'s clear radius from the data', () => {
     expect(shotClearL()).toBe(settingNumber('shot_clear_radius_L'));
   });
 
-  it('says of every shape what the rules\' own test says of a point, in the tell as when live; a spent mark is none', () => {
+  it('reads the paint\'s outset from the data', () => {
+    expect(markOutsetL()).toBe(settingNumber('mark_paint_outset_L'));
+    expect(markOutsetL()).toBeGreaterThan(0);
+  });
+
+  it('R87: says of every shape what the rules\' own test says of a round of the paint\'s outset about the place: the mark as painted, in the tell as when live; a spent mark is none', () => {
     const at = bare().rider.pos;
+    const outset = markOutsetL();
     for (const shape of shapesAt(at.x, at.y)) {
+      const painted = paintedOf(shape);
       for (const phase of ['tell', 'live'] as const) {
         const state = bare();
         mark(state, shape, phase);
         const list = new SceneModel().list(state, 0);
         let inside = 0;
         let outside = 0;
+        // The places the card's own shape leaves out and the paint holds: the border R87 is about.
+        let border = 0;
         for (const [x, y] of grid(at.x, at.y)) {
           const p = { x, y };
-          const rules = shapeTouchesRider(shape, p, p, 0);
+          const rules = shapeTouchesRider(painted, p, p, outset);
           expect(inMark(list, x, y), `${shape.kind} ${phase} at ${x}, ${y}`).toBe(rules);
           if (rules) inside++;
           else outside++;
+          if (rules && !shapeTouchesRider(shape, p, p, 0)) border++;
         }
-        // The grid bites: places inside the shape and places outside it.
+        // The grid bites: places inside the paint, places outside it, and places of the border alone.
         expect(inside, `${shape.kind} ${phase}`).toBeGreaterThan(0);
         expect(outside, `${shape.kind} ${phase}`).toBeGreaterThan(0);
+        expect(border, `${shape.kind} ${phase}`).toBeGreaterThan(0);
       }
       const state = bare();
       mark(state, shape, 'spent');
       const list = new SceneModel().list(state, 0);
       for (const [x, y] of grid(at.x, at.y)) expect(inMark(list, x, y)).toBe(false);
     }
+  });
+
+  it('R87: a box\'s mark is its own rectangle grown, longer than wide and shorter than wide, by the rules\' test of the box with a round of the outset', () => {
+    const at = bare().rider.pos;
+    const outset = markOutsetL();
+    const way = Math.PI / 7;
+    for (const [half, w] of [[R / 2, R / 8], [R / 8, R / 3]] as const) {
+      const box: AnyShape = { kind: 'box', x: at.x, y: at.y, hx: Math.cos(way) * half, hy: Math.sin(way) * half, w };
+      const state = bare();
+      mark(state, box, 'tell');
+      const list = new SceneModel().list(state, 0);
+      expect(list.filter((it) => it.kind === 'hazard').length).toBe(1);
+      let inside = 0;
+      let border = 0;
+      let outside = 0;
+      for (const [x, y] of grid(at.x, at.y)) {
+        const p = { x, y };
+        const rules = shapeTouchesRider(box, p, p, outset);
+        expect(inMark(list, x, y), `box ${half} by ${w} at ${x}, ${y}`).toBe(rules);
+        if (!rules) outside++;
+        else if (shapeTouchesRider(box, p, p, 0)) inside++;
+        else border++;
+      }
+      expect(Math.min(inside, border, outside)).toBeGreaterThan(0);
+    }
+  });
+
+  it('R87: a hole is smaller by the outset on every side, and a cut at the walls stops the paint where a wall stops the card', () => {
+    const state = bare();
+    const at = state.rider.pos;
+    const outset = markOutsetL();
+    const r = R / 2;
+    mark(state, { kind: 'circle', x: at.x, y: at.y, r }, 'tell');
+    const item = { ...new SceneModel().list(state, 0).find((it) => it.kind === 'hazard')! };
+    // A hole as the item says one (kinds.ts, DrawItem.hole): a lane along x through the middle.
+    const half = r / 2;
+    const wide = 2 * outset;
+    const holed = { ...item, hole: { x: at.x - half, y: at.y, x2: at.x + half, y2: at.y, size: wide, size2: half, angle: 0 } };
+    expect(inPaintedMark(item, at.x, at.y)).toBe(true);
+    // Deeper in the hole than the outset: clear. Within the outset of its side or of its end: paint.
+    expect(inPaintedMark(holed, at.x, at.y)).toBe(false);
+    expect(inPaintedMark(holed, at.x, at.y + wide - outset / 2)).toBe(true);
+    expect(inPaintedMark(holed, at.x + half - outset / 2, at.y)).toBe(true);
+    expect(inPaintedMark(holed, at.x, at.y + wide + outset)).toBe(true);
+    // A hole no wider than twice the outset closes whole.
+    expect(inPaintedMark({ ...holed, hole: { ...holed.hole, size: outset } }, at.x, at.y)).toBe(true);
+    // A cut: the half round toward +x reaches the card's rim, the half toward -x is stopped by a wall at half the radius.
+    const cut = { ...item, cut: [{ from: -Math.PI / 2, to: Math.PI / 2, r }, { from: Math.PI / 2, to: (3 * Math.PI) / 2, r: r / 2 }] };
+    expect(inPaintedMark(cut, at.x + r + outset / 2, at.y)).toBe(true);
+    expect(inPaintedMark(cut, at.x + r + outset + outset / GRID, at.y)).toBe(false);
+    expect(inPaintedMark(cut, at.x - r / 4, at.y)).toBe(true);
+    expect(inPaintedMark(cut, at.x - (r / 2 + outset / 2), at.y)).toBe(false);
+    expect(inPaintedMark(cut, at.x - (r + outset / 2), at.y)).toBe(false);
+    // RED CONTROL: with no cut the same three places toward -x are paint.
+    expect(inPaintedMark(item, at.x - (r / 2 + outset / 2), at.y)).toBe(true);
+    expect(inPaintedMark(item, at.x - (r + outset / 2), at.y)).toBe(true);
   });
 
   it('counts the rim of a round mark, and no mark of an event that deals nothing', () => {
@@ -111,10 +199,15 @@ describe('R50: a place inside a drawn enemy danger mark, or near a drawn enemy m
     mark(state, round, 'tell');
     const list = new SceneModel().list(state, 0);
     expect(list.filter((it) => it.kind === 'hazard').length).toBe(1);
+    const outset = markOutsetL();
     expect(inMark(list, 0, 0)).toBe(true);
     expect(inMark(list, r, 0)).toBe(true);
     expect(inMark(list, 0, -r)).toBe(true);
-    expect(inMark(list, r + r, 0)).toBe(false);
+    // The painted rim (R87): the card's rim grown by the outset counts, and a hair beyond it does not.
+    expect(inMark(list, r + outset, 0)).toBe(true);
+    expect(inMark(list, 0, -(r + outset))).toBe(true);
+    expect(inMark(list, r + outset + outset / GRID, 0)).toBe(false);
+    expect(inMark(list, r + r + outset, 0)).toBe(false);
     // An event's warning (it deals nothing): drawn, of the kind `warning`, and no danger mark.
     const other = bare();
     mark(other, { kind: 'circle', x: at.x, y: at.y, r }, 'tell', { raw: 0 });

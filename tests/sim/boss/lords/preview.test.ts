@@ -4,13 +4,20 @@
 // way-out check counts of it (game-plan/ENEMIES-lords.md l.719: the later pair of R6 is shown from the first
 // moment "so it does not close floor on the first beat"). The card that lays one is of land 8 (the second
 // lords' agent's R6); here the frame's part is asked by hand. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Hazard, Shape, SimEvent } from '../../../../src/sim/contract/index';
 import { answerable, laid, lay, lordOf, lordOwn } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { marksOf, sayMarks } from '../../../../src/sim/boss/lords/beats';
 import { enter, kit, lordBody, lordFixture, rideTo, warn } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A mark of the test's own in the state's list, a preview from its first tick. */
 function previewed(f: LordFixture, id: number, phase: Hazard['phase']): Hazard {

@@ -8,14 +8,15 @@ import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { noInsets } from '../core/window';
-import { optionOn } from '../sim/contract/index';
+import { levelId, optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
-import { hudRowShare } from '../ui/hud-top';
+import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
+import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
@@ -82,6 +83,12 @@ export interface AppGame extends Game {
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
   handLimitSteps(): number;
+  /**
+   * For a check that rides a fight of each kind of the boss's bar (src/ui/hud-top.ts, `BarKind`): the first fight
+   * of the plan's levels that shows the kind, in the data's order, as the level's id, the fight's place in the
+   * level's list and the carried moments of the kind. A kind no level holds is absent.
+   */
+  barKindFights(): Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>>;
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
 }
@@ -695,6 +702,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    barKindFights() {
+      const out: Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>> = {};
+      for (const land of core.data.tables.levels) for (const row of land.levels) {
+        const level = levelId({ land: land.number, level: row.level });
+        core.data.level(level).fights.forEach((fight, at) => {
+          const kind = barKindOf(fight);
+          out[kind] ??= { level, fight: at, moments: barMomentsOf(kind) };
+        });
+      }
+      return out;
+    },
     pressControl(id) { refresh(); return core.pressed() && core.act(id) !== 'none'; },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
