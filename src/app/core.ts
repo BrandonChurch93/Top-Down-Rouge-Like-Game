@@ -30,14 +30,16 @@ import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
-import { RESET as RESET_KEYS } from '../ui/binders/remap_keys';
+import { BUILT, RESET as RESET_KEYS } from '../ui/binders/remap_keys';
 import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
-import { NEXT } from '../ui/binders/results';
+import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
+import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
+import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
 import type { Saves } from './save/index';
 import { savedStore } from './saved-store';
@@ -159,6 +161,19 @@ export interface Core {
   saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
+  /**
+   * What is attached beside the window's own touch: a keyboard, a controller (game-plan/GAME-PLAN-settings.md
+   * l.55, LR394). The Settings' Controls group is chosen by it when the group is next opened.
+   */
+  setAttached(now: { keyboard?: boolean; controller?: boolean }): void;
+  /**
+   * The page's answer to an Export (onExport): the code was laid on the clipboard, or the browser refused. A copy
+   * made shows the Save group with its line "Save code copied." (game-plan/GAME-PLAN-text.md l.383,
+   * `menu.save.export_done`, "After Export"; GAME-PLAN-settings.md l.68, "Generates and copies the portable
+   * account code"), while the Settings still stand on that group. A copy refused shows nothing yet (NOT DONE:
+   * what the player sees then is the manager's to say, BUILD-32B 1 (i)).
+   */
+  exported(made: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
   step(): boolean;
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
@@ -213,6 +228,10 @@ export const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
 const SETTINGS_FIRST = 'group_sound';
 /** How a group's moment is named, and the end of the moment composed for it over a paused run (`group_save`, `save_from_pause`). */
 const GROUP = 'group_', FROM_PAUSE = '_from_pause';
+/** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
+const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
+/** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
+const KIND = { keys: '_computer', touch: '_touch', touchRemap: '_touch_remap' } as const;
 /** The setting whose change is the app's own road (the layouts follow it), and the one Reduce Motion sets (the plan's names). */
 const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 
@@ -253,6 +272,12 @@ export function createCore(options: CoreOptions): Core {
   let bindings: Bindings = {};
   /** The Settings stand over the paused run: they were opened from Pause, and Back from them returns to it. */
   let aside = false;
+  /** The run last settled by this page: the id of its receipt, where the save wrote one. The Victory showing is its. */
+  let settledRun: string | null = null;
+  /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
+  let showing: string | null = null;
+  /** What is attached beside the window's own touch (setAttached). */
+  let attached = { keyboard: false, controller: false };
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -486,6 +511,53 @@ export function createCore(options: CoreOptions): Core {
     openTo('land_view', { land, level }, true, undefined);
     return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
   }
+  /** What a settled run is still owed of its earned presentation, as the save keeps it; null where nothing is. */
+  function owedOf(runId: string | null): { run_id: string; mount: string; land: string } | null {
+    if (saves === null || runId === null) return null;
+    return saves.account().pending.find((e) => e.run_id === runId) ?? null;
+  }
+  /**
+   * A part of a presentation was seen: it is emptied in the save, and an entry with nothing unseen is taken
+   * out (src/app/save/account.ts, `pending`: "who has shown one takes it out"). A page that reads only
+   * writes nothing (exact-rules l.129, H6).
+   */
+  function shown(runId: string, part: 'mount' | 'land'): void {
+    if (saves === null || readsOnly()) return;
+    void saves.changeAccount((draft) => {
+      const i = draft.pending.findIndex((e) => e.run_id === runId);
+      const entry = draft.pending[i];
+      if (entry === undefined) return;
+      entry[part] = '';
+      if (entry.mount === '' && entry.land === '' && !entry.ending) draft.pending.splice(i, 1);
+    });
+  }
+  /**
+   * The mount's reveal of a Victory. `over`: it stands over the ended run, whose Victory is its way back
+   * (l.172: "Mount won | Victory continuation | Returns to Victory with continuation pending"); else the
+   * screen showing is. False, with nothing changed, where this family holds no moment of that mount.
+   */
+  function reveal(runId: string, mount: string, over: boolean): boolean {
+    const road = ROADS.mount_won;
+    if (road === undefined) return false;
+    const from = { menu, menuView, trail };
+    if (over) trail = []; else trail = [...trail, { at: { ...menu }, view: menuView }];
+    if (!stand('mount_won', road, seen('mount_won', road, { mount }), null)) { ({ menu, menuView, trail } = from); return false; }
+    if (over) aside = true;
+    showing = runId;
+    sounds.app('panelOpens');
+    return true;
+  }
+  /**
+   * The World Map after a lord's Victory, Main its parent: with the fog lifting over the land the lord opened
+   * where that is still unseen, which is then seen (l.89, F6); plain on a replay. An ended run is left.
+   */
+  function toMap(owed: { run_id: string; land: string } | null): Taken {
+    showing = null;
+    if (sim !== null) leaveRun(); else toMain();
+    const lifting = owed === null || owed.land === '' ? undefined : LANDS_KEPT.find((l) => l.code === owed.land)?.number;
+    if (openTo('world_map', lifting === undefined ? undefined : { lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
+    return 'screen';
+  }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
   function back(): Taken {
     const to = trail.pop();
@@ -564,7 +636,18 @@ export function createCore(options: CoreOptions): Core {
         // A press that leaves the view as it was (Back on the Title, l.575) moved nothing.
         if (step.view === view) return 'none';
         return stand(id, road, step.view, menu.moment) ? 'screen' : 'none';
-      case 'open': return openTo(step.screen, step.with, true, step.view);
+      case 'open': {
+        // Main's VIEW VICTORY (l.89, F6: "Main shows View victory for an unfinished presentation; it points to
+        // that saved Victory"). PICK (l.127, H5, "reopen the committed result or unresolved presentation": the
+        // saved Victory is not shown again from its receipt yet, NOT DONE): the presentation goes on where it
+        // stood, the mount's reveal where that is unseen, else the World Map with the fog lifting.
+        if (step.screen === OPENS.victory) {
+          const owed = owedOf((step.with as { presentation?: { run_id: string } } | undefined)?.presentation?.run_id ?? null);
+          if (owed === null || readsOnly()) return 'none';
+          return owed.mount !== '' && reveal(owed.run_id, owed.mount, false) ? 'screen' : toMap(owed);
+        }
+        return openTo(step.screen, step.with, true, step.view);
+      }
       case 'swap': return openTo(step.screen, step.with, false, step.view);
       case 'back': return back();
       case 'deed': {
@@ -626,9 +709,16 @@ export function createCore(options: CoreOptions): Core {
     // Over a paused run a group composed for it is shown (the Save group: Import and Delete dim, with their reason).
     const paused = `${group.slice(GROUP.length)}${FROM_PAUSE}`;
     if (aside && held.includes(paused)) return paused;
-    // The Controls group is composed twice, for the keys and for touch: a touch window shows the touch one where the family holds both.
+    // The Controls group is composed for the keys and for touch, and for touch with what is attached beside it
+    // (game-plan/GAME-PLAN-settings.md l.55, Remap keys: "Shown while a keyboard is attached (or a controller,
+    // while the controller list of Section 4 stays), not by the device's shape (LR394)"): a window with no touch
+    // shows the keys' form; a touch window with a keyboard the keys' form of its family, with a controller alone
+    // the touch form that holds the controller's rows and REMAP KEYS, with neither the touch form. A form the
+    // build laid itself is found under its name with the build's mark (src/ui/binders/remap_keys.ts, BUILT).
     const kinds = held.filter((m) => m.startsWith(`${group}_`));
-    return held.find((m) => m === group) ?? kinds.find((m) => m.endsWith(win.touch ? '_touch' : '_computer')) ?? kinds[0] ?? null;
+    const kind = (end: string): string | undefined => kinds.find((m) => m === `${group}${end}`) ?? kinds.find((m) => m === `${group}${end}${BUILT}`);
+    const asked = !win.touch ? [KIND.keys] : attached.keyboard ? [KIND.keys, KIND.touch] : attached.controller ? [KIND.touchRemap, KIND.touch] : [KIND.touch];
+    return held.find((m) => m === group) ?? asked.map(kind).find((m) => m !== undefined) ?? kinds[0] ?? null;
   }
 
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
@@ -646,8 +736,15 @@ export function createCore(options: CoreOptions): Core {
         if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
         return 'screen';
       }
-      // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6). On a lord's level the button reads
-      // CONTINUE and "never opens a level": STAND-IN, it takes no press (src/ui/binders/results.ts).
+      // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
+      // On a lord's level the button reads CONTINUE and "never opens a level": "On the first defeat of a lord
+      // ... Next plays the mount reveal, then opens the revealed land on the World Map with the fog lifting";
+      // "Lord replays go straight to the World Map" (l.89, F6).
+      if (control === LORD_CONTINUE) {
+        if (run.end.route !== 'clear' || state.stats.lordKilled === undefined) return 'none';
+        const owed = owedOf(settledRun);
+        return owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, true) ? 'screen' : toMap(owed);
+      }
       if (control === NEXT) {
         const after = land === null ? null : nextLevel(land, level);
         if (run.end.route !== 'clear' || state.stats.lordKilled !== undefined || land === null || after === null || readsOnly()) return 'none';
@@ -868,6 +965,13 @@ export function createCore(options: CoreOptions): Core {
     if (control === SETTINGS && (menu.id === 'title' || menu.id === 'main_menu')) return openSettings();
     // Every other screen is its row's of src/app/roads.ts: the press goes to the screen's reducer, Back first
     // (a panel or a pick that is open closes); where the reducer answers null, Back returns to the opener.
+    // Mount won's CONTINUE in a presentation (l.172: "Continue follows F6"): the reveal is seen, and the land
+    // the lord opened is shown on the World Map.
+    if (menu.id === 'mount_won' && control === MOUNT_CONTINUE && showing !== null) {
+      const runId = showing;
+      shown(runId, 'mount');
+      return toMap(owedOf(runId));
+    }
     const road = ROADS[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
@@ -998,7 +1102,10 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    void saves.settle(settlementOf(state, state.run.end));
+    const end = settlementOf(state, state.run.end);
+    settledRun = null;
+    // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
+    void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
   function afterEnd(route: string): void {
@@ -1098,6 +1205,14 @@ export function createCore(options: CoreOptions): Core {
       if (fixed !== null) return 'none';
       if (playback && sim !== null) return 'none';
       return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
+    },
+    setAttached(now) { attached = { ...attached, ...now }; },
+    exported(made) {
+      if (!made || menu.id !== SETTINGS || aside) return;
+      const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+      const group = SETTINGS_SAVE.slice(GROUP.length);
+      // The line stands on the Save group as it is shown outside a run (the one form composed with it).
+      if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback) return;

@@ -25,6 +25,14 @@ const LAND = 8;
 const TURN = 2 * Math.PI;
 const QUARTER = Math.PI / 2;
 const HALF = Math.PI;
+/**
+ * The limit of the one test here that asks R3 by hand at every place, every length of tell and two phases, in the
+ * machine's milliseconds. MEASURED Dec 3, 2026: 3,933 ms alone (the boss agent's measure, its report of 5:01 PM MT)
+ * and 4,267 ms in a run of this folder alone on two cores (5:18 PM MT), against vitest's 5,000 ms for a test that
+ * names no limit; it timed out once in a whole run beside other work. A limit of the clock only, as the rides'
+ * (ride-suite.ts RIDE_MS): no rule of the game reads it and no expect is moved.
+ */
+const BY_HAND_MS = 60_000;
 /** A small turn beside an edge, and a turn off an axis that is nearer to it than to any other: of the test, no number of the game. */
 const BESIDE = radians(1);
 const OFF_AXIS = QUARTER / 9;
@@ -467,7 +475,7 @@ describe('R3 Procession of Blades', () => {
     expect(otherAxis).toBeGreaterThan(0);
     expect(otherKind).toBeGreaterThan(0);
     console.log(`R3 asked by hand at ${SPOKES * RINGS} places, ${TELLS + 1} lengths of tell, two phases: the other axis of the kind taken ${otherAxis} times, an axis of the other kind ${otherKind}, no axis with room ${none}`);
-  });
+  }, BY_HAND_MS);
 
   it('hurts the rider in a lane once, as a Heavy hit of a lord; the rider in the middle aisle is not hurt', () => {
     for (const where of ['lane', 'aisle'] as const) {

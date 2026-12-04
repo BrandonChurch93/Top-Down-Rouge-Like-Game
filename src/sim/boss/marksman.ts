@@ -36,8 +36,8 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const MARKSMAN_KEY = 'marksman';
@@ -233,6 +233,8 @@ export type Shot = Bolt & {
   nth: number;
   liveAt: Tick;
   endAt: Tick;
+  /** The card's width of its line. */
+  wideL: number;
 };
 
 export type MarksmanOwn = LoopOwn & BeatsOwn & {
@@ -274,7 +276,15 @@ function orderOf(own: MarksmanOwn): MarksmanVolley[] {
   return own.strong ? ['fan', 'burst', 'wall', 'fan'] : ['fan', 'burst', 'fan'];
 }
 
-const capsule = (b: Bolt, wideL: number): Shape => ({ kind: 'capsule', x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, r: wideL / 2 });
+/**
+ * A bolt's line as it is told and as the way-out check asks it: as wide as the card, from the bow to the
+ * wall and past neither (BUILD-36; the STAND-IN of role.ts, bandOn). It carries no box in a mark: a Bolt's
+ * track is painted with round ends (rulings/LR490.md l.45).
+ */
+const capsule = (b: Bolt, wideL: number): Shape => laneTold(lineOf(b), wideL);
+
+/** A bolt's line with its length. */
+const lineOf = (b: { x0: number; y0: number; x1: number; y1: number }): LaneLine => ({ x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, length: dist({ x: b.x0, y: b.y0 }, { x: b.x1, y: b.y1 }) });
 
 /** The Marksman, on the frame's hand. */
 export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[] = []): Role<MarksmanKit> {
@@ -346,7 +356,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: capsule(l, card.wideL),
         liveAt: from, endAt: from + strike, once: true, raw, own: {},
       });
-      own.shots.push({ id: hazard.id, attack, nth: nth + k, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike });
+      own.shots.push({ id: hazard.id, attack, nth: nth + k, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
     });
     for (const m of also) {
       if (m.class === null) {
@@ -390,14 +400,14 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           hazard.phase = 'live';
           // "a shot covers its whole line in the card's strike time" (l.156): it hurts where it is on this
           // tick, the part of its line it flew through since the last (as the Runner's knives).
-          const length = dist({ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 });
-          if (length > 0 && hazard.shape.kind === 'capsule') {
+          // Nothing of it hurts behind the bow's end of the line or beyond its far end (BUILD-36; the
+          // STAND-IN of role.ts, flownPart).
+          const line = lineOf(s);
+          if (line.length > 0) {
             const span = Math.max(1, s.endAt - s.liveAt);
-            const a = (length * (tick - s.liveAt)) / span;
-            const b = (length * Math.min(span, tick - s.liveAt + 1)) / span;
-            const ux = (s.x1 - s.x0) / length;
-            const uy = (s.y1 - s.y0) / length;
-            hazard.shape = { kind: 'capsule', x0: s.x0 + ux * a + 0, y0: s.y0 + uy * a + 0, x1: s.x0 + ux * b + 0, y1: s.y0 + uy * b + 0, r: hazard.shape.r };
+            const a = (line.length * (tick - s.liveAt)) / span;
+            const b = (line.length * Math.min(span, tick - s.liveAt + 1)) / span;
+            hazard.shape = flownPart(line, s.wideL, a, b);
           }
         }
       }
