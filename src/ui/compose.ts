@@ -177,6 +177,13 @@ export interface ComposeOptions {
    */
   well?(piece: Piece, rect: Rect): Rect;
   /**
+   * How wide the painter draws an icon `h` pixels high, in pixels (src/ui/beside.ts `iconWidth` on the kit's
+   * register: the picture's own shape). With it a word beside an icon is told the lines of the record's breaker
+   * in the room the icon and its gap leave (src/ui/line-break.ts `linesTold`, its `taken`); without it such a
+   * word is told none and the painter wraps it, as a compose with no page under it does.
+   */
+  iconWidth?(piece: Piece, h: number): number;
+  /**
    * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
    * drawn dead and takes no press, as one its binder turned off.
    */
@@ -959,8 +966,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const mark = codeMark(words, room, sizeAt(el, file) * scale, color, wordAlpha);
         // The record's own line ends (src/ui/line-break.ts, G3's port of the record's breaker; the lead's ruling of
         // Dec 3, 2026, 12:14 PM MT): null where the file sets the words on one line or the widths' table has not
-        // come, and the painter wraps as before.
-        const told = mark !== null ? null : linesTold(el, file, words);
+        // come, and the painter wraps as before. Beside an icon the breaker is told what the icon and its gap
+        // take of the word's room, in the layout's units (the lead's ruling of Dec 4, 2026, 6:22 AM MT; G3's
+        // `taken`): none of it under an icon that stands over the words; not told where the page gives no width.
+        const taken = mark !== null || beside === null || options.iconWidth === undefined ? undefined
+          : beside.side === 'top' ? 0 : (options.iconWidth(beside.piece, beside.h) + beside.gap) / scale;
+        const told = mark !== null ? null : linesTold(el, file, words, taken);
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,

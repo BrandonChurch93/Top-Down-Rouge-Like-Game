@@ -21,6 +21,7 @@ import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layout
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
+import { iconWidth } from '../ui/beside';
 import { wellOf } from '../ui/kit-register';
 import type { Piece } from '../ui/kit-register';
 import { nameOf, words } from '../ui/words';
@@ -160,6 +161,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const cut = (part: string): boolean => kit.register.parts[part] !== undefined;
   // A bar's fill lies in the well of its track's picture (SCHEMA.md l.544): read from the same register the painter draws by.
   const well = (piece: Piece, rect: Rect): Rect => wellOf(kit.register, piece, rect);
+  /** How wide the painter draws an icon: the breaker's room beside it (src/ui/compose.ts, ComposeOptions.iconWidth). The register is read when the site is built, so the answer is the same before the pictures load and after. */
+  const iconWide = (piece: Piece, h: number): number => iconWidth(kit.register, piece, h);
   const painter = new ScreenPainter(kit);
   const root = new Container();
   root.addChild(scene.root, painter.root);
@@ -340,7 +343,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
-    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, shut: core.shut });
+    composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     // The composer asked the record's line ends of a word before the widths' table had come (src/ui/line-break.ts):
     // the words stand wrapped as before, and the screen is composed again when the table has come. draw() waits for it.
     const late = widthsOwed();
