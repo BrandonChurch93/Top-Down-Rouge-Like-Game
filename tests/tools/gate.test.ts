@@ -324,29 +324,40 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     expect(gate.expectedPairs(['a', 'b'], ['x'])).toEqual(['a-x', 'b-x']);
   });
 
-  it('reads NOT GREEN, with the command to run, when the record is missing', () => {
+  it('reads NOT RUN, with the cause in quotes and the maker\'s command, when there is no record', () => {
     const m = good();
     m.record = null;
     const read = gate.readPlay(m);
-    expect(read.state).toBe('NOT GREEN');
-    expect(read.text).toContain(`Run: ${gate.PLAY_COMMAND}`);
+    expect(read.state).toBe('NOT RUN');
+    expect(read.text.startsWith(`not run on this main: "there is no record ${path}: the ${expected.length} pairs were not played on this build". `)).toBe(true);
+    // One maker, the capture agent; the gate rides nothing of it and names the maker's command.
+    expect(read.text).toContain('the capture agent');
+    expect(read.text).toContain('the gate does not ride it');
+    expect(read.text.endsWith(`The maker's command: ${gate.PLAY_COMMAND}`)).toBe(true);
+    expect(read.text).not.toContain('Run: ');
   });
 
-  it('reads NOT GREEN, with the command to run, when the record is of another build', () => {
+  it('reads NOT RUN, with the cause in quotes and the commit the record was made on, when the record is of another main', () => {
     const m = good();
     m.record!.dist.sha256 = H2;
     const read = gate.readPlay(m);
-    expect(read.state).toBe('NOT GREEN');
-    expect(read.text).toContain('is of another build');
+    expect(read.state).toBe('NOT RUN');
+    expect(read.text.startsWith(`not run on this main: "${path} is of another build: its dist is `)).toBe(true);
     expect(read.text).toContain(H1);
     expect(read.text).toContain(H2);
-    expect(read.text).toContain(`Run: ${gate.PLAY_COMMAND}`);
+    // The sha of the main it was made on, as the record has it; whether this tree holds it, where the gate knows.
+    expect(read.text).toContain(`made on commit ${m.record!.commit})`);
+    expect(gate.readPlay({ ...m, held: true } as any).text).toContain(`made on commit ${m.record!.commit}, which this tree holds)`);
+    expect(gate.readPlay({ ...m, held: false } as any).text).toContain(`made on commit ${m.record!.commit}, which this tree does not hold)`);
+    expect(read.text.endsWith(`The maker's command: ${gate.PLAY_COMMAND}`)).toBe(true);
+    expect(read.text).not.toContain('Run: ');
     const sameHashOtherSize = good();
     sameHashOtherSize.record!.dist.bytes += 1;
-    expect(gate.readPlay(sameHashOtherSize).state).toBe('NOT GREEN');
+    expect(gate.readPlay(sameHashOtherSize).state).toBe('NOT RUN');
     const noDist = good();
     delete noDist.record!.dist;
-    expect(gate.readPlay(noDist).state).toBe('NOT GREEN');
+    expect(gate.readPlay(noDist).state).toBe('NOT RUN');
+    // No build to hold it against, or a record that cannot be read: the gate's own lack, NOT GREEN as before.
     const noBuild = good();
     noBuild.fresh = null;
     expect(gate.readPlay(noBuild).state).toBe('NOT GREEN');
@@ -596,8 +607,9 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     const other = good();
     Object.assign(other.record!, { notGreen: true, pastTime: [word], command: again, dist: { ...fresh, sha256: H2 } });
     const read5 = gate.readPlay(other);
-    expect(read5.state).toBe('NOT GREEN');
+    expect(read5.state).toBe('NOT RUN');
     expect(read5.text).toContain('is of another build');
+    expect(read5.text).not.toContain('ran past its time');
   });
 
   it('says the play proof\'s own time as the record has it, in whole seconds, and fails nothing by it', () => {
@@ -720,11 +732,11 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
       const m = { ...good(), exists: none, elsewhere: true };
       m.record!.dist.sha256 = H2;
       const read = gate.readPlay(m);
-      expect(read.state).toBe('NOT GREEN');
+      expect(read.state).toBe('NOT RUN');
       expect(read.text).toContain(H1);
       expect(read.text).toContain(H2);
       expect(gate.readPlay({ ...good(), elsewhere: true, fresh: null }).state).toBe('NOT GREEN');
-      expect(gate.readPlay({ ...good(), elsewhere: true, record: null }).state).toBe('NOT GREEN');
+      expect(gate.readPlay({ ...good(), elsewhere: true, record: null }).state).toBe('NOT RUN');
     });
     it('still fails a pair that did not pass, whose replay is not equal, or that names no still', () => {
       const failed = { ...good(), exists: none, elsewhere: true };
@@ -783,6 +795,11 @@ describe('npm run gate, the last line and the exit code', () => {
     const notGreen = gate.summary('1', ids.map((id) => line(id, id === 'PLAY' || id === 'M4' ? 'NOT GREEN' : 'PASS')));
     expect(notGreen.code).toBe(1);
     expect(notGreen.line).toContain(': NOT GREEN; pass: M1, M3, M5, M6, M15; fail: none; not checked: none; not green: M4, PLAY;');
+    // A line not run is red, and is named apart from the lines not green.
+    const notRun = gate.summary('1', ids.map((id) => line(id, id === 'PLAY' ? 'NOT RUN' : id === 'M4' ? 'NOT GREEN' : 'PASS')));
+    expect(notRun.code).toBe(1);
+    expect(notRun.line).toContain(': NOT GREEN; pass: M1, M3, M5, M6, M15; fail: none; not checked: none; not green: M4; not run: PLAY;');
+    expect(notGreen.line).not.toContain('not run');
     const failed = gate.summary('1', ids.map((id) => line(id, id === 'M5' ? 'FAIL' : id === 'PLAY' ? 'NOT GREEN' : 'PASS')));
     expect(failed.code).toBe(1);
     expect(failed.line).toContain(': FAIL (M5); pass: M1, M3, M4, M6, M15; fail: M5; not checked: none; not green: PLAY;');

@@ -121,7 +121,12 @@ describe('M6, the highest count beside the cap, a row and a kind', () => {
   const settings = Object.fromEntries(g.CAP_ROWS.flatMap((row, i) => g.CAP_KINDS.map((kind, k) => [g.capSetting(row, kind), { value: 100 * (i + 1) + 50 * k }])));
   const caps = g.capsOfData(settings);
   const scene = { ok: true, text: 'the test scene' };
-  const all = (over = 0) => g.CAP_ROWS.flatMap((row) => g.CAP_KINDS.map((kind) => ({ row, kind, highest: caps[row][kind]! - 1 + over, cap: caps[row][kind]!, level: 'L1', from: 'levels.json' })));
+  // `over`: how far all bodies stand over the cap less one; `laidOver`: the same for the bodies the director lays
+  // (null: the record carries no such count).
+  const all = (over = 0, laidOver: number | null = 0) => g.CAP_ROWS.flatMap((row) => g.CAP_KINDS.map((kind) => ({
+    row, kind, highest: caps[row][kind]! - 1 + over, cap: caps[row][kind]!, level: 'L1', from: 'levels.json',
+    ...(laidOver === null ? {} : { laid: caps[row][kind]! - 1 + laidOver, laidLevel: 'L2' }),
+  })));
 
   it('reads the caps of the data by the settings\' names', () => {
     expect(g.capSetting('phone', 'event')).toBe('cap_event_phone');
@@ -131,14 +136,67 @@ describe('M6, the highest count beside the cap, a row and a kind', () => {
   it('takes the counts of a record that carries them and none of one that does not', () => {
     expect(g.capsSeen({ caps: [{ row: 'ipad', kind: 'event', highest: 3, cap: 9, level: 'L2' }] }, 'run.json')).toEqual([{ row: 'ipad', kind: 'event', highest: 3, cap: 9, level: 'L2', from: 'run.json' }]);
     expect(g.capsSeen({ rows: [] }, 'run.json')).toEqual([]);
+    // The count of the bodies the director lays rides in the same row, with its own level where it has one.
+    const laid = g.capsSeen({ caps: [{ row: 'ipad', kind: 'event', highest: 3, laid: 2, laidLevel: 'L5', cap: 9, level: 'L2' }] }, 'run.json')[0]!;
+    expect(laid.laid).toBe(2);
+    expect(laid.laidLevel).toBe('L5');
+    // The record of main 43ae4af6 names the same count `director`: read where the row has no `laid`, and `laid` first.
+    const old = g.capsSeen({ caps: [{ row: 'ipad', kind: 'event', highest: 3, director: 1, directorLevel: 'L6', cap: 9, level: 'L2' }] }, 'run.json')[0]!;
+    expect(old.laid).toBe(1);
+    expect(old.laidLevel).toBe('L6');
+    const both = g.capsSeen({ caps: [{ row: 'ipad', kind: 'event', highest: 3, laid: null, director: 1, cap: 9, level: 'L2' }] }, 'run.json')[0]!;
+    expect(both.laid).toBeNull();
   });
   it('is not built while no record carries the counts, passes with each row and kind at or under its cap', () => {
     expect(g.readM6({ scene, caps, seen: [] }).state).toBe('NOT BUILT');
     expect(g.readM6({ scene, caps, seen: all() }).state).toBe('PASS');
-    expect(g.readM6({ scene, caps, seen: all(1) }).state).toBe('PASS');
+    expect(g.readM6({ scene, caps, seen: all(1, 1) }).state).toBe('PASS');
+  });
+  it('prints both counts and judges the director\'s alone against the cap: all bodies over the cap fail nothing', () => {
+    // All bodies over every cap, the director's at it: green, and both counts stand in the line with their levels.
+    const read = g.readM6({ scene, caps, seen: all(3, 1) });
+    expect(read.state).toBe('PASS');
+    const cap = caps.computer.ordinary!;
+    expect(read.text).toContain(`computer ordinary: the director's ${cap} of ${cap} (L2); all bodies ${cap + 2} (L1)`);
+    expect(read.text).not.toContain('alive passes');
+    // The director's over the cap: red, by the director's count and its own level.
+    const over = g.readM6({ scene, caps, seen: all(0, 2) });
+    expect(over.state).toBe('FAIL');
+    expect(over.text).toContain(`computer ordinary: ${cap + 1} laid by the director passes cap_computer ${cap} (level L2)`);
+    // The highest of each count is taken apart, each from the record that holds it.
+    const two = g.readM6({ scene, caps, seen: [...all(0, 0), ...all(1, -1).map((s) => ({ ...s, level: 'L3', laidLevel: 'L4' }))] });
+    expect(two.state).toBe('PASS');
+    expect(two.text).toContain(`computer ordinary: the director's ${cap - 1} of ${cap} (L2); all bodies ${cap} (L3)`);
+    // A count of the director's with no level of its own stands with the level of the row.
+    const noLevel = g.readM6({ scene, caps, seen: all().map(({ laidLevel: _none, ...s }) => s) });
+    expect(noLevel.text).toContain(`computer ordinary: the director's ${cap - 1} of ${cap} (L1); all bodies ${cap - 1} (L1)`);
+  });
+  it('is not built, and judges nothing by all bodies, while no record carries the director\'s count', () => {
+    // The record of today: all bodies alone, and one of them over its cap. No verdict by the letter: not built, owed by the riders.
+    const read = g.readM6({ scene, caps, seen: all(2, null) });
+    expect(read.state).toBe('NOT BUILT');
+    expect(read.text.startsWith('not built: no record of the riders carries the count of the bodies the director lays (the field `laid` of `caps`)')).toBe(true);
+    expect(read.text).toContain('Owner: the riders (H2)');
+    const cap = caps.computer.ordinary!;
+    expect(read.text).toContain(`computer ordinary: the director's not in the record; all bodies ${cap + 1} (L1), the cap ${cap}`);
+    expect(read.text).not.toContain('fault');
+    // Once one record carries it, a row and kind without it is not measured: red.
+    const part = g.readM6({ scene, caps, seen: all().map((s, i) => (i === 0 ? { ...s, laid: null } : s)) });
+    expect(part.state).toBe('FAIL');
+    expect(part.text).toContain('not measured: computer ordinary, the director\'s');
+    const lacks = g.readM6({ scene, caps, seen: all().map(({ laid: _none, ...s }, i) => (i === 0 ? s : { ...s, laid: _none })) });
+    expect(lacks.state).toBe('FAIL');
+    expect(lacks.text).toContain('not measured: computer ordinary, the director\'s');
+    // A count that is no whole number, or that passes all bodies of its own record, is a fault of the record.
+    const half = g.readM6({ scene, caps, seen: all().map((s, i) => (i === 0 ? { ...s, laid: 1.5 } : s)) });
+    expect(half.state).toBe('FAIL');
+    expect(half.text).toContain('computer ordinary: levels.json gives no whole count of the director\'s');
+    const more = g.readM6({ scene, caps, seen: all(0, 0).map((s, i) => (i === 0 ? { ...s, highest: s.highest - 1 } : s)) });
+    expect(more.state).toBe('FAIL');
+    expect(more.text).toContain(`computer ordinary: levels.json says ${cap - 1} laid by the director where ${cap - 2} bodies are alive`);
   });
   it('fails over a cap, on a cap that is not the data\'s, on a row not measured once one is, and on the scene', () => {
-    expect(g.readM6({ scene, caps, seen: all(2) }).text).toContain('alive passes cap_computer');
+    expect(g.readM6({ scene, caps, seen: all(2, 2) }).text).toContain('laid by the director passes cap_computer');
     expect(g.readM6({ scene, caps, seen: all().map((s) => ({ ...s, cap: s.cap + 1 })) }).state).toBe('FAIL');
     const part = g.readM6({ scene, caps, seen: all().slice(1) });
     expect(part.state).toBe('FAIL');
@@ -729,8 +787,9 @@ describe('the blockout proof', () => {
       expect(rows.map((r) => `${r.screen} in ${r.window}, ${r.stands}`)).toEqual([
         'app_icon in ipad, always', 'app_icon in phoneUpright, always', 'app_icon in phoneSideways, always',
         'kit_swatch in ipad, always', 'kit_swatch in phoneUpright, always', 'kit_swatch in phoneSideways, always',
-        'remap_keys in phoneUpright, until its layout exists', 'remap_keys in phoneSideways, until its layout exists',
       ]);
+      // The two rows of remap_keys on the phones went when their layouts came into the folder (the gate on the
+      // landed t36 named them past and excusing nothing).
     });
   });
 
@@ -826,6 +885,11 @@ describe('the last line of phase 2', () => {
     expect(red.line).toContain('FAIL (3 red of 4 lines); fail: M4; not built: M2; not green: WALK; pass: M1');
     expect(g.summary2([{ id: 'M2', state: 'NOT BUILT' }], words).line).toContain(': NOT BUILT (1 red');
     expect(g.summary2([{ id: 'WALK', state: 'NOT GREEN' }], words).code).toBe(1);
+    // A line not run (PLAY, whose proof another makes) is red and is named apart.
+    const notRun = g.summary2([{ id: 'M1', state: 'PASS' }, { id: 'PLAY', state: 'NOT RUN' }, { id: 'WALK', state: 'NOT GREEN' }], words);
+    expect(notRun.code).toBe(1);
+    expect(notRun.line).toContain('NOT GREEN (2 red of 3 lines); fail: none; not built: none; not green: WALK; not run: PLAY; pass: M1');
+    expect(red.line).not.toContain('not run');
   });
   it('holds phase 2 among the phases, with its words', () => {
     expect(gate.PHASES).toContain('2');
