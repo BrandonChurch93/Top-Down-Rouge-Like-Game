@@ -6,6 +6,16 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### LIMITS 1, the final for the larger trial (Dec 4, 2026, 10:35 AM MT): main c4e49921 merged, the gates' landing
+
+`40fa602d0011f97d2d5961a695f66a9fa554c85c` = ccdb32ad with the landed main c4e49921 (the lead's mail of 10:30 AM
+MT). Over main it holds 24 paths: my 23 test files of LIMITS 1 and this report. No file the game loads, no
+stored ride, no layout, no `src/data/MANIFEST.json`. MEASURED on `40fa602d`, alone, niced: `npx tsc --noEmit
+-p .` printed nothing; the quick list, 10:31 to 10:35 AM MT: 194 files, 194 passed; 2,279 tests: 2,276 passed,
+0 failed, 1 expected fail, 2 skipped. No whole run on this union (not asked of this rev by that mail); the
+whole runs of the same 23 files stand on 9a934efe (main 20f1bbd5) and on the scratch 4d9efc6f, in the section
+"LIMITS 1" below. Handed in by mail as the sha of this section's commit, in 5163841a's place.
+
 ### MAIN 878347f4 merged, the walls' landing (Dec 4, 2026, 7:22 AM MT): no file of mine changed, no new rev
 
 `451ca425c4cd3975c9f56726d27ecfcc6a270117` = 72b109c4 with the landed main 878347f4 (the lead's mail of 7:17 AM
