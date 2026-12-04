@@ -4,6 +4,18 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O238, the correction: each window from its own ride (the tools, 9:02 to 9:11 PM MT, Dec 3, 2026; the sheet waits on the landed t36)
+
+The lead, 8:49 PM MT: the stored ride `replays/la1-1-all-seed-0` is a COMPUTER's ride (STATED by the scene's agent, measured on the built page: view 24 x 13.5 L); a phone window laid over it cuts its view, so the two phone panels of the sheet at step 19264 are no readings of a phone's play. Not a fault of the painting; a fault of what the panel claims. ORDER: the sheet again with each panel from the judged ride of its own window at the Giant's fight, the step under each panel, and per panel whether a figure lies under a HUD piece; after the landed-t36 mail.
+
+- WHAT IS BUILT NOW (no take, nothing generated, no code of the game):
+  - `tests/world/kit/field_steps.mjs --replay <file> --form <word>`: the step at which a body of that form takes its largest blow with 0.25 to 0.8 of its health left, and 6 steps on (the rule of the first sheets, which was a probe of mine and not committed; now a file). Played headless by the rules' own modules.
+  - `tests/world/kit/field_stills.mjs --bare`: each still once more with the interface off (the capture tool's own `interface: false`), the same page, step and pack.
+  - `assets-src/ui-kit/proof_field_run.py ... --own "<what>" <window>=<step>=<ride> ...`: one sheet, a row a window, the ride and the step in the row's line. The places are found on the bare pair (a figure under the interface is found whole); the interface's pixels are those where the still and its bare one differ; the row says how many px of the figures and marks lie under them, lines such a place red and adds the painted cut with the interface off.
+- MEASURED, A REHEARSAL on this branch's tree (T35's main under it; the sheet of it was looked at and thrown away, it is not the ordered sheet): the four judged rides `judged/la1-1-none-seed-20261202-<window>.json` are the same blobs on main 55509eee and on trial/t36 3e2a662d (2b554e17, 77da2d75, f84522b1, c6ee622b). The Giant Boar Raider's step by the rule: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344. 16 stills, every one "checkpoints met" (49, 51, 51, 53). Px of the figures and marks under the interface: wide 0, iPad 3,326 of 8,233, upright phone 0, sideways phone 0. SEEN on the iPad's row: the figure 1435 over the Giant lies under the HUD's boss bar (the Giant stands at the top of his ring, the bar over it); with the interface off the figure is whole.
+- NOT DONE: the ordered sheet (on the landed main, whose HUD is t36's). UNKNOWN until then whether the landed HUD moves the iPad's reading.
+- MEASURED: tests/world/kit, engine-math, no-clock, the rights and the marks' tool's test 13 files, 150 passed; tsc 0 errors.
+
 ## KIT 15: the Defeat art, cut B of the picked picture, built in as a working picture, NOT APPROVED (8:30 to 8:38 PM MT, Dec 3, 2026)
 
 The lead, 8:14 PM MT (the manager's word of BUILD-36B): "Cut B, the knight whole, stands as the working pick"; cut B of UI11-4 built in as the Defeat art's working picture in the four windows, registered not approved (a cut, no take, nothing repainted), through the sheets' painter (WORLD 16); the clean plate's one take STAYS HELD. The lead, 8:30 PM MT: the dead-beside-live sheet is taken; the dead Skip's fault is sent to the screens' agent.
