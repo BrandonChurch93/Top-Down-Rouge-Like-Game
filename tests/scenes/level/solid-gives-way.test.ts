@@ -84,6 +84,11 @@ const shadowedSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => 
   sink.picture('a test', item.x, item.y, WIDE * item.size, HIGH * item.size, 0, WHITE, LAID.picture, 0.5, 1);
 };
 
+/** The test's painter of a solid that is all foot (as the floors' Medium stone is): its picture stands half its radius high, under the top of its ground shape. */
+const lowSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  sink.picture('a test', item.x, item.y, WIDE * item.size, item.size / 2, 0, WHITE, LAID.picture, 0.5, 1);
+};
+
 interface Bed { state: State; model: SceneModel; solid: Solid; top: number }
 
 /** The demo state of a window, emptied of bodies, marks and solids, with one solid south-east of the knight, well inside the view; a Small round one unless `solid` is handed. */
@@ -578,6 +583,23 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
     const dead = list.findIndex((it) => it.kind === 'enemy' && it.id === flier.id && it.deadAt !== undefined);
     expect(dead).toBeGreaterThan(list.indexOf(solidOf(list)));
     expect(solidOf(list).gives).toBeUndefined();
+  }, TEST_MS);
+
+  it('(1) a solid whose picture stands no higher than its foot gives way to nothing: a mark under its picture and the knight behind it leave it one whole item', () => {
+    for (const window of PHASE_1_WINDOWS) {
+      paint('solid', lowSolid);
+      const b = bed(window, false);
+      const s = b.solid.shape;
+      mark(b.state, s.x, s.y - s.r / 4, s.r / 2);
+      // The knight right behind its picture, nearer than the rules let him stand: his picture reaches over it.
+      b.state.rider.pos = { x: s.x, y: s.y - s.r / 2 };
+      b.state.rider.prev = { ...b.state.rider.pos };
+      settle(b);
+      const list = listOf(b);
+      expect(solidsOf(list).length).toBe(1);
+      expect(solidOf(list).gives).toBeUndefined();
+      expect(solidOf(list).givePart).toBeUndefined();
+    }
   }, TEST_MS);
 
   it('(d) a painted shadow lies on the ground: the solid is the LAST picture its painter lays, its box is that picture\'s alone, and the pictures before it are laid as they were, in the solid\'s own place alone', () => {

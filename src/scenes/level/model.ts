@@ -26,7 +26,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
-import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, stepGive, strengthsAt } from './give-way';
+import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, standsOver, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
@@ -1320,7 +1320,7 @@ export class SceneModel {
         for (const it of marks) {
           if (it.kind !== 'hazard' || !markUnder(it, g, g.x0, g.y0, g.x1, g.y1, this.markOutset)) continue;
           for (let c = 0; c < n; c++) {
-            if (wantLoss[c] !== 0) continue;
+            if (wantLoss[c] !== 0 || !standsOver(g, c)) continue;
             // What stands in the column over its foot, between the solid's two sides.
             const x0 = Math.max(g.left + c * g.width, g.footLeft);
             const x1 = Math.min(g.left + (c + 1) * g.width, g.footRight);
@@ -1333,15 +1333,15 @@ export class SceneModel {
           const y = e.pos.y;
           if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius)) continue;
           columnsAcross(g, boxInFrame.x0, boxInFrame.x1, across);
-          for (let c = across.from; c <= across.to; c++) wantLoss[c] = loss;
+          for (let c = across.from; c <= across.to; c++) if (standsOver(g, c)) wantLoss[c] = loss;
         }
         // (c) The knight behind it: the columns his picture lies behind.
         if (ry < anchor) {
           const b = inFrame(g, rx - MOUNT_HALF_LENGTH_L, ry - this.riderR, rx + MOUNT_HALF_LENGTH_L, ry + this.riderR);
           if (b.y0 < g.y1 && b.x1 > g.footLeft && b.x0 < g.footRight) {
             columnsAcross(g, Math.max(b.x0, g.footLeft), Math.min(b.x1, g.footRight), across);
-            // A column whose top he lies under: what stands there would lie on him.
-            for (let c = across.from; c <= across.to; c++) if (b.y1 > standTop(g, c)) wantOver[c] = 1;
+            // A column whose top he lies under and over whose foot he reaches: what stands there would lie on him.
+            for (let c = across.from; c <= across.to; c++) if (standsOver(g, c) && b.y1 > standTop(g, c) && b.y0 < g.line[c]!) wantOver[c] = 1;
           }
         }
         rampEnds(wantLoss, n, this.wantSpare);

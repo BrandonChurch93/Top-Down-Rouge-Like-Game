@@ -210,6 +210,11 @@ export function standTop(g: GiveWay, c: number): number {
   return Math.max(g.y0, g.line[c]! - g.high);
 }
 
+/** Whether anything of the solid stands over its foot in the column `c`: a column that is all foot gives way to nothing (ruling (1)). */
+export function standsOver(g: GiveWay, c: number): boolean {
+  return g.line[c]! > standTop(g, c);
+}
+
 /** The first and the last column of `g` that the stretch from `xa` to `xb` reaches into; `to` under `from` where none. */
 export function columnsAcross(g: GiveWay, xa: number, xb: number, out: { from: number; to: number }): void {
   if (g.n <= 0 || !(g.width > 0) || xb <= g.left || xa >= g.left + g.n * g.width) {
