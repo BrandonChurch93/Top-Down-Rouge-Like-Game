@@ -38,7 +38,7 @@ import { loadConfig } from './config-env.mjs';
 import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
-import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS } from './playproof.mjs';
+import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
   readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
@@ -380,6 +380,22 @@ export function expectedPairs(windows = WINDOWS, inputs = INPUTS) {
   return windows.flatMap((w) => inputs.map((i) => `${w}-${i}`));
 }
 
+/**
+ * The routes the gate is owed of each pair, by the play proof's own rule (routesOf and firstLaunchInput of
+ * tools/playproof.mjs, the manager's ruling O2: the returning route in every pair and the first launch once a
+ * window, by the window's own input). Nothing of it is named here: the play proof rides by the same two calls.
+ * @returns {Record<string, string[]>} the pair's name, as expectedPairs names it, to its routes
+ */
+export function owedRoutes(windows = windowSpecs(), inputs = INPUTS) {
+  return Object.fromEntries(windows.flatMap((w) => inputs.map((i) => [`${w.name}-${i}`, routesOf(i, [firstLaunchInput(w, inputs)])])));
+}
+
+/** A count of rides by route, said in the routes' order of first sight: "returning 9, first 3 (12 rides)". */
+function ridesWord(counts) {
+  const all = [...counts.values()].reduce((a, b) => a + b, 0);
+  return counts.size ? `${[...counts].map(([route, n]) => `${route} ${n}`).join(', ')} (${all} ride${all === 1 ? '' : 's'})` : 'none';
+}
+
 /** The path of a still of a record: a text, or an object that names its file. */
 function stillPath(still) {
   if (typeof still === 'string') return still;
@@ -492,10 +508,20 @@ export function playTime(wallMs) {
  * A pair that did not pass is said with the record's own faults of it (pairs[].faults, `pairFaults`), where the
  * cause stands (the lead's order of Dec 3, 2026, 4:57 PM MT); these stand first among the faults and every one
  * of them is shown, whatever the count of the other faults.
+ * PICKS (the lead's order of Dec 3, 2026, 9:17 PM MT, (2): "the gate's PLAY row reads a record that lacks a
+ * route the gate is owed as NOT GREEN (never PASS), and prints how many rides of each route the record holds";
+ * his ruling of 4:24 PM MT: the gate rides the returning route of every pair and the first launch once a
+ * window): with `owed` (owedRoutes) a pair that holds no ride of a route it is owed is not passed and is owed
+ * again: the line reads NOT GREEN with the command, and never PASS. The line says the rides of the record by
+ * route beside the rides owed. PICK (the order names no rule for either): a pair that lacks a route and did not
+ * pass stands among the owed with the record's faults of it, and is no FAIL by that alone, since the play proof
+ * itself fails a pair for a route not ridden; a fault the gate reads by itself (a pair missing, a replay not
+ * equal, a still, an answer never given, a pair that holds its routes and did not pass) reads FAIL all the
+ * same, with the owed routes named beside it.
  * @param {{
  *   record: any, path: string, fresh: { files: number, bytes: number, sha256: string } | null, freshNote?: string,
  *   expected: string[], exists: (path: string) => boolean, command: string, head?: string, neverFails?: boolean,
- *   elsewhere?: boolean, phase?: string,
+ *   elsewhere?: boolean, phase?: string, owed?: Record<string, string[]>,
  * }} m
  */
 export function readPlay(m) {
@@ -530,6 +556,18 @@ export function readPlay(m) {
   const late = [];
   const notBegun = [];
   const never = { measured: 0, total: 0, above: [], unmeasured: [] };
+  // The routes: the rides the record holds of the expected pairs, by route, and the pairs that lack a route
+  // the gate is owed.
+  const ridden = new Map();
+  const owedRides = new Map();
+  const lacking = [];
+  for (const name of m.expected) {
+    for (const route of m.owed?.[name] ?? []) owedRides.set(route, (owedRides.get(route) ?? 0) + 1);
+    for (const r of Array.isArray(byName.get(name)?.routes) ? byName.get(name).routes : []) {
+      const route = r.route ?? 'a route with no name';
+      ridden.set(route, (ridden.get(route) ?? 0) + 1);
+    }
+  }
   for (const name of m.expected) {
     const p = byName.get(name);
     if (!p) {
@@ -542,9 +580,11 @@ export function readPlay(m) {
     const kept = routes.flatMap((r) => (Array.isArray(r.stills) ? r.stills : [])).map(stillPath);
     const gone = kept.filter((s) => s === null || (!m.elsewhere && !m.exists(s)));
     const unequal = routes.filter((r) => r.equal !== true).map((r) => r.route ?? 'a route with no name');
-    const before = faults.length + notPassed.length;
-    if (p.pass !== true) notPassed.push(`the pair ${name} did not pass: ${pairFaults(p.faults)}`);
-    if (routes.length === 0) faults.push(`the pair ${name} has no route`);
+    const lacks = (m.owed?.[name] ?? []).filter((route) => !routes.some((r) => r.route === route));
+    const before = faults.length + notPassed.length + lacking.length;
+    if (lacks.length) lacking.push(`${name} lacks the ${lacks.join(' and the ')} route (it holds ${routes.length ? routes.map((r) => r.route ?? 'a route with no name').join(', ') : 'none'})${p.pass !== true ? `, and did not pass: ${pairFaults(p.faults)}` : ''}`);
+    else if (p.pass !== true) notPassed.push(`the pair ${name} did not pass: ${pairFaults(p.faults)}`);
+    if (routes.length === 0 && !lacks.length) faults.push(`the pair ${name} has no route`);
     if (unequal.length) faults.push(`the pair ${name}: the headless replay is not equal on ${unequal.join(', ')}`);
     if (routes.length && kept.length === 0) faults.push(`the pair ${name} kept no still`);
     if (gone.length) faults.push(`the pair ${name}: ${gone.length} of its ${kept.length} stills ${gone.length === 1 ? 'is' : 'are'} not there (${gone[0] ?? 'a still with no path'})`);
@@ -559,7 +599,7 @@ export function readPlay(m) {
       never.above.push(`${name} ${route} ${n}${kinds ? ` (${kinds})` : ''}`);
       if (m.neverFails) faults.push(`the pair ${name}: on ${route} the page took ${n} answer${n === 1 ? '' : 's'} of an open reward that the rider never gave${kinds ? ` (${kinds})` : ''}`);
     }
-    if (faults.length + notPassed.length === before) passed.push(`${name} (${routes.length} route${routes.length === 1 ? '' : 's'}: ${routes.map((r) => `${r.route} ${endWord(r.end) ?? 'no end'}`).join(', ')}; ${kept.length} still${kept.length === 1 ? '' : 's'})`);
+    if (faults.length + notPassed.length + lacking.length === before) passed.push(`${name} (${routes.length} route${routes.length === 1 ? '' : 's'}: ${routes.map((r) => `${r.route} ${endWord(r.end) ?? 'no end'}`).join(', ')}; ${kept.length} still${kept.length === 1 ? '' : 's'})`);
     stills.push(...kept.filter((s) => s !== null));
   }
   const extra = [...byName.keys()].filter((n) => !m.expected.includes(n));
@@ -567,6 +607,8 @@ export function readPlay(m) {
   const of = `the record ${m.path} is of this build (commit ${m.record.commit ?? 'not said'}${m.head && m.record.commit && !String(m.head).startsWith(String(m.record.commit)) && !String(m.record.commit).startsWith(String(m.head)) ? `, not this commit ${m.head}, with an equal site` : ''}${m.record.dirty ? ', made with uncommitted paths in the working tree' : ''}${m.phase !== undefined && m.record.phase !== undefined && String(m.record.phase) !== String(m.phase) ? `; it is the play proof's record of the gate of phase ${m.record.phase}, read here for phase ${m.phase}: the same pairs by the same play` : ''}): ${sum}`;
   const text = `${of}; ${passed.length} of ${m.expected.length} pairs passed from Main to the results with the headless replay equal and a still kept` +
     `${passed.length ? `: ${passed.join('; ')}` : ''}` +
+    `; the rides of the record by route: ${ridesWord(ridden)}${m.owed ? `; owed to the gate: ${ridesWord(owedRides)}` : ''}` +
+    `${lacking.length ? `; ${lacking.length} pair${lacking.length === 1 ? '' : 's'} with a route owed and not ridden: ${lacking.join('; ')}` : ''}` +
     `; the play proof's own time: ${playTime(m.record.wallMs)}` +
     `; the stills: ${stills.length ? `${stills.length} under ${commonFolder(stills)}${m.elsewhere ? ' of the machine that played it (the record was handed to this gate by --play-record: the stills are kept where it was played and not looked for here)' : ''}` : 'none'}` +
     `; the page's answers of an open reward that the rider never gave (answers.never): ` +
@@ -588,6 +630,7 @@ export function readPlay(m) {
     };
   }
   if (all) return { state: 'FAIL', text };
+  if (lacking.length) return { state: 'NOT GREEN', text: `${text}; a route the gate is owed was not ridden, so the pairs are not proven by it. ${run}` };
   if (m.neverFails && never.unmeasured.length) return { state: 'NOT GREEN', text: `${text}; the count is not measured on ${never.unmeasured.length} route${never.unmeasured.length === 1 ? '' : 's'}, so it is not proven to be 0. ${run}` };
   return { state: 'PASS', text };
 }
@@ -1008,7 +1051,7 @@ function remoteSizes() {
 // ---- PLAY: the level plays from Main to its results in the three windows with each of the three inputs.
 if (phase === '1') {
   const rec = readRecord(PLAY_RECORD);
-  const read = readPlay({ record: rec, path: PLAY_RECORD, fresh, freshNote, expected: expectedPairs(), exists: (p) => existsSync(at(p)), command: PLAY_COMMAND, neverFails: neverFailsIn(phase), head: git('rev-parse', 'HEAD').stdout.trim() });
+  const read = readPlay({ record: rec, path: PLAY_RECORD, fresh, freshNote, expected: expectedPairs(), exists: (p) => existsSync(at(p)), command: PLAY_COMMAND, neverFails: neverFailsIn(phase), head: git('rev-parse', 'HEAD').stdout.trim(), owed: owedRoutes() });
   log.push(`===== PLAY, ${mt()}`, JSON.stringify({ fresh: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256, lines: fresh.lines }, record: rec }, null, 2));
   say('PLAY', read.state, read.text);
 }
@@ -1053,7 +1096,7 @@ if (two) {
       say('PLAY', 'NOT BUILT', `not built: the play proof makes no record of phase ${phase} yet (${command}, which writes ${path}; its phases today: ${PLAY_PHASES.join(', ')}). Owner: the capture (I)`);
     } else {
       const rec = readRecord(path);
-      const read = readPlay({ record: rec, path, fresh, freshNote, expected: expectedPairs(), exists, command, neverFails: neverFailsIn(phase), head, elsewhere: handed !== null, phase });
+      const read = readPlay({ record: rec, path, fresh, freshNote, expected: expectedPairs(), exists, command, neverFails: neverFailsIn(phase), head, elsewhere: handed !== null, phase, owed: owedRoutes() });
       log.push(`===== PLAY, ${mt()}`, JSON.stringify({ fresh: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256, lines: fresh.lines }, record: rec }, null, 2));
       say('PLAY', read.state, read.text);
     }
