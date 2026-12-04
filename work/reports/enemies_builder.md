@@ -1,5 +1,50 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 2:32 PM MT. D GRACE 2 (agent/enemies-grace): the arrival grace stands in a Freeze, one reading for every file, the Summoner's child's grace with it, the guard's line and the land rules' sha merged
+
+MANIFEST NOT MOVED. For the round after (the lead's rulings of 1:19 PM and 1:53 PM MT). Code tip
+963e2d7809d980f64dcd44337778ffc2aa87e5b1; this report is the one commit over it. Under it: D GUARD 1 3771747e
+(taken), D GRACE 1 88acbfb8 (BUILD-57 10 (c), red then by the land rules' eight cases), and:
+
+1. Host.graceOver (the lead's ruling 2 of 1:19 PM MT: "the land rules' file keeps no reading of its own of the
+   grace"): `graceOver?(e: Enemy): boolean` in src/sim/enemies/frame.ts, given always by the module's host
+   (hostOf, src/sim/enemies/index.ts). The arrival grace alone: false before the body was on screen, through
+   the grace and through every tick it was held inside it; true from the tick it ends. OPTIONAL, as the
+   frame's later words are (place, room, follow): the elites' bed and other stand-in hosts are object literals
+   of Host in files that are not mine, and a required word breaks their tsc. Red 53c6d7a0 (the word in
+   frame.ts and the test; undefined), mend 2fb6e57e.
+2. THE SUMMONER'S CHILD (the lead's yes 1 of 1:19 PM MT; ENEMIES-behaviours.md l.369, "use touch and Hook only
+   after 0.60 s grace on appearance"; BALANCE-build.md l.94, LR80): the grace of its appearance stands while
+   the child is held. `holdSummon` (src/sim/enemies/summoner.ts), called by the module's standStill; a grace
+   that has ended takes nothing. Its Hook's cooldown stood already (standStill's own). Red 53c6d7a0 (a child
+   held past the arrival's grace and inside the appearance's touched on the thaw: 146 against 156), mend
+   7394e40b. tests/sim/enemies/grace-freeze.test.ts: 5 cases.
+3. MERGED: the guard's line 3771747e (9069e668; the report's order alone conflicted) and the land rules'
+   origin/agent/land-rules-grace 2a5076cca1650533fe2063436641e7ae0c86d37b (963e2d78; its four paths, none
+   mine): formation.ts asks `host.graceOver?.(e) ?? true` and keeps no reading of the grace; the eight cases
+   of glamour.test.ts stand through the grace by a zero speed and hold from its end, no expect moved (its
+   builder's word and measure).
+4. MEASURED on 963e2d78, alone on the machine:
+   whole run `nice -n 15 npm test`, 1:59:30 PM to 2:31:50 PM MT (vitest's own start; 1,940.05 s): 993 files,
+   992 passed, 1 failed; 15,942 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. The one red file is
+   tests/bots/bar-view.test.ts (5 of 17), the riders' own, known on the head 0592589f (mended in eeb09f67, not
+   merged here: this rev touches no tests/bots). Then `npm run build`: exit 0. `npx tsc --noEmit`: 0, before
+   the run. Beside the run on the machine: reads of files (git show, rg), this draft under /tmp, one mail to
+   the weapons' builder; no tsc, no test, no build, and nothing written in the run's tree.
+   Before it, on 9069e668 (without the land rules' sha), the quick list 1:53 to 1:59 PM MT: 163 files, 162
+   passed; 3,608 passed, 8 failed: the eight of glamour.test.ts alone, which 2a5076cc turns.
+5. PICKS: 169 in 23 files (the grace's old PICK is gone since D GRACE 1); none new of mine. The land rules'
+   file marks one of its own (formation.ts l.410, what a host that hands no graceOver means).
+6. NOT DONE: one test each for an elite's own card and a stun under the grace (the lead: no hurry). R97
+   promisedBirths and R113 enemyHit.from wait for the landing mail. R89, O878, ENEMIES 29.
+7. ASKED BY THE WEAPONS' BUILDER (2:08 PM MT), BUILD-57 3 (a): a status tick on a boss's body that is not
+   targetable pays in states 5 and 6 and stays lost in 4, 8 and 9. NOT WRITTEN on any sha: enemies.damage's
+   first line turns such a tick away before boss.damage is called (the PICK over it, since 2944d3f8), and
+   boss.damage reads no `targetable`. MY PICK, put to the lead: mine is one clause (every status tick on a
+   boss's body that is not a part goes on to boss.damage; I read no state of the boss's); the boss's builder's
+   is the guard in boss.damage for 4 and 8 (the lords' for 9) and how a kill out of sight is seen (3 (d)). My
+   clause lands with or after that guard, never before: alone it makes 4, 8 and 9 pay.
+
 ## Dec 4, 2026, 1:50 PM MT. D GUARD 1 (agent/enemies-summon, over D LINE 1 4fb4ba10): the guard under the HUD's parts over the field (R82, the contract's hudOverGround)
 
 MANIFEST NOT MOVED. Two commits over the taken sha 4fb4ba10, laid anew by cherry-pick from the never-pushed
