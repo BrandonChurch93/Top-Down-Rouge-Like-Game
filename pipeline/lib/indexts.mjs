@@ -259,6 +259,33 @@ export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
 export interface LandRuleSpan { min: number; max: number; of: string | null; raw: string }
 /** What the table gives beside a land rule's cap: cap, the name of its setting; shares, the cell "Target share in normal crowds"; starts, the cell "Visible starts per active crowd minute". Targets of the play review, never a roll per body. */
 export interface LandRuleTarget { rule: LandRuleTargetName; cap: SettingName; shares: (LandRuleSpan & { of: string })[]; starts: LandRuleSpan[] }
+/** A role a slot of the minute pattern may name: a heading of game-plan/ENEMIES-behaviours.md with a card of its own name. */
+export type MinuteRole =${union([...views.minutePattern.roles])};
+/** A lesson a slot of the minute pattern may name, as the clause "Lesson slots" gives it in code marks. */
+export type MinuteLesson =${union([...views.minutePattern.lessons])};
+/** A run of the minute pattern: a column of the plan's table, with its length, the setting of that length and its levels. */
+export interface MinuteColumn { name: string; lengthS: number; lengthSetting: SettingName; levels: { from: number; to: number } }
+/** A slot of a cell as written: its alternatives in written order (written, the cell's own word; role or lesson, the one it names); words, the slot's own words before them. */
+export interface MinuteCellSlot { alternatives: { written: string; role: MinuteRole | null; lesson: MinuteLesson | null }[]; optional: boolean; known: boolean; words: string[]; raw: string }
+/** What the words of a cell beside its slots give (pipeline/minute-pattern.where.tsv, the column gives): slot, the slot the words are of or count; role, the role a gold event brings; name and value_s, a length the words name in code marks. */
+export interface MinuteRule { rule: string; words: string; slot?: number; role?: MinuteRole; name?: string; value_s?: number }
+/** A part of a cell: for all the column's levels (levels null) or for its own; boss, a boss that comes first; notes, the cell's words of pace that are no rule. */
+export interface MinuteBranch { levels: { from: number; to: number } | null; boss: { words: string; ifScheduled: boolean } | null; slots: MinuteCellSlot[]; rules: MinuteRule[]; notes: string[] }
+/** A cell of the table: sameAs, the run whose cell of the row it repeats ("Same."); only, the words of a row of no arrivals; notInRun, the run has no such row. */
+export interface MinuteCell { raw: string; sameAs: string | null; only: string | null; notInRun: boolean; branches: MinuteBranch[] }
+/** A slot of a row of a run: its alternatives in written order, each a role or a lesson by name; known, the row writes "known" or "familiar" before them. */
+export interface MinuteSlot { optional: boolean; afterLessonBeat: boolean; alternatives: { role: MinuteRole | MinuteLesson; known: boolean }[] }
+/** The slot a gold event takes, where the plan gives no number: the last occupied slot that is not the named role's. */
+export type MinuteEventSlotName =${union([...new Set(views.minutePattern.runs.flat().map((r) => r.event?.slot).filter((x) => typeof x === 'string'))])};
+/** An event that takes a slot of a row: slot, its number from one, or the slot the words name; body, the role a gold event brings. */
+export interface MinuteEvent { kind: 'gold' | 'scripted'; slot: number | MinuteEventSlotName; body: MinuteRole | null; safeExit: boolean }
+/** A row of a run of the minute pattern: a part of a cell of the plan's table (a cell of two parts is two rows of one start); only, the words of a row of no arrivals (it has no slot). */
+export interface MinuteRow {
+  startS: number; levels: { from: number; to: number }; slots: MinuteSlot[];
+  bossFirst: boolean; ifScheduled: boolean; eliteInWave: boolean; noOptionalThird: boolean; noNewRole: boolean; oneSupport: boolean; safeGap: boolean;
+  /** quietLast, the name the row gives in code marks to the last seconds in which nothing new starts; quietLastS, those seconds as the row writes them. */
+  quietLast: string | null; quietLastS: number | null; event: MinuteEvent | null; only: string | null; raw: string;
+}
 /** A key of a composed element that the schema of the composed lists gives a default for (pipeline/compose-defaults.where.tsv names its row). */
 export type ComposeDefaultKey =${union([...views.composeDefaults.order])};
 /** What the key stands at when an element does not give it: the number, the cell of the schema's row and the other line that says it. */
@@ -309,6 +336,19 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
+  lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
+  /** The minute pattern inside a level (game-plan/ENEMIES-behaviours.md): rows, the table cell by cell as written; runs, the rows of each column as its reader walks them (see minuteRows). */
+  minutePattern: {
+    columns: MinuteColumn[];
+    roles: MinuteRole[];
+    lessons: MinuteLesson[];
+    supports: MinuteRole[];
+    emptyRequiredSlot: MinuteRole[];
+    clauses: { name: string; raw: string }[];
+    rows: { startS: number; clock: string; cells: MinuteCell[] }[];
+    runs: MinuteRow[][];
+  };
   landRuleTargets: {
     levels: { from: number; to: number; raw: string };
     lowLevels: { from: number; to: number; cap: number; raw: string };
@@ -620,6 +660,14 @@ export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {
   const t = (views.landRuleTargets.rules as Record<string, LandRuleTarget | undefined>)[rule];
   if (!t) throw new Error('the table of the land rules holds no rule ' + rule);
   return t;
+}
+/** The rows of a run of the minute pattern, in written order: 'run', the column of level_length_s (levels 1 to 9); 'lord', the column of lord_level_length_s (level 10). A row the run does not have is left out; throws when the table holds no such column. */
+export function minuteRows(column: 'run' | 'lord'): readonly MinuteRow[] {
+  const setting: SettingName = column === 'lord' ? 'lord_level_length_s' : 'level_length_s';
+  const at = views.minutePattern.columns.findIndex((c) => c.lengthSetting === setting);
+  const rows = views.minutePattern.runs[at];
+  if (at < 0 || !rows) throw new Error('the minute pattern holds no column of ' + setting);
+  return rows;
 }
 /** What a key of a composed element stands at when the element does not give it (the schema's own default; line_height: a word's line height as a multiple of its size). */
 export function composeDefault(key: ComposeDefaultKey): number {
