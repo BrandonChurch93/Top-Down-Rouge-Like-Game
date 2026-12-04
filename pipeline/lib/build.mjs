@@ -35,6 +35,7 @@ import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
+import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
@@ -300,6 +301,14 @@ export function buildData(root, opt = {}) {
       views.provenance.composeDefaults = { ...d.provenance, sha256: Object.fromEntries(d.files.map((f) => [f, sources[f].sha256])) };
       views.counts.views++;
     } catch (e) { if (e instanceof ComposeDefaultError) throw new BuildError(e.message); throw e; }
+    // The two lists the line rule holds in the record's own code: the little words and the sentence keys.
+    try {
+      const b = readLineBreakRules((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
+        { ...words.strings, ...otherWords.strings }, { ...words.provenance, ...otherWords.provenance });
+      views.values.lineBreakRules = b.value;
+      views.provenance.lineBreakRules = { ...b.provenance, sha256: Object.fromEntries(b.files.map((f) => [f, sources[f].sha256])) };
+      views.counts.views++;
+    } catch (e) { if (e instanceof LineBreakRuleError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 

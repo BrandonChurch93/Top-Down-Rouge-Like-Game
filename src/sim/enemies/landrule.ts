@@ -87,7 +87,8 @@ export function ruleInPlay(state: State, rule: string): number {
 /**
  * The disks a rule's footprint is read by: a disk is itself; a capsule is a chain of its own disks along its
  * middle line, no farther apart than its radius; a box (a middle, a half length as a vector, a half width
- * across) is the chain of disks of its half width along its middle line, and its four corners as points.
+ * across) is the chain of disks of its half width along its middle line, and its four corners as points; a
+ * box of no length is its middle point.
  * PICK (l.519, "may not overlap another pending or live rule footprint", names no test of two shapes, and
  * the module holds a test of a shape against a disk alone): the chain leaves thin slivers of a long shape's
  * edge, between two of its disks, unread. To undo: an exact test of two shapes here.
@@ -104,8 +105,10 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
   if (shape.kind === 'capsule') return chain(shape.x0, shape.y0, shape.x1, shape.y1, shape.r);
   if (shape.kind === 'box') {
     const half = Math.sqrt(shape.hx * shape.hx + shape.hy * shape.hy);
-    const ux = half > 0 ? shape.hx / half : 1;
-    const uy = half > 0 ? shape.hy / half : 0;
+    // A box of no length is its own middle only, as shapeTouches and the rider's reader have it.
+    if (half === 0) return [{ x: shape.x, y: shape.y, r: 0 }];
+    const ux = shape.hx / half;
+    const uy = shape.hy / half;
     const inner = Math.max(half - shape.w, 0);
     const out = chain(shape.x - ux * inner, shape.y - uy * inner, shape.x + ux * inner, shape.y + uy * inner, Math.min(shape.w, half));
     for (const a of [-1, 1]) for (const b of [-1, 1]) out.push({ x: shape.x + a * shape.hx - b * uy * shape.w, y: shape.y + a * shape.hy + b * ux * shape.w, r: 0 });
@@ -120,7 +123,10 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
  *    rule that stands meets it (a claim that waits for its place, `own.claim`, has no footprint yet);
  *  - "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host
  *    another instance (any intersection of shapes counts as the same site)": no site at rest meets it;
- *  - "or obscure another mark": no mark of an attack in its tell meets it.
+ *  - "or obscure another mark": no mark of an attack in its tell meets it;
+ *  - the lead's ruling of Dec 3, 2026, 11:34 AM MT: a hazard with effect 'solid' (contract 3B: ground that
+ *    will stand, or stands, as a solid), in its tell or live, bars the site whether or not it carries a
+ *    rule's name, and whoever laid it.
  * PICK (l.519, "obscure another mark", names no measure): a mark is obscured where the two shapes meet. To
  * undo: the last test below.
  * The footprint asked for: a disk, a capsule or a box (disksOf).
@@ -129,12 +135,18 @@ export function siteFree(state: State, shape: AnyShape): boolean {
   const disks = disksOf(shape);
   const meets = (other: AnyShape): boolean => disks.some((d) => shapeTouches(other, d, d.r));
   for (const h of state.hazards) {
+    // A solid to be or a standing one, of any owner: no rule's effect is laid where a wall rises.
+    if (h.effect === 'solid' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
     if (h.owner !== 'enemies' || h.phase === 'spent') continue;
     if (typeof h.own['rule'] === 'string') {
       if (h.own['rest'] === true) {
         if (meets(h.own['site'] as unknown as AnyShape)) return false;
       } else if (h.own['claim'] !== true && meets(h.shape)) return false;
-    } else if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
+      continue;
+    }
+    // A mark of an attack in its tell: one that hurts. Of the marks with an effect, 'solid' is barred above;
+    // 'none' and 'slow' of no rule are no attack's mark and bar nothing.
+    if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
   }
   return true;
 }

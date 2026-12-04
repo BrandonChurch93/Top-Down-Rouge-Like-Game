@@ -12,13 +12,24 @@
 // "Loaded per land and released": the run is then left and ridden again, and the proof holds when the bytes of
 // the ledger's group of the level's land are loaded with the run, given back when the run is left (the count of
 // textures given back is the group's files at least) and loaded again by the next ride with no second copy held.
+// The menus' hold (the lead's ruling of Dec 3, 2026, 12:03 PM MT: a picture whose pack marks it `hold: "menus"`
+// is released when a land is loaded and loaded again when the menus stand): the same proof by the page's own
+// count, on a second page of each window. The count keeps the sizes of the textures held, and the pictures of
+// the menus are told by the sizes no other picture has. The page shows only what a screen asks, so every moment
+// that has a layout is shown first (window.game.moments(): all in the first window, each screen's first moment
+// in the others); the menus' pictures are then held, are not held in the run, the peak of that page stands
+// under the danger line, and they are held again when the screens are shown after the run: as many of them as
+// the same showing held before it. The kit releases and loads them in its own time, so the ride is drawn until
+// none is held and that showing is made again after a rest until it holds them: each wait a condition under a
+// far limit of the clock (PATIENCE_MS), never a count of rests. While no pack marks a picture so, the check says it in a NOTE line
+// and proves nothing of the menus.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -31,11 +42,29 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'obje
 // A second of the run for each stop; the rate is the plan's, read by its name.
 const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
 const measures = [];
+// The check's own patience (no number of the game). The kit releases and loads in its own time (src/ui/paint.ts,
+// `Kit.hold`: a promise, and the page gives no word of its end), so each wait of this check is a condition,
+// the very count its line asks, asked again after a rest until it holds. No count of rests ends a wait. A
+// wait is given up only when an asking begun after the far limit below (the machine's clock) came no nearer
+// to the condition than the asking before it, so a slow machine waits longer and outruns nothing; the limit is
+// reached only where the condition never comes, and the line is then red and says so. One wait given up
+// spends the patience of every wait after it (the check is red already, and is not made to wait again).
+const PATIENCE_MS = 900000;
+const REST_MS = 250;
+let patienceLeft = PATIENCE_MS;
 
 try {
   // The files: every picture of the build stands in the ledger.
-  const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, , , bytes]) => ({ group, file, bytes: Number(bytes) }));
+  const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, width, height, bytes]) => ({ group, file, size: `${width}x${height}`, bytes: Number(bytes) }));
   const ledger = rows.map((r) => r.file);
+  // The menus' hold (a pack's field `hold`, read by the ledger): its pictures, and those of them a count of
+  // textures can tell from every other picture, by a size no picture of the base or of a land has.
+  const menus = rows.filter((r) => r.group === MENUS);
+  const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
+  const menusOwn = [...new Set(menus.map((r) => r.size))].filter((size) => !others.has(size));
+  const ofMenus = (held) => menusOwn.reduce((n, size) => n + (held?.[size] ?? 0), 0);
+  if (menus.length === 0) console.log(`picture-memory: NOTE  no picture of ${LEDGER} is marked ${MENUS} (no pack names the hold yet): the release of the menus has nothing to count and is not proved here`);
+  else say(menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}, ${mb(menus.reduce((n, r) => n + r.bytes, 0))} MB; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const shipped = pictureFiles(at('dist'));
   const lacking = shipped.filter((f) => !ledger.includes(f));
   say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
@@ -52,23 +81,24 @@ try {
       const g = window.game;
       g.openScreen('title', 'first_ride');
       await g.draw();
-      const title = { ...window.__pictureMemory };
+      const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
+      const title = snap();
       g.pressControl('menu.title.ride');
       if (g.state() === null) return { fault: 'Ride started no run.' };
       for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
       const canvas = document.getElementById('stage');
-      const run = { ...window.__pictureMemory };
+      const run = snap();
       const screen = g.screen().id;
       const level = g.replay()?.start?.level ?? null;
       // The run is left (the contract's own call; no run stands after it) and the page draws: the land is left.
       g.openScreen('title', 'first_ride');
       await g.draw(); await g.draw();
-      const left = { ...window.__pictureMemory, runStands: g.state() !== null };
+      const left = { ...snap(), runStands: g.state() !== null };
       // And ridden again: the land is entered again.
       g.pressControl('menu.title.ride');
       const rides = g.state() !== null;
       if (rides) for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
-      const again = { ...window.__pictureMemory, runStands: rides };
+      const again = { ...snap(), runStands: rides };
       return { title, run, left, again, level, canvas: { width: canvas.width, height: canvas.height }, screen };
     }, STEPS);
     if (m.fault || faults.length) { say(false, `${name}: ${m.fault ?? faults.join(' | ').slice(0, 300)}`); await context.close(); continue; }
@@ -85,6 +115,94 @@ try {
     const freed = m.run.liveBytes - m.left.liveBytes;
     say(land.length > 0 && m.left.runStands === false && freed >= landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after)`);
     say(land.length > 0 && m.again.runStands === true && m.again.liveBytes - m.left.liveBytes >= landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${mb(m.again.liveBytes)} MB held, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
+    // The menus' hold, by the page's own count, on a page of its own (the lines above stay as they were). The
+    // page shows only what a screen asks, so the menus are made to stand: every moment that has a layout
+    // (window.game.moments(), no list typed here) is shown, all of them in the first window and the first
+    // moment of every screen in the others. Then the run is ridden: no texture of the menus' own sizes is held
+    // in it. Then the run is left and the screens are shown again: the menus' pictures are held again.
+    if (menusOwn.length > 0) {
+      const second = await context.newPage();
+      const faults2 = [];
+      second.on('pageerror', (e) => faults2.push(String(e.message)));
+      await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const w = await second.evaluate(async ({ steps, all, own, patienceMs, restMs }) => {
+        try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
+        const g = window.game;
+        const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
+        const show = async (every) => {
+          const seen = new Set();
+          let shown = 0;
+          for (const name of g.moments()) {
+            const cut = name.indexOf('/');
+            const id = name.slice(0, cut);
+            if (!every && seen.has(id)) continue;
+            seen.add(id);
+            g.openScreen(id, name.slice(cut + 1));
+            await g.draw();
+            shown += 1;
+          }
+          return shown;
+        };
+        try {
+          const count = (held) => own.reduce((n, size) => n + (held[size] ?? 0), 0);
+          g.openScreen('title', 'first_ride');
+          await g.draw();
+          // Each screen's first moment first: what the same showing must hold again after the run.
+          let shown = await show(false);
+          const first = snap();
+          if (all) shown = await show(true);
+          const stand = snap();
+          g.openScreen('title', 'first_ride');
+          await g.draw();
+          g.pressControl('menu.title.ride');
+          if (g.state() === null) return { fault: 'Ride started no run after the menus were shown.' };
+          for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
+          // A wait of the check. `ask` tells how far the page is from the condition (0: it holds). It is asked,
+          // and asked again after a rest, until it holds. The wait gives up only on an asking that was begun
+          // after the far limit had passed on the page's clock and came no nearer than the asking before it:
+          // however long an asking takes and however slowly the pictures come, a machine that is still coming
+          // nearer is waited for. A wait given up spends the patience of the waits after it.
+          let patience = patienceMs;
+          const until = async (ask) => {
+            const from = performance.now();
+            let before = Infinity;
+            for (let asked = 1; ; asked++) {
+              const late = performance.now() - from >= patience;
+              const far = await ask();
+              const ms = Math.round(performance.now() - from);
+              if (far === 0) return { met: true, asked, ms };
+              if (late && far >= before) { patience = 0; return { met: false, asked, ms }; }
+              before = far;
+              await new Promise((done) => setTimeout(done, restMs));
+            }
+          };
+          // The kit gives the menus' pictures back in its own time once the ride has begun: the ride stands
+          // (no step more) and is drawn until none of them is held. The peak below is the page's own since its
+          // beginning, so whatever was held beside the land meanwhile is counted in it.
+          const atOnce = snap();
+          let run = atOnce;
+          const releasedWait = await until(async () => { await g.draw(); run = snap(); return count(run.held); });
+          g.openScreen('title', 'first_ride');
+          await g.draw(); await g.draw();
+          // The kit loads the menus' pictures again in its own time once the ride is left (a part asked
+          // meanwhile is its stand-in): the screens are shown, and shown again after a rest, until the first
+          // showing's pictures stand.
+          let shownAgain = 0, again = snap();
+          const againWait = await until(async () => { shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
+          return { shown, first, stand, atOnce, run, releasedWait, shownAgain, again, againWait };
+        } catch (e) { return { fault: String(e.message ?? e) }; }
+      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, patienceMs: patienceLeft, restMs: REST_MS });
+      if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
+      else {
+        measures[measures.length - 1].menus = w;
+        const given = (wait) => (wait.met ? '' : `: given up, the check's patience (${patienceLeft} ms) ended`);
+        say(ofMenus(w.stand.held) > 0, `${name}: the menus' pictures are held while the menus stand (${w.shown} moments shown; ${ofMenus(w.stand.held)} textures of the menus' own sizes held, ${mb(w.stand.liveBytes)} MB held in all)`);
+        say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run; ${ofMenus(w.atOnce.held)} held at the first count, the ride drawn ${w.releasedWait.asked} time${w.releasedWait.asked === 1 ? '' : 's'} more in ${w.releasedWait.ms} ms${given(w.releasedWait)})`);
+        say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
+        say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.againWait.asked} time${w.againWait.asked === 1 ? '' : 's'} in ${w.againWait.ms} ms${given(w.againWait)}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
+        if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
+      }
+    }
     await context.close();
   }
   mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });
