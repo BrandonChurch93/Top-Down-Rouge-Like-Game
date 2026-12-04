@@ -159,8 +159,8 @@
    "bytes": 27552
   },
   "capture_pad_not_approved_sideways_phone.json": {
-   "sha256": "2b3386ea7a1cf3930c2a8230ac8e351e6129e53ed2cb8989ffe3ce479ffd484d",
-   "bytes": 27730,
+   "sha256": "12ca5098ee7b578938649bd3c405322959766dd4a81d8b4bc42d2ae0586fcf41",
+   "bytes": 28080,
    "notApproved": true
   },
   "capture_pad_not_approved_sideways_phone_t125.json": {
@@ -174,8 +174,8 @@
    "notApproved": true
   },
   "capture_pad_not_approved_upright_phone.json": {
-   "sha256": "0fd53d211eda64ca021fd77f35392b22d658d31bb247f1faff85d603eef5f282",
-   "bytes": 24692,
+   "sha256": "25a22efdb26bcbb217ca9425d50b016aa0765af64770092287e70a942f36a04e",
+   "bytes": 25042,
    "notApproved": true
   },
   "capture_pad_not_approved_upright_phone_t125.json": {
@@ -237,8 +237,8 @@
    "bytes": 24225
   },
   "controller_caps_nintendo_not_approved_sideways_phone.json": {
-   "sha256": "1f551c9486149b8a3d23e7d38e7e9f2e6c0072dc5bcb2febca1d2d6b982fcc17",
-   "bytes": 24205,
+   "sha256": "c2801829cff0c16473bf596404bb7e2971f60e2c4cd6d1aa11a48a011868ed48",
+   "bytes": 24555,
    "notApproved": true
   },
   "controller_caps_nintendo_not_approved_sideways_phone_t125.json": {
@@ -252,8 +252,8 @@
    "notApproved": true
   },
   "controller_caps_nintendo_not_approved_upright_phone.json": {
-   "sha256": "e399152427f7da0d459ba26a943c7a775eaea673d25335574c3814e901866847",
-   "bytes": 21808,
+   "sha256": "0e60689d11c8a0289e6a706c9807f7f1be07e7950e2b4f8f1cb1ce2dcf42f01f",
+   "bytes": 22158,
    "notApproved": true
   },
   "controller_caps_nintendo_not_approved_upright_phone_t125.json": {
@@ -267,8 +267,8 @@
    "notApproved": true
   },
   "controller_caps_not_approved_sideways_phone.json": {
-   "sha256": "35c2e622945790034a92273f2421c55f258df1a6d2bb87d0f08659fc823f3d3e",
-   "bytes": 24214,
+   "sha256": "3faadeff708d0d40990207ce4baa2660edaebd1db0c37030af44ae35b9dd2219",
+   "bytes": 24564,
    "notApproved": true
   },
   "controller_caps_not_approved_sideways_phone_t125.json": {
@@ -282,8 +282,8 @@
    "notApproved": true
   },
   "controller_caps_not_approved_upright_phone.json": {
-   "sha256": "abddb0f27618fbd6ce0b33108894d4d5cbcd52f147a917feb031f9c74f9ccbd4",
-   "bytes": 21817,
+   "sha256": "12d106f22c62474cc390dc09537002b0a23011fc5d547f569963f5818c043d9b",
+   "bytes": 22167,
    "notApproved": true
   },
   "controller_caps_not_approved_upright_phone_t125.json": {
@@ -321,8 +321,8 @@
    "bytes": 24283
   },
   "controller_caps_playstation_not_approved_sideways_phone.json": {
-   "sha256": "1a65e9897df4e57965be105de766d09cf285b2540ac994aadcaff942ac9335e5",
-   "bytes": 24262,
+   "sha256": "b0622381221e239519589f742ed6c3a288a89f06e6a6f9709d347f4b76fca338",
+   "bytes": 24612,
    "notApproved": true
   },
   "controller_caps_playstation_not_approved_sideways_phone_t125.json": {
@@ -336,8 +336,8 @@
    "notApproved": true
   },
   "controller_caps_playstation_not_approved_upright_phone.json": {
-   "sha256": "54beb1c8403edad3713c09460224f376f732655415d84dadf5ee41bf13af7080",
-   "bytes": 21865,
+   "sha256": "dd4dd6aa1867c756b51a86836bf40d3cb47450ecd11f0a0193bc60676525a936",
+   "bytes": 22215,
    "notApproved": true
   },
   "controller_caps_playstation_not_approved_upright_phone_t125.json": {

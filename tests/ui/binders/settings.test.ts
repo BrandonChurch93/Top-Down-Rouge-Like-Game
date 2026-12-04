@@ -16,7 +16,7 @@ import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingR
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, laid as built, pressable, said, unanswered, uncontrolled } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, said, unanswered, uncontrolled } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolean; at_end?: boolean };
@@ -358,7 +358,7 @@ describe('Reduce Motion and the dim row', () => {
     expect(misfit).toBeGreaterThan([].length);
     expect(fitting).toEqual([]);
     for (const control of [settingControl, lessControl, moreControl]) expect(press(calm, control(SHAKE.setting), HALF)).toBeNull();
-  });
+  }, g2Patience('shakeForcedRow'));
 
   it('the row that needs another setting is dim with its reason until that setting stands at its choice; nothing in the list moves', () => {
     const boxes = (elements: LayoutElement[]): unknown[] => [...each(elements)].map((el) => el.box);
