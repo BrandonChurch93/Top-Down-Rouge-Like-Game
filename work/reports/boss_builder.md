@@ -1,5 +1,436 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ENDS and J RAW handed in with their whole run; J DRUM; BUILD-32B (Dec 3, 2026, 5:01 PM MT)
+
+### The whole run of J ENDS + J RAW + J DRUM
+
+agent/boss 4f9e8fda = J NEXT 03a7199c + J RAW a9b33f2b + J ENDS (4b47ea13; the same change is ec9a82a9 on
+agent/boss-ends) + J DRUM 4f9e8fda (two tests of breaker-la8.test.ts, no rule moved).
+
+- MEASURED 4:21 to 4:39 PM MT on the never-pushed scratch d5340832 (parents trial/t34 5e001e6f and agent/boss
+  4f9e8fda), `nice -n 15 npm test`, alone: exit 0; 709 files passed, 0 failed; 10,855 tests passed, 47
+  skipped, 13 todo, 1 expected fail; `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,338 files).
+- MEASURED 4:39 to 5:00 PM MT on the same scratch with t34's stored rides laid over it by path (replays/ of
+  origin agent/riders-t34 10ab6d8a; config/showcase.json and judged/ of origin agent/capture-t34 ef0676da;
+  never committed): `nice -n 15 npm run replay`: exit 0, "PASS 7 of 7 replays equal at every checkpoint and
+  at the end, and at 30, 60, 120 pictures a second": replays/la1-1-all-seed-0 (end hash 92e1ca4d9343830b),
+  la1-1-none-seed-0 (a3b5d57fbf362a64), la1-1-none-seed-3 (ee4e73c562042791), judged/la1-1-none-seed-20261202
+  -ipad (f806a0179b69b448), -phone-sideways (d35c168337fe074c), -phone-upright (b345cb8849d104ae), -wide
+  (6e2be2caa0cf35c3). J RAW moves none of them: all seven are rides of LA1.1, where the factor is 1
+  (BALANCE.md l.254 "Lands 1 to 3 are 1 in every row"; land 1's lord level alone is 1.08, l.263).
+- A RUN THAT DOES NOT COUNT, owned up: the run before it (g36, 4:00 to 4:20 PM MT, scratch e55e5340 = t34 +
+  105196fc) ended with 1 failed of 709 files: tests/sim/boss/lords/archon-cards.test.ts, "R3 Procession of
+  Blades > where the nearer axis ...", "Test timed out in 5000ms". I had run temp tests of mine beside it, so
+  the run was not alone. MEASURED alone on that scratch: the file 37 passed, that test in 3,933 ms. The
+  lords' test stands within about a second of its time limit on this machine.
+- A SLIP, owned up: at 4:20 PM MT a chain of commands broke on a `git rev-parse` of two revs and the next
+  line detached my main clone at 5e001e6f and began a whole run there. Stopped by its process group within a
+  minute; the clone is back on agent/boss 4f9e8fda, clean; nothing was pushed from it.
+- Stamps owned up: the two hand-in mails stamped 4:02 PM MT were sent at 4:01, and the header of the section
+  below ("4:03 PM") was written at 4:02.
+
+### BUILD-32B, the manager's asks of 3:54 PM MT (the lead's mails of 4:05 and 4:12 PM MT)
+
+Every measure below is of agent/boss at 4f9e8fda, by a temp test of tests/sim/boss/ that was run and deleted
+(`npx vitest run tests/sim/boss/zz-dbg.test.ts`), unless a kept test is named. The fixture is bossFixture: the
+boss module alone, the rider put where the test rides him, no hit resolved. Nothing was built for any reading.
+
+**1 (c), the stale comment over `ringSpot`.** MEASURED `git show <rev>:src/sim/boss/index.ts | grep -c "holds
+no wall of a map"`: origin/main f7c9f80a 1, trial/t34 5e001e6f 1, J NEXT 03a7199c 0, agent/boss 0. The words
+went with 8b35da13 itself, which wrote THE WALLED FIELDS (addendum 007, rule 5) over `ringSpot` in their
+place: nothing is left to mend once J NEXT is on main.
+
+**2 (d) 5b, the Ettin at rest.** The ride: 300 s (18,000 ticks at 60 Hz), the first Breaker of land 5; each
+tick the rider heads at `knight_ride_speed_L_s` for the middle of the blind side as the Ettin faces on that
+tick (a quarter turn left of its face, half way between `ettin.blind_from_L` and `ettin.blind_to_L`), held
+inside the ring; he dodges nothing.
+
+- MEASURED, the Quarrels earned: plain Ettin 24, in 24 loops begun; stronger form 18, in 18 loops begun. One
+  in every loop, which is the card's cap (LA5 l.29 "at most once per loop"); the first at 7.6 s. A rider with
+  no speed limit, put on that spot every tick: 24 and 19.
+- MEASURED, where the hold comes whole (90 ticks, `ettin.blind_hold_s`): never in a rest. The first holds of
+  the plain ride: Smash tell 48 ticks + its strike 9 + its open recovery 32; Charge tell 51 + strike 17 + the
+  Wall Stun after it. Ticks inside the blind side in a rest: 0 of 720 rest ticks (stronger; the plain ride
+  has no rest left, every one is taken by a Quarrel or a Wall Stun).
+- STATED, what limits the turn: nothing. In a rest and in a recovery that is not open, `earns`
+  (src/sim/boss/index.ts l.2309 to l.2312) sets the face at the rider on every tick, with no rate
+  (ENEMIES-bosses.md l.249 "always facing him"). Through a tell, a strike, a Wall Stun, the loop's opening, an
+  open recovery and a Quarrel the face is locked at the attack's aim, and only there is the rider on its
+  flank (breaker-la5.ts, the comment over the count). The Quarrel begins on the first tick the frame asks
+  after the hold is whole: a rest's or a closed recovery's (the PICK over `earned`, breaker-la5.ts).
+- WHERE THE BUILD DIFFERS from the manager's reading ("at rest the Ettin does not turn toward a rider who is
+  inside the blind-side arc"): in the build it turns to him at rest at once, so no tick "between tells" (l.30)
+  counts; the Quarrel is earned all the same, by a hold through a tell, its strike and what stands open
+  after. The reading's condition ("if none is earned") is not met: 24 and 18 are earned.
+- MEASURED, the cost of that ride to a rider who dodges nothing: his place lay in a live mark on 205 ticks
+  (plain; 129 stronger); the marks that reached him: Breaker Charge 23 times (plain), Twin Charge 14, Breaker
+  Charge 1 and Quake Stomp 1 (stronger). The ends of the blind side's arc lie inside the Charge's lane's
+  width (STATED: 60 degrees off the flank at 1.5 L is 0.75 L from the lane's middle line, the lane's half
+  width is `enemy_boss_hurt_radius_L`).
+
+**2 (d) 5b, the Scorpion's spray.** MEASURED at 60 Hz, plain and stronger alike, the rider far from its flank:
+
+| | the first loop | every later loop |
+|---|---|---|
+| the Smash's impact (its ring goes live) | tick 0 | tick 0 |
+| the Smash's strike is over: recovery's first tick, the lines are told | +9 | +9 |
+| the lines fire | +75 (recovery +66) | +63 (recovery +54) |
+| the lines are spent | +90 (recovery +81) | +78 (recovery +69) |
+| card B2's recovery ends | recovery +72 | recovery +72 |
+| the lines outlast the recovery by | 9 ticks, 0.15 s | none: they end 3 ticks before it |
+
+- THE TICK THE BUILD COUNTS FROM: the tick the Smash's strike is over, 9 ticks (the Smash's strike) after the
+  impact frame: the PICK at breaker-la4.ts l.153. The recovery is counted from the same tick, so in a plain
+  loop the lines end 0.05 s inside it, as the card's sum has it. The 0.15 s is the first loop's alone: its
+  tells are longer by the kit's first-loop time (ENEMIES-bosses.md l.160; the fill is never shorter than the
+  card's, l.44), so the fill is 66 ticks there and 66 + 15 = 81 against 72.
+- WHERE THE BUILD DIFFERS from the manager's condition, in the first loop only, MEASURED: in the 9 ticks after
+  the recovery's last, while the lines fire, the Scorpion is no longer pinned (`pinned` false), it walks (10
+  ticks moved, 0.48 L, toward a far rider) and the threat of l.43 is not asked: a rider put close by in a
+  wedge on the tick after the recovery's last (`threatens` true) earns no wrench and no opening. No card is
+  begun before the lines are spent (the rest after the recovery is longer than 9 ticks: none told in the
+  measure). In every later loop the condition holds as built: the lines are spent 3 ticks before the
+  recovery ends, the Scorpion stands, and the test is asked on every tick of the fill and the fire (kept
+  test: breaker-la4.test.ts "while it fires counts as while it fills").
+
+**4 (c) D.2, the Loose Drum.**
+
+- The rolling drum and the knight (the first, stands): kept test "a rolling drum never hurts the knight: it
+  is no hazard, and a knight in its way neither stops nor breaks it". The condition, each a kept test of
+  breaker-la8.test.ts: it breaks on the Titan (the stagger's tests), on a body of the enemies ("it breaks on a
+  body in its way"), on the ring of light, and on a pillar: NEW in 4f9e8fda, "it breaks on a pillar in its
+  way, as on the ring of light (l.27)"; red control MEASURED: the solid's line of `rolls` off, 1 failed, 32
+  passed. A lying drum in a rolling drum's way breaks it too and stays (the PICK at breaker-la8.ts l.129).
+- A Charge over a lying drum, MEASURED: nothing happens to the drum. It lies on (no roll, no break, no
+  stagger, its barrier stays on the field), the lane is told whole over it and ends in no Wall Stun on it,
+  and the Titan's body goes through it. Kept tests: "it is low: a Charge told across a lying drum has its
+  whole lane" and NEW in 4f9e8fda "a Charge that runs over a lying drum leaves it lying"; red control
+  MEASURED: the low filter of `runLane` off, both fail (2 failed, 32 passed).
+- Where the Titan's travel ends on one, MEASURED on a forced state (the drum's time lengthened by hand so
+  that it still lay): the Titan stands with its middle on the drum's (0.95 L deep in it), the drum lies on,
+  through the 42 ticks of the Charge's recovery; on the first tick it walks, the walk's own slide puts its
+  body out to the drum's edge in one step of 0.951 L (its stride is 0.040 L a tick), and it walks on. A lane
+  told from there is whole (the drum is low).
+- How often play reaches that, MEASURED (the READING test of breaker-la8.test.ts): the drum lies 480 ticks;
+  the plain Titan's next Charge is told 405 ticks after the Smash ends and goes live at 471, so the drum
+  lies under the first 9 ticks of that run (1.2 L of the 8 L) and is gone before a whole run ends; the
+  stronger form's Twin Charge is told at 318 and live at 396, so its first run may pass over the drum or end
+  on it (the second lane is told at once, 66 ticks and more, and the drum is gone before the second run and
+  before any walk). UNKNOWN: whether a stagger, a Wall Stun or a Freeze earlier in the loop shifts the plain
+  times far enough for a walk to begin inside a lying drum; not ridden.
+
+**4 (e) D.4, the Charge's lane (the lead, 4:12 PM MT).** STATED from src/sim/boss/index.ts:
+
+- No line of the plan gives round ends. The capsule is `runLane`'s (l.1972): the segment from the body's
+  front along the aim, the lane's length, r the body's hurt radius. It was built when the contract's hazard
+  had no box, and it carries no PICK for its ends: mine to own up.
+- It is the hazard's shape only in the tell, when it hurts nobody, and a copy of it is the hazard's printed
+  mark (`layTell`, l.1914; "No rule reads the mark"). In the strike the hazard's shape is the leading edge of
+  each tick (l.2671, `leadingEdge` l.575: a band across the lane, `boss_leading_edge_L` deep, its front on
+  the body's front), and the body's front ends its run on the lane's far end: nothing hurts beyond the
+  card's 8 L. The one rule that reads the told capsule is the way-out check (`laneMark`, l.1147, "two sides
+  and two round ends").
+- My other square-ended lanes: the giants' lunges (Cut-in, Pounce, Ram, Wall Breaker; `lungeTold` l.1449)
+  are told by a capsule whose round ends lie INSIDE the lane's length (its PICK), hurt inside it, and print
+  the card's box as their mark (l.1483). The stampede is the roles' (skylord.ts l.414). No clamp and no
+  fissure is laid in src/sim/boss/.
+- What the card's own rectangle would move: for the Breaker Charge and the Twin Charge, the mark and the
+  tell's shape, and with them the state's hash from the tick the first Charge is told (hash.ts hashes the
+  whole state): every stored ride that reaches a Breaker's Charge. The way-out check would ask a smaller
+  told ground at the lane's two ends. What hurts would not move. UNKNOWN which stored rides and which tests
+  by name: not run, since nothing is to be built; a scratch would tell in about 30 minutes.
+- My pick: the mark alone becomes the card's box now (`shapeBox`, as the lunges'), and the tell's shape with
+  the flip of CONTRACT 3C.
+
+## J NEXT handed in; J ENDS and J RAW built (Dec 3, 2026, 4:03 PM MT)
+
+Main f7c9f80a (the landing of trial t33d) is merged into agent/boss: 03a7199c. trial/t34 is 5e001e6f; J SET+
+9b08f66f rides it (the lead, 3:22 and 3:30 PM MT: the seam ruled for the stand-in, no rekey of B571 and B686).
+
+### Handed in
+
+- **J SET+ 9b08f66f**: its whole run, MEASURED 3:18 to 3:37 PM MT on the never-pushed scratch 0bc13acc
+  (trial/t33d 50d5c2e4 + d1bb9a35 + 9b08f66f), `nice -n 15 npm test`: exit 0; 663 files passed, 0 failed;
+  10,269 tests passed, 47 skipped, 14 todo, 1 expected fail; tsc 0; build 0 (dist: 3,302 files).
+  MEASURED after the hand-in (a temp test, not kept): a breath cut from her back on the first tick it is
+  live: the breath's strike said 1 time, the Call's strike 0 times, Fliers 0.
+- **J NEXT 03a7199c** (agent/boss at that sha), handed in at 4:01 PM MT for the trial after t34: the set and
+  its cure + 8b35da13 (ringSpot at a map wall, a rule mover) + 6e430767 (M9's floor tick by tick) + 1b9d1555
+  (citations) + the roles' mend of runner-ring.test.ts + main f7c9f80a.
+  MEASURED 3:41 to 4:00 PM MT on the never-pushed scratch eeb09411 (parents trial/t34 5e001e6f and 03a7199c),
+  `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,842 tests passed, 47 skipped, 13 todo,
+  1 expected fail; `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,338 files).
+  MEASURED on 03a7199c itself, 3:38 to 3:40 PM MT: `npx vitest run tests/sim/boss`: 129 files passed; 2,311
+  tests passed, 10 skipped, 10 todo; tsc 0.
+
+### J ENDS (ec9a82a9 on branch agent/boss-ends = 03a7199c + one commit; the same change is 4b47ea13 on agent/boss)
+
+Asked by the stores' agent at 3:50 PM MT: the moth's cloud loop B314 ends at bossBeat
+`enemy_la7_deaths_head_moth|cloudGone`, a key that stands in the data's soundEnds alone. beats.ts `MOMENTS`
+reads the `bossBeat` lines of soundEnds beside those of soundTriggers, so `sayMoment` sends such a moment;
+beats.test.ts: each `bossBeat` line of the loops' ends is sent for its own body, and the reading of the
+moments the files name (`momentLines`, `known`) holds the ends' lines too, each once.
+
+- MEASURED on agent/boss (main's data: 2 such lines, none of them starts no cue): beats.test.ts and
+  moments.test.ts 31 passed; tsc 0.
+- MEASURED on the never-pushed scratch 3afde041 (trial/t34 5e001e6f + 4b47ea13; t34's data holds cloudGone):
+  beats.test.ts 27 passed; it reads 5 lines that end a loop, 1 of them starts no cue. Red control: the new
+  line of MOMENTS off, 1 failed ("B314: enemy_la7_deaths_head_moth cloudGone: expected [] ..."), 26 passed.
+- NOT MEASURED when this was written: its whole run (the run of trial/t34 + agent/boss 105196fc goes since
+  4:00 PM MT). NOT handed in.
+
+### J RAW (a9b33f2b), a rule mover
+
+Seen by the lords' agent (3:09 PM MT): `rawOf` of src/sim/boss/index.ts read neither `boss_hit_land_mult` nor
+`lord_hit_land_mult`. game-plan/BALANCE.md l.254 "lands 4 to 8 carry one extra factor each ... Lands 1 to 3
+are 1 in every row"; l.260 `boss_hit_land_mult`, "Strikes of middle and last bosses, levels 1 to 9"; l.263
+`lord_hit_land_mult`, "Strikes of the lord and of the lord level's two middle bosses (land 1: 1.08, LR58)".
+The old comment called this "outside Phase 1"; the row names land 1's lord level, so it was not.
+
+`rawOf` now multiplies by `landMult('boss_hit_land_mult', land)` on a level with no lord and by
+`landMult('lord_hit_land_mult', land)` on the level a lord fights on (the data's view of the plan's table, for
+every land). It is the one place: the giants', the Breaker's and, through `FRAME.raw`, the roles' marks.
+
+- PICK (index.ts, `rawOf`; BALANCE.md l.260, l.232): a giant's strikes take the factor too. Asked of the lead.
+- The older PICK there (BALANCE.md l.93: the two steps level_dmg_step and land_dmg_step) stands.
+- Tests: tests/sim/boss/raw.test.ts (new, 10 tests): every fight of the data that is no lord's is entered;
+  each of the four classes asked of `FRAME.raw`, and the first mark that hurts laid on a rider who stands,
+  equals the class times the two steps times the factor of its row; more than half of a land's fights lay
+  such a mark. tests/sim/boss/breaker-la6.test.ts: the crack's Graze takes the factor (land 6), with the
+  plan's line. No other test of tests/sim/boss was moved.
+- MEASURED: raw.test.ts and breaker-la6.test.ts 26 passed; tsc 0. Red control: the factor left out of
+  `rawOf`, raw.test.ts 7 failed (lands 1, 4, 5, 6, 7, 8 and the factor's own test), 3 passed. Before the test
+  was moved, breaker-la6.test.ts had 1 failed with the factor in (the crack's Graze): that is the finding.
+- NOT MEASURED when this was written: the whole run; which stored rides move. NOT handed in.
+- NOT DONE: a fight that lays no mark on a rider who stands (the Runners, some Warlords) is judged by
+  `FRAME.raw` alone.
+
+### Stamps I did not read off the clock
+
+- My mail to the sound agent stamped 3:22 PM MT was sent at 3:20 PM MT (told to him and to the lead).
+- My mails to the lead and to the contract agent stamped 4:02 PM MT were sent at 4:01 PM MT.
+
+## The stand-in: a kit card in whose place a signature's beat plays is still told and struck (Dec 3, 2026, 3:20 PM MT)
+
+Revs: 9b08f66f on branch agent/boss-set (= THE SET d1bb9a35 + this one commit, for t34 on the lead's word),
+merged into agent/boss as ba8b5781. src/data/MANIFEST.json is not moved.
+
+**The red** (the contract agent, 3:04 PM MT; the lead, 3:07 PM MT): with the set on trial/t33d's tip and SOUND
+15, tests/sound/owed.test.ts found two lines of the LA5 Crag Wyvern Matriarch silent that were not on the owed
+list: B571 `attackBeat enemy_la5_crag_wyvern_matriarch|Rookery Call|strike` and B686 `...|Rookery Call|tell`.
+
+**The cause**, MEASURED (a temp test, not kept: a land-5 Skylord fight through `bossFixture`, 3,600 ticks): the
+boss's hazards carried `Block Drop|S2`, `Swoop|S1` and `Interruptible Frost Breath` with no card; none carried
+`Rookery Call`; Enemy.act held `move` and no card through the breath. skylord-la5.ts lays its beat `instead`
+of the joint `call` (LA5-frostpeak-pass.md l.106: the cone in the place of S3's ring), under the signature's
+name. My sender says a mark by the name its hazard carries and a bare card by Enemy.act, so the kit's name was
+never said. It is the lead's case (1): no ride of the sound's test ended early. The Fliers were still called.
+
+**The plan's words** (src/data/sound.json): B686 "tell of S3 Rookery Call on every member card"; B571 "strike
+of S3 Glacial Breath and Call, with the breath, only when the breath is not interrupted: the call that brings
+up to 3 Crag Wyverns"; B230 "warning (tell) of Interruptible Frost Breath". All three are owed at once.
+
+**The cure** (src/sim/boss/index.ts `stoodFor`, `playingOf`; beats.ts `Playing.standIn`, `kitCodeOf`,
+`sayAct`): while a role's beat laid `instead` of an attack of the kit runs, the sender is told the kit card it
+stands for (the kit's own name of the attack the joint named, and its code), and says it as a card that lays
+no mark: `tell` on the beat's first tick with `liveAt` the tick the beat's strike begins; `strike` and
+`recovery` on the first tick of the beat's recovery, the tick its helpers are called. A beat that is cut (it
+ends in a stand) says no strike. Events only: no rule, no pixel and no field of state is moved; the sender's
+memory is the one it had.
+
+- PICK (index.ts, `stoodFor`; sound.json B571; LA5-frostpeak-pass.md l.107): the card's strike is said where
+  the breath ran through, at its end, never at its first tick. To undo: say `strike` for the beat's part
+  `strike`.
+- WAITS: the card is found by reading the role's kit under the joint's word (`kit.call.name`). A firm word of
+  role.ts for it is asked of the roles' agent (low).
+
+**Test** tests/sim/boss/stand-in.test.ts (new, 18 tests): every Skylord of the eight lands, in both forms, with
+the table of roles wired, tells and strikes every attack of its kit within two loops; the Matriarch's Call is
+told on the tick and for the tick of the breath's tell, once, and struck on the tick the bodies of the fight
+grow by her Fliers; a breath cut from her back strikes no Call and brings no Flier.
+
+MEASURED:
+- `npx vitest run tests/sim/boss/stand-in.test.ts` on d1bb9a35 + the cure, and on the tip: 18 passed.
+- Red control, `if (stood) return stood;` turned off in index.ts: 4 failed (land 5 in both forms, both tick
+  tests), 14 passed. Put back.
+- On the never-pushed scratch f2f382f1 (50d5c2e4 + SOUND 4eaa7c81 + 9b08f66f): the Matriarch's eight rides of
+  tests/sound/bosses.ts (a temp test, not kept) say the Call's tell 11/11/11/1 (LA5.4: standing, chasing,
+  sweeping, the kill) and 8/8/8/1 (LA5.8), its strike 11/11/11/0 and 8/8/8/0.
+- Same scratch, 3:13 to 3:16 PM MT, `nice -n 15 npx vitest run tests/sound tests/sim/boss`: 136 files, 135
+  passed, 1 failed; 2,376 tests passed, 1 failed, 10 skipped, 10 todo; `npx tsc --noEmit -p .` 0. The one red:
+  owed.test.ts "no listed line sounds". On that base the list of 4eaa7c81 (805 lines) was made before any
+  sender of the bosses; it is not the list of the contract agent's scratch. With the list lowered by the
+  test's own write on the scratch (`SOUND_OWED_WRITE=1`, 603 lines fall, not committed, put back): owed.test.ts
+  6 passed, B571 and B686 not on the list.
+- 6e92c075 (the tip before the cure), whole run 2:51 to 3:10 PM MT: 627 files passed, 0 failed; 9,639 tests
+  passed, 47 skipped, 14 todo, 1 expected fail; tsc 0; build 0 (dist: 2,911 files).
+
+NOT MEASURED when this was written: the whole `npm test` and build on 50d5c2e4 + 9b08f66f (running since 3:18
+PM MT) and on ba8b5781; owed.test.ts on the contract agent's scratch of the lead's list.
+
+NOT DONE: the Warlord's and the Runner's kits are not ridden by the new test. STATED by grep of `instead: true`:
+the two other beats laid `instead` stand at `perch` (skylord-la2.ts) and at `rest` (runner-la4.ts), no kit
+card's place.
+
+OPEN, the lead's to rule: the sound agent's SOUND 16 (agent/sound bd77458e) cures the same red by keying B571
+and B686 to `Interruptible Frost Breath`. STATED, not run: under that keying a breath cut in its 0.4 s has
+already said its strike. Both cures together do no harm: the Call's events then ask nothing.
+
+A stamp I did not read off the clock: none in this section.
+
+## J MOMENTS, the table of roles, the ring at a map wall, M9's floor tick by tick (Dec 3, 2026, 2:37 PM MT)
+
+Branch agent/boss. The revs, oldest first: e35d1d55 (J MOMENTS), f9a64d05 (the handed-in rev of MOMENTS: the
+table taken out again, the whole-cast limit), bbbb4408 (Break the Square alone), ad19626f (the LA7 clear
+floor seen, printed), 41e7ec17 (merge of the roles' cure agent/boss-2-wired eb1e4f7b), d1bb9a35 (THE SET: all
+24 signatures in rolesOn), 6e430767 (M9's floor reads a tell tick by tick). Holds main 3717e06c.
+src/data/MANIFEST.json is not moved by any of them.
+
+### What is handed in and what is not
+
+- f9a64d05: HANDED IN at 2:33 PM MT, taken by the lead at 2:35 PM MT for t34 in 2cbabb62's place.
+- d1bb9a35 (the set): HANDED IN at 2:52 PM MT, taken by the lead at 2:52 PM MT as ONE SET for t34 in
+  f9a64d05's place. MEASURED 2:32 to 2:51 PM MT, `nice -n 15 npm test` on the never-pushed scratch fa71f132
+  (trial/t33d's tip 50d5c2e4 + d1bb9a35): 662 files passed, 0 failed; 10,251 tests passed, 0 failed, 47
+  skipped, 14 todo, 1 expected fail; plan-values 0; `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,302
+  files). NOT MEASURED: d1bb9a35 alone on main; the scratch does not hold the stores' 97ec33d5.
+- 6e92c075 (the tip then): NOT handed. It is the set + 6e430767 (M9's floor tick by tick) + 8b35da13 (the
+  ring at a map wall) + 1b9d1555 (three citations) + the merge of the roles' mend of runner-ring.test.ts
+  (agent/boss-2-ring 5b75b1c5). Its whole run on main goes since 2:51 PM MT; it rides the trial after t34
+  (the lead, 2:52 PM MT).
+
+### J MOMENTS (f9a64d05)
+
+The Breaker's own moments are said as `bossBeat` through the beats seam (`sayMoment`), each where it
+happens, by the file that owns it: src/sim/boss/breaker.ts, breaker-la1.ts, -la2, -la4, -la5, -la6, -la7,
+-la8 and index.ts. Tests: tests/sim/boss/moments.test.ts (new), beats.test.ts, breaker.test.ts,
+breaker-la2/4/5/6/7/8.test.ts, helpers.ts.
+
+- MEASURED 2:12 to 2:32 PM MT, in a clean worktree of f9a64d05: `nice -n 15 npm test`: 623 files passed, 0
+  failed; 9,562 tests passed, 0 failed, 47 skipped, 14 todo, 1 expected fail; plan-values 0.
+  `npx tsc --noEmit -p .` 0. `npm run build` 0 (dist: 2,911 files, 77,480,588 bytes).
+- MEASURED on e35d1d55 (the same src): the mutants of the moments, 41 of 41 red.
+- STATED (from my notes of the morning, not counted again in this session): of the 140 owed bossBeat lines
+  (125 moments) 19 are named and 121 stay OWED. The names sent to the contract agent for its events.ts
+  comment: B016, B017, B507, B083, B553, B454, B633, B166, B650, B566, B251, B252, B440, B285, B358, B359,
+  B666, B241, and the attackBeat `enemy_la7_briar_boggart|Standing Stone|tell`.
+- THE LIMIT: `WHOLE_CAST_MS = 120_000` on the two whole-cast tests of beats.test.ts. Each is one reading
+  over the whole cast (120 fights, both loops, counted once: 3,540 beats, every key met); a split would
+  halve the reading and leave the cause. MEASURED (g26, a focused run beside another whole run): the test ran
+  5,257 ms against the runner's 5,000 and was the one red of 213 files.
+- A FINDING of the names (cured in the test, f9a64d05): two signatures say a mark under a name of their own
+  file that is neither the kit's nor the signature's (the Ember Rift of warlord-la6.ts, the Slab Shard of
+  skylord-la6.ts). The test now holds: a said name that is not the kit's, an inherited move's or the
+  signature's is a string its `<role>-la<land>.ts` file exports.
+- PICKS, 4 new: index.ts restBegins (no groan after a Rise again); breaker-la1.ts (the net turn of a step);
+  breaker-la6.ts (the hiss only for a crack that burns); breaker-la7.ts (the glint on the tick the stone is
+  driven in).
+- NOT DONE: B429 and B247 (the scene's animation); B613 (an UNKNOWN row: the manager's); B347 and B611 (the
+  enemies' glamour.ts); B120, B203, B158 (to re-key in the sound data); B213 (perhaps enemyHit.guarded: left
+  OWED, to ask the sound agent; the lead's YES of 2:35 PM MT).
+
+### The table of roles (the lead's ruling of 2:11 PM MT: ONE SET or not at all)
+
+- f445f9be handed 20 of the 24 and listed four as not handed; it was pushed and then taken out by f9a64d05,
+  and handed to nobody.
+- The four reds of the roles' M9 with all 24 handed were named by the roles' agent at 2:25 PM MT, each as
+  the test's reading or its seam's (none a signature's), and cured on agent/boss-2-wired eb1e4f7b (beat.ts,
+  beat.test.ts, m9-roles.test.ts, roles-wired.test.ts). 41e7ec17 merges it; d1bb9a35 hands all 24 in
+  src/sim/boss/roles.ts and adds tests/sim/boss/roles-table.test.ts (the folder is read: a signature file
+  handed to no role is red; the list of the not handed is empty).
+- MEASURED 2:28 PM MT on the scratch fa71f132: `npx vitest run` of roles-wired, roles-table, roles-square,
+  m9-roles, m9, beats, beat, roles: 8 files, 287 passed, 0 failed, 2 todo.
+- The whole run of the scratch: see the newest lines of this report or the mail.
+- NOT IN THE SCRATCH: the stores' tip for t34, 97ec33d5 (its own cure in skylord-la8.ts beside the seam's
+  40fd59f9; the lead's mail of 2:35 PM MT). The scratch is t33d's tip as ordered.
+
+### Break the Square alone (bbbb4408; the lead's YES of 2:14 PM MT)
+
+One line of roles.ts and tests/sim/boss/roles-square.test.ts (4 tests). MEASURED: with the line 4 passed;
+without it 2 failed ("expected [...] to include 'warlord.la8'"). MEASURED on f9a64d05 + the line: m9-roles,
+m9, warlord-la8, warlord, beats, roles, pose: 7 files, 239 passed, 0 failed, 2 todo. No whole run of its own:
+the set's run holds it.
+
+### The LA7 clear floor SEEN (ad19626f; BUILD-33 point 11 (a), the lead's (9) of 2:14 PM MT)
+
+MEASURED `npx vitest run tests/sim/boss/breaker-la7.test.ts` (32 passed): the paint's outset is 0.47 L a
+side; the strip's rule width is 2.100 L, less two outsets 1.160 L (the card's l.53 figure). The strip's near
+end is painted across by the band in front of the stone; the first line seen clear lies 0.489 L behind the
+stone's far side. Past one outset behind it, by ring (rule width unhurt / seen clear), on straight lines
+across the strip GRAIN_L/2 apart:
+
+| The stone | ring 1 | ring 2 | ring 3 | ring 4 | ring 5 | ring 6 | ring 7 | least seen |
+|---|---|---|---|---|---|---|---|---|
+| a Smash's | 1.840 / 0.884 | 1.866 / 0.910 | 1.886 / 0.936 | 1.914 / 0.958 | 2.046 / 1.090 | | | 0.884 L |
+| the nearest | 1.726 / 0.764 | 1.774 / 0.808 | 1.816 / 0.860 | 1.858 / 0.898 | 1.880 / 0.928 | 1.908 / 0.952 | 1.974 / 1.020 | 0.764 L |
+
+The earlier 1.782 and 1.608 L (0.842 and 0.668 after two outsets) were on arcs at each ring's inner edge.
+
+### M9's floor tick by tick (6e430767; BUILD-33 point 4 (a), the lead's YES of 2:14 PM MT)
+
+tests/sim/boss/m9.test.ts `play()` held a piece that hurts against the shapes its cast's tell showed on ANY
+tick. It now also holds each place against EVERY tick of the tell (`Floor.late`: the ticks before the piece
+hurt on which a piece of its cast stood in its tell), and the test expects none late.
+
+- MEASURED 2:36 PM MT `npx vitest run tests/sim/boss/m9.test.ts`: 34 passed. NO CARD OF NO BOSS TURNS RED: 2
+  casts in pieces (LA4 Giant Dune Scorpion, LA7 Briar Boggart), 220 pieces that hurt, 178,661 places, 0
+  untold, 0 late.
+- The late-laid control, MEASURED: one piece of a tell left unseen on the first tick of its cast's tell: the
+  old reading 0 untold, the new 45,540 late of 138,971 places.
+- NOT HELD by it: a mark that is one hazard and no group (its tell and its strike are one shape of one
+  hazard; the floor reads groups).
+
+### The ring at a map wall (8b35da13, with the roles' mend 5b75b1c5 merged in 6e92c075; the lead's order (2) of 1:58 PM MT)
+
+The plan's line: kit/addenda/007-a-ring-and-the-solids.md, rule 5 (l.22 to l.26), on ENEMIES-bosses.md l.78.
+`ringSpot(solids, knight, r, clear, keep, ground?)` of src/sim/boss/index.ts takes the map's walls
+(`RingGround`: state.field.bounds, `boss_arena_band_L`, `rider_body_radius_L`); lockSpot hands them wherever
+the state holds bounds. The order of what yields is the rule's own: the knight's whole body inside the ring
+always; the ring whole inside the walls at its band's outer edge next, giving way only by the least that
+holds him; the 2 L after those.
+
+- MEASURED between 2:28 and 2:32 PM MT `npx vitest run tests/sim/boss/ringspot-walls.test.ts`: 11 passed; with
+  ringspot.test.ts, ringshown.test.ts, solids.test.ts, tests/scenes/level/ring-reach.test.ts green beside it.
+- THE RED CONTROL, in the test: the same places with no walls handed in. MEASURED, the knight's places a
+  0.5 L apart (crossed with no walls read; then with them: round him / slid with the 2 L / the 2 L given up /
+  over a wall by the least that holds him):
+  Walled Courtyard (LA1.3), ring 6 L, 5,184 places: 3,068; 2,116 / 1,686 / 846 / 536.
+  Walled Courtyard (LA1.3), ring 9 L, 5,184 places: 4,028; 1,156 / 2,542 / 803 / 683.
+  Bridge (LA1.5), ring 6 L, 1,188 places: 702; 486 / 432 / 189 / 81.
+  Bridge (LA1.5), ring 9 L, 1,716 places: 1,482; 234 / 1,092 / 273 / 117.
+  These are places of a lattice, not locks of rides (rule 9 asks the locks by case: NOT DONE).
+- MEASURED: 11 mutants of the cure, 11 red (10 at first; the one green, the wall lines along y, turned red
+  after the prop tests were run on the Bridge too).
+- PICK, 1: between two walls nearer each other than the ring with its band is wide the middle is held to the
+  line midway. No map of the data is that narrow (the test holds it).
+- A RED IT MAKES, MEASURED: tests/sim/boss/runner-ring.test.ts (the roles'), the LOCKS test, l.303: "LA1.3,
+  seed 4: expected 1.797705406275715 to be greater than or equal to 1.999999". It is rule 5's third line
+  (the 2 L yields where the wall leaves no spot with it), and the test's file is the roles'. Mailed to the
+  roles' agent between 2:33 and 2:36 PM MT (my mail's stamp said 2:40 PM: a guessed stamp, my fault) with the four lines of
+  the mend. The rev rides with that mend, as one set of two.
+- THE MEND, the roles' (agent/boss-2-ring 5b75b1c5, one file, merged in 6e92c075). STATED by its mail of
+  2:42 PM MT: 96 of 96 Runner locks give the lock's own spot (36 with no wall, 52 where the walls give the
+  keep-inside, 8 where they leave none); the sweep 2,797 places, 418 at such a wall. MEASURED by me on
+  6e92c075's files: runner-ring.test.ts and ringspot-walls.test.ts, 2 files, 14 passed; tsc 0.
+- At a map wall lockSpot asks the field for the props within `2 * r - min(keep, bodyR)` of the knight: the
+  reach there is the radius less his body's.
+- The Skylord's perch beyond a courtyard's wall is the roles' cure in their own files (their line of 2:52 PM
+  MT): it reads state.field.bounds and nothing of the ring's lock.
+
+### BUILD-32 (the manager, 2:35 PM MT; the lead's mail of 2:39 PM MT): what is mine of it
+
+- 1 (c): the Origin line is ENEMIES-bosses.md l.153. Mended in three comments of src/sim/boss/index.ts
+  (1b9d1555). A fourth stands in skylord-la5.ts l.75, the first cards agent's (one line sent).
+- 2 (g), the plain-kit count. Fights by role MEASURED from the data (a one-off test file, not in the repo):
+  224 fights = 24 giants, 40 Breakers, 32 Skylord, 32 Warlord, 24 Runner, 32 Marksman, 32 Bombardier, 8
+  lords. The table STATED from roles.ts. On main 3717e06c: 141 fights play a role's plain kit and no
+  signature (77 of Skylord, Warlord, Runner in lands 2 to 8; 32 Marksman; 32 Bombardier). The morning's 109
+  did not count the Bombardier, which was not built then. With bbbb4408: 137. With the set d1bb9a35: 64,
+  all of them the Marksman's and the Bombardier's, of which the folder holds no signature file.
+- 1 (f): the boss hands a helper to enemies.spawn with form 'helper' and plays nothing of it; src/sim/boss
+  holds nothing of the attack budget. STATED: src/sim/enemies/hand.ts l.60 and l.184 hand a helper the
+  regular's cards. Whether those take places of the ceiling is the enemies' agent's to say.
+
 ## J BEATS: the one sender of attackBeat, hazardEnded and bossBeat for the middle bosses (Dec 3, 2026, 1:39 PM MT)
 
 Branch agent/boss, e7e7c8ff (the rev) and this report's commit on it. Holds main 470a8a74. A rule mover in

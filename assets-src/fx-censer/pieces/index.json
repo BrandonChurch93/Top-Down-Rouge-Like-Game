@@ -13,6 +13,23 @@
     441.0
   ],
   "rimPx": 400,
+  "wisps": {
+    "endPx": 386,
+    "softPx": 70,
+    "puffs": 5,
+    "gapsDeg": [
+      82,
+      141,
+      199,
+      261,
+      356
+    ],
+    "gapDeg": 5,
+    "featherDeg": 12,
+    "alphaGain": 3.0,
+    "paleShare": 0.75,
+    "mostOfARoundPainted": 0.7991
+  },
   "pieces": {
     "smoke": {
       "paintBox": [
@@ -20,6 +37,14 @@
         58,
         961,
         972
+      ]
+    },
+    "wisps": {
+      "paintBox": [
+        140,
+        143,
+        878,
+        881
       ]
     }
   }
