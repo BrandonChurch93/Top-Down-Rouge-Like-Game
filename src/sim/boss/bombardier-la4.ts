@@ -22,7 +22,7 @@
 // does not die of it (`catches`); when that blast's strike is over, the husks' rings as ground beside the
 // loop (`burst`); on every tick the husks' clocks: a husk holds still, bursts on the tick its ring goes
 // live, the helpers its ring reaches die, and with him in the ring he flips (`tick`); the flip, with the
-// share of a blast of his own (`staggers`).
+// share of a blast of his own (`staggers`, and `staggersInStand` in a stand he stands open in already).
 // Its state: the husks, and the tick to which a husk's burst that caught him still flips him.
 //
 // The husk's hiss (game-plan/sound/cues.tsv l.953, B651) is the tell of that ground, said by the senders
@@ -31,9 +31,12 @@
 // WAITS (asked of the roles' owner, SIGNS A's list of Dec 3, 2026, A2): "hits" is the blast's impact; the
 // role takes ground of a signature when the ring's strike is over (`burst`), so the husk's ring begins the
 // blast's strike after the hit: never less than the card's tell.
-// WAITS (the same list, A3's kind): while he stands open already the role asks `staggers` on no tick, so a
-// husk's burst that catches him then flips him no more (the kit's own rule of a blast of his own,
-// bombardier.ts selfBlast) and takes no share either: a door to take the share alone is the role's.
+// In a stand he stands open in already (the kit's stun of the keg that lit the husk, an earlier flip) the
+// role asks `staggersInStand` (the roles' owner's door, bombardier.ts): the same reckoning, so the husk's
+// burst takes the share there too and he stands open the overturn's seconds from the burst, never shorter
+// than the stand he stood in (l.100 "overriding the kit's 1.5 s self-blast stun").
+// WAITS (the roles' owner's): in the kit's own opening and in a beat neither is asked, so a husk's burst
+// that catches him only then takes no share and flips nobody (he stands open there already).
 // PICK (the card names no way a husk holds still, and a helper's steps are the enemies' own): the contract's
 // own word for a body that "neither moves nor attacks" (Enemy.stunUntil), raised to the tick of its burst.
 // That word is the weapons' to write by the contract's line; a door of the role's to hold a helper would
@@ -113,6 +116,19 @@ function settle(state: State, ctx: Ctx, own: ChainOwn): void {
     own.husks = own.husks.filter((x) => x !== k);
     if (helperOf(state, k)) ctx.modules.enemies.kill(state, ctx, k.id, null);
   }
+}
+
+/**
+ * The flip a husk's burst that caught him is owed, given once, while that burst is live: the overturn's
+ * seconds, with the share of a blast of his own; and the flip is said ("signature or counter moment: Chain
+ * Blast", game-plan/sound/cues.tsv l.489, B177).
+ */
+function flip(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; blast: true } | null {
+  const own = chainOwn(fight);
+  if (state.clock.tick >= own.flipBy) return null;
+  own.flipBy = 0;
+  sayMoment(ctx, body, 'B177');
+  return { openS: ctx.data.number('dungroller.overturn_open_s'), blast: true };
 }
 
 /** Chain Blast, for the Bombardier's role: `bombardier(frame, [chainBlast()])`. */
@@ -220,15 +236,15 @@ export function chainBlast(): Signature<BombardierSeams> {
       /**
        * Happens (l.100): "the boss takes `bombardier.self_blast_share` ... and flips onto its back rim for
        * `dungroller.overturn_open_s` = 2.0 s, open (..., overriding the kit's 1.5 s self-blast stun)": he
-       * stands open, with the share of a blast of his own first. The flip is said ("signature or counter
-       * moment: Chain Blast", game-plan/sound/cues.tsv l.489, B177).
+       * stands open, with the share of a blast of his own first (`flip`).
        */
       staggers(state, ctx, fight, body) {
-        const own = chainOwn(fight);
-        if (state.clock.tick >= own.flipBy) return null;
-        own.flipBy = 0;
-        sayMoment(ctx, body, 'B177');
-        return { openS: ctx.data.number('dungroller.overturn_open_s'), blast: true };
+        return flip(state, ctx, fight, body);
+      },
+
+      /** The same, asked while he stands open in a stand already (the file's head): the one reckoning. */
+      staggersInStand(state, ctx, fight, body) {
+        return flip(state, ctx, fight, body);
       },
     },
   };
