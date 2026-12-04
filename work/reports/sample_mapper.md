@@ -6,6 +6,58 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LORD 5-8 and LAND RULES 7-8 rev 17 (on agent/land-rules-78), Dec 4, 2026, 2:44 AM MT: every test file of mine names its time limit (the lead's rule of 1:22 AM MT); rev 16's whole run
+
+A candidate for t39, on rev 16 (410b337b). Nineteen test files of mine moved, no file of src, no expect, no
+file of another owner.
+
+- The lead's rule (1) of 1:22 AM MT: "A test's time limit is a named number of milliseconds of its own: at
+  least 240,000 for a test that rides the real loop ...; none stands on vitest's own 5,000." Rev 15 gave it
+  to its one new file. MEASURED at 2:20 AM MT on this branch: of my other test files, twelve named no limit at
+  all (vitest's own 5,000 stood for their tests), four named 120,000 for the file (ride-la5-10 to ride-la8-10),
+  two named 60,000 for some tests (archon-cards `BY_HAND_MS`, over-ride-late `OVER_RIDE_MS`), and
+  formation.share.test.ts read the level's length in steps as milliseconds.
+- Now each of the nineteen names `FILE_LIMIT_MS` (240,000) and sets it for the file (`vi.setConfig`), with the
+  file's longest test of the whole run in its comment; `BY_HAND_MS`, `OVER_RIDE_MS` and formation.share's
+  `LIMIT` are that number. The files: tests/sim/boss/lords/ monarch-cards, monarch-fight, archon-cards,
+  archon-fight, queen-cards, queen-fight, sovereign-cards, sovereign-fight, over-ride-late, m9-late,
+  march-late, sound-rows-late, ride-la5-10, ride-la6-10, ride-la7-10, ride-la8-10 (.test.ts);
+  tests/sim/enemies/ glamour.test.ts, formation.test.ts, formation.share.test.ts.
+- NOT MINE, said and not touched: the rides of ride-la5-10 to ride-la8-10 are the first lords' agent's suite
+  (ride-suite.ts), which names `RIDE_MS` 60,000 for each of its tests itself; a test's own limit stands before
+  the file's, so those rides keep 60,000 until that file moves. MEASURED in the whole run below: the longest
+  of them took 7,461 ms (ride-la7-10). The same for lord-suite.ts.
+- The nearest to a limit, MEASURED: archon-cards' "where the nearer axis of the phase's kind leaves no room to
+  answer ..." took 4,598 ms in the whole run below (4,267 ms in rev 15's, 4,194 ms in rev 14's); it has named
+  60,000 since Dec 3 and names 240,000 now.
+
+### MEASURED
+
+- REV 16's WHOLE `npm test`, on the scratch 80b776bb (never pushed: 410b337b merged with origin/trial/t38
+  aeaaa6a4), niced, 2:14:46 to 2:39:31 AM MT: exit 0; 865 files, 12,933 tests: 12,873 passed, 0 failed,
+  51 skipped, 9 todo. NOT ALONE, and said so by the lead's rule (2): in its first six minutes I read files
+  beside it (greps of test files and `git show` of the enemies' agent's branch, each under a second; no test,
+  no build, no tsc). The run alone is this rev's, below; this one stands here as it is and is not handed in.
+- This rev's tree (2:41 to 2:43 AM MT, alone): `npx tsc --noEmit -p .` exit 0; `npx vitest run
+  tests/sim/boss/lords tests/sim/enemies/glamour.test.ts tests/sim/enemies/formation.test.ts
+  tests/sim/enemies/formation.share.test.ts`: 61 files, 953 tests: 952 passed, 0 failed, 0 skipped, 1 todo.
+- Rev 16's wider folders (tests/sim/boss, tests/sim/integration, tests/scenes, tests/ui,
+  tests/tools/gate2.test.ts, tests/sound/pairing.test.ts; on 410b337b, 2:02 to 2:10 AM MT, alone): 330 files,
+  4,617 tests: 4,567 passed, 0 failed, 42 skipped, 8 todo.
+- This rev's whole `npm test` and build: on the scratch, alone, after this push; the count is in the next
+  entry and in the hand-in mail.
+
+### PICKS
+
+1. to 19. `FILE_LIMIT_MS` in each of the nineteen files: the least the lead's rule names for a test that rides
+   the real loop; the ride's time stands in each file's comment.
+
+### NOT DONE
+
+- As rev 16. O548: the enemies' agent's `LandRule.keep` stands on agent/enemies-t39 2bc03b77 (its mail of
+  2:13 AM MT; "a candidate for t39, NOT handed in; it stands on the walls' rev"). Glamour's side is built on
+  it when it is on main: the key does not compile before.
+
 ## LORD 5-8 rev 16 (on agent/land-rules-78), Dec 4, 2026, 2:01 AM MT: the mark of Glass Faults' two arms (O822, the rest); rev 15's whole count; O762 measured
 
 A candidate for t39 (the lead's mail of 1:53 AM MT), on rev 15 (1ffa7491, in t38 as it is). One file of src

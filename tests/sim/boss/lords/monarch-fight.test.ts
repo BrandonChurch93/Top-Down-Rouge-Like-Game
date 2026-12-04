@@ -1,12 +1,24 @@
 // The Ashen Monarch's fight as a whole (game-plan/ENEMIES-lords.md l.461 to l.471): the tests every lord is
 // put to (lord-suite.ts), with a rider who answers his cards by riding, at his plain speed, to the nearest
 // place the plan counts as safe.
+import { vi } from 'vitest';
 import type { AnyShape, Enemy, Vec } from '../../../../src/sim/contract/index';
 import type { LordOwn } from '../../../../src/sim/boss/lords/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
 import { hazards, kit, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lordSuite } from './lord-suite';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 54 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** The fineness of the rider's search for a place: a fineness of the test, no number of the game. */
 const SPOKES = 48;

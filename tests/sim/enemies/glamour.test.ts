@@ -3,7 +3,7 @@
 // Glamour Changeling, its pops and its ends, and the step to it, played in the real module. Every number is
 // read from the data: the card's measures, the settings, the bodies' own cards. A weapon's touch on the
 // copy is not built and has no test here.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, enemyCards, soundTriggerLines, soundTriggers } from '../../../src/data/index';
@@ -15,6 +15,17 @@ import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads'
 import { onRuleLand } from '../../../src/sim/enemies/ruleland';
 import { bodiesOf, makeBed } from './driver';
 import type { Bed } from './driver';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 50 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
 const LAND = 'LA7';

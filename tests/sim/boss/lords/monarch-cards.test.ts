@@ -2,7 +2,7 @@
 // warning to its strike and its recovery (game-plan/ENEMIES-lords.md l.473 to l.548). What a test expects is
 // the plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside,
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that monarch.ts names.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
@@ -10,6 +10,17 @@ import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, o
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
 import { take } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 40 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const A1 = 'A1. Furnace Lance, The Ashen Monarch';
 const A2 = 'A2. Iron Thurible, The Ashen Monarch';

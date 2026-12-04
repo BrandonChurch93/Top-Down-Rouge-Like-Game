@@ -1,6 +1,7 @@
 // The Gloaming Queen's fight as a whole (game-plan/ENEMIES-lords.md l.550 to l.560): the tests every lord is
 // put to (lord-suite.ts), with a rider who answers her cards by riding, at his plain speed, to the nearest
 // place the plan counts as safe.
+import { vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AnyShape, Enemy, Vec } from '../../../../src/sim/contract/index';
@@ -10,6 +11,17 @@ import { hazards, kit, lordBody, rideTo } from './helpers';
 import type { LordFixture } from './helpers';
 import { held, lordSuite } from './lord-suite';
 import { LORDS_FILE, NUM, ROOT } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 251 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** The fineness of the rider's search for a place: a fineness of the test, no number of the game. */
 const SPOKES = 48;
