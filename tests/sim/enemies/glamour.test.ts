@@ -4,7 +4,7 @@
 // read from the data: the card's measures, the settings, the bodies' own cards. A weapon's touch on the
 // copy is not built and has no test here.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
+import { CLOCKWISE, addHazard, shapeBox, shapeHoled, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, enemyCards, soundTriggerLines, soundTriggers } from '../../../src/data/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
@@ -581,6 +581,33 @@ describe('Fae Glamour: what pops the copy and what ends it', () => {
       expect(standing(bed), name).toHaveLength(0);
       expect(glamourStage(e), name).toBe('over');
     }
+  });
+
+  // CONTRACT 3C (src/sim/contract/shapes.ts, touchesHoled; LA7-gloaming-glade.md l.53, l.54): a warning with
+  // a hole. The floor inside the hole is clear, so a copy whose whole disk lies in it stands on no warning;
+  // a copy with any part over the hole's edge is on it. Laid by the test's hand: the hazard's shape is
+  // written through `Hazard['shape']`, which takes a shape with a hole once the contract's word is flipped.
+  it('reads a warning with a hole by the contract\'s rule: the copy stands wholly inside the hole and ends across its edge (l.594)', () => {
+    const never = Number.MAX_SAFE_INTEGER;
+    const warn = (bed: Bed, h: Hazard, holeFromX: number): void => {
+      const v = bed.state.view;
+      const of = { kind: 'circle' as const, x: at(h).x, y: at(h).y, r: v.w + v.h };
+      const shape = shapeHoled(of, shapeBox(holeFromX, at(h).y, at(h).x + v.w, at(h).y, v.h)) as unknown as Hazard['shape'];
+      addHazard(bed.state, { ownerId: -1, owner: 'enemies', attack: 'a mark', class: 'Hit', phase: 'tell', shape, liveAt: never, endAt: never, once: true, raw: 0, own: {} });
+    };
+    // The hole's end runs through the copy's middle: half the copy is over the edge.
+    const across = whole();
+    warn(across.bed, across.h, at(across.h).x);
+    for (let i = 0; i < appearTicks(across.bed) && across.h.phase !== 'spent'; i++) across.bed.step(1);
+    expect(across.h.phase).toBe('spent');
+    expect(across.h.own['out']).toBe('end');
+    expect(glamourStage(across.e)).toBe('over');
+    // The hole spans the view to both sides of the copy: the whole copy is in it.
+    const within = whole();
+    warn(within.bed, within.h, at(within.h).x - within.bed.state.view.w);
+    for (let i = 0; i < appearTicks(within.bed); i++) within.bed.step(1);
+    expect(within.h.phase).not.toBe('spent');
+    expect(glamourStage(within.e)).toBe('copy');
   });
 
   it('ends harmlessly where the floor ends (l.594)', () => {

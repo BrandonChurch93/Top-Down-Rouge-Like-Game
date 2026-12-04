@@ -2,6 +2,7 @@
 // put to (lord-suite.ts), with a rider who answers his cards by riding, at his plain speed, to the nearest
 // place the plan counts as safe.
 import { vi } from 'vitest';
+import { wholeOf } from '../../../../src/sim/contract/index';
 import type { AnyShape, Enemy, Vec } from '../../../../src/sim/contract/index';
 import type { LordOwn } from '../../../../src/sim/boss/lords/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
@@ -40,7 +41,8 @@ function answering(): (f: LordFixture, o: LordOwn, body: Enemy) => Vec | null {
     const now = `${o.phase}/${o.loop}/${o.slot}/${o.card}/${o.fallback}`;
     if (now !== key && o.step === 'tell') {
       key = now;
-      const marks: AnyShape[] = [...hazards(f).map((h) => h.shape), ...view(f).props.map((p) => p.shape)];
+      // PICK (CONTRACT 3C, wholeOf): he takes a hole for no shelter, which is wrong toward danger only; no lord lays one.
+      const marks: AnyShape[] = [...hazards(f).map((h) => wholeOf(h.shape)), ...view(f).props.map((p) => wholeOf(p.shape))];
       const safe = (p: Vec): boolean =>
         Math.hypot(p.x - ring.x, p.y - ring.y) <= ring.r - k.wayOutClearL / 2
         && Math.hypot(p.x - body.pos.x, p.y - body.pos.y) >= body.radius + k.wayOutClearL / 2

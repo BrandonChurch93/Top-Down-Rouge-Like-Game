@@ -3,8 +3,8 @@
 // the plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside,
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that monarch.ts names.
 import { describe, expect, it, vi } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
-import type { AnyShape, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import { addHazard, wholeOf } from '../../../../src/sim/contract/index';
+import type { Hazard, HazardShape, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
 import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, ticks, toPhase, until, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
@@ -77,20 +77,23 @@ const near = (list: Vec[], p: Vec): boolean => list.some((q) => away(q, p) < NEA
 const GRID = 96;
 const TURN_STEPS = 32;
 /** A mark turned about the ring's middle. */
-function turned(f: LordFixture, shape: AnyShape, by: number): Shape {
+function turned(f: LordFixture, shape: HazardShape, by: number): Shape {
   const ring = ringOf(f);
-  const s = shape as Shape & { kind: 'sector' };
+  // Its hole filled (CONTRACT 3C, wholeOf): this lord lays no shape with a hole, and the mark turned is a sector.
+  const s = wholeOf(shape) as Shape & { kind: 'sector' };
   const p = at(ring, Math.atan2(s.y - ring.y, s.x - ring.x) + by, away(s, ring));
   return { ...s, x: p.x, y: p.y, dir: s.dir + by };
 }
 /** True when some place inside the wall is boss_safe_gap_L / 2 clear of every one of the shapes (l.30), by a fine grid. */
-function room(f: LordFixture, shapes: AnyShape[]): boolean {
+function room(f: LordFixture, shapes: HazardShape[]): boolean {
+  // PICK (CONTRACT 3C, wholeOf): a hole is read as no room, which is wrong toward danger only; no lord lays one.
+  const wholes = shapes.map(wholeOf);
   const ring = ringOf(f);
   const k = kit(f);
   for (let i = 0; i <= GRID; i++) {
     for (let j = 0; j < GRID; j++) {
       const p = at(ring, (2 * Math.PI * j) / GRID, ((ring.r - k.wayOutClearL / 2) * i) / GRID);
-      if (shapes.every((s) => !inShape(s, p, k.safeGapL / 2))) return true;
+      if (wholes.every((s) => !inShape(s, p, k.safeGapL / 2))) return true;
     }
   }
   return false;

@@ -4,6 +4,7 @@
 import { vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { wholeOf } from '../../../../src/sim/contract/index';
 import type { AnyShape, Enemy, Vec } from '../../../../src/sim/contract/index';
 import type { LordOwn } from '../../../../src/sim/boss/lords/index';
 import { along, inShape, toWall } from '../../../../src/sim/boss/lords/geometry';
@@ -78,7 +79,8 @@ function answering(): (f: LordFixture, o: LordOwn, body: Enemy) => Vec | null {
     if (now !== key && o.step === 'tell') {
       key = now;
       // Her copies are no marks (l.578 "A copy has no collision and no damage"): he reads the marks alone.
-      const marks: AnyShape[] = hazards(f).map((h) => h.shape);
+      // PICK (CONTRACT 3C, wholeOf): he takes a hole for no shelter, which is wrong toward danger only; no lord lays one.
+      const marks: AnyShape[] = hazards(f).map((h) => wholeOf(h.shape));
       const safe = (p: Vec): boolean =>
         Math.hypot(p.x - ring.x, p.y - ring.y) <= ring.r - k.wayOutClearL / 2
         && Math.hypot(p.x - body.pos.x, p.y - body.pos.y) >= body.radius + k.wayOutClearL / 2

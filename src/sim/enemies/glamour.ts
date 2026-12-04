@@ -22,8 +22,8 @@
 // picture's and the sound's (the rule sends two words for the sound: the pop's, `pop` below, and the
 // step's, in `start`). The Huntsman of the Glade carries the rule as the named elite he is (l.601,
 // GLAMOUR_NAMED); his cards, and where they ask the rule's `start`, are the second hand's.
-import { CLOCKWISE, addHazard } from '../contract/index';
-import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { CLOCKWISE, addHazard, isHoled, touchesHoled } from '../contract/index';
+import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
@@ -174,10 +174,21 @@ function crowded(state: State, at: Vec, r: number, but: number): boolean {
   for (const h of state.hazards) {
     if (h.id === but || h.phase === 'spent') continue;
     if (h.own['hand'] === COPY) {
-      if (shapeTouches(h.shape, at, r)) return true;
-    } else if (h.effect === undefined && shapeTouches(h.shape, at, r)) return true;
+      if (meets(h.shape, at, r)) return true;
+    } else if (h.effect === undefined && meets(h.shape, at, r)) return true;
   }
   return false;
+}
+
+/**
+ * True when a disk meets a hazard's shape, a shape with a hole among them (CONTRACT 3C, shapes.ts).
+ * PICK (l.594 names "an existing danger edge" and no shape with a hole; LA7-gloaming-glade.md l.53, l.54:
+ * the floor in the hole is clear): the contract's one rule, touchesHoled, over the frame's own test of the
+ * whole. A copy whose whole disk lies in the hole stands on no warning; with any part over the hole's edge
+ * it is on it. To undo: the frame's test of `wholeOf(shape)`, which takes the hole for a warning too.
+ */
+function meets(shape: HazardShape, at: Vec, r: number): boolean {
+  return isHoled(shape) ? touchesHoled(shape, at.x, at.y, r, (whole) => shapeTouches(whole, at, r)) : shapeTouches(shape, at, r);
 }
 
 /** True when a disk may hold a copy: floor, in view, not on the rider, on no other copy and no danger mark. */
