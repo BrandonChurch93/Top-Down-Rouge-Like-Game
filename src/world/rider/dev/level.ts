@@ -11,7 +11,8 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { buildData, buildModules, createSim, viewOf } from '../../../sim/index';
-import type { InputEvent, ReplayFile, Sim } from '../../../sim/index';
+import { enemyById } from '../../../sim/index';
+import type { InputEvent, LevelId, ReplayFile, Sim } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
@@ -145,6 +146,72 @@ const riderLevel = {
     }
     return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), enemies: sim.state.enemies.length, hits: [...seen.hits], turns: [...seen.turns], halts: [...seen.halts], starts: [...seen.starts] };
   },
+  /**
+   * MY OWN RIDE into a lord's fight (no stored ride of this tree holds one): the start of the file with its
+   * level changed for `level` (a land's tenth), `keptAlive` on (src/sim/contract/types.ts l.118: a hit lands, is
+   * counted and is sent as it is, his health never falls under 1), and none of the file's inputs, which are
+   * another level's. The fight is begun as the lords' own test begins it (tests/sim/boss/lords/ride-suite.ts
+   * l.146 and l.147): the fights before the lord's said done, the wave clock put one tick before the lord's
+   * time, by hand, on the page's own state before the first step. Call after `load`.
+   */
+  lordStart(file: ReplayFile, level: string): { level: string; lordAtS: number; wave: number; sameData: boolean } {
+    const data = buildData();
+    const own = Math.abs(file.start.view.w / file.start.view.h - width / height) > SAME_SHAPE;
+    const start = { ...file.start, level: level as LevelId, keptAlive: true, firstRun: false, view: own ? viewOf(width / height, data) : file.start.view };
+    run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    inputs = new Map();
+    const row = data.level(level as LevelId);
+    const lordAt = row.fights.findIndex((f) => f.row.lord === true);
+    if (lordAt < 0) throw new Error(`no lord fights on ${level}`);
+    run.state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < lordAt);
+    run.state.clock.wave = run.ctx.ticks(row.fights[lordAt]!.atS) - 1;
+    played = 0;
+    steps = Number.MAX_SAFE_INTEGER;
+    stop = null;
+    seen.hits.length = 0; seen.turns.length = 0; seen.halts.length = 0; seen.starts.length = 0;
+    scene.reset();
+    scene.setReduceMotion(reduceScene);
+    return { level: levelId(run.state.meta.level), lordAtS: row.fights[lordAt]!.atS, wave: run.state.clock.wave, sameData: file.dataHash === data.hash };
+  },
+  /**
+   * That ride on, the stick never touched, until a hit of the lord's own lands on him (`lord` true) or of any
+   * other body (`lord` false), `limit` steps at most. A hand of cards is answered by its first card and a chest
+   * collected, each on the first step the rules take it, so that the world goes on. Answers the hit as the
+   * rules sent it and the tick his safety ends.
+   */
+  toHitBy(lord: boolean, limit: number): { step: number; found: boolean; tick: number; attack: string; by: string; safetyUntil: number; hp: number; end: string | null } {
+    const sim = need();
+    const stopAt = played + limit;
+    let found = false; let attack = ''; let by = '';
+    while (!found && played < stopAt && sim.state.run.end === null) {
+      const overlay = sim.state.run.overlay;
+      const due = overlay !== null && sim.state.run.gateTick >= overlay.inputFrom;
+      const given: InputEvent[] = !due ? [] : overlay.kind === 'hand' ? [{ type: 'pick', position: 0 } as InputEvent]
+        : overlay.kind === 'chest' ? [{ type: 'prompt', prompt: 'chestCollect' } as InputEvent] : [];
+      const report = sim.step(given);
+      scene.tick(sim.state, report.events);
+      played += 1;
+      for (const e of report.events) {
+        if (e.type !== 'riderHit') continue;
+        seen.hits.push(played);
+        const body = e.from >= 0 ? enemyById(sim.state, e.from) : undefined;
+        const isLord = body !== undefined && body.form === 'boss' && body.hpClass === 'Lord';
+        if (isLord === lord) { found = true; attack = e.attack; by = body === undefined ? 'no body' : body.body; }
+      }
+    }
+    return { step: played, found, tick: sim.state.clock.tick, attack, by, safetyUntil: sim.state.rider.safetyUntil, hp: sim.state.rider.hp, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended') };
+  },
+  /** `n` steps of that ride with no input, the scene ticked with each (the world's ticks, no overlay standing). */
+  on(n: number): { tick: number; overlay: string | null; hits: number[] } {
+    const sim = need();
+    for (let i = 0; i < n; i++) {
+      const report = sim.step([]);
+      scene.tick(sim.state, report.events);
+      played += 1;
+      if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
+    }
+    return { tick: sim.state.clock.tick, overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind, hits: [...seen.hits] };
+  },
   /** Ride with a stop: the stick let go at the step `at`, the last steering before it given anew at `again` (see `stop`). Call after `load`, before the first step past `at`. */
   letGo(at: number, again: number): { at: number; again: number; steer: { x: number; y: number } | null } {
     let last: InputEvent | null = null;
@@ -266,6 +333,16 @@ const riderLevel = {
     const v = sim.state.view;
     const pxPerL = Math.max(width / v.w, height / v.h);
     return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + (sim.state.rider.pos.x - v.x) * pxPerL, y: height / 2 + (sim.state.rider.pos.y - v.y) * pxPerL, pxPerL } };
+  },
+  /** Who stands within `reach` L of the rider by the rules, nearest first: so a shape beside him on a picture can be named. */
+  near(reach: number): { tick: number; foes: { id: number; body: string; dx: number; dy: number; hp: number }[] } {
+    const sim = need();
+    const r = sim.state.rider.pos;
+    const foes = sim.state.enemies
+      .map((e) => ({ id: e.id, body: String(e.body), dx: e.pos.x - r.x, dy: e.pos.y - r.y, hp: e.hp }))
+      .filter((e) => Math.hypot(e.dx, e.dy) <= reach)
+      .sort((p, q) => Math.hypot(p.dx, p.dy) - Math.hypot(q.dx, q.dy));
+    return { tick: sim.state.clock.tick, foes };
   },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(alpha: number): string {

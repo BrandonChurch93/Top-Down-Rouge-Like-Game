@@ -13,6 +13,8 @@ level's own pixels, made by src/world/rider/dev/proof.mjs; the words on a sheet 
   end <step> "<words of the tree>"
       node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json --last 8,3   (the ticks round the end of the rise's safety)
       node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json [--reduce on]   (a ride whose start bought the Revive)
+  lord <step> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --lord LA1.10 --replay replays/la1-1-all-seed-0.json   (and again with --reduce on --flashing reduced)
   fall <step> "<words of the tree>"
       node src/world/rider/dev/proof.mjs --death <step> --ages 0,8,16,24,32,40,70,108     (a death by the rules; the scene says `down` and `sinceEnd`)
       or, on a tree whose scene says neither: --fall <step> --ages ...                    (the world stood still by the page's hand)
@@ -43,9 +45,29 @@ def kept(folder, which, step, w, h, lift=0, left=0):
     im = Image.open(os.path.join(ROOT, f'out/work/rider/hurt/{folder}/{which}/{step:05d}.png'))
     cx, cy = im.width // 2 - left, im.height // 2 - lift
     return im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2))
+# No new proof over 3,000,000 B a file (the lead's rule of Dec 3, 8:41 PM MT): a sheet whose PNG is larger is
+# written as a JPEG of the same pixels, at the best quality that stays under it.
+MOST = 3_000_000
+
+
 def save(sheet, words):
-    name = f'Dusk Knight - {words} - {sheet.width}x{sheet.height}.png'
-    sheet.save(os.path.join(HERE, 'proof', name))
+    import io
+    name = f'Dusk Knight - {words} - {sheet.width}x{sheet.height}'
+    buf = io.BytesIO()
+    sheet.save(buf, 'PNG', optimize=True)
+    kind = 'png'
+    if buf.tell() > MOST:
+        kind = 'jpg'
+        for q in range(95, 40, -1):
+            buf = io.BytesIO()
+            sheet.convert('RGB').save(buf, 'JPEG', quality=q, subsampling=0, optimize=True)
+            if buf.tell() <= MOST:
+                break
+        else:
+            raise SystemExit(f'{name}: no JPEG of it under {MOST} B')
+    with open(os.path.join(HERE, 'proof', f'{name}.{kind}'), 'wb') as f:
+        f.write(buf.getvalue())
+    return f'{name}.{kind}'
     print(name)
 
 if mode == 'flashing':
@@ -166,5 +188,112 @@ elif mode == 'end':
         sheet.paste(cut(f'rise-{t:05d}.png', BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, BAR + CH + BAR))
     bar(d, W, H - BAR, tree_words)
     save(sheet, f"Golden aura ends with the safety of a rise by the rules{' with Reduce Motion on' if reduce else ''}, own ride of {os.path.basename(fact['replay'])[:-5]} fallen at step {fact['prompt']['step']}")
+elif mode == 'lord':
+    # the hurt's outline after a lord's hit: out/work/rider/lord/ and lord-reduce/ of `proof.mjs --lord <level>` and the same with
+    # `--reduce on --flashing reduced` (the pair the app gives by itself: game-plan/GAME-PLAN-settings.md l.36 and l.96)
+    rows = []
+    for folder, words in (('lord', 'FULL MOTION, Flashing on'), ('lord-reduce', 'REDUCE MOTION ON, Flashing reduced')):
+        path = os.path.join(ROOT, 'out/work/rider', folder)
+        if os.path.exists(os.path.join(path, 'lord.json')): rows.append((path, words, json.load(open(os.path.join(path, 'lord.json')))))
+    fact = rows[0][2]
+    hit = fact['hits'][0]
+    if hit['step'] != at: sys.exit(f"the lord's hit is at step {hit['step']}, not {at}")
+    life = hit['life']
+    safe = round(settings['safety_after_hit_s']['value'] * hz)
+    grace = round(settings['lord_hit_grace_s']['value'] * hz)
+    flash = round(prose['flash_hit_pulse_s']['value'] * hz)
+    if life != grace: sys.exit(f"the safety of that hit is {life} ticks, lord_hit_grace_s is {grace}")
+    ticks = sorted({0, flash - 1, flash, flash * 2, life // 3, safe - 1, safe, safe + 1, life - 2, life - 1, life, life + 1})
+    large = [flash, safe, life - 1, life]
+    CW, CH, BIG, BW, BH, LIFT = 180, 180, 3, 180, 140, 30
+    W = max(CW * len(ticks), BW * BIG * len(large))
+    H = BAR + len(rows) * (BAR + CH) + len(rows) * (BAR + BH * BIG) + BAR
+    sheet, d = new(W, H)
+    def cut(path, f, t, w, h, lift):
+        r = f['hits'][0]['rider']
+        cx, cy = round(r['x']), round(r['y'])
+        im = Image.open(os.path.join(path, f'lord-{t:03d}.png')).convert('RGB')
+        return im.crop((cx - w // 2, cy - lift - h // 2, cx + w // 2, cy - lift + h // 2))
+    bar(d, W, 0, f"THE HURT'S OUTLINE AFTER A LORD'S HIT ({hit['attack']}): it lasts the safety that hit began, lord_hit_grace_s, {life} ticks, where another body's hit gives safety_after_hit_s, {safe} ticks. It stands on ticks {safe} and {life - 1} and is gone on tick {life}.")
+    y = BAR
+    for path, words, f in rows:
+        bar(d, W, y, f"{words}, 100 percent: ticks {', '.join(str(t) for t in ticks)} after the hit" + (" (one width from the hit to the safety's end)" if 'REDUCE' in words else " (widest at the hit, drawn in as the safety runs out)"))
+        for i, t in enumerate(ticks): sheet.paste(cut(path, f, t, CW, CH, LIFT), (i * CW, y + BAR))
+        y += BAR + CH
+    for path, words, f in rows:
+        bar(d, W, y, f"{words}, {BIG}00 percent: ticks {', '.join(str(t) for t in large)}")
+        for i, t in enumerate(large): sheet.paste(cut(path, f, t, BW, BH, 20).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, y + BAR))
+        y += BAR + BH * BIG
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f"Hurt outline after a lord's hit lasts the lord's own safety, own ride of {fact['start']['level']} begun at its lord, hit at step {at}")
+elif mode in ('windows-rise', 'windows-fall'):
+    # the three other judged windows (config/showcase.json): out/work/rider/revive-<key>/ of `proof.mjs --revive <step> --last 3,1 --on yes
+    # --window <key>` and out/work/rider/fall-<key>/ of `proof.mjs --death <step> --ages ... --window <key>`; each window rides its own
+    # ride (its own field), so the steps differ a window. <step> here is the step the stick was let go at.
+    cfg = json.load(open(os.path.join(ROOT, 'config/showcase.json')))['windows']
+    keys = [k for k in cfg if isinstance(cfg[k], dict) and k != 'wide']
+    rise = mode == 'windows-rise'
+    facts = {k: json.load(open(os.path.join(ROOT, f"out/work/rider/{'revive' if rise else 'fall'}-{k}", 'revive.json' if rise else 'fall.json'))) for k in keys}
+    def shot(k, name):
+        return Image.open(os.path.join(ROOT, f"out/work/rider/{'revive' if rise else 'fall'}-{k}", name)).convert('RGB')
+    def cut(im, cx, cy, w, h):
+        return im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2))
+    if rise:
+        CW, CH, BIG, BW, BH, LIFT = 300, 260, 2, 200, 180, 40
+        f0 = facts[keys[0]]
+        life = f0['life']
+        ticks = [t for t in f0['riseTicks'] if t not in f0['lastTicks'] or t in (life - 1, life)]
+        ticks = ticks[:2] + ticks[3:5] + ticks[-3:]   # the sheet's own choice of the ticks pictured, so that each is cut at a size that holds him whole
+        W = CW * (1 + len(ticks))
+        large = [ticks[len(ticks) // 2], life - 1]
+        H = BAR + len(keys) * (BAR + CH) + BAR + BH * BIG + BAR
+        sheet, d = new(W, H)
+        bar(d, W, 0, f"THE REVIVE PROMPT AND THE RISE BY THE RULES IN THE THREE OTHER WINDOWS, 100 percent of each: under the prompt at step {f0['promptAges'][-1]} of the gate, then the world's ticks {', '.join(str(t) for t in ticks)} after the rise (the last: the safety's end).")
+        y = BAR
+        for k in keys:
+            f = facts[k]
+            if f['life'] != life: sys.exit(f'{k}: another length of the safety')
+            def where(name, lift=LIFT):
+                r = f['riders'][name[:-4]]
+                return round(r['x']), round(r['y']) - lift
+            bar(d, W, y, f"{cfg[k]['name']}, {f['width']}x{f['height']}: its own ride (its own field); the prompt at step {f['prompt']['step']}, tick {f['prompt']['tick']}; risen at tick {f['rise']['tick']}, the safety until {f['rise']['safetyUntil']}; he rides on from the rise.")
+            name = f"prompt-{f['promptAges'][-1]:05d}.png"
+            sheet.paste(cut(shot(k, name), *where(name), CW, CH), (0, y + BAR))
+            for i, t in enumerate(ticks): sheet.paste(cut(shot(k, f'rise-{t:05d}.png'), *where(f'rise-{t:05d}.png'), CW, CH), ((i + 1) * CW, y + BAR))
+            y += BAR + CH
+        bar(d, W, y, f"{BIG}00 percent: ticks {large[0]} and {large[1]} after the rise, in the order {', '.join(cfg[k]['name'] for k in keys)}. The bursts, rings, cones and numbers are the effects' and the screens'.")
+        n = 0
+        for t in large:
+            for k in keys:
+                f = facts[k]
+                r = f['riders'][f'rise-{t:05d}']
+                sheet.paste(cut(shot(k, f'rise-{t:05d}.png'), round(r['x']), round(r['y']) - LIFT, BW, BH).resize((BW * BIG, BH * BIG), Image.NEAREST), (n * BW * BIG, y + BAR))
+                n += 1
+        bar(d, W, H - BAR, tree_words)
+        save(sheet, f"Revive prompt and rise by the rules in the three other windows, own rides of {os.path.basename(f0['replay'])[:-5]} with the stick let go at step {at}")
+    else:
+        # the cut is said in L and made at each window's own pixels a L (the sheet's own measures, none of the game's): he and the
+        # rearing horse whole, the knight where he is thrown
+        WIDE_L, TALL_L, LEFT_L, LIFT_L = 5.8, 3.6, 0, 0.86   # about him: he is thrown behind the horse, to the left or to the right by its facing
+        f0 = facts[keys[0]]
+        death = round(f0['deathTicks'])
+        ages = [a for i, a in enumerate(f0['ages']) if i not in (2, 4, 6)]   # the sheet's own choice of the ticks pictured
+        px = max(f['rider']['pxPerL'] for f in facts.values())
+        CW, CH = round(WIDE_L * px), round(TALL_L * px)
+        W = CW * len(ages)
+        H = BAR + len(keys) * (BAR + CH) + BAR
+        sheet, d = new(W, H)
+        bar(d, W, 0, f"THE FALL IN THE THREE OTHER WINDOWS, A WORKING PICTURE, 100 percent of each: the horse rears, the knight is thrown and lies. Ticks since the end {', '.join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still.")
+        y = BAR
+        for k in keys:
+            f = facts[k]
+            if any(a not in f['ages'] for a in ages): sys.exit(f'{k}: other ages')
+            p = f['rider']['pxPerL']
+            cx, cy = round(f['rider']['x'] - LEFT_L * p), round(f['rider']['y'] - LIFT_L * p)
+            bar(d, W, y, f"{cfg[k]['name']}, {cfg[k]['width']}x{cfg[k]['height']}, {p:.1f} px a L: its own ride (its own field), ended by the route {f['endRoute']} at step {f['step']}.")
+            for i, age in enumerate(ages): sheet.paste(cut(shot(k, f'{age:05d}.png'), cx, cy, CW, CH), (i * CW, y + BAR))
+            y += BAR + CH
+        bar(d, W, H - BAR, tree_words)
+        save(sheet, f"Knight falls in the death moment in the three other windows, a working picture, own rides of {os.path.basename(f0['replay'])[:-5]} with the stick let go at step {at}")
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall <step> "<words of the tree>"')

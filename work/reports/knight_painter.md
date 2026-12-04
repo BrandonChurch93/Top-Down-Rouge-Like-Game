@@ -1,5 +1,56 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 17 (the lead's mails of 5:46, 8:26 and 10:15 PM MT: O366, O365; the three other windows of rise and fall; the rise's clip; main 36e6bd11 merged; a new branch, agent/world-rider-17)
+
+Start: 2:32 AM MT (the lead's mail). Written at 10:40 PM MT, 1208 minutes since the start, of which about 201 I stood still (as in RIDER 10) and about 85 more from 8:50 to 10:15 PM MT, waiting for the landed main with f0f4562f pushed and not handed in. Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture for the pack, no new key, no change of `rig.json`, no line of `src/world/rider/index.ts` changed. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- A NEW BRANCH, `agent/world-rider-17`, begun at 1222736e as the lead orders (10:15 PM MT): the landed main 36e6bd11 merged in (d2dd3332; a merge, no rebase, no force; no conflict), then 609c42fd. `agent/world-rider` keeps its tip f0f4562f on origin and is merged nowhere: it holds a film of 12,538,032 B and two PNG sheets over 3,000,000 B, against the lead's rule of 8:41 PM MT. MY FAULT, two: I pushed those without having that rule in hand, and I sent no hand-in mail of 1222736e (I held it for the landed main).
+- 609c42fd: f0f4562f's text files brought over by path (`RECIPE.md`, `moment-proof.py`, `dev/level.ts`, `dev/proof.mjs`); the two three-window sheets as JPEGs of the same pixels (quality 95; 2,135,379 B and 2,355,426 B); no film in the tree. `proof.mjs` now writes every clip under `out/work/rider/film/`, untracked; `moment-proof.py` writes a JPEG where a sheet's PNG would be over 3,000,000 B.
+- O366 (1222736e), THE OUTLINE AFTER A LORD'S HIT, on a ride of my own by the real rules: a test and a sheet. `tests/world/rider/lord-hit.test.ts`: LA1.10 begun at its lord as `tests/sim/boss/lords/ride-suite.ts` l.146 to l.147 does, `keptAlive`, seed 20261202; Castellan Vane's Gate Sweep lands at step 312; the scene's own item says `endAt` = the hit's tick + `lord_hit_grace_s` (45 ticks at 60 a second, not the 30 of `safety_after_hit_s`), and the painter's outline stands to the tick before it and is gone on it. The sheet shows both forms: full motion with Flashing on, and Reduce Motion on with Flashing reduced (the steady line). The row's other half, the steady form in a picture, was done on main with RIDER 12 and 13.
+- O365: the sheet made anew is done (RIDER 10, on main). What is left of the row is the fault I named there: four turns 3 ticks apart read as a flicker. It waits on Brandon's eye; nothing built.
+- THE THREE OTHER WINDOWS, the rise: one sheet, a row a window (iPad, upright phone, sideways phone), each its own ride, since the field is the window's. The aura stands on tick 118 after the rise and is gone on 119 in all three.
+- THE THREE OTHER WINDOWS, the fall: one sheet, a row a window, each its own ride; knight and horse whole in every row; the working picture as in the wide window.
+- THE RISE AT PLAY SPEED, a clip, the wide window, NOT COMMITTED (it lies under `out/`, and goes to the lead by mail): four seconds at the rules' 60 a second: a second under the prompt, the rise, its whole safety, a second more. Looked at as 12 pictures of it at full size before it was kept.
+- The proof page: `proof.mjs --lord <level>`, `--window <key>` for `--revive` and `--death`, `--film <lead>,<tail>` for `--revive`, `--near <L>` (who stands by him by the rules); `riderLevel.lordStart`, `toHitBy`, `on`, `near`; `moment-proof.py lord`, `windows-rise`, `windows-fall`. All under `src/world/rider/dev/` and `assets-src/rider/`.
+
+### Pictures (in `assets-src/rider/proof/` but for the clip; each made on agent/world-rider over main 7a5b39ce, the committed pack, the same data set; none made anew on main 36e6bd11)
+
+- `Dusk Knight - Hurt outline after a lord's hit lasts the lord's own safety, own ride of LA1.10 begun at its lord, hit at step 312 - 2160x1380.png`
+- `Dusk Knight - Revive prompt and rise by the rules in the three other windows, own rides of la1-1-all-seed-0 with the stick let go at step 600 - 2400x1320.jpg`
+- `Dusk Knight - Knight falls in the death moment in the three other windows, a working picture, own rides of la1-1-none-seed-0 with the stick let go at step 4410 - 2855x1215.jpg`
+- Not in the tree: `out/work/rider/film/Dusk Knight - Knight rises by the rules at play speed, own ride of la1-1-all-seed-0 fallen at step 9190 - 1920x1080.mp4` (12,538,032 B)
+
+### MEASURED
+
+- MEASURED, the whole run, niced (`nice -n 15`), alone of mine, beside trial t37, in a thrown-away worktree of 609c42fd (main 36e6bd11 merged; its `assets-src` this clone's by a link): `npm run art` exit 0, no file under `public/` or `src/` changed by it; `npm test`: 776 files, 776 passed, 0 failed, 0 skipped; tests 11,683 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,744); exit 0; 10:18 to 10:40 PM MT. `npm run build` exit 0. Nothing of `public/assets/` nor of `src/world/sheets/packs.json` differs from main 36e6bd11 on this branch. The commit after 609c42fd holds this report alone.
+- MEASURED in the clone on 609c42fd: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 9 files, 9 passed, 0 failed, 0 skipped; tests 70 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0.
+- MEASURED, one red control on the tree that became 1222736e, put back after: `momentOf` not handing on the item's `endAt`: `tests/world/rider/lord-hit.test.ts` 1 failed.
+- MEASURED from the page, the rides: the lord's hit at step 312, tick 312, the safety until 357. The rise: iPad, the prompt at step 10289, tick 6340, risen 6341, the safety until 6460; upright phone, 10200, 6397, 6398, 6517; sideways phone, 10352, 6394, 6395, 6514; the wide window on this tree, the prompt at step 9190, risen at tick 6303, until 6422 (step 9148 on trial/t34, the sheets of RIDER 14). The fall: the death at step 8681 (iPad), 7311 (upright phone), 7420 (sideways phone). `sameData` true on each.
+- MEASURED (`--near 2`, the upright phone's ride): `enemy_la1_ironclad_captain` stands on the knight's very place under the prompt and 0.35 L to his left on tick 2 after the rise, its health 130.1 on tick 0 and 113.3 on tick 2.
+- Not measured: any picture on main 36e6bd11 (the rides' steps above are of main 7a5b39ce); who the white shape of the clip's ride is; the windows of the lord's hit other than the wide one.
+
+### PICKS (none new in the game's code; lines in `index.ts` as named under RIDER 14 and 15)
+
+- The proof page's own (no rule of the game): the lord's ride is begun at its lord by hand as the riders' own suite does (`src/world/rider/dev/level.ts`, `lordStart`; `tests/sim/boss/lords/ride-suite.ts` l.146 to l.147); the lord and his ring on that sheet are the scene's stand-ins.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; the whole list in `assets-src/rider/RECIPE.md`)
+
+- The rise, every window and the clip: on its first ticks a flat white shape stands against the horse's forehand. It is the foe who stood on him, white by a hit, and not the painter's; at the game's size it reads as the horse gone white (one thing reads as another). The rise's burst covers his head and lance on its first ticks (the effects').
+- The aura's end on one tick (flicker or pop), the same in every window; no fade built (the lead's word of 4:24 PM MT).
+- The fall, every window: the white figure first, then at once the thrown pose (flicker or pop); the effects' cone and the gems lie over and round him through the moment.
+- The lord's hit: for the flash's ticks the pale line lies round a pale shape (one thing reads as another), as after any hit; the lord and his ring are stand-ins (empty or unfinished area; the sheets').
+
+### NOT DONE
+
+- No fade of the aura's end; nothing for O365's flicker; (d), the fatter flash, left as in RIDER 12.
+- The lord's hit in the three other windows.
+
+### QUESTIONS
+
+- A foe stands on the knight's very place under the prompt and is the white shape beside him as he rises. Whose is it to part them, the rules' (a push at the rise) or the sheets' (no white on a foe under his aura)? My pick: the lead names the owner; I change nothing.
+
 ## Dec 3, 2026, RIDER 15 (the lead's mail of 5:19 PM MT: main fc03d98d merged; the last cast out)
 
 Start: 2:32 AM MT (the lead's mail). Written at 5:41 PM MT, 909 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture, no new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
