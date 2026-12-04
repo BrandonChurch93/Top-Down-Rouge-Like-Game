@@ -33,7 +33,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `stubs.ts` | A stub of every module and `stubModules()` |
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
 | `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `solidTouch`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
-| `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`) |
+| `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`), `cutFrom` (the same reading from a place that is no hazard's centre) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
 
@@ -706,7 +706,32 @@ What is new, all additive (absent = as before; no run moves; a state with no suc
 - `clipCentre(shape)`: a circle's or a ring's own `x`, `y` (the lead's pick, named to the manager: the point the wall shadows from is the shape's centre), and a sector's own origin `x`, `y` (the manager's BUILD-36A of 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc is cut from the planted staff's place, one point for the whole tell and the pulse, and the veteran's second wedge from the same staff); `null` for a capsule and a box, for which no word names a centre. The key on such a shape cuts nothing and reads as no key (a PICK in `clip.ts`).
 - The guard `clipStrays(hazard)`: true for a word that is not of the list, or the key on a shape with no centre. `isHazardClip(word)` is the guard of the word alone. A maker's test asks `clipStrays` of every hazard it lays with the key.
 - Edges, as `firstHit` reads them: a centre that stands inside a wall is cut from every place; a place inside a wall's own body is cut; a line that runs exactly along a wall's edge is at the mercy of the rounding.
+- `cutFrom(walls, x0, y0, x, y)` (Dec 3, 2026, 8:50 PM MT; the weapons' ask, the lead's O19): the same line of no width from a place to a place, for an area that is no `Hazard` (a mutation's pulse, breath, trail). `clipCuts` calls it itself from the hazard's centre, so there is one reading. The solids handed are the caller's (`clipWalls(state)` is the walls alone); the origin of an area is the caller's too (`clipCentre` gives none for a capsule or a box). Held by `tests/sim/contract/clip-from.test.ts` (7 tests, red first: 7 of 7 failed with no such function).
 
 Who does what: the rider reads it in step 10 and in the way out (red tests first: behind a wall inside a clipped disk, not hurt and no danger; behind a pillar, hurt; no key, as before); the scene cuts the picture by the same reading; the elites write the key on Belly Belch, Ashen Finality and Closing Rim Echo once it is on main. Until the rider's rev lands, a hazard with the key hurts as one without it.
 
 How it is held: `tests/sim/contract/clip.test.ts` (16 tests; the sector's is the sixteenth, red first): the one word and the type; no key cuts nothing and hashes as before, and the real rider behind a wall inside a disk with no key is hurt; a wall cuts and no other class of solid does, a barrier among them; the places before, beside and behind a wall; a ring from its middle; a sector from its origin, opening toward the wall and away from it; the line's no width; a grid of places against the distance from four round walls to the line, worked in the test; the guard on every kind of shape.
+
+### `BossFight.stronger` (Dec 3, 2026, 8:55 PM MT; OWED O722, the lead's yes of 8:33 PM MT)
+
+The plan: game-plan/ENEMIES-bosses.md l.202 "From level 5 of a land on, a boss may come back in its stronger form", l.96 (the word Dread before its name); GAME-PLAN-systems.md l.521 (LR65: a stronger boss form is a further picture inside the body's Bestiary entry). The rules' contract did not say it: the boss kept it in its own `own.strong`, and the event `bossWarning` says `dread` once.
+
+- `BossFight.stronger?: true`: the key alone, cut from CONTRACT 4's list. Absent = the plain form; never `false`. The boss module writes it where the fight is made (its file, its rev, red first). The scene reads it for `WorldItem.picture` (src/contracts/world.ts).
+- It is hashed with the fight (the hash takes the fight whole): a stronger form's fight hashes anew once the boss writes the key. STATED: no stored ride holds such a fight (the three of replays/ and the four of judged/ start level LA1.1; the first stronger form is level 5, ENEMIES-bosses.md l.916).
+- Held by `tests/sim/contract/boss-stronger.test.ts` (2 tests; red first by tsc: five errors TS2339 with no such key).
+
+### The door that moves the knight (Dec 3, 2026, 10:45 PM MT; OWED O885)
+
+The plan: game-plan/boss-cards/LA7-gloaming-glade.md l.80 (Follow Her Through, itself a PROPOSAL), l.82 ("he comes out of the far arch 0.25 s later, 1.0 L behind her ... Nothing can hurt the knight for `courtier.arch_arrival_grace_s` = 0.4 s after he comes out"), l.84 (the check made again at the entry). The rider's module had no door by which another module moves him. Ordered by the lead (9:02 PM MT), ruled by him (10:33, 10:34, 10:39 PM MT), with the yes of the rider's agent and of the signs' agent.
+
+- `RiderCarry { to, at, safeUntil, by, source }` (`types.ts`): the place he comes out, fixed at the ask; the world tick he comes out; the world tick his safety ends; the asker's body; the data's word of the move. No number of it is the contract's.
+- `Rider.carry?: RiderCarry & { from }` (`types.ts`): the carry that stands, written by the rider alone, from the ask until the tick `at`; dropped at a level's init and at a death. Absent hashes as before; present it is hashed whole and saved.
+- `RiderModule.carryFree?(state, ctx, ask)` (`modules.ts`): the pure probe. False where he is at zero health or under, where a carry stands, or where `to` is a place his own move of step 5 would not leave him at (a solid of the field, a wall of the map, outside a locked ring; by his body's circle). THE DOOR READS NO MARK and no body: the card's check of marks at his exit is the asker's, over the larger of his body's circle and his hurt circle, at the forming and again at the entry.
+- `RiderModule.carry?(state, ctx, ask)` (`modules.ts`): asks `carryFree` itself; on true alone it writes `rider.carry` and holds `rider.safetyUntil` at `ask.safeUntil` or later. While the carry stands nothing of his steering runs in step 5 (it writes `prev` = `pos` and no more: heading, speed, `vel` and facing stand as at the ask, and no event of his move comes of the wait); on the first tick at or past `at` it writes `pos` = `prev` = `to`, the view's centre and the rear hoof point, and takes the key off.
+- Three readings where the card is silent (the lead's): (a) nothing can hurt him while it stands; (b) he is at `from` for every other reader until the key is gone; (c) the camera follows by its own rule.
+- No event in this cut: a new event name is held whole by tsc in the sound's `tests/sound/events.ts` and by `EVENT_TYPES`, which the bots' tables print. `carryBegan` and `carryEnded` are a cut of their own, on the lead's order, when the rider sends them.
+- A stored ride records nothing new: the carry is made by the rules from the state alone.
+
+Who does what: the rider fills the two doors and step 5 (its file, its rev, red first); a boss's role asks them, read guarded, and moves nobody where the rider has neither; the scene draws nothing of him while the key stands.
+
+How it is held: `tests/sim/contract/carry.test.ts` (4 tests; red first by tsc: 28 errors with no such key, type or door): the key and the type; absent hashes as before, each field of a standing carry moves the hash, taken off the hash is back; a rider with neither door is read guarded and nothing is written; the doors' signatures.
