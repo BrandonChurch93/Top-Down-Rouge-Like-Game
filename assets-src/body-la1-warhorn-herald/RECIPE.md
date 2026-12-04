@@ -4,7 +4,7 @@ Kept by knight_painter (Q4), by the lead's mail of Dec 4, 2026, 9:28 AM MT (two 
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE: TAKE 2 OF THE WALK, its first sheet and its loop. The lead ruled take 1 at 9:56 AM MT: the walk is taken again with the horn low across his chest (`game-plan/ENEMIES-rosters.md` l.86), so that the Rally's wind-up has the lips to reach; take 1's figures stand as the model for his wind-up and strike. No key is cut, no `part.json` is offered and no code is written before the lead's word on take 2.
+STATE: HIS 23 KEYS ARE CUT (Dec 4, 2026, 10:23 to 10:31 AM MT): take 2 is his walk, a working look by the lead's yes of 10:30 AM; six more sheets, one take a sheet (`original/t1_idlehit.png`, `t1_arrival.png`, `t1_windup.png`, `t1_strike.png`, `t1_recovery.png`, `t1_death.png`), are cut by `cut-keys.py` into `keys/`, measured by `danger.py`, and `derive.py` made `edge/`, `flash/` and `marks.json`. The keys' sheet is in `proof/`. NOT YET IN THIS FILE: the six sheets' rows of the takes' table, their prompts and the keys' measures; they come with the next commit, and until then the sections below speak of the walk alone. `original/prompts.json` holds all eight prompts. No `part.json` is committed: `part.json.offer` goes to the bodies' builder.
 
 ## What is here
 
