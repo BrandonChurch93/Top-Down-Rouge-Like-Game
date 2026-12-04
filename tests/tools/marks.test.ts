@@ -8,11 +8,19 @@
 import { constants, createHash, generateKeyPairSync, sign as signBytes, type KeyObject } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BLOCK_CHUNK, BLOCK_PLACE, blocksOf, cborItem, jpegBlocks, jumbfBoxes, kindOf, markOf, pngChunks, readBlock, webpChunks } from '../../tools/lib/c2pa.mjs';
 import { hashLeavingOut, proofOf, SIGNATURES, toBeSigned } from '../../tools/lib/c2pa-proof.mjs';
 import { ENDINGS, LICENCE_NAME } from '../../src/app/doorways/rights.mjs';
 import { askOf, cells, check, coded, isPlainText, isTypeface, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const enc = new TextEncoder();
