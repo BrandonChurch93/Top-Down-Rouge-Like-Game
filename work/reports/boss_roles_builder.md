@@ -70,6 +70,31 @@ SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'o
 `Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
 said before. A signature never writes `Enemy.pose`.
 
+## AFTER THE SECOND SHA: taken; the list for the data's check (Dec 4, 2026, 4:02 PM MT)
+
+No line of src or tests moves in this commit: the report alone.
+
+- The lead, 3:53 PM MT: `514490eae011cdcd03edb4c56e9ecd4b98998f99` is TAKEN for the round after, in the
+  place of 8bc59882. Q1 YES (the Skylord out of the view says 'out'). Q2 YES (the Marksman's unseen leap
+  says no pose). The three new picks stand. STATED by the lead: the pipeline's DV42 (`bd54999a`) lays the
+  bounds on the five shares.
+- By his word I mailed the pipeline's builder at 4:01 PM MT the counts read as a loop's bound and the
+  divisors, one line each with its bound (by reading on 514490ea; none run at a bad value): the kit cards'
+  counts M1, M2, M3, R1, R2, W1 Tell, S3 Strike, Bo1 (whole, at least 1, finite); boss_helper_cap of each
+  role; the Runner cards' `.spill.pouches`, `.spill.coins` and every coins setting handed to its spill
+  (whole, at least 0, finite); `pouch`, `coin` above 0; speed_run, knight_ride_speed_L_s,
+  skylord.swoop.pace_L_per_s, R3's long_L, the Skylord cards' `.roll_len_L` (above 0, finite); every `_s`
+  read through ctx.ticks (at least 0, finite).
+- CORRECTION to the section below (THE ORDER OF 2:02 PM): `/ kit.helperCap` (bombardier.ts l.450) and
+  `/ kit.call.marks` (warlord.ts l.556) at 0 are NOT a fault: each stands inside a loop that runs no turn at
+  a count of 0, so nothing is divided. W1 Strike count (the guards) and Bo3 Tell count are safe at any value
+  (held under the cap; a slice of four). Two divisors that section did not name: `runner.ts` l.775
+  (R3's long_L) and `warlord.ts` l.846 (the Muster's pace, speed_run by the ride speed).
+- The weapons' builder, 3:59 PM MT (STATED): agent/weapons is `a56a07172d90f33886f0141fa74a9a9b7f28e912`
+  (8de7f819 + trial/t41 19c2c122 + one new test file); its one red is my l.172, which my sha moves.
+- The boss's builder, 3:46 PM MT (STATED): his union 9f79bf0c holds dd02a81e (Role.shut); no line of his
+  frame's files writes `Enemy.pose` on a body (the lords' files he did not read).
+
 ## THE SECOND SHA: the weapons' mend, the body's pose, the shares held, Role.shut (Dec 4, 2026, 3:44 PM MT)
 
 For the round after, by the lead's mails of 2:01, 2:02, 2:03, 2:39 and 2:56 PM MT. ONE sha: the hand-in
