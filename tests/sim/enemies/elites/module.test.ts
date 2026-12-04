@@ -9,6 +9,7 @@ import { sharedStatus } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { siteFree } from '../../../../src/sim/enemies/landrule';
+import { standOf } from '../../../../src/sim/rider/stand';
 import { addChill, addRot, addShock, freeze, hit, root, showStatuses, tickStatuses } from '../../../../src/sim/weapons/frame';
 import type { Fire, HitOptions } from '../../../../src/sim/weapons/frame';
 import { weapons } from '../../../../src/sim/weapons/index';
@@ -281,6 +282,17 @@ describe('the named elites in the real module', () => {
       expect(hazardsOf(bed, e).filter((h) => h.phase !== 'spent').length).toBe(0);
       const events = [...bed.events, ...bed.ctx.takeEvents()];
       expect(events.some((x) => x.type === 'enemyBeat' && x.beat === 'staffBroken')).toBe(false);
+    });
+
+    // "a stationary, targetable, non-solid breakable support prop (`Light` health class per `BALANCE.md`, zero
+    // contact damage, never blocks riding ...)" (ENEMIES-elites.md l.540). How a body stands against the
+    // rider's mount is the rider's reading (src/sim/rider/stand.ts, standOf; BALANCE-feel.md l.249, a small
+    // body yields and each one overlapped slows the knight; l.250, a Heavy or an Elite is slid round): the
+    // staff cannot yield, and what never blocks riding is no body to the mount, as a boss's part is none.
+    it('to the rider\'s mount it is no body: it never blocks riding, and the Caller that holds it stands as an elite does', () => {
+      const { bed, e, staff } = planted();
+      expect(standOf(bed.state, e)).toBe('heavy');
+      expect(standOf(bed.state, staff)).toBe('none');
     });
 
     // The manager's BUILD-57, point 4 (d): "THE PLANTED STAFF IS NEVER MOVED BY A PUSH: the plan calls it
