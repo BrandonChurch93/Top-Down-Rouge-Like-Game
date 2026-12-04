@@ -4,9 +4,10 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
-import { PACK, TILE_L, UNDER, floor } from './layout';
+import { PACK, TILE_L, UNDER, deckOf, floor } from './layout';
 import { paintSolids } from './solids';
 import { paintThings } from './things';
+import { groundOf } from './walls';
 
 const WHITE = 0xffffff;
 
@@ -27,7 +28,8 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   // `sink.quality` (src/contracts/world.ts) is absent until the app hands the player's option to the scene:
   // then the word the data starts with.
   const quality = sink.quality ?? settingWord('graphics_quality');
-  for (const p of floor(item.x, item.y, w, h, quality)) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
+  // A Bridge's deck (look.ts, DECK): told by the legal ground the item carries, where the scene hands it one.
+  for (const p of floor(item.x, item.y, w, h, quality, deckOf(groundOf(item)))) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
 };
 
 /**

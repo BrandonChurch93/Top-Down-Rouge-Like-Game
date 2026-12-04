@@ -27,7 +27,7 @@ import * as sceneKinds from '../../../../src/scenes/level/kinds';
 import type { LevelView } from '../../../../src/scenes/level/view';
 import { levelId } from '../../../../src/sim/contract/data';
 import type { WorldItem } from '../../../../src/contracts/world';
-import { ANY, enter, install, lookFor, packOf, paint } from '../../../../src/world/index';
+import { ANY, enter, install, lookFor, packOf, paint, register, unregister } from '../../../../src/world/index';
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudRowShare, hudTopShareOf } from '../../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../../src/ui/window-rule';
@@ -240,6 +240,32 @@ const wallsDev = {
     });
     const stood = await enter(pack, base);
     return { stood, wall: lookFor('solid', names.MAP_WALL, '') !== null };
+  },
+  /**
+   * A STAND-IN OF THIS PAGE for a fill the scene does not hold yet (the floors' ask of Dec 4, 2026, for
+   * kit/REQUESTS.md: the ground's item carries the legal ground as a wall's item does): from now the game's
+   * painter of this level's ground is handed its item with the state's own `field.bounds` on it, and nothing
+   * else of the item is changed. What it then lays is read back from the DRAWN picture alone. After `world`.
+   */
+  deck(): { ground: boolean; bounds: Bounds } {
+    const level = levelId(need().state.meta.level);
+    const land = level.split('.')[0] ?? '';
+    const game = lookFor('ground', land, '');
+    if (game !== null) paint(packOf(level), 'ground', land, ANY, (item, sink) => game({ ...item, bounds: need().state.field.bounds } as WorldItem, sink));
+    return { ground: game !== null, bounds: { ...ground() } };
+  },
+  /**
+   * The gates of the rules as the scene lists them at this picture (the scene's word of Dec 4, 2026, 10:13 AM MT:
+   * each an item of its own, kind `solid`, look `gate`): one picture is drawn with a painter of this page named
+   * for them that lays nothing and writes down what it was handed; then the register is as it was. Read only.
+   */
+  gatesListed(): { x: number; y: number; x2: number; y2: number; size: number; id: number }[] {
+    const before = lookFor('solid', 'gate', '');
+    const got: { x: number; y: number; x2: number; y2: number; size: number; id: number }[] = [];
+    register('solid', 'gate', ANY, (item) => { got.push({ x: item.x, y: item.y, x2: item.x2, y2: item.y2, size: item.size, id: item.id }); });
+    scene.draw(shown ?? need().state, 1);
+    if (before !== null) register('solid', 'gate', ANY, before); else unregister('solid', 'gate', ANY);
+    return got;
   },
   /** The view the next picture is drawn in (the held one, else the run's own): its middle and its size in L. Read only. */
   viewNow(): { x: number; y: number; w: number; h: number } {

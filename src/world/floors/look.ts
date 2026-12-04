@@ -60,6 +60,10 @@ export interface DecalKind {
    * 40 tiles a side).
    */
   readonly tries?: number;
+  /** The height of a cell, in L, where its cells are no squares (`cellL` is then their width). */
+  readonly cellHL?: number;
+  /** True: every other row of its cells lies half a cell on along x, as the courses of a paved way do. */
+  readonly bond?: boolean;
 }
 
 /**
@@ -72,6 +76,9 @@ export interface DecalKind {
  * at 0.7 the floor reads 0.299 to 0.329 earth, 0.127 to 0.145 dense, its dense earth (173, 135, 64).
  */
 const WEAR_ALPHA = 0.7;
+
+/** The paving of the field (its picks: the comment over DECALS). */
+const PAVING: DecalKind = { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 };
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -93,10 +100,26 @@ const WEAR_ALPHA = 0.7;
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
-  { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 },
+  PAVING,
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
+
+/**
+ * THE BRIDGE'S DECK (the lead's word of Dec 4, 2026, 10:00 AM MT, (b): "the kept floor with its paving laid denser
+ * on the Bridge's levels by script, no take"; the plan's Bridge is a way between two parapets, BALANCE-feel.md
+ * l.306). On a ground that is open along x and walled above and below, a kind named here lies by this row in
+ * every cell whose middle lies between the two walls, and its field's row lies there no more; a kind not
+ * named lies as on the field. The frames are the field's own: no new picture enters the pack.
+ * PICK: the paving in COURSES along the way, as a paved way is laid: a cell as wide as the widest group
+ * (2.46 L) and a little, as high as the highest (1.16 L) and a little, every other course half a cell on,
+ * each group anywhere in its own cell that keeps it inside it (so no group lies on another and none needs
+ * `apartL`), no thin stretches, each group over its patch of wear; `share` of the cells hold one, so that
+ * the deck is old and broken and grass stands in it.
+ */
+export const DECK: Readonly<Record<string, DecalKind>> = {
+  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.6, cellHL: 1.25, share: 0.86, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
+};
 
 /**
  * The share of the decals kept at each word of `graphics_quality` (GAME-PLAN-settings.md, line 41: it "scales
