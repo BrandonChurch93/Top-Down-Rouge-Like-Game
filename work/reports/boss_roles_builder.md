@@ -13,8 +13,8 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
-| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
-| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps`, `lays` (DOOR A1, below: asked every tick, answers `Ground[]`) |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
 solids that stand, the map's walls of `state.field.bounds`, the plan's feelers); `fleeStep(ring, r, rider,
@@ -32,7 +32,9 @@ what is laid there stands in the same place). `skip` (2e6d4144: a beat at a join
 what was about to begin, lays and plays nothing, and the loop goes on after what was left out on that
 tick). A stand's place (`before`, `staggers`, a BeatEnd's place) is brought to the nearest place inside the
 ring's wall (`standAt`, d5cc10ae). Of a `BeatMark`: `afterS` (the mark locks that long after the
-beat's first tick and fills to the tell's end).
+beat's first tick and fills to the tell's end); `lands` (a neutral `also` mark of `lines` or `rings` that
+tells ground to come: the lock counts it in its one way-out check). Of a `Ground`: `told` (laid live on
+the tick it is answered, only on a place told: HOOK 2, below).
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
@@ -44,6 +46,70 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## HOOK 2: SIGNS A's four cards and SIGNS B's four, with the doors `lays` and `Ground.told` (Dec 3, 2026, 11:30 PM MT), for t38
+
+Branch `agent/boss-2`; the code this section measures is 09d35ac88aba9cdbe96f1c921a26eb2b57c4843d. It holds
+hook 1 (4113fba0, below), SIGNS A's cards (agent/signs-a-cards 8b9546f5, then agent/signs-a-told cb15fb01
+and 09d35ac8, built on my tree) and SIGNS B's (agent/signs-b-cards 6379f9bc, then agent/signs-b-cards-b8
+ef0b98c0, built on my tree). The lead's rulings: 10:33 PM MT (two hook revs) and 11:02 PM MT (three limits).
+
+### What it holds
+
+- THE HAND (roles.ts): the Marksman holds Crank Wind, Thorn Stakes, Acid Backwash, Slag-Fused Groove and
+  Fixed Angles; the Bombardier holds Hold Still, Backdraft Bloom, False Moorings, Trample the Buds and Snag
+  the Chain. Each red first in roles-wired.test.ts (a file of the folder with no line of vi.mock).
+  Limit (a): `roles-table.test.ts` names the ten by their name on the land card (HELD), `roles-wired.test.ts`
+  by the maker rolesOn calls (MAKER). MEASURED, a mutant (Snag the Chain not handed): 5 red in the two files.
+  Limit (b): the hook turns nothing on; Fixed Angles is off by its own card until the data names its setting.
+- DOOR `lays` (SIGNS A's list, A1; LA3-blighted-mire.md, False Moorings), red 2ec3cb3e, mend 964a359f:
+  `lays?(state, ctx, fight, body): Ground[] | null` of `MarksmanSeams` and `BombardierSeams`, asked every
+  tick after the role's clocks; each ground is laid by the one layer of `beat.ts` (its tell, its check).
+- DOOR `Ground.told` (A3; LA2-blackwood-weald.md l.87 the cloud "from impact", LA3-blighted-mire.md l.59 the
+  disk that "goes live there on arrival"). First built 25f0bee7 with a test that asked neither thing the
+  lead named at 11:02 PM MT; then red first bebf6223, mend 67e0154c; then SIGNS A's fact of 11:09 PM MT
+  (the pool's neutral ring was drawn but not in the lock's check), red d644bc5e, mend 2507f548. As it
+  stands: told ground is laid live on the tick it is answered, with no tell of its own and no second check,
+  ONLY where each of its marks is, word for word (the same kind, the same numbers), an `also` mark the
+  signature answered at the lock of `lines` or `rings` that (1) was counted in that lock's one way-out
+  check (it hurts, or it says `lands`, or it is one of the attack's own marks), (2) stands yet (the role
+  takes its told marks away where it takes its neutral ones), (3) has stood the whole tell of that lock.
+  Else none is laid (BUILD-24: no strike with nothing drawn before it). The marks are kept in the role's
+  bag under `told` (`ToldMark`: shape, from, liveAt, counted), left out until a signature answers one, so
+  the plain kit's bag is bit for bit as it was; `BeatHost.told?(fight)` hands them to the layer.
+- The test's lines (the lead's ask, "cite its lines"): `tests/sim/boss/marksman.test.ts` l.1353 to l.1427
+  and `tests/sim/boss/bombardier.test.ts` l.1451 to l.1525, six rides each (told, elsewhere, wider, untold,
+  uncounted, early). The ground laid is the place told: l.1418 / l.1516 (`laid.shape` equals the disk
+  told), live on that tick l.1419-1420 / l.1517-1518. The mark stood there no less than the tell the card
+  gives the piece: l.1413-1414 / l.1511-1512 (it stood on every tick from the lock to the laying, and
+  that is no less than the kit tell with the first loop's extra, both read by name). Counted at the lock:
+  l.1405 / l.1503. Elsewhere, of another size, untold, shown but not counted, before the tell's end: none
+  laid, l.1407 / l.1505. Ground not told is as before (the test after it).
+- `tests/sound/owed.json`, limit (c): by the sound's own tool only (mine and SIGNS A's runs of it). Fell
+  since hook 1, MEASURED by `git diff 6bce425d 09d35ac8 -- tests/sound/owed.json`: B086, B087 (Thorn Stakes),
+  B094 (Backdraft Bloom), B134, B556 (False Moorings), B254 (Slag-Fused Groove), B302, B303 (Trample the
+  Buds), B376, B377, B378 (Snag the Chain). B437 moved a line within its list, no more.
+
+### MEASURED
+
+- 09d35ac8, the quick list alone (11:23 to 11:26 PM MT): tsc clean; 168 files, 167 passed, 1 failed
+  (beats.test.ts, the moment B643, until DV30 78c89596 is main); 3,007 passed, 10 skipped, 10 todo.
+- A preliminary whole run on the older 030d306a (11:00 to 11:23 PM MT, quick tests of mine beside it, so
+  it is no hand-in run): 787 files, 784 passed, 3 failed; 11,932 passed, 1 expected fail, 51 skipped, 11
+  todo; no worker killed. The three: B643; m9-roles.test.ts l.222 (the pool laid as a tell hazard in a
+  first loop; cured by `told` on the pool, cb15fb01 and 09d35ac8); marksman-la8.test.ts l.499 (the test's
+  own rider was carried with the sidestep; cured by SIGNS B's ef0b98c0).
+- NOT MEASURED on 09d35ac8: the whole run and the build. Both follow the landing of t37 (the lead's rule).
+
+### NOT DONE
+
+- Doors still owed: `Ground.mark` (SIGNS B: one mark word for all of a ground's marks is enough), `travels`
+  (B9), `ended` (A7), `drops` (Q2), `laid` (A4/B10), `Leap.outAt` and `leaps` answering `{ unseen: true }`
+  (B5), `keeps`, `from` (B4, B2), `twin`/`blasted` with `caught` (B1, B3), the word `raised?` of
+  `Frame.wayOut` in role.ts; SIGNS A's later asks (`group`, a mark that flies its line, `staggers` in the
+  blasted stand).
+- BUILD-37 9 (b), the Skylord held aloft as a flier is: after the contract's walls' seam.
+- The hot slab (t38, with SIGNS B).
 
 ## THE HOOK, LA1, with DOOR B8 (Dec 3, 2026, 10:59 PM MT), for t38
 
