@@ -4,7 +4,7 @@ Kept by bodies_builder (Q3). Newest take last within its piece. Every claim belo
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in each call. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
-STATE, Dec 4, 2026, 8:20 AM MT: THE LOOK ONLY. Two takes of the move sheet, each shown to the lead at the game's size before any sheet of keys (the lead's orders of 7:23, 7:27 and 8:04 AM MT: take 1 was ruled NOT his look as it stood, for the shield; take 2 was ordered; "no third without my word"). No key is cut, no `part.json`, nothing in a pack or in the game.
+STATE, Dec 4, 2026, 8:15 AM MT: THE LOOK ONLY. Two takes of the move sheet, each shown to the lead at the game's size before any sheet of keys (the lead's orders of 7:23, 7:27 and 8:04 AM MT: take 1 was ruled NOT his look as it stood, for the shield; take 2 was ordered; "no third without my word"). No key is cut, no `part.json`, nothing in a pack or in the game.
 
 ## The body in the plan
 
