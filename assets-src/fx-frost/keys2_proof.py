@@ -142,6 +142,7 @@ def frost():
     rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) LEGIBILITY: the far end of the fan and its two sides stand as a drawn line (the take\'s dark line, kept at half): the breath reads as a paper fan more than as air where the floor is pale. '
                     '(2) PLACE: the paint begins at the mean muzzle of the six gallop keys, the hit shape at the knight\'s place: a body between the knight\'s place and the muzzle, under the horse\'s neck, is frozen with no breath on it; and the first stage is short, so on its first tick it is almost only the fall. '
                     '(3) MOTION: the breath is seen an eighth of a second in every four: at the game\'s speed it is a flash, not a breath (the film beside this sheet). (4) ORDER: the breath lies over the bodies and a body in it is tinted cold though the rules froze nobody on this page. '
+                    '(5) ON THE PALEST FLOOR the breath is a faint blue film at the most 0.45 (the row above: the floor\'s mean light rises by 6 to 8 of 255): seen, but only just, and its drawn line is what carries it. '
                     'MY PICK: the keys stand as built; the time a breath is seen is asked of the lead with `keptUntil` (the painters read it from this rev on).', size=22))
     out = os.path.join(HERE, 'proof')
     finish(rows, out, 'Dusk Knight - The frost breath from the keys of take 2 as built stills of the game on the new rides the three stages right and left upright phone and wide 100 and 200 percent')
@@ -177,7 +178,7 @@ def palest(kind):
                 ch = d > 0
                 B, A = np.asarray(cut).astype(float), np.asarray(out).astype(float)
                 said.append(f'{title}, {stage}: over the {int(ch.sum())} px the breath changes, the floor\'s mean light {B[ch].mean():.0f} of 255, with the breath {A[ch].mean():.0f}; {float((d[ch] > SEEN).mean()) * 100:.0f} percent of them change by more than {SEEN} of 765')
-                cells.append(cell(about(out, ax + length * ppl / 2, ay, min(440, int((length + 1.2) * ppl)), 400), f'{title}: {stage}, the palest floor ({f["land"]})'))
+                cells.append(cell(about(out, ax + length * ppl / 2, ay, min(440, int((length + 1.2) * ppl)), 400), f'{title.split()[0]}: {stage}'))
         else:
             idx = json.load(open(os.path.join(HERE, '..', 'fx-pulse', 'pieces', 'index.json')))
             radius = setting('mutation_steel_ironclad')[1]
@@ -195,9 +196,9 @@ def palest(kind):
             ch = d > 0
             B, A = np.asarray(cut).astype(float), np.asarray(out).astype(float)
             said.append(f'{title}: over the {int(ch.sum())} px the pulse changes, the floor\'s mean light {B[ch].mean():.0f} of 255, with the pulse {A[ch].mean():.0f}; {float((d[ch] > SEEN).mean()) * 100:.0f} percent of them change by more than {SEEN} of 765')
-            cells.append(cell(about(out, ax, ay, 440, 440), f'{title}: the pulse, the palest floor ({f["land"]})'))
+            cells.append(cell(about(out, ax, ay, 440, 440), f'{title.split()[0]}: THE PULSE'))
     return row(f'ON THE PALEST FLOOR (BUILD-56: "must be seen on the palest floor (land 5)"). NOT STILLS OF THE GAME: that land is not built; no knight, no body. THE BUILT KEYS LAID BY THIS SCRIPT, whole, at the opacity the painter gives them 3 ticks in (t {t:.2f}'
-               + (', not turned' if kind != 'frost' else '') + f'), over a cut of the approved land picture (land and place STATED by the bodies\' painter, {L.RIM} of {L.BODIES_TREE}), at 100 percent, the game\'s size. MEASURED on the laid pictures, each not equal to its cut: '
+               + (', not turned' if kind != 'frost' else '') + f'), over a cut of the approved land picture ({f["land"]}; land and place STATED by the bodies\' painter, {L.RIM} of {L.BODIES_TREE}), at 100 percent, the game\'s size. MEASURED on the laid pictures, each not equal to its cut: '
                + '; '.join(said) + '.', cells, size=20)
 
 
@@ -290,9 +291,10 @@ def pulse():
                             + [cell(about(cells[1][0], cells[1][2], cells[1][3], side // 2 + 20, side // 2 + 20), '+3, 200 percent', 2)], size=20))
     rows.append(palest('pulse'))
     rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) ORDER, THE KNOWN FAULT: the scene draws a shape over the bodies and the knight, so the far blades cross his picture and a bundle lies OVER its body, not under it; '
-                    'asked of the scene\'s builder in one line (the look mutation_steel listed as his floor paint is: under every body and the knight, outside the ground looks\' capped layer). Nothing of mine can mend it: no key can open outside him, the paint begins at 0.6 of the front. '
+                    'asked of the scene\'s builder in one line (the look mutation_steel listed as his floor paint is: under every body and the knight, outside the ground looks\' capped layer). MY PICK of the two the lead named: THE ORDER; a first key opening outside him cannot do it, since a round on the ground behind a standing picture lies behind that picture at every size. '
                     '(2) R114, THE KNOWN FAULT: a bundle lies by every body inside the radius, also by a body the rule does not push (one behind a wall, one whose control cap is spent); and on this page nobody is moved, so a bundle points at a body that stands still. '
                     '(3) MOTION: the pulse is seen an eighth of a second: at the game\'s speed four blades flash once (the film beside this sheet). (4) LEGIBILITY: at +1 the blades are small and near the horse and read as a glint on him. '
+                    '(5) ON THE PALEST FLOOR the white blades are weaker than on grass (the row above: the floor\'s mean light 170, with the pulse 199 of 255): seen by their blue-grey inner side more than by their white. '
                     'MY PICK: the keys stand as built; the order and R114 are the scene\'s and the rules\'.', size=22))
     out = os.path.join(HERE, '..', 'fx-pulse', 'proof')
     finish(rows, out, 'Dusk Knight - The steel pulse from the keys of take 2 as built four parted blades and the streaks by the bodies stills of the game on the new rides upright phone and wide 100 and 200 percent')
