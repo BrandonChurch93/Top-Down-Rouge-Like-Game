@@ -1,7 +1,9 @@
 // The roles of the kit that the frame of src/sim/boss/index.ts plays through the seam of role.ts: the
 // Skylord, the Warlord and the Runner, each with the signature of every land (a file a land,
 // <role>-la<land>.ts; a role picks by the fight's land, role.ts, seamsOf), and the Marksman and the Bombardier
-// with their plain kits (the bosses' second hand). Two tests read the folder and hold the table against it:
+// with the signature of each land whose hand is in (the Marksman's lands 1, 2, 3, 6, 8; the Bombardier's
+// lands 1, 2, 3, 7, 8; a land not handed plays the plain kit).
+// Two tests read the folder and hold the table against it:
 // tests/sim/boss/roles-wired.test.ts (the roles': in a fight of a land its role reads that file's seams and
 // no other's) and tests/sim/boss/roles-table.test.ts (a signature file handed to no role is red).
 // The frame hands in its own hand (Frame: the way-out
@@ -10,6 +12,11 @@
 //
 // No number of the game is typed here.
 import { bombardier } from './bombardier';
+import { holdStill } from './bombardier-la1';
+import { backdraftBloom } from './bombardier-la2';
+import { falseMoorings } from './bombardier-la3';
+import { trampleTheBuds } from './bombardier-la7';
+import { snagTheChain } from './bombardier-la8';
 import type { BreakerSignature } from './breaker';
 import { wrongFoot } from './breaker-la1';
 import { crossedGraft } from './breaker-la2';
@@ -20,6 +27,12 @@ import { crackedStepPlates } from './breaker-la6';
 import { standingStone } from './breaker-la7';
 import { looseDrum } from './breaker-la8';
 import { marksman } from './marksman';
+import { crankWind } from './marksman-la1';
+import { thornStakes } from './marksman-la2';
+import { acidBackwash } from './marksman-la3';
+import { slagFusedGroove } from './marksman-la6';
+import { followHerThrough } from './marksman-la7';
+import { fixedAngles } from './marksman-la8';
 import type { Frame, Role, RoleName } from './role';
 import { runner } from './runner';
 import { headOff } from './runner-la1';
@@ -55,8 +68,8 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
     Skylord: skylord(frame, [stoneOnStone(), bareWingVolley(), feedingReach(), buckTheDowndraft(), interruptibleFrostBreath(), shatterTheHotSlab(), lostInTheDust(), keepTheHead()]),
     Warlord: warlord(frame, [strikeTheStandard(), brokenHuntCount(), emptyBankClapper(), outriderFork(), platformCrew(), emptyTheBanner(), betweenTheStilts(), breakTheSquare()]),
     Runner: runner(frame, [headOff(), brambleCutoff(), committedLanding(), sandPlungeCollapse(), cutLoose(), moltenTrail(), pinTheShadow(), rails()]),
-    Marksman: marksman(frame),
-    Bombardier: bombardier(frame),
+    Marksman: marksman(frame, [crankWind(), thornStakes(), acidBackwash(), slagFusedGroove(), followHerThrough(), fixedAngles()]),
+    Bombardier: bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), trampleTheBuds(frame), snagTheChain()]),
   };
 }
 

@@ -1,5 +1,125 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3 and 4, 2026, RIDER 18 (the lead's mails of 10:51 and 10:57 PM MT: the knight whole under the revive prompt, BUILD-37 10 (b); the aura on the palest and the darkest floor, 10 (c); BUILD-38 on Brandon's words of 10:45 PM MT: the turn is the plain mirror; the lead's mail of 12:02 AM MT, Dec 4: the full sha, the union's whole run, the paths)
+
+Start: 2:32 AM MT (the lead's mail). Written at 12:43 AM, Dec 4, MT, 1331 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece, the rider 4 of the 12; every take named its model in the call, `gpt_image_2_6_flare`). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds (branch `agent/world-rider-17`, over RIDER 17's 4fde933d)
+
+- c7f91a8e, THE KNIGHT WHOLE UNDER THE REVIVE PROMPT (the lead's order of 10:51 PM MT; the manager, BUILD-37 10 (b): faint is not the plan's, `game-plan/SCREENS-run.md` l.1129). What made him faint was a PICK of mine in `src/world/rider/index.ts` (a rider at no health drawn at `edge_contour_alpha_pct` as a share of alpha). It is taken out: at no health his layers are laid whole and his shadow at its own alpha; the death moment is as it was. Test first, red before (`expected 0.175 to be 0.35`).
+- 0cef9dd8, THE TURN IS THE PLAIN MIRROR (BUILD-38: `A turn narrows the rider by nothing. On the tick his facing changes he is laid mirrored, whole, whatever he rides`). `tests/world/rider/turn-whole.test.ts`, two tests on the scene's own item at full motion, on the data's value: on the tick his facing changes every layer is whole on the side he now faces; on no tick of a row of turns, nor at any quarter between two ticks, is his width under the whole. RED on today's `facing_flip_s` (0.10), as ordered; green on 0. The value is the data agent's to change by one row of `pipeline/OVERRIDES.tsv`; it was not on origin when this was written.
+- Nothing of the flip is deleted (the lead's pick). It runs only for a value above 0. Its five tests in `painter.test.ts` hold it on a length of their own, `FLIP_TICKS`, named there as not the plan's and given to the painter by `Proof.flipTicks`, which the game never gives. `RECIPE.md` says in one line that the two picks of the flip and the turn begun inside a turn are moot while `facing_flip_s` is 0.
+- 31f26077, THE SQUASH ON THE SCENE'S OWN ITEM, HELD AND NOT SKIPPED (the lead's mail of 12:02 AM MT, Dec 4: the five reds of `facing_flip_s` at 0 are this rev's to hold; nothing of the kept code goes unheld). `double-turn.test.ts` and `reduce-motion.test.ts` give `facing_flip_s` by THE FILE'S OWN HAND (`vi.mock` of `src/data/index`, that one setting alone): the plan's value before the override (`src/data/provenance/settings.json`, `overridden.plan_value`), else the data's, else 6 ticks. The scene and the painter then read that value as the game reads the data's. No test skips itself; one new test says the hand's value is above no time. WHO HOLDS WHAT: the squash's code by `painter.test.ts` (five tests on `FLIP_TICKS` through `Proof.flipTicks`), and on the scene's own item by `double-turn.test.ts` (the turn inside a turn, the rows of turns) and `reduce-motion.test.ts` (`with the setting off ... is the squash`); the plain mirror by `turn-whole.test.ts` (two tests on the data's own value, nothing by hand) and under Reduce Motion by `double-turn.test.ts` (`under Reduce motion ...`) and `reduce-motion.test.ts` (`flips at once`).
+- THE TURN'S PROOF: one row a tick of the new turn (steps 452 to 463, he turns on 454), and one clip of steps 331 to 630, the turn as it was beside the turn as it is, each the middle 960 px of the wide window, not scaled. The clip is not in the tree. Both were made with `facing_flip_s` set to 0 by hand in the working tree's `src/data/settings.json`, never committed.
+- THE AURA ON THE PALEST AND THE DARKEST FLOOR (10 (c)), a sheet for a status, nothing changed: the two pieces are found by measure (`proof.mjs --floor`, `moment-proof.py floor-pick`), his picture alone is laid on each by the proof page (`level.ts`, `place`), plain and 30 ticks into a rise.
+- c1253747, AN OFFER, ONCE, A SHEET AND NO CODE OF THE GAME (BUILD-38 3 (d)): the plain mirror tick by tick, and under it the same mirror of the body with the cape and the tail dropped on the tick he turns and streaming out again over 6 ticks, and over 10. Made by the proof page's hand (`level.ts`, `follow`): the item's speed is said lower for those ticks, so the painter's own fall of the cape and the tail plays. The plume is painted on the knight's one key and is no loose part of this rig. My pick, if any lands: the 6.
+- 826b706c, 6d521351, 621010d7: THREE MERGES INTO THIS BRANCH, each ordered by the lead (11:20 and 11:34 PM MT), none a rebase, none forced, no conflict: DV32 (agent/data-views 952e02c6, on main bced987f: `facing_flip_s` 0 by one row of `pipeline/OVERRIDES.tsv`), the scene's turn rev (agent/scene-flip 4b74725a) and its rev 2 (95c055dd: the rider's flip by a name of the scene's own, `riderFlipS`; an enemy's hold between two turns kept at today's 0.10 s by another). With them the turn's two tests are green on the data's value, nothing by hand. The three go together or not at all (the lead): DV32, the scene's rev, the rider's.
+- 9ea2e911: `assets-src/rider/differ.py` and its measure in `RECIPE.md` (the lead's rule of 11:33 PM MT: a sheet that sets two states side by side proves by a script that its stills differ, and a claimed place is measured on the drawn still). FOUND by it and said: on step 454, the tick of the turn, the offer's two rows (6 ticks, 10 ticks) are one still pixel for pixel, since both drop the cape and the tail wholly on that tick; they differ from step 455 on.
+- The lead's rulings on this rev (11:20 PM MT): of the offer NOTHING is built, it goes to the manager with my pick (the 6) and its faults; the enemies' hold is the scene's, as I picked; the aura changes nothing before the manager's word.
+
+### Pictures (in `assets-src/rider/proof/` but for the clip)
+
+- `Dusk Knight - Knight under the revive prompt drawn whole, before and now, own ride of la1-1-all-seed-0 fallen at step 9190 - 1200x1030.png` (583,810 B)
+- `Dusk Knight - Golden aura over the palest and the darkest floor, own ride of la1-1-none-seed-0 at step 2, laid there by the proof page - 1800x890.png` (620,258 B)
+- `Dusk Knight - Rider turn as it is, the plain mirror, one row a tick, own ride of la1-1-none-seed-0 steps 452 to 463 - 2400x270.png` (927,461 B)
+- `Dusk Knight - Rider turn offered, cape and tail following, beside the plain mirror, a sheet and no code of the game, own ride of la1-1-none-seed-0 steps 452 to 463 - 2400x690.png` (2,745,796 B)
+- Not in the tree: `out/work/rider/film/Dusk Knight - Rider turn as it was, the squash flip, beside as it is, the plain mirror, own ride of la1-1-none-seed-0 steps 331 to 630 - 1920x1080.mp4` (18,181,090 B; 300 pictures at 60 a second), by `assets-src/rider/turn-clip.sh`
+- All made on RIDER 18 over main 36e6bd11 with the committed pack; none made anew on the landed main of t37.
+
+### MEASURED
+
+- MEASURED, THE WHOLE RUN ON THE SCRATCH UNION (the lead's rule of 11:29 PM MT and mail of 12:02 AM MT), niced (`nice -n 15`), alone of mine, in a thrown-away worktree with its own `assets-src`: scratch 23d8bd7f77545c68a0842cca138f3add4658caef, never pushed and never handed in = origin/trial/t37 8bfbdb14 + the bodies' mend a8312ce7 + the contract's ticks test 431b041f + the scene's scene-32 db846186 (it holds the turn rev 95c055dd, DV31, DV32 952e02c6) + this branch's 31f26077; every one of those an ancestor of it (`git merge-base --is-ancestor`), nothing by hand. `npm run art` exit 0, no file under `public/` or `src/` changed by it; `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0; `npx vitest run`: 820 files, 820 passed, 0 failed; tests 12,167 passed, 0 failed, 1 expected fail, 51 skipped, 10 todo (12,229); exit 0; `npm run build` exit 0. 12:14 to 12:42 AM MT, Dec 4 (the tests 12:15:36 to 12:42:20; my own proof pages ran beside it at `nice -n 19`). `git rev-parse 23d8bd7f:src/world/bodies/plan.ts` = 0695526aa832d499031ee30252119fd17d8fb084 = a8312ce7's blob.
+- MEASURED in that same run: the five named reds are green there (`double-turn.test.ts`, `painter.test.ts`, `reduce-motion.test.ts`), `tests/world/rider` whole: 8 files, 58 tests, 58 passed, 0 failed, 0 skipped.
+- MEASURED, an earlier whole run of the same kind on scratch 5c4af0a1 (= 9ea2e911 + trial/t37 8bfbdb14 + a8312ce7 + 431b041f; without scene-32's later commits and without 31f26077), 11:48 PM to 12:13 AM MT: 815 files, 815 passed; tests 12,136 passed, 0 failed, 1 expected fail, 54 skipped, 10 todo (12,201); tsc 0, build 0.
+- MEASURED, the whole run on 0cef9dd8 alone, today's data (before DV32 was merged), 11:09 to 11:33 PM MT, Dec 3: 777 files, 776 passed, 1 failed; tests 11,684 passed, 2 failed, 1 expected fail, 51 skipped, 9 todo; the two are the two of `turn-whole.test.ts`, ordered red on `facing_flip_s` 0.10; build 0.
+- MEASURED in the clone on the pushed tip 31f26077 (DV32 and the scene's rev 95c055dd merged in; not trial/t37): `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 10 files, 10 passed; tests 74 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0.
+- MEASURED against main bced987f (`git diff --name-only bced987f..31f26077`, 60 paths, the merged DV32 and scene's rev among them): no path under `public/`, none named `pack.json` or `packs.json`, no register file, no `rig.json`. This rev's own paths (4fde933d..31f26077 under my folders): `assets-src/rider/` (`RECIPE.md`, `differ.py`, `moment-proof.py`, `turn-clip.sh`, four PNGs under `proof/`), `src/world/rider/` (`index.ts`, `dev/level.ts`, `dev/proof.mjs`), `tests/world/rider/` (`double-turn`, `painter`, `reduce-motion`, `turn-whole`), and this report.
+- MEASURED by `assets-src/rider/differ.py` on the wide stills (2,073,600 px each; the lead's rule of 11:33 PM MT): the prompt before and now differ by 7,616 px; the knight plain and with the aura by 31,407 px (palest piece) and 31,189 (darkest); his placed picture is drawn where the sheet says (7,267 and 7,251 of the 14,400 px within 60 px of 496,632 and 1024,816 differ from the field alone); the turn as it was and as it is are one still on steps 453 and 460 and differ on 454 to 459 (9,751; 8,529; 8,050; 8,035; 8,300; 7,799 px); the plain mirror and the offer's 6 ticks differ on 454 to 459; THE OFFER'S 6 AND 10 TICKS ARE ONE STILL ON STEP 454, pixel for pixel, and differ from 455.
+- MEASURED for the rider's field builder (its ask of 11:37 PM MT), by a script not committed, from the frame boxes as laid (pack `public/assets/common/pack.json`): the painted knight's greatest reach above his pivot is 1.370 L riding, 1.377 L standing, 1.619 L hit (outline and jolt up), 1.620 L risen with the aura, 1.692 L in the fall. STATED: it scales with the zoom.
+- MEASURED before DV32 existed, `facing_flip_s` 0 by hand (put back after, never committed): three others' tests were red with it (`tests/data/views4.test.ts`, `tests/scenes/level/seam-bodies.test.ts`, `tests/scenes/level/seam-rider.test.ts`); told to the lead; since mended by their owners (DV32, the scene's rev), green in the whole run above.
+- MEASURED, the red control of the faint knight on the tree before c7f91a8e: `painter.test.ts` 1 failed, 36 passed.
+- MEASURED by `moment-proof.py floor-pick 2`: the palest piece of the field's picture at step 2 has a mean light of 137.8 of 255, the darkest 116.2 (Rec. 709 luma; pieces 1.25 L square, 2.5 L clear of the edges; no foe on the field at step 2).
+- MEASURED by `proof.mjs --scan 640`: his turns up to step 640 are at 97, 154, 208, 241, 454, 466, 472, 490, 546, 570, 603, 630; no hit.
+- STATED, read and not run: `src/scenes/level/bodies.ts` l.78, l.186, l.259: every enemy's hold between two turns is `facing_flip_s`; at 0 an enemy has no hold and only the dead zone keeps its side.
+- Not measured: the turn in the three other windows; the offered turn in motion (no clip of it); nothing on the landed main of t37 (it has not landed).
+
+### PICKS
+
+- ENDED: a rider at no health drawn at a share of alpha (`src/world/rider/index.ts`, was l.129 to l.131 and l.464 to l.466).
+- MOOT while `facing_flip_s` is 0, not deleted: the flip's middle tick and the flip stepped by the whole tick (`RECIPE.md`, the two PICK lines on `facing_flip_s`), the turn begun inside a turn.
+- NEW, the tests' and the proof page's own, no rule of the game: `Proof.flipTicks` (`src/world/rider/index.ts`); `FLIP_TICKS` 6 in `painter.test.ts`; the proof page's `place` and `follow` (`src/world/rider/dev/level.ts`); the offer's 6 and 10 ticks; the pieces of the floor 1.25 L square.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; the whole list in `assets-src/rider/RECIPE.md`)
+
+- The plain mirror: from one tick to the next the lance, the cape and the horse's head stand on the other side with nothing between (flicker or pop). It is the turn Brandon chose over the squash. Turns three ticks apart (466, 472) still read as a flicker of sides.
+- The offered turn: for two or three ticks the dropped cape covers the croup and the saddle cloth's emblem (parts pass through each other); the cape drops in one tick and is not swung there (flicker or pop, smaller than the plain mirror's); judged on stills alone.
+- The aura: lemon, a pale yellow, more than a clear gold on the palest and on the darkest floor (does not match the plan's word); a halo on the floor round him more than a wrap of the mount (one thing reads as another); on the palest floor its outer reach melts into the ground.
+- Under the prompt: he is whole now; the body on his place is the foe that felled him (the plan's own frame, the lead's ruling; a look for Brandon).
+
+### NOT DONE
+
+- The landed main of t37 is not merged: it had not landed when this was written. At its landing mail: merged in, the quick list and tsc on that merge, the full sha with both counts (the lead's rule of 11:29 PM MT).
+- The proof pictures are not made anew on a tree that holds DV32: the turn's row and clip were made with `facing_flip_s` 0 by hand before DV32 existed.
+- The offered turn is NOT BUILT (the manager's BUILD-40, 5 (b), 12:10 AM MT, Dec 4: the plain mirror is the turn; no clip ordered; it is on Brandon's list with the sheet).
+- The aura's cure (BUILD-40, 7: a fault of the look, a sheet first) is not in this rev: it follows as its own sheet.
+- No fade of the aura's end (the lead's ruling of 4:24 PM MT). Still Brandon's: the cape pair, the stop's strip and clip, MO1-1, the pale lance.
+
+### QUESTIONS, each with my pick
+
+- None open of this rev. RULED since it was asked: the enemies' hold between two turns is the scene's and keeps today's value by a name of its own (the lead, 11:20 PM MT; in the scene's rev 95c055dd); the offered turn is not built (BUILD-40, 5 (b)); the aura is a fault of the look and mine to cure, a sheet first (BUILD-40, 7).
+- Does RIDER 18 ride through WORLD 17 or by itself after it? MY PICK: by itself after WORLD 17: it holds no file under `public/`, no pack file, no register file and no change of `rig.json` (MEASURED above), and it needs DV32 and the scene's rev before it.
+
+## Dec 3, 2026, RIDER 17 (the lead's mails of 5:46, 8:26 and 10:15 PM MT: O366, O365; the three other windows of rise and fall; the rise's clip; main 36e6bd11 merged; a new branch, agent/world-rider-17)
+
+Start: 2:32 AM MT (the lead's mail). Written at 10:40 PM MT, 1208 minutes since the start, of which about 201 I stood still (as in RIDER 10) and about 85 more from 8:50 to 10:15 PM MT, waiting for the landed main with f0f4562f pushed and not handed in. Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture for the pack, no new key, no change of `rig.json`, no line of `src/world/rider/index.ts` changed. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- A NEW BRANCH, `agent/world-rider-17`, begun at 1222736e as the lead orders (10:15 PM MT): the landed main 36e6bd11 merged in (d2dd3332; a merge, no rebase, no force; no conflict), then 609c42fd. `agent/world-rider` keeps its tip f0f4562f on origin and is merged nowhere: it holds a film of 12,538,032 B and two PNG sheets over 3,000,000 B, against the lead's rule of 8:41 PM MT. MY FAULT, two: I pushed those without having that rule in hand, and I sent no hand-in mail of 1222736e (I held it for the landed main).
+- 609c42fd: f0f4562f's text files brought over by path (`RECIPE.md`, `moment-proof.py`, `dev/level.ts`, `dev/proof.mjs`); the two three-window sheets as JPEGs of the same pixels (quality 95; 2,135,379 B and 2,355,426 B); no film in the tree. `proof.mjs` now writes every clip under `out/work/rider/film/`, untracked; `moment-proof.py` writes a JPEG where a sheet's PNG would be over 3,000,000 B.
+- O366 (1222736e), THE OUTLINE AFTER A LORD'S HIT, on a ride of my own by the real rules: a test and a sheet. `tests/world/rider/lord-hit.test.ts`: LA1.10 begun at its lord as `tests/sim/boss/lords/ride-suite.ts` l.146 to l.147 does, `keptAlive`, seed 20261202; Castellan Vane's Gate Sweep lands at step 312; the scene's own item says `endAt` = the hit's tick + `lord_hit_grace_s` (45 ticks at 60 a second, not the 30 of `safety_after_hit_s`), and the painter's outline stands to the tick before it and is gone on it. The sheet shows both forms: full motion with Flashing on, and Reduce Motion on with Flashing reduced (the steady line). The row's other half, the steady form in a picture, was done on main with RIDER 12 and 13.
+- O365: the sheet made anew is done (RIDER 10, on main). What is left of the row is the fault I named there: four turns 3 ticks apart read as a flicker. It waits on Brandon's eye; nothing built.
+- THE THREE OTHER WINDOWS, the rise: one sheet, a row a window (iPad, upright phone, sideways phone), each its own ride, since the field is the window's. The aura stands on tick 118 after the rise and is gone on 119 in all three.
+- THE THREE OTHER WINDOWS, the fall: one sheet, a row a window, each its own ride; knight and horse whole in every row; the working picture as in the wide window.
+- THE RISE AT PLAY SPEED, a clip, the wide window, NOT COMMITTED (it lies under `out/`, and goes to the lead by mail): four seconds at the rules' 60 a second: a second under the prompt, the rise, its whole safety, a second more. Looked at as 12 pictures of it at full size before it was kept.
+- The proof page: `proof.mjs --lord <level>`, `--window <key>` for `--revive` and `--death`, `--film <lead>,<tail>` for `--revive`, `--near <L>` (who stands by him by the rules); `riderLevel.lordStart`, `toHitBy`, `on`, `near`; `moment-proof.py lord`, `windows-rise`, `windows-fall`. All under `src/world/rider/dev/` and `assets-src/rider/`.
+
+### Pictures (in `assets-src/rider/proof/` but for the clip; each made on agent/world-rider over main 7a5b39ce, the committed pack, the same data set; none made anew on main 36e6bd11)
+
+- `Dusk Knight - Hurt outline after a lord's hit lasts the lord's own safety, own ride of LA1.10 begun at its lord, hit at step 312 - 2160x1380.png`
+- `Dusk Knight - Revive prompt and rise by the rules in the three other windows, own rides of la1-1-all-seed-0 with the stick let go at step 600 - 2400x1320.jpg`
+- `Dusk Knight - Knight falls in the death moment in the three other windows, a working picture, own rides of la1-1-none-seed-0 with the stick let go at step 4410 - 2855x1215.jpg`
+- Not in the tree: `out/work/rider/film/Dusk Knight - Knight rises by the rules at play speed, own ride of la1-1-all-seed-0 fallen at step 9190 - 1920x1080.mp4` (12,538,032 B)
+
+### MEASURED
+
+- MEASURED, the whole run, niced (`nice -n 15`), alone of mine, beside trial t37, in a thrown-away worktree of 609c42fd (main 36e6bd11 merged; its `assets-src` this clone's by a link): `npm run art` exit 0, no file under `public/` or `src/` changed by it; `npm test`: 776 files, 776 passed, 0 failed, 0 skipped; tests 11,683 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,744); exit 0; 10:18 to 10:40 PM MT. `npm run build` exit 0. Nothing of `public/assets/` nor of `src/world/sheets/packs.json` differs from main 36e6bd11 on this branch. The commit after 609c42fd holds this report alone.
+- MEASURED in the clone on 609c42fd: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 9 files, 9 passed, 0 failed, 0 skipped; tests 70 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0.
+- MEASURED, one red control on the tree that became 1222736e, put back after: `momentOf` not handing on the item's `endAt`: `tests/world/rider/lord-hit.test.ts` 1 failed.
+- MEASURED from the page, the rides: the lord's hit at step 312, tick 312, the safety until 357. The rise: iPad, the prompt at step 10289, tick 6340, risen 6341, the safety until 6460; upright phone, 10200, 6397, 6398, 6517; sideways phone, 10352, 6394, 6395, 6514; the wide window on this tree, the prompt at step 9190, risen at tick 6303, until 6422 (step 9148 on trial/t34, the sheets of RIDER 14). The fall: the death at step 8681 (iPad), 7311 (upright phone), 7420 (sideways phone). `sameData` true on each.
+- MEASURED (`--near 2`, the upright phone's ride): `enemy_la1_ironclad_captain` stands on the knight's very place under the prompt and 0.35 L to his left on tick 2 after the rise, its health 130.1 on tick 0 and 113.3 on tick 2.
+- Not measured: any picture on main 36e6bd11 (the rides' steps above are of main 7a5b39ce); who the white shape of the clip's ride is; the windows of the lord's hit other than the wide one.
+
+### PICKS (none new in the game's code; lines in `index.ts` as named under RIDER 14 and 15)
+
+- The proof page's own (no rule of the game): the lord's ride is begun at its lord by hand as the riders' own suite does (`src/world/rider/dev/level.ts`, `lordStart`; `tests/sim/boss/lords/ride-suite.ts` l.146 to l.147); the lord and his ring on that sheet are the scene's stand-ins.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; the whole list in `assets-src/rider/RECIPE.md`)
+
+- The rise, every window and the clip: on its first ticks a flat white shape stands against the horse's forehand. It is the foe who stood on him, white by a hit, and not the painter's; at the game's size it reads as the horse gone white (one thing reads as another). The rise's burst covers his head and lance on its first ticks (the effects').
+- The aura's end on one tick (flicker or pop), the same in every window; no fade built (the lead's word of 4:24 PM MT).
+- The fall, every window: the white figure first, then at once the thrown pose (flicker or pop); the effects' cone and the gems lie over and round him through the moment.
+- The lord's hit: for the flash's ticks the pale line lies round a pale shape (one thing reads as another), as after any hit; the lord and his ring are stand-ins (empty or unfinished area; the sheets').
+
+### NOT DONE
+
+- No fade of the aura's end; nothing for O365's flicker; (d), the fatter flash, left as in RIDER 12.
+- The lord's hit in the three other windows.
+
+### QUESTIONS
+
+- A foe stands on the knight's very place under the prompt and is the white shape beside him as he rises. Whose is it to part them, the rules' (a push at the rise) or the sheets' (no white on a foe under his aura)? My pick: the lead names the owner; I change nothing.
+
 ## Dec 3, 2026, RIDER 15 (the lead's mail of 5:19 PM MT: main fc03d98d merged; the last cast out)
 
 Start: 2:32 AM MT (the lead's mail). Written at 5:41 PM MT, 909 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture, no new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

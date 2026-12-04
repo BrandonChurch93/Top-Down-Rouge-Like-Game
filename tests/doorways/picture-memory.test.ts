@@ -11,6 +11,9 @@ const root = resolve(__dirname, '..', '..');
 const plan = planLine();
 const codes = landCodes();
 const pixel = CHANNELS.length;
+// The test's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or pictures names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
 
 /** A PNG's first bytes: the signature and an IHDR chunk that names a size. */
 function pngHeader(width: number, height: number): Uint8Array {
@@ -44,7 +47,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(readFileSync(resolve(root, LEDGER), 'utf8'), `${LEDGER} is current (node src/app/doorways/picture-memory.mjs makes it)`).toBe(ledgerText(m));
     expect(m.peakBytes).toBeLessThan(plan.dangerBytes);
     for (const r of m.rows) expect(Math.max(r.width ?? Infinity, r.height ?? Infinity), r.file).toBeLessThanOrEqual(plan.sideMax);
-  });
+  }, READ_MS);
 
   it('reads the two numbers from the plan\'s own sentence', () => {
     const line = readFileSync(resolve(root, 'game-plan', 'STORES.md'), 'utf8').split('\n')[plan.line - 1]!;
@@ -64,7 +67,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(pictureSize(new Uint8Array(64))).toBeNull();
     const m = sum([{ group: BASE, file: 'unread.png', width: null, height: null, bytes: null }], plan, codes);
     expect(m.faults.join(' ')).toContain('unread.png');
-  });
+  }, READ_MS);
 
   it('refuses a sheet wider than the plan\'s side, on either side', () => {
     const wide = plan.sideMax + 1;
@@ -74,7 +77,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     }
     const fits = sum([{ group: BASE, file: 'fits.png', width: plan.sideMax, height: plan.sideMax, bytes: plan.sideMax * plan.sideMax * pixel }], plan, codes);
     expect(fits.faults).toEqual([]);
-  });
+  }, READ_MS);
 
   it('counts the base and the heaviest land as the peak, for a land\'s sheets are released when it is left', () => {
     const [first, second] = codes as [string, string];
@@ -86,7 +89,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(m.faults, 'two lands that are never loaded together stand under the line').toEqual([]);
     const over = sum([row(BASE, 'kit.png', third), row(first, 'a.png', plan.dangerBytes - third)], plan, codes);
     expect(over.faults.length, 'the peak at the danger line is refused').toBe(1);
-  });
+  }, READ_MS);
 
   it('M12.8: the peak is the base and the heaviest of the menus and each land, the hold read from the pack\'s field', () => {
     // The tree as it stands: every picture counted with the menus is one its pack marks so, and no other.
@@ -137,7 +140,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     const keptOver = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room), row(first, 'a.png', third + 1)], plan, codes);
     expect(keptOver.faults.length, 'the kept bytes carry the peak to the danger line').toBe(1);
     expect(keptOver.faults[0]).toContain('kept bytes');
-  });
+  }, READ_MS);
 
   it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {
     const [first] = codes as [string];
@@ -177,7 +180,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     } finally {
       for (const dir of [right, wrong, word]) rmSync(dir, { recursive: true, force: true });
     }
-  });
+  }, READ_MS);
 
   it('puts a picture with a land\'s code in its path to that land, and every other to the base', () => {
     const [first] = codes as [string];
@@ -188,5 +191,5 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(groupOf('kit/road.png', codes, MENUS)).toBe(MENUS);
     expect(groupOf('kit/bar.png', codes, RUN)).toBe(BASE);
     expect(groupOf(`lands/${first.toLowerCase()}/sheet-0.png`, codes, MENUS), 'a land\'s sheet stays its land\'s; the sum names the fault').toBe(first);
-  });
+  }, READ_MS);
 });

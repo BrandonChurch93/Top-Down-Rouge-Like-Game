@@ -114,6 +114,20 @@ try {
       return { first, calm: g.reduceMotion(), seen };
     });
     say(flash.seen.length > 1 && flash.seen.every(([asked, got]) => asked === got) && flash.seen.at(-1)[1] === flash.first, `${name}: the scene is told each change of the flashing: ${JSON.stringify(flash)}`);
+    // The setting Guide arrows changed in the live page: a scene that has the part (setGuideArrows) takes each word at
+    // the next drawing and the first again; one that has none is told nothing, and the door's report says so (null).
+    const arrows = await page.evaluate(async () => {
+      const g = window.game;
+      const first = g.guideArrows();
+      await g.draw();
+      const atBoot = g.world().guideArrows;
+      const seen = [];
+      for (const on of [!first, first]) { g.setGuideArrows(on); await g.draw(); seen.push([on, g.world().guideArrows]); }
+      return { first, atBoot, seen };
+    });
+    const arrowsTold = arrows.atBoot === arrows.first && arrows.seen.every(([asked, got]) => asked === got);
+    const arrowsBare = arrows.atBoot === null && arrows.seen.every(([, got]) => got === null);
+    say(arrowsTold || arrowsBare, `${name}: the scene is told each change of the Guide arrows${arrowsBare ? ' (OWED: this scene has no setGuideArrows yet, nothing told)' : ''}: ${JSON.stringify(arrows)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);

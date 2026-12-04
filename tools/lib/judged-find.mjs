@@ -11,13 +11,54 @@
 /**
  * @typedef {{ step: number, inView: number, overlay: string | null, stage: string | null, paused: boolean,
  *   boss: { fight: number, last: boolean, stage: string } | null, bossMarks: number, ended: boolean,
- *   pace: number, held: string }} TraceStep
+ *   pace: number, held: string, mutation?: string, mutationFinal?: string, pickupsInView?: number,
+ *   statusInView?: number }} TraceStep
  * A ride after `step` steps: the picture the page draws at toTick(step). `pace` is the knight's speed as a
- * share of his mount's (1 is the whole of it); `held` is the weapons he carries, each with its rank and form.
+ * share of his mount's (1 is the whole of it); `held` is the weapons he carries, each with its rank and form;
+ * `mutation` is the mount's mutation, each element with its stage, and `mutationFinal` the elements at the
+ * last stage the data names; `pickupsInView` and `statusInView` count the pickups lying in the view and the
+ * enemies in it whose body shows a status.
  */
 
 /** The whole of the mount's speed, as a share: the knight at a gallop. */
 const GALLOP = 1;
+
+/** The form of a weapon that has evolved, as the rules write it (src/sim/weapons/recipes.ts, applyRecipe). */
+const EVOLVED = 'evolved';
+/**
+ * How many evolved weapons "several" asks for, and the fewest it is still said of (the lead's ruling of Dec 3,
+ * 2026, 10:42 PM MT: "three where a ride holds three at once; if none of the rides holds three, two, with the
+ * count said in the views line as a limit"). Counts of this tool's reading and no number of the game.
+ */
+export const SEVERAL = 3;
+export const SEVERAL_LEAST = 2;
+/** Where the kit says "several evolved weapons": the row of `arsenal` in the table of the judged views. */
+export const SEVERAL_SAID = 'kit/02-SUBJECT.md l.151';
+
+/** The weapons of a step, from its `held`: [{ item, rank, form }]. */
+const weaponsOf = (t) => (typeof t.held === 'string' && t.held !== '' ? t.held.split(',').map((w) => { const [item, rank, form] = w.split(':'); return { item, rank: Number(rank), form }; }) : []);
+/** The evolved weapons of a step, by name. */
+const evolvedOf = (t) => weaponsOf(t).filter((w) => w.form === EVOLVED).map((w) => w.item);
+/** The form of a weapon made of two, as the rules write it (src/sim/contract/types.ts, Slot.form). */
+const FUSION = 'fusion';
+/** The fusions of a step, by name. */
+const fusedOf = (t) => weaponsOf(t).filter((w) => w.form === FUSION).map((w) => w.item);
+/** The stages of a step's mutation, from its `mutation`: Map(element -> stage). */
+const stagesOf = (t) => new Map(typeof t.mutation === 'string' && t.mutation !== '' ? t.mutation.split(',').map((m) => { const [element, stage] = m.split(':'); return [element, Number(stage)]; }) : []);
+/** The elements of a step that stand at the last stage. */
+const finalOf = (t) => (typeof t.mutationFinal === 'string' && t.mutationFinal !== '' ? t.mutationFinal.split(',') : []);
+
+/**
+ * Where a clip begins so that the steps `first` to `last` lie in its middle: half of what the clip has left
+ * over before them, and the ride's start when that is before it.
+ */
+const clipAround = (first, last, clipSteps) => Math.max(0, first - Math.max(0, Math.floor((clipSteps - (last - first + 1)) / 2)));
+
+/** The clip's length in steps that a rule of a clip is asked with, or a fault that says the rule needs it. */
+function clipStepsOf(ask, rule) {
+  if (!ask || !Number.isInteger(ask.clipSteps) || ask.clipSteps <= 0) throw new Error(`the rule ${rule} is of a clip and was asked with no length of the clip in steps`);
+  return ask.clipSteps;
+}
 
 /** The steps on which the world moves: no hand, chest or prompt over it, no pause, no end. */
 const moving = (t) => t.overlay === null && !t.paused && !t.ended;
@@ -49,6 +90,9 @@ function spans(trace, take) {
 /**
  * The rules, by name. Each takes the trace and gives { step, words } (and `atEnd` where the step is the ride's
  * end): the step whose picture the view is, and what stands there in plain words; it throws, by what the ride lacks, when the ride never shows it.
+ * A rule of a clip that lays the clip round a moment also takes `ask.clipSteps`, the clip's length in steps,
+ * and its step is the clip's first; one whose clip runs from one moment to another gives `lengthSteps` too.
+ * A rule whose ride shows less than the table's words gives `limit`, the sentence that says so in the view's row.
  * PICK (kit/07-QUALITY-BAR.md l.99 to l.108 says what each view shows and not which of the ride's moments it
  * is; l.97 leaves the second to the Builder): each rule below is the plainest reading of its words, and the
  * first such step of the ride where several are equal.
@@ -140,6 +184,131 @@ export const FINDERS = {
     if (!last || !last.ended) throw new Error('the ride reaches no end');
     return { step: last.step, words: 'the end of the ride', atEnd: true };
   },
+  /**
+   * "a mutation at its third stage in play": the most enemies in the view while the world moves and a mutation
+   * of the mount stands at the last stage the data names.
+   */
+  mutationFinalStage(trace) {
+    if (!trace.some((t) => finalOf(t).length > 0)) throw new Error('no mutation reaches its last stage in this ride');
+    const found = best(trace, (t) => moving(t) && finalOf(t).length > 0, (t) => t.inView, 0);
+    if (found === null) throw new Error('no enemy comes into the view while a mutation stands at its last stage');
+    return { step: found.step, words: `${found.score} enemies in the view, the most while a mutation stands at its last stage (${finalOf(found.at).join(', ')})` };
+  },
+  /**
+   * "a ride in which a mutation rises through its stages": the first mutation of the ride to reach its last
+   * stage, the step of that rise in the middle of the clip.
+   * PICK (kit/07-QUALITY-BAR.md l.104 names the rise and no part of the ride; a mutation's stages lie minutes
+   * apart): the clip shows the last rise, where the mutation is whole, and the words say the steps of the
+   * rises before it.
+   */
+  mutationRising(trace, ask) {
+    const clipSteps = clipStepsOf(ask, 'mutationRising');
+    const top = trace.find((t) => finalOf(t).length > 0);
+    if (!top) throw new Error('no mutation reaches its last stage in this ride');
+    const [element] = finalOf(top);
+    const rises = [];
+    let was;
+    for (const t of trace) {
+      const stage = stagesOf(t).get(element);
+      if (stage !== undefined && stage !== was) rises.push(`stage ${stage} at step ${t.step}`);
+      if (stage !== undefined) was = stage;
+      if (t.step === top.step) break;
+    }
+    return { step: clipAround(top.step, top.step, clipSteps), words: `the mutation ${element} rises to its last stage at step ${top.step}, in the middle of the clip (${rises.join(', ')})` };
+  },
+  /**
+   * "several evolved weapons firing in a crowd": the most enemies in the view while the world moves and the
+   * knight holds the most evolved weapons the ride ever holds at once, SEVERAL or more; with fewer the words
+   * say the count as a limit and `limit` gives the sentence for the view's row, and under SEVERAL_LEAST the
+   * ride does not show the view. Asked with `ask.whole`, a ride with fewer than SEVERAL does not show it at
+   * all (the manager's ruling BUILD-40, point 6, Dec 4, 2026: "TWO IS NOT SEVERAL").
+   */
+  evolvedInCrowd(trace, ask) {
+    let most = 0;
+    for (const t of trace) most = Math.max(most, evolvedOf(t).length);
+    const least = ask?.whole === true ? SEVERAL : SEVERAL_LEAST;
+    if (most < least) throw new Error(`the knight never holds ${least} evolved weapons at once in this ride (the most is ${most})`);
+    const found = best(trace, (t) => moving(t) && evolvedOf(t).length === most, (t) => t.inView, 0);
+    if (found === null) throw new Error(`no enemy comes into the view while the knight holds his ${most} evolved weapons`);
+    const words = `${found.score} enemies in the view, the most while the knight holds ${most} evolved weapons (${evolvedOf(found.at).join(', ')}), the most of the ride at once`;
+    if (most >= SEVERAL) return { step: found.step, words };
+    // The lead's word of Dec 3, 2026, 11:13 PM MT: "Say in the row that the kit's word is several
+    // (kit/02-SUBJECT.md l.151) and that the ride shows two."
+    const limit = `A LIMIT: the kit's word is several (${SEVERAL_SAID}) and this ride shows ${most} evolved weapons at once, never ${SEVERAL}.`;
+    return { step: found.step, words: `${words}; ${limit}`, limit };
+  },
+  /**
+   * "a fusion firing": the most enemies in the view while the world moves and the knight holds a fusion, a
+   * weapon made of two.
+   */
+  fusionFiring(trace) {
+    if (!trace.some((t) => fusedOf(t).length > 0)) throw new Error('no fusion is made in this ride');
+    const found = best(trace, (t) => moving(t) && fusedOf(t).length > 0, (t) => t.inView, 0);
+    if (found === null) throw new Error('no enemy comes into the view while the knight holds a fusion');
+    return { step: found.step, words: `${found.score} enemies in the view, the most while the knight holds a fusion (${fusedOf(found.at).join(', ')})` };
+  },
+  /**
+   * "pickups and statuses in view": while the world moves, with a pickup lying in the view and a status shown
+   * on an enemy in it, the most pickups, and among those steps the most enemies that show a status.
+   */
+  pickupsAndStatuses(trace) {
+    const both = (t) => moving(t) && (t.pickupsInView ?? 0) > 0 && (t.statusInView ?? 0) > 0;
+    const pickups = best(trace, both, (t) => t.pickupsInView);
+    if (pickups === null) throw new Error('the ride never has a pickup and an enemy that shows a status in its view at once');
+    const found = best(trace, (t) => both(t) && t.pickupsInView === pickups.score, (t) => t.statusInView);
+    return { step: found.step, words: `${found.at.pickupsInView} pickups in the view, the most beside a status, and ${found.score} enemies that show a status, the most beside them` };
+  },
+  /**
+   * "one weapon from its first level to its evolved form across a replay": the first weapon of the ride to
+   * evolve, from the step the knight first holds it to the clip's own length after it has evolved.
+   * PICK (kit/07-QUALITY-BAR.md l.105 says "across a replay" and l.97 leaves a clip's length to the Builder):
+   * this clip's length is found with its start, the road of the weapon and the unit's clip length on, so that
+   * the evolved form is seen at work; it stops at the ride's end when that comes first.
+   */
+  firstWeaponEvolves(trace, ask) {
+    const clipSteps = clipStepsOf(ask, 'firstWeaponEvolves');
+    const done = trace.find((t) => evolvedOf(t).length > 0);
+    if (!done) throw new Error('no weapon evolves in this ride');
+    const [item] = evolvedOf(done);
+    const from = trace.find((t) => weaponsOf(t).some((w) => w.item === item));
+    const rank = weaponsOf(from).find((w) => w.item === item).rank;
+    const end = Math.min(trace.at(-1).step, done.step + clipSteps);
+    return { step: from.step, lengthSteps: end - from.step, words: `${item} from the step the knight first holds it (step ${from.step}, rank ${rank}) to its evolved form (step ${done.step}) and on to step ${end}` };
+  },
+  /**
+   * "a chest opening into an evolution": a chest of the ride over which a weapon evolves, its steps in the
+   * middle of the clip.
+   * PICK (kit/02-SUBJECT.md l.152 names the chest and no other part of the run's screens; the lead's word of
+   * Dec 4, 2026, 12:23 AM MT: the clip serves a judge of the screens where it "shows more of the run's
+   * screens (a level-up hand opened and closed, a chest's reveal)"): among the chests that open into an
+   * evolution it is the one whose clip holds the most hands opened and closed, and the first where equal.
+   */
+  chestIntoEvolution(trace, ask) {
+    const clipSteps = clipStepsOf(ask, 'chestIntoEvolution');
+    const chests = spans(trace, (t) => t.overlay === 'chest' && !t.paused);
+    if (chests.length === 0) throw new Error('the ride never opens a chest');
+    // The form is made as the chest is taken: read on the first step after the chest, against the last before it.
+    const beside = (step) => trace.find((t) => t.step === step);
+    const made = (chest) => {
+      const before = evolvedOf(beside(chest.first - 1) ?? {});
+      return evolvedOf(beside(chest.last + 1) ?? chest.steps.at(-1)).filter((item) => !before.includes(item));
+    };
+    const into = chests.filter((c) => made(c).length > 0);
+    if (into.length === 0) throw new Error('no chest of the ride opens into an evolution');
+    const hands = spans(trace, (t) => t.overlay === 'hand' && !t.paused);
+    const clipOf = (chest) => {
+      const first = clipAround(chest.first, chest.last, clipSteps);
+      // A hand opened and closed in the clip: its first picture after the clip's first, its last before the clip's last.
+      return { first, hands: hands.filter((h) => h.first > first && h.last < first + clipSteps - 1) };
+    };
+    let chest = into[0];
+    for (const c of into) if (clipOf(c).hands.length > clipOf(chest).hands.length) chest = c;
+    const clip = clipOf(chest);
+    const handWords = clip.hands.length === 0 ? 'no hand opened and closed in the clip'
+      : `${clip.hands.length} hand${clip.hands.length === 1 ? '' : 's'} opened and closed in the clip (${clip.hands.map((h) => `steps ${h.first} to ${h.last}`).join(', ')})`;
+    const amongWords = into.length === 1 ? 'the one chest of the ride that opens into an evolution' : `the most of the ${into.length} chests of the ride that open into an evolution`;
+    return { step: clip.first, words: `chest ${chests.indexOf(chest) + 1} of ${chests.length} (steps ${chest.first} to ${chest.last}) opens into the evolved form of ${made(chest).join(', ')}, in the middle of the clip; ${handWords}${into.length === 1 ? `: ${amongWords}` : `, ${amongWords}`}` };
+  },
   /** "the opening", "the first minutes": the ride's first step. */
   opening(trace) {
     if (trace.length === 0) throw new Error('the ride has no step');
@@ -156,7 +325,7 @@ function bossMarks(trace, which, name) {
 }
 
 /** The moment of a rule's name, or a fault that names the rules there are. */
-export function findMoment(rule, trace) {
+export function findMoment(rule, trace, ask = {}) {
   if (!Object.hasOwn(FINDERS, rule)) throw new Error(`There is no rule "${rule}" for a view's moment. The rules are: ${Object.keys(FINDERS).join(', ')}.`);
-  return FINDERS[rule](trace);
+  return FINDERS[rule](trace, ask);
 }

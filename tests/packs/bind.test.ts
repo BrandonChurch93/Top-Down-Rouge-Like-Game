@@ -1,9 +1,14 @@
 // The binder against the composed files: the sample packs, laid by the binder from the list and the store's
 // answers, are the composed pages of the sample packs, element for element.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { createTestStore } from '../../src/packs/test-adapter';
 import { A, B, BASE_PCT, LONG, SHAPES, TEXT_PCTS, carried, laid, launched, pack, phone, plain, toList, toPack } from './helpers';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 describe('the binder lays what was composed', () => {
   it('the list of the three samples is the composed list, on the four shapes at the three Text sizes', async () => {
