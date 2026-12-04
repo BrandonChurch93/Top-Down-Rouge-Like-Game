@@ -1,5 +1,37 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 6:31 PM MT. ENEMIES 26 HANDED IN on the lead's word of 6:29 PM MT (QUESTION 1: YES)
+
+MANIFEST NOT MOVED by me (DV28's merge brings its own). Laid on agent/enemies: 68c48c23, then the merge
+4c3fd21dc60d957cbfcc5106bea52b2de111f9ea of origin/agent/data-views 325c588017e0969474c9f721226ddd188846b408
+(DV28; it holds main fc03d98d), then 64cf2fd87bab60850e706cb6bf3e0daf4e4fa744, the scratch's minutePlan
+commit 4372962c picked onto it (the marks cfd87f7c are already below). Code rev: 64cf2fd8; the commit over it
+holds this file only.
+
+- MEASURED: `git diff --stat b4610906 64cf2fd8` names one file, `work/reports/enemies_builder.md` (the
+  report of 6:26 PM, which the scratch does not hold); nothing else differs. Trees: the scratch b4610906
+  9268dd59ccea3f7afcb354ff2ab662513cf7e21f; 64cf2fd8 095aa3bb9938bcbd2cb017b65c4f14f90719639b; `src` of both
+  eaf2db7ce95dc70dbce3b3c198c3acbc85301c16; `tests` of both b39d93dbf6594fc3ef54ff7a4598fcbb089ecaec.
+- MEASURED on the scratch b4610906 (not on 64cf2fd8), niced, alone, 6:06 to 6:26 PM MT: whole `npm test`
+  exit 0, 721 files passed, 0 failed; 10,972 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo; build
+  exit 0. MEASURED on 64cf2fd8: tsc exit 0; the quick list exit 0, 112 files passed, 0 failed; 1,813 passed, 0 failed.
+- (a) The rides of LA1.1. MEASURED (a scratch test, removed; cfd87f7c beside 64cf2fd8): `minutePlan` of LA1.1
+  gives the same profile, slots, bodies, shares and lessonBeat in each of its 10 minutes; LA1.2's differs in
+  minutes 4, 5, 6, 8 and 9. No stored ride was run by me on either tree, and two things were not measured
+  against a ride: the role now handed to `beginLesson` (`plan.lessonRole`, before it `plan.slots[0].role`) and
+  the marks of cfd87f7c on the hazards (a ride whose stored state holds hazards moves by a mark). So: UNKNOWN.
+- (b) The three marks on a tree with the scene's rev 12: NOT MEASURED through the scene's door. STATED, read
+  at trial/t35 5cf870e5 and not run: each mark is a box with `from` = the tick its tell hazard is laid
+  (index.ts l.1011, splitter.ts l.247, burrower.ts l.219); footprint.ts `isGround` is `now >= mark.from` for
+  every kind but `none`; model.ts `hazard()` draws a box through `laneOf` whatever the kind; the scene's own
+  tests/scenes/level/hazard-mark.test.ts names `lane`, `fissure`, `clamp` among its kinds. Only `lane` is in
+  CUT_BEHIND (cut behind the body while live); `clamp` and `fissure` are drawn whole. The painter
+  (src/world/marks) was not read. MEASURED on my side (tests/sim/enemies/card-marks.test.ts): each of the
+  three hazards carries its mark from the first tick of its tell.
+- QUESTION 2 (the Burrower): built as written, the lead names it to the manager.
+- ENEMIES 27: the NOT DONE of l.645 to l.649 in the rule's own order (the optional slot's safe test and
+  `safeGap` first), each clause red first; the boxes wait for the table.
+
 ## Dec 3, 2026, 6:26 PM MT. ENEMIES 26: minutePlan by the plan's rows (ENEMIES-behaviours.md l.643 to l.668) on DV28's view; the card's rectangle as the mark of a marked lane, the elite Splitter's box and the Burrower's strip
 
 On ENEMIES 25 (6244f996). MANIFEST NOT MOVED. Where it stands: the marks (point 2) are on
