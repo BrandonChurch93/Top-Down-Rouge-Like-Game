@@ -5,6 +5,34 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
 
 ## MARKS ICE 7 (in work; NOT a hand-in yet): whose body covers a mark, and the cure's line for a SHEET (Dec 4, 2026, 3:53 PM MT on)
 
+### After the sheet (4:34 PM MT on)
+- THE LEAD'S RULING of 4:34 PM MT, a working pick that goes to Brandon once and holds nothing: THE PALE
+  LINE ALONE, the mark's own pale edge at its own width, drawn once more above the bodies, their status
+  marks and their ice, under the health marks, the take rings and the knight; NEVER THE WHOLE RIM; NEVER
+  ACROSS THE MARK'S OWN MAKER. The mark itself stays under the bodies (addendum 025, second part, rule 1).
+  R123 (the scene hands the maker's id on a hazard's item) is ordered of the scene's builder; until it
+  stands, the id where my dev page has it and none in the game: "no line at all is laid on a mark's tick
+  where the mark lies whole inside its maker's box". WHEN: red first, over the outline's union; ONE SHEET
+  FIRST on those bodies (the densest pack, the stored ride's two worst ticks, wide and upright phone) before
+  the hand-in. OWED WITH IT: a test of the order in rim-over.ts, and a still where the line crosses a bar.
+  A FAULT THAT STAYS NAMED: under a dense pack the line says where and not which. Order of work: ICE 7's
+  hand-in, R115, this, MARKS 22.
+- `tests/world/marks/rim-over.test.ts` (3e9e1a40): the order held by a test, laid through the register as
+  the scene lays its list. The marks as built, the safety ring, every body, THEN the line, then the health
+  marks and the knight; a line a mark and no more; with no health mark the line right before the knight; a
+  picture that ended before its line leaves nothing to the next; asked no line, the game as built.
+  WRITTEN AFTER THE CODE, so not red first: SHOWN RED at 4:36 PM MT with the health mark's hook taken out
+  of rim-over.ts (1 failed, 3 passed), green with the code as committed (4 passed). MEASURED 4:36 PM MT:
+  `npx tsc --noEmit` no line.
+- Merged main c6df503f (files of record alone) at 4:36 PM MT: 9aaa9d922e0be34c7af27e4b59aa441c601d04c1,
+  which holds trial/t41 19c2c122 too. src/data/MANIFEST.json does not move by my commits.
+- A WHOLE RUN THROWN AWAY: begun alone on 9aaa9d92 at 4:37:04 PM MT, stopped by me at 4:42:16 PM MT with no
+  result, when the lead's mail of 4:39 PM MT came ("THE NEXT ROUND'S LIST CLOSES AT 4:55 PM MT ... Hand-ins
+  after 4:55 PM: build on the cut's head once it is pushed (origin/trial/t42), not on main"): a whole run
+  takes about 35 minutes here, so 9aaa9d92 could not stand by 4:55 PM and would not be the sha handed in.
+  No number of that run is said anywhere. ICE 6 (525e4ae0) rides the next round as taken; ICE 7 is handed
+  in on trial/t42's head once it is pushed, with one whole run alone on that union.
+
 The lead's mail of 3:55 PM MT: ICE 6 (525e4ae0) TAKEN for the round after; "One column more, a mark's owner
 told from the other bodies; your next rev"; "THE CURE ... NOT built yet. A SHEET first, nothing built".
 No file of the game is changed by this section: all of it lies under `src/world/marks/dev/` and the tests.
