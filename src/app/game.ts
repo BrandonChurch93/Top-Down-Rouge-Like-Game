@@ -32,7 +32,7 @@ import { createCore, SETTINGS } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
-import { frameClock } from './frame-clock';
+import { frameClock, onePicture } from './frame-clock';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
@@ -555,19 +555,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
     // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
-    const frameS = clock.next(t, core.state() !== null && !world.entering() && !core.holding());
-    let alpha = 0;
-    if (frameS !== null) {
+    // The picture's order is the clock's file's (onePicture): the frame stepped, the picture painted, and the
+    // land's first picture waited for until the card has drawn it: what the first drawing costs (the pictures
+    // laid on the card, the programs made) lies in that picture, before the ride's clock begins.
+    onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
-      pollPad();
-      steerFromKeys();
-      steerFromTouch();
-      alpha = core.frame(frameS);
-    } else pollPad();
-    paint(alpha);
-    // The land's first picture is waited for until the card has drawn it: what the first drawing costs (the
-    // pictures laid on the card, the programs made) lies in this picture, before the ride's clock begins.
-    if (clock.first() && stage) finish(stage);
+      step: (frameS) => { pollPad(); steerFromKeys(); steerFromTouch(); return core.frame(frameS); },
+      idle: pollPad,
+      paint,
+      wait: () => { if (stage) finish(stage); },
+    });
     raf = requestAnimationFrame(loop);
   }
 

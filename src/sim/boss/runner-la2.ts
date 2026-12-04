@@ -38,7 +38,8 @@
 // - a link is legal for a rider on the outer side when a clear disk `way_out_clear_L` across fits round that
 //   end within his reach in the tell (`hart.bramble.reach_L`).
 // The signature keeps the inside end and the gap's place in its state (`end`, `gap`): where l.167's pale
-// arrow is to be drawn, from the end's disc to the gap. It draws nothing itself and sends no sound.
+// arrow is to be drawn, from the end's disc to the gap. It draws nothing itself; of the tell it says one
+// sound, the dry snap of the last beat (the `tick` seam below).
 //
 // WAITS:
 // - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`) and lays no
@@ -141,6 +142,32 @@ export function brambleCutoff(): Signature<RunnerSeams> {
       begin(_state, _ctx, fight) {
         const own: CutoffOwn & Record<string, Json> = { from: 0, until: 0, hinge: false, end: null, gap: null };
         laySignOwn(fight, BRAMBLE_CUTOFF_KEY, own);
+      },
+
+      /**
+       * Sees (l.167): "husks unwrap on the last beat. The inside end shows a pale arrow and a dry snap."
+       * The snap is the cue of game-plan/sound/cues.tsv l.945: "last beat of the linked R1 tell: the husks
+       * unwrap and the inside end shows its pale arrow". HIS RULING (the lead's order of Dec 3, 2026, 7:56 PM
+       * MT): the last beat is the tell's last key, and game-plan/ENEMIES-animation.md l.47 says when, "The
+       * last key ... is reached at 0.8 T and held to T" (the setting `tell_last_key_share`): on a legal link
+       * alone, the Hart says it on the tick the last key is reached, that share of the tell's ticks, rounded
+       * up; an R1 without a legal link says nothing of it.
+       * The linked tell is known by the role's own bag: R1's tell under way that ends on the tick the wall
+       * goes live (`from`, written by `spill` on the tick the tell is laid). A tell that is cut (a Rise
+       * again) is no tell under way and says nothing; a tell holds for no Freeze (LR67), so its ticks are
+       * the clock's.
+       * The tick is the first of the tell on which the share of it gone by is the setting's or more: the
+       * same tick as the share of the tell's ticks rounded up, asked without a product that a float may
+       * carry a hair past a whole tick.
+       */
+      tick(state, ctx, fight, body) {
+        const bag = runnerOwn(fight);
+        if (bag.phase !== 'tell' || bag.attack !== 'caltrop') return;
+        const total = bag.until - bag.from;
+        if (total <= 0 || bag.until !== cutoffOwn(fight).from) return;
+        const share = ctx.data.number('tell_last_key_share');
+        const gone = state.clock.tick - bag.from;
+        if (gone / total >= share && (gone - 1) / total < share) sayMoment(ctx, body, 'B643');
       },
 
       /**

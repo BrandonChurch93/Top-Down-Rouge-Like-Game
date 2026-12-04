@@ -1129,9 +1129,38 @@ export function createCore(options: CoreOptions): Core {
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
+    if (sim !== null) revealLoan(state);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
+  }
+
+  /**
+   * The reveal flag of a found weapon (game-plan/GAME-PLAN-exact-rules.md l.71, E3: "The moment the first loan
+   * card is presented to the player, write the reveal flag and add the weapon to the Armoury and Store and
+   * Loadout sale regardless of the next action. The first reveal is a permanent fact, not gated by Results. ...
+   * do not award the reveal again"), and its NEW badge (LEAD-RULINGS.md LR430, src/app/save/account.ts, `fresh`:
+   * "a thing is NEW from the moment it is revealed"). Written once a weapon, in the step the hand that holds the
+   * loan's card stands open; a weapon revealed before is given no second reveal and no second badge.
+   * PICK (E3 names no tick): "presented" is the step at whose end the hand with the loan's card is the open
+   * overlay, which the screen shows in the picture of that step. A ride played back and a page that reads only
+   * write nothing (exact-rules l.129, H6).
+   */
+  function revealLoan(state: State): void {
+    const loan = state.meta.start.loan;
+    const open = state.run.overlay;
+    if (playback || loan === null || open === null || open.kind !== 'hand' || !open.cards.some((card) => card.item === loan)) return;
+    const id = String(loan);
+    if ((account().revealed ?? []).includes(id)) return;
+    if (saves === null) { kept = { ...kept, revealed: [...(kept.revealed ?? []), id], fresh: [...new Set([...(kept.fresh ?? []), id])] }; ui.revealedNow = id; return; }
+    if (!ours || readsOnly()) return;
+    // The first revealing run's results list the weapon (E3): the ride keeps which one (src/ui/flow.ts, RunUi.revealedNow).
+    ui.revealedNow = id;
+    void saves.changeAccount((draft) => {
+      if (draft.revealed.includes(id)) return;
+      draft.revealed.push(id);
+      if (!draft.fresh.includes(id)) draft.fresh.push(id);
+    });
   }
 
   function away(): { state: State; why: string } | null {
