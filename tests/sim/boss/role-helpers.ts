@@ -42,8 +42,12 @@ export interface RoleFixture<K extends RoleKit = RoleKit> extends Fixture {
   fight: BossFight;
   body: Enemy;
   calls: RoleCalls;
-  /** A test may answer a way-out check itself: undefined leaves it to the test frame's own reading. */
-  answer: (marks: AnyShape[]) => boolean | undefined;
+  /**
+   * A test may answer a way-out check itself: undefined leaves it to the test frame's own reading. `raised`:
+   * the solids the check was handed as to be raised (none handed: an empty list); the test frame always
+   * hands it, and a caller of another file may leave it out.
+   */
+  answer: (marks: AnyShape[], raised?: readonly SolidShape[]) => boolean | undefined;
 }
 
 /** The first fight of the data of a role, in its plain or its stronger form: the level's id and the fight's place. */
@@ -205,7 +209,7 @@ export function roleFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, 
   const frame: Frame = {
     wayOut(state, _ctx, fight, rider, tellS, marks, raised) {
       // The test frame counts no solid, standing or to be raised (wayOutByTrying): it tells what it was handed.
-      const answer = out.answer(marks) ?? wayOutByTrying(base, fight, rider, tellS, marks);
+      const answer = out.answer(marks, raised ?? []) ?? wayOutByTrying(base, fight, rider, tellS, marks);
       calls.wayOut.push({ marks: structuredClone(marks), tellS, rider: { ...rider }, answer, raised: structuredClone([...(raised ?? [])]) });
       void state;
       return answer;
