@@ -119,14 +119,13 @@ describe("the Censer's curls, measured on the piece's own pixels", () => {
     const rounds = new Float64Array(RIM + 2);
     for (let y = 0; y < png.h; y++) for (let x = 0; x < png.w; x++) {
       if (png.a[y * png.w + x] === 0) continue;
-      // the pixel's four corners: every direction the pixel covers is marked
-      let lo = Infinity, hi = -Infinity;
-      for (const [ox, oy] of [[0, 0], [1, 0], [0, 1], [1, 1]] as const) {
-        const d = Math.atan2(y + oy - AY, x + ox - AX) / (2 * Math.PI) * steps;
-        lo = Math.min(lo, d); hi = Math.max(hi, d);
-      }
-      if (hi - lo > steps / 2) { for (let s = 0; s < steps; s++) hit[s] = 1; continue; }
-      for (let s = Math.floor(lo); s <= Math.ceil(hi); s++) hit[((s % steps) + steps) % steps] = 1;
+      // the pixel's four corners: every direction the pixel covers is marked (a pixel that lies across the
+      // line where the turn begins again is marked on both sides of it)
+      const ds = ([[0, 0], [1, 0], [0, 1], [1, 1]] as const).map(([ox, oy]) => Math.atan2(y + oy - AY, x + ox - AX) / (2 * Math.PI) * steps);
+      const lo = Math.min(...ds), hi = Math.max(...ds);
+      const mark = (from: number, to: number): void => { for (let s = Math.floor(from); s <= Math.ceil(to); s++) hit[((s % steps) + steps) % steps] = 1; };
+      if (hi - lo > steps / 2) { mark(Math.min(...ds.filter((d) => d > 0)), steps / 2); mark(-steps / 2, Math.max(...ds.filter((d) => d <= 0))); }
+      else mark(lo, hi);
       rounds[Math.min(RIM + 1, Math.round(Math.hypot(x + 0.5 - AX, y + 0.5 - AY)))]! += 1;
     }
     let gaps = 0;

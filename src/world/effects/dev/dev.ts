@@ -381,11 +381,17 @@ const effectsDev = {
       }
       if (what === 'blight') lay(what, 'mutation_blight', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_blight_plague_hide')[1] ?? 0 });
       if (what === 'spread') lay(what, 'mutation_blight', { kind: 'circle', x: near.x, y: near.y, r: settingNumbers('mutation_blight_blightborn')[1] ?? 0 });
+      // the Censer's circle at the radius of its first rank and of its evolved row, before what widens it (BUILD-37 4): the item the rules list while the weapon is carried
+      if (what === 'censer1') lay(what, 'censer', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('w_censer_radius_L')[0] ?? 0 });
+      if (what === 'censerEvolved') lay(what, 'censer', { kind: 'circle', x: at.x, y: at.y, r: settingNumber('w_censer_radius_L_evolved') });
       if (what === 'curse') lay(what, 'blight_curse', { kind: 'capsule', x0: at.x, y0: at.y, x1: near.x, y1: near.y, r: 0 });
       if (what === 'return') lay(what, 'blight_curse', { kind: 'capsule', x0: near.x, y0: near.y, x1: near.x, y1: near.y, r: 0 });
     }
     const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: 'base', from: now, until: now, phase: 'live', shape: l.shape }));
-    scene.tick({ ...st, shapes: [...(st.shapes ?? []), ...shapes] } as unknown as State, []);
+    // a Censer laid here stands IN THE PLACE of the ride's own (its circle is taken out of the copy), so one circle of smoke is shown, at the row's radius
+    const mine = laid.some((l) => l.weapon === 'censer');
+    const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
+    scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
     return laid;
   },
   /**
