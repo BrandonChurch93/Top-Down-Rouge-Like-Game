@@ -4,10 +4,9 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
-import { PACK, TILE_L, UNDER, deckOf, floor } from './layout';
+import { PACK, TILE_L, UNDER, deckOf, floor, type Deck } from './layout';
 import { paintSolids } from './solids';
 import { paintThings } from './things';
-import { groundOf } from './walls';
 
 const WHITE = 0xffffff;
 
@@ -19,6 +18,16 @@ const WHITE = 0xffffff;
  */
 export const LANDS: readonly string[] = ['LA1', ''];
 
+/**
+ * The deck of a ground's item: read from the legal ground the item carries (the contract's word `bounds`, which
+ * the scene fills on a wall's item today, kit/REQUESTS.md R80; on the ground's item it is the floors' ask of
+ * Dec 4, 2026). The word is named here so that this file reads the same on a tree whose contract or scene
+ * does not hold it yet: then no ground has a deck.
+ */
+function deckOfGround(item: WorldItem): Deck | undefined {
+  return deckOf((item as WorldItem & { readonly bounds?: Parameters<typeof deckOf>[0] }).bounds);
+}
+
 /** The field: one box in the base's mean colour, the base laid plainly side by side in its one layer, then the land's decals. */
 export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   const w = item.x2;
@@ -29,7 +38,7 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   // then the word the data starts with.
   const quality = sink.quality ?? settingWord('graphics_quality');
   // A Bridge's deck (look.ts, DECK): told by the legal ground the item carries, where the scene hands it one.
-  for (const p of floor(item.x, item.y, w, h, quality, deckOf(groundOf(item)))) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
+  for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item))) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
 };
 
 /**
