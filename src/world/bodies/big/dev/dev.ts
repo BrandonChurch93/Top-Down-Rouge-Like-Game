@@ -33,7 +33,7 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, lookFor, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
+import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_GOLEM_PART, GIANT_HOUND_PART, GIANT_JACKAL_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_SKITTERER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -45,7 +45,8 @@ const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: gam
 /** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
 const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART),
   giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
-  giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART)];
+  giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART),
+  giantBody(GIANT_SKITTERER_PART), flankerGiantBody(GIANT_JACKAL_PART), heavyGiantBody(GIANT_GOLEM_PART)];
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
 /** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */

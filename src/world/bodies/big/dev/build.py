@@ -13,6 +13,8 @@ What it reads:
   cut.json        what is this body's own, where the cut needs a word (all of it optional):
                     measure   `width` or `height`: the side of the reference pose the sheet is scaled by
                               (when absent: the longer side of the approved cut under passed-in/)
+                    side      the words part.json names that side by, where a body measured across is no beast
+                              from nose to tail (when absent: `length, nose to tail tip,` or `height`)
                     anchor    `feet` (the middle of the stance, read on the lowest rows of the body: a body on two
                               legs) or `mass` (the body's own centre of paint: a body on four legs, whose lowest
                               rows hold one paw)
@@ -221,7 +223,7 @@ def clip_of(name):
     return name.rsplit('-', 1)[0]
 
 
-def write_part(folder, plan, cv, ref_px, measure, index, order):
+def write_part(folder, plan, cv, ref_px, measure, index, order, side_words=None):
     L, line = drawn_length()
     # the keys of a clip in their own order (move-1, move-2, ...), the clips in the order they were cut
     sets = {}
@@ -232,7 +234,7 @@ def write_part(folder, plan, cv, ref_px, measure, index, order):
     names = [n for c in sets.values() for n in c]
     frames = [{'name': pre + n, 'file': f'{sub}/{n}.png', 'from': index[n]['sheet']}
               for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for n in names]
-    side = 'length, nose to tail tip,' if measure == 'width' else 'height'
+    side = side_words or ('length, nose to tail tip,' if measure == 'width' else 'height')
     index_from = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference'].get('pxFrom')
     part = {
         'part': os.path.basename(os.path.abspath(folder)), 'pack': f"la{plan['land']}",
@@ -325,7 +327,7 @@ def main():
     spec_path = os.path.join(folder, 'cut.json')
     spec = json.load(open(spec_path, encoding='utf8')) if os.path.exists(spec_path) else {}
     cv, ref_px, measure, index, order = cut(folder, plan, spec)
-    part, names = write_part(folder, plan, cv, ref_px, measure, index, order)
+    part, names = write_part(folder, plan, cv, ref_px, measure, index, order, spec.get('side'))
     outside, inside, ivory, px_per_l, pale_share = derive(folder, part, names, index)
     want = sorted(part_name(k) for k in plan['keys'])
     missing = [k for k in want if k not in index]

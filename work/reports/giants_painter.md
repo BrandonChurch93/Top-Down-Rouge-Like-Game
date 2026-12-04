@@ -1,5 +1,38 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 4'S LOOKS ON THE ROUND'S BASE WITH ITS WHOLE RUN; THE OUTLINE'S BAKE OF THE BIG BODIES (branches agent/world-giants and agent/world-giants-outline)
+
+Start: 2:32 AM MT of Dec 3. Written at 3:46 PM MT of Dec 4 (2,234 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's landing mail of 2:39 PM MT and its mail of 2:56 PM MT: "A hand-in for it is ONE sha that holds 19c2c122 by a merge (so it holds main), with a whole run alone on that union and every red file named and explained."
+- The lead's mail of 2:47 PM MT, THE OUTLINE, RULED: "THE STANDING PALE LINE GOES FROM EVERY BODY AND FROM THE KNIGHT. The dark edge stays as it is"; point 2: the bakers "lay the pale band at that strength, read by name, nothing typed; the edge frames baked anew; no painting, no take"; point 5: "ONE union, ONE whole run of it (the bodies' builder), ONE sha".
+- The data agent's mail of 3:11 PM MT: the name `edge_ivory_strength`, a setting of src/data/settings.json, 0 now, on agent/data-views dcebc288bba254f146c276ced48d810cf0a725b4. The bodies' builder's mail of 3:27 PM MT: its bake 0674ed954f2eca05a33f2d65faad4e788ab952a8; "WANTED FROM YOU: your full sha ... cut over or merged with 0674ed95".
+
+### A. Land 4's looks and the Quake on the round's base (agent/world-giants)
+
+- 5000c2679efa4d72d5a8abea6f0e96a893202013 = a0c935a7 (the block below), then main a54155291fac91162d53f0ffaf8e611070722d58 by a merge (f830a58f), then trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge. Against trial/t41 it differs in my 36 files and in nothing else; src/data/MANIFEST.json DOES NOT MOVE.
+- MEASURED, THE WHOLE RUN of 5000c267 (`nice -n 10 npm test` in the main clone, 2:59:31 to 3:34:35 PM MT): EXIT 0; 1,047 files, 1,047 passed; 16,667 tests: 16,569 passed, 6 expected fail, 77 skipped, 15 todo; 2,093.99 s. NO RED FILE. Beside it ran, in another worktree: reads, text edits, git fetch and, from 3:30 PM, a commit, a merge, one small vitest file twice and the python bakes of block B (niced).
+- MEASURED before it: the whole run of a0c935a7 on its own (2:14:39 to 2:47 PM MT): exit 1; 991 files, 988 passed, 3 failed (`tests/bots/bar-view.test.ts`, `tests/world/sheets/held.test.ts`, `tests/world/bodies/big/top.test.ts`, the three of the run of 12:07 PM; all three green on the round's base). A run on a union with aff077ff was stopped at 2:58 PM when the base was named anew: no number of it.
+- `npx tsc --noEmit -p .` 0 and `npm run -s marks` PASS (594 pictures, 0 with no row) on 5000c267.
+- READ after the landing (by the lines that name giants, outline and ice, not whole): work/manager/BUILD-53 to BUILD-57 and kit/addenda/024 and 025. BUILD-58 and an addendum 026 are not in this tree. Where they part from what is built of mine: nothing found; BUILD-55 7 (e), "The Hound low beside the Boar STANDS: it is the plan's size", is the rule my pick of the looks' size follows.
+
+### B. The outline (agent/world-giants-outline 602f21e534c14d3f3cfc2ce6724efcdb55df5fd8; NOT on agent/world-giants until the union lands)
+
+- A branch of its own, MY PICK: the union "never rides in parts", so agent/world-giants stays free of the bodies' and the data's unlanded shas. It is 5000c267, then 293b91f5 (red first), then a merge of the bodies' 0674ed95 (asked by its builder), then the bake.
+- THE BAKERS: `src/world/bodies/big/dev/build.py` and five `derive.py` (giant-boar-raider, siege-breaker-ogre, ironclad-captain, houndmaster, battering-rammer) read `settings['edge_ivory_strength']['value']` of src/data/settings.json by name and multiply the ivory's share of a pixel by it; they stop by name if the data holds no such setting. Nothing else moves: the dark band, the contour, the gaps, the pinholes, the gold rims of the Captain and the Houndmaster.
+- RED FIRST: `tests/world/bodies/big/pale-line.test.ts` (15 tests): on 293b91f5 with the union merged and no frame baked, 13 failed, 2 passed.
+- MEASURED: with the setting at 1 in the working tree (not committed) the six bakers wrote all 501 edge frames of the 13 parts BYTE FOR BYTE as they lay (git status clean under assets-src). At 0: 501 frames change (la1: battering-rammer 27, giant-battering-rammer 35, giant-boar-raider 33, giant-gargoyle-hound 37, houndmaster 42, ironclad-captain 42, siege-breaker-ogre 53; la2: treant 37, thrall 37, wolf 42; la3: bog drowned 37, leech 42, troll 37), and no key, flash, rim or part.json. `src/world/bodies/big/tops.json` made again by tops.mjs: 12 sums of frames change, NO TOP AND NO SIDE MOVES.
+- MEASURED on 602f21e5: tsc 0; `npx vitest run tests/world/bodies tests/packs/rules.test.ts tests/data/pale-line-strength.test.ts tests/world/sheets`: 46 files, 43 passed, 3 failed (667 tests: 634 passed, 3 failed, 30 skipped). The three: `tests/world/bodies/outline-judge.test.ts` ("baked after the judge's run; run the judge again"; the bodies' builder's, to be run again by it on the union); `tests/world/sheets/held.test.ts` and `passed.test.ts` ("the source ... has changed since the pack; run npm run art", 449 lines of the bodies' frames and mine: the packs are the sheets' builder's, point 4 of the ruling).
+- NOT RUN by me: a whole run of the union (the bodies' builder's, point 5); the judge of point 3 on my frames at 0. STATED by the bodies' builder, with my pale line still baked: Giant Boar Raider 3.21 to 3.36, Siege-Breaker 3.17 to 3.29, Captain 2.71 to 2.90, Giant Hound 3.32 to 3.43, Giant Rammer 3.21 to 3.40. UNKNOWN: what they hold with the dark edge alone.
+- NOT SEEN: no still of a big body at strength 0 was made or looked at by me; the lead's two sheets are the bodies' builder's.
+
+### NOT DONE
+
+- No key of land 4 (the lead's word on the sheet is awaited). (c) of the mail of 1:52 PM stays where it is.
+- The thaw's two words on `noteBody` (the bodies' builder's mail of 3:10 PM MT): nothing of mine before the scene's sha is named.
+
 ## Dec 4, 2026, LAND 4'S THREE GIANTS AS FIRST LOOKS, AND THE QUAKE'S TELL CLEAR OF THE KNIGHT (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 2:15 PM MT of Dec 4 (2,143 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. The three looks are WORKING PICTURES: what Brandon has not seen is not approved.
