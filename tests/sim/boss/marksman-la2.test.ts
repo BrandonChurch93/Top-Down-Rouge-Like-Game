@@ -296,6 +296,49 @@ describe('Happens (l.60): both darts miss and the stakes stand, solid, with the 
   });
 });
 
+describe('The fight\'s end and a Rise again (marksman.ts, `ended`): "When a boss dies, everything it made is cleared at once" (ENEMIES-bosses.md l.161)', () => {
+  it('told of her death, or of a Rise again, the stakes are lowered on that tick and the tether is gone: a Burst\'s shot across where the vine was cuts nothing, no opening is kept, and the loop\'s first fan may show the sprouts again', () => {
+    for (const why of ['died', 'rose'] as const) {
+      for (const cut of [false, true]) {
+        const h = huntmistress();
+        const f = h.f;
+        const { a, b } = staked(h);
+        expect(barriers(f)).toHaveLength(n(f, 'huntmistress.stake_count'));
+        const lines = fan(plain()).map((l) => structuredClone(l.shape) as Bolt);
+        // A line across the vine: from her side of its middle to the far side.
+        const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const across: Bolt = { x0: f.body.pos.x, y0: f.body.pos.y, x1: mid.x + (mid.x - f.body.pos.x), y1: mid.y + (mid.y - f.body.pos.y) };
+        if (cut) {
+          h.flown('burst', 0, across, false);
+          expect(thornOwn(f.fight)).toMatchObject({ tether: false, earned: true });
+        }
+        const snapped = snaps(f).length;
+        if (why === 'died') f.role.died!(f.state, f.ctx, f.fight, f.body);
+        else f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
+        expect(barriers(f), `${why}, cut ${cut}`).toEqual([]);
+        expect(thornOwn(f.fight), `${why}, cut ${cut}`).toMatchObject({ offered: false, reserved: false, tether: false, earned: false });
+        expect(thornOwn(f.fight).stakes.map((s) => s.solid)).toEqual(thornOwn(f.fight).stakes.map(() => -1));
+        expect(h.flown('burst', 0, across, false)).toBeNull();
+        expect(thornOwn(f.fight)).toMatchObject({ tether: false, earned: false });
+        expect(snaps(f)).toHaveLength(snapped);
+        expect(h.recovers('burst')).toBeNull();
+        // Nothing of the stakes' life holds the next offer back.
+        own(f).step = 0;
+        expect(h.lines('fan', 0, lines)!.also).toHaveLength(n(f, 'huntmistress.stake_count') + 1);
+      }
+    }
+  });
+
+  it('with no stake standing her end changes nothing of the field: a solid that is not hers stands', () => {
+    const h = huntmistress();
+    const f = h.f;
+    fan(f);
+    const other = f.ctx.modules.field.raise!(f.state, f.ctx, { shape: { kind: 'circle', x: middle(f).x, y: middle(f).y, r: radius(f) }, until: f.state.clock.tick + f.ctx.ticks(f.kit.restS), owner: 'boss', ownerId: f.body.id, passUntilClear: true });
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    expect(barriers(f).map((x) => x.id)).toEqual([other]);
+  });
+});
+
 describe('Can do (l.61): a shot of the next M2 across the vine cuts it and earns the opening in M2\'s recovery\'s place', () => {
   it('through the role: the rider on the far side of the tether; the Burst\'s first shot flies across the vine: the tether is cut on the tick its flight is over, the snap said once, the shot flew its whole line, the Burst plays out, and she stands open huntmistress.stake_open_s in the recovery\'s place', () => {
     const h = huntmistress();
