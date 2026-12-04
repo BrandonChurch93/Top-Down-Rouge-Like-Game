@@ -58,7 +58,7 @@
 //   with its measure: what a launch shows after none, one, or more account writes of the newer page.
 import type { State } from '../../sim/contract/index';
 import { accountFault, landCode, newAccount, pendingMoved, previewOf, readAccount, ridesBegun } from './account';
-import type { TabLine, WriterClaim } from './claim';
+import type { PageTimer, TabLine, WriterClaim } from './claim';
 import type { Account, Preview, Receipt } from './account';
 import type { SaveDoor } from './doorway';
 import { exportCode, encodeCode, readCode } from './export-code';
@@ -211,7 +211,12 @@ export interface SavesOptions {
    * The claim the pages of one profile share and the line between them (H6; ./claim's `pageTabs`). Left out
    * where a profile has one page only (a store build: game-plan/STORES.md l.934, "an app has no second tab").
    */
-  tabs?: { claim: WriterClaim; line: TabLine };
+  tabs?: {
+    claim: WriterClaim;
+    line: TabLine;
+    /** The page's own timer, for the wait of a taking (addendum 021, rule 3); the browser's when left out. */
+    timer?: PageTimer;
+  };
 }
 
 const KEY = { account: 'account', run: 'run', device: 'device', probe: 'probe', claim: 'claim' } as const;

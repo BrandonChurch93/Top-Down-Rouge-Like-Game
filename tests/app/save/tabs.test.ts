@@ -15,7 +15,7 @@ import { catalogue, levels } from '../../../src/data/index';
 import { hashState } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
 import { SEED, STRETCH, addendumNotice, addendumReplyS, faultyDoor, lastingStore, newRide } from './kit';
-import { CLAIM, LONG, REPLY_S, browser, openPage, rules, turn, within } from './web';
+import { CLAIM, LONG, REPLY_S, browser, openPage, rules, turn, unanswered, until, within } from './web';
 import type { Page, Tab, Web } from './web';
 
 // THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
@@ -211,7 +211,22 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(tokenOf()).toEqual(before);
 
     web.pass(REPLY_S / 2);
+    // The claim is B's. The old tab, frozen, can still say the count of its last account write and says
+    // none: B waits a count of its own, of the same length and by the same timer, begun when the claim came,
+    // and writes no token before it is up (kit/addenda/021-the-account-at-a-taking.md, rule 3: "A Take over
+    // can so last that time twice at worst").
+    await until(() => web.timed().length > [REPLY_S].length, 'the taker\'s own count');
+    expect(web.timed()).toEqual([REPLY_S, REPLY_S]);
+    expect(web.taken()).toBe(1);
+    expect(web.holder()).toBe(1);
+    web.pass(REPLY_S / 2);
+    await turn();
+    await turn();
+    expect(answered).toBe(false);
+    expect(tokenOf()).toEqual(before);
+    web.pass(REPLY_S / 2);
     const taken = await within(taking);
+    expect(web.timed()).toEqual([REPLY_S, REPLY_S]);
     expect(web.taken()).toBe(1);
     expect(web.holder()).toBe(1);
     expect(tokenOf()).not.toEqual(before);
@@ -284,10 +299,8 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     await a.ride(Math.floor(STRETCH / 2));
     const b = await openPage(store.door(), web.tab());
     a.tab.freeze();
-    const taking = b.saves.takeOver();
-    await turn();
-    web.pass(REPLY_S);
-    await within(taking);
+    // The old tab is frozen and says nothing: both counts run out (addendum 021, rule 3: "twice at worst").
+    await unanswered(web, b.saves.takeOver());
     const after = whole(store.kept);
 
     expect(a.saves.status()).toBe('saved');
@@ -316,7 +329,7 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const web = browser();
     const old = web.tab();
     const sight = old.sees(store.kept);
-    const tab: Tab = guarded ? old : { ...old, tabs: { claim: { ...old.tabs.claim, holds: () => Promise.resolve(true) }, line: old.tabs.line } };
+    const tab: Tab = guarded ? old : { ...old, tabs: { ...old.tabs, claim: { ...old.tabs.claim, holds: () => Promise.resolve(true) } } };
     const a = await openPage(sight, tab);
     await a.saves.changeAccount((draft) => { draft.gold = 2; });
     await a.begin();
@@ -324,10 +337,8 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const b = await openPage(store.door(), web.tab());
     old.freeze();
     old.holdNews();
-    const taking = b.saves.takeOver();
-    await turn();
-    web.pass(REPLY_S);
-    const opened = await within(taking);
+    // The old tab is frozen and says nothing: both counts run out (addendum 021, rule 3: "twice at worst").
+    const opened = await unanswered(web, b.saves.takeOver());
     expect(opened).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
     if (opened.run.kind !== 'ready') throw new Error('The Take over was offered no ride.');
     expect(web.taken()).toBe(1);
@@ -387,9 +398,10 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
   }, LONG);
 
   // (Until addendum 015 this title read: "its checkpoint and its wallet are written over the new writer's
-  // profile". The checkpoint now lands on the old tab's own name, rule 2; the wallet's record keeps its one
-  // name, rule 10, and is written over as before.)
-  it('SAVES 10, the red control: the same wrong order with the guard taken out of the old tab: its checkpoint is written (since addendum 015 to its own name, beside the new writer\'s ride) and its wallet is written over the new writer\'s profile, and the new writer loses the profile at its next change', async () => {
+  // profile". The checkpoint lands on the old tab's own name since addendum 015, rule 2. The wallet's record
+  // kept its one name under rule 10 there and was written over; since addendum 021, rule 1, it lands on the
+  // old tab's own name as well: with the guard out, the unguarded page still costs the new writer nothing.)
+  it('SAVES 10, the red control: the same wrong order with the guard taken out of the old tab: its checkpoint is written (since addendum 015 to its own name, beside the new writer\'s ride) and its wallet is written (since addendum 021 to its own name, beside the new writer\'s wallet): every line of the new writer stands, a page opened then shows the new writer\'s wallet, and the new writer\'s next change goes through', async () => {
     // The asking that waited: the old tab's checkpoint is written, on its own name; the new writer's lines all stand.
     const asked = await takenUnheard(false);
     await asked.a.tab.wake();
@@ -404,7 +416,8 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(landed.every((line) => line.startsWith('run.'))).toBe(true);
     expect(asked.after.filter((line) => !whole(asked.store.kept).includes(line))).toEqual([]);
 
-    // Its own write first: the wallet of the old tab (1) stands where the new writer had paid (30).
+    // Its own write first: the wallet of the old tab (1) is written, with no guard to refuse it, beside the
+    // wallet the new writer had paid (30): under the old tab's own name, which no page reads.
     const own = await takenUnheard(false);
     const bought = own.a.saves.changeAccount((draft) => { draft.gold = 1; });
     await own.a.tab.wake();
@@ -412,11 +425,21 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     await turn();
     await turn();
     expect(whole(own.store.kept)).not.toEqual(own.after);
-    // What the player loses then: the new writer still shows what it paid, and the store holds the old tab's
-    // wallet: a page opened now reads it, and so does the next launch if the new tab is closed here.
+    const beside = whole(own.store.kept).filter((line) => !own.after.includes(line));
+    expect(beside.length).toBeGreaterThan(0);
+    // (The asking that waited is heard as well: its checkpoint lands beside the wallet, on the old tab's name of a ride.)
+    const oldToken = (await own.sight.read('claim'))!;
+    expect(beside.some((line) => line.startsWith(`account.${oldToken}.`))).toBe(true);
+    expect(beside.every((line) => line.startsWith(`account.${oldToken}.`) || line.startsWith(`run.${oldToken}.`))).toBe(true);
+    expect(own.after.filter((line) => !whole(own.store.kept).includes(line))).toEqual([]);
+    // What the player loses then: nothing. The new writer shows what it paid; a page opened now reads it,
+    // and so does the next launch if the new tab is closed here; the new writer's next change goes through.
     expect(own.b.saves.account().gold).toBe(30);
     const next = await openPage(own.store.door(), own.web.tab());
-    expect(next.saves.account().gold).toBe(1);
+    expect(next.saves.account().gold).toBe(30);
+    expect((await own.b.saves.changeAccount((draft) => { draft.gold += 1; })).saved).toBe(true);
+    expect(own.b.saves.status()).toBe('saved');
+    expect(own.b.saves.account().gold).toBe(31);
   }, LONG);
 
   it('SAVES 10, the page that goes out of sight: its checkpoint is in the store while the browser has answered nothing, under its own token; a checkpoint as any other waits for the answer', async () => {
@@ -532,7 +555,7 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const real = web.tab();
     const says = { now: true };
     const claim: WriterClaim = { ...real.tabs.claim, holds: () => (says.now ? real.tabs.claim.holds() : Promise.reject(new Error('the browser did not say'))) };
-    const a = await openPage(store.door(), { ...real, tabs: { claim, line: real.tabs.line } });
+    const a = await openPage(store.door(), { ...real, tabs: { ...real.tabs, claim } });
     await a.begin();
     const before = whole(store.kept);
     says.now = false;
@@ -560,7 +583,7 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const real = web.tab();
     const says = { holds: false };
     const claim: WriterClaim = { ...real.tabs.claim, holds: () => (says.holds ? real.tabs.claim.holds() : Promise.resolve(false)) };
-    const b = await openPage(store.door(), { ...real, tabs: { claim, line: real.tabs.line } });
+    const b = await openPage(store.door(), { ...real, tabs: { ...real.tabs, claim } });
     expect(b.saves.status()).toBe('elsewhere');
     expect(b.saves.account().gold).toBe(3);
     expect(whole(store.kept)).toEqual(before);
@@ -578,7 +601,7 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const third = web.tab();
     const thirdSays = { holds: false };
     const thirdClaim: WriterClaim = { ...third.tabs.claim, holds: () => (thirdSays.holds ? third.tabs.claim.holds() : Promise.resolve(false)) };
-    const c = await openPage(faulty, { ...third, tabs: { claim: thirdClaim, line: third.tabs.line } });
+    const c = await openPage(faulty, { ...third, tabs: { ...third.tabs, claim: thirdClaim } });
     expect(c.saves.status()).toBe('cannotSave');
     faulty.failWrites = false;
     const kept = whole(store.kept);
@@ -616,10 +639,8 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     const a = await openPage(store.door(), web.tab());
     const b = await openPage(store.door(), web.tab());
     a.tab.freeze();
-    const taking = b.saves.takeOver();
-    await turn();
-    web.pass(REPLY_S);
-    await within(taking);
+    // The old tab is frozen and says nothing: both counts run out (addendum 021, rule 3: "twice at worst").
+    await unanswered(web, b.saves.takeOver());
     await b.saves.changeAccount((draft) => { draft.gold = 12; });
     await a.tab.wake();
     await turn();

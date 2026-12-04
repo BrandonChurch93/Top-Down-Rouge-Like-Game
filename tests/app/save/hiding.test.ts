@@ -12,7 +12,7 @@ import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
 import type { Sim, State } from '../../../src/sim/index';
 import { SEED, STRETCH, data, haltingDoor, newRide, ownCopies } from './kit';
 import type { OwnCopy } from './kit';
-import { LONG, REPLY_S, browser, openPage, rules, turn, within } from './web';
+import { LONG, REPLY_S, browser, openPage, rules, turn, unanswered, until, within } from './web';
 import type { Page, Web } from './web';
 
 const firstLevel = `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`;
@@ -22,6 +22,11 @@ const whole = (kept: Map<string, string>): string[] => [...kept.entries()].map((
 /** The keys of a store that hold a ride under a holder's token. */
 const namesOf = (kept: Map<string, string>, token: string): string[] => [...kept.keys()].filter((key) => key.startsWith(`run.${token}.`)).sort();
 const RIDE = 'run.';
+/** The keys of an account under a holder's token begin so; the plain name's are `PLAIN` and a place. */
+const ACCOUNT = 'account.';
+const PLAIN = ['account.a', 'account.b'];
+/** The keys of a store that hold an account under a holder's token. */
+const accountsOf = (kept: Map<string, string>, token: string): string[] => [...kept.keys()].filter((key) => key.startsWith(`${ACCOUNT}${token}.`)).sort();
 const CLAIM_KEY = 'claim';
 
 type Store = ReturnType<typeof ownCopies>;
@@ -43,8 +48,8 @@ interface Taken {
   bToken: string;
 }
 
-/** The old tab rides and saves, and then runs no task. `before`: what it does last, in the task it falls silent in. */
-async function oldTab(before?: (a: Page) => void): Promise<Pick<Taken, 'store' | 'web' | 'a' | 'aCopy' | 'aDoor' | 'aToken' | 'aSaved'>> {
+/** The old tab rides and saves, and then runs no task (`silent` false: it runs on). `before`: what it does last, in the task it falls silent in. */
+async function oldTab(before?: (a: Page) => void, silent = true): Promise<Pick<Taken, 'store' | 'web' | 'a' | 'aCopy' | 'aDoor' | 'aToken' | 'aSaved'>> {
   const store = ownCopies();
   const web = browser();
   const aCopy = store.page();
@@ -57,7 +62,7 @@ async function oldTab(before?: (a: Page) => void): Promise<Pick<Taken, 'store' |
   expect((await a.saves.checkpoint(a.sim!.saved(), 'pick')).saved).toBe(true);
   const aSaved = a.sim!.saved();
   before?.(a);
-  a.tab.freeze();
+  if (silent) a.tab.freeze();
   return { store, web, a, aCopy, aDoor, aToken: aCopy.sees(CLAIM_KEY)!, aSaved };
 }
 
@@ -66,10 +71,7 @@ async function takeFrom(store: Store, web: Web, door = (copy: OwnCopy) => copy.d
   const copy = store.page();
   const page = await openPage(door(copy), web.tab());
   expect(page.saves.status()).toBe('elsewhere');
-  const taking = page.saves.takeOver();
-  await turn();
-  web.pass(REPLY_S);
-  return { page, copy, opened: await within(taking) };
+  return { page, copy, opened: await unanswered(web, page.saves.takeOver()) };
 }
 
 /** The page rides the ride it was offered: the rules take it up, and it steps on. */
@@ -123,6 +125,34 @@ function offered(seen: Awaited<ReturnType<Page['saves']['open']>>): string {
   if (seen.run.kind !== 'ready') throw new Error(`The launch was offered no ride: ${JSON.stringify(seen.run).slice(0, 200)}`);
   return hashState(seen.run.state);
 }
+
+/**
+ * The middle page of (g): it takes the claim from the old tab and falls silent inside its own taking, after
+ * the write of the copy (of the ride; `at`: of another thing whose keys begin so). A newer page then takes the claim from it, rides on and saves.
+ */
+async function cutInTaking(at: string = RIDE): Promise<{ old: Awaited<ReturnType<typeof oldTab>>; b: Page; bCopy: OwnCopy; bDoor: Halting; bTaking: Promise<unknown>; stalled: Promise<void> }> {
+  const old = await oldTab();
+  const bCopy = old.store.page();
+  const bDoor = haltingDoor(bCopy.door);
+  const b = await openPage(bDoor, old.web.tab());
+  expect(b.saves.status()).toBe('elsewhere');
+  const stalled = bDoor.stallAt((key) => key.startsWith(at));
+  const bTaking = b.saves.takeOver();
+  await unanswered(old.web, stalled);
+  // The copy is written under the middle page's own name; the store still names the old tab.
+  expect(old.store.kept.get(CLAIM_KEY)).toBe(old.aToken);
+  return { old, b, bCopy, bDoor, bTaking, stalled };
+}
+async function newerPage(old: Awaited<ReturnType<typeof oldTab>>): Promise<{ c: Page; cCopy: OwnCopy; cToken: string; cSaved: string }> {
+  const { page: c, copy: cCopy, opened } = await takeFrom(old.store, old.web);
+  expect(opened).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
+  if (opened.run.kind !== 'ready') throw new Error('The newer page was offered no ride.');
+  expect(hashState(opened.run.state)).toBe(hashState(old.aSaved));
+  rideOffered(c, opened.run.state, old.a.steps);
+  await c.ride(3);
+  return { c, cCopy, cToken: cCopy.sees(CLAIM_KEY)!, cSaved: await saveOnce(c, old.aSaved) };
+}
+
 
 describe('addendum 015, rule 9: the save at the hiding and the old tab, on a store in which every page has its own copy', () => {
   it('(a) the old tab holds the claim and never replies; the new tab takes it after take_over_reply_s and writes its ride once; the old tab\'s first task after the taking is its hiding; the new tab\'s page ends: a launch is offered the new tab\'s ride', async () => {
@@ -238,6 +268,13 @@ describe('addendum 015, rule 9: the save at the hiding and the old tab, on a sto
     expect(cuts.filter((key) => key.startsWith(RIDE)).length).toBeGreaterThanOrEqual(3);
     expect(cuts).toContain(CLAIM_KEY);
     expect(cuts.indexOf(cuts.find((key) => key.startsWith(RIDE))!)).toBeLessThan(cuts.indexOf(CLAIM_KEY));
+    // Addendum 021, rule 2: the account's copy under the new name is the first write of a taking, and the old
+    // tab's account goes with the removals.
+    const first = cuts.findIndex((key) => key.startsWith(ACCOUNT) || key.startsWith(RIDE) || key === CLAIM_KEY);
+    expect(cuts[first]!.startsWith(ACCOUNT)).toBe(true);
+    expect(cuts.indexOf(cuts.find((key) => key.startsWith(RIDE))!)).toBeGreaterThan(first);
+    expect(cuts.filter((key) => key.startsWith(ACCOUNT)).length).toBeGreaterThanOrEqual(2);
+    expect(cuts.lastIndexOf(cuts.filter((key) => key.startsWith(ACCOUNT)).pop()!)).toBeGreaterThan(cuts.indexOf(CLAIM_KEY));
   }, LONG);
 
   it('(f) a write that the browser answered before the taking and that lands after it: the old tab\'s checkpoint goes to its own name, and a launch is offered the new tab\'s ride', async () => {
@@ -261,35 +298,6 @@ describe('addendum 015, rule 9: the save at the hiding and the old tab, on a sto
     expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
     expect(offered(next.seen)).toBe(bSaved);
   }, LONG);
-
-  /**
-   * The middle page of (g): it takes the claim from the old tab and falls silent inside its own taking, after
-   * the write of the copy. A newer page then takes the claim from it, rides on and saves.
-   */
-  async function cutInTaking(): Promise<{ old: Awaited<ReturnType<typeof oldTab>>; b: Page; bCopy: OwnCopy; bDoor: Halting; bTaking: Promise<unknown>; stalled: Promise<void> }> {
-    const old = await oldTab();
-    const bCopy = old.store.page();
-    const bDoor = haltingDoor(bCopy.door);
-    const b = await openPage(bDoor, old.web.tab());
-    expect(b.saves.status()).toBe('elsewhere');
-    const stalled = bDoor.stallAt((key) => key.startsWith(RIDE));
-    const bTaking = b.saves.takeOver();
-    await turn();
-    old.web.pass(REPLY_S);
-    await within(stalled);
-    // The copy is written under the middle page's own name; the store still names the old tab.
-    expect(old.store.kept.get(CLAIM_KEY)).toBe(old.aToken);
-    return { old, b, bCopy, bDoor, bTaking, stalled };
-  }
-  async function newerPage(old: Awaited<ReturnType<typeof oldTab>>): Promise<{ c: Page; cToken: string; cSaved: string }> {
-    const { page: c, copy: cCopy, opened } = await takeFrom(old.store, old.web);
-    expect(opened).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
-    if (opened.run.kind !== 'ready') throw new Error('The newer page was offered no ride.');
-    expect(hashState(opened.run.state)).toBe(hashState(old.aSaved));
-    rideOffered(c, opened.run.state, old.a.steps);
-    await c.ride(3);
-    return { c, cToken: cCopy.sees(CLAIM_KEY)!, cSaved: await saveOnce(c, old.aSaved) };
-  }
 
   it('(g) a page that lost the claim in the middle of its own taking wakes and ends that taking: a launch is offered the newer page\'s ride. HELD BY THE GUARD at the token\'s write (the browser is asked again before it); the page\'s own copy still names the holder it began with', async () => {
     const { old, b, bCopy, bDoor, bTaking } = await cutInTaking();
@@ -555,9 +563,7 @@ describe('addendum 015, rules 2 to 5, 8, 10 and 11: the names, the taking, and w
     const b = await openPage(bDoor, old.web.tab());
     const stalled = bDoor.stallAt((key) => key === CLAIM_KEY);
     const bTaking = b.saves.takeOver();
-    await turn();
-    old.web.pass(REPLY_S);
-    await within(stalled);
+    await unanswered(old.web, stalled);
     // The middle page's token is in the store, and the page runs no task from here; its copy still holds the old tab's name.
     const bToken = old.store.kept.get(CLAIM_KEY)!;
     expect(bToken).not.toBe(old.aToken);
@@ -656,51 +662,513 @@ describe('addendum 015, rules 2 to 5, 8, 10 and 11: the names, the taking, and w
     expect(door.keys().filter((key) => key.startsWith(RIDE)).every((key) => key.startsWith(RIDE + pToken + '.'))).toBe(true);
   }, LONG);
 
-  it('NOT STOPPED, rule 10 and line 5 (a), the measure: an account write of the old tab that the browser answered before the taking lands after it, on the account\'s one name. The new tab made no account write since: it loses the profile at its next one and a launch shows the old tab\'s account. It made one: the old tab\'s replaces it unseen. It made two or more: the old tab\'s is not the newest and changes nothing', async () => {
+  it('rule 10 as addendum 021 mends it (it was NOT STOPPED, with this measure): an account write of the old tab that the browser answered before the taking lands after it, on the old tab\'s own name, which no page reads. Whether the new tab made no account write since, one, or two: its wallet stands, its next write goes through, and a launch shows it', async () => {
     for (const since of [0, 1, 2]) {
       let late: Promise<{ saved: boolean }> | null = null;
       // The old tab's last task: a change of its wallet. The browser answers that the claim is the page's; the page runs no task to hear it.
       const t = await taken((a) => { late = a.saves.changeAccount((draft) => { draft.gold = 50; }); });
       for (let i = 0; i < since; i++) expect((await t.b.saves.changeAccount((draft) => { draft.gold = 7 + i; })).saved).toBe(true);
+      const before = whole(t.store.kept);
       const wrote = t.aDoor.changes();
       await t.a.tab.wake();
       expect((await within(late!)).saved).toBe(true);
       expect(t.aDoor.changes()).toBe(wrote + 1);
-      expect(t.aDoor.keys()[wrote]!.startsWith('account.')).toBe(true);
+      expect(t.aDoor.keys()[wrote]!.startsWith(ACCOUNT + t.aToken + '.')).toBe(true);
+      expect(whole(t.store.kept).filter((line) => !line.startsWith(ACCOUNT + t.aToken + '.'))).toEqual(before);
       // The new tab runs on and sees the store as it stands.
       t.bCopy.upToDate();
       const mine = since === 0 ? 2 : 7 + since - 1;
       expect(t.b.saves.account().gold).toBe(mine);
-      if (since === 2) {
-        // Not the newest record: the store's account is the new tab's, and its next write goes through.
-        expect((await t.b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(true);
-        t.b.tab.end();
-        expect((await launch(t.store, t.web)).page.saves.account().gold).toBe(11);
-        continue;
-      }
-      if (since === 1) {
-        // The same count, the same place: the new tab's record is replaced and nothing tells it. A page that ends now leaves the old tab's account.
-        const ended = new Map(t.store.kept);
-        const copy = ownCopies();
-        for (const [key, text] of ended) copy.kept.set(key, text);
-        expect((await launch(copy, browser())).page.saves.account().gold).toBe(50);
-        // Its next account write stands over it again.
-        expect((await t.b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(true);
-        expect(t.b.saves.status()).toBe('saved');
-        t.b.tab.end();
-        expect((await launch(t.store, t.web)).page.saves.account().gold).toBe(11);
-        continue;
-      }
-      // No write since: the store moved under the new tab. Its next account write is refused, it reads only, and shows the old tab's wallet.
-      expect((await t.b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(false);
-      await turn();
-      expect(t.b.saves.status()).toBe('elsewhere');
-      expect(t.b.saves.account().gold).toBe(50);
+      expect((await t.b.saves.changeAccount((draft) => { draft.gold += 4; })).saved).toBe(true);
+      expect(t.b.saves.status()).toBe('saved');
       t.b.tab.end();
       const next = await launch(t.store, t.web);
-      expect(next.page.saves.account().gold).toBe(50);
-      // The ride is the new tab's all the same: its name is the one the store's token names.
       expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
+      expect(next.page.saves.account().gold).toBe(mine + 4);
+      // Rule 1: no account name of a holder before outlives the next taking.
+      expect(accountsOf(t.store.kept, t.aToken)).toEqual([]);
+      expect(accountsOf(t.store.kept, t.bToken)).toEqual([]);
     }
+  }, LONG);
+});
+
+/** The keys of a store that hold an account under any holder's token. */
+const tokenAccounts = (kept: Map<string, string>): string[] => [...kept.keys()].filter((key) => key.startsWith(ACCOUNT) && !PLAIN.includes(key)).sort();
+/** How a page with one writer (no claim between pages) reads what the plain name of a store holds: as a build older than addendum 021 found its account. */
+async function plainRead(kept: Map<string, string>): Promise<Awaited<ReturnType<Saves['open']>>> {
+  const only = new Map([...kept].filter(([key]) => PLAIN.includes(key)));
+  const door: SaveDoor = { read: async (key) => only.get(key) ?? null, write: async (key, text) => { only.set(key, text); }, remove: async (key) => { only.delete(key); } };
+  return createSaves({ door, rules }).open();
+}
+/**
+ * A Take over of a page that is answered: the old tab lets go and says the count of its last account write,
+ * and the taker, whose copy does not show that count, waits and looks at its store again. What the test
+ * then does decides how the wait ends.
+ */
+async function waitsForTheCount(old: Awaited<ReturnType<typeof oldTab>>, page: Page): Promise<{ taking: Promise<Awaited<ReturnType<Saves['takeOver']>>>; answered: () => boolean }> {
+  const counted = old.web.timed().length;
+  const looked = old.web.looked();
+  const stolen = old.web.taken();
+  const named = old.store.kept.get(CLAIM_KEY);
+  let answered = false;
+  const taking = page.saves.takeOver().then((opened) => { answered = true; return opened; });
+  await until(() => old.web.looked() > looked, 'the taker looks at its store again');
+  for (let i = 0; i < 8; i++) await turn();
+  // It waits: no token written, nothing taken by force, and both counts asked of the page's own timer:
+  // the asking's (stopped when the claim came) and the taker's own, begun when the claim came.
+  expect(answered).toBe(false);
+  expect(old.store.kept.get(CLAIM_KEY)).toBe(named);
+  expect(old.web.taken()).toBe(stolen);
+  expect(old.web.timed().slice(counted)).toEqual([REPLY_S, REPLY_S]);
+  return { taking, answered: () => answered };
+}
+
+describe('addendum 021, rule 8: the account at a taking, on a store in which every page has its own copy', () => {
+  it('(a), the twin of 015 (a), (b) and (c): the old tab never replies; the new tab takes the claim when both counts of take_over_reply_s are up and changes its wallet; the old tab\'s first task after the taking is a change of its wallet, asked twice: nothing is written, it is told once, and reads only; a launch shows the new tab\'s wallet with the new tab\'s ride. The same after the new tab was paid for that ride and began another', async () => {
+    for (const another of [false, true]) {
+      const t = await taken();
+      // Rule 3: "A Take over can so last that time twice at worst": a frozen tab can still say its count, and says none.
+      expect(t.web.timed()).toEqual([REPLY_S, REPLY_S]);
+      expect(t.b.saves.account().gold).toBe(2);
+      // Rule 1: the account stands under the new tab's name, and the old tab's name is gone.
+      expect(accountsOf(t.store.kept, t.aToken)).toEqual([]);
+      expect(tokenAccounts(t.store.kept)).toEqual(accountsOf(t.store.kept, t.bToken));
+      expect(tokenAccounts(t.store.kept).length).toBe(1);
+      let bSaved: string;
+      if (another) {
+        expect((await t.b.saves.settle(settlement(5))).paid).toBe(true);
+        await t.b.begin();
+        bSaved = hashState(t.b.sim!.saved());
+      } else {
+        expect((await t.b.saves.changeAccount((draft) => { draft.gold = 7; })).saved).toBe(true);
+        bSaved = await saveOnce(t.b, t.aSaved);
+      }
+      const before = whole(t.store.kept);
+      const wrote = t.aDoor.changes();
+      const first = t.a.saves.changeAccount((draft) => { draft.gold = 50; });
+      const second = t.a.saves.changeAccount((draft) => { draft.gold = 60; });
+      await turn();
+      expect(t.aDoor.changes()).toBe(wrote);
+      await t.a.tab.wake();
+      expect((await within(first)).saved).toBe(false);
+      expect((await within(second)).saved).toBe(false);
+      await turn();
+      await turn();
+      expect(t.aDoor.changes()).toBe(wrote);
+      expect(whole(t.store.kept)).toEqual(before);
+      expect(t.a.saves.status()).toBe('elsewhere');
+      expect(t.a.events.filter((event) => event === 'lost').length).toBe(1);
+      t.b.tab.end();
+      const next = await launch(t.store, t.web);
+      expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: another ? 'rideStart' : 'pick' } });
+      expect(offered(next.seen)).toBe(bSaved);
+      expect(next.page.saves.account().gold).toBe(7);
+      expect(Object.keys(next.page.saves.account().receipts).length).toBe(another ? 1 : 0);
+      // Rule 1: no account name of a holder before outlives the next taking.
+      expect(accountsOf(t.store.kept, t.aToken)).toEqual([]);
+      expect(accountsOf(t.store.kept, t.bToken)).toEqual([]);
+      expect(tokenAccounts(t.store.kept).length).toBe(1);
+    }
+  }, LONG);
+
+  it('(a), the twin of 015 (d): the new tab owes the store a change of its wallet and the browser answers it nothing; the old tab\'s change of its wallet comes after it; the new tab\'s page ends: a launch shows the wallet the new tab last saved, with its ride, and neither the change that was owed nor the old tab\'s', async () => {
+    const t = await taken();
+    expect((await t.b.saves.changeAccount((draft) => { draft.gold = 7; })).saved).toBe(true);
+    const bSaved = await saveOnce(t.b, t.aSaved);
+    t.b.tab.freeze();
+    void t.b.saves.changeAccount((draft) => { draft.gold = 9; });
+    await turn();
+    const before = whole(t.store.kept);
+    const late = t.a.saves.changeAccount((draft) => { draft.gold = 50; });
+    await t.a.tab.wake();
+    expect((await within(late)).saved).toBe(false);
+    expect(whole(t.store.kept)).toEqual(before);
+    t.b.tab.end();
+    const next = await launch(t.store, t.web);
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
+    expect(offered(next.seen)).toBe(bSaved);
+    expect(next.page.saves.account().gold).toBe(7);
+  }, LONG);
+
+  it('(a), the twin of 015 (g): a page that lost the claim in the middle of its own taking, after its copy of the account, wakes and ends that taking: it writes its copy of the ride to its own name, which no page reads, and no token; a launch shows the newer page\'s wallet with the newer page\'s ride. HELD BY THE GUARD at the token\'s write', async () => {
+    const { old, b, bDoor, bTaking } = await cutInTaking(ACCOUNT);
+    const bName = bDoor.keys()[bDoor.keys().length - 1]!;
+    expect(bName.startsWith(ACCOUNT) && !bName.startsWith(ACCOUNT + old.aToken + '.')).toBe(true);
+    b.tab.freeze();
+    const { c, cToken, cSaved } = await newerPage(old);
+    expect((await c.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    expect(old.store.kept.get(CLAIM_KEY)).toBe(cToken);
+    const before = new Map(old.store.kept);
+    bDoor.go();
+    await turn();
+    await b.tab.wake();
+    await within(bTaking);
+    await turn();
+    expect(b.saves.status()).toBe('elsewhere');
+    expect(old.store.kept.get(CLAIM_KEY)).toBe(cToken);
+    // What the middle page wrote after it woke: its own name of a ride, and nothing of any other name.
+    const bToken = bName.slice(ACCOUNT.length, bName.lastIndexOf('.'));
+    const changed = [...new Set([...before.keys(), ...old.store.kept.keys()])].filter((key) => before.get(key) !== old.store.kept.get(key));
+    expect(changed.length).toBeGreaterThan(0);
+    expect(changed.every((key) => key.startsWith(RIDE + bToken + '.'))).toBe(true);
+    c.tab.end();
+    const next = await launch(old.store, old.web);
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
+    expect(offered(next.seen)).toBe(cSaved);
+    expect(next.page.saves.account().gold).toBe(9);
+    // The middle page's names had the newer page's count: the taking after that one removed them.
+    expect(accountsOf(old.store.kept, bToken)).toEqual([]);
+    expect(namesOf(old.store.kept, bToken)).toEqual([]);
+  }, LONG);
+
+  it('(b) three tabs: the first never replies and the second takes the claim from it; the second, asked by the third, checkpoints, lets go and says the count of its last account write; the third\'s copy does not show that count: it waits, writes no token and takes nothing by force, until its copy shows it. The first and the second then write nothing; a launch shows the third\'s wallet with the third\'s ride, and no name of an earlier holder is left', async () => {
+    const t = await taken();
+    expect((await t.b.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    const cCopy = t.store.page();
+    const c = await openPage(cCopy.door, t.web.tab());
+    expect(c.saves.status()).toBe('elsewhere');
+    expect(c.saves.account().gold).toBe(9);
+    // The second tab's last change of its wallet: the third's copy does not show it.
+    expect((await t.b.saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
+    const { taking } = await waitsForTheCount(t, c);
+    expect(t.b.events).toEqual(['asked']);
+    expect(t.b.saves.status()).toBe('elsewhere');
+    cCopy.upToDate();
+    const opened = await within(taking);
+    expect(opened).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
+    if (opened.run.kind !== 'ready') throw new Error('The third tab was offered no ride.');
+    // The second tab's last wallet, whole, and its ride as it gave it when asked.
+    expect(c.saves.account().gold).toBe(12);
+    expect(hashState(opened.run.state)).toBe(hashState(t.b.sim!.saved()));
+    const cToken = t.store.kept.get(CLAIM_KEY)!;
+    expect(cToken).not.toBe(t.bToken);
+    rideOffered(c, opened.run.state, t.b.steps);
+    await c.ride(3);
+    const cSaved = await saveOnce(c, t.aSaved);
+    expect((await c.saves.changeAccount((draft) => { draft.gold = 15; })).saved).toBe(true);
+    const before = whole(t.store.kept);
+    // The first tab wakes and the second runs on: neither writes.
+    const late = t.a.saves.changeAccount((draft) => { draft.gold = 50; });
+    await t.a.tab.wake();
+    expect((await within(late)).saved).toBe(false);
+    expect((await t.b.saves.changeAccount((draft) => { draft.gold = 60; })).saved).toBe(false);
+    await turn();
+    expect(whole(t.store.kept)).toEqual(before);
+    c.tab.end();
+    const next = await launch(t.store, t.web);
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
+    expect(offered(next.seen)).toBe(cSaved);
+    expect(next.page.saves.account().gold).toBe(15);
+    for (const earlier of [t.aToken, t.bToken, cToken]) {
+      expect(accountsOf(t.store.kept, earlier)).toEqual([]);
+      expect(namesOf(t.store.kept, earlier)).toEqual([]);
+    }
+    expect(tokenAccounts(t.store.kept).length).toBe(1);
+  }, LONG);
+
+  it('(c) NOT STOPPED (rule 9), the measure: a page that falls silent in the middle of its own taking, between the browser\'s answer and its token\'s one write, wakes and writes its token over the newer holder\'s. The newer page, while its own copy still names it, writes on to a name the store no longer names; when its copy is brought up to date its next write is refused. A launch shows the silent page\'s copy of the wallet with that copy\'s ride, one holder\'s: every change of the newer page, none, one or two, is lost whole', async () => {
+    for (const since of [0, 1, 2]) {
+      const { old, b, bDoor, bTaking } = await cutInTaking();
+      // The page asks the browser who holds the claim, and runs no task from here: the answer, given now, waits for it.
+      bDoor.go();
+      b.tab.freeze();
+      await turn();
+      await turn();
+      const { c, cCopy, cToken, cSaved } = await newerPage(old);
+      for (let i = 0; i < since; i++) expect((await c.saves.changeAccount((draft) => { draft.gold = 7 + i; })).saved).toBe(true);
+      expect(old.store.kept.get(CLAIM_KEY)).toBe(cToken);
+      await b.tab.wake();
+      await within(bTaking);
+      await turn();
+      await turn();
+      // The store names the page that woke; the newer page's wallet and ride stand under a name the store no longer names.
+      const bToken = old.store.kept.get(CLAIM_KEY)!;
+      expect(bToken).not.toBe(cToken);
+      expect(accountsOf(old.store.kept, cToken).length).toBeGreaterThan(0);
+      expect(accountsOf(old.store.kept, bToken).length).toBeGreaterThan(0);
+      // The newer page's own copy still names it: its write goes through, to its own name.
+      const named = whole(old.store.kept).filter((line) => !line.startsWith(ACCOUNT + cToken + '.'));
+      expect((await c.saves.changeAccount((draft) => { draft.gold = 30; })).saved).toBe(true);
+      expect(whole(old.store.kept).filter((line) => !line.startsWith(ACCOUNT + cToken + '.'))).toEqual(named);
+      // Its copy shows the store: the next write is refused, and it reads only.
+      cCopy.upToDate();
+      const all = whole(old.store.kept);
+      expect((await c.saves.changeAccount((draft) => { draft.gold = 31; })).saved).toBe(false);
+      await turn();
+      expect(c.saves.status()).toBe('elsewhere');
+      expect(whole(old.store.kept)).toEqual(all);
+      c.tab.end();
+      b.tab.end();
+      const next = await launch(old.store, old.web);
+      expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
+      expect(offered(next.seen)).toBe(hashState(old.aSaved));
+      expect(offered(next.seen)).not.toBe(cSaved);
+      expect(next.page.saves.account().gold).toBe(2);
+      expect(accountsOf(old.store.kept, cToken)).toEqual([]);
+      expect(tokenAccounts(old.store.kept).length).toBe(1);
+    }
+  }, LONG);
+
+  it('(d) the count of rule 3: the old tab lets go and says the count of its last account write, and the taker\'s copy does not show it. Shown before the taker\'s own count of take_over_reply_s is up, the taking brings that write. Never shown: when the count is up, and not at its half, the taker takes with what its copy shows, and the old tab\'s unseen change is lost whole. A launch shows what the taker held', async () => {
+    for (const shows of [true, false]) {
+      const old = await oldTab(undefined, false);
+      const bCopy = old.store.page();
+      const b = await openPage(bCopy.door, old.web.tab());
+      expect(b.saves.status()).toBe('elsewhere');
+      expect(b.saves.account().gold).toBe(2);
+      // The old tab's last change of its wallet: the new tab's copy does not show it.
+      expect((await old.a.saves.changeAccount((draft) => { draft.gold = 50; })).saved).toBe(true);
+      const { taking, answered } = await waitsForTheCount(old, b);
+      expect(old.a.saves.status()).toBe('elsewhere');
+      if (shows) bCopy.upToDate();
+      else {
+        old.web.pass(REPLY_S / 2);
+        for (let i = 0; i < 8; i++) await turn();
+        expect(answered()).toBe(false);
+        old.web.pass(REPLY_S / 2);
+      }
+      const opened = await within(taking);
+      expect(opened).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+      expect(old.web.taken()).toBe(0);
+      expect(b.saves.account().gold).toBe(shows ? 50 : 2);
+      const bToken = old.store.kept.get(CLAIM_KEY)!;
+      expect(bToken).not.toBe(old.aToken);
+      // The old tab, which let go, writes nothing more.
+      expect((await old.a.saves.changeAccount((draft) => { draft.gold = 60; })).saved).toBe(false);
+      expect((await b.saves.changeAccount((draft) => { draft.gold += 1; })).saved).toBe(true);
+      b.tab.end();
+      const next = await launch(old.store, old.web);
+      expect(next.page.saves.account().gold).toBe(shows ? 51 : 3);
+      expect(accountsOf(old.store.kept, old.aToken)).toEqual([]);
+      expect(tokenAccounts(old.store.kept).length).toBe(1);
+    }
+  }, LONG);
+
+  it('(d) the count of rule 3 runs out on a settlement (rule 4): the old tab ended its ride, was paid, let go and said its count; the taker\'s copy never shows it. The settlement is lost whole, receipt, wallet and tallies with it and nothing of it halved: the ride is offered again from its last checkpoint, is paid once and not twice, and a launch shows one receipt', async () => {
+    const old = await oldTab(undefined, false);
+    const bCopy = old.store.page();
+    const b = await openPage(bCopy.door, old.web.tab());
+    expect(b.saves.status()).toBe('elsewhere');
+    const rides = b.saves.rides();
+    expect((await old.a.saves.settle(settlement(5))).paid).toBe(true);
+    old.a.sim = null;
+    expect(old.a.saves.account().gold).toBe(7);
+    expect(rideKeys(old.store.kept)).toEqual([]);
+    const { taking } = await waitsForTheCount(old, b);
+    old.web.pass(REPLY_S);
+    const opened = await within(taking);
+    expect(opened).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready', why: 'pick' } });
+    if (opened.run.kind !== 'ready') throw new Error('The ride was not offered again.');
+    expect(hashState(opened.run.state)).toBe(hashState(old.aSaved));
+    expect(b.saves.account().gold).toBe(2);
+    expect(Object.keys(b.saves.account().receipts).length).toBe(0);
+    expect(b.saves.hasRun()).toBe(true);
+    expect((await b.saves.settle(settlement(5))).paid).toBe(true);
+    expect((await b.saves.settle(settlement(5))).paid).toBe(false);
+    expect(b.saves.account().gold).toBe(7);
+    expect(Object.keys(b.saves.account().receipts).length).toBe(1);
+    b.tab.end();
+    const next = await launch(old.store, old.web);
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'none' } });
+    expect(next.page.saves.account().gold).toBe(7);
+    expect(Object.keys(next.page.saves.account().receipts).length).toBe(1);
+    expect(next.page.saves.rides()).toBe(rides);
+    expect(tokenAccounts(old.store.kept).length).toBe(1);
+    expect(rideKeys(old.store.kept)).toEqual([]);
+  }, LONG);
+
+  it('rule 3, "a launch with no holder alive waits for nothing": the holder\'s page ended; the launch asks its timer for no count and for no turn, and shows the holder\'s wallet with its ride', async () => {
+    const old = await oldTab();
+    old.a.tab.end();
+    const next = await within(launch(old.store, old.web));
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready', why: 'pick' } });
+    expect(offered(next.seen)).toBe(hashState(old.aSaved));
+    expect(next.page.saves.account().gold).toBe(2);
+    expect(old.web.timed()).toEqual([]);
+    expect(old.web.looked()).toBe(0);
+  }, LONG);
+
+  it('rule 3, a tab that lost the claim says its count when it learns of it: the old tab runs and does not hear the asking; the claim is taken from it when take_over_reply_s is up; it is told, writes nothing more and says the count of its last account write; the taker, whose copy does not show that count, waits for it and takes when its copy shows it, before its own count is up', async () => {
+    const old = await oldTab(undefined, false);
+    const bCopy = old.store.page();
+    const b = await openPage(bCopy.door, old.web.tab());
+    expect((await old.a.saves.changeAccount((draft) => { draft.gold = 50; })).saved).toBe(true);
+    old.a.tab.sleep();
+    let answered = false;
+    const taking = b.saves.takeOver().then((opened) => { answered = true; return opened; });
+    await turn();
+    old.web.pass(REPLY_S);
+    await until(() => old.web.looked() > 0, 'the taker looks at its store again');
+    for (let i = 0; i < 8; i++) await turn();
+    expect(old.web.taken()).toBe(1);
+    expect(old.a.saves.status()).toBe('elsewhere');
+    expect(answered).toBe(false);
+    expect(old.store.kept.get(CLAIM_KEY)).toBe(old.aToken);
+    expect(old.web.timed()).toEqual([REPLY_S, REPLY_S]);
+    bCopy.upToDate();
+    expect((await within(taking)).status).toBe('saved');
+    expect(b.saves.account().gold).toBe(50);
+  }, LONG);
+
+  it('rule 3, a count said when no page listened is said again: the page that took the claim from the old tab ended in the middle of its taking; the old tab, which let go and reads only, is still there; a launch asks it, hears its count and waits for no time to run out', async () => {
+    const old = await oldTab(undefined, false);
+    const bDoor = haltingDoor(old.store.page().door);
+    const bTab = old.web.tab();
+    const b = await openPage(bDoor, bTab);
+    expect(b.saves.status()).toBe('elsewhere');
+    // The middle page is gone at the first write of its taking, its copy of the account: the store never answers it.
+    const stalled = bDoor.stallAt((key) => key.startsWith(ACCOUNT));
+    void b.saves.takeOver();
+    await within(stalled);
+    bTab.end();
+    expect(old.a.saves.status()).toBe('elsewhere');
+    expect(old.store.kept.get(CLAIM_KEY)).toBe(old.aToken);
+    expect(old.web.holder()).toBeNull();
+    const counted = old.web.timed().length;
+    const next = await within(launch(old.store, old.web));
+    expect(next.seen).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
+    expect(next.page.saves.account().gold).toBe(2);
+    // One count was begun, when the claim came, and no time ran.
+    expect(old.web.timed().slice(counted)).toEqual([REPLY_S]);
+  }, LONG);
+});
+
+describe('addendum 021, rule 2: what a taking brings of an account that cannot be read', () => {
+  it('an account whose record does not read whole in any place: the texts are brought under the new holder\'s name as they are and the old tab\'s name is removed; the launch says the local data cannot be read and writes nothing over it (H9); the ride, which no record names, is brought with it; a reset by the player takes its place', async () => {
+    const old = await oldTab();
+    old.a.tab.end();
+    const cut: string[] = [];
+    for (const key of accountsOf(old.store.kept, old.aToken)) {
+      const text = old.store.kept.get(key)!;
+      cut.push(text.slice(0, Math.floor(text.length / 2)));
+      old.store.kept.set(key, cut[cut.length - 1]!);
+    }
+    expect(cut.length).toBeGreaterThan(0);
+    const next = await launch(old.store, old.web);
+    expect(next.seen).toMatchObject({ status: 'saved', local: 'invalid' });
+    const token = old.store.kept.get(CLAIM_KEY)!;
+    expect(token).not.toBe(old.aToken);
+    const texts = (): string[] => accountsOf(old.store.kept, token).map((key) => old.store.kept.get(key)!).sort();
+    expect(texts()).toEqual([...cut].sort());
+    expect(accountsOf(old.store.kept, old.aToken)).toEqual([]);
+    expect(namesOf(old.store.kept, token).length).toBeGreaterThan(0);
+    expect(namesOf(old.store.kept, old.aToken)).toEqual([]);
+    expect((await next.page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(false);
+    expect(texts()).toEqual([...cut].sort());
+    expect((await next.page.saves.reset()).saved).toBe(true);
+    expect(texts()).not.toEqual([...cut].sort());
+    expect(tokenAccounts(old.store.kept)).toEqual(accountsOf(old.store.kept, token));
+  }, LONG);
+});
+
+describe('addendum 021, rule 7: the old name of the account', () => {
+  /** A store as a build older than addendum 021 left it: the account under the plain name, the ride under `token`'s name (null: under `run` alone, with no token in the store). */
+  async function olderStore(token: string | null): Promise<{ store: Store; saved: string; plain: Array<readonly [string, string]> }> {
+    const store = ownCopies();
+    const old = await oneWriter(store.page().door);
+    expect((await old.saves.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(true);
+    if (token !== null) store.kept.set(CLAIM_KEY, token);
+    if (token !== null && token.includes('-')) {
+      for (const key of rideKeys(store.kept)) {
+        store.kept.set(`${RIDE}${token}.${key.slice(RIDE.length)}`, store.kept.get(key)!);
+        store.kept.delete(key);
+      }
+    }
+    const plain = PLAIN.filter((key) => store.kept.has(key)).map((key) => [key, store.kept.get(key)!] as const);
+    expect(plain.length).toBeGreaterThan(0);
+    expect(tokenAccounts(store.kept)).toEqual([]);
+    return { store, saved: hashState(old.sim.saved()), plain };
+  }
+
+  it('(e) an account under the plain name, of a build older than the addendum (with a token of that build, with a token that is a count alone, with none): the launch brings it under its own name before it writes its token, shows it with its ride, and leaves under the plain name one whole record that is no account. The launch after it brings nothing from the plain name and writes nothing to it', async () => {
+    for (const oldToken of ['3-gone', '3', null]) {
+      const { store, saved, plain } = await olderStore(oldToken);
+      expect((await plainRead(store.kept)).local).toBe('loaded');
+      const web = browser();
+      const door = haltingDoor(store.page().door);
+      const page = await openPage(door, web.tab());
+      expect(page.saves.status()).toBe('saved');
+      expect(page.saves.account().gold).toBe(2);
+      const run = page.saves.run();
+      if (run.kind !== 'ready') throw new Error('No ride was offered.');
+      expect(hashState(run.state)).toBe(saved);
+      const token = store.kept.get(CLAIM_KEY)!;
+      // The order: the account under the page's name, then the token, then the plain name.
+      const wrote = door.keys().filter((key) => key === CLAIM_KEY || key.startsWith(ACCOUNT));
+      expect(wrote[0]!.startsWith(ACCOUNT + token + '.')).toBe(true);
+      expect(wrote.indexOf(CLAIM_KEY)).toBeGreaterThan(0);
+      expect(wrote.findIndex((key) => PLAIN.includes(key))).toBeGreaterThan(wrote.indexOf(CLAIM_KEY));
+      expect(accountsOf(store.kept, token).length).toBe(1);
+      // What the plain name holds now: one text, whole, and no account: a page that reads it there may not read it (H9).
+      const left = PLAIN.filter((key) => store.kept.has(key));
+      expect(left.length).toBe(1);
+      expect(plain.map(([, text]) => text)).not.toContain(store.kept.get(left[0]!));
+      expect((await plainRead(store.kept)).local).toBe('invalid');
+      expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+      page.tab.end();
+      // Once: the next launch.
+      const again = haltingDoor(store.page().door);
+      const next = await openPage(again, web.tab());
+      expect(next.saves.status()).toBe('saved');
+      expect(next.saves.account().gold).toBe(9);
+      expect(again.keys().filter((key) => PLAIN.includes(key))).toEqual([]);
+      expect(PLAIN.filter((key) => store.kept.has(key))).toEqual(left);
+    }
+  }, LONG);
+
+  it('(e) never from the plain name where a token name holds an account: a page of an older build writes its account under the plain name after the bringing, with a newer count in both places; a launch shows the wallet under the holder\'s name, not that one, and the plain name again holds the one record that is no account', async () => {
+    const { store, plain } = await olderStore('3-gone');
+    const web = browser();
+    const page = await openPage(store.page().door, web.tab());
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    page.tab.end();
+    // The older page's write: its own account (gold as it stood before the bringing), in every place it used.
+    for (const [key, text] of plain) store.kept.set(key, text);
+    expect((await plainRead(store.kept)).local).toBe('loaded');
+    const next = await launch(store, web);
+    expect(next.seen.status).toBe('saved');
+    expect(next.page.saves.account().gold).toBe(9);
+    expect(PLAIN.filter((key) => store.kept.has(key)).length).toBe(1);
+    expect((await plainRead(store.kept)).local).toBe('invalid');
+    expect(tokenAccounts(store.kept).length).toBe(1);
+  }, LONG);
+
+  it('(e) a page of an older build held the claim in between: it wrote its own token, brought the ride under its own name and left the account\'s name of the holder before it standing; its own name holds no account. The launch brings the account of the last holder that kept one, with the ride the older page left: the wallet is not lost', async () => {
+    const { store, saved } = await olderStore('3-gone');
+    const web = browser();
+    const page = await openPage(store.page().door, web.tab());
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    page.tab.end();
+    const mine = store.kept.get(CLAIM_KEY)!;
+    // The older build's taking, as that build made it: the ride under its token's name, its token, the ride names before it removed.
+    const older = `${Number(mine.slice(0, mine.indexOf('-'))) + 1}-older`;
+    for (const key of namesOf(store.kept, mine)) {
+      store.kept.set(`${RIDE}${older}.${key.slice(`${RIDE}${mine}.`.length)}`, store.kept.get(key)!);
+      store.kept.delete(key);
+    }
+    store.kept.set(CLAIM_KEY, older);
+    expect(accountsOf(store.kept, mine).length).toBeGreaterThan(0);
+    expect(accountsOf(store.kept, older)).toEqual([]);
+    const next = await launch(store, web);
+    expect(next.seen).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready', why: 'pick' } });
+    expect(offered(next.seen)).toBe(saved);
+    expect(next.page.saves.account().gold).toBe(9);
+    expect(accountsOf(store.kept, mine)).toEqual([]);
+    expect(tokenAccounts(store.kept).length).toBe(1);
+  }, LONG);
+
+  it('(e) a page that reads only, beside a holder of an older build: it shows the wallet under the plain name, where that holder writes, and writes nothing', async () => {
+    const { store } = await olderStore('3-gone');
+    const web = browser();
+    // The older build's page holds the browser's claim.
+    expect(await web.tab().tabs.claim.take()).toBe(true);
+    const before = whole(store.kept);
+    const door = haltingDoor(store.page().door);
+    const page = await openPage(door, web.tab());
+    expect(page.saves.status()).toBe('elsewhere');
+    expect(page.saves.account().gold).toBe(2);
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(false);
+    expect(door.keys().every((key) => !key.startsWith(ACCOUNT) && key !== CLAIM_KEY && !key.startsWith(RIDE))).toBe(true);
+    expect(whole(store.kept)).toEqual(before);
   }, LONG);
 });
