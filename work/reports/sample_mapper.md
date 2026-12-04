@@ -6,6 +6,23 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## Rev 18b's whole run, the pair as it rides (Dec 4, 2026, 4:07 AM MT); no file of the game moved
+
+- MEASURED, ALONE (nothing beside it on this machine from its first second to its last; a mail that came at
+  4:03 AM MT was read after it): a scratch never pushed and never handed in, 2dda70da = this branch's
+  92451843 merged with origin/trial/t38 aeaaa6a4 and with the second hand's side origin/agent/elites
+  83c757ce. tsc exit 0 at 3:40 AM MT; the whole `npm test` from 3:40:54 to 4:05:17 AM MT, exit 0:
+  868 files, 12,962 tests: 12,901 passed, 0 failed, 52 skipped, 9 todo. `npm run build` after it: exit 0.
+- The kit's `tests/world/kit/ui_kit.icon.test.ts` that timed out on vitest's own 5,000 in rev 17's whole run
+  was green in this one; it still names no limit of its own on trial/t38 (not my file; for the landing mail).
+- STATED by the second hand's agent (its report, ELITES 22): its own whole run of 83c757ce on the trial tree,
+  and my mend measured with its side. Its branch moved since to 78f5fac3: MEASURED by `git diff --stat
+  83c757ce origin/agent/elites`, one file, its report; the code I ran is the code it holds.
+- KNOWN, not built (the lords' first builder's mail of 4:03 AM MT, STATED): when the contract's flip of
+  `Hazard.shape` to `HazardShape` lands, 13 lines of my lords' test files read a shape that may be holed
+  (monarch-cards 4, queen-cards 5, archon-fight, monarch-fight, queen-fight, sovereign-fight 1 each), and
+  0 lines of my src. Measured and mended in the next entry if it can be written to compile on both sides.
+
 ## LAND RULES 7-8 rev 18b (on agent/land-rules-78), Dec 4, 2026, 3:40 AM MT: the Huntsman's copy test stands him out of his card's range (the second hand's agent's finding)
 
 On rev 18 (4a202bae). One test of mine moved (tests/sim/enemies/glamour.test.ts); no file of src.
