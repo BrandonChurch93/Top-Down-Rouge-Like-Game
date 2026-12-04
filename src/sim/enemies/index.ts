@@ -2186,6 +2186,7 @@ export const enemies: EnemiesModule = {
       ctx.emit({
         type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: landed, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
         ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+        ...(hit.source === undefined ? {} : { source: hit.source }),
       });
       return { dealt: landed, killed: false };
     }
@@ -2226,6 +2227,9 @@ export const enemies: EnemiesModule = {
       ...(hit.smite === true ? { smite: true } : {}), ...(guarded ? { guarded: true } : {}),
       // Contract 3A2 (EnemyHit.shockSpent): copied from the request as `smite` is; absent when not true.
       ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+      // Contract 3, H13 (EnemyHit.weapon: "the event enemyHit then carries `source: 'enemy'` too"): a hit no
+      // weapon of the rider dealt says so on the event as on the request; absent when the request has none.
+      ...(hit.source === undefined ? {} : { source: hit.source }),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
