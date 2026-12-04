@@ -3,6 +3,100 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 13 (written Dec 3, 5:44 PM MT by my clock): the box readers' table's two rows of the scene
+
+The order: the lead's mails of Dec 3, 5:27 PM MT (the table, rows (2) and (3) of the scene, and the 22
+lines) and 5:31 PM MT ("a box's item with square ends in inHazardItem; laneOf for a box not longer than
+wide, with size2 and angle as the marks' painter asks, red first"). Base: main fc03d98d (merge fdc65fa9).
+
+WHAT IT HOLDS
+- `src/scenes/level/footprint.ts`, `Lane`: two more, `half` (half the length of a box's rectangle, flat end
+  to flat end) and `way` (the direction of its length, radians, atan2 of src/core/math.ts). 0 or absent =
+  round ends or a point. Optional, because a reader outside the scene writes a Lane with five fields
+  (tests/sim/integration/box-readers.test.ts on agent/integration e16c82c2, STATED).
+- `laneOf`: a box says its rectangle whole. Longer than wide: the capsule that lies in it, as before, with
+  half and way. Not longer than wide: the two ends are one place, the box's middle, r its half width, half
+  and way its length and turn (the marks' painter's ask, the lead's mail of 5:05 PM MT). The PICK that read
+  such a box as a square is gone with its doc.
+- `keptLane`: a square lane is cut along its own way (its ends may be one place); what is kept is the
+  rectangle from the cut to the far flat end, said as laneOf says a box, also where less is left than the
+  lane is wide. Nothing left = the far end's middle, r 0 (as a box with no length). A capsule: unchanged.
+- `model.ts`: a lane's row carries `size2` = half and `angle` = way (0 and 0 on a capsule; the look stays
+  'capsule'). A weapon's box with no length has size 0 (the hazard's reading, now the weapon's too).
+- `in-mark.ts`, `inHazardItem`: a lane's item with `size2 > 0` is its rectangle, square ends and corners;
+  else the round stretch as before.
+- `table.ts` (the stand-in): a square lane, its warning and a weapon's box are drawn as the rectangle.
+- tests: `tests/scenes/level/box-square.test.ts` (new, 11), `box-no-length.test.ts` (one changed, one new).
+
+RED FIRST, MEASURED: `npx vitest run tests/scenes/level/box-square.test.ts` before any code of the rev:
+8 failed, 3 passed (11). The weapon's box with no length: 1 failed before its line. After: box-square,
+box-no-length and hazard-mark 24 passed; box-no-length and weapon-shapes 12 passed.
+
+THE COUNTS, MEASURED (the test's own lattice: unit settingNumber('rider_hurt_radius_L'), 8 ways, sizes
+[8,1] [6,2] [3,3] [2,3] [1,4] in units, the reference src/sim/rider/geometry.ts boxTouchesRider with
+radius 0, the rim within a hair left out; one run with the counts printed, the print not committed):
+- laneOf's rectangle against the box: 153,202 places asked, 9,523 inside, 0 missed, 0 over. The same boxes
+  read by the two ends alone, boxes not longer than wide: 70,286 asked, 181 missed, 4,359 over.
+- the model's item read by inHazardItem: 462,102 asked, 28,569 inside, 0 missed, 0 over. Round ends on the
+  long boxes: 251,244 asked, 618 missed, 0 over. Not longer than wide read as before: 210,858 asked, 1,647
+  missed, 7,488 over.
+- keptLane's kept rectangle: 847,320 asked, 57,206 inside, 0 missed, 0 over; 56 remainders shorter than
+  wide. Those read by the two ends alone: 101,040 asked, 107 missed, 3,699 over.
+
+THE TABLE'S TEST AS THE PROOF, MEASURED: origin/agent/integration e16c82c2's
+tests/sim/integration/box-readers.test.ts copied into the tree for the run and taken out again (never
+committed), BOX_READERS_OUT read. 9 passed both times.
+- as it is: inHazardItem, boxes longer than wide 165,832 asked, 412 differ (412 missed, 0 over); not longer
+  than wide 140,572 asked, 6,100 differ (1,098 missed, 5,002 over). The same numbers as before rev 13,
+  because that test makes its item itself (its l.154 to l.157: x, y, x2, y2, size) and says no size2.
+- with that one line saying `size2: lane.half, angle: lane.way` (what the model's row carries): 0 differ,
+  0 missed, 0 over on both rows. NEED of the integration's: that line, or the item taken from the model.
+- its rows "laneOf + marks fill squared" put the marks' fill together from the two ends (its l.138 to
+  l.153): a square box turned 33,596 asked, 868 differ (370 missed, 498 over); shorter than wide 87,092
+  asked, 8,220 differ (60 missed, 8,160 over); both unchanged by rev 13 and both the reading by ends. They
+  read 0 when the fill is taken from size2 and angle, which is the marks' painter's next rev (his ask), not
+  the scene's. keptLane's row: 80 asked, 0 differ, as before.
+
+THE 22 LINES, the scene's two (STATED from the code, pinned by tests):
+- footprint.ts `isShot` (`s.kind === 'capsule'`): a missile is a disk swept over the tick, which is a
+  capsule by its making; a box stands where it is laid. A live `once` box is ground and is drawn as a lane
+  (box-square.test.ts, "a live once box is ground, never a shot": MEASURED green). A box never reaches the
+  shot's row.
+- model.ts, the shot's row (`s.kind === 'capsule'` after isShot): reached only where isShot said yes, so a
+  box never reaches it. `boltLine` with a box as the flying shape lists the ground alone (same test).
+If the rules ever fly a box as a missile, isShot is the one line to open; nothing does on main (STATED).
+
+THE BOSS'S CRACK (boss_builder's mail of 5:18 PM MT, agent/boss-lanes, read not merged): a live hazard with
+mark `lane` whose shape is the stand-in capsule, along or across the rectangle, keeps its printed lane
+whole: keptLane takes nothing where the hurt shape's back lies at or behind the lane's back edge
+(box-square.test.ts, two cases, MEASURED green). No look of the scene breaks. NOT MEASURED on a ride: the
+branch is not on main.
+
+WHAT A READER OF A LANE'S ROW MUST KNOW
+- Every box's row says `size2` (half length) and `angle` (way) now, on boxes longer than wide too. The key
+  is `size2 > 0`, never "the two ends are one place": a square box turned has its two ends a rounding apart
+  (MEASURED: the table's 3.55e-15 L is that kind of distance).
+- A reader of the two ends alone (the marks' painter today, src/world/marks/paint.ts CARD_OF.capsule:
+  STATED) paints as before rev 13 on boxes longer than wide and on a square not turned, and on the rest a
+  square 2w by 2w not turned: over along the lane, short at the corners where turned. That is not less
+  than before rev 13 on any box (the ends and r of laneOf are the same as before; only the cut's remainder
+  shorter than wide moved, from the far end's square to the middle of what is left).
+- A cut that lands exactly on the far flat end leaves a point, r 0.
+
+MEASURED on the rev's tree: tsc --noEmit exit 0. The scene's subset (tests/scenes/level, no-clock,
+engine-math, world/marks, world/effects, the door's sheet, capture, app, world/rider, the boss's way out):
+118 files, 1,444 passed, 1 expected fail, 1 failed in 119 s: tests/world/effects/rings.test.ts l.60, the
+effects' list without `reviveFloor`. It is rev 12's, not rev 13's: rev 12 put `reviveFloor` into the
+scene's list and the effects' pair that answers it is on agent/world-sheets, not on main (the same file
+on fc03d98d alone: MEASURED 19 passed). The whole run is therefore on a scratch with that pair, as rev
+12's was (the section above this one, when it is run). PICKS of the scene: 90 (91 less laneOf's).
+
+NOT DONE: the contract's `mark` doc in src/contracts/world.ts (l.232 to l.240) does not say size2 and angle
+on a lane's row (not mine: asked of the lead). The holed shape (HazardShape 'holed') is not read by the
+scene. Hazard.clip: not begun, the key is on no branch yet (MEASURED 5:44 PM MT: `git grep clip` over
+origin/agent/contract, contract-3, contract-3a2 src/sim/contract finds no key). The page ride: waits for
+the main that holds t35.
+
 ## SCENE 29 rev 12, its whole run (written Dec 3, 5:25 PM MT by my clock)
 
 MEASURED: `nice -n 15 npm test` (the plan-values check, tsc --noEmit, vitest run), alone on the machine, in

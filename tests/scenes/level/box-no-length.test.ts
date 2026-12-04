@@ -87,7 +87,7 @@ const marksOf = (it: DrawItem): Part[] => { const rec = recorder(); marksHazard(
 describe('a box with no length is its own middle only, in the picture as for the rider', () => {
   it('is given as its middle, with no half width', () => {
     const b = bed();
-    expect(laneOf(noLength(b))).toEqual({ x0: b.x, y0: b.y, x1: b.x, y1: b.y, r: 0 });
+    expect(laneOf(noLength(b))).toEqual({ x0: b.x, y0: b.y, x1: b.x, y1: b.y, r: 0, half: 0, way: 0 });
     // A box with a length keeps its half width.
     expect(laneOf(shapeBox(b.x, b.y, b.x + W * 4, b.y, W))!.r).toBe(W);
   });
@@ -137,6 +137,31 @@ describe('a box with no length is its own middle only, in the picture as for the
       expect(partsOf(wide).some((p) => reachOf(p, b) >= W), `the stand-in, ${phase}`).toBe(true);
       expect(marksOf(wide).some((p) => reachOf(p, b) >= W), `the marks' painter, ${phase}`).toBe(true);
     }
+  });
+
+  it('a weapon\'s shape that is a box with no length is its middle only: nothing as wide as the box is laid for it', () => {
+    // The scene's row of a weapon's shape is a reader of the box too (src/contracts/world.ts, the kind
+    // `shape`: "box: x, y its middle, x2, y2 the middle of one short side, size its half width").
+    const b = bed();
+    const tick = b.state.clock.tick;
+    const put = (id: number, shape: AnyShape): void => {
+      b.state.shapes.push({ id, slot: 0, weapon: b.state.meta.start.loadout.starter, form: 'base', from: tick, until: tick + SPAN, phase: 'live', shape });
+    };
+    const ids = b.state.shapes.map((sh) => sh.id);
+    const free = (ids.length > 0 ? Math.max(...ids) : 0) + 1;
+    put(free, noLength(b));
+    // The control: the same box with a length, as long as it is wide.
+    put(free + 1, shapeBox(b.x - W, b.y, b.x + W, b.y, W));
+    b.model.tick(b.state, []);
+    const rows = copy(b.model.list(b.state, 0)).filter((it) => it.kind === 'shape' && (it.id === free || it.id === free + 1));
+    expect(rows.map((it) => it.id).sort()).toEqual([free, free + 1]);
+    const point = rows.find((it) => it.id === free)!;
+    const wide = rows.find((it) => it.id === free + 1)!;
+    expect(point).toMatchObject({ shape: 'box', x: b.x, y: b.y, x2: b.x, y2: b.y, size: 0 });
+    for (const p of partsOf(point)) expect(reachOf(p, b), `${p.shape} ${p.sx} by ${p.sy} at ${p.x}, ${p.y}`).toBeLessThan(W);
+    // RED CONTROL: the box with a length keeps its half width, and a part of it reaches that far.
+    expect(wide.size).toBe(W);
+    expect(partsOf(wide).some((p) => reachOf(p, b) >= W)).toBe(true);
   });
 
   it('cuts a live lane at its middle where it is what hurts: nothing of its half width is taken', () => {

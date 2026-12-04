@@ -12,7 +12,7 @@
 //    danger mark" (src/sim/contract/types.ts l.761 to l.764).
 //  - A drawn enemy missile, within `shot_clear_radius_L` (game-plan/BALANCE-feel.md l.206 and l.483): every
 //    item of the kind `shot`, which is an enemy's alone (model.ts, isShot: a hazard of the state).
-import { atan2, hypot } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { settingNumber } from '../../data/index';
 import { hazardLookParts } from './kinds';
 import type { DrawItem } from './kinds';
@@ -43,7 +43,19 @@ function toStretch(px: number, py: number, ax: number, ay: number, bx: number, b
 export function inHazardItem(it: DrawItem, x: number, y: number): boolean {
   const shape = hazardLookParts(it.look).shape;
   if (shape === 'circle') return hypot(x - it.x, y - it.y) <= it.size;
-  if (shape === 'capsule') return toStretch(x, y, it.x, it.y, it.x2, it.y2) <= it.size;
+  if (shape === 'capsule') {
+    if (it.size2 > 0) {
+      // A lane with square ends (a box's item; footprint.ts, Lane): its rectangle, the middle between its two
+      // ends, `size2` its half length along `angle`, `size` its half width. The box readers' table (the
+      // lead's mail of Dec 3, 2026, 5:27 PM MT): "a box's item is a capsule, so inHazardItem has round ends".
+      const dx = x - (it.x + it.x2) / 2;
+      const dy = y - (it.y + it.y2) / 2;
+      const ux = cos(it.angle);
+      const uy = sin(it.angle);
+      return Math.abs(dx * ux + dy * uy) <= it.size2 && Math.abs(dy * ux - dx * uy) <= it.size;
+    }
+    return toStretch(x, y, it.x, it.y, it.x2, it.y2) <= it.size;
+  }
   const dx = x - it.x;
   const dy = y - it.y;
   const d = hypot(dx, dy);
