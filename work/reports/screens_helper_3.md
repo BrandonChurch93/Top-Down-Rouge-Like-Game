@@ -2,6 +2,133 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE t39 CANDIDATE b3012cf1d: THE LIMITS BY G'S WAY, AND THE LESSONS SHOWN BY THE APP'S FACTS (Dec 4, 2026, 2:44 AM MT)
+
+Candidate: b3012cf1d42bc8e54e420cc5ba7dbdfcaf91efbc on agent/screens-3 (pushed 2:43 AM MT). Over 0704eb4a4 it
+holds: 92bb64569 (a merge of origin/agent/screens 5c8a812e4: G's rev K, the hairline rules and G's limits
+a4aaee08e), then four commits of mine. Not yet over the landed t38 (no landing mail yet). Row O981 (the mapper's
+name of my sweep) is what the first two close, if the mapper finds so.
+
+1. THE LIMITS (the lead's rule 1 of 1:22 AM MT), red 561f6459d, green a692c6da4.
+- `tests/ui/limits3.test.ts` (new, 2 tests): (1) every test file of G3 takes the least time limit of a test
+  that reads files by its FIRST import, `tests/ui/fit/limit-files` (G's, `vi.setConfig` of the file's limit to
+  `READS_FILES_MS`); (2) no limit behind a test is a typed number. G3's files are found by what they stand on
+  (`screens3_helpers`) and by name (`paint-*`, `line-break`, `kit_lacking`, `own-words`, `limits3`): 43.
+- MEASURED red on 561f6459d: clause 1 fails with 41 files (the other two have it: paint-treatment by G's
+  a4aaee08e, limits3 itself). Clause 2 green from the start; MEASURED red by a mutation on the scratch (a typed
+  `5_000` behind a test of paint-turned, taken back).
+- Green a692c6da4: the import laid first in the 41 files, a line a file; `CARRIED_FILES_LIMIT_MS` and
+  `PICTURES_LIMIT_MS` of 0704eb4a4 now read G's `READS_FILES_MS`. No expect moved. The 25 walks that name
+  their own stay on `patience`, which G's a4aaee08e floors at the least.
+- None of my tests rides the real loop (none imports src/app).
+
+2. THE LESSONS BY THE APP'S FACTS (G's ask by mail, 2:31 AM MT, for the TEACH FLOW the lead ruled at 2:14 AM
+MT: the flow will answer `teach_captions/<moment>` by `lessonNow` with facts it lays on the run's ui as
+`RunFacts.lesson` and `RunFacts.lessonsSeen`; my `bind` showed by `shownFacts` alone, so on the other palette
+it hid the plate the flow stood on). Red 1aec31d4f, green b3012cf1d.
+- `src/ui/binders/teach_captions.ts`: `GivenFacts` (`lesson?`, each of its fields optional; `lessonsSeen?`),
+  `factsOf(elements, ui)` = the shown facts, the given `lesson` over them field by field, `seen` the given
+  `lessonsSeen`; `bind` shows by `factsOf`. With nothing given a file shows as before.
+- The field `RunFacts.lesson` in src/ui/run-moments.ts is G's to lay (said by mail both ways); the binder reads
+  it off the ui by its own type, so this rev stands with or without it.
+- Tests (tests/ui/binders/teach_captions.test.ts, 31): the other palette shows the alt wording where the file
+  holds its plate and nothing where not; `mouse_point` shows the point's lesson where held; a lesson of
+  `lessonsSeen` is hidden. MEASURED red on 1aec31d4f: each of the three (the touch's plate or the red wording
+  still shown). On today's carried files the first two end with nothing shown (no carried file holds the alt
+  or the point's plate): the plates themselves come with G's carry of the folder (111 files in place of 48,
+  STATED by G), and are UNKNOWN to me until that sha.
+- KNOWN, mine to mend on G's sha: 'every carried moment has a state' will meet the new moments.
+
+MEASURED:
+- a692c6da4, quick list 2:09:13 to 2:12:56 AM MT, alone: tsc 0; 172 files, 1,860 passed, 2 skipped; build 0
+  (3,485 files, 99,166,545 bytes); hostcheck PASS.
+- the scratch union 8636cb100ef31ab57e90ce2d11ca33208da2bece = origin/trial/t38
+  aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d merged with a692c6da4 (no conflict; never pushed, never handed in):
+  the whole `npm test`, 2:14:19 to 2:37:28 AM MT, niced, ALONE: exit 0; 869 files passed, 0 failed; 12,881
+  passed, 6 expected fail, 51 skipped, 9 todo; build 0 (3,493 files, 100,185,486 bytes); hostcheck PASS.
+- b3012cf1d, quick list 2:39:57 to 2:43:31 AM MT, alone: tsc 0; 172 files, 1,863 passed, 2 skipped; build 0
+  (3,485 files, 99,166,662 bytes); hostcheck PASS.
+NOT DONE: the whole run of b3012cf1d on the union (the one above is of a692c6da4, before the binder's change);
+it starts after this report is pushed.
+ALSO READ (Q8, 2:11 AM MT): the band of `plate.row` was meant to go (the lead's ruling of Dec 3, 6:48 PM MT)
+and `app.icon` lies under assets/ui/icon/ by intent: my finding of 12:00 AM MT is no fault of the kit.
+
+## FOR t39: NO TEST OF MINE ON VITEST'S OWN LIMIT, BY G'S WAY; AND HOW 0704eb4a4 RIDES t38 (Dec 4, 2026, 2:05 AM MT)
+
+A slip of mine: the section below was stamped 1:52 AM MT; it was written at 1:50 AM MT by the clock. Mended.
+
+HOW IT RIDES. STATED (lead, 1:53 AM MT): t38 started on main f7132890 with 33 revs; G3 is not a line of its
+own. MEASURED by ancestry: 0704eb4a4 (and 504581f90, 57fcd618f, bf8ef0233, 61e9cb27c) is in G's rev J
+f02b697c5cf06d158e36676d604f6ffcb9146dd6, line 14 of the list; it is not in G2's e79c5db9.
+
+THE LIMITS (the lead's rule 1 of 1:22 AM MT), NOT YET ON THIS BRANCH:
+- MEASURED on 93c6d216a: of G3's 42 older test files (the 23 binder tests that stand on `screens3_helpers`,
+  the 16 `paint-*`, `line-break`, `kit_lacking`, `own-words`; found by my clone's own commits), 367 tests stand
+  on vitest's own 5,000 ms, 25 name a walk of `tests/ui/fit/patience.ts`, 9 name the two of 0704eb4a4.
+- MEASURED: `patience(walk)` as it stands on main gives under 60,000 ms for 52 of its 56 walks (least 2,648 ms).
+  Mailed to G, 1:55 AM MT, with my pick (a floor inside `patience`).
+- STATED (G, 1:58 AM MT): built already by G, a4aaee08e on origin/agent/screens-icons, for t39: `READS_FILES_MS`,
+  `RIDES_LOOP_MS`, `patience` the greater of the walk's own and the least, and `tests/ui/fit/limit-files.ts`,
+  which a test file takes by its first import (the file's own limit for a test that names none). Not yet on
+  origin/agent/screens (G's whole run is running).
+- MY PICK: G's way in my files too, not one of my own (one way in tests/ui; a line a file, no second set of
+  names). A first try of mine (a name behind each of the 367 tests, `tests/ui/limits3.ts`, a stand-in over
+  `patience`) was thrown away unpushed.
+- MEASURED on a scratch never pushed (93c6d216a merged with a4aaee08e, 1a5b52b9f + my change): a new
+  `tests/ui/limits3.test.ts`, two clauses: (1) every test file of G3 takes the least by its FIRST import: RED
+  first, 41 files without (the 42nd, paint-treatment, has it by G's a4aaee08e); green with it laid in the 41; (2) no limit behind a test is a typed number:
+  green as it stands, and red by a mutation (`}, 5_000);` laid in paint-turned, then taken back). The two names
+  of 0704eb4a4 now read `READS_FILES_MS`. tsc 0; tests/ui there, 1:58 to 1:59 AM MT: 116 files, 1,270 passed,
+  2 skipped, exit 0.
+- NOT DONE: on this branch. It waits for a4aaee08e on origin/agent/screens (a rev of mine holds that branch and
+  no side branch of G's); then red first, green, the quick list, and the whole run on the union with trial/t38.
+
+## THE t38 HAND-IN IS 0704eb4a4 ON THE LANDED MAIN; ITS WHOLE RUN (Dec 4, 2026, 1:50 AM MT)
+
+Hand-in: 0704eb4a4e59d98b31c001165adc946e8a78f7d9 (mailed to the lead 1:28 AM MT, the count 1:50 AM MT).
+It is 504581f90 (the candidate of the section below) + ef538a3ba (a merge of origin/main
+43ae4af65b8599bed82c3db995d1442215cdc460, t37 as landed; no conflict, never rebased) + 0704eb4a4 (named time
+limits). STATED (lead, 1:32 AM MT): it stands in t38's list in 57fcd618's place, by itself but BEHIND G's own
+hand-in (it holds origin/agent/screens 1398d32c, 26 commits not on main); if G's does not come by the close,
+mine waits for t39 with G's.
+MEASURED on 0704eb4a4 itself:
+- the quick list, 1:23:52 to 1:27:16 AM MT, niced, alone: tsc 0; 160 files passed; 1,791 passed, 2 skipped;
+  build 0 (3,485 files, 99,158,064 bytes); hostcheck PASS.
+- the whole `npm test`, 1:27:42 to 1:49:41 AM MT, niced, ALONE (nothing beside it on my machine; I ran no test,
+  no build and no git write while it ran): exit 0; plan-values --check ok; tsc 0; 809 files passed, 0 failed;
+  12,127 passed, 1 expected fail, 51 skipped, 9 todo (12,188).
+- origin/main at 1:50 AM MT is f71328908 (two addenda of kit/addenda, 3 files, no code): NOT merged; the hand-in
+  is on 43ae4af6 as the landing mail named it.
+THE NAMED LIMITS (the lead's rule 1 of 1:22 AM MT), commit 0704eb4a4: `CARRIED_FILES_LIMIT_MS` on the 8 tests
+of `tests/ui/binders/teach_captions.test.ts` that read carried files, `PICTURES_LIMIT_MS` on the 1 test of
+`tests/ui/paint-well.test.ts` that decodes pictures; each a named number of its own, none on vitest's own.
+NOT DONE: the same sweep over my OLDER test files (the binder tests, the fit walk, the stills' checks); a rev
+of its own for t39, red first where a test can show it.
+
+## BUILD-41B 8 (c), O472: THE TEN NAMES IN THE LANDS' TILE (Dec 4, 2026, 1:18 AM MT)
+
+The ask: that each of the ten names stands whole in the tile in one column, none cut, broken or set smaller.
+MEASURED by the fit measure (`tests/ui/fit/measure.ts`) on the bound pages, with a scratch print in the lands'
+test (reverted, nothing committed). The window: the UPRIGHT PHONE alone, because no lands page is composed for
+the 1920x1080 window; drawn stills exist for LA2 only, the rest is the measure, not a still.
+- None of the ten is cut, set smaller or broken inside a word.
+- THREE stand on TWO lines at Text 150 percent, broken at the space (room 231 pt): Icebound Mortarman (248.0 pt
+  whole, the longest), Glamour Changeling (241.2), Rotcap Sporemother (237.9).
+- Seven stand on one line at every size; the longest of them at 150 percent is Leech Broodmother (228.5 of 231).
+  Others at 150: Briar Huntmistress 224.9, Wolfmother Thane 217.7, Hollowmoon Owl 199.9, Runecarver 133.9.
+- At Text 125 percent the room is 239 pt: Leech Broodmother 190.4, Briar Huntmistress 187.5; all ten on one line.
+STATED (lead, 1:32 AM MT): the line went to the manager as measured. Nothing built.
+
+## O500: THE COUNT ON THE LANDED MAIN, FOR THE MAPPER (Dec 4, 2026, 1:50 AM MT)
+
+MEASURED: `tests/ui/kit_lacking.test.ts` on main 43ae4af65b itself (a detached scratch, never pushed): 1 file,
+3 tests passed. Its print: 141,924 elements name a part. THE OLD RULE: 25 names (4 parts with no row, 1,858
+elements; 21 states with no part). THE NEW RULE (O500): 4 names left, 1,756 elements: `slot | filled` (901,
+no_look); `button.disabled | disabled` (783, painted_as); `button.tool.spent | disabled` (48, painted_as);
+`button.disabled.run970 | disabled` (24, painted_as). The same lines print in the whole run on 0704eb4a4.
+STATED (lead, 7:12 PM MT Dec 3): nothing more is built for O500 before the manager has seen. The mapper closes
+rows, not I.
+
 ## THE CANDIDATE FOR t38 IS NOW 504581f90: ITS WHOLE RUN ON THE UNION WITH trial/t37 (Dec 4, 2026, 12:50 AM MT)
 
 The candidate: code 504581f90eb8 (57fcd618f + a merge of origin/agent/screens 1398d32cb + O83's two commits);

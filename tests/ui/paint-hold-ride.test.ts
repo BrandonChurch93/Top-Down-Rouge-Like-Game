@@ -8,6 +8,7 @@
 // `LIVE_SCREENS`) the walk did not come to is drawn from each of its carried moments instead, with no ride.
 //
 // The register is the committed one. `DK_KIT_REGISTER=<file>` measures another (a kit that is not on main yet).
+import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { BACK } from '../../src/app/core';

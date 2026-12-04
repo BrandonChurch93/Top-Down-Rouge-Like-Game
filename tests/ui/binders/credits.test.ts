@@ -1,6 +1,7 @@
 // The Credits' binder: an empty well (the plan writes no name: LR103), the moment of each road to the screen,
 // and the run's own HUD under the viewing from a paused run. Every expectation is read from the data, from
 // the state or from the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { clockText, count, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';

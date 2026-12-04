@@ -1,6 +1,7 @@
 // The Resume Run panel's binder: the saved run's land, level and clock, and what it carried with its ranks, on
 // the panel and on the Resume card behind it. Every expectation is read from the data, from the view or from
 // the layout as carried; no number of the game is typed.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { fusions, levels, relics, settingNumber, weapons } from '../../../src/data/index';
 import { clockText, count, each, kids, named } from '../../../src/ui/bind';

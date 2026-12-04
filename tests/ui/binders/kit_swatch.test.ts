@@ -1,5 +1,6 @@
 // The binder of the kit swatch: a reference sheet laid once, on the computer's canvas, with nothing laid over it.
 // Every expectation is read from the data or from the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import * as binder from '../../../src/ui/binders/kit_swatch';

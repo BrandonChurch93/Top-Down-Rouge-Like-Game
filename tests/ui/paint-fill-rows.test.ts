@@ -3,6 +3,7 @@
 // Dec 3, 2026); the colour is the row's, read here by the part's name, and none is typed.
 // Walks every carried file as the game composes it (the well given, src/ui/compose.ts option `well`) and tells,
 // a track, which part its fills ask and whether the committed register draws that part by code.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
