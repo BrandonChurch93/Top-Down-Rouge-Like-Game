@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 39 (R85), SCENE 40 (R87) and their whole run (written Dec 4, 5:18 AM MT by my clock)
+## SCENE 39 (R85), SCENE 40 (R87) and their whole run (written Dec 4, 5:17 AM MT by my clock)
 
 THE TWO REVS, each over the t39 candidate 59d588e7f7697ee6839e883f8090eee17d34c042 (so each sha carries SCENE 33
 to 38 too): SCENE 39 (R85) 3f56efe8a55c3f7341399ec03d1ec128cf2edee6; SCENE 40 (R87)
