@@ -309,6 +309,21 @@ THE THIRTEENTH SHEET, gems, pickups and the smallest body on the deck (the lead'
 
 A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md, no number): on each sheet, in its own words.
 
+## THE FOURTEENTH SHEET (Dec 4, 2026): a Runner's ring and its two gates (the lead's mail of 12:17 PM MT; work/manager/BUILD-57.md, 1; no take, no picture: by code)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+It lies in this folder's proof/ because the floors' builder's sheets do; a ring's gate is no piece of the map wall and no picture of the pack.
+
+- THE GATES: `src/world/floors/ring-gate.ts` (`ringGate`, `ringGates`), the look in `src/world/floors/look.ts`, `RING_GATE`. Flat shapes of the sink in the plan's two neutral cue colours, read by name (`neutral_cue_outer_rgb`, `neutral_cue_inner_rgb`), over the marks' painter's band (`boss_arena_band_L`). Barred: a dark sill from post to post, 7 pale bars and a pale rail. Unbarred: a pale threshold and two leaves swung outward. A post at each end, straight, dark with a pale rim and core. NOT IN THE GAME: nothing is registered, no row of the scene hands a ring's gates to a painter.
+- THE WIDTH, A PICK UNDER ONE NAME: `runner_ring_gate_width_L` = 2.7 L (`RING_GATE.widthL`), the clear way between the two jambs, which are straight and parallel, so it is the same at every depth of the wall. A Boss's drawn length 1.85 L (BALANCE-feel.md l.241) + 2 x the medium sweep 0.42 L (BUILD-57, 1 (c)).
+- MADE BY: `RG_OUT=out/work/floors/ring-gate RG_PX=80,96.442 npx vitest run -c tests/world/floors/dev/ring-gate.config.ts` (the tool `tests/world/floors/dev/ring-gate.ts`: the marks' own `arena` and the gates, read as true shapes, nine places a px, written as what they let through of a floor and what they add), then `python3 assets-src/walls-la1/proof13.py out/work/floors/ring-gate "<the tree, in words>"`.
+- THE FLOORS: the palest and the darkest of 9 places on each of the 8 approved land pictures by `assets-src/body-common/rim-proof.py` (read, not copied): palest LA5 at [0.5, 0.38], darkest LA2 at [0.34, 0.52]; the pictures are read from origin/main by `git show`, never checked out, never copied into this folder.
+- THE RUNNER: a stand-in, the fox raider on the war boar cut from the approved sheet EN5 by its own alpha (box [1120, 330, 1672, 870] of `references/approved/Dusk Knight - Approved - EN5 - Borderland Keep bosses B - 1672x941.png`), laid at 1.85 L. Not the game's picture, kept in no file.
+- PROVED BEFORE THE SHEET IS WRITTEN (the script stops otherwise), numbers in `proof/fourteenth-sheet.json`: barred and unbarred not equal pixel for pixel (8 pairs); the gates against the ring alone (16 pairs); the clear way read on each unbarred still: 216 px of 216.0 (wide), 261 px of 260.39 (upright phone); the bars counted: 7 barred, 0 unbarred; the Runner read back: 148 px and 178 px wide, no px past a post's inner face at the middle and 0.42 L to the side.
+- THE SHEET: `proof/Dusk Knight - Working - Ring's gates - fourteenth sheet - 2104x4265.jpg`, 2,558,180 B, JPEG quality 92, made on df1c1e35e5e0d56cc5894383e8939470f203af62.
+- A FRESH EYE WOULD FAULT: on the sheet, eight points; first: flat coded shapes beside painted ground read as interface, not as a wall of the land; unbarred, the wall is not gone but covered by a pale slab.
+
 ## NOT DONE
 
 After the third sheet: the lower run and the two lower towers (no take shows a wall from its back; no take may be made); the gates of the other three walls; a gate laid by a rule (the gate of the third sheet is painted into the upper run); the Bridge's own look (asked after this look is confirmed: the lead, 2:31 AM MT); the pack, the register, the ledger (the sheets painter's alone). No file of the game loads a wall picture.
