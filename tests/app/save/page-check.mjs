@@ -316,7 +316,166 @@ try {
   const tokenD = await tokenNow();
   const rideKeys = (await entriesOf(tabD)).map(([key]) => key).filter((key) => RIDE_KEY.test(key));
   say(dTook.status === 'saved' && dTook.run.kind === 'ready' && dTook.hash === cHole.hash && rideKeys.length > 0 && rideKeys.every((key) => key.includes(tokenD)),
-    `the page that takes the claim next brings that ride under its own name and removes the names of the holders before it: the storage's rides are ${JSON.stringify(rideKeys)} under the token ${tokenD}`);
+    `the page that takes the claim next brings that ride under its own name and removes the names of the holders before it: the storage's rides are ${JSON.stringify(rideKeys)} under the token ${tokenD}; the taker is "${dTook.status}", its ride is ${dTook.run.kind}${dTook.run.kind === 'ready' ? `, saved for "${dTook.run.why}"` : ''}, hash ${dTook.hash} (the third tab held ${cHole.hash})`);
+
+  // 9. O669, THE MEASURE the guard's open half is owed with (kit/addenda/015-the-save-at-the-hiding.md, rule
+  // 10; the manager's BUILD-31S 5 (a) and BUILD-41B 8 (d); the lead's word of Dec 4, 2026, 1:26 AM MT): how
+  // often an account write of the old tab that the browser answered before the taking lands after it, and
+  // what a launch is then offered. The account has one name (rule 10), so such a write is seen by every page.
+  // WHAT IS COUNTED, the same in both halves: after a taking, a third page is opened; the taking is LATE
+  // when that launch is offered a wallet other than the one the taker holds: the store's account is then the
+  // old tab's, a write the taker did not read. Two ways were MEASURED here (Dec 4, 2026):
+  //   9a, a live old tab: its last write was answered BEFORE the taker held the claim (it held the claim
+  //   when it wrote), and the taker's own process still read the store without it in the task its taking
+  //   answered in: the browser's copy of the store in the taker's process was behind (`storeBehind`).
+  //   9b, a silent old tab: its write is answered AFTER the taking, the browser's answer to the guard
+  //   having named it the holder before.
+  // In both the store keeps the old tab's wallet, a launch is offered it, and the taker's next account
+  // change is refused: the taker reads only ("elsewhere").
+  // THE LIMIT, said before the count: this is Chromium, headless, on one machine. A tab that runs tasks
+  // (9a) and a tab whose thread is held busy (9b) are bounded here; a tab the browser itself freezes is not
+  // made here (see 6), and no other browser is run.
+  const takingsArg = process.argv.find((a) => a.startsWith('--takings='));
+  /** The takings of 9a (the lead's N); `--takings=<n>` runs fewer. No number of the game. */
+  const TAKINGS = takingsArg === undefined ? 500 : Number(takingsArg.slice('--takings='.length));
+  /** 9a: the taker asks this many ms after the old tab's loop began, one after another: 0 to OFFSETS - 1. */
+  const OFFSETS = 21;
+  /** 9a: the old tab's loop gives up after this long if nobody took its claim. */
+  const LOOP_MS = 2000;
+  /** A wallet no other line of this check writes; each taking has its own thousand of it. */
+  let mark = 10000;
+  const MARK_STEP = 1000;
+  const launchNow = async () => {
+    const one = await tab();
+    const opened = await one.evaluate((l) => window.saveCheck.open(l), lacking);
+    const gold = (await one.evaluate(() => window.saveCheck.state())).gold;
+    await one.close();
+    return { status: opened.status, gold, hash: opened.hash };
+  };
+  const holding = async (one, other) => {
+    if ((await one.evaluate(() => window.saveCheck.state())).status !== 'saved') await one.evaluate(() => window.saveCheck.takeOver());
+    await other.waitForFunction(() => window.saveCheck.state().status === 'elsewhere');
+  };
+  // The browser's answer to "who holds the claim", as the old tab waits for it: the width of the window.
+  const trip = await tabD.evaluate(async () => {
+    const all = [];
+    for (let i = 0; i < 50; i++) { const from = performance.now(); await navigator.locks.query(); all.push(performance.now() - from); }
+    all.sort((a, b) => a - b);
+    return { least: all[0], middle: all[Math.floor(all.length / 2)], most: all[all.length - 1] };
+  });
+
+  // 9a. THE OLD TAB RUNS ITS TASKS: it changes its wallet in a loop, each change under the guard, while the
+  // other tab takes over at spread offsets. The old tab hears the asking and lets go by itself.
+  let [oldTab, taker] = [tabD, tabC];
+  const live = { takings: 0, late: [], writes: 0, refused: 0, noWrite: 0, notSaved: 0, otherRide: 0, storeBehind: 0, behindNotLate: 0 };
+  const liveFrom = performance.now();
+  for (let i = 0; i < TAKINGS; i++) {
+    await holding(oldTab, taker);
+    const from = mark;
+    mark += MARK_STEP;
+    const offset = i % OFFSETS;
+    const loop = oldTab.evaluate(async ([first, ms]) => {
+      const log = [];
+      let last = null;
+      const end = performance.now() + ms;
+      for (let v = first; performance.now() < end && window.saveCheck.state().status === 'saved'; v++) {
+        const ok = await window.saveCheck.gold(v);
+        log.push(ok);
+        // When the change was answered, on the machine's one clock (the two tabs' clocks have one origin).
+        if (ok) last = { value: v, at: performance.timeOrigin + performance.now() };
+      }
+      return { answeredTrue: log.filter((ok) => ok).length, answeredFalse: log.filter((ok) => !ok).length, last };
+    }, [from, LOOP_MS]);
+    await new Promise((done) => setTimeout(done, offset));
+    const took = await taker.evaluate(async () => {
+      const asked = performance.timeOrigin + performance.now();
+      const shown = await window.saveCheck.takeOver();
+      // The store as this tab's own process reads it in the task the taking answered in, letter for letter.
+      const store = JSON.stringify(Object.entries(localStorage).sort());
+      return { status: shown.status, hash: shown.hash, asked, held: performance.timeOrigin + performance.now(), gold: window.saveCheck.state().gold, store };
+    });
+    const holds = took.gold;
+    const wrote = await loop;
+    // The same store read by the same tab once the old tab's loop is over: nothing was written between by the taker.
+    const storeLater = await taker.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+    const launch = await launchNow();
+    live.takings += 1;
+    live.writes += wrote.answeredTrue;
+    live.refused += wrote.answeredFalse;
+    if (wrote.answeredTrue === 0) live.noWrite += 1;
+    if (took.status !== 'saved') live.notSaved += 1;
+    if (launch.hash !== took.hash) live.otherRide += 1;
+    // The taker's own process read another store in the task its taking answered in than after the loop.
+    if (took.store !== storeLater) { live.storeBehind += 1; if (launch.gold === holds) live.behindNotLate += 1; }
+    if (launch.gold !== holds) {
+      // What the taker's next change of the wallet finds, and what a launch is offered after it.
+      const next = await taker.evaluate((g) => window.saveCheck.gold(g), from + MARK_STEP - 1);
+      const then = (await taker.evaluate(() => window.saveCheck.state())).status;
+      live.late.push({
+        taking: i, offsetMs: offset, takerHolds: holds, launchOffered: launch.gold, oldTabsLastChange: wrote.last?.value ?? null,
+        // How long before the taker asked, and before it held the claim, the old tab's last change was answered (ms; below 0: after).
+        answeredBeforeTakerAskedMs: wrote.last === null ? null : Number((took.asked - wrote.last.at).toFixed(1)),
+        answeredBeforeTakerHeldMs: wrote.last === null ? null : Number((took.held - wrote.last.at).toFixed(1)),
+        // Whether the taker's own process read the same store in the task its taking answered in as it read
+        // after the old tab's loop (false: its copy of the store was still behind another tab's write then).
+        takersStoreAtTheTakingWasTheLaterOne: took.store === storeLater,
+        takersNextChange: next, takerThen: then, launchAfterIt: (await launchNow()).gold,
+      });
+    }
+    [oldTab, taker] = [taker, oldTab];
+  }
+  const liveS = (performance.now() - liveFrom) / MS_PER_S;
+  console.log(`save page-check: MEASURE (not judged)  O669, 9a, the old tab runs its tasks: ${live.late.length} LATE of ${live.takings} takings (a launch offered a wallet other than the taker's); in ${live.storeBehind} takings the taker's own process read the store behind in the task its taking answered in (${live.behindNotLate} of them not late); ${version}, headless; the taker asked 0 to ${OFFSETS - 1} ms after the old tab's loop began, each offset ${Math.floor(live.takings / OFFSETS)} times or once more; the old tabs' wallet changes: ${live.writes} answered true, ${live.refused} answered false; ${live.noWrite} takings in which the old tab had written nothing; the browser's answer to locks.query took ${trip.least.toFixed(2)} to ${trip.most.toFixed(2)} ms (middle ${trip.middle.toFixed(2)} ms) of 50; ${liveS.toFixed(0)} s${live.late.length ? '; the late ones: ' + JSON.stringify(live.late).slice(0, 1500) : ''}`);
+  say(live.takings === TAKINGS && live.notSaved === 0 && live.otherRide === 0 && live.writes > 0,
+    `9a's own ground: ${live.takings} takings made, every taker writes ("saved") and every launch is offered the taker's ride; the old tabs wrote (${live.writes} wallet changes answered true)`);
+
+  // 9b. THE OLD TAB FALLS SILENT WITH A WALLET CHANGE UNDER WAY, for longer than take_over_reply_s, and the
+  // other tab takes the claim from it. The offset is counted in turns of the old tab's own microtask queue
+  // after its change began (the window is shorter than a timer's step): at few turns its question to the
+  // browser is not yet sent when it falls silent, at more it is sent and the answer waits for the tab.
+  /** 9b: the turns tried, 0 to TURNS - 1, each REPEATS times. No number of the game. */
+  const TURNS = 13;
+  const REPEATS = 2;
+  const SILENT_MS = 1.5 * REPLY_S * MS_PER_S;
+  const silentRuns = [];
+  for (let i = 0; i < TURNS * REPEATS; i++) {
+    await holding(oldTab, taker);
+    const turns = i % TURNS;
+    const own = mark;
+    mark += MARK_STEP;
+    const silent = oldTab.evaluate(async ([value, hops, ms]) => {
+      const change = window.saveCheck.gold(value);
+      for (let k = 0; k < hops; k++) await null;
+      const end = performance.now() + ms;
+      while (performance.now() < end);
+      return change;
+    }, [own, turns, SILENT_MS]);
+    // The old tab's task is under way before the taker asks.
+    await new Promise((done) => setTimeout(done, OFFSETS));
+    const took = await taker.evaluate(() => window.saveCheck.takeOver());
+    const holds = (await taker.evaluate(() => window.saveCheck.state())).gold;
+    const stillSilent = await Promise.race([silent.then(() => false), new Promise((done) => setTimeout(() => done(true), 0))]);
+    const answered = await silent;
+    await oldTab.waitForFunction(() => window.saveCheck.state().status === 'elsewhere');
+    const launch = await launchNow();
+    const next = await taker.evaluate((g) => window.saveCheck.gold(g), own + 1);
+    const after = await taker.evaluate(() => window.saveCheck.state());
+    silentRuns.push({ turns, own, answered, tookStatus: took.status, holds, stillSilent, launch, sameRide: launch.hash === took.hash, next, after: after.status, late: launch.gold !== holds });
+    [oldTab, taker] = [taker, oldTab];
+  }
+  const lateAt = (turns) => silentRuns.filter((r) => r.turns === turns && r.late).length;
+  /** The fewest turns at which a taking was late: by then the question was on its way. */
+  const sent = [...Array(TURNS).keys()].find((turns) => lateAt(turns) > 0) ?? TURNS;
+  const unsent = silentRuns.filter((r) => r.turns < sent);
+  const within = silentRuns.filter((r) => r.turns >= sent);
+  const table = [...Array(TURNS).keys()].map((turns) => `${turns}: ${lateAt(turns)} of ${REPEATS}`).join(', ');
+  say(silentRuns.every((r) => r.tookStatus === 'saved' && r.stillSilent === true && r.sameRide) && unsent.length > 0
+    && unsent.every((r) => !r.late && r.answered === false && r.launch.gold === r.holds && r.next === true && r.after === 'saved'),
+    `9b, the guard: an old tab that falls silent BEFORE its question to the browser is sent (fewer than ${sent} turns after its wallet change began; ${unsent.length} takings) is refused by the answer when it runs again (its change answered false), a launch is offered the taker's wallet, and the taker's next change is written; every taker took the claim while the old tab was still silent, and every launch is offered the taker's ride`);
+  // NOT STOPPED (the residual of the guard, SAVES 10, hole 2): green while the loss stands. A cure of the
+  // account's one name turns this line red, and it is then written anew.
+  say(within.length > 0 && within.every((r) => r.late && r.answered === true && r.launch.gold === r.own && r.holds !== r.own && r.next === false && r.after === 'elsewhere'),
+    `9b, NOT STOPPED, O669: an old tab that falls silent AFTER its question is sent and before the answer's task (${sent} turns or more; ${within.length} takings of ${within.length} late; by turns ${table}): the answer names it the holder, it runs again after the taking and its change is written (answered true); a launch is offered the OLD tab's wallet, the taker's next change is refused and the taker reads only ("elsewhere"); the ride offered stays the taker's`);
   await shared.close();
 
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);
