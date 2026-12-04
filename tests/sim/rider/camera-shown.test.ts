@@ -122,8 +122,9 @@ function offTheSpot(f: Fixture): number {
   const spot = shown(f);
   const dx = v.x - spot.x;
   // Top to bottom the spot lies under the middle of the HUD-clear rectangle by half the knight's room shown
-  // (kit/addenda/018, rules 1 to 3; ./knight-room.ts): on it where the data makes no room.
-  const dy = v.y + (v.base.hudTop * v.zoom) / (1 + 1) + liftOf(f.ctx.data, v, RING_R) - spot.y;
+  // (kit/addenda/018, rules 1 to 3; ./knight-room.ts): on it where the data makes no room. At a ring held
+  // at the cap (kit/addenda/019, rule 2) it lies by the stand of his place under the spot.
+  const dy = v.y + (v.base.hudTop * v.zoom) / (1 + 1) + liftOf(f.ctx.data, v, RING_R, f.state.rider.pos.y - spot.y) - spot.y;
   return Math.sqrt(dx * dx + dy * dy);
 }
 const NONE: Vec = { x: 0, y: 0 };
