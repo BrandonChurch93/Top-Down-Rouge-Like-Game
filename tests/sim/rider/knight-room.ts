@@ -49,9 +49,46 @@ export function roomShown(data: SimData, base: State['view']['base'], zoom: numb
 }
 
 /**
+ * Whether a ring is held at the cap (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rules 1 and 4): a
+ * ring of boss_arena_radius_L, in a window whose width holds the outer ring at the window's cap ("a miss by
+ * the window's width" stays with BALANCE-feel.md l.176), whose frame of addendum 018 (the outer ring and the
+ * knight's room above it) the HUD-clear rectangle does not hold by its height at the cap. Summed here from
+ * the data; of the rules only the ring's span, the cap and the room are read.
+ */
+export function heldAtCap(data: SimData, base: State['view']['base'], r: number): boolean {
+  if (r !== settingNumber('boss_arena_radius_L') || data.word('boss_camera_fit') !== 'on') return false;
+  const fit = ringFit(data, base, r);
+  return fit.outer / base.w <= fit.cap && (fit.outer + fit.room) / (base.h - base.hudTop) > fit.cap;
+}
+
+/** What the frame of a held ring lacks at the cap, top to bottom: the frame less the HUD-clear rectangle's height there (addendum 019, rule 6 (a)). */
+export function frameLack(data: SimData, base: State['view']['base'], r: number): number {
+  const fit = ringFit(data, base, r);
+  return fit.outer + fit.room - (base.h - base.hudTop) * fit.cap;
+}
+
+/**
+ * How far the middle of the HUD-clear rectangle stands above the centre of a held ring (addendum 019, rule
+ * 2), the knight standing `from` under the ring's centre (above it: under zero). At the floor's lower edge,
+ * his place his body inside it, the ring's lower edge lies on the rectangle's lower edge; at the floor's
+ * upper edge the frame's upper edge lies on the rectangle's upper edge; between the two in proportion, and
+ * past either the same stand.
+ */
+export function holdUp(data: SimData, base: State['view']['base'], r: number, from: number): number {
+  const fit = ringFit(data, base, r);
+  const clear = (base.h - base.hudTop) * fit.cap;
+  const reach = r - settingNumber('rider_body_radius_L');
+  const across = Math.max(0, Math.min(1, (reach - from) / (reach + reach)));
+  return (clear - fit.outer) / (1 + 1) + across * frameLack(data, base, r);
+}
+
+/**
  * How far the lock lifts the window over a ring: half the room shown. The ring's centre lies that far
  * under the middle of the HUD-clear rectangle, so the room is above the ring and none of it below.
+ * A ring held at the cap (addendum 019): the stand of rule 2 for the knight's place, `from` under the
+ * ring's centre (none: at the centre, as while the faint ring rides with him).
  */
-export function liftOf(data: SimData, view: State['view'], r: number): number {
+export function liftOf(data: SimData, view: State['view'], r: number, from = 0): number {
+  if (heldAtCap(data, view.base, r)) return holdUp(data, view.base, r, from);
   return roomShown(data, view.base, view.zoom, r) / (1 + 1);
 }
