@@ -3,7 +3,7 @@
 // of game-plan/STORES.md section 4 ("a test that swaps a slow fake store behind the doorway and the game
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, ridesBegun, runIdOf, settingRules, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
@@ -14,7 +14,11 @@ import type { Sim, State } from '../../../src/sim/index';
 import { SEED, STRETCH, data, faultyDoor, lastingStore, newRide, planRules, planSource, planVectors, rideOn, slowDoor } from './kit';
 
 const rules = planRules();
-const LONG = 120_000;
+/** The time limit of a test that rides the real loop, in ms: a limit of the tests, no number of the game. */
+const LONG = 240_000;
+// THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
+// 1:22 AM MT: at least 240,000 ms for a test that rides the real loop; none stands on vitest's own 5,000).
+vi.setConfig({ testTimeout: LONG });
 
 /** A page of the game for the tests: a save on a store, a ride, and the app's part between them. */
 interface Page {

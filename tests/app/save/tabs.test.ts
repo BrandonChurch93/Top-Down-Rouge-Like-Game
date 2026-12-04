@@ -18,6 +18,10 @@ import { SEED, STRETCH, addendumNotice, addendumReplyS, faultyDoor, lastingStore
 import { CLAIM, LONG, REPLY_S, browser, openPage, rules, turn, within } from './web';
 import type { Page, Tab, Web } from './web';
 
+// THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
+// 1:22 AM MT: at least 240,000 ms for a test that rides the real loop; none stands on vitest's own 5,000).
+vi.setConfig({ testTimeout: LONG });
+
 const firstLevel = `${levels[0]!.code!}.${levels[0]!.levels[0]!.level}`;
 const firstMount = catalogue['Stable']!.order[0]!;
 const settlement = (gold: number): Settlement => ({ level: firstLevel, route: 'cleared', gold, mountUsedId: firstMount, end: { route: 'cleared', bankedGold: gold } });
