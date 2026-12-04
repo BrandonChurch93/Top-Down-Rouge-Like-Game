@@ -317,12 +317,21 @@ export function createCore(options: CoreOptions): Core {
   /** The device the page told last (setRideDevice); null until it has told one. */
   let deviceTold: RideDevice | null = null;
   /**
-   * The text keys of the lessons this page has shown out. PICK (game-plan/SCREENS-run.md l.889, "shown once
-   * each at the first time its moment is reached"; l.907, "do not repeat once shown"; the save of
-   * src/app/save/ holds no field of the lessons yet, asked of its builder): kept with the page, as the
-   * settings are (src/app/store.ts), so a lesson is shown once a page and again on the next load.
+   * The text keys of the lessons this page has shown out (game-plan/SCREENS-run.md l.889, "shown once each at
+   * the first time its moment is reached"; l.907, "do not repeat once shown"). With a save they are the
+   * account's flags of the First Ride as well (src/app/save/account.ts, `first_ride`; exact-rules l.143, I2),
+   * written the step a lesson is shown out; this set stands beside them for a page with no save and for one
+   * that reads only (exact-rules l.129, H6), which shows a lesson once a page.
    */
   const seenLessons = new Set<string>();
+  /** The lessons shown out: the account's flags where there is a save, and this page's own. */
+  const lessonsSeen = (): string[] => [...new Set([...(saves !== null ? saves.account().first_ride : []), ...seenLessons])];
+  /** A lesson shown out is told to the save, once (a name written twice throws there); a page that reads only writes nothing. */
+  function keepLessons(keys: readonly string[]): void {
+    for (const key of keys) seenLessons.add(key);
+    if (saves === null || readsOnly()) return;
+    void saves.changeAccount((draft) => { for (const key of keys) if (!draft.first_ride.includes(key)) draft.first_ride.push(key); });
+  }
   /** The lesson whose screen stood after the last step (lessonStands), to tell the step it is over. */
   let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
@@ -372,7 +381,7 @@ export function createCore(options: CoreOptions): Core {
   /** A fresh run's own facts: the lessons' where the ride is ridden, none where it is played back. */
   function runUi(): RunUiFacts {
     const fresh: RunUiFacts = freshRunUi();
-    fresh.lessonsSeen = [...seenLessons];
+    fresh.lessonsSeen = lessonsSeen();
     if (!playback) fresh.lesson = lessonFacts();
     return fresh;
   }
@@ -390,8 +399,8 @@ export function createCore(options: CoreOptions): Core {
     // Every lesson kept in lessonBefore stood on a file the window holds: each was drawn.
     const over = lessonsOver(lessonBefore, due, () => true);
     if (over.length > 0) {
-      for (const key of over) seenLessons.add(key);
-      ui.lessonsSeen = [...seenLessons];
+      keepLessons(over);
+      ui.lessonsSeen = lessonsSeen();
     }
     lessonBefore = lessonShown(state) ?? (due === null || over.length > 0 ? null : lessonBefore);
   }
@@ -723,6 +732,8 @@ export function createCore(options: CoreOptions): Core {
         // The account's settings are a new account's; the device's stay (src/app/save/saves.ts, deleteAll).
         savedSettings?.reread();
       } else kept = emptyKept();
+      // The lessons shown out go with the profile: a fresh profile is taught again.
+      seenLessons.clear();
       store.setHasSave(false);
       return true;
     }

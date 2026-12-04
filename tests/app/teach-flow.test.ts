@@ -7,7 +7,7 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';
-import { ticksOf } from '../../src/sim/index';
+import { firstRideStart, ticksOf } from '../../src/sim/index';
 import { BOSS_MOMENTS, FIRST_BOSS, RIDE, RIDE_CAPTION, RIDE_MOMENTS, builtRide, rideMoment, screens } from '../../src/ui/binders/teach_captions';
 import type { RideDevice } from '../../src/ui/binders/teach_captions';
 import type { Core } from '../../src/app/core';
@@ -15,7 +15,10 @@ import { LIVE_SCREENS } from '../../src/ui/flow';
 import { hasLayout } from '../../src/ui/layouts';
 import { warn } from '../ui/binders/boss_helpers';
 import showcase from '../../config/showcase.json';
-import { SEED, WINDOW_NAMES as NAMED, layoutFile, makeCore, quietField } from './helpers';
+import { SEED, WINDOW_NAMES as NAMED, layoutFile, makeCore, quietField, windowOf } from './helpers';
+import { createCore } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import type { Saves } from '../../src/app/save/index';
 
 /** The windows of the showcase (its list holds a note beside them). */
 const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -148,6 +151,53 @@ describe('the ride\'s lesson on a real ride (Screen 15 (1))', () => {
     played.act('menu.title.ride');
     for (let i = 0; i < captionTicks(); i++) played.step();
     expect(played.stateHash()).toBe(live.stateHash());
+  });
+});
+
+describe('a lesson shown out is kept in the save (exact-rules l.143, I2: the First Ride\'s flags; src/app/save/account.ts, first_ride)', () => {
+  /** A page on a store: the save opened, and the app's core over it, a first ride begun on it. */
+  async function page(map: Map<string, string>): Promise<{ saves: Saves; core: Core }> {
+    const saves = createSaves({ door: memoryDoor(map) });
+    await saves.open();
+    const core = createCore({ window: windowOf(WINDOW_NAMES[0]!), seed: SEED, saves });
+    core.startRun(firstRideStart(), SEED, core.capRow());
+    return { saves, core };
+  }
+  /** Everything asked of the store so far has been answered: the save answers its asks in their order. */
+  const settled = (saves: Saves): Promise<unknown> => saves.retry();
+
+  it('the lesson steered away is written among the account\'s flags, once; a page opened later on the same store shows none, and one on a new store shows it', async () => {
+    const map = new Map<string, string>();
+    const first = await page(map);
+    expect(first.saves.account().first_ride).not.toContain(RIDE);
+    first.core.step();
+    expect(first.core.screen().id).toBe(SCREEN);
+    // Standing under the lesson writes nothing.
+    await settled(first.saves);
+    expect(first.saves.account().first_ride).not.toContain(RIDE);
+    first.core.steer(1, 0);
+    first.core.step();
+    expect(first.core.screen().id).toBe('hud');
+    await settled(first.saves);
+    expect(first.saves.account().first_ride.filter((key) => key === RIDE)).toEqual([RIDE]);
+    // The next page of the same store: the save tells it, and no lesson stands at the start of its ride.
+    const later = await page(map);
+    expect(later.saves.account().first_ride).toContain(RIDE);
+    later.core.step();
+    expect(later.core.screen().id).toBe('hud');
+    expect(later.core.ui().lessonsSeen ?? []).toContain(RIDE);
+    // A page of a new store: the same ride begins under the lesson.
+    const other = await page(new Map<string, string>());
+    other.core.step();
+    expect(other.core.screen().id).toBe(SCREEN);
+  });
+
+  it('a page with no save keeps it with the page alone', () => {
+    const core = firstRide(WINDOW_NAMES[0]!);
+    core.steer(1, 0);
+    core.step();
+    expect(core.ui().lessonsSeen).toContain(RIDE);
+    expect(makeCore(WINDOW_NAMES[0]!).ui().lessonsSeen ?? []).not.toContain(RIDE);
   });
 });
 
