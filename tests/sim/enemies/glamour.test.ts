@@ -9,6 +9,7 @@ import type { Enemy, EnemyForm, Hazard, SimEvent, State, Vec } from '../../../sr
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, enemyCards, soundTriggerLines, soundTriggers } from '../../../src/data/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, GLAMOUR_NAMED, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
+import { eliteNumber } from '../../../src/sim/enemies/elites/reads';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { carries, ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
@@ -32,6 +33,7 @@ const LAND = 'LA7';
 const CAP = 'LandRule.FaeGlamourCap';
 const BOLT = 'Single Bolt, Skirmisher';
 const SNAP = 'Shell Snap, Splitter';
+const SPEAR_VAULT = 'Glamour Spear-Vault, Huntsman of the Glade';
 const [HOUND, WISP, CHANGELING] = GLAMOUR_CARRIERS as [string, string, string];
 const [HUNTSMAN] = GLAMOUR_NAMED as [string];
 
@@ -299,18 +301,24 @@ describe('Fae Glamour: the copy', () => {
 
   it('shows the Huntsman of the Glade no copy in his arrival grace and one on the first tick after it, beside him at the rule\'s offset for his radius, holding one place of the shared cap (ENEMIES-elites.md l.439; l.601)', () => {
     const bed = bedAt();
-    // Far to the side of the rider, where no card of his own begins (the elites' hand plays his cards).
+    // Far to the side of the rider: he walks in through his grace (the elites' hand plays him), and at its
+    // end he still stands past his Spear-Vault's range, so that no card of his is ready on the copy's tick
+    // (a card ready on that tick asks the rule's start of a copy not yet whole, and the copy ends, l.595).
     const v = bed.state.view;
-    const e = bed.put(idOf(bed, HUNTSMAN), 'namedElite', { x: v.x + v.w / 4, y: v.y });
+    const e = bed.put(idOf(bed, HUNTSMAN), 'namedElite', { x: v.x + (v.w * 3) / 8, y: v.y });
     bed.step(graceTicks(bed));
     expect([copies(bed, e).length, glamourStage(e), ruleInPlay(bed.state, GLAMOUR_RULE)]).toEqual([0, 'none', 0]);
     bed.step(1);
+    expect(gap(e.pos, bed.state.rider.pos)).toBeGreaterThan(eliteNumber(SPEAR_VAULT, 'range_L'));
     expect([copies(bed, e).length, glamourStage(e), ruleInPlay(bed.state, GLAMOUR_RULE)]).toEqual([1, 'copy', 1]);
     const h = copyOf(bed.state, e)!;
     const m = glamourMeasures();
     expect(copyOffset(e)).toBe(Math.max(m.offset, 2 * e.radius + m.clearance));
     expect(h.shape.kind === 'circle' ? h.shape.r : Number.NaN).toBe(e.radius);
     expect(h.mark).toBeUndefined();
+    // No card of his began on that tick or the next: the copy stands, and he walks on beside it.
+    bed.step(1);
+    expect([keysOf(e).st, glamourStage(e), standing(bed).length]).toEqual(['move', 'copy', 1]);
   });
 
   it('lays a circle of the body\'s radius that hurts nothing, with no danger mark, never live (l.595, l.597)', () => {
