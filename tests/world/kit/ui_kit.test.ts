@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, asksOf, build, check, faceOf, holdsOf, iconName, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -176,6 +176,19 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     }
     // Two states of one mouse: the plain one never stands in for the lit one.
     expect(sums.size).toBe(Object.keys(MOUSE).length);
+  });
+
+  it('leaves the app icon\'s own originals where they lie at a take: the folders of original/ that the icon\'s record names are kept, beside the tool\'s takes', () => {
+    // Found at KIT 21's take (Dec 4, 2026, 4:55 AM MT): the take cleared original/ but for the takes' folder, and
+    // with it the picked picture the icon is made from (icon/icon.json, `original`); the build then named the fault.
+    const kept = keptByTake(ROOT) as string[];
+    expect(kept).toContain(TAKES);
+    const icon = JSON.parse(readFileSync(join(ROOT, SRC, ICON), 'utf8')) as { take: { file: string }; original: { file: string } };
+    for (const f of [icon.take.file, icon.original.file]) {
+      expect(f.startsWith('original/'), f).toBe(true);
+      expect(existsSync(join(ROOT, SRC, f)), f).toBe(true);
+      expect(kept, f).toContain(f.split('/')[1]);
+    }
   });
 
   it('reads an icon named by a path into the record\'s part pictures as the part whose name leads the file\'s name', () => {
