@@ -50,7 +50,9 @@ const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const radius = (f: F) => n(f, 'huntmistress.stake_diameter_L') / 2;
 const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
 const barriers = (f: F): Barrier[] => f.state.field.barriers ?? [];
-const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => ({ shot: s, hazard: hazardById(f, s.id), shape: hazardById(f, s.id).shape as Capsule }));
+// A shot's line is the role's own (bow to wall, what the seam `lines` is handed). The hazard's told shape is
+// the lane as told (role.ts, laneTold: past neither end of the card), so it is not where the line ends.
+const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => ({ shot: s, hazard: hazardById(f, s.id), shape: { ...(hazardById(f, s.id).shape as Capsule), x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1 } }));
 /** The moment the data keys to the Huntmistress whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
 const SNAP = /signature or counter moment: Thorn Stakes/;
 const cue = (f: F) => momentOf(f as unknown as BossFixture, SNAP);
@@ -190,8 +192,8 @@ describe('Sees (l.59): at lock a sprout at each of two M1 end points and a vine 
   it('the fan\'s lines are the kit\'s own, each one: the sprouts change no line', () => {
     const h = huntmistress();
     const p = plain();
-    const mine = fan(h.f).map((l) => structuredClone(l.shape));
-    const kit = fan(p).map((l) => structuredClone(l.shape));
+    const mine = fan(h.f).map((l) => structuredClone({ line: l.shape, told: l.hazard.shape }));
+    const kit = fan(p).map((l) => structuredClone({ line: l.shape, told: l.hazard.shape }));
     expect(mine).toEqual(kit);
     expect(mine).toHaveLength(h.f.kit.fan.count);
   });
