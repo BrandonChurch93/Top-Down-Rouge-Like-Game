@@ -6,7 +6,7 @@
 // Every place and time below is made of the card's and the trim's own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
-import { addHazard, HAZARD_CLIPS } from '../../../../src/sim/contract/index';
+import { addHazard, HAZARD_CLIPS, wholeOf } from '../../../../src/sim/contract/index';
 import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
 import { cardsOfElite, eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
@@ -52,7 +52,8 @@ function watch(heading: string, veteran: boolean, rider: Vec, places: Vec[], eac
   const first = new Map<number, AnyShape>();
   const seen = runOut(bed, start(bed, heading), () => {
     for (const h of bed.hazards()) {
-      if (!first.has(h.id)) first.set(h.id, { ...h.shape });
+      // What the warning drew, the hole filled (wholeOf: the reach alone is kept here).
+      if (!first.has(h.id)) first.set(h.id, { ...wholeOf(h.shape) });
       if (h.phase !== 'live') continue;
       const row = touched.get(h.id) ?? places.map(() => false);
       places.forEach((p, i) => { if (shapeTouchesRider(h.shape, p, p, hurt)) row[i] = true; });

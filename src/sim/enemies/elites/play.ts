@@ -9,7 +9,7 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
+import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf, wholeOf } from '../../contract/index';
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
@@ -265,7 +265,10 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
  * attackBeat; no card names a point of its mark): the middle of the mark as it lies on that tick, for a lane
  * its half way, for a cone the point of its axis half way between its two reaches. To undo: this function.
  */
-function placeOf(s: Hazard['shape']): Vec {
+function placeOf(of: Hazard['shape']): Vec {
+  // A holed shape's place is its whole shape's: the hole moves no middle (the contract's wholeOf; the flip of
+  // Hazard.shape to HazardShape, its mail of Dec 4, 2026, 1:55 AM MT: this reader fills).
+  const s = wholeOf(of);
   // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
@@ -1002,7 +1005,8 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
   for (const asked of askedOf(state, act, lock, state.clock.tick)) {
-    const b = boxRound(asked.shape);
+    // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
+    const b = boxRound(wholeOf(asked.shape));
     if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
   }
   return true;

@@ -6,7 +6,7 @@
 // cap, its site and its way round. Every place and time below is made of the cards' own numbers, by their keys.
 import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
-import type { Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
+import type { AnyShape, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Patch } from '../../../../src/sim/enemies/elites/cards';
 import { restSite } from '../../../../src/sim/enemies/landrule';
@@ -449,7 +449,7 @@ describe('the Hex-Cross Root Glyph of Crossed Hex-Wands, Elder Briar Witch (ENEM
     expect(open.patches.length).toBe(1);
     const at = open.patches[0]!.at;
     const snag = makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch?.rule)!.patch!;
-    const disk = (c: Vec): Hazard['shape'] => ({ kind: 'circle', x: c.x, y: c.y, r: snag.r });
+    const disk = (c: Vec): AnyShape => ({ kind: 'circle', x: c.x, y: c.y, r: snag.r });
     // Beside the crossing: the rest's centre lies outside the glyph, and the two footprints meet.
     const beside: Vec = { x: rider.x + r0 + half(snag.r), y: rider.y };
     expect(Math.hypot(beside.x - rider.x, beside.y - rider.y)).toBeGreaterThan(r0);
