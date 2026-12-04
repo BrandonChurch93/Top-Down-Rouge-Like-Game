@@ -1448,8 +1448,8 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
   });
 
-  it('ground that was `told`: laid live on the tick it is answered, with no tell of its own and no second check, only where it is the place told: the same shape at the same place, a mark that locked with the attack and stood there for the whole tell the card gives it (BUILD-24: no strike with nothing drawn before it); elsewhere, of another size, untold or before the tell is over, none is laid', () => {
-    for (const mode of ['told', 'elsewhere', 'wider', 'untold', 'early'] as const) {
+  it('ground that was `told`: laid live on the tick it is answered, with no tell of its own and no second check, only where it is the place told: the same shape at the same place, a mark that locked with the attack, was counted in the way-out check of that lock (`lands`) and stood there for the whole tell the card gives it (BUILD-24: no strike with nothing drawn before it); elsewhere, of another size, untold, shown but not counted, or before the tell is over, none is laid', () => {
+    for (const mode of ['told', 'elsewhere', 'wider', 'untold', 'uncounted', 'early'] as const) {
       const seams: BombardierSeams = {};
       const f = fixture(false, seams);
       const place = () => at(middle(f), 2, 1);
@@ -1466,7 +1466,7 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
       seams.rings = (_s, _c, _f, _b, attack, nth, kit) => {
         if (attack !== 'lob' || nth !== 0 || lockedOn >= 0) return null;
         lockedOn = f.state.clock.tick;
-        return mode === 'untold' ? null : { rings: kit, also: [{ shape: disk(), class: null }] };
+        return mode === 'untold' ? null : { rings: kit, also: [{ shape: disk(), class: null, ...(mode === 'uncounted' ? {} : { lands: true }) }] };
       };
       seams.burst = () => {
         if (laidOn >= 0 || mode === 'early') return null;
@@ -1498,6 +1498,9 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
       expect(tell).toBeGreaterThan(1);
       const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
       expect(f.calls.wayOut.filter((c) => ofCloud(c.marks)), `${mode}: no second check`).toEqual([]);
+      // The place told to come was counted with the attack's own marks in the lock's one check, where `lands` says so.
+      const counted = f.calls.wayOut.filter((c) => c.marks.length > 1 && c.marks.some((m) => JSON.stringify(m) === JSON.stringify(disk())));
+      expect(counted.length > 0, `${mode}: counted at the lock`).toBe(mode !== 'untold' && mode !== 'uncounted');
       if (mode !== 'told') {
         expect(clouds, `${mode}: none is laid`).toEqual([]);
         if (mode === 'early') expect(laidOn - lockedOn).toBeLessThan(tell);
