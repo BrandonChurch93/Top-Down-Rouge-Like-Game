@@ -4,6 +4,17 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O796, the Defeat art: what the picked picture holds, and how I would make it (6:05 PM MT, Dec 3, 2026). Nothing built, nothing taken.
+
+The lead's ask of 5:51 PM MT; the mapper's row O796 (OWED rev 27). The plan: `game-plan/LEAD-RULINGS.md` l.101 (LR75, "The background stays as Brandon picked it"); `game-plan/SCREENS-run.md` l.856 ("keep it as drawn and do not ask the painter to replace the fallen horse or background scene"); `kit/03-METHOD.md` l.27 (a thing with no picture is drawn first as a reference and shown to Brandon in a status before it is built in).
+- The picked picture: `references/drafts/round-4/Rouge lite Game - Round 4 UI11-4 - 1672x1033.jpg`; its clean copy `references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png` (both read by `git show`, not checked out).
+- MEASURED on the clean copy (brightness along a row and two columns): its painted panel lies at x 474 to 1195, y 56 to 870; its seal from y 20. Laid over the wide window (times 1920 over 1672): x 544 to 1372, y 64 to 998, seal from 23.
+- MEASURED on `src/ui/layouts/defeat/defeat_standard_<shape>.json` (pt): wide, `PLACEHOLDER Defeat art` [0, 0, 503.5, 1080], `Defeat panel` [523.5, 93, 1348.5, 939]; iPad art [10, 32, 162, 711], panel [186, 78, 814, 651]; sideways phone art [59, 12, 96.5, 357], panel [165.5, 29, 627.5, 340]; upright phone `PLACEHOLDER Defeat background: the knight here` [16, 60, 361, 88.5], panel [16, 179.5, 361, 638.5]. Every file has `PLACEHOLDER backdrop owed: Defeat background (LR75): the Round 4 UI11-4 field as a clean plate for this shape` over the whole window.
+- So, wide: the art box is the picture's left 438 px (503.5 times 1672 over 1920), left of its painted panel (474): the knight, the horse and the sword as drawn, no take. The picture laid whole as the backdrop shows its painted panel only in a strip above the game's panel, about 828 by 70 px (x 544 to 1372, y 23 to 93).
+- What the reference does not hold (named to the lead, not taken): the field behind its painted panel; field beyond its 16:9 for the iPad and the upright phone.
+- The knight is about 380 by 130 px on the clean copy (READ by eye on the picture, not measured by a script): the two tall art boxes (iPad, sideways phone) cannot hold him whole as drawn.
+- My pick, mailed 6:05 PM MT: (a) a working sheet of the four windows with the cuts as drawn, no take, under `references/working/` with its recipe, for Brandon's status; (b) one take for a clean plate (model gpt_image_2_6_sunburst, a reference edit of the clean copy) only on the lead's word, after Brandon has seen (a). Waiting on the lead's word.
+
 ## KIT 14: a frame that cannot be read names no band; and the red of own-words under the screens' rev B is panel.frame's band as drawn, which KIT 14 does not cure (5:42 PM MT, Dec 3, 2026)
 
 Commits on 00c4ca4e (the branch holds main fc03d98d by the merge 30e9fa8e): f8128c14 (KIT 14), c3df74b9 (the reading by colour; the handed code), then this report. The lead's ruling of 5:36 PM MT: "a number that is not the band as drawn is not written". The lead, 5:46 PM MT: KIT 14 rides as what it is, not as a cure; t35 runs on with WORLD 13 rev 2's register (STATED by the lead: no file of src/ reads band_pt on that main); panel.frame's band stays as drawn; the screens' third agent cures its own test line.
