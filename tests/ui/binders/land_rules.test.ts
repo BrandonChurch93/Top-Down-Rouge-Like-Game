@@ -1,5 +1,6 @@
 // The binder of the land's rule, told once: the notice of the land the run is on, for the seconds of its
 // setting from the first meeting with the rule. Every expectation is read from the data, the state or the file.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';

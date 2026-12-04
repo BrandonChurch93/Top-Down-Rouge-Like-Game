@@ -3,7 +3,13 @@
 // a mark of a beat, of a signature's ground, and beside the Marksman's lines and the Bombardier's rings.
 // Nothing of the game lays a box that hurts (the STAND-IN stands): each box here is the test's own, and its
 // lengths are stand-ins of the test, no number of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import type { AnyShape, BoxShape, Enemy } from '../../../src/sim/contract/index';
 import { shapeBox } from '../../../src/sim/contract/index';
 import type { Beat, BeatMark, BeatSeams, BeatsOwn, Ground } from '../../../src/sim/boss/beat';

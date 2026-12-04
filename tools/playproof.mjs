@@ -127,7 +127,11 @@ export const SEAM = {
   // evolves or fuses plays the reveal of that change before its Collect, on the screen `evolution` or `fusion`;
   // its Skip lands on the card at rest and `run.evolve.continue` leaves it. A build without the reveal never
   // shows these screens, and the proof never asks for them.
-  screens: { run: ['hud', 'boss_warning', 'boss_bar'], hand: 'level_up', chest: 'chest', reveals: ['evolution', 'fusion'], pause: 'pause', results: ['victory', 'defeat'] },
+  // run: the screens of live play, the HUD and each screen that is the HUD with a thing of its own over it
+  // (src/ui/flow.ts, LIVE_SCREENS: "The rider is steered on them and Pause is theirs"; G's mail of Dec 4, 2026,
+  // 2:24 AM MT). The proof steers and pauses on each as on the HUD; tests/capture/playproof-ride.test.ts holds
+  // this list to the app's own, so a live screen the app names anew is red there before it is a ride's fault.
+  screens: { run: ['hud', 'boss_warning', 'boss_bar', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'], hand: 'level_up', chest: 'chest', reveals: ['evolution', 'fusion'], pause: 'pause', results: ['victory', 'defeat'] },
   controls: {
     card: (position) => `card:${position}`,
     isCard: (id) => /^card:\d+$/.test(id),

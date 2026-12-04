@@ -9,6 +9,7 @@
 // 44 pt is promised down to 0.916 on a phone and 0.75 on the iPad family, and neither 44 nor 0.916 is a value of
 // src/data/): the windows here are the three reference windows only. To undo: when the data names the two,
 // add the tight windows to WINDOWS below.
+import './fit/limit-files';
 import { afterAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';

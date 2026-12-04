@@ -1,13 +1,20 @@
 // The lords' numbers against the plan's own lines: every measure src/sim/boss/lords/ reads from the data, by
 // name or by its place in a field (THE SEAM OF THE DATA, numbers.ts), is read again here off its line of
 // game-plan/ENEMIES-lords.md by its own words. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCard, attackCardsOf, levels, lordFightOfLand } from '../../../../src/data/index';
 import { gateHealth, lordHealth, lordKit, lordOf, lordSection } from '../../../../src/sim/boss/lords/index';
 import { classOf, timesOf } from '../../../../src/sim/boss/lords/cards';
 import { countWord, measure, measureCount, named, PLACE } from '../../../../src/sim/boss/lords/numbers';
 import { lordFixture } from './helpers';
 import { SHARED_PHASES, SHARED_SPACE, loopSeconds, planCard, take, takeLine, takeWords, tempoRow } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const f = lordFixture();
 const kit = lordKit(f.data, 1);

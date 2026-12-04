@@ -1,7 +1,304 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
+
+## MARKS 21 FINAL for the larger trial: the gates' main merged (Dec 4, 2026, 10:30 to 10:33 AM MT)
+
+The lead's mail of 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the
+larger trial's list closes 11:15 AM MT; "merge this main into it, tsc, your quick list alone, and mail me
+the FINAL FULL SHA by the close, with one line on whether it moves a stored ride". Fetched, merged by
+`git merge --no-ff origin/main` (66297524, no conflict, the trailer at its end).
+MEASURED on 66297524, 10:31 to 10:32 AM MT, alone: `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs
+--check` exit 0; `npx vitest run tests/world/marks tests/sim/rider/walls-clip.test.ts`: 13 files, 739
+passed, 0 failed (the marks' 12 files 720, and the rider's file that was 4 red before the gates: 19 passed);
+50.82 s. No whole run on this main (the lead: "no third whole run"); the whole run of this code is (b) below,
+on the scratch 4a228cd1: 901 files, 13,676 passed, 0 failed.
+A STORED RIDE: none moved by the marks (STATED: the rev's own files are src/world/marks, tests/world/marks,
+the proofs and this report; a painter writes no state). Beside them the branch differs from this main only
+by the contract's 4f8615a4 (11 files of src/contracts, src/sim/contract, tests/sim/contract and
+work/INTEGRATION.md: MEASURED by `git diff --stat origin/main HEAD` with my folders left out), which is A's
+to speak for and rides in contract-t39.
+A's ANSWER ON R95 (9:14 AM MT; for the round after the larger trial): my three parts taken as they stand, and
+four points of A's: (1) the name `paintCut`, not `stops`; (2) the ring by its wall's inner FACE; (3) the
+boxes are the solids the clip is cut by and no others (a map's wall, and a gate as the wall; never a pillar,
+a prop or a barrier), only those that reach the grown mark; (4) wedges only where the hazard carries the
+walls' clip and its shape has a point to be shadowed from (a circle, a ring, a sector; a lane carries boxes
+alone), r up to size and the outset; `cut` stays for the scene's stand-in. "A place is painted if it lies in
+the grown mark, inside `ring` where one is given, in a wedge where wedges are given, in no box, and not in
+`hole`." MY PICK: yes to all four; said to A when the round opens.
+
+## PAINT AT A WALL, SUMMONS, STAND-INS: the lines the lead asked (Dec 4, 2026, 7:47 to 8:50 AM MT). No rev.
+
+Asked 7:47 AM MT (the scene's measure on LA7.7, the Moth's Swoop: the lane's round end lies over the ring's
+wall band) and 8:47 AM MT (the manager's BUILD-53, 8 (d): "clipping at walls is done AFTER growing
+(game-plan/BALANCE-feel.md l.189): paint stops at a ring's wall as at any wall"). Answered 8:50 AM MT:
+- I read l.189 the same. BUILT OTHERWISE, in main: every mark is painted whole at every wall, the grown shape
+  uncut (MEASURED by grep on fc47169f: paint.ts reads no wall and not the item's `cut`; O866, no order).
+- STATED why: the painter gets one item at a time and no item says where a wall is; `cut` rides only a
+  circle, a ring and a sector whose hazard carries the walls' clip, and its pieces are of the card's shape,
+  not of the grown one; a lane carries nothing.
+- Cost: of A and the scene one word on the item (what cuts its paint: the ring's circle, each wall's box that
+  reaches the grown mark); of the marks: a wall's box rides MARKS 21's cut (a hole with no line), the ring's
+  wall is a new cut in hole.ts (keep what lies inside a circle), red first, with a sheet; 3 to 4 working
+  hours (STATED, a guess). PICKS: MARKS 22 after t39, one contract round with the one-part door; no edge line
+  where the paint ends at a wall; `cut` then not read by the marks, O866 closes with it. WAITS on the lead.
+- Summons (BUILD-53, 10): no circle of the marks is drawn by the cast; one circle an item the scene lists.
+- Stand-ins left in land 1 on the marks' side: none (code, no picture, in main; every look of the scene's
+  table has a case, tests/world/marks/marks.test.ts). Short of the plan in land 1: the paint at a wall, above.
+- Noted: 12 takes is a tripwire, not a cap; the status line of Dec 3 is withdrawn (no sheet or mail of the
+  marks carried it). The lead's 7:23 AM MT mail: the wait on pictures is over; the marks plan no take (code).
+
+RULED by the lead, 8:53 AM MT: yes to all four picks. MARKS 22 comes AFTER the larger trial, in one contract
+round with the one-part door; no edge line where the paint ends at a wall; the marks then do not read the
+item's `cut`; O866 closes with it. The word is ordered of A and the scene as R95 ("what cuts a hazard's and a
+warning's paint: the ring's circle by its middle and inner radius, and each wall's box that reaches the GROWN
+mark"); its shape is agreed with A by mail before A writes it. MARKS 22's sheet: a ring wall, a map wall, and
+one row more on the upright phone where the Cross Swoop's second lane stands. Until it lands the fault's
+name is: every mark is painted whole at every wall, more than hurts, never less.
+MY PROPOSAL TO A (mailed 8:54 AM MT by the clock, its own line says 8:55; low; for the round, nothing written now): `stops?: { ring?: { x, y, r },
+boxes?: readonly { x, y, size, size2, angle }[], wedges?: readonly { from, to, r }[] }` on kind hazard and
+warning, in `hole`'s frame: ring = the paint is seen only inside the circle of the wall's inner face; boxes =
+nothing painted inside one, each read as `hole` (MARKS 21's cut takes it as it stands), only those that reach
+the grown mark; wedges = today's `cut` measured to the grown rim, on a mark whose hazard carries the walls'
+clip, so that floor behind a wall is not painted. Open with A: the wall's face or the knight's reach (my
+pick: the face).
+
+## MARKS 21 TAKEN FOR T39; the walls' main merged (Dec 4, 2026, 5:54 to 7:21 AM MT)
+
+The lead, 5:54 AM MT: MARKS 21 012b4f47 is taken for t39 (it starts after the gates land, so the rider's
+walls-clip.test.ts is green under it). The four picks RULED as picked: (1) the line inside the hole is the
+plan's thin ivory (LA7 l.53), never the danger colour; (2) a neutral mark is cut and carries no line; (3) the
+line for kit/REQUESTS.md after t39, below; (4) MARKS 21 rides t39 after the gates. 7:17 AM MT: the four
+sheets PASS by the lead's eye as a working look for t39. The fill's single pixels stay NOT DONE.
+
+THE LINE FOR kit/REQUESTS.md, AFTER T39 (asked of the lead, who writes that file; the lead's yes of 5:54 AM MT):
+"Q6 asks of the scene (src/scenes/): a door of the world's sink that lays a shape of many corners (or, at
+the least, a triangle of three free corners) as ONE part, with colour and strength as `add` and `wash` take
+them. Why: a holed mark's see-through fill is laid today as many hard-edged triangles side by side, and
+where a corner meets a side a pixel is painted twice or not at all (MARKS 21: at least 35 to 83 single
+pixels a still, src/world/marks/dev/hole-specks.py); a lap cannot cure a fill the floor shows through. It
+also brings the holed mark's part count down. The marks' painter then lays each cut region as one part,
+red first."
+
+THE WALLS' MAIN (the lead's mail of 7:17 AM MT, main 878347f4): fetched and merged by `git merge --no-ff
+origin/main`. One conflict, in work/INTEGRATION.md (the contract's file, which this branch holds as A's
+4f8615a4 has it): both sides kept, A's t39 section and after it the walls' trial's section, the order of A's
+own merge 0f82a6af (MEASURED: my file differs from 0f82a6af's only by the 14 lines A wrote after 4f8615a4).
+MEASURED on the merge ae41ce68, 7:19 to 7:20 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks`:
+12 files, 720 passed, 0 failed, 0 skipped; 56.04 s; `node tools/plan-values.mjs --check` exit 0. No whole run (the lead: "no third whole run"). The lead's question of 7:17 AM MT, point 10:
+no picture of this branch was cut or converted from a file of references/ or research/ since 4:41 AM MT (the
+four hole sheets are cut from the game's own page); agent/world-kit 78b3b5b8 is not in this branch (MEASURED
+by ancestry).
+
+## MARKS 21 (R81: the hole of a mark), Dec 4, 2026, 3:17 to 5:56 AM MT
+
+Branch `agent/world-marks-hole`. It holds MARKS 20 (9d94e9c5) whole, A's contract rev 4f8615a4 (the field
+`hole` of an item of kind hazard and warning) and the landed main (20f1bbd5 and the records over it, to
+ad9e467e: MEASURED, `git diff --stat 20f1bbd5 origin/main -- src tests tools package.json bots replays` is empty).
+
+THE ORDER (the lead, 3:17 AM MT): "nothing of the mark is painted inside the hole, and the hole's two long
+sides carry the mark's own edge line ... Absent = whole, as before." And 4:13 AM MT: "The single-pixel gaps
+of the holed mark: mend first, then the sheet at 100 and 300 percent on the upright phone with the hand-in."
+
+WHAT IS BUILT
+- `src/world/marks/hole.ts` (new): `holedSink(sink, hole, tol, lap, most)` is a sink that hands every part of
+  a mark on cut by the hole's rectangle (`cut`): a part the hole does not meet goes on as it came; a part it
+  meets is laid in straight pieces (triangles with two equal sides and boxes, the two shapes the scene's sink
+  draws turned) and round rims in straight pieces no further than `rimOff` of the pale edge off their circle
+  (PICK 27). `paint.ts` wraps the sink where the item carries `hole` and lays the line after the mark.
+- The line (PICK 26, numbers.ts): the plan's ivory `edge_ivory_rgb` (#E7E6E1, read by its name), as wide as
+  the mark's pale edge, inside the hole flush with each long side, on the two long sides only, and only as
+  far as the mark reaches (a side that leaves the mark carries no line there). A mark that hurts nobody
+  (neutral) is cut and carries no line.
+- Absent `hole`: the painter's path is the one of MARKS 20, part for part (the count test of hole.test.ts and
+  the eleven older files stand unchanged).
+- Dev: `dev/install-hole.ts` and `still.mjs --hole` (no rule lays a hole on this tree: the scene's word of
+  3:54 AM MT), `dev/hole-sheet.py` (the sheet and its refusals), `dev/differ.py` (the proof that stills differ:
+  row O913 of work/OWED.md rides in with this rev), `dev/hole-specks.py` (the count of single pixels).
+
+THE GAPS AND THE MEND (PICK 28)
+Found at 4:08 AM MT: the upright phone's first sheet was refused by its own script (pixels of the bare floor
+in the mark beside the hole). Cause, MEASURED on the stills at 600 percent: the scene draws every part with
+hard edges (`antialias: false`), and where a corner of one straight piece lies on the side of another, a pixel
+between them is painted by neither, or by both. The mend (c92ccbc4, red first in a771770f): on a sink that
+says its device pixel (`pixelL`), a piece at full strength and a piece of the wash is laid out over its
+neighbours by an eighth of a pixel at every side (`STRIP.lap`), no corner further than half a pixel
+(`lapMost`); and where pieces are lapped, a triangle with a corner under 30 degrees is first cut into pieces
+with their point at that corner (`sharp`), so that long thin pieces meet side to side. MEASURED after it:
+the dark and the pale edge, the ivory line and the wash show no gap in the four stills (the sheet's script
+passes: 0 px of the hole's inside differ from the bare floor, and no bare pixel in the patch beside it).
+NOT MENDED: the fill. The floor shows through it, so a lap of it would be painted twice and stand darker;
+it is laid side by side as before and keeps single pixels a shade darker (painted twice) or lighter (not
+painted) in the slices the hole meets. `python3 src/world/marks/dev/hole-specks.py --dir out/work/marks-21
+--step <n> --window <w>`, MEASURED about 4:47 to 4:57 AM MT on the stills of c92ccbc4: pixels that differ
+from the whole mark by 12 of 255 or more, alone among their eight neighbours, further than 8 px from the
+hole and from every line: wide 35 (step 18815; 16 darker, 19 lighter) and 69 (18838; 38, 31); upright phone
+83 (18815; 47, 36) and 82 (18838; 29, 53). The count is the least there are (the tool keeps away from every
+flat colour at full strength). Seen at 300 percent and over, not at game size (my eye; STATED). UNKNOWN: how
+a real GPU lays the same parts (the stills are drawn in software). The cure for the fill is the scene's: a
+door that lays a shape of many corners (or a triangle of three free corners) as one part. One line for
+kit/REQUESTS.md is asked in the hand-in, for the rev after t39.
+ALSO SEEN, not of the hole: the holed and the whole still differ in single pixels along the round rims all
+round (a rim beside the hole is laid in straight pieces, the whole mark's is the scene's own sector), and the
+faint bands in the glow near the rim stand in the whole mark too.
+
+MEASURED
+- On c92ccbc4 (4:33 AM MT): `npx tsc --noEmit` no line; `npx vitest run tests/world/marks`: 12 files, 720
+  passed, 0 failed; 40.59 s (hole.test.ts 333). 61e778f8 over it changes a comment of numbers.ts, two dev
+  scripts in python, the proofs and their list: no line a test or the page reads.
+- The sheets' lines (hole-sheet.py, 4:38 AM MT) are in assets-src/marks/proof/MADE.txt, top entry: the hole
+  2.090 to 2.097 L wide against the plan's 2.1 L (`boggart.lee_width_L`), 0 px painted inside it, the ivory
+  only in the holed still, each still different from each.
+- THE WHOLE RUN: two, each ALONE on this machine (nothing beside it but a text file written in /tmp
+  during the first), niced, node_modules a real folder, gc off.
+  (a) 4:58:35 to 5:23:42 AM MT on the scratch 94b28c5e (never pushed, deleted): 588cd4f2 (this branch with
+  main ad9e467e) + A's agent/contract-t39 e72dbd5b + the scene's agent/scene-32 6ea7523e. npm test exit 1:
+  886 files, 885 passed, 1 failed; 13,301 passed, 4 failed, 6 expected fail, 51 skipped, 12 todo; build exit
+  0. The four reds are all of tests/sim/rider/walls-clip.test.ts ("gate: expected +0 to be 1") and NONE IS
+  THE MARKS': MEASURED 5:24 to 5:26 AM MT, that file alone: 19 passed on main ad9e467e and on MARKS 20
+  9d94e9c5; 3 failed of 16 on A's 4f8615a4 by itself; 4 failed of 19 on A's e72dbd5b by itself and on
+  588cd4f2 (which holds A's 4f8615a4, as it must: the marks read `hole` of it); still 4 failed with the
+  walls' trial's eight revs merged in; 19 passed once the rider's agent/rider-field-gates d6cfe3d3 is in
+  (its three changed lines of that file: the list of solids that cut no clipped mark is the contract's
+  SOLID_STOPS, "a wall cuts it, and a gate as the wall"). So: A's contract of t39 makes a gate cut a clipped
+  mark, and the rider's test follows in the gates' trial.
+  (b) 5:25:59 to 5:53:28 AM MT on the scratch 4a228cd1 (never pushed, deleted): 588cd4f2 + main 94be93b7
+  (records and keys over 20f1bbd5: no file of src, tests, tools changed) + A's agent/contract-t39 c5f917d7
+  (it holds a5513d97) + the walls' trial's other seven revs (6cdf8a28, 32295f08, 02746303, b8b8ddd7,
+  7f65326f, 2de066ce, db725911) + the scene's agent/scene-32 0eea9c62 + the rider's agent/rider-field-gates
+  d6cfe3d3. npm test exit 0: 901 files passed, 0 failed; 13,676 passed, 0 failed, 6 expected fail, 55
+  skipped, 13 todo; 1,630 s. npm run build exit 0. tests/world/kit/ui_kit.icon.test.ts did not red.
+  NOT MEASURED: a whole run on a union with the main after the gates' landing itself (it did not stand).
+
+PICKS: 28 (26 the line's ivory and width, numbers.ts, by LA7-gloaming-glade.md l.53 and BALANCE-feel.md l.222;
+27 `rimOff`, no line of the plan; 28 `lap` and `lapMost`, no line of the plan).
+Takes: 0 made, 0 kept (code part; no picture model was called).
+
+QUESTIONS in the hand-in, each with my pick: (1) the lead's "the mark's own edge line" against the plan's and
+the contract's "thin ivory line, never the danger colour" (LA7 l.53): built the plan's ivory. (2) a neutral
+mark is cut and carries no line. (3) the fill's single pixels end with a door of the scene; asked for the
+rev after t39. (4) the lap reaches up to an eighth of a device pixel into the hole (a sharp corner at most
+half a pixel): kept, it is under a pixel's middle.
+
+## MARKS 20 ON THE LANDED MAIN (Dec 4, 2026, 4:10 to 4:13 AM MT): the hand-in
+
+The lead's landing mail (4:10 AM MT): main 20f1bbd537436b05142e0382ac900c2ad0f3337e (t38). Fetched, merged by
+`git merge --no-ff origin/main` into agent/world-marks-stampede (b628154a, the trailer at its end; no conflict).
+MEASURED on b628154a, 4:11 to 4:12 AM MT (the lead's wait rule of 1:53 AM MT: "at the landing mail ... you
+merge the landed main, run your quick list and tsc, and hand in the full sha with both counts named by tree"):
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/world/marks`: 11 files, 386 passed, 0 failed, 0 skipped; 38.42 s.
+THE WHOLE RUN of this code is the one of the scratch union 4dd818b3 (c9997d9a and origin/trial/t38 aeaaa6a4),
+alone, 2:14 to 2:40 AM MT: npm test exit 0, 867 files; 12,890 passed, 0 failed, 6 expected fail, 51 skipped,
+9 todo; build exit 0. NOT MEASURED: a whole run on a union with the landed main itself (it holds the capture's
+012b908d over the trial's head, which my scratch did not). The rev touches none of the files the landing makes
+anew. Its successor MARKS 21 (R81, below when written) holds it whole and makes its whole run on this main.
+
+## A FAULT OF THE LANDED MAIN, found by the marks' proof (Dec 4, 2026, 1:58 to 2:07 AM MT): the page does not meet the stored rides past the first boss
+
+Mailed to the lead (high, a blocker of every proof past the first boss) and to the capture's agent (low) at 2:06 AM MT.
+How it was found: `node src/world/marks/dev/proof.mjs --replay replays/la1-1-all-seed-0.json` into a scratch
+folder (out/work/marks-20, git-ignored), to run the sheets' tools with their new refusals in the whole proof.
+It ended at its stills: "the page does not meet the replay's checkpoints on the way to step 20810: 70 of 74 equal".
+MEASURED 1:59 to 2:05 AM MT with the repo's own tools, on 0ff0c2cc (main 43ae4af6; beside it only tests/,
+the report, the proofs and five dev files no page loads), the page built anew, drawn in software:
+- `node tools/replay.mjs replays/la1-1-all-seed-0.json` (headless): PASS, 129 of 129 checkpoints, the end equal.
+- `npm run view -- --replay replays/la1-1-all-seed-0.json --tick 19600`: PASS, 70 checkpoints met.
+  `--tick 19700`: FAIL, 70 of 71 equal. `--tick 20810`: FAIL, 70 of 74. The file's 66th checkpoint is
+  `bossDeath` (gate tick 19477, tick 19015); the 67th to the 70th are two hands (ticks 19015 and 19016); the
+  71st, the first that differs, is `beforeChest` (gate tick 19691, tick 19188).
+- `npm run view -- --replay replays/la1-1-none-seed-0.json --tick 41000`: FAIL, 64 of 115 equal; its 65th is
+  `livePlay` (gate tick 20987, tick 20583), the first after the boss's chest (ticks 19979 to 19983).
+  `la1-1-none-seed-3.json --tick 13400`, no boss before it: PASS, 46 met.
+- The same count in each of five runs of the first ride to step 20810 (still.mjs with the packs, without
+  them, with the interface and without it; npm run view): 70 of 74.
+- On main 36e6bd11 (10:20 PM MT, Dec 3) the then stored ride passed in the page to step 38341 (the ten proofs).
+FOUND, by the capture's agent at 2:02 AM MT (the lead's mail of 2:10 AM MT; STATED by them, not measured
+by me): no rule of the game parts. Rev 6130aeb1 of t37 (the top strip as one number per window per kind of
+bar) makes the app tell the rules a new strip by an input `view` when a fight is over and the next has
+another kind of bar (src/app/core.ts, step()), skipped only under playback; the capture's loadReplay never
+turns playback on, so the page adds one input the stored file does not hold (LA1.1 wide: step 19,772), and
+every tool that plays a file by loadReplay parts there, my still.mjs among them. THE CURE is the capture's
+and rides the walls' trial. THE LEAD'S RULE UNTIL IT LANDS: a still or clip of a stored ride is true only up
+to the first change of bar; past it nothing of mine is remade; when the capture mails its mend's full sha I
+may merge it into a proof scratch of my own (never into the branch handed in) and say so in the proof's
+line. "Measure nothing more on this."
+My own guess in the mail ("something the page does in the ticks after a boss's death") was a guess and is
+replaced by the above. The three stored rides say buildCommit 8bfbdb14d (t37's union).
+WHAT IT BLOCKS FOR Q6: no still of the Breaker's lane, circle or sector nor of the landing rings can be made
+on this main from the stored ride; proof.mjs was not run whole with the new refusals (its tools were
+measured one by one on last night's stills, section below).
+
+## MARKS 20 for t39 or the walls' trial (Dec 4, 2026, 1:25 to 2:42 AM MT): the tests' named limits, the sheets' proof that stills differ, the flip of Hazard.shape
+
+NOT HANDED IN YET: by the lead's wait rule (1:53 AM MT) the candidate made its whole run on a scratch union
+with origin/trial/t38 (green, below), and is handed in at t38's landing mail over the landed main.
+The code's sha: f0d71fab5b2bf916ffa3202178d44ed8203ffb74 (this report's commit lies on top of it, words alone).
+
+WHAT IT HOLDS, a line a thing:
+- A TEST'S TIME LIMIT IS A NAMED NUMBER OF ITS OWN (the lead's rule 1 of 1:22 AM MT). `tests/world/marks/limits.ts`:
+  `READ_LIMIT_MS` = the least the lead names for a test that reads a pack, a carried file or decodes pictures
+  (60,000) and `RIDE_LIMIT_MS` = the least for one that rides the real loop (240,000). Each of the eleven
+  test files of the folder sets its own by name (`vi.setConfig({ testTimeout: <NAME> })`); role-lanes, which
+  rides the roles' loop (rideTo of tests/sim/boss/role-helpers), the ride's. `limits.test.ts` holds every
+  file of the folder to it, and to no bare number as a single test's limit. Red first: 53539d88 (9 of 12 red).
+  STATED, why all files and not only those that read files: marks.test.ts counts paint place by place and
+  took 39.2 s for 184 tests under the loaded whole run; a limit that falls there is the test's fault.
+- THE SHEETS PROVE THEIR STILLS DIFFER (the lead's rule of Dec 3, 11:33 PM MT). `src/world/marks/dev/differ.py`:
+  `refuse_equal` ends pairs.py, sheet.py (windows, beside, accent, field) and rows.py BEFORE a sheet is
+  written where two of the pictures it sets side by side are one and the same, pixel for pixel, and prints
+  for each two how they differ. By hand: `differ.py stills` (every two differ, in the whole or in a box),
+  `shape` (a mark's own rectangle and its corners' gaps: where a sheet claims a size or a shape) and `colour`
+  (count and span: where it claims a place). pairs.py and sheet.py run main() only as a tool.
+  `tests/world/marks/differ.test.ts` (8 tests; they run where python3 answers with Pillow and numpy, as
+  tests/world/kit/ui_kit.proof.test.ts does): red first 0778b629 (the test alone), 8 of 8 red.
+- THE FLIP OF Hazard.shape TO HazardShape (the contract's mail of 1:55 AM MT, by the lead's order of 1:41 AM):
+  my 4 lines, all in tests/world/marks/role-lanes.test.ts. endsOf and rimOf read a holed shape whole (wholeOf);
+  cardLine hands on to endsOf; `hurts` tests the hole (touchesHoled, a place has no radius). Two tests with a
+  holed lane of the test's own, since no role lays one yet. No painter of src/world/marks reads Hazard.shape.
+
+MEASURED:
+- THE CONTRACT'S PROBE (the flip in src/sim/contract/types.ts, interface Hazard, and modules.ts, interface
+  LaidShape; never committed, restored by `git checkout src/sim/contract`): BEFORE the mend 4 lines of
+  tests/world (all role-lanes.test.ts: l.194, l.204, l.239, l.250; 604 error lines in the whole tree);
+  AFTER it 0 lines of tests/world, 0 of src/world/marks (600 in others' folders). `tsc --noEmit` unflipped: exit 0.
+- THE TOOLS AGAINST LAST NIGHT'S HAND MEASURES (the same stills, out/work/marks-19): `differ.py stills` of
+  the before and now stills: 2,011,714 of 2,073,600 px differ; `shape`: before 713.2 x 168.2 px with corner
+  gaps 1.5, 2.4, 3.0, 7.5 px, now 604.9 x 171.0 px with 10.7, 11.5, 12.7, 16.1 px; `colour 240812 --within 6`
+  in the cut: 11 px at step 38284, 5,653 at 38285, 2,557 at 38341. Each equal to the number mailed at 11:55 PM.
+- THE SHEETS UNCHANGED, byte for byte (cmp): pairs.py's pair of the three moments against the stored
+  pair-0.png; sheet.py windows against windows.png, accent against accent.png; beside and field against the
+  tool of 8e40fde2 on the same stills. REFUSED, exit 1 and no file written: pairs.py with one still in two
+  rows; sheet.py field and accent with a still beside itself; differ.py stills with a still and itself.
+- A WHOLE RUN on 9b7043fc (the limits and the sheets' proof; main 43ae4af6 in it; before the flip's mend),
+  1:31 to 1:55 AM MT, niced (nice -n 15), ALONE: nothing of mine beside it but the wait and one read of its
+  log at 1:52 AM. `npm test` exit 0: 809 files of 809; 12,126 passed, 0 failed, 1 expected fail, 51 skipped,
+  9 todo; 1,415.53 s. `npm run build` exit 0 (dist 3,485 files, 99,157,478 bytes). Under it my slowest file:
+  marks.test.ts 39,233 ms for 184 tests. This run is NOT the candidate's: the flip's mend came after it.
+- THE CANDIDATE'S WHOLE RUN, on the scratch union 4dd818b3 (c9997d9a, whose code is f0d71fab, with
+  origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d; merged clean; never pushed, deleted after),
+  2:14 to 2:40 AM MT, niced (nice -n 15), ALONE: nothing of mine beside it but the wait; load 0.29 at its
+  start. `npm test` exit 0: 867 files passed of 867; 12,890 tests passed, 0 failed, 6 expected fail, 51
+  skipped, 9 todo; 1,519.16 s (plan-values --check and tsc --noEmit are its first two steps: both exit 0).
+  `npm run build` exit 0 (dist 3,493 files, 100,185,297 bytes). In it the marks' folder: 11 files of 11, 386
+  tests passed; the slowest file marks.test.ts 37,620 ms for 184 tests, role-lanes 3,514 ms for 7.
+- THE QUICK LIST on 9b7043fc (1:30 AM MT): plan-values exit 0; tsc exit 0; tests/world/marks 11 files of 11,
+  384 passed. On f0d71fab, role-lanes and limits alone: 2 files, 20 passed. The quick list on the landed
+  merge comes at t38's landing mail, with the hand-in.
+
+TAKES: 0 made, 0 kept (a code part). PICKS: 25 in all, none new: the two limits are the lead's own numbers.
+
+NOT DONE: no whole run of proof.mjs with the new refusals (9 minutes; its tools were measured one by one on
+the stored stills, and the run ends where a tool refuses); the floor check's LA1 pair (not until the lead
+says); the walls' `cut` (no order); the Clamp box has no maker.
+
+THE MAPPER'S ROWS (its mail of 1:32 AM MT): O913 is done (8e40fde2 in t38). O866 stands: no order.
+O802 (the marks' fill of a lane read from the row's `size2` and `angle`): nothing of it is left with me.
+MEASURED on main 43ae4af6 (MARKS 19 0b9ef20b is on it): src/world/marks/paint.ts l.97 to l.105 reads the
+row's `size2` (half the rectangle's length) and `angle` (its way) where `size2 > 0`, and
+tests/world/marks/box-row.test.ts (36 tests, green in the quick list of 1:30 AM MT) holds the fill of the
+scene's own row of a box to the box, both ways a rule hands it. The scene's side of the row is the scene's.
 
 ## MARKS PROOFS 19 HANDED IN for t38 (Dec 4, 2026, 1:20 to 1:25 AM MT): the landed main 43ae4af6 merged
 
@@ -20,6 +317,10 @@ your folder on the merge, push, and mail me the FULL sha with both counts"; t38'
   machine's load was 5 to 6 on 2 cores (others' work); no test of it fell. Said so in the mail.
   THE QUICK LIST, on the handed sha (the landed merge): `node tools/plan-values.mjs --check`, `tsc --noEmit`
   and `vitest run tests/world/marks`; the counts are in the mail and under this line once measured.
+  MEASURED 1:22 to 1:23 AM MT on 8e40fde2 (written here with MARKS 20's commit, the line above owed it):
+  `node tools/plan-values.mjs --check` exit 0; `tsc --noEmit` exit 0; `vitest run tests/world/marks` 9 files
+  of 9, 363 passed, 0 failed. The lead's mail of 1:29 AM MT: 8e40fde2 is in t38's list in 4b2b67e3's place,
+  and the whole run of 11:30 PM stands. t38 started 1:53 AM MT on main f7132890 with MARKS19 8e40fde2 as its 21st rev.
 - gc is off in this clone (`git config gc.auto 0`; rule 3). 8.0 G free.
 - A correction: the section under this one said "to 11:56 PM MT"; the clock read 11:55. Mended here.
 

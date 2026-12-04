@@ -15,11 +15,22 @@
 // No number of the game is typed here.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fileMost } from '../../../src/sim/enemies/formation';
 import { BED_SEEDS, data } from '../integration/bed';
 import { LAND, SECONDS_A_MINUTE, arrive, begun, bracketsMostAMinute, close, lowLevel, perMinute, planRow, rideShare, sampleLevels, shareLine, spanOf, stretch } from './formation.share';
 import type { Build, Minute, Share } from './formation.share';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 10,160 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const WHOLE = process.env['FORMATION_SHARE'] === 'whole';
 const SKIP = Number(process.env['FORMATION_SHARE_SKIP'] ?? 0);
@@ -29,10 +40,11 @@ const PERCENT = 100;
 const MINUTE = SECONDS_A_MINUTE * data.stepHz;
 /**
  * PICK (a raised limit): the ride takes seconds of the machine, not of the game. MEASURED alone on this
- * sandbox: 8.0 s for the three rides of a minute. The limit is the level's length in steps, as milliseconds; the
- * hand's run of the whole sample has none.
+ * sandbox: 8.0 s for the three rides of a minute; 10.2 s in a whole npm test (Dec 4, 2026, 2:15 to 2:39 AM
+ * MT). The limit is the file's own named one (it was the level's length in steps, read as milliseconds: no
+ * number of the machine's of its own); the hand's run of the whole sample has none.
  */
-const LIMIT = WHOLE ? 0 : data.level(sampleLevels()[0]!).lengthS * data.stepHz;
+const LIMIT = WHOLE ? 0 : FILE_LIMIT_MS;
 
 /** What holds for every count, whatever the ride. */
 function sound(s: Share): void {

@@ -2,13 +2,17 @@
 // game, whose weapons write build.derived from the start's ranks and the build). What a body would
 // leave is put on the ground by a small enemies module of the test, at ticks of the world, through the field's
 // own calls, so that the whole ride is in the replay. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { buildModules, checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { RunStart, SimEvent, State } from '../../../src/sim/index';
 import { run, scripted } from './helpers';
 import type { Script } from './helpers';
 import { xpNeed } from '../../../src/sim/cards/xp';
+import { REAL_RIDE_MS } from './helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** A gem worth, raw, exactly the first level's need: what is left over after the level is then the gain alone. */
 const GEM = xpNeed(1);

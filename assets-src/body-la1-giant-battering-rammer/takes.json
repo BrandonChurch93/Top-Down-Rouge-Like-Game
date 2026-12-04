@@ -1,0 +1,146 @@
+[
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:50 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: figure 1 is the approved pose again, figures 2 to 5 the four keys of the walk (a step, passing, the other step, passing), the log on its back, the helm, the harness, the cord and the boots the approved painting's in all five. The approved sheet was passed as a copy of the same pixels (every pixel compared), not the blob's own bytes. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the shoulder driven forward, straightened under the log, the fists knocked together. MEASURED: the tool gave 2107x746 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: bent under the log, the chest heaved up, a foot lifted to stamp. MEASURED: the tool gave 2073x759 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the ram on the ground across its boots, the hands on the knees, the helm hung, the back bare, as the card's line says. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:53 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the helm knocked back with a hand up, a step back with the arms out, settled. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramtell",
+  "piece": "ram-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:54 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the log swung under the arm, the helm lowered over it, the rear foot dragged back; one log in all three. A small knob of the harness stands behind the helm, no second log. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramstrike",
+  "piece": "ram-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:54 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: the log is on its back in all three keys of the charge, where the card's line has it levelled (S2, the run with the log levelled). MEASURED: the tool gave 2078x757 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_ramrecovery",
+  "piece": "ram-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:54 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the skid with the log swung wide, the log's end on the ground, the log heaved up onto the shoulder; one log. MEASURED: the tool gave 2038x771 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakertell",
+  "piece": "breaker-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:55 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: a second log stands on its back in figures 3, 4 and 5 while one is in its hands. Made on the second call: the first call of this take failed in the tool (its request, no picture). MEASURED: the tool gave 2025x777 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakerstrike",
+  "piece": "breaker-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:54 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: a second log stands on its back in both keys while one is in its hands. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_breakerrecovery",
+  "piece": "breaker-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:54 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the ram upright alone with the brute beside it, the brute heaving at it, the ram torn free across the chest; the back bare in all three. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 7:54 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "NOT KEPT: in the last key the brute lies face down and no log is seen, where the card's line has it fallen across the ram. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_ramstrike",
+  "piece": "ram-strike",
+  "take": 2,
+  "at": "Dec 4, 2026, 7:58 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the log level under the arm in the launch, the run and the brake, the back bare. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_breakertell",
+  "piece": "breaker-tell",
+  "take": 2,
+  "at": "Dec 4, 2026, 7:58 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the log lifted over the helm, levelled across the chest, a foot lifted to stamp, the last stamp with the log drawn back along the hip; one log. MEASURED: the tool gave 1774x887 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_breakerstrike",
+  "piece": "breaker-strike",
+  "take": 2,
+  "at": "Dec 4, 2026, 7:58 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the run with the log at the hip, the log driven upright into the ground under both fists; one log, the back bare. MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t2_death",
+  "piece": "death",
+  "take": 2,
+  "at": "Dec 4, 2026, 7:59 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT whole: the log slipping off, the stagger over the log on the ground, fallen face down across the log with both its ends in sight. Made on the second call: the first call of this take failed in the tool (no picture). MEASURED: the tool gave 2079x756 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ }
+]

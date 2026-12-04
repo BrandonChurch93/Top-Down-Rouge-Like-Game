@@ -9,14 +9,16 @@ import { readPicks, PickError } from '../lib/picks.mjs';
 
 const view = loadData('views.json').picks, prov = loadData('provenance/views.json').picks;
 const prose = loadData('views.json').prose, settings = loadData('settings.json');
+const settingsProv = loadData('provenance/settings.json');
+const clone = (v) => JSON.parse(JSON.stringify(v));
 const whereText = fs.readFileSync(path.join(ROOT, prov.file), 'utf8');
 const planFiles = [...new Set(Object.values(prov.values).flatMap((p) => p.plan.map((s) => s.file)))];
 const plan = () => new Map(planFiles.map((f) => [f, { lines: recordText(f).split('\n') }]));
 const taken = () => new Set([...Object.keys(settings), ...Object.keys(prose)]);
 const run = (change = () => {}) => {
-  const a = { where: whereText, plan: plan(), taken: taken() };
+  const a = { where: whereText, plan: plan(), taken: taken(), record: { settings: clone(settings), provenance: clone(settingsProv) } };
   change(a);
-  return readPicks({ path: prov.file, text: a.where }, a.plan, a.taken);
+  return readPicks({ path: prov.file, text: a.where }, a.plan, a.taken, a.record);
 };
 const fails = (change, what) => assert.throws(() => run(change), (e) => e instanceof PickError && what.test(e.message), String(what));
 const rows = whereText.split('\n').filter((l) => l !== '');
@@ -31,7 +33,8 @@ test('picks: the view is the reader\'s; each value stands on its row with its so
     const e = view.values[name], p = prov.values[name];
     const cells = whereLines[p.line - 1].split('\t');
     assert.equal(cells[0], name);
-    assert.equal(cells[1], e.value);
+    // a word stands on its row; a number the plan lends stands on the plan's line the row reads (the test below)
+    if (p.read) assert.equal(cells[1], `=plan value of ${e.planValueOf}`); else { assert.equal(cells[1], e.value); assert.ok(!('number' in e), name); }
     assert.equal(cells[cells.length - 1], e.source);
     assert.ok(e.source.startsWith('PICK: '), name);
     assert.ok(!(name in settings) && !(name in prose), name);
@@ -54,4 +57,46 @@ test('picks: the reader stops by name', () => {
   fails((a) => { a.where = rows.slice(1).join('\n') + '\n'; }, /the header must be/);
   fails((a) => { a.where = rows[0] + '\n'; }, /holds no row/);
   fails((a) => { a.plan = new Map(); }, /0 files of the plan are named/);
+});
+
+test('picks: a number the plan lends is the plan\'s own value of the setting its row names, read from the plan\'s line and never typed; the reader stops by name', () => {
+  const lent = view.order.filter((n) => prov.values[n].read);
+  assert.ok(lent.length > 0);
+  const numbersOf = (line) => [...line.matchAll(/\d+(?:\.\d+)?/g)].map((m) => m[0]);
+  for (const name of lent) {
+    const e = view.values[name], p = prov.values[name], of = e.planValueOf, sp = settingsProv[of];
+    assert.equal(p.read.setting, of);
+    assert.deepEqual([p.read.file, p.read.line], [sp.file, sp.line], name);
+    // the row's words stand on the setting's own line, and that line of the plan holds the figures
+    assert.ok(p.plan.some((s) => s.file === sp.file && s.line === sp.line), name);
+    const planLine = recordText(sp.file).split('\n')[sp.line - 1];
+    assert.ok(planLine.includes('`' + of + '`'), name);
+    assert.ok(numbersOf(planLine).includes(e.value), `${name}: ${e.value} is not on ${sp.file} line ${sp.line}`);
+    assert.equal(e.number, Number(e.value));
+    assert.equal(e.unit, settings[of].unit ?? null);
+    // the plan's value: the record of the override where a row changed the setting, the setting's own figures where none did
+    assert.equal(p.read.overridden, Boolean(sp.overridden));
+    assert.equal(e.value, sp.overridden ? sp.overridden.plan_value : settings[of].raw);
+    // no figure stands in the row's value cell
+    const cells = whereText.split('\n')[p.line - 1].split('\t');
+    assert.ok(!/\d/.test(cells[1]), name);
+    // with no row of the overrides on the setting, the pick is the setting's own number; with one, it stays the plan's
+    const plain = run((a) => { delete a.record.provenance[of].overridden; a.record.settings[of].raw = e.value; a.record.settings[of].value = e.number; });
+    assert.deepEqual(plain.value.values[name], e);
+    assert.equal(plain.provenance.values[name].read.overridden, false);
+    const changed = run((a) => { a.record.provenance[of].overridden = { plan_value: e.value, new_value: '7' }; a.record.settings[of].raw = '7'; a.record.settings[of].value = 7; });
+    assert.deepEqual(changed.value.values[name], e);
+    assert.equal(changed.provenance.values[name].read.overridden, true);
+    // the stops
+    const row = whereText.split('\n')[p.line - 1], put = (cell) => (a) => { const c = row.split('\t'); c[1] = cell; a.where = whereText.replace(row, c.join('\t')); };
+    fails((a) => { delete a.record.settings[of]; }, /the settings hold no /);
+    fails((a) => { a.record.settings[of].kind = 'word'; }, /is no number/);
+    fails((a) => { a.record.provenance[of].overridden = { new_value: '7' }; }, /holds no plan_value/);
+    fails((a) => { delete a.record.provenance[of].overridden; a.record.settings[of].raw = 'a tenth'; }, /is not one plain number/);
+    fails((a) => { a.record.provenance[of].line += 1; }, /none of the words .* stands on the line of /);
+    fails(put('=the plan'), /is no read known here/);
+    fails(put('=plan value of '), /is no read known here/);
+    fails(put('=plan value of no_such_setting'), /the settings hold no no_such_setting/);
+  }
+  console.log(`picks: ${view.order.length} (${lent.length} a number the plan lends: ${lent.map((n) => `${n} = ${view.values[n].value} ${view.values[n].unit ?? ''}, the plan's value of ${view.values[n].planValueOf}`).join('; ')})`);
 });

@@ -5,19 +5,35 @@
 // body (V4, W1): a run of float dust. A card left with no stretch at all has no placement (l.30): the phase's
 // plain fallback takes the slot, and where the card is the plain fallback itself, the harmless plain recovery.
 // What a test expects is the plan's own line (plan-lords.ts); the bearings are the test's, none of the game.
-import { describe, expect, it } from 'vitest';
-import { NEAR, at, enter, hazards, lordBody, lordFixture, own, rideTo, tick, toPhase, until } from './helpers';
+import { describe, expect, it, vi } from 'vitest';
+import { NEAR, at, enter, hazards, lordBody, lordFixture, own, rideTo, tick, toGate, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
 import { inRange } from './lord-suite';
 import { take } from './plan-lords';
 
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
 const V4 = 'V4. Last Gate, Castellan Vane';
 const W1 = 'W1. Antler Rush, The Horned Warden';
 const W5 = 'W5. Cut Down the Trail, The Horned Warden';
+const W6 = 'W6. Crown in the Oak, The Horned Warden';
+const B4 = 'B4. Undertow Mooring, The Drowned Baron';
 const TURN = 2 * Math.PI;
 /** Where the tests at the wall stand: a bearing off every axis, and how far round the wall a rider beside him waits. */
 const BEARING = TURN / 16;
 const ROUND = TURN / 32;
+/**
+ * How far round the wall the rider waits in the sweep of W6 and B4: straight beyond the lord, then in the
+ * corner between his front edge and the wall, then beside him, clear of it, in even steps. The test's own
+ * bearings and its own count of them.
+ */
+const SWEEP_STEPS = 48;
+const SWEEP = Array.from({ length: SWEEP_STEPS + 1 }, (_, i) => (TURN / 16) * (i / SWEEP_STEPS));
 /** A part of a length so small that its time at any pace of a card comes to no tick, and still more than float dust. */
 const HAIR = 1e-6;
 
@@ -155,5 +171,76 @@ describe('a stretch whose time comes to no tick lays no hazard and plays no tell
       if (now.length > 0 && now.every((h) => h.phase === 'live')) live += 1;
     }
     expect(live).toBe(ticksOf(f, travel, w1L!, w1S!));
+  });
+
+  // W6 and B4 lay their stretches from his front edge (frame.ts, frontFoot), which lies farther out than his
+  // body's stop: against the wall with the rider beyond him the edge is at or past the wall and a stretch from
+  // it has no length. Rev 24 left the two cards as they are on a trace (the room to answer, l.30, takes each
+  // off there); these tests hold that on a sweep of the rider round the wall: on no tick of the slot does a
+  // stretch of the card stand whose time comes to no tick, whatever the card or its fallback does with the slot.
+  const [, , , w6L, w6S] = take(W6, 'Strike', '^Up to NUM s, Crushing once\\. At NUM s he gouges the root knot and both NUM L deep branch fronts launch at NUM L per NUM s');
+  const [, , , b4L, b4S] = take(B4, 'Strike', '^Up to NUM s, Heavy once\\. At NUM s both NUM L deep fronts break from the flukes at NUM L per NUM s');
+
+  /**
+   * The slot ridden with the lord held against the wall and the rider `round` on from him: the stretches of
+   * the card seen on any tick (each hazard that names how far it runs, `own.travel`), and what was played.
+   */
+  function slotAtTheWall(f: LordFixture, phase: number, slot: number, pin: () => boolean, heading: string, round: number): { travels: number[]; played: string[] } {
+    let pinned = false;
+    let begun = false;
+    const travels = new Set<number>();
+    const played: string[] = [];
+    until(f, () => {
+      if (!pinned && pin()) pinned = true;
+      if (pinned) nearTheWall(f, BEARING, 0, round);
+      else inRange(f);
+      const o = own(f);
+      const inSlot = pinned && o.phase === phase && o.slot === slot && o.step !== 'rest' && o.step !== 'approach' && o.step !== 'break';
+      if (inSlot) {
+        begun = true;
+        const line = `${o.card} ${o.step}${o.fallback ? ' (fallback)' : ''}`;
+        if (played[played.length - 1] !== line) played.push(line);
+        for (const h of hazards(f)) if (h.attack === nameOf(heading) && typeof h.own['travel'] === 'number') travels.add(h.own['travel']);
+      }
+      return begun && !inSlot;
+    }, `slot ${slot} of phase ${phase} at the wall`);
+    return { travels: [...travels], played };
+  }
+
+  it('W6 Crown in the Oak, the Warden against the wall and the rider anywhere round it from straight beyond him to beside him: on no tick does a branch stand whose run comes to no tick', () => {
+    const lines: string[] = [];
+    let last = '';
+    for (const round of SWEEP) {
+      const f = lordFixture({ land: 2 });
+      enter(f);
+      toPhase(f, 3);
+      // His order in Phase III is W1, W5, W6 (l.133): held from the recovery of the second slot.
+      const { travels, played } = slotAtTheWall(f, 3, 2, () => own(f).phase === 3 && own(f).slot === 1 && own(f).step === 'recovery', W6, round);
+      const line = `${played.join(', ')}; branches ${travels.map((t) => `${t.toPrecision(3)} L (${ticksOf(f, t, w6L!, w6S!)} ticks)`).join(', ') || 'none'}`;
+      // The log names the first place of each way the slot goes, not every place.
+      if (line.split(';')[0] !== last) lines.push(`  from ${(round / TURN).toFixed(4)} of a turn round: ${line}`);
+      last = line.split(';')[0]!;
+      for (const t of travels) expect(ticksOf(f, t, w6L!, w6S!), `round ${round}, a branch of ${t} L`).toBeGreaterThan(0);
+    }
+    console.log(`O824, W6 at the wall, the slot by the rider's place round the wall:\n${lines.join('\n')}`);
+  });
+
+  it('B4 Undertow Mooring, the Baron against the wall and the rider anywhere round it from straight beyond him to beside him: on no tick does a wake stand whose run comes to no tick', () => {
+    const lines: string[] = [];
+    let last = '';
+    for (const round of SWEEP) {
+      const f = lordFixture({ land: 3 });
+      enter(f);
+      // His order in Phase II is B4, B3, B2 (l.211): B4 is the first tell after the gate, and its aim locks as
+      // the break ends, so he is held from the gate on, through the break.
+      toGate(f);
+      const { travels, played } = slotAtTheWall(f, 2, 0, () => true, B4, round);
+      const line = `${played.join(', ')}; wakes ${travels.map((t) => `${t.toPrecision(3)} L (${ticksOf(f, t, b4L!, b4S!)} ticks)`).join(', ') || 'none'}`;
+      // The log names the first place of each way the slot goes, not every place.
+      if (line.split(';')[0] !== last) lines.push(`  from ${(round / TURN).toFixed(4)} of a turn round: ${line}`);
+      last = line.split(';')[0]!;
+      for (const t of travels) expect(ticksOf(f, t, b4L!, b4S!), `round ${round}, a wake of ${t} L`).toBeGreaterThan(0);
+    }
+    console.log(`O824, B4 at the wall, the slot by the rider's place round the wall:\n${lines.join('\n')}`);
   });
 });

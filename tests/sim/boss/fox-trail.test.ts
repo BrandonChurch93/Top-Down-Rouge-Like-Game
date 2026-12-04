@@ -19,7 +19,13 @@
 // No rider's place is a player's: these are the measure's hands.
 //
 // Every number of the game is read by its name from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, State } from '../../../src/sim/index';
 import { kitCardNumber, levels } from '../../../src/data/index';
@@ -36,6 +42,11 @@ const data = buildData();
 /** The test's own choices, no numbers of the game. */
 const ALL = process.env['FOX_TRAIL'] === 'all';
 const SEEDS = ALL ? 10 : 1;
+/**
+ * The time limit of the rides, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number
+ * of the test's own, at least 240,000 for a test that rides the real loop): they ride the real loop.
+ */
+const RIDES_MS = 900_000;
 
 const RIDER_R = data.number('rider_body_radius_L');
 
@@ -307,7 +318,7 @@ describe('the Fox\'s trail, measured: a rider on the trail ahead of it at the pl
       // "heading it off never hurts the rider" (l.178): its body does not hurt and it lays no mark while it stands open from a shy.
       expect(t.ownHitsInShy, `the rider ${way}`).toBe(0);
     }
-  }, 900_000);
+  }, RIDES_MS);
 });
 
 // ---------------------------------------------------------------------------------------------------

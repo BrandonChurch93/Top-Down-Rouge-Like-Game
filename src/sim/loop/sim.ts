@@ -185,7 +185,11 @@ class Loop implements Sim {
       case 'view':
         // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w
         // and h follow as the base's times the zoom that stands.
-        setViewBase(state, input.w / VIEW_UNITS_PER_L, input.h / VIEW_UNITS_PER_L, (input.hudTop ?? 0) / VIEW_UNITS_PER_L);
+        // R82: the HUD's parts over the field ride the same input, in the same unit; absent is none.
+        setViewBase(
+          state, input.w / VIEW_UNITS_PER_L, input.h / VIEW_UNITS_PER_L, (input.hudTop ?? 0) / VIEW_UNITS_PER_L,
+          input.hudOver?.map((p) => ({ part: p.part, x: p.x / VIEW_UNITS_PER_L, y: p.y / VIEW_UNITS_PER_L, w: p.w / VIEW_UNITS_PER_L, h: p.h / VIEW_UNITS_PER_L })),
+        );
         // Contract 2: the window of the solids follows the view at once, under a closed gate too, where no
         // step of the field runs. It draws nothing and moves no body.
         modules.field.solidsWindow?.(state, ctx);

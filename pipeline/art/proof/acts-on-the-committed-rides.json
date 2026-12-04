@@ -1,0 +1,1982 @@
+{
+  "made": "node src/world/sheets/dev/acts.mjs --out pipeline/art/proof/acts-on-the-committed-rides.json",
+  "head": "3f9cc856c507ae744c09b300268b21f3c171841a",
+  "rides": [
+    "judged/la1-1-none-seed-20261202-ipad.json",
+    "judged/la1-1-none-seed-20261202-phone-sideways.json",
+    "judged/la1-1-none-seed-20261202-phone-upright.json",
+    "judged/la1-1-none-seed-20261202-wide.json",
+    "replays/la1-1-all-seed-0.json",
+    "replays/la1-1-none-seed-0.json",
+    "replays/la1-1-none-seed-3.json"
+  ],
+  "table": [
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "boss",
+      "body": "enemy_la1_siege_breaker_ogre",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 32,
+          "first": 41539
+        },
+        {
+          "state": "tell",
+          "card": "B1",
+          "acts": 4,
+          "first": 41599
+        },
+        {
+          "state": "strike",
+          "card": "B1",
+          "acts": 4,
+          "first": 41677
+        },
+        {
+          "state": "recover",
+          "card": "B1",
+          "acts": 4,
+          "first": 41737
+        },
+        {
+          "state": "tell",
+          "card": "B2",
+          "acts": 4,
+          "first": 41827
+        },
+        {
+          "state": "strike",
+          "card": "B2",
+          "acts": 4,
+          "first": 41899
+        },
+        {
+          "state": "recover",
+          "card": "B2",
+          "acts": 4,
+          "first": 41908
+        },
+        {
+          "state": "tell",
+          "card": "B3",
+          "acts": 4,
+          "first": 42128
+        },
+        {
+          "state": "strike",
+          "card": "B3",
+          "acts": 4,
+          "first": 42200
+        },
+        {
+          "state": "recover",
+          "card": "B3",
+          "acts": 4,
+          "first": 42260
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 3,
+      "acts": []
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "elite",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 12,
+          "first": 28045
+        },
+        {
+          "state": "strike",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 12,
+          "first": 28096
+        },
+        {
+          "state": "recover",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 12,
+          "first": 28112
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 147,
+      "acts": []
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 62,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 11,
+          "first": 24644
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 5,
+          "first": 24688
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 5,
+          "first": 24704
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "giant",
+      "body": "enemy_la1_giant_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 34,
+          "first": 18180
+        },
+        {
+          "state": "tell",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 21,
+          "first": 18310
+        },
+        {
+          "state": "strike",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 21,
+          "first": 18376
+        },
+        {
+          "state": "recover",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 21,
+          "first": 18382
+        },
+        {
+          "state": "tell",
+          "card": "G1",
+          "acts": 8,
+          "first": 18610
+        },
+        {
+          "state": "strike",
+          "card": "G1",
+          "acts": 8,
+          "first": 18676
+        },
+        {
+          "state": "recover",
+          "card": "G1",
+          "acts": 8,
+          "first": 18706
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "helper",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 48,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 13,
+          "first": 18935
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 7,
+          "first": 18977
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 7,
+          "first": 18983
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 61,
+          "first": 5603
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 60,
+          "first": 5657
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 60,
+          "first": 5669
+        },
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 16,
+          "first": 5882
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 16,
+          "first": 5939
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 16,
+          "first": 5949
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 1492,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 53,
+          "first": 269
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 25,
+          "first": 1175
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 24,
+          "first": 1181
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 920,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 483,
+          "first": 3825
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 362,
+          "first": 3869
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 334,
+          "first": 3885
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "boss",
+      "body": "enemy_la1_siege_breaker_ogre",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 52,
+          "first": 41893
+        },
+        {
+          "state": "tell",
+          "card": "B1",
+          "acts": 3,
+          "first": 41953
+        },
+        {
+          "state": "strike",
+          "card": "B1",
+          "acts": 3,
+          "first": 42031
+        },
+        {
+          "state": "recover",
+          "card": "B1",
+          "acts": 25,
+          "first": 42084
+        },
+        {
+          "state": "tell",
+          "card": "B2",
+          "acts": 3,
+          "first": 42192
+        },
+        {
+          "state": "strike",
+          "card": "B2",
+          "acts": 3,
+          "first": 42264
+        },
+        {
+          "state": "recover",
+          "card": "B2",
+          "acts": 3,
+          "first": 42273
+        },
+        {
+          "state": "tell",
+          "card": "B3",
+          "acts": 3,
+          "first": 42393
+        },
+        {
+          "state": "strike",
+          "card": "B3",
+          "acts": 2,
+          "first": 42465
+        },
+        {
+          "state": "recover",
+          "card": "B3",
+          "acts": 2,
+          "first": 42525
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 3,
+      "acts": []
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "elite",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 3,
+          "first": 28444
+        },
+        {
+          "state": "strike",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 3,
+          "first": 28495
+        },
+        {
+          "state": "recover",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 3,
+          "first": 28511
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 147,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 3,
+          "first": 14714
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 62,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 9,
+          "first": 24998
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 4,
+          "first": 25042
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 4,
+          "first": 25058
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "giant",
+      "body": "enemy_la1_giant_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 39,
+          "first": 18180
+        },
+        {
+          "state": "tell",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 22,
+          "first": 18243
+        },
+        {
+          "state": "strike",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 22,
+          "first": 18309
+        },
+        {
+          "state": "recover",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 21,
+          "first": 18315
+        },
+        {
+          "state": "tell",
+          "card": "G1",
+          "acts": 10,
+          "first": 18543
+        },
+        {
+          "state": "strike",
+          "card": "G1",
+          "acts": 10,
+          "first": 18609
+        },
+        {
+          "state": "recover",
+          "card": "G1",
+          "acts": 10,
+          "first": 18639
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "helper",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 60,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 8,
+          "first": 18792
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 5,
+          "first": 18834
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 5,
+          "first": 18840
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 34,
+          "first": 5432
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 34,
+          "first": 5486
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 34,
+          "first": 5498
+        },
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 17,
+          "first": 6509
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 17,
+          "first": 6566
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 17,
+          "first": 6576
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 2015,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 42,
+          "first": 537
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 14,
+          "first": 715
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 12,
+          "first": 721
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 1205,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 523,
+          "first": 3724
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 306,
+          "first": 3768
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 280,
+          "first": 3784
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "boss",
+      "body": "enemy_la1_siege_breaker_ogre",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 28,
+          "first": 41746
+        },
+        {
+          "state": "tell",
+          "card": "B1",
+          "acts": 3,
+          "first": 41806
+        },
+        {
+          "state": "strike",
+          "card": "B1",
+          "acts": 3,
+          "first": 41884
+        },
+        {
+          "state": "recover",
+          "card": "B1",
+          "acts": 3,
+          "first": 41944
+        },
+        {
+          "state": "tell",
+          "card": "B2",
+          "acts": 3,
+          "first": 42034
+        },
+        {
+          "state": "strike",
+          "card": "B2",
+          "acts": 3,
+          "first": 42106
+        },
+        {
+          "state": "recover",
+          "card": "B2",
+          "acts": 22,
+          "first": 42115
+        },
+        {
+          "state": "tell",
+          "card": "B3",
+          "acts": 2,
+          "first": 42254
+        },
+        {
+          "state": "strike",
+          "card": "B3",
+          "acts": 2,
+          "first": 42326
+        },
+        {
+          "state": "recover",
+          "card": "B3",
+          "acts": 2,
+          "first": 42386
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 3,
+      "acts": []
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "elite",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 5,
+          "first": 28204
+        },
+        {
+          "state": "strike",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 4,
+          "first": 28255
+        },
+        {
+          "state": "recover",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 4,
+          "first": 28271
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 147,
+      "acts": []
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 62,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 8,
+          "first": 24852
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 4,
+          "first": 24896
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 2,
+          "first": 25108
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "giant",
+      "body": "enemy_la1_giant_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 40,
+          "first": 18180
+        },
+        {
+          "state": "tell",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 20,
+          "first": 18363
+        },
+        {
+          "state": "strike",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 19,
+          "first": 18429
+        },
+        {
+          "state": "recover",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 19,
+          "first": 18435
+        },
+        {
+          "state": "tell",
+          "card": "G1",
+          "acts": 10,
+          "first": 18513
+        },
+        {
+          "state": "strike",
+          "card": "G1",
+          "acts": 10,
+          "first": 18579
+        },
+        {
+          "state": "recover",
+          "card": "G1",
+          "acts": 10,
+          "first": 18609
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "helper",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 60,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 8,
+          "first": 18733
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 5,
+          "first": 20228
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 5,
+          "first": 20234
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 17,
+          "first": 5464
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 17,
+          "first": 5521
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 17,
+          "first": 5531
+        },
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 53,
+          "first": 5615
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 53,
+          "first": 5669
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 53,
+          "first": 5681
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 1977,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 40,
+          "first": 922
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 16,
+          "first": 964
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 15,
+          "first": 970
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 1216,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 486,
+          "first": 3722
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 298,
+          "first": 3897
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 275,
+          "first": 3913
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "boss",
+      "body": "enemy_la1_siege_breaker_ogre",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 9,
+          "first": 41512
+        },
+        {
+          "state": "tell",
+          "card": "B1",
+          "acts": 5,
+          "first": 41572
+        },
+        {
+          "state": "strike",
+          "card": "B1",
+          "acts": 5,
+          "first": 41650
+        },
+        {
+          "state": "recover",
+          "card": "B1",
+          "acts": 5,
+          "first": 41710
+        },
+        {
+          "state": "tell",
+          "card": "B3",
+          "acts": 4,
+          "first": 42118
+        },
+        {
+          "state": "strike",
+          "card": "B3",
+          "acts": 4,
+          "first": 42190
+        },
+        {
+          "state": "recover",
+          "card": "B3",
+          "acts": 4,
+          "first": 42250
+        },
+        {
+          "state": "tell",
+          "card": "B2",
+          "acts": 3,
+          "first": 42630
+        },
+        {
+          "state": "strike",
+          "card": "B2",
+          "acts": 3,
+          "first": 42690
+        },
+        {
+          "state": "recover",
+          "card": "B2",
+          "acts": 3,
+          "first": 42699
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 3,
+      "acts": []
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "elite",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 10,
+          "first": 28283
+        },
+        {
+          "state": "strike",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 10,
+          "first": 28334
+        },
+        {
+          "state": "recover",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 10,
+          "first": 28350
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 147,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 1,
+          "first": 38047
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 62,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 7,
+          "first": 24620
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 6,
+          "first": 24711
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 5,
+          "first": 24950
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "giant",
+      "body": "enemy_la1_giant_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 36,
+          "first": 18180
+        },
+        {
+          "state": "tell",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 22,
+          "first": 18288
+        },
+        {
+          "state": "strike",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 22,
+          "first": 18354
+        },
+        {
+          "state": "recover",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 22,
+          "first": 18360
+        },
+        {
+          "state": "tell",
+          "card": "G1",
+          "acts": 7,
+          "first": 18588
+        },
+        {
+          "state": "strike",
+          "card": "G1",
+          "acts": 7,
+          "first": 18654
+        },
+        {
+          "state": "recover",
+          "card": "G1",
+          "acts": 7,
+          "first": 18684
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "helper",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 41,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 11,
+          "first": 18840
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 8,
+          "first": 19465
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 8,
+          "first": 19471
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 54,
+          "first": 5681
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 54,
+          "first": 5735
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 54,
+          "first": 5747
+        },
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 15,
+          "first": 5908
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 15,
+          "first": 5965
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 15,
+          "first": 5975
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 1509,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 47,
+          "first": 1045
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 25,
+          "first": 1087
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 24,
+          "first": 1093
+        }
+      ]
+    },
+    {
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 883,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 488,
+          "first": 3958
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 335,
+          "first": 4045
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 317,
+          "first": 4061
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "boss",
+      "body": "enemy_la1_siege_breaker_ogre",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 5,
+          "first": 37195
+        },
+        {
+          "state": "tell",
+          "card": "B1",
+          "acts": 1,
+          "first": 37255
+        },
+        {
+          "state": "strike",
+          "card": "B1",
+          "acts": 1,
+          "first": 37333
+        },
+        {
+          "state": "recover",
+          "card": "B1",
+          "acts": 1,
+          "first": 37393
+        },
+        {
+          "state": "tell",
+          "card": "B2",
+          "acts": 1,
+          "first": 37483
+        },
+        {
+          "state": "strike",
+          "card": "B2",
+          "acts": 1,
+          "first": 37555
+        },
+        {
+          "state": "recover",
+          "card": "B2",
+          "acts": 1,
+          "first": 37564
+        },
+        {
+          "state": "tell",
+          "card": "B3",
+          "acts": 1,
+          "first": 37785
+        },
+        {
+          "state": "strike",
+          "card": "B3",
+          "acts": 1,
+          "first": 37857
+        },
+        {
+          "state": "recover",
+          "card": "B3",
+          "acts": 1,
+          "first": 37917
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 2,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "elite",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 1,
+          "first": 32711
+        },
+        {
+          "state": "strike",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 1,
+          "first": 32784
+        },
+        {
+          "state": "recover",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 1,
+          "first": 32800
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 165,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 74,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "giant",
+      "body": "enemy_la1_giant_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 50,
+          "first": 18180
+        },
+        {
+          "state": "tell",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 3,
+          "first": 18309
+        },
+        {
+          "state": "strike",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 3,
+          "first": 18375
+        },
+        {
+          "state": "recover",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 25,
+          "first": 18381
+        },
+        {
+          "state": "tell",
+          "card": "G1",
+          "acts": 1,
+          "first": 18631
+        },
+        {
+          "state": "strike",
+          "card": "G1",
+          "acts": 1,
+          "first": 18697
+        },
+        {
+          "state": "recover",
+          "card": "G1",
+          "acts": 1,
+          "first": 18727
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "helper",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 6,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 9,
+          "first": 5541
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 8,
+          "first": 5595
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 8,
+          "first": 5607
+        },
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 8,
+          "first": 5678
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 8,
+          "first": 5735
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 8,
+          "first": 5745
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 3649,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 12,
+          "first": 914
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 2,
+          "first": 956
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 2,
+          "first": 962
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-all-seed-0.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2364,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 188,
+          "first": 3756
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 19,
+          "first": 3990
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 19,
+          "first": 4006
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "boss",
+      "body": "enemy_la1_siege_breaker_ogre",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 52,
+          "first": 38148
+        },
+        {
+          "state": "tell",
+          "card": "B1",
+          "acts": 3,
+          "first": 38208
+        },
+        {
+          "state": "strike",
+          "card": "B1",
+          "acts": 3,
+          "first": 38286
+        },
+        {
+          "state": "recover",
+          "card": "B1",
+          "acts": 25,
+          "first": 38346
+        },
+        {
+          "state": "tell",
+          "card": "B2",
+          "acts": 3,
+          "first": 38519
+        },
+        {
+          "state": "strike",
+          "card": "B2",
+          "acts": 3,
+          "first": 38591
+        },
+        {
+          "state": "recover",
+          "card": "B2",
+          "acts": 25,
+          "first": 38600
+        },
+        {
+          "state": "tell",
+          "card": "B3",
+          "acts": 3,
+          "first": 38720
+        },
+        {
+          "state": "strike",
+          "card": "B3",
+          "acts": 3,
+          "first": 38792
+        },
+        {
+          "state": "recover",
+          "card": "B3",
+          "acts": 3,
+          "first": 38852
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 2,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "elite",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 5,
+          "first": 24853
+        },
+        {
+          "state": "strike",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 5,
+          "first": 24904
+        },
+        {
+          "state": "recover",
+          "card": "Crossing Pair, elite Pack Flanker",
+          "acts": 5,
+          "first": 24920
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 165,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 2,
+          "first": 14782
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 1,
+          "first": 26981
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 1,
+          "first": 26987
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 75,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 4,
+          "first": 21274
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 1,
+          "first": 27896
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 1,
+          "first": 27912
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "giant",
+      "body": "enemy_la1_giant_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "move",
+          "card": "",
+          "acts": 34,
+          "first": 18180
+        },
+        {
+          "state": "tell",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 7,
+          "first": 18363
+        },
+        {
+          "state": "strike",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 6,
+          "first": 18429
+        },
+        {
+          "state": "recover",
+          "card": "Giant Hook, inherited giant Swarmer move",
+          "acts": 6,
+          "first": 18435
+        },
+        {
+          "state": "tell",
+          "card": "G1",
+          "acts": 3,
+          "first": 18513
+        },
+        {
+          "state": "strike",
+          "card": "G1",
+          "acts": 3,
+          "first": 18579
+        },
+        {
+          "state": "recover",
+          "card": "G1",
+          "acts": 3,
+          "first": 18609
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "helper",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 18,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 1,
+          "first": 19787
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 1,
+          "first": 19829
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 1,
+          "first": 19835
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 2,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 44,
+          "first": 5634
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 44,
+          "first": 5688
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 44,
+          "first": 5700
+        },
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 16,
+          "first": 6094
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 14,
+          "first": 6151
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 14,
+          "first": 6161
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 2451,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 27,
+          "first": 771
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 2,
+          "first": 5467
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 2,
+          "first": 5473
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-0.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 1482,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 471,
+          "first": 3751
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 186,
+          "first": 3795
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 162,
+          "first": 3811
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-3.json",
+      "form": "elite",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Raking Pair, elite Swarmer",
+          "acts": 2,
+          "first": 11365
+        },
+        {
+          "state": "strike",
+          "card": "Raking Pair, elite Swarmer",
+          "acts": 2,
+          "first": 11411
+        },
+        {
+          "state": "recover",
+          "card": "Raking Pair, elite Swarmer",
+          "acts": 2,
+          "first": 11417
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-3.json",
+      "form": "event",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 18,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-none-seed-3.json",
+      "form": "event",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 15,
+      "acts": []
+    },
+    {
+      "ride": "replays/la1-1-none-seed-3.json",
+      "form": "namedElite",
+      "body": "enemy_la1_ironclad_captain",
+      "bodies": 1,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 10,
+          "first": 5451
+        },
+        {
+          "state": "strike",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 10,
+          "first": 5505
+        },
+        {
+          "state": "recover",
+          "card": "Shield-Wall Rally, Ironclad Captain",
+          "acts": 10,
+          "first": 5517
+        },
+        {
+          "state": "tell",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 9,
+          "first": 5808
+        },
+        {
+          "state": "strike",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 9,
+          "first": 5865
+        },
+        {
+          "state": "recover",
+          "card": "Heavy Cleave, Ironclad Captain",
+          "acts": 9,
+          "first": 5875
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-3.json",
+      "form": "regular",
+      "body": "enemy_la1_boar_raider",
+      "bodies": 613,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Hook, Swarmer",
+          "acts": 31,
+          "first": 394
+        },
+        {
+          "state": "strike",
+          "card": "Hook, Swarmer",
+          "acts": 8,
+          "first": 1017
+        },
+        {
+          "state": "recover",
+          "card": "Hook, Swarmer",
+          "acts": 8,
+          "first": 1023
+        }
+      ]
+    },
+    {
+      "ride": "replays/la1-1-none-seed-3.json",
+      "form": "regular",
+      "body": "enemy_la1_gargoyle_hound",
+      "bodies": 467,
+      "acts": [
+        {
+          "state": "tell",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 175,
+          "first": 3812
+        },
+        {
+          "state": "strike",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 88,
+          "first": 3856
+        },
+        {
+          "state": "recover",
+          "card": "Cut-in, Pack Flanker",
+          "acts": 63,
+          "first": 3872
+        }
+      ]
+    }
+  ]
+}
