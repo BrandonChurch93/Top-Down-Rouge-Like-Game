@@ -1,0 +1,117 @@
+// The lanes of the lords of lands 5 to 8 (O822; BUILD-36 and the lead's rule of Dec 3, 2026, 5:27 PM MT, as
+// lane-marks.test.ts asks it of lands 1 to 4, whose measure this file repeats): "what hurts, what is told and
+// what the way-out asks is a capsule as wide as the lane, drawn in at both ends ... the card's rectangle is
+// carried in the hazard's mark as a box for the paint", and "the paint at no time shows less than what hurts".
+// Every card of these four lords whose Tell names a Charge lane, a Stampede lane or a Bolt line that the
+// build lays as a lane, at every tick of rides through every phase: its mark is the contract's box of the
+// family its Tell names, and the capsule that is told or hurts lies wholly inside that box. What a test
+// expects is the plan's own line (plan-lords.ts); the rides' counts and places are the test's.
+// NOT HERE: F1 Boreal Sweep (its Tell is a Cone; its beam is a lane in the strike alone) and F5 Glass Faults
+// (two Bolt lines joined at a corner that "never becomes a gap", l.436: no lane drawn in at both ends).
+import { describe, expect, it } from 'vitest';
+import type { BoxShape, DangerMarkKind, Hazard, Shape } from '../../../../src/sim/contract/index';
+import { enter, kit, lordFixture, rideRound, tick, toPhase } from './helpers';
+import { takeWords } from './plan-lords';
+
+/** The cards of lands 5 to 8 whose Tell is a lane or a line with a length and a width (ENEMIES-lords.md), by land. */
+const LANES: readonly (readonly [number, string])[] = [
+  [5, 'F4. Low Diamonds, The Winter Sovereign'],
+  [6, 'A1. Furnace Lance, The Ashen Monarch'],
+  [6, 'A4. Rake the Furnace, The Ashen Monarch'],
+  [7, 'G2. Mirror Court, The Gloaming Queen'],
+  [7, 'G6. Thorn Through Glass, The Gloaming Queen'],
+  [8, 'R1. Justiciar Point, The Dawn Archon'],
+  [8, 'R2. Divide the Terrace, The Dawn Archon'],
+  [8, 'R3. Procession of Blades, The Dawn Archon'],
+  [8, 'R5. The Three Edicts, The Dawn Archon'],
+  [8, 'R7. Hinge Line, The Dawn Archon'],
+];
+/** The plan's word for a lane's family in a Tell, and the contract's word for it (types.ts, DANGER_MARK_KINDS). */
+const WORDS: Record<string, DangerMarkKind> = { 'Charge lane': 'lane', Stampede: 'stampede', Bolt: 'boltLine', Fissure: 'fissure' };
+const familyOf = (heading: string): DangerMarkKind => WORDS[takeWords(heading, 'Tell', `(${Object.keys(WORDS).join('|')})`)[0]!]!;
+const nameOf = (heading: string): string => heading.slice(heading.indexOf('. ') + 2, heading.indexOf(','));
+
+/** The rides: how far from the lord the rider circles, in parts of the ring, and his turn a tick, in parts of a turn. */
+const RIDES: readonly (readonly [number, number])[] = [[3 / 8, 1 / 480], [3 / 4, -1 / 300], [3 / 16, 1 / 125]];
+const TICKS = 2500;
+/**
+ * The test's own time limit, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that rides
+ * the loop names its own, at least this much). PICK: the rule's least; the ride's seconds are in the report.
+ */
+const LIMIT_MS = 240_000;
+const TURN = 2 * Math.PI;
+/** The slack of a sum of floats, far under any measure of the game. */
+const EPS = 1e-9;
+
+type Capsule = Shape & { kind: 'capsule' };
+
+/** Where a capsule's two ends lie in a box's own frame: the farthest along its length either way, and across. */
+function inBox(c: Capsule, b: BoxShape): { back: number; front: number; side: number; half: number } {
+  const half = Math.hypot(b.hx, b.hy);
+  const ux = half > 0 ? b.hx / half : 1;
+  const uy = half > 0 ? b.hy / half : 0;
+  const on = (x: number, y: number): number => (x - b.x) * ux + (y - b.y) * uy;
+  const off = (x: number, y: number): number => Math.abs((y - b.y) * ux - (x - b.x) * uy);
+  return {
+    back: Math.min(on(c.x0, c.y0), on(c.x1, c.y1)) - c.r,
+    front: Math.max(on(c.x0, c.y0), on(c.x1, c.y1)) + c.r,
+    side: Math.max(off(c.x0, c.y0), off(c.x1, c.y1)) + c.r,
+    half,
+  };
+}
+
+describe('a lord\'s lane of lands 5 to 8 carries its card\'s rectangle in its mark, and what is told or hurts lies inside it (O822, BUILD-36)', () => {
+  for (const land of [5, 6, 7, 8]) {
+    const cards = LANES.filter(([l]) => l === land).map(([, heading]) => ({ name: nameOf(heading), family: familyOf(heading) }));
+    it(`land ${land}, ${RIDES.length} rides through every phase: ${cards.map((c) => `${c.name} (${c.family})`).join(', ')}`, () => {
+      const seen = new Map<string, { tell: number; live: number; whole: number }>(cards.map((c) => [c.name, { tell: 0, live: 0, whole: 0 }]));
+      const faults: string[] = [];
+      const fault = (h: Hazard, what: string): void => {
+        if (faults.length < 8) faults.push(`${h.attack}, ${h.phase}, hazard ${h.id}: ${what}`);
+      };
+      for (const [away, turn] of RIDES) {
+        const f = lordFixture({ land });
+        enter(f);
+        const ring = f.state.boss!.ring!;
+        let angle = 0;
+        for (let phase = 1; phase <= kit(f).phases; phase++) {
+          toPhase(f, phase);
+          for (let i = 0; i < TICKS; i++) {
+            angle += turn * TURN;
+            rideRound(f, away * ring.r, angle);
+            tick(f);
+            for (const h of f.state.hazards) {
+              const card = cards.find((c) => c.name === h.attack);
+              if (h.owner !== 'boss' || h.phase === 'spent' || !card || h.shape.kind !== 'capsule') continue;
+              const count = seen.get(card.name)!;
+              count[h.phase] += 1;
+              const m = h.mark;
+              if (!m) { fault(h, 'no mark'); continue; }
+              if (m.kind !== card.family) fault(h, `the mark's family is ${m.kind}`);
+              if (m.preview === true) fault(h, 'the mark is a preview');
+              if (m.from > f.state.clock.tick) fault(h, 'the mark shows from a tick to come');
+              if (m.shape.kind !== 'box') { fault(h, `the mark is a ${m.shape.kind}`); continue; }
+              const at = inBox(h.shape, m.shape);
+              // What is told or hurts lies wholly inside the rectangle that is painted.
+              if (at.back < -at.half - EPS || at.front > at.half + EPS) fault(h, `it reaches ${Math.max(-at.half - at.back, at.front - at.half)} past an end of its mark`);
+              if (at.side > m.shape.w + EPS) fault(h, `it reaches ${at.side - m.shape.w} past a side of its mark`);
+              // A told lane at least as long as it is wide is the whole rectangle with its four corners short.
+              if (h.phase === 'tell' && at.half >= m.shape.w) {
+                count.whole += 1;
+                if (Math.abs(h.shape.r - m.shape.w) > EPS) fault(h, `it is told ${h.shape.r + h.shape.r} wide in a mark ${m.shape.w + m.shape.w} wide`);
+                if (Math.abs(at.back + at.half) > EPS || Math.abs(at.front - at.half) > EPS) fault(h, 'it is told shorter than its mark');
+              }
+            }
+          }
+        }
+      }
+      expect(faults).toEqual([]);
+      for (const c of cards) {
+        expect(seen.get(c.name)!.tell, `${c.name} told`).toBeGreaterThan(0);
+        expect(seen.get(c.name)!.live, `${c.name} hurting`).toBeGreaterThan(0);
+        expect(seen.get(c.name)!.whole, `${c.name} told whole`).toBeGreaterThan(0);
+      }
+      console.log(`land ${land}: ${cards.map((c) => `${c.name} ${seen.get(c.name)!.tell} told, ${seen.get(c.name)!.live} hurting`).join('; ')}`);
+    }, LIMIT_MS);
+  }
+});

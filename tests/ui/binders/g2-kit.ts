@@ -32,6 +32,13 @@ export const G2_WALK_TOOK_MS = {
 /** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own. */
 export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => G2_WALK_TOOK_MS[walk] * TIMES_OVER;
 
+/**
+ * The time limit, in ms, of a test that reads a carried or a laid file from the disk and no more (the lead's rule
+ * of Dec 4, 2026, 1:22 AM MT, rule 1: "at least 60,000 for one that reads a pack, a carried file or decodes
+ * pictures; none stands on vitest's own"). A number of the tests' own patience, none of the game's.
+ */
+export const G2_READS_FILES_MS = 60_000;
+
 export const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 export const TEXT_SIZES = ['', '_t125', '_t150'] as const;
 const NAME = new RegExp(`^(.+)_(${FAMILIES.join('|')})(${TEXT_SIZES.filter((s) => s !== '').join('|')})?\\.json$`);

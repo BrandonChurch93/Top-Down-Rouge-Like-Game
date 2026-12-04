@@ -1,0 +1,190 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/icon/make.py`; never by hand. The app's icon: the master (the original everywhere but its grey mask, the take there) and the exports of the ruling's list, each by its bytes and sha256. `ships` is the file's place under assets/ui/ in the built site; a file without it stays beside the sources (the stores' files).",
+  "ruling": "game-plan/LEAD-RULINGS.md l.216 (LR159); the list: game-plan/SCREENS-menus.md l.428",
+  "status": "not approved",
+  "keep_radius_px": 490,
+  "grey": "#797773",
+  "corner_px": 320,
+  "original": {
+    "file": "original/picked/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png",
+    "sha256": "eef13a28b15d9b16f5beec65d7c7a641b27af3ab3d2a24e25f9341f37c19cc34",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "take": {
+    "file": "original/takes/app_icon_t1.png",
+    "sha256": "60b53da08592fa4e320a5dedd572aedb34b0aefc27feea8f98234ad9c6234cf2",
+    "model": "gpt_image_2_6_sunburst"
+  },
+  "master": {
+    "file": "icon/master.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "bytes": 2465483,
+    "sha256": "e5f82624cee4a268021a339af7ae98872f4833f15058c105edd1f3e4f89f2e84",
+    "from_original_px": 1439172,
+    "mixed_px": 32598,
+    "from_take_px": 100746,
+    "grey_px": 83154,
+    "seam": {
+      "near": 10,
+      "rim_px": 3,
+      "grow_px": 4,
+      "seam_px": 8
+    }
+  },
+  "adaptive": {
+    "layer_px": 432,
+    "foreground_share": 0.833,
+    "foreground_px": 360,
+    "background": "#05080D"
+  },
+  "part": {
+    "name": "app.icon",
+    "file": "icon/icon-any-512.png"
+  },
+  "exports": [
+    {
+      "file": "icon/store/app-icon-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1717992,
+      "sha256": "29d327f2f995d8a6b5ffb663bab13a0d823948fee9436652b4e7bea07aaeabe4",
+      "for": "Apple (iOS, iPadOS, macOS, visionOS): the full square, no mask, no alpha"
+    },
+    {
+      "file": "icon/store/play-icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 511316,
+      "sha256": "60c336116649064dee4ce2c14c8f26d3fb8aa16fc037bb6572ed9880e929ca7b",
+      "for": "Google Play Store listing: 32 bits a pixel, every alpha whole, at or under 1024 KB"
+    },
+    {
+      "file": "icon/store/adaptive-foreground-432.png",
+      "size": [
+        432,
+        432
+      ],
+      "bytes": 264447,
+      "sha256": "8e34b0ad88e8a43bcdbba053963e636844186a558e290be1407d2f2011abf845",
+      "for": "Android adaptive icon, foreground: the master at 83.3 percent (360 px) in the middle"
+    },
+    {
+      "file": "icon/store/adaptive-background-432.png",
+      "size": [
+        432,
+        432
+      ],
+      "bytes": 1186,
+      "sha256": "cf18e06b274e8c904c60a9a9b25f646c847674fb0807bfe40be7de5c74946493",
+      "for": "Android adaptive icon, background: #05080D"
+    },
+    {
+      "file": "icon/store/adaptive-monochrome-432.png",
+      "size": [
+        432,
+        432
+      ],
+      "bytes": 2092,
+      "sha256": "2ad11bd01de1c88fba5415601741593d69230cdca9c82cc511411e488b604485",
+      "for": "Android adaptive icon, monochrome: the helmet's silhouette in one colour, laid as the foreground is"
+    },
+    {
+      "file": "icon/web/icon-maskable-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 454285,
+      "sha256": "b9b352c2cf44b190286e1208a4f768bdd93d19672b44955f23cc3a91f25917db",
+      "for": "web app manifest, purpose maskable",
+      "ships": "icon/icon-maskable-512.png"
+    },
+    {
+      "file": "icon/web/icon-maskable-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 70966,
+      "sha256": "aeea9d1599dc9d24db074ac81f5a7f9b13d6fb4bedbcb45f8bb2728b40601066",
+      "for": "web app manifest, purpose maskable",
+      "ships": "icon/icon-maskable-192.png"
+    },
+    {
+      "file": "icon/web/icon-any-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 454285,
+      "sha256": "b9b352c2cf44b190286e1208a4f768bdd93d19672b44955f23cc3a91f25917db",
+      "for": "web app manifest, purpose any",
+      "ships": "icon/icon-any-512.png"
+    },
+    {
+      "file": "icon/web/icon-any-192.png",
+      "size": [
+        192,
+        192
+      ],
+      "bytes": 70966,
+      "sha256": "aeea9d1599dc9d24db074ac81f5a7f9b13d6fb4bedbcb45f8bb2728b40601066",
+      "for": "web app manifest, purpose any",
+      "ships": "icon/icon-any-192.png"
+    },
+    {
+      "file": "icon/web/apple-touch-icon.png",
+      "size": [
+        180,
+        180
+      ],
+      "bytes": 63049,
+      "sha256": "fa7455f6e93c88fe4b2f791b089e6b16feac2e71e98001b2972f91ffb47bba71",
+      "for": "Safari's home screen (apple-touch-icon)",
+      "ships": "icon/apple-touch-icon.png"
+    },
+    {
+      "file": "icon/web/favicon-32.png",
+      "size": [
+        32,
+        32
+      ],
+      "bytes": 2614,
+      "sha256": "767e7dc0b8424b001514e9fb16d60dc792d9fca00f72963894518bfe4016e1fc",
+      "for": "the browser's tab",
+      "ships": "icon/favicon-32.png"
+    },
+    {
+      "file": "icon/web/favicon-16.png",
+      "size": [
+        16,
+        16
+      ],
+      "bytes": 777,
+      "sha256": "daa7f65e694e43efa44e3ff852c065d04c084eacc7491f98633755fc1c4e4781",
+      "for": "the browser's tab",
+      "ships": "icon/favicon-16.png"
+    },
+    {
+      "file": "icon/web/favicon.ico",
+      "size": [
+        48,
+        48
+      ],
+      "bytes": 9040,
+      "sha256": "f591f0e3cd869e9b944b2fb4fc342baaa37c622cb81f87c83cceb04e583f0d97",
+      "for": "the browser's tab: 16, 32, 48 px",
+      "ships": "icon/favicon.ico"
+    }
+  ]
+}
