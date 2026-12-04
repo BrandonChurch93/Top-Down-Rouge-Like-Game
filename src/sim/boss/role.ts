@@ -151,8 +151,8 @@ export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record
     },
   };
   if (hit) {
-    out.hit = (state, ctx, fight, body, dealt) => {
-      hit.call(role, state, ctx, fight, body, dealt);
+    out.hit = (state, ctx, fight, body, dealt, blow) => {
+      hit.call(role, state, ctx, fight, body, dealt, blow);
       say(state, fight);
     };
   }

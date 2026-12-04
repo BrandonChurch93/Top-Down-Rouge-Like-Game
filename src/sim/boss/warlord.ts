@@ -47,7 +47,7 @@ import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, seamsOf } from './role';
+import { addPart, fadePart, isTick, seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
@@ -165,7 +165,8 @@ export interface WarlordSeams extends BeatSeams {
    */
   clapper?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { at: Vec; radiusL: number; takes: boolean } | null;
   /**
-   * A weapon of the rider's struck the clapper while it was a target: once for a tick's hits. True when the
+   * A weapon of the rider's struck the clapper while it was a target: once for a tick's hits. A tick of a
+   * status the weapon laid is no hit and is not told (BUILD-57 point 4). True when the
    * hit counts: it is no target again before the next tick's `clapper` says so.
    */
   rung?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
@@ -1455,14 +1456,25 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
      * that hands a part's hits here has it topple on the hit's own tick, and with a frame that does not it
      * topples on the tick after. No hit is counted twice: the health is the one count.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = warlordOwn(fight);
       if (own.phase === 'start') return;
       const mine = enemyById(state, fight.enemyId);
       if (!mine || mine.gone) return;
       if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
+      // The standard sums damage, a tick's as a weapon's (BUILD-57 point 4 (b): "STANDS AS BUILT where a
+      // card sums damage").
       if (body.id === own.standard) tend(state, ctx, fight, mine, false);
-      if (body.id === own.clapper) ringClapper(state, ctx, fight, mine);
+      if (body.id !== own.clapper) return;
+      // BUILD-57 point 4, "A TICK IS DAMAGE AND NEVER A HIT. Where a card counts hits, or asks for a hit
+      // made from a place, a status tick is none" (F2 and F3: the Bell Captain's clapper, LA3 l.142 "hit
+      // its clapper from inside its circle with any weapon", l.143 "A hit cannot count remotely"): a tick
+      // of a status rings nothing, in this window or a later one; the bar is whole again all the same.
+      if (isTick(hit)) {
+        if (!body.gone) body.hp = own.clapperHp;
+        return;
+      }
+      ringClapper(state, ctx, fight, mine);
     },
 
     /** The Warlord dies: its standard goes with it, with no kill and no reward. */
