@@ -81,8 +81,17 @@ export type SimEventBody =
    * only where `source` is absent and `weapon` is no null.
    * (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
    * Contract 3A2: it is copied from the request's EnemyHit.shockSpent by whoever lands the hit, as `smite` is.
+   * R113 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 1:09 PM MT; the scene's line of 1:09 PM MT):
+   * `from` is the place a FOE'S blow came from, on a hit that says `source: 'enemy'` alone: the middle of the
+   * blast or of the body that dealt it on the tick of the hit, in L on the state's ground, as `pos` is. It is
+   * the request's own word (EnemyHit.from, modules.ts), copied by whoever lands the hit into a place of the
+   * event's own (never the request's object), and filled by a sender that lands a foe's hit with no request
+   * (the body that hurt another: its own place). Absent when the hit has no place of its own to come from,
+   * and on every hit whose source is not an enemy, whatever its request holds: there the blow's way is from
+   * the knight, as before, so no event of the knight's hits moves. The scene makes the spark's way from it
+   * (atan2 of `pos` less `from`).
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
+  | { type: 'enemyHit'; id: number; weapon: DataId | null; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true; from?: Vec }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field

@@ -247,13 +247,13 @@
       "file": "kit/art.defeat.knight.png",
       "bytes": 113126,
       "sha256": "997a3c0b0b0cb8022d04f22de35583f988ba606a4c6673f0dd0075ceae725b00",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/art.defeat.knight.sword.png",
       "bytes": 156630,
       "sha256": "ce2ebc15c5e2a71f80f0b52bf2204d31317d720ae3624f95275fbe4760ca0a71",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/badge.gold.png",
@@ -469,13 +469,13 @@
       "file": "kit/cap.small.webp",
       "bytes": 83994,
       "sha256": "e3d30b5a69eaf1b63c1d572afd16a9deeb1ac44cb74ecfb549bcaf8cd8224582",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/cap.trigger.wide.png",
       "bytes": 761897,
       "sha256": "a401400f05c6ec3ed3abe833d1bf383a764991138be49b53b55ef8a41c47d74c",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/card.frame.dark.png",
@@ -553,7 +553,7 @@
       "file": "kit/floor.iron.webp",
       "bytes": 1617060,
       "sha256": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/floor.parchment.webp",
@@ -565,19 +565,19 @@
       "file": "kit/flourish.rule.png",
       "bytes": 48038,
       "sha256": "9f37b7acd7b304aef25de678b865581228f6e035f63884c22c47d21b67036178",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/frame.page.corners.t2.png",
       "bytes": 203825,
       "sha256": "55147757fe327db4e2333592962842ff54a8237913f996b8ec6d84761717c035",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/frame.page.rails.t1.png",
       "bytes": 160073,
       "sha256": "cbf717edc41f1a799496e678ec78d407ec605cc347b688e17c1b98f51a5809d7",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/frame.ready.webp",
@@ -589,7 +589,7 @@
       "file": "kit/header.bar.png",
       "bytes": 293574,
       "sha256": "935e9721b8c35f8ae847fbf0db3f363d71b920a7768747b6c2eb148d07715bc4",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/header.plate.png",
@@ -865,19 +865,19 @@
       "file": "kit/icon.single.card_pair.png",
       "bytes": 5648,
       "sha256": "84b76e852fa6c8e8ef6ab1443c20ac23f3482674ed48f2ae0bcbdebf9bad3991",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.single.chest.png",
       "bytes": 4871,
       "sha256": "d6df4efc15d3012fd51ed8d77ea66df255ad19239af07f0b9e085070ca115f4e",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.single.winged_heart.png",
       "bytes": 3736,
       "sha256": "3a47429381766673c16c17d77b2f073946972b62409ad1d45a0f58de482420b3",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.skip.png",
@@ -889,73 +889,73 @@
       "file": "kit/icon.stat.area.png",
       "bytes": 2702,
       "sha256": "6466ec20f7e59cba93d12fcb48a123891f907ebaaf9542d57ecef53f28dbf95a",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.armour.png",
       "bytes": 3170,
       "sha256": "5b9cb66a37e3dd0d4c83048ae38db1fe09fc704c4f3ef4ba2e3c7f9f59d19792",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.attack_speed.png",
       "bytes": 3201,
       "sha256": "52501905eecbc5e1bc8b849846f25c2ebce0dc05f30d74a3fde7d05af241fe8c",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.damage.png",
       "bytes": 2392,
       "sha256": "4c1b5ce3770c5fce1f9ceceb406b99aa9e1f3012a4c77c1ec1c65bc22aec5f12",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.gold.png",
       "bytes": 3295,
       "sha256": "06a45d0fc1824235890c0501e44ec8fbdd557f6f366b028b9ff925599d425339",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.healing.png",
       "bytes": 3599,
       "sha256": "eb53315e04d28ff965d4988ceec53c7ab3898b7e3f26cab191995d6027cdf5dc",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.health.png",
       "bytes": 2876,
       "sha256": "5d6c0c9e38d1d4b920e403bd52b26e94e549b0d9269fc5f820e0156513f2e69c",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.hourglass.png",
       "bytes": 21221,
       "sha256": "f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.level.png",
       "bytes": 9253,
       "sha256": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.mount_speed.png",
       "bytes": 3497,
       "sha256": "f0a469c5ba56c609c59711daeef4ad083f5383418db90e03e155d44c264e882c",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.pickup.png",
       "bytes": 2784,
       "sha256": "0bbcff783bb373accca84669c816a2bf8069ba09388a6c1bd6458dcbf8a388ba",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.stat.xp.png",
       "bytes": 3499,
       "sha256": "2f089ecf49c9048045427120b52e92d1db7802e42e1d0b80d1e99b4655098f3c",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/icon.step_left.png",
@@ -1069,13 +1069,13 @@
       "file": "kit/panel.parchment.frame.webp",
       "bytes": 55198,
       "sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/panel.parchment.ornament.png",
       "bytes": 30047,
       "sha256": "4a34752947c9ff217571c6aa8569804b3ea20daff3452297f265b65a80a69a2e",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/path.dash.travelled.png",
@@ -1087,7 +1087,7 @@
       "file": "kit/pennant.victory.png",
       "bytes": 178358,
       "sha256": "f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/pill.dark.plain.h160.png",
@@ -1147,13 +1147,13 @@
       "file": "kit/pips.square.empty.webp",
       "bytes": 71826,
       "sha256": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/pips.square.filled.webp",
       "bytes": 86626,
       "sha256": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/pips.star.filled.png",
@@ -1195,7 +1195,7 @@
       "file": "kit/plate.name.mount.png",
       "bytes": 174020,
       "sha256": "85e9a468556251aea9568e7f4773513296ba8e9ac28101b8bb3676ff2dae4a15",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/plate.note.png",
@@ -1225,7 +1225,7 @@
       "file": "kit/plate.wallet.png",
       "bytes": 94737,
       "sha256": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/plinth.webp",
@@ -1235,14 +1235,14 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 159030,
-      "sha256": "7189597838080831cc568572c84ab45e4328d3ed5029fd316a1487c14d50e522"
+      "bytes": 159214,
+      "sha256": "6e80507e9e757d379b91f68981891d72a0fd9e3f7a0131c923195f1f013559f1"
     },
     {
       "file": "kit/ring.medallion.png",
       "bytes": 88102,
       "sha256": "2d7230fef9819afa22b946534b51e2e9bfc47d13597dbc5b588466ab1ff43d1d",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/scroll.thumb.png",
@@ -1296,7 +1296,7 @@
       "file": "kit/section.strip.gold.png",
       "bytes": 137078,
       "sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/section.strip.iron.webp",
@@ -1362,13 +1362,13 @@
       "file": "kit/tooltip.pointer.webp",
       "bytes": 41804,
       "sha256": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/tooltip.webp",
       "bytes": 111940,
       "sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
-      "hold": "run"
+      "hold": "over"
     },
     {
       "file": "kit/well.art.chosen.png",

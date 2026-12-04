@@ -36,6 +36,13 @@ export type WorldKind =
 export interface WorldFlags {
   /** A body hit a moment ago. */
   readonly flash: 1;
+  /**
+   * A body held: by a stun, or by a Freeze. On a DEAD body's item (kit/REQUESTS.md R105, the bodies'
+   * builder's ask; the lead's mails of Dec 4, 2026, 9:28 AM, 11:07 AM and 1:09 PM MT): kept where the body
+   * showed 'frozen' (src/sim/contract/types.ts, Enemy.shown) at the last tick the scene saw it alive, so
+   * that its painter plays the death in ice; a body that died free, one whose Freeze ended before its last
+   * living tick, and one a plain stun held carry no such bit when dead.
+   */
   readonly stunned: 2;
   readonly slowed: 4;
   readonly untargetable: 8;
@@ -439,16 +446,21 @@ export interface WorldItem {
    */
   readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
   /**
-   * kind solid with the look `wall` (the scene's MAP_WALL) alone, on a wall the scene lays from the state's
+   * kind solid with the look `wall` (the scene's MAP_WALL), on a wall the scene lays from the state's
    * bounds (kit/REQUESTS.md R80, the floors' painter's request; the lead's working ruling of Dec 4, 2026,
    * 2:56 AM MT): the legal ground's four edges in L on the state's ground, the lesser edges `x0`, `y0` and
    * the greater `x1`, `y1`, null where the way is open: the state's own `field.bounds`
    * (src/sim/contract/types.ts, Bounds; game-plan/ENEMIES-bosses.md l.78), the inner faces of the walls. A
    * painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the
    * two depths (src/scenes/level/model.ts, mapWalls), so the wall's own ends are not the ground's corners:
-   * the corners are read here. Absent: on every other item, and on a wall of a state that has no bounds. The
-   * object is the state's own, the same on every wall of a picture: read it, do not keep it, write nothing
-   * of it.
+   * the corners are read here. Absent: on every other item but the two of R106 below, and on a wall of a
+   * state that has no bounds. The object is the state's own, the same on every wall of a picture: read it,
+   * do not keep it, write nothing of it.
+   * R106 (kit/REQUESTS.md, the floors' painter's two asks; the lead's mails of Dec 4, 2026, 11:07 AM and
+   * 1:09 PM MT): the ground's item and a gate's (kind solid with the look `gate`, the scene's MAP_GATE)
+   * carry it too, as a wall's does: the same object, edge for edge, an open way as null, so that the
+   * floor's painter reads the corners with no wall in the picture and a gate's painter tells its wall from
+   * the edge it stands on. Absent on both in a state that has no bounds.
    */
   readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
 }
