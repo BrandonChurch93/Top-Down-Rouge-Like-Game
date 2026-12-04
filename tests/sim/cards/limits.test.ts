@@ -17,11 +17,11 @@ const files = FOLDERS.flatMap((folder) => readdirSync(join(import.meta.dirname, 
 /** The limit a file says: the name in its one call of vi.setConfig. */
 const said = (text: string) => [...text.matchAll(/^vi\.setConfig\(\{ testTimeout: (\w+) \}\);$/gm)].map((m) => m[1]);
 /**
- * The signatures' tests of SIGNS A that are on main: lands 2 to 5 of the Skylord, the Warlord and the Runner,
- * lands 2 and 3 of the Marksman and the Bombardier (their lands 4 and 5 come with the four cards of DV31 and
- * carry their own limits there; this list widens when they are on main).
+ * The signatures' tests of SIGNS A: lands 2 to 5 of the Skylord, the Warlord, the Runner, the Marksman and
+ * the Bombardier (lands 4 and 5 of the last two came with the four cards of DV31, in the larger trial of
+ * Dec 4, 2026; the list was widened on that trial's head).
  */
-const SIGNS = readdirSync(join(import.meta.dirname, '..', 'boss')).filter((name) => /^(?:(?:skylord|warlord|runner)-la[2-5]|(?:marksman|bombardier)-la[23])\.test\.ts$/.test(name)).map((name) => `tests/sim/boss/${name}`);
+const SIGNS = readdirSync(join(import.meta.dirname, '..', 'boss')).filter((name) => /^(?:skylord|warlord|runner|marksman|bombardier)-la[2-5]\.test\.ts$/.test(name)).map((name) => `tests/sim/boss/${name}`);
 /** The five roles SIGNS A signs. */
 const ROLES = ['skylord', 'warlord', 'runner', 'marksman', 'bombardier'];
 /** The number a file gives a name at its head, in ms. */
