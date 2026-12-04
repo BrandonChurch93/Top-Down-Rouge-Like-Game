@@ -1,5 +1,34 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS WINDOW (what the "3.65 L a side" of my proof was; the Ogre's entry measured on a ride begun in the upright phone; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 5:28 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What was wrong in my proof (the manager's BUILD-32B 2 (g) 5e, through the lead)
+
+- MEASURED: the "3.65 L a side" was half the ground across in my proof's upright-phone still, by `src/world/bodies/big/dev/still.mjs` and its FACTS file. The proof plays ONE ride, the committed replay, begun in the wide window's shape (its start's view, 24 x 13.5 L; 28.17 x 15.84 L at that tick), and draws it in each window by the scene's cut (px a L, the larger of width over view width and height over view height). So its four windows of one tick show unlike ground: wide 28.17 x 15.84 L, iPad 21.13 x 15.84, upright phone 7.31 x 15.84, sideways phone 28.17 x 12.99. A fault of my proof against kit/02-SUBJECT.md l.19.
+- WITHDRAWN until a ride of each window's own shape is measured: every line of this report below, and of the proof's logs, that says a body stands outside, or not whole inside, the iPad or a phone (the Ogre's entry "off the screen" on the upright phone; "none of the 7 tells had him whole inside the upright phone"; the proof's TO SEE lines for those windows). The pictures of proof/ named iPad, upright phone and sideways phone are that cut too; they stay until the next rev takes them out.
+- RULED by the lead at 5:21 PM MT (my pick): my proof keeps the wide still alone; what the iPad and the two phones show comes from the capture agent's rides. Asked of /root/capture_replay_builder by one mail at 5:27 PM MT (LA1.1, rider none, seed 0; the Ogre's entry and tells first, then the Giant Hook's tell, the Captain's Heavy Cleave tell and arrival). No ride of his is in hand yet: no line here stands on one.
+
+### MEASURED on main fc03d98d (this branch at b61e8391: main merged, no file of mine changed by it)
+
+- `src/world/bodies/big/dev/window-ride.mjs` (new, a dev tool): rides the riders (bots/, their own start, mind and loop) at a named window's shape, as the app begins a play there (src/app/core.ts, `viewNow` and `capRowOfWindow`), and writes a replay under out/. Run once: `--window phoneUpright`, rider none, seed 0, LA1.1: exit 0 in 84 seconds; family upright_phone, cap row phone, top strip 0.2248 of the height; the view at the start 12.225 x 26.503 L; the run ends clear in 41,201 steps; played again from its file: equal at 117 of 117 checkpoints.
+- That ride played on my dev page in the upright phone, 1179x2556, the committed packs (`still.mjs --fight 1 --windows phoneUpright --probe 40`, then `--moment entry::0.12`): the view is 12.23 by 26.50 L at every phase of the Ogre's fight, 96.44 px a L. The plan's row (game-plan/BALANCE-feel.md l.59): 12.23 x 26.50 L and 96.4 px a L. So the built upright window shows the plan's ground across, 6.11 L a side.
+- The Ogre's entry on that ride: at the phase's first tick he stands 4.97 L right of the view's middle, 7 ticks in (step 39583) 4.49 L; 6.11 L a side. With the frames' farthest side (1.18 L, tops.json) he is whole inside the window at 7 ticks in (5.67 L), and at the first tick the widest frame of the part would pass the edge by 0.04 L (that frame is of the Charge, not of the entry: the entry's own keys were not measured apart). I looked at the still: he stands whole inside the window at the ring's right edge, the bar and the number over his head.
+- His seven tells on that ride (three loops; Charge, Smash, Quake), at each tell's first tick, by the probe's places: from the view's middle 3.75, 1.58, 0.91, 1.89, 0.03, 0.15 and 0.30 L across and 3.58 L up to 1.25 L down. With the one number of his top (3.461 L) and his side (1.18 L) each stands inside the window and under the top strip; the nearest is the first Charge's tell, 0.25 L under the strip. Measured at the first tick of each tell alone, by arithmetic on the rules' places, not on a picture.
+- MEASURED, not mine to mend: the top strip of that window as built is 22.5 percent of the height (5.96 L; `hudTopShareOf`, the block composed with the boss's bar, the first Text size), where the plan's row gives 16% and a clear height of 22.26 L (l.59); as built the clear height is 20.55 L.
+- Proof: `assets-src/body-la1-siege-breaker-ogre/proof/Dusk Knight - Siege-Breaker Ogre entry upright phone, a ride begun in that window - 1179x2556.png`.
+- On b61e8391 before this commit: `nice -n 15 npx tsc --noEmit` exit 0; `tops.mjs --check` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped.
+
+### NOT DONE
+
+- The whole `npm test` on this rev (it adds a dev tool no test loads, a picture and this report).
+- The proof's tools cut to the wide still alone, and the cut pictures of the other windows taken out of proof/.
+- The Giant Boar Raider and the Ironclad Captain on a ride of a window's own shape; the iPad and the sideways phone for any body.
+- The frozen and the reduced-hit still of each big body in the level (the lead's YES of 2:00 PM MT; main holds WORLD 11 now).
+- FALLBACK (whole painted keys with squash and tilt by code, kit/03) stays open until Brandon names the account's plan; nothing is built on it.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANTS ON T34 (the whole test of the trial's tree with the giants' rev; no file of the game changed; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 4:00 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
