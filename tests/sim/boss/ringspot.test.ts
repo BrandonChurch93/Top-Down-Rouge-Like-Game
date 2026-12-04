@@ -15,10 +15,10 @@
 import { describe, expect, it } from 'vitest';
 import { NEAR, at, bossBody, bossFixture, enter, events, hookMeasure, own, rideTo, tick, until, warn } from './helpers';
 import { RING_SLIDES_OFF_PROPS, ringSpot } from '../../../src/sim/boss/index';
-import { proseNumber } from '../../../src/data/index';
+import { levels, proseNumber } from '../../../src/data/index';
 import { solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
-import type { Solid, Vec } from '../../../src/sim/contract/index';
+import type { LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 
 /** The data, read by name. */
 const DATA = bossFixture().data;
@@ -357,5 +357,34 @@ describe("the boss's own body blocks the way out (ENEMIES-bosses.md l.144, l.145
     lock(f, { x: ring.x, y: ring.y }, at(ring, 1, b.radius + f.data.number('rider_body_radius_L')));
     expect(own(f).phase).toBe('tell');
     expect(own(f).attack).toBe('hook');
+  });
+});
+
+// O245 (addendum 009, rule 1; my report's lines were STATED, not run): the slide is never taken by a lord's
+// ring. The slide is `lockSpot`, called by this frame's warning and move alone; a lord's row is no fight of
+// this frame, so its warning stops before a ring is laid. Where a lord's ring locks is the lords' own
+// (tests/sim/boss/lords/clear.test.ts, "the ring locks at the rider's point; nothing slid it").
+describe('the slide is never taken by a lord\'s ring (addendum 009, rule 1)', () => {
+  const LORDS: { level: LevelId; fight: number }[] = [];
+  for (const land of levels) for (const lv of land.levels) lv.fights.forEach((x, fight) => {
+    if (x.lord === true) LORDS.push({ level: `LA${land.number}.${lv.level}` as LevelId, fight });
+  });
+
+  it('the data holds a lord in every land', () => {
+    expect(LORDS).toHaveLength(levels.length);
+  });
+
+  it('this frame\'s warning of a lord\'s row stops before a ring is laid: no fight, no ring, no warning said, a prop at the knight or none', () => {
+    for (const row of LORDS) {
+      for (const prop of [false, true]) {
+        const f = bossFixture({ level: row.level });
+        // A prop that would slide a middle boss's ring: its edge on the knight's place.
+        if (prop) f.state.field.solids = [small({ x: f.state.rider.pos.x + DATA.number('prop_small_radius_L'), y: f.state.rider.pos.y })];
+        expect(() => warn(f, row.fight), row.level).toThrow(`of ${row.level} is no fight the boss module holds`);
+        expect(f.state.boss).toBeNull();
+        expect(events(f, 'bossWarning')).toEqual([]);
+        expect(f.state.clock.held).toBe('none');
+      }
+    }
   });
 });
