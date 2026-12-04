@@ -3131,7 +3131,7 @@
     "well.art.field": {
       "kind": "frame",
       "status": "not approved",
-      "bound": "KIT 24. The picture's field as nine slices: the kit's own redrawn well.art (references/kit/parts/redraw/well.art.normal.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE, NOT APPROVED as such (the lead's word of Dec 4, 2026, 7:47 AM MT, on the sheet he saw: \"THE FIELD AS NINE SLICES: YES, the row well.art.field, a frame with a filled centre, the rim as thick as the layout's line\"). Nothing is generated and no pixel is made: the picture ships once, under `well.art`, and this row says whose it is (`copy_of`). The carried layouts of the chest and of the lessons draw the field by code (`STAND-IN: well.art ... until well.art is painted as a nine-slice`). `slice` is read on the picture and held to it by a test: each slice holds its cut corner, as far as the rim's inner line does not yet run straight. `slice_pt` 6 is a PICK: the top slice (37 px) drawn 6 units high draws the rim (12 px at the sides, 14 and 15 px at the foot and the top, MEASURED) about 2 units thick, the line by code of the wide window's tile at the plain size of the words (src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json, element `Greatsword picture tile`, `stroke_w` 2.0), held by the same test to half a unit. The layouts' lines differ by window and by the size of the words (1.0 to 3.0, READ): a layout whose line is another gives the element its own `slice_pt`, about three times its line (src/ui/kit-register.ts, `piece.slice_pt ?? row.slice_pt`). The states `chosen` and `locked` are not built. Offered ahead of the layouts (ui_kit.mjs, OFFERED).",
+      "bound": "KIT 24. The picture's field as nine slices: the kit's own redrawn well.art (references/kit/parts/redraw/well.art.normal.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE, NOT APPROVED as such (the lead's word of Dec 4, 2026, 7:47 AM MT, on the sheet he saw: \"THE FIELD AS NINE SLICES: YES, the row well.art.field, a frame with a filled centre, the rim as thick as the layout's line\"). Nothing is generated and no pixel is made: the picture ships once, under `well.art`, and this row says whose it is (`copy_of`). The carried layouts of the chest and of the lessons draw the field by code (`STAND-IN: well.art ... until well.art is painted as a nine-slice`). `slice` is read on the picture and held to it by a test: each slice holds its cut corner, as far as the rim's inner line does not yet run straight. `slice_pt` 6 is a PICK: the top slice (37 px) drawn 6 units high draws the rim (12 px at the sides, 14 and 15 px at the foot and the top, MEASURED) about 2 units thick, the line by code of the wide window's tile at the plain size of the words (src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json, element `Greatsword picture tile`, `stroke_w` 2.0), held by the same test to half a unit. The layouts' lines differ by window and by the size of the words (1.0 to 3.0, READ): a layout whose line is another gives the element its own `slice_pt`, about three times its line (src/ui/kit-register.ts, `piece.slice_pt ?? row.slice_pt`). Its states are rows of their own, `well.art.field.chosen` and `well.art.field.locked`, cut and drawn as this one. Offered ahead of the layouts (ui_kit.mjs, OFFERED): the chest's and the lessons' tile by code, and the low tile by code of the menus (`STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice`).",
       "slice": {
         "left": 30,
         "top": 37,
@@ -3147,6 +3147,46 @@
         540
       ],
       "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d"
+    },
+    "well.art.field.chosen": {
+      "kind": "frame",
+      "status": "not approved",
+      "bound": "KIT 24. The chosen state of the picture's field as nine slices (the lead's word of Dec 4, 2026, 7:47 AM MT: \"The states of the field (chosen, locked) after it\"): the kit's own redrawn well.art.chosen (references/kit/parts/redraw/well.art.chosen.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE: the rim gold, the ground the field's. The carried layouts draw it by code (`STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code`). The glow stays the layout's (the styles' effect): the picture holds the rim and the ground only. Nothing is generated and no pixel is made: the picture ships once, under the kit's own tile, and this row says whose it is (`copy_of`). `slice` and `slice_pt` are the field's own (30, 37, 30, 37 at 6: the three redrawn tiles are one shape, the rim's inner line and the cut corners MEASURED at the same px on each, held by a test), so a tile that changes its state does not move its rim. Named as the kit names its tiles (`well.art`, `well.art.chosen`, `well.art.locked`: a name each, no `state` of the layout): a layout's `state: locked` on `well.art.field` is still the styles' own (a filter and the padlock by code, src/data/ui/styles.json `states`), another thing than this picture. NOT APPROVED as a frame (the picture itself is the kit's, not judged). Offered ahead of the layouts (ui_kit.mjs, OFFERED).",
+      "slice": {
+        "left": 30,
+        "top": 37,
+        "right": 30,
+        "bottom": 37
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "source": "references/kit/parts/redraw/well.art.chosen.png",
+      "original": "original/redraw/well.art.chosen.png",
+      "size": [
+        564,
+        540
+      ],
+      "sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358"
+    },
+    "well.art.field.locked": {
+      "kind": "frame",
+      "status": "not approved",
+      "bound": "KIT 24. The locked state of the picture's field as nine slices (the lead's word of Dec 4, 2026, 7:47 AM MT: \"The states of the field (chosen, locked) after it\"): the kit's own redrawn well.art.locked (references/kit/parts/redraw/well.art.locked.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE: the rim iron, the ground darker than the field's. The carried layouts stand in for it on a tile whose rim is drawn by code (`STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape)`). The padlock stays the layout's (`icon.padlock`, laid by code): the picture holds the rim and the ground only. A tile both chosen and locked has no picture of the kit and none is offered here. Nothing is generated and no pixel is made: the picture ships once, under the kit's own tile, and this row says whose it is (`copy_of`). `slice` and `slice_pt` are the field's own (30, 37, 30, 37 at 6: the three redrawn tiles are one shape, the rim's inner line and the cut corners MEASURED at the same px on each, held by a test), so a tile that changes its state does not move its rim. Named as the kit names its tiles (`well.art`, `well.art.chosen`, `well.art.locked`: a name each, no `state` of the layout): a layout's `state: locked` on `well.art.field` is still the styles' own (a filter and the padlock by code, src/data/ui/styles.json `states`), another thing than this picture. NOT APPROVED as a frame (the picture itself is the kit's, not judged). Offered ahead of the layouts (ui_kit.mjs, OFFERED).",
+      "slice": {
+        "left": 30,
+        "top": 37,
+        "right": 30,
+        "bottom": 37
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "source": "references/kit/parts/redraw/well.art.locked.png",
+      "original": "original/redraw/well.art.locked.png",
+      "size": [
+        564,
+        540
+      ],
+      "sha256": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee"
     },
     "icon.arrow": {
       "kind": "glyph",

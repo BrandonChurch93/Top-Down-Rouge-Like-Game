@@ -241,6 +241,9 @@ describe('the pieces offered ahead of the layouts that will name them (KIT 24)',
     expect(row.copy_of).toBe(tile_of);
     expect(row.file).toBe(parts[tile_of]!.file);
     expect(row.size).toEqual(parts[tile_of]!.size);
+    // The kit's own tile keeps its file's name and is no one's copy: a name offered ahead renames nothing the kit ships.
+    expect(parts[tile_of]!.copy_of).toBeUndefined();
+    expect(parts[tile_of]!.file.slice(0, parts[tile_of]!.file.lastIndexOf('.'))).toBe(`kit/${tile_of}`);
     const p = pictureOf(name);
     /** How light a pixel is (its three colours summed); null where it is clear. */
     const lum = (x: number, y: number): number | null => { const i = (y * p.width + x) * CHANNELS; return alpha(p, x, y) > DRAWN ? p.data[i]! + p.data[i + 1]! + p.data[i + 2]! : null; };
@@ -301,28 +304,27 @@ describe('the pieces offered ahead of the layouts that will name them (KIT 24)',
       expect(row.file, name).not.toBe(field.file);
     }
     const colour = (p: Picture, x: number, y: number): [number, number, number] => { const i = (y * p.width + x) * CHANNELS; return [p.data[i]!, p.data[i + 1]!, p.data[i + 2]!]; };
-    const gold = (c: [number, number, number]): boolean => Math.max(...c) >= BRIGHT && Math.min(...c) * FAR < Math.max(...c);
-    /** The share of a picture's rim that is gold: its drawn pixels in the slices' outer half, all round. */
-    const goldRim = (name: string): number => {
+    /** How yellow a picture's rim is: over its drawn pixels in the outer half of its slices, all round, the mean of green less blue (gold is yellow; the field's rim is bronze, its ground brown). */
+    const yellow = (name: string): number => {
       const p = pictureOf(name), s = parts[name]!.slice!;
-      let of = 0, all = 0;
+      let sum = 0, all = 0;
       for (let y = 0; y < p.height; y += 1) for (let x = 0; x < p.width; x += 1) {
         const rim = x < s.left / FAR || y < s.top / FAR || x >= p.width - s.right / FAR || y >= p.height - s.bottom / FAR;
         if (!rim || alpha(p, x, y) <= HALF) continue;
+        const [, g, b] = colour(p, x, y);
         all += 1;
-        if (gold(colour(p, x, y))) of += 1;
+        sum += g - b;
       }
-      return of / all;
+      return sum / all;
     };
     /** How light a picture's ground is: its middle pixel's three colours summed. */
     const ground = (name: string): number => { const p = pictureOf(name); return colour(p, Math.floor(p.width / 2), Math.floor(p.height / 2)).reduce((a, b) => a + b, 0); };
     if (parts['well.art.field.chosen'] === undefined || parts['well.art.field.locked'] === undefined) return;
-    // Chosen: the rim is gold where the field's is iron; the ground is the field's (to the rounding of a channel).
-    expect(goldRim('well.art.field.chosen')).toBeGreaterThan(1 / FAR);
-    expect(goldRim('well.art.field')).toBeLessThan(GOLD_LEFT);
+    // Chosen: the rim is gold where the field's is bronze (more than twice as yellow); the ground is the field's (to a few steps of a channel).
+    expect(yellow('well.art.field.chosen')).toBeGreaterThan(yellow('well.art.field') * FAR);
     expect(Math.abs(ground('well.art.field.chosen') - ground('well.art.field'))).toBeLessThanOrEqual(DRAWN);
-    // Locked: the rim is iron still; the ground is darker than the field's.
-    expect(goldRim('well.art.field.locked')).toBeLessThan(GOLD_LEFT);
+    // Locked: the rim is the field's bronze still (no gold: under half the chosen rim's yellow); the ground is darker than the field's.
+    expect(yellow('well.art.field.locked') * FAR).toBeLessThan(yellow('well.art.field.chosen'));
     expect(ground('well.art.field.locked')).toBeLessThan(ground('well.art.field'));
   });
 });

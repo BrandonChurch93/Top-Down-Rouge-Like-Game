@@ -377,6 +377,44 @@
       ],
       "band_pt": null,
       "from": "none"
+    },
+    "well.art.field.chosen": {
+      "of": "original/redraw/well.art.chosen.png",
+      "of_sha256": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+      "size": [
+        564,
+        540
+      ],
+      "slice_pt": 6,
+      "top": 37,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": null,
+      "from": "none"
+    },
+    "well.art.field.locked": {
+      "of": "original/redraw/well.art.locked.png",
+      "of_sha256": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee",
+      "size": [
+        564,
+        540
+      ],
+      "slice_pt": 6,
+      "top": 37,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": null,
+      "from": "none"
     }
   }
 }

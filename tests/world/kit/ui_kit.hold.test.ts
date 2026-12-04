@@ -155,7 +155,10 @@ describe('one file for two rows of one original', { timeout: READS_MS }, () => {
   /** The names of the register by the original the record gives them. */
   const byOriginal = new Map<string, string[]>();
   for (const [name, r] of Object.entries(kit)) if (typeof r.original === 'string' && !r.take && parts[name] && !parts[name]!.states) byOriginal.set(r.original, [...(byOriginal.get(r.original) ?? []), name]);
-  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort());
+  // The first of the names owns the file; a name offered ahead of its layouts (OFFERED, KIT 24) goes after every
+  // other, so that an offered row never renames a file the kit ships (well.art.field.locked before well.art.locked).
+  const offeredLast = (a: string, b: string): number => (Number(Object.hasOwn(OFFERED, a)) - Number(Object.hasOwn(OFFERED, b))) || (a < b ? -1 : a > b ? 1 : 0);
+  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort(offeredLast));
 
   it('no picture ships twice', () => {
     // But the two the plan's own list asks as two: the web manifest's `maskable` and `any` entries of one

@@ -4,6 +4,18 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 24, THE FIELD'S STATES chosen and locked as nine slices; the lead's order to hand in now (9:05 to 9:13 AM MT, Dec 4, 2026; written 9:13 AM MT)
+
+The lead, 9:11 AM MT: the lid sheet looked at and TAKEN as the working look of the open chest, point 11 (a) paid, rivets NO; "do not wait for the landing mail ... Merge main 5a9039bf, whole run and build ALONE now, then KIT 24 with a full sha to me and to the sheets' builder".
+What was in hand when it came, and rides in KIT 24 (ordered 7:47 AM MT: "The states of the field (chosen, locked) after it"):
+- `well.art.field.chosen`, `well.art.field.locked`: rows of `assets-src/ui-kit/binds.json` on the kit's own redrawn tiles of those states, frames with their own centre, the field's cut and `slice_pt`, NOT APPROVED as frames. Nothing generated, no pixel made, no new file shipped (MEASURED: 203 parts on 197 pictures, 202 files, as before the rows).
+- Red first, MEASURED 9:06:54 AM MT (599be512): `tests/world/kit/ui_kit.offered.test.ts` 4 failed, 5 passed. Green 9:08:51 AM MT: 9 passed. One check of the red was wrong about the pictures and was written again (RECIPE.md says which).
+- `pipeline/art/ui_kit.mjs`: `OFFERED` names the two states' stand-ins and the low tile's (the field); a name offered ahead goes after every other when two rows share a picture (else `well.art.locked`'s file was renamed: found by the test; a first, wider form renamed `icon.boss_skull.png`, the kit's own test said so, taken back before any commit).
+- `tests/world/kit/stills.mjs --as <word>=<part>`: the game's own painter draws an element as an offered part (the tool's trial, not a moment of the game). RAN once: buy_confirm/look, 4 windows, 16 elements changed.
+- MEASURED before the commit (9:15 AM MT): quick list 19/19 files, 211 passed, 1 expected fail, 0 failed (26.55 s); tsc 0; marks PASS 402/402; the makers' checks whole; kit 203 parts on 197 pictures, 202 files, 28,030,910 bytes, whole. Against a build of f6a01134 in a clean worktree: no file gone, none new, none changed but `kit/register.json`; one row changed (`well.art.field`: its words and who waits), two rows new.
+- NOT DONE: the sheet of the states at game size (the stills of buy_confirm/look show the tiles under the prompt's shade; the Outfitter or the Store after the hand-in). A tile both chosen and locked: no picture, not offered.
+- STATED to the screens' agent's side, not built: an element that takes the field gives its own `slice_pt`, three times its line, where its line is not 2.0 (the low tiles' lines are 1.0 to 5.0, READ).
+
 ## KIT 24, THE OPEN LID RIMMED IN IRON BY SCRIPT; the manager's point 11 answered (8:47 to 9:03 AM MT, Dec 4, 2026; written 9:03 AM MT)
 
 The lead's mail of 8:47 AM MT (the manager's BUILD-53, point 11, and its words for every painter). What I did with each:
