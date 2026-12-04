@@ -27,7 +27,7 @@
 // when it is asked once.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { soundCues } from '../../src/data/index';
 import { ANY, KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
@@ -36,6 +36,9 @@ import type { SimEvent } from '../../src/sim/index';
 import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const OWED_FILE = join(import.meta.dirname, 'owed.json');
 const NOTE = 'The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.';
