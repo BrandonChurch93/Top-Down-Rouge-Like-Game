@@ -3,6 +3,49 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 14: Reduce Motion's bit on every spark and ring (O817) (written Dec 3, 8:07 PM MT by my clock)
+
+THE SHAS, on agent/scene-30 (agent/scene-29 stays at rev 13 922d02aa, which trial t36 holds):
+- 8929a809: the order of 6:12 PM MT (O817). src/scenes/level/model.ts: the going's cue and the coming's cue
+  (kind `ring`, looks `going` and `coming`), the two rings the model lays itself, carry FLAG.reduceMotion
+  while the option is on. src/scenes/level/kinds.ts: the bit's doc says so. New test
+  tests/scenes/level/reduce-motion.test.ts (3 tests): every item of the kinds spark, ring and burst of a
+  ride with the option on carries the bit, and none with it off.
+- 0c0fe822: tests only. tests/scenes/level/rider-rise-fall.test.ts and since-end.test.ts: the two tests
+  that ride the real rules to a death get the long test's time (LONG_TEST_MS, 60 s; no number of the game).
+  MEASURED under the page ride's load: 4.8 s and 3.5 s of the 5 s limit, red by the limit alone.
+
+RED FIRST, MEASURED before the fix: `npx vitest run tests/scenes/level/reduce-motion.test.ts`: 2 of 3 failed
+(the going's cue and the coming's cue with the option on and no bit). The third passed: the sparks (the
+Smite's with them), the burst and a heal's ring have carried the bit since rev 10 afa4a3b4. That rev was
+not on main fc03d98d (it is on 5c18b0b9): STATED, why the effects' painter still saw the rays on the copy then up.
+After the fix: reduce-motion, going, coming, marks-held, seam-rider: 5 files, 43 passed, 0 failed.
+
+A CLASS ADDED TO WHAT ANOTHER PART READS (the lead's rule of 6:36 PM MT): the items of kind `ring` with
+look `going` and `coming` now carry FLAG.reduceMotion. The marks' painter paints them: told in the rev's mail.
+
+- db21a7959cfe3ebda7740ae53fe92e611632181c: the merge of main 5c18b0b9 (T35), no conflict. Main holds the
+  effects' pair 06ba4ccb and WEAPONS 13 b015c8b6 now, so no scratch is needed: the run is on the branch itself.
+  The sha handed in is the one commit over it that holds this report and no code (named in the mail).
+
+WHOLE RUN, MEASURED: `nice -n 15 npm test` on db21a795 itself, 7:44 to 8:05 PM MT, exit 1.
+    Test Files  1 failed | 747 passed (748)
+    Tests  1 failed | 11276 passed | 1 expected fail | 51 skipped | 9 todo (11338); vitest's own 1250.70s
+  THE ONE RED IS A TIME LIMIT, named with both times (the lead's line of 7:43 PM MT): tests/ui/paint-clip.test.ts,
+  "in every carried file with a window that cuts ...", "Test timed out in 5000ms" at 5358 ms. The run was NOT
+  alone: my four page rides for O845 ran beside it from 7:48 to 7:58 PM MT (Chromium on three of the four cores).
+  Run again alone on the same sha at 8:05 PM MT (`nice -n 15 npx vitest run tests/ui/paint-clip.test.ts`):
+  1 file, 3 passed, 0 failed, that test 2723 ms. Not the scene's file; the file is one of the five the lead named.
+  No other file failed. A second whole run was not made (the lead: no whole run to pass the time).
+plan-values check and tsc --noEmit: the first two steps of that run, passed (it reached vitest).
+`npm run build` on db21a795: MEASURED 8:06 PM MT, exit 0 (outside addresses that could be loaded 0).
+PICKS of the scene: MEASURED 90 by tools/picks.mjs (no new one).
+src/data/MANIFEST.json: not moved by me; whatever of it moved came with main's merge.
+
+OWED, closed by this sha: O817 8929a809.
+NOT DONE in rev 14: nothing of the order is left out. The bit is laid on the item; what a painter does
+with it is the painter's (STATED: the effects' and the marks' painters read it; not measured by me).
+
 ## SCENE 29 rev 13, its whole runs, the two lanes' tests and the hair (written Dec 3, 6:30 PM MT by my clock)
 
 THE SHAS, all on agent/scene-29 over main fc03d98d:
