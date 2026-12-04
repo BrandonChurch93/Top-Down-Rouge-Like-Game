@@ -7,8 +7,11 @@
 // a danger mark, a weapon of the player or a flier. A body's owner knows its fliers and asks nothing for them.
 // Who is stopped by each class, a map's wall among them: SOLID_STOPS below, the walls' seam (the lead's order
 // of Dec 3, 2026, 10:42 PM MT), and its words stopsGround, stopsFlier, stopsShot, fliersSolids.
-// PICK (l.326 names fliers; the contract's Enemy holds no word for one): no flag for a flier is added to a
-// body. Only its owner moves it, and a push is applied by its owner, so nobody else has to know.
+// A body in the air is said by its owner in Enemy.pose, 'air' (contract 3, E3 of types.ts: "a Flier, a boss
+// aloft: a body in the air passes over solids and over the ring wall"); absent = the ground. That is the
+// word a reader takes that must know a flier (the scene, for BUILD-57 9 (e): a flier is drawn over every
+// solid, GAME-PLAN-systems.md l.451); no second flag stands on a body. Nothing here reads it: only a body's
+// owner moves it, and a push is applied by its owner, so the helpers below ask nothing of a pose.
 //
 // One reading runs through the file: every solid is a spine thickened by a radius. A circle's spine is a
 // point; a capsule's runs from its centre less (hx, hy) to its centre plus (hx, hy). No function here works

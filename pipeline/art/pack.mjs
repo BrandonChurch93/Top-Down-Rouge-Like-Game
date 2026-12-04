@@ -72,6 +72,20 @@ export function heldOf(root = ROOT) {
   return rows;
 }
 
+/**
+ * The parts passed by whole (pipeline/art/held.json, "passed"; absent: none). A row is `{ "part", "why" }`: the
+ * folder keeps its part.json as its painter wrote it (its own scripts and tests read it), and the pack takes
+ * nothing from it until the row leaves this file. The check names each in a note with the word that passes it by.
+ */
+export function passedOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).passed ?? [];
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json: "passed" must be a list of { part, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !r.part || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row of "passed" needs "part" (a folder of assets-src) and "why"');
+  return rows;
+}
+
 export function readPart(dir, root = ROOT) {
   const faults = [];
   const folder = posix(relative(root, dir));
@@ -240,12 +254,18 @@ export function buildPart(part, target, root = ROOT) {
   return { frames, sources, originals, warnings, pxPerL: want };
 }
 
-/** Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`. */
-export function buildAll({ src, format = 'webp', root = ROOT }) {
+/**
+ * Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`.
+ * @param {{ src: string, format?: string, root?: string, passed?: { part: string, why: string }[] | null }} o
+ */
+export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
   const faults = [], warnings = [];
   const target = sharpest(root);
   const parts = [];
-  const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
+  // the parts passed by whole are left out by their folder's name (`passed`: a list given in the place of the file's, for a test)
+  let by = [];
+  try { by = (passed ?? passedOf(root)).map((r) => r.part); } catch (e) { faults.push(e.message); }
+  const dirs = existsSync(src) ? readdirSync(src).sort().filter((n) => !by.includes(n)).map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
   for (const d of dirs) {
     const r = readPart(d, root);
     faults.push(...r.faults);
@@ -362,9 +382,19 @@ function dimensions(bytes, file) {
 export function checkAll({ src, out, root = ROOT, list = null }) {
   const faults = [], notes = [];
   const maxBytes = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).repo.maxFileMb * 1024 * 1024;
+  let passed = [];
+  try { passed = passedOf(root); } catch (e) { faults.push(e.message); }
+  // a row that names no folder is stale (asked of the game's own folder alone: a scratch folder holds other parts)
+  if (posix(relative(root, src)) === 'assets-src') for (const r of passed) if (!existsSync(join(src, r.part))) faults.push(`pipeline/art/held.json passes by assets-src/${r.part}, which is no folder: the row is stale`);
   const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory()) : [];
   const parts = [];
   for (const d of dirs) {
+    const by = passed.find((r) => join(src, r.part) === d);
+    if (by) {
+      if (!existsSync(join(d, 'part.json'))) faults.push(`pipeline/art/held.json passes by ${posix(relative(root, d))}, which holds no part.json: the row is stale`);
+      else notes.push(`${posix(relative(root, d))}: passed by whole (pipeline/art/held.json), so the pack takes nothing from it: ${by.why}`);
+      continue;
+    }
     if (!existsSync(join(d, 'part.json'))) { notes.push(`${posix(relative(root, d))}: the folder holds no part.json, so the pack takes nothing from it`); continue; }
     const r = readPart(d, root);
     faults.push(...r.faults);

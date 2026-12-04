@@ -127,3 +127,4 @@ sunarcher_mirror_offset_L_at_the_entry	boss-cards/LA4-scorched-wastes.md	sun-mir
 sunarcher_mirror_width_at_the_prop_footprints	BALANCE-feel.md	Two bronze sun-mirrors | <n> ×	setting:sunarcher.mirror_width_L
 sunarcher_mirror_thick_at_the_prop_footprints	BALANCE-feel.md	× <n> each, centres	setting:sunarcher.mirror_thick_L
 sunarcher_mirror_offset_at_the_prop_footprints	BALANCE-feel.md	each, centres <n> either side of arena centre	setting:sunarcher.mirror_offset_L
+flashes_max_per_s	GAME-PLAN-settings.md	avoid ><n> flashes/s over	
