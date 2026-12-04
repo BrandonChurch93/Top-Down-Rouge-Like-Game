@@ -124,9 +124,6 @@
     "LA5 Crag Wyvern Matriarch": [
       "B232 bossBeat enemy_la5_crag_wyvern_matriarch|B232"
     ],
-    "LA6 Ruin Arbalester": [
-      "B254 bossBeat enemy_la6_ruin_arbalester|B254"
-    ],
     "LA6 Giant Iron Juggernaut": [
       "B429 bossBeat enemy_la6_giant_iron_juggernaut|B429"
     ],
@@ -144,8 +141,6 @@
       "B611 bossBeat enemy_la7_giant_gloam_hound|B611"
     ],
     "LA7 Spore Duchess": [
-      "B302 bossBeat enemy_la7_spore_duchess|B302",
-      "B303 bossBeat enemy_la7_spore_duchess|B303",
       "B305 bossBeat enemy_la7_spore_duchess|B305",
       "B306 attackBeat enemy_la7_spore_duchess|Powder Ring|recovery",
       "B437 bossBeat enemy_la7_spore_duchess|B437"
@@ -193,9 +188,6 @@
       "B666 bossBeat enemy_la8_gold_seam_titan|B666"
     ],
     "LA8 Smoke-Chain Bearer": [
-      "B376 attackBeat enemy_la8_smoke_chain_bearer|Snag the Chain|tell",
-      "B377 bossBeat enemy_la8_smoke_chain_bearer|B377",
-      "B378 bossBeat enemy_la8_smoke_chain_bearer|B378",
       "B668 bossBeat enemy_la8_smoke_chain_bearer|B668",
       "B669 bossBeat enemy_la8_smoke_chain_bearer|B669"
     ],
