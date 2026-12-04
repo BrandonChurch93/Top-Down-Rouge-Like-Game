@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 41 in work, fourth note: main moved to 495c7a3d (not t36's landing); the fetch of 9:23 PM MT read into the store (Dec 3, 2026, 9:30 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 40 `9f12556b`; rev 41 is held for t36's landing by the lead's word of 8:26 PM MT.
+
+- MEASURED at 9:30 PM MT by `git ls-remote`: main is 495c7a3d. It moved there at 9:22 PM MT (the commit's time): a merge, parents 55509eee and 87a36cf2, subject "Merge main into Landing 33 ground-mark paint-back records"; the 27 files it changes against 55509eee are all under `references/drafts/` (MEASURED by `git diff --name-only`; none checked out by me). None of t36's 18 revs is on it (MEASURED by ancestry): t36 is not landed.
+- A full fetch at 9:23 PM MT: 33 heads moved since 8:30 PM MT, 4 branches new (`agent/riders-t36-table`, `agent/signs-a-mb`, `agent/signs-b-mb`, `agent/signs-la1`); 19 reports beside mine moved (MEASURED by the script that compares each report's newest text with the one I read last).
+- Read whole and laid in the store, 15 reports: the bodies', the effects', the floors', the data's (with its mail to me of 9:22 PM MT, DV30 cfeba6d6), the sound's, the kit's, the giants', the marks', the rider's field, the packs', the sheets', the tools', the weapons', the weapons' helper's, the boss's roles'. Every quoted piece is checked against the report's text by the script.
+- The store after it (MEASURED by the script): 581 open rows of 874 ids; 22 new since rev 40 (O853 to O874), 8 closed; by what a row waits on: nothing 229, the lead 169, another owner 113, not owed 31, Brandon 26, CONTRACT 4 8, the data 3, UNKNOWN 2.
+- NOT DONE: 4 reports of that fetch are not read yet (the second lords' agent's LAND RULES 7-8 revs 12 and 13, SIGNS B's, the scene's, the screens' third helper's); all of the landing (the fetch, the merges of main into both branches, the rows of the rides by path, the lead's count of the trial's whole run). No npm test: nothing but words is in work.
+
 ## OWED rev 41 in work, third note: the landing's pass made ready; t36 not landed (Dec 3, 2026, 9:09 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 40 `9f12556b`; rev 41 is held for t36's landing by the lead's word of 8:26 PM MT.
