@@ -97,6 +97,70 @@ at the ring's north gate from tick 29,400; the knight stands 11.6 L from it from
 flipping every 3 ticks, no solid within 3 L. None of my guards holds the boss. The boss's builder's and the
 riders' mind's, as the weapons' builder's probe has it.
 
+## Dec 4, 2026, 8:37 AM MT. THE ENTRY (agent/enemies-entry): an elite kept off the top edge, over t39 without the entry, with main 878347f4 and its whole run on the union
+
+MANIFEST NOT MOVED. HAND-IN = this commit. It is 3557a466 (the revert of d5997702: the elite's entry kept
+off the top edge is back in, over 90263d34, t39 without the entry), main 878347f4 merged (40bbe0c5), and one
+mend of my own test (345f0e4d, below).
+
+### The whole run (MEASURED, alone, niced, 8:01 to 8:27 AM MT)
+
+On the never-pushed union 89f5732fb4f375c3c8128e58360124461439cb43 = the entry 3557a466 + main 878347f4 +
+my Burrower mend bcbf43ea (over the gates' final c3ccd9b0) + ELITES 24 5ac13a93 + LORD 29 80baa427 + the
+helper 42729570 + the land rules' rev 20 e09f9e7f. Two conflicts, both mine, settled by hand: the import line
+of `src/sim/enemies/index.ts` (the union of the names) and this report.
+
+- tsc 0 before the run.
+- `npm test`: 898 of 899 files, 13,434 passed, 2 failed, 6 expected fail, 53 skipped, 13 todo, 1534.71 s.
+- `npm run build`: exit 0.
+
+Both reds are in `tests/sim/director/walls-ride.test.ts`:
+
+1. EXPECTED, the stored rides moved by the lane's mark: "WALLS: the stored ride
+   replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (24 of 47
+   checkpoints equal, the end equal). No other file of the whole run is red for that cause.
+2. NEW, AND MY OWN TEST'S: "WALLS: LA1.6, seed 20261202, every real module: no body born past a wall or in
+   one..." with one line: "tick 12780, boss boss enemy_la1_fox_plunder_rider at (-17.40, -10.41) r 0.6",
+   the wall at x -18. The fight's boss is born with its circle ON the wall's line, not over it; the test
+   asked the contract's `insideBounds`, which is strict. "born in a wall 0", "bodies past a wall 0".
+   WHERE IT SHOWS (MEASURED, that one test alone): the entry with main alone (40bbe0c5) passes, the ride ends
+   at tick 17693 with no gold runner; with the gates on it (ed95ccd3, 2dac5b04, 89f5732f) the ride is another
+   one and the boss is born at the wall; t39 without the entry with main and the gates (c1fb5706, never
+   pushed) passes, its ride ends by death at tick 12130 before a boss is born. So no rev of mine alone shows
+   it and the union does.
+
+### The mend (345f0e4d), in my own test only
+
+`tests/sim/director/walls-ride.test.ts`: the birth's check takes the rounding its next line takes
+(`insideBounds(b, x, y, radius - ROUND)`, ROUND the file's named 1e-9): a body born touching a wall's line is
+not born past it, as the test's name says. No number is new. Red without it: the union's red above.
+MEASURED on the union with it (f178de93, never pushed, = 89f5732f + this rev), the file alone, 8:32 to
+8:37 AM MT: 4 passed, 1 failed (the stored ride, the expected one). That is a run of the one file, NOT a
+second whole run.
+STATED for the boss's builder: a fight's boss born pressed to a wall (x = x0 + r exactly) is its placing, not
+the director's or the crowd's; whether it should stand a hair inside is its call and the manager's.
+
+### MEASURED on this commit's tree (alone)
+
+On 0ef4d8a8 (the entry, main 878347f4, the test's mend; no other agent's rev), 8:37 to 8:43 AM MT: tsc 0;
+the quick list 141 of 143 files, 2,191 passed, 2 failed, 3 skipped, 2 todo. The two reds:
+
+1. `tests/sim/director/walls-ride.test.ts`, the stored ride of LA1.1: EXPECTED (the lane's mark).
+2. `tests/sim/enemies/land-rules-ride.test.ts` (the lords' file), "O771: on no tick does a crest stand with no
+   live ridge of its footprint and its end under it": 120 of 1200 crest ticks. RED ONLY WITHOUT ITS PAIR: with
+   the entry the ride of LA4.1 is another one and an ELITE lays a ridge in it, which main's test counts as
+   nobody's. MEASURED, that describe alone: t39 without the entry with main (04ac525a) passes (no elite's
+   ridge in that ride); the entry with LORD 29 alone (1cf68f52) is red ("of an elite 0, of nobody 120", and
+   the cap's test); the whole run's union, which holds LORD 29 AND ELITES 24, passes: "under a live ridge of
+   the rule 1080, of an elite 120, of nobody 0". So the entry rides only with ELITES 24 and LORD 29, as the
+   list has it.
+
+### NOT DONE
+
+- The count again of the elites kept off the top edge (it was 42 of 265) on a landed main that holds the
+  entry.
+- O1099 (the Wisp's step to a copy), the push on a Burrower under the soil, the relic guard, O878, R89.
+
 ## Dec 4, 2026, 7:56 AM MT. THE BURROWER UNDER A ROOT (agent/enemies-burrower, for the larger trial after the gates): the loop no longer throws
 
 MANIFEST NOT MOVED. Over the gates' final c3ccd9b0 (main 878347f4): RED FIRST 9d0f94a9 (the test alone), the mend
@@ -178,6 +242,103 @@ MEASURED:
 STORED RIDES: not moved (replay above). PICKS: none new; 152 in 22 files marks at this sha in my files.
 NOT DONE: the Burrower's "If terrain blocks the strip, clip it before the tell" and the second site's way out,
 as the file's head says; nothing else of this order.
+
+## Dec 4, 2026, 6:39 AM MT. T39 WITHOUT THE ENTRY (agent/enemies-t39): the flip's rows, LandRule.keep, the stampede lane's mark, the clearing's tick, the guards under the top HUD strip, Host.clear, the roles of a block
+
+MANIFEST NOT MOVED. HAND-IN (this commit; its code is 405f600b40bd514ac2066fb8e17e2e24ac304ebe) = my t39 candidate 0ca0f86d with THE ELITE'S ENTRY TAKEN OUT (d5997702:
+d214df6a and its two test commits 737cd7c2 and a1000e55 reverted, by the lead's order of 6:00 AM MT), main
+94be93b7 merged (dfec968e) and the elites' handed ELITES 22 625ab109 merged (405f600b; tsc is 0 only with
+it: its play.ts reads my `Laid.shape` as a HazardShape). It holds my walls' rev 02746303 (in the walls'
+trial). Files of mine: `src/sim/director/index.ts`, `src/sim/enemies/index.ts`, `src/sim/enemies/frame.ts`,
+`src/sim/enemies/hand.ts`, `src/sim/enemies/landrule.ts`, `src/sim/enemies/rules.ts`, `src/sim/enemies/crow.ts`,
+`src/sim/enemies/clip.ts` and the readers of a hazard's shape in my folders; tests named below.
+
+### What it holds, a thing a line
+
+1. THE FLIP of Hazard.shape to HazardShape (the contract's probe of 1:55 AM MT): the enemies' and the
+   director's rows read a holed shape by the contract's `touchesHoled`; `Laid.shape` is a HazardShape.
+   The elites' side of it is ELITES 22 625ab109, merged here.
+2. LandRule.keep (the mapper's ask): a carrier withdrawn at a boss's warning keeps the entry its rule names;
+   the director carries the note beside the timers. ITS PAIR: the land rules' agent/land-rules-78-keep
+   155e4e11 (glamour's `keep`), which does not compile without this rev.
+3. THE STAMPEDE LANE'S MARK: the director's 'Stampede lane' hazard carries `mark.kind 'stampede'` over the
+   lane's rectangle as it is laid, as the Crow Sweep's band does (crow.ts; that field is unchanged).
+4. THE WARNING'S CLEARING reads the fight's own tick (`BossFight.clearAt`), and counts back from the
+   warning's end only where the fight tells none.
+5. BUILD-44, 3, THE GUARD UNDER THE TOP HUD STRIP (ENEMIES-behaviours.md l.37, "obscured by UI ... do not enter
+   wind-up"), in the manager's order: (a) THE CROWD'S: a body with a part of its box under the strip begins no
+   card of the module's own (Cut-in, Hook, the pairs); it goes on in pursuit (l.38). (b) THE HANDS', WITHOUT
+   THE RALLY: `Host.place` refuses a card that says a shape that hurts while a part of its body's box is under
+   the strip: no place taken, no claim noted. A card that says none is not bound. The strip is `base.hudTop`
+   times the zoom under the view's top; a window with no strip binds nothing.
+6. `Host.clear(e, laid)` (frame.ts, after `hold`): the HUD's guard alone, lent to a hand for a start by a
+   body that still holds its place (the elites' takePlace asks `room` alone there; said to the elites'
+   builder, 4:44 AM MT, sha b2b5c9d3). `Host.place` uses the same read.
+7. l.649, THE ROLES OF A BLOCK, held over the data's `roleCaps()` and the table of the minutes on every
+   minute of every level (tests/sim/director/role-caps.test.ts, 6 tests and 1 todo). MEASURED 4:57 AM MT:
+   with a Crow Sweep in play 10 minutes stand one over the block's count: LA1 levels 5, 6, 7 at minutes 4,
+   6, 8 (4 of 3) and LA1 level 10 at minute 14 (5 of 4): the event-only flock takes a role's place that the
+   table's slots already fill. Left as the todo; QUESTION below.
+
+### MEASURED
+
+- THE WHOLE RUN, alone on the machine and niced (beside it: git, reading, writing files and mails; no test,
+  no tsc, no replay), 6:13:00 to 6:39:22 AM MT, on the never-pushed scratch c64106aada2034b39fb6be5143ce1991554d4822
+  = the gates' union a26f7154 (my gates' rev 8e7ba418 + the contract's ec907f99 + the rider-field's d6cfe3d3;
+  it holds trial/tw bc913752) + this rev's code 405f600b (one conflict, the contract's import line of
+  src/sim/enemies/index.ts, settled as the union of both): `npm test` exit 0 (plan values, tsc 0, vitest):
+  893 of 893 files, 13,307 passed, 0 failed, 6 expected fail, 55 skipped, 14 todo. `npm run build` exit 0.
+  No time-limit red. ui_kit.icon did not red.
+- ON THIS REV ALONE (405f600b, main 94be93b7's data), 5:54 to 6:00 AM MT on the same code before the two
+  merges: my quick list (tests/sim/enemies, tests/sim/director, engine-math, no-clock, land-rule-targets,
+  sound pairing and owed) and the Snares' ride: 138 of 139 files, 2,138 passed, 1 failed, 2 todo. The one
+  red: tests/sim/director/walls-ride.test.ts "the stored ride replays/... plays equal" (below). tsc 0 on 405f600b.
+- THE STORED RIDES, `node tools/replay.mjs` on 405f600b, 6:02 to 6:08 AM MT: 0 of 9 play equal. Each differs
+  first at ONE checkpoint (all-seed-0 70 of 129; none-seed-0 59 of 116; none-seed-3 25 of 47; ipad 59 of 114;
+  phone-sideways 36 of 119; phone-upright-20261202 60 of 123; wide-20261202 56 of 112;
+  phone-upright-20261203 64 of 125; wide-20261203 67 of 127). No end differs but phone-sideways', which is
+  the rider's known change. By `git bisect` on replays/la1-1-all-seed-0.json (02746303 good, 405f600b bad)
+  the first bad commit is 29276300, THE STAMPEDE LANE'S MARK: the checkpoint that has a lane on the ground
+  hashes a hazard with a `mark` it had not. The two guards alone, measured on 02746303 + them: 0 rides moved.
+  So THIS REV MOVES EVERY STORED RIDE at a checkpoint and none at its end; they are to be made anew. On the
+  union c64106aa the rides are REFUSED as of another data set and are not judged there.
+- PICK marks in my folders at this sha (the command of my earlier reports): 147 in 22 files.
+
+### RED FIRST
+
+- ca16d2f4 (red) then 2bc03b77: LandRule.keep. f773db57 (red) then dac94f8b: the clearing's tick, 2 red
+  without it, 14 green with. 29276300: the stampede's mark, 1 red without it.
+- dbb1863b (red, 1 of 2) then 0b9ad742: the crowd's guard. 726e1b9f (red, 2 of 4) then 150155a9: the hands'.
+  99324600 (red, 1 of 5) then b2b5c9d3: Host.clear.
+
+### PICKS of this rev (each marked PICK in the code)
+
+1. enemies/index.ts `underHud`: "obscured" is any part of the body's box under the strip's lower line (l.37
+   gives it no measure; the count of 42 was made so).
+2. enemies/index.ts `Host.place`: a hand's card is bound when it says a shape that hurts to that asking; one
+   that says none is no attack attempt (BUILD-44, 1 rules it of the Rally).
+
+### NOT DONE
+
+- THE ELITE'S ENTRY kept off the top edge (BUILD-41B 6 (a); d214df6a with its tests): OUT of this rev. It
+  moves two rides other owners' tests stand on: land-rules-ride O771 (the elite's own Sand Ridge stands 120
+  ticks with no live mark; the elites' mend and the lords' test cb67dd51, a pair) and the Snares' real ride
+  (the bed's rider dies at tick 18444; the weapons' helper keeps the rider whole). It is a rev of its own
+  over this one once the three mends are in by sha, with a whole run on the union with them.
+- The guard under the relic slots (R82, `hudOverGround`): built and green on a scratch (2 commits, red
+  first, 8 tests), NOT in this rev: it reads the contract's t39 word, handed in after the gates' landing.
+- The count again (BUILD-44, 1; it was 42 of 265): owed on the first landing that holds the elite's entry.
+- The crowd's arrivals under the strip (BUILD-41B 6 (b)): nothing built, as ruled. The Rally under the
+  strip: not bound, nothing built, as ruled. O942: nothing built. O878: after the rides are made anew.
+- ENEMIES 29, SAFE by the rider's `wayOut` (l.645, l.648, l.661, l.667): not begun.
+
+### QUESTIONS, each with my pick
+
+1. A SUMMON OR A RALLY UNDER THE STRIP (the elites' nine cards that say no shape at their place: 4 rallies,
+   5 summons): is a summon an "attack attempt" of l.37? MY PICK: not bound, as the Rally is ruled.
+2. THE EVENT-ONLY FLOCK'S ROLE PLACE (10 minutes one over, above): MY PICK: the flock waits for a minute
+   whose block has room; nothing built.
+3. THE BANNER'S CALL under the strip: MY PICK: not bound (it says no shape that hurts).
 
 ## Dec 4, 2026, 5:46 AM MT. THE GATE (agent/enemies-gate, for the gates' trial, right behind the walls' trial): the Plunderer leaves a walled field by a gate
 
@@ -269,7 +430,6 @@ differs. It lands only behind the walls' rev and with A's and B's gates. Files o
   every body); the gate's pick asks the field for the floor's solids near him (`field.solidsNear`).
 - `walledLevel` of the director (plan.ts) is read by no rule now; it is kept, and held equal to the field's,
   for the tests that name a walled level.
-
 ## Dec 4, 2026, 4:27 AM MT. THE WALLS (agent/enemies-walls, for the walls' trial, not t38): the enemies' and the director's rules at a wall
 
 MANIFEST NOT MOVED. On 7eab6b62 (the handed-in agent/enemies), the rider-field's 32295f08 and the contract's a5513d97, merged. The

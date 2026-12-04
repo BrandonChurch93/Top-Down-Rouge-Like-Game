@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, HazardShape, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -49,7 +49,7 @@ export interface SmallChild { hpClass: string; of: number }
  * `from` and before `to`). A thing that travels is laid as the whole ground it crosses.
  */
 export interface Laid {
-  shape: AnyShape;
+  shape: HazardShape;
   from: Tick;
   to: Tick;
 }
@@ -97,6 +97,18 @@ export interface Host {
    * Optional in the type alone, as `place` is.
    */
   hold?(e: Enemy, laid: readonly Laid[]): boolean;
+  /**
+   * The HUD's guard alone (ENEMIES-behaviours.md l.37: "Attack attempts ... obscured by UI ... do not enter
+   * wind-up"), for a card's START by a body that still holds its place of the land, where `place` is not
+   * asked again (a start while its last card's marks still warn; a landing that kept the place). `laid`: the
+   * shapes the card would lay that hurt. True: the card may begin as far as the HUD goes (no part of the
+   * body's box is under the HUD, or the card lays nothing that hurts: a support cast is no attack attempt).
+   * False: it does not begin on this tick. Nothing is taken, noted or told: the body is not ready, and asks
+   * again on a later tick. `place` asks the same itself of a body that holds no place yet. Not for a later
+   * act or a follow-up of a card under way (`room` is theirs).
+   * Optional in the type alone, as `place` is.
+   */
+  clear?(e: Enemy, laid: readonly Laid[]): boolean;
   /**
    * A land rule's follow-up of the body's attack that just ended (Shared placement, ENEMIES-behaviours.md
    * l.519: "A delayed follow-up consumes one `WarningBudget` place from its tell to the last possible
@@ -279,6 +291,15 @@ export interface RuleEnd {
 export interface LandRule {
   /** The rule's name, as its hazards carry it in `attack` and `own.rule`. */
   rule: string;
+  /**
+   * The name of an entry of a carrier's own bag (`e.ai`) that the rule keeps there and that an elite
+   * withdrawn at a boss's warning takes with it (ENEMIES-bosses.md l.71: the elites return "each keeping its
+   * own health and attack timers"; the lead's O548). Where the body carries the entry as it is withdrawn,
+   * the module writes it into the bag's `note` (`{ [keep]: entry }`), the director keeps the note beside
+   * the timers and hands it back, and the module puts the entry back under its own name, the note gone,
+   * before any rule or hand thinks of the body that returned. A body without the entry leaves with no note.
+   */
+  keep?: string;
   /**
    * A body's authored attack ended, once for each completed sequence (of a linked pair the last completed
    * movement alone; never a cancelled one, never a shot that went with its shooter, never a Dead Fuse).
