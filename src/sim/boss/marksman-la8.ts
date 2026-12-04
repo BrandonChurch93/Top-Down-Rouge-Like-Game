@@ -44,8 +44,8 @@
 //   whole card is off (the plain kit is played), and no stand-in is typed.
 // - The role's door B8 (`before` answering `waitS`: a stand that is not open; the roles' agent's list): the
 //   sidestep's answer carries `waitS`, what is left of `arbiter.realign_s` after the walk to the place.
-//   Until the role reads it the walk alone is played, and a sidestep whose place is nearer than the time's
-//   walk ends early. STAND-IN: `Sidestep`, below; nothing of this file changes when the door opens.
+//   OPEN since the roles' agent's hook 1 (beat.ts, a stand's wait): the role walks there and stands shut
+//   for `waitS`, so a sidestep takes the whole time. Nothing of this file's code changed with the door.
 import { TAU, atan2, cos, sin } from '../../core/math';
 import type { BossFight, Enemy, Json, State, Vec } from '../contract/index';
 import { sayMoment } from './beats';
@@ -83,8 +83,7 @@ export type FixedAnglesOwn = {
 
 /**
  * A sidestep, as it is answered to the role's `before`: the place, no opening, and `waitS`, what is left of
- * `arbiter.realign_s` when the body stands on the place.
- * STAND-IN for the role's door B8: the role reads `at` and `openS` today and `waitS` with its door.
+ * `arbiter.realign_s` when the body stands on the place (the role's door B8: it waits there that long, shut).
  */
 export type Sidestep = { at: Vec; openS: number; waitS: number };
 

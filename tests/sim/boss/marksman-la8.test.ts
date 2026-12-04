@@ -485,15 +485,23 @@ describe('Fixed Angles (LA8-dawnreach-terrace.md l.83 to l.88), the Arbiter of R
 
   it('Never: the Fan and the Bearing Shots never fire between bearings, and the bearings never turn: round a rider who circles it through two loops every line of the two lies on a bearing of the floor\'s eight', () => {
     const f = arbiter();
-    // The rider goes round the Arbiter, a step of the compass in the time of a jam.
-    const per = step(f) / f.ctx.ticks(n(f, 'arbiter.jam_open_s'));
+    // The rider goes round the ring's middle at the Marksman's own length, slowly enough for a sidestep to
+    // bring him onto a bearing: half the tolerance's arc in the time of a sidestep. (The ride of this test
+    // before the role's door B8 went round the Arbiter itself, a step of the compass in a jam's time: a
+    // rider who is carried with the body is on no bearing after a sidestep, and with the sidestep taking
+    // its whole time no Bearing Shot was owed on a bearing in two loops. The clause is on the lines that
+    // fire, so the ride is one that lets both fire.)
+    const per = n(f, 'arbiter.bearing_tolerance_L') / [f, f].length / n(f, 'marksman.keep_L') / f.ctx.ticks(n(f, 'arbiter.realign_s'));
+    const centre = middle(f);
     let round = 0;
     const places = new Set<string>();
     play(f, () => {
       round += per;
       places.add(JSON.stringify(f.body.pos));
-      rideTo(f, at(f.body.pos, round, n(f, 'marksman.keep_L')));
+      rideTo(f, at(centre, round, n(f, 'marksman.keep_L')));
     }, () => own(f).loop > [f].length, 'the second loop\'s end');
+    // It sidestepped for them: the lines counted below are those of shots it had to step for.
+    expect(sign(f).sidesteps).toBeGreaterThan([].length);
     const lines = [...linesOf(f, FAN), ...linesOf(f, BURST)];
     expect(linesOf(f, FAN).length).toBeGreaterThan([].length);
     expect(linesOf(f, BURST).length).toBeGreaterThan([].length);
@@ -588,7 +596,43 @@ describe('Fixed Angles (LA8-dawnreach-terrace.md l.83 to l.88), the Arbiter of R
     expect(laid.filter((h) => h.card === undefined || !codes.includes(h.card) || inSign.includes(h.id))).toEqual([]);
   });
 
-  // The role's side of the sidestep's time: the roles' agent's door B8 (`before` answering `waitS`: a stand
-  // that is not open). Until its rev the walk alone is played, and the answer carries what is left.
-  it.todo('with the role\'s door B8: in play the sidestep takes the whole of arbiter.realign_s, not open, before the shot is asked again');
+  // The role's side of the sidestep's time: the roles' agent's door B8 (`before` answering `waitS`: beat.ts,
+  // a stand that first waits where it has come, shut). In play the sidestep is the walk and the wait.
+  it('with the role\'s door B8: in play the sidestep takes the whole of arbiter.realign_s, not open, before the shot is asked again: a short walk and a long one end on the same tick, to the tick, and it stands still and shut for what the walk left', () => {
+    const whole = (g: F) => g.ctx.ticks(n(g, 'arbiter.realign_s'));
+    const walked: number[] = [];
+    // Two riders between bearings, one nearer the bearing than the other: the nearer one's walk is the shorter.
+    for (const share of [BETWEEN, BETWEEN - BETWEEN / [BETWEEN, BETWEEN, BETWEEN, BETWEEN].length]) {
+      const f = arbiter();
+      const rider = first(f, share);
+      expect(sign(f).sidesteps).toBe([f].length);
+      let come = 0;
+      let waited = 0;
+      let stood: Vec | null = null;
+      const took = stepOut(f, () => {
+        expect(f.fight.open).toBe(false);
+        expect(f.state.hazards).toEqual([]);
+        expect(haloOf(f.fight)).toBe('grinds');
+        if (own(f).inter?.part === 'come') come += [f].length;
+        if (own(f).inter?.part === 'stand') {
+          // It waits where it has come, shut, and does not move.
+          expect(own(f).inter?.shut).toBe(true);
+          stood ??= { ...f.body.pos };
+          expect(f.body.pos).toEqual(stood);
+          waited += [f].length;
+        }
+        rideTo(f, rider);
+      });
+      // The whole of the time, to the tick (the walk and the wait are each counted in whole ticks).
+      expect(Math.abs(took - whole(f))).toBeLessThanOrEqual([f].length);
+      expect(come).toBeGreaterThan([].length);
+      expect(waited).toBeGreaterThan([].length);
+      expect(come).toBeLessThan(whole(f));
+      // Then the shot is asked again: the knight is on the bearing now, and the Fan it owed is told.
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fan' });
+      expect(sign(f)).toMatchObject({ sidesteps: [f].length, jams: [].length });
+      walked.push(come);
+    }
+    expect(walked[[walked].length]!).toBeLessThan(walked[[].length]!);
+  });
 });
