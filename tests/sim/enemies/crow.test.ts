@@ -1,6 +1,7 @@
 // The Crow Sweep's hand (ENEMIES-behaviours.md l.112 to l.121). Every expected number is the card's own
 // measure by its name, a setting of the data, or the view of the bed.
 import { describe, expect, it } from 'vitest';
+import { shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { crowSweep, sweepSpeed, throughView } from '../../../src/sim/enemies/crow';
 import { keysOf } from '../../../src/sim/enemies/hand';
@@ -70,12 +71,7 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
     expect(lane.once).toBe(true);
     expect(lane.own['stays']).toBe(true);
     expect(lane.liveAt).toBe(state.clock.tick + ctx.ticks(data.number('ev_stampede_warn_s')));
-    expect(lane.shape.kind).toBe('capsule');
-    if (lane.shape.kind !== 'capsule') return;
-    expect(lane.shape.r).toBe(r);
-    expect(lane.shape.x0).toBeCloseTo(edge + r);
-    expect(lane.shape.x1).toBeCloseTo(far - r);
-    expect([lane.shape.y0, lane.shape.y1]).toEqual([0, 0]);
+    expect(lane.shape).toEqual(shapeBox(edge, 0, far, 0, r));
     // The crossing's time is the locked distance at the travel rate.
     expect(lane.endAt - lane.liveAt).toBe(Math.ceil((far - edge) / (sweepSpeed() / data.stepHz)));
     // No crow touches by itself, and none moves before the launch.
@@ -110,16 +106,15 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
       if (!h) return;
       ticks += 1;
       expect(h.phase).toBe('live');
-      expect(h.shape.kind).toBe('capsule');
-      if (h.shape.kind !== 'capsule') return;
+      expect(h.shape.kind).toBe('box');
+      if (h.shape.kind !== 'box') return;
       const front = Math.min(ticks * perTick, far - edge);
-      // Across the lane, as deep as the band, inside the lane's width and behind its leading edge.
-      expect(h.shape.r).toBe(half);
-      expect(h.shape.x0).toBeCloseTo(edge + Math.max(front - half, 0));
-      expect(h.shape.x1).toBeCloseTo(h.shape.x0);
-      expect(Math.abs(h.shape.y0) + half).toBeCloseTo(wide);
-      expect(h.shape.y0).toBeCloseTo(-h.shape.y1);
-      expect(h.shape.x0 + half).toBeLessThanOrEqual(far + half);
+      // Across the lane, as deep as the band, the lane's whole width and behind its leading edge.
+      expect(h.shape.x + h.shape.w).toBeCloseTo(edge + front);
+      expect(h.shape.x - h.shape.w).toBeCloseTo(edge + Math.max(front - half - half, 0));
+      expect(Math.abs(h.shape.hy)).toBeCloseTo(wide);
+      expect(h.shape.hx).toBeCloseTo(0);
+      expect(h.shape.y).toBeCloseTo(0);
       // The head rank flies at the band's leading edge, within a step of it.
       if (front < far - edge) expect(Math.abs(flock[0]!.pos.x - (edge + front))).toBeLessThanOrEqual(perTick);
     });
@@ -190,3 +185,43 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
     expect(band(bed)).toBeUndefined();
   });
 });
+
+describe('BUILD-36: the Crow Sweep\'s lane is its card\'s rectangle, square at its two ends (GAME-PLAN-settings.md l.133)', () => {
+  it('the mark is the whole rectangle from the entry edge to the far edge, and the band that hurts never reaches behind the lane\'s start, past its end or outside its width', () => {
+    const { bed, edge, far } = flockAt();
+    const { state, data } = bed;
+    const wide = num(SWEEP, 'laneWidth_L') / 2;
+    const depth = num(SWEEP, 'frontDepth_L');
+    const perTick = sweepSpeed() / data.stepHz;
+    bed.step();
+    expect(band(bed).shape).toEqual(shapeBox(edge, 0, far, 0, wide));
+    bed.step(band(bed).liveAt - state.clock.tick - 1);
+    let ticks = 0;
+    for (bed.step(); band(bed) !== undefined; bed.step()) {
+      const s = band(bed).shape;
+      ticks += 1;
+      expect(band(bed).phase).toBe('live');
+      if (s.kind !== 'box') throw new Error(`the band's shape is a ${s.kind}`);
+      // The band lies across the lane: its long side the lane's whole width, its depth along the flight.
+      expect(s.hx).toBeCloseTo(0);
+      expect(Math.abs(s.hy)).toBeCloseTo(wide);
+      expect(s.y).toBeCloseTo(0);
+      const front = Math.min(ticks * perTick, far - edge);
+      expect(s.x + s.w).toBeCloseTo(edge + front);
+      expect(s.x - s.w).toBeCloseTo(edge + Math.max(front - depth, 0));
+      expect(s.x - s.w).toBeGreaterThanOrEqual(edge);
+      expect(Math.max(s.x + s.w, far)).toBeCloseTo(far);
+    }
+    expect(ticks).toBeGreaterThan(0);
+  });
+
+  it('a rider a little behind the lane\'s start, nearer than half the band\'s depth, is not grazed as the band sets off', () => {
+    const { bed, edge } = flockAt();
+    const hurt = bed.data.number('rider_hurt_radius_L');
+    bed.step();
+    bed.rider({ x: edge - hurt - num(SWEEP, 'frontDepth_L') / 4, y: 0 });
+    bed.step(band(bed).endAt - bed.state.clock.tick);
+    expect(bed.touches).toEqual([]);
+  });
+});
+

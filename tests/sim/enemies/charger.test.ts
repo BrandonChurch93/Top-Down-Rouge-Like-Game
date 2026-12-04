@@ -1,6 +1,7 @@
 // The Telegraphed Charger's hand (ENEMIES-behaviours.md l.199 to l.223): Ram and Turnback Ram. Every expected
 // number is the card's own measure by its name or a setting of the data.
 import { describe, expect, it } from 'vitest';
+import { shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { charger, legOf } from '../../../src/sim/enemies/charger';
 import { keysOf } from '../../../src/sim/enemies/hand';
@@ -21,7 +22,71 @@ function bedWith(form: 'regular' | 'elite', heading: string): { bed: HandBed; e:
   return { bed, e: bed.put(LAND, BODY, form, { x: 0, y: 0 }) };
 }
 
-const xs = (h: Hazard): [number, number] => (h.shape.kind === 'capsule' ? [h.shape.x0, h.shape.x1] : [NaN, NaN]);
+
+/** A lane's shape along its bearing (the bed's lanes lie along x): its rear edge, its front edge, its half width. */
+function spanOf(h: Hazard): { rear: number; front: number; half: number } {
+  if (h.shape.kind !== 'box') throw new Error(`the lane's shape is a ${h.shape.kind}`);
+  expect(h.shape.hy).toBe(0);
+  return { rear: h.shape.x - Math.abs(h.shape.hx), front: h.shape.x + Math.abs(h.shape.hx), half: h.shape.w };
+}
+
+describe('BUILD-36: a lane is its card\'s rectangle, square at its two ends (GAME-PLAN-settings.md l.133)', () => {
+  for (const [form, heading] of [['regular', RAM], ['elite', TURNBACK]] as const) {
+    it(`${heading}: the tell is the whole rectangle from the locked feet to the lane's end, and the front that hurts never reaches behind the feet, past the body or outside the width`, () => {
+      const { bed, e } = bedWith(form, heading);
+      const k = keysOf(e);
+      const lane = legOf(bed.state, bed.ctx, e, 0);
+      const r = num(heading, 'laneWidth_L') / 2;
+      bed.step();
+      expect(k.st).toBe('tell');
+      expect(bed.hazardsOf(e)[0]!.shape).toEqual(shapeBox(0, 0, lane.len, 0, r));
+      bed.rider({ x: -lane.len, y: lane.len });
+      bed.until(() => k.st === 'strike');
+      let ticks = 0;
+      for (; k.st === 'strike'; bed.step()) {
+        const h = bed.hazardsOf(e)[0];
+        if (!h) break;
+        ticks += 1;
+        const span = spanOf(h);
+        expect(h.phase).toBe('live');
+        expect(span.half).toBe(r);
+        expect(span.rear).toBeGreaterThanOrEqual(0);
+        expect(span.front).toBeCloseTo(e.pos.x);
+        expect(Math.max(span.front, lane.len)).toBeCloseTo(lane.len);
+        // As deep as the card says and the tick's own step, no deeper.
+        const deepest = num(heading, 'frontDepth_L') + lane.len / bed.ctx.ticks(lane.seconds);
+        expect(Math.max(span.front - span.rear, deepest)).toBeCloseTo(deepest);
+      }
+      expect(ticks).toBe(bed.ctx.ticks(lane.seconds));
+    });
+  }
+
+  it('a rider a little behind the locked feet, nearer than the lane\'s half width, is not hurt as the Ram sets off', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    const k = keysOf(e);
+    const r = num(RAM, 'laneWidth_L') / 2;
+    const hurt = bed.data.number('rider_hurt_radius_L');
+    bed.step();
+    expect(k.st).toBe('tell');
+    // Behind the rectangle's rear edge by half of the lane's half width: inside a rounded end's reach, outside the rectangle's.
+    bed.rider({ x: -(hurt + r / 2), y: 0 });
+    bed.until(() => k.st === 'recover');
+    expect(bed.touches).toEqual([]);
+  });
+
+  it('a rider at the far corner of the rectangle is hurt as the front arrives: the corners are the lane\'s', () => {
+    const { bed, e } = bedWith('regular', RAM);
+    const k = keysOf(e);
+    const r = num(RAM, 'laneWidth_L') / 2;
+    const hurt = bed.data.number('rider_hurt_radius_L');
+    bed.step();
+    // Off the far corner along the diagonal by less than his hurt circle; a rounded end leaves him out.
+    const off = hurt / 2;
+    bed.rider({ x: num(RAM, 'laneLength_L') + off, y: r + off });
+    bed.until(() => k.st === 'recover');
+    expect(bed.touches.map((t) => t.class)).toEqual([classOf(RAM)]);
+  });
+});
 
 describe('Ram, Telegraphed Charger', () => {
   it('reads its measures by name', () => {
@@ -64,7 +129,7 @@ describe('Ram, Telegraphed Charger', () => {
     expect(lane.length).toBe(1);
     expect(lane[0]!.phase).toBe('tell');
     expect(lane[0]!.class).toBe(classOf(RAM));
-    expect(lane[0]!.shape).toEqual({ kind: 'capsule', x0: r, y0: 0, x1: num(RAM, 'laneLength_L') - r, y1: 0, r });
+    expect(lane[0]!.shape).toEqual(shapeBox(0, 0, num(RAM, 'laneLength_L'), 0, r));
     const tellAt = state.clock.tick;
     // The rider rides off the lane, behind the Charger's start: the lane stays, the body does not turn.
     bed.rider({ x: -r - bed.data.number('rider_hurt_radius_L') - r, y: 0 });
@@ -82,10 +147,10 @@ describe('Ram, Telegraphed Charger', () => {
       expect(e.pos.x).toBeCloseTo(num(RAM, 'laneLength_L') * steps / n);
       const h = bed.hazardsOf(e)[0]!;
       expect(h.phase).toBe('live');
-      const [x0, x1] = xs(h);
-      expect(x0).toBeGreaterThanOrEqual(0);
-      expect(x1 + r).toBeLessThanOrEqual(e.pos.x + r);
-      expect(x1 - x0).toBeLessThanOrEqual(num(RAM, 'laneLength_L') / n + num(RAM, 'frontDepth_L'));
+      const span = spanOf(h);
+      expect(span.rear).toBeGreaterThanOrEqual(0);
+      expect(span.front).toBeCloseTo(e.pos.x);
+      expect(span.half).toBe(r);
     });
     // The first step is run on the tick the tell ends, the last one tick before the strike's time is over.
     expect(state.clock.tick).toBe(tellAt + ctx.ticks(num(RAM, 'tell_s')) + n - 1);
@@ -191,7 +256,7 @@ describe('Turnback Ram, elite Telegraphed Charger', () => {
     bed.step();
     const t0 = state.clock.tick;
     expect(k.st).toBe('tell');
-    expect(bed.hazardsOf(e)[0]!.shape).toMatchObject({ x1: num(TURNBACK, 'laneLength_L') - num(TURNBACK, 'laneWidth_L') / 2, r: num(TURNBACK, 'laneWidth_L') / 2 });
+    expect(bed.hazardsOf(e)[0]!.shape).toEqual(shapeBox(0, 0, num(TURNBACK, 'laneLength_L'), 0, num(TURNBACK, 'laneWidth_L') / 2));
     // The rider rides aside for the first leg and waits beside the stop point, in range for the return.
     const stop = num(TURNBACK, 'laneLength_L');
     bed.rider({ x: stop, y: mid(TURNBACK) });
@@ -211,7 +276,13 @@ describe('Turnback Ram, elite Telegraphed Charger', () => {
     expect(back.length).toBe(1);
     expect(back[0]!.phase).toBe('tell');
     expect(back[0]!.liveAt - state.clock.tick).toBe(ctx.ticks(num(TURNBACK, 'returnTell_s')));
-    expect(back[0]!.shape).toMatchObject({ y1: num(TURNBACK, 'returnLength_L') - num(TURNBACK, 'laneWidth_L') / 2 });
+    const lane = back[0]!.shape;
+    expect(lane).toMatchObject({ kind: 'box', w: num(TURNBACK, 'laneWidth_L') / 2 });
+    // The return's rectangle, from the feet it was locked at to the return's length along its bearing.
+    if (lane.kind === 'box') {
+      expect([lane.x - lane.hx, lane.y - lane.hy]).toEqual([e.pos.x, e.pos.y]);
+      expect(lane.y + lane.hy).toBeCloseTo(e.pos.y + num(TURNBACK, 'returnLength_L'));
+    }
     // The rider stays: the return lands, once.
     bed.step(ctx.ticks(num(TURNBACK, 'returnTell_s')) + ctx.ticks(num(TURNBACK, 'returnStrike_s')));
     expect(bed.touches.map((t) => t.class)).toEqual([classOf(TURNBACK)]);

@@ -2,8 +2,8 @@
 // rider, locks a lane, and runs it. Its cards: Ram (the regular) and Turnback Ram (the elite, two legs). The
 // Giant Ram (l.225) is the boss's hand's. NOT BUILT: "align on its last visible straight route; no charging
 // while turning a blind corner" (l.201: the state holds no sight line).
-import { addHazard } from '../contract/index';
-import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import { addHazard, shapeBox } from '../contract/index';
+import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
@@ -60,13 +60,12 @@ function mayCharge(state: State, e: Enemy, dir: Vec, len: number): boolean {
 
 /**
  * The tell of a leg: the lane is locked from the body's feet at the rider and laid as the mark (l.206, l.217).
- * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the lane is the capsule that
- * lies in the rectangle, its ends rounded: as wide as the lane, from the origin to the lane's far end.
+ * The whole lane of a leg from the body's feet along a bearing: the card's rectangle, square at its two ends
+ * (the manager's BUILD-36 of Dec 3, 2026: "a lane hurts and is painted as its card's rectangle, square at
+ * its two ends"; GAME-PLAN-settings.md l.133), as wide as the lane, from the origin to the lane's far end.
  */
-/** The whole lane of a leg from the body's feet along a bearing: the capsule that lies in the rectangle. */
-function laneOf(e: Enemy, heading: string, dir: Vec, len: number): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
-  const r = num(heading, 'laneWidth_L') / 2;
-  return { kind: 'capsule', x0: e.pos.x + dir.x * r, y0: e.pos.y + dir.y * r, x1: e.pos.x + dir.x * (len - r), y1: e.pos.y + dir.y * (len - r), r };
+function laneOf(e: Enemy, heading: string, dir: Vec, len: number): BoxShape {
+  return shapeBox(e.pos.x, e.pos.y, e.pos.x + dir.x * len, e.pos.y + dir.y * len, num(heading, 'laneWidth_L') / 2);
 }
 
 /** What a leg would lay if its tell began on this tick, for Keep a way out (l.39): the whole lane the charge crosses, from the tell's end through the travel. */
@@ -116,10 +115,11 @@ function advance(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
   const front = (e.pos.x - play.ox) * k.dx + (e.pos.y - play.oy) * k.dy;
   const h = hazardBy(state, k.hz);
   if (h && h.phase !== 'spent') {
-    // The swept test: from where the hurtbox's middle line began on the tick before to where it ends now.
-    const head = Math.max(front - r, 0);
-    const tail = Math.min(Math.max(was - r, 0), Math.max(front - depth + r, 0));
-    h.shape = { kind: 'capsule', x0: play.ox + k.dx * tail, y0: play.oy + k.dy * tail, x1: play.ox + k.dx * head, y1: play.oy + k.dy * head, r };
+    // The swept test: from the rear edge the hurtbox had on the tick before to the front edge it has now,
+    // the rear never behind the locked origin (l.208). A rectangle, as the lane is (BUILD-36): nothing of it
+    // hurts behind the feet, past the leading edge or outside the lane's width.
+    const rear = Math.max(Math.min(was, front) - depth, 0);
+    h.shape = shapeBox(play.ox + k.dx * rear, play.oy + k.dy * rear, play.ox + k.dx * front, play.oy + k.dy * front, r);
   }
   const speed = stepLen * went * ctx.data.stepHz;
   e.vel = { x: k.dx * speed, y: k.dy * speed };

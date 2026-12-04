@@ -369,8 +369,8 @@ function tellWay(state: State, ctx: Ctx, outcome: 'begun' | 'delayed' | 'cancell
  * Keep a way out for a card's first warning (l.39: "If none exists, delay the later attack, or cancel it
  * before showing any mark or wind-up"; "This rule applies even when a difficulty cap would allow another
  * attack"): true when the card may begin. With none the start is held: told as delayed once, asked again no
- * sooner than one `route_probe_step_s` later, begun when a way out is found, and given up (cleanUp) on the
- * first tick the body asks for its place no more.
+ * sooner than one `route_probe_step_s` later and on no tick another held start asks on, begun when a way
+ * out is found, and given up (cleanUp) on the first tick the body asks for its place no more.
  * PICK (l.39 says "delay ... or cancel" and names no rule between the two): a start is delayed while its
  * body goes on asking, and cancelled when it stops (its "When" no longer holds, it is held or gone). To
  * undo: cancel at the first refusal, here.
@@ -385,7 +385,14 @@ function wayKept(state: State, ctx: Ctx, e: Enemy, laid: readonly Laid[]): boole
   if (says === 'shut') {
     if (ai.way === undefined) tellWay(state, ctx, 'delayed');
     ai.way = tick;
-    ai.wayNext = tick + Math.max(1, ctx.ticks(routeProbeStepS()));
+    // "Waiting bodies continue to reposition, never all queue on the same reset" (l.38): no two held starts
+    // ask again on one tick.
+    // PICK (ENEMIES-behaviours.md l.38 names no gap between two waiting bodies' askings): the later refused
+    // asks one tick after the last tick another held start is to ask on, the least that parts them. To
+    // undo: the loop below.
+    let next = tick + Math.max(1, ctx.ticks(routeProbeStepS()));
+    while (state.enemies.some((o) => o !== e && o.owner === 'enemies' && !o.gone && aiOf(o).way !== undefined && aiOf(o).wayNext === next)) next += 1;
+    ai.wayNext = next;
     return false;
   }
   // A held start whose card now lays nothing asks no more: it is given up, and the card begins unasked.
