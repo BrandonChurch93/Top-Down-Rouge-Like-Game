@@ -16,8 +16,8 @@
     "check": "not reached",
     "runningFor": null
   },
-  "lastTickAt": "2026-12-04T09:54:55.651Z",
-  "lastStatusAt": "2026-12-04T09:54:55.651Z",
+  "lastTickAt": "2026-12-04T11:51:22.089Z",
+  "lastStatusAt": "2026-12-04T11:12:02.345Z",
   "log": [
     {
       "at": "2026-12-02T23:58:28.374Z",
@@ -348,6 +348,26 @@
       "at": "2026-12-04T09:54:55.651Z",
       "atMT": "Dec 4, 2026, 2:54 AM MT",
       "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T10:19:28.125Z",
+      "atMT": "Dec 4, 2026, 3:19 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T11:12:02.345Z",
+      "atMT": "Dec 4, 2026, 4:12 AM MT",
+      "what": "status delivered"
+    },
+    {
+      "at": "2026-12-04T11:15:22.863Z",
+      "atMT": "Dec 4, 2026, 4:15 AM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-04T11:47:12.931Z",
+      "atMT": "Dec 4, 2026, 4:47 AM MT",
+      "what": "task start: no time added"
     }
   ],
   "build": {
@@ -355,7 +375,7 @@
     "phaseHours": {
       "0": 1.0954544444444445,
       "1": 4.044421388888889,
-      "2": 19.60690166666666
+      "2": 20.791213333333328
     },
     "note": "Build time per phase, a measurement only: build work has no hour cap (HOUSE-RULES 3)."
   }
