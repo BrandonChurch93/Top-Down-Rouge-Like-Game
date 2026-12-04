@@ -452,6 +452,11 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   return age >= 0 && age <= ACCENT_TICKS;
 }
 
+/** How far a straight piece of a cut is laid out over its neighbours, in L (numbers.ts, PICK 28): 0 on a sink that says no device pixel. */
+function lapOf(sink: WorldSink): number {
+  return sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL * STRIP.lap : 0;
+}
+
 /**
  * A danger mark of an item, whole or holed (R81; src/contracts/world.ts, WorldItem.hole; hole.ts). A holed
  * one is the same mark laid through a sink that cuts the hole's rectangle out of every piece, so nothing of
@@ -468,7 +473,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   }
   const n = numbersFor(sink);
   const w = widths(n, sink.pointL, true, sink.pixelL);
-  paintDanger(card, it.t, it.form === 'live', holedSink(sink, hole, w.pale * STRIP.rimOff), strikesNow(it, sink));
+  paintDanger(card, it.t, it.form === 'live', holedSink(sink, hole, w.pale * STRIP.rimOff, lapOf(sink), lapOf(sink) * STRIP.lapMost), strikesNow(it, sink));
   sideLines(layer(sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
 }
 
@@ -493,7 +498,7 @@ export function warning(it: WorldItem, sink: WorldSink): void {
     // A mark that hurts nobody is cut by its hole as every mark is, and carries no line: the strip's line
     // says where the safe ground begins in a mark that hurts, and here nothing hurts.
     const hole = holeOf(it);
-    const into = hole ? holedSink(sink, hole, widths(numbersFor(sink), sink.pointL, false, sink.pixelL).pale * STRIP.rimOff) : sink;
+    const into = hole ? holedSink(sink, hole, widths(numbersFor(sink), sink.pointL, false, sink.pixelL).pale * STRIP.rimOff, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
     if (it.look === ENTRY_LOOK) {
       entryMark(it, into);
       return;

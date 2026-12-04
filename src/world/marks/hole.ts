@@ -110,13 +110,25 @@ function minus(p: Poly, sides: readonly [number, number, number][], least: numbe
 // Two lengths are one where they part by no more than this share of them.
 const SAME = 1e-9;
 
+// A corner of a triangle sharper than this is cut off as a piece of its own (`triangle`).
+const SHARP = Math.PI / 6;
+// A triangle is cut so no more often than this before it is parted by its height.
+const SHARP_MOST = 6;
+
 /**
  * A triangle as the unit triangle (the scene's `tri`: its point on its own middle line, so two equal sides).
- * One with two equal sides is one piece. Every other is parted by the height on its longest side into two
- * with a right corner, and each of those from the middle of its longest side into two with two equal sides
- * (that middle lies as far from all three corners).
+ * One with two equal sides is one piece.
+ * Where the pieces are laid over their neighbours (`lap` above 0), one with a sharp corner (its sharpest,
+ * under `SHARP`): that corner is one piece, its point at the corner and
+ * its two equal sides as long as the shorter side there; what is left beyond it is a triangle again. So a
+ * thin triangle's long sides are the sides of a piece that runs their whole length from the sharp corner,
+ * and no piece lies flat along them with a sharp corner at each end (`lapped` could lay such a one over
+ * its neighbour by next to nothing).
+ * Every other is parted by the height on its longest side into two with a right corner, and each of those
+ * from the middle of its longest side into two with two equal sides (that middle lies as far from all
+ * three corners).
  */
-function triangle(lay: Lay, ax: number, ay: number, bx: number, by: number, cx: number, cy: number, least: number): void {
+function triangle(lay: Lay, ax: number, ay: number, bx: number, by: number, cx: number, cy: number, least: number, lap: number, deep = 0): void {
   if (Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2 <= least) return;
   const ab = Math.hypot(bx - ax, by - ay);
   const bc = Math.hypot(cx - bx, cy - by);
@@ -125,10 +137,37 @@ function triangle(lay: Lay, ax: number, ay: number, bx: number, by: number, cx: 
   if (Math.abs(ab - ca) <= tol) return equalSided(lay, ax, ay, bx, by, cx, cy);
   if (Math.abs(ab - bc) <= tol) return equalSided(lay, bx, by, cx, cy, ax, ay);
   if (Math.abs(bc - ca) <= tol) return equalSided(lay, cx, cy, ax, ay, bx, by);
+  if (lap > 0 && deep < SHARP_MOST) {
+    // The sharpest corner lies across the shortest side.
+    if (bc <= ab && bc <= ca) { if (sharp(lay, ax, ay, bx, by, cx, cy, least, lap, deep)) return; }
+    else if (ca <= ab) { if (sharp(lay, bx, by, cx, cy, ax, ay, least, lap, deep)) return; }
+    else if (sharp(lay, cx, cy, ax, ay, bx, by, least, lap, deep)) return;
+  }
   // The corner across the longest side first.
   if (ab >= bc && ab >= ca) return parted(lay, cx, cy, ax, ay, bx, by, least);
   if (bc >= ca) return parted(lay, ax, ay, bx, by, cx, cy, least);
   return parted(lay, bx, by, cx, cy, ax, ay, least);
+}
+
+/** A triangle whose sharpest corner is v, where that is sharp: the corner as one piece, the rest as a triangle. Gives false where it is not sharp. */
+function sharp(lay: Lay, vx: number, vy: number, qx: number, qy: number, rx: number, ry: number, least: number, lap: number, deep: number): boolean {
+  const q = Math.hypot(qx - vx, qy - vy);
+  const r = Math.hypot(rx - vx, ry - vy);
+  const angle = Math.atan2(Math.abs((qx - vx) * (ry - vy) - (rx - vx) * (qy - vy)), (qx - vx) * (rx - vx) + (qy - vy) * (ry - vy));
+  if (!(angle < SHARP) || !(q > 0) || !(r > 0)) return false;
+  // The two ends of the piece's base: on the longer side, as far from the corner as the shorter side is long.
+  const far = Math.min(q, r);
+  const ex = vx + ((qx - vx) * far) / q;
+  const ey = vy + ((qy - vy) * far) / q;
+  const fx = vx + ((rx - vx) * far) / r;
+  const fy = vy + ((ry - vy) * far) / r;
+  equalSided(lay, vx, vy, ex, ey, fx, fy);
+  // What is left beyond the base: nothing where it stands no higher over the base than half the lap, for
+  // the piece is laid out over its base by the whole lap (its corners there are not sharp: `lapped`).
+  const [ox, oy] = q <= r ? [rx, ry] : [qx, qy];
+  const high = Math.abs((fx - ex) * (oy - ey) - (fy - ey) * (ox - ex)) / Math.hypot(fx - ex, fy - ey);
+  if (high > lap / 2) triangle(lay, ex, ey, fx, fy, ox, oy, least, lap, deep + 1);
+  return true;
 }
 
 /** A triangle whose longest side is from q to r, by the foot of its height from p. */
@@ -162,7 +201,7 @@ function equalSided(lay: Lay, px: number, py: number, qx: number, qy: number, rx
 }
 
 /** A shape with no dent, laid: a rectangle as one box, every other as triangles from its first corner. */
-function laid(lay: Lay, p: Poly, least: number): void {
+function laid(lay: Lay, p: Poly, least: number, lap: number): void {
   const n = p.length;
   if (n === 8) {
     // A rectangle: its two diagonals are as long as one another and cross in their middles.
@@ -178,7 +217,7 @@ function laid(lay: Lay, p: Poly, least: number): void {
       return;
     }
   }
-  for (let i = 2; i + 2 < n; i += 2) triangle(lay, p[0]!, p[1]!, p[i]!, p[i + 1]!, p[i + 2]!, p[i + 3]!, least);
+  for (let i = 2; i + 2 < n; i += 2) triangle(lay, p[0]!, p[1]!, p[i]!, p[i + 1]!, p[i + 2]!, p[i + 3]!, least, lap);
 }
 
 // A slice of a round piece is no wider than this, whatever the length it may lie off its circle by.
@@ -190,7 +229,7 @@ const TURN = Math.PI * 2;
  * to each side of the way `rot`, about x, y, scaled by sx and sy.
  * Gives false where the hole does not meet it: the caller lays the piece as it came.
  */
-function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: number, half: number, inner: number, sides: readonly [number, number, number][], tol: number): boolean {
+function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: number, half: number, inner: number, sides: readonly [number, number, number][], tol: number, lap: number): boolean {
   const r = Math.max(Math.abs(sx), Math.abs(sy));
   if (!(r > 0) || !(half > 0)) return false;
   const least = r * r * NOTHING;
@@ -262,27 +301,61 @@ function round(lay: Lay, x: number, y: number, sx: number, sy: number, rot: numb
       at(1, from(i), cut);
       at(1, from(i + 1), cut);
     }
-    if (met[i]) for (const piece of minus(cut, sides, least)) laid(lay, piece, least);
-    else laid(lay, cut, least);
+    if (met[i]) for (const piece of minus(cut, sides, least)) laid(lay, piece, least, lap);
+    else laid(lay, cut, least, lap);
     k++;
   }
   return true;
 }
 
 /** A straight piece less the hole. Gives false where the hole does not meet it. */
-function straight(lay: Lay, p: Poly, sides: readonly [number, number, number][]): boolean {
+function straight(lay: Lay, p: Poly, sides: readonly [number, number, number][], lap: number): boolean {
   const least = area(p) * NOTHING;
   if (!meets(p, sides, least)) return false;
-  for (const piece of minus(p, sides, least)) laid(lay, piece, least);
+  for (const piece of minus(p, sides, least)) laid(lay, piece, least, lap);
   return true;
+}
+
+/**
+ * A straight piece laid over its neighbours: every side of a `tri` or a `box` moved out by `lap`, so the
+ * piece as it was lies wholly inside the piece as it is laid. No corner moves further than `most`: a corner
+ * of a triangle so sharp that it would is moved out by `most` along the line that halves it, and the sides
+ * that meet there lie out by less than `lap` at that end (by `lap` at their other end, where that corner is
+ * not sharp too). Gives the place and the two scales to lay it with; the turn stays.
+ */
+export function lapped(shape: 'tri' | 'box', x: number, y: number, sx: number, sy: number, rot: number, lap: number, most: number): [number, number, number, number] {
+  if (!(lap > 0)) return [x, y, sx, sy];
+  if (shape === 'box') return [x, y, sx + Math.sign(sx) * 2 * lap, sy + Math.sign(sy) * 2 * lap];
+  const high = Math.abs(sx);
+  const base = Math.abs(sy);
+  if (!(high > 0) || !(base > 0)) return [x, y, sx, sy];
+  // Half the angle at the point, and half the angle at an end of the base.
+  const atPoint = Math.atan2(base / 2, high);
+  const atBase = (Math.PI / 2 - atPoint) / 2;
+  // Along the middle line from the piece's place: the point, out.
+  const point = high / 2 + Math.min(lap / Math.sin(atPoint), most);
+  // An end of the base, out along the line that halves its corner.
+  const out = Math.min(lap / Math.sin(atBase), most);
+  const foot = -high / 2 - out * Math.sin(atBase);
+  const half = base / 2 + out * Math.cos(atBase);
+  const along = (Math.sign(sx) * (point + foot)) / 2;
+  return [x + Math.cos(rot) * along, y + Math.sin(rot) * along, Math.sign(sx) * (point - foot), Math.sign(sy) * 2 * half];
 }
 
 /**
  * One unit shape less the hole, laid through `lay`. A shape this file has no cut for (the marks lay none) is
  * laid whole: more than hurts, never less.
  */
-export function cut(lay: Lay, sides: readonly [number, number, number][], tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0): void {
+export function cut(whole: Lay, sides: readonly [number, number, number][], tol: number, shape: WorldShape, x: number, y: number, sx: number, sy: number, rot: number, p0 = 0, p1 = 0, lap = 0, most = 0): void {
   let done = false;
+  // The pieces of the cut: its straight ones laid over their neighbours by `lap` (0: side by side).
+  const lay: Lay = lap > 0
+    ? (s, px, py, psx, psy, prot, q0, q1) => {
+      if (s !== 'tri' && s !== 'box') return whole(s, px, py, psx, psy, prot, q0, q1);
+      const [gx, gy, gsx, gsy] = lapped(s, px, py, psx, psy, prot, lap, most);
+      whole(s, gx, gy, gsx, gsy, prot, q0, q1);
+    }
+    : whole;
   if (shape === 'box' || shape === 'tri') {
     const cos = Math.cos(rot);
     const sin = Math.sin(rot);
@@ -300,12 +373,12 @@ export function cut(lay: Lay, sides: readonly [number, number, number][], tol: n
       at(-0.5, 0.5);
       at(-0.5, -0.5);
     }
-    done = straight(lay, p, sides);
-  } else if (shape === 'annulus') done = round(lay, x, y, sx, sy, rot, Math.PI, clamp(p0), sides, tol);
-  else if (shape === 'sector') done = round(lay, x, y, sx, sy, rot, Math.min(Math.max(p0, 0), Math.PI), clamp(p1), sides, tol);
-  else if (shape === 'half') done = round(lay, x, y, sx, sy, rot, Math.PI / 2, 0, sides, tol);
-  else if (shape === 'disc' || shape === 'discBig') done = round(lay, x, y, sx, sy, rot, Math.PI, 0, sides, tol);
-  if (!done) lay(shape, x, y, sx, sy, rot, p0, p1);
+    done = straight(lay, p, sides, lap);
+  } else if (shape === 'annulus') done = round(lay, x, y, sx, sy, rot, Math.PI, clamp(p0), sides, tol, lap);
+  else if (shape === 'sector') done = round(lay, x, y, sx, sy, rot, Math.min(Math.max(p0, 0), Math.PI), clamp(p1), sides, tol, lap);
+  else if (shape === 'half') done = round(lay, x, y, sx, sy, rot, Math.PI / 2, 0, sides, tol, lap);
+  else if (shape === 'disc' || shape === 'discBig') done = round(lay, x, y, sx, sy, rot, Math.PI, 0, sides, tol, lap);
+  if (!done) whole(shape, x, y, sx, sy, rot, p0, p1);
 }
 
 const clamp = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
@@ -314,17 +387,21 @@ const clamp = (v: number): number => (v > 0 ? (v < 1 ? v : 1) : 0);
  * A sink that lays every shape and every wash less the hole. All else of the sink (its moment, its lengths,
  * its settings) is the sink's own, read through. A picture is laid as it comes: a mark lays none.
  * `tol`: how far the round rim of a cut piece may lie off its circle, in L.
+ * `lap`, `most`: how far a straight piece of the cut is laid out over its neighbours, and the most a corner
+ * of it moves, in L (`lapped`): a piece at full strength, where twice is as once, and a piece of the wash,
+ * which the one who shows the scene lays once where the parts of one mark's wash lie over each other
+ * (src/contracts/world.ts, `wash`). A translucent piece through `add` lies beside its neighbours: twice is darker.
  */
-export function holedSink(sink: WorldSink, hole: Hole, tol: number): WorldSink {
+export function holedSink(sink: WorldSink, hole: Hole, tol: number, lap = 0, most = 0): WorldSink {
   const sides = sidesOf(hole);
   const out = Object.create(sink) as { -readonly [K in keyof WorldSink]: WorldSink[K] };
   out.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
-    cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), sides, tol, shape, x, y, sx, sy, rot, p0, p1);
+    cut((s, px, py, psx, psy, prot, q0, q1) => sink.add(s, px, py, psx, psy, prot, colour, alpha, q0, q1), sides, tol, shape, x, y, sx, sy, rot, p0, p1, alpha >= 1 ? lap : 0, most);
   };
   out.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
   if (sink.wash) {
     out.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => {
-      cut((s, px, py, psx, psy, prot, q0, q1) => sink.wash!(s, px, py, psx, psy, prot, colour, alpha, q0, q1), sides, tol, shape, x, y, sx, sy, rot, p0, p1);
+      cut((s, px, py, psx, psy, prot, q0, q1) => sink.wash!(s, px, py, psx, psy, prot, colour, alpha, q0, q1), sides, tol, shape, x, y, sx, sy, rot, p0, p1, lap, most);
     };
   }
   return out;

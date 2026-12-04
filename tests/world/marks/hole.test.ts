@@ -345,9 +345,17 @@ describe('the pieces of a cut where they meet, on a sink that says its device pi
       for (const [key, list] of byPaint(parts.filter((p) => p.colour !== IVORY))) groups.push([key, list[0]!.alpha >= 1, list]);
       return { groups, all: [...parts, ...washes] };
     };
+    /** The parts of the same mark with no hole: a part the hole does not meet is laid as it came, and is no piece of a cut. */
+    const asItCame = (): Set<string> => {
+      const washes: Part[] = [];
+      const wash: WorldSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+      return new Set([...paint(whole, { wash, pixelL: PIXEL }), ...washes].map(said));
+    };
+    const said = (p: Part): string => [p.shape, p.x, p.y, p.sx, p.sy, p.rot, p.colour, p.alpha].join(' ');
 
     it(`${markName}, ${holeName}: a piece at full strength and a piece of the wash lie over the neighbour at each side; a translucent piece lies beside it`, () => {
       const { groups } = lay();
+      const came = asItCame();
       expect(LAP).toBeGreaterThan(0);
       const faults: string[] = [];
       let over = 0;
@@ -355,7 +363,7 @@ describe('the pieces of a cut where they meet, on a sink that says its device pi
       for (const [key, full, list] of groups) {
         const read = reader(list);
         for (const p of list) {
-          if (p.shape !== 'tri') continue;
+          if (p.shape !== 'tri' || came.has(said(p))) continue;
           const cs = corners(p);
           const mx = (cs[0]![0] + cs[1]![0] + cs[2]![0]) / 3;
           const my = (cs[0]![1] + cs[1]![1] + cs[2]![1]) / 3;
@@ -411,36 +419,38 @@ describe('the pieces of a cut where they meet, on a sink that says its device pi
     });
   }
 
-  it('a piece laid over its neighbours: each side out by the lap, no corner further than the most, the same shape', () => {
-    // Height, base and turn of a triangle; the last two are slivers, whose corners the most holds.
-    const TRIS: [number, number, number][] = [[1, 1, 0], [0.3, 0.8, 1.1], [0.05, 0.02, -2.3], [2, 0.004, 0.4], [0.003, 1.5, 3]];
+  it('a piece laid over its neighbours: the piece as it was lies inside it, every side out by the lap or, at a sharp corner, by less; no corner further than the most', () => {
+    // Height, base and turn of a triangle; the last four are thin, and the most holds their corners.
+    const TRIS: [number, number, number][] = [[1, 1, 0], [0.3, 0.8, 1.1], [0.05, 0.02, -2.3], [2, 0.004, 0.4], [0.003, 1.5, 3], [-3.3, 0.17, 0.9], [0.2, -4, 0.2]];
     const MOST = LAP * STRIP.lapMost;
     expect(MOST).toBeLessThanOrEqual(PIXEL / 2 + 1e-12);
+    const off = (p: [number, number], q: [number, number], r: [number, number]): number => Math.abs((r[0] - q[0]) * (p[1] - q[1]) - (r[1] - q[1]) * (p[0] - q[0])) / Math.hypot(r[0] - q[0], r[1] - q[1]);
+    let proper = 0;
+    let held = 0;
     for (const [high, base, rot] of TRIS) {
       const was: Part = { shape: 'tri', x: 3.1, y: -2.2, sx: high, sy: base, rot, colour: 0, alpha: 1, p0: 0, p1: 0 };
       const [x, y, sx, sy] = lapped('tri', was.x, was.y, was.sx, was.sy, was.rot, LAP, MOST);
       const now: Part = { ...was, x, y, sx, sy };
-      // The same shape: its height to its base as before.
-      expect(sx / sy).toBeCloseTo(high / base, 9);
+      // corners(): the point, then the two ends of the base.
       const a = corners(was);
       const b = corners(now);
       let far = 0;
       for (let i = 0; i < 3; i++) far = Math.max(far, Math.hypot(b[i]![0] - a[i]![0], b[i]![1] - a[i]![1]));
-      expect(far).toBeLessThanOrEqual(MOST + 1e-12);
-      // Each side moved out by one distance: the lap, or less where the most held a corner.
-      const outs: number[] = [];
-      for (let i = 0; i < 3; i++) {
-        const [px, py] = a[i]!;
-        const [qx, qy] = b[i]!;
-        const [rx, ry] = b[(i + 1) % 3]!;
-        outs.push(Math.abs((rx - qx) * (py - qy) - (ry - qy) * (px - qx)) / Math.hypot(rx - qx, ry - qy));
+      expect(far, `${high} x ${base}`).toBeLessThanOrEqual(MOST + 1e-12);
+      for (const [cx, cy] of a) expect(inPart(now, cx, cy), `${high} x ${base}`).toBe(true);
+      if (far < MOST - 1e-9) proper++; else held++;
+      // Each side of the piece as laid, from each end of the same side of the piece as it was.
+      for (const [i, j] of [[0, 1], [1, 2], [2, 0]] as const) {
+        for (const end of [i, j]) {
+          const out = off(a[end]!, b[i]!, b[j]!);
+          expect(out, `${high} x ${base}`).toBeGreaterThan(0);
+          expect(out, `${high} x ${base}`).toBeLessThanOrEqual(LAP + 1e-12);
+          if (far < MOST - 1e-9) expect(out, `${high} x ${base}`).toBeCloseTo(LAP, 9);
+        }
       }
-      expect(Math.max(...outs) - Math.min(...outs)).toBeLessThan(1e-9);
-      expect(outs[0]!).toBeGreaterThan(0);
-      expect(outs[0]!).toBeLessThanOrEqual(LAP + 1e-12);
-      if (far < MOST - 1e-9) expect(outs[0]!).toBeCloseTo(LAP, 9);
-      for (const [cx, cy] of a) expect(inPart(now, cx, cy)).toBe(true);
     }
+    expect(proper).toBeGreaterThan(0);
+    expect(held).toBeGreaterThan(0);
     const [bx, by, bsx, bsy] = lapped('box', 1, 2, 0.5, -0.2, 0.7, LAP, MOST);
     expect([bx, by]).toEqual([1, 2]);
     expect(bsx).toBeCloseTo(0.5 + 2 * LAP, 12);

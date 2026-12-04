@@ -300,7 +300,15 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // piece cut beside the hole may lie off its circle, where that rim is laid in straight pieces. The wash ends
 // under the middle of the pale edge (paint.ts, paintDanger) and a front's fill under its own line, so a
 // quarter of that edge is hidden by them.
-export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4 } as const;
+// PICK 28 (no line of the plan; hole.ts, `lapped`; found on the sheet of Dec 4, 2026): `lap` is how far, as a
+// share of one device pixel (the sink's `pixelL`), a straight piece of a cut at full strength, and one of
+// the wash, is laid out over its neighbours at every side. The scene draws each part with hard edges, and
+// where a corner of one piece lies on the side of another (a triangle here is laid as triangles with two
+// equal sides: hole.ts, `triangle`) a pixel between them stays unpainted now and then. An eighth of a pixel
+// closed them on the sheet's stills; no pixel's middle is reached that the piece did not already own or
+// that its neighbour does not paint in the same colour. `lapMost`: no corner of a thin piece moves further
+// than so many laps (half a device pixel).
+export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
 
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
