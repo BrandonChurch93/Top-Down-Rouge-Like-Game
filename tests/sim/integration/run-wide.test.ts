@@ -9,6 +9,9 @@ import { planTable } from '../../../src/data/index';
 import { ZOOM_NONE, viewOf } from '../../../src/sim/contract/index';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
 import { bedSuite } from './suite';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const PER_CENT = 100;
 /** The two places the table writes a zoom to. */

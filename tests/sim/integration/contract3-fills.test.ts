@@ -10,6 +10,9 @@ import {
 import type { Barrier, BossFight, Fixture, PickupKind, SimEvent, Solid, State, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts, FillWatch } from './fills';
+import { readLimit } from './limits';
+
+readLimit();
 
 const SMALL = settingNumber('prop_small_radius_L');
 const GAP = settingNumber('prop_min_gap_L');
