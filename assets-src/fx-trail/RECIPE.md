@@ -72,7 +72,7 @@ No picture was generated: the frame is cut again by script from the kept origina
 
 - (a) alone carries 75 and 51 percent of the gain in NOT TOLD and 71 and 35 percent of the gain in the weak half: more than a third by each, so (a) stays (the lead's rule of 4:50 PM MT).
 - THE CAP HOLDS, MEASURED in all four trees at both ticks: 0.349 the greatest share laid, 0 floor pixels over `weapon_ground_alpha_max`.
-- The sheet (made before the rev, of the same two picks and the same frame bytes): `proof/Dusk Knight - The fire trail weak half and its cure before and now on grass and paving wide 100 and 400 percent not in a rev - 2400x4911.png` (`weak_proof.py`).
+- The sheet (made before the rev, of the same two picks and the same frame bytes): `proof/Dusk Knight - The fire trail weak half and its cure before and now on grass and paving wide 100 and 400 percent not in a rev - 2400x4911.jpg` (`weak_proof.py`).
 - What a fresh eye would fault, for Brandon's eye: under the cap the trail is a warm stain and not the bright band of the approved picture (MU5-6, "Mutation on the horse Fire step 3"); on paving it reads as stones stained orange; nothing says how long a patch has left; the band's edge is harder and a little wider to the eye; the oldest stamps stay as patches with an edge and a gap.
 - UNKNOWN: stage 3 (no ride reaches it); the other three windows; brightness under 1; every floor that is not LA1.1's grass or paving.
 

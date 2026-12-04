@@ -3,9 +3,9 @@
 // Glamour Changeling, its pops and its ends, and the step to it, played in the real module. Every number is
 // read from the data: the card's measures, the settings, the bodies' own cards. A weapon's touch on the
 // copy is not built and has no test here.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
-import type { Enemy, EnemyForm, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, EnemyForm, Hazard, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, enemyCards, soundTriggerLines, soundTriggers } from '../../../src/data/index';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
@@ -36,6 +36,29 @@ const gap = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 /** Every copy the rule ever laid for a body, spent or not. */
 const copies = (bed: Bed, e: Enemy): Hazard[] => bed.state.hazards.filter((h) => h.ownerId === e.id && h.own['hand'] === COPY);
 const standing = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['hand'] === COPY && h.phase !== 'spent');
+
+/** The riders' modules a test wrote a double on: taken off again after each test (the stubs are shared). */
+const doubled: object[] = [];
+afterEach(() => {
+  for (const rider of doubled.splice(0)) {
+    delete (rider as { wayOut?: unknown }).wayOut;
+    delete (rider as { tellWayOut?: unknown }).tellWayOut;
+  }
+});
+
+/** The rider's way out, doubled (as the enemies' own wayout.test.ts doubles it): it answers as `open` says and notes the tick of each asking. */
+function wayDouble(bed: Bed): { open: boolean; asks: number[] } {
+  const way = { open: false, asks: [] as number[] };
+  doubled.push(bed.ctx.modules.rider);
+  Object.assign(bed.ctx.modules.rider, {
+    wayOut(state: State) {
+      way.asks.push(state.clock.tick);
+      return way.open ? { place: { ...state.rider.pos }, at: state.clock.tick, still: true } : null;
+    },
+    tellWayOut: () => undefined,
+  });
+  return way;
+}
 
 /** A bed on LA7 at the first level where the rule's own cap holds (l.523: levels 4 to 10), or at the first level. */
 function bedAt(later = true): Bed {
@@ -655,6 +678,48 @@ describe('Fae Glamour: the card\'s attempt', () => {
     expect(keysOf(e).st).toBe('move');
   });
 
+  it.each([WISP, CHANGELING])('%s: ends the copy, with no pop and no step, where the warning laid from the copy\'s point would leave the rider no way out; the body tells from its feet once he keeps one (l.595)', (name) => {
+    const bed = bedAt();
+    const e = put(bed, name);
+    const h = shown(bed, e);
+    const way = wayDouble(bed);
+    lure(bed, e);
+    bed.step(1);
+    // The place was the body's to take and the way out said no: the point failed "against the rest of the tests".
+    expect(way.asks).toHaveLength(1);
+    expect([h.own['out'], h.phase, glamourStage(e), placeOf(e), keysOf(e).st]).toEqual(['end', 'spent', 'over', undefined, 'move']);
+    expect(bed.events.filter((ev) => (ev.type === 'attackBeat' && ev.attack === GLAMOUR_RULE) || (ev.type === 'enemyBeat' && ev.beat === 'copyStep'))).toEqual([]);
+    // "Try the plain parent attack independently": from the feet, at the frame's next asking of the way out.
+    way.open = true;
+    let later = 0;
+    for (let i = 0; i < bed.ctx.data.stepHz * 6 && keysOf(e).st !== 'tell'; i++) {
+      bed.step(1);
+      later += standing(bed).length;
+      if (glamourStage(e) === 'step') later += 1;
+    }
+    expect(keysOf(e).st).toBe('tell');
+    expect(later).toBe(0);
+    // The frame's own hold (l.39): the second asking is the plain card's, no sooner than one step of the
+    // probe after the first (later where the feet come into the card's range later).
+    expect(way.asks).toHaveLength(2);
+    expect(way.asks[1]! - way.asks[0]!).toBeGreaterThanOrEqual(Math.max(1, bed.ctx.ticks(bed.ctx.data.number('route_probe_step_s'))));
+    expect(bed.state.clock.tick).toBe(way.asks[1]);
+  });
+
+  it('keeps the copy where the place is refused before the way out is asked: a slot, the gap or a hold (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    const way = wayDouble(bed);
+    way.open = true;
+    lure(bed, e);
+    const host = { ...hostOf(bed.state, bed.ctx), place: () => false };
+    let readied = 0;
+    expect(glamour.start!(bed.state, bed.ctx, host, e, () => { readied += 1; return []; })).toBe(false);
+    // The card was ready from the copy's point (asked once, there), and the place alone said no.
+    expect([readied, h.own['out'], glamourStage(e), way.asks]).toEqual([1, undefined, 'copy', []]);
+  });
+
   it('ends the copy when the body\'s tell begins with no step, whoever began it (l.594)', () => {
     const bed = bedAt();
     const e = put(bed, HOUND);
@@ -790,6 +855,46 @@ describe('Fae Glamour: the step', () => {
     expect(seen).toBe(0);
     expect(glamourStage(e)).toBe('over');
   });
+
+  it('shows no second copy to an elite the frame brings back from far past the edge, where a fresh elite beside it is shown one (l.598, "after a straggler re-entry"; l.29)', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND, 0, 'elite');
+    shown(bed, e);
+    away(bed);
+    enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.hp / 4, weapon: bed.state.meta.start.loadout.starter, crit: false });
+    bed.step(1);
+    expect(glamourStage(e)).toBe('over');
+    // Left behind: farther past the edge than the far margin, for the far delay; the frame sets it back at the ring.
+    const v = bed.state.view;
+    const born = e.onScreenTick;
+    e.pos = { x: v.x + v.w * 2, y: v.y };
+    e.prev = { ...e.pos };
+    const wait = bed.ctx.ticks(bed.data.number('despawn_far_delay_s')) + bed.ctx.data.stepHz;
+    for (let i = 0; i < wait && e.onScreenTick !== -1; i++) bed.step(1);
+    expect([e.gone, e.onScreenTick]).toEqual([false, -1]);
+    for (let i = 0; i < bed.ctx.data.stepHz * 8 && e.onScreenTick < 0; i++) bed.step(1);
+    expect(e.onScreenTick).toBeGreaterThan(born);
+    // A fresh elite set where it stands is shown a copy in this time: the ground is clean and a place is free.
+    const fresh = bed.put(e.body, 'elite', { x: e.pos.x, y: e.pos.y + copyOffset(e) * 4 });
+    let seen = 0;
+    let shownFresh = 0;
+    for (let i = 0; i <= graceTicks(bed) + appearTicks(bed) + 1; i++) {
+      bed.step(1);
+      seen += standing(bed).filter((h) => h.ownerId === e.id).length;
+      shownFresh += standing(bed).filter((h) => h.ownerId === fresh.id).length;
+    }
+    expect(shownFresh).toBeGreaterThan(0);
+    expect([seen, glamourStage(e)]).toEqual([0, 'over']);
+  });
+
+  // NOT BUILT (l.598, "or boss withdrawal"; ENEMIES-bosses.md l.71): an elite that returns after a warning is a
+  // new body (the director spawns it and hands back the frame's word `left` alone, director/index.ts,
+  // "A stand-in"), so the rule's note of its one copy does not ride with it. MEASURED Dec 3, 2026, 8:40 PM MT
+  // in this bed (pop an elite Gloam Hound's copy, enemies.remove 'withdrawn', a second of ticks, enemies.spawn
+  // of the same body with its health and `left` set as the director sets it): the returned body is shown a
+  // second copy. The rule reads no bag word the contract does not carry, so the mend is the frame's to carry
+  // the note (asked of D and the lead, rev 12's mail); the test is written when the word stands.
+  it.todo('shows no second copy to an elite that returns after a warning (l.598, "boss withdrawal")');
 
   it('keeps the copy and walks on while the land has no place, and steps when one is free (l.595)', () => {
     const bed = bedAt();

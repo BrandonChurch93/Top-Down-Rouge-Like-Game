@@ -138,7 +138,7 @@ export const bind: Binder = (elements, ctx) => {
 };
 
 /**
- * The view of an account. The doors earned are the account's `doors` (a HOLE of the save: see
+ * The view of an account. The doors earned are the account's `doors` (the save's own key: see
  * src/ui/binders/g2/account.ts); a tip that was open stays open while its door is locked; a trouble the
  * app laid on the view stays. PICK (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first", and the
  * save names no order of `pending`): the first entry of the list is read as the oldest.

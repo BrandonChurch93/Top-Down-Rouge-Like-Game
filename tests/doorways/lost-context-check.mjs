@@ -11,9 +11,20 @@
 // stands at the same state as the twin's; and the picture drawn after the return is the twin's picture, byte
 // for byte, and is not one flat colour.
 //
-// The played game (the clock's drive) has no page beside it: after the return its steps must have advanced
-// and its record (`window.game.replay()`), played again headless, must meet every checkpoint and end at the
-// page's state, whatever screen the run stands on.
+// The two pages above are driven (the capture's drive): they have no player and no press, their caller steps
+// them, and a recording must be the same whether or not its card lost the context; the build does not tell the
+// driven drive of the loss (the screens' PICK in src/app/game.ts), so there the check's own steps go on.
+//
+// The played game (the clock's drive, the address a player opens) has no page beside it. There the plan rules
+// (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "A lost graphics context is handled the same way: it is
+// noticed, the game pauses, the pictures load again and the run goes on from the pause", the way of a page gone
+// to the background: "do not auto-ride: require Resume ... with a fresh press"; the lead's order of Dec 3,
+// 2026, 6:03 PM MT; BUILD-32B 2 (b)). The proof holds when: at the loss the game pauses (the screen is no more
+// the live ride's); from the page's answer to the loss on, the rules take no step and no input and the state's
+// hash stands still, while the context is gone, under a press made while it is gone, and after the return for
+// as long as nothing is pressed; the pictures load again (what the player sees after the return is not one
+// flat colour); after one fresh press the steps advance, and the run's record (`window.game.replay()`),
+// played again headless, meets every checkpoint and ends at the page's state.
 //
 // It reads the game through window.game (src/contracts/game.ts) and the canvas, nothing inner. Last line:
 // `lost-context: PASS` or `lost-context: FAIL`; exit code 0 only on PASS. With `stills` the two pictures are
@@ -34,6 +45,10 @@ const name = Object.entries(config().windows).find(([, w]) => typeof w === 'obje
 // The check's own patience (no number of the game): the far limit of the wait for the browser's word that the
 // context is back. The wait ends at that word; the limit is reached only where the word never comes.
 const PATIENCE_MS = 120000;
+// The screens' own names (none of the game's numbers): the screen of the live ride, and the row of Pause a
+// player presses to ride on.
+const RIDE = 'hud';
+const RESUME = 'run.pause.resume';
 
 /** A page in a run, stepped `before` steps of the rules. */
 async function ride(before) {
@@ -155,11 +170,17 @@ try {
   const faults = [];
   page.on('pageerror', (e) => faults.push(String(e.message)));
   await page.goto(site.url);
-  const pictures = (n) => page.evaluate((count) => new Promise((done) => {
-    let left = count;
-    const next = () => { left -= 1; if (left <= 0) done(); else requestAnimationFrame(next); };
-    requestAnimationFrame(next);
-  }).then(() => ({ hash: window.game.stateHash(), screen: window.game.screen().id, drawn: window.showcase.info().drawn, drive: window.showcase.info().drive, replay: window.game.replay() })), n);
+  // What the page tells of the run: the state's hash, the screen, the rules' steps and inputs so far.
+  const told = () => page.evaluate(() => { const g = window.game; const r = g.replay(); return { hash: g.stateHash(), screen: g.screen().id, steps: r ? r.steps : null, inputs: r ? r.inputs.length : null, last: r && r.inputs.length ? r.inputs[r.inputs.length - 1].type : null, drawn: window.showcase.info().drawn, drive: window.showcase.info().drive }; });
+  const pictures = async (n) => {
+    await page.evaluate((count) => new Promise((done) => {
+      let left = count;
+      const next = () => { left -= 1; if (left <= 0) done(); else requestAnimationFrame(next); };
+      requestAnimationFrame(next);
+    }), n);
+    return told();
+  };
+  const still = (a, b) => a.steps !== null && a.steps === b.steps && a.inputs === b.inputs && a.hash === b.hash;
   const begun = await page.evaluate(async () => {
     try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
     const g = window.game;
@@ -168,7 +189,8 @@ try {
     return { run: g.state() !== null };
   });
   const p0 = begun.fault ? null : await pictures(STEPS);
-  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock (${JSON.stringify(begun.fault ?? { ...p0, replay: undefined })})`);
+  say(!begun.fault && begun.run === true && p0.drive === 'clock', `played: a run rides by the clock (${JSON.stringify(begun.fault ?? p0)})`);
+  // The loss. The page's own listeners have run when `held` is read: from here on nothing may step.
   const goneLive = await page.evaluate(async () => {
     const canvas = document.getElementById('stage');
     const gl = canvas.getContext('webgl2');
@@ -178,11 +200,25 @@ try {
     const told = new Promise((done) => canvas.addEventListener('webglcontextlost', (e) => setTimeout(() => { window.__lostProof.answered = e.defaultPrevented; done(); }, 0), { once: true }));
     ext.loseContext();
     await told;
-    return { lost: gl.isContextLost(), answered: window.__lostProof.answered };
+    const g = window.game;
+    const r = g.replay();
+    return { lost: gl.isContextLost(), answered: window.__lostProof.answered, held: { hash: g.stateHash(), screen: g.screen().id, steps: r ? r.steps : null, inputs: r ? r.inputs.length : null, last: r && r.inputs.length ? r.inputs[r.inputs.length - 1].type : null } };
   });
-  say(!goneLive.fault && goneLive.lost === true && goneLive.answered === true, `played: the context is lost in the middle of the run and the page answers it (${JSON.stringify(goneLive)})`);
+  const held = goneLive.held ?? { steps: null, inputs: null, hash: null, screen: null, last: null };
+  say(!goneLive.fault && goneLive.lost === true && goneLive.answered === true, `played: the context is lost in the middle of the run and the page answers it (${JSON.stringify({ lost: goneLive.lost, answered: goneLive.answered, fault: goneLive.fault })})`);
+  say(held.screen !== null && held.screen !== RIDE, `played: at the loss the game pauses: the screen is ${held.screen}, no more the live ride's (${RIDE}); the rules' last input is \`${held.last}\`, at step ${held.steps}`);
   const p1 = await pictures(STEPS);
-  say(faults.length === 0 && p1.hash !== p0.hash && p1.drawn > p0.drawn, `played: the run goes on while the context is gone (${p0.hash} to ${p1.hash}, ${p1.drawn - p0.drawn} pictures asked)${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  say(faults.length === 0 && still(held, p1) && p1.drawn > p0.drawn, `played: no step while the context is gone: over ${p1.drawn - p0.drawn} pictures asked the steps stand at ${held.steps} (${p1.steps}), the inputs at ${held.inputs} (${p1.inputs}) and the hash at ${held.hash} (${p1.hash})${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  // A press made while the context is gone is no fresh press after the pictures have loaded again.
+  const press = () => page.evaluate((resume) => {
+    const g = window.game;
+    const rows = g.controls().filter((c) => c.enabled);
+    const id = rows.some((c) => c.id === resume) || rows.length === 0 ? resume : rows[0].id;
+    try { return { id, taken: g.pressControl(id) }; } catch (e) { return { id, taken: false, fault: String(e.message ?? e) }; }
+  }, RESUME);
+  const early = await press();
+  const p1b = await pictures(STEPS);
+  say(still(held, p1b), `played: a press while the context is gone starts nothing (${early.id}, ${early.taken ? 'taken' : 'not taken'}${early.fault ? ', ' + early.fault : ''}): the steps stand at ${held.steps} (${p1b.steps}) and the hash at ${held.hash} (${p1b.hash})`);
   const backLive = await page.evaluate(async (patienceMs) => {
     const canvas = document.getElementById('stage');
     const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), patienceMs); });
@@ -191,27 +227,35 @@ try {
   }, PATIENCE_MS);
   say(!backLive.fault && backLive.restored === true && backLive.lost === false, `played: the context comes back (${JSON.stringify(backLive)})`);
   const p2 = await pictures(STEPS);
-  // The run goes on, whatever screen it stands on (a hand the run itself opens is the run going on): the steps
-  // advance, and the run's own record, played again headless under Node from its start (tools/lib/replay-run.mjs,
-  // the twin of `npm run replay`), meets every checkpoint of the page and ends at the page's state.
-  const [steps1, steps2] = [p1.replay?.steps ?? null, p2.replay?.steps ?? null];
+  say(faults.length === 0 && still(held, p2) && p2.drawn > p1b.drawn, `played: no step after the return until a press: over ${p2.drawn - p1b.drawn} pictures asked the steps stand at ${held.steps} (${p2.steps}), the inputs at ${held.inputs} (${p2.inputs}) and the hash at ${held.hash} (${p2.hash}), on screen ${p2.screen}${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  const shotHeld = await page.screenshot({ type: 'png' });
+  if (stills) writeFileSync(at('out', 'work', 'lost-context', 'played-held-after-the-return.png'), shotHeld);
+  const seenHeld = await colours(page, `data:image/png;base64,${shotHeld.toString('base64')}`);
+  say(seenHeld > 1, `played: the pictures load again: what the player sees after the return, before any press, is not one flat colour (${seenHeld} colours)`);
+  // One fresh press, and the run goes on from the pause: the steps advance by more than the press's own step,
+  // and the run's own record, played again headless under Node from its start (tools/lib/replay-run.mjs, the
+  // twin of `npm run replay`), meets every checkpoint of the page and ends at the page's state.
+  const fresh = await press();
+  const p3 = await pictures(STEPS);
+  const end3 = await page.evaluate(() => ({ hash: window.game.stateHash(), replay: window.game.replay() }));
+  const steps3 = end3.replay?.steps ?? null;
   let twinPlay = { equal: false, words: 'the page gave no record of the run' };
-  if (p2.replay) {
+  if (end3.replay) {
     const rules = await openRules();
     try {
-      const check = checkFile(rules, p2.replay);
-      twinPlay = { equal: check.equal && check.play.steps === steps2 && check.play.hash === p2.hash, words: `${check.matched} of ${check.checkpoints} checkpoints equal, ${check.play.steps} steps, hash ${check.play.hash} and the page's ${p2.hash}${check.equal ? '' : '; ' + differenceWords(check)}` };
+      const check = checkFile(rules, end3.replay);
+      twinPlay = { equal: check.equal && check.play.steps === steps3 && check.play.hash === end3.hash, words: `${check.matched} of ${check.checkpoints} checkpoints equal, ${check.play.steps} steps, hash ${check.play.hash} and the page's ${end3.hash}${check.equal ? '' : '; ' + differenceWords(check)}` };
     } catch (e) {
       twinPlay = { equal: false, words: String(e.message ?? e).slice(0, 300) };
     } finally {
       await rules.close();
     }
   }
-  say(faults.length === 0 && p2.hash !== p1.hash && p2.drawn > p1.drawn && steps1 !== null && steps2 > steps1 && twinPlay.equal, `played: the run goes on after the return: the steps advance (${steps1} to ${steps2}; ${p1.hash} to ${p2.hash}) and the state's hash chain is the headless twin's (${twinPlay.words}), on screen ${p2.screen} (${p1.screen} before)${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
+  say(faults.length === 0 && fresh.taken === true && held.steps !== null && steps3 !== null && steps3 > held.steps + 1 && end3.hash !== held.hash && twinPlay.equal, `played: after one fresh press (${fresh.id}, ${fresh.taken ? 'taken' : 'not taken'}) the run goes on from the pause: the steps advance (${held.steps} to ${steps3}; ${held.hash} to ${end3.hash}) and the state's hash chain is the headless twin's (${twinPlay.words}), on screen ${p3.screen}${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
   const shot = await page.screenshot({ type: 'png' });
   if (stills) writeFileSync(at('out', 'work', 'lost-context', 'played-after-the-loss.png'), shot);
   const seen = await colours(page, `data:image/png;base64,${shot.toString('base64')}`);
-  say(seen > 1, `played: the picture the player sees after the return is not one flat colour (${seen} colours)`);
+  say(seen > 1, `played: the picture the player sees after the press is not one flat colour (${seen} colours)`);
   await context.close();
 } finally {
   await browser.close();

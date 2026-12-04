@@ -21,7 +21,7 @@ export interface FrameInfo {
   readonly from?: readonly string[];
 }
 
-export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number }
+export interface PackSheet { readonly file: string; readonly width: number; readonly height: number; readonly bytes: number; readonly sha256: string; /** The quality of a lossy file (an opaque floor); absent, the file is lossless. */ readonly lossy?: number; /** The sheet is one tile that joins itself (a frame "alone" with "repeat"): it is sampled as one repeating picture, so a pixel at the tile's edge is mixed with the far edge. */ readonly repeat?: boolean }
 
 /**
  * The first sheet of a pack that is wider or taller than `side` pixels; null where every sheet fits. The loader
