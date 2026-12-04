@@ -2,6 +2,255 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## The count of BUILD-36B point 4: the names that take two lines in the upright phone's name plate. NOT A REV, a measure. Dec 3, 2026, 8:24 PM MT
+
+MEASURED 8:22 PM MT on 18f3aa6b by the layout's own text measure in a page (a scratch tool, not committed: the entry of `tests/ui/breaks/page-lines.entry.ts`, which composes a carried file as the app does and breaks each word as the painter draws it, `src/ui/paint.ts` `layingOf`; fed `boss_bar/bar_giant_upright_phone` and `boss_bar/bar_level_clear_upright_phone` at Text 100, 125 and 150 with the element `boss name` saying each name in turn). 0 page faults.
+
+- THE NAMES: every fight of every level of `src/data/levels.json` by its shown name (`fightName` of src/ui/binders/boss_warning.ts) and its kind word (`kindKey`: LORD, then DREAD BOSS, RUNNER, GIANT, BOSS), and each land's lord: 128 names, once each. 40 bosses, 24 giants, 8 lords, 8 Runners, 48 stronger forms (`Dread ...`).
+- THE PLATE IN A FIGHT is `bar_giant`'s on the upright phone: the name's box is 141 pt wide, room for two lines, 16 pt words. A lord's fight shows this plate too (src/ui/flow.ts l.117); the wider plate of `bar_level_clear` (175 pt) stands only at the level's clear (l.118).
+- Text 100, 125 and 150 break every name the same way (the upright phone's name keeps its size).
+
+| Kind | Names | Two lines in the fight's plate (141 pt) | Two lines in the Level clear plate (175 pt) |
+|---|---|---|---|
+| BOSS | 40 | 20 | 5 |
+| GIANT | 24 | 17 | 5 |
+| LORD | 8 | 5 | 0 |
+| RUNNER | 8 | 3 | 1 |
+| DREAD BOSS (stronger forms) | 48 | 47 | 34 |
+| All | 128 | 92 | 45 |
+
+- THE THREE TOTALS ASKED FOR: bosses 20 of 40, giants 17 of 24, lords 5 of 8.
+- DOES A LORD'S: YES. Five of the eight take two lines in his fight's plate: The Horned Warden, The Drowned Baron, The Winter Sovereign, The Ashen Monarch, The Gloaming Queen (each broken `The` / the rest, by the record's line rule the painter is told). Castellan Vane, Pharaoh of Dust and The Dawn Archon take one. In the Level clear plate none of the eight takes two.
+- No name takes three lines. One line is wider than its box by a tenth of a pixel: `Dread Wolfmother` of `Dread Wolfmother Thane`, 423.10 px of 423 (three device pixels a point).
+
+| Name | Kind | Lines in the fight's plate (141 pt) | As broken | Lines in the Level clear plate (175 pt) | Levels |
+|---|---|---|---|---|---|
+| Arbiter of Rays | BOSS | 1 | Arbiter of Rays | 1 | LA8-2, LA8-5 |
+| Avalanche Ettin | BOSS | 1 | Avalanche Ettin | 1 | LA5-3, LA5-5 |
+| Basalt Behemoth | BOSS | 1 | Basalt Behemoth | 1 | LA6-3, LA6-6 |
+| Battlement Gargoyle | BOSS | 2 | Battlement / Gargoyle | 1 | LA1-4, LA1-5 |
+| Bloodfen Mosquito Queen | BOSS | 2 | Bloodfen / Mosquito Queen | 2 | LA3-2, LA3-7 |
+| Briar Boggart | BOSS | 1 | Briar Boggart | 1 | LA7-2, LA7-6 |
+| Briar Huntmistress | BOSS | 2 | Briar / Huntmistress | 1 | LA2-1, LA2-4 |
+| Brigand Quarrelmaster | BOSS | 2 | Brigand / Quarrelmaster | 2 | LA1-2, LA1-4 |
+| Cinder Dung-Roller | BOSS | 2 | Cinder / Dung-Roller | 1 | LA4-3, LA4-6 |
+| Crag Wyvern Matriarch | BOSS | 2 | Crag / Wyvern Matriarch | 2 | LA5-4, LA5-6 |
+| Death's-Head Moth | BOSS | 2 | Death's-Head / Moth | 1 | LA7-1, LA7-4 |
+| Drowned Bell-Captain | BOSS | 2 | Drowned / Bell-Captain | 1 | LA3-4, LA3-6 |
+| Drowned Colossus | BOSS | 1 | Drowned Colossus | 1 | LA3-3, LA3-5 |
+| Ember Wyrm | BOSS | 1 | Ember Wyrm | 1 | LA6-4, LA6-6 |
+| Fen Hydra-Spawn | BOSS | 1 | Fen Hydra-Spawn | 1 | LA3-3, LA3-6 |
+| Frostbow Draugr | BOSS | 1 | Frostbow Draugr | 1 | LA5-1, LA5-4 |
+| Giant Dune Scorpion | BOSS | 2 | Giant / Dune Scorpion | 1 | LA4-1, LA4-4 |
+| Gold-Seam Titan | BOSS | 1 | Gold-Seam Titan | 1 | LA8-3, LA8-6 |
+| Great Roc | BOSS | 1 | Great Roc | 1 | LA4-3, LA4-5 |
+| Hierarch of the Host | BOSS | 2 | Hierarch of / the Host | 1 | LA8-1, LA8-4 |
+| Hollow Herald | BOSS | 1 | Hollow Herald | 1 | LA7-4, LA7-6 |
+| Hollow Sentinel | BOSS | 1 | Hollow Sentinel | 1 | LA2-2, LA2-7 |
+| Hollowmoon Owl | BOSS | 1 | Hollowmoon Owl | 1 | LA2-4, LA2-6 |
+| Icebound Mortarman | BOSS | 2 | Icebound / Mortarman | 1 | LA5-3, LA5-6 |
+| Jackal Sun-Archer | BOSS | 1 | Jackal Sun-Archer | 1 | LA4-3, LA4-5 |
+| Lantern Courtier | BOSS | 1 | Lantern Courtier | 1 | LA7-3, LA7-5 |
+| Mammoth Bull | BOSS | 1 | Mammoth Bull | 1 | LA5-2, LA5-5 |
+| Marsh-Gas Ferryman | BOSS | 2 | Marsh-Gas / Ferryman | 1 | LA3-1, LA3-4 |
+| Marshal of Ruin | BOSS | 1 | Marshal of Ruin | 1 | LA6-3, LA6-5 |
+| Powder-Badger | BOSS | 1 | Powder-Badger | 1 | LA1-3, LA1-5 |
+| Rotcap Sporemother | BOSS | 2 | Rotcap / Sporemother | 1 | LA2-3, LA2-5 |
+| Ruin Arbalester | BOSS | 1 | Ruin Arbalester | 1 | LA6-2, LA6-5 |
+| Sand-Khan of the Jackals | BOSS | 2 | Sand-Khan of / the Jackals | 2 | LA4-4, LA4-6 |
+| Seraph of the Long Watch | BOSS | 2 | Seraph of the / Long Watch | 2 | LA8-3, LA8-5 |
+| Siege-Breaker Ogre | BOSS | 2 | Siege-Breaker / Ogre | 1 | LA1-1, LA1-3 |
+| Skull-Banner Warchief | BOSS | 2 | Skull-Banner / Warchief | 1 | LA1-6, LA1-8 |
+| Smoke-Chain Bearer | BOSS | 2 | Smoke-Chain / Bearer | 1 | LA8-4, LA8-6 |
+| Spore Duchess | BOSS | 1 | Spore Duchess | 1 | LA7-3, LA7-5 |
+| Twin Forge-Wardens | BOSS | 2 | Twin / Forge-Wardens | 1 | LA6-1, LA6-4 |
+| Wolfmother Thane | BOSS | 2 | Wolfmother / Thane | 1 | LA2-3, LA2-6 |
+| Giant Ash Thrall | GIANT | 1 | Giant Ash Thrall | 1 | LA6-2 |
+| Giant Barkskin Treant | GIANT | 2 | Giant / Barkskin Treant | 1 | LA2-4 |
+| Giant Battering Rammer | GIANT | 2 | Giant Battering / Rammer | 2 | LA1-4 |
+| Giant Blackthorn Knight | GIANT | 2 | Giant Blackthorn / Knight | 2 | LA7-4 |
+| Giant Boar Raider | GIANT | 1 | Giant Boar Raider | 1 | LA1-1 |
+| Giant Bog Drowned | GIANT | 2 | Giant / Bog Drowned | 1 | LA3-1 |
+| Giant Brazen Eye-Wheel | GIANT | 2 | Giant / Brazen Eye-Wheel | 2 | LA8-1 |
+| Giant Briar Thrall | GIANT | 1 | Giant Briar Thrall | 1 | LA2-2 |
+| Giant Dawn Lancer | GIANT | 2 | Giant / Dawn Lancer | 1 | LA8-2 |
+| Giant Dire Wolf | GIANT | 1 | Giant Dire Wolf | 1 | LA2-1 |
+| Giant Frost Draugr | GIANT | 2 | Giant / Frost Draugr | 1 | LA5-1 |
+| Giant Gargoyle Hound | GIANT | 2 | Giant / Gargoyle Hound | 1 | LA1-2 |
+| Giant Glacial Ram | GIANT | 1 | Giant Glacial Ram | 1 | LA5-4 |
+| Giant Gloam Hound | GIANT | 2 | Giant / Gloam Hound | 1 | LA7-2 |
+| Giant Hellhound | GIANT | 1 | Giant Hellhound | 1 | LA6-1 |
+| Giant Iron Juggernaut | GIANT | 2 | Giant / Iron Juggernaut | 1 | LA6-4 |
+| Giant Jackal Raider | GIANT | 2 | Giant / Jackal Raider | 1 | LA4-1 |
+| Giant Marble Acolyte | GIANT | 2 | Giant / Marble Acolyte | 1 | LA8-4 |
+| Giant Marsh Leech | GIANT | 2 | Giant / Marsh Leech | 1 | LA3-2 |
+| Giant Mire Troll | GIANT | 1 | Giant Mire Troll | 1 | LA3-4 |
+| Giant Redcap Cutthroat | GIANT | 2 | Giant / Redcap Cutthroat | 2 | LA7-1 |
+| Giant Sand Skitterer | GIANT | 2 | Giant / Sand Skitterer | 1 | LA4-2 |
+| Giant Sandstone Golem | GIANT | 2 | Giant / Sandstone Golem | 2 | LA4-4 |
+| Giant Snow Stalker | GIANT | 2 | Giant / Snow Stalker | 1 | LA5-2 |
+| Castellan Vane | LORD | 1 | Castellan Vane | 1 | LA1-10, LA1 lord |
+| Pharaoh of Dust | LORD | 1 | Pharaoh of Dust | 1 | LA4-10, LA4 lord |
+| The Ashen Monarch | LORD | 2 | The / Ashen Monarch | 1 | LA6-10, LA6 lord |
+| The Dawn Archon | LORD | 1 | The Dawn Archon | 1 | LA8-10, LA8 lord |
+| The Drowned Baron | LORD | 2 | The / Drowned Baron | 1 | LA3-10, LA3 lord |
+| The Gloaming Queen | LORD | 2 | The / Gloaming Queen | 1 | LA7-10, LA7 lord |
+| The Horned Warden | LORD | 2 | The / Horned Warden | 1 | LA2-10, LA2 lord |
+| The Winter Sovereign | LORD | 2 | The / Winter Sovereign | 1 | LA5-10, LA5 lord |
+| Ashen Tithe-Rider | RUNNER | 1 | Ashen Tithe-Rider | 1 | LA6-3, LA6-5 |
+| Draugr Sled-Robber | RUNNER | 2 | Draugr / Sled-Robber | 1 | LA5-3, LA5-5 |
+| Fox Plunder-Rider | RUNNER | 1 | Fox Plunder-Rider | 1 | LA1-3, LA1-6 |
+| Gold-Thief on a Sand Strider | RUNNER | 2 | Gold-Thief on a / Sand Strider | 2 | LA4-2, LA4-5 |
+| Hob Horse-Thief | RUNNER | 1 | Hob Horse-Thief | 1 | LA7-3, LA7-5 |
+| Reliquary Hart | RUNNER | 1 | Reliquary Hart | 1 | LA2-3, LA2-5 |
+| Toadback Smuggler | RUNNER | 2 | Toadback / Smuggler | 1 | LA3-3, LA3-5 |
+| Treasury Chariot | RUNNER | 1 | Treasury Chariot | 1 | LA8-3, LA8-5 |
+| Dread Arbiter of Rays | DREAD BOSS | 2 | Dread Arbiter / of Rays | 1 | LA8-6, LA8-8 |
+| Dread Ashen Tithe-Rider | DREAD BOSS | 2 | Dread / Ashen Tithe-Rider | 2 | LA6-7 |
+| Dread Avalanche Ettin | DREAD BOSS | 2 | Dread / Avalanche Ettin | 1 | LA5-6, LA5-8, LA5-10 |
+| Dread Basalt Behemoth | DREAD BOSS | 2 | Dread / Basalt Behemoth | 2 | LA6-7, LA6-9, LA6-10 |
+| Dread Battlement Gargoyle | DREAD BOSS | 2 | Dread Battlement / Gargoyle | 2 | LA1-7, LA1-9 |
+| Dread Bloodfen Mosquito Queen | DREAD BOSS | 2 | Dread Bloodfen / Mosquito Queen | 2 | LA3-5, LA3-9 |
+| Dread Briar Boggart | DREAD BOSS | 2 | Dread / Briar Boggart | 1 | LA7-7, LA7-9, LA7-10 |
+| Dread Briar Huntmistress | DREAD BOSS | 2 | Dread Briar / Huntmistress | 2 | LA2-6, LA2-8 |
+| Dread Brigand Quarrelmaster | DREAD BOSS | 2 | Dread Brigand / Quarrelmaster | 2 | LA1-6, LA1-8 |
+| Dread Cinder Dung-Roller | DREAD BOSS | 2 | Dread Cinder / Dung-Roller | 2 | LA4-8, LA4-10 |
+| Dread Crag Wyvern Matriarch | DREAD BOSS | 2 | Dread Crag / Wyvern Matriarch | 2 | LA5-8, LA5-10 |
+| Dread Death's-Head Moth | DREAD BOSS | 2 | Dread Death's- / Head Moth | 2 | LA7-7, LA7-9 |
+| Dread Draugr Sled-Robber | DREAD BOSS | 2 | Dread Draugr / Sled-Robber | 2 | LA5-7 |
+| Dread Drowned Bell-Captain | DREAD BOSS | 2 | Dread Drowned / Bell-Captain | 2 | LA3-8, LA3-10 |
+| Dread Drowned Colossus | DREAD BOSS | 2 | Dread / Drowned Colossus | 2 | LA3-7, LA3-8, LA3-10 |
+| Dread Ember Wyrm | DREAD BOSS | 2 | Dread / Ember Wyrm | 1 | LA6-8, LA6-10 |
+| Dread Fen Hydra-Spawn | DREAD BOSS | 2 | Dread / Fen Hydra-Spawn | 2 | LA3-8, LA3-9 |
+| Dread Fox Plunder-Rider | DREAD BOSS | 2 | Dread / Fox Plunder-Rider | 2 | LA1-7 |
+| Dread Frostbow Draugr | DREAD BOSS | 2 | Dread / Frostbow Draugr | 2 | LA5-7, LA5-9 |
+| Dread Giant Dune Scorpion | DREAD BOSS | 2 | Dread Giant / Dune Scorpion | 2 | LA4-6, LA4-8, LA4-10 |
+| Dread Gold-Seam Titan | DREAD BOSS | 2 | Dread / Gold-Seam Titan | 2 | LA8-8, LA8-9, LA8-10 |
+| Dread Gold-Thief on a Sand Strider | DREAD BOSS | 2 | Dread Gold-Thief / on a Sand Strider | 2 | LA4-7 |
+| Dread Great Roc | DREAD BOSS | 1 | Dread Great Roc | 1 | LA4-7, LA4-9 |
+| Dread Hierarch of the Host | DREAD BOSS | 2 | Dread Hierarch / of the Host | 2 | LA8-7, LA8-9 |
+| Dread Hob Horse-Thief | DREAD BOSS | 2 | Dread / Hob Horse-Thief | 1 | LA7-7 |
+| Dread Hollow Herald | DREAD BOSS | 2 | Dread / Hollow Herald | 1 | LA7-8, LA7-10 |
+| Dread Hollow Sentinel | DREAD BOSS | 2 | Dread / Hollow Sentinel | 1 | LA2-5, LA2-9, LA2-10 |
+| Dread Hollowmoon Owl | DREAD BOSS | 2 | Dread / Hollowmoon Owl | 2 | LA2-7, LA2-9 |
+| Dread Icebound Mortarman | DREAD BOSS | 2 | Dread Icebound / Mortarman | 2 | LA5-8, LA5-9 |
+| Dread Jackal Sun-Archer | DREAD BOSS | 2 | Dread / Jackal Sun-Archer | 2 | LA4-7, LA4-9 |
+| Dread Lantern Courtier | DREAD BOSS | 2 | Dread / Lantern Courtier | 2 | LA7-6, LA7-8 |
+| Dread Mammoth Bull | DREAD BOSS | 2 | Dread / Mammoth Bull | 1 | LA5-7, LA5-9 |
+| Dread Marsh-Gas Ferryman | DREAD BOSS | 2 | Dread Marsh-Gas / Ferryman | 2 | LA3-6, LA3-9 |
+| Dread Marshal of Ruin | DREAD BOSS | 2 | Dread Marshal / of Ruin | 1 | LA6-8, LA6-9 |
+| Dread Powder-Badger | DREAD BOSS | 2 | Dread / Powder-Badger | 1 | LA1-7, LA1-9 |
+| Dread Reliquary Hart | DREAD BOSS | 2 | Dread / Reliquary Hart | 1 | LA2-7 |
+| Dread Rotcap Sporemother | DREAD BOSS | 2 | Dread Rotcap / Sporemother | 2 | LA2-8, LA2-9 |
+| Dread Ruin Arbalester | DREAD BOSS | 2 | Dread / Ruin Arbalester | 1 | LA6-6, LA6-8 |
+| Dread Sand-Khan of the Jackals | DREAD BOSS | 2 | Dread Sand-Khan / of the Jackals | 2 | LA4-8, LA4-9 |
+| Dread Seraph of the Long Watch | DREAD BOSS | 2 | Dread Seraph / of the Long Watch | 2 | LA8-7, LA8-9 |
+| Dread Siege-Breaker Ogre | DREAD BOSS | 2 | Dread Siege- / Breaker Ogre | 2 | LA1-5, LA1-8, LA1-10 |
+| Dread Skull-Banner Warchief | DREAD BOSS | 2 | Dread Skull- / Banner Warchief | 2 | LA1-9, LA1-10 |
+| Dread Smoke-Chain Bearer | DREAD BOSS | 2 | Dread Smoke- / Chain Bearer | 2 | LA8-8, LA8-10 |
+| Dread Spore Duchess | DREAD BOSS | 2 | Dread / Spore Duchess | 1 | LA7-8, LA7-9 |
+| Dread Toadback Smuggler | DREAD BOSS | 2 | Dread Toadback / Smuggler | 2 | LA3-7 |
+| Dread Treasury Chariot | DREAD BOSS | 2 | Dread / Treasury Chariot | 2 | LA8-7 |
+| Dread Twin Forge-Wardens | DREAD BOSS | 2 | Dread Twin / Forge-Wardens | 2 | LA6-7, LA6-9 |
+| Dread Wolfmother Thane | DREAD BOSS | 2 | Dread Wolfmother / Thane | 2 | LA2-8, LA2-10 |
+
+## Rev F and rev G: the lost drawing context saves, pauses and waits for a fresh press; the top strip by the kind of bar (ruling C); the bar's notches read the fight's phases; G3's O500 under it; main 5c18b0b9 (T35) merged under all. Dec 3, 2026, 8:20 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 18f3aa6b586e084fe0697dc3c4896e677479b53b: rev F 754f1c1b4b258273d527b67c66ccff9682c96814, rev G 6130aeb1cb20c1e84a2020ef5c212f9b6cecbdaf and 2d582376 on it, G3's O500 (agent/screens-3 2e96139e8dca480a976f5322e5fe9a2458b6b71c, tests and its reader only) merged over them (f0871a3e), and the landed main 5c18b0b92c7f2d0eab94899b14de5982662097f3 (T35) merged over that. Rev E 45b4e7a3 (in trial t36) is under it. The tip adds this section alone. READ at 8:10 PM MT: origin/main is 7a5b39ce, one commit over 5c18b0b9 that changes `kit/` (3 files) and `work/` (29) and no code; the lead named 5c18b0b9 and that is the one merged.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 457240b0 f0871a3e -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0 (rev F, rev G and G3's change none of them). The same against the landed main, `git diff --name-only 5c18b0b9 18f3aa6b -- ...`: 87, the 87 of rev C to rev E that ride in t36 and no other. No new repack rides on it.
+
+### Rev F, 754f1c1b: THE LOST DRAWING CONTEXT (the lead's order of 6:03 PM MT; exact-rules l.195, I6; STORES.md section 4)
+
+- `src/app/core.ts`: `contextLost()` does what a page gone to the background does (the run saved with why `background`, the ride paused; an open decision stays frozen under it) and holds the steps; `contextBack()` says the pictures are there again; `pressed()` is false while the context is gone and ends the hold at the first press after it is back; `holding()`; `frame()` takes no step and carries no time while it holds.
+- `src/app/game.ts`: the stage's context tells the core (the clock's drive); a key down, a pointer down, a pad's intent and `pressControl` each ask `core.pressed()` first, so a press while the context is gone does nothing and the first press after it ends the hold and is itself spent on nothing else; the loop gives the clock no time while it holds.
+- Red first: `tests/app/context-lost.test.ts` (new, 6 tests) with the four calls as stubs: 6 of 6 failed; built: 6 of 6 pass.
+- MEASURED on the built page (a scratch probe, `out/work/lost-press-probe.mjs`, 6:38 PM MT, the context taken by WEBGL_lose_context): at the loss the screen is Pause and the store's run record says `"why":"background"`; the steps stand at 670 through the loss, through three presses while it is gone (`pressControl` answers false), and after the context is back with no press; after one press of Resume 670 goes to 2,076, the Level Up hand that was open at the loss stands again, the record plays equal (4 of 4 checkpoints), 0 faults. SEEN: the hand drawn whole after the return.
+- The same probe on the tip's built page (18f3aa6b, 8:19 PM MT): at the loss the screen is Pause, the store's record says `background`; 659 steps through the loss, the presses while gone (`pressControl` false) and the return with no press; after one press of Resume 2,020 steps; the record plays equal under Node, 4 of 4 checkpoints; 0 page faults. The packs' check on the same page (8:16 PM MT): 16 PASS lines and the one FAIL named below ("the steps advance (272 to 272 ...)"), exit 1 by that line alone.
+- THE ORDER WITH THE PACKS' AGENT: its `tests/doorways/lost-context-check.mjs` (the file as on main) on this tree: every line passes but one, "played: the run goes on after the return: the steps advance", which FAILS on screen pause. That line is the old behaviour's expect and is the prober's to turn. Agreed: this rev holds no line of its check; the prober merges this sha and turns its expect; both ride the same trial, its rev after mine. The quick list and the whole run do not run that check, so neither rev is red alone.
+
+### Rev G, 6130aeb1 and 2d582376: THE TOP STRIP BY THE KIND OF BAR (the lead's ruling C of 5:46 PM MT)
+
+- `src/ui/hud-top.ts`: two kinds of bar, `bar` (read on `boss_bar/bar_giant`, as before) and `captioned` (read on `boss_bar/bar_level_clear`: the caption's box and the notches counted whether or not they show). `hudTopShare(lay, textPct, kind)` and `hudTopShareOf(win, textPct, kind)`; with no kind named both answer the plain bar's number, so every reader stands as it stood. `barKindOf(fight)`: captioned for a lord's fight and for the level's last. `barKindAhead(fights, onHand, done)`: the kind of the fight on hand, else of the next one not done.
+- `src/app/core.ts`: the ride starts with the number of its level's first bar. Between fights, once the camera's way back is over (`boss_camera_ease_s`, read from the data, and a tick), the core tells the rules the number of the bar ahead by one input `view`; never with a fight on hand, so the camera never moves in mid-fight. A replay played back plays its own inputs.
+- `src/ui/binders/boss_bar.ts` (2d582376): the phase notches read the fight's phases (contract 3, B1): `phasesOf(boss, fight)` is the record's own number, else the setting `lord_phases` for a lord's fight and one for the rest; at one phase the notches are hidden. Before, a boss that is no lord showed the lord's two notches at Level clear.
+- Red first: `tests/ui/hud-top.test.ts` +9 tests, 9 of 14 failed, then 14 pass; `tests/ui/binders/boss_bar.test.ts` +1 test, 1 of 7 failed, then 7 pass.
+
+THE TABLE, MEASURED (a scratch walk of the carried layouts through `pinnedRect` in the four windows of config/showcase.json; Text 100, 125 and 150 give the same numbers). Before this rev every bar had the plain number; after, the plain bar keeps it and a captioned bar has its own:
+
+| Window | Row alone | Plain bar (before, and after for `bar`) | Captioned bar (after) | Moves by | The view's height |
+|---|---|---|---|---|---|
+| wide 1920x1080 | 12.7% | 207.5 px, 19.2%, 2.594 L | 267.0 px, 24.7%, 3.338 L | +59.5 px, +5.5 points | 13.500 L |
+| iPad 2048x1536 | 13.2% | 316.0 px, 20.6%, 3.207 L | 413.0 px, 26.9%, 4.191 L | +97.0 px, +6.3 points | 15.588 L |
+| upright 1179x2556 | 14.8% | 574.5 px, 22.5%, 5.957 L | 609.0 px, 23.8%, 6.315 L | +34.5 px, +1.3 points | 26.503 L |
+| sideways 2556x1179 | 15.3% | 283.5 px, 24.0%, 2.940 L | 370.5 px, 31.4%, 3.842 L | +87.0 px, +7.4 points | 12.225 L |
+
+- The lowest piece of the captioned bar is the `Level clear pill` in all four windows; the notches end higher.
+- FOR THE MANAGER'S EYE, MEASURED (`ringFit` of src/sim/rider, the rings of SCREENS-run l.1002): under the captioned bar the 6 L ring needs a zoom of 1.260 on the wide window, over the cap of 1.25: THE WHOLE RING NO LONGER FITS TOP TO BOTTOM ON THE WIDE WINDOW IN A LEVEL'S LAST FIGHT (plain bar: 1.174, fits). iPad 1.034 to 1.123, fits. Upright: the cap is 1 and the ring did not fit side to side before or after. Sideways 1.379 to 1.527: it did not fit before either. A 9 L ring fits in no window before or after.
+- WHICH STORED RIDES' ENDS MOVE (STATED): a ride through the app's core (the page played or driven, not a replay played back) that outlives the fight before its level's last by more than the way back holds one more input `view` and differs from that tick on (`hudTop` is in the hashed view). A replay played back is unchanged: the three of `replays/` play equal in the whole run below. The riders under Node that call `hudTopShare` or `hudTopShareOf` with no kind are unchanged until their owners pass it: bots/run.mjs, bots/levels.mjs, bots/plan.ts, tools/lib/judged-ride.mjs, tests/sim/rider/camera.test.ts, tests/sim/integration/run-wide-block.test.ts, tests/capture/judged-set.test.ts, src/scenes/level/dev/*, src/world/bodies/big/dev/still.mjs. Until they do, a rider's ride and the page's ride of the same seed part at the last fight's number. Every level of the data has 2 or 3 fights and its last is captioned (LA1.1: the giant at 300 s, the last at 600 s); no fight of the data is a lord's today (`lord === true`: 0 rows), so the lord's road is held by the test with a made row.
+- The input carries the field in whole thousandths of L: at the push the view moves by less than 0.001 L (the test holds it inside that grain).
+- THE MANAGER'S BUILD-36B, point 2 (the lead's mail of 8:14 PM MT: "the strip the camera fits to is one number for a fight, the deepest block that fight can show"; "it does not move when a caption comes or goes"; a lord's fight tells the block with his caption and phase tag "from the fight's first tick, shown or not"): THIS REV HOLDS IT. READ: the number is told before the fight is on hand and never during it; a lord's fight and a level's last fight tell the captioned block (the name plate, which holds the phase tag, SCREENS-run.md l.324; the bar; the notches; the caption's box), a giant's or a boss's that is neither tells its block. The one reading beyond the manager's words is the PICK below: a level's last fight that is no lord's is captioned too, since `Level clear` comes under its bar (the deepest block that fight can show).
+
+### G3's O500 under it (agent/screens-3 2e96139e, code 4ee529dd; the lead's line of 7:12 PM MT that this rev carries its whole run)
+
+- `tests/ui/kit_lacking.test.ts`: 3 of 3 inside both whole runs below (2,867 ms the file on f0871a3e, 3,153 ms on 18f3aa6b). No time limit ran out.
+- Its two lines as printed on both trees, and on both newer registers below: "THE OLD RULE (a row, and a part named for the state): 26 names (5 parts with no row, 1874 elements; 21 states with no part)" and "THE NEW RULE ...: 5 names left, 1772 elements: slot | filled (901, no_look); button.disabled | disabled (783, painted_as); button.tool.spent | disabled (48, painted_as); button.disabled.run970 | disabled (24, painted_as); cap.trigger (16, no_row)". 141,924 elements name a part. The same numbers as G3's; no name differs.
+- `node tests/ui/stills/drawn3.mjs` (on f0871a3e's built page, 7:41 PM MT): exit 0, "27 looked at; the reader and the pixels disagree on 0; page faults 0; pictures of the kit that did not load 0".
+
+### MEASURED (whole runs niced, one at a time)
+
+- THE HANDED TREE, 18f3aa6b, 7:44 to 8:07 PM MT. `npm test`: exit 0. 756 files passed, 0 failed; 11,401 tests passed, 0 failed, 1 expected fail, 49 skipped, 9 todo; 1,196.22 s. No time limit ran out.
+- Before main moved, f0871a3e, 7:13 to 7:35 PM MT. `npm test`: exit 0. 718 files passed, 0 failed; 10,978 passed, 1 expected fail, 45 skipped, 13 todo; 1,169.12 s. And rev F alone, 754f1c1b, 6:40 to 7:02 PM MT: 718 files, 10,966 passed, 1 expected fail, 45 skipped, 13 todo.
+- On 18f3aa6b: `npx tsc --noEmit`: exit 0, no output. `npm run build`: exit 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- The built page of 18f3aa6b, `node tests/app/page-check.mjs only=<arm>`: live exit 0 (36 PASS lines), fresh 0 (3), bar 0 (7), menus 0 (4), map 0 (32); no FAIL line in any.
+- dist of 18f3aa6b: 3,428 files, 95,387,198 bytes (f0871a3e: 3,425 files, 94,840,561 bytes).
+- The quick list on 2d582376 before the merge of G3's, 7:08 to 7:12 PM MT: 217 files passed, 2,764 passed, 1 expected fail, 4 skipped, 1 todo.
+- On the newest kit's register (scratches, never pushed), `npx tsc --noEmit` 0 and the quick list each: the sheets' KIT 14 44d7963d merged over 18f3aa6b, 8:07 to 8:11 PM MT: 223 files passed, 2,848 passed, 1 expected fail, 8 skipped. The sheets' WORLD 15 731999e36473e932f866ea7fb9a91682ffe2bb77 (for t37) merged over 18f3aa6b, 8:11 to 8:15 PM MT: 224 files passed, 2,862 passed, 1 expected fail, 8 skipped; `kit_lacking` prints the same 26 names and 5 left there.
+
+### PICKS (4 new; the standing ones of rev E and before stand)
+
+- `src/app/game.ts` l.580: the driven drive is not told of a lost context (exact-rules l.195 names no drive; it has no player and no clock).
+- `src/ui/hud-top.ts` l.50: the level's last fight has the captioned bar's number from its beginning, lord or not (the ruling names the lord's caption; GAME-PLAN-text.md l.199 lays `Level clear` under the last boss's bar too), so the view stands still when the caption comes.
+- `src/ui/hud-top.ts` l.53: two kinds, by the two composed layouts; a Runner's escape bar has no composed layout of its own and is plain (SCREENS-run.md l.997).
+- `src/app/core.ts`: the number reaches the rules by the input `view` between fights, after the way back, never with a fight on hand (the ruling names the number, not the road).
+
+### NOT DONE
+
+- O844, `cap.trigger` (16 elements in the 8 not-approved phone layouts of Remap keys, drawn by nothing; the lead's point 7 of 8:14 PM MT names it mine in rev F): NOT IN THIS REV, and why. READ: the phones' boxes are 46.5 x 29 pt, the shape of the computer's 69 x 43 that names `cap.trigger.wide` (the register's plate with a plain run); `kit_parts.json`'s `cap.trigger` is 320 x 380, upright, and is never painted. So the layouts meant the plate the register holds, and the settling is the name: `cap.trigger.wide` in the 8 files. But the 8 are copies, byte for byte, of `pipeline/compose/layouts/remap_keys/` (`tests/ui/carry.test.ts` holds the bytes), laid by `pipeline/compose/moments/remap_keys.py`, which is lent to G2 and not to me. A name in `src/ui` that stands for the other was not built: G3's reader is held to the painter and the register, and it would be a second truth. My pick: G2 turns the name in its moment and lays the 8 files; I carry them in my next rev (the four places, the sha named to the sheets' painter); G3's count is reckoned, not typed, and falls to 4 by itself. Mailed to G2 with this rev.
+- The item icons (the lead's line of 6:48 PM MT): the binding is my rev after F over the landed t37, red first (BUILD-36B point 5). How many the screens hold at once, READ from the layouts (STATED, nothing is bound yet): in the menus `codex_armoury/later_reveal` names all 54 at once; in a ride the build's 12 slots (6 weapons, 6 relics) and the open decision's own: a Level Up hand with its slots names 12 distinct pictures at most, a fusion 7, a chest 5, Victory or Defeat 6. My pick: a ride holds its build's and its open decision's pictures only, the menus all 54.
+- BUILD-36B (the lead's mail of 8:14 PM MT): point 4, the count of names that take two lines in the upright phone's name plate, is owed and comes next as a measure, not a rev; point 3, nothing of a new upright block was begun; point 1, no layout is touched by this rev.
+- A real lord's level is not ridden in a test. (CORRECTED 8:24 PM MT: this line said "the data has no lord's fight", which was wrong. MEASURED on src/data/levels.json: 8 fights are a lord's, LA1-10 to LA8-10, each its level's last. What the made row of `tests/ui/hud-top.test.ts` holds is a lord's fight that is not its level's last, which the data does not have.)
+- The riders and the capture pass no kind yet (theirs; told by mail with this rev).
+- Standing, unchanged: the ending and credits finale on no road; a saved Victory shown again from its receipt; `fresh` for a mount; the read-only page's mount road not measured; O832 (the wait for the card `finish` has no test under Node); O833; the pan bar; the clipboard; Controls group at the next opening; the banner's reason line on other menus; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; `LINE_HEIGHT`; two real tabs (owed before Play review 2); Resume and Abandon; Import's paste box; remapped keys not saved; Defeat's dash contrast; scroll gaps; pad default; `Item.shade`; Bestiary's empty pane; the first frame's loading look; the seven readers of `stage === 'fight'` wait for L1; a Runner's escape bar has no composed layout.
+
+## The thinning sheet (the lead's ruling D of 5:46 PM MT): NOT A REV, a sheet for the manager's and Brandon's eye. Dec 3, 2026, 8:20 PM MT
+
+Four pictures, one a window, mailed to the lead with this section (they are not in the repo: `out/` is ignored, and no folder of mine is a place for a sheet; the two scratch tools that make them, `thin-sheet.mjs` and `thin-sheet.py`, are not committed either). Nothing is built for it.
+
+- HOW MADE: the built page of f0871a3e in each of the four windows of config/showcase.json; `replays/la1-1-none-seed-0.json` played to the first boss's warning and to his fight; one hurting mark of the same run (an enemy's `Heavy Cleave` in its tell, taken from the replay's own state) laid by hand under (i) the boss's block (name plate and bar), (ii) the relic slots' row, (iii) the boss warning's banner; four stills of each: the mark with and without the interface, the bare field with and without it. A piece at strength s is `bare + s x (with the interface - bare)` inside the piece's box, pixel by pixel: what the canvas shows when the piece is drawn at s of its own opacity. MEASURED: the mark's middle lands within 8 px of the piece's middle in all 12.
+- THE STRENGTHS (PICK of the sheet): as built, and 0.75, 0.50, 0.25 of the piece's opacity.
+- CAN BE READ (PICK: the law of the marks' own screen, `src/world/marks/dev/screen.py`, the luminance ratio and its threshold of 3.0 from `Paint dimensions and checks`, GAME-PLAN-settings.md): of the mark's pixels under the piece's paint, those that reach the threshold against the bare field with nothing over them are the mark's reading there (its dark edge and its pale edge, about 3 to 6 in 100 of its pixels); the share is how many of them still reach it against the same spot without the mark, both seen through the piece. The middle ratio of those pixels is beside it.
+- NOT THE WINDOW'S OWN RIDE in three windows (STATED): the replay was recorded in the wide window. In the iPad and the two phones the field is drawn for the still at the window's own size at 1.00x times the zoom `ringFit` gives its 6 L ring (1.034, 1.000, 1.250), so the mark and the pieces have the window's true sizes, but the camera's middle is the wide ride's. The picture of each piece and its mark is true; where the knight stands in it is not.
+
+MEASURED (`python3 out/work/thin-sheet.py`): the share of the mark's reading under the piece that can still be read, and in brackets the middle luminance ratio of those pixels, at each strength:
+
+| Window | Piece | px a L | The mark's part under the piece's paint | Of it read uncovered (middle ratio) | As built | 0.75 | 0.50 | 0.25 |
+|---|---|---|---|---|---|---|---|---|
+| wide 1920x1080 | the boss's block | 68.2 | 28,313 px | 1,271 px (5.15) | 0.0% (1.00) | 0.0% (1.42) | 0.2% (2.19) | 80.7% (3.49) |
+| wide 1920x1080 | the relic slots' row | 68.2 | 21,151 px | 832 px (5.40) | 0.8% (1.00) | 0.8% (1.46) | 1.4% (2.32) | 84.0% (3.61) |
+| wide 1920x1080 | the warning's banner | 70.0 | 38,142 px | 1,967 px (4.77) | 0.0% (1.00) | 0.0% (1.40) | 0.1% (2.11) | 66.5% (3.28) |
+| iPad 2048x1536 | the boss's block | 95.3 | 53,056 px | 2,320 px (5.18) | 0.2% (1.00) | 1.1% (1.43) | 2.5% (2.22) | 78.9% (3.51) |
+| iPad 2048x1536 | the relic slots' row | 95.3 | 36,244 px | 1,423 px (4.74) | 0.1% (1.00) | 0.1% (1.43) | 0.9% (2.17) | 67.3% (3.28) |
+| iPad 2048x1536 | the warning's banner | 95.3 | 64,758 px | 3,172 px (4.86) | 0.0% (1.00) | 0.0% (1.40) | 1.0% (2.12) | 64.4% (3.30) |
+| upright 1179x2556 | the boss's block | 96.4 | 75,921 px | 4,186 px (4.81) | 0.0% (1.00) | 0.0% (1.40) | 0.3% (2.12) | 68.1% (3.30) |
+| upright 1179x2556 | the relic slots' row | 96.4 | 30,350 px | 788 px (4.89) | 0.0% (1.00) | 0.0% (1.42) | 0.0% (2.18) | 74.0% (3.32) |
+| upright 1179x2556 | the warning's banner | 96.4 | 68,532 px | 3,517 px (4.77) | 0.0% (1.00) | 0.1% (1.40) | 0.8% (2.11) | 64.7% (3.24) |
+| sideways 2556x1179 | the boss's block | 77.2 | 42,352 px | 2,552 px (5.12) | 0.0% (1.00) | 0.0% (1.43) | 6.2% (2.21) | 74.2% (3.52) |
+| sideways 2556x1179 | the relic slots' row | 77.2 | 28,191 px | 1,264 px (4.57) | 0.0% (1.00) | 0.2% (1.41) | 0.2% (2.12) | 59.8% (3.17) |
+| sideways 2556x1179 | the warning's banner | 77.2 | 52,185 px | 3,608 px (5.02) | 0.0% (1.00) | 0.0% (1.41) | 0.4% (2.16) | 72.8% (3.40) |
+
+- READ FROM IT: as built and at 0.75 nothing of the mark can be read under any of the three pieces in any window (0.0% to 1.1%); at 0.50 next to nothing (0.0% to 6.2%, middle ratio about 2.1 to 2.2 where the mark uncovered has 4.8 to 5.2); at 0.25, 60% to 84%. By this law a piece must fall to about a quarter of its opacity before a mark under it reads; at that strength the piece's own words are faint (SEEN on the sheet: the boss's name and the bar at 0.25). For the eye.
+
 ## Rev E: the ride no longer pauses itself at its first drawing; MOUNT WON's opener; the edge marker takes a lane laid as a box; Defeat's stand-in ground; the whole run on 457240b0 (main fc03d98d, rev D2 under it). Dec 3, 2026, 6:31 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 457240b02a37d5fdfeb7eebe892f2dbdb91ab900 (rev D2's 24455e05 merged under it: main fc03d98d, rev D c22f118b, G3's 3a740353). The tip adds this section alone.

@@ -1,0 +1,25 @@
+# BUILD-34
+
+The manager's mail BUILD-34 to the build chat, Dec 3, 2026, 2:20 PM MT (the time the lead's copy names). This is the lead's copy, kept from the mail as it was received, for the agents' reading: an agent's machine holds no file of the lead's. Nothing here is changed by the lead; where the build did otherwise, `kit/PROGRESS.md` says so.
+
+```text
+BUILD-34. From the manager, Dec 3, 2026, 2:20 PM MT.
+
+Nothing here is a stop. Your tenth mail (2:07 PM MT) is in. This mail answers its C.2, C.3 and C.5 alone, since C.2 keeps a thing unbuilt. BUILD-32 and the rest of the tenth mail follow. No web research. The plan's lines were read by me on the tree and nothing was run. A file named without a folder is under game-plan/. Where I write my reading, the plan has no line and Brandon's word replaces mine.
+
+1. C.2, THE FORMATION'S FILES ON LA8. YES to your pick, and the mapper's stands beside it: the rule's cap and its releases are not touched, and the director budgets what it asks.
+(a) Ground. The card gives the files a budget on the waves' side and makes no request of every arrival: ENEMIES-behaviours.md l.605 `Marble Acolyte may use the waves' rostered column budget`. The row is what play is judged by (l.535 `These are play-review targets`), and by the mapper's count a late build stands outside both of its numbers: 43.1 brackets against 4 to 8, and 35.2 percent against l.533 `65 to 85% of Acolyte file requests enter as files`.
+(b) The budget reads the row's own numbers by name from the data; the data agent lays the names if there are none. That is no new setting. It rolls nothing per body (l.535 `not measured frequencies or per-source RNG`).
+(c) What it bounds: the requests, so that the brackets shown fall inside the row's 4 to 8 in an active crowd minute where the arrivals allow it. It holds on levels 4 to 10, the row's levels (l.523 `The table gives starting settings for levels 4 to 10`). An Acolyte that asks for no file enters the ordinary way and is no request (l.535 `log every requested file in the file rate, including fallbacks to ordinary entry`).
+(d) It spreads them: where Acolytes keep arriving, no 30 s goes by without a request (l.535 `repeated droughts over 30 s while carriers are present`). Which arrivals ask is yours.
+(e) The share entered is then read, not steered: no legal file is refused and no blocked one forced to bring it inside 65 to 85. My reading.
+(f) Built as brackets alone against the 4 to 8, as you and the mapper read it. The other reading: the row has one number for the whole rule and its cap counts the three carriers together (l.605 `counts each active file, plus each announced or travelling axis Bolt or Ram`), so the grid's Bolts and Rams would count in the 4 to 8 too. The plan does not say which. Nothing is done to a Cantor or a Lancer for it.
+(g) Owed when a ride has it, on LA8 levels 4, 7 and 10 with the same two seeds, a new build and a late one: requests, brackets, and the grid's Bolts and Rams a minute, each apart; the share entered; the longest stretch without a bracket while Acolytes arrived; the share of first Hooks by a body that came in a file (l.535 `starting target 25 to 45%`). And the brackets a minute on one level of 1 to 3, where the cap is one.
+For Brandon's list.
+
+2. C.3, O685. You are right, and BUILD-31 7 (f) is mended in one place. The tell of a regular's close strike or shot is planted: ENEMIES-behaviours.md l.36 `the body stays planted for the tell and the aim stays locked from its first frame`, and l.28 `During a planted tell, damage still lands but the feet and locked geometry do not move`. So a push moves no regular through the tell and the strike of the moves l.36 names, the close strikes and the shots whose wind-up is the warning (BALANCE-build.md l.112 `A pose written as planted has zero movement`). My sentence in 7 (f) that the wind-up keeps the table's push is withdrawn, and the line I asked there, from where the cone strikes after a push in the wind-up, falls with it. l.83's `W1 halts lead foot` draws that planting; it is no leave to move. The recovery stays the card's. ENEMIES 19 stands and takes the tell with it.
+
+3. C.5, THE AURAS. Off-white stands, and as more than a stand-in: it is the paint the settings file gives a harmless cue (GAME-PLAN-settings.md l.120 `Non-damaging cues keep dual edges on their individual segments`, the outer #30343C, the inner #DEDFDD), and that file `owns the paint` (ENEMIES-behaviours.md l.36). The cards' colour word (ENEMIES-elites.md l.43 `Broken warm bone-gold circle`) has no value in the plan: I searched game-plan/, kit/ and the sheets plan for a value beside those words and found none (MEASURED, Dec 3). I name none. A colour of mine would be a new setting, and the look is Brandon's. For his list, with the lever: the gold of the ring as drawn on EN92-1 (ENEMIES-elites.md l.38 `a double bone-gold ring on the ground around his feet`). Nothing is owed for it now.
+
+For Brandon's list from this mail, each a ruling of mine that his word replaces: the director's budget of the Formation's files; the elites' auras drawn off-white where their cards say bone-gold.
+```
