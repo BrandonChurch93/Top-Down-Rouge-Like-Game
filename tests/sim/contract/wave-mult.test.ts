@@ -12,6 +12,9 @@ import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { levelId, makeFixture, waveDamageMult } from '../../../src/sim/contract/index';
 import type { LevelRef } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const WAVE = 'wave_dmg_land_mult';

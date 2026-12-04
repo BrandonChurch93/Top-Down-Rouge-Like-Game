@@ -1,9 +1,17 @@
 // npm run seams (tools/seams.mjs): the commands of the store seams' ledger, a line each.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { HOSTCHECK, SEAMS, lastLine, seamCommands, seamLine, seamsEnd } from '../../tools/seams.mjs';
 import { ledgerCommands } from '../../tools/gate.mjs';
 import { seamsLedger } from '../../tools/lib/gate2.mjs';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const row = (n: string, how: string, proof: string, owner = 'an owner') => ({ n, opens: 'x', due: '', how, proof, owner, note: '' });
 

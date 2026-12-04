@@ -6,6 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { lordFight, views } from '../../src/data/index';
 import viewsProvenance from '../../src/data/provenance/views.json';
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('LordFight.reset', () => {
   it('is the close of the lord\'s line "Fight order" where it stands, and null where the line says no reset', () => {
     const prov = (viewsProvenance as unknown as { lordFights: { counts: Record<string, number>; lords: Record<string, { file: string; fightOrder: number }> } }).lordFights;
@@ -18,5 +22,5 @@ describe('LordFight.reset', () => {
     }
     expect(resets).toBe(prov.counts.resets);
     expect(resets).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });

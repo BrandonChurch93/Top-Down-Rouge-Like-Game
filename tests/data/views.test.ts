@@ -13,6 +13,10 @@ import type { CardWeightWord, SettingName, ProseValueName, KitCardCode, RelicId,
 
 const names = Object.keys(settings) as SettingName[];
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('settingFlag over every setting of the unit flag', () => {
   const flags = names.filter((n) => settings[n].unit === 'flag');
   const words = flags.map((n) => settings[n].value);
@@ -22,7 +26,7 @@ describe('settingFlag over every setting of the unit flag', () => {
     expect(flags.length).toBeGreaterThan(0);
     expect(settings.pause_on_focus_loss.value).toBe(on);
     expect(on).not.toBe(off);
-  });
+  }, READS_MADE_DATA_MS);
   it('reads the word of pause_on_focus_loss as true, the other word as false, and throws on a third word', () => {
     for (const n of flags) {
       const s = settings[n];
@@ -32,16 +36,16 @@ describe('settingFlag over every setting of the unit flag', () => {
       else expect(() => settingFlag(n)).toThrow();
     }
     expect(settingFlag('pause_on_focus_loss')).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('leaves the entry of settings.json as it was: a word, read by settingWord as before', () => {
     for (const n of flags) if (settings[n].kind === 'word') expect(settingWord(n)).toBe(settings[n].value);
-  });
+  }, READS_MADE_DATA_MS);
   it('still throws for a word that is no switch, and for a number', () => {
     const word = names.find((n) => settings[n].kind === 'word' && settings[n].unit !== 'flag' && settings[n].value !== on && settings[n].value !== off)!;
     const num = names.find((n) => settings[n].kind === 'number')!;
     expect(() => settingFlag(word)).toThrow();
     expect(() => settingFlag(num)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the readers of the views', () => {
@@ -54,19 +58,19 @@ describe('the readers of the views', () => {
     const beyond = Math.max(...views.bossTimes.rows.flatMap((r) => r.levels)) + 1;
     expect(() => bossTimesS(beyond)).toThrow();
     expect(() => eliteTimesS(beyond)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
   it('give the quarter marks and the gold runner times of the two level lengths, and throw on another length', () => {
     for (const length of [settingNumber('level_length_s'), settingNumber('lord_level_length_s')]) {
       expect(quarterBonusMarksS(length)).toEqual([length / 4, length / 2, (length * 3) / 4]);
       expect(goldRunnerTimesS(length).every((t) => t < length)).toBe(true);
     }
     expect(() => quarterBonusMarksS(settingNumber('level_length_s') + 1)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
   it('hand out copies: a caller cannot change the data', () => {
     const level = views.bossTimes.rows[0]!.levels[0]!;
     bossTimesS(level).push(0);
     expect(bossTimesS(level)).toEqual(views.bossTimes.rows[0]!.times_s);
-  });
+  }, READS_MADE_DATA_MS);
   it('give the card weights by the plan\'s words, the chest shift and the frame stall', () => {
     const words: CardWeightWord[] = cardWeights.order;
     for (const w of words) expect(Number.isInteger(cardWeights.weights[w])).toBe(true);
@@ -75,7 +79,7 @@ describe('the readers of the views', () => {
     expect(frameStallPauseS()).toBe(views.frameStallPause.value_s);
     expect(views.frameStallPause.readFromProse).toBe(true);
     expect(frameStallPauseS()).toBeGreaterThan(settingNumber('sim_max_frame_dt_s'));
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the readers of the values of the prose, the kit cards, the relics and the plan\'s tables', () => {
@@ -91,7 +95,7 @@ describe('the readers of the values of the prose, the kit cards, the relics and 
     const several = names.find((n) => views.prose[n].values)!;
     proseNumbers(several).push(0);
     expect(proseNumbers(several)).toEqual(views.prose[several].values);
-  });
+  }, READS_MADE_DATA_MS);
   it('give a kit card by its code, the time of a label and a named measure, and throw where the plan names none', () => {
     const codes = Object.keys(kitCards) as KitCardCode[];
     expect(codes.length).toBeGreaterThan(0);
@@ -110,7 +114,7 @@ describe('the readers of the values of the prose, the kit cards, the relics and 
     }
     expect(times).toBeGreaterThan(0);
     expect(named).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
   it('give the named measures of an enemy card beside its measures, each a measure of that field', () => {
     const headings = Object.keys(enemyCardMeasures);
     expect(headings.length).toBeGreaterThan(0);
@@ -123,7 +127,7 @@ describe('the readers of the values of the prose, the kit cards, the relics and 
     }
     expect(() => enemyCardNumber(headings[0]!, 'a field no card holds', 'duration_s')).toThrow();
     expect(() => enemyCardNumber('a card the plan does not hold', 'Strike', 'duration_s')).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
   it('give the relics by their setting names, every one a setting, in the table\'s order', () => {
     const ids: RelicId[] = relics.order;
     expect(ids.length).toBe(names.filter((n) => n.startsWith(relics.header[0]!.toLowerCase() + '_')).length);
@@ -132,7 +136,7 @@ describe('the readers of the values of the prose, the kit cards, the relics and 
       expect(relic(id).setting).toBe(id);
       expect(Object.keys(relic(id).cells).sort()).toEqual([...relics.header].sort());
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('give every table of every plan file by the file\'s name', () => {
     const tableNames: PlanTableName[] = planTableNames;
     expect(tableNames.length).toBeGreaterThan(0);
@@ -142,7 +146,7 @@ describe('the readers of the values of the prose, the kit cards, the relics and 
       expect(t.tables.length).toBeGreaterThan(0);
       for (const table of t.tables) for (const row of table.rows) expect(row.length).toBe(table.header.length);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the readers of more settings the plan keeps as text', () => {
@@ -156,7 +160,7 @@ describe('the readers of more settings the plan keeps as text', () => {
     }
     expect(() => landRuleDamageShare(levels.length + 1, v.onLevels.from)).toThrow();
     expect(settings[v.setting].kind).toBe('text');
-  });
+  }, READS_MADE_DATA_MS);
   it('give the weights of the ranks, the odds of the war chest, the counts by the roster, the test sets and the budgets of the weapon kinds', () => {
     expect(pricePerRankWeights()).toEqual(views.pricePerRank.weights);
     expect(pricePerRankWeights().every((w) => w > 0)).toBe(true);
@@ -172,7 +176,7 @@ describe('the readers of more settings the plan keeps as text', () => {
       expect(Object.keys(weaponKindBudget(k)).sort()).toEqual([...views.weaponKindBudgets.header].sort());
       expect(Object.values(weaponKindBudget(k)).every((n) => typeof n === 'number' && n > 0)).toBe(true);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the readers of the third group of views', () => {
@@ -185,7 +189,7 @@ describe('the readers of the third group of views', () => {
     expect(tacticalCarrierShares().map((c) => c.share)).toEqual(views.dropChances.items.map((i) => i.carrierFraction[0]! / i.carrierFraction[1]!));
     expect((settings as Record<string, unknown>)[views.dropChances.name]).toBeUndefined();
     expect(views.dropChances.readFromProse).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('give the radius of the touch stick for every word the plan names, the word of the setting among them', () => {
     const t = views.touchStickSize;
     expect(t.order).toContain(settingWord('touch_stick_size'));
@@ -193,12 +197,12 @@ describe('the readers of the third group of views', () => {
     const first = t.sizes[t.order[0]!];
     for (const w of t.order) if (t.sizes[w].times !== undefined) expect(t.sizes[w].radius_mm).toBeCloseTo(first.radius_mm * t.sizes[w].times!);
     expect(() => touchStickRadiusPt('a word the plan does not name' as never)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
   it('give the level from which the boss chest\'s better odds hold, a level of the data', () => {
     const level = bossChestOddsFromLevel();
     expect(settings[views.bossChestOddsFromLevel.ofSetting]).toBeDefined();
     expect(levels[0]!.levels.some((l) => l.level === level)).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('give the speed of every attack and speed class; a row of several speeds needs the word of one', () => {
     for (const name of views.attackSpeeds.order) {
       const a = attackSpeed(name);
@@ -213,5 +217,5 @@ describe('the readers of the third group of views', () => {
       }
       expect(a.tell_s).toBeGreaterThanOrEqual(0);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });

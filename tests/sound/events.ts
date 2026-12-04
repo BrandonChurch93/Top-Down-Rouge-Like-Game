@@ -31,7 +31,7 @@ const EVERY_EVENT: Record<SimEvent['type'], true> = {
   bossKilled: true, quarterReached: true, checkpoint: true, revivePrompt: true, revived: true, runEnded: true,
   attackBeat: true, enemyBeat: true, hazardEnded: true, bossBeat: true, lordPhase: true, lordKilled: true, bossEscaped: true,
   ringChanged: true, ringFell: true, weaponFired: true, statusLaid: true, riderMoved: true, riderTurned: true, riderBumped: true,
-  propBroken: true, itemDropped: true, freezeEnded: true, auraEnded: true, landRuleMet: true,
+  propBroken: true, itemDropped: true, freezeEnded: true, auraEnded: true, landRuleMet: true, eventNotHeld: true,
 };
 export const EVENT_NAMES = Object.keys(EVERY_EVENT) as SimEvent['type'][];
 
@@ -161,6 +161,7 @@ export function theRest(): SimEvent[] {
     { type: 'xpGained', amount: AMOUNT, source: ANY_WORD, tick: TICK },
     { type: 'chestChoice', id: BODY_NO, choice: null, tick: TICK },
     { type: 'eventStarted', kind: ANY_WORD, tick: TICK },
+    { type: 'eventNotHeld', kind: ANY_WORD, why: 'noPlace', tick: TICK },
     { type: 'quarterReached', quarter: AMOUNT, tick: TICK },
     { type: 'checkpoint', why: 'timed' as never, hash: ANY_WORD, tick: TICK },
     kill(ANY_WORD, 'regular', ANY_WORD, false),

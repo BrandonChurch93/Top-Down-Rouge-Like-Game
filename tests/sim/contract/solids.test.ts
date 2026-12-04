@@ -10,6 +10,9 @@ import {
   solidTouch, solidsReach, stepSeconds, SOLIDS_REACH_SETTING,
 } from '../../../src/sim/contract/index';
 import type { Solid, SolidShape } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** The rounding of sums of lengths in L: no size of the game. */
 const NEAR = 12;

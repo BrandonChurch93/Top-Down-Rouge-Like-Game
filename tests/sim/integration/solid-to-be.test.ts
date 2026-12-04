@@ -8,6 +8,9 @@ import { HAZARD_EFFECTS, addHazard, makeFixture, solidCircle, solidsOf, stubModu
 import type { AnyShape, Ctx, Hazard, HazardEffect, Modules, State } from '../../../src/sim/index';
 import { BED_SEEDS, bedRun, factLines, realModules } from './bed';
 import { isWallOf, newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** His body's radius: the size of a wall that is only a wall here. */
 const BODY = settingNumber('rider_body_radius_L');

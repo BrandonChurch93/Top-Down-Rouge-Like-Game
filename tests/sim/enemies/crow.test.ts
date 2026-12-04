@@ -4,10 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
 import { crowSweep, sweepSpeed, throughView } from '../../../src/sim/enemies/crow';
-import { keysOf } from '../../../src/sim/enemies/hand';
+import { bagOf, keysOf } from '../../../src/sim/enemies/hand';
 import { classOf, marked, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
 import type { HandBed } from './handbed';
+
+/** What the rounding may leave: a bound of the arithmetic, no number of the game. */
+const ROUND = 1e-9;
 
 const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
 const LAND = 'LA1';
@@ -161,21 +164,60 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
     expect(band(bed).own['len']).toBeCloseTo(far - edge);
   });
 
-  it('flies on harmless for its recovery outside the view, then is gone with no kill', () => {
+  it('flies on harmless until its hindmost body stands its radius and the spawn margin past the far edge, rests its recovery there, then is gone with no kill', () => {
     const { bed, flock, far } = flockAt();
-    const { state, ctx } = bed;
+    const { state, ctx, data } = bed;
+    const from = flock.map((o) => ({ ...o.pos }));
     bed.step();
     const lane = band(bed);
+    const fly = lane.own['fly'] as number;
     bed.step(lane.endAt - state.clock.tick);
     expect(state.hazards).toEqual([]);
     expect(keysOf(flock[0]!).st).toBe('recover');
     expect(flock[0]!.pos.x).toBeGreaterThanOrEqual(far);
+    // The crossing's end (l.118, "after crossing, harmless and outside the screen"): the whole flock is out.
+    const rest = (o: Enemy): number => bagOf<{ rest: number }>(o, 'crow', () => ({ rest: -1 })).rest;
+    const limit = Math.ceil(fly / (sweepSpeed() / data.stepHz));
+    let flew = 0;
+    while (flock.some((o) => rest(o) < 0) && flew < limit) {
+      bed.step();
+      flew += 1;
+    }
+    const out = data.number('spawn_ring_margin_L');
+    flock.forEach((o, i) => {
+      expect(rest(o)).toBe(state.clock.tick + ctx.ticks(num(SWEEP, 'recovery_s')));
+      expect(o.pos.x).toBeCloseTo(from[i]!.x + fly);
+      expect(o.pos.y).toBe(from[i]!.y);
+      expect(o.pos.x - o.radius - far).toBeGreaterThanOrEqual(out - ROUND);
+    });
+    // The hindmost stands the margin past the far edge, as the head row stood before the near one.
+    expect(Math.min(...flock.map((o) => o.pos.x - o.radius)) - far).toBeCloseTo(out);
+    expect(far + out + Math.max(...flock.map((o) => o.radius)) - Math.min(...flock.map((o) => o.pos.x))).toBeCloseTo(0);
+    const stood = flock.map((o) => ({ ...o.pos }));
     bed.step(ctx.ticks(num(SWEEP, 'recovery_s')) - 1);
     expect(bed.escaped).toEqual([]);
+    expect(flock.map((o) => ({ ...o.pos }))).toEqual(stood);
     bed.step();
     expect(bed.escaped.length).toBe(flock.length);
     expect(bed.touches).toEqual([]);
     expect(bed.hurts).toEqual([]);
+  });
+
+  it('on a level with walls locks no lane whose far end has a body past a wall, and locks the same lane where both its ends lie inside them', () => {
+    const out = makeHandBed([crowSweep]).data.number('spawn_ring_margin_L');
+    // A wall the spawn margin past the far edge: the crossing's end, the whole flock past that edge, lies past it.
+    const shut = flockAt();
+    const near = Math.min(...shut.flock.map((o) => o.pos.x - o.radius));
+    shut.bed.state.field.bounds = { x0: near - out, y0: null, x1: shut.far + out, y1: null };
+    shut.bed.step();
+    expect(band(shut.bed)).toBeUndefined();
+    // The same wall as far past the far edge as the west wall lies behind the flock, and the flock's depth: locked.
+    const open = flockAt();
+    const deep = Math.max(...open.flock.map((o) => o.pos.x)) - Math.min(...open.flock.map((o) => o.pos.x));
+    const reach = open.edge - near + out + deep + ROUND;
+    open.bed.state.field.bounds = { x0: near - out, y0: null, x1: open.far + reach + Math.max(...open.flock.map((o) => o.radius)), y1: null };
+    open.bed.step();
+    expect(band(open.bed)).toBeDefined();
   });
 
   it('ends its band with the last of its flock', () => {
