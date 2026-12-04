@@ -2,6 +2,69 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 27, the staff's keeper widened: no root and no Freeze is laid on the planted Chime-Staff (Dec 4, 2026, 3:38 PM MT), branch agent/elites, code rev 70db6f90abc7474a1baa342785ccf2b5c12ce7e5
+
+THE RULING (the lead, Dec 4, 2026, 12:57 PM MT, on BUILD-57 4 (c) and (d)): "On a part of an enemy that is an
+object and no body of its own (the planted Chime-Staff first ...) NO push, NO root and NO Freeze is laid, and
+so no mark of one is ever drawn on it: what is shown is true. The staff's tell runs on and it pulses at its
+time unless it is broken." The laying is the weapons' builder's; mine is the keeper, red first.
+
+THE CHAIN over ELITES 26 3bcc9d4350333359093143a3e7108c5df28bf3fc (which is in trial/t41):
+- d51fcf49516dc918691b2ca1cf6048c9f4f78d74 RED: tests/sim/enemies/elites/module.test.ts, the describe "no root
+  and no Freeze is laid on it, and it is never told held": the real enemies module, the Caller's staff
+  planted, and on it the weapons' own words as they stand (src/sim/weapons/frame.ts `root`, `freeze`; the
+  weapons' module's `freeze`, the Phial's), then `tickStatuses` and `showStatuses` each tick. Asked of the
+  staff: none of rootUntil, frozenUntil, freezeImmuneUntil, slow in its bag; stunUntil not raised; slowMult
+  never under the whole; none of root, frozen, slow shown; no statusLaid for it; the pulse on the tell's last
+  tick, as with nothing laid. Its controls: the plain ride (nothing laid) and the same word taken by a regular
+  beside the staff. MEASURED on d51fcf49 (1:17 PM): 3 failed, 39 passed of 42 (the root: rootUntil kept,
+  slowMult 0, root and slow shown, statusLaid; each Freeze: frozenUntil and freezeImmuneUntil kept, stunUntil
+  raised, frozen shown, statusLaid).
+- a3681bb36666817e3295649b2af9a0c152a006fe: the merge of main a54155291fac91162d53f0ffaf8e611070722d58.
+- a62da1dab64ec0dc8b6541f809da3dd7147876f4: the merge of the weapons' rev origin/agent/weapons
+  8de7f8192ca703b025298ac110127d48c98a79c7 (its builder's mail of 2:02 PM MT: handed in, src as 03ef9b59; on a
+  part that is not the boss's it lays no root, no Freeze, no slow in their place, no Chill, and no push).
+  THIS REV CARRIES THE WEAPONS' REV AND STANDS ONLY WHERE 8de7f819 STANDS: without it the keeper is red.
+  PICK (the lead's word of 12:57 PM: "handed in when the weapons' mend is on your base"; the mend is on no
+  main and in no trial yet, taken for the round after): I carry it by a merge and name it, as ELITES 26
+  carried D's. To undo: hand in after the weapons' rev lands; the test commit alone is d51fcf49.
+- 70db6f90abc7474a1baa342785ccf2b5c12ce7e5: the merge of this round's head origin/trial/t41
+  19c2c122991fa47588853dd9fd7093ef282a8f51 (the lead's mail of 2:56 PM MT: a hand-in for the round after holds
+  19c2c122 by a merge, so it holds main). 70db6f90 differs from 19c2c122 by the weapons' seven files and my
+  one test file, and by nothing else.
+No file of the hand (src/sim/enemies/elites/) changed: a test alone, and three merges.
+
+MEASURED:
+- a62da1da, 2:40:48 PM: tsc 0; module.test.ts 42 of 42.
+- earlier, on a scratch never pushed (d51fcf49 merged with the weapons' 03ef9b59), 1:28 to 1:29 PM: tsc 0;
+  module.test.ts 42 of 42; the quick list 133 of 133 files, 3,216 passed, 0 failed, 1 skipped.
+- 70db6f90, 2:59 to 3:00 PM: tsc 0; module.test.ts 42 of 42.
+- 70db6f90, THE WHOLE RUN 35, alone and niced, 3:00:13 to 3:37 PM: npm test exit 1: 1,049 files,
+  1,048 passed, 1 failed; 16,615 passed, 1 failed, 6 expected fail, 77 skipped, 15 todo (2,188.74 s); npm run
+  build exit 0.
+  THE ONE RED FILE, not mine and not mended by me: tests/sim/boss/warlord-la1.test.ts, 1 test, l.172,
+  `expect(stepped(part)).toBe(true)` ("the standard carries the contract's form of a part ..."). It is red by
+  the weapons' rev I carry (frame.ts `stepped` takes the state now and no longer counts a part by its form
+  alone, the lead's order of 1:01 PM MT as the weapons' report tells it). STATED by the weapons' report
+  (work/reports/weapons_builder.md on 8de7f819): its own whole run read the same one test red, and the test's
+  owner, the roles' builder, said yes at 1:07 PM MT to move that line over the weapons' sha. Every other
+  file green, tests/bots/bar-view.test.ts among them.
+  BESIDE IT: no test, tsc or build; one `git diff --stat` of src/data (a read, 3:01 PM), this block's draft
+  under /tmp, two reads of the log's tail.
+  Logs: /tmp/el/whole35.log, /tmp/el/build35.log (my machine).
+- THROWN AWAY, both times named: the whole run 34, begun 2:41:59 PM on a local union with the list's head
+  aff077ff (never pushed), ended by me unfinished at 2:59 PM when the lead's mail of 2:56 PM named 19c2c122 as
+  the head to hold. No count of it is used.
+
+src/data/MANIFEST.json: not moved by me. 70db6f90 holds the data of the trial's head 19c2c122 and no other
+(git diff 19c2c122..70db6f90 -- src/data is empty; a62da1da's was main's).
+STORED RIDES: STATED, not measured by a replay: a test alone moves none; what the weapons' rev moves is its
+builder's to say.
+PICKS 72 in the hand (play.ts 45, cards.ts 26, reads.ts 1), none new there; one PICK of this hand-in, above
+(carrying the weapons' rev).
+NOT DONE: nothing of Rot, Shock, Chill and Smite on the staff (BUILD-57 4 (e): not ruled; the weapons' builder
+lays no Chill on it by its own pick, and no test of mine reads one).
+
 ## ELITES 26, on the trial's head with D's frame: Host.clear, the Huntsman's walk, the summon at the cap, a keeper of the staff (Dec 4, 2026, 1:15 PM MT), branch agent/elites, code rev e03968fa4ddce5c39043b7df8ebfdd7acb4714b5
 
 THE BASE (the lead's mail of 11:58 AM MT: the next round's base is origin/trial/t39
