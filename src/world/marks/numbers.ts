@@ -289,6 +289,19 @@ const rgb = (word: string): number => {
 };
 export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), bandWarning: 0x62584d, band: 0x6e644f } as const;
 
+// The line of a holed mark's hole (R81; game-plan/boss-cards/LA7-gloaming-glade.md l.53: "The strip's edges
+// are drawn with a thin ivory line, never the danger colour").
+// PICK 26 (l.53 names the line ivory and gives it no value; game-plan/BALANCE-feel.md l.222 holds the plan's
+// one ivory with a value, "the ivory companion, `#E7E6E1`", in the data under the name `edge_ivory_rgb`):
+// `line` is that ivory. Its width is the mark's own pale edge (paint.ts, Widths.pale: half the dark edge, with
+// its floor in points), the thinnest line a mark draws: l.53 says "thin" and no width, and the companion's
+// own 0.0104 L (`edge_ivory_L`) is a body's hairline, under a pixel of the ground at game size.
+// PICK 27 (no line of the plan; hole.ts): `rimOff` is how far, as a share of the pale edge, the round rim of a
+// piece cut beside the hole may lie off its circle, where that rim is laid in straight pieces. The wash ends
+// under the middle of the pale edge (paint.ts, paintDanger) and a front's fill under its own line, so a
+// quarter of that edge is hidden by them.
+export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4 } as const;
+
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.

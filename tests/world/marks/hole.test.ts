@@ -131,11 +131,17 @@ function away(card: Card, x: number, y: number): number {
   return Math.hypot(Math.max(along, 0), Math.max(across, 0));
 }
 
+// The places asked begin a little off the card's own lines: a place that lies on a seam between two pieces
+// (a row of places at one way from a ring's middle lies on the seam of two of its slices) is in one piece or
+// the other by the rounding of a sum alone, and says nothing of the paint.
+const OFF_X = 0.0131;
+const OFF_Y = 0.0277;
+
 function bounds(card: Card): [number, number, number, number] {
   const r = card.r + o + PAST;
   const x2 = card.kind === 'lane' ? card.x2 : card.x;
   const y2 = card.kind === 'lane' ? card.y2 : card.y;
-  return [Math.min(card.x, x2) - r, Math.min(card.y, y2) - r, Math.max(card.x, x2) + r, Math.max(card.y, y2) + r];
+  return [Math.min(card.x, x2) - r + OFF_X, Math.min(card.y, y2) - r + OFF_Y, Math.max(card.x, x2) + r, Math.max(card.y, y2) + r];
 }
 
 describe('a holed mark (R81)', () => {
