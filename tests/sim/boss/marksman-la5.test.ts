@@ -10,6 +10,7 @@ import { addHazard } from '../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, MarksmanKit, MarksmanVolley } from '../../../src/sim/boss/marksman';
+import type { Ground } from '../../../src/sim/boss/beat';
 import { WALL_SHATTER_RICOCHET, WALL_SHATTER_RICOCHET_KEY, ricochetOwn, wallShatterRicochet } from '../../../src/sim/boss/marksman-la5';
 import { flownPart, laneTold, tellSeconds } from '../../../src/sim/boss/role';
 import { NEAR, at, phaseLog, rawOfClass, rideTo, roleFixture, tick, until } from './role-helpers';
@@ -34,6 +35,7 @@ function draugr(strong = false) {
     f,
     sign,
     flown: (attack: MarksmanVolley, nth: number, line: Bolt, hit = false) => seams.flown!(f.state, f.ctx, f.fight, f.body, { ...line, attack, nth, hit }),
+    groundLaid: (ground: Ground, laid: { ids: number[]; liveAt: number; endAt: number } | null) => seams.groundLaid!(f.state, f.ctx, f.fight, f.body, ground, laid),
     tick: () => seams.tick!(f.state, f.ctx, f.fight, f.body),
     staggers: () => seams.staggers!(f.state, f.ctx, f.fight, f.body),
   };
@@ -99,7 +101,7 @@ function awayFromPart(line: { x0: number; y0: number; x1: number; y1: number; le
   return Math.hypot(p.x - (line.x0 + ux * along), p.y - (line.y0 + uy * along));
 }
 
-/** By hand: an arrow flown and missed, its pair laid as the role lays ground, and told to the signature. */
+/** By hand: an arrow flown and missed, its pair laid as the role lays ground, and the role's word on it told to the signature (`groundLaid`). */
 function shatter(d: Draugr, line: Bolt, attack: MarksmanVolley = 'fan', nth = 0): Hazard[] {
   const f = d.f;
   const ground = d.flown(attack, nth, line)!;
@@ -107,6 +109,7 @@ function shatter(d: Draugr, line: Bolt, attack: MarksmanVolley = 'fan', nth = 0)
   const liveAt = now + tellTicks(f);
   const endAt = liveAt + flight(f);
   const laid = ground.marks.map((shape) => addHazard(f.state, { ownerId: f.body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: 'tell', shape, liveAt, endAt, once: ground.once, raw: rawOfClass(f, ground.class), own: {} }));
+  d.groundLaid(ground, { ids: laid.map((h) => h.id), liveAt, endAt });
   d.tick();
   return laid;
 }
@@ -139,7 +142,7 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
       const line = square(d);
       const impact = { x: line.x1, y: line.y1 };
       const ground = d.flown(attack, 0, line)!;
-      expect({ ...ground, marks: [] }).toEqual({ name: WALL_SHATTER_RICOCHET, class: 'Graze', tellS: n(f, 'frostbow.shard_tell_s'), lifeS: n(f, 'frostbow.shard_travel_s'), once: true, marks: [] });
+      expect({ ...ground, marks: [] }).toEqual({ name: WALL_SHATTER_RICOCHET, class: 'Graze', tellS: n(f, 'frostbow.shard_tell_s'), lifeS: n(f, 'frostbow.shard_travel_s'), once: true, shared: true, marks: [] });
       expect(ground.marks).toHaveLength(2);
       [-1, 1].forEach((side, k) => expectCapsule(ground.marks[k]!, laneTold(lineFrom(f, impact, back(line) + side * off(f)), wide(f))));
       // No box: a Bolt line is told and hurts as the role's own lines do.
@@ -220,8 +223,11 @@ describe('Sees (l.54): an arrow of the fan or the burst that strikes the wall li
       const impact = { x: s.x1, y: s.y1 };
       [-1, 1].forEach((side, j) => expectCapsule(laid[2 * k + j]!.shape, laneTold(lineFrom(f, impact, back(s) + side * off(f)), wide(f))));
     });
-    tick(f);
+    // "Graze once for the pair" (l.55): each pair is one cast from the tick the role lays it (Ground.shared),
+    // and the role's word on it has given each shard its hazard and its clock on that tick.
     expect(laid.map((h) => h.group)).toEqual(shots.flatMap((_, k) => [laid[2 * k]!.id, laid[2 * k]!.id]));
+    expect(mine(f).shards.map((s) => [s.hazard, s.liveAt, s.endAt])).toEqual(laid.map((h) => [h.id, h.liveAt, h.endAt]));
+    tick(f);
     expect(mine(f).shards.map((s) => [s.hazard, s.liveAt, s.endAt])).toEqual(laid.map((h) => [h.id, h.liveAt, h.endAt]));
   });
 });
@@ -238,7 +244,6 @@ describe('Sees, two arrows on one place of the wall: each pair is its own', () =
       [0, first[0]!.id, first[0]!.liveAt], [0, first[1]!.id, first[1]!.liveAt], [1, second[0]!.id, second[0]!.liveAt], [1, second[1]!.id, second[1]!.liveAt],
     ]);
     expect(second[0]!.liveAt).toBe(first[0]!.liveAt + 1);
-    expect([...first, ...second].map((h) => h.group)).toEqual([first[0]!.id, first[0]!.id, second[0]!.id, second[0]!.id]);
     // Each pair's release is said on its own tick.
     for (let t = first[0]!.liveAt; t <= second[0]!.liveAt; t++) {
       f.state.clock.tick = t;
@@ -460,21 +465,31 @@ describe('Never (l.57): no shard under its full tell, none of the Vault\'s patch
     expect(mine(d.f)).toEqual({ shards: [], pairs: 0, snapBy: 0 });
   });
 
-  it('a pair the role does not lay (the knight would have no way out of its lines) is forgotten: nothing flies, nothing is said', () => {
+  it('a pair the role does not lay (the knight would have no way out of its lines; the role\'s word on it is null) is forgotten: nothing flies, nothing is said, no mark of another\'s on its line is taken for it, and the pair before it flies on', () => {
     const d = draugr();
     const f = d.f;
     const line = square(d);
+    const stands = shatter(d, line, 'burst', 0);
     const ground = d.flown('fan', 0, line)!;
-    // Nor is another's mark on its line its own, nor a line of its name that shares one end with it.
+    // Another's mark on its line, and a line of its own name there: neither is its own.
     const first = ground.marks[0] as Capsule;
     const decoy = (attack: string, shape: Capsule) => addHazard(f.state, { ownerId: f.body.id, owner: 'boss', attack, class: 'Graze', phase: 'tell', shape, liveAt: f.state.clock.tick + tellTicks(f), endAt: f.state.clock.tick + tellTicks(f) + flight(f), once: true, raw: rawOfClass(f, 'Graze'), own: {} });
-    const decoys = [decoy('another', { ...first }), decoy(ground.name, { ...first, x1: first.x1 + 1 }), decoy(ground.name, { ...first, x0: first.x0 + 1 })];
+    const decoys = [decoy('another', { ...first }), decoy(ground.name, { ...first })];
+    const were = decoys.map((h) => structuredClone(h));
+    d.groundLaid(ground, null);
+    // Forgotten on the role's word itself, before any tick of its own.
+    expect(mine(f).shards.map((s) => [s.pair, s.hazard])).toEqual(stands.map((h) => [0, h.id]));
     d.tick();
-    expect(decoys.map((h) => h.group)).toEqual([undefined, undefined, undefined]);
-    expect(mine(f)).toEqual({ shards: [], pairs: 1, snapBy: 0 });
+    expect(mine(f).pairs).toBe(2);
+    expect(mine(f).shards.map((s) => [s.pair, s.hazard])).toEqual(stands.map((h) => [0, h.id]));
     f.state.clock.tick += tellTicks(f);
     d.tick();
-    expect(said(f, CHIME)).toEqual([]);
+    // The pair that stands is released; the decoys are as they were, to the last number.
+    expect(said(f, CHIME)).toEqual([f.state.clock.tick]);
+    expect(decoys).toEqual(were);
+    f.state.clock.tick += 1;
+    d.tick();
+    expect(decoys).toEqual(were);
   });
 
   it('through the role, two loops: no shard\'s line is live under the card\'s tell after its arrow struck; every line is one of a pair from an arrow\'s far end; the Vault leaves none; no line follows from a shard', () => {

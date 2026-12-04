@@ -29,19 +29,20 @@
 // senders under the signature's name; the twin chime (l.536, B224) and the string's snap (l.537, B225) are
 // said here.
 //
-// WAITS (asked of the roles' owner, SIGNS A's list of Dec 3, 2026): the role's ground (beat.ts, Ground) has
-// no word for marks that share one hit and none for a mark that flies its line. Until it has, this file
-// writes two things on the hazards the role laid under this signature's name, and nothing else on them:
-// `group` (contract 3, H2: "the hazards of one cast share one hit"), for "Graze once for the pair" (l.55);
-// and, while a shard is live, its `shape`, the part of its line it flies through on the tick (role.ts,
+// The pair is one ground of two lines that share one hit (beat.ts, Ground.shared: "Graze once for the pair",
+// l.55), and the role's word on it (`groundLaid`) gives each shard its hazard and its clock.
+// WAITS (asked of the roles' owner, Dec 4, 2026, 12:30 AM MT): the role's ground has a word for ONE mark
+// that flies its line (Ground.travels, the last mark's), and a pair is two. Until it takes a lane for each,
+// this file writes one thing on the hazards the role laid under this signature's name, and nothing else on
+// them: while a shard is live, its `shape`, the part of its line it flies through on the tick (role.ts,
 // flownPart, as the role's own bolts: ENEMIES-bosses.md l.156 "a shot covers its whole line in the card's
-// strike time"). With those words in Ground the two writes go.
+// strike time"). With that word the write goes.
 // WAITS (the same list, A3's kind): the role asks `staggers` on no tick of an opening, a beat or a Fall
 // Back's leap, so a shard that reaches him then staggers him only if it is still in flight when he is asked.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { atan2, hypot } from '../../core/math';
-import type { BossFight, Hazard, Json, Shape, Tick, Vec } from '../contract/index';
+import type { BossFight, Json, Shape, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { rad } from './kit';
@@ -96,11 +97,6 @@ function laneOf(s: Shard): LaneLine {
 /** A shard's whole line as it is told and as the way-out check asks it (role.ts, laneTold: a Bolt line, no box). */
 function toldOf(s: Shard, wide: number): Shape {
   return laneTold(laneOf(s), wide);
-}
-
-/** True when two shapes are one line, number for number. */
-function sameLine(a: Hazard['shape'], b: Shape): boolean {
-  return a.kind === 'capsule' && b.kind === 'capsule' && a.x0 === b.x0 && a.y0 === b.y0 && a.x1 === b.x1 && a.y1 === b.y1 && a.r === b.r;
 }
 
 /** How far a place lies from the part of a line between two lengths along it. */
@@ -166,16 +162,34 @@ export function wallShatterRicochet(): Signature<MarksmanSeams> {
           tellS: ctx.data.number('frostbow.shard_tell_s'),
           lifeS: ctx.data.number('frostbow.shard_travel_s'),
           once: true,
+          shared: true,
           marks: made.map((s) => toldOf(s, wide)),
         };
         return lines;
       },
 
       /**
+       * The role's word on the pair just handed to it (beat.ts, `groundLaid`, told on the tick `flown`
+       * answered): each shard its hazard, in the order of the pair's marks, and the pair's clock. A pair
+       * the role did not lay (the knight would have no way out of its lines) is forgotten: no shard
+       * without its full line (l.57).
+       */
+      groundLaid(_state, _ctx, fight, _body, _ground, laid) {
+        const own = ricochetOwn(fight);
+        const pair = own.shards.filter((s) => s.pair === own.pairs - 1);
+        if (!laid) {
+          own.shards = own.shards.filter((s) => !pair.includes(s));
+          return;
+        }
+        pair.forEach((s, k) => {
+          s.hazard = laid.ids[k]!;
+          s.liveAt = laid.liveAt;
+          s.endAt = laid.endAt;
+        });
+      },
+
+      /**
        * Each tick, the shards' own clocks.
-       * A pair handed to the role is found where the role laid it and made one cast ("Graze once for the
-       * pair", l.55; WAITS, the file's head); a pair the role did not lay (the knight would have no way
-       * out of its lines) is forgotten: no shard without its full line (l.57).
        * Happens (l.55): "After the 0.90 s tell, two ice shards streak back along those Bolt lines (0.50 s
        * travel ...)": from the tick its line goes live a shard hurts where it is, the part of its line it
        * flies through on the tick (WAITS); the pair's release is said once on that tick ("release or travel
@@ -193,20 +207,6 @@ export function wallShatterRicochet(): Signature<MarksmanSeams> {
         const tick = state.clock.tick;
         const wide = ctx.data.number('frostbow.shard_width_L');
         for (const s of [...own.shards]) {
-          if (s.hazard < 0) {
-            const told = toldOf(s, wide);
-            // Its own line, and no line another shard has (two arrows may strike one place of the wall).
-            const laid = state.hazards.find((h) => h.attack === WALL_SHATTER_RICOCHET && sameLine(h.shape, told) && !own.shards.some((x) => x.hazard === h.id)) ?? null;
-            if (!laid) {
-              own.shards = own.shards.filter((x) => x !== s);
-              continue;
-            }
-            s.hazard = laid.id;
-            s.liveAt = laid.liveAt;
-            s.endAt = laid.endAt;
-            // One cast, one hit: the pair's number is its first line's hazard (contract 3, H2).
-            laid.group = own.shards.find((x) => x.pair === s.pair && x.hazard >= 0)!.hazard;
-          }
           const hazard = state.hazards.find((h) => h.id === s.hazard) ?? null;
           if (!hazard || hazard.phase === 'spent' || tick >= s.endAt) {
             own.shards = own.shards.filter((x) => x !== s);
