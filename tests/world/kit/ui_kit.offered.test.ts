@@ -33,6 +33,15 @@ const ROUNDING = 1;
 const SPARE = 2;
 /** How far the rim, drawn at the part's `slice_pt`, may lie from the layout's own line, in units of the layout. */
 const NEAR = 0.5;
+/** How deep the outline band of the open chest's lid is read, in px of the picture: past its dark outline, well inside its rim. */
+const BAND = 12;
+/** Gold, as against the kit's iron and its wood: a pixel whose greatest channel is at least BRIGHT and whose least channel is under 1 / FAR of it. Iron is grey, the outline dark. */
+const BRIGHT = 140;
+const FAR = 2;
+/** The share of the lid's outline band that may still be gold: the two ends of the body's back rim lie in it, and they stay gold. */
+const GOLD_LEFT = 0.05;
+/** How far from the lid's outline the mending may reach, in px of the picture: the rim, its corner blocks, its clasp and its hinge blocks lie no deeper (READ on the take). */
+const REACH = 68;
 /** The layout whose line the field's rim is held to, and its element (the wide window's tile by code, at the plain size of the words). */
 const TILE = { layout: 'teach_captions/teach_first_chest_summary_computer.json', element: 'Greatsword picture tile' };
 
@@ -122,6 +131,59 @@ describe('the pieces offered ahead of the layouts that will name them (KIT 24)',
       for (let i = CHANNELS - 1; i < p.data.length; i += CHANNELS) if (p.data[i]! >= WHOLE && p.data[i]! < MOST) near += 1;
       expect(near, take).toBeGreaterThan(0);
     }
+  });
+
+  it('the open chest\'s lid is rimmed in iron as the closed chest\'s is banded (BUILD-53, point 11 (a)): its outline band holds no gold, and nothing but the lid\'s rim is repainted: no alpha, no pixel of the body', () => {
+    const open = pictureOf('chest.front.open');
+    const take = decodePng(readFileSync(join(ROOT, SRC, 'original/takes/chest_open_t1.png')), 'the take') as Picture;
+    const wide = Array.from({ length: open.height }, (_, y) => span(open, y)?.wide ?? 0);
+    const widest = wide.indexOf(Math.max(...wide));
+    // The neck: the narrowest row of the lower half of the way from the top down to the picture's widest row; the lid lies above it.
+    const from = Math.floor(widest / 2);
+    const neck = from + wide.slice(from, widest).indexOf(Math.min(...wide.slice(from, widest)));
+    expect(neck).toBeGreaterThan(from);
+    // Whether a pixel of the piece is not of the shape (outside the picture is not).
+    const clear = (x: number, y: number): boolean => x < 0 || y < 0 || x >= open.width || y >= open.height || alpha(open, x, y) <= HALF;
+    // How near the outline a pixel lies: whether a pixel not of the shape stands within `reach` of it, along the rows and the columns.
+    const nearOutline = (reach: number): Uint8Array => {
+      const rows = new Uint8Array(open.width * open.height), out = new Uint8Array(open.width * open.height);
+      for (let y = 0; y < open.height; y += 1) for (let x = 0; x < open.width; x += 1) for (let d = -reach; d <= reach; d += 1) if (clear(x + d, y)) { rows[y * open.width + x] = 1; break; }
+      for (let y = 0; y < open.height; y += 1) for (let x = 0; x < open.width; x += 1) for (let d = -reach; d <= reach; d += 1) { const yy = y + d; if (yy < 0 || yy >= open.height || rows[yy * open.width + x] === 1) { out[y * open.width + x] = 1; break; } }
+      return out;
+    };
+    const gold = (p: Picture, i: number): boolean => { const c = [p.data[i]!, p.data[i + 1]!, p.data[i + 2]!]; return Math.max(...c) >= BRIGHT && Math.min(...c) * FAR < Math.max(...c); };
+    const band = nearOutline(BAND);
+    let inBand = 0, goldInBand = 0;
+    for (let y = 0; y < neck; y += 1) for (let x = 0; x < open.width; x += 1) if (!clear(x, y) && band[y * open.width + x] === 1) { inBand += 1; if (gold(open, (y * open.width + x) * CHANNELS)) goldInBand += 1; }
+    expect(inBand).toBeGreaterThan(0);
+    expect(goldInBand / inBand).toBeLessThan(GOLD_LEFT);
+    // The piece against its take: the take's drawn box, not scaled, laid at the piece's own drawn box.
+    const box = (p: Picture): { x0: number; y0: number; x1: number; y1: number } => {
+      let x0 = p.width, y0 = p.height, x1 = -1, y1 = -1;
+      for (let y = 0; y < p.height; y += 1) for (let x = 0; x < p.width; x += 1) if (alpha(p, x, y) > DRAWN) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return { x0, y0, x1, y1 };
+    };
+    const a = box(take), b = box(open);
+    expect([b.x1 - b.x0, b.y1 - b.y0]).toEqual([a.x1 - a.x0, a.y1 - a.y0]);
+    const deep = nearOutline(REACH);
+    let alphaOther = 0, repainted = 0, astray = 0, stillGold = 0;
+    for (let y = 0; y <= a.y1 - a.y0; y += 1) for (let x = 0; x <= a.x1 - a.x0; x += 1) {
+      const px = x + b.x0, py = y + b.y0;
+      const i = (py * open.width + px) * CHANNELS, j = ((y + a.y0) * take.width + x + a.x0) * CHANNELS;
+      const was = take.data[j + CHANNELS - 1]!, is = open.data[i + CHANNELS - 1]!;
+      if (is !== (was >= WHOLE ? MOST : was)) alphaOther += 1;
+      if (was === 0) continue;
+      let differs = false;
+      for (let c = 0; c < CHANNELS - 1; c += 1) if (open.data[i + c] !== take.data[j + c]) differs = true;
+      if (!differs) continue;
+      repainted += 1;
+      if (py >= neck || deep[py * open.width + px] !== 1) astray += 1;
+      if (gold(open, i)) stillGold += 1;
+    }
+    expect(alphaOther).toBe(0);
+    expect(repainted).toBeGreaterThan(0);
+    expect(astray).toBe(0);
+    expect(stillGold).toBe(0);
   });
 
   it('the divider\'s arm and star are boxes of the take on its whole drawn rows, pixel for pixel but for the lifted alpha; the arm a plate with the caps read on it', () => {
