@@ -1,5 +1,207 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the OWED rows of OWED 40, the Moth's cloud pair, and the six cards' reading (2026-12-03 8:57 PM MT)
+
+The lead's order of 8:26 PM MT and his rule of 8:39 PM MT. Branch `agent/signs-b`, over the merge 486732fa
+of main 7a5b39ce. No file of the Marksman's or the Bombardier's signatures is on the branch yet.
+
+### The rows (the mapper closes rows, not I)
+
+| Row | What | Where | Rev |
+| --- | --- | --- | --- |
+| O715 | DONE before: the square's ride, mailed 3:44 PM MT | this file, the section "the square's ride" | earlier |
+| O264 | DONE on main: it runs as a test | tests/sim/boss/runner-la7.test.ts l.153 | on main |
+| O293 | TOLD: the shards fly for the strike of the kit's Bolt lines (card M1), a shard spent by its hit; the kneel's three picks | src/sim/boss/skylord-la6.ts l.101; src/sim/boss/warlord-la6.ts l.115, its test l.345 | on main |
+| O669 | TOLD before: line 5 (a) of SAVES 11 | tests/app/save/hiding.test.ts l.659 | on main |
+| O672 | BUILT: J12's stores' half, 3 tests named "J12 ..." in the describe "a store that fails": a page that cannot save takes its settings in memory (an account's and a device's), the ride begins and rides in memory, the store holds nothing, the status stays cannotSave; Retry save commits settings and ride | tests/app/save/saves.test.ts | 576d90b6 |
+| O225 | BUILT: `warlord.keep_L` for a Marshal who walks slowly: he backs away by himself no faster than Slow, never past keep_L, the aura goes with him, a still guard is left outside | tests/sim/boss/warlord-la6.test.ts | 576d90b6 |
+| O263 | BUILT: Between the Stilts earned in a ridden game of land 7, the real loop with every real module (LA7.4 plain, LA7.8 stronger, both BED_SEEDS, the rider UnderTheHerald): three topples a ride; each topple opens with the knight's middle inside the body's circle and no grace running; with the stilts not wide and no grace, no step of the knight goes deeper than the rim | tests/sim/boss/warlord-la7-ride.test.ts (new, 8 tests) | 3f26b23e |
+| O511 | MEASURED, and kept as a check a hand runs: an old tab the system has truly frozen | tests/app/save/frozen-tab-check.mjs | b17329cc |
+
+Red first, each (MEASURED): O672, two changes of src/app/save/saves.ts made the new tests red; O225, two
+changes of src/sim/boss/warlord.ts; O263, changes of src/sim/rider/stand.ts. Each file was put back
+letter for letter (`git status` clean of them). No expect of another agent's test was moved; no file of
+another owner is in these revs. The todo of warlord-la7.test.ts on this is now a comment naming the ride.
+
+O263, what the ride found: the control rider, who rides at the Herald anywhere, also gets inside the body
+circle, by the hit's grace (`phasing`, src/sim/rider/index.ts). So the test does not count "was inside";
+it counts each step into the body by its cause: wide stilts, a grace, or neither. Neither: 0 in every
+ride (MEASURED).
+
+O511 (kit/addenda/012-sizes-and-lengths.md rules 5 and 6). MEASURED on this machine, Chromium
+159.0.8154.6 headless, by `node tests/app/save/frozen-tab-check.mjs` (exit 0, four lines PASS):
+- the old tab's renderer is found as the process whose CPU time grew while that tab alone was busy
+  (150 ticks against 0, 0, 0), and stopped by SIGSTOP (state "Tl"); a call to its page did not come back
+  inside 2 s;
+- the new tab's Take over waited 2.01 s (take_over_reply_s 2), took the claim, wrote a new token and
+  stands on the last successful save (the kept hash, not the old tab's live ride);
+- the new tab paid; 4 s later the old tab was woken (SIGCONT): it was told ["lost"], reads "elsewhere",
+  is paused, shows the storage's wallet; its click and its change of the wallet are refused; the storage
+  stands letter for letter as the new tab left it.
+Why SIGSTOP: Page.setWebLifecycleState does not stop a headless page (page-check.mjs line 6 holds the
+thread busy in its place). The first try stopped every new renderer and hung, because the new tab had
+taken Chromium's spare renderer: only the process found by its CPU time is stopped.
+NOT COVERED, and said so: another browser (only Chromium is on the machine; tools/browser.mjs knows no
+other, and I installed none: DECISION, mine); a phone's frozen tab. The check is Linux only (it reads
+/proc) and says NOT RUN elsewhere. It is no part of `npm test` (a browser and 15 s).
+
+### The Moth's cloud pair (the lead's ruling of 1:58 PM MT; the sound's line of 1:49 PM MT)
+
+REV 7ac8b716af47eef2ccee88cac65c418d097527b1. The boss agent's ec9a82a9 (a moment that only ends a loop)
+is on main since T35, so the pair is cut: src/sim/boss/skylord-la7.ts says `B314` through sayMoment on
+the tick the hanging clouds go from none to one, and `cloudGone` on the tick the last is gone, by a life
+run out or by the fan (B317 stays its own cue). tests/sim/boss/skylord-la7.test.ts holds the tests;
+tests/sound/owed.json fell by one line (B314), written by the sound's own tool (SOUND_OWED_WRITE=1), as
+its test orders. MEASURED: the test of owed.json was red before the tool ran, with that one line.
+
+### MEASURED on 7ac8b716
+
+- `tsc --noEmit` exit 0.
+- Focused, niced (`tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts tests/sound
+  tests/app/save`): 157 files passed; 2,831 passed, 10 skipped, 8 todo, 0 failed.
+- The whole `npm test`: NOT RUN yet on this sha when this was written; its counts go into the hand-in.
+
+### The six cards: read, and what each needs
+
+One mail went to J2 (/root/boss_roles_builder) for the three signs' agents: the weapons' helper's lines,
+SIGNS A's list under its name, and the list below. By the lead's rule of 8:39 PM MT no file of these two
+roles is listed alone: each sha goes to J2 and to the lead, with tests that call the makers themselves.
+
+What can be built with no new door (STATED from the role files, nothing built): the whole of LA6
+Marksman (Slag-Fused Groove); of LA7 Bombardier the buds, the crushing and the wilt (not the bud grown
+into a Sapper); of LA8 Marksman the bearings of the lines and the jam (not the sidestep that is not
+open); of LA8 Bombardier the compass turn of the Powder Ring and the snag's opening (not the haul-back,
+a hazard that hurts: it waits for the lead's word on the contract's table). Crossfire (LA6 Bombardier)
+and Follow Her Through (LA7 Marksman) wait on a second body and on a door of the rider.
+
+The numbers the cards name in the data (MEASURED in src/data/settings.json): arbalester.overheat_arc_deg,
+arbalester.slag_jam_open_s, warden.crossfire_open_s, warden.gunner_keep_L, courtier.arch_arrival_grace_s,
+courtier.arch_open_s, courtier.caught_open_s, courtier.lure_bulge_L, duchess.bud_grow_s,
+duchess.trample_L, duchess.wilt_open_s, arbiter.bearing_tolerance_L, arbiter.jam_open_s,
+arbiter.realign_s, chainbearer.haul_tell_s, chainbearer.snag_open_s. With no name: the Courtier's arch
+mouth (0.5 L), her pass (0.25 s), the exit (1.0 L behind her), the wilt (0.25 s); the Arbiter's step
+between bearings (45 degrees, "eight"); its Fan's 180 degrees (`marksman.fan.angle_deg` reads 40 for
+every land; boss-cards.json holds the override as a raw line only).
+
+### The list as mailed to J2: the Marksman's and the Bombardier's signatures of LA6 to LA8 (six cards)
+
+Read on main 7a5b39ce (STATED from the files; nothing of this is built yet): marksman.ts l.82 to l.113
+(MarksmanSeams), l.326 `lock`, l.593 to l.643 (the Fall Back); bombardier.ts l.87 to l.126 (BombardierSeams),
+l.470 `light`, l.504 `clocks`; beat.ts (Beat, Ground, BeatSeams); role.ts l.34 (Frame), l.895 to l.932
+(parts); roles.ts l.58, l.59; index.ts l.3246 (a hit on a part).
+Keys: 'marksman.la6', 'marksman.la7', 'marksman.la8', 'bombardier.la6', 'bombardier.la7', 'bombardier.la8'.
+Files: src/sim/boss/{marksman,bombardier}-la{6,7,8}.ts, a test a file, calling the makers themselves.
+Where a door is the same as one of SIGNS A's A1 to A7 it says so: build it once.
+
+#### What each card needs, and what is missing
+
+##### LA6 Marksman, Ruin Arbalester: Slag-Fused Groove (LA6-ashen-citadel.md l.53 to l.59)
+Uses today: `lines('burst', nth)` with an `also` of class null (the 20 degree wedge of
+`arbalester.overheat_arc_deg`, on the first line's bearing); `locked('burst', nth, lines)` (each line's
+bearing); `recovers('burst')` answering `arbalester.slag_jam_open_s` in the recovery's place.
+Missing: NOTHING.
+- Q-B1: how long does an `also` of class null given at `nth` 0 stand in `own.neutral`: to that line's end,
+  or to the attack's? The wedge has to show until the third line has flown. If it ends with its line I give
+  it again at `nth` 1 and 2: say which.
+
+##### LA6 Bombardier, Twin Forge-Wardens: Crossfire (l.79 to l.85): THE BIG ONE
+Two bodies, one bar. The Cannon Warden keeps `warden.gunner_keep_L` and throws the Lob (Bo1); the Hammer
+Warden walks at the rider and plays the Roll (Bo2) and the Ring (Bo3); both set the Barrel (Bo4). A blast of
+one that catches the other takes `bombardier.self_blast_share` of the shared bar and opens the struck one
+for `warden.crossfire_open_s`.
+- B1 A SECOND BODY THAT SHARES THE BAR. addPart (role.ts l.915) lays a part with a bar of its own, no
+  opening bonus, never removed, and the mount rides through it (l.895; the hit is index.ts l.3246, J's).
+  Crossfire needs a part whose hits fall on the boss's own bar, with the opening bonus, that ends the fight
+  as the body does. Proposed as THE HOT SLAB's is: a spec seam, asked each tick,
+  `twin?(state, ctx, fight, body): { name: string; at: Vec; radiusL: number } | null`; the role lays the part
+  once, steps it toward `at`, fades it at the end; "its hits are the boss's" is a word of the part that the
+  frame's `damage` reads. The frame's half is J's: I name him, you say if you carry it.
+- B2 WHICH BODY THROWS. `rings`' answer with `from?: Vec`: the Fuse Roll's lane starts there and not at the
+  body (Ingot Bowl is the Hammer Warden's). The Powder Ring's four I place round him through `rings` as it
+  stands.
+- B3 A BLAST THAT CATCHES THE SECOND BODY. `light` (l.470) judges `body` alone. Needed: the same judging of
+  the sharing part on the bursting tick, and `blasted` told which body was caught (the Blast with
+  `caught: number`, an enemy's id), so I answer `warden.crossfire_open_s` for the other warden and null (the
+  kit's) for a thrower caught by its own.
+- B4 THE BODY'S KEEP. `warden.gunner_keep_L` in the place of `bombardier.keep_from_L` / `keep_to_L`: a seam
+  `keepL?` as the Marksman's `retreatL`, or your word that the kit's band is what the card means.
+
+##### LA7 Marksman, Lantern Courtier: Follow Her Through (LA7-gloaming-glade.md l.80 to l.87)
+Uses today: `leaps` (from, to, rings, tellS); `lines('burst', nth)` answering "a bent line as several" for
+the three Lure Bolts (`courtier.lure_bulge_L`, left, right, left); `staggers` answering
+`courtier.caught_open_s`.
+- B5 WHEN SHE COMES OUT. The near arch stands `courtier.arch_open_s` after she comes out of the far one:
+  `Leap` with `outAt: Tick` (the tick the leap ends; `own.leapShare` is yours, I cannot reckon it).
+- B6 NOT YOURS, named so you know it is coming: the knight carried to a place and held safe for
+  `courtier.arch_arrival_grace_s`. The rider module has no such door (modules.ts l.250 on, RiderModule): the
+  contract's agent and the rider's agent, through the lead.
+- Q-B2: is the body a target through the leap of a Fall Back? The card's override is
+  `marksman.fallback.travel` = through the arches (unseen). If it is a target today, the word is yours
+  (a `Leap` answer `unseen: true`?).
+- Q-B3: `staggers` is not asked in the leap. Is it asked on the first tick after it (the recovery)? The
+  knight comes out 0.25 s after he rides in, which may fall in her recovery or her rest.
+
+##### LA7 Bombardier, Spore Duchess: Trample the Buds (l.108 to l.115)
+Uses today: `burst` (attack 'lob', `hit` false: a bud at its middle); `tick` (the bud grows
+`duchess.bud_grow_s`, crushed inside `duchess.trample_L`); `beat` at the joint `rest`, a Beat `instead`
+with `openS` = `duchess.wilt_open_s` and no mark.
+- B7 A BUD THAT GROWS IS A HELPER OF ANOTHER BEHAVIOUR (the land's Sapper), at the bud's place, counted in
+  the cap, at any tick (no joint). Frame.helper does it, but a signature holds no frame: roles.ts calls the
+  makers with none. Either the hook hands it (`trampleTheBuds(frame)`), or a seam's answer asks for it.
+  Which? And the cap: do I count `form === 'helper'` against `bombardierKit(...).helperCap` as `liveHelpers`
+  (l.328) does, or is there a door? (The other side of SIGNS A's A6.)
+
+##### LA8 Marksman, Arbiter of Rays: Fixed Angles (LA8-dawnreach-terrace.md l.83 to l.90)
+Uses today: `before('fan' | 'burst')` (the sidestep's place; `skip`); `lines` (the Fan's five on bearings a
+step apart, each Bearing Shot on the nearest bearing).
+- B8 A SIDESTEP THAT IS NOT OPEN AND TAKES ITS WHOLE TIME. `before`'s stand is "open while they are more
+  than none". The sidestep is `arbiter.realign_s` at Walk, not open; only the jam after the second is open
+  (`arbiter.jam_open_s`). Needed: `{ at, openS, waitS? }`, a stand of `waitS` that is not open (what is left
+  of the 0.9 s when the place is nearer), or your own word for it.
+- Q-B4: is `before` asked once an attack, or before each line of a Tracking Burst? The card has each
+  Bearing Shot owe its own bearing ("when one of those tells would start"). If once: what does `lines`
+  answering `{ lines: [] }` at `nth` do to that line and those after it (the Bombardier's `rings: []`
+  cancels the throw and those after, the weapons' helper reads)?
+
+##### LA8 Bombardier, Smoke-Chain Bearer: Snag the Chain (l.111 to l.119)
+Uses today: `locked('roll')` (the lane), `burst('roll')` (the end ring is over: the haul begins),
+`rings('ring')` (the four turned to the compass, `bombardier.powder_ring.orientation`), `staggers`
+answering `chainbearer.snag_open_s`.
+- B9 A LANE WHOSE LEADING EDGE HURTS AS IT TRAVELS. The haul-back fills from the lane's end for
+  `chainbearer.haul_tell_s`, then the censer comes back along it at Run, its leading edge a Hit. Ground's
+  marks are still. Needed: a Ground that travels (`travel?: { from: Vec; to: Vec }`, played as `clocks`
+  l.504 plays the role's own roll with leadingBand), or a seam `returns?` of the Fuse Roll. A hazard that
+  hurts: I lay none until the lead says the contract's table reads right; its shape is the roll's own.
+- B10 THE SNAG CLEARS THE HAUL BEFORE IT IS LIVE: as SIGNS A's A4 (the ids and `liveAt` of Ground I asked
+  for), with the right to spend them; or `staggers` clearing Ground that is not yet live. Does it today?
+  l.118 names "rings not yet burst and a keg not yet rolling".
+- The Ground is asked at the end ring's end: today's door serves (not SIGNS A's A2).
+
+#### THE HOT SLAB (the lead's 8:39 PM; yours and mine, after your box readers)
+The lead's words: the role lays the slab as a part by addPart on each fallen cracked block and fades it
+when the block ends; the target is the slab's own 1.00 x 1.00 L solid (BALANCE-feel.md l.373, PR17-4); the
+three hits stay counted in my signature's state (skylord-la6.ts l.57 `slabs: { block, hits }[]`).
+What I give: a seam's answer that says which fallen blocks are cracked slabs (I hold them from `landed`),
+and `struck` as it stands for the hit.
+What I need to know: (1) the seam's name and shape as you want it (proposed
+`slabs?(state, ctx, fight, body): number[]`, the ids of the blocks that carry a part); (2) addPart is a
+circle (`radiusL`): the square target is the box reader's, yours or the contract's: say whose; (3) that a
+weapon's hit on the part reaches `struck` with the block's id.
+
+#### The hook, when a sha of mine is handed to you
+roles.ts: `Marksman: marksman(frame, [..., slagFusedGroove(), followHerThrough(), fixedAngles()])`,
+`Bombardier: bombardier(frame, [..., crossfire(), trampleTheBuds(), snagTheChain()])` (with `frame` where B7
+is answered so); roles-table.test.ts and roles-wired.test.ts as the weapons' helper's lines say;
+tests/sound/owed.json falls in your hooking rev. I touch none of the three.
+
+#### Not yours (named to the lead)
+- B6, the knight carried and held safe: the contract's and the rider's.
+- The frame's half of B1 (index.ts `damage`): J's.
+- Numbers the cards write with no name in the data (the Courtier's arch mouth 0.5 L, 0.25 s, 1.0 L behind
+  her; the Arbiter's step between bearings; its Fan's 180 degrees, which `marksman.fan.angle_deg` holds as
+  40 for every land): the data's agent, through the lead. A part that needs one waits behind `namedOrNull`.
+
+
 ## SIGNS B: the sounds of the nine signatures, REV c9ed4e23, handed in for t36 (2026-12-03 5:43 PM MT)
 
 REV: c9ed4e23361da207251bd77c458bb05769b3dd92 on `agent/signs-b` = the merge of main fc03d98d (e93fd339)
