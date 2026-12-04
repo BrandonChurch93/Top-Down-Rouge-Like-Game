@@ -8,9 +8,8 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, levelId, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, waveDamageMult } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
-import { landMult } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -689,26 +688,11 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
 }
 
 /**
- * What the damage of a wave enemy is multiplied by on this level (O737; BALANCE.md l.254: "lands 4 to 8 carry
- * one extra factor each ... Lands 1 to 3 are 1 in every row"; l.258 `wave_dmg_land_mult`, "Damage of wave
- * enemies, levels 1 to 9"; l.261 `lord_wave_dmg_land_mult`, "Damage of wave enemies in the lord level"). The
- * lord level is the level a lord fights on, as its length has it.
- * STAND-IN (the lead's rulings of Dec 3, 2026, 5:05 PM and 5:12 PM MT): the one function of the wave's
- * factor is to stand in one shared place, where the rider's classDamage (a body's touch, a hazard with no
- * raw: src/sim/rider/index.ts, waveDamageMult) and this file read it; a module imports no other module, so
- * until the contract holds it this is the enemies' own copy, read from the same two rows of the data. To
- * undo: call the shared one in rawOf.
- */
-export function waveLandFactor(state: State, ctx: Ctx): number {
-  const ref = state.meta.level;
-  const lord = ctx.data.level(levelId(ref)).fights.some((f) => f.row.lord === true);
-  return landMult(lord ? 'lord_wave_dmg_land_mult' : 'wave_dmg_land_mult', ref.land);
-}
-
-/**
  * The damage of a class on this level before armour (Hazard.raw): the class's number of land 1, level 1
  * (BALANCE.md l.83 to l.86) times the level's and the land's damage steps, times the land's factor on the
- * damage of the wave's enemies (waveLandFactor).
+ * damage of the wave's enemies (O737; BALANCE.md l.254 to l.261), which is read in ONE place, the contract's
+ * waveDamageMult (src/sim/contract/data.ts; the lead's rulings of Dec 3, 2026, 5:05 PM and 5:27 PM MT): the
+ * rider's classDamage and this line call it.
  * PICK (BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps level_dmg_step
  * and land_dmg_step and the land's factor of l.258 and l.261.
  * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every hazard the module lays by this
@@ -717,7 +701,7 @@ export function waveLandFactor(state: State, ctx: Ctx): number {
  */
 function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
   const { land, level } = state.meta.level;
-  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveLandFactor(state, ctx);
+  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveDamageMult(state, ctx);
 }
 
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
