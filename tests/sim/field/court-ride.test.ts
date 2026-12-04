@@ -32,7 +32,7 @@ describe('a ride of the first Walled Courtyard level on the real modules', () =>
   });
 
   for (const seed of BED_SEEDS) {
-    it(`seed ${seed}: a minute with no throw; at every tick the state's solids are pillars of the yard, class 'pillar', Small in size, at the plan's places`, () => {
+    it(`seed ${seed}: a minute with no throw; at every tick the state's solids are pillars of the yard, class 'pillar', Small in size, at the plan's places, and the yard's walls`, () => {
       const courtStart: RunStart = { ...start, level: levelId({ land: 1, level: FIRST_COURT }) };
       const sim = createSim(courtStart, seed, 'computer', buildModules());
       const state = sim.state;
@@ -44,6 +44,7 @@ describe('a ride of the first Walled Courtyard level on the real modules', () =>
       const cap = ticksOf(RIDE_S);
       let steps = 0;
       let seen = 0;
+      let walls = 0;
       let thrown: string | null = null;
       while (state.run.end === null && steps < cap) {
         let inputs: InputBody[];
@@ -57,6 +58,8 @@ describe('a ride of the first Walled Courtyard level on the real modules', () =>
         steps += 1;
         for (const s of solidsOf(state)) {
           if (s.class === 'barrier') continue;
+          // The yard's walls, which the field lays past the bounds (./map-walls.test.ts).
+          if (s.class === 'wall' || s.class === 'gate') { walls += 1; continue; }
           seen += 1;
           expect(s.class).toBe('pillar');
           expect(s.shape).toEqual({ kind: 'circle', x: places[s.id]!.x, y: places[s.id]!.y, r });
@@ -66,6 +69,7 @@ describe('a ride of the first Walled Courtyard level on the real modules', () =>
       // The whole minute was ridden, or the run came to a named end before it.
       expect(steps === cap || state.run.end !== null).toBe(true);
       expect(seen).toBeGreaterThan(0);
+      expect(walls).toBeGreaterThan(0);
     });
   }
 });

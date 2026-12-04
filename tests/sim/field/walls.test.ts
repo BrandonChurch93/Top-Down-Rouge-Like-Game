@@ -123,7 +123,8 @@ describe('a breakable on a Walled Courtyard is laid inside the walls and off the
       // In the widest of the plan's windows the grown rectangle lies whole inside the yard.
       expect(hw + PROP_R).toBeLessThan(COURT_HALF);
       expect(hh + PROP_R).toBeLessThan(COURT_HALF);
-      const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO);
+      // The yard's walls are solids too (./map-walls.test.ts): the pillars are the rest.
+      const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO).filter((s) => s.class !== 'wall' && s.class !== 'gate');
       expect(pillars.length).toBe(settingNumber('courtyard_pillar_count'));
       lay(f, settingNumber('courtyard_pillar_count'), (p) => {
         const onX = Math.abs(Math.abs(p.pos.x) - hw) <= tol && Math.abs(p.pos.y) <= hh + tol;

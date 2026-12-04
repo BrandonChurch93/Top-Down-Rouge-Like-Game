@@ -35,6 +35,12 @@ async function built(text: string): Promise<number> {
 const from = (module: string): string => JSON.stringify(join(DATA, module));
 const use = (names: string, module: string): string => `import { ${names} } from ${from(module)};\nconsole.log(${names});\n`;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+// The two that build a page with the bundler and weigh it.
+const BUILDS_A_PAGE_MS = 120_000;
+
 describe('the modules of src/data', () => {
   it('index.ts gives every name of every module, and each is the module\'s own value', () => {
     const modules = readdirSync(DATA).filter((n) => n.endsWith('.ts') && n !== 'index.ts');
@@ -52,7 +58,7 @@ describe('the modules of src/data', () => {
     for (const [name, value] of Object.entries(settingsModule)) expect((whole as Record<string, unknown>)[name]).toBe(value);
     for (const [name, value] of Object.entries(viewsModule)) expect((whole as Record<string, unknown>)[name]).toBe(value);
     expect(whole.settingNumber).toBe(settingsModule.settingNumber);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('settingNumber alone carries settings.json and no other data file, from index.ts as from ./settings', async () => {
     const viaIndex = await built(use('settingNumber', 'index'));
@@ -63,10 +69,10 @@ describe('the modules of src/data', () => {
     expect(viaIndex).toBeLessThan(bytes('settings.json'));
     expect(withText).toBeGreaterThan(viaIndex);
     expect(withText).toBeLessThan(bytes('settings.json') + bytes('text.json'));
-  }, 120_000);
+  }, BUILDS_A_PAGE_MS);
 
   it('a name of ./views carries no settings.json', async () => {
     const views = await built(use('bossTimesS', 'index'));
     expect(views).toBeLessThan(bytes('views.json'));
-  }, 120_000);
+  }, BUILDS_A_PAGE_MS);
 });

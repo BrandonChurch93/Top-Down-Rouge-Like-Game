@@ -3,7 +3,7 @@
 // where its flock forms. Pure parts, with no state of their own: the director's events call them from the
 // stampede's turn once this file is wired in (after T21). The flock's lane, tell, band and flight are the
 // enemies' (src/sim/enemies/crow.ts); the director gives the bodies their places and their heading.
-import type { DataId, SimData, Vec } from '../contract/index';
+import type { Bounds, DataId, SimData, Vec } from '../contract/index';
 import type { LevelData } from '../contract/index';
 
 /** The role of the body of the event in the rosters. */
@@ -91,6 +91,15 @@ export interface SweepPlan {
   dir: Vec;
   /** A place a body, rank after rank from the head: the whole of every body `out` past the edge. */
   places: Vec[];
+  /**
+   * Where the crossing leaves each body, in the places' order: the flock as it formed, moved along its
+   * heading until its hindmost rank stands as far past the far edge as its head row stood before the near
+   * one (l.118, "0.40 s after crossing, harmless and outside the screen"; the manager's reading BUILD-41A 4
+   * (a) of Dec 4, 2026: "the whole group past the far view edge as locked and inside the walls at the
+   * crossing's end"). The enemies' hand flies it so from the lane it locks (crow.ts, Lane.fly);
+   * tests/sim/director/crossing.test.ts holds the two equal.
+   */
+  ends: Vec[];
 }
 
 /**
@@ -109,12 +118,65 @@ export function planSweep(view: { x: number; y: number; w: number; h: number }, 
   const side = Math.min(Math.max(want, 0 - room), room);
   const columns = Math.max(1, Math.floor(width / (2 * r)));
   const places: Vec[] = [];
+  const ends: Vec[] = [];
+  // The crossing's length: over the view, the head row's start and the hindmost rank's end each `out` and a
+  // radius past an edge, and the flock's own depth.
+  const fly = 2 * halfAlong + 2 * (out + r) + Math.floor(Math.max(size - 1, 0) / columns) * 2 * r;
   for (let i = 0; i < size; i++) {
     const across = side + (i % columns + 1 / 2) * (width / columns) - width / 2;
     const along = 0 - halfAlong - out - r - Math.floor(i / columns) * 2 * r;
     places.push({ x: view.x + dir.x * along - dir.y * across, y: view.y + dir.y * along + dir.x * across });
+    ends.push({ x: view.x + dir.x * (along + fly) - dir.y * across, y: view.y + dir.y * (along + fly) + dir.x * across });
   }
-  return { dir: { x: dir.x, y: dir.y }, places };
+  return { dir: { x: dir.x, y: dir.y }, places, ends };
+}
+
+/**
+ * How far a crossing is slid across itself to lie inside a level's walls, or null when no slide does it
+ * (the manager's reading BUILD-41A 4 (a) of Dec 4, 2026: "On a Bridge a lane along its length has both ends
+ * inside at every place, so the featured event of levels 5 and 8 is not lost"; a lane through a rider who
+ * rides along a parapet has a part of its width past the wall). `points` are the middles of its bodies of
+ * radius `r` at both ends of the crossing; `across` is the unit vector across its heading. The answer is in
+ * L along `across`, nought when every point is strictly inside already.
+ * PICK (the reading names no measure of it): the least slide that brings every body inside, and a body's
+ * radius more, so that the body nearest the wall stands a radius clear of its face, as an ambush's moved
+ * place does (index.ts, ambushAtWalls). To undo: `return null` below, and such an edge is passed over.
+ */
+export function slideInside(points: readonly Vec[], across: Vec, r: number, walls: Bounds | null | undefined): number | null {
+  if (walls === null || walls === undefined) return 0;
+  // The slides that leave every body touching no wall: from `least` to `most`.
+  let least = -Infinity;
+  let most = Infinity;
+  let touches = false;
+  const hold = (at: number, rate: number, lo: number | null, hi: number | null): void => {
+    for (const [face, sign] of [[lo, 1], [hi, -1]] as const) {
+      if (face === null) continue;
+      // Inside when sign * (at + slide * rate - face) > r.
+      const need = r - sign * (at - face);
+      if (need >= 0) touches = true;
+      const way = sign * rate;
+      if (way === 0) {
+        if (need >= 0) least = Infinity;
+      } else if (way > 0) least = Math.max(least, need / way);
+      else most = Math.min(most, need / way);
+    }
+  };
+  for (const p of points) {
+    hold(p.x, across.x, walls.x0, walls.x1);
+    hold(p.y, across.y, walls.y0, walls.y1);
+  }
+  if (!touches) return 0;
+  if (!(least <= most)) return null;
+  // The side the slide goes to is the one the walls ask; a radius clear where there is the room.
+  if (least >= 0) return Math.min(least + r, (least + most) / 2);
+  if (most <= 0) return Math.max(most - r, (least + most) / 2);
+  return null;
+}
+
+/** A plan slid across its heading by `slide` L (slideInside). */
+function slid(plan: SweepPlan, slide: number): SweepPlan {
+  const move = (p: Vec): Vec => ({ x: p.x - plan.dir.y * slide, y: p.y + plan.dir.x * slide });
+  return slide === 0 ? plan : { dir: plan.dir, places: plan.places.map(move), ends: plan.ends.map(move) };
 }
 
 /**
@@ -124,13 +186,26 @@ export function planSweep(view: { x: number; y: number; w: number; h: number }, 
  * event window").
  * PICK (ENEMIES-behaviours.md l.114 gives "the middle of a crowd" no measure): a place is crowded when a
  * body's circle overlaps a place of the flock.
+ * An edge with a place that is not `legal` is passed over as a crowded one is (the walls' seam: on a level
+ * with walls the caller says which place lies strictly inside them, BALANCE-feel.md l.398 and l.332: a
+ * flock formed past a wall would never come in), and so is an edge with an end that is not: a crossing is
+ * told only where both its ends lie inside the walls (the lead's word (e) of Dec 4, 2026, 12:18 AM MT; the
+ * manager's BUILD-41A 4 (a)), else the next edge in order. With no word of it every place is legal.
+ * Where the caller names the `walls`, a plan with a place or an end past one is first slid across its
+ * heading to lie inside them (slideInside): the rider at a parapet is still crossed along it.
  */
 export function pickSweep(
   view: { x: number; y: number; w: number; h: number }, rider: Vec, first: number, size: number, r: number, out: number, width: number,
   crowd: readonly { pos: Vec; radius: number }[],
+  legal: (place: Vec) => boolean = () => true,
+  walls?: Bounds | null,
 ): SweepPlan | null {
   for (let i = 0; i < SWEEP_EDGES.length; i++) {
-    const plan = planSweep(view, rider, SWEEP_EDGES[(first + i) % SWEEP_EDGES.length]!, size, r, out, width);
+    const drawn = planSweep(view, rider, SWEEP_EDGES[(first + i) % SWEEP_EDGES.length]!, size, r, out, width);
+    const slide = slideInside([...drawn.places, ...drawn.ends], { x: 0 - drawn.dir.y, y: drawn.dir.x }, r, walls);
+    if (slide === null) continue;
+    const plan = slid(drawn, slide);
+    if (!plan.places.every(legal) || !plan.ends.every(legal)) continue;
     const crowded = plan.places.some((p) => crowd.some((b) => {
       const dx = b.pos.x - p.x;
       const dy = b.pos.y - p.y;
