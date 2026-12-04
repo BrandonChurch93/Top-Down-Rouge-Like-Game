@@ -1014,7 +1014,7 @@ The lead's order of 11:03 PM MT (point 4). J's hole (the manager's BUILD-30, 3; 
 
 The older section above, "The flip of Hazard.shape to HazardShape, by owner" (11:38 AM MT, 459 lines in 63 files on a tree before t34), keeps its words on WHO must test the hole (the rider's hit, the painter, the boss that lays it; every other reader fills); its counts and line numbers are of that older tree and are replaced by this table.
 
-MEASURED on `agent/contract-flip-probe`, a branch that is NEVER handed in (the contract's hand-in `21b424b9` over the landed main `43ae4af6`, the flip, the contract's own nine mended), Dec 4, 2026, 1:38 AM MT, `npx tsc --noEmit -p .`: 579 errors in 87 files (the same counts as on the scratch union with trial/t37 at 12:12 AM MT), none of them the contract's (the flip alone prints nine more, the contract's own: 2 in `clip.ts`, 3 in `tests/sim/contract`, 4 in `tests/sim/integration`, mended on the branch).
+MEASURED on `agent/contract-flip-probe`, a branch that is NEVER handed in (the contract's hand-in `21b424b9` over the landed main `43ae4af6`, the flip, the contract's own nine mended), Dec 4, 2026, 1:37 AM MT, `npx tsc --noEmit -p .`: 579 errors in 87 files (the same counts as on the scratch union with trial/t37 at 12:12 AM MT), none of them the contract's (the flip alone prints nine more, the contract's own: 2 in `clip.ts`, 3 in `tests/sim/contract`, 4 in `tests/sim/integration`, mended on the branch).
 
 | Folder | Errors | Owner |
 |---|---|---|
