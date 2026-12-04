@@ -15,9 +15,9 @@
 // Each ride has its red control: the same ride with no body linked, where no snap is said.
 // HIS RULING (the lead's mail of Dec 4, 3:40 AM MT, on the map's row O1009: "YES, your pick: no second ask, on the
 // sound's side"): a body that says the snap of its links and falls on the one tick is heard once. The module
-// says the snap and then the fall (src/sim/enemies/index.ts, `dies` l.648 and `kill` l.2036), and the cue has a
-// line for each; the fall of a body that said its snap on that tick asks for the cue no second time
-// (src/sound/signals.ts, src/sound/pairing.ts). A fall on a later tick than a snap is a second sound.
+// says the snap and then the fall (src/sim/enemies/index.ts on main cdde0066, `dies` l.677 and `kill` l.2058),
+// and the cue has a line for each; the fall of a body that said its snap on that tick asks for the cue no second
+// time (src/sound/signals.ts, src/sound/pairing.ts). A fall on a later tick than a snap is a second sound.
 // Every number is read from the data by its key.
 import { describe, expect, it, vi } from 'vitest';
 import { cueCounts, cuesOf, newMemory, signalsOf } from '../../src/sound/index';

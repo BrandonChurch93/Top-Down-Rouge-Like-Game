@@ -1,6 +1,76 @@
 # Report of core_math_builder (newest on top)
 
-## SOUND 22, in work while t38 runs: not handed in (Dec 4, 2026; written 3:10 AM MT, the rows of OWED 48 added 3:28 AM MT)
+## SOUND 22 and SOUND 23, handed in for t39 (Dec 4, 2026; written 4:47 AM MT)
+
+One branch, one sha, two revs, each in commits of its own: SOUND 22 (the cuts c239292b, the rides of O738 and
+O605 2c4ada71, the acted rides and owed.json fd948c49) and SOUND 23 (O1009: red first b8488c14, the mend
+3a9a7dec). The code is measured on fd948c49; the handed sha adds over it this report and one comment of
+tests/sound/links.test.ts (the two senders' lines as the landed main has them), after which tsc and that file
+were run again.
+
+### SOUND 23, the map's row O1009 (HIS RULING, the lead's mail of 3:40 AM MT: "YES, your pick: no second ask, on the sound's side, red first, a rev of its own for t39")
+
+- THE TWO SENDERS that ask for E087 on one tick, by file and line on main cdde0066, both the enemies' module's,
+  in one call of `enemies.kill`: (1) src/sim/enemies/index.ts l.677, in `dies`: `ctx.emit({ type: 'enemyBeat',
+  ..., beat: 'linksSnap' })`, said when a body other than itself is still linked to the falling body; (2)
+  src/sim/enemies/index.ts l.2058, in `kill`: `ctx.emit({ type: 'enemyKilled', ... })`, the fall. The cue has a
+  line for each for the four elites: `enemyBeat <body>|linksSnap` and `enemyKilled.body <body>`
+  (src/data/sound-triggers.json, E087, fourteen lines by HIS RULING of Dec 3, 4:05 PM MT). The module is as its
+  words say (the snap, then the fall); neither sender is at fault. The six regular bearers have no snap line, so
+  their fall asked once before and asks once now.
+- THE MEND, on the sound's side: src/sound/signals.ts keeps the tick of a body's snap in the memory
+  (`SoundMemory.snapped`) and sends the fall of a body that said its snap on that same tick as the snap's second
+  half (`Signal.after`, src/sound/triggers.ts); src/sound/pairing.ts, `cuesOf`: a second half asks for no cue
+  its first half asked for. No cue's id is typed: it holds for any cue keyed at both. A fall on a later tick
+  than a snap is a sound of its own. Built as HIS RULING, no PICK.
+- RED FIRST, MEASURED on b8488c14 at 3:53 AM MT: tests/sound/links.test.ts 1 failed, 9 passed (the Witch's fall
+  asked a second time). GREEN on 3a9a7dec at 3:54 AM MT: 10 passed; printed: the Witch linked at tick 97 until
+  307, felled at 97, E087 asked for once (by the snap), counted once by `cueCounts`; the bound, the Captain in
+  the real module: his link cut at tick 185 (until 319), felled at 186: E087 asked for at 185 by the snap and at
+  186 by the fall, counted twice.
+- MEASURED, the WHOLE run with SOUND 23 on a never-pushed scratch a8d006f9 (origin/trial/t38 aeaaa6a4 with
+  agent/sound 3a9a7dec and the acts), niced and ALONE, 3:55:36 to 4:19:10 AM MT: `npm test` exit 0, 867 files,
+  12,886 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (1,389.96 s); build exit 0; tsc exit 0. No counted
+  ride of the tree moved by it (no file of another's went red).
+
+### The hand-in's measures
+
+- MEASURED, the WHOLE run on fd948c49 (agent/sound with the landed main cdde0066 merged: t38's 20f1bbd5 and the
+  manager's BUILD-43 to 45), in the main clone on its own node_modules, niced and ALONE (nothing beside it on my
+  machine), 4:21:56 to 4:45:14 AM MT: `npm test` exit 0, 867 files of 867, 12,886 passed, 0 failed, 6 expected
+  fail, 52 skipped, 9 todo (1,376.62 s); `npm run build` exit 0 (dist: 3,493 files, 100,185,916 bytes);
+  `npx tsc --noEmit` exit 0. The landed main alone, STATED from the lead's mail of 4:10 AM MT: 865 files,
+  12,867 passed. Mine holds 2 files more (tests/sound/cuts.test.ts, tests/sound/links.test.ts).
+- MEASURED before it on the merge, 4:21 AM MT: tsc exit 0; the quick list 15 files, 126 passed, 0 failed; the
+  acted rides: 38 rides of 19 acts, 38 ask for their cue.
+- tests/sound/owed.json by the sound's own tool on the landed merge (`SOUND_OWED_WRITE=1 npx vitest run
+  tests/sound/owed.test.ts`): 83 lines in 45 lists (main's) to 74 in 40; fallen: B130, B295, B296, B358, B359,
+  B566, B633, B650, B666. The file is byte for byte the scratch's (MEASURED by diff).
+- MEASURED, the WHOLE run of SOUND 22 with O738 and O605 and without SOUND 23, on the never-pushed scratch
+  7437b71d, niced and ALONE, 3:28:52 to 3:52:10 AM MT: `npm test` exit 0, 867 files, 12,885 passed, 0 failed, 6
+  expected fail, 52 skipped, 9 todo (1,374.87 s); build exit 0; tsc exit 0.
+- PICKS: 33 marked in src/sound and tests/sound, 2 of them new since SOUND 21 (tests/sound/gen/cuts-gen.ts
+  `CUT_AT`; src/sound/engine.ts, the oldest voice is the one cut). SOUND 23 adds none.
+- src/data/MANIFEST.json: not moved. One made file is new: src/sound/cuts.json (2 rows).
+
+### Still open
+
+- The Huntsman's own L078 line (the map's row O758) has no sender, MEASURED by rg over src/sim on the landed
+  tree: `copyStep` is sent at one place, src/sim/enemies/glamour.ts l.409, for a carrier of `GLAMOUR_CARRIERS`
+  (l.45: the Gloam Hound, the Will-o'-Wisp, the Glamour Changeling); the Huntsman's card names his copy and step
+  as a wait of the elites' own (src/sim/enemies/elites/cards.ts l.1171, "the Fae Glamour copy and step (l.439 to
+  l.441)"). The line sounds on the day the elites' hand sends the word for his body; nothing of the sound's.
+- src/sound/pairing-ahead.json is remade by the tool (`SOUND_PAIRING_WRITE=1`) on a tree that holds the data's
+  DV35 (37eecbdb, handed in for t39: STATED, the data's mail of 4:19 AM MT): the map's rows O868 and O881.
+- Stay in owed.json, none the sound's to lower: no sender for B114, B007, B008, B430, B439, U004, B010; B093
+  and B171 with DV35; B261 and B590, which no ride of the game as played reaches.
+- O605's two other lines: W045 at `the_wild_hunt|land` beside W077 (not in the ruling, not touched); ends.ts and
+  triggers.ts do not read the data's views (the map's O217).
+- Seen once, cause UNKNOWN: `git fetch -q origin` in the scratch worktree printed "Segmentation fault (core
+  dumped)" at 3:52 AM MT; the refs had come (read back), no core file was left in either tree, and the same
+  fetch in the main clone ran clean.
+
+## SOUND 22 as it was in work while t38 ran (Dec 4, 2026; written 3:10 AM MT, the rows of OWED 48 added 3:28 AM MT; handed in above)
 
 ### What it holds
 
