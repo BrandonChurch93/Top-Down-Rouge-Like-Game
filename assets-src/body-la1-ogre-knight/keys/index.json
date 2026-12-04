@@ -7,110 +7,110 @@
  },
  "keys": {
   "move-1": {
-   "sheet": "original/t2_move.png",
-   "sheetSha256": "ad5d131ea4a81726d10b804eb8832a975becdaf3a22a9d60212728af6229956a",
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
    "sheetBox": [
-    353,
-    253,
-    616,
-    549
+    331,
+    236,
+    625,
+    547
    ],
-   "factor": 1.66084,
+   "factor": 1.51757,
    "box": [
-    303,
-    108,
-    437,
-    492
+    322,
+    128,
+    446,
+    472
    ],
    "setBy": "stance"
   },
   "move-2": {
-   "sheet": "original/t2_move.png",
-   "sheetSha256": "ad5d131ea4a81726d10b804eb8832a975becdaf3a22a9d60212728af6229956a",
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
    "sheetBox": [
-    669,
-    273,
-    930,
-    544
+    635,
+    235,
+    931,
+    547
    ],
-   "factor": 1.66084,
+   "factor": 1.51757,
    "box": [
-    342,
-    150,
-    433,
-    450
+    324,
+    127,
+    449,
+    473
    ],
    "setBy": "stance"
   },
   "move-3": {
-   "sheet": "original/t2_move.png",
-   "sheetSha256": "ad5d131ea4a81726d10b804eb8832a975becdaf3a22a9d60212728af6229956a",
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
    "sheetBox": [
-    976,
-    223,
-    1222,
-    543
+    948,
+    235,
+    1233,
+    544
    ],
-   "factor": 1.66084,
+   "factor": 1.51757,
    "box": [
-    332,
-    69,
-    409,
-    531
+    364,
+    131,
+    433,
+    469
    ],
    "setBy": "stance"
   },
   "move-4": {
-   "sheet": "original/t2_move.png",
-   "sheetSha256": "ad5d131ea4a81726d10b804eb8832a975becdaf3a22a9d60212728af6229956a",
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
    "sheetBox": [
-    1273,
-    246,
-    1540,
-    545
+    1234,
+    236,
+    1537,
+    547
    ],
-   "factor": 1.66084,
+   "factor": 1.51757,
    "box": [
-    304,
-    103,
-    443,
-    497
+    315,
+    128,
+    460,
+    472
    ],
    "setBy": "stance"
   },
   "move-5": {
-   "sheet": "original/t2_move.png",
-   "sheetSha256": "ad5d131ea4a81726d10b804eb8832a975becdaf3a22a9d60212728af6229956a",
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
    "sheetBox": [
-    1584,
-    265,
-    1851,
-    545
+    1549,
+    235,
+    1847,
+    547
    ],
-   "factor": 1.66084,
+   "factor": 1.51757,
    "box": [
-    326,
-    135,
-    443,
-    465
+    335,
+    127,
+    452,
+    473
    ],
    "setBy": "stance"
   },
   "move-6": {
-   "sheet": "original/t2_move.png",
-   "sheetSha256": "ad5d131ea4a81726d10b804eb8832a975becdaf3a22a9d60212728af6229956a",
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
    "sheetBox": [
-    1907,
-    212,
-    2156,
-    543
+    1857,
+    235,
+    2153,
+    547
    ],
-   "factor": 1.66084,
+   "factor": 1.51757,
    "box": [
-    336,
-    50,
-    414,
-    550
+    364,
+    127,
+    449,
+    473
    ],
    "setBy": "stance"
   },
