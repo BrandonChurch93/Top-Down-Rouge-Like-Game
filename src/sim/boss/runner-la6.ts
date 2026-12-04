@@ -39,6 +39,7 @@
 //   numbers the card writes with no name. They wait no more: the data names them since its DV16 (main
 //   4d7e88cd). On a data set that holds none of a name the Rider never turns.
 import type { BossFight, Ctx, Json, State, Tick } from '../contract/index';
+import { sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -165,11 +166,19 @@ export function moltenTrail(): Signature<RunnerSeams> {
        * `runner.trail_gold_cap`. The fight's gold is the role's count (RunnerOwn.spilt, land 1 gold), the
        * same the role's spill holds to the cap: the answer and the role's spill agree.
        */
-      cooled(state, ctx, fight, _body, at) {
+      cooled(state, ctx, fight, body, at) {
         const coins = ctx.data.number('tithe_rider.trail_puddle.coins');
         const gold = coins * ctx.data.number('coin');
         if (!(coins > 0) || runnerOwn(fight).spilt + gold > ctx.data.number('runner.trail_gold_cap')) return { coins: 0 };
-        moltenTrailOwn(fight).puddles.push({ x: at.x + 0, y: at.y + 0, at: state.clock.tick, laid: coins, coins: [], looked: false, swept: 0 });
+        // "bright coin-cooling chime; signature or counter moment: Molten Trail and Greed Turn" (the cue
+        // B267); the card, l.158: "each molten puddle visibly hardens with a bright chime into a gold coin
+        // pickup ... puddles cool to dull grey slag instead of coins".
+        // PICK (the cue is one chime, and a trail's puddles harden on one tick): one chime a trail, said for
+        // its first puddle that hardens into coins; a puddle that cools to slag chimes nothing.
+        // To undo: the condition.
+        const tick = state.clock.tick;
+        if (!moltenTrailOwn(fight).puddles.some((p) => p.at === tick)) sayMoment(ctx, body, 'B267');
+        moltenTrailOwn(fight).puddles.push({ x: at.x + 0, y: at.y + 0, at: tick, laid: coins, coins: [], looked: false, swept: 0 });
         return { coins };
       },
 
@@ -180,12 +189,15 @@ export function moltenTrail(): Signature<RunnerSeams> {
        * "It never takes away a tell"): the attack under way is played out and the Rider skids on the first
        * tick it flees after it.
        */
-      shies(state, ctx, fight) {
+      shies(state, ctx, fight, body) {
         watch(state, ctx, fight);
         const own = moltenTrailOwn(fight);
         if (!own.heard) return null;
         own.heard = false;
         own.turned = runnerOwn(fight).loop;
+        // "angry rein yank and skid; signature or counter moment: Molten Trail and Greed Turn" (the cue
+        // B268): the tick the Rider skids.
+        sayMoment(ctx, body, 'B268');
         return { openS: ctx.data.number('tithe_rider.greed_stagger_s'), coins: 0 };
       },
     },

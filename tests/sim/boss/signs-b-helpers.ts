@@ -11,9 +11,9 @@
 // hands the fixture a stand-in for that name, taken from another number of the data: it proves the rule, not
 // the value. The value's own test is marked todo until the name stands. No number of the game is typed here.
 import { it } from 'vitest';
-import { levels, rosters } from '../../../src/data/index';
+import { SOUND_KEY_JOIN, levels, rosters, soundTriggers } from '../../../src/data/index';
 import { addEnemy, buildData, makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { LevelId, Modules, SimData } from '../../../src/sim/contract/index';
+import type { LevelId, Modules, SimData, SimEvent } from '../../../src/sim/contract/index';
 import type { Frame, Role, RoleKit, RoleName } from '../../../src/sim/boss/role';
 import { bodyOfBehaviour, catalogueId } from './helpers';
 import { HEALTH, rawOfClass, wayOutByTrying } from './role-helpers';
@@ -144,4 +144,31 @@ export function turns(f: { ctx: { ticks(s: number): number }; data: { number(nam
     if (turned > limit) throw new Error('a loop of the test never came to its end');
     return true;
   };
+}
+
+/** What the sounds' tests read of a fixture: what was said, and the fight's body. */
+type Said = { ctx: { events: SimEvent[] }; body: { id: number; body: string } };
+
+/** The ticks on which the fight's body said a moment of its own (a `bossBeat` under its number and its data id), oldest first. */
+export function saidAt(f: Said, moment: string): number[] {
+  const out: number[] = [];
+  for (const e of f.ctx.events) {
+    if (e.type === 'bossBeat' && e.id === f.body.id && e.body === f.body.body && e.moment === moment) out.push(e.tick);
+  }
+  return out;
+}
+
+/** The tells the fight's body said under a name with no hazard (an `attackBeat`, `hazard: -1`), oldest first, each whole. */
+export function bareTells(f: Said, attack: string): SimEvent[] {
+  return f.ctx.events.filter((e) => e.type === 'attackBeat' && e.id === f.body.id && e.attack === attack && e.beat === 'tell' && e.hazard < 0);
+}
+
+/**
+ * True where the data's sound triggers ask for a cue by this event of the fixture's body: `rest` is what
+ * follows the body in the line's key (a moment; an attack's name and its beat).
+ */
+export function cueAsks(f: Said, cue: string, trigger: 'bossBeat' | 'attackBeat', ...rest: string[]): boolean {
+  const lines = (soundTriggers.cues as Record<string, { key: string; trigger: string }[]>)[cue] ?? [];
+  const key = [f.body.body, ...rest].join(SOUND_KEY_JOIN);
+  return lines.some((l) => l.trigger === trigger && l.key === key);
 }

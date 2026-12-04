@@ -76,8 +76,9 @@
 //   data names them since its DV16 (main 4d7e88cd). On a data set with no `align_s` or no `reform_s` the rings
 //   never swing and the square never turns; with no `post_clear_L` no post waits for the knight to clear it.
 import { cos, hypot } from '../../core/math';
-import type { AnyShape, BossFight, BossRing, Bounds, Ctx, Json, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, BossRing, Bounds, Ctx, Enemy, Json, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 import { leftOf, rightOf, solidGap, solidsOf } from '../contract/index';
+import { sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -494,6 +495,11 @@ function solidsIn(state: State, ctx: Ctx, ring: BossRing): readonly Solid[] {
 }
 
 /** Break the Square, for the Warlord's role: `warlord(frame, [breakTheSquare()])`. */
+/** The astrolabe's rings turn: the first tick of a stretch between two alignments (the cue B393; the PICK at `begin`). */
+function turning(ctx: Ctx, body: Enemy): void {
+  sayMoment(ctx, body, 'B393');
+}
+
 export function breakTheSquare(): Signature<WarlordSeams> {
   return {
     land: 8,
@@ -506,7 +512,17 @@ export function breakTheSquare(): Signature<WarlordSeams> {
        * the fight's first tick, so the rings first begin to swing one such time after it, and then from
        * each swing's first tick to the next's.
        */
-      begin(state, ctx, fight) {
+      begin(state, ctx, fight, body) {
+        // "astrolabe_tick ... while it stands or paces between alignments: the three rings turning, the
+        // clock of Break the Square. PROPOSAL: a loop" (the cue B393; the data holds it as a sound played
+        // once, `loop` "one-shot").
+        // PICK (the cue names a stretch of time and the data no loop for it): it is said once on the first
+        // tick of each stretch between two alignments: here, as the astrolabe's clock starts, and at `tick`
+        // on the tick the rings stand in line. Played once it ticks at the stretch's start; should the
+        // data make it a loop, this is the loop's start and the alignment's chime (B394) its end. Off with
+        // the astrolabe (a data set that names no time of the swing or of the re-form).
+        // To undo: the two calls.
+        if (namedOrNull(ctx.data, 'hierarch.align_s') !== null && namedOrNull(ctx.data, 'hierarch.reform_s') !== null) turning(ctx, body);
         // Addendum 014, rule 1: the standard's place, found here once, at the ring's lock, and never again.
         const ring = fight.ring;
         const place = ring === null ? null : standardPlace(ctx, ring, solidsIn(state, ctx, ring), state.field.bounds ?? null);
@@ -593,14 +609,26 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           if (own.align === null && tick >= own.next) {
             own.align = { from: tick, until: tick + ctx.ticks(alignS) };
             own.next = tick + ctx.ticks(ctx.data.number('hierarch.align_every_s'));
+            // "astrolabe_align_chime ... every 5.0 s, while the three rings swing into one line over 1.0 s"
+            // (the cue B394): the first tick of the swing.
+            sayMoment(ctx, body, 'B394');
           }
           if (own.align !== null && tick >= own.align.until) {
             own.align = null;
+            // The rings stand in line: the next stretch between alignments begins (the cue B393, at `begin`).
+            turning(ctx, body);
             const to = place === null ? own.open : awaySides(place, rider, own.open)[0]!;
             if (place !== null && own.formed && to !== own.open && !inLiveMark(state, place, half, to)) {
               own.open = to;
               own.turns += 1;
               own.reform = tick + ctx.ticks(reformS);
+              // "square_reform_stamp ... right after each alignment chime, while the guards on their posts
+              // turn the square (0.6 s)" (the cue B395).
+              // PICK (the cue's "each alignment" against l.173, a square that "never turns between
+              // alignments" and keeps its side where the side away lies in a live mark, and against a
+              // fight with no square): the stamp is the guards' turn, so it is said where the square
+              // turns and at no alignment that turns nothing. To undo: the call, moved out of this branch.
+              sayMoment(ctx, body, 'B395');
             }
           }
         }
@@ -628,6 +656,11 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           own.through = false;
           own.owed = true;
           own.broke = role.loop;
+          // "square_break_clatter; signature or counter moment: Break the Square" (the cue B397).
+          // PICK (the breaking and the Hierarch's stand may lie apart: a Mace Reave under way is played
+          // out first, l.171): it is said on the tick the square breaks and the guards give up their
+          // posts, not at the stand. To undo: say it in `staggers`.
+          sayMoment(ctx, body, 'B397');
         }
         // The guards' seam: each living guard carries its post of this tick; a broken square leaves none.
         laySeam(state, own.posts);

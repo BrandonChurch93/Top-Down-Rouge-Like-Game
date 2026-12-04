@@ -40,12 +40,16 @@
 //   already running when it came onto the inner rail plays out as it was marked, and it tips after it.
 import type { BossFight, Ctx, Json, Vec } from '../contract/index';
 import { CLOCKWISE, leftOf, rightOf } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { angleTo, dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Ring, Signature } from './role';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
 export const RAILS_KEY = 'runner.la8';
+
+/** The signature's name on its card (l.197), and the name its tell is said under. */
+const NAME = 'Rails';
 
 /** The compass points, and so the spokes and the quarters of a circle: no measure of the game. */
 const POINTS = 4;
@@ -76,6 +80,8 @@ export type RailsOwn = {
   glint: Leg | null;
   /** The strides it has ridden on the inner rail in this visit (l.199); nought on every other rail and off them. */
   visit: number;
+  /** True from the tick the role was told it tips in this visit until the visit's end. */
+  up: boolean;
 };
 
 export function railsOwn(fight: BossFight): RailsOwn {
@@ -256,6 +262,7 @@ function leave(own: RailsOwn): void {
   own.leg = null;
   own.glint = null;
   own.visit = 0;
+  own.up = false;
 }
 
 /** True while it rides the inner rail within the card's time of a visit (l.199). */
@@ -268,11 +275,11 @@ export function rails(): Signature<RunnerSeams> {
   return {
     land: 8,
     role: 'Runner',
-    name: 'Rails',
+    name: NAME,
     key: RAILS_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: RailsOwn & Record<string, Json> = { on: false, leg: null, glint: null, visit: 0 };
+        const own: RailsOwn & Record<string, Json> = { on: false, leg: null, glint: null, visit: 0, up: false };
         laySignOwn(fight, RAILS_KEY, own);
       },
 
@@ -315,7 +322,7 @@ export function rails(): Signature<RunnerSeams> {
        * `chariot.glint_s` at that tick's stride; a leg shorter than that is lit as it is entered. The branch
        * is chosen then, against where the knight is then, and never again ("the glint never lies").
        */
-      stride(state, ctx, fight, _body, from, stride) {
+      stride(state, ctx, fight, body, from, stride) {
         const own = railsOwn(fight);
         const numbers = railsOf(ctx);
         const ring = fight.ring;
@@ -356,6 +363,7 @@ export function rails(): Signature<RunnerSeams> {
           const next: Leg = own.glint ?? away(end, rider, branchesAt(leg, end.point));
           // A visit to the inner rail begins and ends at a junction (l.199 "a visit").
           own.visit = 0;
+          own.up = false;
           p = { x: end.x, y: end.y };
           left = Math.max(0, left - way);
           leg = next;
@@ -367,13 +375,25 @@ export function rails(): Signature<RunnerSeams> {
         if (own.glint === null && leftOn(ring, numbers, leg, p) <= stride * ctx.ticks(numbers.glintS)) {
           const end = endOf(ring, numbers, leg);
           own.glint = away(end, rider, branchesAt(leg, end.point));
+          // "junction_glint; warning (tell) of Rails" (the cue B404): the tick the glint is lit. The glint is
+          // no hazard, so the tell is said here, with no hazard and no class (it hurts nothing), at the
+          // junction it runs from.
+          sayBeat(ctx, body, NAME, 'none', 'tell', end);
         }
         return { x: p.x + 0, y: p.y + 0, head: head + 0, turn: leg.rail === 'spoke' ? from.turn : leg.way, wall: false };
       },
 
       /** Happens (l.199): tipped up on one wheel, open, while it rides the inner rail, up to `chariot.tilt_open_s` a visit. */
-      tips(_state, ctx, fight) {
-        return tipped(ctx, railsOwn(fight));
+      tips(_state, ctx, fight, body) {
+        const own = railsOwn(fight);
+        const up = tipped(ctx, own);
+        // "chariot_tilt_screech ... key pose 2 of Rails: it reaches the inner curve and the outer wheel
+        // lifts" (the cue B406): the first tick of a visit the role is told it tips. The role asks while
+        // it flees with no attack under way, so a chariot that came onto the inner rail in a tell screeches
+        // when the wheel lifts, after it, and one whose time ran out in the tell not at all.
+        if (up && !own.up) sayMoment(ctx, body, 'B406');
+        own.up = up;
+        return up;
       },
 
       /**
