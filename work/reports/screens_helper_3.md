@@ -2,7 +2,359 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## PAINT: THE TREATMENTS SEEN ON THE PAGES (Dec 3, 2026, 11:57 AM MT)
+## ROWOF'S STAND-IN FACE, HOLD(WORD), AND THE GLYPH ROWS (Dec 3, 2026, 1:50 PM MT)
+
+Three things, in the order they were asked. Heads: `agent/screens-3` 34a2dcbae (a merge of origin/agent/screens
+1bce5be3a that changed no file: `git diff 0e6a0eeca 34a2dcbae` is empty), code on 0e6a0eeca; holds origin/main
+3717e06c0. The glyph rows alone are `agent/screens-3-glyph` 6d75453ac, one commit on 2c7b2bee.
+
+### 1. GLYPH ROWS (6d75453ac; the lead's ruling of 1:31 PM MT)
+
+- `src/ui/kit-register.ts`: a by_code row of kind `glyph` is read whole (`Glyph` in `ByCode`; its strokes, line end
+  and line join by name) and is no fault; `codeFaultOf` has an arm for it and faults a glyph whose strokes are not
+  runs the painter can draw. No expect of the three tests was loosened.
+- `src/ui/icon-strokes.ts`: `glyphRuns`, `glyphStrokes`, `laidIn`. `src/ui/paint.ts`: `stroked()` reads the
+  register's glyph row first and draws it with the row's end and join.
+- `tests/ui/paint-glyph.test.ts`: 6 tests, two of them red controls (a glyph that cannot be drawn is left out and
+  said by name, and a row of a kind no painter draws still faults; with no such row a made-up icon is not drawn by
+  strokes, and a picture of the same name comes first).
+- MEASURED on 6d75453ac: quick list 130 files, 1,469 tests: 1,467 passed, 0 failed, 2 skipped; tsc 0; build 0
+  (3,183 files); hostcheck PASS. MEASURED against WORLD 10's register (85bc7e17): 5 of its 6 by_code rows are held
+  whole; the one fault was bar.fill.gold with no gloss_strength, which is the kit's painter's row (STATED by the
+  lead: given in c6f21ca8).
+
+### 2. ROWOF'S STAND-IN FACE (344399ae1; the lead's YES of 1:31 PM MT, his ruling of 8:56 AM: no fallback)
+
+The rule as built, in `rowOf` of `src/ui/kit-register.ts`:
+- a state the part's row names: that named row, and null when the register does not hold it (the plain plate);
+- a state of the styles (the names under `states` of src/data/ui/styles.json, read by name): the part's own row,
+  drawn with that state's look;
+- any other state: null, the stand-in. It was the part's own picture before.
+
+MEASURED over the 3,129 carried layout files (once, at about 1:43 PM MT, on the tree that became 344399ae1; not
+run again on 0e6a0eeca): no (part, state) pair falls into "any other state", so no carried
+screen changes its drawing; 2,943 elements in 13 states of the styles keep their own picture. The only tests that
+changed are mine and used made-up states: tests/ui/paint-kit.test.ts and tests/ui/paint-states.test.ts.
+
+### 3. HOLD(WORD) ON THE PAINTER (0e6a0eeca; the screens agent's ask of 1:24 PM MT, for K1's M12.8 check)
+
+THE SEAM, as asked: the kit gives `hold(word: 'run' | 'menus'): Promise<void>`. The app calls
+`committedKit().hold?.('run')` where `world.begin` is called and `.hold?.('menus')` where `world.end` is. Those
+calls are the screens agent's, in src/app/game.ts; NOT BUILT by me and not measured in the app.
+
+What it does:
+- `heldIn(register, word)` in kit-register.ts names the pictures of a time: outside a ride every picture; in a
+  ride every picture but those that only rows with `hold: "menus"` read. A picture that a row of another word
+  reads too stays. A row with no `hold` stays (Q8: "a row with no `hold` read as "run" is fine by me").
+- `run` unloads the menus-only pictures (pixi's `Assets.unload`, which destroys the texture's source); `menus`
+  loads them again. The promise settles when that is done. Calls follow one another and follow `kit.ready`, so a
+  call made before the kit is ready, or two in a row, end as the last word says; a call that failed does not stop
+  the ones after it.
+- While a picture is away its part is the stand-in (the plain plate), the same as a missing piece.
+- A painter must not keep a sprite of a destroyed texture: `Kit.watch(redraw)` is called before anything is
+  unloaded and after anything is loaded, and `ScreenPainter` draws what it last showed again; `destroy()` ends
+  the watching.
+- `hold` and `watch` are optional on `Kit`, so the literal kits of the tests still compile. `kitOf(register, io)`
+  takes the loader (`KitIo`) so a test can count loads and unloads; in node it is null and nothing is loaded.
+
+WHERE THE WORD IS READ: from the register's rows (public/assets/ui/kit/register.json `parts[].hold`), which are the
+files this painter loads; not from pack.json `sheets[].hold`. If K1's check counts by pack.json and the two ever
+disagree, the check would see it; whether they agree on KIT 7 is UNKNOWN to me (not on main yet).
+
+MEASURED on 0e6a0eeca:
+- the committed register on this branch: 74 rows, 0 with a word; 67 pictures, 0 let go in a ride. So on main as it
+  stands `hold('run')` frees nothing; it works when KIT 7's words land.
+- tests/ui/paint-hold.test.ts, 9 tests passed: the rows read whole; in and out of a ride; RED CONTROL (no row of
+  hold menus, a ride lets nothing go); exactly the menus-only pictures unloaded once and loaded again, the others
+  never touched; order of calls; a picture that failed to load is asked again and is no fault once loaded; a
+  painter holds no sprite of a picture when it is destroyed.
+- in a browser on a WebGL canvas (`node tests/ui/stills/hold-check.mjs`, not a test; it gives every second picture
+  row the word "menus" itself, since the committed register has none): 43 rows drawn, 21 given "menus"; 67
+  pictures, 16 let go in a ride. gl.deleteTexture counted 16 when the ride began and 16 again in a second ride, 0
+  when the menus came back; menus-only pictures held in the ride 0; pictures held 51 in the ride, 67 after;
+  sprites on the stage 43 before, 26 in the ride, 43 after; kit faults 0; page faults 0. SEEN: the still after the
+  second ride (out/work/hold/after.png) shows all 43 pictures drawn again.
+- quick list: 138 files, 1,530 tests: 1,528 passed, 0 failed, 2 skipped; tsc 0; build 0 (3,234 files, 82,587,988
+  bytes); hostcheck PASS. No whole `npm test` was run.
+
+MEASURED on WORLD 10's register (85bc7e17, not on main), for the kit's painter: 125 rows of hold run, 57 of menus;
+171 files, 54 menus-only, none read by both. One thing to look at there: the run row `pips` names the menus rows
+`pips.dot.empty` and `pips.dot.filled` for its states "dot empty" and "dot filled", so in a ride those two would be
+stand-ins. The menus-only set also holds scroll.track, scroll.thumb, button.danger, chip, icon.tick, field.text and
+bar.groove.track; whether a screen opened inside a ride (pause, settings, a confirm) draws them is NOT MEASURED.
+
+NOT DONE: the two calls in game.ts (the screens agent's); the count on the real register of KIT 7 once it is on
+main; a screen opened inside a ride measured for stand-ins; R68's still of the xp bar; the shaped well fill.
+
+## LINE BREAKS, STEP 2: AFTER THE CALL (Dec 3, 2026, 1:08 PM MT)
+
+WHO CUT THE CALL: the screens agent (G), in his compose.ts, on agent/screens 86bd35c99 (his mail of 12:57 PM MT).
+The seam changed once on the way, his pick (12:48 PM MT), because about 30 test files hold a word's `text` equal
+to the words given: `text` stays the words as given, always; the lines ride beside it as `told?: readonly
+string[]` (the breaker's list, absent where it gives null). The painter (`layingOf` in src/ui/paint.ts) draws
+`told.join('\n')` unwrapped where `told` is there, else wraps `text` as before. A word with a code mark is not told.
+
+MEASURED on 77eebbac5 (code; holds agent/screens 86bd35c99 and origin/main 470a8a74), the same two commands as
+step 1 (`node tests/ui/breaks/page-lines.mjs`, then `tests/ui/breaks/record-lines.py` without `--fixture`):
+- files 3,129; words drawn by the page 56,794; on two lines or more by either 3,758.
+- BREAK OTHERWISE: 3 (before the call: 1,156 on 36 screens). The three are the words beside an icon, which the
+  breaker does not tell (the record's tool does not know that room): resume_panel 2 (upright phone), teach_captions
+  1 (sideways phone, 150%). Each has the same count of lines as the record, broken at another word. UNKNOWN which
+  is right: the record's proof of resume_panel draws no icon there.
+- words drawn with their lines told: 25,852.
+- told and wider than the room on the canvas: 18 (15 by the canvas's width alone). Each is one line, over by less
+  than a pixel of the window before its trailing letter spacing (the most: buy_confirm's title, 969.68 px in 969
+  px, with 0.72 px of spacing); the painter draws such a word smaller by its old rule, here by at most 0.15%.
+  NOT CURED, no tolerance built: a rule for it would be a PICK and is not asked.
+
+SEEN (stills by `node tests/ui/stills/screens3.mjs buy_confirm resume_panel abandon_confirm`, 234 made):
+- abandon_confirm, upright phone, beside the proof research/round7/compose/gallery/abandon_confirm/
+  abandon_upright_phone.webp: "You keep 266 gold. / No survival or clear bonuses.", as the proof.
+- buy_confirm, upright phone: the title "BUY TOURNEY CHAMPION?" on one line; "Bought once. / Charges reset for
+  each new run."; "You can refund this in Upgrades / at any time.": each as the fixture's row.
+Not looked at: the other 33 screens, the iPad and the sideways phone.
+
+THE COST (G's ask of 12:48 PM MT): MEASURED on the fixture's 1,434 rows, each new to the breaker: 572 ms before,
+284 to 335 ms after (about 0.2 ms a word); a row asked again: 2 to 8 microseconds. The cut: a line's measure in
+em is kept by the face (own-words.ts `lineEm`: the same words are measured at every size and room), and the
+answers kept are 16,384 (were 4,096). Same answers: the fixture's test holds every row.
+
+MEASURED on 77eebbac5 (1:04 to 1:07 PM MT): quick list 134 files; 1,504 tests: 1,502 passed, 0 failed, 2
+skipped; tsc 0; build 0 (3,234 files, 82,584,894 bytes); hostcheck PASS. No whole npm test run by me.
+On 62463c9bf (handed to G before the call) the quick list had 2 failed of 1,486, both tests/ui/piece.test.ts
+timed out at 5,000 ms under load, passed alone; G gave those walks 60 s of patience in 86bd35c99.
+
+OPEN:
+- QUESTION, my pick: `src/ui/line-break-rules.json` (the record's 13 little words and its one sentence key) is
+  made from the record by `record-lines.py --fixture`, not typed; it belongs in src/data, made by the data's
+  maker. Until then it stays where it is.
+- LINE_HEIGHT stands in both own-words.ts and compose.ts (G's and mine agree; one should read the other).
+- Letter spacing: drawn by the canvas's `letterSpacing`; not compared pixel for pixel with the proof's CSS.
+- `hl` words' colour is not drawn by the painter.
+
+## LINE BREAKS, STEP 2: THE PORT (Dec 3, 2026, 12:48 PM MT)
+
+The lead's ruling of 12:14 PM MT, step 2: "YES, yours, in a new file of your own, src/ui/line-break.ts. The
+proof: the record's lines of every such string as a fixture made once by a command named in the fixture's head
+(the record's tool run on the layouts, its output committed), every row equal on the page, and a red control.
+The call in compose.ts is the screens agent's file: it cuts the call, or gives you the word for that one line
+by mail; name which in your report."
+
+**The call: G cuts it himself** (his mail of 12:24 PM MT): `const told = linesTold(el, file, words)`;
+`text: told !== null ? told.join('\n') : words`, `told: true` where told. I edited nothing of compose.ts.
+
+### A correction to step 1's count
+
+**1,156 of the 56,347 words drawn break otherwise, on 36 screens; not 1,196 on 37** (MEASURED on e1a31b4fe).
+The error was my measure's, not the page's: a word beside an icon I had read at its whole box, while the
+painter wraps it in the room its icon leaves (paint.ts `beside`, beside.ts `wordsRoom`). page-lines now reads
+that room. The icon cases are 3, not 40 (resume_panel 2, teach_captions 1); title leaves the list, main_menu
+holds 12 words, not 22. The same run draws the letter spacing G's 462eab7b1 gives, which moved a few counts:
+`sentence` 1,146 (the same count, other breaks 1,131; the record a line more 11; the page a line more 4: three
+of them the title BUY TOURNEY CHAMPION? of buy_confirm, which the canvas now wrapped at its letter spacing and
+the record holds on one line), `hl` 6, `dot` 1, icon 3. The count below step 1's head is of 8152164a5 and stays
+as it was written; this paragraph is the count that stands.
+
+### What e1a31b4fe holds
+
+- `src/ui/line-break.ts` (new, mine): `linesTold(el, file, said): string[] | null`, a port of
+  research/round7/compose/dk/measure.py l.184 to l.790 (`_wrap_ends`, `_glue` with the lone-word-above ruling,
+  `_lay` with the separator dot of P2C-61 (g), `sentence_break`, `_sentence_lines`, `ends_little`,
+  `_name_cuts`, `_whole_hyphens`, `_trials`, `_turn`, `_even`, `_even_ways`, `by_sentence` with the marked
+  key and the line more, `line_cap`, `broken`, `_broken` for `sentence`, `hl` and `dot`) and of compose.py's
+  path to it (text_html l.936: a word wraps where its `lines` is over one or it grows under a Text size over
+  1; the room l.1374: the box less its pad, a plate's inset on a control, a stepper's arrows; glue_last
+  l.808 to l.846: `pair_last_word`, `sentence_first`, `separator_dot_rule`, the line cap by the box's height,
+  the answer refused where its words are not the text's). Pure: no clock, no window, no pixi. Null at its
+  first line for a word the file sets on one line; null while the widths' table has not come; null beside an
+  icon or a padlock (the record's tool does not know that room, compose.py l.1392, and hands a browser the
+  words as they are; the painter wraps them in the room its icon leaves, as before). Answers are kept in a Map
+  by what the breaker reads, cleared at 4,096 entries. `linesFallen` (the breaker alone) is exported for the
+  proof's control; `catalogueNames()` for the proof of the names.
+- No word and no number of the game typed: the rules are `src/data/ui/rules.json`, the styles
+  `src/data/ui/styles.json`; the names (dk/strings.py `names`) are read from `src/data` as the record reads
+  the plan (every table of the catalogue with an id column and a name column after it, the lands' headings,
+  the relics, the mutation stages' `card.mutation.<id>.name`); the two lists the record's code holds in itself
+  (dk/measure.py `LITTLE`, the thirteen little words a line does not end on; the keys of dk/strings.py
+  `sentence_lines()`, one key) are `src/ui/line-break-rules.json`, MADE by `record-lines.py --fixture` from
+  the record's own module, never typed. The role names of compose.py l.26 (`PAD_ROLES`) are typed: they are
+  names of the layouts' schema, not words of the game.
+- `src/ui/own-words.ts` (mine): exports `lineMeasure(style, weight?, tracking_em?)`, `clean`, `over`,
+  `breaks`, `WJ`, `NBSP`, `LINE_HEIGHT`; `faceOf` takes an element's own weight and tracking.
+- `tests/ui/breaks/record-lines.json` (the fixture, 1,434 rows, 512 kB): made by the command in its head,
+  `node tests/ui/breaks/page-lines.mjs && DK_COMPOSE=/tmp/rec DK_REPO=$PWD python3
+  tests/ui/breaks/record-lines.py --fixture`. A row for every set of what the breaker reads (the element's
+  keys, its box's width and height, the shape, the Text size, the words) that the record or the page sets on
+  two lines or more: 1,434 rows for 3,737 elements; 606 rows carry `differs` (the page broke them otherwise
+  before the port). Its head holds the record's file and that file's last commit on main
+  (c34ab15285159d5930d16f4d644e962367c5043d), and the count of names the record reads (424; 391 of two words
+  or more; 47 with a hyphen between letters).
+- `tests/ui/line-break.test.ts` (9 tests): every row of the fixture equal to the lines told; the lines hold
+  the text's letters in order and nothing else but a separator dot fewer; null until the table has come; null
+  for a word on one line; null beside an icon; the names counted equal to the record's three counts; the two
+  made lists made, not typed; RED CONTROL: a row whose first line gives its last word to the second is told
+  from the lines told, and the breaker alone (`linesFallen`) gives other lines than the record on rows that
+  differ.
+- `src/ui/paint.ts`: `layingOf(item)`: a word with `told` is not wrapped by the canvas (the line ends in its
+  text are its lines); `tracking` is drawn as letter spacing, px = tracking x sizePx, on the word and on the
+  copies of its treatment; the spacing after a line's last letter is counted to the line's width for the fit
+  and the place, as a browser counts it (dk/measure.py `width`) and the canvas does not.
+  `tests/ui/paint-treatment.test.ts` 22 tests (2 new).
+- `tests/ui/breaks/page-lines.entry.ts`, `record-lines.py`: the measure reads the painter's room beside an
+  icon, waits for the widths' table, matches a word to its element by its letters (a told word carries line
+  ends and may lack a dot), counts the told words and those the canvas finds wider than their room.
+
+MEASURED on e1a31b4fe, this machine, ended 12:47 PM MT: the quick list 131 files, 1,483 tests: 1,483 passed,
+0 failed, 2 skipped (1,485 in all); tsc 0; build 0 (3,183 files, 79,233,821 bytes); hostcheck PASS. No whole
+`npm test`. The first run of the port against the fixture had 3 rows of 1,470 other than the record (the
+three names with a hyphen: my reading of the catalogue gave 56 names, the table's own id being the row's key
+and not a cell); cured, then 0.
+
+NOT YET, on e1a31b4fe: no line of the page is told (the call is not cut), so the page still breaks 1,156
+words otherwise. The measure after the call is the next section above this one.
+
+UNKNOWN: the three words beside an icon (resume_panel's unreadable run's reason line on the upright phone,
+twice; teach_captions' pane foot on the sideways phone at 150%): the record's tool gives no lines for them,
+and the proof of resume_panel (gallery/resume_panel/incompatible_upright_phone.webp, SEEN) draws that reason
+on the plate without the icon, in two lines as the record's `sentence` gives them.
+
+## LINE BREAKS, STEP 1: THE MEASURE (Dec 3, 2026, 12:22 PM MT)
+
+The lead's ruling of 12:14 PM MT, step 1: on every string of the carried layouts, the lines the record's own
+tool gives beside the lines the page gives today; how many break otherwise, and on which screens.
+
+MEASURED with the files 8152164a5 holds (both runs ended by 12:21 PM MT, this machine's clock; the two
+commands are in the head of `tests/ui/breaks/record-lines.py`):
+
+- 3,093 files; 77,480 elements with words; 56,347 words drawn by the page (G's own count), every one of them
+  answered to by an element (0 not), 3,700 of them on two lines or more.
+- **1,196 of the 56,347 words drawn break otherwise**, on 37 screens. At Text size 100% alone: 390, on 31
+  screens. They are 131 different strings (405 different element-and-lines on a screen).
+- By shape and Text size: computer 97, 86, 152 (100%, 125%, 150%); iPad 98, 89, 116; sideways phone 73, 58,
+  82; upright phone 122, 129, 94.
+- By the record's rule that made the lines: `sentence` (rules.json `sentence_first`, with `sentence_even`
+  and `pair_last_word`) 1,149: the same count of lines with other breaks 1,131, a line more by the record 17,
+  a line more by the page 1. An icon beside the words 40 (below). `hl` 6 (found_banner: the weapon's name
+  alone on the last line). `dot` 1 (world_map: the separator dot gives way to a line end).
+
+The screens, each with its count:
+
+- codex_bestiary 127: the same count, other breaks 120, more lines by the record 7
+- evolve_fuse_choice 93: the same count, other breaks 93
+- buy_confirm 89: the same count, other breaks 89
+- level_up 88: the same count, other breaks 88
+- settings 78: the same count, other breaks 77, more lines by the record 1
+- store 75: the same count, other breaks 75
+- upgrades 66: the same count, other breaks 66
+- import_save 58: the same count, other breaks 58
+- codex_achievements 48: the same count, other breaks 48
+- resume_panel 43: the same count, other breaks 37, more lines by the record 6
+- banish_confirm 41: the same count, other breaks 41
+- save_notices 36: the same count, other breaks 30, more lines by the record 6
+- refund_confirm 33: the same count, other breaks 31, more lines by the record 2
+- controller_lost 25: the same count, other breaks 25
+- land_rules 25: the same count, other breaks 25
+- codex_armoury 22: the same count, other breaks 22
+- main_menu 22: the same count, other breaks 12, more lines by the record 10
+- delete_save 21: the same count, other breaks 21
+- teach_captions 21: the same count, other breaks 21
+- chest 20: the same count, other breaks 20
+- fusion 19: the same count, other breaks 19
+- evolution 17: the same count, other breaks 17
+- land_view 16: the same count, other breaks 15, more lines by the record 1
+- abandon_confirm 15: the same count, other breaks 12, more lines by the record 3
+- leave_prompt 14: the same count, other breaks 14
+- stable 13: the same count, other breaks 13
+- end_run_confirm 12: the same count, other breaks 11, more lines by the record 1
+- restart_confirm 12: the same count, other breaks 11, more lines by the record 1
+- pause 10: the same count, other breaks 10
+- outfitter 8: the same count, other breaks 8
+- found_banner 6: more lines by the record 6
+- victory 6: more lines by the record 3, the same count, other breaks 3
+- defeat 4: the same count, other breaks 3, more lines by the record 1
+- title 4: more lines by the record 4
+- world_map 4: the same count, other breaks 3, more lines by the record 1
+- kit_swatch 3: the same count, other breaks 2, more lines by the page 1
+- remap_keys 2: the same count, other breaks 2
+
+How it is measured. The page: `tests/ui/breaks/page-lines.mjs` composes every file in its own shape's window
+in a browser (compose.ts as the app calls it) and breaks each word with the canvas and the painter's own
+style of it (`CanvasTextMetrics.measureText`, the kit's face loaded). The record:
+`tests/ui/breaks/record-lines.py` runs research/round7/compose/dk/measure.py as it is (read out of git into
+/tmp/rec, with the record's rules.json, styles.json and fonts; nothing of research/ checked out or edited)
+on each element, by compose.py's own path (text_html l.931-939, glue_last l.801-846, the room l.1373-1392).
+A word of the page and an element are one where the words, the room, the size and the lines agree; lines are
+compared word by word. 58,848 elements were compared (some stand for one drawn word together: an element not
+drawn that has the words, room and size of one that is); 18,626 elements are not drawn as words; 6 hidden.
+
+SEEN, one proof: gallery/abandon_confirm/abandon_and_ride_upright_phone.webp reads "You keep 266 gold." /
+"No survival or clear bonuses.", the lines my run of the record's tool gives; the page gives "You keep 266
+gold. No survival or clear" / "bonuses.". G's own find (level_up, "Sharpens every weapon" / "you carry.") is
+among the 1,196.
+
+THE 40 WITH AN ICON are no rule of the breaker: with an icon beside the words the record's tool hands the
+browser the words as they are and the browser wraps them in what the icon leaves; the page wraps them at the
+whole room (paint.ts `word`, `wordWrapWidth` the item's rect). On resume_panel 14, main_menu 10, save_notices
+4, title 4, victory 3, settings 2, defeat 1, land_view 1, teach_captions 1. STATED: my count takes the icon
+for a square of its height and its gap, as the record's glyphs are; a wider picture would leave less. Cure:
+mine, in the painter (the room less the icon and the gap), with step 2.
+
+FOUND beside it, READ not measured: the page draws no letter spacing. The record writes
+`letter-spacing:<tracking_em>em` (compose.py l.943) for title, title_red, heading, the four button styles,
+the two tab styles and ink_tag (0.01 to 0.03 em); paint.ts and compose.ts hold no `letterSpacing`. A word of
+those styles is narrower on the page than on the proof by that much a letter. Not asked; named to G.
+
+STEP 2 (the lead: "If some differ: YES, yours"): `src/ui/line-break.ts`, a port of `broken`; the fixture is
+the record's lines of every such string, made by the command above; every row equal on the page; a red
+control. The call in compose.ts is G's: asked of G by mail which of the two (G cuts it, or gives me the word
+for that line).
+
+## PAINT: THE ONE-COLOUR TREATMENTS' SHADOW; THE LINE OF 1.2 SEEN (Dec 3, 2026, 12:11 PM MT)
+
+Head b5a968ddc holds origin/agent/screens fe418fb6 (G's `LINE_HEIGHT` 1.2 and `unit` on a word's item) and
+origin/main (0 commits ahead at 12:07 PM MT).
+
+MEASURED on b5a968ddc (12:08 to 12:10 PM MT), the quick list: 129 files; 1,466 tests: 1,464 passed, 0 failed,
+2 skipped; tsc clean; build 0 (3,183 files, 79,232,954 bytes); hostcheck PASS. No whole npm test.
+
+What it holds:
+
+- `src/ui/treatment.ts`: `layoutShadowOf(css)` reads a shadow whose lengths are px (`shadowOf` stays em);
+  `treatmentShadow(name)` gives the shadow of a row with no `fill` that writes `shadow`, else null. Of the
+  styles' twelve one-colour rows eight write one (badge_gold, cyan, danger, dim, disabled, gold_plain, good,
+  light); the four inks write none.
+- `src/ui/paint.ts`: `softOf(shadow, unit)` (one sum for the em shadow of a dressed word's base and this one);
+  `word` casts the row's shadow at the item's `unit` (compose.py l.1513, `text-shadow`: px of the layout, not
+  of the window), with padding so its soft edge is not cut. The canvas counts a shadow's reach to its width
+  (CanvasTextMetrics `_adjustWidthForStyle`), so the word is measured before the shadow is told, the reach is
+  kept on its `LineBox` (`spare`) and taken off in the fit, in `wordPlace` and in `beside`'s group. A word
+  with no `unit` (a test's item) wears none.
+- `tests/ui/paint-treatment.test.ts`: 20 tests (3 new: the px shadow read; every one-colour row of the styles
+  that writes a shadow reads whole and no dressed row gives one; the cast at a unit and at twice the unit).
+- The look page takes `?unit=<px>` and shows the one-colour rows (`plain_<window>.png`).
+
+SEEN:
+
+- The look page at a made-up 3 px a unit against the compose tool's own CSS of the same rows, wide: the
+  letters' boxes agree to the pixel on the three rows measured (cyan, disabled, ink_good: left, top, right,
+  foot; cyan and disabled on both grounds, ink_good on the pale one alone, a dark ink not being told from
+  the dark ground), but for disabled on the pale ground, one px narrower at the right; the shadows of
+  badge_gold, cyan and danger lie alike by eye.
+- resume_panel panel, wide, against gallery/resume_panel/panel_computer.webp, after G's 1.2: the weapons'
+  names (valign top, light) stand at rows 530 to 558 and 530 to 551, the proof's at 529 to 557 and 529 to
+  550; with the line of 1 they stood three rows higher. They wear the shadow as the proof by eye.
+
+FOUND in my own look page, cured: its word ended in a space where a row has no stroke, and the canvas counts
+that space to the line, so a centred word stood half a space left. No screen's word ends so by the binders I
+know; UNKNOWN for a live value that ends in a space.
+
+NOT DONE: the line breaks by the record's rules (rules.json `sentence_first`, `sentence_even`,
+`pair_last_word`; research/round7/compose/dk/measure.py `broken`, l.214 to 790, with the catalogue's names
+and the little words): the page breaks where the canvas does. G's pick is that I take it; mine too, as a new
+file of mine beside own-words.ts, compose telling the lines in the word's text. Not begun: the lead rules who.
+UNKNOWN still: the hud proof's three 42 px words three px above the page.
+
+## PAINT: THE TREATMENTS SEEN ON THE PAGES (Dec 3, 2026, 11:55 AM MT)
 
 G's field landed (agent/screens c596ab75, `treatment?: string` on a word's item); the cast is dropped
 (36fb62e1a). Head holds origin/agent/screens 23a0ef6a and origin/main d6a3d888d.
