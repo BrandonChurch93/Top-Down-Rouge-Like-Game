@@ -601,6 +601,10 @@ try {
         if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${l.tick} was not reached (${got.end})`); break; }
         const at0 = await w.page.evaluate(() => window.effectsDev.riderNow());
         let laid = null;
+        // THE BARE STILL IS SHOWN ITS TICK A SECOND TIME TOO, with nothing laid (flashHere of no word): the scene's shake loses a tick's part at every showing
+        // (src/scenes/level/model.ts, traumaNow), so a pair of stills of which one alone was shown twice differs by the shake over the whole picture, MEASURED
+        // Dec 4, 2026 on the wide window's tick 3151 and the upright phone's 4351; with it the two stills of a pair differ by what was laid and by nothing else.
+        if (bare) await w.page.evaluate(() => window.effectsDev.flashHere([]));
         if (!bare) laid = l.what === 'pulse'
           ? { radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), pushed: await w.page.evaluate(() => window.effectsDev.pulsed()) }
           : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
@@ -615,6 +619,38 @@ try {
         }
       }
       writeFileSync(at(`${OUT}/keys-${name}${bare ? '-bare' : ''}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, by: bare ? 'nothing laid' : 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen', stills: said }, null, 1) + '\n');
+      await w.context.close();
+    }
+  }
+  // --film 2400:frost3+pulse:240: A FEW SECONDS OF THE BUILT GAME AT ITS OWN SPEED with the built keys (BUILD-55 point 5), one picture a tick from the tick
+  // named for as many ticks as named, as <out>/film-<window>/NNNN.png (the caller sets them to a film at the rules' ticks a second; no film is committed).
+  // The page shows the scene the frost line's breath of the stage named on the first tick and again every period of that stage (the data's, its first number,
+  // in ticks), and the steel line's pulse once, one second in (its cooldown of the data is longer than the film). Nothing of it is of a ride; the bodies are not moved.
+  if (typeof a.film === 'string') {
+    const [t0, what, n] = a.film.split(':');
+    const from = Number(t0), frames = Number(n), whats = what.split('+');
+    const data = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
+    const hz = data.sim_step_hz.value;
+    const stageOf = { frost1: 'mutation_frost_frost_breath', frost2: 'mutation_frost_rime_horns', frost3: 'mutation_frost_winter_crown' };
+    const frost = whats.find((x) => stageOf[x]);
+    const every = frost ? Math.round(data[stageOf[frost]].value[0] * hz) : 0;
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const dir = `${OUT}/film-${name}`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const laid = [];
+      for (let i = 0; i < frames; i++) {
+        const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from + i]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${from + i} was not reached (${got.end})`); break; }
+        if (frost && i % every === 0) { await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[frost]]); laid.push({ tick: from + i, what: frost }); }
+        if (whats.includes('pulse') && i === hz) { await w.page.evaluate(() => window.effectsDev.pulseHere()); laid.push({ tick: from + i, what: 'pulse' }); }
+        const url = await w.page.evaluate(() => { window.effectsDev.show(0); return window.effectsDev.png(0); });
+        writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
+      }
+      writeFileSync(at(`${OUT}/film-${name}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, window: name, width: w.width, height: w.height, fromTick: from, frames, perSecond: hz, laid, by: 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen' }, null, 1) + '\n');
+      console.log(`effects still: ${dir}: ${frames} frames, one a tick, from tick ${from}; laid ${laid.map((l) => `${l.what}@${l.tick}`).join(', ')}`);
       await w.context.close();
     }
   }
