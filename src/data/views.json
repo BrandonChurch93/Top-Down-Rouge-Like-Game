@@ -6528,6 +6528,26 @@
       }
     }
   },
+  "lineBreakRules": {
+    "little": [
+      "a",
+      "an",
+      "and",
+      "at",
+      "but",
+      "by",
+      "for",
+      "in",
+      "of",
+      "on",
+      "or",
+      "the",
+      "to"
+    ],
+    "sentenceKeys": [
+      "run.teach.first_chest"
+    ]
+  },
   "lordFights": {
     "file": "game-plan/ENEMIES-lords.md",
     "lords": {
