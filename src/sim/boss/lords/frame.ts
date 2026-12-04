@@ -519,9 +519,18 @@ export function sinkProps(c: CardCtx, goes: (prop: LordProp) => boolean): number
   return sank;
 }
 
-/** How many helpers of his live. */
+/**
+ * How many helpers of his live: the state's bodies of form 'helper', as the role bosses count theirs
+ * (src/sim/boss/index.ts, liveHelpers). "Per-phase live caps below include any helper subspawn, but never
+ * ordinary waves" (l.41): a helper's child is born a helper by the enemies' module (ENEMIES-behaviours.md
+ * l.699, "including anything those helpers spawn") and the lord did not call it, so his own list does not
+ * know it until his next step (tendHelpers); the state does. One fight stands at a time, so every helper of
+ * the state is of this lord's fight.
+ */
 export function helpersAlive(c: CardCtx): number {
-  return c.own.helpers.length;
+  let live = 0;
+  for (const e of c.state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
+  return live;
 }
 
 /**
@@ -543,7 +552,7 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
   let called = 0;
   for (const pos of places) {
-    if (own.helpers.length >= helpers.cap) break;
+    if (helpersAlive(c) >= helpers.cap) break;
     const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId, form: 'helper', pos: { ...pos }, hpMult, hp: null, slot: -1 });
     // "Outside that window helpers never attack, deal contact damage or block the rider's escape" (l.41).
     e.contact = false;
@@ -1357,6 +1366,20 @@ function closeWindow(c: CardCtx): void {
 /** Each tick: a helper that died or whose life ran out leaves the list; in the window one is let go. */
 function tendHelpers(c: CardCtx): void {
   const { state, ctx, own, kit } = c;
+  // A helper's child is a helper of this fight (l.41, "include any helper subspawn"; ENEMIES-behaviours.md
+  // l.699): the lord takes it into his list on his first step after its birth, so that it is held, removed
+  // and counted as the helpers he called.
+  // PICK (l.41 names the rules of "helpers" and none apart for a child: "Remove at lord_helper_lifetime_s =
+  // 9.0 s after emergence", "Outside that window helpers never attack, deal contact damage"): the child's
+  // life runs from its own emergence (Enemy.spawnTick), it deals no contact damage and it is held as a
+  // called helper is; it stands behind the called helpers in the order of the reservation. As the data
+  // stands no helper of a lord bears a child. To undo: this loop.
+  for (const e of state.enemies) {
+    if (e.form !== 'helper' || e.gone || own.helpers.some((h) => h.id === e.id)) continue;
+    own.helpers.push({ id: e.id, born: e.spawnTick });
+    e.contact = false;
+    holdHelper(c, e);
+  }
   if (own.helpers.length === 0) return;
   const tick = state.clock.tick;
   const life = ctx.ticks(kit.helperLifeS);
