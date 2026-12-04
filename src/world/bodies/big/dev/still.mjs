@@ -2,7 +2,7 @@
 // itself playing a committed replay, with the painted bodies named and their packs entered.
 //   node src/world/bodies/big/dev/still.mjs --fight 0     the packs made of assets-src/ into <out>/pack/, then the
 //                                      replay played to the fight named (0 the first, the giant's; 1 the last
-//                                      boss's) in the four windows: a still with the stand-in, one with the painted
+//                                      boss's) at the wide window: a still with the stand-in, one with the painted
 //                                      body as the scene's item says it today, one as the rules say it (the page
 //                                      hands the painter the fight's state), at the moment asked; and the strips of
 //                                      the body alone, every key, at the window's size and enlarged
@@ -11,12 +11,17 @@
 //   --moment tell:hook:0.5          the moment of the stills: the first time the fight stands in that phase with
 //                                      that attack, and how far through it (a share from 0 to 1)
 //   --nth 1                         the second time the fight stands so (0, the first, where none is given)
-//   --nth seen                      the first time the fight stands so with the whole body inside all four windows
-//                                      of config/showcase.json and under the screen's top strip with the boss's
+//   --nth seen                      the first time the fight stands so with the whole body inside every window
+//                                      drawn (the wide alone where none is named) and under the screen's top strip with the boss's
 //                                      bar (src/ui/hud-top.ts, hudTopShareOf), reckoned once, from the rules' view
 //                                      and each window's pixels, as the stills are; where there is none, the time it is
 //                                      inside the most windows, and the windows it misses are said
-//   --windows wide,ipad             only the windows named
+//   --windows wide,ipad             the windows named, in place of the wide alone. A committed replay is a ride
+//                                      of the wide window's shape: drawn in another window it is that ride's
+//                                      view cut to the window (MEASURED Dec 3, 2026: the upright phone shows 7.31 L
+//                                      across of it, where a ride begun there shows 12.23), so such a still is
+//                                      scratch under out/ and never proof of what that window shows (the lead's
+//                                      ruling of Dec 3, 2026, 5:21 PM MT: the capture agent's rides show the others)
 //   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
 //                                      before the moment's phase began, the rules telling the body (<out>/clip/)
@@ -41,7 +46,9 @@ import { openTs } from '../../../../../tools/load-ts.mjs';
 const a = args();
 const cfg = config();
 const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
-const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+/** The window a committed replay is a ride of (bots/command.ts rides it alone). */
+const RIDDEN = 'wide';
+const names = typeof a.windows === 'string' ? a.windows.split(',') : [RIDDEN];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`big still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants';
 const PAGE = '/src/world/bodies/big/dev/index.html';
@@ -196,7 +203,7 @@ try {
           const L = JSON.parse(readFileSync(at(`assets-src/${part}/part.json`), 'utf8')).size.L;
           const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${b.tick + Math.floor((b.until - b.tick) * Number(M_SHARE ?? 0.5))}`));
           if (g === null || !g.body) break;
-          const misses = ALL.filter((n) => !insideOf(g, L, cfg.windows[n].width, cfg.windows[n].height, TOP[n]));
+          const misses = names.filter((n) => !insideOf(g, L, cfg.windows[n].width, cfg.windows[n].height, TOP[n]));
           const covered = coveredOf(g, L);
           rows.push({ nth: k, step: g.step, tick: g.tick, attack: g.attack, misses, covered });
           console.log(`big still: seen: time ${k} of ${M_PHASE} ${M_ATTACK || `(${g.attack})`}: step ${g.step}, tick ${g.tick}, the body ${(g.body.x - g.view.x).toFixed(2)}, ${(g.body.y - g.view.y).toFixed(2)} L from the view's middle: ${misses.length === 0 ? 'inside all windows' : `not whole inside ${misses.join(', ')}`}${g.rider ? `; the knight ${(g.rider.x - g.body.x).toFixed(2)}, ${(g.rider.y - g.body.y).toFixed(2)} L from its feet${covered ? ', over it' : ''}` : ''}`);

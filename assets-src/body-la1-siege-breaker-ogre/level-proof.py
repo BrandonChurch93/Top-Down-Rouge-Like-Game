@@ -9,10 +9,10 @@ With no third word the pictures are the Overhead Smash's, named as they were. Wi
 `--moment strike:charge:0.62 --clip 5 --lead 2`) every picture of the still and of the clip carries the attack's
 name, so the Smash's stay beside them.
 
-  a sheet a window (JPEG, quality 92): the still with the painted Ogre told by the rules, FX7-1 beside it and the
+  a sheet of the wide window (JPEG, quality 92; no other window's still is made a proof picture, PROVED below): the still with the painted Ogre told by the rules, FX7-1 beside it and the
      approved Ogre of EN4 (passed-in/EN4-1-siege-breaker-ogre-crop.png), each at the still's own height (under one
      another at the still's own width where the window stands upright);
-  the close look (wide and upright phone): the Ogre in the still at 100 percent and at 400 percent (nearest
+  the close look (wide): the Ogre in the still at 100 percent and at 400 percent (nearest
      pixel), beside the approved Ogre cut from EN4 at the size the game draws it, at 100 and 400 percent, on
      the still's own ground;
   the three sayings: the scene's stand-in, the painted Ogre as the scene's item says it today, the painted
@@ -38,6 +38,10 @@ ATTACK = 'Overhead Smash'
 # stands far above the head at the top of the Smash).
 CLOSE, STRIP = 2.4, 2.2
 LABEL = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}
+# The one window whose stills are proof: a committed replay is a ride of the wide window's shape, and drawn in
+# another window it is that ride's view cut to the window, not what that window shows (MEASURED Dec 3, 2026; the
+# lead's ruling of 5:21 PM MT: the capture agent's rides show the iPad and the two phones).
+PROVED = 'wide'
 
 
 def save(im, what, kind='jpg'):
@@ -96,6 +100,8 @@ def main():
 
     # ---- a sheet a window ----
     for window, by in stills.items():
+        if window != PROVED:
+            continue
         f = by['rules']
         on = opened(f)
         g = ground_of(on)
@@ -116,7 +122,7 @@ def main():
         save(sheet, f'{who} in its ring {LABEL[window]} beside the approved EN4-1 Ogre and FX7-1')
 
     # ---- the close look, and the three sayings ----
-    for window in ('wide', 'phoneUpright'):
+    for window in (PROVED,):
         if window not in stills:
             continue
         by = stills[window]

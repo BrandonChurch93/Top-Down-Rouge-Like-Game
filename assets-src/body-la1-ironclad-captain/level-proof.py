@@ -5,10 +5,10 @@ clip that src/world/bodies/big/dev/still.mjs wrote under out/, and the two appro
 Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --elite enemy_la1_ironclad_captain --moment "tell:Heavy Cleave:0.9" --clip 5 --lead 1 --out <out>
      python3 assets-src/body-la1-ironclad-captain/level-proof.py <out> <approved FX7-1> [<out of a run with --moment move::<share>, his arrival> [<out of a run with --nth, whose clip is taken>]]
 
-  a sheet a window (JPEG, quality 92): the still with the painted Captain told by the rules, FX7-1 beside it and
+  a sheet of the wide window (JPEG, quality 92; no other window's still is made a proof picture, PROVED below): the still with the painted Captain told by the rules, FX7-1 beside it and
      the approved Captain of EN3 (passed-in/EN3-1-ironclad-captain-crop.png), each at the still's own height
      (under one another at the still's own width where the window stands upright);
-  the close look (wide and upright phone): the Captain in the still at 100 percent and at 400 percent (nearest
+  the close look (wide): the Captain in the still at 100 percent and at 400 percent (nearest
      pixel), beside the approved Captain cut from EN3 at the size the game draws it, at 100 and 400 percent, on
      the still's own ground;
   the three sayings: the scene's stand-in, the painted Captain as the scene's item says it today, the painted
@@ -35,6 +35,10 @@ ATTACK = 'Heavy Cleave'
 # sweeps a body's length to the side).
 CLOSE, STRIP = 2.4, 2.4
 LABEL = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}
+# The one window whose stills are proof: a committed replay is a ride of the wide window's shape, and drawn in
+# another window it is that ride's view cut to the window, not what that window shows (MEASURED Dec 3, 2026; the
+# lead's ruling of 5:21 PM MT: the capture agent's rides show the iPad and the two phones).
+PROVED = 'wide'
 
 
 def save(im, what, kind='jpg'):
@@ -91,6 +95,8 @@ def main():
 
     # ---- a sheet a window ----
     for window, by in stills.items():
+        if window != PROVED:
+            continue
         f = by['rules']
         on = opened(f)
         g = ground_of(on)
@@ -111,7 +117,7 @@ def main():
         save(sheet, f'{BODY} in the level {LABEL[window]} beside the approved EN3-1 Captain and FX7-1')
 
     # ---- the close look, and the three sayings ----
-    for window in ('wide', 'phoneUpright'):
+    for window in (PROVED,):
         if window not in stills:
             continue
         by = stills[window]
