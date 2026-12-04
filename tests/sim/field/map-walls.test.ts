@@ -8,7 +8,7 @@ import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, solidGap, solidsOf, solidsReach } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
-import { BRIDGE, WALLED_COURTYARD, boundsOf, gatesOf, heldIn, wallGap, wallsOf } from '../../../src/sim/field/maps';
+import { BRIDGE, WALLED_COURTYARD, boundsOf, gatesOf, heldIn, shapeOfLevel, wallGap, walledLevel, wallsOf } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, freePlace, solidsNear } from '../../../src/sim/field/solids';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
@@ -339,5 +339,31 @@ describe('the field\'s own readers leave the walls to the bounds', () => {
         expect(freePlace(f.state, f.ctx, past, r)).toEqual({ x: held.x, y: held.y });
       }
     }
+  });
+});
+
+describe('which levels are walled, by the level\'s number alone (walledLevel): for a reader that builds no field', () => {
+  it('on every level of every land it is the field\'s own answer: the state has bounds, and walls are laid, exactly where it says so', () => {
+    let walled = 0;
+    let open = 0;
+    for (const land of levels) {
+      for (const row of land.levels) {
+        const f = fixture(row.level, land.number);
+        const says = walledLevel(row.level);
+        expect(boundsOf(f.state, f.ctx) !== null).toBe(says);
+        expect(f.state.field.bounds !== undefined && f.state.field.bounds !== null).toBe(says);
+        expect(solidsOf(f.state).some(isWall)).toBe(says);
+        expect(shapeOfLevel(row.level)).toBe(SHAPE_OF.get(row.level));
+        if (says) walled += 1;
+        else open += 1;
+      }
+    }
+    expect(walled).toBeGreaterThan(0);
+    expect(open).toBeGreaterThan(0);
+    expect(walled + open).toBe(levels.reduce((n, land) => n + land.levels.length, 0));
+  });
+
+  it('a level the plan gives no shape is an error, not an open field', () => {
+    expect(() => walledLevel(0)).toThrow();
   });
 });

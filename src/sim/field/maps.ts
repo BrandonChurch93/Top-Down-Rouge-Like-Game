@@ -29,11 +29,26 @@ const MAP_SHAPE: ReadonlyMap<number, string> = (() => {
   return new Map(table.rows.map((row) => [Number(row[level]), row[shape] as string]));
 })();
 
+/** The map shape of a level by its number in its land, in the plan's words: the same in every land. */
+export function shapeOfLevel(level: number): string {
+  const shape = MAP_SHAPE.get(level);
+  if (shape === undefined) throw new Error(`the plan gives level ${level} no map shape`);
+  return shape;
+}
+
 /** The map shape of the run's level, in the plan's words. */
 export function mapShape(state: State): string {
-  const shape = MAP_SHAPE.get(state.meta.level.level);
-  if (shape === undefined) throw new Error(`the plan gives level ${state.meta.level.level} no map shape`);
-  return shape;
+  return shapeOfLevel(state.meta.level.level);
+}
+
+/**
+ * True where a level's map has a wall, by the level's number in its land alone: every shape but the Open
+ * Field. For a reader that builds no field (the lead's word of Dec 4, 2026, 12:18 AM MT: the enemies' own
+ * read of the walled levels is held equal to this). The same answer as `boundsOf(state, ctx) !== null`
+ * (tests/sim/field/map-walls.test.ts holds the two equal on every level of every land).
+ */
+export function walledLevel(level: number): boolean {
+  return shapeOfLevel(level) !== OPEN_FIELD;
 }
 
 /** The plan's words for the two walled shapes (GAME-PLAN-systems.md l.437 to l.449; BALANCE-feel.md l.303). */
