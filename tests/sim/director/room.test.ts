@@ -9,7 +9,7 @@
 // nothing, on the computer's row; the third ambush falls due with the field at the event's cap.
 import { describe, expect, it } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
-import { NOT_HELD_WHYS } from '../../../src/sim/contract/index';
+import { NOT_HELD_WHYS, levelId } from '../../../src/sim/contract/index';
 import type { LevelId, SimEvent, State } from '../../../src/sim/contract/index';
 import { EVENT_KINDS, NO_ROOM, notHeldKey } from '../../../src/sim/director/index';
 import type { EventKind } from '../../../src/sim/director/index';
@@ -222,8 +222,8 @@ describe('an event with room for none under the event\'s cap', () => {
 describe('a Crow Sweep with room for none', () => {
   it('waits unsaid in the stampede\'s window and is counted not held under the same name when it closes; its draws are made anew for the next', { timeout: RIDE_LIMIT_MS }, () => {
     const data = makeBed().sim.data;
-    const level = levels.find((l) => sweepBody(data, l) !== null)!;
-    const bed = makeBed({ start: { level: `${level.landCode}.${level.level}` as LevelId } });
+    const ids: LevelId[] = levels.flatMap((land) => land.levels.map((l) => levelId({ land: land.number, level: l.level })));
+    const bed = makeBed({ start: { level: ids.find((x) => sweepBody(data, data.level(x)) !== null)! } });
     bed.steps(1);
     noEvents(bed);
     const own = ownOf(bed.state);

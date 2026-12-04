@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
+import { NOT_HELD_WHYS, addHazard, enemyById, firstHit, insideBounds, shapeBox, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
@@ -145,6 +145,8 @@ interface Own {
   crossing?: { tick: number; len: number };
   /** On a level with walls: the kinds that were due and had no place inside them, since their window opened. */
   noPlace?: string[];
+  /** The kinds that were due and had room for no body under the event's cap, since their window opened (noteNoRoom). */
+  noRoom?: string[];
   /**
    * The events of the level that were not held, counted by `<kind>.<why>` (NOT_HELD): absent until the first.
    * Each is said by the contract's event `eventNotHeld { kind, why }` on the tick it is counted (the lead's
@@ -189,6 +191,32 @@ function bodies(state: State): Enemy[] {
  */
 export function ordinaryCap(state: State): number {
   return state.meta.capRow.ordinary;
+}
+
+/**
+ * The bodies the warnings that run have promised (the manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning
+ * is shown for a body that is not born"; BALANCE.md l.340, "which always show their 1.0 s landing ring
+ * first"): the count each event was told with, until it lands.
+ */
+function promised(state: State): number {
+  return ownOf(state).pending.reduce((n, p) => n + p.size, 0);
+}
+
+/**
+ * The room an event that falls due has: what the event's cap leaves over the bodies on the field (addendum
+ * 017, rule 1: the cap "is of the bodies the director lays") and over those a running warning has promised.
+ */
+function eventRoom(state: State): number {
+  return Math.max(0, state.meta.capRow.event - bodies(state).length - promised(state));
+}
+
+/**
+ * Where the arrivals of the waves and the scripted bodies stop: the ordinary cap, and never in the room a
+ * running warning has promised its bodies (BUILD-47 (b)). With the plan's rows the ordinary cap is always
+ * the lower: no event is larger than what the event's cap holds over the ordinary one.
+ */
+function arrivalsCap(state: State): number {
+  return Math.min(ordinaryCap(state), state.meta.capRow.event - promised(state));
 }
 
 /** The rider's heading: where he rides, or where he faces when he stands still. */
@@ -720,7 +748,7 @@ function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec
 /** Make room under the cap for a scripted body: the newest ordinary body off screen leaves in silence. */
 function makeRoom(state: State, ctx: Ctx): void {
   const all = bodies(state);
-  if (all.length < ordinaryCap(state)) return;
+  if (all.length < arrivalsCap(state)) return;
   const ordinary = all.filter((e) => e.form === 'regular');
   const out = [...ordinary].reverse().find((e) => pastEdge(state, e.pos, e.radius) >= 0) ?? ordinary[ordinary.length - 1];
   if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
@@ -747,7 +775,7 @@ function arriveElite(state: State, ctx: Ctx, slot: number): boolean {
 export const NOT_HELD = { noPlace: 'noPlace', walled: 'walled' } as const;
 
 /** The key of a count of `own.notHeld`. */
-export const notHeldKey = (kind: string, why: keyof typeof NOT_HELD): string => `${kind}.${NOT_HELD[why]}`;
+export const notHeldKey = (kind: string, why: string): string => `${kind}.${why}`;
 
 /**
  * One event more that was not held: said once by the contract's event eventNotHeld (`kind` the word
@@ -772,6 +800,56 @@ function dropNoPlace(state: State, kind: string): void {
   if (!own.noPlace) return;
   own.noPlace = own.noPlace.filter((k) => k !== kind);
   if (own.noPlace.length === 0) delete own.noPlace;
+}
+
+/** The word an event with room for none is counted not held under (Own.notHeld, `<kind>.noRoom`). */
+export const NO_ROOM = 'noRoom';
+
+/**
+ * A kind that is due had room for no body on this tick: noted until it is told or its window closes.
+ * PICK (the manager's ruling BUILD-47 (b) and BUILD-40 point 1 (b) give each wait a name and say nothing of
+ * a window that saw both): the note of the last tick it was asked stands, and the other goes; so a kind is
+ * counted not held once for a window, under the word of its last wait. To undo: the drop below, and its twin
+ * in runEvents.
+ */
+function noteNoRoom(state: State, kind: string): void {
+  const own = ownOf(state);
+  dropNoPlace(state, kind);
+  if (!(own.noRoom ??= []).includes(kind)) own.noRoom.push(kind);
+}
+
+/** A kind was told, or waits for another cause, or its window closed: its note of no room goes. */
+function dropNoRoom(state: State, kind: string): void {
+  const own = ownOf(state);
+  if (!own.noRoom) return;
+  own.noRoom = own.noRoom.filter((k) => k !== kind);
+  if (own.noRoom.length === 0) delete own.noRoom;
+}
+
+/**
+ * The window of an event with room for none (the manager's ruling BUILD-47 (b), Dec 4, 2026: "An event with
+ * room for none waits unsaid in its window, as one with no place does (BUILD-40 1 (b)), and is counted not
+ * held, under a name of its own, if the window closes"): the window of closeWindows, below, and its close:
+ * counted once under `<kind>.noRoom`, the kind's clock one turn on, a sweep's draws made anew.
+ * The contract's eventNotHeld is said with it once NOT_HELD_WHYS holds the word. A stand-in until then (asked
+ * of the contract's agent, Dec 4, 2026, 6:16 AM MT): the count stands in the director's own book alone.
+ */
+function closeNoRoom(state: State, ctx: Ctx, now: number): void {
+  const own = ownOf(state);
+  if (!own.noRoom) return;
+  const noted = own.noRoom;
+  for (const kind of EVENT_KINDS.filter((k) => noted.includes(k))) {
+    const every = ctx.data.number(`ev_${kind}_every_s`);
+    if (now < own.next[kind]! + every) continue;
+    own.next[kind] = own.next[kind]! + every;
+    dropNoRoom(state, kind);
+    if (kind === 'stampede') delete own.sweepDue;
+    const book = (own.notHeld ??= {});
+    const key = notHeldKey(kind, NO_ROOM);
+    book[key] = (book[key] ?? 0) + 1;
+    const why = NOT_HELD_WHYS.find((w) => (w as string) === NO_ROOM);
+    if (why !== undefined) ctx.emit({ type: 'eventNotHeld', kind, why });
+  }
 }
 
 /**
@@ -819,6 +897,7 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const data = ctx.data;
   const tick = state.clock.tick;
   const now = waveS(state, ctx);
+  closeNoRoom(state, ctx, now);
   const taught = taughtBodies(data, level);
   closeWindows(state, ctx, now);
   goldNotHeld(state, ctx, level);
@@ -837,6 +916,8 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   for (const kind of due) {
     if (kind === 'stampede' && sweep !== null) {
       const formed = formSweep(state, ctx, sweep);
+      if (formed === 'noRoom') noteNoRoom(state, kind);
+      else dropNoRoom(state, kind);
       if (formed === 'noPlace' && hasWalls(state)) noteNoPlace(state, kind);
       if (formed !== 'formed') continue;
       dropNoPlace(state, kind);
@@ -846,9 +927,22 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
       told = true;
       break;
     }
+    // The manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning is shown for a body that is not born. An
+    // event with room for none waits unsaid in its window ... An event with room for a part is told by the
+    // part that is born, its mark that part's alone." The room is asked before any draw is made: an event
+    // that waits for room draws nothing, and holds no other event back.
+    // PICK (the same ruling: "Whether a part too small to read as its event waits instead is the enemies'
+    // agent's marked pick"; BALANCE.md l.325 to l.327 give each event its size and no least part of it): a
+    // part of one body or more is told. To undo: ask `room < least` here, with the least a kind reads by.
+    const room = eventRoom(state);
+    if (room === 0) {
+      noteNoRoom(state, kind);
+      continue;
+    }
+    dropNoRoom(state, kind);
     const stream = ctx.stream('spawn.event');
     const range = data.tables.settings[`ev_${kind}_size`].value as { from: number; to: number };
-    const size = range.from + stream.int(range.to - range.from + 1);
+    const size = Math.min(range.from + stream.int(range.to - range.from + 1), room);
     const body = eventBody(kind, taught, (n) => stream.int(n));
     const pending: Pending = {
       kind, at: tick + ctx.ticks(data.number(`ev_${kind}_warn_s`)), size, body: body.id, hpClass: body.hpClass,
@@ -976,13 +1070,13 @@ function sendGold(state: State, ctx: Ctx, level: LevelData): boolean {
 /**
  * Form the flock of a Crow Sweep now, if it may start (ENEMIES-behaviours.md l.114: "One sweep per wave block
  * (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the
- * middle of a crowd"); `formed` when it did, `noPlace` when no edge had a place for it, `wait` when it may not start yet. The size is the stampede's (BALANCE.md l.325, one clock), never
+ * middle of a crowd"); `formed` when it did, `noPlace` when no edge had a place for it, `noRoom` when the event's cap had room for no body of it, `wait` when it may not start yet. The size is the stampede's (BALANCE.md l.325, one clock), never
  * past the event's cap. Each body is given its heading in its spawn request (contract 3, E1), as a
  * stampede's bodies are.
  * PICK (l.114, "one event in play", names no end of an event): an event is in play while its warning runs or
  * a body it landed lives.
  */
-function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; first: boolean }): 'formed' | 'noPlace' | 'wait' {
+function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; first: boolean }): 'formed' | 'noPlace' | 'noRoom' | 'wait' {
   const own = ownOf(state);
   const data = ctx.data;
   const all = bodies(state);
@@ -995,7 +1089,11 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
     const range = data.tables.settings['ev_stampede_size'].value as { from: number; to: number };
     own.sweepDue = { size: range.from + stream.int(range.to - range.from + 1), edge: stream.int(SWEEP_EDGES.length) };
   }
-  const size = Math.min(own.sweepDue.size, Math.max(0, state.meta.capRow.event - all.length));
+  // The flock forms at once, so it is told by the part that is born; with room for none it waits unsaid in
+  // its window (BUILD-47 (b); eventRoom).
+  const room = eventRoom(state);
+  if (room === 0) return 'noRoom';
+  const size = Math.min(own.sweepDue.size, room);
   if (size === 0) return 'wait';
   const r = bodyRadius(data, body.hpClass, 'event');
   const plan = pickSweep(state.view, state.rider.pos, own.sweepDue.edge, size, r, data.number('spawn_ring_margin_L'), sweepLaneWidthL(data), all, (p) => insideWalls(state, p, r), state.field.bounds);
@@ -1280,7 +1378,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
     const slot = plan.slots[at]!;
-    if (count >= ordinaryCap(state)) {
+    if (count >= arrivalsCap(state)) {
       // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
       state.director.unspawned += 1;
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
@@ -1300,7 +1398,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
       // spawns by themselves"; l.523, "do not increase the wave population"). Whether a file marches is the
       // enemies' (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this
       // branch.
-      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), ordinaryCap(state) - count));
+      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), arrivalsCap(state) - count));
       if (born === 0) {
         // No legal place inside the walls on this tick (BALANCE-feel.md l.398, "or defers"): the arrival is
         // kept and asked again on the next tick, as below.
