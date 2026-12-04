@@ -8,11 +8,11 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepthL,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -922,6 +922,41 @@ export class SceneModel {
   }
 
   /**
+   * The walls of a walled map (kinds.ts, MAP_WALL): one item a bound the picture reaches past, a Long
+   * solid's (a middle, a half spine, a radius), its inner side on the bound's line and all of it outside.
+   * `hw` and `hh`: half the picture's width and height about (cx, cy), a shake's reach counted.
+   *  - Along a way that is closed at both ends, a wall across x (a bound of y) runs its own depth past each
+   *    corner, so that the corner past both faces is its straight part's; a wall across y (a bound of x)
+   *    runs from corner to corner, and its round ends lie in what the other covers.
+   *  - Along a way that is open (the Bridge along x: Bounds, null), the wall runs the picture's stretch and
+   *    its own depth past each edge of it: its ends are never in the picture.
+   */
+  private mapWalls(b: Bounds, cx: number, cy: number, hw: number, hh: number): void {
+    const depth = mapWallDepthL();
+    const r = depth / 2;
+    const left = cx - hw;
+    const right = cx + hw;
+    const top = cy - hh;
+    const bottom = cy + hh;
+    // The walls along y (a bound of x), then those along x over their ends.
+    const y0 = b.y0 ?? top - depth;
+    const y1 = b.y1 ?? bottom + depth;
+    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b.x0 - r, (y0 + y1) / 2, 0, (y1 - y0) / 2, r);
+    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b.x1 + r, (y0 + y1) / 2, 0, (y1 - y0) / 2, r);
+    const x0 = (b.x0 ?? left) - depth;
+    const x1 = (b.x1 ?? right) + depth;
+    if (b.y0 !== null && top < b.y0) this.mapWall(MAP_WALL_IDS.y0, (x0 + x1) / 2, b.y0 - r, (x1 - x0) / 2, 0, r);
+    if (b.y1 !== null && bottom > b.y1) this.mapWall(MAP_WALL_IDS.y1, (x0 + x1) / 2, b.y1 + r, (x1 - x0) / 2, 0, r);
+  }
+
+  private mapWall(id: number, x: number, y: number, hx: number, hy: number, r: number): void {
+    const it = this.item('solid', id, x, y, r);
+    it.look = MAP_WALL;
+    it.x2 = hx;
+    it.y2 = hy;
+  }
+
+  /**
    * The picture of a body inside its Bestiary entry (src/contracts/world.ts, WorldItem.picture; OWED O722):
    * undefined = the first.
    *  - A regular on a level of its land from the setting `tier2_from_level` on (game-plan/BALANCE.md l.958;
@@ -1079,8 +1114,10 @@ export class SceneModel {
     // listed here, where every solid is, beneath every danger mark, for the show's length from the tick it
     // was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state): the
     // reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
+    let edgeLaid = false;
     for (const so of state.field.solids ?? NO_SOLIDS) {
       const sh = so.shape;
+      if (so.class === MAP_WALL || so.class === MAP_GATE) edgeLaid = true;
       const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
       const cleared = clearedAtOf(so);
       if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
@@ -1096,6 +1133,12 @@ export class SceneModel {
         it.y2 = sh.hy;
       }
     }
+
+    // The walls of a walled map, from the legal ground the state holds (kinds.ts, MAP_WALL: a stand-in until
+    // the field lays its walls as solids; with a wall or a gate among the solids nothing is laid from the
+    // bounds). With the solids, under every mark and every body; they do not move.
+    const bounds = state.field.bounds;
+    if (bounds !== undefined && !edgeLaid) this.mapWalls(bounds, cam.x, cam.y, halfW + reach, halfH + reach);
 
     // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
     // stand-in has no break of its own: its prop is gone at the tick it broke, as it was.

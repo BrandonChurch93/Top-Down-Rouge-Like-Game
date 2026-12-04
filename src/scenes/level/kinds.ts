@@ -485,6 +485,33 @@ export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', '
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
+/**
+ * The walls of a walled map as the scene draws them from the legal ground the state holds
+ * (state.field.bounds; the lead's order of Dec 3, 2026, 10:42 PM MT, point 4: "the walls drawn from
+ * state.field.bounds as a stand-in (a Long solid along each bound, drawn outside the inner face) ... no
+ * camera change ... When the field lays walls as solids your WALL_SOLID row takes over"). The plan:
+ * game-plan/BALANCE-feel.md l.175 ("the camera clamps so the outer wall stops at camera_wall_overscan_L
+ * inside the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond
+ * the wall"); l.304 and l.306, the two walled shapes. A STAND-IN, until the field lays each wall as a solid
+ * of the class `wall`: in a picture whose solids hold a wall or a gate nothing is drawn from the bounds.
+ *  - MAP_WALL, MAP_GATE: the contract's two classes of a walled map's edge (src/sim/contract/types.ts,
+ *    SolidClass). A wall of the bounds is an item of the kind `solid` with the look MAP_WALL, a middle, a
+ *    half spine and a radius, as a Long solid is.
+ *  - MAP_WALL_IDS: the item's id by its side (the lesser x, the greater x, the lesser y, the greater y).
+ *    PICK (a bound has no id): under zero, where no solid of the field has one. To undo: other numbers.
+ *  - mapWallDepthL: how far the wall is drawn out from its inner face. PICK (the plan names the stretch the
+ *    camera shows past the face and no depth of the wall): twice that stretch, so that a shake at the
+ *    camera's hold, which moves the picture by less than the stretch in every window of Phase 1
+ *    (tests/scenes/level/map-walls.test.ts), shows no ground past the wall. To undo: the factor.
+ */
+export const MAP_WALL: SolidClass = 'wall';
+export const MAP_GATE: SolidClass = 'gate';
+export const MAP_WALL_IDS = { x0: -1, x1: -2, y0: -3, y1: -4 } as const;
+const MAP_WALL_DEPTH_STRETCHES = 2;
+export function mapWallDepthL(): number {
+  return settingNumber('camera_wall_overscan_L') * MAP_WALL_DEPTH_STRETCHES;
+}
+
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
 
 let veteranFrom = -1;
