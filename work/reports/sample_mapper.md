@@ -6,6 +6,45 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The gates' main merged into both branches; rev 20 (keep) is the listed rev of the larger trial; the stride question read (Dec 4, 2026, 10:45 AM MT)
+
+- The lead's mail of 7:58 AM MT (STATED): rev 20, the keep side, e09f9e7f "is TAKEN for the larger trial as
+  the PAIR of the enemies' 90263d34 ..., in 40af1f84's place"; the one red (walls-ride, the stored ride
+  la1-1-none-seed-3) "is the enemies' rev moving the stored rides"; "the trial reads those files as
+  expected until then". The landing mail of 10:30 AM MT (STATED): main c4e49921, the list closes 11:15 AM,
+  "merge this main into it, tsc, your quick list alone, and mail me the FINAL FULL SHA".
+- agent/land-rules-78: main c4e49921 merged as 24b5f9517446836d12d0fb79b181e0eb98d7fee5 (no path of mine in
+  the merge: MEASURED, `git diff --name-only 878347f4 origin/main` names none of glamour.ts, its test,
+  formation.ts, ruleland.ts). MEASURED alone on 24b5f951: tsc exit 0 (10:31 AM MT); tests/sim/enemies,
+  tests/sim/director, tests/sound, 10:31:54 to 10:37:45 AM MT: 140 files, 2,191 passed, 1 todo, 0 failed.
+- agent/land-rules-78-keep: 24b5f951 merged as e0814f5bdb9d7bb56eaa8d67d9dfd87709af07ca. It compiles only
+  with the enemies' LandRule.keep, which is not on main c4e49921 (MEASURED: frame.ts there has no `keep`).
+  MEASURED alone on a scratch never pushed, 234aa827 = e0814f5b merged with the enemies' 90263d34: tsc exit
+  0 (10:38 AM MT); the same three folders, 10:38:44 to 10:44:43 AM MT: 148 files, 2,249 passed, 1 skipped,
+  1 todo, 1 FAILED: tests/sim/director/walls-ride.test.ts, the stored ride la1-1-none-seed-3 (13.1 s, no
+  time limit): the one the lead's mail names as the enemies' rev's.
+  SAID AS IT WAS DONE: that merge met two conflicts, neither in a file of mine, and the scratch alone holds
+  my joining of them: src/sim/enemies/index.ts, one import line of the contract's names (main's gates added
+  GATE_PASSER and stopsGround, 90263d34 added wholeOf: joined by name, all of both), and the enemies'
+  report (theirs). The enemies' own final on this main makes that merge its own way; my branch holds
+  neither file's change.
+- STORED RIDES: my rev moves none (the rule asks nothing off LA7; all nine rides are LA1.1).
+- THE LEAD'S QUESTION OF 7:58 AM MT, by reading, no run: "a way divided by a stride that a root or a full
+  slow can bring to 0" in glamour, ridges, shards and the land rules: NONE. Every division of
+  src/sim/enemies/glamour.ts, ridges.ts, shards.ts, formation.ts and ruleland.ts read (ruleland.ts has
+  none). No stride is a divisor in any of them: formation.ts l.514 is the one line that reads a stride
+  (`host.stride(e, fileGait())`) and it multiplies it (the file's march; a stride of 0 is a step of 0).
+  glamour.ts l.545 and l.546 divide the way to the copy by Note.left, a count of ticks set to at least 1
+  when the step begins and never read at 0 (the step ends on the tick it reaches 0), and a rooted body
+  leaves the function before that line (l.540); l.210, l.211, l.398, l.399 divide by a length tested
+  against 0 on the line before; l.219 by a length tested in the same line; l.276 by a length set to 1 where
+  it was 0; l.406 by the point's distance, greater than the feet's, which is greater than 0. ridges.ts l.73
+  and l.160 and shards.ts l.121 divide by a bearing's length tested above 0; ridges.ts l.106 and l.108 by
+  the ridge's half thickness (the card's number) and a count of at least 1; shards.ts l.116 and l.129 by
+  the flight's ticks and the flight's step (the card's numbers: no body's stride, no slow, no root).
+  The lords of lands 5 to 8 (archon.ts, monarch.ts, sovereign.ts, queen.ts, late.ts): no line reads a
+  stride, a slow or a root (searched by word).
+
 ## Rev 22's whole run and hand-in (TAKEN for t39); the walls' main merged; rev 20's union run: one red, the enemies' stored ride (Dec 4, 2026, 7:56 AM MT)
 
 - REV 22 HANDED IN at 7:00 AM MT: agent/land-rules-78 40af1f84163bb986a0d40e5b7f15615a84398b2e. MEASURED,
