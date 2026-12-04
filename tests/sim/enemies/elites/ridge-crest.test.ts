@@ -15,9 +15,12 @@
 // field's own clean-up of its barriers (src/sim/field/barriers.ts, the real ones). No number of the game is
 // typed: each is the card's own, read by its key, or a setting read by its name.
 import { describe, expect, it } from 'vitest';
+import { addHazard } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, BossStage, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { atBoundary } from '../../../../src/sim/enemies/ridges';
+import { ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
+import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
+import { RIDGE, RIDGE_RULE, atBoundary } from '../../../../src/sim/enemies/ridges';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../../../src/sim/field/barriers';
 import { isWallOf, newSolidFacts, newSolidWatch, solidFaults } from '../../integration/solid-to-be';
 import type { SolidFacts } from '../../integration/solid-to-be';
@@ -31,7 +34,7 @@ const LANCE = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
 const TOSS = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
 const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
 
-/** The elite's ridge marks, by the hand's own keys (no own.hand, no own.rule: those are the land rule's). */
+/** The elite's ridge marks, by the hand's own keys (no own.hand: that is the land rule's hand's). */
 const marksOf = (bed: EliteBed): Hazard[] => bed.state.hazards.filter((h) => h.own['elite'] === true && h.own['form'] === 'ridge');
 const crestsOf = (bed: EliteBed): Barrier[] => (bed.state.field.barriers ?? []).filter((b) => b.owner === 'enemies');
 /** The live mark a crest stands for: the test of land-rules-ride.test.ts l.76, with the elite's keys. */
@@ -284,18 +287,122 @@ for (const heading of [LANCE, TOSS]) {
   });
 }
 
-describe('Horn-Toss Fissure: a crest and its mark are one ridge of the land\'s cap (LandRule.SandRidgesCap; ENEMIES-elites.md l.26)', () => {
+/**
+ * ONE COUNT, ONE CAP (the lead's ruling of Dec 4, 2026, 6:00 AM MT, on the owner's reading of its frame; found
+ * by the lords' agent on the real loop: an elite's ridge and the rule's ridge in play together 42 ticks under
+ * a cap of 1). ENEMIES-elites.md l.26: "caps ... counted across regulars and elites together";
+ * ENEMIES-behaviours.md l.523: "Levels 1 to 3 use a cap of one across the land, including pending
+ * reservations and visible instances". The frame's count is ../landrule `ruleInPlay` over the hazards that
+ * name the rule in `own.rule`, under `ruleCap`: the elite's mark names it, and its hand asks that count.
+ */
+describe('Horn-Toss Fissure: the elite\'s ridge and the rule\'s are one count under one cap (ENEMIES-elites.md l.26; ENEMIES-behaviours.md l.523)', () => {
   const n = num(TOSS);
-  /** A barrier of the enemies' that stands elsewhere: on x past the first ridge, a strip's length apart each. */
-  const other = (id: number, i: number): Barrier => ({ id, class: 'barrier', shape: { kind: 'circle', x: n('reach_L') + n('reach_L') + n('reach_L') + n('reach_L') * i, y: 0, r: half(n('ridgeDeep_L')) }, until: NEVER, owner: 'enemies' });
+  const CAP = 'LandRule.SandRidgesCap';
+  /** The card that names the level the later cap holds from (../landrule.ts SHARED, its PICK). */
+  const SHARED = 'Triple Briar Lunge, Alpha Dire Wolf';
+  const count = (bed: EliteBed): number => ruleInPlay(bed.state, RIDGE_RULE);
+  const capOf = (bed: EliteBed): number => ruleCap(bed.state, bed.ctx, CAP);
+  /** The bed on the first level of the later cap. */
+  const later = (bed: EliteBed): EliteBed => {
+    bed.state.meta.level = { ...bed.state.meta.level, level: eliteNumber(SHARED, 'snagCapLaterFromLevel') };
+    return bed;
+  };
+  /**
+   * A ridge of the rule's, as ../ridges.ts lays it (its `ended`), elsewhere: on x past the elite's ridge, a
+   * strip's length apart each. In its tell (`live` false) or standing; `rest`: the rest of a site alone.
+   */
+  const ruleRidge = (bed: EliteBed, i: number, o: { live?: true; rest?: true } = {}): Hazard => addHazard(bed.state, {
+    ownerId: NEVER, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: o.live ? 'live' : 'tell',
+    shape: { kind: 'circle', x: n('reach_L') + n('reach_L') + n('reach_L') + n('reach_L') * i, y: 0, r: half(n('ridgeDeep_L')) },
+    liveAt: o.live ? bed.state.clock.tick : NEVER, endAt: NEVER, once: false, raw: 0, effect: 'solid', tellAt: bed.state.clock.tick,
+    own: o.rest ? { rule: RIDGE_RULE, rest: true } : { hand: RIDGE, rule: RIDGE_RULE, stays: true },
+  });
+  /** The Fissure tossed once; the count of ridges of the elite's it laid. */
+  const tossed = (bed: EliteBed): number => ride(bed, TOSS, { until: () => bed.bag().card < 0 }).seen.length;
+
+  it('the mark names the land\'s rule and is one of the frame\'s count from its tell\'s first tick to its crest\'s last, and none after', () => {
+    const bed = bedFor(TOSS);
+    let told = 0;
+    let stood = 0;
+    const out = ride(bed, TOSS, {
+      each: () => {
+        const marks = marksOf(bed).filter((h) => h.phase !== 'spent');
+        expect(count(bed), `tick ${bed.state.clock.tick}`).toBe(marks.length);
+        if (marks.some((h) => h.phase === 'tell')) told += 1;
+        if (crestsOf(bed).length > 0) {
+          stood += 1;
+          expect(count(bed)).toBe(1);
+        }
+      },
+    });
+    expect(out.seen.length).toBe(1);
+    expect(out.seen[0]!.h.own['rule']).toBe(RIDGE_RULE);
+    expect(told).toBe(bed.ctx.ticks(n('ridgeTell_s')));
+    expect(stood).toBe(bed.ctx.ticks(n('ridgeSolid_s')));
+    expect(count(bed)).toBe(0);
+  }, LIMIT_MS);
+
+  it('on the levels of the cap of one, the rule\'s ridge in its tell or standing leaves no room for the elite\'s; none, or a site at rest alone, leaves it', () => {
+    const open = bedFor(TOSS);
+    expect(capOf(open)).toBe(eliteNumber(SHARED, 'snagCap'));
+    expect(tossed(open)).toBe(capOf(open));
+    const pending = bedFor(TOSS);
+    for (let i = 0; i < capOf(pending); i++) ruleRidge(pending, i);
+    expect(tossed(pending)).toBe(0);
+    const standing = bedFor(TOSS);
+    for (let i = 0; i < capOf(standing); i++) ruleRidge(standing, i, { live: true });
+    expect(tossed(standing)).toBe(0);
+    const rested = bedFor(TOSS);
+    for (let i = 0; i < capOf(rested); i++) ruleRidge(rested, i, { rest: true });
+    expect(tossed(rested)).toBe(1);
+  }, LIMIT_MS);
+
+  it('from the level of the later cap, the rule\'s ridges one short of the setting leave room for the elite\'s; as many as the setting leave none', () => {
+    const cap = capOf(later(bedFor(TOSS)));
+    expect(cap).toBe(makeEliteBed('Obsidian Scarab-Guard').data.number(CAP));
+    const room = later(bedFor(TOSS));
+    for (let i = 0; i < cap - 1; i++) ruleRidge(room, i, i === 0 ? {} : { live: true });
+    expect(tossed(room)).toBe(1);
+    const full = later(bedFor(TOSS));
+    for (let i = 0; i < cap; i++) ruleRidge(full, i, i === 0 ? {} : { live: true });
+    expect(tossed(full)).toBe(0);
+  }, LIMIT_MS);
+
+  it('a bare barrier of the enemies\' with no ridge of the rule under it is no ridge of the count', () => {
+    const bed = bedFor(TOSS);
+    // As many as the setting, the most a level's cap is.
+    bed.state.field.barriers = Array.from({ length: bed.data.number(CAP) }, (_v, i): Barrier => ({ id: NEVER - i, class: 'barrier', shape: { kind: 'circle', x: n('reach_L') + n('reach_L') + n('reach_L') + n('reach_L') * i, y: 0, r: half(n('ridgeDeep_L')) }, until: NEVER, owner: 'enemies' }));
+    expect(count(bed)).toBe(0);
+    expect(tossed(bed)).toBe(1);
+  }, LIMIT_MS);
+
+  it('each ridge is one of the count by its own number: the elite\'s, on the cast whose number is the rule\'s ridge\'s, is a second one', () => {
+    const bed = later(bedFor(TOSS));
+    const ruled = ruleRidge(bed, 0);
+    let both = 0;
+    const out = ride(bed, TOSS, {
+      each: () => {
+        // The premise, held on every tick of the card: the hand's count of its casts reads the rule's hazard's number.
+        if (bed.bag().card >= 0 && bed.bag().cast !== ruled.id) bed.bag().cast = ruled.id;
+        const mine = marksOf(bed).filter((h) => h.phase !== 'spent');
+        if (mine.length === 0) return;
+        both += 1;
+        expect(bed.bag().cast).toBe(ruled.id);
+        expect(count(bed), `tick ${bed.state.clock.tick}`).toBe(mine.length + 1);
+      },
+      until: () => bed.bag().card < 0,
+    });
+    expect(out.seen.length).toBe(1);
+    expect(both).toBeGreaterThan(0);
+  }, LIMIT_MS);
 
   /**
-   * The Fissure tossed once along x, its crest kept standing with its mark (the test's hand: both ends moved
-   * out together), `others` barriers of the enemies' laid elsewhere; then the Fissure again, the other way.
-   * The count of new brackets the second toss laid.
+   * The Fissure tossed once along x on the later cap's level, its crest kept standing with its mark (the
+   * test's hand: both ends moved out together), `others` ridges of the rule's standing elsewhere; then the
+   * Fissure again, the other way. The count of new ridges the second toss laid.
    */
   const second = (others: number): number => {
-    const bed = bedFor(TOSS);
+    const bed = later(bedFor(TOSS));
     const first = ride(bed, TOSS, {
       until: (r) => {
         if (r.crestTicks === 0) return false;
@@ -310,8 +417,7 @@ describe('Horn-Toss Fissure: a crest and its mark are one ridge of the land\'s c
     expect(first.crestTicks).toBeGreaterThan(0);
     expect(crestsOf(bed).length).toBe(1);
     expect(marksOf(bed).filter((h) => h.phase === 'live').length).toBe(1);
-    const mine = crestsOf(bed)[0]!;
-    bed.state.field.barriers = [mine, ...Array.from({ length: others }, (_v, i) => other(mine.id + 1 + i, i))];
+    for (let i = 0; i < others; i++) ruleRidge(bed, i, { live: true });
     const before = new Set(marksOf(bed).map((h) => h.id));
     bed.rider(-half(n('rangeFrom_L') + n('range_L')), 0);
     bed.bag().cds = bed.bag().cds.map(() => 0);
@@ -319,9 +425,8 @@ describe('Horn-Toss Fissure: a crest and its mark are one ridge of the land\'s c
     return again.seen.filter((s) => !before.has(s.h.id)).length;
   };
 
-  it('with the crest, its mark and others one short of the cap, the next ridge is laid; at the cap it is refused', () => {
-    const cap = makeEliteBed('Obsidian Scarab-Guard').data.number('LandRule.SandRidgesCap');
-    // The elite's standing ridge is one of the cap, not two: `cap - 2` others leave room for one more.
+  it('the elite\'s own standing ridge is one of the cap, not two: with the rule\'s one short of the rest the next is laid; at the cap it is refused', () => {
+    const cap = makeEliteBed('Obsidian Scarab-Guard').data.number(CAP);
     expect(cap - 2).toBeGreaterThanOrEqual(0);
     expect(second(cap - 2)).toBe(1);
     expect(second(cap - 1)).toBe(0);
