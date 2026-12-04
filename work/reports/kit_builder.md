@@ -4,6 +4,13 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 25 in hand, not handed in: who waits for the field, whole (9:53 to 9:56 AM MT, Dec 4, 2026; written 9:56 AM MT)
+
+- The picture mail of 9:53 AM MT (c0cbd42d): the states' sheet, what is seen on it, and two questions: (a) the chosen rim at the gold line's thickness by the element's own `slice_pt`; (b) the wide tile's note into `OFFERED` as KIT 25.
+- Built meanwhile on the branch, red first (Brandon's word of Nov 29: no one idle with work in hand): the test that every stand-in waiting for well.art as nine slices is named by the field's row (MEASURED red 9:54:14 AM MT, c077bc83: 1 failed, 9 passed; it found the TALL tile's note too, 39 elements), then `OFFERED` with the low, the wide and the tall tile.
+- MEASURED green (9:55 AM MT): quick list 19/19 files, 212 passed, 1 expected fail, 0 failed (28.02 s); tsc 0; marks PASS 402/402; kit 203 parts on 197 pictures, 202 files, 28,030,931 bytes, whole. NOT MEASURED: npm test whole, build (a whole run alone before any hand-in of it).
+- KIT 24 stays 6c74ca18; this rides no pack until the lead says so.
+
 ## KIT 24 HANDED IN (6c74ca18), and the sheet of the field's states after it (9:16 to 9:52 AM MT, Dec 4, 2026; written 9:52 AM MT)
 
 - The merge: main 5a9039bf into the branch at 9:16 AM MT, no conflict; kit rebuilt (203 parts on 197 pictures, 202 files, 28,030,910 bytes, whole); quick list on the merge 19/19 files, 211 passed, 1 expected fail (27.15 s); tsc 0; pushed.

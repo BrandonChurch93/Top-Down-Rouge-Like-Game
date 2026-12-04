@@ -157,7 +157,7 @@ export const AWAITED = {
  * there, art/cache/standin_chest_front_*.webp, so the game draws no chest). `divider.arm`, `divider.star`: the
  * pointed divider as three parts in one box, an arm, the star, the arm mirrored by the layout. `well.art.field`:
  * the picture's field as nine slices, where the layouts draw a tile by code (the chest's and the lessons', and
- * the low tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
+ * the low, the wide and the tall tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
  * kit's own tile of that state cut and drawn as the field is, where the layouts draw a gold line by code or lay
  * the padlock on a tile whose rim is drawn by code. A stand-in is known by how its note begins.
  */
@@ -166,7 +166,7 @@ export const OFFERED = {
   'chest.front.open': ['STAND-IN: standin_chest_front_open'],
   'divider.arm': ['STAND-IN: divider.', 'STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`'],
   'divider.star': ['STAND-IN: divider.', 'STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`'],
-  'well.art.field': ['STAND-IN: well.art.', 'STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art'],
+  'well.art.field': ['STAND-IN: well.art.', ...['low', 'wide', 'tall'].map((shape) => `STAND-IN: the rim and the ground of a ${shape} tile are drawn by code in the colours of well.art`)],
   'well.art.field.chosen': ['STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code'],
   'well.art.field.locked': ['STAND-IN for `well.art.locked` on a tile whose rim is drawn by code'],
 };
