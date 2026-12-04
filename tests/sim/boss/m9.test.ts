@@ -8,7 +8,7 @@
 // a shape on the ground, a tick or more before it hurts.
 // STAND-IN: which rows of the list are this folder's is the mapper's to lay (the lead's mail of Dec 3, 2026,
 // 6:11 AM MT); until its rows come the set above is the one read, and every other row is left to its owner.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCard, attackCardHas, attackCardLaysMark, bossAttackCards, groundMarkCounts, levels } from '../../../src/data/index';
 import type { BossAttack, BossAttackCard } from '../../../src/data/index';
 import { standingStone } from '../../../src/sim/boss/breaker-la7';
@@ -16,6 +16,13 @@ import { kitOf } from '../../../src/sim/boss/kit';
 import type { AnyShape, Hazard, LevelId } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, groundOf, own, rideTo, tick, untold } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. Its long tests ride whole
+ * fights tick by tick, so none stands on vitest's own limit (the lead's rule of Dec 4, 1:22 AM MT).
+ */
+const LONG_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: LONG_TEST_MS });
 
 /** What a mark was when the test first saw it, and whether it hurt later. */
 interface Seen { card: string; kind: string; firstPhase: string; toldTicks: number; hurt: boolean }

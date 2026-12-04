@@ -7,13 +7,20 @@
 // asked for each class, and the fight is ridden, the rider standing, to its first mark that hurts, if it lays
 // one (a Runner that is not chased and some Warlords lay none on a rider who stands: counted, not judged).
 // No number of the game is typed here: the factors are read through the data's view of the plan's table.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { landMult, levels } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { FRAME } from '../../../src/sim/boss/index';
 import type { DamageClass, Hazard, LevelId } from '../../../src/sim/contract/index';
 import { bossFixture, enter, tick } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. Its long tests ride whole
+ * fights tick by tick, so none stands on vitest's own limit (the lead's rule of Dec 4, 1:22 AM MT).
+ */
+const LONG_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: LONG_TEST_MS });
 
 /** The fights of the data that are no lord's, each with whether its level is a lord's. */
 const FIGHTS = levels.flatMap((land) => land.levels.flatMap((lv) => lv.fights

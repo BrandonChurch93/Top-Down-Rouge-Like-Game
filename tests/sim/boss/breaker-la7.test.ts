@@ -4,7 +4,7 @@
 // Twin Charge its stone clips with no stun; the strip behind the stone that the Quake's band is left unfilled
 // in, when it is shown and when not, and the tantrum a knight in the strip earns. Every expected number is
 // read from the settings, the kit's cards or off the kit's own marks.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../src/data/index';
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
 import { breakerSigns } from '../../../src/sim/boss/roles';
@@ -403,6 +403,8 @@ const GRAIN_TURNS = 360;
 const FINE_L = GRAIN_L / 2;
 /** The time a test that measures the floor place by place may take: a test's own clock, no number of the game. */
 const FLOOR_MS = 60_000;
+// Every test of this file has it: the tests of the band beside the stone ride whole tells place by place too.
+vi.setConfig({ testTimeout: FLOOR_MS });
 
 function halfL(f: BossFixture): number {
   return f.data.number('boggart.lee_width_L') / 2;

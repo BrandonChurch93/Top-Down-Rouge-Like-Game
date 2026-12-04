@@ -21,6 +21,9 @@ import { TEST_WEAPON, bossFixture, enter, own, tick } from './helpers';
 import type { BossFixture } from './helpers';
 import { fightOf } from './role-helpers';
 
+/** The time the test that rides every middle boss's fight may take: a test's own clock, no number of the game. */
+const EVERY_FIGHT_MS = 120_000;
+
 type HitSaid = Extract<SimEvent, { type: 'enemyHit' }>;
 
 /** The body whose card names the pair: the Bombardier of the land of Crossfire, in its ring, with the test's second body beside it. */
@@ -210,5 +213,5 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
     }
     console.log(`READING shared parts: ${fights} fights of middle bosses ridden two loops; ticks a part stood: ${parts}; none shares its boss's bar`);
     expect(fights).toBeGreaterThan(0);
-  }, 120_000);
+  }, EVERY_FIGHT_MS);
 });
