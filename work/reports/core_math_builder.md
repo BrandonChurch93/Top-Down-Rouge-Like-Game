@@ -1,5 +1,20 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 23 on the gates' main, the final for the larger trial (Dec 4, 2026; written 10:33 AM MT)
+
+No code of the sound moved since 86f60329 (taken by the lead's mail of 7:49 AM MT). One merge lies over it:
+dfeb49a0, of main c4e49921 (the gates landed, the lead's mail of 10:30 AM MT). By that mail no whole run is
+asked of this rev; the whole run that stands is the one on 87a88964 (the section below).
+
+- MEASURED on dfeb49a0, alone, niced, 10:31 to 10:33 AM MT: `npx tsc --noEmit` exit 0; the sound's own tool
+  (SOUND_OWED_WRITE=1) moved nothing in tests/sound/owed.json (`git status --short` empty after it); the
+  quick list (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 15 files, 126 passed, 0 failed;
+  the acted rides 38 of 19 acts, 38 ask for their cue; the pairing reads 1,356 cues, 2 ahead of the view.
+- The merge brought nothing into src/sound or tests/sound (MEASURED: `git diff --cached --stat HEAD -- src/sound
+  tests/sound` empty before the merge's commit). No stored ride is moved by the sound.
+- Still open as below: src/sound/pairing-ahead.json anew once DV35 and the B093 sender are on a main (the
+  lead's mail of 7:49 AM MT: left to me after that landing; the trial does not write it).
+
 ## SOUND 22 and SOUND 23 on the walls' main, for t39 (Dec 4, 2026; written 7:47 AM MT)
 
 No code of the sound moved since 9608a39b. Two merges of main lie over it: 87a88964 (main 878347f4, the walls
