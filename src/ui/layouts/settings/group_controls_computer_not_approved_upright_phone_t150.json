@@ -1,0 +1,525 @@
+{
+ "screen": "Settings, group_controls_computer_not_approved",
+ "screen_id": "settings",
+ "shape": "upright_phone",
+ "proposals": [
+  "The key legend stands inside the panel, at the foot of its room at the left. Why: the panel of settings 1 reaches the design box's foot on the sideways phone and the iPad and leaves 22 px under it on the computer, so a legend at the page's foot would lie on the panel's frame; Part 2 names no place for it.",
+  "On the wide shapes a button of the list (Export, Import, Delete, Credits, Remap keys) stands inside its row's sides. Why: painted so on UI69-1_m8 (the buttons narrower than the lines between them); no number of its own.",
+  "Where the save's version and its scope notice hold on one line they share it, the version at the left. Why: on the sideways phone the Save group then needs one line less of a window about 190 pt high.",
+  "At Text size 125% and 150% each row is as high as its own words need; at 100% the rows of a list share one height. Why: at 150% on the upright phone one label on three lines would make all eleven Display rows 142 pt high.",
+  "In the read-only second tab the three dimmed buttons carry no reason line of their own. Why: the banner and the Save status directly above them already say Dusk Knight is open in another tab; a third copy adds nothing.",
+  "Screen shake is dimmed while Reduce Motion holds it at 0. Why: its value says the reason (0 (Reduce Motion)) and a live-looking slider that does nothing misleads.",
+  "The legend names the group keys with the Remap view's action names: Previous Tab, Next Tab, and BACK. Why: they are the words the player meets when remapping; the plan gives the legend no words of its own.",
+  "The room for a focus ring round the rows is kept only when keys or a controller were used last; on touch the rows start at the top of their window. Why: no ring is drawn on touch."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    16.0,
+    92.0,
+    361.0,
+    683.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      35.5,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      75.0,
+      -22.0,
+      211.0,
+      55.5
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        31.0,
+        87.0,
+        24.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        124.0,
+        31.0,
+        87.0,
+        24.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        78.0,
+        0.0,
+        55.5,
+        55.5
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          14.5,
+          14.0,
+          26.5,
+          28.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      81.0,
+      39.5,
+      199.0,
+      40.0
+     ],
+     "style": "title",
+     "size": 40.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    },
+    {
+     "name": "Settings panel head rule",
+     "box": [
+      80.5,
+      73.5,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "Settings panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Settings panel head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Settings panel head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    35.0,
+    183.5,
+    323.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      102.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (d): 2 rows of 3 tabs, each row filling the width, the columns lined up, each as wide as its widest word asks; every label 15 pt on up to two lines (LR244 (2)); 19.2 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      110.0,
+      0.0,
+      112.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      230.5,
+      0.0,
+      92.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      0.0,
+      60.0,
+      102.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      110.0,
+      60.0,
+      112.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      230.5,
+      60.0,
+      92.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "controls rows",
+   "clip": "y",
+   "box": [
+    35.0,
+    307.5,
+    323.0,
+    442.0
+   ],
+   "content_h": 699.0,
+   "children": [
+    {
+     "name": "row Touch stick placement",
+     "box": [
+      0.0,
+      0.0,
+      311.0,
+      152.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Touch stick placement label",
+       "box": [
+        12.0,
+        16.0,
+        287.0,
+        67.5
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_stick_mode.label"
+      },
+      {
+       "name": "Touch stick placement stepper",
+       "box": [
+        105.0,
+        91.5,
+        194.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_start": true,
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.floating"
+      }
+     ]
+    },
+    {
+     "name": "row Touch stick size",
+     "box": [
+      0.0,
+      160.0,
+      311.0,
+      116.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Touch stick size label",
+       "box": [
+        12.0,
+        15.0,
+        287.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.touch_stick_size.label"
+      },
+      {
+       "name": "Touch stick size stepper",
+       "box": [
+        105.0,
+        57.0,
+        194.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.medium"
+      }
+     ]
+    },
+    {
+     "name": "row Touch stick dead zone",
+     "box": [
+      0.0,
+      284.0,
+      311.0,
+      150.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Touch stick dead zone label",
+       "box": [
+        12.0,
+        8.0,
+        212.0,
+        67.5
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_stick_deadzone.label"
+      },
+      {
+       "name": "Touch stick dead zone value",
+       "box": [
+        236.0,
+        8.0,
+        63.0,
+        67.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "text": "0.14",
+       "free": true
+      },
+      {
+       "name": "Touch stick dead zone slider",
+       "box": [
+        12.0,
+        94.0,
+        287.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 0.36000000000000004
+      }
+     ]
+    },
+    {
+     "name": "row Touch stick sensitivity",
+     "box": [
+      0.0,
+      442.0,
+      311.0,
+      150.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Touch stick sensitivity label",
+       "box": [
+        12.0,
+        8.0,
+        212.0,
+        67.5
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_stick_sensitivity.label"
+      },
+      {
+       "name": "Touch stick sensitivity value",
+       "box": [
+        236.0,
+        8.0,
+        63.0,
+        67.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "text": "1.0",
+       "free": true
+      },
+      {
+       "name": "Touch stick sensitivity slider",
+       "box": [
+        12.0,
+        94.0,
+        287.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 0.4
+      }
+     ]
+    },
+    {
+     "name": "REMAP KEYS",
+     "box": [
+      0.0,
+      600.0,
+      311.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "text_key": "menu.settings.key_bindings.label"
+    }
+   ],
+   "note": "LABEL ROSE 33 BY 2: read from a trial window: at the list's first place the label rule would raise this window's foot by 33 (2 more line(s) of words out of view); the rows over the cut row share that room instead, the cut row is out of view whole and the window keeps its height (the lead, Dec 2, 5:00 AM MT)"
+  }
+ ]
+}
