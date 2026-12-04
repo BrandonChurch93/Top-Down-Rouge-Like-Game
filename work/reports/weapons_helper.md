@@ -21,7 +21,7 @@ What it holds:
 - tests/sim/weapons/stormward_snares.real.test.ts: the ride is asked for WHOLE. No ask taken out
   (`route` null still asks that the run ended by no route).
 
-RED FIRST, MEASURED on a scratch never pushed (b8aaed53 = origin/trial/tw bc913752 merged with
+RED FIRST, MEASURED on a scratch never pushed (04d4f8a2 = origin/trial/tw bc913752 merged with
 origin/agent/enemies-t39 0ca0f86d, the sha of the enemies' agent's mail; no conflict), `npx vitest run
 tests/sim/weapons/stormward_snares.real.test.ts`: 1 failed, 1 passed ("the ride": expected 'death' to be
 null; "its replay" passes). With the two mended files copied onto that scratch, the same command: 2 passed.
@@ -51,6 +51,12 @@ sixteen files, the rider's health at the stop of 100): the thinnest are plague_m
 rune_stones base 55.0 (5), iron_snares base 55.0 (6); every other stands at 60.0 or more. UNKNOWN on
 tw+t39 (not run there by me; the enemies' agent's mail says the sixteen are green on its rev). If one of
 them reds the same way, WHOLE is one word in its test.
+
+FOR T39: 42729570a5f0f13514d7b0fc48901cc749d0bddd is the same two test files on cdde0066 WITHOUT this report, on the branch
+agent/helper-ride-t39: this report's section and the section of 85ff64c1 (agent/helper-enemies, which rides
+t39 too) are both laid on top of the same line and would meet in a conflict; the two test files meet
+nothing. The trees of the two test files are byte-equal on both branches (MEASURED `git diff
+agent/helper-ride agent/helper-ride-t39 -- tests`: empty).
 
 PICKS: none.
 
