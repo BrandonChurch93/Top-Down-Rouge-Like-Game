@@ -2,6 +2,7 @@
 // lead's mail of Dec 3, 2026, 9:21 AM MT: "an icon beside words lays no box"; O539: no file read `flip`).
 // research/round7/compose/SCHEMA.md l.122 to l.124 and l.136, compose.py l.1373 to l.1396: the icon and the words
 // are one group; the painter, who alone knows the words' drawn width, places both, so the icon rides on its word.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import kitParts from '../../src/data/ui/kit_parts.json';
 import rules from '../../src/data/ui/rules.json';

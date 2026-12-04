@@ -8,6 +8,9 @@ import type { State } from '../../../src/sim/index';
 import { BED_SEEDS, data, start } from './bed';
 import { RING_BAND_L, newRingFacts, newRingWatch, shownSpot, watchRing } from './ring';
 import type { RingFacts } from './ring';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const R = data.number('boss_arena_radius_L');
 const OUTER = R + RING_BAND_L;

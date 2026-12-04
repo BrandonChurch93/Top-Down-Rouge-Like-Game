@@ -42,12 +42,6 @@
       "hud_chest_arrow",
       "hud_guide_arrows_off"
     ],
-    "teach_captions": [
-      "teach_ride",
-      "teach_first_hand",
-      "teach_first_chest_summary",
-      "teach_first_boss"
-    ],
     "level_up": [
       "hand_standard",
       "hand_pick_banish",
@@ -138,5 +132,13 @@
       "other_tab_view_victory_not_approved",
       "view_victory_not_approved"
     ]
+  },
+  "_held_back_note": "Moments of a screen carried by its folder (src/ui/carry-screen.mjs, src/ui/carry/<screen>.json) that are not carried yet, each with why. The day the reason is gone the line is taken out and the screen carried again.",
+  "heldBack": {
+    "teach_captions": {
+      "teach_ride_mouse_hold": "its icon icon.lesson.mouse_hold is in no kit yet (tests/world/kit/ui_kit.test.ts: no icon is left to the composer's ring unsaid), and the mouse does not steer yet (mouse_control_mode; src/app/game.ts)",
+      "teach_ride_mouse_point": "its icon icon.lesson.mouse is in no kit yet (tests/world/kit/ui_kit.test.ts), and the mouse does not steer yet (mouse_control_mode; src/app/game.ts)",
+      "teach_first_chest_reveal": "on the upright phone it draws two items longer than their files (tests/world/sheets/items.test.ts: greatsword and longbow 447.0 px from files of 432 px), and the flow answers no lesson over the chest yet (src/ui/flow.ts, lessonStands, OWED)"
+    }
   }
 }

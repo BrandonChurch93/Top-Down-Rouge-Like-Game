@@ -1007,3 +1007,32 @@ MEASURED on THE LANDED MERGE (this commit's tree):
 - This rev touches no file the landing made anew (`replays/`, `judged/`, `config/showcase.json`, `bots/out/`, `tests/sound/owed.json`, `tests/engine-math-owed.json`, `pipeline/PICTURE-MEMORY.tsv`, `src/data/`), so by the wait rule no whole run was made on this tree.
 
 NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with its table); `eventNotHeld`, the gate's words and the scene's two optional words (each a rev of its own after this hand-in).
+
+## For t39: the legal ground's edges on a wall's item (`agent/contract-t39`; Dec 4, 2026, 3:00 AM MT)
+
+`WorldItem.bounds` (`src/contracts/world.ts`, lent by the lead by name for this one field and its words; kit/REQUESTS.md R80, the floors' painter's request, the lead's working ruling of 2:56 AM MT): on an item of the kind solid with the look `wall`, the state's own `field.bounds` (x0, y0, x1, y1 in L, null where the way is open), read and not kept; absent on every other item and on a wall of a state with no bounds. Why: a painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the two depths, so its ends are not the corners.
+
+- Red first by tsc: `tests/sim/contract/world-bounds.test.ts` (4 tests) gave 8 lines (TS2339, TS2344, TS2741, TS2578) before the field, 0 after.
+- The three revs ride ONE trial: this word; the scene's fill (`agent/scene-32`, `a12e5224` by the scene's mail of 2:58 AM MT, STATED); the floors' painter's reading (its sha by its own mail).
+- The same branch holds, for t39: `BossFight.openIds`, `BossFight.clearAt`, `settleCamera`'s words, `clipCentre(of: HazardShape)` (the elites' finding in the flip's probe: a holed shape is shadowed from its whole's point), and the gate's words by merge.
+
+`WorldItem.hole` (the same file, lent by name for this one field and its words; R81, the scene's need, the lead's ruling of 3:17 AM MT; the mapper's row O1002): on an item of the kind hazard or warning that the scene makes from a hazard whose `Hazard.shape` is a `HoledShape`, the hole's box in the item's own frame, said as `mark` says a hazard's box (`x`, `y`, `x2`, `y2` the two ends of the capsule in it, `size` half its width, `size2` half its length, `angle`). Absent: the mark is whole. With `cut`: in the shape, in a piece of `cut` where given, and not in the hole.
+
+- Which kinds, by the rules: the hole rides `Hazard.shape` alone; a hazard that hurts is listed as `hazard`, one with an effect as `warning`, so the word stands on both. `HazardMark.shape` is an `AnyShape` and has no hole of its own.
+- Red first by tsc: `tests/sim/contract/world-hole.test.ts` (5 tests) gave 7 lines (TS2339, TS2344, TS2741) before the field, 0 after. The test reads the word back as a rectangle and holds it against the rules' `bodyInBox` on 25 places of each of 5 boxes.
+- It rides ONE trial with the scene's fill (model.ts hazard(), and its stand-in's read) and the marks' painter's read.
+
+`Game.playback?(on: boolean): void` (`src/contracts/game.ts`, lent by the lead by name for this one rev; R83, the capture's ask, the lead's ruling of 3:35 AM MT): the call the app already has (`src/app/game.ts`, `AppGame.playback`), named by the contract so that the capture asks it by the contract and by no cast. Red first by tsc: `tests/sim/contract/game-playback.test.ts` (2 tests) gave 11 lines before the word, 0 after. The capture's cast stands until its own rev.
+
+`ViewSize.hudOver?: HudRect[]` and `hudOverGround(state)` (R82, the manager's BUILD-44, 2; the lead's rulings of 3:35 and 3:41 AM MT; the enemies' Q1 on ENEMIES-behaviours.md l.37, "obscured by UI"): the HUD's parts that lie over the field, one rectangle a part a window, on `hudTop`'s own road (RunStart.view in L at 1.00x, the input `view` in thousandths of L, `state.view.base.hudOver`), hashed only where given; the one reader gives them on the ground now. The words are in `src/sim/contract/README.md`, its last section. The place was my pick, said to the screens and the enemies before it was written (their lines of 3:40 and 3:41 AM MT: one rectangle a part; `weapons` and `relics`; on the ground now; the strip no member). Red first by tsc: 13 lines (`tests/sim/contract/hud-over.test.ts`, 10 tests; one test more in `tests/sim/loop/gate.test.ts`).
+
+NOT DONE: nothing here fills or reads either field of the world's item (the scene's revs, the painters' revs); the capture's rev that drops its cast; the screens' fill of `hudOver` and the enemies' guard that reads it.
+
+## For the knight's trial: the form of the safety's ring (`agent/contract-knight`, on `155b71f2`; Dec 4, 2026, 03:52 AM MT)
+
+`RiderItemForm = '' | 'safetyRing'` (`src/contracts/world.ts`, lent by the lead by name for this one word; R86, the knight's painter's ask and its pick of the word; the lead's order of 3:48 AM MT): the forms of an item of kind rider. '' is the knight's own item; `safetyRing` is the one item more that R85 orders of the scene, among the floor paint, while the knight's own item says the state `risen`. A reader that wants the knight's own item asks kind rider and not this form. `WorldItem.form` stays a string, as every kind's form is.
+
+- Red first by tsc: `tests/sim/contract/world-rider-form.test.ts` (2 tests) gave 1 line (TS2305) before the word, 0 after.
+- A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
+
+NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.

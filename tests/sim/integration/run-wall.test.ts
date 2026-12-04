@@ -12,6 +12,9 @@ import { AwayRider, BED_SEEDS, realModules, start } from './bed';
 import { ringLine } from './ring';
 import { LONG, bedSuite } from './suite';
 import { stagePushAtWall } from './wall-stage';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** The staged push asks the modules that make a fight and move its bodies. */
 const whole = ['rider', 'field', 'director', 'enemies', 'weapons', 'boss'].every((name) => realModules().includes(name));

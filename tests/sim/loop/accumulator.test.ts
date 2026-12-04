@@ -13,6 +13,9 @@ import { maxStepsPerFrame, stepHz, stepSeconds, stubModules } from '../../../src
 import { frame, frameRules } from '../../../src/sim/loop/index';
 import type { FrameRules } from '../../../src/sim/loop/index';
 import { data, testSim } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 const DATA = join(import.meta.dirname, '..', '..', '..', 'src', 'data');
 const settingRows = JSON.parse(readFileSync(join(DATA, 'provenance', 'settings.json'), 'utf8')) as Record<string, { columns?: Record<string, string> }>;
