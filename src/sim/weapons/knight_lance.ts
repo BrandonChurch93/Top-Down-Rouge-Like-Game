@@ -6,7 +6,7 @@
 import { proseNumber } from '../../data/index';
 import { atan2 } from '../../core/math';
 import { stepSeconds } from '../contract/index';
-import type { Json } from '../contract/index';
+import type { AnyShape, Json } from '../contract/index';
 import {
   animScale, beat, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, ownList,
   ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, wrap,
@@ -74,7 +74,9 @@ function tick(f: Fire): void {
   const couched = f.own['couched'] === true;
   const times = lanceTimes(couched);
   const scale = animScale(periodS(f, cooldown), times.end);
-  if (!inWindow(f, startAt, times.from * scale, times.to * scale)) return;
+  const hitFrom = startAt + f.ctx.ticks(times.from * scale);
+  const live = inWindow(f, startAt, times.from * scale, times.to * scale);
+  if (!live && f.now >= hitFrom) return;
 
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
@@ -85,10 +87,20 @@ function tick(f: Fire): void {
     length = Math.max(0, Math.min(row(f, 'couch_length_L'), edge));
   }
   const endX = r.pos.x + r.facing * length;
+  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: endX, y1: r.pos.y, r: half };
+  if (!live) {
+    // For the scene (contract 3, W1; src/sim/contract/types.ts, WeaponShape.phase: "'tell' before it can
+    // hit"): the wind-up of this thrust, from the attack's start to the tick before its hit window opens.
+    // PICK (game-plan/BALANCE-weapons.md l.125, "Jab: a straight lane on the facing, hit from 0.10 to 0.22 s.
+    // Couched thrust: wind-up 0.08 s"; "the lane is fixed to the knight while it is live"): the plan names the
+    // wind-up's time and gives it no place of its own, so the tell is the lane the thrust will be, as it lies
+    // from the knight on this tick. It is a shape of its own beside the lane (`tell@`, phase `tell` for its
+    // whole life), so the lane keeps its start at the window's first tick. To undo: this one `show`.
+    show(f, `tell@${startAt}`, lane, { from: startAt, until: hitFrom - 1, phase: 'tell' });
+    return;
+  }
   // For the scene (contract 3, W1): the lane of this thrust for its window.
-  show(f, `lane@${startAt}`, { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: endX, y1: r.pos.y, r: half }, {
-    from: startAt + f.ctx.ticks(times.from * scale), until: startAt + f.ctx.ticks(times.to * scale) - 1,
-  });
+  show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
   const taken = ownList<number>(f.own, 'hitIds');
   const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, r.pos.y, half)).sort(byNearThenOld(r.pos));
   strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, r.pos.y, half));

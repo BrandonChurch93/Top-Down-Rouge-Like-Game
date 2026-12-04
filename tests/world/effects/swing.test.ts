@@ -8,11 +8,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
-import { HOOK_CARD, hookSwingPainter, installEffects, swingFacts, swingPaintedForL, wingArcDeg } from '../../../src/world/effects/index';
+import { HOOK_CARD, PACK, hookSwingPainter, installEffects, swingFacts, swingPaintedForL, wingArcDeg } from '../../../src/world/effects/index';
 import { PART, SWING, lightAt } from '../../../src/world/effects/greatsword';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { HOOK, STRIKE, SWING_KIND, fitOf, hookKeyAt, hookSwing, senseOfAim } from '../../../src/world/effects/swing';
-import * as world from '../../../src/world/index';
 import part from '../../../assets-src/fx-greatsword/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
@@ -99,9 +98,10 @@ describe('the facts of the swing', () => {
     expect(f.untargetableShare).toBeLessThan(1);
     for (const k of KEYS) expect(book(`${PART}/cut-${ARC}-${k}`)).not.toBeNull();
   });
-  it('is not named by installEffects: nothing of it lands before the lead has ruled', () => {
-    installEffects();
-    expect(world.lookFor(SWING_KIND as never, 'enemy_la1_boar_raider', 'regular')).toBeNull();
+  it('is named by installEffects for the scene\'s kind swing, any look and any form (the lead\'s ruling of Dec 3, 2026, 1:52 PM MT)', () => {
+    const named: string[] = [];
+    installEffects({ paint: (pack, kind, look, form) => { if ((kind as string) === SWING_KIND) named.push([pack, look, form].join('|')); }, frameInfo: book, ANY: '*' });
+    expect(named).toEqual([`${PACK}|*|*`]);
   });
 });
 

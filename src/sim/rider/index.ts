@@ -1195,7 +1195,8 @@ function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Sol
  * straight out of it, and the part of his velocity into the solid is taken out: the part along its edge
  * stays whole. Straight into it nothing is left and he stands against it. The solids in id order.
  * It runs on every tick, the hit grace too: the grace "skips enemy bodies only, never terrain walls, solid
- * props, or Sand Ridges" (l.251). True when a solid moved him.
+ * props, or Sand Ridges" (l.251). True when a solid moved him. Each solid he lies in puts him out of itself
+ * in its turn, so the way out of one may leave him in another, where two touch (holdBySolids asks).
  */
 function slideOffSolids(state: State, ctx: Ctx): boolean {
   const r = state.rider;
@@ -1306,14 +1307,23 @@ function freeAt(state: State, ctx: Ctx, x: number, y: number): boolean {
  * nearer to a map wall than prop_min_gap_L (l.324), which is wider than he is, and the walls of a corner
  * of the map hold him together, each square to itself. Where a field breaks that, and a solid's way out
  * and then a wall's hold leave him in the solid, the corner's rule above holds here too.
+ * The same corner between two solids that touch (a timed solid raised against a prop; a walled map's
+ * solids): on the Open Field none is there (l.324). Each solid puts him straight out of itself in its turn,
+ * and the way out of the second can leave him in the first (MEASURED before this rule: up to 0.0075 L in,
+ * tests/sim/rider/corner.test.ts), or in one that had not held him. Where any moved him and he is not free
+ * after it, the corner's rule holds here too: he stands where he stood at the tick's start, with no speed.
+ * PICK (BALANCE-feel.md l.330 gives the slide off one shape, "smooth circle-vs-shape tangent sliding", and
+ * no rule for the corner of two): the corner's rule above, as for a solid and the ring's wall, and no
+ * search for the corner's own point; he comes to rest within a stride of it and rides out of it freely. To
+ * undo: `ground <= 1` for `ground === 0` in the line that asks freeAt.
  */
 function holdBySolids(state: State, ctx: Ctx): void {
   const r = state.rider;
   const ground = holdByGround(state, ctx);
   if (!holdInRing(state, ctx)) {
-    // The ring's wall did not move him: he is inside it, and clear of the solids and the map's walls where
-    // one of the two moved him at the most.
-    if (ground <= 1 || freeAt(state, ctx, r.pos.x, r.pos.y)) return;
+    // The ring's wall did not move him: he is inside it. Where a solid or a wall moved him he is asked
+    // again: the way out of one may have put him into another that had let him be (two solids that touch).
+    if (ground === 0 || freeAt(state, ctx, r.pos.x, r.pos.y)) return;
   } else {
     // The wall's hold left him clear of the solids and the map's walls.
     if (holdByGround(state, ctx) === 0) return;

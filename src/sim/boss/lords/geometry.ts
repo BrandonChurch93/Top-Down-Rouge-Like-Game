@@ -126,9 +126,11 @@ export function inShape(s: AnyShape, p: Vec, grow = 0): boolean {
   switch (s.kind) {
     case 'box': {
       const half = hypot(s.hx, s.hy);
-      // PICK (types.ts, BoxShape, names no box of no length; shapeBox of two equal ends makes one): no
-      // side to lie along, so its half width is all it has, round the middle. No lord lays a box.
-      if (half === 0) return hypot(p.x - s.x, p.y - s.y) <= s.w + grow;
+      // A box of no length (types.ts, BoxShape, names none; shapeBox of two equal ends makes one) is its
+      // middle point alone, with no width: its width has no side to lie along. Read as every other reader
+      // of a box reads it (src/sim/rider/geometry.ts, boxTouchesRider's pick; the lead's order of Dec 3,
+      // 2026, 4:12 PM MT, BUILD-32B 3 (c)). Grown, it is the grow round the middle. No lord lays a box.
+      if (half === 0) return hypot(p.x - s.x, p.y - s.y) <= grow;
       const along = Math.abs((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half;
       const across = Math.abs((p.y - s.y) * s.hx - (p.x - s.x) * s.hy) / half;
       return hypot(Math.max(0, along - half), Math.max(0, across - s.w)) <= grow;
