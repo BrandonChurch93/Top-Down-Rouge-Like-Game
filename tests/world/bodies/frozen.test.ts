@@ -1,15 +1,16 @@
-// BUILD-31, item 8 (a) and (d), and the scene's `sink.flashing`: the veteran ring's px by the screen and not by
-// the way a phone is held; the ice block over a frozen body; what a hit lays under the player's `flashing`.
+// BUILD-46, item 12 (b) (work/manager/BUILD-46.md; before it BUILD-31, 8 (a)): the veteran ring at the rim's own
+// widths in every window. BUILD-31, 8 (d), and the scene's `sink.flashing`: the ice block over a frozen body;
+// what a hit lays under the player's `flashing`.
 // Each mend has its red control: the same painter handed what it was handed before the mend.
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
-import { FLASHING_OFF, FLASHING_REDUCED, PHONE_ROW, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, ringPxAt, ringScreenWidthPx, veteranRing } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
 import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf } from '../../../src/world/bodies/ice';
 import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
-import { CAP_ROW_NAMES, SHOWN_STATUSES } from '../../../src/sim/contract/types';
+import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 
@@ -34,7 +35,7 @@ function sink(now: number, more: Record<string, unknown> = {}): { pics: Pic[]; s
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
 const WHITE = 0xffffff;
 
-describe('the veteran ring by the screen (BUILD-31, 8 (a))', () => {
+describe('the veteran ring at the rim\'s own widths in every window (BUILD-46, 12 (b); before it BUILD-31, 8 (a))', () => {
   // The four windows of the proofs, in device px, and the cap row of each (src/core/window.ts l.30): the
   // windows of a proof, not numbers of the game.
   const WINDOWS = [
@@ -47,52 +48,47 @@ describe('the veteran ring by the screen (BUILD-31, 8 (a))', () => {
   const bit = veteranBit();
   const paint = regularPainter(regularBody(ELITE.id, ELITE.part, true), every, 0, bit);
   const PIXEL_L = 1 / 64;
-  /** The veteran's two lines in px, as the painter laid them: light, dark. */
-  const ringPx = (more: Record<string, unknown>): [number, number] => {
-    const s = sink(0, { pixelL: PIXEL_L, ...more });
+  /** The veteran's two lines in px, as the painter laid them: light, dark; then the rim's: gold, dark. */
+  const ringPx = (more: Record<string, unknown>, pixelL = PIXEL_L): [number, number, number, number] => {
+    const s = sink(0, { pixelL, ...more });
     paint(item({ form: 'elite', flags: bit }), s.sink);
     const rings = s.pics.filter((p) => p.frame.includes('/flash-'));
     const n = rings.length / 4;
-    const reach = [0, 1, 2].map((k) => Math.round(((Math.hypot(rings[k * n]!.x - 3, rings[k * n]!.y - 4) - look.darkOutsideL) / PIXEL_L) * 1e9) / 1e9);
-    return [reach[1]! - reach[2]!, reach[0]! - reach[1]!];
+    const reach = [0, 1, 2, 3].map((k) => Math.round(((Math.hypot(rings[k * n]!.x - 3, rings[k * n]!.y - 4) - look.darkOutsideL) / pixelL) * 1e9) / 1e9);
+    return [reach[1]! - reach[2]!, reach[0]! - reach[1]!, reach[3]!, reach[2]! - reach[3]!];
   };
+  /** The letter of game-plan/LEAD-RULINGS.md l.259 (`multiply by screen width over 1179 and round up`), which the ruling leaves: the sum alone, of the plan's values by name. */
+  const letter = (px: number, widthPx: number): number => Math.max(px, Math.ceil((px * widthPx) / lineNumber('veteran_ring_phone_width_px')));
 
-  it('names the phone\'s row as the rules do', () => {
-    expect(CAP_ROW_NAMES).toContain(PHONE_ROW);
+  it('the ring takes the rim\'s own widths, band for band, by the plan\'s own values', () => {
+    expect([ring.lightPx, ring.darkPx]).toEqual([rim.goldPx, rim.darkPx]);
   });
 
-  it('a phone held sideways wears the upright phone\'s two lines; the computer and the iPad keep theirs', () => {
-    const got = Object.fromEntries(WINDOWS.map((w) => [w.name, ringPx({ widthPx: w.w, heightPx: w.h, capRow: w.row })]));
-    const byWidth = (w: number): [number, number] => [ringPxAt(ring.lightPx, w, ring.phoneWidthPx), ringPxAt(ring.darkPx, w, ring.phoneWidthPx)];
-    expect(got['upright phone']).toEqual([ring.lightPx, ring.darkPx]);
-    expect(got['sideways phone']).toEqual([ring.lightPx, ring.darkPx]);
-    expect(got['wide']).toEqual(byWidth(WINDOWS[0].w));
-    expect(got['ipad']).toEqual(byWidth(WINDOWS[1].w));
-    // the two that stand are the ruling's own: twice the phone's lines
-    expect(got['wide']).toEqual([ring.lightPx * 2, ring.darkPx * 2]);
-    expect(got['ipad']).toEqual([ring.lightPx * 2, ring.darkPx * 2]);
+  it('draws the plan\'s two px of light and one of dark in all four windows, whatever the window hands of itself', () => {
+    for (const w of WINDOWS) {
+      const whole = ringPx({ widthPx: w.w, heightPx: w.h, capRow: w.row });
+      expect(whole, w.name).toEqual([ring.lightPx, ring.darkPx, rim.goldPx, rim.darkPx]);
+      // handed the width alone, or nothing of the window, the same
+      expect(ringPx({ widthPx: w.w }), w.name).toEqual(whole);
+      expect(ringPx({}), w.name).toEqual(whole);
+    }
   });
 
-  it('RED CONTROL: handed the width alone, as before the mend, the sideways phone draws the letter\'s wider lines', () => {
-    const side = WINDOWS[3];
-    const letter: [number, number] = [ringPxAt(ring.lightPx, side.w, ring.phoneWidthPx), ringPxAt(ring.darkPx, side.w, ring.phoneWidthPx)];
-    expect(letter[0]).toBeGreaterThan(ring.lightPx);
-    expect(letter[1]).toBeGreaterThan(ring.darkPx);
-    expect(ringPx({ widthPx: side.w })).toEqual(letter);
-    // a window as wide and as high that is no phone keeps them too: the row is what is read, not the shape
-    expect(ringPx({ widthPx: side.w, heightPx: side.h, capRow: 'computer' })).toEqual(letter);
-    expect(ringPx({ widthPx: side.w, heightPx: side.h, capRow: 'ipad' })).toEqual(letter);
+  it('RED CONTROL: the letter\'s sum, which was built before the ruling, asks more on the wide window and the iPad, and is not drawn', () => {
+    for (const w of [WINDOWS[0], WINDOWS[1]]) {
+      const byTheLetter = [letter(ring.lightPx, w.w), letter(ring.darkPx, w.w)];
+      expect(byTheLetter[0], w.name).toBeGreaterThan(ring.lightPx);
+      expect(byTheLetter[1], w.name).toBeGreaterThan(ring.darkPx);
+      expect(ringPx({ widthPx: w.w, heightPx: w.h, capRow: w.row }).slice(0, 2), w.name).not.toEqual(byTheLetter);
+    }
+    // the floor of that same line stands: never under the plan's px on the phone
+    expect([letter(ring.lightPx, WINDOWS[2].w), letter(ring.darkPx, WINDOWS[2].w)]).toEqual([ring.lightPx, ring.darkPx]);
   });
 
-  it('scales by the shorter side on a phone alone, and by the width where no height or row is handed', () => {
-    expect(ringScreenWidthPx(2556, 1179, PHONE_ROW)).toBe(1179);
-    expect(ringScreenWidthPx(1179, 2556, PHONE_ROW)).toBe(1179);
-    expect(ringScreenWidthPx(2556, 1179, 'computer')).toBe(2556);
-    expect(ringScreenWidthPx(2556, 1179)).toBe(2556);
-    expect(ringScreenWidthPx(2556, 0, PHONE_ROW)).toBe(2556);
-    expect(ringScreenWidthPx(0, 1179, PHONE_ROW)).toBe(0);
-    // the rim's two lines are the same in every window (LR175)
-    expect(rim.goldPx + rim.darkPx).toBeGreaterThan(0);
+  it('is as the rim\'s at every other zoom: the same whole device px whatever a device px is in L', () => {
+    // a length of a device px in L is the window's px a L over the rules' zoom, turned over: three of a proof, no numbers of the game
+    const at = [PIXEL_L, PIXEL_L * 1.25, PIXEL_L / 2].map((pixelL) => ringPx({ widthPx: WINDOWS[0].w, heightPx: WINDOWS[0].h, capRow: WINDOWS[0].row }, pixelL));
+    for (const one of at) expect(one).toEqual([ring.lightPx, ring.darkPx, rim.goldPx, rim.darkPx]);
   });
 });
 
