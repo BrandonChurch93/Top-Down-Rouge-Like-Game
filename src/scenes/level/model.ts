@@ -12,7 +12,7 @@ import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, So
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -21,18 +21,26 @@ import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
+import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { lookFor } from '../../world/index';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+/** The marks that carry the bit `reduceMotion` while the option is on: the ones a painter moves. */
+const STILLED: readonly EffectKind[] = ['ring', 'spark', 'burst'];
 
 /**
  * A mark of the scene's own: it began at an event and lives a count of ticks. PICK
- * (src/contracts/level-scene.ts, tick and draw: the contract gives the scene no clock of its own): a mark
- * ages on the rules' tick count, so it stands still while the rules do (a card, a pause); its age at a
- * draw is the ticks since its event and the draw's alpha.
+ * (src/contracts/level-scene.ts, tick and draw: the contract gives the scene no clock of its own; the
+ * effects' painter's ask of Dec 3, 2026, 2:43 PM MT, on a hit's spark held through the revive prompt and
+ * the death moment): a mark ages on the gate's tick count, as a hit's flash does (list, `flashNow`), so it
+ * runs out its own length where the world stands under a prompt or after a run's end, and stands still
+ * only where the gate does (a picture asked again). `born` is in that count: the event's tick and what the
+ * world had stood before it (stoodBefore). While the world runs the count is the rules' own. Its age at a
+ * draw is the ticks since its event and the draw's alpha. To undo: `born` the event's tick again, and the
+ * age read from the world's tick in tick() and list().
  */
 interface Effect {
   kind: EffectKind;
@@ -96,8 +104,12 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * ticks lies between the two, as every body lies between its `prev` and its `pos`. `end` is the tick he is
  * forgotten at: the warning's end as the rules hold it, so the tick before it is the last he is drawn at.
  */
-/** An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING). */
-interface Coming { dx: number; dy: number }
+/**
+ * An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING); `shown`, the
+ * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
+ * rules and wholly behind the top HUD strip (model.ts, tick: the PICK of the cue's time).
+ */
+interface Coming { dx: number; dy: number; shown: number; hid: boolean }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
@@ -107,6 +119,11 @@ interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoo
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
 
+/** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
+function underMarks(h: Hazard): number {
+  return isPlainNeutral(h) ? 1 : 0;
+}
+
 export class SceneModel {
   /** The camera of the last list. */
   readonly camera: Camera = { x: 0, y: 0, w: 0, h: 0 };
@@ -115,11 +132,21 @@ export class SceneModel {
 
   private effects: Effect[] = [];
   private nextEffectId = 1;
-  /** An enemy's id to the tick its last hit flash began. */
+  /** An enemy's id to the tick its last hit flash began, by the flash's own count (stoodBefore). */
   private readonly flashAt = new Map<number, number>();
   /** The ticks from one flash of a body to its next, at the least (kinds.ts, hitFlashMostPerS). */
   private readonly flashEvery = ticksOf(1 / hitFlashMostPerS());
   private riderFlashUntil = 0;
+  /**
+   * The world's tick the scene was last ticked with, and the gate's tick at which it was first seen: while
+   * the world stands (a prompt, a pause, a run's end) the gate counts on, and the difference is how long the
+   * world has stood, in the gate's ticks (stoodFor). `stoodBefore` is the sum of what it stood at the ticks
+   * before this one: the flash's own count is the world's tick and all it has stood, so a
+   * flash that ended while the world stood does not come back when the world goes on.
+   */
+  private worldTickSeen = -1;
+  private gateAtWorldTick = 0;
+  private stoodBefore = 0;
   /**
    * The rider's moments, for a painter that keeps no memory (the lead's R9): the tick of his last hit (-1:
    * none), the way that hit threw him, the side he faced at the last tick (0: not yet seen) and the tick his
@@ -254,6 +281,9 @@ export class SceneModel {
     this.props.reset();
     this.brokenProps.reset();
     this.riderFlashUntil = 0;
+    this.worldTickSeen = -1;
+    this.gateAtWorldTick = 0;
+    this.stoodBefore = 0;
     this.riderHitAt = -1;
     this.riderHitAngle = 0;
     this.riderHitSafeUntil = -1;
@@ -321,6 +351,16 @@ export class SceneModel {
   /** After each tick of the rules, with the events of that tick. */
   tick(state: State, events: readonly SimEvent[]): void {
     const now = state.clock.tick;
+    if (now !== this.worldTickSeen) {
+      // What the world stood since the scene first saw its last tick: the gate's ticks that went by, less the
+      // world's own (the gate counts one for each step, the world one for each step it is not held in).
+      if (this.worldTickSeen >= 0) this.stoodBefore += Math.max(0, state.run.gateTick - this.gateAtWorldTick - (now - this.worldTickSeen));
+      this.worldTickSeen = now;
+      this.gateAtWorldTick = state.run.gateTick;
+    }
+    // The flash's own count at this tick of the world : an event of this tick is stamped by it. A mark of
+    // the scene's own (Effect) is born by the same count.
+    const flashTick = now + this.stoodBefore;
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
     const v = state.view;
     const before = this.viewNow;
@@ -412,8 +452,26 @@ export class SceneModel {
     // spent, or when the rules hold him no more.
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
-      if (e.onScreenTick < 0) this.comingWay(state, e);
-      else if (now >= e.onScreenTick + this.comingLasts) this.comings.delete(e.id);
+      if (e.onScreenTick < 0) { this.comingWay(state, e); continue; }
+      const c = this.comings.get(e.id);
+      if (!c) continue;
+      // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", and
+      // ENEMIES-elites.md l.18, the arrival "over `arrival_grace_s`", name no rectangle; MEASURED by the
+      // marks' painter on Dec 3, 2026, 2:13 PM MT: an elite from above had his cue gone while his body was
+      // still behind the top HUD strip, since the rules count his first tick on screen from the view's own
+      // top; weighed by the lead's order of 2:35 PM MT): the cue's time is counted from the first tick the
+      // rules have him on screen AND not the whole of his box is above the strip's lower side, which is the
+      // rules' own word for "on screen" (game-plan/BALANCE-feel.md l.404) with the view's top moved to
+      // where the second place of the cue is held (list(), `top`). Where the strip hides nothing of him at
+      // the rules' tick, that tick stands, so the other three edges and a view with no strip are as before.
+      // A cue from above so outlasts his arrival's grace by the ticks he spends behind the strip. To undo:
+      // `shown` is the rules' tick at once.
+      if (c.shown < 0) {
+        const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+        if (e.pos.y + e.radius > top) c.shown = c.hid ? now : e.onScreenTick;
+        else c.hid = true;
+      }
+      if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
     for (const id of this.comings.keys()) {
       const e = enemyById(state, id);
@@ -442,9 +500,10 @@ export class SceneModel {
 
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
-    for (const fx of this.effects) if (now - fx.born < fx.life) this.effects[kept++] = fx;
+    const markTick = flashTick + this.stoodFor(state);
+    for (const fx of this.effects) if (markTick - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
-    for (const [id, at] of this.flashAt) if (now - at >= this.flashEvery) this.flashAt.delete(id);
+    for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEvery) this.flashAt.delete(id);
 
     // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
     // that left the list is kept on for the scene's short time and then forgotten.
@@ -509,16 +568,16 @@ export class SceneModel {
         // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
         const guarded = e.guarded === true;
         if (!guarded) this.moments.hit(e.id, e.tick);
-        if (!guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
+        if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
-        this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below).
-        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
+        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
         const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
-        if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
+        if (this.numbered(big)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
       case 'bossKilled':
@@ -540,13 +599,13 @@ export class SceneModel {
         this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
         // The burst's item names the body that died, as the body's own item does: its id of the data in
         // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
-        const fx = this.add('burst', bodyLook(e.body).id, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
         break;
       }
       case 'riderHit': {
-        this.riderFlashUntil = e.tick + this.life.riderFlash;
+        this.riderFlashUntil = e.tick + this.stoodBefore + this.life.riderFlash;
         // The way the hit throws him: away from the body that struck, where the event names one that stands
         // on the field at another place than his.
         // PICK (src/sim/contract/events.ts, riderHit: `from` is -1 for a hit no body dealt, a mark on the
@@ -575,20 +634,28 @@ export class SceneModel {
         break;
       }
       case 'riderHealed':
-        this.ring('heal', e.tick, r.x, r.y, this.riderR, true);
+        this.ring('heal', e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'revived':
         this.riderRoseAt = e.tick;
-        this.ring('revive', e.tick, r.x, r.y, this.riderR, true);
+        // PICK (game-plan/GAME-PLAN-settings.md l.96 gives the pulse of a hit its seconds and says nothing of
+        // a rise that comes inside them; MEASURED by the knight's painter on Dec 3, 2026, 2:19 PM MT: the
+        // pulse of the hit that felled him ran out its ticks on the first ticks of the rise): the pulse of a
+        // hit ends at a rise. The tick of the hit stays on his item (riderHitAt): it is still his last hit.
+        // To undo: drop the line.
+        this.riderFlashUntil = 0;
+        // Its paint on the floor first: an item of its own, listed with the ground's things (RING_REVIVE_FLOOR).
+        this.ring(RING_REVIVE_FLOOR, e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
+        this.ring(RING_REVIVE, e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'levelEarned':
-        this.ring('level', e.tick, r.x, r.y, this.riderR, true);
+        this.ring('level', e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'pickupCollected':
-        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick, e.pos.x, e.pos.y, this.loose, false);
+        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false);
         break;
       case 'chestDropped':
-        this.ring('chest', e.tick, e.pos.x, e.pos.y, this.loose * RATIO.chest, false);
+        this.ring('chest', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose * RATIO.chest, false);
         break;
       default:
         break;
@@ -656,7 +723,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; } else this.comings.set(e.id, { dx, dy });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false });
   }
 
   /**
@@ -779,6 +846,14 @@ export class SceneModel {
   // -------------------------------------------------------------------------------------------------
   // The list: changes nothing a later picture depends on
 
+  /**
+   * How long the world has stood at its tick, in the gate's ticks: 0 while it runs, and for a state the scene
+   * was not ticked with (it is looked at as it stands).
+   */
+  private stoodFor(state: State): number {
+    return this.worldTickSeen === state.clock.tick ? Math.max(0, state.run.gateTick - this.gateAtWorldTick) : 0;
+  }
+
   /** The code of the land of the level last listed ("LA1"); empty before the first list. */
   landInHand(): string {
     return this.landCode;
@@ -892,6 +967,14 @@ export class SceneModel {
   list(state: State, alpha: number, beforeCut = false): readonly DrawItem[] {
     const a = beforeCut ? 0 : clamp01(alpha);
     const now = state.clock.tick;
+    // A hit's flash is a length of time (game-plan/GAME-PLAN-settings.md l.96, l.97), and the world's tick
+    // stands under a prompt, a pause and after a run's end (src/sim/loop/sim.ts: the gate counts on).
+    // PICK (those lines give the flash's seconds and say nothing of a world that stands; MEASURED by the
+    // knight's painter on Dec 3, 2026, 1:37 PM MT: the rider's item kept the bit `flash` of the hit that
+    // felled him on every picture of the fall): a flash ends by the gate's ticks as well, so no body is
+    // held white for as long as the world stands. While the world runs the two counts are one. To undo:
+    // `flashNow` is `now` again, and the stamps of the hits their events' own ticks.
+    const flashNow = now + this.stoodBefore + this.stoodFor(state);
     this.used = 0;
     this.out.length = 0;
 
@@ -1006,6 +1089,9 @@ export class SceneModel {
       }
     }
 
+    // The props a lord's card stands in the ring (lord-props.ts): on the ground, under every mark of danger.
+    if (fight) this.lordProps(state, fight, a);
+
     // Hazards under the bodies: every tell, and every strike that is no shot.
     // In the order of `mark_draw_order` (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md l.166): the mark
     // that lands last is laid first, the one that lands soonest last, on top; a mark that is live has landed.
@@ -1014,7 +1100,14 @@ export class SceneModel {
     const marks = this.marks;
     marks.length = 0;
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) marks.push(h);
-    marks.sort((p, q) => q.liveAt - p.liveAt);
+    // A mark with an effect that is no solid (kinds.ts, WARNING_NEUTRAL: the Captain's bone-gold aura among
+    // them) is laid before every other: game-plan/ENEMIES-elites.md l.43, "under all danger marks".
+    // PICK (that line speaks of the Captain's aura alone, and a hazard does not name its footprint's family
+    // on this base: kit/REQUESTS.md R71 is not on main; the marks' painter's word of Dec 3, 2026, 1:08 PM
+    // MT): every mark of the look `neutral` lies under the others, since none of them hurts (types.ts, H4
+    // and H5) and a danger mark must read over it; among themselves, and the others among themselves, the
+    // order above stands. To undo, or to narrow it to the aura when a hazard names it: underMarks below.
+    marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt);
     for (const h of marks) this.hazard(h, now, a, false, state.enemies);
     if (fight) this.wallMarks(state, fight, now, a);
 
@@ -1027,6 +1120,11 @@ export class SceneModel {
     // gems, the gold, the pickups and the chests, which nothing of the knight's should veil. To undo: move
     // this one call.
     this.shapes(state, now, a, rx, ry, true);
+
+    // A revive's paint on the floor (kinds.ts, RING_REVIVE_FLOOR; the lead's order of Dec 3, 2026, 1:52 PM
+    // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
+    // shapes and outside their one capped layer (view.ts, isGroundLook: a `shape` alone is of it).
+    for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -1084,7 +1182,7 @@ export class SceneModel {
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
       const flashed = this.flashAt.get(d.id);
-      if (flashed !== undefined && now - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
+      if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     }
 
     // Bodies by their y, the farther first; two at one y in id order. A regular or an elite that winds up
@@ -1117,7 +1215,7 @@ export class SceneModel {
       it.hitAt = this.moments.hitAtOf(e.id);
       if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
       const flashed = this.flashAt.get(e.id);
-      if (flashed !== undefined && now - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
+      if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
       if (e.stunUntil > now) it.flags |= FLAG.stunned;
       if (e.slowMult < 1) it.flags |= FLAG.slowed;
       if (!e.targetable) it.flags |= FLAG.untargetable;
@@ -1159,6 +1257,22 @@ export class SceneModel {
         st.look = STATUS_FROZEN;
         st.facing = facing;
         st.flags = flags;
+      }
+      // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
+      // the ticks his own act is in the strike, after his marks.
+      if (act && act.state === SWING_STATE && SWING_FORMS.includes(e.form)) {
+        const look = it.look;
+        const sw = this.item('swing', e.id, x, y, e.radius);
+        sw.look = look;
+        sw.form = e.form;
+        sw.facing = facing;
+        sw.flags = flags;
+        sw.angle = Math.atan2(act.dir.y, act.dir.x);
+        sw.state = act.state;
+        sw.stateSince = act.since;
+        sw.until = act.until;
+        sw.card = act.card;
+        sw.t = act.until > act.since ? clamp01((now + a - act.since) / (act.until - act.since)) : 0;
       }
     }
 
@@ -1227,7 +1341,7 @@ export class SceneModel {
       r.turnFrom = this.riderTurnFrom;
     }
     // By the word of `flashing` (setFlashing): his pulse, or his capped pulse, or neither; one length.
-    if (this.riderFlashUntil > now) {
+    if (this.riderFlashUntil > flashNow) {
       if (this.flashing === FLASHING.on) r.flags |= FLAG.flash;
       else if (this.flashing === FLASHING.reduced) r.flags |= FLAG.hitTint;
     }
@@ -1276,6 +1390,10 @@ export class SceneModel {
       const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
       it.look = RING_GOING;
       it.form = g.form;
+      // How far over his place the top of a health mark of his form is, in L, as on the coming's item (asked
+      // by the marks' painter on Dec 3, 2026, 2:13 PM MT; the lead's YES of 2:35 PM MT): a cue laid over him
+      // starts where it started while he was coming. He is listed with no health mark as he goes (R36).
+      it.size2 = FORMS_WITH_HEALTH.includes(g.form) ? healthTop(bodyLook(g.body).id, g.form, g.radius) : 0;
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       const span = g.end - g.born;
@@ -1295,7 +1413,10 @@ export class SceneModel {
       // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
       // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
       if (Math.abs(x - cam.x) > halfW + reach + this.comingFrom + e.radius * RATIO.cull || Math.abs(y - cam.y) > halfH + reach + this.comingFrom + e.radius * RATIO.cull) continue;
-      const spent = e.onScreenTick >= 0 ? (now + a - e.onScreenTick) / this.comingLasts : 0;
+      // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
+      // scene was not ticked with since the rules had him on screen, from the rules' tick.
+      const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;
+      const spent = from >= 0 ? (now + a - from) / this.comingLasts : 0;
       if (spent >= 1) continue;
       const it = this.item('ring', e.id, x, y, e.radius);
       it.look = RING_COMING;
@@ -1323,8 +1444,8 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, now, a, rx, ry);
-    for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, flashNow, a, rx, ry);
 
     return this.out;
   }
@@ -1509,7 +1630,74 @@ export class SceneModel {
     }
   }
 
+  /**
+   * The props of a lord's fight as the lords' view gives them (lord-props.ts, lordProps; the lead's order of
+   * Dec 3, 2026, 4:05 PM MT), each a `warning` of the look `neutral` with its geometry said in `shape`: none
+   * of them hurts (src/sim/boss/lords/seam.ts, LordProp: a thing "for the picture"), so none wears a danger
+   * look, and they lie under every hazard's mark. Its two ticks are the prop's own (`from`, `until`).
+   *  - A seam (PROP_SEAM): the trail behind the lord's body, a thin lane from the seam's first end to his
+   *    drawn place on it (trailOf).
+   *    PICK (game-plan/ENEMIES-lords.md l.320, "a thin neutral trail": the plan names no width, and the
+   *    lords' shape has none, "a capsule of no width, the line itself; its stroke is the picture's"): the
+   *    stand-in's trace width (standin-style.ts, RATIO.traceWide) for its half width, a number of the
+   *    picture alone. PICK (the marks' painter has no case for a seam, and a look added to WARNING_LOOKS
+   *    with no case of his is red in his test): the look `neutral` with the shape `capsule`, which he draws
+   *    as a neutral lane's broken sides. To undo both: a look of the seam's own when he has its case.
+   *  - A solid prop (pikes) is a solid of the field's list when the field laid it (LordProp.barrier) and is
+   *    drawn there; a false figure (PROP_COPY) is a body's picture and no mark (BossFight.figures, B14, not
+   *    drawn by the scene: NOT DONE). Neither is laid here.
+   *  - Every other prop.
+   *    PICK (the order says "the props" and names no rule for a kind the scene has no word for; the
+   *    Sovereign's 'rim' is one, game-plan/ENEMIES-lords.md l.409, and src/sim/contract/types.ts l.1053 to
+   *    l.1060 has the scene draw the warned rim): it is laid as the neutral mark of its own shape. To
+   *    undo: skip it.
+   * The ids are below zero, the first prop's the nearest to it: a prop has no id of the rules, and no
+   * hazard's id is below zero (src/sim/contract/state.ts, takeId: the state's count, which goes up).
+   */
+  private lordProps(state: State, fight: BossFight, alpha: number): void {
+    const body = enemyById(state, fight.enemyId);
+    const props = lordProps(fight, body);
+    for (let k = 0; k < props.length; k++) {
+      const p = props[k]!;
+      if (p.solid || p.kind === PROP_COPY) continue;
+      const s = p.shape;
+      let it: DrawItem;
+      if (p.kind === PROP_SEAM && s.kind === 'capsule') {
+        this.runner.x = body ? lerp(body.prev.x, body.pos.x, alpha) : 0;
+        this.runner.y = body ? lerp(body.prev.y, body.pos.y, alpha) : 0;
+        const trail = trailOf(s.x0, s.y0, s.x1, s.y1, body ? this.runner : null);
+        if (!trail) continue;
+        it = this.item('warning', -1 - k, trail.x0, trail.y0, RATIO.traceWide);
+        it.x2 = trail.x1;
+        it.y2 = trail.y1;
+      } else if (s.kind === 'circle') {
+        it = this.item('warning', -1 - k, s.x, s.y, s.r);
+      } else if (s.kind === 'capsule') {
+        it = this.item('warning', -1 - k, s.x0, s.y0, s.r);
+        it.x2 = s.x1;
+        it.y2 = s.y1;
+      } else if (s.kind === 'sector') {
+        it = this.item('warning', -1 - k, s.x, s.y, s.rOuter);
+        it.size2 = s.rInner;
+        it.angle = s.dir;
+        it.arc = s.halfAngle;
+      } else if (s.kind === 'ring') {
+        it = this.item('warning', -1 - k, s.x, s.y, s.rOuter);
+        it.size2 = s.rInner;
+      } else {
+        throw new Error(`The scene has no row for the shape "${(s as { kind: string }).kind}" of a lord's prop (${p.kind}, ${p.card})`);
+      }
+      it.look = WARNING_NEUTRAL;
+      it.shape = s.kind;
+      it.t = 1;
+      it.liveAt = p.from;
+      it.endAt = p.until;
+    }
+  }
+
+  /** One mark of the scene's own, at `now` of the marks' count (Effect); none once its life is spent. */
   private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): void {
+    if (now - fx.born >= fx.life) return;
     const t = clamp01((now - fx.born + alpha) / fx.life);
     const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.x, fx.follow ? ry : fx.y, fx.size);
     it.x2 = fx.x2;
@@ -1517,7 +1705,9 @@ export class SceneModel {
     it.look = fx.look;
     it.t = t;
     it.value = fx.value;
-    it.flags = fx.flags;
+    // The player's word on motion, on the marks a painter moves (the effects' painter's ask of Dec 3, 2026,
+    // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
+    it.flags = this.reduceMotion && STILLED.includes(fx.kind) ? fx.flags | FLAG.reduceMotion : fx.flags;
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : 0;
     it.form = fx.form;
     it.angle = fx.angle;
@@ -1686,6 +1876,11 @@ function numberLift(look: string, form: EnemyForm | '', r: number): number {
   if (form === '') return 0;
   if (FORMS_WITH_HEALTH.includes(form)) return healthTop(look, form, r);
   return lookFor('enemy', look, form) !== null ? drawnHeightL(r) : 0;
+}
+
+/** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
+function isFloorPaint(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && fx.look === RING_REVIVE_FLOOR;
 }
 
 /**

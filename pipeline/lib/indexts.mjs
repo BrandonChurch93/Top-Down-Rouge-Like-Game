@@ -309,6 +309,8 @@ export interface Views {
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
   rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  /** The two lists the line rule of the composed screens holds: the little words a line does not end on, and the text keys whose words start each sentence on a line. */
+  lineBreakRules: { little: string[]; sentenceKeys: TextKey[] };
   landRuleTargets: {
     levels: { from: number; to: number; raw: string };
     lowLevels: { from: number; to: number; cap: number; raw: string };

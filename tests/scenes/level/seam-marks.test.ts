@@ -80,7 +80,8 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
       expect(marks.map((m) => m.id)).toEqual(bodies.map((b) => b.id));
       // Over every body, under the rider.
       const kinds = list.map((item) => item.kind);
-      expect(kinds.indexOf('health')).toBeGreaterThan(kinds.lastIndexOf('enemy'));
+      // (The striking part of a stand-in that winds up lies over the knight: wind-up.test.ts. It is no body.)
+      expect(kinds.indexOf('health')).toBeGreaterThan(list.reduce((last, item, i) => (item.kind === 'enemy' && item.windPart !== true ? i : last), -1));
       expect(kinds.lastIndexOf('health')).toBeLessThan(kinds.indexOf('rider'));
       // Over the stand-in: the bar's middle where the stand-in's own measure puts it; the body's radius, its
       // share left, its look and form, and of its flags the one that thins it.

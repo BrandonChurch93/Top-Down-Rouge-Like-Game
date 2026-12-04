@@ -84,6 +84,16 @@ export interface Beat {
    */
   guardsTo?: Vec | null;
   /**
+   * True: nothing of this beat is laid or played, and what the joint was about to begin is left out: the loop
+   * goes on with what follows it on this very tick, with no tick of a beat between (a beat of no seconds is
+   * laid on one tick and first stepped on the next). Read at a joint's own asking only, and only of a beat
+   * that stands in the place of what was about to begin (`instead`, or a joint asked again); of a beat played
+   * before an attack it says nothing and no beat is played. Its name is not counted among the played, no
+   * way-out check is run, and every other word of the beat is unread.
+   * A signature that says it at every joint of a loop leaves the whole loop out and is asked without end.
+   */
+  skip?: boolean;
+  /**
    * The beat takes the body under (LA4-scorched-wastes.md l.187 "plunges underground ... invulnerable while
    * submerged, escape clock paused per LR63"): through the beat's tell the body is no target of the rider's
    * weapons and its touch deals nothing (the Runner's escape clock counts the ticks it can be hit, so it
@@ -507,6 +517,12 @@ export function beats(host: BeatHost) {
     if (!seam) return false;
     const beat = seam(state, ctx, fight, body, { next, last: own.last, nth: own.played[own.last] ?? 0, step: own.step, loop: own.loop });
     if (!beat) return false;
+    if (beat.skip === true) {
+      // What was about to begin is left out (Beat.skip): the loop is taken up after it, on this tick.
+      if (!must && !beat.instead) return false;
+      host.go(state, ctx, fight, body, next, true);
+      return true;
+    }
     if (!fits(state, ctx, fight, beat)) {
       // No way out of the beat (LR29): the plain attack where the beat asks it (l.144), else the kit's own.
       return (must || beat.instead) && beat.elsePlain === true && (host.plain?.(state, ctx, fight, body, next) ?? false);

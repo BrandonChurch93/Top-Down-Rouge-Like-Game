@@ -32,7 +32,8 @@ afterEach(() => {
 
 /** The steps of the made run a test rides: the run's own count (it kills a body every sixth step), no number of the game. */
 const STEPS = 60;
-const bodiesOf = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'enemy');
+/** The bodies' own items: the striking part of a stand-in laid over the knight (wind-up.test.ts) is none. */
+const bodiesOf = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => it.kind === 'enemy' && it.windPart !== true);
 const living = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((it) => it.deadAt === undefined);
 const dead = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((it) => it.deadAt !== undefined);
 

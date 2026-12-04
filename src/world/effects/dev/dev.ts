@@ -24,6 +24,8 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
+import { GROUND_SHAPE_LOOKS, ITEM_KINDS, shapeCases } from '../../../scenes/level/kinds';
+import { LANDS } from '../../floors/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -34,12 +36,14 @@ import { regularBody, regularPainter } from '../../bodies/regular';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { MUTATION_FIRE, trailFire } from '../mutations';
-import { RING_LOOKS } from '../rings';
+import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { STATUS_KIND, STATUS_LOOKS } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
+import { SMITE } from '../smite';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { enemyAttackNumber } from '../../../data/index';
 import type { RingLook } from '../rings';
+import { laidOnBareFloor } from './measure';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -158,6 +162,8 @@ const smiteAt = new Map<string, number>();
 const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
 /** `smites`: 'off', 'event' (the sparks of the hits whose event said smite) or 'all' (every plain spark: not the rules). */
 let smiteMode: 'off' | 'event' | 'big' | 'all' = 'off';
+/** A stand-in ride (`reviveAtLevel`): the scene is handed a `revived` event in the place of each `levelEarned` of the rules' report. */
+let reviveAtLevel = false;
 /** The forms a Smite acts on (src/sim/weapons/frame.ts, isBig: an elite, a named elite, a giant, a boss, a boss's part). */
 const SMITE_FORMS: readonly string[] = ['elite', 'namedElite', 'giant', 'boss', 'part'];
 /** The places of the hits no guard halved on a body of those forms, by the tick of the hit: what `smites('big')` reads. Not the rules' Smite. */
@@ -187,8 +193,16 @@ type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; b
 
 /** The rings a sheet asked to see painted as another look (`ringAs`): laid again after every `installEffects()`. */
 const ringsAs = new Map<RingLook, RingLook>();
+/** For a sheet alone (`reduceRings`): every ring is painted from a copy of its item with the bit of Reduce Motion on it. */
+let ringsReduced = false;
 function reRing(): void {
   for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
+  if (ringsReduced) {
+    for (const look of RING_LOOKS) {
+      const painter = ringPainter(ringsAs.get(look) ?? look, frameInfo);
+      register('ring', look, ANY, (item, sink) => painter({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
+    }
+  }
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
   const rays = smiteSparkPainter(frameInfo);
@@ -217,6 +231,7 @@ const effectsDev = {
     unregister('burst', ANY, ANY);
     unregister('spark', '', ANY);
     unregister('spark', GUARD, ANY);
+    unregister('spark', SMITE, ANY);
     for (const look of RING_LOOKS) unregister('ring', look, ANY);
     for (const look of STATUS_LOOKS) unregister(STATUS_KIND as WorldKind, look, ANY);
   },
@@ -243,7 +258,7 @@ const effectsDev = {
    * refuse by name a file of another data set or format (refuseReplay) before a step is made. The field of
    * view is this window's own, as the capture's `npm run view` has it for a window the replay was not made in.
    */
-  startReplay(file: ReplayFile): { w: number; h: number; steps: number; seed: number } {
+  startReplay(file: ReplayFile, fieldAspect?: number): { w: number; h: number; steps: number; seed: number } {
     const data = buildData();
     refuseReplay(file, data);
     const byTick = new Map<number, InputBody[]>();
@@ -252,7 +267,8 @@ const effectsDev = {
       if (list) list.push(input);
       else byTick.set(input.tick, [input]);
     }
-    run = createSim({ ...file.start, view: viewOf(width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    // `fieldAspect`: the field the replay was ridden in, where the window is another (still.mjs, --field): its inputs are of that field
+    run = createSim({ ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     replayInputs = byTick;
     played = 0;
     scene.reset();
@@ -300,7 +316,7 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
-      scene.tick(sim.state, report.events);
+      scene.tick(sim.state, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
@@ -370,6 +386,8 @@ const effectsDev = {
     const rider = riderAlone ?? lookFor('rider', '', '');
     bodyAlone = null; riderAlone = null;
     if (!on) return true;
+    // a scene that lists the kind `swing` itself (SCENE 29 rev 9) has the installed painter: the page lays none of its own
+    if ((ITEM_KINDS as readonly string[]).includes(SWING_KIND)) return false;
     if (!body || (over && !rider)) return false;
     bodyAlone = body;
     const swing = hookSwingPainter(frameInfo, look);
@@ -403,6 +421,19 @@ const effectsDev = {
    * moment of a revive). The same look twice names its own painter again. Said in the still's facts.
    */
   ringAs(look: RingLook, as: RingLook): boolean { ringsAs.set(look, as); reRing(); return true; },
+  /**
+   * For a sheet alone, A STAND-IN RIDE: no ride of the page reaches a revive, so from here on the scene is
+   * handed, in a copy of the rules' report, a `revived` event in the place of each `levelEarned`, and lists
+   * what it lists at a revive (from SCENE 29 rev 9: the floor's item under the bodies and the item over the
+   * knight). The rules' state and their report are not written; the level's own light is not laid.
+   */
+  reviveAtLevel(on: boolean): boolean { reviveAtLevel = on; return reviveAtLevel; },
+  /**
+   * For a sheet alone: every ring is painted as under Reduce Motion (rings.ts, REDUCE_MOTION: the bit of
+   * WorldFlags.reduceMotion). The scene's rev 9 sets that bit on the rider's item only; the page lays it on a
+   * copy of each ring's item, as the scene is asked to. Nothing of the state changes.
+   */
+  reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene of main lists a plain spark. 'event': the sparks of
    * the hits whose event said smite and that no guard halved (what the scene's rev 8, not on main, lists with
@@ -572,6 +603,18 @@ const effectsDev = {
     return out;
   },
   /** The things of one kind in the picture last shown that lie in this window, counted by look (the model's own list, read only): where a still of a mark is to be taken. */
+  /** The things of a kind the scene lists in this picture and that lie in the window, each with its look, its place as a point of this window, its share `t` and the knight's place: for a sheet's cut. */
+  placesOf(kind: string): { look: string; px: number; py: number; t: number }[] {
+    const v = need().state.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: { look: string; px: number; py: number; t: number }[] = [];
+    for (const it of (scene as unknown as { model: { out: WorldItem[] } }).model.out) {
+      if (it.kind !== kind) continue;
+      const px = Math.round(width / 2 + (it.x - v.x) * k), py = Math.round(height / 2 + (it.y - v.y) * k);
+      if (px >= 0 && px < width && py >= 0 && py < height) out.push({ look: it.look, px, py, t: it.t });
+    }
+    return out;
+  },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;
     const k = Math.max(width / v.w, height / v.h);
@@ -581,6 +624,85 @@ const effectsDev = {
       const px = width / 2 + (it.x - v.x) * k, py = height / 2 + (it.y - v.y) * k;
       if (px >= 0 && px < width && py >= 0 && py < height) out[it.look] = (out[it.look] ?? 0) + 1;
     }
+    return out;
+  },
+  /**
+   * A MEASURE, not a picture (the manager's BUILD-33 11 (b), game-plan/BALANCE-weapons.md l.1211: the cap of
+   * `weapon_ground_alpha_max` is on what all the ground effects together lay on one place). The picture of
+   * this tick is drawn four times: on a floor of flat white and of flat black, each with the knight's ground
+   * shapes (the scene's GROUND_SHAPE_LOOKS) and without them. Only where the floor is BARE without the
+   * shapes (the white floor at full white and the black floor at no light, in every channel: nothing else
+   * lies on it, no body, no shadow, no other light) the share of the floor the shapes take away is their
+   * opacity there: 1 - (white less black with them) / (the whole), a channel at a time; light laid added
+   * counts by what it adds over black. A place another light lies on is no measure: there the white floor
+   * is at full white with the shapes and without, and the shapes' share cannot be told from it (the first
+   * rule of this tool, half the floor showing, read 0.574 where the shapes laid 0.345). Nothing of the state changes; the lines of the register are
+   * put back as they stood. Gives the greatest opacity, by the mean of the three channels and by the
+   * strongest channel, each with its pixel, the count of floor pixels over `cap`, and the ground shapes
+   * listed in this picture by look.
+   */
+  groundSum(): { tick: number; cap: number; mean: number; meanAt: [number, number]; most: number; mostAt: [number, number]; over: number; floor: number; pixels: number; listed: Record<string, number>; rider: [number, number]; pxPerL: number } {
+    const cap = settingNumber('weapon_ground_alpha_max');
+    const lands = [...LANDS];
+    const flat = (colour: number): WorldPainter => (item, sink) => { sink.add('box', item.x, item.y, item.x2 * 2, item.y2 * 2, 0, colour, 1); };
+    const cases = shapeCases().filter(([look]) => GROUND_SHAPE_LOOKS.includes(look));
+    const none: WorldPainter = () => {};
+    const pad = document.createElement('canvas');
+    pad.width = canvas.width; pad.height = canvas.height;
+    const g = pad.getContext('2d', { willReadFrequently: true })!;
+    const read = (colour: number, shapes: boolean): Uint8ClampedArray => {
+      for (const land of lands) register('ground', land, '', flat(colour));
+      for (const [look, form] of cases) { if (shapes) unregister('shape', look, form); else register('shape', look, form, none); }
+      effectsDev.show(0);
+      g.clearRect(0, 0, pad.width, pad.height);
+      g.drawImage(canvas, 0, 0);
+      return g.getImageData(0, 0, pad.width, pad.height).data;
+    };
+    const WHITE_FLOOR = 0xffffff, BLACK_FLOOR = 0x000000;
+    const bw = read(WHITE_FLOOR, true), bb = read(BLACK_FLOOR, true), nw = read(WHITE_FLOOR, false), nb = read(BLACK_FLOOR, false);
+    for (const land of lands) unregister('ground', land, '');
+    for (const [look, form] of cases) unregister('shape', look, form);
+    let mean = 0, meanAt = 0, most = 0, mostAt = 0, over = 0, floor = 0;
+    const n = pad.width * pad.height;
+    for (let i = 0; i < n; i++) {
+      const o = i * 4;
+      let sum = 0, top = 0, shows = true;
+      for (let c = 0; c < 3; c++) {
+        const a = laidOnBareFloor(bw[o + c]!, bb[o + c]!, nw[o + c]!, nb[o + c]!);
+        if (a === null) { shows = false; break; }
+        sum += a;
+        if (a > top) top = a;
+      }
+      if (!shows) continue;
+      floor++;
+      const m = sum / 3;
+      if (m > mean) { mean = m; meanAt = i; }
+      if (top > most) { most = top; mostAt = i; }
+      if (m > cap) over++;
+    }
+    effectsDev.show(0);
+    const st = shownState(), v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const listed: Record<string, number> = {};
+    for (const it of (scene as unknown as { model: { out: { kind: string; look: string }[] } }).model.out) if (it.kind === 'shape' && GROUND_SHAPE_LOOKS.includes(it.look)) listed[it.look] = (listed[it.look] ?? 0) + 1;
+    const at = (i: number): [number, number] => [i % pad.width, Math.floor(i / pad.width)];
+    return { tick: st.clock.tick, cap, mean, meanAt: at(meanAt), most, mostAt: at(mostAt), over, floor, pixels: n, listed, rider: [Math.round(width / 2 + (st.rider.pos.x - v.x) * k), Math.round(height / 2 + (st.rider.pos.y - v.y) * k)], pxPerL: k };
+  },
+  /** The four pictures of `groundSum` at this tick as PNGs, for the proof: white and black floor, with the ground shapes and without. */
+  groundFour(): string[] {
+    const lands = [...LANDS];
+    const flat = (colour: number): WorldPainter => (item, sink) => { sink.add('box', item.x, item.y, item.x2 * 2, item.y2 * 2, 0, colour, 1); };
+    const cases = shapeCases().filter(([look]) => GROUND_SHAPE_LOOKS.includes(look));
+    const none: WorldPainter = () => {};
+    const out: string[] = [];
+    for (const [colour, shapes] of [[0xffffff, true], [0x000000, true], [0xffffff, false], [0x000000, false]] as const) {
+      for (const land of lands) register('ground', land, '', flat(colour));
+      for (const [look, form] of cases) { if (shapes) unregister('shape', look, form); else register('shape', look, form, none); }
+      effectsDev.show(0);
+      out.push(canvas.toDataURL('image/png'));
+    }
+    for (const land of lands) unregister('ground', land, '');
+    for (const [look, form] of cases) unregister('shape', look, form);
     return out;
   },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */

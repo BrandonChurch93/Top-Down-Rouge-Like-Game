@@ -9,10 +9,10 @@ import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, FLAG, RING_COMING, RING_GOING, eliteGoing } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, RING_COMING, RING_GOING, eliteGoing } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { COLOUR } from '../../../src/scenes/level/standin-style';
+import { COLOUR, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem, rowOf, standInIdsLeft } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { leavingOf } from '../../../src/ui/edge-marker';
@@ -433,6 +433,11 @@ describe('the going of an elite at a boss\'s warning', () => {
       expect(Math.cos(cue!.angle)).toBeCloseTo(WAY.right.dx, 12);
       expect(Math.sin(cue!.angle)).toBeCloseTo(WAY.right.dy, 12);
       expect(cue!.angle).toBe(going.angle);
+      // How far over his place the top of a health mark of his form is, as the coming's cue says it (the
+      // lead's YES of Dec 3, 2026, 2:35 PM MT): the stand-in's where no painter stands. He has no mark now.
+      expect(FORMS_WITH_HEALTH).toContain(form);
+      expect(cue!.size2).toBe(healthBarTop(form === 'namedElite', e.radius));
+      expect(cue!.size2).toBeGreaterThan(e.radius);
       // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape.
       const list = model.list(state, 0);
       const at = list.findIndex((o) => o.kind === 'ring' && o.look === RING_GOING);

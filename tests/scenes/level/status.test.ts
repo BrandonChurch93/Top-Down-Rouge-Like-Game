@@ -9,7 +9,7 @@ import type { WorldItem, WorldKind, WorldPainter } from '../../../src/contracts/
 import { SHOWN_STATUSES } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, FLAG, RING_LOOKS, STATUS_FROZEN, STATUS_LOOKS, STATUS_MARKS, blankItem } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FLAG, RING_LOOKS, RING_REVIVE, STATUS_FROZEN, STATUS_LOOKS, STATUS_MARKS, blankItem } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { FIRST_LAND } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -176,7 +176,8 @@ describe('the status marks of a body, items of their own (R62)', () => {
     for (const look of RING_LOOKS) {
       const rec = recorder();
       expect(layItem({ ...blankItem(), kind: 'ring', look, size: at.size, t: 0.5 }, rec.sink), look).toBe(false);
-      expect(rec.parts.map((part) => BROKEN_RING_SHAPES.includes(part.shape as (typeof BROKEN_RING_SHAPES)[number])), look).toEqual([true]);
+      // A revive's dashes are floor paint: its floor item lays them, the item over the knight lays nothing (revive-floor.test.ts).
+      expect(rec.parts.map((part) => BROKEN_RING_SHAPES.includes(part.shape as (typeof BROKEN_RING_SHAPES)[number])), look).toEqual(look === RING_REVIVE ? [] : [true]);
     }
     expect(stunned).toMatchObject({ x: at.x, colour: COLOUR.stun });
     expect(stunned.y).toBeLessThan(at.y - at.size);

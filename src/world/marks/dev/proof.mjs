@@ -90,7 +90,7 @@ const halfWarning = Math.round((locked.step - warned.step) / 2);
 const steps = {
   lane: MOMENTS.map((m) => tell(lane, m)), disk: MOMENTS.map((m) => tell(disk, m)), wave: MOMENTS.map((m) => tell(wave, m)),
   laneLive: live(lane), waveLive: live(wave),
-  stampede: tell(stampede, 0.5), ring: tell(ringOf, 0.5), landing: tell(landing, 0.5),
+  stampede: MOMENTS.map((m) => tell(stampede, m)), ring: tell(ringOf, 0.5), landing: tell(landing, 0.5),
   arenaWarned: warned.step + halfWarning, arenaLocked: locked.step + halfWarning,
 };
 console.log(`marks proof: steps ${JSON.stringify(steps)}`);
@@ -108,7 +108,7 @@ function stills(list, flags, look, plain, windows = ['wide']) {
   for (const f of files) if (!existsSync(f)) throw new Error(`marks proof: still.mjs did not write ${f}`);
 }
 const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'];
-const paired = [...steps.lane, ...steps.disk, ...steps.wave, steps.stampede, steps.ring, steps.landing, steps.arenaWarned, steps.arenaLocked];
+const paired = [...steps.lane, ...steps.disk, ...steps.wave, ...steps.stampede, steps.ring, steps.landing, steps.arenaWarned, steps.arenaLocked];
 const mids = [steps.lane[1], steps.disk[1], steps.wave[1]];
 const shown = [steps.laneLive, steps.waveLive, steps.ring, steps.landing];
 stills(paired, ['--painted'], '-painted', true);
@@ -177,12 +177,17 @@ function pair(what, rows, same) {
 const of = `${level} ${a.ride}`;
 // The takes of before, by MADE.txt.
 const list = join(out, 'MADE.txt');
-if (existsSync(list)) for (const name of readFileSync(list, 'utf8').split('\n').slice(1)) if (name.startsWith('Dusk Knight - Marks ')) rmSync(join(out, name), { force: true });
+// A line that is a file's whole name is this tool's and its file goes; every other line (a picture made by
+// hand, with its words of how) is kept under the new list, so the list never loses a picture the folder holds.
+const OWN = /^Dusk Knight - Marks .*\.(png|mp4)$/;
+const before = existsSync(list) ? readFileSync(list, 'utf8').split('\n').slice(1) : [];
+for (const name of before) if (OWN.test(name)) rmSync(join(out, name), { force: true });
+const byHand = before.filter((line) => line.length > 0 && !OWN.test(line));
 
 pair(`pair Breaker Charge lane beside FX6-3 moments 1 to 3 on the painted floor ${of} steps ${steps.lane.join(' ')}`, steps.lane.map((s, i) => row(s, `FX6-3_m${i + 1}`)), true);
 pair(`pair Overhead Smash circle beside FX6-7 moments 1 to 3 on the painted floor ${of} steps ${steps.disk.join(' ')}`, steps.disk.map((s, i) => row(s, `FX6-7_m${i + 1}`)), true);
 pair(`pair Quake Stomp sector beside FX6-9 moments 1 to 3 on the painted floor ${of} steps ${steps.wave.join(' ')}`, steps.wave.map((s, i) => row(s, `FX6-9_m${i + 1}`)), true);
-pair(`pair Stampede lane beside FX6-5 moment 2 on the painted floor ${of} step ${steps.stampede}`, [row(steps.stampede, 'FX6-5_m2')], false);
+pair(`pair Stampede lane beside FX6-5 moments 1 to 3 on the painted floor ${of} steps ${steps.stampede.join(' ')}`, steps.stampede.map((s, i) => row(s, `FX6-5_m${i + 1}`)), true);
 pair(`pair Ring beside FX6-9 moment 2 and Landing ring beside FX6-7 moment 2 on the painted floor ${of} steps ${steps.ring} ${steps.landing}`, [row(steps.ring, 'FX6-9_m2'), row(steps.landing, 'FX6-7_m2')], false);
 pair(`pair lane circle and sector beside their approved moment 2 on the stand-in ground ${of} steps ${mids.join(' ')}`,
   [row(mids[0], 'FX6-3_m2', still(mids[0], 'wide', '', true)), row(mids[1], 'FX6-7_m2', still(mids[1], 'wide', '', true)), row(mids[2], 'FX6-9_m2', still(mids[2], 'wide', '', true))], false);
@@ -222,7 +227,7 @@ if (fieldAsk) {
   const fs = Number(fieldAsk[1]);
   const sheetOfField = join(work, 'field.png');
   process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'field', '--out', sheetOfField, '--box', fieldAsk[2], still(fs, 'wide', '', true), p(fs)]));
-  keep(sheetOfField, `pair field number and health mark stand-in left and the game's own painted right ${of} step ${fs} same size above and 300 per cent under`);
+  keep(sheetOfField, `pair field number and health mark stand-in left and painted right ${of} step ${fs} at 100 and 300 percent`);
 }
 if (sweptAsk) {
   const sheetOfSwept = join(work, 'swept.png');
@@ -247,5 +252,5 @@ for (const [key, file] of [['marked', p(steps.lane[1])], ['bare', b(steps.lane[1
 screen.made = `node ${DEV}/proof.mjs --replay <a ride of ${level}> --ride "<whose ride, on which main>": the Breaker Charge's lane at half its tell on the painted floor of ${level}, the interface off, marked (still.mjs --painted) and bare (--bare). These two are of ${of}.`;
 writeFileSync(at(SCREENS), `${JSON.stringify(screens, null, 2)}\n`);
 
-writeFileSync(list, [`The marks' proof of ${of}: replay ${a.replay}, made by ${DEV}/proof.mjs. The files below are taken away when it is made again.`, ...made].join('\n') + '\n');
+writeFileSync(list, [`The marks' proof of ${of}: replay ${a.replay}, made by ${DEV}/proof.mjs. The files below are taken away when it is made again.`, ...made, ...byHand].join('\n') + '\n');
 console.log(`marks proof: ${made.length} files in ${typeof a.out === 'string' ? a.out : 'assets-src/marks/proof'}; the list: MADE.txt`);

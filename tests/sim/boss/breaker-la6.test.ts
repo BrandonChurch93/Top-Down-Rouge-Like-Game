@@ -3,7 +3,7 @@
 // cooling, the plates a told Smash lies over, the shatter and the open stagger in the recovery's place.
 // Every expected number is read from the settings or off the kit's cards.
 import { describe, expect, it } from 'vitest';
-import { levels } from '../../../src/data/index';
+import { landMult, levels } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { CRACKED_STEP_PLATES_KEY, crackedStepPlates, platesOwn } from '../../../src/sim/boss/breaker-la6';
@@ -144,10 +144,13 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(h.shape).toEqual({ kind: 'capsule', ...lane });
     expect(h.liveAt).toBe(f.state.clock.tick);
     expect(h.endAt).toBe(c.hotUntil);
-    // The Graze of this level before armour, as the Charge's own mark carried its class's.
+    // The Graze of this level before armour, as the Charge's own mark carried its class's: the class times
+    // the two steps times the land's factor on a boss's strikes (BALANCE.md l.260, l.263; raw.test.ts).
     const n = f.data.number;
     const { land, level } = f.state.meta.level;
-    expect(h.raw).toBeCloseTo(n('graze') * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)));
+    const lordLevel = f.data.level(f.state.meta.start.level).fights.some((x) => x.row.lord === true);
+    const strikes = landMult(lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', land);
+    expect(h.raw).toBeCloseTo(n('graze') * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)) * strikes);
     expect(inside(h.shape, middle(lane))).toBe(true);
   });
 

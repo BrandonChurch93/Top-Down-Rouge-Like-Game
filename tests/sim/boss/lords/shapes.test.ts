@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { shapeBox } from '../../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape, ownShape } from '../../../../src/sim/boss/lords/geometry';
+import { boxTouchesRider } from '../../../../src/sim/rider/geometry';
 
 /** A hair of the test's arithmetic. */
 const HAIR = 1e-6;
@@ -57,10 +58,47 @@ describe('inShape reads a box as the contract writes it: a middle, a half length
     expect(inShape(box, at(LENGTH + off + HAIR, HALF_WIDTH + off + HAIR), grow)).toBe(false);
   });
 
-  it('a box of no length is its half width round its middle', () => {
+  it('a box of no length is its middle alone, with no width, as the rider\'s readers read it: a place half its width above or to the right of the middle is not in it', () => {
     const dot = shapeBox(FROM.x, FROM.y, FROM.x, FROM.y, HALF_WIDTH);
-    expect(inShape(dot, { x: FROM.x + HALF_WIDTH - HAIR, y: FROM.y })).toBe(true);
-    expect(inShape(dot, { x: FROM.x + HALF_WIDTH + HAIR, y: FROM.y })).toBe(false);
+    expect([dot.hx, dot.hy, dot.w]).toEqual([0, 0, HALF_WIDTH]);
+    expect(inShape(dot, { x: FROM.x, y: FROM.y })).toBe(true);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      expect(inShape(dot, { x: FROM.x + dx * HAIR, y: FROM.y + dy * HAIR }), `a hair off, ${dx} ${dy}`).toBe(false);
+      expect(inShape(dot, { x: FROM.x + (dx * HALF_WIDTH) / 2, y: FROM.y + (dy * HALF_WIDTH) / 2 }), `half its width off, ${dx} ${dy}`).toBe(false);
+      expect(inShape(dot, { x: FROM.x + dx * (HALF_WIDTH - HAIR), y: FROM.y + dy * (HALF_WIDTH - HAIR) }), `inside its width, ${dx} ${dy}`).toBe(false);
+    }
+  });
+
+  it('a box of no length, grown: the grown round of its middle and no more; its width adds nothing', () => {
+    const dot = shapeBox(FROM.x, FROM.y, FROM.x, FROM.y, HALF_WIDTH);
+    const grow = HALF_WIDTH / 4;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [Math.SQRT1_2, Math.SQRT1_2]] as const) {
+      expect(inShape(dot, { x: FROM.x + dx * (grow - HAIR), y: FROM.y + dy * (grow - HAIR) }, grow), `${dx} ${dy}`).toBe(true);
+      expect(inShape(dot, { x: FROM.x + dx * (grow + HAIR), y: FROM.y + dy * (grow + HAIR) }, grow), `${dx} ${dy}`).toBe(false);
+    }
+  });
+
+  it('every place of a lattice round a box, with a length and with none, is in it for inShape exactly where the rider\'s reader (boxTouchesRider) has a circle of that radius touch it', () => {
+    const boxes = [box, shapeBox(FROM.x, FROM.y, FROM.x, FROM.y, HALF_WIDTH), shapeBox(FROM.x, FROM.y, FROM.x, FROM.y, 0), shapeBox(FROM.x, FROM.y, TO.x, FROM.y, 0)];
+    // The lattice is set off the boxes' edges by a part of a step, so no place lies on an edge.
+    const STEP = 0.37;
+    let inside = 0;
+    let outside = 0;
+    for (const b of boxes) {
+      for (const grow of [0, HALF_WIDTH / 4, HALF_WIDTH * 2]) {
+        for (let i = -20; i <= 20; i++) {
+          for (let j = -20; j <= 20; j++) {
+            const p = { x: b.x + i * STEP + HAIR * 3, y: b.y + j * STEP + HAIR * 7 };
+            const mine = inShape(b, p, grow);
+            expect(mine, `box ${b.hx},${b.hy},${b.w} grown ${grow} at ${i},${j}`).toBe(boxTouchesRider(b.x, b.y, b.hx, b.hy, b.w, p, grow));
+            if (mine) inside += 1; else outside += 1;
+          }
+        }
+      }
+    }
+    // Both answers were seen: the lattice crosses the boxes.
+    expect(inside).toBeGreaterThan(0);
+    expect(outside).toBeGreaterThan(0);
   });
 });
 

@@ -104,3 +104,9 @@ Right piece, the afterimage of the same cut a moment later: the same third of a 
 
 Each piece glows against the black and its light falls off softly to pure black.
 ```
+
+## R72 landed: the swing as the scene lists it (FX 18), Dec 3, 2026
+
+- RULED by the lead, 1:52 PM MT: the swing lands under the knight, as a working picture, paired with the scene's item kind `swing` (rev 9 dc5147cc: one item for each living regular body whose act is `strike`, right after its body and its status marks; `angle` the locked aim, `t` the share of the strike). `installEffects()` names the kind for every look and form (`src/world/effects/index.ts`, the last line). The dev page lays no swing of its own where the scene's `ITEM_KINDS` holds `swing` (`dev.ts`, `swings`).
+- No take, no new piece: the picture is the Greatsword's crescent of this folder, as on the sheet of R72.
+- THE SHEET (`assets-src/fx-rings/pair_proof.py`): `proof/Dusk Knight - R72 the swing of a regular Hook listed by the scene of rev 9 under the knight wide 100 and 400 percent - 2400x1464.png`.

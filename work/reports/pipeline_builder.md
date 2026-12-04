@@ -2,6 +2,48 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV27 (the two lists of the line rule), written Dec 3, 2026, 4:04 PM MT
+
+One ask: the lead's ruling of 1:58 PM MT on the third screens agent's question ("src/ui/line-break-rules.json, 13 little words and 1 sentence key made from the record, moves to src/data by your maker: YES, as a data rev of yours after its LINE BREAKS 1bae0a6e2 is on main"). Branch agent/data-views: DV26 b2ff0f35, commit 069777cb, a merge of origin/main f7c9f80a (e253afcf), and this report.
+
+### What it holds
+
+- `views.lineBreakRules = { little: string[], sentenceKeys: TextKey[] }` (no accessor: two lists, read as they stand). Reader pipeline/lib/linebreakrules.mjs (LineBreakRuleError), no where file.
+  `little`: the words of the one line `LITTLE = frozenset((...))` of research/round7/compose/dk/measure.py (l.358), in the order of the letters; the provenance keeps the line's own order (`asWritten`).
+  `sentenceKeys`: what dk/strings.py sentence_lines() gives, by the same reading: a key of the text file with words and no blank to fill that is named in the line `SENTENCE_LINES = {...}` (l.908) or whose cell Fills holds the mark of the line `SENTENCE_LINES_MARK = '...'` (l.907, "Each sentence starts a line"), and every other key of the same words. Today one key, `run.teach.first_chest` (game-plan/GAME-PLAN-text.md l.118, also named at l.908).
+- Both files are of the planning record and are read from the plan's commit, never run; their sha256 stand in the provenance. A line that no longer reads so, a key the text file does not hold, a word written twice, a key named there with a blank to fill: each stops the build by name. No word and no key is typed.
+- What moves: views.json, provenance/views.json, views.ts (one line of the views' type), MANIFEST.json. No name is renamed, no entry already there changes shape or kind, settings.json does not move.
+- Tests new: pipeline/tests/linebreakrules.test.mjs (3), tests/data/line-break-rules.test.ts (2). pipeline/README.md: the section "The two lists of the line rule".
+
+### Decisions (what, why, file and line)
+
+- The view keeps the names `little` and `sentenceKeys`; the screens' file says `sentence_keys`. Why: the views of src/data are in camel case throughout (pipeline/lib/indexts.mjs, the views' type); the plan's prose gives neither name in code marks, so the manager's third rule asks for none.
+- `little` is sorted, as the screens' file has it (tests/ui/breaks/record-lines.py --fixture sorts it); the record's own order is kept beside it in the provenance. Why: a set has no order in the record's code, and the list the screens hold today is the sorted one.
+- src/ui/line-break-rules.json and src/ui/line-break.ts are not touched: they are the third screens agent's, and the swap of the import is his (on trial/t34's tree: src/ui/line-break.ts l.18; tests/ui/line-break.test.ts l.8).
+
+### MEASURED
+
+- On e253afcf (holds origin/main f7c9f80a): npm run data exit 0, 0 settings differ, pipeline tests 157 pass, 0 fail; npm run data:check equals a fresh build, 99 files; plan-values --check exit 0; tsc --noEmit exit 0; the quick list (tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui, engine-math, no-clock) exit 0: 413 files passed, 0 failed; 6,417 passed, 14 skipped, 10 todo (661 s); npm run build exit 0; npm run hostcheck PASS.
+- On a never-pushed scratch 92853c6f, parents origin trial/t34 5e001e6f and e253afcf (no conflict): LINE BREAKS 1bae0a6e2 is in it; npm run data:check equals a fresh build, 99 files; the view equals src/ui/line-break-rules.json of that tree (13 little words, 1 sentence key, 0 differ); tsc --noEmit exit 0; the whole npm test (niced, alone, 1,099 s) exit 0: 708 files, 708 passed, 0 failed; 10,833 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo.
+- Before it, on a never-pushed scratch 8d2639cf (trial/t33d 50d5c2e4 + 069777cb): the whole npm test exit 1: 660 files, 659 passed, 1 failed; 10,140 passed, 1 failed. The red: tests/ui/paint-clip.test.ts, "in every carried file with a window that cuts: each word or mark that carries a clip is drawn under a mask of it, and no other", timed out at the default 5,000 ms (5,834 ms). The same test alone on that tree: passed in 3,772 ms; in the whole run on 92853c6f the file passed (3 tests, 3,967 ms); in DV26's whole run the test took 2,991 ms. It reads no file of mine. It is a test near its time limit under a whole niced run, said here for its owner.
+- 1bae0a6e2 is not on origin/main f7c9f80a (read at 4:04 PM MT); it is in trial/t34 5e001e6f (through the screens' 87234d42).
+
+### Data set
+
+sha256 `4477112bf688e44dc428fcd0c45b12e9962a756280bf5ac8a10fff0b4213cc10` (DV26: `850ac3a4...`). The same on 069777cb, on e253afcf and on the scratch.
+
+### Other things of this hour (no move of the data set)
+
+- The manager's ruling BUILD-32 2 (d), mailed by the lead at 3:07 PM MT: (b) and (c) stand and nothing changes. (a), addendum 012 rule 9: the data as built meets it. MEASURED: src/data/settings.json holds transformation.moment_1_s 1.2, transformation.moment_2_s 1.2, transformation.moment_3_s 1 since 7027b110 (on main), read from kit/addenda/012-sizes-and-lengths.md l.16 to l.18; they equal length_s of R023, R024, R026 and R025 in src/data/sound.json. No file of src/ or tests/ outside src/data named them on 069777cb.
+- The sound's two keys of 3:16 PM MT (B571, B686 to `Interruptible Frost Breath`): not built; the lead ruled no key move (STATED by the sound's owner, 3:29 PM MT), and the view's two rows stand.
+- The mapper's row O738 (E087 hears no link cut while its caster lives): the lines are the sound's maker's to say first (a line the view gains before the maker makes it turns tests/sound/pairing.test.ts red). The sound's owner gave them at 3:29 PM MT: the ten `enemyKilled.body` lines unchanged, then `enemyBeat <body>|linksSnap` for enemy_la1_ironclad_captain, enemy_la3_coven_mire_witch, enemy_la4_sun_priestess, enemy_la8_chime_caller. BUILT on a local branch that is not pushed (0a000414 over 069777cb): a `beat` row of pipeline/sound-triggers.where.tsv for E087; the reader gives a cue of a fall with such a row, after the lines of the fall, that beat of the members the map lays in another group than the cue's own (game-plan/sound/coverage.tsv l.1531 to l.1534, group L, whose ground is ENEMIES-elites.md l.37 and l.57, no death), and stops by name when the map lays none there. MEASURED there: npm run data 0 differ, pipeline tests 158 pass, data:check 99 files, the cue's 14 lines equal the sound owner's list, data set `fd4c1c19...`. NOT handed in: it follows SOUND 17 onto main and is the next move of the data set (DV28), no sooner than one hour after this one.
+
+### NOT DONE
+
+- The swap in src/ui/line-break.ts and tests/ui/line-break.test.ts to the view, and the end of src/ui/line-break-rules.json: the third screens agent's.
+- DV28 (E087's four lines), as said above.
+- Still open from before: the other defaults of the composer's schema (lines, pad, gap; not asked); `ettin.chunk.count`; the numbers only mark_paint.py holds; the rules of what a lesson shows; 8 rows of the appendix with a word for a value; a view of the Overrides; the table of the forms.
+
 ## DV26 (the ends of three bosses' lasting loops; the targets of the land rules), written Dec 3, 2026, 3:00 PM MT
 
 Two asks in one move of the data set. Branch agent/data-views: DV25 f8693a64, a merge of origin/main 3717e06c (de6718bf), commit 48488ac6, and this report.

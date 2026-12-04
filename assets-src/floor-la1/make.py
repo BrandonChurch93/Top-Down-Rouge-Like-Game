@@ -50,7 +50,17 @@ BASE_CAST_LA1 = [[86, 100, 107, 118, 131, 143, 154, 160, 173], [83, 98, 105, 115
 # stone and of its grass (read on the take: its stone 32 to 56, its grass 88 and more); `gain`, which lifts the
 # take's stone (166,138,96) toward LA1's slabs (197,160,121, read on LA1's box 637,630 to 837,723);
 # `grass`, how far the grass in its joints moves to the base's grass.
-SLAB_LOOK = {'grey': 60.0, 'green': 84.0, 'gain': [1.07, 1.05, 1.0], 'grass': 1.0}
+# Floor pass 5 (the lead's word of Dec 3, 2026, 1:58 PM MT: "the floor's paving and worn earth beside LA1 by
+# layout and look.ts first, with no new take"). MEASURED on LA1's slabs at its own pixels (look_measure.py's
+# stone in its meadow box): their middle colour is (197,161,124) and the made slabs' (192,155,118): the colour
+# stands. What differs is the spread: LA1's value runs 0.57 to 0.93 from its 5th to its 95th hundredth (lit
+# tops, dark side faces), the made slabs' 0.69 to 0.84 (one flat tan, no side at all). PICK, by eye on the
+# groups at the wide window beside LA1: `contrast` (the stone about its own middle colour; more than 1.25
+# brings out the take's mottle as pale blotches), and a side face on each slab's two lower edges: `face_l`
+# (LA1's is about a tenth of a slab, 0.027 L, by ruler on LA1 at 3.2 times its size), `face_gain` (the face's
+# colour: the stone's middle colour times this; LA1's darkest twentieth of stone is (145,120,88)) and
+# `face_alpha` (how solid the face lies over the grass of the joints).
+SLAB_LOOK = {'grey': 60.0, 'green': 84.0, 'gain': [1.07, 1.05, 1.0], 'grass': 1.0, 'contrast': 1.25, 'face_l': 0.03, 'face_gain': 0.66, 'face_alpha': 0.85}
 # PICK (floor pass 3; the lead's order of Dec 3, 2026, 2:37 AM MT: "the base tile that repeats by itself, one
 # crisp layer"): the base's last 160 pixels are joined over its first 160, each way. Read by eye on the tile
 # laid four times at 100%: at 160 the join's line is lost in the blades; the tile keeps 1094 of its 1254 pixels.
@@ -69,7 +79,21 @@ WEAR = [('wear_a', 10.0, 3.4, 0.25, 1.0, (0.0, 0.0)), ('wear_b', 7.0, 3.0, 0.30,
 # third of LA1's ground is worn by the pixel, but only 0.10 of it lies where more than 0.7 of the pixels
 # around (a blur of 6 px) are worn: LA1's wear is thin, grass shows through it): the wear has a finer
 # break here and is laid thin by src/world/floors/look.ts (WEAR_ALPHA), in place of pass 3's solid earth.
-WEAR_LOOK = {'noises': [(0.45, 0.30), (0.25, 0.09), (0.35, 0.03), (0.25, 0.012)], 'soft': 1.0, 'lift': 0.25, 'rim_l': 0.12}
+# Floor pass 5 (the lead's word of Dec 3, 2026, 1:58 PM MT, no new take). MEASURED by look_measure.py on LA1's
+# meadow and on pass 4's floor at the wide window: LA1 is 0.344 earth by the pixel and 0.110 dense (bare
+# cores), its dense earth (176,137,69); pass 4 was 0.269 to 0.391 earth and 0.138 to 0.256 dense, its dense
+# earth (167,137,60): pass 4's thin wash lay as broad even sheets of one yellow tan, where LA1's wear is
+# brown earth in small places with grass standing in it. Here, by eye on the paths at the wide window beside
+# LA1 and by those readings:
+#   `noises`  the broad noise is stronger and larger (0.45 L), so that a path breaks into places of 1 to 2 L;
+#   `power`   the wear is full only at the cores of those places;
+#   `tufts`   a fine noise (`noises`: 0.022 and 0.05 L, LA1's blades and specks) takes the wear away in small
+#             places: `level` and `depth` say how much of it at the thin sides, `core` how much less at the
+#             cores, `skirt` how thin the whole shape still lies under the tufts;
+#   `gain`    the worn ground's colour, the same for every pixel: the take's (205,151,78) toward the brown
+#             that gives LA1's dense earth (176,137,69) through src/world/floors/look.ts's WEAR_ALPHA.
+WEAR_LOOK = {'noises': [(0.8, 0.45), (0.45, 0.12), (0.25, 0.03)], 'soft': 0.9, 'lift': 0.45, 'rim_l': 0.12, 'gain': [0.99, 0.95, 1.02], 'power': 1.3,
+             'tufts': {'noises': [(1.0, 0.022), (0.6, 0.05)], 'level': 0.18, 'depth': 0.9, 'core': 0.18, 'skirt': 0.14}}
 
 def sharpest():
     """The most pixels 1 L takes in any of the four windows: the sum of pipeline/art/pack.mjs (sharpest)
@@ -187,16 +211,18 @@ def build():
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     # The paving: the six groups of the sixth sheet (flat tan slabs in loose grids, seven to sixteen to a
     # group and one of five lying apart), at the size that makes its middle slab LA1's 0.27 L, its stone and
-    # its grass moved toward LA1's and the base's (ground.py, stone).
+    # its grass moved toward LA1's and the base's and each slab given a side face (ground.py, stone); the cut
+    # leaves room under the group for its lowest slabs' faces.
     im, groups = groups_of(orig('floor_decals_t6.png'), 6, 3)
     slab6_px_per_l = SLAB_PX_SHEET_6 / SLAB_L
+    SLAB_FACE_PX = int(math.ceil(SLAB_LOOK.get('face_l', 0.0) * slab6_px_per_l))
     grass_mean = np.asarray(base).reshape(-1, 3).mean(0)
     for name, (box, own) in zip(['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], groups):
-        own = Image.fromarray(stone(np.asarray(own), SLAB_LOOK, grass_mean), 'RGBA')
-        out = cut(own, box, px_per_l / slab6_px_per_l); came[name] = 'original/floor_decals_t6.png'
+        own = Image.fromarray(stone(np.asarray(own), SLAB_LOOK, grass_mean, slab6_px_per_l), 'RGBA')
+        out = cut(own, box, px_per_l / slab6_px_per_l, pad=6 + SLAB_FACE_PX); came[name] = 'original/floor_decals_t6.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
-    # worn ground) at its own pixels, with an alpha written by ground.py.
+    # worn ground) at its own pixels, with an alpha written by ground.py and its colour by one gain a channel.
     tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
     for k, (name, long_l, wide_l, bend, waves, at) in enumerate(WEAR):
         out = Image.fromarray(wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, WEAR_LOOK), 'RGBA'); came[name] = 'original/floor_earth_t7.png'

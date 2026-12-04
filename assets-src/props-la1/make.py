@@ -231,15 +231,33 @@ def scaled(im, factor):
     w, h = round(im.width * factor), round(im.height * factor)
     return im.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
 
+# The kept sheet of the gems is painted with a dark outline of its own (read on `original/gem_sheet_t2.png`:
+# its eleven outermost pixels read at most 24 of 255 from the plan's edge colour, a channel; the gem's own
+# colours read 63 and more). Laid outside that outline, the plan's edge read 3.3 to 3.5 device px on the
+# upright phone by the pixels, where the plan says 3 (the manager's BUILD-32, 2 (b): "The painted width is
+# held against those numbers and not by the eye"). So a gem's own colour begins where a pixel is further
+# than this from the edge's colour, and the edge is counted from there: the outline is a part of the edge.
+# PICK (mine): twice the outline's largest reading, under the colours' least.
+RIM_OFF = 48
+
+def core_of(a, rgb):
+    """Where the gem's own colour is: its solid paint that is not the dark of the edge, and what lies inside that."""
+    off = np.abs(a[..., :3].astype(float) - np.asarray(rgb, dtype=float)).max(2)
+    return ndimage.binary_fill_holes((a[..., 3] > 127) & (off > RIM_OFF))
+
 def edged(im, px, rgb):
-    """The gem's dark outer edge: `px` pixels of the colour `rgb` outside its paint, soft over its last pixel."""
+    """The gem's dark outer edge: `px` pixels of the colour `rgb` outside the gem's own colour (`core_of`), soft
+    over its last pixel. The gem's painted outline is cut away: the whole edge is the plan's colour. The width
+    is counted from the outer face of the colour's last pixel (half a pixel past its middle, where `far` is
+    counted from) to where the edge is half gone."""
     pad = math.ceil(px) + 2
     wide = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0)); wide.alpha_composite(im, (pad, pad))
     a = np.asarray(wide).astype(float)
-    far = ndimage.distance_transform_edt(a[..., 3] <= 127)
-    ring = np.clip(px + 0.5 - far, 0, 1)
+    far = ndimage.distance_transform_edt(~core_of(a, rgb))
+    ring = np.clip(px + 1.0 - far, 0, 1)
     under = np.zeros_like(a); under[..., :3] = rgb; under[..., 3] = ring * 255
-    edge = Image.fromarray(np.round(under).astype(np.uint8), 'RGBA'); edge.alpha_composite(wide)
+    a[far > 0] = 0
+    edge = Image.fromarray(np.round(under).astype(np.uint8), 'RGBA'); edge.alpha_composite(Image.fromarray(np.round(a).astype(np.uint8), 'RGBA'))
     return edge
 
 def build():
@@ -284,7 +302,11 @@ def build():
             pad = 4
             c = sheet.crop((max(0, x0 - pad), max(0, y0 - pad), min(sheet.width, x1 + pad), min(sheet.height, y1 + pad)))
             # a gem's longest side counts its dark edge: the edge is laid after the scaling, so the paint is scaled to what is left
-            factor = (longest_l * PX_PER_L - (2 * edge_px if kind == 'gem' else 0)) / max(x1 - x0, y1 - y0)
+            # (FLOOR 8: the edge is counted from the gem's own colour, so the paint that is scaled is that colour's box)
+            if kind == 'gem':
+                gx0, gy0, gx1, gy1 = box(core_of(np.asarray(c), edge_rgb))
+                factor = (longest_l * PX_PER_L - 2 * edge_px) / max(gx1 - gx0, gy1 - gy0)
+            else: factor = longest_l * PX_PER_L / max(x1 - x0, y1 - y0)
             out = scaled(c, factor)
             before = danger_pct(np.asarray(out), d)
             out = Image.fromarray(out_of_danger(np.asarray(out), d), 'RGBA')

@@ -198,6 +198,15 @@ The build stops by name when the card is none of the kit or the plan's row no lo
 
 No number is derived and no setting is added: these are the plan's targets of the play review ("not measured frequencies or per-source RNG"), read by name. The build stops by name when the heading, a column, a cell or one of the sentences no longer reads so, and when a cell's cap differs from its setting.
 
+## The two lists of the line rule
+
+`views.lineBreakRules` (reader `pipeline/lib/linebreakrules.mjs`; the lead's ruling of Dec 3, 2026, 1:58 PM MT) carries the two lists the line rule of the composed screens holds in the record's own code, read as text from the planning record and never run:
+
+- `little`: the words of the line `LITTLE = frozenset((...))` of `research/round7/compose/dk/measure.py` (l.358), the little words a line does not end on, in the order of the letters (the provenance keeps the line's own order, `asWritten`).
+- `sentenceKeys`: what `sentence_lines()` of `research/round7/compose/dk/strings.py` gives, by the same reading: every key of the text file with words and no blank to fill that the line `SENTENCE_LINES = {...}` names (l.908) or whose cell Fills holds the mark of the line `SENTENCE_LINES_MARK = '...'` (l.907), and, as the record asks by the words, every other key of the same words.
+
+Until this view the two lists were made by the third screens agent's `tests/ui/breaks/record-lines.py --fixture` into `src/ui/line-break-rules.json` (`little`, `sentence_keys`). The build stops by name when one of the three lines no longer reads so, when a word of LITTLE is none or stands twice, when SENTENCE_LINES names a key the text file does not hold, and when the list of the sentence keys would be empty. The two files are sources of the manifest, each with its hash.
+
 ## The settings of the kit's addenda
 
 Where the plan asks for a size or a length and gives no number, the manager lays the line in an addendum of the kit (the first: `kit/addenda/012-sizes-and-lengths.md`). `pipeline/lib/addenda.mjs` is the one place that takes them. A row of `pipeline/addenda.where.tsv` names the addendum's file and the heading its settings stand under; under that heading every line of a list that opens with a code mark is one setting, `- \`name\` = value`. The name is the addendum's own and the value is read from that line. The setting goes into `settings.json` beside the plan's and is read by the same accessors (`settingNumber`, `ctx.data.number`); `provenance/settings.json` names the addendum's file and line with the source `addendum`, and the addendum is a source of `MANIFEST.json` with its hash, so a mend of the addendum fails `npm run data:check` until the data is made again. The reader stops by name when the file is not there, the heading does not stand once, a line of the list does not read as `name` = value, the value does not read, the list is empty, or the name is a setting of the plan already (an addendum changes no value of the plan; `pipeline/OVERRIDES.tsv` does) or stands twice. A new addendum with settings takes one new row; no code changes.

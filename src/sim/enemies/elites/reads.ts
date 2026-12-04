@@ -94,11 +94,6 @@ export function rosterGait(land: string, name: string): string | null {
   return (classes?.['speed'] ?? classes?.['gait'])?.class ?? null;
 }
 
-/** The word of a body's health class as its land's roster names it ("Medium health, Graze damage, Walk speed"); null when it names none. */
-export function rosterHealth(land: string, name: string): string | null {
-  return rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes?.['health']?.class ?? null;
-}
-
 /** The word of an elite's gait as the roster names it ("Elite health, Hit damage, Slow speed"); null when it names none. */
 export function eliteGait(elite: string): string | null {
   for (const land of rosters) {

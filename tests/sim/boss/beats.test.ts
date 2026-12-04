@@ -6,7 +6,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossSignature, kitCards, levels, soundTriggers } from '../../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossSignature, kitCards, levels, soundEnds, soundTriggers } from '../../../src/data/index';
 import { beatsBegin, kitNameOf, laysNoMark, sayAct, sayBeat, sayMarks, sayMoment } from '../../../src/sim/boss/beats';
 import type { BeatsOwn, Playing } from '../../../src/sim/boss/beats';
 import { boss } from '../../../src/sim/boss/index';
@@ -137,8 +137,16 @@ function bareCtx(): { ctx: Ctx; events: SimEvent[] } {
 
 /** Every pairing of a body and a moment the data's sound triggers hold under bossBeat. */
 function momentLines(): { cue: string; body: string; moment: string }[] {
+  const starts = startLines();
+  const held = new Set(starts.map((l) => l.body + SOUND_KEY_JOIN + l.moment));
+  // A moment that ends a loop and starts a cue too is one line here.
+  return [...starts, ...endLines().filter((l) => !held.has(l.body + SOUND_KEY_JOIN + l.moment))];
+}
+
+/** The `bossBeat` lines of one of the data's two tables of the sound: body and moment by the data's join. */
+function linesOf(table: Record<string, { trigger: string; key: string }[]>): { cue: string; body: string; moment: string }[] {
   const out: { cue: string; body: string; moment: string }[] = [];
-  for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
+  for (const [cue, lines] of Object.entries(table)) {
     for (const l of lines) {
       if (l.trigger !== 'bossBeat') continue;
       const [body, moment] = l.key.split(SOUND_KEY_JOIN);
@@ -147,6 +155,10 @@ function momentLines(): { cue: string; body: string; moment: string }[] {
   }
   return out;
 }
+
+/** The lines that start a cue (soundTriggers) and the lines that end a loop (soundEnds). */
+const startLines = () => linesOf(soundTriggers.cues);
+const endLines = () => linesOf(soundEnds.ends);
 
 /** The 72 middle bosses of the data: each row of the bosses' attack tables with its body's id. */
 function middleBodies(f: BossFixture): { id: DataId; name: string; land: number; role: string }[] {
@@ -530,6 +542,24 @@ describe('one sender, each cue named at one place', () => {
     const emits = /type:\s*'(attackBeat|hazardEnded|bossBeat)'/;
     const senders = files.filter((n) => emits.test(readFileSync(join(folder, n), 'utf8')));
     expect(senders).toEqual(['beats.ts']);
+  });
+
+  it('sayMoment sends a moment that only ends a loop (soundEnds), as one that starts a cue', () => {
+    // Each `bossBeat` line of the loops' ends, said for its own body (for any body where the data keys it to every body).
+    const ends = endLines();
+    expect(ends.length).toBeGreaterThan(0);
+    const starts = new Set(startLines().map((l) => l.body + SOUND_KEY_JOIN + l.moment));
+    const f = bossFixture();
+    const stranger = middleBodies(f)[0]!.id;
+    let only = 0;
+    ends.forEach((l, at) => {
+      const { ctx, events } = bareCtx();
+      const body = (l.body === SOUND_KEY_ANY ? stranger : l.body) as DataId;
+      sayMoment(ctx, { id: at, body }, l.moment);
+      expect(events, `${l.cue}: ${l.body} ${l.moment}`).toEqual([{ type: 'bossBeat', id: at, body, moment: l.moment }]);
+      if (!starts.has(l.body + SOUND_KEY_JOIN + l.moment)) only += 1;
+    });
+    console.log(`READING bossBeat lines that end a loop: ${ends.length}, of them ${only} start no cue`);
   });
 
   it('every moment a file names in a call of sayMoment is one the data holds, and no moment is named at two places; the rest are listed as OWED', () => {

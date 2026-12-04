@@ -8,8 +8,9 @@
 // Every number is read in kit.ts; this file holds none.
 import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { Barrier, BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -255,7 +256,9 @@ function clearField(state: State, ctx: Ctx): void {
  * knight is taken. With none round the whole wall it stands at the marker's point. The same walk round the wall
  * serves a ring that slid at its lock (ringSpot), where the marker's point may be nearer the knight than
  * boss_entry_min_L: a wall point that far from him is always on the marker's side, the knight being
- * boss_arena_slide_keep_inside_L or more inside the wall.
+ * boss_arena_slide_keep_inside_L or more inside the wall. At a map wall he can be less than that inside
+ * (addendum 007, rule 7: "the entry does not count on the 2 L"): the walk goes round the whole wall, and the
+ * wall's far side from him is the radius or more away.
  */
 function entryPlace(state: State, ctx: Ctx, ring: { x: number; y: number; r: number }, side: number, bodyR: number): Vec {
   const most = ring.r - bodyR;
@@ -320,16 +323,49 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * RULED (addendum 007, rule 4; l.78 names no case of no legal spot): where no spot in the slide's reach is free
  * of pockets, the ring takes the spot of the list with the fewest such props, the nearest of those, and the
  * way-out check answers for what is left.
- * OWED (addendum 007, rule 5, the walled fields): the rules' state holds no wall of a map (LA1.1 is an Open
- * Field); what yields at a map wall is built with the first walled level, when the contract carries its walls.
+ * THE WALLED FIELDS (addendum 007, rule 5, on l.78 "If that spot would put the ring through a wall or solid
+ * edge of the map, it slides the shortest way to the nearest legal spot"): with `ground` handed in, the map's
+ * walls (state.field.bounds, contract 3, S3) bound the spots the search may take, in the rule's own order.
+ *  - Kept always: the knight is not moved and his whole body is inside the ring's wall: the middle lies no
+ *    farther from him than the radius less his body's.
+ *  - Kept next: the ring lies whole inside the map's walls, measured at the outer edge of its band
+ *    (`boss_arena_band_L`): the middle keeps the radius and the band from every wall. It gives way only where
+ *    no such spot holds the knight's whole body, and then by the least that holds him: the spot that holds him
+ *    nearest the ground where the ring would lie whole. No prop moves that spot.
+ *  - Kept after those: the 2 L. Where a spot inside the walls gives it, rules 2 and 4 pick among those spots,
+ *    as on the Open Field. Where the map wall leaves none, the ring takes, among the spots inside the walls
+ *    that hold his whole body, the nearest where no prop makes a pocket; with none free of pockets, the one
+ *    with the fewest such props, the nearest of those.
+ * The walls are whole lines, so the list of points grows by the foot of the knight's place on each wall's
+ * line for the middle and by the points where such a line crosses another edge, and the search ends as before.
+ * PICK (addendum 007, rule 5, names no map narrower than a ring with its band; the plan's two walled maps
+ * are wider than every ring, BALANCE-feel.md l.304 and l.306): between two walls nearer each other than the
+ * ring with its band is wide, the middle is held to the line midway between them, as the field holds a thing
+ * wider than its ground (src/sim/field/maps.ts, "put on the middle line").
  */
-export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number): Vec {
-  let best = { x: knight.x, y: knight.y };
+export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null): Vec {
+  // Where the middle may lie along each way for the ring to be whole inside the walls.
+  const room = ground === null ? null : { x: wallRoom(ground.bounds.x0, ground.bounds.x1, r + ground.bandL), y: wallRoom(ground.bounds.y0, ground.bounds.y1, r + ground.bandL) };
+  const inWalls = (p: Vec): boolean => room === null || (p.x >= room.x.lo - EDGE && p.x <= room.x.hi + EDGE && p.y >= room.y.lo - EDGE && p.y <= room.y.hi + EDGE);
+  // The spot inside the walls nearest the knight: his own place where the ring round him lies whole inside.
+  const first = room === null ? { x: knight.x, y: knight.y } : { x: Math.min(room.x.hi, Math.max(room.x.lo, knight.x)), y: Math.min(room.y.hi, Math.max(room.y.lo, knight.y)) };
+  let nearest = dist(first, knight);
+  let most = Math.max(0, r - keep);
+  if (ground !== null && nearest > most + EDGE) {
+    // The wall leaves no spot that keeps the 2 L: the spots that hold his whole body are looked at instead.
+    most = Math.max(0, r - ground.bodyR);
+    // None of those inside the walls either: the least that holds him, on the way to the nearest that is.
+    if (nearest > most + EDGE) return { x: knight.x + ((first.x - knight.x) / nearest) * most, y: knight.y + ((first.y - knight.y) / nearest) * most };
+  }
+  let best = first;
   let fewest = pocketProps(solids, best, r, clear);
   if (fewest === 0) return best;
-  let nearest = 0;
-  const reach: Circle = { x: knight.x, y: knight.y, r: Math.max(0, r - keep) };
+  const reach: Circle = { x: knight.x, y: knight.y, r: most };
   const edges: Edge[] = [reach];
+  if (room !== null) {
+    for (const x of [room.x.lo, room.x.hi]) if (Number.isFinite(x)) edges.push({ p: { x, y: knight.y }, e: { x: 0, y: 1 } });
+    for (const y of [room.y.lo, room.y.hi]) if (Number.isFinite(y)) edges.push({ p: { x: knight.x, y }, e: { x: 1, y: 0 } });
+  }
   for (const solid of solids) {
     edges.push(...grownEdges(solid.shape, r));
     for (const end of endsOf(solid.shape)) {
@@ -344,7 +380,7 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
   }
   for (const spot of spots) {
     const d = dist(spot, knight);
-    if (d > reach.r + EDGE) continue;
+    if (d > reach.r + EDGE || !inWalls(spot)) continue;
     const count = pocketProps(solids, spot, r, clear);
     if (count > fewest || (count === fewest && d >= nearest)) continue;
     best = { x: spot.x, y: spot.y };
@@ -355,19 +391,44 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
 }
 
 /**
+ * The walls of a map as a ring's lock reads them (addendum 007, rule 5): the legal ground's edges, the width
+ * of the ring's band outside its wall and the radius of the knight's body.
+ */
+export interface RingGround { bounds: Bounds; bandL: number; bodyR: number }
+
+/**
+ * Where a ring's middle may lie along one way of the map for the ring to keep `margin` (its radius and its
+ * band) from both walls: no end where that way has no wall; the line midway where the two walls leave no room
+ * (the PICK of ringSpot).
+ */
+function wallRoom(least: number | null, most: number | null, margin: number): { lo: number; hi: number } {
+  const lo = least === null ? -Infinity : least + margin;
+  const hi = most === null ? Infinity : most - margin;
+  if (lo <= hi) return { lo, hi };
+  const mid = (least! + most!) / 2;
+  return { lo: mid, hi: mid };
+}
+
+/**
  * Where the ring would lock if the warning ended on this tick (addendum 007, rules 2 and 6): the knight's
- * place, slid off the solid props that would make a pocket at its wall (ringSpot). The Open Field has no wall
- * and no solid edge of the map; its solid props stay where they stand (l.165; LR71). The props asked for are
+ * place, slid off the solid props that would make a pocket at its wall (ringSpot) and, on a walled map, held
+ * inside the map's walls as addendum 007's rule 5 orders it (state.field.bounds, the field's to write). The
+ * Open Field has no wall and no solid edge of the map; its solid props stay where they stand (l.165; LR71). The props asked for are
  * every one a wall in the slide's reach could meet: the field's own list of the place where it gives one,
  * else the state's list near the view. way_out_clear_L and boss_arena_slide_keep_inside_L are read from the
  * data by name (the kit's wayOutClearL; here).
  */
 function lockSpot(state: State, ctx: Ctx, r: number): Vec {
   const knight = state.rider.pos;
-  if (!RING_SLIDES_OFF_PROPS) return { x: knight.x, y: knight.y };
+  const bounds = state.field.bounds;
+  const ground: RingGround | null = bounds === undefined ? null : { bounds, bandL: proseNumber('boss_arena_band_L'), bodyR: ctx.data.number('rider_body_radius_L') };
+  if (!RING_SLIDES_OFF_PROPS && ground === null) return { x: knight.x, y: knight.y };
   const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
-  const props = ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - keep) ?? solidsOf(state);
-  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep);
+  // The props a ring in reach can touch: at a map wall the reach is the radius less his body's (rule 5).
+  const inside = ground === null ? keep : Math.min(keep, ground.bodyR);
+  // With the slide off the props switched off, the ring still yields at a map wall (l.78 names the wall).
+  const props = RING_SLIDES_OFF_PROPS ? ctx.modules.field.solidsNear?.(state, ctx, knight, 2 * r - inside) ?? solidsOf(state) : [];
+  return ringSpot(props, knight, r, kitFor(state, ctx).wayOutClearL, keep, ground);
 }
 
 /**
@@ -489,7 +550,7 @@ function hazardOf(state: State, own: BossOwn): Hazard | undefined {
 }
 
 /**
- * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.152).
+ * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.153, the Origin line).
  * PICK (the same line names "the front edge of the body" and no radius): the edge is the hurt radius from the centre.
  */
 function front(boss: Enemy, aim: number): Vec {
@@ -1269,9 +1330,9 @@ function tellOf(kit: Kit, own: BossOwn, card: AttackTimes): number {
 
 /**
  * The fan of a Giant Hook or a Giant Shield Shove aimed along an angle, as long as the card's reach. The
- * Hook's is from the body's front (l.152 "a lane, cone or line starts at the front edge of the boss's body").
+ * Hook's is from the body's front (l.153 "a lane, cone or line starts at the front edge of the boss's body").
  * PICK (ENEMIES-behaviours.md l.193, the Giant Shield Shove, "2.25 L long, 70-degree stationary Cone at the
- * body's feet", against ENEMIES-bosses.md l.152, the front edge, of which l.150 says "A card says so when it
+ * body's feet", against ENEMIES-bosses.md l.153, the front edge, of which l.150 says "A card says so when it
  * differs"): the Shove's fan is from the body's feet, its centre, as its card writes it and as the Giant
  * Cut-in's lane is. To undo: one word in fanFrom.
  */
@@ -1633,15 +1694,23 @@ function showNextLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): vo
 /**
  * The damage of a class on this level before armour (Hazard.raw, the contract's revision 1, line 8): the
  * class's number of land 1, level 1 (BALANCE.md l.83 to l.86, the settings graze, hit, heavy, crushing) times
- * the level's and the land's damage steps.
+ * the level's and the land's damage steps, times the land's own factor on a boss's strikes (BALANCE.md l.254
+ * "lands 4 to 8 carry one extra factor each ... Lands 1 to 3 are 1 in every row"): `boss_hit_land_mult` on a
+ * level with no lord (l.260 "Strikes of middle and last bosses, levels 1 to 9"), `lord_hit_land_mult` on the
+ * level a lord fights on (l.263 "Strikes of the lord and of the lord level's two middle bosses (land 1: 1.08,
+ * LR58)"). Both rows are read through the data's view of the plan's table (`landMult`), for every land.
  * PICK (game-plan/BALANCE.md l.93 "Later levels and lands multiply them (section 5)"): the two steps
- * level_dmg_step and land_dmg_step only, as the rider module reads a hazard that names no damage; the tuning
- * of lands 4 to 8 (boss_hit_land_mult) is outside Phase 1.
+ * level_dmg_step and land_dmg_step, as the rider module reads a hazard that names no damage.
+ * PICK (game-plan/BALANCE.md l.260 names "middle and last bosses"; l.232 a giant fights "as an early boss"):
+ * a giant's strikes take the land's factor as every other fight of this module does. To undo: hand the
+ * fight's kind in and leave the factor out for a giant.
  */
 function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
   const { land, level } = state.meta.level;
   const n = ctx.data.number;
-  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1));
+  const lordLevel = ctx.data.level(state.meta.start.level).fights.some((f) => f.row.lord === true);
+  const strikes = landMult(lordLevel ? 'lord_hit_land_mult' : 'boss_hit_land_mult', land);
+  return n(cls.toLowerCase() as SettingName) * (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1)) * strikes;
 }
 
 /**

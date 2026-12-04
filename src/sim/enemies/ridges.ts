@@ -245,6 +245,29 @@ function crumble(state: State, h: Hazard): void {
   for (const rest of state.hazards) if (rest.own['rest'] === true && rest.own['rule'] === RIDGE_RULE && rest.own['of'] === h.id) rest.phase = 'spent';
 }
 
+/**
+ * "Drop pending or live land effects on an arena boundary or stage end, not merely because their source gets
+ * hit" (l.517). True on a tick one of the two falls on, read from the fight and the clock as the contract
+ * holds them (BossFight.stage, BossFight.warningUntil, Clock.held), from nothing of a boss's own:
+ *  - the warning's last tick, "The tick the warning ends" (types.ts, BossFight.warningUntil): the boss's step
+ *    comes after the enemies' in a tick and locks the ring on it, so the ridge is off the ground before the
+ *    wall stands and the knight's next step meets no crest;
+ *  - a fight that is over ('dying', 'dead'), and the clock held 'cleared': the arena's end and the stage's.
+ * PICK (l.517 "an arena boundary" names no tick; l.269 "A boss boundary cancels both" says the same of a
+ * Venom Toad's glob and pool): the boundary of an arena is its wall's rise, the lock, and its fall, the
+ * fight's end. Between the two ('fight', 'break') a ridge is left: none begins there today (the field is
+ * cleared of carriers in the warning, the elites withdraw, and "arena helpers keep the plain attack unless
+ * the fight explicitly calls for the land variant", l.517), and one a fight called for would be the
+ * fight's. To undo: the body of this function.
+ */
+export function atBoundary(state: State): boolean {
+  if (state.clock.held === 'cleared') return true;
+  const fight = state.boss;
+  if (!fight) return false;
+  if (fight.stage === 'warning') return state.clock.tick >= fight.warningUntil;
+  return fight.stage === 'dying' || fight.stage === 'dead';
+}
+
 export const ridges: LandRule = {
   rule: RIDGE_RULE,
 
@@ -267,6 +290,8 @@ export const ridges: LandRule = {
    */
   ended(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
     if (!carriesRidges(ctx, e)) return;
+    // Nothing is pended on a tick that drops what is pending (l.517; atBoundary).
+    if (atBoundary(state)) return;
     const ridge = ridgeAt(ctx, e, end.at, end.dir);
     if (!ridge || !groundHolds(state, ctx, end.at, ridge)) return;
     const m = ridgeMeasures();
@@ -291,9 +316,14 @@ export const ridges: LandRule = {
    * of the tick of its `until`, the hazard's end. The knight moves before the enemies in a tick, so he meets
    * the crest from the tick after its raise to that tick: the solid's time in ticks.
    * A ridge that another hand spent before its time is lowered with it.
+   * On an arena's boundary and at a stage's end (l.517; atBoundary) every ridge, pending or live, crumbles
+   * on that tick and its crest is lowered on it; the rest of its site goes with it, as with any crumble (no
+   * carrier stands to use the site, and a site that rested through a fight would outlast the ridge it was
+   * for).
    */
   tick(state: State, ctx: Ctx): void {
     const tick = state.clock.tick;
+    if (atBoundary(state)) for (const h of state.hazards) if (h.own['hand'] === RIDGE && h.phase !== 'spent') crumble(state, h);
     for (const h of state.hazards) {
       if (h.own['hand'] !== RIDGE) continue;
       const solid = h.own['solid'];

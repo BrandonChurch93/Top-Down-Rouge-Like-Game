@@ -804,3 +804,57 @@ MEASURED on this tree, Dec 3, 2026, 1:25 to 1:41 PM MT:
 - What it gives, one run each, alone, on the scratch merge of the section above (`48b7e0c3`), the weapons' agent's own command (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1"` under `--cpu-prof`): `solids.ts`'s own time 15.50 s before, 11.15 s after; the whole profile 73.2 s before, 66.6 s after. My machine is slower than the one the finding was measured on (28.4 s there).
 
 NOT DONE: no whole `npm test`, no build on this rev; no committed replay played. A further cut (a test of boxes before the sums, so that a far solid costs a few compares) is not made: it would rest on an argument about rounding and not on the same sums, and is the lead's to order.
+
+## The pre-runs of t34, on never-pushed scratches (Dec 3, 2026, 2:00 to 3:50 PM MT)
+
+The lead's orders of 1:58, 2:08, 2:26, 2:35, 2:52, 2:59, 3:07, 3:22 and 3:30 PM MT: before the trial t34, its list is merged on a scratch of trial t33d's tip `50d5c2e4`, each rev with `--no-ff`, and what the merges, tsc and the tests say is mailed as each is known. Nothing of a scratch is pushed; no file of mine moved for it. All below is MEASURED on my machine (two cores; whole runs niced and alone) but where it says otherwise; the trial in a fresh clone stays the judge.
+
+THE FIRST SCRATCH, `f0c80b79` (t33d's tip + 14 revs + the owed list as written + MARKS 15 `0402c466`), 2:00 to 2:34 PM:
+- 14 merges, no conflict; no path changed by two of the revs.
+- `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: 4 passed, the list written; the plain run 6 passed.
+- `npx tsc --noEmit -p .`: one line, `tests/world/marks/footprints.test.ts(13,126)`, until MARKS 15 is in; then 0.
+- `npx vitest run tests/ui`: 94 files, 1,045 passed, 0 failed, 2 skipped.
+- `nice -n 15 npm test`, 2:05 to 2:23 PM: exit 0; 678 files passed; 10,536 tests: 10,475 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo.
+- `npm run build`: exit 0; `dist/` 3,302 files, 93,211,351 bytes, no path that is not relative, no outside address.
+- `node tools/replay.mjs` (3 of `replays/`, 4 of `judged/`): on the scratch and on t33d's tip all 7 REFUSED (made on the data set `4e0298f7`; the scratch's is `040f25b8` with DV25, t33d's tip's `c7e1bc39`); on main `3717e06c` and on `f3288dcb` 7 of 7, 753 of 753 checkpoints, the same end hashes on both. So the two conditions the lead set for SOLIDS `f3288dcb` (a whole test with it in; the committed replays equal on it) are met.
+
+THE SECOND SCRATCH, `63092011` (t33d's tip + 22 revs: the first list with ENEMIES 21, the stores' `97ec33d5`, J's `f9a64d05`, SOUND `4eaa7c81`, the keg's `3b5ddfca`, SIGNS A LA4 3 rev 2, OWED 14, and J2's two, SAVES 11, LAND RULES rev 6, LORD 19, the screens' `87234d42`, MARKS 15, KIT 9), 2:36 to 3:00 PM:
+- 22 merges, no conflict; one path changed by two revs, `work/reports/boss_roles_builder.md`.
+- tsc 0 lines. `npx vitest run tests/ui tests/world/kit`: 106 files, 1,147 passed, 1 failed, 2 skipped; tests/ui alone 98 files, 1,086 passed.
+- `nice -n 15 npm test`, 2:42 to 3:00 PM: exit 1; 696 files, 695 passed; 10,682 tests: 10,620 passed, 1 failed, 1 expected fail, 47 skipped, 13 todo. The one red: `tests/world/kit/ui_kit.test.ts` > "holds what lies in public/assets/ui/ ..." (`register.json` and `pack.json` are not what the sources give). It comes in with the screens' tip (green on the tree before that merge, red after it with and without KIT 9) and is cured by WORLD 11 rev 2 `f53d2864` (20 passed on the tree that holds it).
+- build exit 0 (3,338 files, 93,662,378 bytes); the replays refused as above.
+
+THE SEVEN ON TOP (J SET `d1bb9a35`, SAVES 12, G BACKGROUND, WALK LIST, WORLD 11 rev 2, OWED 16, PACKS `051f1f71`), 3:00 to 3:08 PM:
+- One conflict, `pipeline/PICTURE-MEMORY.tsv` at PACKS, and it is PACKS against t33d's tip itself (WORLD 8 to 10 packed the kit anew), not against the list. The file is a made file; made anew by `node src/app/doorways/picture-memory.mjs` on the merged tree it says base 118 files 101.3 MB, menus 54 files 27.1 MB, peak 172.6 MB of 300 MB. RULED by the lead (2:59 PM): a made file is made anew by its owner on his branch; PACKS came off t34's list.
+- A SEAM OF TWO REVS, found here and nowhere before: `tests/sound/owed.test.ts` (SOUND 15) with J SET `d1bb9a35`. The write refuses and the plain run has 2 failed: the LA5 Crag Wyvern Matriarch's Rookery Call no longer says its tell (B686) and its strike (B571) in any of the test's rides. Each owner's own whole run was green, since neither held the other's rev. J's cause and cure (`9b08f66f`, 3:19 PM): the signature's beat stands in the card's place and carried no card's name; a kit card in whose place a signature's beat plays is now said off the beat.
+- `npx vitest run tests/sim/boss tests/app tests/world/kit tests/doorways tests/packs` with PACKS in: 183 files passed; 2,934 passed, 0 failed, 10 skipped, 9 todo.
+- A whole run on `ff1575c7` (the seven less PACKS) was begun at 3:07 PM and ENDED BY A SIGNAL at 3:25:02 PM (exit 143) with 331 files done, 330 passed, the one failed the seam above. Cause UNKNOWN. NOT MEASURED: that tree whole.
+
+THE LAST PRE-FLIGHT, `877d1e5f` (`ff1575c7` + J SET+ `9b08f66f`, DV26 `b2ff0f35`, LAND RULES rev 7 `2bb3e75b`, PLAYPROOF 1 `4e24c230`, LORD 20 `1ae42f10`, OWED 18 `67ab1c8a` + the owed list as written), 3:25 to 3:50 PM:
+- Six merges, no conflict, no path changed by two.
+- The owed list: 55 bosses and 145 lines before; the write run 4 passed and wrote; 54 bosses and 140 lines after (B100, B098, B139, B151, B230 lowered; B571 and B686 asked again). The plain run 6 passed.
+- tsc 0 lines.
+- `npx vitest run tests/sound tests/sim/boss tests/data tests/capture tests/sim/enemies tests/sim/director`: 285 files passed; 4,522 tests: 4,503 passed, 0 failed, 10 skipped, 9 todo.
+- `nice -n 15 npm test`, 3:32 to 3:50 PM: exit 0; 707 files passed, 0 failed; 10,892 tests: 10,831 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo.
+- Against the trial's own tree (`origin/trial/t34` `5e001e6f`, pushed 3:39 PM): `git diff --no-renames --name-status` names 10 paths, the stored rides' files alone (`config/showcase.json`, `judged/` 5, `replays/` 4); every made file is the same on both. STATED from the two files, not run: t34's data set is `850ac3a4` (DV26) and its stored rides are of `c7e1bc39`, so `node tools/replay.mjs` would refuse them there as it did on the scratches.
+
+What the scratch holds that t34's list does not: the revs a later rev took the place of (MARKS 15, KIT 9, LAND RULES rev 6, LORD 19, DV25, OWED 14 and 16, the capture's `4f4793d8`), each under its successor; and it stands on t33d's tip, not on main `f7c9f80a` (which adds the stored rides made on that tree).
+
+NOT DONE: no ride (`npm run bots`, the play proof); no build and no replay on `877d1e5f`; the whole run of `ff1575c7`.
+
+## The names of bossBeat's moments, words only (`agent/integration`, on main `f7c9f80a`; Dec 3, 2026, 3:51 PM MT)
+
+`src/sim/contract/events.ts`, the comment over `bossBeat`: the list of the names so far takes the Skylord's `cloudGone` (the stores' agent's name of 2:10 PM MT for the land 7 signature, not built yet; the lead's yes of 2:00 PM MT) and the Breaker's eighteen, each the id of its cue in the plan's sound list (the first boss agent's list of 2:33 PM MT), with the one attackBeat that owner names by the data's key. `moment` stays a string; no type, no rule and no test moves. No PICK.
+
+## A box of no length is its middle point, in the hole's reader too (`agent/integration`, on `38ecb4cc`; Dec 3, 2026, 4:17 PM MT)
+
+The lead's order of 4:12 PM MT, from the stores' agent's measure on trial t34 for BUILD-32B 3 (c) ("V1's box with no length: yes, if every reader of the box reads it so"): `bodyInBox` of `src/sim/contract/shapes.ts` (the hole of a shape with a hole) held no body at all for a box whose half length is zero, where the rider's readers (`src/sim/rider/geometry.ts`, `boxTouchesRider` and the three beside it) read such a box as its middle point alone. Now the hole's reader reads it so: the body is wholly inside when its centre is that point and it has no radius (`hypot(dx, dy) + r <= 0`). What moves: one answer, for the body of no radius on the very point; a body with a radius is wholly inside a point nowhere, before and after. The pick it replaces is gone from the file's marks and row 4 of the README's table says the ruling.
+
+Who hands such a box today: nobody. MEASURED by `git grep` for `bodyInBox`, `touchesHoled`, `shapeHoled` and `isHoled` under `src`, `bots` and `tests` on `origin/trial/t34` `5e001e6f`, `origin/main` `f7c9f80a`, the first boss agent's `03a7199c` and the tips of `agent/boss`, `agent/signs-b`, `agent/scene-29`, `agent/riders`, `agent/weapons`, `agent/enemies`, `agent/elites`: no file outside the contract and its own tests names one of them. No run can move.
+
+Files: `src/sim/contract/shapes.ts`, `src/sim/contract/README.md`, `tests/sim/contract/contract3c.test.ts` (one test turned, one new: 12 tests). No PICK; one pick fewer.
+
+MEASURED:
+- Red first, the two tests on the file as it was: 2 failed, 10 passed (`expected false to be true` for the body of no radius on the point). With the change: 12 passed.
+- The new test asks, for five boxes (three with a length, two with none) on a grid of 49 places each, that a body of no radius is wholly inside exactly where the rider's own `shapeTouchesRider` says it touches: the two readers read every box alike.
+- Red by hand on the one line, each put back: `r <= 0` alone (the place not asked), 2 fail; the width laid as a disc (`hypot(dx, dy) <= box.w && r <= 0`), 2 fail; the body's radius within the width (`hypot(dx, dy) + r <= box.w`), 2 fail; `false` as before, 2 fail.

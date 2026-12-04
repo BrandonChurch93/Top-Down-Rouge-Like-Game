@@ -17,8 +17,15 @@ import type { FrameBook, FrameFacts, SettingsOf } from './steel';
 export const RINGS_PART = 'fx-rings';
 /** The setting part.json sizes the pieces by: the painter is given that setting's number (index.ts reads it by name). */
 export const RINGS_PART_SETTING = 'rider_body_radius_L';
-/** The looks of the scene's rings these painters answer (src/scenes/level/kinds.ts, RING_LOOKS, less `riderHit`). */
-export const RING_LOOKS = ['gem', 'pickup', 'chest', 'heal', 'level', 'revive'] as const;
+/** The looks of the scene's rings these painters answer (src/scenes/level/kinds.ts, RING_LOOKS). */
+export const RING_LOOKS = ['gem', 'pickup', 'chest', 'heal', 'level', 'revive', 'reviveFloor'] as const;
+/**
+ * The look of a revive's floor paint: a second item of the scene at `revived`, with the same place, size and
+ * share of life as `revive`'s, listed under the gems, the gold, every body and the knight (the scene's rev 9,
+ * kinds.ts RING_REVIVE_FLOOR; the lead's ruling of Dec 3, 2026, 1:52 PM MT). On a tree before it no item
+ * carries the look and the line answers nothing.
+ */
+export const REVIVE_FLOOR = 'reviveFloor';
 export type RingLook = (typeof RING_LOOKS)[number];
 
 const WHITE = 0xffffff;
@@ -56,18 +63,27 @@ export const RINGS = {
   levelBurst: { lift: 2.7, across: 3, ends: 0.5 },
   reviveBurst: { lift: 2.7, across: 3.6, ends: 0.6 },
   /**
-   * A revive's ring on the floor: `slots` places a turn, of which the `laid` (counted from the screen's right
-   * hand, round by the foot of the screen to its left hand) hold a dash and the others, behind the knight's
-   * picture, hold none: the scene lists a ring after the rider, and a dash there would lie on his body. Its line
-   * stands `at` from his place, clear of the horse from nose to tail, and does not move; it is paint, not
-   * light, in `tint`, whole until `holds` of the life and then fading.
+   * A revive's ring on the floor (the look `reviveFloor`): `slots` places a turn, each with a dash and a gap
+   * to the next, so that no line closes. The scene lists it under every body and the knight, so a dash may go
+   * round behind him. Its line stands `at` from his place, clear of the horse from nose to tail, and does not
+   * move; it is paint, not light, in `tint`, whole until `holds` of the life and then fading.
    */
-  reviveRing: { slots: 8, laid: 5, at: 2.8, holds: 0.45, alpha: 0.95, tint: 0xffe9a8 },
+  reviveRing: { slots: 8, at: 2.8, holds: 0.45, alpha: 0.95, tint: 0xffe9a8 },
 } as const;
 
 /** The fade of a light over its life: whole at its birth, gone at its end, quicker at first. */
 const fade = (t: number): number => { const left = 1 - clamp01(t); return left * left; };
 /** A light that opens: from `from` of its size to the whole, slower at the end. */
+/**
+ * Reduce Motion is on (src/contracts/world.ts, WorldFlags.reduceMotion, typed there from SCENE 29 rev 9 on;
+ * a plain number here until that line is on main; a bit of the contract, no number of the game). PICK (the
+ * lead's order of Dec 3, 2026, 2:40 PM MT: "under Reduce Motion it does not grow or travel"): a light whose
+ * item carries the bit is laid at its whole size from its first tick, does not turn, and its motes stand
+ * where they are born; all of it fades as it does without the bit. The starbursts of a level and of a
+ * revive never grew or travelled and are the same either way. Rev 9 sets the bit on the rider's item alone:
+ * until a ring's item carries it too the bit is never seen here (asked of the scene's builder).
+ */
+export const REDUCE_MOTION = 4096;
 const open = (t: number, from: number): number => { const left = 1 - clamp01(t); return from + (1 - from) * (1 - left * left); };
 
 function lay(sink: WorldSink, name: string, f: FrameFacts, x: number, y: number, k: number, rot: number, alpha: number, tint: number = WHITE): void {
@@ -96,7 +112,7 @@ type Motes = { readonly piece: string; readonly count: number; readonly stagger:
  * Motes rising on the knight: things in motion on a body, light (LR328 (2), (3)). The place and the birth of
  * each come from its number alone; nothing is drawn of one that is not born yet or is spent.
  */
-function motes(sink: WorldSink, book: FrameBook, item: WorldItem, m: Motes, t: number, brightness: number): void {
+function motes(sink: WorldSink, book: FrameBook, item: WorldItem, m: Motes, t: number, brightness: number, still = false): void {
   const name = `${RINGS_PART}/${m.piece}`;
   const f = book(name);
   if (!f || !(f.wL > 0) || t >= 1) return;
@@ -106,14 +122,14 @@ function motes(sink: WorldSink, book: FrameBook, item: WorldItem, m: Motes, t: n
     const own = (t - born) / (1 - m.stagger);
     if (own < 0 || own >= 1) continue;
     const x = item.x + (frac((i + 0.5) * STEP) * 2 - 1) * m.spread * item.size;
-    const y = item.y - (m.from + frac((i + 0.5) * STEP * STEP) * (m.to - m.from) + m.rise * (1 - (1 - own) * (1 - own))) * item.size;
+    const y = item.y - (m.from + frac((i + 0.5) * STEP * STEP) * (m.to - m.from) + (still ? 0 : m.rise * (1 - (1 - own) * (1 - own)))) * item.size;
     // whole at its birth and gone at its end, and the later a mote is born the fainter: the whole light fades with its life
     lay(sink, name, f, x, y, k, 0, (1 - own * own) * (1 - t * t) * m.alpha * brightness, m.tint);
   }
 }
 
 /**
- * A revive's ring: separated dashes that stand still on the floor before and beside the knight, laid as paint
+ * A revive's ring: separated dashes that stand still on the floor about the knight, laid as paint
  * and never added (LR290 (2): no closed outline, no glow; LR328 (1), (7): no line that travels).
  */
 function dashes(sink: WorldSink, book: FrameBook, item: WorldItem, t: number, unitL: number, brightness: number): void {
@@ -125,7 +141,7 @@ function dashes(sink: WorldSink, book: FrameBook, item: WorldItem, t: number, un
   if (alpha <= 0) return;
   const k = (item.size * r.at) / (RINGS.reach * unitL);
   // the piece is cut at the foot of its ring (a quarter turn from the right hand): slot 0 lies at the right hand
-  for (let i = 0; i < r.laid; i++) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, (i / r.slots - 0.25) * TURN, r.tint, alpha, f.ax, f.ay, false);
+  for (let i = 0; i < r.slots; i++) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k, (i / r.slots - 0.25) * TURN, r.tint, alpha, f.ax, f.ay, false);
 }
 
 /**
@@ -139,27 +155,30 @@ export function ringLight(look: RingLook, book: FrameBook, settings: SettingsOf,
     const t = clamp01(item.t);
     const { brightness } = settings(sink);
     const gone = fade(t) * brightness;
+    const still = (item.flags & REDUCE_MOTION) !== 0;
     switch (look) {
       case 'gem':
-        across(sink, book, 'gem', item, RINGS.gem.across * open(t, RINGS.gem.from), 0, gone * RINGS.gem.alpha);
+        across(sink, book, 'gem', item, RINGS.gem.across * (still ? 1 : open(t, RINGS.gem.from)), 0, gone * RINGS.gem.alpha);
         return;
       case 'pickup':
-        across(sink, book, 'pickup', item, RINGS.pickup.across * open(t, RINGS.pickup.from), 0, gone * RINGS.pickup.alpha);
+        across(sink, book, 'pickup', item, RINGS.pickup.across * (still ? 1 : open(t, RINGS.pickup.from)), 0, gone * RINGS.pickup.alpha);
         return;
       case 'chest':
-        across(sink, book, 'burst', item, RINGS.chest.across * open(t, RINGS.chest.from), t * RINGS.chest.turn * TURN, gone * RINGS.chest.alpha);
+        across(sink, book, 'burst', item, RINGS.chest.across * (still ? 1 : open(t, RINGS.chest.from)), still ? 0 : t * RINGS.chest.turn * TURN, gone * RINGS.chest.alpha);
         return;
       case 'heal':
-        motes(sink, book, item, RINGS.heal, t, brightness);
+        motes(sink, book, item, RINGS.heal, t, brightness, still);
         return;
       case 'level':
         across(sink, book, 'burst', lifted(item, RINGS.levelBurst.lift), RINGS.levelBurst.across, 0, fade(t / RINGS.levelBurst.ends) * brightness);
-        motes(sink, book, item, RINGS.level, t, brightness);
+        motes(sink, book, item, RINGS.level, t, brightness, still);
+        return;
+      case 'reviveFloor':
+        dashes(sink, book, item, t, unitL, brightness);
         return;
       case 'revive':
-        dashes(sink, book, item, t, unitL, brightness);
         across(sink, book, 'burst', lifted(item, RINGS.reviveBurst.lift), RINGS.reviveBurst.across, 0, fade(t / RINGS.reviveBurst.ends) * brightness);
-        motes(sink, book, item, RINGS.revive, t, brightness);
+        motes(sink, book, item, RINGS.revive, t, brightness, still);
         return;
     }
   };

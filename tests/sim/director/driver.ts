@@ -19,6 +19,15 @@ export function text(...path: string[]): string {
 /** A seed of a test: any whole number, no number of the game. */
 export const SEED = 1;
 
+/**
+ * The limit a test of this folder that rides a level names for itself, in ms (the lead's rule of Dec 3, 2026,
+ * 2:59 PM MT: "a test that rides a level names its own limit"): a length of the runner's patience, no number
+ * of the game. The runner's own default (5,000 ms) was passed on a loaded machine by a ride that takes under
+ * 4,000 ms alone; each test that carries this limit says beside it, or in work/reports/enemies_builder.md,
+ * what it took alone and inside a whole run. The longer rides of the folder name longer limits of their own.
+ */
+export const RIDE_LIMIT_MS = 60_000;
+
 export interface BedOptions {
   capRow?: CapRowName;
   seed?: number;
