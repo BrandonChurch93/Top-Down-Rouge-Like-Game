@@ -128,6 +128,26 @@ describe('the ride\'s lesson on a real ride (Screen 15 (1))', () => {
     expect(core.ui().lessonsSeen ?? []).not.toContain(RIDE);
   });
 
+  it('a lesson cut short by the ride\'s end was not shown out: it is not marked, and the next ride of the page begins under it (K1\'s sight of 3:13 AM MT)', () => {
+    const core = firstRide(WINDOW_NAMES[0]!);
+    core.step();
+    expect(core.screen().id).toBe(SCREEN);
+    // Out by Pause's own prompts (Leave, End the run, its confirm), the rider never steered and the lesson's time not run.
+    expect(core.act('pause')).toBe('input');
+    core.step();
+    for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) {
+      expect(core.act(id), id).toBe('input');
+      core.step();
+    }
+    expect(core.state()!.run.end).not.toBeNull();
+    expect(core.state()!.clock.tick).toBeLessThan(captionTicks());
+    expect(core.ui().lessonsSeen ?? []).not.toContain(RIDE);
+    core.openScreen('title', 'first_ride');
+    core.act('menu.title.ride');
+    core.step();
+    expect(core.screen().id).toBe(SCREEN);
+  });
+
   it('a lesson seen is the account\'s: the next ride of the page shows none; a ride played back shows none', () => {
     const core = firstRide(WINDOW_NAMES[0]!);
     core.steer(1, 0);

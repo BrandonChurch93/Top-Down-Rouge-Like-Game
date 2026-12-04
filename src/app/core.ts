@@ -389,12 +389,15 @@ export function createCore(options: CoreOptions): Core {
   const lessonShown = (state: State): LessonNow | null => (runScreen(state, ui).id === LESSONS ? lessonStands(state, ui) : null);
   /**
    * After a step: a lesson that was shown and is due no longer was shown out, and is the account's (lessonsOver).
-   * PICK (l.907, "do not repeat once shown", names no Pause and no screen laid over a lesson): a lesson under
-   * Pause, or under another screen of the app, is covered, not shown out; it stands again when that is gone,
-   * and one that was never drawn (a window with no file of it, a banner over it for its whole time) is not marked.
+   * PICK (l.907, "fades as soon as the player steers; or after 5.0 s", and "do not repeat once shown", name no
+   * Pause, no screen laid over a lesson and no ride that ends under one): a lesson under Pause, under an overlay
+   * of the rules or cut short by the ride's end is covered, not shown out; it stands again when that is gone, or
+   * on the next ride, and one that was never drawn (a window with no file of it, a banner over it for its whole
+   * time) is not marked.
    */
   function lessonStep(state: State): void {
-    if (ui.lesson === undefined || state.run.pause !== null) return;
+    const { pause, overlay, end } = state.run;
+    if (ui.lesson === undefined || pause !== null || overlay !== null || end !== null) return;
     const due = lessonStands(state, ui);
     // Every lesson kept in lessonBefore stood on a file the window holds: each was drawn.
     const over = lessonsOver(lessonBefore, due, () => true);
