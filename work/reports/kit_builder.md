@@ -3,7 +3,7 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
-## THE NINE PICTURES WIDER THAN 2048 PX: measured and a pick, NOTHING BUILT (the lead's ask of 2:58 PM MT, Dec 4, 2026; answered 3:04 PM MT; written 3:05 PM MT)
+## THE NINE PICTURES WIDER THAN 2048 PX: measured and a pick, NOTHING BUILT (the lead's ask of 2:58 PM MT, Dec 4, 2026; answered 3:04 PM MT; written 3:04 PM MT)
 
 - THE ASK: nine single pictures of the kit under public/assets/ui/kit/ are 2,056 to 2,083 px wide (found by the screens' app builder); for each, where the game draws it widest and whether over 2048 px on screen; a pick how they come to at most 2048 px with no seam and no blur a player can see; a guard.
 - THE NINE FILES, MEASURED (PIL, the built kit of this branch): bar.boss.track.png and bar.boss.track.well.png 2074 by 94 (caps 79, 79); bar.xp.track.webp and bar.xp.track.well.png 2056 by 52 (72, 72); box.block.webp 2078 by 229 (the rows box.block, a frame, slice 40, and plate.stat, caps 54, 54); button.disabled.png 2083 by 210 (44, 44); button.disabled.run970.webp 2080 by 214 (178, 178); section.strip.iron.webp 2078 by 214 (165, 165; the rows section.strip and section.strip.iron); stepper.plate.webp 2080 by 236 (57, 57).
