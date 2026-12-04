@@ -10,6 +10,18 @@ my order of work: (1) O45/O50, Ashen Finality "skipped cleanly on arena clear" (
 owner: "one rule and one cap ... your hand asks Host.ruleStart; no second copy of the rule in your folder.
 The two sides ride ONE trial."
 
+### HANDED IN ON THE LANDED MAIN (4:38 AM MT)
+
+T38 landed at 4:09 AM MT (main 20f1bbd537436b05142e0382ac900c2ad0f3337e, the lead's mail of 4:10 AM). Merged
+into agent/elites at 4:10 AM: 86e1a4c4d6facfc2a356fe9ef9419cc4b4123e73 (no file of my folders moved by the
+merge, MEASURED by `git diff --stat HEAD^1 HEAD` over them: empty). MEASURED on 86e1a4c4:
+- `npx tsc --noEmit` exit 0; quick list 110 files passed, 1733 passed, 0 failed, 3 skipped, 1 todo.
+- WHOLE RUN on 86e1a4c4 itself (the union with this main is the branch), alone and niced, 4:11:52 AM to
+  4:36:57 AM MT: `npm test` exit 0, 868 of 868 files passed, 12,891 passed, 0 failed, 6 expected fail,
+  54 skipped, 9 todo (1470.88 s); `npm run build` exit 0. Beside it: the wait's own `sleep` and `rg` of the
+  log; no test, no tsc, no git, no edit of the tree. D's mail of 4:33 AM came in the run and was read after.
+- The commits after 86e1a4c4 on the branch are this report alone.
+
 ### WHO OWNS THE RULE (a correction)
 
 src/sim/enemies/glamour.ts is the land rules' agent's (/root/sample_mapper), not D's (STATED by D, its mail
