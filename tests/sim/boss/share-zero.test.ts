@@ -6,8 +6,11 @@
 //    and the Warcry): (tick - from + 1) over the strike's ticks, and the live tick is never before `from`, so
 //    its top is 1 or more: 0 cannot reach it.
 //  - `boss_scaling_share` in a boss's health (kit.ts, bossHealth): here.
-//  - `giant_hp_share` in a giant's health (kit.ts, bossHealth; ruling O8): NO TEST. At 0 a giant has no health,
-//    and the plan says not what a boss of no health is; in the report as a reading, with the question.
+//  - `giant_hp_share` in a giant's health (kit.ts, bossHealth; ruling O8): 0 IS NOT LAWFUL THERE (the manager's
+//    BUILD-55, point 8 b, Dec 4, 2026, in the lead's words of 9:56 AM MT: "0 is not lawful there and THE
+//    DATA'S CHECK REFUSES IT (the plan's value is 0.8, BALANCE.md l.960)"). The refusal is the data's check's
+//    (pipeline/LAWFUL.tsv, its builder's); the keeper on this side is below: the carried share is above 0,
+//    and no fight of the carried data brings a body in with a health under 1.
 // Nothing is typed: the data is the fixture's own with the one setting at 0.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
@@ -22,6 +25,9 @@ import { bossFixture } from './helpers';
  */
 const DATA_TEST_MS = 60_000;
 vi.setConfig({ testTimeout: DATA_TEST_MS });
+
+/** One point of health: the least a hit can leave or take whole (the lead's question of 9:56 AM MT, "health under 1"). No number of the data. */
+const ONE_HEALTH = 1;
 
 /** The data with one setting at 0: a share of 0. */
 function at0(data: SimData, name: SettingName): SimData {
@@ -61,5 +67,31 @@ describe('a share of 0 in a boss\'s health', () => {
     expect(grew).toBeGreaterThan(0);
     for (const [sort, healths] of bySort) expect([...healths].length, `fights of the sort ${sort}`).toBe(1);
     console.log(`READING a share of 0: ${count} fights of bosses and giants, ${grew} of them grown by the data's own boss_scaling_share, ${bySort.size} sorts of fight, each of one health at 0`);
+  });
+
+  it('giant_hp_share is above 0 in the carried data, and no boss or giant of it enters with a health under 1 (BUILD-55, point 8 b)', () => {
+    const data = bossFixture().data;
+    expect(data.number('giant_hp_share')).toBeGreaterThan(0);
+    let least = Infinity;
+    let where = '';
+    let giants = 0;
+    for (const land of levels) {
+      for (const lv of land.levels) {
+        const id: LevelId = `LA${land.number}.${lv.level}`;
+        data.level(id).fights.forEach((x, fight) => {
+          if (x.row.lord === true) return;
+          const hp = bossHealth(data, id, fight);
+          if ((x.row.giantOf ?? []).length > 0) giants += 1;
+          expect(Number.isFinite(hp), `${id} fight ${fight}`).toBe(true);
+          expect(hp, `${id} fight ${fight}`).toBeGreaterThanOrEqual(ONE_HEALTH);
+          if (hp < least) {
+            least = hp;
+            where = `${id} fight ${fight}`;
+          }
+        });
+      }
+    }
+    expect(giants).toBeGreaterThan(0);
+    console.log(`READING the least health a boss or a giant enters with in the carried data: ${least} (${where}); ${giants} fights of giants`);
   });
 });
