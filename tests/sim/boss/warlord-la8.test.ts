@@ -11,7 +11,7 @@
 // one, the test of its own value runs; on one that does not, the fixture stands another number of the data
 // in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
-import { addHazard, buildData, postStrays, shapeBox, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
+import { addHazard, buildData, postStrays, shapeBox, shapeHoled, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { BossRing, Bounds, Enemy, EnemyPost, Hazard, Shape, SimData, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
@@ -133,6 +133,9 @@ function rideIn(f: F, to: number): void {
     tick(f);
   }
 }
+
+/** The time limit of a test of the mark with a hole, in ms: a fixture's short ride, its own number (the lead's rule 1 of Dec 4). */
+const HOLED_MS = 60_000;
 
 /** A live mark of the test's own over a place. */
 function liveMark(f: F, at: P, phase: Hazard['phase'] = 'live'): Hazard {
@@ -810,6 +813,28 @@ describe('Break the Square, Never (LA8 l.173)', () => {
     chime(g);
     expect(sq(g).open).toBe(SOUTH);
   });
+
+  // Contract 3C (src/sim/contract/types.ts, HoledShape: "a place wholly inside the hole is not touched"): a
+  // hazard may come to carry a shape with a hole, and "does this place hurt" tests the hole. The side is read
+  // at three places, points with no radius. Laid by a cast until Hazard.shape is a HazardShape. The widths
+  // and lengths are the test's own hair (NEAR), as the boxes above: no number of the game.
+  it.each([
+    ['its hole beside the place', (m: P) => shapeBox(m.x + NEAR + NEAR, m.y, m.x + 3 * NEAR, m.y, NEAR / 2), true],
+    ['its hole a hair short of the place', (m: P) => shapeBox(m.x + NEAR / 2, m.y, m.x + 3 * NEAR, m.y, NEAR), true],
+    ['its hole long beside the place, the place past its width', (m: P) => shapeBox(m.x - 3 * NEAR, m.y + NEAR, m.x + 3 * NEAR, m.y + NEAR, NEAR / 2), true],
+    ['its hole over the place', (m: P) => shapeBox(m.x - NEAR, m.y, m.x + NEAR, m.y, NEAR), false],
+    ['its hole turned an eighth over the place', (m: P) => shapeBox(m.x - NEAR, m.y - NEAR, m.x + NEAR, m.y + NEAR, NEAR), false],
+  ] as const)('a live mark with a hole, %s, is a live mark where a place of the side lies in it and not in its hole', (_name, hole, holds) => {
+    const f = formed(hierarch(), W);
+    stand(f, outside(f, N));
+    const mid = by(f, SOUTH, 0);
+    expect(half(f)).toBeGreaterThan(8 * NEAR);
+    // The whole of it: a circle about the middle of the side, well short of the side's ends.
+    const whole = { kind: 'circle', x: mid.x, y: mid.y, r: 4 * NEAR } as const;
+    liveMark(f, mid).shape = shapeHoled(whole, hole(mid)) as unknown as Hazard['shape'];
+    chime(f);
+    expect(sq(f).open).toBe(holds ? E : SOUTH);
+  }, HOLED_MS);
 
   it('a live ring whose inner edge lies beyond the whole side holds nothing', () => {
     const f = formed(hierarch(), W);
