@@ -12,6 +12,25 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { compose } from '../../../src/ui/compose';
 import { layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
+import { TIMES_OVER } from '../fit/patience';
+
+/**
+ * What each long walk of the G2 binders' tests took, in ms, inside a whole `npm test` on four cores (niced, the
+ * tree of trial/t34 with these tests, Dec 3, 2026, 3:57 to 4:16 PM MT; read from vitest's own line of each
+ * test). Each has its own time limit by its name here (the lead's ruling of Dec 3, 2026, 1:58 PM MT: "Each walk
+ * of tests/ui gets its own time limit, named and sized by its measured time on a loaded machine"); vitest's own
+ * is not touched. These are numbers of the tests' own patience, none of the game's.
+ */
+export const G2_WALK_TOOK_MS = {
+  /** upgrades: an account shown on every other moment's file of its form (it ran out of vitest's own limit beside two lists on the screens agent's machine, his mail of 6:32 PM MT; alone there 1,749 ms). */
+  accountOnAnotherFile: 2_482,
+  /** remap_keys: every slot of every file at rest pressed, the prompt read, closed twice (the greater of the planning's files and the build's). */
+  remapSlotListens: 1_909,
+  /** settings: the forced Screen shake row on every file that has a sibling. */
+  shakeForcedRow: 1_676,
+} as const;
+/** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own. */
+export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => G2_WALK_TOOK_MS[walk] * TIMES_OVER;
 
 export const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 export const TEXT_SIZES = ['', '_t125', '_t150'] as const;

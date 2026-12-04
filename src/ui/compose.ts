@@ -572,7 +572,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     return inner;
   };
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null } = { ink: null, label: null, grey: false, piece: null }): void {
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null; words: boolean } = { ink: null, label: null, grey: false, piece: null, words: false }): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -612,7 +612,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (el.role === 'stepper' ? STEPPER_ENDS.some((end) => options.shut!(`${id}:${end}`)) : options.shut(id)) shutEls.add(el);
     }
     const state = isOff(el) ? DEAD_STATE : el.state;
-    const labelled = el.as_label === true && above.ink !== null;
+    // The words of a dead control's label: a child marked `as_label`, and, on a plate that is painted dead, every
+    // child that is words alone (no picture of its own, no control): the tool Skip's word and number, Main's
+    // LEVEL SELECT. On such a plate "the state's filter is not laid on the part a second time" (SCHEMA.md l.555),
+    // so nothing but the ink tells its words dead, and a control with no label of its own has its label in them.
+    // PICK (research/round7/compose/SCHEMA.md l.59 gives the dead ink to a marked child only; l.265: "The label
+    // of a `disabled` or `locked` control is drawn in the disabled label colour by the tool, whatever its
+    // style"): the mark is not waited for; a file that carries it is drawn the same.
+    const wordChild = above.words && el.part === undefined && el.role === undefined && (el.text !== undefined || el.text_key !== undefined || el.name_id !== undefined);
+    const labelled = (el.as_label === true || wordChild) && above.ink !== null;
     const a = alpha * (el.opacity ?? 1) / (above.grey && !labelled ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
     let own: Piece | null = null;
@@ -688,21 +696,25 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const on = (el.icon_color !== undefined ? parsePaint(el.icon_color) : null) ?? (part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light);
         const mid = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
         const alone = el.text_key === undefined && el.text === undefined && el.name_id === undefined;
+        // The icon of a dead label is dim as the dead control's own is: of the control itself, and of a child that
+        // is part of a dead control's label (SCHEMA.md l.617: "The child's own picture, its own children and its
+        // icon keep the state's grey"; half: the STAND-IN of that grey).
+        const iconAlpha = off || labelled ? a / 2 : a;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: icon, pt, unit: scale }, ink: on });
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
         // (rules.json `label_inset_pt`, the default room of a label in the same tool, l.1373) stands in.
-        else beside = { piece: { part: icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
+        else beside = { piece: { part: icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: iconAlpha, ink: on };
         if (alone && (options.cut?.(icon) === true || STROKED_ICONS.includes(icon))) {
           // the kit's piece stands for it, or the record's strokes in the box's ink (src/ui/icon-strokes.ts)
         } else if (icon === 'icon.pause') {
-          for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
+          for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha });
         } else if (alone) {
           // STAND-IN: every other icon is a ring until the kit's icons are cut.
-          items.push({ kind: 'ring', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: on, strokeW: Math.max(1, h / 8), radius: 0, alpha: off ? a / 2 : a });
+          items.push({ kind: 'ring', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: on, strokeW: Math.max(1, h / 8), radius: 0, alpha: iconAlpha });
         }
       }
       const words = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
@@ -759,7 +771,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     const foundFrom = found.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own });
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own, words: dead !== null && own !== null && PAINTED_DEAD.includes(own.part) });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {

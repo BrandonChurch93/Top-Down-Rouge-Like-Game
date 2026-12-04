@@ -108,6 +108,31 @@ export const WALK_TOOK_MS = {
   paintFadeEveryFile: 2_579,
   /** codex_bestiary: the panel that grows, run alone so that it lays every body on every file of its page itself (two busy loops beside it, Dec 3, 2026, 3:54 PM MT). */
   bestiaryPanelGrows: 4_135,
+  /** kit_lacking: every element of every carried file is asked of the reader (the greatest of three taken alone, two and three busy loops beside it, Dec 3, 2026, 7:02 to 7:03 PM MT; not yet taken inside a whole test). */
+  kitLackingCount: 984,
+  /** kit_lacking: a carried file of each part with no row is composed and laid (the same three runs). */
+  kitLackingByCode: 594,
+  /** kit_lacking: a carried file of each state with no part named is composed and laid twice, in the state and plain (the same three runs). */
+  kitLackingByState: 1_457,
+  /**
+   * carry: every name has its copy and no copy is there unnamed (every copy asked of the disk, every folder listed).
+   * Sized as the bytes' walk below, which asks the same disk for the same files: its own time beside a whole
+   * test of another tree, 155 ms (Dec 3, 2026, 8:53 PM MT), would name a limit under vitest's own.
+   * The four of carry and the two below read every carried file from the disk and stood on vitest's own limit:
+   * two of them ran out of it in the contract agent's whole run of Dec 3, 2026, 8:29 to 8:50 PM MT (the lead's
+   * mail of 8:51 PM MT), where the disk's file pages were slow, not the code (alone on the same tree 681 and 864 ms).
+   */
+  carryCopiesThere: 5_061,
+  /** carry: every copy is the bytes its manifest names (5,061 ms in that run, STATED by the contract agent; alone 681). */
+  carryCopyBytes: 5_061,
+  /** carry: no string of any carried file is a path from a root (6,007 ms in that run, STATED by the contract agent; alone 864). */
+  carryNoRootPath: 6_007,
+  /** carry: where both sources hold a file of one name the planning's is the copy (skipped where research/ is not checked out; sized as the bytes' walk, which reads the same files once). */
+  carryBothSources: 5_061,
+  /** compose-controls: the Back of every carried file is pressed by the id "back" (beside a whole test of another tree, Dec 3, 2026, 8:53 PM MT). */
+  backIdEveryFile: 1_391,
+  /** compose-dead: the dead plate of a live plate, read off every carried file (the same run). */
+  deadPlateOfLive: 1_193,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;

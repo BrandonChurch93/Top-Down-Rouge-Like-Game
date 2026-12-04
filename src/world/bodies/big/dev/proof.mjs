@@ -2,10 +2,13 @@
 //   node src/world/bodies/big/dev/proof.mjs
 // plays the committed replay replays/la1-1-none-seed-0.json on the dev page with the packs the tree holds
 // (public/assets/), and for the Giant Boar Raider, the Siege-Breaker Ogre and the Ironclad Captain writes into each
-// part's proof/ (assets-src/<part>/proof/): a still at the four windows of config/showcase.json, each beside the
+// part's proof/ (assets-src/<part>/proof/): a still at the wide window (the window the replay is a ride of; what
+// the iPad and the two phones show is the capture agent's rides' to show, the lead's ruling of Dec 3, 2026,
+// 5:21 PM MT), beside the
 // body's approved picture and FX7-1; the body at 100 and 400 percent; the three sayings; every key alone; a
-// 5 second clip of one attack and its strip. The moment of each body is the first time it stands whole inside all
-// four windows, under the screen's top strip, with the knight not over it, in that attack (still.mjs, --nth seen):
+// 5 second clip of one attack and its strip (a clip over 3 MB is laid under the out folder, not in proof/: the
+// lead's word of Dec 3, 2026, 7:43 PM MT; level-proof.py says its path, bytes and sha256). The moment of each body is the first time it stands whole inside the
+// wide window, under the screen's top strip, with the knight not over it, in that attack (still.mjs, --nth seen):
 // the giant's Giant Hook, the Captain's Heavy Cleave, and of the Ogre the tell of any of his attacks (the pictures
 // carry the attack's name where it is not the Overhead Smash; the Smash's of an older ride then stay until removed).
 //   --replay la1-1-none-seed-0      another replay of replays/, or the path of a ride under out/ (ending .json)
@@ -52,7 +55,7 @@ const BODIES = {
   },
   ogre: {
     part: 'body-la1-siege-breaker-ogre',
-    // the tell of any of his attacks: the first in which he stands whole in all four windows with the knight not over him
+    // the tell of any of his attacks: the first in which he stands whole in the wide window with the knight not over him
     runs: [{ dir: 'ogre', args: ['--fight', '1', '--moment', 'tell::0.85', '--nth', 'seen', '--clip', '5', '--lead', '1'] }],
     // level-proof.py names its pictures by the attack where it is not the Smash (its own words, line 8)
     facts: 'FACTS-fight1.json', word: { smash: null, quake: 'Quake Stomp', charge: 'Breaker Charge' },
