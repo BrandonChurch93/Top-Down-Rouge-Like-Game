@@ -11,7 +11,7 @@ import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { barriersStep, lowerBarrier, raiseBarrier } from './barriers';
-import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
+import { clearSolids, freePlace, freePlaceAlong, gatesNear, solidsNear, solidsWindow } from './solids';
 import { borderInside, boundsOf, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
 
@@ -1035,5 +1035,13 @@ export const field: BuiltField = {
   /** The escape gates on those walls (BALANCE-feel.md l.307). */
   gates(state, ctx, x0, x1) {
     return gatesOf(state, ctx, x0, x1);
+  },
+
+  /**
+   * The gate's rev (the contract's FieldGate): the escape gates whose middle lies within `reach` L of `pos`,
+   * in the authoring order, each with the id of its one solid. Pure. None on an Open Field.
+   */
+  gatesNear(state, ctx, pos, reach) {
+    return gatesNear(state, ctx, pos, reach);
   },
 };
