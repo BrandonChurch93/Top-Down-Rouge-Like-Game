@@ -51,6 +51,15 @@ const LOCKS = ALL ? 50 : 4;
 const SPREAD_L = 40;
 /** The fights ridden to their end a level. */
 const RIDES = ALL ? 10 : 1;
+/**
+ * The time limits, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of the
+ * test's own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
+ * carried file).
+ * The locks and the rides ride the real loop; the sweep asks ringSpot over a lattice of each level's field.
+ */
+const LOCKS_MS = 600_000;
+const RIDES_MS = 900_000;
+const SWEEP_MS = 600_000;
 /** The sweep: half the side of the lattice on an open way, its step there, and its step across a walled way. */
 const SWEEP_HALF_L = 50;
 const SWEEP_STEP_L = ALL ? 2 : 10;
@@ -378,7 +387,7 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     console.log(`RUNNER RING THE LOCKS, by the map's walls (addendum 007, rule 5): ${free} on a map with no wall, ${kept} where a spot inside the walls gives the keep-inside, ${atWall} where the map wall leaves none.`);
     expect(same).toBe(all);
     expect(free + kept + atWall).toBe(all);
-  }, 600_000);
+  }, LOCKS_MS);
 
   it(`${RIDES} fights a level ridden to their end by a rider who never catches the Runner: the fight ends, by its gate or by its death`, () => {
     const byShape = new Map<string, Ride[]>();
@@ -459,7 +468,7 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         + (rides.some((r) => r.beyondWall > EDGE) ? `; its body's edge was beyond a map wall in ${count((r) => r.beyondWall > EDGE)} fights (${pct(count((r) => r.beyondWall > EDGE), n)}), ${f2(Math.max(...rides.map((r) => r.beyondWall)))} L at the most, for ${Math.max(...rides.map((r) => r.beyondTicks))} ticks at the most; the first such tick of the first three: ${rides.filter((r) => r.beyondAt !== '').slice(0, 3).map((r) => r.beyondAt).join(' | ')}` : shape === 'Open Field' ? '' : '; its body\'s edge was beyond a map wall on no tick of any fight'));
     }
     console.log(`RUNNER RING THE RIDES, the walls: the measure wrote the map's walls into state.field.bounds itself in ${ownBounds} fights (the field of this tree had written none there)`);
-  }, 900_000);
+  }, RIDES_MS);
 
   it('the sweep: the spot ringSpot gives a Runner\'s ring at every place of a lattice over each of those levels\' fields keeps the knight that far inside wherever it slides', () => {
     const byShape = new Map<string, Lock[]>();
@@ -494,5 +503,5 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     for (const [shape, locks] of byShape) console.log(line('THE SWEEP (ringSpot at a lattice of places, seed 1 a level)', shape, locks, bodyR));
     console.log(`RUNNER RING THE SWEEP, by the map's walls (addendum 007, rule 5): ${places} places, ${atWall} of them where the map wall leaves no spot that gives the keep-inside.`);
     expect(places).toBeGreaterThan(0);
-  }, 600_000);
+  }, SWEEP_MS);
 });

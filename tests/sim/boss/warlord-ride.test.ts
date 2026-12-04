@@ -27,6 +27,14 @@ const FORMS = ['plain', 'strong'] as const;
 const SHORT_S = 40;
 /** The fight of a measured ride, in seconds: a length of the test. */
 const LONG_S = Number(process.env['WARCHIEF_RIDE_S'] ?? 180);
+/**
+ * The time limits, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of the
+ * test's own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
+ * carried file).
+ * Both ride the real loop.
+ */
+const SHORT_RIDE_MS = 240_000;
+const MEASURED_RIDE_MS = 900_000;
 
 function line(f: RideFacts): string {
   const s = (ticks: number) => (ticks / ticksOf(1)).toFixed(2);
@@ -69,7 +77,7 @@ describe('the standard in a ridden fight of the Warchief\'s own level (the real 
       // the standard's body off behind the role's back, by the role's count and by the events'.
       expect(f.caught, 'the standard\'s body made again by the role').toBe(0);
       expect(f.lost, 'the standard\'s body killed round the frame').toBe(0);
-    }, 120_000);
+    }, SHORT_RIDE_MS);
   }
 
   const riders: [string, (seed: number) => BedRider][] = [
@@ -88,7 +96,7 @@ describe('the standard in a ridden fight of the Warchief\'s own level (the real 
         // BUILD-33 point 7, over the whole level and its fight: the net catches nothing.
         expect(f.caught, 'the standard\'s body made again by the role').toBe(0);
         expect(f.lost, 'the standard\'s body killed round the frame').toBe(0);
-      }, 900_000);
+      }, MEASURED_RIDE_MS);
     }
   }
 });

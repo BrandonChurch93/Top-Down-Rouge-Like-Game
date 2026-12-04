@@ -47,6 +47,16 @@ const ALL = process.env['BOMBARDIER_RUN'] === 'all';
 const BARRELS = 12;
 const SEEDS = ALL ? 3 : 1;
 const SEARCH = 12;
+/**
+ * The time limits, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of the
+ * test's own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
+ * carried file).
+ * The two of the role alone ride no loop and are given as much; the two of the fights ride the real loop.
+ */
+const STAND_MS = 300_000;
+const SHARES_MS = 300_000;
+const FIGHTS_MS = 900_000;
+const CHILL_MS = 900_000;
 /** A hair, for the comparisons of lengths: no number of the game. */
 const HAIR = 1 / 1_000_000;
 
@@ -156,7 +166,7 @@ describe('the run of the Great Barrel, measured in the role alone (BUILD-28, 3b:
       // The riders who only stand do nothing to keep it inside.
       if (way.startsWith('stands')) expect(c.caught, way).toBe(0);
     }
-  }, 300_000);
+  }, STAND_MS);
 
   it('what does keep it inside, in the role alone: the shares of its speed at which a slowed Bombardier is caught', () => {
     // Slowed over the whole fight by the measure's hand (Enemy.slowMult, the field the weapons' slow writes).
@@ -184,7 +194,7 @@ describe('the run of the Great Barrel, measured in the role alone (BUILD-28, 3b:
       expect(caughtAt(every), way).toBe(BARRELS);
       expect(some, way).toBeGreaterThanOrEqual(every);
     }
-  }, 300_000);
+  }, SHARES_MS);
 });
 
 // ---------------------------------------------------------------------------------------------------
@@ -395,7 +405,7 @@ describe('the run of the Great Barrel, measured in the real loop (BUILD-28, 3b: 
       // "The words `if possible` make its own blast the rider's prize and not the barrel's habit" (3a).
       if (way === 'stands in the ring\'s middle') expect(t.caught, way).toBe(0);
     }
-  }, 900_000);
+  }, FIGHTS_MS);
 
   it(`the build's Chill on a running Bombardier: the Frost Horn at its first rank and at the rank cap and the same rider without it, ${SEEDS} seeds a fight`, () => {
     const way: Real = 'rides to its side and turns the Frost Horn at it';
@@ -411,5 +421,5 @@ describe('the run of the Great Barrel, measured in the real loop (BUILD-28, 3b: 
       // Its way holds under a slow as without one.
       expect(t.turned, `rank ${rank}`).toBe(0);
     }
-  }, 900_000);
+  }, CHILL_MS);
 });

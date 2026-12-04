@@ -36,6 +36,11 @@ const data = buildData();
 /** The test's own choices, no numbers of the game. */
 const ALL = process.env['FOX_TRAIL'] === 'all';
 const SEEDS = ALL ? 10 : 1;
+/**
+ * The time limit of the rides, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number
+ * of the test's own, at least 240,000 for a test that rides the real loop): they ride the real loop.
+ */
+const RIDES_MS = 900_000;
 
 const RIDER_R = data.number('rider_body_radius_L');
 
@@ -307,7 +312,7 @@ describe('the Fox\'s trail, measured: a rider on the trail ahead of it at the pl
       // "heading it off never hurts the rider" (l.178): its body does not hurt and it lays no mark while it stands open from a shy.
       expect(t.ownHitsInShy, `the rider ${way}`).toBe(0);
     }
-  }, 900_000);
+  }, RIDES_MS);
 });
 
 // ---------------------------------------------------------------------------------------------------
