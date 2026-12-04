@@ -9,9 +9,9 @@
 // The role is made here with the signature handed in (`bombardier(frame, [snagTheChain()])`): the table of
 // roles (roles.ts) is the roles' agent's, and hands it in its own rev (the lead's rule of Dec 3, 8:39 PM MT).
 //
-// THE LEADING EDGE (l.113 "its leading edge hurts (Hit)") waits for the roles' agent's door B9 (a Ground
-// that travels): the signature's answer says where the censer travels, and the role's side is the one todo
-// of this file.
+// THE LEADING EDGE (l.113 "its leading edge hurts (Hit)") is the roles' agent's door B9 (a Ground that
+// travels, beat.ts Ground.travels, agent/boss-2 7a32f8aa): the signature's answer says where the censer
+// travels, and one test rides the haul's whole life against the rider's own reader.
 //
 // THE TEST'S RIDER: the stub of the rider moves nobody and is hurt by nothing, so a knight who rides is put
 // at his place before every tick.
@@ -244,7 +244,7 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
     expect(f.fight.open).toBe(false);
   });
 
-  it('Happens: the answer says where the censer travels: from the lane\'s far end to his end, as wide as the lane (the stand-in for the roles\' door B9)', () => {
+  it('Happens: the answer says where the censer travels: from the lane\'s far end to his end, as wide as the lane (the roles\' door B9, Ground.travels)', () => {
     const f = bearer();
     bowl(f);
     const l = { ...lane(f) };
@@ -253,7 +253,42 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
     expect(again).toMatchObject({ name: NAME, travels: { from: { x: l.x1, y: l.y1 }, to: { x: l.x0, y: l.y0 }, wideL: WIDE } });
     expect(again!.marks).toEqual([capsuleOf(haul(f))]);
   });
-  it.todo('Happens: the role\'s side of door B9: live, only the censer\'s leading edge hurts, from the far end toward him (today the whole lane is live)');
+  // "the censer is hauled back along the lane at Run and its leading edge hurts (Hit)" (l.113); the leading
+  // edge of a travelling body is `boss_leading_edge_L` deep (ENEMIES-bosses.md l.155).
+  it('Happens: live, only the censer\'s leading edge hurts, hauled from the lane\'s far end toward him: on every tick of the haul a knight on the lane\'s middle is touched a hair inside the censer\'s front and not a hair ahead of it, and not a hair behind its leading edge of boss_leading_edge_L; on the last tick its front is at his end', () => {
+    const f = bearer();
+    bowl(f);
+    const h = haul(f);
+    const l = { ...lane(f) };
+    const life = h.endAt - h.liveAt;
+    const deep = Math.min(n(f, 'boss_leading_edge_L'), l.length);
+    const rider = n(f, 'rider_hurt_radius_L');
+    // A place on the lane's middle, a way from its far end toward him.
+    const fromFar = (d: number) => by(f, [f].length - d / l.length, [].length);
+    const touched = (p: Vec) => shapeTouchesRider(h.shape, p, p, rider);
+    stand(f, h.liveAt);
+    let behind = [].length;
+    for (let k = [f].length; k <= life; k++) {
+      expect(now(f)).toBe(h.liveAt + k - [f].length);
+      expect(h.phase).toBe('live');
+      const front = (l.length * k) / life;
+      expect(touched(fromFar(front + rider - NEAR)), `live tick ${k}: a hair inside its front`).toBe(true);
+      expect(touched(fromFar(front + rider + NEAR)), `live tick ${k}: a hair ahead of its front`).toBe(false);
+      const back = front - deep;
+      if (back > rider + NEAR) {
+        behind += [f].length;
+        expect(touched(fromFar(back - rider + NEAR)), `live tick ${k}: a hair inside its back`).toBe(true);
+        expect(touched(fromFar(back - rider - NEAR)), `live tick ${k}: a hair behind its leading edge`).toBe(false);
+        // The far end, where it came from, is clear behind it.
+        expect(touched(fromFar([].length - rider - NEAR))).toBe(false);
+      }
+      rideTo(f, f.state.rider.pos);
+      tick(f);
+    }
+    expect(behind).toBeGreaterThan([].length);
+    expect(life).toBeGreaterThan([f].length);
+    expect(h.phase).toBe('spent');
+  });
 
   it('Happens: he waits through the haul: no attack begins while it is under way, and the Lattice begins when it is over; with no signature the Lattice begins sooner', () => {
     const f = bearer();
