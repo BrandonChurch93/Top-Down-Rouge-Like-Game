@@ -3,12 +3,14 @@
 // register gives the track the well's own shape as a picture (`well_mask`); the painter lays that picture as it
 // lays the track and shows the fill only inside it. The laying is held on a made register; the committed
 // register's shapes are read as they stand. The made-up sizes and boxes of this file are no number of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { addressOf, addressesOf, COMMITTED, lay, readRegister, wellShape, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
+import { READS_FILES_MS } from './fit/patience';
 
 const TRACK = 'made.track';
 const BARE = 'made.bare';
@@ -40,7 +42,7 @@ const track = (part: string): Piece => ({ part, pt: 1 });
  * Dec 4, 2026, 1:22 AM MT: at least 60,000 for a test that reads a pack or decodes pictures). A number of the
  * test's patience, none of the game's.
  */
-const PICTURES_LIMIT_MS = 60_000;
+const PICTURES_LIMIT_MS = READS_FILES_MS;
 
 describe('the shape of a track\'s well in the register', () => {
   it('is read with the row, loaded with the pack, and laid as the track is laid, its own picture in the track\'s place', () => {

@@ -1,0 +1,896 @@
+{
+ "screen": "Boss bar, bar_runner_escaping",
+ "screen_id": "UI57",
+ "shape": "computer",
+ "ref": "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI57-3_m6 - Clean - 852x1846.webp",
+ "proposals": [
+  "Health and gate-clock shares on the bars without a checked sample are picked for the picture (Giant 0.64, Dread 0.71, Twins 0.66, Runner 0.58 with 0.62 of the gate clock left; 0.31 as it leaves). Why: the plan models no value (LR102); the tile says so."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -214.5,
+      -257.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      568.5,
+      -257.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      1350.5,
+      -257.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -214.5,
+      274.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      568.5,
+      274.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      1350.5,
+      274.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -214.5,
+      805.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      568.5,
+      805.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      1350.5,
+      805.0,
+      783.5,
+      532.0
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "boss ring (stand-in line; art owed: the field)",
+     "box": [
+      384.0,
+      194.5,
+      1152.0,
+      691.0
+     ],
+     "shape": "ring",
+     "stroke": "rgba(60,40,20,.55)",
+     "stroke_w": 8
+    },
+    {
+     "name": "boss ring line",
+     "box": [
+      387.0,
+      197.5,
+      1146.0,
+      685.0
+     ],
+     "shape": "ring",
+     "stroke": "rgba(214,180,110,.75)",
+     "stroke_w": 2
+    },
+    {
+     "name": "Runner gate mark, left (stand-in; art owed: the field)",
+     "box": [
+      333.0,
+      530.5,
+      102.5,
+      19.0
+     ],
+     "fill": "rgba(20,16,12,.8)",
+     "radius": 2,
+     "stroke": "rgba(214,180,110,.85)",
+     "stroke_w": 1
+    },
+    {
+     "name": "Runner gate mark, right (stand-in; art owed: the field)",
+     "box": [
+      1485.0,
+      530.5,
+      102.5,
+      19.0
+     ],
+     "fill": "rgba(20,16,12,.8)",
+     "radius": 2,
+     "stroke": "rgba(214,180,110,.85)",
+     "stroke_w": 1
+    },
+    {
+     "name": "the boss shadow",
+     "box": [
+      1086.0,
+      573.5,
+      119.0,
+      44.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "the boss",
+     "box": [
+      1071.0,
+      444.0,
+      149.0,
+      153.5
+     ],
+     "picture": "art/cache/enemy_la1_fox_plunder_rider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      907.0,
+      562.0,
+      106.5,
+      33.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      890.0,
+      472.5,
+      140.0,
+      109.0
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      918.0,
+      585.5,
+      84.0,
+      7.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      919.0,
+      586.5,
+      0.0,
+      5.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      1205.0,
+      490.0,
+      67.0,
+      43.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 21.5
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      1208.0,
+      490.0,
+      61.0,
+      43.0
+     ],
+     "style": "number_gold",
+     "size": 34,
+     "scales": false,
+     "text": "164",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    20.0,
+    12.0,
+    1880.0,
+    27.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    189.0,
+    53.0,
+    303.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      303.0,
+      52.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    253.0,
+    53.0,
+    218.0,
+    52.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text": "–",
+   "free": true,
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    56.0,
+    53.0,
+    176.0,
+    52.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    20.0,
+    43.0,
+    72.0,
+    72.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    97.0,
+    53.0,
+    114.0,
+    52.0
+   ],
+   "style": "small",
+   "size": 30,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    39.0,
+    61.0,
+    34.5,
+    36.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    887.0,
+    44.5,
+    146.5,
+    69.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 55,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:00"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    820.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    1044.5,
+    65.0,
+    55.5,
+    27.5
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    1403.0,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    1424.0,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    1476.0,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    1611.5,
+    53.0,
+    197.5,
+    52.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    1632.5,
+    59.5,
+    39.0,
+    39.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    1684.5,
+    53.0,
+    103.5,
+    52.0
+   ],
+   "style": "number",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    20.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      6.0,
+      6.0,
+      60.0,
+      60.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      14.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      27.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      40.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      53.0,
+      53.0,
+      18.0,
+      18.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    98.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    176.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    254.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    332.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    410.0,
+    126.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    20.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    98.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    176.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    254.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    332.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    410.0,
+    207.0,
+    72.0,
+    72.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "boss health bar",
+   "box": [
+    647.5,
+    169.5,
+    625.0,
+    38.0
+   ],
+   "role": "read",
+   "part": "bar.boss.track",
+   "children": [
+    {
+     "name": "boss health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      625.0,
+      38.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.31
+    }
+   ],
+   "pin": "top"
+  },
+  {
+   "name": "boss name plate",
+   "box": [
+    776.0,
+    116.5,
+    368.5,
+    53.0
+   ],
+   "part": "plate.boss_name",
+   "pin": "top"
+  },
+  {
+   "name": "boss name",
+   "box": [
+    678.0,
+    122.5,
+    564.0,
+    41.0
+   ],
+   "style": "item_name",
+   "size": 34,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.boss.bar_name",
+   "vars": {
+    "boss": "Fox Plunder-Rider"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "gate tile (the portcullis in its tile)",
+   "box": [
+    647.5,
+    213.0,
+    47.0,
+    47.0
+   ],
+   "part": "icon.gate",
+   "role": "read",
+   "pin": "top"
+  },
+  {
+   "name": "gate clock strip (run out)",
+   "box": [
+    694.5,
+    213.0,
+    578.0,
+    47.0
+   ],
+   "part": "bar.escape.track",
+   "pin": "top"
+  },
+  {
+   "name": "chevrons before Escaping",
+   "box": [
+    865.5,
+    220.5,
+    44.0,
+    32.0
+   ],
+   "role": "read",
+   "icon": "icon.chevrons",
+   "icon_h": 32.0,
+   "pin": "top"
+  },
+  {
+   "name": "Escaping",
+   "box": [
+    915.0,
+    213.0,
+    137.5,
+    47.0
+   ],
+   "style": "item_name",
+   "size": 32,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.boss.escape",
+   "pin": "top"
+  },
+  {
+   "name": "chevrons after Escaping",
+   "box": [
+    1058.0,
+    220.5,
+    44.0,
+    32.0
+   ],
+   "role": "read",
+   "icon": "icon.chevrons",
+   "icon_h": 32.0,
+   "pin": "top"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    1825.0,
+    61.0,
+    76.0,
+    76.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 38.0,
+   "pin": "top_right"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled"
+ ],
+ "over_field": true
+}

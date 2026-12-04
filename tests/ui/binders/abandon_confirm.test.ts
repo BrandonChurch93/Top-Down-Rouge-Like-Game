@@ -1,5 +1,6 @@
 // The Abandon prompt's binder: the gold the saved run keeps, on both roads, over the view behind.
 // Every expectation is read from the data, from the fixture or from the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { byKey, count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';

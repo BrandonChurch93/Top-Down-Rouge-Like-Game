@@ -1,0 +1,2208 @@
+{
+ "tree": "TREE: 916f7e47ce39d2545bbc337f74365edb2620cbb4, no uncommitted file of src/ or assets-src/",
+ "thin": {
+  "gold": 1,
+  "dark": 1
+ },
+ "plan": {
+  "elite_rim_gold_px": {
+   "value": 2,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_dark_px": {
+   "value": 1,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "veteran_ring_light_px": {
+   "value": 2,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_ring_dark_px": {
+   "value": 1,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_ring_phone_width_px": {
+   "value": 1179,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  }
+ },
+ "faintOf255": 2,
+ "floors": {
+  "wide": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-wide.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 80,
+    "sidePx": 272,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-wide.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 80,
+    "sidePx": 272,
+    "pictureWidthL": 24.0
+   }
+  },
+  "ipad": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-ipad.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 98.53444594169613,
+    "sidePx": 335,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-ipad.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 98.53444594169613,
+    "sidePx": 335,
+    "pictureWidthL": 24.0
+   }
+  },
+  "phoneUpright": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-phoneUpright.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 96.44169222903548,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-phoneUpright.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 96.44169222903548,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   }
+  },
+  "phoneSideways": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-phoneSideways.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 96.44169222903547,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-phoneSideways.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 96.44169222903547,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   }
+  }
+ },
+ "procedure": {
+  "tool": "research/round6/tools/mount_proof.py",
+  "lines": {
+   "SCALE": 24,
+   "POSITIONS": 45,
+   "patch": 242,
+   "width": 238
+  },
+  "pxPerL": 96.4,
+  "patch": [
+   176,
+   124
+  ],
+  "places": [
+   [
+    0.34,
+    0.38
+   ],
+   [
+    0.34,
+    0.52
+   ],
+   [
+    0.34,
+    0.66
+   ],
+   [
+    0.5,
+    0.38
+   ],
+   [
+    0.5,
+    0.52
+   ],
+   [
+    0.5,
+    0.66
+   ],
+   [
+    0.66,
+    0.38
+   ],
+   [
+    0.66,
+    0.52
+   ],
+   [
+    0.66,
+    0.66
+   ]
+  ],
+  "pictureWidthL": 24.0,
+  "patches": 72
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "widthPx": 1920,
+   "heightPx": 1080,
+   "capRow": "computer",
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.0,
+       "pixels": 353
+      },
+      "goldSides": [
+       2,
+       1,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.0,
+       "pixels": 362
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 3.0,
+       "pixels": 359
+      },
+      "goldSides": [
+       1,
+       0,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.0,
+       "pixels": 355
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 4,
+      "dark": 2
+     },
+     "ringByWidthAlone": {
+      "light": 4,
+      "dark": 2
+     },
+     "figureWidePx": {
+      "bare": 81,
+      "built": 86,
+      "thin": 84,
+      "veteran": 98
+     },
+     "ringByTheLettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 301
+      },
+      "goldSides": [
+       2,
+       2,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.0,
+       "pixels": 301
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 328
+      },
+      "goldSides": [
+       1,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.0,
+       "pixels": 295
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 4,
+      "dark": 2
+     },
+     "ringByWidthAlone": {
+      "light": 4,
+      "dark": 2
+     },
+     "figureWidePx": {
+      "bare": 100,
+      "built": 106,
+      "thin": 104,
+      "veteran": 118
+     },
+     "ringByTheLettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    }
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "widthPx": 2048,
+   "heightPx": 1536,
+   "capRow": "ipad",
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 4.0,
+       "pixels": 439
+      },
+      "goldSides": [
+       2,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 448
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 3.0,
+       "pixels": 455
+      },
+      "goldSides": [
+       1,
+       0,
+       0
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.0,
+       "pixels": 438
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 4,
+      "dark": 2
+     },
+     "ringByWidthAlone": {
+      "light": 4,
+      "dark": 2
+     },
+     "figureWidePx": {
+      "bare": 100,
+      "built": 105,
+      "thin": 103,
+      "veteran": 117
+     },
+     "ringByTheLettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 4.0,
+       "pixels": 391
+      },
+      "goldSides": [
+       2,
+       2,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 377
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.83,
+       "pixels": 427
+      },
+      "goldSides": [
+       1,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 3.0,
+       "pixels": 389
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 4,
+      "dark": 2
+     },
+     "ringByWidthAlone": {
+      "light": 4,
+      "dark": 2
+     },
+     "figureWidePx": {
+      "bare": 123,
+      "built": 129,
+      "thin": 127,
+      "veteran": 141
+     },
+     "ringByTheLettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "widthPx": 1179,
+   "heightPx": 2556,
+   "capRow": "phone",
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 427
+      },
+      "goldSides": [
+       2,
+       2,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 432
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 449
+      },
+      "goldSides": [
+       1,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 432
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "ringByWidthAlone": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 98,
+      "built": 104,
+      "thin": 102,
+      "veteran": 110
+     },
+     "ringByTheLettersSum": {
+      "light": 2,
+      "dark": 1
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 383
+      },
+      "goldSides": [
+       2,
+       2,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 360
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.83,
+       "pixels": 400
+      },
+      "goldSides": [
+       1,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 375
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "ringByWidthAlone": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 120,
+      "built": 126,
+      "thin": 124,
+      "veteran": 132
+     },
+     "ringByTheLettersSum": {
+      "light": 2,
+      "dark": 1
+     }
+    }
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "widthPx": 2556,
+   "heightPx": 1179,
+   "capRow": "phone",
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 427
+      },
+      "goldSides": [
+       2,
+       2,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 432
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 449
+      },
+      "goldSides": [
+       1,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 432
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "ringByWidthAlone": {
+      "light": 5,
+      "dark": 3
+     },
+     "figureWidePx": {
+      "bare": 98,
+      "built": 104,
+      "thin": 102,
+      "veteran": 110
+     },
+     "ringByTheLettersSum": {
+      "light": 5,
+      "dark": 3
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "built": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 383
+      },
+      "goldSides": [
+       2,
+       2,
+       2
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 360
+      }
+     },
+     "thin": {
+      "gold": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.83,
+       "pixels": 400
+      },
+      "goldSides": [
+       1,
+       1,
+       1
+      ],
+      "dark": 1,
+      "darkBand": {
+       "median": 1.0,
+       "least": 0.0,
+       "most": 2.24,
+       "pixels": 375
+      }
+     },
+     "goldBuiltPastThin": 1,
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "ringByWidthAlone": {
+      "light": 5,
+      "dark": 3
+     },
+     "figureWidePx": {
+      "bare": 120,
+      "built": 126,
+      "thin": 124,
+      "veteran": 132
+     },
+     "ringByTheLettersSum": {
+      "light": 5,
+      "dark": 3
+     }
+    }
+   }
+  }
+ },
+ "stills": [
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-built.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "sha256": "682ce9b0c9e6dc8f8c778a3e70af759e592bf94f9d3f8669ab6377fab7d6087a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-bare.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "sha256": "56ec7354faa1622f168137dd0dca220d4c21299925fe3121ec847b1feff23319"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-gold.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "sha256": "15932b6592302014e1c67a7124d5f32981cfcd087d2835d2a6d55eceb552c938"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-thin.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "sha256": "04b9c84e5ffa5497324448b32c763e63efb56b7bfd82f37d7ee45318cde22653"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-thin-gold.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "sha256": "ccdeeacf340a7c159481bdf91df0813d5db7d28f0a32c243cc4d7b07356db0b4"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "sha256": "ccb386785cc13220aa1d31dd74db7817a725956c7b3d8797516e9b11a40d4316"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran-light.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 216,
+   "height": 197,
+   "sha256": "63957f313fe04e1ae3af98243efc6f633bae2d1d8bb935d110500048ea47b79f"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran-letter.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "sha256": "ccb386785cc13220aa1d31dd74db7817a725956c7b3d8797516e9b11a40d4316"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran-letter-light.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 216,
+   "height": 197,
+   "sha256": "63957f313fe04e1ae3af98243efc6f633bae2d1d8bb935d110500048ea47b79f"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-palest-built.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "sha256": "2d909963d146301eb5879b69c16bc909546226ce19a209fec5a1232ddcd5d422"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-palest-thin.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "sha256": "981fb7e19f9a5abcb142d3aa7337886fa0cac1dd10c7526ba21e1973a4eb2de1"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-darkest-built.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "sha256": "5cd9c26fbe525106b15239f3d194708fcec5ff2b8bbe3ff2d0331edd1bfd1f91"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-darkest-thin.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "sha256": "f2589a1f128abe1135f70d0b6336470b97a12d35a0c19760210b896d91d1a69e"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-built.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "sha256": "6b03dfadbfd1e55e9cd72f8127c962279c980575417b1db58a841736db2aa472"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-bare.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "sha256": "eb369de777595cd4fed77666a7ca070fad6a95d948a8a966334712e19ab25290"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-gold.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "sha256": "7adde81efeca98eaa377ff532c445d6598774b2ac02d7e135ae30b77a2b44be4"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-thin.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "sha256": "bc35fac89b5a4436392c4ebdf92aadb4748e395a2b46f0023a79e379c0e4d2bf"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-thin-gold.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "sha256": "e114308ba7e03d2331c43338c53c52a3e2008a0b983170580bf339a817fed709"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "sha256": "418a20c2197534ad1fd12961708a01594c4ebca7b3c01f51f7a09af85af6ac6a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran-light.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 170,
+   "height": 155,
+   "sha256": "5b9d9bc57401e16369639b42b990dd42a652ee723b3fe322616f6c2876dbf43a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran-letter.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "sha256": "418a20c2197534ad1fd12961708a01594c4ebca7b3c01f51f7a09af85af6ac6a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 170,
+   "height": 155,
+   "sha256": "5b9d9bc57401e16369639b42b990dd42a652ee723b3fe322616f6c2876dbf43a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-palest-built.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "sha256": "3095c6118a87d29927e696b8796d558fbf37cec06d97f411bd21b3102d996836"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-palest-thin.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "sha256": "d52d449da50502e10bd89852d05a0ac59346d473865f406be52ccf0a6986035e"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-darkest-built.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "sha256": "67caf7574b6862ba10ed8c1f6b488055eb489d190b14c3a921c88e2598fc397f"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-darkest-thin.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "sha256": "2ccc4945564ec736720896f001d1efa010e36756e3a894be5809a69d1f45f791"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-built.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "sha256": "bd7986469f54f1648c21265940a52a3d3423ef608642891c85a2591cbb513198"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-bare.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "sha256": "b73de009ed32e128e40e3a33b3feb6773f60b1ae464e197d4637941dd80d0bec"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-gold.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "sha256": "d09767d05a73124f0e02850a7eac09d489ce9db722cda5f52a1d92019d656183"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-thin.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "sha256": "d1b5442ca55ed7e9e8bada4a55ab2478bda58d5e60ecbddf596dd6f45dde5880"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-thin-gold.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "sha256": "2bfef30e3ea8c42092d9ee03672daf936aa38dc1b83a31301143a198a4897b27"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "sha256": "7ba4d48ac505f287412d6f102a46fdb4f2575969cb19521790330ba590b35e06"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran-light.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 267,
+   "height": 242,
+   "sha256": "6279be66e18b2312feab062b25a16f3e5d7a602dbd714cda1c80548623cfedbd"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran-letter.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "sha256": "7ba4d48ac505f287412d6f102a46fdb4f2575969cb19521790330ba590b35e06"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran-letter-light.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 267,
+   "height": 242,
+   "sha256": "6279be66e18b2312feab062b25a16f3e5d7a602dbd714cda1c80548623cfedbd"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-palest-built.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "sha256": "3c7574b99f12d19a794b6c61abd260d70d35460a3d1280d4286ce81373d403b9"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-palest-thin.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "sha256": "1d0b1cb45d1fd1999e4841a1114dd2ba9225a20b59cc7a72af5d64a66f691c97"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-darkest-built.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "sha256": "0733472e429bab8f391a619baecf4814e17f189f9e583b644cb8163b06eabb33"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-darkest-thin.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "sha256": "cd07e27dd3e951018fa7e8ca5793d4390acd395aa749fe9fee34441f07829c7e"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-built.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "sha256": "afb6fc967fe2b1e9265a4e8a03db277e4c028a47b8ee4f2d6b34950bf639ea9e"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-bare.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "sha256": "44987f84be696d2f8ab28164b5f84d44ee1c83cc079056384dea4436c424b2f5"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-gold.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "sha256": "42369cfca521c3945d64bb8d3b36dba5cbea2a456d4ddec48b348f4dcf69c852"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-thin.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "sha256": "5ceb2a8b881f7bb099a010641b572826710a7337b71fb7c22f17c3407dfff38f"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-thin-gold.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "sha256": "341c4984270e5db2a05e8b8a9e0f1ac2a9a9b88b3de80057a5e46a6c7d6e5f3a"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "sha256": "bea0fabb9b4824186748ab837b88184556f79fd0729f9341c1529d60534e60ae"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran-light.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 210,
+   "height": 191,
+   "sha256": "1e7d69291e3ab72d19e7feaf8d6cfbae152dd2de886c04f671250b1ea8730ae7"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran-letter.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "sha256": "bea0fabb9b4824186748ab837b88184556f79fd0729f9341c1529d60534e60ae"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 210,
+   "height": 191,
+   "sha256": "1e7d69291e3ab72d19e7feaf8d6cfbae152dd2de886c04f671250b1ea8730ae7"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-palest-built.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "sha256": "a13d4353f4278df82c99dd14273dc3037569c9f37cc3ea407489a4e8049b7619"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-palest-thin.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "sha256": "05b2715338d8f08ef671e00985bc12835e5762da1fa2d6d12246e25d7085134c"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-darkest-built.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "sha256": "752d8c81a1baf11c523e53631da9023a52385297a121196c39b45b04ce30d4d2"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-darkest-thin.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "sha256": "b3f6fe06a9c4a9627e5b9d68c1a6476ebf618699b683683594d168e9bdf2d87f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "7150d069eb767b97aca6bb1478582ddc262e55d05eb559be29b5d25aa51f910f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-bare.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "300f0ec9d8c68383c33b4cefc0b4a27263d0a555d8b915a07d31ecd368166965"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "867253380502137a0c52dbfd60d8c1b91629431d4cd10bd3a46cfb8a5d50b84c"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "d2762f70dc56609338b700ba022b6edc247ebcab75984f3846233e2a4ff9ec80"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-thin-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "7cbacea9a0df95fb6b40f6be5d42961fc7643d96b6eaaba4a3367172bdc50236"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "5f5a0ead8db6c440edbd51abab834b506bb23f9b554e027abcfeff332d0755f0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "sha256": "724dae0e16122c01c247746ff9ca55e7cd858424deda8393532b0cab2ffde4fc"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran-letter.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "5f5a0ead8db6c440edbd51abab834b506bb23f9b554e027abcfeff332d0755f0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran-letter-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "sha256": "724dae0e16122c01c247746ff9ca55e7cd858424deda8393532b0cab2ffde4fc"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-palest-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "c1d910338644444bf7748bb4cd62b75e0a87b2269846d33a2c6d6fd164abd44c"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-palest-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "e4a59dd22913d38dc336cd0de1f79370003747380547e70c135651e8a6c5c176"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-darkest-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "8ba37312a97c80e0ec0c83caa05a5cec9d39669a64ab1a90d8277704aad2d060"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-darkest-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "0138115fd5271ffb3454bad929d9d2e6ad8de2722326597171c75192b1f8427e"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "683525c432a0f36ecd36807da293b862e0e6404328e8ba04dc6f85083c608ff2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-bare.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "6ec91062c9a356a57eab15cbba4e655745d7fd3aa8992bfca3e556ce0f11cecf"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "8a5b174531193e13e50df673591d2f26face3b9bc6d1b592cf14edc023347ce2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "06e9616c1b87694df94c4a4dda95f185604b6a012af0fb76faecc669b1248bc0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-thin-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "6a2bc4d06f287fafb5a71dd143a91fa97a8025ce2219df9bf9058fcc0be16f43"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "85abbcee74c91b61d8bd15dfb7658fd7b10227b7113eddf4bb4127f57eb39b13"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "sha256": "5ac3080c0703a9cbd94ce17c709b521090f6af728586d8fc7995342f652843b2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran-letter.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "85abbcee74c91b61d8bd15dfb7658fd7b10227b7113eddf4bb4127f57eb39b13"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "sha256": "5ac3080c0703a9cbd94ce17c709b521090f6af728586d8fc7995342f652843b2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-palest-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "d055501c7c665e046fcaf360aa7a69e52cab774733fcf03f1dae1baca90669b5"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-palest-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "7a733385ec54198dfbf0ca130ec725fc3534387039c03d4fd35116b5ce55246f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-darkest-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "b0a151eabb6fa36ae8b5409ac2d697ca6c62ba406c1acdc67b31ac83be487a2f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-darkest-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "23a354f2222e03d847a49c3f15b7f6eb5334bd9f736c8d9fc11a300eafe912be"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "7150d069eb767b97aca6bb1478582ddc262e55d05eb559be29b5d25aa51f910f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-bare.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "300f0ec9d8c68383c33b4cefc0b4a27263d0a555d8b915a07d31ecd368166965"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "867253380502137a0c52dbfd60d8c1b91629431d4cd10bd3a46cfb8a5d50b84c"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "d2762f70dc56609338b700ba022b6edc247ebcab75984f3846233e2a4ff9ec80"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-thin-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "7cbacea9a0df95fb6b40f6be5d42961fc7643d96b6eaaba4a3367172bdc50236"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "5f5a0ead8db6c440edbd51abab834b506bb23f9b554e027abcfeff332d0755f0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "sha256": "724dae0e16122c01c247746ff9ca55e7cd858424deda8393532b0cab2ffde4fc"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran-letter.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "577529572efe54d8bfbe9e74aa83c15757c8671ec42bb4951384b5e6a014a9d6"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran-letter-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "sha256": "da69a2faa739d468171ef9798bb6db3f7db280254930869a1267c2fc335c703a"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-palest-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "c1d910338644444bf7748bb4cd62b75e0a87b2269846d33a2c6d6fd164abd44c"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-palest-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "e4a59dd22913d38dc336cd0de1f79370003747380547e70c135651e8a6c5c176"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-darkest-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "sha256": "8ba37312a97c80e0ec0c83caa05a5cec9d39669a64ab1a90d8277704aad2d060"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-darkest-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "sha256": "0138115fd5271ffb3454bad929d9d2e6ad8de2722326597171c75192b1f8427e"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "683525c432a0f36ecd36807da293b862e0e6404328e8ba04dc6f85083c608ff2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-bare.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "6ec91062c9a356a57eab15cbba4e655745d7fd3aa8992bfca3e556ce0f11cecf"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "8a5b174531193e13e50df673591d2f26face3b9bc6d1b592cf14edc023347ce2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "06e9616c1b87694df94c4a4dda95f185604b6a012af0fb76faecc669b1248bc0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-thin-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "6a2bc4d06f287fafb5a71dd143a91fa97a8025ce2219df9bf9058fcc0be16f43"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "85abbcee74c91b61d8bd15dfb7658fd7b10227b7113eddf4bb4127f57eb39b13"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "sha256": "5ac3080c0703a9cbd94ce17c709b521090f6af728586d8fc7995342f652843b2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran-letter.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "715ff9689aa94d378f2a4478035835c0586b24183e525f5e28c76a51c330e9d6"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "sha256": "013ca50540a251988dd9fdea5f61011fb5b035f90bc281e754ad966a8d1e4285"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-palest-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "palest",
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "d055501c7c665e046fcaf360aa7a69e52cab774733fcf03f1dae1baca90669b5"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-palest-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "palest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "7a733385ec54198dfbf0ca130ec725fc3534387039c03d4fd35116b5ce55246f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-darkest-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": "darkest",
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "sha256": "b0a151eabb6fa36ae8b5409ac2d697ca6c62ba406c1acdc67b31ac83be487a2f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-darkest-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": "darkest",
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "sha256": "23a354f2222e03d847a49c3f15b7f6eb5334bd9f736c8d9fc11a300eafe912be"
+  }
+ ]
+}

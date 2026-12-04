@@ -137,8 +137,15 @@ try {
   const textPct = rule.textScales()[0] * 100;
   const windowRule = {
     shareOf: (name, size) => hudTop.hudTopShareOf(rule.referenceWindow(name, size), textPct),
+    // The window's whole view by the app's one call (windowView: the ground, the strip of the kind of bar, the HUD's parts over the field).
+    viewOf: (name, size, data, kind) => {
+      const win = rule.referenceWindow(name, size);
+      return hudTop.windowView(win, rule.layoutWindow(win), data, textPct, kind);
+    },
+    // The app's rule of the bar's view, the one its step() calls: a ride holds the view the app tells (bots/bar-view.ts).
+    bar: hudTop,
     familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
-    from: `src/ui/window-rule.ts l.${lineOf('src/ui/window-rule.ts', 'export function layoutWindow')}, layoutWindow, on the reference window of each shape; the top HUD strip of src/ui/hud-top.ts, hudTopShareOf, at Text ${textPct}%`,
+    from: `src/ui/window-rule.ts l.${lineOf('src/ui/window-rule.ts', 'export function layoutWindow')}, layoutWindow, on the reference window of each shape; the top HUD strip of src/ui/hud-top.ts, hudTopShareOf, at Text ${textPct}%; a ride is told the strip of the bar ahead by barOwedNow of the same file, as the app's step() tells it, and every view is the app's whole one (windowView of the same file: the HUD's parts over the field with it)`,
   };
   // The commit and the tree are read once, before the first ride: the table's head and the record name the same one.
   const made = { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), srcTree: gitWord('rev-parse', 'HEAD:src') };

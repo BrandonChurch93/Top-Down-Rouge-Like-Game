@@ -31,7 +31,13 @@
 // THE TEST'S HAND: while no card is under way the rider is put on one after another of a wheel of places
 // round the boss, each held a tick in the first pass round the wheel and longer in the next, so that every
 // card's When holds at some time; he stands while a card is played. No number of the game is typed: the wheel's lengths are shares of the ring's radius.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { attackCard, attackCardsOf, bossAttackCards, levels } from '../../../src/data/index';
 import type { BossAttackCard } from '../../../src/data/index';
 import type { BeatsOwn } from '../../../src/sim/boss/beat';

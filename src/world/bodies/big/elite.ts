@@ -8,7 +8,9 @@
 //   game-plan/ENEMIES-animation.md l.46 to l.72   the tell's last key at a share of the tell, the snap, the
 //                                                 strike and the recovery, the small motion of a hold;
 //   game-plan/ENEMIES-animation.md l.31           an elite is driven by code as a regular, plus the elite rim
-//                                                 (LR70; LR175 and LR202 of game-plan/LEAD-RULINGS.md).
+//                                                 (LR70; LR175 and LR202 of game-plan/LEAD-RULINGS.md);
+//   game-plan/ENEMIES-elites.md l.24              a named elite of a level from the plan's on wears the veteran
+//                                                 trim: by code the veteran ring outside his rim (LR202).
 // What a regular's painter does, it does as /root/bodies_builder built it (src/world/bodies/clip.ts, regular.ts);
 // what is the elite's own is said where it stands.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -18,8 +20,8 @@ import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import { noteBody } from '../ice';
 import type { CodeMotion } from '../plan';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
-import type { FrameBook } from '../regular';
-import { SHADOW_FRAME } from '../regular';
+import type { FrameBook, Line } from '../regular';
+import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
 
 /** The three clips of one card of an elite, with the card's times in ticks as the rules count them. */
@@ -206,6 +208,35 @@ export function elitePoseAt(clips: EliteClips, at: EliteMoment, now: number): El
   return { frame: `death-${key + 1}`, clip: 'death', key, t, squash: 0, tilt: 0, alpha: now - at.deadAt >= c.ticks ? 0 : 1 - gone, rim: 1, rimDark: gone };
 }
 
+/**
+ * How much of the veteran ring stands in a pose, 0 to 1.
+ * PICK (game-plan/ENEMIES-elites.md l.24 and LR202, game-plan/LEAD-RULINGS.md l.259, give the ring its lines and
+ * its place outside the rim, and no word of how it comes or goes): it comes in with the rim as he arrives
+ * (`rimIn`); in his death it draws in to the rim and goes to its own dark line through the key before the last
+ * (the column Elite, Death: "weight goes down"), so that nothing of it is left when the body starts to fade in
+ * the last key ("slow rim goes dark"): a line laid under a body shows through it once the body is clear
+ * (src/world/bodies/regular.ts, the bodies' pick of the rim of a body that fades).
+ */
+export function eliteRingOf(clips: EliteClips, pose: ElitePose): number {
+  if (pose.clip !== 'death') return pose.rim;
+  const s = clips.death.starts, n = s.length;
+  if (n < 2) return 0;
+  const from = s[n - 2]!, to = s[n - 1]!;
+  return pose.t <= from ? 1 : pose.t >= to ? 0 : 1 - easeInOut((pose.t - from) / (to - from));
+}
+
+/**
+ * The turn of the veteran ring: each of its lines is the body's own white shape laid this many times round
+ * him, a step of the turn apart, under the body (as /root/bodies_builder lays an elite's lines, regular.ts).
+ * PICK (the code's own count, no number of the game): at this count a line's least reach, between two
+ * neighbours of the turn, is its reach times the cosine of half a step, under a fiftieth short of it, so the
+ * light line shows past his painted rim all the way round (tests/world/bodies/big/captain.test.ts measures it).
+ */
+const RING_STEPS = 16;
+const RING_ROUND: readonly (readonly [number, number])[] = Array.from({ length: RING_STEPS }, (_, i) => [Math.cos((TURN * i) / RING_STEPS), Math.sin((TURN * i) / RING_STEPS)]);
+/** The count of the turn, for a test: how many times a line's shape is laid. */
+export const eliteRingSteps = RING_STEPS;
+
 export interface EliteBody {
   /** The body's id in the data, the item's `look`. */
   readonly id: string;
@@ -218,6 +249,12 @@ export interface EliteBody {
   readonly shadowShare: number;
   /** The colour the rim goes to as it goes dark (0xRRGGBB): the colour of its own dark line. */
   readonly rimDarkRgb: number;
+  /**
+   * How far his painted rim (the part's `rim-` frames, made by its derive.py) stands past the body's own dark
+   * edge, in L at the radius the keys were painted for: its gold line and its dark line. The veteran ring
+   * begins there.
+   */
+  readonly rimL: number;
 }
 
 const WHITE = 0xffffff;
@@ -230,12 +267,21 @@ function towards(to: number, share: number): number {
 }
 
 /**
- * The painter: the contact shadow, the key of the moment, the outline pair over it, the elite rim outside the
- * pair, the flash of a hit. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`,
+ * The painter: the contact shadow, on a veteran the veteran ring, the key of the moment, the outline pair over
+ * it, the elite rim outside the pair, the flash of a hit. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `moment`,
  * where given, says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
  */
 export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: WorldItem) => EliteMoment = eliteMomentOf): WorldPainter {
   const look = edgeAndShadow(), tint = reducedHitTint();
+  // The lines by code of an elite as the bodies' painter reads them (regular.ts, eliteLines): the rim's two and,
+  // outside them, the veteran ring's two. His rim is painted (the part's `rim-` frames); the ring's two lines
+  // are laid here by code, outside it. `veteran`: the bit of an item's flags that says a veteran (R46).
+  const lines = eliteLines(), veteran = veteranBit();
+  // The ring's lines from the outermost in, the rim's two last. The bodies' `eliteLines().ring` is today a
+  // function of a window's width (LR202's letter, a ring that grows with the window, which BUILD-46, 12 (b) ruled
+  // out) and gives the plan's own px at no width; the bodies' rev that follows the ruling (agent/world-bodies
+  // 9fc3e0a5, not on main) gives the list itself. Both are read, so this file stands on either.
+  const ringLines = lines.ring as unknown as readonly Line[] | ((widthPx: number) => readonly Line[]);
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
     const pose = elitePoseAt(body.clips, at, now);
@@ -251,15 +297,36 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     }
     // the height alone takes the squash, about the feet; the lean turns the picture about the feet
     const tall = 1 + pose.squash, rot = pose.tilt * item.facing;
-    const lay = (name: string, tint: number, a: number): void => {
+    const lay = (name: string, tint: number, a: number, x = item.x, y = item.y): void => {
       const over = frames(name);
-      if (over) sink.picture(name, item.x, item.y, over.wL * scale * item.facing, over.hL * scale * tall, rot, tint, a, over.ax, over.ay);
+      if (over) sink.picture(name, x, y, over.wL * scale * item.facing, over.hL * scale * tall, rot, tint, a, over.ax, over.ay);
     };
+    // The veteran ring (LR202), under the body: his white shape in the line's colour, laid round him, the dark
+    // line's turn first and farthest out, the light line's inside it; the body, its outline pair and his
+    // painted rim go over both, so the edge reads gold, dark, light, dark from the body out. A line's reach
+    // past the rim is its length in L where the sink gives no length of a device pixel, and its whole device px
+    // where it does (`sink.pixelL`, R11): the plan's own px in every window, the rim's own widths band for band
+    // (work/manager/BUILD-46.md l.42, 12 (b): `2 px light and 1 px dark in device px in all four windows`; no
+    // width of the window is read). As the bodies' painter, a body that is not whole wears none.
+    if (veteran !== 0 && (item.flags & veteran) !== 0 && alpha >= 1) {
+      const stands = eliteRingOf(body.clips, pose);
+      if (stands > 0) {
+        const worn = typeof ringLines === 'function' ? ringLines(0) : ringLines;
+        const rim = lines.rim[0]!, pixelL = sink.pixelL ?? 0, dying = pose.clip === 'death';
+        for (const line of worn.slice(0, worn.length - lines.rim.length)) {
+          const past = pixelL > 0 ? (line.px - rim.px) * pixelL : (line.l - rim.l) * scale;
+          // as he dies the ring draws in to the rim and goes dark; as he arrives it comes in whole, with the rim
+          const r = (look.darkOutsideL + body.rimL) * scale + past * (dying ? stands : 1);
+          const rgb = dying ? mixRgb(line.rgb, line.dark, 1 - stands) : line.rgb;
+          for (const [dx, dy] of RING_ROUND) lay(`${body.part}/flash-${pose.frame}`, rgb, dying ? 1 : stands, item.x + dx * r, item.y + dy * r);
+        }
+      }
+    }
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under `flashing` reduced the gentle dark tint in its place, for the tint's own time from the hit
+    // shape; under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
     // where the moment gives the hit's tick, else for the flag's length; under off nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);

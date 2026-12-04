@@ -3,7 +3,8 @@
 // game-plan/BALANCE-feel.md l.412 makes a build requirement (a fast shot moves farther in one tick than the
 // rider's hurt circle is wide, so a test of the shot's end point alone would let it pass through him).
 import { atan2, cos, hypot, sin } from '../../core/math';
-import type { AnyShape, Vec } from '../contract/index';
+import { isHoled, touchesHoled, wholeOf } from '../contract/index';
+import type { AnyShape, BoxShape, HazardShape, Vec } from '../contract/index';
 
 /** The square of the distance from a point to the segment a-b. */
 export function distSqPointSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
@@ -134,8 +135,14 @@ export function boxSweptByRider(
  * box among them (AnyShape); every Shape is one, so a caller with a hazard's shape calls it as before.
  * PICK (src/sim/contract/types.ts, Shape: the unit of `dir` and `halfAngle` is not written): radians, with
  * `dir` measured as atan2(y, x) of src/core/math.ts measures it.
+ * The shape with a hole (the contract's HazardShape, src/sim/contract/shapes.ts; game-plan/boss-cards/
+ * LA7-gloaming-glade.md l.53, l.54: "the strip behind it stays safe"): TESTED, by the contract's one rule.
+ * The whole touches him, by this same test and its sweep, and he does not lie wholly inside the hole where
+ * he is on this tick. So his step 10 (index.ts, takeHits), the slow patch over him (words.ts, slowShare)
+ * and the way out's own two readings of a place (way-out.ts, stays and rides) all answer the hole here.
  */
-export function shapeTouchesRider(shape: AnyShape, prev: Vec, pos: Vec, riderRadius: number): boolean {
+export function shapeTouchesRider(shape: HazardShape, prev: Vec, pos: Vec, riderRadius: number): boolean {
+  if (isHoled(shape)) return touchesHoled(shape, pos.x, pos.y, riderRadius, (whole) => shapeTouchesRider(whole, prev, pos, riderRadius));
   switch (shape.kind) {
     case 'circle': {
       const dx = pos.x - shape.x;
@@ -185,6 +192,43 @@ export interface Away {
   ny: number;
 }
 
+/**
+ * The room of a place in a hole (the box of a shape with a hole, the contract's HoledShape): the radius of
+ * the largest round body that, standing at the place, lies wholly inside the box; less than 0 outside it.
+ * It is the contract's bodyInBox (src/sim/contract/shapes.ts) read as a length, by that function's own
+ * arithmetic: a body of radius r at the place lies wholly inside the box where the room is r or more
+ * (tests/sim/rider/holed.test.ts holds the two together). A box of no length is its middle point alone,
+ * as there: no room anywhere but on the point, and none there for a body with a radius.
+ */
+export function holeRoom(hole: BoxShape, px: number, py: number): number {
+  const len = hypot(hole.hx, hole.hy);
+  const dx = px - hole.x;
+  const dy = py - hole.y;
+  if (len === 0) return 0 - hypot(dx, dy);
+  const along = (dx * hole.hx + dy * hole.hy) / len;
+  const across = (dy * hole.hx - dx * hole.hy) / len;
+  return Math.min(len - Math.abs(along), hole.w - Math.abs(across));
+}
+
+/**
+ * The least ride from a place to one whose room in a shape's hole is `keep` or more (holeRoom): 0 where it
+ * is so already; Infinity where no place of the hole has that room, and for a shape with no hole. Exact,
+ * not a floor alone: the places with that room are a box, `keep` narrower on every side, and its corners
+ * are square.
+ */
+export function holeRide(shape: HazardShape, px: number, py: number, keep: number): number {
+  if (!isHoled(shape)) return Infinity;
+  const hole = shape.hole;
+  const len = hypot(hole.hx, hole.hy);
+  const dx = px - hole.x;
+  const dy = py - hole.y;
+  if (len === 0) return keep > 0 ? Infinity : Math.max(0, hypot(dx, dy) + keep);
+  if (keep > len || keep > hole.w) return Infinity;
+  const along = Math.abs((dx * hole.hx + dy * hole.hy) / len);
+  const across = Math.abs((dy * hole.hx - dx * hole.hy) / len);
+  return hypot(Math.max(0, along - (len - keep)), Math.max(0, across - (hole.w - keep)));
+}
+
 function awayFrom(px: number, py: number, qx: number, qy: number, less: number): Away {
   const dx = px - qx;
   const dy = py - qy;
@@ -216,8 +260,32 @@ function awayFromSegment(px: number, py: number, ax: number, ay: number, bx: num
  *  - a ring: past its outer edge, or in its hollow from the inner edge inward;
  *  - a sector: inside its angle as a ring; outside it, from the nearer of its two straight edges (the
  *    nearest point of an arc to a point outside the angle is the arc's end, which is an edge's end).
+ *  - a shape with a hole (the contract's HazardShape): TESTED. The greater of the distance to the whole
+ *    shape and the place's room in the hole (holeRoom), which is the contract's rule (touchesHoled) read
+ *    as a length: a circle of radius r at the point touches the holed shape where it touches the whole
+ *    and does not lie wholly inside the hole, so where `d` is less than r (at `d` = r exactly, where the
+ *    room gives it: his rim on the hole's edge counts as inside, as the contract has it). Where the room
+ *    gives `d`, the way out of the shape is the way into the hole from its nearest edge.
+ *    Like the contract's rule it is not the true cut of two shapes: at an end of the hole that lies
+ *    outside the whole shape, or past the whole's own edge, it reads the shape nearer than it lies, never
+ *    farther (the pick is the contract's, shapes.ts, touchesHoled; this is its one reading as a length).
  */
-export function shapeAway(shape: AnyShape, px: number, py: number): Away {
+export function shapeAway(shape: HazardShape, px: number, py: number): Away {
+  if (isHoled(shape)) {
+    const whole = shapeAway(shape.of, px, py);
+    const hole = shape.hole;
+    const room = holeRoom(hole, px, py);
+    if (!(room > whole.d)) return whole;
+    // In the hole, deeper than the whole shape is far: a box with a length (one with none has no room).
+    const len = hypot(hole.hx, hole.hy);
+    const ax = hole.hx / len;
+    const ay = hole.hy / len;
+    const along = ((px - hole.x) * hole.hx + (py - hole.y) * hole.hy) / len;
+    const across = ((py - hole.y) * hole.hx - (px - hole.x) * hole.hy) / len;
+    // The nearest edge: an end of the box, or one of its two long sides (on the middle line, either).
+    if (len - Math.abs(along) < hole.w - Math.abs(across)) return along > 0 ? { d: room, nx: 0 - ax, ny: 0 - ay } : { d: room, nx: ax, ny: ay };
+    return across > 0 ? { d: room, nx: ay, ny: 0 - ax } : { d: room, nx: 0 - ay, ny: ax };
+  }
   switch (shape.kind) {
     case 'circle':
       return awayFrom(px, py, shape.x, shape.y, shape.r);
@@ -263,16 +331,21 @@ export function shapeAway(shape: AnyShape, px: number, py: number): Away {
   }
 }
 
-/** The most shapeDepth reads anywhere in a shape: its depth at its thickest, by the same floor. */
-export function shapeDeepest(shape: AnyShape): number {
-  switch (shape.kind) {
+/**
+ * The most shapeDepth reads anywhere in a shape: its depth at its thickest, by the same floor.
+ * A shape with a hole is read FILLED (the contract's wholeOf): the number is what the shape is at its
+ * thickest, and no place of a holed shape lies deeper in it than the whole's deepest.
+ */
+export function shapeDeepest(shape: HazardShape): number {
+  const whole = wholeOf(shape);
+  switch (whole.kind) {
     case 'circle':
     case 'capsule':
-      return shape.r;
+      return whole.r;
     case 'box':
-      return Math.min(hypot(shape.hx, shape.hy), shape.w);
+      return Math.min(hypot(whole.hx, whole.hy), whole.w);
     case 'ring':
-      return Math.max(0, (shape.rOuter - shape.rInner) / (1 + 1));
+      return Math.max(0, (whole.rOuter - whole.rInner) / (1 + 1));
     case 'sector':
       return 0;
   }
@@ -281,8 +354,10 @@ export function shapeDeepest(shape: AnyShape): number {
 /**
  * The distance from a point to a shape alone: the number shapeAway gives as `d`, by the same arithmetic,
  * with nothing made for it (the way-out probe asks it of every shape at every place it rides to).
+ * A shape with a hole: TESTED, as shapeAway says (the greater of the whole's distance and the hole's room).
  */
-export function shapeGap(shape: AnyShape, px: number, py: number): number {
+export function shapeGap(shape: HazardShape, px: number, py: number): number {
+  if (isHoled(shape)) return Math.max(shapeGap(shape.of, px, py), holeRoom(shape.hole, px, py));
   if (shape.kind === 'circle') {
     const far = hypot(px - shape.x, py - shape.y);
     return far > 0 ? Math.max(0, far - shape.r) : 0;

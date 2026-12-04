@@ -1,10 +1,14 @@
 // The spray at the end of a big body's death: several spurts of the regular size, one after another, mirrored
 // with the body's facing, grit with blood off, and nothing read but the item.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { bigDeathSpray as joined, packedUpToL, paintedForL } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { BIG, LOOK, PART, bigDeathSpray } from '../../../src/world/effects/steel';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean };
 function sink(): { laid: Laid[]; sink: WorldSink } {

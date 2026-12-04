@@ -14,7 +14,7 @@ import { bodyIdOf } from '../../../src/sim/boss/kit';
 import { placeOf } from '../../../src/sim/boss/lords/beats';
 import { addPart } from '../../../src/sim/boss/role';
 import type { LoopOwn } from '../../../src/sim/boss/role';
-import { addHazard } from '../../../src/sim/contract/index';
+import { addHazard, wholeOf } from '../../../src/sim/contract/index';
 import type { Ctx, DataId, Hazard, LevelId, SimEvent } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, hit, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
@@ -106,7 +106,7 @@ function watch(f: BossFixture, stop: () => boolean): { marks: Map<number, Seen>;
       expect(h).toBeDefined();
       expect(e.attack).toBe(h!.attack);
       expect(e.class).toBe(h!.effect === undefined ? h!.class : 'none');
-      expect(e.pos).toEqual(placeOf(h!.shape));
+      expect(e.pos).toEqual(placeOf(wholeOf(h!.shape)));
       // "On a 'tell' whose sender knows it": the tick the hazard's strike goes live.
       expect(e.liveAt).toBe(e.beat === 'tell' || e.beat === 'preview' ? h!.liveAt : undefined);
       marks.get(e.hazard)!.said.push({ beat: e.beat, tick: now });
@@ -182,7 +182,7 @@ describe('a kit card\'s tell and strike are said by looking at its hazard (rule 
     // The first beat of the fight, whole: the first mark's tell.
     const first = beatsOf(saidSince(f, from))[0]!;
     const h = f.state.hazards.find((x) => x.id === first.hazard)!;
-    expect(first).toEqual({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat: 'tell', pos: placeOf(h.shape), liveAt: h.liveAt, tick: h.tellAt ?? first.liveAt! - (h.liveAt - (first as { tick?: number }).tick!) });
+    expect(first).toEqual({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: h.class, beat: 'tell', pos: placeOf(wholeOf(h.shape)), liveAt: h.liveAt, tick: h.tellAt ?? first.liveAt! - (h.liveAt - (first as { tick?: number }).tick!) });
     // Both of the giant's attacks were played: the kit's added card by its kit name, the inherited move by its own.
     const names = new Set([...seen.marks.values()].map((m) => m.attack));
     expect(names.size).toBe(attackCards.bosses.find((b) => b.giantOf !== undefined)!.attacks.length);
@@ -332,7 +332,7 @@ describe('a kit card\'s tell and strike are said by looking at its hazard (rule 
     expect(f.state.boss).toBeNull();
     const now = f.state.clock.tick;
     expect(saidSince(f, from)).toEqual([
-      { type: 'attackBeat', ...who, hazard: mark.id, attack: mark.attack, class: mark.class, beat: 'tell', pos: placeOf(mark.shape), liveAt: mark.liveAt, tick: now },
+      { type: 'attackBeat', ...who, hazard: mark.id, attack: mark.attack, class: mark.class, beat: 'tell', pos: placeOf(wholeOf(mark.shape)), liveAt: mark.liveAt, tick: now },
       { type: 'hazardEnded', attack: mark.attack, hit: false, ...who, tick: now },
     ]);
     const after = f.ctx.events.length;

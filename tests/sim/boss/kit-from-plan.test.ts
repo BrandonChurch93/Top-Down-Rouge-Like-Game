@@ -1,10 +1,18 @@
 // The tests' own reading of the plan's lines (plan-kit.ts) and the data's views say the same: a value the
 // rules read from the data (src/sim/boss/kit.ts) is held here to its line of game-plan/.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { kitCardNumber, proseNumber } from '../../../src/data/index';
 import { kitOf } from '../../../src/sim/boss/kit';
 import { bossFixture } from './helpers';
 import { readKitFromPlan } from './plan-kit';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 describe('the lines of game-plan/ the boss tests read themselves', () => {
   const fromPlan = readKitFromPlan();

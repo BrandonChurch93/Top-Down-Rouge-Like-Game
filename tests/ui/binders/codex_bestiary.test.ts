@@ -1,5 +1,6 @@
 // The Bestiary's binder: tiles open or dark by the bodies met, the header's count, the slain tally of the page.
 // Every expectation is read from the data, the fixture or the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { NO_VALUE, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
