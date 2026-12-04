@@ -91,6 +91,12 @@ function awaySq(lane: Lane, x: number, y: number): number {
   return px * px + py * py;
 }
 
+/** True where a ring lies over a plate at all (the pick at the Smash's lock, below). */
+export function underRing(lane: Lane, ring: { x: number; y: number; r: number }): boolean {
+  const reach = ring.r + lane.r;
+  return awaySq(lane, ring.x, ring.y) < reach * reach;
+}
+
 /** Cracked Step Plates, for the frame of the Breaker. */
 export function crackedStepPlates(): BreakerSignature {
   return {
@@ -128,10 +134,7 @@ export function crackedStepPlates(): BreakerSignature {
         // not shatter, so that nothing shatters unshown.
         const ring = mark.shape;
         const tick = state.clock.tick;
-        for (const c of own.cracks) {
-          const reach = ring.r + c.r;
-          c.flash = tick >= c.cooledAt && awaySq(c, ring.x, ring.y) < reach * reach;
-        }
+        for (const c of own.cracks) c.flash = tick >= c.cooledAt && underRing(c, ring);
       },
       struck(state, ctx, fight, boss, now) {
         const own = platesOwn(fight);
