@@ -31,7 +31,7 @@ Needs Python 3 with Pillow and numpy.
 import hashlib, io, json, math, os, subprocess, sys
 sys.dont_write_bytecode = True
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -851,9 +851,43 @@ def second_parapet(strip, src, line_rgb, salt):
 #    (OVERSCAN_SETTING; asserted in build()).
 #  - The two lower corners: the corner take's two towers, each from its roof's far edge at the bound's line
 #    outward (it covers no ground of the field), with other wear than the upper two.
+#  - 'top' (the lead's answer to the fifth sheet, Dec 4, 2026, 7:36 AM MT: "the walk reads as two more courses of
+#    the face ... the walk told as a top by light and by surface"): the walk's flags are made a top by as_top():
+#    'paler' and 'sat' (a step paler and greyer than the face), 'dark_kept' and 'light_kept' (the share of each
+#    flag's dark, its joints, and of its light, its lit edge, that is kept about the walk's middle light: the
+#    joints quieter than the courses', no block's lit top and dark face), 'moss_kept' (the share of the take's
+#    own moss left on it: none hangs down a top), 'shade_px' and 'shade_depth' (a thin shade on the walk
+#    along the parapet that rises from it, in the take's px).
 #  - 'in_part': False until the sheet is answered: the pictures are made and kept in the folder, and no
 #    manifest names them (`--lower` on the command line names them in part.json, for the sheet's stills alone).
-LOWER = {'in_part': False, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low'}
+LOWER = {'in_part': True, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3,
+         'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low'}
+
+def as_top(rows, pick):
+    """The pick LOWER['top'] on the walk's rows (the take's px): the flags of a face made the flags of a top."""
+    shape = rows.shape
+    flat = rows.reshape(-1, 4)
+    h, s, v = hsv(flat[:, :3])
+    stone, _ = classes(h, s, v)
+    ramp = lambda x, a, b: np.clip((x - a) / (b - a), 0.0, 1.0)
+    mossy = ramp(h, MOSS['hue'][0] - 6.0, MOSS['hue'][0]) * ramp(s, STONE['sat_under'], MOSS['sat_from'] + 0.05) * (1.0 - pick['moss_kept'])
+    mh, ms, mv = float(np.median(h[stone])), float(np.median(s[stone])), float(np.median(v[stone]))
+    hh = h + (mh - h) * mossy
+    ss = (s + (ms - s) * mossy) * pick['sat']
+    d = v - mv
+    vv = (mv + d * np.where(d < 0, pick['dark_kept'], pick['light_kept'])) * pick['paler']
+    out = flat.copy()
+    out[:, :3] = np.clip(rgb_of(hh % 360.0, np.clip(ss, 0, 1), np.clip(vv, 0, 1)) + 0.5, 0, 255).astype(np.uint8)
+    return out.reshape(shape), {'moss_px_share': round(float((mossy > 0.5).mean()), 4), 'middle_light': [round(mv, 3), round(mv * pick['paler'], 3)]}
+
+
+def shade_by(canvas, piece, y, pick):
+    """A thin shade on `canvas` (the walk) along the outline of `piece` laid at row `y` (the parapet that rises from it)."""
+    on = np.zeros(canvas.shape[:2], np.uint8)
+    on[y:y + piece.shape[0]] = (piece[..., 3] >= SOLID) * 255
+    soft = np.asarray(Image.fromarray(on).filter(ImageFilter.GaussianBlur(pick['shade_px'] / 2.0)), np.float32) / 255.0
+    canvas[..., :3] = np.clip(canvas[..., :3] * (1.0 - pick['shade_depth'] * np.clip(soft * 2.0, 0.0, 1.0))[..., None] + 0.5, 0, 255).astype(np.uint8)
+
 
 # The longest a piece of a run may be along the run, in px: the sheets' builder's word of Dec 4, 2026, 6:18 AM MT
 # ("Cut each run along its length into pieces of AT MOST 1024 px"): a run in one frame put a sheet of
@@ -1150,7 +1184,9 @@ def build():
     if walk_rows.shape[0] != deep:                     # in the take's own px, before the run is brought down to the game's
         pre_w = premul(walk_rows)
         walk_rows = unpremul(np.clip(np.stack([np.asarray(Image.fromarray(pre_w[..., c]).resize((walk_rows.shape[1], deep), Image.LANCZOS)) for c in range(4)], axis=2), 0, 255))
+    walk_rows, topped = as_top(walk_rows, LOWER['top'])
     low[:deep] = walk_rows
+    shade_by(low, parapet, deep - l0, LOWER['top'])
     low[:2, :, :3] = line_b; low[:2, :, 3] = 255
     lip = low[2:2 + LOWER['lip_px'], :, :3].astype(np.float32)
     low[2:2 + LOWER['lip_px'], :, :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
@@ -1192,7 +1228,7 @@ def build():
     anchor_low = [0.0, 0.0]
     facts['run_low'] = {'from': TAKE_TOP, 'pick': {k_: (list(v) if isinstance(v, tuple) else v) for k_, v in LOWER.items()}, 'joins': joins_b, 'dropped': gone_b,
                         'rows_src_px': {'low_course_top': int(l0), 'parapet_foot': int(l1), 'ledge_top': int(l2), 'flags': int(cap_h), 'walk': int(deep), 'face': int(face.shape[0])},
-                        'gate': {**gate_b, **bars_b, 'setting': GATE_SETTING, 'cols_px': [int(g0), int(g1)]}, 'toward_la1': la1_low, 'is': read_back(lw), 'weeds': weeds_b,
+                        'gate': {**gate_b, **bars_b, 'setting': GATE_SETTING, 'cols_px': [int(g0), int(g1)]}, 'toward_la1': la1_low, 'top': topped, 'is': read_back(lw), 'weeds': weeds_b,
                         'scale': round(k, 6), 'wall_px': [int(lw.shape[1]), int(hl)], 'px': [int(canvas_b.shape[1]), int(canvas_b.shape[0])],
                         'walk_L': round(deep * k / ppl, 4), 'depth_L': round(hl / ppl, 4), 'shown_past_bound_L': setting(OVERSCAN_SETTING), 'ground_shown_L': round(setting(OVERSCAN_SETTING) - hl / ppl, 4), 'foot_px': n_b, 'anchor_px': anchor_low}
     # The lower corners: each tower from its roof's far edge at the bound's line outward.
