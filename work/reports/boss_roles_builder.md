@@ -49,6 +49,42 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## THE FLIP OF Hazard.shape TO HazardShape: my files mended before it (Dec 4, 2026, 2:08 AM MT), for t39
+
+By the contract's order of 1:55 AM MT (its table: work/INTEGRATION.md on agent/contract-flip-probe 3923326e, read, not
+merged). Code **862e84d40569c17074dcc8c41bda05fa3c871e55** on `agent/boss-2`, over dabf407b. The flip itself is in no
+commit: the probe (the two words in types.ts and modules.ts) was laid in the working tree, read, and taken back
+(`git checkout src/sim/contract`) before the commit.
+
+| File | The mend | Tests the hole, or fills |
+| --- | --- | --- |
+| tests/sim/boss/role-helpers.ts `inside` | takes HazardShape; a holed shape goes through `touchesHoled` | TESTS THE HOLE ("does this place hurt") |
+| tests/sim/boss/role-helpers.ts `awayFrom`, `sameCapsule`, `reachAlong` | take HazardShape, open with `wholeOf` | fill (a depth, what the shape is, a reach) |
+| tests/sim/boss/lane-ends.test.ts `rim`, `lineUnder` | take HazardShape, open with `wholeOf` | fill (how far a lane reaches, its middle line) |
+| tests/sim/boss/warlord.test.ts `hurts` | its list is `{ shape: HazardShape }[]` (pattern B); it asks `inside` | tests the hole, through `inside` |
+| src/sim/boss/skylord.ts (the second lane read back) | `ownShape(wholeOf(second.shape))` | fills (the lane's own line; the role laid it whole) |
+| src/sim/boss/beat.ts (a ground's print) | `h.mark.shape` copies `ground.marks[nth]`, the shape the hazard was laid with on that tick, not `h.shape` | neither: the signature's own AnyShape, the same values as before |
+
+A new test, tests/sim/boss/role-helpers-holed.test.ts (3 tests): `inside` on a disc with a strip cut out of it (in the
+hole: no; beside the hole: yes; off the disc: no), `awayFrom` equal to the whole's, `sameCapsule` and `reachAlong` on
+a holed lane equal to the whole lane's.
+
+MEASURED, the probe on the mended tree (2:03 AM MT): `npx tsc --noEmit -p .` 532 lines over the repo; in sim/boss
+(not lords/) **122, none in a file of mine**:
+- J's, 117: breaker.test 25, breaker-la7.test 20, giant-flanker.test 14, giant-charger.test 14, lanes.test 11,
+  giant-heavy.test 10, m9.test 5, giant.test 5, twin.test 3, beats.test 3, breaker-la6.test 2, breaker-la5.test 1,
+  breaker-la4.test 1, over.test 1, over-ride.test 1, src/sim/boss/beats.ts 1 (l.181).
+- SIGNS B's, 4: bombardier-la8.test.ts l.268, l.738; skylord-la6.test.ts l.138; src/sim/boss/warlord-la8.ts l.219
+  (`inLiveMark`, "does this place hurt": the hole is to be tested). Mailed to SIGNS B with the mend, 2:09 AM MT.
+- SIGNS A's, 1: src/sim/boss/runner-la2.ts l.129 (`reachOf(hazard.shape)`, a reach: `wholeOf`). Mailed to SIGNS A.
+  The contract's table gave these two src lines to J and me; the files are the two card owners' by the table of
+  Dec 3, 3:38 PM MT, so I mended neither (I wrote both mends, saw the probe read 0 for them, and took them back).
+
+MEASURED without the probe, on 862e84d4's tree (2:03:54 to 2:07:08 AM MT): tsc 0; the quick list (tests/sim/boss,
+engine-math, no-clock, tests/sound) 177 of 177 files; 3,128 passed, 10 skipped, 9 todo; 192.74 s.
+NOT MEASURED: a whole run and a build on 862e84d4 (they are made on the scratch union with origin/trial/t38, which
+was not pushed at 2:07 AM MT).
+
 ## HOOK 3 ON THE LANDED MAIN, AND THE BUILDS OF BUILD-41B (Dec 4, 2026, 1:54 AM MT)
 
 **Rides t38** (the lead's list of 1:53 AM MT, place 10): b3cc67e541ef4c9756445f61dd5510c21be79715 = hook 3
