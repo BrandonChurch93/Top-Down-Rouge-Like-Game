@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 67, PUSHED, NOT HANDED IN: Q3B's mail, the fetch of 6:56 AM MT (Dec 4, 2026, 7:03 AM MT)
+
+- THE PUSH: `agent/phase2-map` 5602b805 (OWED rev 67, written 7:00 AM MT on main 94be93b7, one commit over rev 66's d2c900c1; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 66: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 712 open rows of 1,110 ids; 5 new (O1106 to O1110); 0 closed; 3 rows under another wait than in rev 66 (O1063, O1062, O669: nothing to the lead), none of them under nothing now.
+- BY WAIT (MEASURED, the same script): the lead 268, nothing 197, another owner 139, Brandon 48, not owed 46, CONTRACT 4 8, the data 3, UNKNOWN 3, CONTRACT 3 0.
+- J 42, read whole (`agent/boss-39` b4a187a8, code e1b5a289): O1063 built (every fight judged by the marks it lays); O1062's first half built, the second NOT BUILT, with J's pick that the row closes on the first, the lead's to say: both rows on the lead. Its whole run alone green (MEASURED by J). Six rows named NOT DONE again.
+- WORLD 20, read whole (`agent/world-sheets` 6f99d685): for t39 in WORLD 19's place by the lead's order as Q1 has it; whole run alone green on a never-pushed union with the walls' trial (MEASURED by Q1); a whole run on the merge of the landed main follows the landing (Q1). New O1106 (a proof sheet of RIDER 21 kept as PNG; Q1's pick: the knight's painter's next rev); new O1107 (the floors' new part of the walls would put the iPad's peak of picture memory near the plan's line, by the floors' painter's measure as Q1 has it; no sha yet).
+- THE MEND OF ADDENDUM 021, read whole (`agent/signs-b` c61c2a02, measured tree 74ff41c8): handed in by its report's word, whole run alone green (MEASURED by V1): O669 on the lead. New O1108 (rule 9, not stopped: the token's own write; to the manager with its measure, by the addendum's own rule, read by me on main); new O1109 (Retry save after a blocked store: waits for a word, by V1); new O1110 (a store with one writer: UNKNOWN whether a tool meets it, by V1).
+- Q3B'S MAIL of 6:56 AM MT: GIANTS MARK was handed in to the lead at 6:46 AM MT (O1101; rev 66 had it as not said handed in).
+- BY SUBJECTS ALONE: `agent/elites` 0157b0ee (O1093, the ridge's rest, red first); `agent/screens` c0f796f0 (O1096, the PICK marked, a comment).
+- NOT LINES I HOLD: the lead's orders, words and takings of 5:42 to 6:26 AM MT that the reports name; the owners' hand-in mails; the manager's BUILD-47 to BUILD-49 (on no branch of origin I read).
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 7:03 AM MT). No fetch since 6:56 AM MT.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 66, PUSHED, NOT HANDED IN: Q8's and L1's mails, the fetches of 6:46 to 6:51 AM MT (Dec 4, 2026, 6:56 AM MT)
 
 - THE PUSH: `agent/phase2-map` d2c900c1 (OWED rev 66, written 6:52 AM MT on main 94be93b7, one commit over rev 65's 682e6911; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 65: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
