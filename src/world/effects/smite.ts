@@ -55,6 +55,16 @@ export const SMITE_LOOK = {
   /** The paint under the light: its opacity while the rays are held, and the share of the life after `holds` by which it is gone (no paint on a body whose flash is over). */
   paint: 0.85,
   paintGone: 0.2,
+  /**
+   * Under Reduce Motion the whole-size cross comes in by its weight: its opacity is the opening cross's share of the
+   * whole width raised to this. 2 would be the share of the ground the opening cross covers. MEASURED on the drawn
+   * stills of the four windows (Dec 4, 2026; assets-src/fx-rings/smite_mend_proof.py): light is added and a pixel
+   * is full at white, so the small cross, whose pieces lie on each other and on the body's white flash, shows less
+   * than it lays: at 2 the whole-size cross showed up to 1.9 times the opening cross's light (a body that does not
+   * flash), at 4 still 1.25 times and at 6 still 1.03 times (a body that flashes, two ticks after the hit). A PICK
+   * of the look, held by that sheet's measure in the four windows; it is no proof for every ground.
+   */
+  comesIn: 8,
   /** The heart stands at one of this many turns, by the item's id: two hits on one body do not lie rib on rib. */
   turns: 12,
 } as const;
@@ -65,8 +75,9 @@ export const SMITE_LOOK = {
  * and is sized beside it. No piece is laid larger than it is painted.
  * The player's settings: every piece's opacity, the paint's as the light's, is multiplied by `vfx_brightness_pct`
  * with no floor (game-plan/BALANCE-weapons.md l.1209); the word of `flashing` is not read, the rays stay with it
- * off (BUILD-36B 3 (c)); an item that carries the bit of Reduce Motion: the cross does not shoot out, it stands
- * whole from the tick of the hit and only fades.
+ * off (BUILD-36B 3 (c)); an item that carries the bit of Reduce Motion: the cross does not shoot out, it keeps its
+ * whole size, comes in by its weight alone and fades, and lays at no share of its life more light or more paint
+ * than the same hit without the setting (BUILD-55, point 1).
  * The paint is laid by this painter alone, which answers the look `smite` alone: the scene names that look where
  * the rules' event says smite (src/scenes/level/model.ts, onEvent, enemyHit), a hit on an elite, a boss or a lord.
  */
@@ -77,16 +88,24 @@ export function smiteSpark(book: FrameBook, settings: SettingsOf, unitL: number)
     if (!f || !(f.wL > 0) || t >= 1) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
-    // Under Reduce Motion (the bit on the item: rings.ts, REDUCE_MOTION; the lead's order of Dec 3, 2026, 2:40 PM MT
-    // for the field's lights, "under Reduce Motion it does not grow or travel") the cross stands at its whole width
-    // from the tick of the hit and only fades.
-    const s = (item.flags & REDUCE_MOTION) !== 0 ? 1 : clamp01(t / SMITE_LOOK.out);
-    const grown = SMITE_LOOK.from + (1 - SMITE_LOOK.from) * (1 - (1 - s) * (1 - s));
+    // The cross opens: by this share of its whole width, from `from` on the tick of the hit to the whole at `out`.
+    const s = clamp01(t / SMITE_LOOK.out);
+    const open = SMITE_LOOK.from + (1 - SMITE_LOOK.from) * (1 - (1 - s) * (1 - s));
+    // Under Reduce Motion (the bit on the item: rings.ts, REDUCE_MOTION) nothing grows: the cross keeps its whole
+    // size from the tick of the hit and COMES IN BY ITS WEIGHT ALONE (the manager's BUILD-55, Dec 4, 2026, 9:44 AM
+    // MT: "under Reduce Motion a Smite's hit shows no more light than the same hit without it ... The cross keeps
+    // its whole size, comes in by its weight alone and fades"). Its weight is the opening cross's share of the whole
+    // width at that moment raised to SMITE_LOOK.comesIn (the why of that number stands on it): every piece gives
+    // over its whole ground less than it gives without the setting over the smaller, and is at no point stronger.
+    // No number of the game.
+    const still = (item.flags & REDUCE_MOTION) !== 0;
+    const grown = still ? 1 : open;
+    const weight = still ? open ** SMITE_LOOK.comesIn : 1;
     // Held whole through the body's flash, then fading to the end of the spark's life.
     const left = t <= SMITE_LOOK.holds ? 1 : 1 - (t - SMITE_LOOK.holds) / (1 - SMITE_LOOK.holds);
-    const light = left * (2 - left) * bright;
+    const light = left * (2 - left) * bright * weight;
     // The paint: whole while the rays are held, quickly gone after; dimmed by the slider as the light is.
-    const paint = SMITE_LOOK.paint * clamp01(1 - (t - SMITE_LOOK.holds) / SMITE_LOOK.paintGone) * bright;
+    const paint = SMITE_LOOK.paint * clamp01(1 - (t - SMITE_LOOK.holds) / SMITE_LOOK.paintGone) * bright * weight;
     const y = item.y - unitL * LOOK.hitLift;
     const lay = (across: number, squeeze: number, turn: number, alpha: number, add: boolean): void => {
       const k = Math.min(1, (across * unitL * grown) / f.wL);
