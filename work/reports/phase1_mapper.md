@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 81, PUSHED, NOT HANDED IN: the larger trial on origin laid by ancestry; nine reports laid (Dec 4, 2026, 11:36 AM MT)
+
+- `agent/phase2-map` 1f52d158017890d8d24f6c63705207dc0d7b7344 (OWED rev 81, written 11:33 AM MT, one commit over rev 80 49502e2e0964a8dbb615549a0a112ad75e98a3d5; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 11:36 AM MT).
+- COUNTS (MEASURED by the script that writes the file): 785 open rows of 1,202 ids; 2 new (O1201, O1202); 0 closed; 6 rows under another wait than in rev 80.
+- BY WAIT (MEASURED, the same script): the lead 331, nothing 201, another owner 139, not owed 49, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- THE LARGER TRIAL, MEASURED by ancestry at the fetch of 11:29 AM MT: `trial/t39` 0592589f is on origin; all 40 revs of the lead's list of 10:30 AM MT are under it; 36 finals on the gates' main as the owners' reports have them are under it (named in row O1201), among them my rev 78 806afab2 and the parts' merge a439cdc4, the scene's union bf0afbc4 (it carries the fill of a wall's legal ground: row O1121 settled) and ELITES 25 4c0967e2. Not under it: `agent/scene-t39` 470feb3f, DV39 9095c896, J2's whole mend bca05eb2. The trial's tree is not read and nothing of it is run by me; no branch of mine merges it.
+- STATED BY OWNERS, laid, not measured by me: F's union has a whole run, 893 of 893 files (O1083); D's final on its scratch union: 915 files, 2 failed, each with its cause (O1173); J2's whole mend of the Runner: 897 of 897 files (O1186); V1's cure and `halt` handed in: 887 of 887 files (O1166); KIT 25 handed in: 887 of 887 files, one question (O1188); C2's nine stored rides equal on f267cd52 (O192).
+- MOVED (6): to the lead: O1083 (F), O1188 (Q8), O1166 (V1), O1173 (D), O1186 (J2), each from nothing; O1197 from the lead to another owner (the ground's bounds are F's own, by F).
+- NEW (2): O1201 the lead (the larger trial on origin, its whole run and landing); O1202 Q6, on the lead (marks under ice and under a field effect, measured on stills, the rev after the trial).
+- UPDATED IN PLACE: O1084, O1083, O1121, O1197, O192, O1127, O1188, O1147, O1166, O1173, O1186, O1175, and by their subjects alone O1196, O1139, O1181.
+- PICKS (0). No test, no tsc and no build were run for this rev: it moves `work/OWED.md` alone.
+- NOT DONE: BUILD-53 to BUILD-56 and addenda 024, 025 are not on main (row O1190). D's section D UNDER 1 is not read (by its subject on row O1196). Section 2.4 has no column for the trial. Three heads are read by their subjects alone.
+- NOT LINES I HOLD: the owners' mails to the lead and the lead's rulings to owners but as their reports quote them; the trial's whole run; no sheet, take or still is looked at by me.
+
 ## OWED rev 80, PUSHED, NOT HANDED IN: section 2.4 made anew on the gates' main; D2's mail and four reports laid (Dec 4, 2026, 11:15 AM MT)
 
 - `agent/phase2-map` 49502e2e0964a8dbb615549a0a112ad75e98a3d5 (OWED rev 80, written 11:12 AM MT, one commit over rev 79 47b03fb6fe79b35eea0173a3d54ade5d4c132443; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 11:15 AM MT). Rev 78 stays my hand-in (10:44 AM MT); whether the lead took it is in no line I hold.
