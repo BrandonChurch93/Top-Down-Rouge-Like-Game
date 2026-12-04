@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 4, 2026, 4:44 AM MT: T38 landed; main 20f1bbd5 merged; the whole run on the union; handed in for t39
+## Dec 4, 2026, 4:42 AM MT: T38 landed; main 20f1bbd5 merged; the whole run on the union; handed in for t39
 
 THE LEAD, 4:10 AM MT: T38 is landed, main 20f1bbd537436b05142e0382ac900c2ad0f3337e (it holds PACKS 3b488c61:
 MEASURED by ancestry); "A hand-in is a full sha in its owner's own mail, with a whole run on a union with THIS
