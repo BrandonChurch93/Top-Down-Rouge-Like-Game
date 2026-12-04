@@ -78,7 +78,13 @@
     875,
     620
    ],
-   "pieceFromX": 1100
+   "pieceFromX": 1100,
+   "chinMask": {
+    "belowY": 300,
+    "openPx": 32,
+    "rimPx": 5,
+    "note": "the icicles off the chin are not in MU6-1 (the lead, 1:01 PM MT): below row belowY of the frost alone, what an opening by a disc of openPx radius does not keep is taken off; the new border takes the colour of the piece's own blue line, rimPx wide. Told by eye on a grid at 300 percent."
+   }
   }
  },
  "offer": "take 2",

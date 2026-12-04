@@ -1,9 +1,9 @@
 {
  "what": "The Destrier, frost rank 1 LOOK on the gallop and the halt beside the approved MU6-1",
- "title": "THE DESTRIER, FROST RANK 1 (MU6-1): A LOOK, NOTHING CUT. The frost on the nose as a layer over the horse key, on land 1's palest and darkest floor",
+ "title": "THE DESTRIER, FROST RANK 1 (MU6-1): A LOOK, NOTHING CUT. Take 2, the icicles off the chin taken off by a mask, as a layer over the horse key on land 1's palest and darkest floor",
  "mu6": "APPROVED MU6-1, shown on a plain green (the picture has no ground of its own). The breath's cloud is the effects' painter's, not this layer",
  "mu6Small": "MU6-1 brought to the upright phone's size ({px} px = 1 L) on the darkest spot, at 100 and 300 percent",
- "piece": "THE OFFER ({take}, gpt_image_2_6_flare): the head with the frost, and the frost alone, which is the layer",
+ "piece": "THE TAKE AS IT CAME ({take}, gpt_image_2_6_flare): the head with the frost, and the frost alone",
  "cell": "{window}, {px} px = 1 L, {key}: the nose over {which} spot of the nine patches ({floor})",
  "cols": [
   "100 percent, frost on",
@@ -16,15 +16,17 @@
  "faults": [
   "MY FAULTS ON THE OFFER, by the kinds of kit/FAULTS.md:",
   "1. ONE THING READS AS ANOTHER: at 100 percent the frost is a pale blue dot of the size measured above; its crystals and icicles are a pixel or less and are gone. Alone it reads as a pale nose or a steel cap on the muzzle, not as cold. In MU6-1 at the same size the frost alone is no clearer: there the cloud of breath tells the cold, and that is the effects' painter's.",
-  "2. DOES NOT MATCH THE APPROVED PICTURE: MU6-1's frost is rougher, with dark flecks and the brown of the nose showing through, short crystals all round and none long; the offer is cleaner and whiter, has a thin blue line where MU6-1 has ink, and hangs three icicles from the chin that MU6-1 does not have. Its size on the nose matches (the box above).",
+  "2. DOES NOT MATCH THE APPROVED PICTURE: MU6-1's frost is rougher, with dark flecks and the brown of the nose showing through; the offer is cleaner and whiter and has a thin blue line where MU6-1 has ink. The three icicles off the chin are off by the mask. Its size on the nose matches (the box above). A small red-brown fleck low on the lips is the take's own; it is under a pixel at the game's size.",
   "3. VISIBLE SEAM OR EDGE: the layer lies over the horse's edge, so at the nose the rig's white rim is broken by the frost; on the palest paving the frost is only a little lighter than the stone and the nose's outline is weakest just there. A cut would lay the edge round horse and frost as one shape.",
   "4. FLAT OR PLASTIC MATERIAL: at 300 percent the frost is two flat tones of pale blue with one dark dot for the nostril; nothing glints, so it does not look like ice in the light.",
   "5. FLICKER OR POP (a still cannot show it): the layer is one picture moved and turned with each key's nose, and the eye and the nostril were marked by eye on two keys only; where a mark is a pixel off, the frost will jump on the nod between keys.",
-  "6. EMPTY OR UNFINISHED AREA: only gallop-1 and halt-1 carry it here; the other four gallop keys, halt-2 and the two rearing keys do not, and the horns, the beard and the crown of ranks 2 and 3 are not begun."
+  "6. EMPTY OR UNFINISHED AREA: only gallop-1 and halt-1 carry it here; the other four gallop keys, halt-2 and the two rearing keys do not, and the horns, the beard and the crown of ranks 2 and 3 are not begun.",
+  "7. THE MASK, looked for at 300 percent in every cell: not seen. At the take's own size (the pair on the left) the chin's border is smoother than the crystals beside it and two pale streaks of the icicles' roots stay inside it."
  ],
- "asks": "FOR THE LOOK ONLY: nothing is cut into keys/, part.json or the rig, and the game draws none of it. Two takes made, both gpt_image_2_6_flare, none kept as a key.",
+ "asks": "FOR THE LOOK ONLY: nothing is cut into keys/, part.json or the rig, and the game draws none of it. Two takes made, both gpt_image_2_6_flare, none kept as a key; no take for the mask.",
  "mu6Head": "MU6-1, the head at 200 percent of the picture",
  "other": "SET ASIDE ({take}, gpt_image_2_6_flare): reads as a spiked ball; its frost is grey at the game's size",
  "beside": "{take} BESIDE THE OFFER, upright phone, the head at 300 percent: frost off, {take}, {offer}",
- "besideCell": "{key}, {which} spot"
+ "besideCell": "{key}, {which} spot",
+ "masked": "THE LAYER: the frost alone as it came, and after the mask (the icicles off the chin are not in MU6-1: ruled Dec 4, 2026, 1:01 PM MT). MEASURED on the two: {n} pixels taken off, the lowest paint goes from row {a} to row {b} of the piece; {r} pixels of the new border take the colour of the piece's own blue line"
 }

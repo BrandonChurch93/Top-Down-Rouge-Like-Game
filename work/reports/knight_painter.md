@@ -1,5 +1,18 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 1:05 PM MT: FROST 2, THE ICICLES OFF THE CHIN TAKEN OFF BY A MASK (the lead's mail of 1:01 PM: `RULED: Q1 take 2, yes. Q2 one edge round horse and frost, yes: the rig's white rim is never broken by a layer. Q3 yes: MU6-1's size stays ... ONE THING BEFORE THE CUT ... the three icicles off the chin are not in the approved MU6-1 and come off by the script's mask, no new take; the cleaner, whiter ice stays unless the mask shows at 300 percent, then say so`)
+
+Start: 1:01 PM MT. Written at 1:05 PM MT; about 4 working minutes. Takes: none (frost takes stay 2).
+
+- `assets-src/mount-destrier/frost-look.py`, marks `frost-marks.json` (`chinMask` of take 2): below row 300 of the frost alone, what an opening by a disc of 32 px does not keep and hangs down is taken off; the new border takes the colour of the piece's own blue line. The tool's file is untouched; the masked piece is written to a thrown-away folder only. NOTHING CUT.
+- MEASURED on the piece before and after (the script stops with NOT PROVEN if the mask takes nothing off): 4,129 pixels taken off, the lowest paint from row 428 to row 366 of the piece, 738 pixels of border coloured.
+- MEASURED on the stills, anew: each of the 12 stills with the frost is not equal pixel for pixel to its still without; the offer's box is now 10 to 12 px by 13 to 17 px (0.12 by 0.16 to 0.18 L; MU6-1 0.12 by 0.19 L, STATED by eye); paint 1.0 to 1.5 times as light as the palest spot, 1.9 to 2.5 times the darkest.
+- THE BOX'S MIDDLE now lies up to 1.8 px from the nostril's place (it was 1.1): the chin is shorter, so the box's middle moved up; the frost's hole still lies on the nostril. FOR THE CUT'S TEST: hold the frost's hole at the nostril's place on every key, not the box's middle.
+- DOES THE MASK SHOW AT 300 PERCENT: looked for in all eight cells and the four of take 1 beside it: NOT SEEN. At the take's own size (the pair on the sheet's left) the chin's border is smoother than the crystals beside it and two pale streaks of the icicles' roots stay inside.
+- THE SHEET: `assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 LOOK on the gallop and the halt beside the approved MU6-1 - 4730x4355.jpg` (2,948,258 B, JPEG quality 84: at 92 it was over 3,000,000 B); the sheet of FROST 1 is replaced by it.
+- RULED and written down for the cut (a round after the next landing, red first): take 2; ONE EDGE round horse and frost; MU6-1's size, nothing enlarged; the ten horse keys, then ranks 2 and 3 once rank 1 is seen in the game; no take before the landing mail.
+- NOT DONE: the cut; a small red-brown fleck low on the lips of take 2 stays (under a pixel at the game's size).
+
 ## Dec 4, 2026, 12:53 PM MT: FROST 1, A LOOK SHEET OF MU6-1'S FROST ON THE DESTRIER'S NOSE (the lead's mail of 11:18 AM, answer (3): `Start with a LOOK SHEET only ... rank 1 (MU6-1) on the gallop and the halt at the game's size on land 1's palest and darkest floor, wide and upright phone, at 100 and 300 percent, beside the approved MU6-1; your own list of faults on it; takes under your tripwire and counted. Nothing cut before I have looked`)
 
 Start: 12:38 PM MT (after MUZZLE 2 was mailed). Written at 12:53 PM MT; about 15 working minutes. Takes: 2, both `gpt_image_2_6_flare` named in the call (12:39 and 12:45 PM MT); none kept as a key; the tripwire of 12 with none kept is not touched.

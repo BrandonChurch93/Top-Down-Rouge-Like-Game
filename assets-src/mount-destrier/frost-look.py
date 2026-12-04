@@ -64,6 +64,38 @@ for tname, t in marks['takes'].items():
     box = (t['pieceFromX'] + int(xs.min()), int(ys.min()), t['pieceFromX'] + int(xs.max()) + 1, int(ys.max()) + 1)
     piece = take.crop(box)
     pa = np.array(piece)
+    whole = piece
+    cut_off = None
+    if 'chinMask' in t:
+        # the icicles off the chin come off (the lead's mail of Dec 4, 2026, 1:01 PM MT): no new take, a mask
+        cm = t['chinMask']
+        body = pa[..., 3] > 128
+        yy, xx = np.ogrid[-cm['openPx']:cm['openPx'] + 1, -cm['openPx']:cm['openPx'] + 1]
+        disc = xx ** 2 + yy ** 2 <= cm['openPx'] ** 2
+        kept = ndimage.binary_opening(body, structure=disc)
+        rows = np.arange(pa.shape[0])[:, None] >= cm['belowY']
+        off = (pa[..., 3] > 0) & ~ndimage.binary_dilation(kept, iterations=2) & rows
+        # only what hangs below: a part of `off` that reaches the piece's lower border region, not a crystal at the side
+        lab, n = ndimage.label(off)
+        low = body.nonzero()[0].max()
+        hang = np.zeros_like(off)
+        for i in range(1, n + 1):
+            part_ = lab == i
+            ys_ = part_.nonzero()[0]
+            if ys_.max() >= cm['belowY'] + (low - cm['belowY']) * 0.35 and part_.sum() >= 150:
+                hang |= part_
+        # the piece's own line: the middle colour of its paint within rimPx of the empty ground
+        rim_zone = body & ~ndimage.binary_erosion(body, iterations=cm['rimPx'])
+        rim_rgb = np.median(pa[rim_zone][:, :3], axis=0)
+        pa = pa.copy()
+        pa[hang] = 0
+        new_rim = (pa[..., 3] > 128) & ndimage.binary_dilation(hang, iterations=cm['rimPx'])
+        pa[new_rim, :3] = rim_rgb
+        piece = Image.fromarray(pa, 'RGBA')
+        cut_off = dict(pixelsTakenOff=int(hang.sum()), parts=int(ndimage.label(hang)[1]), lowestPaintBefore=int(low),
+                       lowestPaintAfter=int((pa[..., 3] > 128).nonzero()[0].max()), rimRgb=[int(v) for v in rim_rgb], rimPixelsPainted=int(new_rim.sum()))
+        if not cut_off['pixelsTakenOff'] or np.array_equal(np.array(whole), pa):
+            sys.exit(f'NOT PROVEN: the mask takes nothing off {tname}')
     solid = pa[..., 3] > 128
     # the frost's hole: where the piece is open inside (the key's own nostril shows through), else its largest
     # dark blot away from the rim
@@ -80,7 +112,7 @@ for tname, t in marks['takes'].items():
     vec = (left_hole[0] - t['eye'][0], left_hole[1] - t['eye'][1])
     path = os.path.join(tmp, tname.replace(' ', '-') + '.png')
     piece.save(path)
-    TAKES[tname] = dict(path=path, hole=(hx, hy), len=math.hypot(*vec), ang=math.atan2(vec[1], vec[0]), take=take, box=box, kind=kind, left=left_hole)
+    TAKES[tname] = dict(path=path, hole=(hx, hy), len=math.hypot(*vec), ang=math.atan2(vec[1], vec[0]), take=take, box=box, kind=kind, left=left_hole, whole=whole, piece=piece, mask=cut_off)
 
 
 def frost_for(key, tname):
@@ -125,7 +157,7 @@ def lin(rgb):
 PW, PH = marks['patchL']
 res = {'note': 'MADE BY assets-src/mount-destrier/frost-look.py. A LOOK: nothing of it is cut into the keys, part.json, the rig or the game.',
        'takes': {n: {'file': marks['takes'][n]['file'], 'model': 'gpt_image_2_6_flare', 'pieceBox': list(T['box']), 'pieceHole': [round(v, 1) for v in T['hole']],
-                     'hole': T['kind'], 'headHole': [round(v, 1) for v in T['left']], 'eyeToHolePx': round(T['len'], 1)} for n, T in TAKES.items()},
+                     'hole': T['kind'], 'chinMask': T['mask'], 'headHole': [round(v, 1) for v in T['left']], 'eyeToHolePx': round(T['len'], 1)} for n, T in TAKES.items()},
        'offer': marks['offer'], 'keys': {}, 'stills': []}
 
 
@@ -313,8 +345,18 @@ fb = [v * k for v in marks['mu6']['frostBox']]
 ox, oy = dark_want[0] - nx * k, dark_want[1] - ny * k
 mu_box = small_arr[int(round(oy + fb[1])):int(round(oy + fb[3])), int(round(ox + fb[0])):int(round(ox + fb[2]))]
 res['mu6']['atThePhonesSize'] = dict(boxPx=[mu_box.shape[1], mu_box.shape[0]], lighterHalfRgb=lighter_half(mu_box), floor=dark_row['floor'])
+def on_green(im):
+    g = Image.new('RGBA', im.size, tuple(marks['plainRgb']) + (255,)); g.alpha_composite(im)
+    return g.convert('RGB')
+
+
+OT = TAKES[marks['offer']]
+if not OT['mask']:
+    sys.exit('NOT PROVEN: the offer carries no mask')
 left = [(texts['mu6'], [mu_show]), (texts['mu6Head'], [mu_head]), (texts['mu6Small'].format(px=num(ppx)), [small, small_head]),
-        (texts['piece'].format(take=marks['offer']), [shown(marks['offer'])]), (texts['other'].format(take=marks['beside']), [shown(marks['beside'])])]
+        (texts['piece'].format(take=marks['offer']), [shown(marks['offer'])]),
+        (texts['masked'].format(n=OT['mask']['pixelsTakenOff'], a=OT['mask']['lowestPaintBefore'], b=OT['mask']['lowestPaintAfter'], r=OT['mask']['rimPixelsPainted']), [on_green(OT['whole']), on_green(OT['piece'])]),
+        (texts['other'].format(take=marks['beside']), [shown(marks['beside'])])]
 
 W = PAD + LEFT + GAP + max(col_w * 2 + GAP, sum(s_.width for s_ in side) + PAD * (len(side) - 1)) + PAD
 sts = [r for r in res['stills'] if r['take'] == marks['offer']]
