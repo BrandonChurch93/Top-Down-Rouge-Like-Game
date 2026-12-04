@@ -16,6 +16,7 @@ import { FLAG } from '../../../src/world/index';
 import { CAPE, FLASH_LINE, FLECK_FRAME, SAFETY_RING, SEGMENT_FRAME, auraLight, dyeToward, flecksAt, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook, Proof, RiderPlan } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own. These tests read
 // the rig's carried file and two manifests and ride no loop.
@@ -346,7 +347,7 @@ describe('the gold after a rise, part (c): the rising flecks', () => {
 });
 
 describe('the gold after a rise: what the pack is asked to hold', () => {
-  const part = (name: string): { frames: { name: string; file: string; from: string }[] } => JSON.parse(readFileSync(`assets-src/${name}/part.json`, 'utf8'));
+  const part = (name: string): { frames: { name: string; file: string; from: string; anchor: [number, number] }[] } => JSON.parse(readFileSync(`assets-src/${name}/part.json`, 'utf8'));
   const mount = part('mount-destrier'), knight = part('rider');
 
   it('names a rim frame for every key of the rider and of the mount, from the key\'s own original', () => {
@@ -368,5 +369,22 @@ describe('the gold after a rise: what the pack is asked to hold', () => {
     const theirs = JSON.parse(readFileSync('assets-src/fx-rings/pieces/index.json', 'utf8')) as { sheet: string };
     const from = mount.frames.find((f) => `mount-destrier/${f.name}` === SEGMENT_FRAME)!.from;
     expect(readFileSync(`assets-src/mount-destrier/${from}`).equals(readFileSync(`assets-src/fx-rings/${theirs.sheet}`))).toBe(true);
+  });
+
+  // MEASURED on the sheet's own still, Dec 4, 2026, 4:26 AM MT: the effects' dash is a bow, and anchored at the
+  // middle of its box its stroke lay outside the ring's line, the ring 243 px across where 3 L are 240 px.
+  it('is anchored on its own stroke: in the column of its middle the segment\'s paint lies half before and half behind its anchor, so the ring is as wide on the picture as the plan says', () => {
+    const seg = mount.frames.find((f) => `mount-destrier/${f.name}` === SEGMENT_FRAME)!;
+    const img = decodePng(readFileSync(`assets-src/mount-destrier/${seg.file}`)) as { width: number; height: number; data: Uint8Array };
+    const col = Math.floor(seg.anchor[0]);
+    let sum = 0, weight = 0;
+    for (let y = 0; y < img.height; y++) {
+      const a = img.data[(y * img.width + col) * 4 + 3];
+      sum += a * (y + HALF);
+      weight += a;
+    }
+    expect(weight).toBeGreaterThan(0);
+    expect(Math.abs(sum / weight - seg.anchor[1])).toBeLessThanOrEqual(HALF);
+    expect(Math.abs(img.width * HALF - seg.anchor[0])).toBeLessThanOrEqual(HALF);
   });
 });

@@ -588,7 +588,7 @@
       "file": "aura/segment.png",
       "anchor": [
         104.5,
-        27.0
+        32.02
       ],
       "from": "original/t1_rings.png"
     },
@@ -597,7 +597,7 @@
       "file": "aura/fleck.png",
       "anchor": [
         71.0,
-        71.0
+        70.49
       ],
       "from": "original/t1_rings.png"
     }

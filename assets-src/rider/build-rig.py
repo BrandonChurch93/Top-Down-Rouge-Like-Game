@@ -197,7 +197,7 @@ AURA_PIECES = (('aura-segment', 'dash', 'segment'), ('aura-fleck', 'spark', 'fle
 def aura_pieces(px_per_l):
     """The ring's segment and the fleck of the safety after a rise, from the effects' kept pieces (read, never
     written): each trimmed to its paint and scaled from the effects' pixels a L to the mount's. Answers the frames
-    [(name, file, anchor)], each anchored at its own middle."""
+    [(name, file, anchor)], each anchored at its middle across and, in that column, on the middle of its own paint."""
     theirs = json.load(open(os.path.join(FX_RINGS, 'pieces', 'index.json')))
     part = json.load(open(os.path.join(FX_RINGS, 'part.json')))
     src, dst = os.path.join(FX_RINGS, AURA_SHEET), os.path.join(MOUNT, AURA_SHEET)
@@ -214,7 +214,12 @@ def aura_pieces(px_per_l):
         ys, xs = np.nonzero(im[..., 3])
         cut_ = scaled(im[ys.min():ys.max() + 1, xs.min():xs.max() + 1], factor)
         save(cut_, MOUNT, 'aura', f'{file}.png')
-        out.append((name, f'aura/{file}.png', [round(cut_.shape[1] / 2, 2), round(cut_.shape[0] / 2, 2)]))
+        # Across, the middle of the piece. Along its height, the middle of its own paint in that column: the effects'
+        # dash is a bow, and anchored at the middle of its box its stroke lay outside the ring's line (MEASURED on
+        # the proof sheet's still, Dec 4, 2026: 243 px across where 3 L are 240 px).
+        mid = cut_.shape[1] // 2
+        col = cut_[:, mid, 3].astype(float)
+        out.append((name, f'aura/{file}.png', [round(cut_.shape[1] / 2, 2), round(float((col * (np.arange(len(col)) + 0.5)).sum() / col.sum()), 2)]))
     return out
 
 
