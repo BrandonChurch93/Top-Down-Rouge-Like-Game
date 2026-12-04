@@ -131,19 +131,20 @@ try {
       const within = typeof a.within === 'string' ? Number(a.within) : 240;
       const only = typeof a.part === 'string' ? a.part : null;
       const starter = typeof a.starter === 'string' ? a.starter : 'longbow';
-      // the cap row of the window (LR515: the judged windows' rows), which the page hands the painter with the
-      // height until the scene hands both
+      // the cap row of the window (LR515: the judged windows' rows), which the page hands a strip's sink with the
+      // width and the height; in the level the scene's own sink says height and row since T34's main (R77), and
+      // the page hands nothing there (its runs are all of the row `computer`, and the level names no veteran)
       const capRow = name === 'wide' ? 'computer' : name === 'ipad' ? 'ipad' : 'phone';
-      const hands = { heightPx: height, capRow };
+      const win = { widthPx: width, heightPx: height, capRow };
       await page.evaluate(([s, st, r]) => { window.bodiesDev.ride(r); window.bodiesDev.startRun('computer', s, true, st); }, [seed, starter, MEET ? 'meet' : 'round']);
-      await page.evaluate(([sec, h]) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on', h); }, [from, hands]);
+      await page.evaluate((sec) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, from);
       // a few ticks into its Freeze, so that the still is of ice that stands
       const INTO = 6;
       const found = await page.evaluate(([w, i, p]) => window.bodiesDev.rideToFrozen(w, i, p ?? undefined), [within, INTO, only]);
       if (!found) { failed = true; console.error(`bodies still: ${name}: the rules froze no painted body${only ? ` of ${only}` : ''} well inside the view within ${within} s of second ${from} (starter ${starter})`); }
       else {
         for (const mode of ['on', 'off']) {
-          const shot = await page.evaluate(([m, id, h]) => { window.bodiesDev.paint('on', h); window.bodiesDev.show(0); const at = window.bodiesDev.where(id); window.bodiesDev.paint(m, h); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on', h); return { url, laid, at }; }, [mode, found.id, hands]);
+          const shot = await page.evaluate(([m, id]) => { window.bodiesDev.paint('on'); window.bodiesDev.show(0); const at = window.bodiesDev.where(id); window.bodiesDev.paint(m); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); return { url, laid, at }; }, [mode, found.id]);
           const file = `${OUT}/frozen-${name}-${mode}.${STILL_KIND}`;
           frozen.push({ file, window: name, width, height, capRow, seed, starter, rider: MEET ? 'meet' : 'round', keptAlive: true, tick: found.tick, clockS: found.clockS, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, frozenUntilTick: found.until, frozenInView: found.frozenInView, at: shot.at, pxPerL: found.pxPerL, laid: shot.laid, sha256: save(file, shot.url) });
         }
@@ -158,7 +159,7 @@ try {
         const walk = clips.moveStarts.length > 1 ? clips.moveStarts[1] / 2 : clips.move / 2;
         const moments = [{ walk }, { walk, frozen: true }, { hit: 0, frozen: true }, { hit: 0 }, { hit: 0, flashing: 'reduced' }, { hit: 0, flashing: 'off' }];
         for (const zoom of [1, 4]) {
-          const st = await page.evaluate(([m, px, z, g, b, w]) => window.bodiesDev.strip(m, px, z, g, 1, b, false, w), [moments, pxPerL, zoom, GROUND, part, { widthPx: width, ...hands }]);
+          const st = await page.evaluate(([m, px, z, g, b, w]) => window.bodiesDev.strip(m, px, z, g, 1, b, false, w), [moments, pxPerL, zoom, GROUND, part, win]);
           const file = `${OUT}/strip-${name}-${short}-ice-${zoom}x.${STILL_KIND}`;
           frozen.push({ file, window: name, body: id, part, elite, width: st.width, height: st.height, pxPerL, zoom, strip: 'ice', moments, frames: st.frames, shapes: st.shapes, sha256: save(file, st.url) });
         }
@@ -166,7 +167,7 @@ try {
         // the veteran ring: as the window hands itself after the ruling (width, height, row), and by the width
         // alone as before it (the letter of LR202)
         const vet = [{ walk }, { walk: walk + clips.move / 2 }];
-        for (const [label, w] of [['ruled', { widthPx: width, ...hands }], ['letter', width]]) {
+        for (const [label, w] of [['ruled', win], ['letter', width]]) {
           for (const zoom of [1, 4]) {
             const st = await page.evaluate(([m, px, z, g, b, ww]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, ww), [vet, pxPerL, zoom, GROUND, part, w]);
             const file = `${OUT}/strip-${name}-${short}-ring-${label}-${zoom}x.${STILL_KIND}`;
