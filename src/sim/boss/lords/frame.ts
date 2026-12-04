@@ -754,6 +754,9 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     enemyId: body.id,
     stage: 'warning',
     warningUntil: own.until,
+    // The contract's key (BossFight.clearAt; ENEMIES-lords.md l.26, "At 1.0 s into the warning, apply the
+    // shared field clearing"): the tick the bag clears the field on, told here once and never moved.
+    clearAt: own.clearAt,
     ring,
     open: false,
     openUntil: 0,
