@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 85, PUSHED, not handed in: BUILD-53 and BUILD-54 laid from the files of main (Dec 4, 2026, 1:06 PM MT)
+
+- `agent/phase2-map` 0bc6490e384c40070f0bf1c64b2d0e308f6acb5e (OWED rev 85, written 1:01 PM MT, one commit over rev 84 ad524ddd98454e4b631580218258cc9edc73f167). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:06 PM MT). No fetch and no mail since rev 84.
+- COUNTS (MEASURED by the script that writes the file): 802 open rows of 1,219 ids; 8 new (O1212 to O1219); 0 closed; 15 rows of rev 84 changed; 0 rows under another wait than in rev 84.
+- BY WAIT (MEASURED, the same script): the lead 327, nothing 220, another owner 141, not owed 49, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- BUILD-53 LAID FROM THE FILE (`work/manager/BUILD-53.md` on main 204ce03a, the lead's order of 3:40 AM MT, Dec 4: "lay their rows from the files, not from my words"): the file's own words are quoted into 14 rows that stood (O106, O1071, O1114, O1116, O1119, O1127, O1138, O1155, O1163, O1166, O1168, O1169, O1180, O1195); 7 rows are new for asks no row held (O1212 the takes by speed class, O1213 the gate's stand-in line, O1214 the briefs' stop at twelve takes, O1215 the table of land 1's stand-ins, O1216 the crystals' three outcomes with their sheet, strip and frame time, O1217 a Freeze drawn under ground, O1218 the Licences row). O1190 lists each point with its row.
+- BUILD-54 LAID FROM THE FILE: one new row, O1219, under the lead (the status lines), which holds the file whole.
+- PICK (the standing order: "A line you cannot place is UNKNOWN, never guessed"): a point of a BUILD file with no owner named in it stands under "no owner named" and waits on the lead (O1217); its gate is "none named by the manager".
+- STATED, not checked by me: where BUILD-55 changes a word of BUILD-53 (its point on a loop that throws), the row still holds BUILD-53's word alone until rev 86.
+- NOT DONE: the rows of BUILD-55 (read whole), BUILD-56 (read whole), BUILD-57, addenda 024 and 025 and update 25, from the files on main; the 16 reports of other owners that moved in the fetch of 12:42 PM MT, not read; the lead's mails 44 and 44B on main, not read; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 84, PUSHED, not handed in: main 204ce03a merged; three mails laid; rev 83 handed in at 12:41 PM MT and taken (Dec 4, 2026, 12:57 PM MT)
 
 - `agent/phase2-map` ad524ddd98454e4b631580218258cc9edc73f167 (OWED rev 84, written 12:53 PM MT, one commit over the merge a6697179b29e8b3c54887dca15925401b9d0ce45 of main 204ce03a791ecdf6fc3830205048a1d4bcc484a0 into rev 83 37050b17b7e9468939a4570f82aa7912cf0d1a9b). `agent/parts` holds that main by the merge 84923899f434aeac95e6bba30097370049de4501. Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 12:57 PM MT).
