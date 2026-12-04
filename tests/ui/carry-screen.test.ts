@@ -8,7 +8,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
-import { gather, listMoments, momentOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
+import { gather, heldBack, listMoments, momentOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const list = carry as unknown as { families: string[]; textSizes: number[] };
@@ -38,6 +38,20 @@ describe('a screen carried by its folder alone', () => {
       expect(screenNames().filter((n: string) => n.startsWith(`${l.screen}/`)).sort(), l.screen).toEqual(told.map((f) => `${l.screen}/${f}`).sort());
     }
     expect(Object.keys(screenSums()).sort()).toEqual([...screenNames()].sort());
+  });
+  it('a moment held back is named with its reason, is a moment of no list, and has no copy', () => {
+    const held = (carry as unknown as { heldBack?: Record<string, Record<string, string>> }).heldBack ?? {};
+    for (const [screen, moments] of Object.entries(held)) {
+      const l = lists.find((x) => x.screen === screen);
+      expect(l, `${screen}: a held-back moment is of a screen carried by its folder`).toBeDefined();
+      expect(heldBack(screen).sort(), screen).toEqual(Object.keys(moments).sort());
+      for (const [moment, why] of Object.entries(moments)) {
+        expect(why.trim(), `${screen}/${moment}: why`).not.toBe('');
+        expect(listMoments(l!), `${screen}/${moment}`).not.toContain(moment);
+        expect(Object.keys(l!.files).filter((f) => momentOf(f) === moment), `${screen}/${moment}`).toEqual([]);
+      }
+    }
+    for (const l of lists) if (held[l.screen] === undefined) expect(heldBack(l.screen), l.screen).toEqual([]);
   });
   const source = lists.every((l) => existsSync(`${root}${l.source}`)) || existsSync(`${root}.git`);
   (source && lists.length > 0 ? it : it.skip)('every copy equals its source (skipped where neither research/ nor the commit is on hand)', () => {

@@ -23,6 +23,9 @@ import type { Kept } from '../../src/ui/binders/g2/account';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import type { LoadoutView } from '../../src/ui/binders/loadout';
 import { composed, makeCore, quietField } from './helpers';
+/** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
+const RIDING = ['hud', 'teach_captions'];
+
 
 /** The first land's code: the land of the first ride. */
 const LAND = LANDS_KEPT[0]!.code;
@@ -84,7 +87,7 @@ describe('the loan of a found weapon at Ride (exact-rules E1, E5; O341)', () => 
     const core = rideFirst();
     expect(core.state()!.meta.start.loan).toBeNull();
     core.step();
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
   });
 
   it('once bought, the lending level lends it no more: no loan, no banner, and the weapon is in the pool as an unlock', () => {
@@ -95,7 +98,7 @@ describe('the loan of a found weapon at Ride (exact-rules E1, E5; O341)', () => 
     expect(state.meta.start.poolUnlocks).toContain(LENT.weapon);
     expect(poolOf(state)).toContain(LENT.weapon);
     core.step();
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
   });
 
   it('Retry of the lending level lends it again (E5: "every later Ride on this reveal level lends it again")', () => {

@@ -11,8 +11,10 @@ import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunS
 import { redrawDim } from '../ui/binders/chest';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
-import { freshRunUi, runScreen } from '../ui/flow';
-import { layoutMoments } from '../ui/layouts';
+import { lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
+import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
+import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../ui/hud-top';
@@ -184,6 +186,12 @@ export interface Core {
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /**
+   * The device that last steered, as the ride's lesson draws it (game-plan/SCREENS-run.md l.889: "the icon of
+   * the device last used ... it changes at once when the player changes device"). The page tells it; until it
+   * has, the window's own touch says which (deviceNow).
+   */
+  setRideDevice(device: RideDevice): void;
+  /**
    * What is attached beside the window's own touch: a keyboard, a controller (game-plan/GAME-PLAN-settings.md
    * l.55, LR394). The Settings' Controls group is chosen by it when the group is next opened.
    */
@@ -250,6 +258,9 @@ export const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
 const SETTINGS_FIRST = 'group_sound';
 /** How a group's moment is named, and the end of the moment composed for it over a paused run (`group_save`, `save_from_pause`). */
 const GROUP = 'group_', FROM_PAUSE = '_from_pause';
+/** The screen of the lessons (src/ui/binders/teach_captions.ts) and the setting of the marks' palette (game-plan/GAME-PLAN-settings.md; SCREENS-run.md l.900). */
+const LESSONS = lessonScreens[0];
+const MARK_PALETTE = 'danger_mark_palette';
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
 const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
@@ -303,6 +314,17 @@ export function createCore(options: CoreOptions): Core {
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
+  /** The device the page told last (setRideDevice); null until it has told one. */
+  let deviceTold: RideDevice | null = null;
+  /**
+   * The text keys of the lessons this page has shown out. PICK (game-plan/SCREENS-run.md l.889, "shown once
+   * each at the first time its moment is reached"; l.907, "do not repeat once shown"; the save of
+   * src/app/save/ holds no field of the lessons yet, asked of its builder): kept with the page, as the
+   * settings are (src/app/store.ts), so a lesson is shown once a page and again on the next load.
+   */
+  const seenLessons = new Set<string>();
+  /** The lesson whose screen stood after the last step (lessonStands), to tell the step it is over. */
+  let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
   let carry = 0;
@@ -325,6 +347,53 @@ export function createCore(options: CoreOptions): Core {
   function optionsNow(): Required<PlayerOptions> {
     const word = store.reduceMotionWord();
     return { reduceMotion: word === 'on' || (word === 'auto' && deviceCalm), quickChests: store.quickChests() };
+  }
+
+  /**
+   * The device the ride's lesson draws. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last
+   * used", before any device has steered on this page): the touch in a window of touch, the keys in a window
+   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons wait for the
+   * mouse's steering (`mouse_control_mode`, off by the data and not built: src/app/game.ts).
+   */
+  const deviceNow = (): RideDevice => deviceTold ?? (win.touch ? 'touch' : 'keys');
+  /**
+   * What the lessons need beside the state (RunFacts.lesson), read when asked: the device, the palette of the
+   * marks (the first boss's lesson names red only on the data's own: l.900) and the files this window holds at
+   * this Text size, so a change of any of them shows at once. The first hand's lessons are not answered by a
+   * screen (src/ui/flow.ts, lessonStands), so whether that hand holds the tools' plate is not asked here.
+   */
+  function lessonFacts(): NonNullable<RunUiFacts['lesson']> {
+    return {
+      get device(): RideDevice { return deviceNow(); },
+      get paletteDefault(): boolean { return store.setting(MARK_PALETTE) === settingRow(MARK_PALETTE)?.default; },
+      holds: (moment) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),
+    };
+  }
+  /** A fresh run's own facts: the lessons' where the ride is ridden, none where it is played back. */
+  function runUi(): RunUiFacts {
+    const fresh: RunUiFacts = freshRunUi();
+    fresh.lessonsSeen = [...seenLessons];
+    if (!playback) fresh.lesson = lessonFacts();
+    return fresh;
+  }
+  /** The lesson whose screen the flow answers on a state: the one due, where no other screen stands over it. */
+  const lessonShown = (state: State): LessonNow | null => (runScreen(state, ui).id === LESSONS ? lessonStands(state, ui) : null);
+  /**
+   * After a step: a lesson that was shown and is due no longer was shown out, and is the account's (lessonsOver).
+   * PICK (l.907, "do not repeat once shown", names no Pause and no screen laid over a lesson): a lesson under
+   * Pause, or under another screen of the app, is covered, not shown out; it stands again when that is gone,
+   * and one that was never drawn (a window with no file of it, a banner over it for its whole time) is not marked.
+   */
+  function lessonStep(state: State): void {
+    if (ui.lesson === undefined || state.run.pause !== null) return;
+    const due = lessonStands(state, ui);
+    // Every lesson kept in lessonBefore stood on a file the window holds: each was drawn.
+    const over = lessonsOver(lessonBefore, due, () => true);
+    if (over.length > 0) {
+      for (const key of over) seenLessons.add(key);
+      ui.lessonsSeen = [...seenLessons];
+    }
+    lessonBefore = lessonShown(state) ?? (due === null || over.length > 0 ? null : lessonBefore);
   }
 
   /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
@@ -400,7 +469,8 @@ export function createCore(options: CoreOptions): Core {
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
-    ui = freshRunUi();
+    ui = runUi();
+    lessonBefore = lessonShown(sim.state);
     fixed = null;
     aside = false;
     held = [];
@@ -1115,6 +1185,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
     if (sim !== null) revealLoan(state);
+    if (sim !== null) lessonStep(state);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
@@ -1273,7 +1344,11 @@ export function createCore(options: CoreOptions): Core {
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
-    setPlayback(on) { playback = on; },
+    setPlayback(on) {
+      playback = on;
+      // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
+      if (on) { delete ui.lesson; lessonBefore = null; }
+    },
     press(body) { if (sim !== null) held.push(body); },
     away,
     contextLost() {
@@ -1305,6 +1380,7 @@ export function createCore(options: CoreOptions): Core {
       // The line stands on the Save group as it is shown outside a run (the one form composed with it).
       if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
+    setRideDevice(device) { deviceTold = device; },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback) return;
       ui.controllerLost = lost;

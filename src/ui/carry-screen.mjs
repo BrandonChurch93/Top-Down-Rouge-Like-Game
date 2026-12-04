@@ -16,6 +16,7 @@
 // carried and the build's is not, so a file the planning lays takes its place with no line changed. A build's
 // file whose moment's name does not hold "not_approved" stops the carry.
 // --to <folder> lays the copies and the lists under that folder (layouts/, carry/) and not under src/ui/.
+// A moment named in src/ui/layouts/CARRY.json's `heldBack` for the screen is not carried (heldBack below).
 // The carry reads its two sources and writes only its own copies and lists.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -150,6 +151,12 @@ export function carriedOf(screen, keep) {
   const built = offered.filter((name) => fromOf(name, planned, offered) === BUILT);
   return { names: [...planned, ...built].sort(), built, both, read: (name) => (built.includes(name) ? build.read(name) : planning.read(name)) };
 }
+/**
+ * The moments of a screen that are not carried yet, by the shared list's `heldBack` (src/ui/layouts/CARRY.json:
+ * each with why). A screen is carried by its folder alone, so a moment the build cannot show yet (a picture no
+ * kit holds, a state no screen answers) is named there and left in the source until its reason is gone.
+ */
+export const heldBack = (screen) => Object.keys(shared.heldBack?.[screen] ?? {});
 /** The folder the copies and the lists are laid under: src/ui/, or the one named after --to. */
 export function laidUnder(argv) {
   const at = argv.indexOf('--to');
@@ -167,7 +174,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const screen of screens) {
     if (screen in shared.screens) { console.error(`carry-screen: "${screen}" is a screen of src/ui/layouts/CARRY.json; it is carried by src/ui/carry-layouts.mjs.`); bad += 1; continue; }
     // The packs' own moments are not carried here: they stand under src/packs/layouts/ (src/packs/carry.mjs).
-    const source = carriedOf(screen, (name) => momentOf(name) !== null && !name.startsWith(PACKS_HEAD));
+    const held = heldBack(screen);
+    const source = carriedOf(screen, (name) => momentOf(name) !== null && !name.startsWith(PACKS_HEAD) && !held.includes(momentOf(name)));
     const layouts = source.names;
     if (layouts.length === 0) { console.error(`carry-screen: the source holds no layout of "${screen}".`); bad += 1; continue; }
     const unnamed = source.built.filter((name) => !momentOf(name).includes(NOT_APPROVED));
