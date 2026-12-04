@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 64, PUSHED, NOT HANDED IN: the fetch of 6:32 AM MT (Dec 4, 2026, 6:38 AM MT)
+
+- THE PUSH: `agent/phase2-map` 251c357e (OWED rev 64, written 6:35 AM MT on main 94be93b7, one commit over rev 63's c5706a89; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 63: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 701 open rows of 1,098 ids; none new; 0 closed; 1 row under another wait than in rev 63 (O1029, from not owed to nothing).
+- BY WAIT (MEASURED, the same script): the lead 243, nothing 209, another owner 141, Brandon 48, not owed 47, CONTRACT 4 8, the data 3, UNKNOWN 2 (O732, O1078), CONTRACT 3 0.
+- NO MAIL came to me since G3's of 6:27 AM MT.
+- O1029 LEAVES NOT OWED, on a subject alone: `agent/land-rules-78` 9daa2af4 builds the Fae Glamour's range asked of the copy's point (two files, the rule and its test: MEASURED by `git diff --name-only`) and names a ruling of the lead's of 6:12 AM MT. That ruling is not a line I hold; Decision 250 (e) had said nothing is built. The row says both; the lead may lay it back.
+- F'S SCENE 41, read whole (O918): the enemy's turn hold is read from the data by name on `agent/scene-turn-hold` 7b4d4479, over DV35's 37eecbdb, which is not on main (MEASURED by ancestry); it moves `src/data/MANIFEST.json` through DV35 (F). Its whole run alone is green (MEASURED by F). F says it is not part of its rev for t39; a hand-in is in no line I hold, so the row waits on the lead's taking.
+- Q3'S BLOCK WRITTEN ANEW (O1080): the reduced hit's strength is a look value of its own, apart from the contact shadow's, red first a second time, as the manager's BUILD-49 asked by Q3's word; the still for the manager sets the hit alone first. Its whole run is not yet measured, by the block's own line, so the row stays under nothing. The lines rev 63 quoted of the older block stand in the new one (MEASURED by script) but its heading.
+- BY SUBJECT ALONE: `agent/contract-t39` cce2da43 (O1056: a doc line on what a burst at a death carries, one file); `agent/capture-tw-rides` d6142293, a branch new at this fetch (O983, O996: the walls' trial's stored and judged rides made anew, one commit of twelve files over `trial/tw` bc913752).
+- UNKNOWN: what the manager's BUILD-47, BUILD-48 and BUILD-49 say (on no branch of origin: MEASURED by `git log --all` at the fetch of 6:32 AM MT).
+- NOT LINES I HOLD: the lead's mails and rulings of 6:12, 6:17 and 6:26 AM MT.
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 6:38 AM MT). No fetch since 6:32 AM MT.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 63, PUSHED, NOT HANDED IN: G3's mail, the fetches of 6:25 and 6:28 AM MT (Dec 4, 2026, 6:32 AM MT)
 
 - THE PUSH: `agent/phase2-map` c5706a89 (OWED rev 63, written 6:29 AM MT on main 94be93b7, one commit over rev 62's 1be901f1; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 62: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
