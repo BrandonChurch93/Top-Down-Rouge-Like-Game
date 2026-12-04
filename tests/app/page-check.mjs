@@ -1282,6 +1282,122 @@ try {
       await context.close();
     }
   }
+
+  // THE TOLD FACING SIDE (R101, the input `face`; game-plan/GAME-PLAN-systems.md l.93, D4; GAME-PLAN-settings.md
+  // l.49, l.51, l.279): on the built live page in the computer's window. By the mouse: Mouse control set to Face
+  // by clicks, then the pointer's side of the knight is told, taken away when the pointer leaves the window, and
+  // the mouse steers nothing (the keys do). By the controller: Right-stick facing turned on by a click, then the
+  // right stick's lean past the dead zone is told and its letting go takes it away. What is read is the rules'
+  // own: state.rider.faceTold and the ride's log. The dead zone and the distance are the data's.
+  if (only === null || only === 'face') {
+    const name = windows[0][0];
+    for (const by of ['mouse', 'stick']) {
+      const tag = `${name}: face by the ${by === 'mouse' ? 'mouse' : 'right stick'}`;
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      // The controller of this check: both sticks at rest, no button down; `aim` leans its right stick.
+      await page.addInitScript((there) => {
+        window.__aim = [0, 0];
+        const pad = { connected: true, get axes() { return [0, 0, window.__aim[0], window.__aim[1]]; }, buttons: Array.from({ length: 17 }, () => ({ pressed: false })) };
+        navigator.getGamepads = () => (there ? [pad] : []);
+      }, by === 'stick');
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      const middle = (id) => run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, id);
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      /** The ride as the rules hold it: the told side, the log's `face` and `steer` inputs, and where a point `ahead` L to the knight's right lies on the page. */
+      const ride = (ahead = 0) => run((ahead) => {
+        const g = window.game;
+        const s = g.state();
+        if (s === null) return null;
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const inputs = g.replay().inputs;
+        const faces = inputs.filter((i) => i.type === 'face');
+        return {
+          tick: s.clock.tick, told: s.rider.faceTold ?? null, faces: faces.length, last: faces.at(-1) ?? null, steers: inputs.filter((i) => i.type === 'steer').length, steer: { ...s.rider.steer },
+          at: { x: r.left + ((s.rider.pos.x + ahead - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((s.rider.pos.y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height },
+          reach: g.core.data.number('mouse_steer_full_L'), dead: g.core.data.number('gamepad_deadzone'), wait: g.core.data.stepHz,
+        };
+      }, ahead);
+      const stepped = async (steps) => { const from = (await ride())?.tick ?? 0; return until((to) => (window.game.state()?.clock.tick ?? 0) >= to, 20000, from + steps); };
+      const aim = (x, y) => run(([x, y]) => { window.__aim = [x, y]; }, [x, y]);
+
+      await page.goto(`${site.url}?mode=live&window=${name}`);
+      await run(async () => { await window.showcase.ready; });
+      if (by === 'stick') await until(() => window.game.core.ui().attached?.controller === true || window.game.controls().length > 0, 20000);
+      // The route, by clicks alone.
+      const route = [];
+      route.push(['settings', await click('settings')]);
+      await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
+      route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
+      if (by === 'mouse') {
+        await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
+        // Off, Steer, Face: two steps on.
+        for (const want of ['steer', 'face']) {
+          route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
+          await until((want) => String(window.game.core.store.setting('mouse_control_mode')) === want, 20000, want);
+        }
+      } else {
+        await until(() => window.game.controls().some((c) => c.id === 'setting:right_stick_facing' && c.enabled), 20000);
+        route.push(['setting:right_stick_facing', await click('setting:right_stick_facing')]);
+        await until(() => String(window.game.core.store.setting('right_stick_facing')) === 'on', 20000);
+      }
+      const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), stick: String(window.game.core.store.setting('right_stick_facing')) }));
+      route.push(['back', await click('back')]);
+      await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
+      route.push(['menu.title.ride', await click('menu.title.ride')]);
+      const riding = await until(() => window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+      say(route.every(([, went]) => went) && riding && (by === 'mouse' ? set.mode === 'face' && set.stick === 'off' : set.stick === 'on' && set.mode === 'off'),
+        `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
+
+      let r = await ride();
+      if (r === null || r.fault) { say(false, `${tag}: no ride to read: ${JSON.stringify(r)}`); await context.close(); continue; }
+      const tell = async (what, act) => { await act(); await stepped(r.wait); const now = await ride(); return { what, told: now.told, faces: now.faces, last: now.last, steers: now.steers }; };
+      if (by === 'mouse') {
+        const right = await tell('the pointer to his right', async () => { const at = (await ride(r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        const left = await tell('the pointer to his left', async () => { const at = (await ride(-r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        say(right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
+          `${tag}: the pointer ${r.reach} L to his right tells 1, to his left -1, each sent once: ${JSON.stringify({ right, left })}`);
+        say(left.steers === 0, `${tag}: the mouse steers nothing while Mouse control is Face (one mouse never has two jobs, D4): steer inputs ${left.steers}`);
+        if (stills) await page.screenshot({ path: `${out}/face--${name}--mouse--left.png` });
+        const gone = await tell('the pointer out of the window', () => run(() => { document.documentElement.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' })); }));
+        say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the pointer leaves the window: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
+        const back = await tell('the pointer back, to his right', async () => { const at = (await ride(r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        // On its way back it crosses him from the left, where it was: more than one telling may be logged.
+        say(back.told === 1 && back.last?.side === 1 && back.faces > gone.faces, `${tag}: the pointer back in the window tells again: ${JSON.stringify(back)}`);
+        // The keys steer while the pointer aims (BALANCE-feel.md l.282): he is steered to the left, the told side stays the pointer's.
+        await page.keyboard.down('a');
+        await stepped(r.wait);
+        const keyed = await ride();
+        await page.keyboard.up('a');
+        say(keyed.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: keyed.steer, told: keyed.told, faces: keyed.faces })}`);
+      } else {
+        const HALF = 2;
+        const inside = await tell('the right stick inside the dead zone', () => aim(r.dead / HALF, 0));
+        say(inside.told === null && inside.faces === 0, `${tag}: the right stick at ${r.dead / HALF}, inside the dead zone (${r.dead}): nothing told: ${JSON.stringify(inside)}`);
+        const right = await tell('the right stick to the right', () => aim(1, 0));
+        const left = await tell('the right stick to the left', () => aim(-1, 0));
+        say(right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
+          `${tag}: the right stick leaning right tells 1, left -1, each sent once: ${JSON.stringify({ right, left })}`);
+        if (stills) await page.screenshot({ path: `${out}/face--${name}--stick--left.png` });
+        const up = await tell('the right stick straight up', () => aim(0, -1));
+        say(up.told === -1 && up.faces === left.faces, `${tag}: the right stick straight up keeps the side that stood: ${JSON.stringify(up)}`);
+        const gone = await tell('the right stick let go', () => aim(0, 0));
+        say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the right stick let go: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
+        say(gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
+      }
+      say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
+  }
 } finally {
   await browser.close();
   await site.close();
