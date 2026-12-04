@@ -40,14 +40,18 @@ how many px were closed, 0 where the measure left no such hole.
 
 A THIRD THING IS DONE, to the tracks `SHORT_ROW` names and to no other, and it is a PICK too (the lead's yes of
 Dec 4, 2026, 4:46 AM MT, row O1019 of the list of what is owed, on the finding of KIT 20's sheet of the HUD's
-fills at a whole bar): a short outermost row is cut from the mask. Why: on bar.xp.track the measure's last row
-(as the file lies, its bottommost) ends far short of the row over it at both ends, where every other row of the
-well's corners steps in by a px or two; a whole fill laid in the mask ended in a step along its lower edge, one
-row deep. The row is cut whole, so the mask ends on the row over it, which is the measure's as it stands. The
-script cuts only where the named row is short at both ends against the row next toward the middle AND steps in
-farther there than the row of the other side steps in from its own neighbour; where it is not, the script stops
-and says so, so that a track whose picture changes is not cut by habit. `cut_px` says how many px were cut, 0
-for every track that is not named. What was not asked stays as drawn: no row of another track is cut.
+fills at a whole bar; and the lead's ruling of 5:33 AM MT the same day for bar.boss.track): a short outermost
+row is cut from the mask. Why: on bar.xp.track the measure's last row (as the file lies, its bottommost) ends
+far short of the row over it at both ends, where every other row of the well's corners steps in by a px or two;
+a whole fill laid in the mask ended in a step along its lower edge, one row deep. On bar.boss.track the
+measure's first row is a stub of a few px at the left end of the row under it: a fill laid in the mask carried
+a speck over its upper edge there. The row is cut whole, so the mask ends on the row next toward the middle,
+which is the measure's as it stands. The script cuts only where the named row stands out past the row next
+toward the middle at neither end AND steps in from it, both ends together, farther than the row of the other
+side steps in from its own neighbour; where it does not, the script stops and says so, so that a track whose
+picture changes is not cut by habit. `cut_px` says how many px were cut, 0 for every track that is not named.
+What was not asked stays as drawn: no row of another track is cut (bar.health.track's first row stands in a
+few px at each end and stays: the lead, the same mail, "a row, not a stub").
 
 Needs Pillow and numpy. Reads no clock and no random number: the same sources give the same bytes.
 """
@@ -62,7 +66,7 @@ MEASURE = 'research/round7/compose/compose.py'
 INDEX = 'wells.json'
 # The tracks a short outermost row is cut from, each with the row: `last`, the bottommost row of the well as the
 # measure reads the picture (lying down); `first`, the topmost. See the head, A THIRD THING.
-SHORT_ROW = {'bar.xp.track': 'last'}
+SHORT_ROW = {'bar.xp.track': 'last', 'bar.boss.track': 'first'}
 
 
 def sha256(b):
@@ -133,7 +137,7 @@ def read_well(Tool, name, row, picture):
             return int(xa.min() - xb.min()), int(xb.max() - xa.max())
 
         (left, right), (o_left, o_right) = steps(y, inner), steps(other, other_inner)
-        if not (left > o_left and right > o_right and left > 0 and right > 0):
+        if not (left >= 0 and right >= 0 and left + right > o_left + o_right):
             raise SystemExit(f'{name}: its {SHORT_ROW[name]} row steps in {left} and {right} px, the other side\'s {o_left} and {o_right}: it is not short, nothing is cut; take the name out of SHORT_ROW')
         cut = int(kept[y].sum())
         kept = kept.copy()
@@ -222,7 +226,7 @@ def main(argv):
             if f.endswith('.png') and f not in files: bad.append(f'{f} is a picture this script did not write')
     rows = json.loads(files[INDEX])['rows']
     for name, r in rows.items():
-        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (f', the record\'s {r["record_well"]}, {r["dropped_px"]} px dropped' if r['dropped_px'] else ', as the record\'s') + (f', {r["closed_px"]} px of holes one row deep closed' if r['closed_px'] else '') + (f', {r["cut_px"]} px of a short outermost row cut' if r['cut_px'] else ''))
+        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (', as the record\'s' if r['well'] == r['record_well'] else f', the record\'s {r["record_well"]}') + (f', {r["dropped_px"]} px dropped' if r['dropped_px'] else '') + (f', {r["closed_px"]} px of holes one row deep closed' if r['closed_px'] else '') + (f', {r["cut_px"]} px of a short outermost row cut' if r['cut_px'] else ''))
     for b in bad: print('FAULT', b)
     print(f'wells: {len(rows)} masks, measure {measure["file"]} l.{measure["lines"][0]} to l.{measure["lines"][1]} (blob {measure["blob"][:8]}), lift {measure["lift"]}' + (', whole' if check and not bad else ''))
     return 1 if bad else 0

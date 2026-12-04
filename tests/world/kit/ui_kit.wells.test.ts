@@ -32,6 +32,8 @@ const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) a
 
 /** The tracks: the rows of the record that have two ends, a run and a well, and a picture. Read from kit.json, not from the index. */
 const tracks = Object.entries(kit).filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps) && Array.isArray(r.well) && typeof r.original === 'string').map(([name]) => name).sort();
+/** The tracks a short outermost row is cut from (make.py's SHORT_ROW; KIT 21 the XP track's last row, KIT 22 the boss track's first): of no other is a row cut. */
+const CUT = ['bar.xp.track', 'bar.boss.track'];
 
 /** The mask of a track, decoded: where it is whole, and its bounds as px in from the left, the top, the right and the bottom of the file. */
 function maskOf(name: string) {
@@ -155,12 +157,13 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       expect(m.inset, name).toEqual(onFile(row.well!, row.turned === true));
       expect(row.well, name).toEqual(index.rows[name]!.well);
       expect(index.rows[name]!.record_well, name).toEqual(kit[name]!.well);
-      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); continue; }
+      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); expect(index.rows[name]!.cut_px, name).toBe(0); continue; }
       moved++;
       expect(row.well_record, name).toEqual(kit[name]!.well);
       expect(row.well, name).not.toEqual(row.well_record);
       for (let i = 0; i < 4; i++) expect(row.well![i]!, `${name} side ${i}`).toBeGreaterThanOrEqual(row.well_record[i]!);
-      expect(index.rows[name]!.dropped_px, name).toBeGreaterThan(0);
+      // The bounds move where px of the measure's well were left out: islands dropped, or a short outermost row cut (KIT 21, KIT 22).
+      expect(index.rows[name]!.dropped_px + index.rows[name]!.cut_px, name).toBeGreaterThan(0);
     }
     // The finding of the screens' painter (G3, Dec 3, 2026, 11:14 AM MT): the record's well of bar.xp.track
     // reaches left over the stud of its tip. That one is moved; where the floor begins at the middle row is
@@ -229,7 +232,7 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
     expect(steps.last.right, 'the last row, at its right end').toBeLessThanOrEqual(steps.first.right);
     // The index says how many px were cut, and of no other track is a row cut (what was not proposed stays as drawn).
     expect(index.rows['bar.xp.track']!.cut_px).toBeGreaterThan(0);
-    for (const name of tracks) if (name !== 'bar.xp.track') expect(index.rows[name]!.cut_px, name).toBe(0);
+    for (const name of tracks) if (!CUT.includes(name)) expect(index.rows[name]!.cut_px, name).toBe(0);
     // The row that is left is the measure's: the mask ends one row higher, and the row's `well` says so beside the record's.
     expect(parts['bar.xp.track']!.well![3]!).toBeGreaterThan(parts['bar.xp.track']!.well_record![3]!);
     // Red control: the last row made shorter at both ends by one px more than the first row's steps is found.
@@ -240,6 +243,27 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
     const worse = stepsOf(xp);
     expect(worse.last.left).toBeGreaterThan(worse.first.left);
     expect(worse.last.right).toBeGreaterThan(worse.first.right);
+  });
+
+  // KIT 22 (the lead's ruling of Dec 4, 2026, 5:33 AM MT: "the first row of 4 px in bar.boss.track's mask (row 15,
+  // x 66 to 69) is cut by the same SHORT_ROW rule, red first; bar.health.track stays as drawn (6 and 7 px is a
+  // row, not a stub)").
+  it('cuts the stub that is the first row of the boss track\'s well: the mask\'s first row steps in from the row after it, both ends together, no farther than its last row steps in from the row before it; the health track\'s first row stays as drawn', () => {
+    const boss = lyingOf('bar.boss.track');
+    const steps = stepsOf(boss);
+    expect(steps.first.left + steps.first.right, 'the first row, both ends together').toBeLessThanOrEqual(steps.last.left + steps.last.right);
+    expect(index.rows['bar.boss.track']!.cut_px).toBeGreaterThan(0);
+    // The row that is left is the measure's: the mask begins one row lower, and the row's `well` says so beside the record's.
+    expect(parts['bar.boss.track']!.well![1]!).toBeGreaterThan(parts['bar.boss.track']!.well_record![1]!);
+    // The health track is not named: nothing of it is cut, and its mask begins on the row the record's measure begins on.
+    expect(index.rows['bar.health.track']!.cut_px).toBe(0);
+    expect(index.rows['bar.health.track']!.well[1]).toBe(index.rows['bar.health.track']!.record_well[1]);
+    // Red control: a first row left as a stub at one end (its px but the first few taken out) is found.
+    const row = boss.rows[steps.top]!;
+    const from = row.indexOf(true), to = row.lastIndexOf(true);
+    for (let x = from + steps.last.left + steps.last.right + 1; x <= to; x++) row[x] = false;
+    const worse = stepsOf(boss);
+    expect(worse.first.left + worse.first.right).toBeGreaterThan(worse.last.left + worse.last.right);
   });
 
   it('keeps a thing of the track that stands in its well out of the mask: a hole deeper than a row is not closed (the stud in bar.health.track\'s well)', () => {
