@@ -3,11 +3,19 @@
 // expected value is read from the made data, its provenance and the plan's lines; none is typed.
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { pickWord, settings, views } from '../../src/data/index';
+import { pickNumber, pickWord, settingNumber, settings, views } from '../../src/data/index';
+import type { PickValue, SettingName } from '../../src/data/index';
 import viewsProvenance from '../../src/data/provenance/views.json';
+import settingsProvenance from '../../src/data/provenance/settings.json';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
 
 describe('picks', () => {
-  const prov = (viewsProvenance as unknown as { picks: { file: string; values: Record<string, { file: string; line: number; plan: { file: string; line: number; words: string }[] }> } }).picks;
+  const prov = (viewsProvenance as unknown as { picks: { file: string; values: Record<string, { file: string; line: number; plan: { file: string; line: number; words: string }[]; read?: { how: string; setting: string; file: string; line: number; overridden: boolean } }> } }).picks;
+  const record = settingsProvenance as unknown as Record<string, { file: string; line: number; overridden?: { plan_value: string; new_value: string } }>;
+  const values = views.picks.values as Record<string, PickValue | undefined>;
   it('gives each pick its word, its source marked PICK and the plan\'s lines it completes; a pick is no setting', () => {
     expect(views.picks.order.length).toBeGreaterThan(0);
     for (const name of views.picks.order) {
@@ -17,9 +25,39 @@ describe('picks', () => {
       expect(name in settings).toBe(false);
       const row = fs.readFileSync(p.file, 'utf8').split('\n')[p.line - 1]!.split('\t');
       expect(row[0]).toBe(name);
-      expect(row[1]).toBe(e.value);
+      if (!p.read) expect(row[1]).toBe(e.value);
       for (const s of p.plan) expect(fs.readFileSync(s.file, 'utf8').split('\n')[s.line - 1]!.includes(s.words)).toBe(true);
     }
     expect(() => pickWord(views.picks.order.join('+') + '+')).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
+
+  // The lead's order of Dec 3, 2026, 11:39 PM MT: a number the plan lends (the enemy's hold of a turn is the
+  // plan's own value of the rider's flip time, before the row of the overrides that puts the rider's to nothing).
+  it('gives a number the plan lends by pickNumber: the plan\'s own value of the setting its row names, from the plan\'s line, whatever a row of the overrides makes of the setting', () => {
+    const lent = views.picks.order.filter((n) => prov.values[n]!.read);
+    expect(lent.length).toBeGreaterThan(0);
+    for (const name of lent) {
+      const e = values[name]!, p = prov.values[name]!, of = e.planValueOf!, r = record[of]!;
+      expect(pickNumber(name)).toBe(e.number);
+      expect(e.number).toBe(Number(e.value));
+      expect([p.read!.file, p.read!.line]).toEqual([r.file, r.line]);
+      // the figures stand on the plan's line of the setting, between the cells of its row
+      const planLine = fs.readFileSync(r.file, 'utf8').split('\n')[r.line - 1]!;
+      expect(planLine.includes('`' + of + '`')).toBe(true);
+      expect(planLine.split('|').map((c) => c.trim())).toContain(e.value);
+      // no figure in the row's value cell: it names the setting
+      const row = fs.readFileSync(p.file, 'utf8').split('\n')[p.line - 1]!.split('\t');
+      expect(row[1]).toBe('=plan value of ' + of);
+      // where a row of the overrides changed the setting the pick keeps the plan's number; where none did, the two are one
+      expect(p.read!.overridden).toBe(Boolean(r.overridden));
+      if (r.overridden) { expect(e.value).toBe(r.overridden.plan_value); expect(settingNumber(of as SettingName)).toBe(Number(r.overridden.new_value)); }
+      else expect(pickNumber(name)).toBe(settingNumber(of as SettingName));
+      expect(name in settings).toBe(false);
+    }
+    // a word is no number, and a name the picks do not hold is none
+    const word = views.picks.order.find((n) => !prov.values[n]!.read)!;
+    expect(() => pickNumber(word)).toThrow(/is a word and no number/);
+    expect(() => pickNumber(views.picks.order.join('+') + '+')).toThrow(/hold no value named/);
+    expect(pickWord(word)).toBe(values[word]!.value);
+  }, READS_MADE_DATA_MS);
 });

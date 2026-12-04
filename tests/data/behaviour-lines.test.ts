@@ -11,6 +11,10 @@ type Names = Record<string, { field: string; read: string; card?: string; file: 
 const prov = (provenance as unknown as { behaviourAttacks: { cards: Record<string, { line: number; names: Names }>; behaviourField: { name: string; how: string; lines: Record<string, { line: number; heading: number; cards: string[] }> } } }).behaviourAttacks;
 const cardLines = (cardsProvenance as unknown as { cards: { line: number; fields: Record<string, number> }[] }).cards;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('a behaviour\'s own line, read as a field of its cards', () => {
   const field = prov.behaviourField.name;
   const keys = views.behaviourAttacks.order.flatMap((h) => Object.entries(prov.cards[h]!.names).filter(([, p]) => p.field === field).map(([key, p]) => ({ h, key, p })));
@@ -33,7 +37,7 @@ describe('a behaviour\'s own line, read as a field of its cards', () => {
       expect(Object.keys(card.fields)).not.toContain(field);
       expect(Object.values(cardLines[i]!.fields)).not.toContain(p.line);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives the cards of one behaviour the same number for the same key, each from the behaviour\'s one line', () => {
     const seen = new Map<string, { h: string; value: number; line: number }>();
@@ -48,5 +52,5 @@ describe('a behaviour\'s own line, read as a field of its cards', () => {
       pairs++;
     }
     expect(pairs).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });

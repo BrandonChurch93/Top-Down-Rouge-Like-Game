@@ -8,6 +8,10 @@ const view = views.eliteTrimNumbers;
 type Names = Record<string, { field: string; file: string; line: number; read: string }>;
 const prov = (provenance as unknown as { eliteTrimNumbers: { file: string; where: string; elites: Record<string, { card: string; names: Names }> } }).eliteTrimNumbers;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the numbers of the named elites\' veteran trims', () => {
   it('holds every elite that wears a trim, by the elite\'s name, with the card and the trim of views.eliteTrims', () => {
     expect(view.order).toEqual(views.eliteTrims.order);
@@ -18,7 +22,7 @@ describe('the numbers of the named elites\' veteran trims', () => {
       expect(m.trim).toBe(t.trim);
     }
     expect(() => eliteTrimMeasures('No Such Elite')).toThrow(/No Such Elite/);
-  });
+  }, READS_MADE_DATA_MS);
   it('reads each number by its key from the Changes of the card that bears the trim, and throws for a key the trim does not name', () => {
     let numbers = 0;
     for (const name of view.order) {
@@ -38,7 +42,7 @@ describe('the numbers of the named elites\' veteran trims', () => {
     }
     expect(numbers).toBeGreaterThan(view.order.length);
     expect(new Set(view.names).size).toBe(view.names.length);
-  });
+  }, READS_MADE_DATA_MS);
   it('gives the class a trim deals: the one its Changes write, a damage class of the plan, or null where they write none', () => {
     const classes = attackCards.classes as string[];
     for (const name of view.order) {
@@ -51,7 +55,7 @@ describe('the numbers of the named elites\' veteran trims', () => {
     }
     // at least one trim's class is one the words "<Class> once" do not give
     expect(view.order.some((n) => eliteTrimClass(n) !== null && eliteTrimClasses(n).length === 0)).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('keeps a number the view of the elites\' attacks holds under the same key equal to it', () => {
     const cards = views.eliteAttacks.cards as Record<string, { numbers: Record<string, number | undefined> } | undefined>;
     let same = 0;
@@ -60,5 +64,5 @@ describe('the numbers of the named elites\' veteran trims', () => {
       for (const [key, n] of Object.entries(m.numbers)) if (card?.numbers[key] !== undefined && key.startsWith('finality')) { expect(card.numbers[key], `${name} ${key}`).toBe(n); same++; }
     }
     expect(same).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });
