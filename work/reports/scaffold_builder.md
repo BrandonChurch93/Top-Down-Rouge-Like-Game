@@ -1,5 +1,50 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 8:58 AM MT, Dec 4: BUILD-53 POINT 12, the older build's page beside the new one, RUN in a real browser; and 7 (f), the loop that throws in a ride
+
+Rev: agent/signs-b 60fc26022e1d8784b9f0c6a6972894802c8b0d4e (one new file, `tests/app/save/old-build-check.mjs`; no file of src/ moved; this report is the commit after it). The trial's sha d769ecfe stands as taken: its src/ and tests/ are this rev's but for the new file.
+
+### POINT 12: what was run
+
+`node tests/app/save/old-build-check.mjs [--old=<commit>]`, about 1 minute. Two pages of one origin on the browser's own storage, locks and channel, in tabs of one profile: the NEW page (tests/app/save/page/ on this tree's src/app/save) and the OLDER page (the same page of main 5a9039bf on that commit's own src/app/save, the build before addendum 021; MEASURED: `git diff 1cc3c75c 5a9039bf -- src/app/save` is empty). The older commit's files are written by `git show` into out/work/old-build/ (never committed). A PASS or FAIL line is judged; a SEEN line is what a page showed, written down and not judged. The command refuses an `--old` whose saves.ts holds addendum 021.
+
+- MEASURED on 60fc2602, Chromium 159.0.8154.6, alone on the machine: exit 0, ALL PASS, 14 judged lines PASS, 0 FAIL, 7 SEEN. Twice before on the same files uncommitted over 103d1066: the same.
+- MEASURED on 60fc2602: tsc 0; quick list alone 10 of 10 files, 282 passed. WHOLE RUN on it: see the last line of this section.
+- RED CONTROL, MEASURED: with rule 7's record at the plain name left out (`move()` of saves.ts made to return at once), the check ends with 5 FAILED (A2, A6, A8, B1, D): the older page then writes a wallet of its own and a ride over the new build's, and the new page's ride is lost. saves.ts was put back (git status clean but for the new file).
+- THE LIMIT, STATED: of the older commit only the save and the check's page are taken; the rules and the data both pages ride on are this tree's. It is not the older build's whole game page. One browser (Chromium); O511 (other browsers) stays NOT COVERED.
+
+### POINT 12: what the run showed, line by line (all MEASURED)
+
+- A0. The older page alone writes; wallet 101 lies under the plain name and no other.
+- A1. The new page beside it reads ("elsewhere"), shows the older page's wallet 101 and its ride as last saved, writes nothing.
+- A2. Take over in the new page: 2.02 s (the older page was asked, paused its ride, let go; it says no count, so the new page waits the plan's `take_over_reply_s`). The new page holds wallet 101 and the ride at the older page's checkpoint; the account lies under the new page's own name; the plain name holds the one record that is no account.
+- A3. The older page that lost the claim: its wallet change and its click are refused; the storage stands letter for letter. SEEN: it still shows 101 (its memory).
+- A4. The older page loaded again beside the new writer reads and writes nothing. SEEN: it shows `local: invalid`, no ride, wallet 0.
+- A5. Take over in the OLDER page (0.01 s): it holds the claim's token and writes no account; the new page's account (wallet 202) stands letter for letter; the ride is brought under the older page's name. SEEN: the older page shows status saved, local invalid, no ride, wallet 0.
+- A6. The older holder's wallet change answers false, its begin-ride answers false; the storage stands letter for letter.
+- A8. The new page takes over again (2.01 s): wallet 202, the ride offered as the new page gave it when it was asked to let go. The older page's time at the claim cost nothing.
+- A9. Both closed, a new launch: wallet 303 (the new page's last write).
+- B1, B2. The older page launched with no page alive: invalid, its change answers false; a new launch after it: wallet 303.
+- D. An older build's profile, no page alive, the new build's first launch: wallet 101, the ride offered as last saved, the account brought once under its own name, the plain name holds the record that is no account.
+- No fault of a page; nothing asked of another site.
+
+### POINT 12: two things SEEN that are not losses but are not right, NOT BUILT
+
+- A7. The NEW page loaded again beside an OLDER page that holds the claim shows `status elsewhere, local new, no ride, wallet 0` while the store's wallet is 202. Cause, STATED from saves.ts: a reader reads the account under the name of the holder the claim names; an older holder has no account under its name (it writes none). Nothing is written and a Take over brings the 202 (A8, MEASURED). It is a wrong face on a read-only page, for as long as an older-build tab holds the claim.
+- C. Delete save pressed in the OLDER page with no page alive does not remove the new build's account: `account.<token>` (wallet 303) stays; the older page then shows a new profile; a new page launched after it shows wallet 303 again. A player who deletes in an old tab gets the save back from the new build. STATED: the older build cannot know the new names. NOT RUN: an older page that writes a new account under the plain name after its delete, then a new launch (which of the two the new build takes).
+- DECISION (mine, written here; what, why, where): neither is built now. Why: d769ecfe is in the trial and a change of src/app/save needs a whole run and a new hand-in; both need an older-build tab alive or launched AFTER the new build has written, which on the play copy happens only with a tab left open across the copy's change or a copy set back. A cure for A7 (a reader shows what a taking would bring) is one rev, red first, on the lead's word. C has no cure on the new build's side but one: a new launch that finds the plain name without its record and an account under a token could ask; no line of the plan or of 021 says which wins, so it is the manager's.
+
+### 7 (f): what a player sees TODAY when the loop throws in a ride (my part: the save; G owns the loop and the screens, the capture's builder the capture)
+
+Run in a real browser on the built live page (`?mode=live&window=wide`, dist/ built 8:54 AM MT from 103d1066's src), Chromium 159.0.8154.6, by a probe in out/work/ (not committed): a ride begun from the Title; `window.game.core.frame` made to throw once, (1) before the step and (2) inside the frame.
+
+- MEASURED, both ways: ONE uncaught fault on the page, then A STILL PICTURE. The ride's tick does not move (26 then 26 after 1.5 s; 25 then 25), the picture is the same byte for byte over 1.5 s, the screen is still the HUD, Escape changes nothing. No notice, no Title, no blank page. STATED from src/app/game.ts l.561 to 577: `loop` asks for its next frame only after the frame it runs returns; nothing catches a throw there (`fault` of src/app/main.ts l.80 to 89 is for the boot alone).
+- MEASURED: the store's ride stands at the throw as before it (the last checkpoint, here `rideStart`).
+- MEASURED: when the player then loads the page again, the page's leaving writes one more checkpoint, `background`, at the tick of the throw (26; 25), OVER the last checkpoint. STATED from src/app/core.ts l.1151 to 1163: `away()` steps the rules once more and saves what they then hold. So what is kept after a fault is not the last checkpoint before it but the state the fault left, if that step does not throw again. UNKNOWN: whether a real fault inside a step leaves a state half moved; the probe's throw (2) fell inside the frame, where in it is not known.
+- MEASURED: at the next launch the store holds that ride, and it is NOT OFFERED: the Title is `returning_main` with the controls `settings` and `menu.title.main_menu`; Main holds `back, settings, level_select, menu.main.upgrades, menu.main.store, menu.main.stable, menu.main.codex`; no Resume on either. STATED in src/app/core.ts l.471 (G's own NOT DONE): "Resume is on no road yet", the account handed to the screens says no ride saved. That is true of every ride closed in the middle today, not of a fault alone.
+- NOT RUN: a new ride begun at that launch over the kept one; the capture's page (`?mode=capture`), where the loop is driven and a throw goes to the caller of `advance`.
+- THE PLAN HAS NO LINE on a fault of the code in the loop during a ride. MEASURED by search (crash, error, uncaught, throws, fault, freez) over game-plan/GAME-PLAN-exact-rules.md, GAME-PLAN-systems.md, SCREENS-menus.md, SCREENS-run.md, STORES.md, GAME-PLAN-text.md, LEAD-RULINGS.md, SPINE.md, rulings/ and kit/07-QUALITY-BAR.md. The nearest lines: I6 l.195 (a lost graphics context), H2 l.121 ("An interrupted write keeps the last valid commit"), H5 l.127 (a failure before a commit), J12 l.218 (storage that throws), STORES.md l.557 to 559 (Google's crash lines for widening).
+
 ## 8:17 AM MT, Dec 4: O1110, whether a tool opens a one-writer store whose plain name holds the record that is no account
 
 No code moved. The question (the map's row O1110, from the 6:51 AM section's "What stays open"): a page with one writer on a store whose plain name holds the record that is no account reads "invalid"; does a tool open such a store?
