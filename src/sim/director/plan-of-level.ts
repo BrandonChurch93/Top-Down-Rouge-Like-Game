@@ -1,6 +1,6 @@
 // What the director reads of a level from the data: the taught roles and their bodies, the minute plan with
 // its profiles and shares, the budget of a moment, the growth of health, the elite slots.
-import { landMult, minuteRows, views } from '../../data/index';
+import { goldRunnerTimesS, landMult, minuteRows, views } from '../../data/index';
 import type { MinuteRow, SettingName } from '../../data/index';
 import type { DataId, EnemyForm, LevelData, SimData } from '../contract/index';
 import { eliteSlotBodies } from './plan';
@@ -26,6 +26,11 @@ function idOf(data: SimData, landCode: string, name: string): DataId {
     }
   }
   throw new Error(`The catalogue holds no body "${name}" of ${landCode}`);
+}
+
+/** The wave seconds at which a level's gold runners come (BALANCE.md l.328, `ev_gold_runner_times_s`), in order. */
+export function goldTimesS(level: LevelData): number[] {
+  return goldRunnerTimesS(level.lengthS);
 }
 
 /**
@@ -236,12 +241,17 @@ export function slotShares(own: readonly number[], filled: readonly boolean[]): 
 export interface MinutePlan {
   /** The profile's name; '' past the last minute (the closing fight only). */
   profile: string;
-  /** The role slots in order, each with its body and its share of arrivals (the shares add to one). */
-  slots: { role: string; body: DataId; hpClass: string; share: number }[];
+  /**
+   * The role slots in order, each with its body and its share of arrivals (the shares add to one); `nth` is
+   * the slot's place in its row, from one, as the rows count them ("slot two", l.661).
+   */
+  slots: { role: string; body: DataId; hpClass: string; share: number; nth: number }[];
   /** True for the minute in which a new role is first shown (its lesson_beat_s). */
   lessonBeat: boolean;
   /** The role that minute shows for the first time, or null. */
   lessonRole: string | null;
+  /** The row of the minute, or null past the last one. */
+  row: MinuteRow | null;
 }
 
 /**
@@ -260,7 +270,7 @@ export interface MinutePlan {
  * laid on the slots as written. To undo: lay every profile on the slots as written.
  */
 export function minutePlan(data: SimData, level: LevelData, minute: number): MinutePlan {
-  const none: MinutePlan = { profile: '', slots: [], lessonBeat: false, lessonRole: null };
+  const none: MinutePlan = { profile: '', slots: [], lessonBeat: false, lessonRole: null, row: null };
   const names = profilesByMinute(data, level)[minute];
   const at = resolvedRows(data, level).find((r) => r.row.startS === minute * S_PER_MIN);
   if (!names || !at) return none;
@@ -272,9 +282,101 @@ export function minutePlan(data: SimData, level: LevelData, minute: number): Min
   const share = slotShares(own, at.slots.map((b) => b !== null));
   const slots: MinutePlan['slots'] = [];
   at.slots.forEach((b, i) => {
-    if (b !== null && share[i]! > 0) slots.push({ role: b.role, body: b.id, hpClass: b.hpClass, share: share[i]! });
+    if (b !== null && share[i]! > 0) slots.push({ role: b.role, body: b.id, hpClass: b.hpClass, share: share[i]!, nth: i + 1 });
   });
-  return { profile, slots, lessonBeat: at.lessonRole !== null, lessonRole: at.lessonRole };
+  return { profile, slots, lessonBeat: at.lessonRole !== null, lessonRole: at.lessonRole, row: at.row };
+}
+
+/** The lesson's one companion (l.646, "with a familiar Swarmer as its only companion"; l.648). */
+export const LESSON_COMPANION = 'Swarmer';
+
+/** What stands on the field on a tick, as far as the rows and their rule ask (l.645 to l.648, l.668). */
+export interface LiveNow {
+  /** A lesson's beat runs. */
+  lessonBeat: boolean;
+  /** The beat that runs is an event-only lesson's (l.648). */
+  eventLesson: boolean;
+  /** A gold runner the gold event sent is on the field. */
+  gold: boolean;
+  /** A scripted event is in play: its warning runs, or a body it brought lives. */
+  scripted: boolean;
+  /** The row's last quiet seconds run (l.668). */
+  quiet: boolean;
+}
+
+/** Nothing of it: the shares stand as the minute's plan gives them. */
+export const LIVE_NONE: LiveNow = { lessonBeat: false, eventLesson: false, gold: false, scripted: false, quiet: false };
+
+/**
+ * The shares of a minute's slots on a tick, a share a slot of `plan.slots` (ENEMIES-behaviours.md l.647: "Then
+ * zero any slot a scripted event replaces and renormalize the remaining shares without sliding a later slot
+ * into an earlier weight. If no slot remains, pause ordinary arrivals until a legal slot opens"). A slot at
+ * nought sends nothing; every other keeps its own weight, scaled so that they add to one; all at nought is
+ * the pause. The slots at nought:
+ *  - l.668 (the row's `quietLastS`): every slot, while the row's last quiet seconds run ("No new behaviour,
+ *    surge or mark in last `final_wave_quiet_s` 3 s before the lord cue").
+ *  - l.648 ("At that time reserve the same isolated `lesson_beat_s` and only familiar Swarmer pressure"):
+ *    every slot but the companion's, while an event-only lesson's beat runs.
+ *  - l.658 (the slot's `afterLessonBeat`, "optional Skirmisher or Sapper after the lesson beat"): that slot,
+ *    while a lesson's beat runs.
+ *  - l.661, l.666 (the row's `event`): the slot the row's event takes, while that event is in play: a gold
+ *    event's is "the last occupied non-Swarmer slot", a scripted event's the slot of the row's number.
+ *
+ * PICK (l.658 says "after the lesson beat" and names no beat): no beat of a lesson runs, whichever lesson's.
+ * To undo: drop the line of `afterLessonBeat`.
+ * PICK (l.661, "if it has a safe exit", and l.645, "no safe eligible body", l.667, "subject to the safe gap":
+ * the plan gives no test of "safe" a slot could be asked): nothing more is asked of the event than that it is
+ * in play, and nothing of an optional slot than the rule of its roles. To undo: a test here, when the plan
+ * names one.
+ * PICK (l.661, "the last occupied non-Swarmer slot"): the last slot of the minute that holds a body and a
+ * share and whose role is not the Swarmer's.
+ */
+export function liveShares(plan: MinutePlan, live: LiveNow): number[] {
+  const row = plan.row;
+  const weights = plan.slots.map((s) => s.share);
+  if (row === null) return weights;
+  if (live.quiet) return weights.map(() => 0);
+  plan.slots.forEach((s, i) => {
+    if (live.eventLesson && s.role !== LESSON_COMPANION) weights[i] = 0;
+    if (live.lessonBeat && row.slots[s.nth - 1]?.afterLessonBeat === true) weights[i] = 0;
+  });
+  const event = row.event;
+  if (event !== null && (event.kind === 'gold' ? live.gold : live.scripted)) {
+    const slot = event.slot;
+    const at = typeof slot === 'number'
+      ? plan.slots.findIndex((s) => s.nth === slot)
+      : plan.slots.reduce((last, s, i) => (s.role !== LESSON_COMPANION ? i : last), -1);
+    if (at >= 0) weights[at] = 0;
+  }
+  const sum = weights.reduce((a, b) => a + b, 0);
+  return weights.map((w) => (sum > 0 ? w / sum : 0));
+}
+
+/** A level's rows, read once a level (the data never changes under a run). */
+const levelRows = new WeakMap<LevelData, MinuteRow[]>();
+
+/** The eligible mix of a tick, as a word (l.647, "Reset counts at a minute change or when the eligible mix changes"): which slots send. */
+export function mixOf(shares: readonly number[]): string {
+  return shares.map((w) => (w > 0 ? '1' : '0')).join('');
+}
+
+/**
+ * Whether the row's last quiet seconds run at this second of the wave clock (l.668, "No new behaviour, surge
+ * or mark in last `final_wave_quiet_s` 3 s before the lord cue"): the row of the second writes them
+ * (`quietLastS`), and they are its last.
+ * PICK (l.668 says "before the lord cue" and the row holds no time of a cue): the row's own end, the start of
+ * the row that follows it in the level's run (the row of the lord's duel). To undo: the fight's own second.
+ * What it holds back is the waves' arrivals (liveShares). The events need nothing of it: none starts in the
+ * seconds before a fight's warning (BALANCE.md l.330, `ev_boss_clear_s`), which hold these.
+ */
+export function quietAt(level: LevelData, waveS: number): boolean {
+  let rows = levelRows.get(level);
+  if (!rows) levelRows.set(level, (rows = rowsOfLevel(level)));
+  const at = rows.findIndex((r, i) => r.startS <= waveS && (rows[i + 1] === undefined || waveS < rows[i + 1]!.startS));
+  const row = rows[at];
+  const next = rows[at + 1];
+  if (!row || !next || row.quietLastS === null) return false;
+  return waveS >= next.startS - row.quietLastS;
 }
 
 /**

@@ -230,21 +230,116 @@ describe('A land rule\'s say of a card\'s aim (LandRule.aim)', () => {
     expect([e.ai['st'], lockOf(e)]).toEqual(['tell', UP]);
   });
 
-  it('an elite Charger\'s two legs: the first is asked, the return never', () => {
+  // The lead's ruling of 10:09 PM MT, Dec 3 (O875): "On land 8 the elite Lancers return leg asks the grid as the
+  // first leg does" (ENEMIES-behaviours.md l.215 to l.216, l.605, l.609; "else the return is skipped by l.216").
+  it('O875: an elite Charger\'s return leg is asked as its first is, with its card and its bearing to the rider from the feet it landed on', () => {
     const twin = makeBed();
     const t = put(twin, 'LA1', 'Battering Rammer', 'elite', mid(TURNBACK));
     t.slowMult = 0;
-    let asks = 0;
-    rule({ aim: (_s, _c, _h, _e, _heading, plain) => { asks += 1; return plain; } });
+    const calls: { heading: string; plain: Vec; at: Vec; leg: unknown; st: unknown }[] = [];
+    rule({ aim: (_s, _c, _h, b, heading, plain) => { calls.push({ heading, plain: { ...plain }, at: { ...b.pos }, leg: (b.ai['charger'] as { leg: number }).leg, st: b.ai['st'] }); return plain; } });
     until(twin, () => t.ai['st'] === 'tell');
     t.slowMult = 1;
-    expect(asks).toBe(1);
+    expect(calls.length).toBe(1);
     until(twin, () => t.ai['st'] === 'recover');
+    const feet = { ...t.pos };
     until(twin, () => t.ai['st'] !== 'recover');
-    // The return began from the first leg's recovery.
+    // The return began from the first leg's recovery, on the one answer it asked for.
     expect(t.ai['st']).toBe('tell');
     expect((t.ai['charger'] as { leg: number }).leg).toBe(1);
+    expect(calls.length).toBe(2);
+    const back = calls[1]!;
+    expect([back.heading, back.leg, back.st]).toEqual([TURNBACK, 0, 'recover']);
+    near(back.at, feet);
+    near(back.plain, toward(feet, twin.state.rider.pos));
+    near(lockOf(t), back.plain);
+  });
+
+  it('O875: the return is locked, laid and run on the answer, not on the bearing to the rider', () => {
+    const bed = makeHandBed([charger]);
+    bed.rider({ x: mid(TURNBACK), y: 0 });
+    const e = bed.put('LA1', 'Battering Rammer', 'elite', { x: 0, y: 0 });
+    const k = e.ai as { st: string };
+    bed.until(() => k.st === 'recover');
+    // The rider waits on the far side of the stop, in range; the rule turns the return up its own axis.
+    bed.rider({ x: e.pos.x + mid(TURNBACK), y: e.pos.y });
+    bed.host.aim = () => UP;
+    const feet = { ...e.pos };
+    bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
+    expect([k.st, (e.ai['charger'] as { leg: number }).leg, lockOf(e)]).toEqual(['tell', 1, UP]);
+    const lane = bed.hazardsOf(e)[0]!;
+    if (lane.shape.kind !== 'capsule') throw new Error('The return laid no lane');
+    expect(lane.shape.x1 - lane.shape.x0).toBeCloseTo(0);
+    expect(lane.shape.y1 - lane.shape.y0).toBeGreaterThan(0);
+    bed.until(() => k.st === 'recover');
+    near(e.pos, { x: feet.x, y: feet.y + num(TURNBACK, 'returnLength_L') });
+  });
+
+  it('O875: null for the return and the return is skipped (l.216): the card ends at the first leg\'s recovery and cools down from there', () => {
+    const bed = makeHandBed([charger]);
+    bed.rider({ x: mid(TURNBACK), y: 0 });
+    const e = bed.put('LA1', 'Battering Rammer', 'elite', { x: 0, y: 0 });
+    const k = e.ai as { st: string; cds: number[] };
+    bed.until(() => k.st === 'recover');
+    bed.rider({ x: e.pos.x, y: e.pos.y + mid(TURNBACK) });
+    let asks = 0;
+    bed.host.aim = () => { asks += 1; return null; };
+    bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
     expect(asks).toBe(1);
+    expect(k.st).toBe('move');
+    expect(k.cds[0]).toBe(bed.state.clock.tick + bed.ctx.ticks(num(TURNBACK, 'cooldown_s')));
+    expect(bed.hazardsOf(e)).toEqual([]);
+  });
+
+  it('O875: the return\'s way is tested on the answer: a solid on the rule\'s way and no return; a solid on its own way to the rider and the return runs', () => {
+    const short = 1 / num(TURNBACK, 'returnLength_L');
+    const ends: string[] = [];
+    for (const blocked of ['the answer', 'the rider']) {
+      const bed = makeHandBed([charger]);
+      bed.rider({ x: mid(TURNBACK), y: 0 });
+      const e = bed.put('LA1', 'Battering Rammer', 'elite', { x: 0, y: 0 });
+      const k = e.ai as { st: string };
+      bed.until(() => k.st === 'recover');
+      bed.rider({ x: e.pos.x + mid(TURNBACK), y: e.pos.y });
+      bed.host.aim = () => UP;
+      const up = (dx: number, dy: number): boolean => Math.abs(dy) > Math.abs(dx);
+      bed.wall = (_e, dx, dy) => (up(dx, dy) === (blocked === 'the answer') ? short : 1);
+      bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
+      ends.push(k.st);
+    }
+    expect(ends).toEqual(['move', 'tell']);
+  });
+
+  it('O875: the way out is asked for the return\'s lane as the answer lays it (l.39)', () => {
+    const bed = makeHandBed([charger]);
+    bed.rider({ x: mid(TURNBACK), y: 0 });
+    const e = bed.put('LA1', 'Battering Rammer', 'elite', { x: 0, y: 0 });
+    const k = e.ai as { st: string };
+    bed.until(() => k.st === 'recover');
+    bed.rider({ x: e.pos.x + mid(TURNBACK), y: e.pos.y });
+    bed.host.aim = () => UP;
+    const asked: Laid[] = [];
+    bed.host.room = (_e, laid) => { asked.push(...laid); return true; };
+    bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
+    expect(asked.length).toBe(1);
+    const shape = asked[0]!.shape;
+    if (shape.kind !== 'capsule') throw new Error('The return asked the way out for no lane');
+    expect(shape.x1 - shape.x0).toBeCloseTo(0);
+    expect(shape.y1 - shape.y0).toBeGreaterThan(0);
+    expect(bed.hazardsOf(e)[0]!.shape).toEqual(shape);
+  });
+
+  it('O875: a rider out of the card\'s range at the first leg\'s end: no return, and the rule is not asked for one', () => {
+    const bed = makeHandBed([charger]);
+    bed.rider({ x: mid(TURNBACK), y: 0 });
+    const e = bed.put('LA1', 'Battering Rammer', 'elite', { x: 0, y: 0 });
+    const k = e.ai as { st: string };
+    bed.until(() => k.st === 'recover');
+    bed.rider({ x: e.pos.x, y: e.pos.y + num(TURNBACK, 'range_L') + num(TURNBACK, 'rangeFrom_L') });
+    let asks = 0;
+    bed.host.aim = () => { asks += 1; return UP; };
+    bed.step(bed.ctx.ticks(num(TURNBACK, 'recovery_s')));
+    expect([k.st, asks]).toEqual(['move', 0]);
   });
 });
 
