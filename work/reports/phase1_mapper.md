@@ -1,5 +1,25 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 40: the manager's BUILD files read into the rows; the lead's mail of 8:09 PM MT (Dec 3, 2026, 8:21 PM MT, read from the clock)
+
+OWED rev 40 is `9f12556b` on `agent/phase2-map` (`work/OWED.md` alone, pushed 8:20 PM MT; MEASURED by `git ls-remote`: 9f12556bb51e674b172480e4aff4d4147df95d9a; its parent is rev 39 ea534048). Main is 7a5b39ce still (MEASURED at the fetch of 8:08 PM MT); no `trial/t36` was on origin at that fetch. `src/data/MANIFEST.json`: not moved.
+
+- Counts (MEASURED by the script): 567 open rows of 852 ids; 0 closed, 3 new (O850, O851, O852), 7 moved to another wait (O733, O742, O747, O817, O819, O830, O841), 29 open rows changed. By wait: nothing 248, the lead 148, another owner 109, not owed 29, Brandon 22, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0.
+- The manager's files (on main under `work/manager/`): BUILD-32 read whole; of BUILD-32B, 33, 33A, 36 and 36A the points a row cites; beside them the lead's thirteenth, fourteenth and fifteenth mails to the manager (`work/lead/to-manager/`), where the ASKs of BUILD-32 on land 7's rest, the evolved Snares, the plain kits and a boss's helpers are answered (STATED by the lead). In 19 rows the phrase that a BUILD mail is unread is replaced by the file's own words (O52 O66 O384 O442 O543 O679 O729 O733 O734 O740 O741 O742 O743 O747 O748 O755 O790 O793 O807); MEASURED by the script: no open row holds such a phrase any more.
+- MEASURED: `BUILD-31.md` and `BUILD-34.md` hold the mail texts the rows were cited from, word for word but for a header and a code fence (whitespace-normalised compare).
+- What the reading settled: the UNKNOWN of O733, O742 and O747 (which of three things BUILD-32 2 (g) means): 2 (g) is a list of lines and all three are in it. O733 and O742 go to Brandon (the ASK answered, the rest is for Brandon's list by the manager's word); O747 to nothing (J's count at each move, and the bodies left at Phase 2's gate). The Loose Drum's two other picks (O679) are in BUILD-32B 4 (c), not BUILD-32. The ruling on Remap keys on the phones (O543, O66) is BUILD-33 6 (b) with BUILD-33A 6 (c).
+- The lead's mail of 8:09 PM MT: O841 and O830 ruled (the rides made anew by path over `trial/t36`'s tip by the riders' and the capture agent); O819's two cues not owed; scene rev 14 b0df573b (O817) and PLAYPROOF 4 266cb382 (O848) listed for t37; O238 ruled; the scene's two stand-in rows are new O850; two places more on O845.
+- The reports to the fetch of 8:08 PM MT, the added lines of each read whole: the data's (119b27c3: O814, O818, O819), the sound's (422e78b9: the maker mended as a WIP, a third cue B632; new O851 for E, new O852 for J2), the kit's (d82ffb6c: O238), the scene's (b0df573b: O817).
+- Section 2.2's table of the revs not in t36's list holds 11 revs now (it held 8).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (105 pieces, 0 not found), the generator's asserts. No `npm test`, no `tsc`, no build: the rev changes `work/OWED.md` alone.
+
+PICKS: 0.
+
+NOT DONE: BUILD-22 to BUILD-28, BUILD-30, BUILD-31S and BUILD-35 are not read as files; BUILD-32B, 33, 33A, 36 and 36A are not read whole, so a point of theirs that no row names may hold a thing owed that OWED lacks; the lead's other mails to the manager are not read; the code of scene rev 14 and of the sound's WIP and the kit's four sheets are not read or looked at.
+
+QUESTIONS to the lead, each with my pick: who owns the signatures of the Marksman and the Bombardier, the 64 fights that play no signature (pick: J names the owner with its next count, O747); O748, the helpers and the ceiling, answered to the manager with no word back in a file I read (pick: it stays the lead's until the manager's word).
+
 ## OWED rev 39: T35 landed (main 5c18b0b9, then 7a5b39ce), t36 started; the pass over the landing (Dec 3, 2026, 8:08 PM MT, read from the clock)
 
 OWED rev 39 is `ea534048` on `agent/phase2-map` (`work/OWED.md` alone, pushed 8:07 PM MT; MEASURED by `git ls-remote`: ea5340488e96ef8f9918f7593771fde7fa92d28d). Main is 7a5b39ce (MEASURED at the fetch of 7:45 PM MT): T35's landing 5c18b0b9 (its own time 7:41:46 PM MT) and the lead's push of `kit/PROGRESS.md` over it (32 files: `kit/` 3, `work/lead/` 11, `work/manager/` 18). **`src/data/MANIFEST.json` MOVED by the merge of main 5c18b0b9 alone.** Merges, each with the trailer once: `agent/phase2-map` ee331519 (main 5c18b0b9) and f7de009d (main 7a5b39ce); `agent/parts` 55e7ecfe and e6816856.
