@@ -2,11 +2,12 @@
 // name, and the names of the files. The pictures themselves are drawn in the machine's Chromium
 // (`npm run view -- --replay <file> --tick <n>`), not here.
 import { describe, expect, it } from 'vitest';
-import { CLOCKS, DIAGNOSTICS, OUT, askOf, fileNames } from '../../tools/view.mjs';
+import { CLOCKS, DIAGNOSTICS, FLASHINGS, OUT, askOf, fileNames } from '../../tools/view.mjs';
 import { headlessHashes } from '../../tools/views.mjs';
 import { windowNames } from '../../tools/lib/game-page.mjs';
 import type { SceneDiagnostic } from '../../src/contracts/level-scene';
 import type { TickClock } from '../../src/capture/game-interface';
+import { settingRow } from '../../src/ui/settings-rows';
 import packageJson from '../../package.json';
 
 const windows = windowNames() as string[];
@@ -60,6 +61,18 @@ describe('what npm run view is asked', () => {
     expect(() => ask({ tick: '0', diagnostic: 'windows' })).toThrow(/no diagnostic view "windows"/);
     expect(() => ask({ tick: '0', interface: 'half' })).toThrow(/on or off/);
   });
+
+  it('takes the word of Flashing the app would tell the scene: the setting\'s first choice unless one is named', () => {
+    // The words are the settings table's own choices, in its order (game-plan/GAME-PLAN-settings.md l.36).
+    const row = settingRow('flashing');
+    if (row === null || row.kind !== 'choice') throw new Error('The settings table holds no choices for flashing.');
+    expect(FLASHINGS).toEqual(row.choices);
+    expect(FLASHINGS[0]).toBe(row.default);
+    expect(ask({ tick: '0' }).flashing).toBe(FLASHINGS[0]);
+    for (const word of FLASHINGS) expect(ask({ tick: '0', flashing: word }).flashing).toBe(word);
+    expect(() => ask({ tick: '0', flashing: 'bright' })).toThrow(new RegExp(`no Flashing "bright".*${FLASHINGS.join(', ')}`));
+    expect(() => ask({ tick: '0', flashing: true })).toThrow(/no Flashing/);
+  });
 });
 
 describe('the names of the files', () => {
@@ -70,6 +83,12 @@ describe('the names of the files', () => {
     const named = fileNames('out/work/la.json', world.place, secondWindow, world);
     expect(named.still).toBe(`la-t7-${secondWindow}-${DIAGNOSTICS[1]}-plain.png`);
     expect(named.clip).toBe(`la-t7-${secondWindow}-${DIAGNOSTICS[1]}-plain-5s.mp4`);
+    // The word of Flashing is in the name only where it is not the setting's first choice.
+    for (const word of FLASHINGS.slice(1)) {
+      const calm = ask({ tick: '7', flashing: word, clip: '5' });
+      expect(fileNames('la.json', calm.place, firstWindow, calm)).toEqual({ still: `la-s7-${firstWindow}-flashing-${word}.png`, clip: `la-s7-${firstWindow}-flashing-${word}-5s.mp4` });
+    }
+    expect(fileNames('la.json', ask({ tick: '7', flashing: FLASHINGS[0] }).place, firstWindow, ask({ tick: '7', flashing: FLASHINGS[0] }))).toEqual(still);
     const second = ask({ second: '1.5', clip: '0.5' });
     expect(fileNames('la.json', second.place, firstWindow, second)).toEqual({ still: `la-sec1_5-${firstWindow}.png`, clip: `la-sec1_5-${firstWindow}-0_5s.mp4` });
   });

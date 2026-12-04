@@ -6,11 +6,18 @@
 //
 // The lords of lands 1 to 4 who call helpers: Castellan Vane (V6) and the Horned Warden (W4), both in their
 // second phase. Every number is read from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Enemy, SimEvent } from '../../../../src/sim/contract/index';
 import { enter, events, kit, lordFixture, own, toGate, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
 import { inRange } from './lord-suite';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type Beat = Extract<SimEvent, { type: 'enemyBeat' }>;
 

@@ -3,6 +3,7 @@
 // it first stood. A press must lead to a screen that composes in this window (its moment has a layout), and
 // Back from a screen newly opened returns to its opener; a prompt answered returns to its own opener and is no
 // screen's opener. What the walk reached is printed, not typed.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { BACK } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

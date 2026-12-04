@@ -111,7 +111,7 @@ def main():
             sheet.paste(fx, (PAD * 2 + on.width, PAD))
             sheet.alpha_composite(e, (PAD, PAD * 2 + on.height))
         save(sheet, f'Boar Raider in the level {label} beside FX7-1 and EN1 at the game size', legend=[
-            f"{'LEFT' if upright else 'TOP LEFT'}, BUILT: the game's own window, {label} ({on.width}x{on.height}, {px:.2f} px a L), second {round(f['clockS'])} of seed {f['seed']}, painter on, at 100 percent; the knight is the scene's stand-in, the marks and bars are the scene's.",
+            f"{'LEFT' if upright else 'TOP LEFT'}, BUILT: the game's own window, {label} ({on.width}x{on.height}, {S.scale([f])}), second {round(f['clockS'])} of seed {f['seed']}, painter on, at 100 percent; the knight is the scene's stand-in, the marks and bars are the scene's.",
             f"{'RIGHT, on top' if upright else 'TOP RIGHT'}, NOT BUILT: the approved picture FX7-1, scaled to the window's {'width' if upright else 'height'}. It draws its bodies larger than the plan's size, in a closer view (game-plan/BALANCE-feel.md l.237, l.74): the plan's size holds, so the built bodies stand far smaller than FX7-1's.",
             f"{'RIGHT, under it' if upright else 'UNDER THE WINDOW'}, " + f"NOT BUILT: EN1-1, the top left figure of the approved picture EN1, cut to its paint and scaled so that its painted height, from its outermost painted pixel to its outermost, is the plan's drawn length {drawn_l} L in this window ({px:.2f} px a L): MEASURED on the figure as it lies here {got} px for {drawn_l * px:.1f} px. The built body's ivory edge, dark edge and shadow lie outside its own length." + ' The whole of EN1 is shown at that scale.',
         ])

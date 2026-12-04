@@ -1022,6 +1022,20 @@ NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with
 - Red first by tsc: `tests/sim/contract/world-hole.test.ts` (5 tests) gave 7 lines (TS2339, TS2344, TS2741) before the field, 0 after. The test reads the word back as a rectangle and holds it against the rules' `bodyInBox` on 25 places of each of 5 boxes.
 - It rides ONE trial with the scene's fill (model.ts hazard(), and its stand-in's read) and the marks' painter's read.
 
+`Game.playback?(on: boolean): void` (`src/contracts/game.ts`, lent by the lead by name for this one rev; R83, the capture's ask, the lead's ruling of 3:35 AM MT): the call the app already has (`src/app/game.ts`, `AppGame.playback`), named by the contract so that the capture asks it by the contract and by no cast. Red first by tsc: `tests/sim/contract/game-playback.test.ts` (2 tests) gave 11 lines before the word, 0 after. The capture's cast stands until its own rev.
+
+`ViewSize.hudOver?: HudRect[]` and `hudOverGround(state)` (R82, the manager's BUILD-44, 2; the lead's rulings of 3:35 and 3:41 AM MT; the enemies' Q1 on ENEMIES-behaviours.md l.37, "obscured by UI"): the HUD's parts that lie over the field, one rectangle a part a window, on `hudTop`'s own road (RunStart.view in L at 1.00x, the input `view` in thousandths of L, `state.view.base.hudOver`), hashed only where given; the one reader gives them on the ground now. The words are in `src/sim/contract/README.md`, its last section. The place was my pick, said to the screens and the enemies before it was written (their lines of 3:40 and 3:41 AM MT: one rectangle a part; `weapons` and `relics`; on the ground now; the strip no member). Red first by tsc: 13 lines (`tests/sim/contract/hud-over.test.ts`, 10 tests; one test more in `tests/sim/loop/gate.test.ts`).
+
+NOT DONE: nothing here fills or reads either field of the world's item (the scene's revs, the painters' revs); the capture's rev that drops its cast; the screens' fill of `hudOver` and the enemies' guard that reads it.
+
+## For the knight's trial: the form of the safety's ring (`agent/contract-knight`, on `155b71f2`; Dec 4, 2026, 03:52 AM MT)
+
+`RiderItemForm = '' | 'safetyRing'` (`src/contracts/world.ts`, lent by the lead by name for this one word; R86, the knight's painter's ask and its pick of the word; the lead's order of 3:48 AM MT): the forms of an item of kind rider. '' is the knight's own item; `safetyRing` is the one item more that R85 orders of the scene, among the floor paint, while the knight's own item says the state `risen`. A reader that wants the knight's own item asks kind rider and not this form. `WorldItem.form` stays a string, as every kind's form is.
+
+- Red first by tsc: `tests/sim/contract/world-rider-form.test.ts` (2 tests) gave 1 line (TS2305) before the word, 0 after.
+- A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
+
+NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.
 NOT DONE: nothing here fills or reads either field (the scene's revs, the painters' revs).
 
 ## For the walls' trial: the hand-in `155b71f2` and its merge over the landed t38 (`agent/integration`, on main `20f1bbd5`; Dec 4, 2026, 4:16 AM MT)
@@ -1046,3 +1060,34 @@ MEASURED on THE LANDED MERGE (this section's commit holds the tree of the merge 
 - The merge differs from main `20f1bbd5` in 57 files: `src/sim/contract/` (2), `tests/sim/contract/`, `tests/sim/integration/`, `tests/sim/loop/`, and `tests/sound/events.ts` (the two lent lines); with this file, 58. None is a file the landing made anew, so by the wait rule no whole run was made on this tree.
 
 NOT DONE here: a whole run on a union with the landed main itself (the unions above stand on trial/t38, which the landing holds with two commits by path over it); the gate's words (`agent/contract-gate`, the gates' trial); R80 to R83 and R86 (`agent/contract-t39`, `agent/contract-knight`); the flip of `Hazard.shape`.
+
+## For t39: the bed and addendum 019, a ring held at the cap (`agent/contract-t39`; Dec 4, 2026, 5:04 AM MT)
+
+The lead's ask of 4:21 AM MT and his two orders of 4:46 AM MT. The bed's two wide runs (`run-wide.test.ts`, `run-wide-block.test.ts`) ride windows in which the frame of addendum 018 fits under the cap, so by addendum 019's rule 4 no ring is held in them; they hold what they were written to hold and the rider's rev of 019 leaves them untouched.
+
+- `ring.ts`, `frameZoom`: the zoom the frame (the outer ring and the knight's room above it) needs with no cap; `lockZoom` is its least with the cap. Each of the two wide runs holds by an expect of its own that the frame fits its window at or under the cap, so a data set or a strip that made the window a held one says so there and not as a ring cut. Red first by tsc (TS2305, 1 line).
+- `run-held.test.ts`, a third wide run, in a held window: the showcase's wide window under the bar with a row of words (PICK, at the file's head: the window the addendum's own fact measures, l.12). It holds rule 1 (the zoom at the cap to the bit; side to side the view on the ring's centre), rule 3 (the HUD-clear rectangle's lower edge never past the ring's lowest point; its upper edge never past the knight's room above the ring's highest) and of rule 2 that the view moved with the knight, by no more than what the frame lacks. Red first on this branch without the rider's rev: 4 tests failed (4:58:08 to 5:00:34 AM MT).
+- `ring.ts`, `ringStand`: the rectangle's stand on a drawn ring, watched in every ring fight and said in the bed's line; the watch is given the knight's room of the run's data.
+- The red controls: the measure on views made from the settings alone (`ring-frame.test.ts`: a view a band lower, a band higher, a band to the side), and in the ride the wide runs' own count (the outer ring is cut in this window, by no more than the frame lacks).
+
+MEASURED on a scratch never pushed (`6fa4bfb4`: this branch's `6e5faafb` + DV34 `6cdf8a28` + the rider's `32295f08`), 5:04:21 to 5:07:06 AM MT: tsc exit 0; `run-held.test.ts`, `ring-frame.test.ts`, `run-wide.test.ts`, `run-wide-block.test.ts` and `limits.test.ts`: 5 files passed; 82 tests: 70 passed, 0 failed, 12 skipped. The stand in the held window: the ground above the ring's highest point from -0.0609 to 0.5939 L (the room 0.64 L), the lower edge from -0.6908 to -0.0360 L past its lowest point (the frame lacks 0.7369 L), the zoom 1.25 in each of 4,555 watched ticks. The two wide runs there: the lock's zoom 1.1313 and 1.2323 under the cap 1.25.
+
+NOT DONE: on this branch alone `run-held.test.ts` stays red until the main it is merged with holds the rider's rev of 019 (the walls' landing); a held window whose outer ring fits and whose frame alone misses is not ridden (the rider's own tests hold it).
+
+## For t39: `WorldPainter.dimInMark` (R88; `agent/contract-t39`; Dec 4, 2026, 5:59 AM MT)
+
+The lead's ruling of 5:57 AM MT on the scene's line of the 40 percent rule inside a danger mark (game-plan/BALANCE-weapons.md l.1206, l.1208). `src/contracts/world.ts`, lent for it: `WorldPainter` is a function with one optional word, `readonly dimInMark?: true`; a bare function is a painter as before. The effects' painter sets it on the listed looks, the scene reads it off the answer of `lookFor` (a stand-in is never listed). The form alone: the rule is built by the two after t39.
+
+MEASURED: red first by tsc on the test alone (`tests/sim/contract/world-dim-in-mark.test.ts`: TS2339 three times, TS2578 once); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 3 tests passed.
+
+## For t39: `eventNotHeld`'s third why, the burst's `state`, and `WorldItem.keptUntil` (R94; `agent/contract-t39`; Dec 4, 2026, 9:02 AM MT)
+
+- `noRoom` (`04165fca`, a merge of `agent/contract-noroom` `8f915d61`; kit/addenda/023 rule 2, "counted not held, under a name of its own"): `NOT_HELD_WHYS` holds a third word; the bed's reader `heldFaults` takes it as no fault on any level. It rides only in a trial that holds the enemies' O1041 `6f6a1498`: without that rev tsc is red at four places of the director's tests.
+- `WorldItem.state` on a burst (`cce2da43`; a doc line of `src/contracts/world.ts`, lent by the lead at 6:26 AM MT): the id of the mutation line whose circle lay about the fallen body. No type moved.
+- `WorldItem.keptUntil` (R94, the lead's ruling of 8:47 AM MT on the scene's pick; `src/contracts/world.ts`, lent for it): on a kept shape alone, the last tick the scene lists it, beside `endAt`, the last tick it was in the rules' list; the sentence on a kept shape names R91's sort (a mutation line's circle of one tick, listed as long as a burst). The form alone: the scene lays it red first, the effects' painter reads it.
+
+MEASURED: `keptUntil` red first by tsc on the test alone (`ad935619`: 12 errors, TS2339 and TS2353, all in `tests/sim/contract/world-kept-until.test.ts`); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 4 tests passed.
+
+MEASURED ahead of the gates' landing, a whole run ALONE, niced, on a scratch never pushed (`c03468d9`: main `5a9039bf` + the gates' trial `2bc2c8fd`, `3e54b684`, `c3ccd9b0`, `7d720607` + this branch's `04165fca` + DV38 `1053bcfa` + SCENE 41 `7b4d4479` + RIDER 22 `d4dade31` + the enemies' `6f6a1498`), 8:31:47 to 8:59:50 AM MT: `npm test` exit 1; 914 files: 913 passed, 1 failed; 13,544 tests: 13,464 passed, 1 failed, 6 expected fail, 59 skipped, 14 todo. The one red is `tests/world/sheets/held.test.ts` ("the source assets-src/rider/rim/... is not in pack.json; run npm run art"): the knight's rim frames are in the union and the sheets' pack of them is not. `npm run build` exit 0: 3,493 files, 100,214,506 bytes. That run does not hold `keptUntil`.
+
+NOT DONE: the whole run on the gates-landed main; the union needs the sheets' rev that packs the knight's frames.

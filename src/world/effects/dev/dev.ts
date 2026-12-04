@@ -24,8 +24,13 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
-import { GROUND_SHAPE_LOOKS, ITEM_KINDS, shapeCases } from '../../../scenes/level/kinds';
+import { LIFE_S } from '../../../scenes/level/standin-style';
+import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
+import { isGround, isShot } from '../../../scenes/level/footprint';
+import { inMark } from '../../../scenes/level/in-mark';
+import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
+import { GROUND_LAYER } from '../../../scenes/level/view';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -33,9 +38,10 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
+import { bodyBoxOf, deathPainter } from '../index';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
-import { MUTATION_FIRE, trailFire } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, trailFire } from '../mutations';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { STATUS_KIND, STATUS_LOOKS } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
@@ -127,9 +133,27 @@ let held: number[] = [];
  */
 let stood: { tick: number; shapes: unknown[] } | null = null;
 
+/** A hazard of the state as this page copies one: the keys it reads and moves; every other key goes with it untouched. */
+type MarkCopy = { id: number; phase: string; liveAt: number; endAt: number; tellAt?: number; clip?: string; mark?: { kind: string; from: number }; attack: string; class: string; shape: Record<string, number | string> };
+/**
+ * The last danger mark of each shape the ride's own enemies laid on the ground (no shot, no mark that hurts
+ * nobody), with the tick it was first seen at: what `markHere` copies. Read in `rideToTick`, nothing written back.
+ */
+const lastMark = new Map<string, { hazard: MarkCopy; seen: number }>();
+const markSeen = new Map<number, number>();
+/**
+ * `markHere`: a stand-in danger mark shown to the scene's draw on this tick alone, in a copy of the state
+ * (BUILD-44 10: whether a mark reads through the Censer's smoke). `on`: shown or not, so that one tick gives
+ * the still with the mark and the still without it.
+ */
+let marked: { tick: number; hazard: MarkCopy; on: boolean } | null = null;
+/** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
+let groundAs: number | null = null;
+
 function shownState(): State {
   const real = need().state;
-  const st = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
+  const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
+  const st = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   if (!held.length && !striking && !bare) return st;
   const now = st.clock.tick;
   const at = st.rider.pos;
@@ -165,7 +189,7 @@ function need(): Sim {
 }
 
 /** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
-let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
+let seen: { type: string; tick: number; x: number; y: number; guarded: boolean; body?: string; form?: string }[] = [];
 /** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (a sheet's tool: the scene lists the look `smite` itself, src/scenes/level/model.ts). */
 const smiteAt = new Map<string, number>();
 const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
@@ -206,13 +230,18 @@ type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; b
 const ringsAs = new Map<RingLook, RingLook>();
 /** For a sheet alone (`reduceRings`): every ring is painted from a copy of its item with the bit of Reduce Motion on it. */
 let ringsReduced = false;
+/** For a sheet alone (`muteRings`): the rings of these looks are painted by nothing, so that a still with and a still without tell what such a ring painted and where. */
+const ringsMuted = new Set<RingLook>();
 /** For a sheet alone (`stillRays`): the Smite's spark is painted from a copy of its item with the bit of Reduce Motion on it. */
 let raysStill = false;
+/** For a sheet alone (`noRays`): the Smite's spark is painted by nothing, so that a still with and a still without tell what the cross painted and where. */
+let raysNone = false;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
     register('spark', SMITE, ANY, (item, sink) => rays({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
   }
+  if (raysNone) register('spark', SMITE, ANY, () => undefined);
   for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
   if (ringsReduced) {
     for (const look of RING_LOOKS) {
@@ -220,14 +249,64 @@ function reRing(): void {
       register('ring', look, ANY, (item, sink) => painter({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
     }
   }
+  for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
   const rays = smiteSparkPainter(frameInfo);
   register('spark', '', ANY, (item, sink) => { (smiteMode === 'all' || (smiteMode === 'big' ? bigHitAt : smiteAt).has(placeKey(item.x, item.y)) ? rays : plain)(item, sink); });
 }
 
+/**
+ * THE ROT AT A DEATH, STOOD IN BY THE PAGE (BUILD-47 2; no ride of the page carries the blight line's third stage):
+ * 'ground': at every death of the ride the scene is shown, for that tick, a copy of the list of shapes that holds
+ * the circle the rules would lay about the fallen body (the Blightborn spread, the data's radius), so that the
+ * ground look is painted where the scene paints it. 'whole': the death's burst at that place carries the word the
+ * scene will lay itself (`state`, the blight line's id) too; a scene that already lays it is left as it is. 'ground'
+ * takes the word off, so that a still of it differs from 'whole' by the burst's two pieces alone. The rules' state
+ * is not written.
+ */
+type RotMode = 'off' | 'ground' | 'whole';
+let rotMode: RotMode = 'off';
+const rotAt = new Map<string, { tick: number; x: number; y: number; body: string; form: string; r: number }>();
+function reRot(): void {
+  if (rotMode === 'off') { register('burst', ANY, ANY, deathPainter(frameInfo)); return; }
+  const death = deathPainter(frameInfo);
+  register('burst', ANY, ANY, (item, sink) => {
+    const here = rotAt.has(placeKey(item.x, item.y));
+    death(here ? ({ ...item, state: rotMode === 'whole' ? MUTATION_BLIGHT : undefined } as WorldItem) : item, sink);
+  });
+}
+
 const effectsDev = {
   width, height,
+  /** See `RotMode`. Answers the mode that stands. */
+  rot(mode: RotMode): RotMode { rotMode = mode; reRot(); return rotMode; },
+  /**
+   * The deaths the page stood the rot in for whose burst the scene still shows at this tick (standin-style.ts, LIFE_S.burst), each with its place
+   * as a point of this window, the body's radius in pixels and THE BOX the burst is held in, in pixels of this
+   * window: STATED by the bodies' painter's function where it answers (src/world/bodies/index.ts, deathBoxL, the
+   * narrower side taken for both), the disc of the body's radius where it answers null (`by`).
+   */
+  rotSeen(): { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] {
+    // BY THE CAMERA OF THAT PICTURE (the model's own `camera` and the scene's shake, as in shapesListed below): the
+    // state's view of this tick alone would place the box a tick of the camera's ride off the body as drawn
+    const st = shownState();
+    const cam = (scene as unknown as { model: { camera: { x: number; y: number; w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const out: { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] = [];
+    const ticks = ticksOf(LIFE_S.burst);
+    for (const d of rotAt.values()) {
+      if (st.clock.tick - d.tick >= ticks || st.clock.tick < d.tick) continue;
+      const dx = (d.x - cam.x - shake.x) * k, dy = (d.y - cam.y - shake.y) * k;
+      const px = width / 2 + dx * cos - dy * sin, py = height / 2 + dx * sin + dy * cos;
+      const b = bodyBoxOf(d.body, d.form);
+      const half = b ? Math.min(b.left, b.right) : d.r, up = b ? b.up : d.r, down = b ? b.down : d.r;
+      out.push({ tick: d.tick, body: d.body, form: d.form, px, py, rPx: d.r * k, by: b ? 'deathBoxL' : 'the disc of the radius', box: [px - half * k, py - up * k, px + half * k, py + down * k] });
+    }
+    return out;
+  },
   /** The app's way in (R8) and the effects beside it; the run's land entered. */
   async load(base: string): Promise<{ named: number; level: string; ready: boolean; stood: boolean; faults: string[]; effects: boolean }> {
     const level = levelId(need().state.meta.level);
@@ -315,11 +394,16 @@ const effectsDev = {
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
       // the forms of the bodies before the step: a body a hit kills is gone after it
       const formOf = new Map<number, string>();
-      for (const e of sim.state.enemies) formOf.set(e.id, e.form);
+      const wasOf = new Map<number, { body: string; r: number }>();
+      for (const e of sim.state.enemies) { formOf.set(e.id, e.form); wasOf.set(e.id, { body: String(e.body), r: e.radius }); }
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
+      const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
-        if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+        if (e.type === 'enemyKilled') {
+          seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false, body: wasOf.get(e.id)?.body ?? '', form: e.form });
+          if (rotMode !== 'off') { const was = wasOf.get(e.id); rotAt.set(placeKey(e.pos.x, e.pos.y), { tick: e.tick, x: e.pos.x, y: e.pos.y, body: was?.body ?? '', form: e.form, r: was?.r ?? 0 }); spreads.push({ x: e.pos.x, y: e.pos.y }); }
+        }
         else if (e.type === 'enemyHit') {
           seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
           // a Smite's hit, as the scene's rev 8 reads it (kinds.ts, SPARK_SMITE: the guard's look where a guard halved it)
@@ -330,6 +414,12 @@ const effectsDev = {
         else if (e.type === 'pickupCollected') seen.push({ type: e.kind === 'gem' ? 'gem' : 'pickup', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'riderHealed' || e.type === 'levelEarned' || e.type === 'revived') seen.push({ type: e.type === 'riderHealed' ? 'heal' : e.type === 'levelEarned' ? 'level' : 'revive', tick: e.tick, x: sim.state.rider.pos.x, y: sim.state.rider.pos.y, guarded: false });
+      }
+      // the ride's own danger marks on the ground, the last of each shape (for `markHere`)
+      for (const h of sim.state.hazards) {
+        if (!markSeen.has(h.id)) markSeen.set(h.id, sim.state.clock.tick);
+        if (h.phase === 'spent' || h.effect !== undefined || isShot(h) || isNeutralHazard(h) || !isGround(h, sim.state.clock.tick)) continue;
+        lastMark.set(h.shape.kind, { hazard: JSON.parse(JSON.stringify(h)) as MarkCopy, seen: markSeen.get(h.id)! });
       }
       for (const sh of sim.state.shapes ?? []) {
         if (begunIds.has(sh.id)) continue;
@@ -346,10 +436,105 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
-      scene.tick(sim.state, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      // the rot at these deaths (`rot`): the circles the rules would lay about the fallen bodies, in a copy of the list
+      const now = sim.state.clock.tick;
+      const rotR = settingNumbers('mutation_blight_blightborn')[1] ?? 0;
+      const shown = spreads.length
+        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+        : sim.state;
+      scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+  },
+  /** The shapes of the danger marks the ride's own enemies have laid so far, each with the attack of the last one and its ticks: what `markHere` can copy. */
+  marksSeen(): { kind: string; attack: string; class: string; tellTicks: number; liveTicks: number; seen: number; shape: Record<string, number | string> }[] {
+    return [...lastMark.entries()].map(([kind, m]) => ({ kind, attack: m.hazard.attack, class: m.hazard.class, tellTicks: m.hazard.liveAt - (m.hazard.tellAt ?? m.seen), liveTicks: m.hazard.endAt - m.hazard.liveAt, seen: m.seen, shape: m.hazard.shape }));
+  },
+  /**
+   * A STAND-IN danger mark for a still alone (BUILD-44 10): a copy of the last danger mark of the shape `kind`
+   * that the ride's own enemies laid (its attack, its class, its size and its ticks, as the rules wrote them),
+   * shown to the scene's draw on this tick, its middle `dxL`, `dyL` from the knight's place (a sector: its point
+   * `dxL` back from the knight along the sector's own way and `dyL` across it), `share` of its
+   * tell spent (the tick its tell began is written into the copy, Hazard.tellAt), or live where `live` is
+   * true. The copy carries no walls' clip (the page lays it on open floor). Nothing of the rules' state is
+   * touched; `markShown(false)` takes it out of the picture again. Not of a ride: said in the still's facts.
+   */
+  markHere(kind: string, dxL: number, dyL: number, share: number, live = false): { kind: string; attack: string; class: string; copiedFromTick: number; tellTicks: number; liveTicks: number; phase: string; tellAt: number; liveAt: number; endAt: number; shape: Record<string, number | string>; px: [number, number]; rPx: number } {
+    const st = need().state;
+    const src = lastMark.get(kind);
+    if (!src) throw new Error(`The ride's enemies have laid no danger mark of the shape "${kind}" so far (seen: ${[...lastMark.keys()].join(', ') || 'none'})`);
+    const now = st.clock.tick;
+    const began = src.hazard.tellAt ?? src.seen;
+    const tellTicks = src.hazard.liveAt - began, liveTicks = src.hazard.endAt - src.hazard.liveAt;
+    const tellAt = live ? now - tellTicks - Math.round(share * liveTicks) : now - Math.round(share * tellTicks);
+    const by = tellAt - began;
+    const sh = { ...src.hazard.shape };
+    // a sector: `dxL` back from the knight along the sector's own way and `dyL` across it, so that the knight stands inside it whatever way the copied one looked
+    const way = typeof sh['dir'] === 'number' ? (sh['dir'] as number) : null;
+    const to = way === null ? { x: st.rider.pos.x + dxL, y: st.rider.pos.y + dyL } : { x: st.rider.pos.x - dxL * Math.cos(way) - dyL * Math.sin(way), y: st.rider.pos.y - dxL * Math.sin(way) + dyL * Math.cos(way) };
+    if (typeof sh['x0'] === 'number') {
+      const mx = ((sh['x0'] as number) + (sh['x1'] as number)) / 2, my = ((sh['y0'] as number) + (sh['y1'] as number)) / 2;
+      for (const key of ['x0', 'x1']) sh[key] = (sh[key] as number) - mx + to.x;
+      for (const key of ['y0', 'y1']) sh[key] = (sh[key] as number) - my + to.y;
+    } else { sh['x'] = to.x; sh['y'] = to.y; }
+    const hazard: MarkCopy = { ...src.hazard, id: Number.MAX_SAFE_INTEGER - 77, phase: live ? 'live' : 'tell', tellAt, liveAt: src.hazard.liveAt + by, endAt: src.hazard.endAt + by, shape: sh };
+    delete hazard.clip;
+    if (hazard.mark) hazard.mark = { ...hazard.mark, from: hazard.mark.from + by };
+    marked = { tick: now, hazard, on: true };
+    const v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const r = (sh['r'] ?? sh['rOuter'] ?? 0) as number;
+    return { kind, attack: hazard.attack, class: hazard.class, copiedFromTick: src.seen, tellTicks, liveTicks, phase: hazard.phase, tellAt, liveAt: hazard.liveAt, endAt: hazard.endAt, shape: sh, px: [Math.round((width / 2 + (to.x - v.x) * k) * 100) / 100, Math.round((height / 2 + (to.y - v.y) * k) * 100) / 100], rPx: Math.round(r * k * 100) / 100 };
+  },
+  /** A number of the game by its name, as src/data gives it: for the facts of a still. */
+  number(name: string): number { return settingNumber(name as SettingName); },
+  /**
+   * THE SCENE'S OWN ANSWER, for every pixel of the picture last shown, to "does this place lie inside a drawn
+   * enemy danger mark, or near a drawn enemy missile" (src/scenes/level/in-mark.ts, inMark, on the model's own
+   * list: what `sink.inMark` tells a painter; BALANCE-weapons.md l.1208 to l.1210): a PNG, white where yes.
+   * `share`: the share of the tick the picture was shown at (the view is the state's at 1, as `show(1)` draws it).
+   */
+  inMarkMask(): string {
+    const st = shownState(), v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
+    const marks = list.filter((it) => it.kind === 'hazard' || it.kind === 'shot');
+    const pad = document.createElement('canvas');
+    pad.width = canvas.width; pad.height = canvas.height;
+    const g = pad.getContext('2d')!;
+    const data = g.createImageData(pad.width, pad.height);
+    const sx = width / pad.width, sy = height / pad.height;
+    for (let py = 0; py < pad.height; py++) {
+      const y = v.y + ((py + 0.5) * sy - height / 2) / k;
+      for (let px = 0; px < pad.width; px++) {
+        const o = (py * pad.width + px) * 4;
+        const yes = marks.length > 0 && inMark(marks, v.x + ((px + 0.5) * sx - width / 2) / k, y);
+        data.data[o] = data.data[o + 1] = data.data[o + 2] = yes ? 255 : 0;
+        data.data[o + 3] = 255;
+      }
+    }
+    g.putImageData(data, 0, 0);
+    return pad.toDataURL('image/png');
+  },
+  /** The stand-in mark of `markHere` shown or not, on its own tick. */
+  markShown(on: boolean): boolean { if (marked) marked.on = on; return marked !== null && marked.on; },
+  /**
+   * The strength the ground looks' one layer is SHOWN at by this page, in place of the scene's own (view.ts,
+   * GROUND_LAYER; kinds.ts, groundShownAt): `share` brought down to a whole step of a screen's channel, as the
+   * scene brings its own down. Each part inside the layer keeps its own share of the cap, as the scene lays
+   * it. null: the scene's own again. For a sheet alone (BUILD-44 10): nothing of it is in the game.
+   */
+  groundShownAs(share: number | null): number | null { groundAs = share; return groundAs; },
+  /** The strength each ground looks' layer of the picture last shown is shown at, read back from the drawn tree. */
+  groundShown(): number[] {
+    const out: number[] = [];
+    const walk = (c: Container): void => {
+      if (c.label === GROUND_LAYER && c.visible) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') out.push(f.alpha);
+      for (const child of c.children) walk(child as Container);
+    };
+    walk(top);
+    return out;
   },
   /**
    * The steel line's pulse, for a still alone. No ride of the page's rider reaches the stage that lays it
@@ -471,6 +656,12 @@ const effectsDev = {
    * WorldFlags.reduceMotion). The page lays it on a copy of each ring's item, as the scene does itself while
    * the option is on (model.ts, STILLED; sceneMotion below turns the scene's own option). Nothing of the state changes.
    */
+  /**
+   * For a sheet alone: the rings of the looks named are painted by nothing (an empty list: all painted again).
+   * A still with and a still without, at one tick of one ride, differ by that ring's paint alone: what it
+   * painted and where is read from the drawn pictures. Answers the looks left out.
+   */
+  muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
@@ -485,6 +676,11 @@ const effectsDev = {
    * that does not read the bit lays the same picture. Nothing of the state changes.
    */
   stillRays(on: boolean): boolean { raysStill = on; if (!on) installEffects(); reRing(); return raysStill; },
+  /**
+   * For a sheet alone: the spark of the look smite painted by nothing (the control of a measure: the still with the
+   * cross against the still without it tells what the cross painted and where). Nothing of the state changes.
+   */
+  noRays(on: boolean): boolean { raysNone = on; if (!on) installEffects(); reRing(); return raysNone; },
   /**
    * For a sheet alone: the scene's own side of the player's Reduce Motion and the word of his `flashing`, as
    * the app hands them (src/scenes/level/view.ts, setReduceMotion, setFlashing; null: the setting's start).
@@ -711,12 +907,17 @@ const effectsDev = {
    * put back as they stood. Gives the greatest opacity, by the mean of the three channels and by the
    * strongest channel, each with its pixel, the count of floor pixels over `cap`, and the ground shapes
    * listed in this picture by look.
+   * `more`: looks measured WITH the ground's, for a shape the scene lays outside its ground layer that paints
+   * the floor all the same (the blight line's puff, BUILD-41A (b)): the share then is what the ground looks and
+   * those lay together. `share`: the share of the tick the four pictures are drawn at (1 for a stand-in of
+   * `flashHere` on its own tick, as its still is: `standsNow`).
    */
-  groundSum(): { tick: number; cap: number; mean: number; meanAt: [number, number]; most: number; mostAt: [number, number]; over: number; floor: number; pixels: number; listed: Record<string, number>; rider: [number, number]; pxPerL: number } {
+  groundSum(more: string[] = [], share = 0): { tick: number; cap: number; mean: number; meanAt: [number, number]; most: number; mostAt: [number, number]; over: number; floor: number; pixels: number; listed: Record<string, number>; rider: [number, number]; pxPerL: number } {
     const cap = settingNumber('weapon_ground_alpha_max');
     const lands = [...LANDS];
     const flat = (colour: number): WorldPainter => (item, sink) => { sink.add('box', item.x, item.y, item.x2 * 2, item.y2 * 2, 0, colour, 1); };
-    const cases = shapeCases().filter(([look]) => GROUND_SHAPE_LOOKS.includes(look));
+    const looks = [...GROUND_SHAPE_LOOKS, ...more];
+    const cases = shapeCases().filter(([look]) => looks.includes(look));
     const none: WorldPainter = () => {};
     const pad = document.createElement('canvas');
     pad.width = canvas.width; pad.height = canvas.height;
@@ -724,7 +925,7 @@ const effectsDev = {
     const read = (colour: number, shapes: boolean): Uint8ClampedArray => {
       for (const land of lands) register('ground', land, '', flat(colour));
       for (const [look, form] of cases) { if (shapes) unregister('shape', look, form); else register('shape', look, form, none); }
-      effectsDev.show(0);
+      effectsDev.show(share);
       g.clearRect(0, 0, pad.width, pad.height);
       g.drawImage(canvas, 0, 0);
       return g.getImageData(0, 0, pad.width, pad.height).data;
@@ -751,11 +952,11 @@ const effectsDev = {
       if (top > most) { most = top; mostAt = i; }
       if (m > cap) over++;
     }
-    effectsDev.show(0);
+    effectsDev.show(share);
     const st = shownState(), v = st.view;
     const k = Math.max(width / v.w, height / v.h);
     const listed: Record<string, number> = {};
-    for (const it of (scene as unknown as { model: { out: { kind: string; look: string }[] } }).model.out) if (it.kind === 'shape' && GROUND_SHAPE_LOOKS.includes(it.look)) listed[it.look] = (listed[it.look] ?? 0) + 1;
+    for (const it of (scene as unknown as { model: { out: { kind: string; look: string }[] } }).model.out) if (it.kind === 'shape' && looks.includes(it.look)) listed[it.look] = (listed[it.look] ?? 0) + 1;
     const at = (i: number): [number, number] => [i % pad.width, Math.floor(i / pad.width)];
     return { tick: st.clock.tick, cap, mean, meanAt: at(meanAt), most, mostAt: at(mostAt), over, floor, pixels: n, listed, rider: [Math.round(width / 2 + (st.rider.pos.x - v.x) * k), Math.round(height / 2 + (st.rider.pos.y - v.y) * k)], pxPerL: k };
   },
@@ -783,12 +984,12 @@ const effectsDev = {
     return { begun, turns, mutation: { ...need().state.build.mutation }, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
   },
   /** What was seen since the last call, with each place as a point of this window. */
-  deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
+  deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean; body?: string; form?: string }[] {
     const v = need().state.view;
     const k = Math.max(width / v.w, height / v.h);
     const out = seen.map((s) => {
       const px = width / 2 + (s.x - v.x) * k, py = height / 2 + (s.y - v.y) * k;
-      return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height };
+      return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height, ...(s.body !== undefined ? { body: s.body, form: s.form ?? '' } : {}) };
     });
     seen = [];
     return out;
@@ -820,6 +1021,13 @@ const effectsDev = {
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; left: string[]; unpainted: Record<string, number>; painted: Record<string, number> } {
     scene.setDiagnostic('none');
     scene.draw(shownState(), alpha);
+    // `groundShownAs`: the ground looks' layer shown at the page's strength, or at the scene's own again
+    const shownAt = groundAs === null ? groundShownAt() : Math.floor(groundAs * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+    const lay = (c: Container): void => {
+      if (c.label === GROUND_LAYER) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') f.alpha = shownAt;
+      for (const child of c.children) lay(child as Container);
+    };
+    lay(top);
     stage.renderer.render(top);
     finish(stage);
     // The scene's own list of the stand-ins it can still lay (table.ts, standInIdsLeft), by id; and, of the

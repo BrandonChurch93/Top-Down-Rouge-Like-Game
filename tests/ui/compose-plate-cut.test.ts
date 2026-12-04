@@ -5,6 +5,7 @@
 // has an edge of its own (a border, or rounded corners) keeps its box and carries the part of it in sight, as a
 // part of the kit does; a plate with no edge of its own is the same picture either way and is cut to the pane.
 // The boxes are made up from the window's own touch cell; no number of the game is typed.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

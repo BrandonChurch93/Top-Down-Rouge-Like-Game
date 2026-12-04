@@ -3,12 +3,20 @@
 // its place in the loop, its two tells and two runs, the Wall Stun after either run, the skid, and the second
 // lane cancelled where it leaves no way out.
 // Every expected number is read from the settings or from the plan's own line (plan-kit.ts).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, laneOf, own, phaseLog, planNumber, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
 const HIT = 10;

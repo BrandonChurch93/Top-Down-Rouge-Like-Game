@@ -19,6 +19,12 @@ function files(dir: string): string[] {
   return out;
 }
 
+/**
+ * A test that reads the files of the tree: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own).
+ * No number of the game.
+ */
+const FILES_TEST_MS = 60_000;
+
 describe('the stand-ins of a level\'s scene', () => {
   it('lists each stand-in once, with what it stands for and what ends it', () => {
     const ids = STAND_INS.map((s) => s.id);
@@ -36,7 +42,7 @@ describe('the stand-ins of a level\'s scene', () => {
 
   it('holds STAND-INS.md equal to the list of the code', () => {
     expect(readFileSync(`${FOLDER}/STAND-INS.md`, 'utf8')).toBe(standInsMarkdown());
-  });
+  }, FILES_TEST_MS);
 
   it('flags in the one flag colour of the build', () => {
     expect(STAND_IN_FLAG_COLOUR).toBe(TEST_SCENE_FLAG);
@@ -56,7 +62,7 @@ describe('the folder of a level\'s scene', () => {
       expect(bare(`${FOLDER}/${name}`), name).not.toMatch(/from\s+['"]pixi\.js['"]|import\(['"]pixi\.js/);
       expect(bare(`${FOLDER}/${name}`), name).not.toMatch(/from\s+['"]\.\/(view|shapes)['"]/);
     }
-  });
+  }, FILES_TEST_MS);
 
   it('holds no picture file, no typeface and no outside address', () => {
     for (const f of all) expect(f, 'a file of the scene').toMatch(/\.(ts|mjs|md|html)$/);
@@ -69,7 +75,7 @@ describe('the folder of a level\'s scene', () => {
       if (f !== `${FOLDER}/dev/still.mjs`) expect(src, f).not.toMatch(/\.(png|jpe?g|webp|gif|svg|avif|woff2?|ttf|otf)['"`]/);
       expect(src, f).not.toMatch(/\b(fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB)\b/);
     }
-  });
+  }, FILES_TEST_MS);
 
   it('keeps its dev page out of the built site: nothing outside the folder names it', () => {
     const outside = [...files('src').filter((f) => !f.startsWith(FOLDER)), 'index.html', 'vite.config.ts'].filter((f) => /\.(ts|mjs|js|html)$/.test(f));
@@ -95,5 +101,5 @@ describe('the folder of a level\'s scene', () => {
     ]) expect(strip(word.startsWith(' *') ? `/**\n${word}\n */` : word), word).not.toMatch(NAMES_DEV);
     // The scene itself does not reach into its dev folder.
     for (const f of code.filter((c) => !c.startsWith(`${FOLDER}/dev/`))) expect(bare(f), f).not.toMatch(/from\s+['"]\.\/dev\//);
-  });
+  }, FILES_TEST_MS);
 });

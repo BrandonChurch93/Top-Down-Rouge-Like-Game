@@ -11,6 +11,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { gameCalls } from '../../src/capture/game-interface';
 import { buildData, createSim, firstRideStart } from '../../src/sim/index';
 import type { InputBody, ReplayFile, State } from '../../src/sim/index';
+import { LIVE_SCREENS } from '../../src/ui/flow';
 import { SEAM, playRoute } from '../../tools/playproof.mjs';
 import { createFakeGame } from './fake/game';
 import type { FakeGame, FakeWindow } from './fake/game';
@@ -71,7 +72,7 @@ afterEach(() => vi.unstubAllGlobals());
 interface Pressed { id: string; screen: string }
 
 /** The page and the device of a ride on the fake: what the proof calls, with the fake under it. */
-function stand(options: { chests?: boolean; reveal?: boolean }) {
+function stand(options: { chests?: boolean; reveal?: boolean; lesson?: boolean }) {
   const game: FakeGame = createFakeGame({ windows: windows(), window: 'wide', ...options });
   const showcase = gameCalls(game);
   const rider = {
@@ -105,7 +106,9 @@ function stand(options: { chests?: boolean; reveal?: boolean }) {
     sent: { events: 0 },
     saw() { /* No focus to follow: the device presses by the control's id. */ },
     async press(control: { id: string }) { pressed.push({ id: control.id, screen: showcase.screen().id }); game.press(control.id); device.sent.events += 1; },
-    async steer() { /* The rides here hold no steering. */ },
+    /** The screens the proof steered on (the rides here hold no steering off the rest: the page takes none). */
+    steeredOn: [] as string[],
+    async steer() { device.steeredOn.push(showcase.screen().id); },
     async rest() { /* Nothing held. */ },
     async resume() { /* No Pause in these rides. */ },
     async pause() { /* No Pause in these rides. */ },
@@ -122,6 +125,8 @@ const live = () => ({ script: '', facts: {}, guard: BOUND * whole.steps }) as ne
 const BOUND = 2;
 
 const REVEALS: string[] = SEAM.screens.reveals;
+/** The screen of a first ride's lesson, as the fake shows it (./fake/game.ts, `lesson`): a screen of live play by the app's own list. */
+const LESSON = 'teach_captions';
 const OWN: string[] = [SEAM.controls.chestSkip, SEAM.controls.revealContinue];
 
 describe('the fake\'s ride under Node, with the chest of each minute', () => {
@@ -162,6 +167,32 @@ describe('the tape\'s ride through the reveal of a chest\'s change', () => {
     // With no reveal between, the ride is the ride under Node, step for step.
     expect(played.steps).toBe(whole.steps);
     expect(played.replay.inputs).toEqual(whole.inputs);
+  });
+});
+
+describe('a ride on a screen of live play that is not the HUD alone', () => {
+  it('knows every screen of live play the app names, and no other', () => {
+    expect([...SEAM.screens.run].sort()).toEqual([...LIVE_SCREENS].sort());
+    expect(LIVE_SCREENS).toContain(LESSON);
+  });
+
+  it('rides the tape through a run that stands on the lesson of a first ride, steering there as on the HUD', async () => {
+    const { page, device } = stand({ chests: true, lesson: true });
+    const played = await playRoute({ page }, device, tape(), 'first', dir);
+    expect(played.screens).toContain(LESSON);
+    expect(played.screens).not.toContain(SEAM.screens.run[0]);
+    expect(device.steeredOn).toContain(LESSON);
+    expect(played.end).toEqual(whole.end);
+    expect(played.steps).toBe(whole.steps);
+    expect(played.replay.inputs).toEqual(whole.inputs);
+  });
+
+  it('rides the state-reading rider through the same run', async () => {
+    const { page, device } = stand({ chests: true, lesson: true });
+    const played = await playRoute({ page }, device, tape(), 'first', dir, live());
+    expect(played.screens).toContain(LESSON);
+    expect(played.end).toEqual(whole.end);
+    expect(played.collected).toBe(collects(whole));
   });
 });
 

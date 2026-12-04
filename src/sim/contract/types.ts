@@ -60,6 +60,38 @@ export interface ViewSize {
    * at 1.00x, measured from the window's top. Absent is 0.
    */
   hudTop?: number;
+  /**
+   * R82: the parts of the HUD that lie over the field under the top strip, in L at 1.00x (HudRect). Absent,
+   * or a list that holds none: no part lies over the field. The top strip is no member: `hudTop` stays the
+   * strip's one source.
+   * A window with no such part leaves the key off (the start is hashed as it is handed, state.meta.start).
+   */
+  hudOver?: HudRect[];
+}
+
+/**
+ * R82 (the manager's BUILD-44, 2; the lead's rulings of Dec 4, 2026, 3:35 and 3:41 AM MT; the enemies'
+ * question on game-plan/ENEMIES-behaviours.md l.37, "Attack attempts blocked by walls, obscured by UI, or
+ * denied room do not enter wind-up"): one part of the HUD that lies over the field, as a rectangle of the
+ * window. `part` is the part's name as the screens name it (today `weapons`, the row of the weapon slots, and
+ * `relics`, the row of the relic slots; the screens may add a name). `x`, `y` is its upper left corner from
+ * the window's upper left corner, `w`, `h` its sides, y down the screen: in L at 1.00x on RunStart.view and
+ * in state.view.base, in thousandths of L (whole numbers) on the input `view`, the units of `hudTop` in each.
+ * One rectangle a part a window: a row of slots is the union of its boxes, an empty slot counted (it draws
+ * its box). The screens fill it from their own layout of the window and the Text size, at the start and
+ * whenever it changes; a reader asks hudOverGround of state.ts, the same rectangles on the ground now, and
+ * types no number of its own.
+ * PICK (ENEMIES-behaviours.md l.37 says "obscured by UI" and names no part): the parts handed are those that
+ * stand for the whole run. What lies over the field only for a time (a lesson's plate, a found weapon's
+ * banner, the land's rule, the guide markers at the edges, the touch stick) is not handed. To undo: the
+ * screens add the part under a name of its own; no word here changes.
+ */
+export interface HudRect {
+  part: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 /**
@@ -1543,8 +1575,10 @@ export interface State {
    * w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
    * loop writes w and h too, from the base and the zoom that stands, whenever it writes the base, so they
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
+   * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
+   * none; a reader asks hudOverGround of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[] } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of

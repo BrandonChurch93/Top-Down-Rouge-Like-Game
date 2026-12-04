@@ -92,7 +92,7 @@ def legend_first(got):
 
 
 def legend_rows(facts, after=''):
-    said = ', '.join(f"{label} ({next(s['pxPerL'] for s in facts['stills'] if s.get('window') == w and s.get('painter') == 'on'):.2f} px a L)" for w, label in LABELS.items()
+    said = ', '.join(f"{label} ({S.scale([next(s for s in facts['stills'] if s.get('window') == w and s.get('painter') == 'on')])})" for w, label in LABELS.items()
                      if any(s.get('window') == w and s.get('painter') == 'on' for s in facts['stills']))
     return f'ROWS, top to bottom: {said}, each at 100 percent of its window{after}.'
 

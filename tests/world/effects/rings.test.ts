@@ -1,7 +1,7 @@
 // The field's small lights (a gem or a pickup taken, a chest dropped, a heal, a level, a revive): each is a
 // painted piece laid at the item's place, sized by the item, opening and fading with the item's share of life,
 // and a function of the item alone.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
@@ -11,6 +11,14 @@ import { PACK, installEffects } from '../../../src/world/effects/index';
 import { RING_LOOKS as SCENE_RING_LOOKS } from '../../../src/scenes/level/kinds';
 import part from '../../../assets-src/fx-rings/part.json';
 import pieces from '../../../assets-src/fx-rings/pieces/index.json';
+
+/**
+ * The time limit of every test of this file, in milliseconds, a number of its own and not vitest's: the file
+ * reads carried files (part.json, pieces/index.json) (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least
+ * 60,000 for a test that reads a carried file).
+ */
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number; ay: number; add: boolean };
 function run(look: RingLook, item: WorldItem, settings: () => EffectSettings = bright, now = 0): Laid[] {
@@ -45,6 +53,8 @@ const lineL = (p: Laid): number => pieces.radiusPx * perPx * (p.sx / book(p.fram
 const ON_KNIGHT = ['heal', 'level', 'revive'] as const;
 const DASH = `${RINGS_PART}/dash`;
 const BURST = `${RINGS_PART}/burst`;
+/** The pieces laid as paint: a revive's dash and the three inked pieces (BUILD-37 13). */
+const PAINT = ['dash', 'chip', 'tick', 'star'].map((n) => `${RINGS_PART}/${n}`);
 
 describe('the part and its pieces', () => {
   it('is sized by a setting of the data, never by a typed length, for the shared pack', () => {
@@ -71,14 +81,13 @@ describe('the part and its pieces', () => {
 });
 
 describe('every light', () => {
-  it('is laid of pieces of its own part only; a thing taken at the item\'s place; all light but a revive\'s dashes', () => {
+  it('is laid of pieces of its own part only; light, but for a revive\'s dashes and the inked pieces of a gem, a pickup and a chest, which are paint', () => {
     for (const look of RING_LOOKS) {
       const laid = run(look, item({ look, x: 7, y: -3, size: sizeOf(look), t: 0.2 }));
       expect(laid.length, look).toBeGreaterThan(0);
       for (const p of laid) {
         expect(p.frame.startsWith(`${RINGS_PART}/`)).toBe(true);
-        if (look === 'gem' || look === 'pickup' || look === 'chest') { expect(p.x).toBe(7); expect(p.y).toBe(-3); }
-        expect(p.add, `${look} ${p.frame}`).toBe(p.frame !== DASH);
+        expect(p.add, `${look} ${p.frame}`).toBe(!PAINT.includes(p.frame));
         expect(p.alpha).toBeGreaterThan(0);
         expect(p.alpha).toBeLessThanOrEqual(1);
       }
@@ -87,8 +96,10 @@ describe('every light', () => {
   it('fades with its share of life and is gone at its end', () => {
     for (const look of RING_LOOKS) {
       const at = (t: number): number => Math.max(0, ...run(look, item({ look, size: sizeOf(look), t })).map((p) => p.alpha));
-      expect(at(0), look).toBeGreaterThan(at(0.5));
-      expect(at(0.5), look).toBeGreaterThan(at(0.9));
+      // a light fades from its first tick; the inked paint of a pickup and a chest is whole at first and fades later (their `holds`)
+      expect(at(0), look).toBeGreaterThanOrEqual(at(0.5));
+      expect(at(0.5), look).toBeGreaterThan(at(0.95));
+      if (look !== 'pickup' && look !== 'chest') expect(at(0), look).toBeGreaterThan(at(0.5));
       expect(run(look, item({ look, size: sizeOf(look), t: 1 })), look).toEqual([]);
     }
   });
@@ -116,31 +127,133 @@ describe('every light', () => {
   });
 });
 
-describe('the three lights of a thing taken', () => {
-  it('a gem\'s glint is the smallest, a pickup\'s larger, a chest\'s starburst the largest, each from tip to tip in the item\'s size', () => {
-    const w = (look: RingLook, size: number, t: number): number => run(look, item({ look, size, t }))[0]!.sx;
-    expect(w('gem', LOOSE, 0.999)).toBeCloseTo(LOOSE * RINGS.gem.across, 3);
-    expect(w('pickup', LOOSE, 0.999)).toBeCloseTo(LOOSE * RINGS.pickup.across, 3);
-    expect(w('chest', LOOSE, 0.999)).toBeCloseTo(LOOSE * RINGS.chest.across, 3);
-    expect(w('gem', LOOSE, 0.3)).toBeLessThan(w('pickup', LOOSE, 0.3));
-    expect(w('pickup', LOOSE, 0.3)).toBeLessThan(w('chest', LOOSE, 0.3));
-    // twice the item, twice the light
-    expect(w('chest', LOOSE * 2, 0.3)).toBeCloseTo(w('chest', LOOSE, 0.3) * 2, 9);
+describe('a gem and a pickup taken and a chest dropped: inked paint, read at the game\'s size in a crowd (BUILD-37 13: the lead, Dec 3, 2026, 10:48 PM and Dec 4, 12:13 AM MT)', () => {
+  const SPARK = `${RINGS_PART}/spark`;
+  const CHIP = `${RINGS_PART}/chip`;
+  const TICK = `${RINGS_PART}/tick`;
+  const STAR = `${RINGS_PART}/star`;
+  const SHARES = Array.from({ length: 41 }, (_, i) => i / 40);
+  const CHEST = LOOSE * 1.5;
+  const X = 7, Y = -3;
+  /** The share of the chip's frame that is painted, from top to foot (pieces/index.json). */
+  const CHIP_PAINTED = (pieces.pieces.chip.paintBox[3]! - pieces.pieces.chip.paintBox[1]!) / pieces.sizePx.chip[1]!;
+  /** The share of the tick's frame that is painted, across (pieces/index.json). */
+  const TICK_PAINTED = (pieces.pieces.tick.paintBox[2]! - pieces.pieces.tick.paintBox[0]!) / pieces.sizePx.tick[0]!;
+  const at = (look: RingLook, t: number, size = LOOSE, flags = 0): Laid[] => run(look, item({ look, x: X, y: Y, size, t, flags }));
+  /** A tick's foot and tip: it points away from the crown's middle, `rot` from straight up. */
+  const tipOf = (p: Laid, far: number): { x: number; y: number } => ({ x: p.x + Math.sin(p.rot) * far, y: p.y - Math.cos(p.rot) * far });
+
+  it('(1) each is PAINT of its own inked piece, never light: a gem chips, a pickup ticks, a chest the star; only a chest\'s rising flecks are light', () => {
+    for (const t of SHARES) {
+      for (const p of at('gem', t)) { expect(p.frame).toBe(CHIP); expect(p.add).toBe(false); expect(p.tint).toBe(0xffffff); }
+      for (const p of at('pickup', t)) { expect(p.frame).toBe(TICK); expect(p.add).toBe(false); expect(p.tint).toBe(0xffffff); }
+      for (const p of at('chest', t, CHEST)) { expect([STAR, SPARK]).toContain(p.frame); expect(p.add).toBe(p.frame === SPARK); }
+    }
+    // the inked pieces carry an edge of ink as cut (assets-src/fx-rings/cut.py, INKED): a line of at least one pixel of the pack
+    for (const name of ['chip', 'tick', 'star'] as const) expect(pieces.inked[name].linePx, name).toBeGreaterThanOrEqual(1);
   });
-  it('each opens from its first share and keeps the piece\'s own shape', () => {
-    for (const [look, piece, pick] of [['gem', 'gem', RINGS.gem], ['pickup', 'pickup', RINGS.pickup], ['chest', 'burst', RINGS.chest]] as const) {
-      const first = run(look, item({ look, size: LOOSE, t: 0 }))[0]!;
-      expect(first.frame).toBe(`${RINGS_PART}/${piece}`);
-      expect(first.sx).toBeCloseTo(LOOSE * pick.across * pick.from, 9);
-      const f = book(first.frame)!;
-      expect(first.sy / first.sx).toBeCloseTo(f.hL / f.wL, 9);
+  it('(1) a gem\'s is the smallest, a chest\'s the largest: by the count of pieces and by how wide the whole lies about its place', () => {
+    const wide = (look: RingLook, size: number): number => Math.max(...SHARES.flatMap((t) => at(look, t, size).filter((p) => p.frame !== SPARK).map((p) => Math.abs(p.x - X) + p.sx / 2)));
+    expect(RINGS.gem.count).toBeLessThan(RINGS.pickup.count);
+    expect(wide('gem', LOOSE)).toBeLessThan(wide('pickup', LOOSE));
+    expect(wide('pickup', LOOSE)).toBeLessThan(wide('chest', CHEST));
+    // no inked piece is laid larger than it is cut for
+    for (const look of ['gem', 'pickup', 'chest'] as const) for (const t of SHARES) for (const p of at(look, t, look === 'chest' ? CHEST : LOOSE)) expect(p.sx / book(p.frame)!.wL, `${look} ${p.frame}`).toBeLessThanOrEqual(1);
+  });
+  it('(2) a pickup is ANOTHER FORM than a gem: a crown, every tick at one distance from one middle, evenly round it, pointing away from it, the middle empty', () => {
+    const c = RINGS.pickup;
+    for (const t of SHARES.filter((v) => v < 1)) {
+      const laid = at('pickup', t);
+      expect(laid.length, `at ${t}`).toBe(c.count);
+      const mx = laid.reduce((v, p) => v + p.x, 0) / laid.length, my = laid.reduce((v, p) => v + p.y, 0) / laid.length;
+      const out = laid.map((p) => Math.hypot(p.x - mx, p.y - my));
+      for (const d of out) expect(d).toBeCloseTo(out[0]!, 9);
+      // the foot of each tick (half its length nearer the middle) is no nearer than the pick: the middle is empty
+      expect(out[0]! - (c.long * LOOSE) / 2).toBeGreaterThanOrEqual(c.from * LOOSE - 1e-9);
+      laid.forEach((p, i) => {
+        // pointing away from the middle, and a step of the round apart
+        expect(Math.atan2(p.x - mx, -(p.y - my))).toBeCloseTo(Math.atan2(Math.sin(p.rot), Math.cos(p.rot)), 9);
+        expect(p.rot).toBeCloseTo(((i + c.turn) / c.count) * 2 * Math.PI, 9);
+      });
+    }
+    // a gem's chips are no crown: they do not lie at one distance from their middle
+    const chips = at('gem', 0.5);
+    const gx = chips.reduce((v, p) => v + p.x, 0) / chips.length, gy = chips.reduce((v, p) => v + p.y, 0) / chips.length;
+    const far = chips.map((p) => Math.hypot(p.x - gx, p.y - gy));
+    expect(Math.max(...far) - Math.min(...far)).toBeGreaterThan(0.01 * LOOSE);
+  });
+  it('(i) the crown lies at the knight\'s feet: its middle below the place, and no tick reaches higher above the place than the horse\'s legs stand', () => {
+    const c = RINGS.pickup;
+    expect(c.drop).toBeGreaterThan(0);
+    for (const t of SHARES.filter((v) => v < 1)) {
+      const laid = at('pickup', t);
+      const my = laid.reduce((v, p) => v + p.y, 0) / laid.length;
+      expect(my - Y).toBeCloseTo(c.drop * LOOSE, 9);
+      for (const p of laid) expect(Y - tipOf(p, (c.long * LOOSE) / 2).y, `at ${t}`).toBeLessThanOrEqual(RINGS.feet.legs * LOOSE + 1e-9);
     }
   });
-  it('no piece is laid larger than it is painted for', () => {
-    // the pack keeps the pieces at their cut size for the part's setting: a laid width over the book's is the scale
-    for (const look of ['gem', 'pickup', 'chest'] as const) {
-      const p = run(look, item({ look, size: LOOSE * (look === 'chest' ? 1.5 : 1), t: 0.999 }))[0]!;
-      expect(p.sx / book(p.frame)!.wL, look).toBeLessThanOrEqual(1);
+  it('(i) a gem\'s chips stay low: each above the place, the upper tip of its paint no higher than the horse\'s legs stand, none farther aside than the pick', () => {
+    const g = RINGS.gem;
+    let most = 0;
+    for (const t of SHARES) {
+      const laid = at('gem', t);
+      most = Math.max(most, laid.length);
+      for (const p of laid) {
+        expect(Y - p.y).toBeGreaterThanOrEqual(g.from * LOOSE - 1e-9);
+        expect(Y - p.y + (p.sy / 2) * CHIP_PAINTED, `at ${t}`).toBeLessThanOrEqual(RINGS.feet.legs * LOOSE + 1e-9);
+        expect(Math.abs(p.x - X)).toBeLessThanOrEqual(g.spread * LOOSE + 1e-9);
+      }
+    }
+    expect(most).toBeGreaterThan(0);
+    expect(most).toBeLessThanOrEqual(g.count);
+  });
+  it('(ii) a gem and a pickup taken on one tick at one place: no chip stands in the crown\'s empty middle, and none on a tick', () => {
+    const c = RINGS.pickup;
+    for (const t of SHARES.filter((v) => v < 1)) {
+      const ticks = at('pickup', t), chips = at('gem', t);
+      const mx = X, my = Y + c.drop * LOOSE;
+      const foot = Math.hypot(ticks[0]!.x - mx, ticks[0]!.y - my) - (c.long * LOOSE) / 2;
+      for (const chip of chips) {
+        // outside the round the ticks' feet stand on
+        expect(Math.hypot(chip.x - mx, chip.y - my), `at ${t}`).toBeGreaterThan(foot);
+        // and its middle on no tick's paint: farther from every tick's axis than half the tick's painted width as laid (pieces/index.json, paintBox)
+        for (const p of ticks) {
+          const a = tipOf(p, -(c.long * LOOSE) / 2), b = tipOf(p, (c.long * LOOSE) / 2);
+          const len = Math.hypot(b.x - a.x, b.y - a.y);
+          const u = Math.max(0, Math.min(1, ((chip.x - a.x) * (b.x - a.x) + (chip.y - a.y) * (b.y - a.y)) / (len * len)));
+          expect(Math.hypot(chip.x - (a.x + (b.x - a.x) * u), chip.y - (a.y + (b.y - a.y) * u)), `at ${t}`).toBeGreaterThan((p.sx / 2) * TICK_PAINTED);
+        }
+      }
+    }
+  });
+  it('(iii) a chest\'s starburst stands ABOVE the chest and does not cover its picture: its lowest tip no lower than the chest\'s upper edge; it does not grow', () => {
+    const c = RINGS.chest;
+    const star = at('chest', 0, CHEST).find((p) => p.frame === STAR)!;
+    expect(star).toBeDefined();
+    expect(star.x).toBe(X);
+    expect(star.sx).toBeCloseTo(CHEST * c.across, 9);
+    expect(Y - star.y).toBeCloseTo(CHEST * c.lift, 9);
+    // the lowest tip of the star, whichever way it is turned, stands on or above the chest's upper edge
+    expect(c.lift - c.across / 2).toBeGreaterThanOrEqual(c.clear - 1e-9);
+    expect(c.clear).toBeGreaterThan(0);
+    for (const t of SHARES) for (const p of at('chest', t, CHEST)) if (p.frame === STAR) { expect(p.sx).toBeCloseTo(star.sx, 9); expect(p.y).toBeCloseTo(star.y, 9); }
+  });
+  it('(5) a chest\'s starburst is not lost among the sparks of the death that dropped it: AFTER them, whole until the pick, then fading to the end', () => {
+    const c = RINGS.chest;
+    const strength = (t: number): number => at('chest', t, CHEST).find((p) => p.frame === STAR)?.alpha ?? 0;
+    for (const t of SHARES.filter((v) => v <= c.holds)) expect(strength(t), `at ${t}`).toBe(1);
+    expect(c.holds).toBeGreaterThanOrEqual(0.5);
+    expect(strength((c.holds + 1) / 2)).toBeGreaterThan(0);
+    expect(strength((c.holds + 1) / 2)).toBeLessThan(1);
+    expect(strength(1)).toBe(0);
+    // a pickup's crown too is whole at first and fades after its pick
+    const crown = (t: number): number => Math.max(0, ...at('pickup', t).map((p) => p.alpha));
+    expect(crown(RINGS.pickup.holds / 2)).toBe(1);
+    expect(crown((RINGS.pickup.holds + 1) / 2)).toBeLessThan(1);
+  });
+  it('none of the three lays a glint with a halo: the first take\'s gem, pickup and burst are laid for none of them', () => {
+    for (const look of ['gem', 'pickup', 'chest'] as const) for (const t of SHARES) for (const p of at(look, t, look === 'chest' ? CHEST : LOOSE)) {
+      expect([`${RINGS_PART}/gem`, `${RINGS_PART}/pickup`, BURST], `${look} at ${t}`).not.toContain(p.frame);
     }
   });
 });
@@ -155,7 +268,7 @@ describe('under Reduce Motion (the bit on the item; the lead\'s order of Dec 3, 
       for (const t of SHARES) {
         still(look, t).forEach((p, i) => {
           // a mote is known by its place of birth (its x), the other pieces by their order
-          const key = p.frame.endsWith('/spark') ? `${p.frame}@${p.x}` : `${p.frame}#${i}`;
+          const key = p.frame.endsWith('/spark') || p.frame.endsWith('/chip') ? `${p.frame}@${p.x}` : `${p.frame}#${i}`;
           const where = JSON.stringify([p.x, p.y, p.sx, p.sy, p.rot]);
           if (seen.has(key)) expect(where, `${look} ${key} at ${t}`).toBe(seen.get(key));
           else seen.set(key, where);
@@ -176,9 +289,11 @@ describe('under Reduce Motion (the bit on the item; the lead\'s order of Dec 3, 
       expect(still(look, t).filter((p) => p.frame === BURST)).toEqual(moving(look, t).filter((p) => p.frame === BURST));
     }
   });
-  it('without the bit the motes rise and the things taken open, as before', () => {
-    expect(moving('heal', 0.5).map((p) => p.y)).not.toEqual(still('heal', 0.5).map((p) => p.y));
-    expect(moving('gem', 0.1)[0]!.sx).toBeLessThan(still('gem', 0.1)[0]!.sx);
+  it('without the bit the motes and a gem\'s chips rise, a pickup\'s crown opens and the chest\'s starburst turns', () => {
+    for (const look of ['heal', 'gem', 'pickup', 'chest'] as const) expect(moving(look, 0.5).map((p) => p.y), look).not.toEqual(still(look, 0.5).map((p) => p.y));
+    const STAR = `${RINGS_PART}/star`;
+    expect(moving('chest', 0.3).find((p) => p.frame === STAR)!.rot).not.toBe(0);
+    expect(still('chest', 0.3).find((p) => p.frame === STAR)!.rot).toBe(0);
   });
 });
 

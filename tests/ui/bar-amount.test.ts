@@ -3,6 +3,7 @@
 // track's well). The binders set `amount` (src/ui/bind.ts, bindHud: the health and the experience); the fault
 // this test stands against: the composer read no `amount`, so every bar was drawn full, and a fill with no box
 // was not drawn at all. Every bar here is one of the carried HUD's own; the shares are counts of parts.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

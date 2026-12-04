@@ -4,7 +4,7 @@
 // The bodies of the waves are taken off the field each second, so that the events stand alone.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { enemyCards, proseNumber, settingNumber, settings } from '../../../src/data/index';
-import { enemyById } from '../../../src/sim/contract/index';
+import { enemyById, shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { attacking } from '../../../src/sim/enemies/index';
 import { bossDouble, makeBed, mine, pastEdge, RIDE_LIMIT_MS, LEVEL_RIDE_LIMIT_MS } from './driver';
@@ -113,6 +113,18 @@ describe('the events on the ground', () => {
     expect(markLive).toBe(false);
     expect(markLate).toBe(false);
     expect(marksOf(bed).every((h) => h.phase === 'tell')).toBe(true);
+  });
+
+  // The lead's ruling of 9:37 PM MT, Dec 3 (its mail of 10:33 PM MT): "the edge chevron reads mark.kind
+  // stampede: so the directors lane writes the same mark", as the Crow Sweep's band does (crow.ts, lockSweep).
+  it('the stampede\'s lane carries the stampede\'s mark: the lane\'s own rectangle, end to end and as wide, from the tick it was laid', () => {
+    const s = firstOf('stampede');
+    const lane = s.marks[0]!;
+    if (lane.shape.kind !== 'capsule') throw new Error('the stampede lane is no capsule');
+    expect(lane.mark).toEqual({ kind: 'stampede', shape: shapeBox(lane.shape.x0, lane.shape.y0, lane.shape.x1, lane.shape.y1, lane.shape.r), from: s.tick });
+    // It stays the mark of a warning: nothing on it says it may hurt, and no other kind's mark took the word.
+    expect(lane.mark!.preview).toBeUndefined();
+    for (const other of seen.filter((o) => o.kind !== 'stampede')) for (const h of other.marks) expect(h.mark, other.kind).toBeUndefined();
   });
 
   it('the stampede: one lane stampede_lane_wide_L wide across the screen through the rider, and its bodies keep to it', () => {
