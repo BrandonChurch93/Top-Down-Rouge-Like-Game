@@ -21,8 +21,8 @@
 // What it gives the role (marksman.ts, MarksmanSeams): when an arrow of the fan or of the burst has flown
 // its line and missed, the two shard lines from its far end as ground beside the loop (`flown`: the role
 // lengthens the tell in a first loop and checks the lines for a way out); on every tick the shards' own
-// clocks: the pair made one cast, the release said, the part of its line a shard flies through on the tick,
-// and whether that part reaches him (`tick`); and the string-mend stagger (`staggers`).
+// clocks: the release said, and whether the part of its line a shard flies through on the tick reaches him
+// (`tick`); and the string-mend stagger (`staggers`).
 // Its state: the shards that stand, and the tick to which a shard that reached him still staggers him.
 //
 // The wall impact's crack (game-plan/sound/cues.tsv l.535, B223) is the tell of that ground, said by the
@@ -30,13 +30,10 @@
 // said here.
 //
 // The pair is one ground of two lines that share one hit (beat.ts, Ground.shared: "Graze once for the pair",
-// l.55), and the role's word on it (`groundLaid`) gives each shard its hazard and its clock.
-// WAITS (asked of the roles' owner, Dec 4, 2026, 12:30 AM MT): the role's ground has a word for ONE mark
-// that flies its line (Ground.travels, the last mark's), and a pair is two. Until it takes a lane for each,
-// this file writes one thing on the hazards the role laid under this signature's name, and nothing else on
-// them: while a shard is live, its `shape`, the part of its line it flies through on the tick (role.ts,
-// flownPart, as the role's own bolts: ENEMIES-bosses.md l.156 "a shot covers its whole line in the card's
-// strike time"). With that word the write goes.
+// l.55), each flying its own line as a shot (Ground.travels, one way for each mark: the role makes a live
+// shard hurt only where it is on the tick, ENEMIES-bosses.md l.156 "a shot covers its whole line in the
+// card's strike time"), and the role's word on it (`groundLaid`) gives each shard its hazard and its clock.
+// This file writes nothing on a hazard.
 // WAITS (the same list, A3's kind): the role asks `staggers` on no tick of an opening, a beat or a Fall
 // Back's leap, so a shard that reaches him then staggers him only if it is still in flight when he is asked.
 //
@@ -47,7 +44,7 @@ import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { rad } from './kit';
 import type { MarksmanSeams } from './marksman';
-import { flownPart, laneTold, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
+import { laneTold, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
 import type { LaneLine, Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -164,6 +161,7 @@ export function wallShatterRicochet(): Signature<MarksmanSeams> {
           once: true,
           shared: true,
           marks: made.map((s) => toldOf(s, wide)),
+          travels: made.map((s) => ({ from: { x: s.x0, y: s.y0 }, to: { x: s.x1, y: s.y1 }, wideL: wide, as: 'shot' as const })),
         };
         return lines;
       },
@@ -192,7 +190,7 @@ export function wallShatterRicochet(): Signature<MarksmanSeams> {
        * Each tick, the shards' own clocks.
        * Happens (l.55): "After the 0.90 s tell, two ice shards streak back along those Bolt lines (0.50 s
        * travel ...)": from the tick its line goes live a shard hurts where it is, the part of its line it
-       * flies through on the tick (WAITS); the pair's release is said once on that tick ("release or travel
+       * flies through on the tick (the role's, by `travels`); the pair's release is said once on that tick ("release or travel
        * of Wall-Shatter Ricochet", game-plan/sound/cues.tsv l.536, B224). "If either reflected shard hits
        * the Frostbow Draugr itself": the part it flies through on a tick reaches his hurt circle, its own
        * half width counted; he staggers on the role's asking while that shard flies.
@@ -217,7 +215,6 @@ export function wallShatterRicochet(): Signature<MarksmanSeams> {
           const span = s.endAt - s.liveAt;
           const was = (s.length * (tick - s.liveAt)) / span;
           const is = (s.length * (tick - s.liveAt + 1)) / span;
-          hazard.shape = flownPart(laneOf(s), wide, was, is);
           if (!s.struck && !body.gone && awayFromPart(s, was, is, body.pos) <= wide / 2 + body.hurtRadius) {
             s.struck = true;
             own.snapBy = Math.max(own.snapBy, s.endAt);
