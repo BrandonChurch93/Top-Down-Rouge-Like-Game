@@ -9,10 +9,13 @@ import { addHazard } from '../../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Patch } from '../../../../src/sim/enemies/elites/cards';
-import { restSite } from '../../../../src/sim/enemies/landrule';
+import { restSite, ruleInPlay } from '../../../../src/sim/enemies/landrule';
 import { hurts, slowShare } from '../../../../src/sim/rider/words';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
+
+/** The clock's limit of a test that rides the bed and asks the frame's count (a bed, not the real loop). No rule reads it. */
+const LIMIT_MS = 60_000;
 
 type N = (key: string) => number;
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
@@ -204,6 +207,32 @@ describe('the Briar Snag of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elites.
     expect(r.patches.length).toBe(1);
     expect(r.patches[0]!.inLive.length).toBe(r.bed.cards.find((c) => c.heading === h)!.patch!.live);
   });
+
+  // Row O1092 (D's word of Dec 4, 2026, 6:14 AM MT: "no own.cast on a one-hazard effect that names a rule").
+  // The frame's count of a rule in play (../../../../src/sim/enemies/landrule.ts ruleInPlay; ENEMIES-behaviours.md
+  // l.523, "A cast with multiple rays or a file with several bodies counts as one instance") reads a number
+  // under own.cast as the one name of a cast of several hazards. A hand's cast number is one body's own count
+  // of its casts, so two Wolves' snags of their like-numbered casts would be read as one instance.
+  it('the snag names the rule and no cast\'s number of its Wolf: another Wolf\'s snag of his like-numbered cast is a second in play', () => {
+    let counted: number | null = null;
+    let cast: unknown;
+    const r = ride(h, rider, {
+      each: (bed) => {
+        const snag = bed.hazards().find((x) => x.own['form'] === 'patch');
+        if (!snag || counted !== null) return;
+        cast = snag.own['cast'];
+        const rule = snag.own['rule'] as string;
+        expect(ruleInPlay(bed.state, rule)).toBe(1);
+        // The other Wolf's: the same hazard as this hand laid it, his own, far from the ride.
+        const { id: _id, ...init } = snag;
+        addHazard(bed.state, { ...init, ownerId: NEVER, shape: { kind: 'circle', x: NEVER, y: NEVER, r: half(n('snagDiameter_L')) }, own: { ...snag.own } });
+        counted = ruleInPlay(bed.state, rule);
+      },
+    });
+    expect(r.patches.length).toBeGreaterThan(0);
+    expect(counted).toBe(r.patches.length + 1);
+    expect(typeof cast).not.toBe('number');
+  }, LIMIT_MS);
 
   it('the land\'s cap, across regulars and elites: a snag that lies elsewhere fills it below the level the card names, and one more is let from it on', () => {
     const r0 = half(n('snagDiameter_L'));
