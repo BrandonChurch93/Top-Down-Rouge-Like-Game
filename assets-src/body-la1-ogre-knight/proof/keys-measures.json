@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 1f7cef1f49d4208979edaff7a700a247e9bb3e33, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: 733b7c838a89390e23cfc1b88a065579ae33ac11, no uncommitted file of src/ or assets-src/",
  "drawnL": 1.05,
  "walk": {
   "keys": 6,
@@ -8,7 +8,7 @@
  },
  "canvasBox": [
   174,
-  22,
+  36,
   957,
   628
  ],
@@ -20,7 +20,7 @@
    "approvedPx": 84,
    "cellPx": [
     138,
-    107
+    105
    ],
    "floor": {
     "palest": {
@@ -41,32 +41,32 @@
    "still": "out/work/bodies/floor-painted-wide.png",
    "stillSha256": "00babd015959668cef952f46413138dca655f6bf29486269496f1f66830d90ca",
    "keyHeightPx": {
-    "move-1": 87,
-    "move-2": 80,
-    "move-3": 94,
-    "move-4": 88,
-    "move-5": 82,
-    "move-6": 97,
+    "move-1": 84,
+    "move-2": 84,
+    "move-3": 83,
+    "move-4": 84,
+    "move-5": 84,
+    "move-6": 84,
     "idle-1": 84,
-    "idle-2": 87,
-    "hit-1": 81,
+    "idle-2": 88,
+    "hit-1": 82,
     "hit-2": 83,
-    "hit-3": 83,
-    "arrival-1": 85,
-    "arrival-2": 83,
-    "arrival-3": 84,
-    "windup-1": 80,
+    "hit-3": 84,
+    "arrival-1": 86,
+    "arrival-2": 84,
+    "arrival-3": 85,
+    "windup-1": 81,
     "windup-2": 81,
-    "windup-3": 76,
+    "windup-3": 77,
     "strike-1": 85,
     "strike-2": 84,
-    "strike-3": 78,
+    "strike-3": 79,
     "recovery-1": 84,
     "recovery-2": 76,
     "recovery-3": 84,
     "death-1": 95,
     "death-2": 79,
-    "death-3": 60,
+    "death-3": 61,
     "death-4": 47
    }
   },
@@ -77,7 +77,7 @@
    "approvedPx": 101,
    "cellPx": [
     167,
-    129
+    126
    ],
    "floor": {
     "palest": {
@@ -98,12 +98,12 @@
    "still": "out/work/bodies/floor-painted-phoneUpright.png",
    "stillSha256": "956a269bebbae17a7873332d952e43d730fad7002557b43cc2ec746d06f14e6e",
    "keyHeightPx": {
-    "move-1": 105,
-    "move-2": 96,
-    "move-3": 113,
-    "move-4": 106,
-    "move-5": 99,
-    "move-6": 117,
+    "move-1": 101,
+    "move-2": 101,
+    "move-3": 100,
+    "move-4": 101,
+    "move-5": 101,
+    "move-6": 101,
     "idle-1": 101,
     "idle-2": 105,
     "hit-1": 98,
@@ -130,16 +130,16 @@
  },
  "sheets": [
   {
-   "file": "Dusk Knight - Ogre-Knight keys as cut, the walk key by key on land 1's painted floor beside EN1-3, wide and upright phone at 100 percent and wide at 300 - 2978x1498.jpg",
-   "bytes": 1431454
+   "file": "Dusk Knight - Ogre-Knight keys as cut, the walk key by key on land 1's painted floor beside EN1-3, wide and upright phone at 100 percent and wide at 300 - 2978x1482.jpg",
+   "bytes": 1392770
   },
   {
-   "file": "Dusk Knight - Ogre-Knight keys as cut, the 27 keys as one on land 1's painted floor beside EN1-3, part 1 of 2, wide and upright phone at 100 percent - 2498x2681.jpg",
-   "bytes": 2512542
+   "file": "Dusk Knight - Ogre-Knight keys as cut, the 27 keys as one on land 1's painted floor beside EN1-3, part 1 of 2, wide and upright phone at 100 percent - 2498x2641.jpg",
+   "bytes": 2480462
   },
   {
-   "file": "Dusk Knight - Ogre-Knight keys as cut, the 27 keys as one on land 1's painted floor beside EN1-3, part 2 of 2, wide at 300 percent - 2978x3261.jpg",
-   "bytes": 2871119
+   "file": "Dusk Knight - Ogre-Knight keys as cut, the 27 keys as one on land 1's painted floor beside EN1-3, part 2 of 2, wide at 300 percent - 2978x3213.jpg",
+   "bytes": 2840213
   }
  ]
 }
