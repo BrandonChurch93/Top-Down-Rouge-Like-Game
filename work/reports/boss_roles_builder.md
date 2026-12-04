@@ -45,6 +45,65 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## B643: the dry snap of the Bramble Cutoff's last beat (Dec 3, 2026, 8:31 PM MT)
+
+The lead's order of 7:56 PM MT. Branch `agent/boss-2`, over main 7a5b39ce (merge 94ef3ecd).
+Red first 043714ed, the sender 366d7357 (the code this section measures).
+
+- THE PLAN: `game-plan/boss-cards/LA2-blackwood-weald.md` l.167 "husks unwrap on the last beat. The inside
+  end shows a pale arrow and a dry snap."; `game-plan/sound/cues.tsv` l.945 (B643) "last beat of the linked R1
+  tell"; `game-plan/ENEMIES-animation.md` l.47 "The last key ... is reached at 0.8 T and held to T" (the
+  setting `tell_last_key_share`). The lead's ruling: the last beat is the tell's last key.
+- WHERE: `src/sim/boss/runner-la2.ts`, a `tick` seam of the signature (the file is SIGNS A's by the table of
+  3:38 PM MT; the lead named it for this order; SIGNS A is told, mail of 8:10 PM MT). No state is added.
+  The linked tell is known by the role's own bag: phase `tell`, attack `caltrop`, and its end is the tick
+  the wall goes live (`cutoffOwn.from`, written by `spill` on the tick the tell is laid). An R1 without a
+  legal link, and a tell cut by a Rise again, say nothing.
+- THE TICK: the first tick of the tell on which the share of it gone by is the setting's or more, which is
+  the share of the tell's ticks rounded up. It is asked as a quotient so that a product a float carries a
+  hair past a whole tick cannot move it by one. No number is typed.
+- ONE SENDER: the word goes through `sayMoment` of `beats.ts` (the boss agent's); the file emits nothing.
+- THE TEST: `tests/sim/boss/runner-la2-snap.test.ts`, 4 tests: a legal link in the first loop (the longer
+  tell) and in a later loop (the plain tell), each: one bossBeat of the moment, on that tick, under the
+  Hart's own id and body, none after; an R1 without a link (the rider on a disc): told with its danger
+  rings, no snap; a linked tell cut a tick before its last key: no snap. THE TEST'S OWN CONDITIONS: where
+  the data holds no bossBeat line of the cue for the Hart it lays that one line itself (a mock of
+  `src/data/index` for this file alone), and leaves a line the data holds as it is; so it is green before
+  and after the data's rev and hopes nothing of the data.
+
+### MEASURED
+
+- On 043714ed (the test alone): 4 tests, 2 red (expected `[53]` and `[44]`, received `[]`), 2 green.
+- On 366d7357: the test 4 of 4; `tests/sim/boss/runner-la2.test.ts` 36 of 36; `npx tsc --noEmit` clean.
+- Quick list on 366d7357 (`tests/sim/boss`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`):
+  144 files, 143 passed, 1 failed; 2,545 tests passed, 1 failed, 10 skipped, 9 todo.
+- Whole `npm test` on 366d7357, a fresh worktree, niced, 8:09 PM to 8:29 PM MT: 749 files, 747 passed,
+  2 failed; tests 11,295 passed, 2 failed, 1 expected fail, 50 skipped, 9 todo. `npm run build` exit 0.
+- THE TWO REDS, neither in a file of mine, none loosened:
+  1. `tests/sim/boss/beats.test.ts` l.577 (the boss agent's): "runner-la2.ts names the moment B643, which
+     the data's sound triggers do not hold". RED BY THE ORDER OF LANDING: main's data pairs B643 as an
+     attackBeat of R1's tell; the data's rev (DV29 by the lead's mail, DV30 by the mapper's) pairs
+     `enemy_la2_reliquary_hart|B643` as a bossBeat. MEASURED on a scratch (never pushed) of 366d7357 with
+     SIGNS A's senders 8148904e merged and that one line laid in `src/data/sound-triggers.json`: the quick
+     list 144 files green, 2,580 tests passed. The real data rev is UNKNOWN to me until it is pushed.
+  2. `tests/scenes/level/stampede.test.ts` l.88 (the scene agent's hair, tick 1073): mended by the scene's
+     rev 13, which is in t36 and not on main 7a5b39ce.
+- A scratch merge of 366d7357 with SIGNS A's senders 8148904e (in t36): `runner-la2.ts` merges with no
+  conflict (the same import line at the same place; B643 in `tick`, B644 in `hit`).
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+- The box readers: next section to come, cut over the landed t36.
+- A stamp I got wrong: my mail to the lead headed "WHEN, 8:27 PM MT" left about 8:19 PM MT, and my mail on
+  the slab's body said "clock read 8:33 PM MT" and left about 8:29 PM MT. Neither hour was read off the
+  clock. Every hour of this section is read by `TZ=America/Boise date` or from a log's own stamp.
+- O734's second half (BUILD-33 point 7, "a test holds the count at nothing over the stored rides"): not
+  read, not built in this rev.
+
 ## SEAMS A: a joint at the Rookery Call's strike end, `beatLaid`, `Role.cardOf` (Dec 3, 2026, 6:19 PM MT)
 
 Revs on `agent/boss-2`, on LANES 507abdd3 (main fc03d98d): **3b99e2c5** (the red tests alone: 16 of 20 red
