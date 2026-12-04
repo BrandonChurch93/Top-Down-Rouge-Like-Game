@@ -14940,6 +14940,24 @@
             "words": "drags from the weapon side to the far edge"
           }
         ]
+      },
+      "enemy_turn_hold_s": {
+        "file": "pipeline/picks.where.tsv",
+        "line": 3,
+        "plan": [
+          {
+            "file": "game-plan/BALANCE-feel.md",
+            "line": 520,
+            "words": "Visual horizontal squash-flip time"
+          }
+        ],
+        "read": {
+          "file": "game-plan/BALANCE-feel.md",
+          "how": "the plan's own value of the setting facing_flip_s, as its line of the plan gives it before any row of pipeline/OVERRIDES.tsv (a row changes the setting; the record of that row keeps the plan's value)",
+          "line": 520,
+          "overridden": true,
+          "setting": "facing_flip_s"
+        }
       }
     }
   },
@@ -15180,6 +15198,27 @@
         "how": "the plan's words \"are `Core stroke` at <n> strength\" (pipeline/views.where.tsv line 105)",
         "line": 137,
         "words": "are `Core stroke` at 0.82 strength"
+      },
+      "courtier_arch_exit_behind_L_at_the_check": {
+        "agreesWith": "setting:courtier.arch_exit_behind_L",
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "how": "the plan's words \"on his exact exit point <n> L behind her\" (pipeline/views.where.tsv line 122)",
+        "line": 84,
+        "words": "on his exact exit point 1.0 L behind her"
+      },
+      "courtier_arch_exit_behind_L_at_the_pass": {
+        "agreesWith": "setting:courtier.arch_exit_behind_L",
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "how": "the plan's words \"s later, <n> L behind her\" (pipeline/views.where.tsv line 121)",
+        "line": 82,
+        "words": "s later, 1.0 L behind her"
+      },
+      "courtier_arch_exit_behind_L_at_the_picture": {
+        "agreesWith": "setting:courtier.arch_exit_behind_L",
+        "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+        "how": "the plan's words \"hoof-mark on the moss <n> L behind her\" (pipeline/views.where.tsv line 123)",
+        "line": 257,
+        "words": "hoof-mark on the moss 1.0 L behind her"
       },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
@@ -15683,6 +15722,48 @@
         "how": "the plan's words \"| Overhead enemy status icon | <n> L (min\" (pipeline/views.where.tsv line 114)",
         "line": 161,
         "words": "| Overhead enemy status icon | 0.40 L (min"
+      },
+      "sunarcher_mirror_offset_L_at_the_entry": {
+        "agreesWith": "setting:sunarcher.mirror_offset_L",
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "how": "the plan's words \"sun-mirrors rise cleanly from the sand <n> L left and right of arena centre\" (pipeline/views.where.tsv line 126)",
+        "line": 56,
+        "words": "sun-mirrors rise cleanly from the sand 3.5 L left and right of arena centre"
+      },
+      "sunarcher_mirror_offset_at_the_prop_footprints": {
+        "agreesWith": "setting:sunarcher.mirror_offset_L",
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"each, centres <n> either side of arena centre\" (pipeline/views.where.tsv line 129)",
+        "line": 362,
+        "words": "each, centres 3.50 either side of arena centre"
+      },
+      "sunarcher_mirror_thick_L_at_the_look": {
+        "agreesWith": "setting:sunarcher.mirror_thick_L",
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "how": "the plan's words \"<n> L thick, polished gold front face and dark matte slate back\" (pipeline/views.where.tsv line 125)",
+        "line": 53,
+        "words": "0.3 L thick, polished gold front face and dark matte slate back"
+      },
+      "sunarcher_mirror_thick_at_the_prop_footprints": {
+        "agreesWith": "setting:sunarcher.mirror_thick_L",
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"× <n> each, centres\" (pipeline/views.where.tsv line 128)",
+        "line": 362,
+        "words": "× 0.30 each, centres"
+      },
+      "sunarcher_mirror_width_L_at_the_look": {
+        "agreesWith": "setting:sunarcher.mirror_width_L",
+        "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+        "how": "the plan's words \"desert sun-mirrors (<n> L wide,\" (pipeline/views.where.tsv line 124)",
+        "line": 53,
+        "words": "desert sun-mirrors (1.0 L wide,"
+      },
+      "sunarcher_mirror_width_at_the_prop_footprints": {
+        "agreesWith": "setting:sunarcher.mirror_width_L",
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"Two bronze sun-mirrors | <n> ×\" (pipeline/views.where.tsv line 127)",
+        "line": 362,
+        "words": "Two bronze sun-mirrors | 1.00 ×"
       },
       "swarmer_hooks_in_progress_max": {
         "file": "game-plan/ENEMIES-behaviours.md",
@@ -16366,6 +16447,54 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, cut at the commas: the word of a choice and the ranks in its brackets",
     "line": 1019
+  },
+  "touchStickPlace": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "how": "the one sentence of the ruling LR338, standing once in the file: figures at <n>, the mode's word in code marks at <mode>, window families at <families>; the names are the row's of the where table (pipeline/touch-stick-place.where.tsv:2)",
+    "largestSize": {
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 271
+    },
+    "line": 461,
+    "names": {
+      "centreMovesWithSize": {
+        "words": "The centre does not move when the size changes."
+      },
+      "fromBottom_pt": {
+        "mark": "<n>",
+        "raw": "103"
+      },
+      "largestRingAcross_pt": {
+        "mark": "<n>",
+        "raw": "174"
+      },
+      "left": {
+        "mark": "<families>",
+        "raw": "the sideways phone and the iPad"
+      },
+      "left.fromLeft_pt": {
+        "mark": "<n>",
+        "raw": "103"
+      },
+      "marginUnderLargestRing_pt": {
+        "mark": "<n>",
+        "raw": "16"
+      },
+      "middle": {
+        "mark": "<families>",
+        "raw": "the upright phone"
+      },
+      "mode": {
+        "mark": "<mode>",
+        "raw": "fixed"
+      }
+    },
+    "setting": {
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 521,
+      "name": "touch_stick_mode"
+    },
+    "where": "pipeline/touch-stick-place.where.tsv"
   },
   "touchStickSize": {
     "file": "game-plan/BALANCE-feel.md",

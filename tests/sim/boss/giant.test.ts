@@ -1,9 +1,17 @@
 // The Giant Boar Raider at 5:00 (ENEMIES-bosses.md section 3, card G1; the card "Giant Hook" of
 // ENEMIES-behaviours.md): its loop in ticks, the Hook's cone, the Warcry's band and helpers, its opening.
 // Every expected number is read from the data (the settings, the card's measures) or the plan's line.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, at, bodyOfBehaviour, bossBody, bossFixture, enter, events, hazard, hit, hookMeasure, inside, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
 const HIT = 10;

@@ -5,17 +5,26 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Sporemother's
 // loop run through the role's maker itself (`bombardier(frame, [backdraftBloom()])`: roles.ts does not hand
 // it yet), to prove the rim, the cloud and the opening are played.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, Shape, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, Keg } from '../../../src/sim/boss/bombardier';
 import { BACKDRAFT_BLOOM, BACKDRAFT_BLOOM_KEY, backdraftBloom, bloomClouds, bloomOwn } from '../../../src/sim/boss/bombardier-la2';
-import { NEAR, at, hazardById, rawOfClass, rideTo, roleFixture, standing, ticks, until, untilPhase } from './role-helpers';
+import { NEAR, at, fightOf, hazardById, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { momentOf, moments } from './helpers';
+import { bossFixture, enter, momentOf, moments, tick as frameTick } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<BombardierKit>;
 type Circle = Shape & { kind: 'circle' };
@@ -38,6 +47,7 @@ function sporemother(strong = false) {
     rings: (attack: BombardierAttack, nth: number, rings: Keg[]) => seams.rings!(f.state, f.ctx, f.fight, f.body, attack, nth, rings),
     burst: (attack: BombardierAttack, nth: number, keg: Keg) => seams.burst!(f.state, f.ctx, f.fight, f.body, { ...keg, attack, nth, hit: false, self: false, fell: [] }),
     tick: () => seams.tick!(f.state, f.ctx, f.fight, f.body),
+    lays: () => seams.lays!(f.state, f.ctx, f.fight, f.body),
     recovers: (attack: BombardierAttack) => seams.recovers!(f.state, f.ctx, f.fight, f.body, attack),
   };
 }
@@ -60,6 +70,11 @@ const count = (f: F) => f.kit.lob.count;
 const DEFLATE = /Backdraft Bloom earned/;
 const cue = (f: F) => momentOf(f as unknown as BossFixture, DEFLATE);
 const deflates = (f: F) => moments(f as unknown as BossFixture, cue(f)).map((e) => e.tick);
+/** The same of the blast's sigh ("Hear a two-note sigh at blast", l.86; cues.tsv: the last Bo1's strike, only with the second rim). */
+const SIGH = /second striped rim of Backdraft Bloom/;
+const sigh = (f: F) => momentOf(f as unknown as BossFixture, SIGH);
+const sighs = (f: F) => moments(f as unknown as BossFixture, sigh(f)).map((e) => e.tick);
+type Said = Extract<SimEvent, { type: 'attackBeat' }>;
 
 /** The rider stands in the ring's middle: the Sporemother, as the frame lays her, stands by the wall. */
 function park(f: F): void {
@@ -150,6 +165,106 @@ describe('Sees (l.86): the last Bo1 ring has a second rim from its lock', () => 
     for (let nth = 0; nth < count(s.f) - 1; nth++) expect(s.rings('lob', nth, [keg])).toBeNull();
     for (const attack of ['roll', 'ring', 'barrel'] as const) expect(s.rings(attack, count(s.f) - 1, [keg])).toBeNull();
     expect(s.rings('lob', count(s.f) - 1, [keg])).toEqual({ rings: [keg], also: [{ shape: { kind: 'circle', ...keg }, class: null }] });
+  });
+});
+
+describe('Sees (l.86) \"Hear a two-note sigh at blast\": the moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  it('through the role: said once a lob, on the tick the last ring\'s strike begins, at no earlier ring\'s strike, and not while the ring is told', () => {
+    const s = sporemother();
+    const f = s.f;
+    const last = lastThrown(f);
+    const fuse = { id: last.fuse.id, liveAt: last.fuse.liveAt, endAt: last.fuse.endAt };
+    const earlier = ringsOf(f, 'lob').filter((r) => r.fuse.nth < count(f) - 1).map((r) => r.fuse.liveAt);
+    expect(sighs(f)).toEqual([]);
+    // Out of the rings, to the side (as `flown` rides).
+    rideTo(f, at(last.shape, bearing(f.body.pos, last.shape) + Math.PI / 2, last.shape.r + f.kit.roll.radiusL));
+    until(f, () => f.state.clock.tick >= fuse.liveAt - 1, 'the tick before the last ring\'s strike');
+    expect(f.state.clock.tick).toBe(fuse.liveAt - 1);
+    expect(sighs(f)).toEqual([]);
+    tick(f);
+    expect(sighs(f)).toEqual([fuse.liveAt]);
+    for (const before of earlier) expect(before).toBeLessThan(fuse.liveAt);
+    until(f, () => f.state.clock.tick >= fuse.endAt + 1, 'the last ring\'s strike over');
+    expect(sighs(f)).toEqual([fuse.liveAt]);
+  });
+
+  // "at the blast, laid over `cap pop`" (cues.tsv, B093; `cap pop` is the "landing or hit of Bo1", the
+  // strike the frame's own sender says by looking, src/sim/boss/beats.ts rule 1). Through the whole frame.
+  it('through the frame: in a loop the sigh is said once, on the tick the sender says the last bulb\'s strike', () => {
+    const where = fightOf('Bombardier', false, LAND);
+    const f = bossFixture({ level: where.level });
+    enter(f, where.fight);
+    const lob = kitCard('Bo1').name;
+    const word = momentOf(f, SIGH);
+    const strikes: Said[] = [];
+    const said: number[] = [];
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && bombardierOwn(f.state.boss!).loop < 1; i++) {
+      const from = f.ctx.events.length;
+      frameTick(f);
+      for (const e of f.ctx.events.slice(from)) {
+        if (e.type === 'attackBeat' && e.attack === lob && e.beat === 'strike') strikes.push(e);
+        if (e.type === 'bossBeat' && e.moment === word) said.push(e.tick);
+      }
+    }
+    expect(bombardierOwn(f.state.boss!).loop, 'the first loop was played').toBe(1);
+    expect(said).toHaveLength(1);
+    expect(strikes.length).toBeGreaterThan(0);
+    expect(said[0]).toBe(strikes[strikes.length - 1]!.tick);
+  });
+
+  it('each loop\'s lob says it once, at its own last ring; the role with no signature says none', () => {
+    const s = sporemother();
+    const f = s.f;
+    const want: number[] = [];
+    for (const loop of [0, 1]) {
+      until(f, () => own(f).loop >= loop, `loop ${loop}`);
+      want.push(flown(f).impact);
+    }
+    expect(sighs(f)).toEqual(want);
+    const p = plain();
+    flown(p);
+    until(p, () => own(p).loop >= 1, 'a loop of the plain role');
+    expect(sighs(p)).toEqual([]);
+  });
+
+  it('the seam itself: a ring says it only on the tick it bursts, the lob\'s last alone, and only where the second rim stands on it', () => {
+    const s = sporemother();
+    const f = s.f;
+    const last = lastThrown(f);
+    const fuse = last.fuse;
+    const said = () => { const before = sighs(f).length; expect(s.lays()).toBeNull(); return sighs(f).length - before; };
+    // Told, not burst: nothing.
+    expect(said()).toBe(0);
+    const was = { lit: fuse.lit, liveAt: fuse.liveAt, nth: fuse.nth, attack: fuse.attack };
+    // Burst on this tick: said.
+    Object.assign(fuse, { lit: true, liveAt: f.state.clock.tick });
+    expect(said()).toBe(1);
+    // Its tick come and the ring not burst (a ring a stun cleared on its tick bursts no more): nothing.
+    Object.assign(fuse, { lit: false });
+    expect(said()).toBe(0);
+    Object.assign(fuse, { lit: true });
+    // Burst on an earlier tick: nothing more.
+    Object.assign(fuse, { liveAt: f.state.clock.tick - 1 });
+    expect(said()).toBe(0);
+    Object.assign(fuse, { liveAt: f.state.clock.tick });
+    // An earlier ring of the lob, and a ring of another attack: nothing.
+    Object.assign(fuse, { nth: was.nth - 1 });
+    expect(said()).toBe(0);
+    Object.assign(fuse, { nth: was.nth, attack: 'roll' satisfies BombardierAttack });
+    expect(said()).toBe(0);
+    Object.assign(fuse, { attack: was.attack });
+    // The rim gone from the ring (a lob cut short keeps none): nothing.
+    const rim = own(f).neutral;
+    own(f).neutral = [];
+    expect(said()).toBe(0);
+    // A rim that stands on another place than the ring's (a ring's breadth aside): nothing.
+    for (const along of ['x', 'y'] as const) {
+      own(f).neutral = rim.map((m) => (m.kind === 'circle' ? { ...m, [along]: m[along] + m.r } : m));
+      expect(said()).toBe(0);
+    }
+    own(f).neutral = rim;
+    expect(said()).toBe(1);
   });
 });
 

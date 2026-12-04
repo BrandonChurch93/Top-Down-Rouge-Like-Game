@@ -46,7 +46,7 @@ const court = (seed?: number, level = COURT_LEVELS[0]!): FieldFixture => fieldFi
  * Every solid of the yard: the disc about the start that holds it whole. The yard's four walls, which the
  * field lays as solids of class 'wall' past the bounds (./map-walls.test.ts), are no solid of the yard.
  */
-const all = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, HALF * Math.SQRT2 + R).filter((s) => s.class !== 'wall');
+const all = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, HALF * Math.SQRT2 + R).filter((s) => s.class !== 'wall' && s.class !== 'gate');
 
 /** The four lines of the plan's check on the pinned Courtyard, as it printed them: the measure and its bound. */
 const CHECK: Readonly<Record<string, { got: string; least: string }>> = ((): Record<string, { got: string; least: string }> => {
@@ -89,7 +89,7 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
           expect(s.shape).toEqual({ kind: 'circle', x: at.x, y: at.y, r: R });
         });
         // The state's list holds those the camera is near, the same solids.
-        for (const s of solidsOf(f.state)) if (s.class !== 'wall') expect(list[s.id]).toEqual(s);
+        for (const s of solidsOf(f.state)) if (s.class !== 'wall' && s.class !== 'gate') expect(list[s.id]).toEqual(s);
         // And the contract knows the word, and it is no prop's.
         expect(PROP_CLASSES as readonly string[]).not.toContain(PILLAR);
       }

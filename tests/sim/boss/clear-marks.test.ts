@@ -8,7 +8,7 @@
 // the whole rules, every module the real one, to a Lingering Bile of land 3.
 //
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { addHazard } from '../../../src/sim/contract/index';
 import type { Hazard, HazardEffect, LevelId, Vec } from '../../../src/sim/contract/index';
@@ -17,6 +17,14 @@ import type { RunStart } from '../../../src/sim/index';
 import { EveryTickRider, start } from '../integration/bed';
 import { bossFixture, own, tick, warn } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. It rides the real loop of
+ * the rules (createSim), so it has the long limit of the lead's rule of Dec 4, 1:22 AM MT, and none stands on
+ * vitest's own.
+ */
+const REAL_LOOP_MS = 240_000;
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 /** A hazard as the enemies lay one: of a body that is no longer on the field (no such id stands). */
 function mark(f: BossFixture, at: Vec, with_: { phase: Hazard['phase']; once: boolean; effect?: HazardEffect; owner?: Hazard['owner'] }): Hazard {

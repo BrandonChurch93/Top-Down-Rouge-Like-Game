@@ -1,0 +1,184 @@
+diff --git a/assets-src/fx-censer/part.json b/assets-src/fx-censer/part.json
+index e8d86c23..c31fe852 100644
+--- a/assets-src/fx-censer/part.json
++++ b/assets-src/fx-censer/part.json
+@@ -15,6 +15,46 @@
+       "name": "curls",
+       "file": "pieces/curls.png",
+       "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c0",
++      "file": "pieces/cure/c0.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c1",
++      "file": "pieces/cure/c1.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c2",
++      "file": "pieces/cure/c2.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c3",
++      "file": "pieces/cure/c3.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c4",
++      "file": "pieces/cure/c4.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c5",
++      "file": "pieces/cure/c5.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c6",
++      "file": "pieces/cure/c6.png",
++      "from": "original/t3_curls.png"
++    },
++    {
++      "name": "c7",
++      "file": "pieces/cure/c7.png",
++      "from": "original/t3_curls.png"
+     }
+   ]
+ }
+diff --git a/src/world/effects/dev/dev.ts b/src/world/effects/dev/dev.ts
+index d83ecf7a..1868bb04 100644
+--- a/src/world/effects/dev/dev.ts
++++ b/src/world/effects/dev/dev.ts
+@@ -479,6 +479,8 @@ const effectsDev = {
+    * A still with and a still without, at one tick of one ride, differ by that ring's paint alone: what it
+    * painted and where is read from the drawn pictures. Answers the looks left out.
+    */
++  /** SCRATCH, for a sheet alone (nothing built): the Censer's smoke painted by an offer of its cure (open.ts, censerCure); '': as built. */
++  censerCure(which: string): string { (globalThis as { __censerCure?: string }).__censerCure = which; return which; },
+   muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
+   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
+   /**
+diff --git a/src/world/effects/dev/still.mjs b/src/world/effects/dev/still.mjs
+index 242453e1..297d98a6 100644
+--- a/src/world/effects/dev/still.mjs
++++ b/src/world/effects/dev/still.mjs
+@@ -482,6 +482,9 @@ try {
+       // --mute pickup,gem: the rings of those looks painted by nothing (dev.ts, muteRings): said in the still's facts
+       const mute = typeof a.mute === 'string' ? a.mute.split(',') : [];
+       if (mute.length) await w.page.evaluate(([l]) => window.effectsDev.muteRings(l), [mute]);
++      // SCRATCH: --cure gaps|unlike|row|tail: the Censer's smoke painted by an offer of its cure (dev.ts, censerCure): said in the still's facts
++      const cureAs = typeof a.cure === 'string' ? a.cure : '';
++      await w.page.evaluate(([c]) => window.effectsDev.censerCure(c), [cureAs]);
+       const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
+       const flashing = typeof a.flashing === 'string' ? a.flashing : null;
+       const stillRays = a.stillrays === true || a.stillrays === 'true';
+@@ -521,9 +524,9 @@ try {
+         }
+         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+         // a still of a stand-in that stands at this tick (dev.ts, standsNow) is drawn at the tick's END, where the knight's picture stands on the place the stand-in was laid at: said in the still's facts (`share`)
+-        const shot = await w.page.evaluate(() => { const share = window.effectsDev.standsNow() ? 1 : 0; const counts = window.effectsDev.show(share); return { url: window.effectsDev.png(share), share, counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; });
++        const shot = await w.page.evaluate(([sum]) => { const share = window.effectsDev.standsNow() ? 1 : 0; const counts = window.effectsDev.show(share); const out = { url: window.effectsDev.png(share), share, counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; return sum ? { ...out, ground: window.effectsDev.groundSum() } : out; }, [a.sum === true || a.sum === 'true']);
+         const file = `${OUT}/level-${name}-t${t}-painted.png`;
+-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
++        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(cureAs ? { censerCure: cureAs } : {}), ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
+       }
+       if (clipS > 0 && name === 'wide') {
+diff --git a/src/world/effects/open.ts b/src/world/effects/open.ts
+index cedf781f..bf6d2ae7 100644
+--- a/src/world/effects/open.ts
++++ b/src/world/effects/open.ts
+@@ -10,6 +10,9 @@
+ // proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
+ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+ import type { FrameBook, SettingsOf } from './steel';
++// SCRATCH, FOR A SHEET (nothing built): the eight curls as frames of their own (assets-src/fx-censer/cure_cut.py)
++import cure from '../../../assets-src/fx-censer/pieces/cure/cure.json';
++import { settingNumber, settingNumbers } from '../../data/index';
+ 
+ /** The parts of assets-src/ and of the pack (each part.json). */
+ export const FIREBALL_PART = 'fx-fireball';
+@@ -279,6 +282,69 @@ export const CENSER_FRAME = `${CENSER_PART}/curls`;
+  * is empty: the knight and what is at his side stay clear.
+  * It turns by `sink.now`, the tick of the rules.
+  */
++/**
++ * SCRATCH, FOR A SHEET (nothing built; the lead's order of Dec 4, 2026, 12:44 AM MT): the Censer's cure by
++ * form and motion, every picture laid ONCE as paint at the same share of the cap as built and none over
++ * another. Shares, counts and turns; a rule of the tick of the rules (`sink.now`) and of nothing else.
++ */
++export const CURE = {
++  /** A wisp in a gap: a whole curl laid small, so its line is thinner; at most `most` of a curl, and no wider than `room` of its gap (read in the outer band, cure.json); its far end at `end` of the radius (a picture laid small bleeds a part of a pixel past its own edge: MEASURED 0.16 px past the reach with its far end on the circle). */
++  wisp: { most: 0.34, room: 0.7, from: 3, end: 0.985 },
++  /** The eight not all one: each curl shrinks toward its far end and swells again, by up to `by` of its size, `breaths` times in a turn of the smoke, each `step` of a breath after the one before. */
++  unlike: { by: 0.34, breaths: 3, step: 3 / 8 },
++  /** The evolved smoke, offer 1: a second, inner row of small curls that turns the other way; their far ends at `end` of the radius. */
++  row: { size: 0.4, end: 0.55, from: 4, lead: 1 / 16 },
++  /**
++   * The evolved smoke, offer 2: a longer tail and a slower turn. The curls keep the size they have at the first
++   * rank (the first rank's radius over the evolved row's, read by name), so the wider round has room behind
++   * each for two wisps of falling size (`of` of that room each, their middles at `at` of it), and the whole
++   * turns at `slow` of the speed; the curls breathe by `by`.
++   */
++  tail: { at: [0.74, 0.27], of: [0.38, 0.25], slow: 0.5, by: 0.2 },
++} as const;
++const DEG = Math.PI / 180;
++function censerCure(which: string, book: FrameBook, item: WorldItem, sink: WorldSink, k: number, alpha: number, turnAsBuilt: number, turnTicks: number): void {
++  const n = cure.curls;
++  const now = sink.now ?? 0;
++  const tail = which === 'tail';
++  const turn = tail ? turnAsBuilt * CURE.tail.slow : turnAsBuilt;
++  const base = tail ? Math.min(...settingNumbers('w_censer_radius_L')) / settingNumber(CENSER_PART_SETTING) : 1;
++  const by = tail ? CURE.tail.by : CURE.unlike.by;
++  /**
++   * Curl `i` laid `s` of its size with its far end at `end` of where it lies whole (1: on the circle of the
++   * reach), turned `rot` with the smoke; `centreAt`: turned instead so that its middle lies at that angle.
++   */
++  const one = (i: number, s: number, end: number, rot: number, centreAt?: number): void => {
++    const name = `${CENSER_PART}/c${i}`;
++    const f = book(name);
++    if (!f || !(s > 0)) return;
++    const reach = (cure.reachPx[i]! / cure.rimPx) * item.size;
++    const lean = ((cure.centreDeg[i]! - cure.farDeg[i]! + 540) % 360) - 180;
++    const r = centreAt === undefined ? rot : centreAt - (cure.farDeg[i]! + s * lean) * DEG;
++    const a = cure.farDeg[i]! * DEG + r;
++    const out = (end - s) * reach;
++    sink.picture(name, item.x + Math.cos(a) * out, item.y + Math.sin(a) * out, f.wL * k * s, f.hL * k * s, r, WHITE, alpha, f.ax, f.ay, false);
++  };
++  const breath = turnTicks > 0 ? turnTicks / CURE.unlike.breaths : 0;
++  for (let i = 0; i < n; i++) {
++    const s = which === 'gaps' || !(breath > 0) ? 1 : base * (1 - by * (0.5 - 0.5 * Math.cos((i * CURE.unlike.step + now / breath) * TURN)));
++    one(i, s, 1, turn);
++  }
++  for (let g = 0; g < n; g++) {
++    const j = (g + CURE.wisp.from) % n;
++    const gap = cure.gapDeg[g]!;
++    if (tail) {
++      // the room behind curl g + 1: the gap as cut and what the two curls beside it give up at their size of the first rank
++      const free = (1 - base) * cure.spanDeg[j]!;
++      const room = gap + free, from = cure.toDeg[g]! - free / 2;
++      CURE.tail.at.forEach((at, w) => one(j, (CURE.tail.of[w]! * room) / cure.spanDeg[j]!, CURE.wisp.end, 0, (from + room * at) * DEG + turn));
++    } else {
++      one(j, Math.min(CURE.wisp.most, (CURE.wisp.room * gap) / cure.spanDeg[j]!), CURE.wisp.end, 0, cure.gapMidDeg[g]! * DEG + turn);
++    }
++  }
++  if (which === 'row') for (let i = 0; i < n; i++) one((i + CURE.row.from) % n, CURE.row.size, CURE.row.end, -turn + CURE.row.lead * TURN);
++}
++
+ export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: number, turnTicks: number, mostAlpha: number): WorldPainter {
+   return (item: WorldItem, sink: WorldSink): void => {
+     if (!(item.size > 0) || !(radiusL > 0)) return;
+@@ -291,6 +357,9 @@ export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: numb
+     const alpha = most * CENSER.under * (CENSER.rest + (1 - CENSER.rest) * fresh * fresh) * (brightness > 1 ? 1 : brightness);
+     const turn = turnTicks > 0 ? ((sink.now ?? 0) / turnTicks) * TURN : 0;
+     if (alpha <= 0) return;
++    // SCRATCH, FOR A SHEET (nothing built): the offer the dev page asks for; none: as built
++    const which = String((globalThis as { __censerCure?: string }).__censerCure ?? '');
++    if (which) { censerCure(which, book, item, sink, k, alpha, turn, turnTicks); return; }
+     sink.picture(CENSER_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
+   };
+ }

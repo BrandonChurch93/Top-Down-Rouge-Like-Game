@@ -9,7 +9,8 @@
 // The two map by the sign of y alone: planPoint.
 // The plan's `clockwise`, `left` and `right` are as the player sees them on the screen.
 import { PI } from '../../core/math';
-import type { Bounds, Vec } from './types';
+import type { Ctx } from './modules';
+import type { Bounds, FieldGate, State, Vec } from './types';
 
 /** A point the plan gives (y north) as a point of the state (y down the screen). Its own inverse. */
 export function planPoint(x: number, y: number): Vec {
@@ -59,4 +60,16 @@ export function insideBounds(bounds: Bounds | null | undefined, x: number, y: nu
   if (bounds.y0 !== null && !(y - r > bounds.y0)) return false;
   if (bounds.y1 !== null && !(y + r < bounds.y1)) return false;
   return true;
+}
+
+/** No gate: the one empty list, so that a field with none makes nothing. */
+const NO_GATES: readonly FieldGate[] = Object.freeze([]);
+
+/**
+ * THE GATE'S REV: the escape gates within `reach` L of `pos`, in the field's authoring order, as the field
+ * hands them on (field.gatesNear; FieldGate of types.ts); the one empty list where the field says nothing
+ * (an Open Field, a field that lays no gate). The one way to a gate for a module that is not the field.
+ */
+export function gatesNear(state: State, ctx: Ctx, pos: Vec, reach: number): readonly FieldGate[] {
+  return ctx.modules.field.gatesNear?.(state, ctx, pos, reach) ?? NO_GATES;
 }

@@ -2,7 +2,8 @@
 // No number of the game is here.
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { planPoint } from '../../contract/index';
-import type { AnyShape, BoxShape, Shape, Vec } from '../../contract/index';
+import { isHoled, touchesHoled } from '../../contract/index';
+import type { AnyShape, BoxShape, HazardShape, Shape, Vec } from '../../contract/index';
 
 /** One turn in radians and in degrees: units of angle, no numbers of the game. */
 export const TURN = Math.PI * 2;
@@ -178,7 +179,10 @@ export function ownShape(s: AnyShape): AnyShape {
  * contract's own words of it (types.ts, BoxShape: its middle, its HALF length along as a vector, its HALF
  * width across, square ends), grown round as the others are.
  */
-export function inShape(s: AnyShape, p: Vec, grow = 0): boolean {
+export function inShape(s: HazardShape, p: Vec, grow = 0): boolean {
+  // A shape with a hole (CONTRACT 3C, shapes.ts): THE RULE of it, laid over this reading of the whole shape. A
+  // place counts as in the shape unless its whole round (the grow) lies inside the hole. No lord lays one.
+  if (isHoled(s)) return touchesHoled(s, p.x, p.y, grow, (whole) => inShape(whole, p, grow));
   switch (s.kind) {
     case 'box': {
       const half = hypot(s.hx, s.hy);

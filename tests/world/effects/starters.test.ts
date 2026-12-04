@@ -1,6 +1,6 @@
 // The other three starters: each piece is laid on the shape its item carries, sized by the item over the
 // setting its part.json names, and is a function of the item alone.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
@@ -13,6 +13,11 @@ import sunderPart from '../../../assets-src/fx-sunder/part.json';
 import sunderPieces from '../../../assets-src/fx-sunder/pieces/index.json';
 import flailPieces from '../../../assets-src/fx-flail/pieces/index.json';
 import arrowPieces from '../../../assets-src/fx-longbow/pieces/index.json';
+
+// Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; ax: number; ay: number; add: boolean };
 function run(painter: (item: WorldItem, sink: WorldSink) => void, item: WorldItem): Laid[] {

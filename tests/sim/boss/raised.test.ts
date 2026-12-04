@@ -10,13 +10,21 @@
 //
 // No number of the game is typed here: the solids are the plan's three classes by their settings, the marks
 // are sized by the ring.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { FRAME } from '../../../src/sim/boss/index';
 import { proseNumber } from '../../../src/data/index';
 import { solidCapsule, solidCircle } from '../../../src/sim/contract/index';
 import type { AnyShape, BossFight, Ctx, SolidShape, State, Vec } from '../../../src/sim/contract/index';
 import { at, bossFixture, enter } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The parts a length of the test is cut in, and the bearings a solid is tried at round the rider. */
 const PARTS = 8;

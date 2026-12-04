@@ -1,6 +1,6 @@
 // The Land view's reducer and the view it shows: the level picked, the lane up to the level to win next, and
 // START. Every expectation is read from the data or from the layouts as carried: a composed moment is a view.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { levelId } from '../../../src/sim/contract/index';
 import { each, kids, named } from '../../../src/ui/bind';
@@ -10,7 +10,10 @@ import { START, bind, frontierOf, isOpenLevel, momentOf, press, screens, sealCon
 import type { LandView } from '../../../src/ui/binders/land_view';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { FAMILIES, boundOf, carried, look, plain, pressable, unanswered } from './g2-kit';
+import { FAMILIES, boundOf, carried, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = screens[0];
 const FILES = carried(SCREEN);

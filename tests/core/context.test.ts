@@ -1,8 +1,15 @@
 // The stage's watch of its graphics context (src/core/context.ts; game-plan/STORES.md l.174, seam 7).
 // What a test in Node can hold: the watch on a canvas that is a stand-in. The loss forced in the middle of
 // a run, on the built page in a real browser, is `node tests/doorways/lost-context-check.mjs`.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { waitDrawn, watchContext, type ContextEvent, type ContextTarget, type DrawnContext } from '../../src/core/context';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests read the save's own parts, well under a second the file on a quiet machine, and a whole run on two cores under load
+// has made quick files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 /** What a canvas hands its listeners, as far as the watch reads it. */
 interface Said { defaultPrevented: boolean; preventDefault(): void }
