@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 
@@ -515,17 +515,47 @@ export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const sati
  *    half spine and a radius, as a Long solid is.
  *  - MAP_WALL_IDS: the item's id by its side (the lesser x, the greater x, the lesser y, the greater y).
  *    PICK (a bound has no id): under zero, where no solid of the field has one. To undo: other numbers.
- *  - mapWallDepthL: how far the wall is drawn out from its inner face. PICK (the plan names the stretch the
- *    camera shows past the face and no depth of the wall): twice that stretch, so that a shake at the
- *    camera's hold, which moves the picture by less than the stretch in every window of Phase 1
- *    (tests/scenes/level/map-walls.test.ts), shows no ground past the wall. To undo: the factor.
+ *  - mapWallDepthL(shown): how far a wall is drawn out from its inner face, given how far past that face a
+ *    window can show. PICK (the plan names the stretch the camera shows past the face and no depth of the
+ *    wall): what is shown and one stretch more, so that a shake at the camera's hold, which moves the picture
+ *    by less than the stretch in every window of Phase 1 (tests/scenes/level/map-walls.test.ts), shows no
+ *    ground past the wall. With no word of what is shown: the stretch itself. To undo: the one stretch more.
+ *  - mapWallDepths: the depth of each of the four walls, for the view that stands (BUILD-39, point 1, the
+ *    lead's mail of Dec 3, 2026, 11:30 PM MT; kit/addenda/016-the-hold-under-the-strip.md, rule 6: "A wall is
+ *    drawn as deep as a window can show past its inner face"). What a window can show past a face:
+ *      on the three sides with no strip, the stretch (l.175);
+ *      on the top side, the lesser y, the strip's depth and the stretch under it (rule 1; the strip is
+ *      State.view.base.hudTop times the zoom, as the camera reads it, src/sim/rider/index.ts);
+ *      on an axis where the rectangle is larger than the map and the stretch on both sides, half of what is
+ *      over in place of the stretch (rule 3).
+ *    PICK (the camera's hold of rule 1 and rule 3 is ordered of the sim and is not on main; today's hold
+ *    reads the window on all four sides, src/sim/rider/index.ts heldAtEdge): the surplus of an axis is read
+ *    on the window for the three sides with no strip, which is today's hold and never less than the HUD-clear
+ *    rectangle's, and on the HUD-clear rectangle, with the strip's depth, for the top side, which is never
+ *    less than today's; so nothing is void under either hold. To undo: the window's span for the clear one.
+ *    The depth reads the view's size, strip and zoom and never its place: a wall does not change as the
+ *    camera moves.
  */
 export const MAP_WALL: SolidClass = 'wall';
 export const MAP_GATE: SolidClass = 'gate';
 export const MAP_WALL_IDS = { x0: -1, x1: -2, y0: -3, y1: -4 } as const;
-const MAP_WALL_DEPTH_STRETCHES = 2;
-export function mapWallDepthL(): number {
-  return settingNumber('camera_wall_overscan_L') * MAP_WALL_DEPTH_STRETCHES;
+export function mapWallDepthL(shownL: number = settingNumber('camera_wall_overscan_L')): number {
+  return shownL + settingNumber('camera_wall_overscan_L');
+}
+/** The depth of each wall of a walled map, by its side (MAP_WALL_IDS' names). */
+export interface MapWallDepths { x0: number; x1: number; y0: number; y1: number }
+export function mapWallDepths(b: Bounds, view: State['view'], out: MapWallDepths): MapWallDepths {
+  const past = settingNumber('camera_wall_overscan_L');
+  const strip = view.base.hudTop * view.zoom;
+  // Half of what a span has over the map and nothing less than the stretch; an open axis has no map's width.
+  const shown = (span: number, lo: number | null, hi: number | null): number =>
+    lo === null || hi === null ? past : Math.max(past, (span - (hi - lo)) / 2);
+  const acrossX = mapWallDepthL(shown(view.w, b.x0, b.x1));
+  out.x0 = acrossX;
+  out.x1 = acrossX;
+  out.y0 = mapWallDepthL(strip + shown(view.h - strip, b.y0, b.y1));
+  out.y1 = mapWallDepthL(shown(view.h, b.y0, b.y1));
+  return out;
 }
 
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];

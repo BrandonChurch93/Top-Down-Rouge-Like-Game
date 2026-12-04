@@ -12,7 +12,7 @@ import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimE
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepthL,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
@@ -222,6 +222,8 @@ export class SceneModel {
   private readonly ringDrawn = { x: 0, y: 0 };
   /** The ground's word of a lord's locked ring, used again at every picture. */
   private readonly lordRing = { x: 0, y: 0, r: 0 };
+  /** The depths of a walled map's four walls for the view that stands (kinds.ts, mapWallDepths): one object, filled anew a picture. */
+  private readonly wallDepths = { x0: 0, x1: 0, y0: 0, y1: 0 };
   private ringDiedAt = -1;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
@@ -970,28 +972,35 @@ export class SceneModel {
    * The walls of a walled map (kinds.ts, MAP_WALL): one item a bound the picture reaches past, a Long
    * solid's (a middle, a half spine, a radius), its inner side on the bound's line and all of it outside.
    * `hw` and `hh`: half the picture's width and height about (cx, cy), a shake's reach counted.
-   *  - Along a way that is closed at both ends, a wall across x (a bound of y) runs its own depth past each
-   *    corner, so that the corner past both faces is its straight part's; a wall across y (a bound of x)
-   *    runs from corner to corner, and its round ends lie in what the other covers.
+   *  - Each as deep as a window can show past its face and one stretch more (kinds.ts, mapWallDepths).
+   *  - Along a way that is closed at both ends, a wall across x (a bound of y) runs past each corner by the
+   *    deeper of its own depth and the depth of the wall it meets there, so that the corner past both faces
+   *    is its straight part's and its round end lies past all a window shows; a wall across y (a bound of
+   *    x) runs from corner to corner, and its round ends lie in what the other covers.
    *  - Along a way that is open (the Bridge along x: Bounds, null), the wall runs the picture's stretch and
    *    its own depth past each edge of it: its ends are never in the picture.
    */
-  private mapWalls(b: Bounds, cx: number, cy: number, hw: number, hh: number): void {
-    const depth = mapWallDepthL();
-    const r = depth / 2;
+  private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number): void {
+    const d = mapWallDepths(b, view, this.wallDepths);
     const left = cx - hw;
     const right = cx + hw;
     const top = cy - hh;
     const bottom = cy + hh;
     // The walls along y (a bound of x), then those along x over their ends.
-    const y0 = b.y0 ?? top - depth;
-    const y1 = b.y1 ?? bottom + depth;
-    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b.x0 - r, (y0 + y1) / 2, 0, (y1 - y0) / 2, r);
-    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b.x1 + r, (y0 + y1) / 2, 0, (y1 - y0) / 2, r);
-    const x0 = (b.x0 ?? left) - depth;
-    const x1 = (b.x1 ?? right) + depth;
-    if (b.y0 !== null && top < b.y0) this.mapWall(MAP_WALL_IDS.y0, (x0 + x1) / 2, b.y0 - r, (x1 - x0) / 2, 0, r);
-    if (b.y1 !== null && bottom > b.y1) this.mapWall(MAP_WALL_IDS.y1, (x0 + x1) / 2, b.y1 + r, (x1 - x0) / 2, 0, r);
+    const y0 = b.y0 ?? top - d.x0;
+    const y1 = b.y1 ?? bottom + d.x1;
+    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
+    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
+    if (b.y0 !== null && top < b.y0) {
+      const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
+      const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
+      this.mapWall(MAP_WALL_IDS.y0, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+    }
+    if (b.y1 !== null && bottom > b.y1) {
+      const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
+      const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
+      this.mapWall(MAP_WALL_IDS.y1, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+    }
   }
 
   private mapWall(id: number, x: number, y: number, hx: number, hy: number, r: number): void {
@@ -1183,7 +1192,7 @@ export class SceneModel {
     // the field lays its walls as solids; with a wall or a gate among the solids nothing is laid from the
     // bounds). With the solids, under every mark and every body; they do not move.
     const bounds = state.field.bounds;
-    if (bounds !== undefined && !edgeLaid) this.mapWalls(bounds, cam.x, cam.y, halfW + reach, halfH + reach);
+    if (bounds !== undefined && !edgeLaid) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
 
     // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
     // stand-in has no break of its own: its prop is gone at the tick it broke, as it was.

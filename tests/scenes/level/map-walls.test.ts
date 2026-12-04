@@ -10,13 +10,16 @@ import { settingNumber } from '../../../src/data/index';
 import { solidCapsule } from '../../../src/sim/contract/index';
 import type { Bounds, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { MAP_GATE, MAP_WALL, mapWallDepthL, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepthL, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { rowOf } from '../../../src/scenes/level/table';
+import { hudTopShareOf } from '../../../src/ui/hud-top';
+import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { lookFor } from '../../../src/world/index';
-import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+import showcase from '../../../config/showcase.json';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 
 /** How far past a wall's inner face the camera shows at the most (BALANCE-feel.md l.175). */
 const PAST = settingNumber('camera_wall_overscan_L');
@@ -26,16 +29,37 @@ const BRIDGE = settingNumber('bridge_width_L') / 2;
 const courtyard = (): Bounds => ({ x0: -COURT, y0: -COURT, x1: COURT, y1: COURT });
 const bridge = (): Bounds => ({ x0: null, y0: -BRIDGE, x1: null, y1: BRIDGE });
 
+/** A share as the per cent the Text size is asked in (a unit, no number of the game). */
+const PER_CENT = 100;
+/** The judged windows of config/showcase.json, by their keys. */
+const JUDGED = Object.entries(showcase.windows as Record<string, unknown>)
+  .filter((e) => typeof e[1] === 'object' && e[1] !== null && 'width' in e[1])
+  .map((e) => e[0]);
+/** A judged window's top strip as the app sends it to the rules (src/ui/hud-top.ts: the row with the boss's block), a share of its height. */
+function composedShare(key: string): number {
+  return hudTopShareOf(referenceWindow(key, windowPx(key)), textScales()[0]! * PER_CENT);
+}
+
+/** What a window is laid with: its key, its top strip as a share of its height, the zoom that stands. */
+interface Laid { window?: string; share?: number; zoom?: number }
+
 /** The demo state with the legal ground given and the view put by its middle. */
-function scene(bounds: Bounds | null, at: (v: State['view']) => { x: number; y: number }): { state: State; walls: DrawItem[]; list: DrawItem[] } {
-  const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+function scene(bounds: Bounds | null, at: (v: State['view']) => { x: number; y: number }, laid: Laid = {}): { state: State; walls: DrawItem[]; list: DrawItem[] } {
+  const dev = demoScene(aspectOf(laid.window ?? PHASE_1_WINDOWS[0]));
   const state = dev.state;
   if (bounds) state.field.bounds = bounds;
   else delete state.field.bounds;
-  const to = at(state.view);
-  state.view.x = to.x;
-  state.view.y = to.y;
-  const view = structuredClone(state.view);
+  const v = state.view;
+  if (laid.share !== undefined) v.base.hudTop = v.base.h * laid.share;
+  if (laid.zoom !== undefined) {
+    v.zoom = laid.zoom;
+    v.w = v.base.w * laid.zoom;
+    v.h = v.base.h * laid.zoom;
+  }
+  const to = at(v);
+  v.x = to.x;
+  v.y = to.y;
+  const view = structuredClone(v);
   const model = new SceneModel();
   model.tick(state, dev.events);
   const list = copy(model.list(state, 0));
@@ -43,6 +67,8 @@ function scene(bounds: Bounds | null, at: (v: State['view']) => { x: number; y: 
   expect(state.view).toEqual(view);
   return { state, list, walls: list.filter((it) => it.kind === 'solid' && it.look === MAP_WALL) };
 }
+/** The top strip of a view in L, at the zoom that stands (src/sim/rider/index.ts: base.hudTop times the zoom). */
+const stripOf = (v: State['view']): number => v.base.hudTop * v.zoom;
 
 /** True where a place lies in the straight part of a wall's item (its box: the round ends are no part of it). */
 function inBox(it: DrawItem, x: number, y: number): boolean {
@@ -170,6 +196,74 @@ describe('the walls of a walled map, from the legal ground of the state (a stand
         expect(asked.off).toBeGreaterThan(0);
       }
     }
+  });
+
+  // BUILD-39, point 1 (the lead's mail of Dec 3, 2026, 11:30 PM MT; kit/addenda/016-the-hold-under-the-strip.md,
+  // rule 6: "A wall is drawn as deep as a window can show past its inner face"; rule 1: on the strip's side
+  // "the camera stops when the wall's inner face stands camera_wall_overscan_L under the strip's lower side").
+  it('at the hold under the strip, every judged window under its own strip as composed, at no zoom and at the most: the top wall fills the strip\'s depth and the stretch under it, and every corner; nothing void', () => {
+    const zooms = [undefined, settingNumber('boss_camera_max_zoom_out')];
+    let asked = 0;
+    for (const key of JUDGED) {
+      const share = composedShare(key);
+      expect(share).toBeGreaterThan(0);
+      for (const zoom of zooms) {
+        for (const sx of [-1, 0, 1]) {
+          const got = scene(courtyard(), (v) => ({
+            x: sx * Math.max(0, COURT + PAST - v.w / 2),
+            // The strip's lower side the overscan over the top wall's face.
+            y: -COURT - PAST - stripOf(v) + v.h / 2,
+          }), { window: key, share, zoom });
+          const v = got.state.view;
+          const strip = stripOf(v);
+          expect(strip).toBeGreaterThan(0);
+          const top = got.walls.find((w) => w.id === MAP_WALL_IDS.y0)!;
+          expect(top, `${key}: the top wall`).toBeDefined();
+          // Its inner side on the face; as deep as the window shows past it, and more.
+          expect(top.y + top.size).toBeCloseTo(-COURT, 12);
+          expect(top.size + top.size).toBeGreaterThanOrEqual(PAST + strip);
+          // Under the strip, from the picture's top to the strip's lower side, and on to the face: all wall.
+          for (const x of [v.x - v.w / 2, v.x, v.x + v.w / 2]) {
+            for (const y of [v.y - v.h / 2, v.y - v.h / 2 + strip / 2, v.y - v.h / 2 + strip, v.y - v.h / 2 + strip + PAST / 2]) {
+              expect(got.walls.some((w) => inBox(w, x, y)), `${key} zoom ${zoom}: (${x}, ${y}) in the strip's depth is in no wall`).toBe(true);
+            }
+          }
+          const places = everyPlaceShown(got.state, got.walls);
+          expect(places.off).toBeGreaterThan(0);
+          asked++;
+        }
+      }
+    }
+    expect(asked).toBe(JUDGED.length * zooms.length * [-1, 0, 1].length);
+  });
+
+  it('a window larger than the map across it (addendum 016, rule 3): both walls, each as deep as the half of the surplus it shows, with the window on the map\'s middle line and with the HUD-clear rectangle on it', () => {
+    let larger = 0;
+    for (const key of JUDGED) {
+      const share = composedShare(key);
+      for (const b of [bridge(), courtyard()]) {
+        for (const by of ['window', 'clear'] as const) {
+          const got = scene(b, (v) => ({ x: Math.max(0, b.x1 === null ? 0 : b.x1 + PAST - v.w / 2), y: by === 'window' ? 0 : -stripOf(v) / 2 }), { window: key, share });
+          const v = got.state.view;
+          const span = b.y1! - b.y0!;
+          // The window, and the HUD-clear rectangle under its strip, against the map and the overscan on both sides.
+          if ((by === 'window' ? v.h : v.h - stripOf(v)) <= span + PAST + PAST) continue;
+          larger++;
+          expect(got.walls.map((w) => w.id)).toEqual(expect.arrayContaining([MAP_WALL_IDS.y0, MAP_WALL_IDS.y1]));
+          for (const id of [MAP_WALL_IDS.y0, MAP_WALL_IDS.y1]) {
+            const w = got.walls.find((it) => it.id === id)!;
+            const shown = id === MAP_WALL_IDS.y0 ? b.y0! - (v.y - v.h / 2) : v.y + v.h / 2 - b.y1!;
+            expect(shown).toBeGreaterThan(PAST);
+            expect(w.size + w.size, `${key}, ${by}: the wall ${id} is not as deep as the window shows`).toBeGreaterThanOrEqual(shown);
+          }
+          const places = everyPlaceShown(got.state, got.walls);
+          expect(places.on).toBeGreaterThan(0);
+          expect(places.off).toBeGreaterThan(0);
+        }
+      }
+    }
+    // The upright phone on the Bridge is one (addendum 016, The fact); it is counted, not named.
+    expect(larger).toBeGreaterThan(0);
   });
 
   it('stands down in a picture whose solids hold a wall or a gate of the field\'s own: that one alone is drawn, by the same row', () => {
