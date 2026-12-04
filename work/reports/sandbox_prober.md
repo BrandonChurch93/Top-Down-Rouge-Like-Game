@@ -38,6 +38,11 @@ MEASURED on b7940043, niced, alone: `npm test` 8:29 to 8:49 PM MT exit 0: 756 te
 `npm run seams` 8:49 to 8:54 PM MT: PASS, 6 of 6 commands, 308.0 s; `node tests/doorways/stand-in-check.mjs`
 8:55 PM MT: 45 PASS, 0 FAIL (this tree holds the menus' cure with the screens' rev).
 NOT MEASURED: the tree after t36 lands (owed: merge main, whole run, hand in). A real card, a real phone: UNKNOWN.
+AHEAD OF THE LANDING, MEASURED 8:57 to 9:20 PM MT on a scratch (b03f31c5, parents trial/t36 3e2a662d and PACKS
+05f13acc; merged with no conflict; never pushed): the ledger made anew is the same to the byte; tsc 0; build
+exit 0; the turned check 21 PASS, 0 FAIL; `npm test`, niced, alone, exit 0: 776 test files passed, 0 failed;
+11,700 tests passed, 51 skipped, 9 todo, 1 expected fail. Told here, not handed in: the hand-in is on the
+landed main.
 O359, READ: my half is on main: the load and release of a land is measured by tests/doorways/
 picture-memory-check.mjs, which is a row of seam 8 in tools/store-seams.tsv (the gate runs it); the wired door's
 tests (tests/packs/wired-door.test.ts) are on main. LEFT: "the peak shown on the measurement's results screen"
