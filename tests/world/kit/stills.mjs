@@ -1,6 +1,7 @@
 // Stills of the kit's screens (the HUD, the Level up screen, the chest opening; Victory and Defeat since
 // KIT 5) in the four judged windows (config/showcase.json), at the Text size the page opens at:
 //   node tests/world/kit/stills.mjs            (or some of: hud level_up chest victory defeat; or `<screen>/<moment>`)
+//   node tests/world/kit/stills.mjs --wordless <screen>/<moment> ...   (the same with no word drawn, see below)
 // Copied from tests/ui/stills/screens3.mjs (the screens' painter's, as it told Q8 to), with the three screens
 // in its list and one Text size. Each moment of a screen's folder that the window's family has is opened from
 // outside (window.showcase.openScreen) and drawn to out/work/stills/kit/<screen>/<moment>_<window>.png. The
@@ -14,12 +15,16 @@ import { windowsOf } from '../../../src/core/config.mjs';
 import { SCREENS } from '../../../pipeline/art/ui_kit.mjs';
 
 // An asking of `<screen>/<moment>` draws that moment alone of that screen (more than one may be asked of a screen).
-const asked = process.argv.slice(2);
+// `--wordless` draws the same moments with no word on them, into out/work/stills/kit-wordless/: the page's
+// canvases are told to draw no text (fillText and strokeText of the 2D context answer nothing), so the plates
+// stand bare and a proof finds the words as what differs between the two stills (proof_dead_live.py).
+const WORDLESS = process.argv.includes('--wordless');
+const asked = process.argv.slice(2).filter((a) => a !== '--wordless');
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
 const windows = windowsOf(config());
-const OUT = 'out/work/stills/kit';
+const OUT = WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
@@ -38,6 +43,13 @@ const missed = [];
 try {
   for (const [name, { width, height }] of Object.entries(windows)) {
     const p = await openPage(browser, site.url, { width, height, mode: 'capture', window: name });
+    if (WORDLESS) await p.page.addInitScript(() => {
+      for (const kind of [globalThis.CanvasRenderingContext2D, globalThis.OffscreenCanvasRenderingContext2D]) {
+        if (kind === undefined) continue;
+        kind.prototype.fillText = () => {};
+        kind.prototype.strokeText = () => {};
+      }
+    });
     const answered = new Set();
     const failed = new Set();
     const fileOf = (request) => { const i = request.url().indexOf('/assets/ui/'); return i < 0 ? null : decodeURIComponent(request.url().slice(i + '/assets/ui/'.length).split('?')[0]); };
@@ -82,6 +94,11 @@ try {
           const bytes = pngBytes(await p.page.evaluate(() => window.showcase.gamePng()));
           mkdirSync(at(`${OUT}/${screen}`), { recursive: true });
           writeFileSync(at(`${OUT}/${screen}/${moment}_${name}${tail}.png`), bytes);
+          // the controls of the moment as the page holds them (window.showcase.controls(): id, box in the still's
+          // pixels, live or not) and the window's family of layouts, beside the still: a proof finds a button on
+          // the still by these, not by a typed place
+          const controls = await p.page.evaluate(() => window.showcase.controls());
+          writeFileSync(at(`${OUT}/${screen}/${moment}_${name}${tail}.controls.json`), `${JSON.stringify({ family, controls }, null, 1)}\n`);
           made += 1;
         }
       }
