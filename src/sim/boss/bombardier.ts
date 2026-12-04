@@ -89,8 +89,10 @@ export interface BombardierSeams extends BeatSeams {
    * Asked each time an attack of the loop would begin, and again after each stand it answered. With a place
    * the Bombardier comes there at Walk and stands for the seconds, open while they are more than none, and
    * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
+   * `waitS`: having come there it first stands that long, shut, and the open seconds follow the wait (a
+   * stand of a wait alone is never open: LA8-dawnreach-terrace.md, the Arbiter's sidestep).
    */
-  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number } | { skip: true } | null;
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | null;
   /**
    * Asked when rings would lock, before their way-out check: each ring of a Keg Lob (`nth` its number, from
    * 0), the end ring of a Fuse Roll, the four of a Powder Ring, the one of a Great Barrel. The answer's rings
@@ -795,7 +797,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (first) {
       if ('skip' in first) return after(state, ctx, fight, body);
-      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false);
+      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false, first.waitS ?? 0);
     }
     switch (attack) {
       case 'lob': return startLob(state, ctx, fight);

@@ -84,8 +84,10 @@ export interface MarksmanSeams extends BeatSeams {
    * Asked each time an attack of the loop would begin, and again after each stand it answered. With a place
    * the Marksman comes there at Walk and stands for the seconds, open while they are more than none, and
    * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
+   * `waitS`: having come there it first stands that long, shut, and the open seconds follow the wait (a
+   * stand of a wait alone is never open: LA8-dawnreach-terrace.md, the Arbiter's sidestep).
    */
-  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley): { at: Vec | null; openS: number } | { skip: true } | null;
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | null;
   /**
    * Asked when lines would lock, before their way-out check: the five of a Fan Volley, each line of a
    * Tracking Burst (`nth` its number, from 0), the ten of a Bolt Wall. The answer's lines stand in the place
@@ -778,7 +780,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (first) {
       if ('skip' in first) return after(state, ctx, fight, body);
-      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false);
+      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false, first.waitS ?? 0);
     }
     switch (attack) {
       case 'fan':

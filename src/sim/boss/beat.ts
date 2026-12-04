@@ -205,6 +205,13 @@ export type Interlude = {
   recoveryS: number;
   /** A stand's opening, in seconds. */
   openS: number;
+  /**
+   * A stand's wait, in seconds: it stands that long where it has come, shut, before its opening (the stand of
+   * a role's `before` with `waitS`). `shut` is true while that wait runs. Left out of a bag laid before these
+   * words: no wait.
+   */
+  waitS?: number;
+  shut?: boolean;
   /** The place of a stand, while the body is on its way there. */
   to: { x: number; y: number } | null;
   helpers: { behaviour: string; count: number; at: { x: number; y: number }[] | null; graceS: number | null } | null;
@@ -424,10 +431,27 @@ export function beats(host: BeatHost) {
     it.part = 'stand';
     it.to = null;
     own.from = tick;
+    const wait = ctx.ticks(it.waitS ?? 0);
+    if (wait > 0) {
+      // It has come there and waits, shut; its opening starts when the wait is over (`opens`).
+      it.shut = true;
+      own.until = tick + wait;
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+    } else {
+      opens(state, ctx, fight, it);
+    }
+    host.arrived?.(state, ctx, fight, body);
+  }
+
+  /** A stand's opening starts, for its whole time, on this tick. */
+  function opens(state: State, ctx: Ctx, fight: BossFight, it: Interlude): void {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    it.shut = false;
+    own.from = tick;
     own.until = tick + ctx.ticks(it.openS);
     if (it.openS > 0) setOpen(state, ctx, fight, true, own.until);
     else if (fight.open) setOpen(state, ctx, fight, false, tick);
-    host.arrived?.(state, ctx, fight, body);
   }
 
   /**
@@ -450,8 +474,9 @@ export function beats(host: BeatHost) {
    * PICK (the land cards name a stand's place and its seconds and no way there; ENEMIES-bosses.md l.427 "it
    * lands in the middle of the ring" is the kit's one stand with a place): it comes to the place at the
    * role's own pace, and the opening's whole time starts when it stands there, as the kit's opening does.
+   * With `waitS` it first stands there that long, shut, and the opening's whole time follows the wait.
    */
-  function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, at: Vec | null, next: string, instead: boolean): void {
+  function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, at: Vec | null, next: string, instead: boolean, waitS = 0): void {
     const own = host.bag(fight);
     const tick = state.clock.tick;
     if (own.inter) {
@@ -460,6 +485,7 @@ export function beats(host: BeatHost) {
     }
     const it: Interlude = {
       part: 'come', name: '', began: tick, hazards: [], neutral: [], later: [], again: false, strikeS: 0, recoveryS: 0, openS,
+      waitS: waitS > 0 ? waitS : 0, shut: false,
       to: at ? standAt(fight, body, at) : null, helpers: null, next, instead, guardsTo: null, ground: false, under: null,
     };
     own.inter = it;
@@ -625,6 +651,9 @@ export function beats(host: BeatHost) {
           it.part = 'recovery';
           own.from = tick;
           own.until = tick + ctx.ticks(it.recoveryS);
+        } else if (it.part === 'stand' && it.shut === true) {
+          // The wait of a stand is over: its opening starts (a stand with no opening ends on this tick).
+          opens(state, ctx, fight, it);
         } else {
           finish(state, ctx, fight, body, it);
           return;
