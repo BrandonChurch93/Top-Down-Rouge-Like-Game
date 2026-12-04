@@ -96,14 +96,25 @@ function bindResults(elements: LayoutElement[], state: State): void {
 }
 /** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
+/** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
+const FIELD_DIM = 'victory';
 export const bind: Binder = (elements, { state }) => {
   if (state === null) return;
   bindResults(elements, state);
-  // The run has ended and still stands under the screen (Victory's layout lays its panel over the field). Defeat's
-  // layout lays a plain floor and two placeholders, "PLACEHOLDER backdrop owed: Defeat background (LR75)" and
-  // "PLACEHOLDER Defeat art", in the place of a painting the build does not hold.
-  // PICK (game-plan/SCREENS-run.md l.856, "Defeat background (LR75): KEEP AS PICKED", names the painting and no
-  // stand-in for it): until the painting is in a pack the stilled field shows under the panel, as under Victory's,
-  // and no placeholder's fill is drawn over it. Named to the lead Dec 3, 2026, 5:39 PM MT.
-  for (const el of elements) if (el.bleed === true && OWED_GROUND.test(el.name)) el.hidden = true;
+  // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
+  // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
+  // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the
+  // knight here"): Defeat's layout lays a plain floor and these placeholders in the place of a painting no pack
+  // holds. The lead's ruling of Dec 3, 2026, 5:46 PM MT (E): on Victory and Defeat no row named PLACEHOLDER is
+  // drawn over the ended run; the stilled field shows dimmed under the panel.
+  // PICK (game-plan/SCREENS-run.md l.850, "Dimmed moody Borderland Keep field", gives the dim no strength): the
+  // dim is Victory's own, the one layer of the record laid over an ended field; the first owed ground is its place.
+  let dimmed = false;
+  for (const el of elements) {
+    if (el.bleed !== true || !OWED_GROUND.test(el.name)) continue;
+    if (dimmed || el.name === 'backdrop') { el.hidden = true; continue; }
+    delete el.fill; delete el.stroke; delete el.children;
+    el.dim = FIELD_DIM;
+    dimmed = true;
+  }
 };
