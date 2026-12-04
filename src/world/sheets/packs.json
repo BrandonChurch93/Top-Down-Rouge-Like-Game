@@ -2,7 +2,6 @@
   "made": "npm run art",
   "packs": [
     "common",
-    "la1",
-    "la2"
+    "la1"
   ]
 }

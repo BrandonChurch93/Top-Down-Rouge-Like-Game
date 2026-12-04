@@ -4,8 +4,32 @@
   "passed_note": "Parts passed by whole by `npm run art` (pipeline/art/pack.mjs, passedOf): the folder keeps its part.json as its painter wrote it and no pack takes a frame of it. A row leaves this file on the lead's word.",
   "passed": [
     {
-      "part": "body-la1-houndmaster",
-      "why": "the lead's mail of Dec 4, 2026, 11:41 AM MT: the Houndmaster is NOT packed; the giants' painter's mail of 12:08 PM MT: his line waits (WAITING in src/world/bodies/big/index.ts) and he is not packed before the lead rules"
+      "part": "body-la1-battering-rammer",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: the regular Rammer is NOT packed until the column Heavy and the giants' line land"
+    },
+    {
+      "part": "body-la2-giant-barkskin-treant",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la2-giant-briar-thrall",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la2-giant-dire-wolf",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la3-giant-bog-drowned",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la3-giant-marsh-leech",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
+    },
+    {
+      "part": "body-la3-giant-mire-troll",
+      "why": "the lead's mail of Dec 4, 2026, 12:57 PM MT: la2 and la3 stay off the game's list"
     }
   ]
 }
