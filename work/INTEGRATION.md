@@ -1059,3 +1059,16 @@ MEASURED on THE LANDED MERGE (this section's commit holds the tree of the merge 
 - The merge differs from main `20f1bbd5` in 57 files: `src/sim/contract/` (2), `tests/sim/contract/`, `tests/sim/integration/`, `tests/sim/loop/`, and `tests/sound/events.ts` (the two lent lines); with this file, 58. None is a file the landing made anew, so by the wait rule no whole run was made on this tree.
 
 NOT DONE here: a whole run on a union with the landed main itself (the unions above stand on trial/t38, which the landing holds with two commits by path over it); the gate's words (`agent/contract-gate`, the gates' trial); R80 to R83 and R86 (`agent/contract-t39`, `agent/contract-knight`); the flip of `Hazard.shape`.
+
+## For t39: the bed and addendum 019, a ring held at the cap (`agent/contract-t39`; Dec 4, 2026, 5:04 AM MT)
+
+The lead's ask of 4:21 AM MT and his two orders of 4:46 AM MT. The bed's two wide runs (`run-wide.test.ts`, `run-wide-block.test.ts`) ride windows in which the frame of addendum 018 fits under the cap, so by addendum 019's rule 4 no ring is held in them; they hold what they were written to hold and the rider's rev of 019 leaves them untouched.
+
+- `ring.ts`, `frameZoom`: the zoom the frame (the outer ring and the knight's room above it) needs with no cap; `lockZoom` is its least with the cap. Each of the two wide runs holds by an expect of its own that the frame fits its window at or under the cap, so a data set or a strip that made the window a held one says so there and not as a ring cut. Red first by tsc (TS2305, 1 line).
+- `run-held.test.ts`, a third wide run, in a held window: the showcase's wide window under the bar with a row of words (PICK, at the file's head: the window the addendum's own fact measures, l.12). It holds rule 1 (the zoom at the cap to the bit; side to side the view on the ring's centre), rule 3 (the HUD-clear rectangle's lower edge never past the ring's lowest point; its upper edge never past the knight's room above the ring's highest) and of rule 2 that the view moved with the knight, by no more than what the frame lacks. Red first on this branch without the rider's rev: 4 tests failed (4:58:08 to 5:00:34 AM MT).
+- `ring.ts`, `ringStand`: the rectangle's stand on a drawn ring, watched in every ring fight and said in the bed's line; the watch is given the knight's room of the run's data.
+- The red controls: the measure on views made from the settings alone (`ring-frame.test.ts`: a view a band lower, a band higher, a band to the side), and in the ride the wide runs' own count (the outer ring is cut in this window, by no more than the frame lacks).
+
+MEASURED on a scratch never pushed (`3d22d3e7`: this branch + DV34 `6cdf8a28` + the rider's `32295f08`), 5:01:13 to 5:03:28 AM MT: `run-held.test.ts` and `ring-frame.test.ts`, 2 files, 31 passed, 4 skipped. The stand there: the ground above the ring's highest point from -0.0609 to 0.5939 L (the room 0.64 L), the lower edge from -0.6908 to -0.0360 L past its lowest point (the frame lacks 0.7369 L), the zoom 1.25 in each of 4,555 watched ticks.
+
+NOT DONE: on this branch alone `run-held.test.ts` stays red until the main it is merged with holds the rider's rev of 019 (the walls' landing); a held window whose outer ring fits and whose frame alone misses is not ridden (the rider's own tests hold it).

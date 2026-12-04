@@ -8,8 +8,8 @@
 import { describe, expect, it } from 'vitest';
 import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import { data } from './bed';
-import { RING_BAND_L, frameZoom, knightRoom, lockZoom, ringNeed } from './ring';
-import type { LockWindow } from './ring';
+import { RING_BAND_L, frameZoom, knightRoom, lockZoom, newRingFacts, newRingWatch, ringNeed, ringStand } from './ring';
+import type { LockWindow, StandView } from './ring';
 import { rideLimit } from './limits';
 
 rideLimit();
@@ -62,5 +62,53 @@ describe('the bed\'s sum of a ring\'s frame: whether a window holds the ring at 
     const win: LockWindow = { w: OUTER / (CAP + CAP), h: FRAME };
     expect(frameZoom(data, win, R)).toBeGreaterThan(CAP);
     expect(frameZoom(data, win, R)).toBe(ringNeed(win, R));
+  });
+});
+
+// The red control of the bed's run in a held window (run-held.test.ts; addendum 019, rules 1 and 3): the
+// stand of the HUD-clear rectangle on a ring, on views made from the settings alone. The ring is drawn at
+// the origin; the window is the held one above, at the cap.
+describe('the bed\'s measure of the rectangle\'s stand on a ring, and its control', () => {
+  const base = windowAt(CAP + CAP, RING_BAND_L);
+  const w = base.w * CAP;
+  const h = base.h * CAP;
+  const strip = base.hudTop! * CAP;
+  /** A view of the window at the cap whose HUD-clear rectangle's lower edge lies `past` beyond the ring's lowest point, `off` to the side. */
+  const viewAt = (past: number, off = 0): StandView => ({ x: off, y: OUTER / 2 + past - h / 2, w, h, zoom: CAP, base: { hudTop: base.hudTop! } });
+  /** The same, by its upper edge: `past` beyond the knight's room above the ring's highest point. */
+  const viewUnder = (past: number): StandView => ({ x: 0, y: -OUTER / 2 - ROOM - past - strip + h / 2, w, h, zoom: CAP, base: { hudTop: base.hudTop! } });
+
+  it('the ring\'s lower edge on the rectangle\'s lower edge (rule 2, his lowest place): nothing lies past the ring\'s lowest point', () => {
+    const stand = ringStand(viewAt(0), 0, 0, R);
+    expect(Math.abs(stand.below)).toBeLessThanOrEqual(stand.rounding);
+    expect(stand.side).toBe(0);
+  });
+
+  it('the control: a view a band lower shows that band past the ring\'s lowest point', () => {
+    const stand = ringStand(viewAt(RING_BAND_L), 0, 0, R);
+    expect(stand.below).toBeCloseTo(RING_BAND_L);
+    expect(stand.below).toBeGreaterThan(stand.rounding);
+  });
+
+  it('the frame\'s upper edge on the rectangle\'s upper edge (rule 2, his highest place): the ground above the ring\'s highest point is the knight\'s room and no more', () => {
+    const stand = ringStand(viewUnder(0), 0, 0, R);
+    expect(Math.abs(stand.above - ROOM)).toBeLessThanOrEqual(stand.rounding);
+  });
+
+  it('the control: a view a band higher shows that band past the knight\'s room', () => {
+    const stand = ringStand(viewUnder(RING_BAND_L), 0, 0, R);
+    expect(stand.above - ROOM).toBeCloseTo(RING_BAND_L);
+    expect(stand.above - ROOM).toBeGreaterThan(stand.rounding);
+  });
+
+  it('the control: a view a band to the side stands that band off the ring\'s centre', () => {
+    expect(ringStand(viewAt(0, RING_BAND_L), 0, 0, R).side).toBe(RING_BAND_L);
+  });
+
+  it('a watch is given the knight\'s room it holds the upper edge against, none where it is given none; fresh facts count no tick past an edge', () => {
+    expect(newRingWatch(ROOM).room).toBe(ROOM);
+    expect(newRingWatch().room).toBe(0);
+    const facts = newRingFacts();
+    expect([facts.lowerPastTicks, facts.upperPastTicks, facts.sideOffTicks]).toEqual([0, 0, 0]);
   });
 });

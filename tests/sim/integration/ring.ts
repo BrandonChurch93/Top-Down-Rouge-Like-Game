@@ -55,6 +55,28 @@ export interface RingFacts {
   /** After the lock, the ease's ticks among them: the ticks in which that gap was larger than on the tick before (a lag that grows). */
   gapGrewTicks: number;
   firstGapGrew: string;
+  /**
+   * The stand of the HUD-clear rectangle on the ring as drawn, in the watched ticks
+   * (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rules 1 to 3). `above` is how much ground the
+   * rectangle shows above the ring's highest point (under 0 the outer ring is cut there); `below` is how
+   * far its lower edge lies past the ring's lowest point (under 0 the outer ring is cut there). The least
+   * and the most of each.
+   */
+  aboveLeast: number;
+  aboveMost: number;
+  belowLeast: number;
+  belowMost: number;
+  /** Rule 3: the ticks in which the lower edge lay past the ring's lowest point by more than the rounding, and the first. */
+  lowerPastTicks: number;
+  firstLowerPast: string;
+  /** Rule 3: the ticks in which the upper edge lay past the knight's room above the ring's highest point (the watch's room), and the first. */
+  upperPastTicks: number;
+  firstUpperPast: string;
+  /** Rule 1: the ticks in which the rectangle's middle stood off the ring's centre side to side by more than the rounding, and the most it stood off. */
+  sideOffTicks: number;
+  sideOffMost: number;
+  /** The most the sums of a watched view may round by: what a bound on the measures above is held to. */
+  roundingMost: number;
   /** Every push that waited on a body at a call's end, in a fight or out of one. */
   asked: number;
   /** Of them: those asked while a locked ring stood, wherever the body stood. */
@@ -88,6 +110,8 @@ export function newRingFacts(): RingFacts {
     watched: 0, ringR: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
     shownTicks: 0, locks: 0, gapAtLock: 0, glideTicks: 0, glideLongest: 0, wallCutTicks: 0, wallCutMost: 0, firstWallCut: '', wallCutAtRest: 0,
     wallCutPastGap: 0, wallCutPastGapMost: 0, gapGrewTicks: 0, firstGapGrew: '',
+    aboveLeast: Infinity, aboveMost: -Infinity, belowLeast: Infinity, belowMost: -Infinity,
+    lowerPastTicks: 0, firstLowerPast: '', upperPastTicks: 0, firstUpperPast: '', sideOffTicks: 0, sideOffMost: 0, roundingMost: 0,
     asked: 0, inFight: 0, pushes: 0, atWall: 0, solidFirst: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
   };
 }
@@ -107,10 +131,12 @@ export interface RingWatch {
   waiting: Waiting[];
   /** The pushes counted since the last world tick (a push asked while the gate is closed waits through more than one call). */
   counted: string[];
+  /** The knight's room above a ring (knightRoom of the run's data), which the upper edge is held against; none where the watch is given none. */
+  room: number;
 }
 
-export function newRingWatch(): RingWatch {
-  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [] };
+export function newRingWatch(room = 0): RingWatch {
+  return { fight: null, seen: 0, locked: false, glideRun: 0, gap: NO_GAP, waiting: [], counted: [], room };
 }
 
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
@@ -168,6 +194,33 @@ export function frameZoom(d: SimData, win: LockWindow, r: number): number {
 }
 
 const TERMS = 8;
+
+/** A view as the stand reads it: the state's own view. */
+export type StandView = Pick<State['view'], 'x' | 'y' | 'w' | 'h' | 'zoom'> & { base: Pick<State['view']['base'], 'hudTop'> };
+
+/** Where the HUD-clear rectangle of a view stands on a ring drawn at (cx, cy) with the radius `r`. */
+export interface RingStand {
+  /** The ground shown above the ring's highest point (the outer ring's); under 0 the ring is cut above. */
+  above: number;
+  /** How far the rectangle's lower edge lies past the ring's lowest point; under 0 the ring is cut below. */
+  below: number;
+  /** How far the rectangle's middle stands off the ring's centre, side to side. */
+  side: number;
+  /** What the sums of this view may round by. */
+  rounding: number;
+}
+
+export function ringStand(v: StandView, cx: number, cy: number, r: number): RingStand {
+  const outer = r + RING_BAND_L;
+  const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+  return {
+    above: (cy - outer) - top,
+    below: (v.y + v.h / 2) - (cy + outer),
+    side: Math.abs(v.x - cx),
+    rounding: Number.EPSILON * (Math.abs(v.x) + Math.abs(v.y) + v.w + v.h) * TERMS,
+  };
+}
+
 /** No gap is kept: the ring is not locked, or this is the lock's own tick. */
 const NO_GAP = -1;
 
@@ -322,6 +375,27 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     facts.cutTicks += 1;
     if (facts.firstCut === '') facts.firstCut = `tick ${state.clock.tick} (fight ${fight.fight}, ${fight.stage}, its tick ${watch.seen}): the outer ring is cut by ${-slack} L at the zoom ${v.zoom}`;
   }
+  // The rectangle's stand on the drawn ring (addendum 019, rules 1 and 3), measured in every window; the
+  // bed's run in a held window holds it, the others only say it.
+  const stand = ringStand(v, cx, cy, ring.r);
+  if (stand.rounding > facts.roundingMost) facts.roundingMost = stand.rounding;
+  if (stand.above < facts.aboveLeast) facts.aboveLeast = stand.above;
+  if (stand.above > facts.aboveMost) facts.aboveMost = stand.above;
+  if (stand.below < facts.belowLeast) facts.belowLeast = stand.below;
+  if (stand.below > facts.belowMost) facts.belowMost = stand.below;
+  const at = `tick ${state.clock.tick} (fight ${fight.fight}, ${fight.stage}, its tick ${watch.seen})`;
+  if (stand.below > stand.rounding) {
+    facts.lowerPastTicks += 1;
+    if (facts.firstLowerPast === '') facts.firstLowerPast = `${at}: the lower edge lies ${stand.below} L past the ring's lowest point at the zoom ${v.zoom}`;
+  }
+  if (stand.above - watch.room > stand.rounding) {
+    facts.upperPastTicks += 1;
+    if (facts.firstUpperPast === '') facts.firstUpperPast = `${at}: the upper edge lies ${stand.above - watch.room} L past the room of ${watch.room} L above the ring's highest point at the zoom ${v.zoom}`;
+  }
+  if (stand.side > stand.rounding) {
+    facts.sideOffTicks += 1;
+    if (stand.side > facts.sideOffMost) facts.sideOffMost = stand.side;
+  }
   if (shown !== null) facts.shownTicks += 1;
   if (offWall) {
     facts.glideTicks += 1;
@@ -352,6 +426,10 @@ export function ringLine(f: RingFacts): string {
     : `${f.watched} ticks after the ease, the zoom from ${f.zoomLeast} to ${f.zoomMost}, the outer ring inside the HUD-clear rectangle by ${f.slackLeast} L at the least (tick ${f.slackTick}), cut in ${f.cutTicks} ticks${f.firstCut === '' ? '' : ` (first: ${f.firstCut})`}`
       + `; the ring as drawn: ${f.shownTicks === 0 ? 'no shown spot carried, the wall and the knight read' : `the fight's shown spot in ${f.shownTicks} ticks`}, ${f.locks} locks, the largest gap at a lock ${f.gapAtLock} L, `
       + `off the locked wall in ${f.glideTicks} ticks (the longest run ${f.glideLongest}); the wall's own outer ring cut in ${f.wallCutTicks} ticks (${f.wallCutMost} L at the most, ${f.wallCutAtRest} of them with the drawn ring at rest on it, ${f.wallCutPastGap} of them by more than the gap left on that tick)${f.firstWallCut === '' ? '' : ` (first: ${f.firstWallCut})`}; that gap grew after a lock in ${f.gapGrewTicks} ticks${f.firstGapGrew === '' ? '' : ` (first: ${f.firstGapGrew})`}`;
-  return `  the ring: the camera: ${camera}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}; ${f.solidFirst} of them with a solid on the way), not judged ${f.notJudged}, `
+  const stand = f.watched === 0
+    ? ''
+    : `; the rectangle's stand on the drawn ring: from ${f.aboveLeast} to ${f.aboveMost} L of ground above its highest point, its lower edge from ${f.belowLeast} to ${f.belowMost} L past its lowest point (past it in ${f.lowerPastTicks} ticks${f.firstLowerPast === '' ? '' : `, first: ${f.firstLowerPast}`}), `
+      + `its upper edge past the knight's room in ${f.upperPastTicks} ticks${f.firstUpperPast === '' ? '' : ` (first: ${f.firstUpperPast})`}, off the ring's centre side to side in ${f.sideOffTicks} ticks (${f.sideOffMost} L at the most)`;
+  return `  the ring: the camera: ${camera}${stand}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}; ${f.solidFirst} of them with a solid on the way), not judged ${f.notJudged}, `
     + `past the wall a tick later ${f.pastWall}${f.firstPast === '' ? '' : ` (first: ${f.firstPast})`}, the farthest from where its line meets the wall ${f.farthestFromMeet} L (${f.farthestBeyondStep} L more than its own step of that tick)`;
 }
