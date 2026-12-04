@@ -203,9 +203,9 @@ describe('A land rule\'s say of a card\'s aim (LandRule.aim)', () => {
     near(call.plain, { x: -1, y: 0 });
     expect(lockOf(e)).toEqual(UP);
     const lane = bed.state.hazards.find((h) => h.ownerId === e.id && h.phase === 'tell');
-    if (!lane || lane.shape.kind !== 'box') throw new Error('The Ram laid no lane');
-    expect(lane.shape.hx).toBeCloseTo(0);
-    expect(lane.shape.hy).toBeGreaterThan(0);
+    if (!lane || lane.shape.kind !== 'capsule') throw new Error('The Ram laid no lane');
+    expect(lane.shape.x1 - lane.shape.x0).toBeCloseTo(0);
+    expect(lane.shape.y1 - lane.shape.y0).toBeGreaterThan(0);
     const feet = { ...e.pos };
     e.slowMult = 1;
     until(bed, () => e.ai['st'] === 'recover');

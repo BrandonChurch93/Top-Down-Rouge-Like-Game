@@ -2,10 +2,11 @@
 // rider, locks a lane, and runs it. Its cards: Ram (the regular) and Turnback Ram (the elite, two legs). The
 // Giant Ram (l.225) is the boss's hand's. NOT BUILT: "align on its last visible straight route; no charging
 // while turning a blind corner" (l.201: the state holds no sight line).
-import { addHazard, shapeBox } from '../contract/index';
-import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import { addHazard } from '../contract/index';
+import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
+import { bagOf, bearing, cardBox, dist, enter, hasRoom, faceRider, hazardBy, keysOf, laneStandIn, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
+import type { LaneCapsule } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
@@ -60,12 +61,13 @@ function mayCharge(state: State, e: Enemy, dir: Vec, len: number): boolean {
 
 /**
  * The tell of a leg: the lane is locked from the body's feet at the rider and laid as the mark (l.206, l.217).
- * The whole lane of a leg from the body's feet along a bearing: the card's rectangle, square at its two ends
- * (the manager's BUILD-36 of Dec 3, 2026: "a lane hurts and is painted as its card's rectangle, square at
- * its two ends"; GAME-PLAN-settings.md l.133), as wide as the lane, from the origin to the lane's far end.
+ * The whole lane of a leg from the body's feet along a bearing, as wide as the lane, from the origin to the
+ * lane's far end (the manager's BUILD-36 of Dec 3, 2026: "nothing of a lane hurts beyond its card's
+ * rectangle"; GAME-PLAN-settings.md l.133). STAND-IN (./hand.ts, laneStandIn): the capsule that lies in the
+ * card's rectangle; the rectangle itself is the hazard's mark (laneMark).
  */
-function laneOf(e: Enemy, heading: string, dir: Vec, len: number): BoxShape {
-  return shapeBox(e.pos.x, e.pos.y, e.pos.x + dir.x * len, e.pos.y + dir.y * len, num(heading, 'laneWidth_L') / 2);
+function laneOf(e: Enemy, heading: string, dir: Vec, len: number): LaneCapsule {
+  return laneStandIn(e.pos.x, e.pos.y, e.pos.x + dir.x * len, e.pos.y + dir.y * len, num(heading, 'laneWidth_L') / 2);
 }
 
 /** What a leg would lay if its tell began on this tick, for Keep a way out (l.39): the whole lane the charge crosses, from the tell's end through the travel. */
@@ -92,6 +94,8 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: laneOf(e, heading, dir, lane.len),
     liveAt: k.until, endAt: k.until + play.n, once: true, raw: host.raw(cls), own: { hand: LANE },
+    // The card's rectangle, for the paint (BUILD-36): the whole lane in the tell, the front in the charge.
+    mark: { kind: 'lane', shape: cardBox(e.pos.x, e.pos.y, e.pos.x + dir.x * lane.len, e.pos.y + dir.y * lane.len, num(heading, 'laneWidth_L') / 2), from: state.clock.tick },
   });
   k.hz = h.id;
 }
@@ -116,10 +120,16 @@ function advance(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
   const h = hazardBy(state, k.hz);
   if (h && h.phase !== 'spent') {
     // The swept test: from the rear edge the hurtbox had on the tick before to the front edge it has now,
-    // the rear never behind the locked origin (l.208). A rectangle, as the lane is (BUILD-36): nothing of it
-    // hurts behind the feet, past the leading edge or outside the lane's width.
+    // the rear never behind the locked origin (l.208). Nothing of it hurts behind the feet, past the leading
+    // edge or outside the lane's width (BUILD-36). STAND-IN (./hand.ts, laneStandIn): the capsule that lies
+    // in that rectangle hurts; the rectangle is the mark.
     const rear = Math.max(Math.min(was, front) - depth, 0);
-    h.shape = shapeBox(play.ox + k.dx * rear, play.oy + k.dy * rear, play.ox + k.dx * front, play.oy + k.dy * front, r);
+    const x0 = play.ox + k.dx * rear;
+    const y0 = play.oy + k.dy * rear;
+    const x1 = play.ox + k.dx * front;
+    const y1 = play.oy + k.dy * front;
+    h.shape = laneStandIn(x0, y0, x1, y1, r);
+    if (h.mark) h.mark.shape = cardBox(x0, y0, x1, y1, r);
   }
   const speed = stepLen * went * ctx.data.stepHz;
   e.vel = { x: k.dx * speed, y: k.dy * speed };
