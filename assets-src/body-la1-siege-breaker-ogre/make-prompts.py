@@ -339,6 +339,234 @@ P["t2_entry"] = make(2,
     "but his own body and gear: no stakes, no posts, no poles, no fence, no wall, no planks, no splinters, and no wood other "
     "than his one club.")
 
+# Round 6, two keys of the Charge's run (the map's row O393, taken on the lead's word of Dec 3, 2026, 8:41 PM MT).
+# What take 4 lacked, looked at key by key at 400 percent: its two long steps are one step (in both the near leg
+# lands in front), and its rise and its drop are one pose (in both the near knee is raised and the far leg is under
+# the body). So the run is two keys shown twice, and reads as one leg stepping twice. Take 4's words asked the far leg
+# by "far-side" and "smaller, darker boot" within five figures, three takes long, and no take painted it. Asked
+# another way (LR229): the two keys that hold are passed in as pictures (the near step, image 3; the drop, image 4)
+# and only the two that lack are asked, two figures beside the scale figure, so each is larger; the legs are said
+# by what the eye sees (which leg is painted in front and in light, which behind and in shadow, what covers what),
+# and each asked figure is said as one of the passed pictures with the legs changed places.
+WHO_RUN5 = WHO + (" Image 3 and image 4 are this same character already painted in two keys of his charging run toward the "
+                  "right, the club levelled like a ram in both hands with its fat head leading. Image 3 is the NEAR STEP: the "
+                  "leg on the viewer's side has landed in front. Image 4 is the DROP: he stands over the far-side leg and the "
+                  "knee of the viewer's side is raised in front. Both are finished: they show his carriage in the charge, how "
+                  "long and thick the club is when it is levelled, how high he holds it, and how he is painted.")
+ONE_CLUB5 = ("He owns one club and only one. In figure 1 it lies over his shoulder. Before figure 2 he has swung that same club "
+             "down off his shoulder into both hands, so in figures 2 and 3 his shoulder and his back are bare of it: above "
+             "his arms there are only his round bare shoulder, the horned helm and the chains, and no wood, no log, no iron "
+             "bands and no spikes. Count the clubs in every figure: exactly one. In figures 2 and 3 it is the one levelled in "
+             "his hands, and it is the very club of figure 1, as long and as thick.")
+TWO_LEGS = ("His two legs are never painted alike. The NEAR leg, the one on the viewer's side, is always painted in front: "
+            "large, in full light, with nothing covering it. The FAR leg, the one on the far side of his body, is always "
+            "painted behind: it lies in his own shadow, clearly darker and duller than the near leg and a little smaller, and "
+            "wherever the near leg or the loincloth crosses it, they cover it.")
+P["t5_chargestrike"] = "\n\n".join([
+    WHO_RUN5,
+    sheet(3).replace("(3:2)", "(16:9)") + " Figures 2 and 3 are the same size as each other and as figure 1.",
+    "The figures, left to right:\n" + FIRST + "\n"
+    "Figures 2 and 3 are two more keys of the same charging run toward the right: the two that come between image 3 and "
+    "image 4. " + ONE_CLUB5 + " " + ONE_HAFT + " From the belt up both are exactly image 3, unchanged: the body pitched far "
+    "forward, the helm low and thrust forward above his fists, the one club levelled like a ram at belly height in both hands "
+    "with its fat iron-capped head leading at the very front of the figure, the square iron grate on his chest showing "
+    "between his arms, the chains flying back behind his bare shoulders, the loincloth streaming back to the left. The club "
+    "is level, and as high and as long as in image 3 and image 4. Only the legs differ from image 3 and image 4: in both "
+    "figures his two legs have changed places. " + TWO_LEGS + "\n"
+    "2. Rise, which is image 4 with the two legs changed places: he drives up off the NEAR leg. The near leg, in front and in "
+    "full light, stands almost straight under his body, slanting a little back to the left, its big boot on the ground "
+    "under his hips, pushing off on its toe with the heel up. The FAR leg swings through behind it: its knee is raised high "
+    "in front of him, to the right, bent; its thigh passes BEHIND the near thigh and behind the loincloth, which cover the "
+    "top of it; its darker, smaller boot hangs clear off the ground below the club.\n"
+    "3. Far step, which is image 3 with the two legs changed places: the FAR leg has landed in front, planted far out to the "
+    "right, heel first, the knee bent to take the weight. It is the darker, smaller leg: its thigh is hidden behind the "
+    "loincloth, so that only its knee, its shin and its darker boot show to the right of the loincloth. The NEAR leg has "
+    "stayed behind: it is stretched far back to the LEFT, in front of everything and in full light, its big thigh crossing "
+    "in front of the loincloth, its big boot at the far left of the figure with the heel up and the toe just leaving the "
+    "ground.\n"
+    "The stride of figure 3 is as wide and as long as that of image 3; in figure 2 the feet are close together under the "
+    "body and the whole body is a little higher than in figure 3, as in image 4.",
+    GEAR])
+
+# Take 6 of the Charge's strike, one key: the far step. What take 5 lacked, looked at whole and at 400 percent: its two
+# asked figures are the near step and the drop again (figure 2: the lit leg planted in front, the dark leg stretched
+# back behind the loincloth; figure 3: the lit knee raised in front, the dark leg under the body); the club, the
+# haft and the upper body held. So the words "near" and "far" with "changed places" did not move the legs. Asked
+# another way (LR229), three things changed: the model (gpt_image_2_6_sunburst, the tool's model for a detailed
+# edit of a passed picture); one asked figure a sheet, so the figure is larger and nothing else pulls at it; and the
+# legs are said by his own right and left leg and by what lies over the loincloth, as a change to image 3 alone
+# (image 4, the drop, is not passed: it held the lit knee in front).
+WHO_RUN6 = WHO + (" Image 3 is this same character already painted in one key of his charging run toward the right, the "
+                  "club levelled like a ram in both hands with its fat head leading. He faces right, so the side of him "
+                  "that the viewer sees is his RIGHT side. In image 3 his RIGHT leg, the big brightly lit one, has landed in "
+                  "front, and his LEFT leg, the dark one behind the loincloth, is stretched out behind him. Image 3 is "
+                  "finished: it shows his carriage in the charge, how long and thick the club is when it is levelled, how "
+                  "high he holds it, and how he is painted.")
+P["t6_chargestrike"] = "\n\n".join([
+    WHO_RUN6,
+    sheet(2).replace("(3:2)", "(16:9)") + " Figure 2 is the same size as figure 1.",
+    "The figures, left to right:\n" + FIRST + "\n"
+    "2. The next long step of the same run: the same stride as image 3 one step later, on the OTHER foot. "
+    + ONE_CLUB5.replace("figures 2 and 3", "figure 2").replace("In every figure", "In each figure") + " " + ONE_HAFT +
+    " From the belt up figure 2 is exactly image 3, unchanged: the body pitched far forward, the helm low and thrust forward "
+    "above his fists, the one club levelled like a ram at belly height in both hands with its fat iron-capped head leading "
+    "at the very front of the figure, the square iron grate on his chest showing between his arms, the chains flying back "
+    "behind his bare shoulders. The club is level, and as high and as long as in image 3. Below the belt the picture is "
+    "NOT image 3: the two legs have swapped. His RIGHT leg, the big brightly lit leg on the viewer's side, is now the "
+    "TRAILING leg: it reaches from his hip far back to the LEFT, fully seen from hip to boot, its bare lit thigh lying "
+    "across the loincloth and covering the red cloth where they cross, its big lit boot at the far left of the figure with "
+    "the heel up and the toe just leaving the ground. His LEFT leg, the leg on the far side of his body, is now the "
+    "LEADING leg: it comes out from BEHIND the loincloth and behind his right thigh, and it is planted far out to the "
+    "RIGHT, under the club's head, heel first, the knee bent to take the weight. The red front flap of the loincloth hangs "
+    "down OVER the top of this leading thigh. This leading leg lies in the shadow of his body and of the club: its skin, "
+    "its fur cuff and its boot are clearly darker and duller than the trailing leg's, and a little smaller. So the dark "
+    "leg is in front, on the right, and the bright leg is behind, on the left: the reverse of image 3. The stride is as "
+    "wide and as long as that of image 3, and both boots touch the same ground line.",
+    GEAR])
+
+# Take 7 of the Charge's strike, one key: the rise. Take 6 holds the far step (looked at whole and at 400 percent: the
+# lit leg trails in front of the loincloth, the dark leg leads from behind the red front flap; one club, one haft).
+# The rise is asked the way that held: the same model, one asked figure a sheet, his own right and left leg; and it
+# is said as the moment before the far step, which is passed in as image 3 (the dark leg still in the air).
+WHO_RUN7 = WHO + (" Image 3 is this same character already painted in one key of his charging run toward the right, the "
+                  "club levelled like a ram in both hands with its fat head leading. He faces right, so the side of him "
+                  "that the viewer sees is his RIGHT side. In image 3 his LEFT leg, the dark far-side leg that comes out "
+                  "from behind the red front flap of the loincloth, has just landed in front, and his RIGHT leg, the big "
+                  "brightly lit one, is stretched out behind him. Image 3 is finished: it shows his carriage in the "
+                  "charge, how long and thick the club is when it is levelled, how high he holds it, and how he is "
+                  "painted.")
+P["t7_chargestrike"] = "\n\n".join([
+    WHO_RUN7,
+    sheet(2).replace("(3:2)", "(16:9)") + " Figure 2 is the same size as figure 1.",
+    "The figures, left to right:\n" + FIRST + "\n"
+    "2. The moment just BEFORE image 3 in the same run: he is in mid stride, standing on one leg. "
+    + ONE_CLUB5.replace("figures 2 and 3", "figure 2") + " " + ONE_HAFT +
+    " From the belt up figure 2 is exactly image 3, unchanged: the body pitched far forward, the helm low and thrust forward "
+    "above his fists, the one club levelled like a ram at belly height in both hands with its fat iron-capped head leading "
+    "at the very front of the figure, the square iron grate on his chest showing between his arms, the chains flying back "
+    "behind his bare shoulders. The club is level, and as high and as long as in image 3. Below the belt the legs are "
+    "close together under him instead of spread. His RIGHT leg, the big brightly lit leg on the viewer's side, is the "
+    "STANDING leg: it stands almost straight under his hips, slanting a little back to the left, fully seen from hip to "
+    "boot and in front of everything, its bare lit thigh lying across the loincloth, its big lit boot on the ground under "
+    "the middle of his body, pushing off on its toe with the heel a little raised. It is the only boot that touches the "
+    "ground. His LEFT leg, the dark leg on the far side of his body, has not landed yet: it is in the AIR, swinging "
+    "forward. Its thigh comes out from BEHIND the red front flap of the loincloth and behind his right thigh and points "
+    "forward to the right; its knee is bent and raised at the front of the figure, below the club; its shin hangs down "
+    "from the knee, and its dark boot hangs clear of the ground, a boot's height above the ground line, to the right of "
+    "the standing boot. This raised leg lies in the shadow of his body and of the club: its skin, its fur cuff and its "
+    "boot are clearly darker and duller than the standing leg's, and a little smaller. So the bright leg stands and the "
+    "dark leg is raised in front. The whole body is a little higher than in image 3.",
+    GEAR])
+
+# Takes 8 and 9 of the Charge's strike, one key each: the near step and the drop, asked again. Take 7 holds the rise
+# (looked at whole and at 400 percent: the lit leg stands, the dark leg is raised in front from behind the red front
+# flap, its boot off the ground; one club, one haft). Why the two keys of take 4 that held are asked again, MEASURED
+# by the mean lightness of each figure's paint (alpha above 200; the weights 0.2126, 0.7152, 0.0722): the Ogre of
+# EN4 is 71.6 and the walk's keys 71.7 to 72.4; take 4's four run keys are 61.1 to 63.0, and takes 6 and 7 give 71.2
+# and 74.1. Set key beside key, take 4's two would pulse dark against the two new ones twice a cycle, and the new
+# ones are the nearer to the approved picture. Take 4's keys are also drawn larger than they were painted (five
+# figures a sheet, the factor 1.264) and the new ones smaller (two figures a sheet, the factor 0.586), so they are
+# the softer. Asked the way that held: the same model, one asked figure a sheet, his own right and left leg, each as
+# the passed key on the other leg.
+P["t8_chargestrike"] = "\n\n".join([
+    WHO_RUN7,
+    sheet(2).replace("(3:2)", "(16:9)") + " Figure 2 is the same size as figure 1.",
+    "The figures, left to right:\n" + FIRST + "\n"
+    "2. The next long step of the same run: the same stride as image 3 one step later, on the OTHER foot. "
+    + ONE_CLUB5.replace("figures 2 and 3", "figure 2") + " " + ONE_HAFT +
+    " From the belt up figure 2 is exactly image 3, unchanged: the body pitched far forward, the helm low and thrust forward "
+    "above his fists, the one club levelled like a ram at belly height in both hands with its fat iron-capped head leading "
+    "at the very front of the figure, the square iron grate on his chest showing between his arms, the chains flying back "
+    "behind his bare shoulders. The club is level, and as high and as long as in image 3. Below the belt the picture is "
+    "NOT image 3: the two legs have swapped. His RIGHT leg, the big brightly lit leg on the viewer's side, is now the "
+    "LEADING leg: it is planted far out to the RIGHT, under the club's head, heel first, the knee bent to take the "
+    "weight; it is fully seen from hip to boot and in front of everything, its bare lit thigh lying across the loincloth "
+    "and covering the red front flap where they cross. His LEFT leg, the dark leg on the far side of his body, is now the "
+    "TRAILING leg: it reaches out from BEHIND the loincloth far back to the LEFT, the torn cloth hanging over the top of "
+    "its thigh, its dark boot at the far left of the figure with the heel up and the toe just leaving the ground. This "
+    "trailing leg lies in the shadow of his body: its skin, its fur cuff and its boot are clearly darker and duller than "
+    "the leading leg's, and a little smaller. So the bright leg is in front, on the right, and the dark leg is behind, on "
+    "the left: the reverse of image 3. The stride is as wide and as long as that of image 3, and both boots touch the "
+    "same ground line.",
+    GEAR])
+WHO_RUN9 = WHO + (" Image 3 is this same character already painted in one key of his charging run toward the right, the "
+                  "club levelled like a ram in both hands with its fat head leading. He faces right, so the side of him "
+                  "that the viewer sees is his RIGHT side. In image 3 he is in mid stride, standing on his RIGHT leg, the "
+                  "big brightly lit one, while his LEFT leg, the dark far-side leg that comes out from behind the red "
+                  "front flap of the loincloth, is raised in front of him. Image 3 is finished: it shows his carriage in "
+                  "the charge, how long and thick the club is when it is levelled, how high he holds it, and how he is "
+                  "painted.")
+P["t9_chargestrike"] = "\n\n".join([
+    WHO_RUN9,
+    sheet(2).replace("(3:2)", "(16:9)") + " Figure 2 is the same size as figure 1.",
+    "The figures, left to right:\n" + FIRST + "\n"
+    "2. The same moment of the same run one step later: in mid stride, standing on the OTHER leg. "
+    + ONE_CLUB5.replace("figures 2 and 3", "figure 2") + " " + ONE_HAFT +
+    " From the belt up figure 2 is exactly image 3, unchanged: the body pitched far forward, the helm low and thrust forward "
+    "above his fists, the one club levelled like a ram at belly height in both hands with its fat iron-capped head leading "
+    "at the very front of the figure, the square iron grate on his chest showing between his arms, the chains flying back "
+    "behind his bare shoulders. The club is level, and as high and as long as in image 3. Below the belt the picture is "
+    "NOT image 3: the two legs have swapped. His LEFT leg, the dark leg on the far side of his body, is now the STANDING "
+    "leg: it stands almost straight under his hips, BEHIND the loincloth, whose red front flap hangs down over its thigh, "
+    "and its dark boot is on the ground under the middle of his body, pushing off on its toe. It is the only boot that "
+    "touches the ground. This standing leg lies in the shadow of his body: its skin, its fur cuff and its boot are "
+    "clearly darker and duller than the other leg's, and a little smaller. His RIGHT leg, the big brightly lit leg on the "
+    "viewer's side, is now in the AIR, swinging forward: its bare lit thigh points forward to the right, in front of the "
+    "loincloth and in front of the standing leg; its knee is bent and raised at the front of the figure, below the club; "
+    "its shin hangs down from the knee, and its big lit boot hangs clear of the ground, a boot's height above the ground "
+    "line, to the right of the standing boot. So the dark leg stands and the bright leg is raised in front: the reverse "
+    "of image 3. The whole body is as high as in image 3.",
+    GEAR])
+
+# Takes 10 and 11 of the Charge's strike, one key each: the rise and the drop, asked again for where the standing boot
+# is. Takes 8 and 9 hold the near step and the drop as poses (looked at whole and at 400 percent: the right legs, one
+# club, one haft). What takes 7 and 9 lack, MEASURED on the cut keys with the club's leading end on one column (the
+# boot's middle in the lowest 30 rows, 276.76 px a L): the standing boot of the rise is 0.91 L behind where the near
+# step set it down and that of the drop 0.75 L behind the far step's, where the rules cover 0.571 L a pose; the next
+# two changes are then 0.28 and 0.38 L. The two long steps themselves are right (the two strides are 2.32 L, the
+# rules' cycle 2.286 L). The fault is in giants_painter's words, not the tool's: they asked the standing leg "slanting
+# a little back" and "pushing off on its toe", and it was painted well behind the body. Asked with the leg said as a
+# pillar straight under the hips and the boot's place named between the two boots of image 3. Each is asked as the
+# moment before a kept step key (the rise before the far step of take 6, the drop before the near step of take 8).
+STAND = ("it stands straight up and down like a pillar directly below his hips and his belt buckle: the thigh, the knee and "
+         "the shin in one upright line, not slanting back and not pushed out behind him. Its boot stands FLAT on the "
+         "ground, heel and toe both down, straight below his belt buckle, at the middle of the figure: halfway between "
+         "the place of the trailing boot and the place of the leading boot of image 3. It is the only boot that touches "
+         "the ground.")
+P["t10_chargestrike"] = P["t7_chargestrike"].replace(
+    "it stands almost straight under his hips, slanting a little back to the left, fully seen from hip to "
+    "boot and in front of everything, its bare lit thigh lying across the loincloth, its big lit boot on the ground under "
+    "the middle of his body, pushing off on its toe with the heel a little raised. It is the only boot that touches the "
+    "ground.",
+    STAND + " It is fully seen from hip to boot and in front of everything, its bare lit thigh lying across the loincloth.")
+assert P["t10_chargestrike"] != P["t7_chargestrike"]
+WHO_RUN11 = WHO + (" Image 3 is this same character already painted in one key of his charging run toward the right, the "
+                   "club levelled like a ram in both hands with its fat head leading. He faces right, so the side of him "
+                   "that the viewer sees is his RIGHT side. In image 3 his RIGHT leg, the big brightly lit one, has just "
+                   "landed in front, and his LEFT leg, the dark far-side leg behind the loincloth, is stretched out "
+                   "behind him. Image 3 is finished: it shows his carriage in the charge, how long and thick the club is "
+                   "when it is levelled, how high he holds it, and how he is painted.")
+P["t11_chargestrike"] = "\n\n".join([
+    WHO_RUN11,
+    sheet(2).replace("(3:2)", "(16:9)") + " Figure 2 is the same size as figure 1.",
+    "The figures, left to right:\n" + FIRST + "\n"
+    "2. The moment just BEFORE image 3 in the same run: he is in mid stride, standing on one leg. "
+    + ONE_CLUB5.replace("figures 2 and 3", "figure 2") + " " + ONE_HAFT +
+    " From the belt up figure 2 is exactly image 3, unchanged: the body pitched far forward, the helm low and thrust forward "
+    "above his fists, the one club levelled like a ram at belly height in both hands with its fat iron-capped head leading "
+    "at the very front of the figure, the square iron grate on his chest showing between his arms, the chains flying back "
+    "behind his bare shoulders. The club is level, and as high and as long as in image 3. Below the belt the legs are "
+    "close together under him instead of spread. His LEFT leg, the dark leg on the far side of his body, is the STANDING "
+    "leg: " + STAND + " It stands BEHIND the loincloth, whose red front flap hangs down over its thigh, and it lies in the "
+    "shadow of his body: its skin, its fur cuff and its boot are clearly darker and duller than the other leg's, and a "
+    "little smaller. His RIGHT leg, the big brightly lit leg on the viewer's side, has not landed yet: it is in the AIR, "
+    "swinging forward. Its bare lit thigh points forward to the right, in front of the loincloth and in front of the "
+    "standing leg; its knee is bent and raised at the front of the figure, below the club; its shin hangs down from the "
+    "knee, and its big lit boot hangs clear of the ground, a boot's height above the ground line, to the right of the "
+    "standing boot. So the dark leg stands and the bright leg is raised in front. The whole body is a little higher than "
+    "in image 3.",
+    GEAR])
+
 os.makedirs(os.path.join(HERE, "original"), exist_ok=True)
 path = os.path.join(HERE, "original", "prompts.json")
 old = {}
