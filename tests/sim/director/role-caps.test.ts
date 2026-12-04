@@ -95,7 +95,7 @@ describe('the roles of a block (ENEMIES-behaviours.md l.649), over the data\'s r
   }, RIDE_LIMIT_MS);
 
   // NOT HELD, and not built (a QUESTION to the lead in the hand-in of this file's rev): the same of an event-only
-  // flock. MEASURED Dec 4, 2026, 5:00 AM MT with `live({ scripted: true })` over every minute of a level that
+  // flock. MEASURED Dec 4, 2026, 4:57 AM MT with `live({ scripted: true })` over every minute of a level that
   // has a Crow Sweep (sweepBody): 10 minutes hold one place more than the block may, LA1 levels 5, 6 and 7 in
   // minutes 4, 6 and 8 (three roles and the flock's place) and LA1 level 10 in minute 14 (four and the
   // place). The rows name a slot an event takes in three minutes alone (l.661, l.666), and
