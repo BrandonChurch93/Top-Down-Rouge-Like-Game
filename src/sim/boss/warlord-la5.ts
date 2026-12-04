@@ -121,6 +121,10 @@ export function platformCrew(): Signature<WarlordSeams> {
        * throw is the role's least strike, one tick, each line spent by its first hit (a bolt); the 0.60 s
        * of the card stands whole after it.
        * The Mammoth does not turn in the beat (`face` null): the rider can ride round it.
+       * THE LEAD'S PICK (work/lead/to-manager/mail-13.md, 1 (c), on the manager's ASK of BUILD-32 2 (c);
+       * l.133 "miss their next crew beat", "at most once per loop"): the silence is not tied to the loop,
+       * so a rattle at a loop's last crew beat is missed at the next loop's first; and the missed beat's
+       * `mammoth.crew_window_s` does not pass: the role goes straight on to what the joint was to begin.
        */
       beat(state, ctx, fight, body, joint) {
         if (!AFTER.includes(joint.last)) return null;
