@@ -2,6 +2,40 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 3:02 AM MT: the played checks take any live screen (asked by the screens' agent); a candidate for t39
+
+ASKED, 2:24 AM MT, by the screens' agent (G): its rev of the ride's lesson (TEACH FLOW, not pushed then) makes a
+first ride from the Title stand on `teach_captions` before `hud`; my played checks named `hud` alone.
+CUT, 81f8a677f7e33be2ba42143a3029da0b72943c58 (478dadd4 + one commit, tests/doorways/ alone):
+- tests/doorways/live-screens.mjs (new, with its .d.mts): reads the list `LIVE_SCREENS` of src/ui/flow.ts from
+  its text by the list's name (a node check cannot import that file); no id is typed. A text without the list,
+  an empty list or one that holds anything but plain ids throws aloud.
+- tests/doorways/live-screens.test.ts (new, 3 tests, READ_MS 60,000): the reading is the export, id for id and
+  in order; the three refusals. RED FIRST, MEASURED 2:25 AM MT: 1 file failed (the module not there), then 3
+  passed.
+- stand-in-check.mjs: Pause is pressed on whichever live screen is laid (a road's step may name several screens
+  of which any one will do). No line of the proof changed.
+- lost-context-check.mjs: TIGHTENED: at the loss the screen is none of the live screens (before: not `hud`).
+- self-pause-probe.mjs: the ride begins at the first live screen laid.
+MEASURED on 81f8a677 (main 43ae4af6's code, where a ride stands on `hud`), 2:26 to 2:29 AM MT, one at a time:
+lost-context 21 PASS, 0 FAIL ("the screen is pause, none of the live ride's"); stand-in 45 PASS, 0 FAIL; the
+probe ran (1 ride a window, 5 s: Pause laid with no press in 2 of 4 rides, on the software card; a sight, no
+line of a proof); tsc 0; the quick list 17 files, 101 tests passed, 0 failed.
+MEASURED on a scratch, never pushed: 610123e0 = origin/trial/t38 aeaaa6a4 (holds PACKS 3b488c61) + 81f8a677,
+no conflict. `npm test`, niced, alone (the log read once by a grep, 2:47 AM MT), 2:30:45 to 2:54:13 AM MT: exit
+0: 866 test files passed, 0 failed; 12,870 tests passed, 0 failed, 51 skipped, 9 todo, 6 expected fail. Then,
+alone, 2:54 to 3:01 AM MT: `npm run build` exit 0; `npm run seams` PASS, 7 of 7, 387.8 s (picture check 248.1 s,
+stand-in 76.7 s, lost-context 46.3 s, context page 12.1 s, hidden page 3.4 s, hostcheck 1.0 s, touch wordings
+0.1 s). SIGHT on that scratch: the ledger is current; 240 pictures, peak 219.1 MB of 300 MB (base 140.3 MB,
+kept 7.5 MB, LA1 71.2 MB; the menus 55 pictures, 28.2 MB): 80.9 MB left.
+UNKNOWN until the screens' sha is mailed: the three on a ride that stands on `teach_captions` (to be played on
+a scratch of it). No red control of the tightened line was made: no build here leaves a live screen standing at
+a loss.
+ORDER, told to G (2:30 AM MT, low): mine is green without its rev; it can land before or with it.
+NOT HANDED IN: the wait rule holds; at T38's landing mail: merge the landed main, tsc and the quick list, the
+full sha by mail.
+PICKS: 0.
+
 ## Dec 4, 2026, 1:55 AM MT: PACKS 3b488c61 handed in, rev 29 of t38's list; its whole run
 
 HANDED IN, 1:32 AM MT: PACKS 3b488c61f5701c0d33c02070671f1e5e3c05765f (the entry below is its tree's; the sha
