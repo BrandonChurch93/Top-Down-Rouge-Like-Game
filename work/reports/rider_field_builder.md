@@ -2,6 +2,19 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 9:58 AM MT: the lead's five points of 9:56 AM (BUILD-55 and the mouse), answered by mail at 9:57 AM; nothing built
+
+STATED (read, not run), unless marked:
+
+- The gates land as tried (the lead's ruling of 9:34 AM on my 9:32 answer); the Hellhound of step 10,774 was asked of the enemies' builder, whose measure (its mail of 9:52 AM, passed on by the lead) is that a body's slide over a joint of two pieces differs from a flat face's by 1.4e-3 to 4.4e-3 L along the wall in 4 steps.
+- A slow patch whose share is 0 or less (BUILD-55 point 6 g): caught nowhere today. src/sim/rider/words.ts l.51 to l.60 (slowShare) passes over it (the PICK at l.46); the contract's addHazard checks no share. My pick for a red-first rev after the larger trial, in my folder: slowShare throws on a live slow patch whose share is absent, 0 or less, or above 1, and the PICK goes. Not ruled yet.
+- Mouse steering (after the larger trial, the screens'): the two words it leans on are right: the distances are from rider.pos; the steer's length is the tilt and speedShareOfTilt (src/sim/rider/index.ts l.570) makes the speed, steer_min_speed_ratio just past the dead zone. R102 (the told side held while it stands) is mine, after the trial.
+- The joint: as ordered; new with the gates' rev on the Courtyard's sides (two joints a gate); not seen (the knight is held by the bounds; a body's 4.4e-3 L is about 0.35 px on the wide window); no test of mine holds a slide over a joint equal to a flat face's (tests/sim/field/gates.test.ts l.244 and l.275 hold the pieces' ends and the side covered whole). My pick: no fault.
+- The fence on ABOUT_HIM_FRAMES: a thing the player reads about the knight is not put on the list without the manager's word.
+- MEASURED: `git merge-base --is-ancestor e71ad1fc c6592b7f` says yes; the diff between the two is this report file alone.
+
+NOT DONE: the final sha of this branch, at the lead's landing mail of the gates' main. R96, R102 and the catch of a slow patch's share: after the larger trial, on the lead's order.
+
 ## Dec 4, 2026, 9:33 AM MT: the lead's question on the gates' landing (LA6.5 seed 3, tick 20,524): no hole; the test rider's input parts, the rules hold the knight alike
 
 The lead's mail of 9:21 AM: on the trial's tree the weapons' builder's ride (LA6.5 seed 3, rider all, evolved Snares from tick 0) first parts at tick 20,524 with my merge (ccb478aa, of 3e54b684): the knight along the parapet at y -10.64, x about -23.4. Asked: what stands there, what halved his stride on main, why not with my rev, planned or a hole. Answered by mail at 9:32 AM. No code of the repo moved; nothing but this entry is committed. The probes are throwaway files under /tmp/o-box (probe.mjs to probe5.mjs, the trees tm and tg), never committed.
