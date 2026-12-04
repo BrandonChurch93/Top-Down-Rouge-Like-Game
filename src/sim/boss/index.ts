@@ -7,7 +7,7 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { asin, atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
@@ -1817,6 +1817,38 @@ function onShield(state: State, own: BossOwn, boss: Enemy, hit: EnemyHit): boole
   return dx * cos(own.aim) + dy * sin(own.aim) >= -EDGE * hypot(dx, dy);
 }
 
+/**
+ * True when a hit is cut by the guard of a giant made of the Heavy Shieldbearer (ENEMIES-bosses.md l.612, LR74,
+ * "a regular made large"; ENEMIES-behaviours.md l.163: "`GuardArc` 100 degrees full centred on its facing,
+ * measured to the attack origin or incoming projectile. A guard in motion or wind-up reduces eligible direct
+ * frontal damage to half (`GuardMultiplier`) ... Hits resolving from behind, area hits, and weapons flagged as
+ * piercing bypass guard"; game-plan/boss-cards/LA4-scorched-wastes.md l.246, the Golem: "halves direct
+ * frontal damage while walking or winding up"). Which hit is eligible and where it comes from is the
+ * contract's (hits.ts, hitGuarded), as for the regular.
+ * Down: in the Shove's recovery (ENEMIES-behaviours.md l.194 "Guard off"; the cards' "0.70 s unguarded
+ * recovery"), in the Bulwark Slam's recovery, where the shield is planted and a front hit lands "at normal
+ * damage" (ENEMIES-bosses.md l.662; onShield), and in the opening (LA4 l.250 "guard completely down").
+ * The front: from the tell to the strike's end the aim the tell locked (l.163 "stops turning during a tell");
+ * at every other time the way to the rider, at whom it walks.
+ * PICK (l.163 names motion and wind-up and l.194 the recovery, and neither the strike between them, nor the
+ * entry, in which the giant stands in the ring before its first step): the guard stands through both, as
+ * the regular's does in the enemies' module, which keeps it up in every state but its recovery. To undo:
+ * the two phases in the line below.
+ * PICK (l.163 centres the arc "on its facing", and a giant that walks round a solid, or stands held against
+ * the rider, has no facing of its own in this module but the last tell's): its front is then the way to the
+ * rider, whom it follows. To undo: the one line that reads the rider's place.
+ */
+function guards(state: State, kit: Kit, own: BossOwn, boss: Enemy, hit: EnemyHit): boolean {
+  if (own.kind !== 'giant' || own.giant !== 'Heavy') return false;
+  if (own.phase === 'recovery' || own.phase === 'opening') return false;
+  let front = own.aim;
+  if (own.phase !== 'tell' && own.phase !== 'strike') {
+    const rider = state.rider.pos;
+    front = dist(rider, boss.pos) > 0 ? atan2(rider.y - boss.pos.y, rider.x - boss.pos.x) : own.face;
+  }
+  return hitGuarded(state, hit, boss.pos, cos(front), sin(front), kit.giant.guard.half);
+}
+
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
 function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack: AttackName, checked = false): void {
   const kit = kitFor(state, ctx);
@@ -2838,10 +2870,12 @@ function shareBar(state: State, fight: BossFight, body: Enemy): void {
   if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.enemyIds = ids;
 }
 
-function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
+function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number, guarded = false): void {
   if (dealt <= 0) return;
   ctx.emit({
     type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y },
+    // Contract 2: a hit a guard cut says so (the amount is what landed after it); the key is absent on every other.
+    ...(guarded ? { guarded: true } : {}),
     // Contract 2: a hit Smite acted on says so, as the weapons marked it; the key is absent on every other.
     ...(hit.smite === true ? { smite: true } : {}),
     // Contract 3A2 (EnemyHit.shockSpent): a hit that spent a Shock that stood on the body says so, copied
@@ -3448,9 +3482,17 @@ const unsaid: BossModule = {
     const role = roleFor(state, ctx, fight);
     const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
     const bonus = fight.open && !onShield(state, own, enemy, hit) ? openBonus : 0;
-    const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus));
+    // A giant made of the Heavy halves a direct hit on its guard (guards); the event says so, as the regular's.
+    const guarded = guards(state, kit, own, enemy, hit);
+    const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus) * (guarded ? kit.giant.guard.mult : 1));
     enemy.hp -= dealt;
-    emitHit(ctx, enemy, hit, dealt);
+    emitHit(ctx, enemy, hit, dealt, guarded);
+    // "landing or hit of shield block" (game-plan/sound/cues.tsv l.525, B213: "A blow lands on a great stone
+    // slab shield"), by the lead's ruling of Dec 4, 2026, 4:50 AM MT: the tick a direct frontal hit is halved
+    // by the guard, the tick the card shows stone sparks instead of a flinch (LA4-scorched-wastes.md l.246).
+    // Said for the body whose cue is keyed to it (beats.ts), once for each hit the guard cut; how often it
+    // may sound is the sound's own table (the same ruling).
+    if (guarded && dealt > 0) sayMoment(ctx, enemy, 'B213');
     // A role reads a hit that lowered its body's health and left it alive (role.ts, `hit`).
     if (role && enemy.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
     // The kill effects of a boss (boss_kill_proc_every_share, BALANCE-weapons.md l.112) are counted by the

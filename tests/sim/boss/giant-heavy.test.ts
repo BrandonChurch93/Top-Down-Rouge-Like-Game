@@ -388,16 +388,17 @@ describe('the Bulwark Slam (card G4)', () => {
     for (const a of [0, Math.PI]) expect(dealt({ kind: 'direct', from: at(from, a, bothRange()) }), `from ${a}`).toBeCloseTo(amount * (1 + bonus));
   });
 
-  it('a hit from the front in a Shove\'s recovery and in the Slam\'s tell lands at normal damage, as from behind: nothing is open', () => {
+  it('in the Slam\'s tell nothing is open: a hit from behind lands at normal damage, and a direct hit from the front lands on the guard, cut to its share (ENEMIES-behaviours.md l.163; giant-guard.test.ts holds the guard)', () => {
     const f = heavy();
     const ring = f.state.boss!.ring!;
     const from = { x: ring.x, y: ring.y };
     tellSlam(f, from, at(from, 0, bothRange()));
     const b = bossBody(f);
     const amount = b.hp / 100;
-    for (const a of [0, Math.PI]) {
-      expect(boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount, weapon: TEST_WEAPON, crit: false, kind: 'direct', from: at(from, a, bothRange()) }).dealt).toBeCloseTo(amount);
-    }
+    const dealt = (a: number): number => boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount, weapon: TEST_WEAPON, crit: false, kind: 'direct', from: at(from, a, bothRange()) }).dealt;
+    expect(f.state.boss!.open).toBe(false);
+    expect(dealt(Math.PI)).toBeCloseTo(amount);
+    expect(dealt(0)).toBeCloseTo(amount * proseNumber('GuardMultiplier'));
   });
 
   it('the way out the check finds for a rider in front is the ground beyond the band, the safe distance outside its far edge or more', () => {

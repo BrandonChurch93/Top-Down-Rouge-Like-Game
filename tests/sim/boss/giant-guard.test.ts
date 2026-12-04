@@ -12,12 +12,16 @@
 // lands on a great stone slab shield"), by the lead's ruling of Dec 4, 2026, 4:50 AM MT: the tick a rider's
 // direct frontal hit is halved by the guard.
 // Every expected number is read from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCardNumber, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { EnemyHit, LevelId } from '../../../src/sim/contract/index';
 import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, momentOf, moments, own, radians, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
+
+/** Every test of this file plays whole fights of the boss, some of them every fight of the data: its time limit, in ms; no number of the game. */
+const GUARD_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: GUARD_TEST_MS });
 
 const SHOVE = 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
 /** The guard's whole angle, in radians, and the share of a hit it lets through. */
@@ -126,7 +130,7 @@ describe('the guard of the Giant Heavy while it winds up', () => {
     whole(struck(f, { kind: 'direct' }), 'a strike with no place');
   });
 
-  it('it stops turning at the tell: a hit that names no place comes from where the knight stands, cut while he stands in the locked front and whole once he has ridden round behind', () => {
+  it('it stops turning at the tell, through the strike: a hit that names no place comes from where the knight stands, cut while he stands in the locked front and whole once he has ridden round behind', () => {
     const f = heavy();
     to(f, 'tell', 'shove');
     const b = bossBody(f);
@@ -140,6 +144,13 @@ describe('the guard of the Giant Heavy while it winds up', () => {
     whole(struck(f), 'the knight behind it, a tick on');
     rideTo(f, at(b.pos, aim, bothRange()));
     cut(struck(f), 'the knight in front again');
+    // Through the strike the front is the locked aim still: behind it he lands whole, before it he is cut.
+    until(f, () => own(f).phase === 'strike', 'the Shove strikes');
+    expect(own(f).attack).toBe('shove');
+    rideTo(f, at(b.pos, aim + Math.PI, bothRange()));
+    whole(struck(f), 'the knight behind it in the strike');
+    rideTo(f, at(b.pos, aim, bothRange()));
+    cut(struck(f), 'the knight in front in the strike');
   });
 });
 
