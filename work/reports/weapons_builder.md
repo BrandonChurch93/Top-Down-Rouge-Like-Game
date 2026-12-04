@@ -2,6 +2,37 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## For the round after: agent/weapons holds trial/t41 19c2c122 by a merge, and the Burrower on the real loop comes on green (O1196) (Dec 4, 2026)
+
+Written at 15:58 MT (24-hour clock, read at the writing). src/data/MANIFEST.json MOVES in this sha by the merge of the round's head alone (the trial's own data set e4a6165a, as the lead names it); no line of mine moves it. No PICK new. No line of src/ moved by me. By the lead's mail of 3:20 PM MT ("one sha holding 19c2c122 by a merge; your whole run alone on that union, red files named").
+
+### The sha
+
+- CODE AND TESTS, MEASURED: 9b0ec15d30c667e2881fc43f742443596d061ad3 (tree e5a38f03) = my tip f73b5b1e (the mend 8de7f819 and its report) + a merge of origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (no conflict; 184facdf) + a merge of my scratch branch agent/weapons-burrower 83c4a41c (one file, tests/sim/weapons/burrower_loop.test.ts, 3 tests; described in the section below). The commit over it holds this report alone.
+- The trailer stands once as the last line of each of the two merges and of every commit of mine.
+
+### The whole run, ALONE (nothing beside it on my machine), niced, 15:22:37 to 15:57:50 MT, on 9b0ec15d
+
+- `npm test`: the plan-values check passed, tsc passed, vitest: 1,050 files, 1,049 passed, 1 failed; 16,613 tests passed, 1 failed, 6 expected fail, 78 skipped, 15 todo; 2,095 s; exit 1 by that one test alone.
+- THE ONE RED, not mine and named before: tests/sim/boss/warlord-la1.test.ts l.172 ("the standard carries the contract's form of a part ... the weapons' readers that sort by form read it as they read its boss": `stepped(part)`, expected false to be true). It is red by my mend 03ef9b59 (the form part leaves `stepped`, the lead's order of 1:01 PM MT); its owner, the roles' builder, said yes at 1:07 PM MT and moves the line in its second sha, with which my mend rides (the lead's order of 2:03 PM MT). The elites' builder measured the same one red on its union of t41 and 8de7f819 (its mail of 3:38 PM MT, STATED).
+- tests/bots/bar-view.test.ts is green on this base (in the 1,049).
+- tests/sim/weapons: 66 files passed of 66 (counted in the log); burrower_loop.test.ts 3 of 3, 14.3 s.
+- `npm run build`: exit 0, 18 s.
+
+### Rows of work/OWED.md rev 98 (origin/agent/phase2-map d01a0c5c), as I read them for the lead
+
+- O1196: its last part, the rule on the real loop, is this sha's burrower_loop.test.ts. Left of the row: nothing of mine; the elite Burrower on the real loop is not asked by my file.
+- O53 (plays) and O54 (M1), the cards' rows that wait on me: PAID. tests/sim/weapons/registry.test.ts keeps that every weapon of the data has its file, and every fusion (3 tests, green in the whole run). MEASURED on 9b0ec15d, 15:22 MT: `npx vitest run tests/sim/cards/armoury.real.test.ts tests/sim/chests/fusions.real.test.ts tests/sim/cards/loan.real.test.ts tests/sim/weapons/registry.test.ts`: 4 files, 189 tests passed, 0 skipped (141, 13, 32, 3).
+- O358 (M10): PAID, STATED by the code on this sha's base: the enemies copy `shockSpent` from the request to enemyHit (src/sim/enemies/index.ts, damage, both sends) and the boss does (src/sim/boss/index.ts, "Contract 3A2 (EnemyHit.shockSpent)"). The lords': tests/sim/boss/lords/hit-flags.test.ts names it; not read by me.
+- O1229: built (03ef9b59, in 8de7f819), taken by the lead; in this sha.
+- O16 waits on the painter's measure, the data's setting and the rider's read; O19 on the lead's eye; O1060 on the lead's word; O21, O25, O693 not owed.
+
+### NOT DONE
+
+- The reds of states 5 and 6 (origin/agent/weapons-unseen fce2562b) are NOT in this sha: they are red until R117's union (the enemies' clause, the boss's guard, the lords' proof), which the boss's builder runs.
+- No ride (npm run bots, the play proof): none asked. Stored rides: no line of src/ is mine in this sha; the merge brings the trial's own.
+- The lords' builder's three test files that build a `Fire` as my gate_dots.test.ts does (its mail of 3:55 PM MT): nothing moved by me; the shape and addBleed, addBurn stand as they were.
+
 ## On the round's head trial/t41 aff077ff: LA6.5 seed 3 ends clear; the reds of states 5 and 6 on the real loop; the Burrower on the real loop (Dec 4, 2026)
 
 Written at 14:33 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No line of src/ moved; agent/weapons holds no new code (its tip before this report: 8de7f819, taken by the lead at 2:03 PM MT for the round after). By the lead's mails of 2:03 PM and 2:16 PM MT.
