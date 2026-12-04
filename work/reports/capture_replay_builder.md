@@ -1,5 +1,19 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## The death moment on the main that holds t34's landing, in four windows and by the press of Fall, written Dec 3, 2026, 5:23 PM MT (sandbox clock, TZ=America/Boise date)
+
+Order: the lead's mails of 1:58 PM, 4:57 PM and 5:19 PM MT ("the death moment in the four windows and by Fall on fc03d98d"). No code of mine changes; this branch merges main fc03d98d in ed63287.
+
+### MEASURED on a tree that is exactly main fc03d98d01b52e31504c22ee233e30c3a0caebb0 (clean, built anew: `rm -rf dist`), 5:20 to 5:22 PM MT
+- A real ride, the riders' stored death ride replays/la1-1-none-seed-3.json (seed 3, LA1.1, rider none, 11,133 steps, ends by death at tick 10,913, data 850ac3a4f170, recorded on the cap row computer). `node tools/view.mjs --replay replays/la1-1-none-seed-3.json --tick 11133 --window all`: exit 0, 4 of 4 files; wide, ipad, phoneUpright and phoneSideways each "step 11133 (world tick 10913, second 185.55), the screen defeat/defeat_standard, 35 checkpoints met" (the three that are not the ride's own window with the tool's note "NOT this window's own replay"). The step before, `--tick 11132 --window wide`: "the screen hud/hud_wave, 34 checkpoints met". 220 steps before the end (`--tick 10913`, all four windows): hud/hud_wave.
+- I looked at the wide and the ipad stills of step 11,133: DEFEAT, Time 03:01, Kills 779, Level 12, gold +50 (kept 15, lost 6, survival bonus 25, base pay 10), six rows of damage by weapon, RETRY, UPGRADES, MAIN MENU. SEEN, not judged by me, and the same on t33d's scratch at 2:07 PM MT: the panel stands right of the middle on a plain purple ground (wide: its left edge at about 27 percent of the width, its right edge near the window's), and the rows of damage have no picture.
+- The press of Fall and the lethal hit, by a state struck by hand (the scratch script of the section of 2:35 PM MT, unchanged, outside the repo; it opens the built page in each window, presses Ride, takes two steps, sets the rider's health to 0 with no revive left or with one, and for the revive presses Fall by the pointer until the run ends): exit 0, "PASS 0 of 16 cases wrong" (4 windows by 2 ways of dying by 2 ways of taking the ending step). death_moment_s 1.8 s, 60 steps a second, ticksOf 108. In every window and both ways: with the ending step by `advance(1)` the screen right after it is hud/hud_wave and 107 further `advance(1)` bring defeat/defeat_standard; with the ending step by `advanceUntil(1)` the screen right after the call is defeat/defeat_standard and 0 further calls are needed; the state's hash is the same before and after the moment; the route is death; 0 faults of the page. The lethal hit ended the run at step 3, Fall at step 24, in all four windows. Pointer presses before the prompt took Fall: 5 to 20.
+- So nothing moved against t33d's scratch but the ride's own numbers (the stored ride is the riders' new one).
+
+### UNKNOWN
+- A death by the press of Fall in a real ride with its replay: no stored ride ends so.
+- The view of a replay takes the ending step by the capture's `advanceUntil`, so the 107 steps of the moment are not drawn by `tools/view.mjs`; they are measured by the scratch script alone.
+
 ## PLAYPROOF 3: the gate rides ruling O2's routes; the follower of both focus rules, written Dec 3, 2026, 4:54 PM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mail of 4:24 PM MT ("THE ROUTES: YES, PLAYPROOF 3 as your pick, by O2 word for word ... the gate's default is the returning route in all nine pairs and the first launch once a window by its own input, 12 rides. My ruling of Dec 2, 9:34 PM that the gate rides the first launch alone is withdrawn with it; say so at the PICK's place ... The follower of both focus rules rides in the same rev") and of 4:12 PM MT (the focus that stays on its control through a screen's moment: yes); the screens' agent's mail of 4:20 PM MT (the rule in its words; "yours first").
