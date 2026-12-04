@@ -5,7 +5,7 @@ Newest on top. Every claim is MEASURED (run: command and number), STATED (read, 
 ## SIGNS A, after the hand-in: the one number MEASURED (4.24 L, not 4.25), cards rev 2. Dec 3, 2026, 10:27 PM MT
 Report alone; the code handed in for T37 is 727547d6 (head 0dede66c) and is not changed.
 
-THE ONE NUMBER, CORRECTED: 4.24 L (4.2379), not 4.25. MEASURED 10:29 PM MT on agent/signs-a-cards 2cfad3b8 by
+THE ONE NUMBER, CORRECTED: 4.24 L (4.2379), not 4.25. MEASURED 10:26 to 10:27 PM MT on agent/signs-a-cards 2cfad3b8 by
 a scratch sweep through the role's maker (never committed; 81 fights, the last bulb landed 3.90 to 4.70 L
 from her middle in steps of 0.01 L, the rider beyond the cloud on her line, she standing still, first loop):
 earned at every distance to 4.23 L, at none from 4.24 L on. In each fight: cloud's end 192 ticks after
