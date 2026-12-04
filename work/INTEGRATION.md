@@ -946,3 +946,31 @@ MEASURED:
 - On `060eb0c6` (before the merge of main): `npm test` exit 0, 710 files, 10,861 passed, 0 failed, 1 expected fail, 48 skipped, 13 todo; build exit 0; replay 7 of 7.
 
 NOT DONE: no code reads `cut` (the scene writes it, the marks' painter reads it: their revs). The table on trial/t36's tip.
+
+## A cut from a place; the key of a stronger boss; a body's picture; three rows of the table held (`agent/integration`, on main `36e6bd11`; Dec 3, 2026, 9:56 PM MT)
+
+Four things, each ordered by the lead (8:26, 8:28, 8:33 and 8:51 PM MT), handed in over the landed t36.
+
+1. `cutFrom(walls, x0, y0, x, y)` (`2990d68b`; `src/sim/contract/clip.ts`): the walls' cut from a place to a place, for an area that is no `Hazard` (the weapons' ask of 8:30 PM MT: a mutation's pulse, breath or trail clips by the contract's one reading, and `clipCuts` takes a hazard with the key alone). It is the line of no width against the solids handed, `firstHit` with no radius; `clipCuts` now calls it from the hazard's centre, so there is one function. Which solids are handed and where the origin lies are the caller's.
+
+2. `BossFight.stronger?: true` (`8d4540f5`; `src/sim/contract/types.ts`), that key alone, cut from CONTRACT 4's list for OWED O722: true when the fight's boss is in its stronger form (game-plan/ENEMIES-bosses.md l.202, l.96), absent = the plain form. The boss module writes it where the fight is made, in a rev of its own (told at 8:56 PM MT). It is hashed with the fight.
+
+3. `WorldItem.picture?: number` (`src/contracts/world.ts`, lent by the lead by name for this one field and its words; OWED O722): which picture of its body's Bestiary entry a body is drawn as, from 1, counted in the order of the catalogue's columns "Base picture" and "Further pictures in the same entry" (game-plan/GAME-PLAN-catalogue.md l.218). A regular's tougher tier, a boss's stronger form and a lord's phase are said by it; the scene writes it into the model's row in a rev of its own after this one.
+
+4. Rows 1, 2 and 4 of the box readers' table are HELD (`tests/sim/integration/box-readers.test.ts`: three tests new, the measured part keeps rows 3 and 5): the lords' `ownShape` hands a box on and what it hands on reads as the box; the land rules' `siteFree` of a box against a point; the scene's `inHazardItem` of the model's own rows of a box. The row names carry the lines of the landed t36.
+
+MEASURED:
+- `cutFrom`, red first: `npx vitest run tests/sim/contract/clip-from.test.ts`, 7 of 7 failed ("cutFrom is not a function"); with the function 7 passed, and `clip.test.ts` 16 passed with `clipCuts` calling it.
+- `BossFight.stronger`, red first by tsc: exit 1, five errors TS2339 on `tests/sim/contract/boss-stronger.test.ts`; with the key tsc exit 0, 2 passed.
+- The three held tests, red first on the tree before t36 (main `5c18b0b9`, this branch's `8d4540f5`): 3 failed, 9 passed (the lords' reader threw "a lord lays no box: this mark is not his"; `siteFree` missed 1,508 of the 14,198 places that touch a long box; `inHazardItem` missed 412 of 9,754). Green on a scratch never pushed (trial/t36 `3e2a662d` + `8d4540f5`): 12 passed; the lords' row 0 differ of 918,628; `siteFree` 0 of 219,312 and 0 of 87,092; `inHazardItem` 0 of 165,832 and 0 of 140,572 (read from the JSON).
+- Still measured, not held, on that scratch: row 5, the boss's `ownShape` (role.ts) gives no shape for 80 boxes of 80; row 3, the marks' painter through `cardOf` and `fill`, 868 of 33,596 differ on a square box turned and 8,220 of 87,092 on boxes shorter than wide.
+- On the landed main `36e6bd11` (this branch's merge `95794f46`): `npx tsc --noEmit -p .` exit 0; the box readers' file 12 passed, the three held among them; its table 23 rows, of which only rows 3 and 5 are not 0, with the numbers above (read from the JSON).
+- A whole run before the landing, on the scratch above with these four things (8:59:57 to 9:22:08 PM MT): `npm test` exit 0, 777 files, 11,693 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo. It is no trial: the whole run on this commit is in the mail of the hand-in.
+
+STATED (read, not run):
+- No stored ride holds a stronger form's fight: the three of replays/ and the four of judged/ start level LA1.1, and the first stronger form is level 5 (game-plan/ENEMIES-bosses.md l.916). So the key moves no stored ride.
+- The catalogue has the order the field counts in: the two columns of l.218, carried in `src/data/catalogue.json` and `src/data/plan-tables/GAME-PLAN-catalogue.json` as the plan's own two cells, raw (the further pictures are one string, "Tougher: EN7-1; rim form: EN27-1", not a list).
+- NOT IN THE FIELD, by the lead's word of 8:51 PM MT: three things the catalogue's column holds beside those the field says: a named elite's veteran picture (16 rows; it is the bit `veteran` of the flags), a regular's rim form (8 rows) and a giant's opening pose (24 rows). Nothing is built for them.
+- What `siteFree` is held for is a box against ONE point: two long shapes that meet sliver on sliver are the land rules' own pick (`src/sim/enemies/landrule.ts`, the comment of `disksOf`), not read by this table.
+
+NOT DONE: nothing writes `BossFight.stronger` or `WorldItem.picture` yet (the boss's rev, the scene's rev) and no painter reads the picture. Rows 3 and 5 stay measured until the marks' painter's rev and the boss roles' rev are on main. The flip of `Hazard.shape` to `HazardShape` and the rest of CONTRACT 4 wait for the lead's order.

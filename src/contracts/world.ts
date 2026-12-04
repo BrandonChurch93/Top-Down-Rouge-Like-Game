@@ -280,6 +280,22 @@ export interface WorldItem {
    */
   readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   /**
+   * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
+   * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
+   * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
+   * level of its land from the setting `tier2_from_level` on, the tougher tier (game-plan/BALANCE.md l.958;
+   * the rules give the tier by the level's number alone). A boss that is no lord: 2 in its stronger form
+   * (game-plan/ENEMIES-bosses.md l.202, l.96, "Dread"; the rules' BossFight.stronger). A lord: the fight's
+   * phase, 1 to its `phases` (the rules' BossFight.phase and phases; game-plan/ENEMIES-lords.md l.38). A
+   * veteran elite is not said here: it is the bit `veteran` of the flags. A painter that has no further
+   * picture of a body draws its first.
+   * The number is the place of the picture inside the body's Bestiary entry as the catalogue orders them, so
+   * that a painter and the Bestiary read one order (game-plan/GAME-PLAN-catalogue.md l.218, the entries'
+   * columns: "| Base picture | Further pictures in the same entry |"): 1 is the base picture, 2 the first
+   * of the further pictures as that column lists them, and so on.
+   */
+  readonly picture?: number | undefined;
+  /**
    * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
    * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`
    * item's own x, y) and its radius, in L, so that the floor's painter keeps the things of a level's rim

@@ -210,11 +210,11 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
   });
 
   it('the rider: shapeTouchesRider, shapeAway, shapeGap, shapeDepth, shapeDeepest', () => {
-    expect(hold('rider shapeTouchesRider (geometry.ts l.120)', (b, p, r) => shapeTouchesRider(b, still(p), still(p), r)).differ).toBe(0);
+    expect(hold('rider shapeTouchesRider (geometry.ts l.138)', (b, p, r) => shapeTouchesRider(b, still(p), still(p), r)).differ).toBe(0);
     // The distance is a sum of rounded lengths: inside a turned box it reads a last bit over zero, so it is
     // asked with a hair, as the way-out probe asks it (way-out.ts, HAIR); the most it reads inside is noted.
-    expect(hold('rider shapeAway.d <= r + a hair (geometry.ts l.172)', (b, p, r) => shapeAway(b, p.x, p.y).d <= r + HAIR).differ).toBe(0);
-    expect(hold('rider shapeGap <= r + a hair (geometry.ts l.240)', (b, p, r) => shapeGap(b, p.x, p.y) <= r + HAIR).differ).toBe(0);
+    expect(hold('rider shapeAway.d <= r + a hair (geometry.ts l.220)', (b, p, r) => shapeAway(b, p.x, p.y).d <= r + HAIR).differ).toBe(0);
+    expect(hold('rider shapeGap <= r + a hair (geometry.ts l.285)', (b, p, r) => shapeGap(b, p.x, p.y) <= r + HAIR).differ).toBe(0);
     let inside = 0;
     let notZero = 0;
     let most = 0;
@@ -228,7 +228,7 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
     TABLE.push({ reader: 'rider shapeAway.d inside the box, 0 to the bit', asked: inside, same: inside - notZero, differ: notZero, rim: 0, rimDiffer: 0, missed: 0, over: 0, note: `the most it reads inside: ${most.toExponential(2)} L` });
     // Depth: over zero exactly where a point is inside; and the depth is the most the box may be drawn in
     // on every side and still hold the place.
-    expect(hold('rider shapeDepth > 0 (geometry.ts l.256)', (b, p) => shapeDepth(b, p.x, p.y) > 0, { radii: [0] }).differ).toBe(0);
+    expect(hold('rider shapeDepth > 0 (geometry.ts l.311)', (b, p) => shapeDepth(b, p.x, p.y) > 0, { radii: [0] }).differ).toBe(0);
     let deepWrong = 0;
     let deepAsked = 0;
     for (const a of boxes()) {
@@ -251,7 +251,7 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
 
   it('the contract: bodyInBox, a body wholly inside (the hole of a holed shape)', () => {
     // Wholly inside the box = its middle inside the box drawn in by its radius on every side.
-    const c = hold('contract bodyInBox (shapes.ts l.34)', (b, p, r) => bodyInBox(b, p.x, p.y, r), {
+    const c = hold('contract bodyInBox (shapes.ts l.33)', (b, p, r) => bodyInBox(b, p.x, p.y, r), {
       want: (b, p, r) => {
         const less = grown(b, 0 - r);
         return less === null ? false : ref(less, p, 0);
@@ -267,37 +267,52 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
   });
 
   it('the enemies: shapeTouches', () => {
-    expect(hold('enemies shapeTouches (hand.ts l.193)', (b, p, r) => shapeTouches(b, p, r)).differ).toBe(0);
+    expect(hold('enemies shapeTouches (hand.ts l.238)', (b, p, r) => shapeTouches(b, p, r)).differ).toBe(0);
   });
 
   it('the lords: inShape and placeOf', () => {
-    expect(hold('lords inShape, grow r (lords/geometry.ts l.125)', (b, p, r) => inShape(b, p, r)).differ).toBe(0);
+    expect(hold('lords inShape, grow r (lords/geometry.ts l.181)', (b, p, r) => inShape(b, p, r)).differ).toBe(0);
     for (const a of boxes()) expect(placeOf(a.box)).toEqual({ x: a.box.x, y: a.box.y });
+  });
+
+  // Held since the landed t36 (the table of Dec 3, 2026, 8:15 PM MT on trial/t36: rows 1, 2 and 4 mended by
+  // their owners; red first here on the tree before it, where each differed).
+  it('the lords: ownShape hands a box on, and what it hands on reads as the box', () => {
+    // Row 4. The reader threw on every box; now the shape handed on is read by the lords' own inShape.
+    for (const a of boxes()) expect(() => lordsOwnShape(a.box)).not.toThrow();
+    expect(hold('lords ownShape handed on, read by inShape (lords/geometry.ts l.171)', (b, p, r) => inShape(lordsOwnShape(b), p, r)).differ).toBe(0);
+  });
+
+  it('the enemies: siteFree of a box against a point, boxes long and shorter than wide', () => {
+    // Row 1. disksOf is no door of the module; siteFree is. What is held is a box against ONE point of no
+    // radius (a disk or a point is its own chain, so the box is read whole, landrule.ts l.135): two long
+    // shapes that meet sliver on sliver stay the module's own pick (landrule.ts, disksOf's comment).
+    expect(hold('enemies disksOf through siteFree, long boxes (landrule.ts l.97, l.135)', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => a.long }).differ).toBe(0);
+    expect(hold('enemies disksOf through siteFree, boxes shorter than wide', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => !a.long }).differ).toBe(0);
+  });
+
+  it('the scene: inHazardItem of the model\'s own rows of a box', () => {
+    // Row 2. The rows are the scene's model's, whole (OWED O803); in-mark.ts reads them.
+    for (const a of boxes()) expect(rows(a.box).length).toBeGreaterThan(0);
+    expect(hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.43)', inRows, { radii: [0], only: (a) => a.half > a.box.w }).differ).toBe(0);
+    expect(hold('scene inHazardItem of the model\'s rows of the box, boxes not longer than wide', inRows, { radii: [0], only: (a) => a.half <= a.box.w }).differ).toBe(0);
   });
 
   // What follows is measured and written out, not held: these readers do not read a box as the reference
   // does (work/INTEGRATION.md, "The readers of a box with a length"), each is its owner's to mend, and a mend
-  // must not be stopped by this file. The painted lane of a box is read through two doors, the scene's model
-  // (its row of the box) and the marks' cardOf and fill. It runs only where BOX_READERS_OUT names a file.
-  it.runIf(OUT !== undefined)('MEASURED, not held: the two ownShapes, the land rules\' disksOf (through siteFree), the scene\'s lane of a box', () => {
-    let thrown = 0;
+  // must not be stopped by this file: row 5, the boss's ownShape (role.ts), and row 3, the marks' painter,
+  // read through its own door (cardOf of the model's row, then fill). It runs only where BOX_READERS_OUT
+  // names a file.
+  it.runIf(OUT !== undefined)('MEASURED, not held: the boss\'s ownShape, the marks\' painted lane of a box', () => {
     let none = 0;
-    for (const a of boxes()) {
-      try { lordsOwnShape(a.box); } catch { thrown++; }
-      if (roleOwnShape(a.box) === null) none++;
-    }
+    for (const a of boxes()) if (roleOwnShape(a.box) === null) none++;
     const n = boxes().length;
-    TABLE.push({ reader: 'lords ownShape (lords/geometry.ts l.114): the boxes it throws on', asked: n, same: n - thrown, differ: thrown, rim: 0, rimDiffer: 0, missed: thrown, over: 0 });
-    TABLE.push({ reader: 'boss ownShape (role.ts l.366): the boxes it gives no shape for', asked: n, same: n - none, differ: none, rim: 0, rimDiffer: 0, missed: none, over: 0 });
+    TABLE.push({ reader: 'boss ownShape (role.ts l.376): the boxes it gives no shape for', asked: n, same: n - none, differ: none, rim: 0, rimDiffer: 0, missed: none, over: 0 });
 
-    hold('enemies disksOf through siteFree, long boxes (landrule.ts l.95)', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => a.long });
-    hold('enemies disksOf through siteFree, boxes shorter than wide', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => !a.long });
     hold('marks cardOf of the model\'s row + fill, boxes longer than wide (marks/index.ts cardOf)', paint, { radii: [0], only: (a) => a.half > a.box.w });
     hold('marks cardOf of the model\'s row + fill, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
     hold('marks cardOf of the model\'s row + fill, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
     hold('marks cardOf of the model\'s row + fill, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
-    hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.43)', inRows, { radii: [0], only: (a) => a.half > a.box.w });
-    hold('scene inHazardItem of the model\'s rows of the box, boxes not longer than wide', inRows, { radii: [0], only: (a) => a.half <= a.box.w });
   });
 
   it('the scene: keptLane cuts a lane at the box\'s hindmost corner', () => {
@@ -323,7 +338,7 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
       if (off < 0 - HAIR || off > STEP || Math.abs(corner - back) > HAIR) keptWrong++;
       worst = Math.max(worst, Math.abs(corner - back));
     }
-    TABLE.push({ reader: 'scene keptLane, the cut at the box\'s hindmost corner (footprint.ts l.121)', asked: kept, same: kept - keptWrong, differ: keptWrong, rim: 0, rimDiffer: 0, missed: 0, over: 0, note: `farthest from the hindmost corner ${worst.toExponential(2)} L` });
+    TABLE.push({ reader: 'scene keptLane, the cut at the box\'s hindmost corner (footprint.ts l.140)', asked: kept, same: kept - keptWrong, differ: keptWrong, rim: 0, rimDiffer: 0, missed: 0, over: 0, note: `farthest from the hindmost corner ${worst.toExponential(2)} L` });
 
     expect(keptWrong).toBe(0);
   });
