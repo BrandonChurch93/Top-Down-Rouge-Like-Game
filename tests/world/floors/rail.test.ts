@@ -224,6 +224,20 @@ describe('the Bridge\'s rail', () => {
     const [r, g, b] = rail.river.mean_rgb.map((c) => Math.round(c)) as [number, number, number];
     expect(WALL_LOOK.river.colour).toBe((r << 16) | (g << 8) | b);
   });
+
+  // The lead's word of Dec 4, 2026, 11:07 AM MT, 3: "THE WALL'S PICTURES AT ALPHA 255: YES". The take's own
+  // alpha stood at 252 of 255 over most of a piece's face, so the ground showed through the stone (the fault
+  // (b) the eleventh sheet found). make.py writes every piece whole (WHOLE) and reads the count back before
+  // and after; `make.py --check` holds these facts to the pictures.
+  it('every piece of the wall is stone, whole: none holds a px that is nearly but not wholly there, and the run\'s pieces held some before', { timeout: READ_MS }, () => {
+    const whole = (JSON.parse(readFileSync(join(ROOT, 'assets-src', 'walls-la1', 'make.json'), 'utf8')) as { whole: { from: number; px: Record<string, [number, number]> } }).whole;
+    const files = Object.keys(whole.px);
+    expect(whole.from).toBeGreaterThan(0);
+    expect(whole.from).toBeLessThan(255);
+    for (const frames of [WALL_FRAMES.run, RAIL_FRAMES.run]) for (const run of Object.values(frames)) expect(files.filter((f) => f.startsWith(`${run}_`)).length, run).toBeGreaterThan(0);
+    for (const f of files) expect(whole.px[f]![1], f).toBe(0);
+    expect(files.filter((f) => whole.px[f]![0] > 0).length).toBeGreaterThan(files.length / 2);
+  });
 });
 
 // THE GATES OF THE RULES. The scene lists each gate of the rules as an item of its own (`solid`, `gate`)

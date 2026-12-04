@@ -282,6 +282,33 @@ The deck is the floor's (src/world/floors/look.ts, `DECK`; assets-src/floor-la1/
 
 `proof10.py` proves before it writes (the three stills of a window differ pixel for pixel; the deck's first row found on the stand-ins still and held against the state's line within 1 px; the share of slab tops rises from still to still) and writes `proof/Dusk Knight - land 1 eleventh sheet, the Bridge's deck - 2352x2668.jpg` (2008853 B, JPEG of quality 92), `proof/eleventh-sheet.json` and the six whole stills as JPEG. What a fresh eye would fault is on the sheet and in the report.
 
+## THE TWELFTH AND THE THIRTEENTH SHEET (Dec 4, 2026): the Bridge's rail in the game, and things on the Bridge's deck
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WORKING pictures, not approved. No take was made for either sheet.
+
+THE WALL IS STONE, WHOLE (`make.py`, `WHOLE`, `made_whole`; the lead's word of 11:07 AM MT, 3): every piece is written with each alpha of 236 to 254 raised to 255 (the take's own alpha stood at 252 over most of a face, so the ground showed through the stone). `make.json`, `whole`, holds the count of such px in every file before and after (0 after in every file); `tests/world/floors/rail.test.ts` holds it.
+
+THE TWELFTH SHEET, the real game's page with the interface ON in the four windows (the lead's orders (4) and (5) of 10:00 AM MT):
+
+    node pipeline/art/pack.mjs          (the pack made from the source; public/assets/ is never committed by this part)
+    node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,ipad,phoneUpright,phoneSideways --along 24 --in 2 --interface off --out out/work/floors/game-upper
+    node tests/world/floors/dev/game-still.mjs --level LA1.5 --windows wide,ipad,phoneUpright,phoneSideways --along 12 --in 2 --lower --interface off --out out/work/floors/game-lower
+    python3 assets-src/walls-la1/proof11.py out/work/floors/game-upper out/work/floors/game-lower "<the tree, in words>"
+
+`game-still.mjs` rides the game with its own rider on no committed replay and draws each window twice at one tick, the interface ON and off. `proof11.py` proves on the drawn stills before it writes (its head: the two stills of a window differ; the bound's line as drawn against the state's; the coping's and the posts' rows; the gate's iron on the rules' gate and no iron elsewhere; the river's step of light under the rail's face's; the drop; a cutwater lower and darker than the rail) and writes `proof/Dusk Knight - map wall twelfth sheet, the Bridge's rail in the game - 2126x4756.jpg` (2,770,768 B), `proof/twelfth-sheet.json` and the six whole stills as JPEG. MEASURED on tree f3218fc9519a01f8cdf66e30da914355367ce108 (a scratch union, local, never pushed): of `camera_wall_overscan_L` (1.5 L) at the upper rail: wide 0.8 L stone, 0.7 L river; phoneSideways 0.788 L stone, 0.715 L river; ipad 0.792 L stone, 0.71 L river; phoneUpright 0.819 L stone, 0.684 L river. At the lower rail: wide 1.0 L stone, 0.5 L river; phoneSideways 1.037 L stone, 0.467 L river; ipad 0.995 L stone, 0.507 L river; phoneUpright 0.995 L stone, 0.508 L river.
+
+THE THIRTEENTH SHEET, gems, pickups and the smallest body on the deck (the lead's order of 11:07 AM MT, 2 (a)); the deck is the floor's (`src/world/floors/look.ts`, `DECK`), its sheet is made here because it reads the wall's stills:
+
+    node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --bridge --along 6 --own-view --in 0,11 --wait 8 --things --out out/work/floors/gems-field
+    node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --bridge --deck --along 6 --own-view --in 0,11 --wait 8 --things --out out/work/floors/gems-B
+    python3 assets-src/walls-la1/proof12.py out/work/floors/gems-field out/work/floors/gems-B "<the tree, in words>"
+
+`--things` lays stand-in gems of the three tiers and the four pickups through the game's own painters and draws one more still, `with things`; `proof12.py` reads each stand-in back from the DRAWN picture (the px that differ from the same picture without it) and measures, in CIE L*a*b*, the share of a thing's px whose colour the ground about it does not hold (its head), the same things at the same places on the field's floor and on the deck. It writes `proof/Dusk Knight - land 1 thirteenth sheet, gems and bodies on the Bridge's deck - 2126x4253.jpg` (2,897,103 B), `proof/thirteenth-sheet.json` and the two whole deck stills. MEASURED (tree f3218fc9519a01f8cdf66e30da914355367ce108): the gems' mean share on the deck 90, 87, 86 of a hundred (tiers 0, 1, 2), 3, 3, 4 fewer than on the field; the pickups 13 fewer; the smallest body 13 fewer. Past each rail's outer edge 0 px of the earth's or the paving's colour (the fault (a) of the eleventh sheet).
+
+A FRESH EYE WOULD FAULT (kinds of kit/FAULTS.md, no number): on each sheet, in its own words.
+
 ## NOT DONE
 
 After the third sheet: the lower run and the two lower towers (no take shows a wall from its back; no take may be made); the gates of the other three walls; a gate laid by a rule (the gate of the third sheet is painted into the upper run); the Bridge's own look (asked after this look is confirmed: the lead, 2:31 AM MT); the pack, the register, the ledger (the sheets painter's alone). No file of the game loads a wall picture.
