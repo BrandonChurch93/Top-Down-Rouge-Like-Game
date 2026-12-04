@@ -1,5 +1,19 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 1:24 PM MT, Dec 4: THE ONE SHA for the next trial: dbc364e5, the A7 cure and halt() on the trial's head 0592589f AND main 204ce03a; whole run: one red file, the head's own
+
+HAND-IN: agent/signs-b dbc364e5981629f55625f32f600f016a519eb646 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 79bb0625 (the section below: the rev merged with origin/trial/t39 0592589f) with its report, merged with main 204ce03a791ecdf6fc3830205048a1d4bcc484a0, which moved while the first run went (the manager's BUILD-53 to 57, addenda 024 and 025, update 25). It takes 79bb0625's place, so that the handed sha holds no older main. Merge, no rebase, no force; no conflict (kit/REQUESTS.md merged by git itself; I edited no file of kit/); the trailer once on each of my 12 commits over the head and main.
+
+- WHY A SECOND WHOLE RUN: main 204ce03a adds 28 files, all under kit/ and work/ (MEASURED: 0 paths outside them differ between 79bb0625 and dbc364e5); but tests read kit/ (tests/data/addenda-settings.test.ts and others), so the union was run whole and not taken on trust.
+- WHOLE RUN, MEASURED on dbc364e5, ALONE on the machine (nothing beside it): 12:50:03 to 1:23:05 PM MT, exit 1, 986 test files: 985 passed, 1 FAILED; 14,690 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo; 1,972.50 s (log /tmp/whole-U.log, not committed). The same counts as on 79bb0625.
+- THE ONE RED FILE: tests/bots/bar-view.test.ts, the same 5 of 17 by name as on 79bb0625 and as on the head 0592589f alone without a commit of mine (the control of the section below). The riders' file, named by the lead at 11:58 AM; not touched, not mended.
+- MEASURED on dbc364e5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed.
+- THE TWO BROWSER CHECKS were run on 79bb0625 (the section below: 16 judged PASS, 6 SEEN; ALL PASS, 38 judged lines) and NOT again on dbc364e5: its src/ and tests/ are 79bb0625's letter for letter.
+- WHAT DIFFERS FROM THE HEAD outside kit/ and work/, MEASURED (6 paths): src/app/save/saves.ts; tests/app/save/halt.test.ts (new), hiding.test.ts, old-build-check.mjs, page-check.mjs, page/entry.ts.
+- A STORED RIDE: STATED not moved; NOT MEASURED by a replay.
+- ADDENDUM 024 (on main since 12:16 PM MT), READ: its rule 1 is the line halt() was built to ("From the throw on, that page changes no record of the ride and none of the account"). The code's comments name the manager's BUILD-55 point 2, not the addendum; not changed in this rev (a handed sha holds no unmeasured change). Its UNKNOWN "What the page must still do after a throw to let go of its claim" was answered in my mail of 10:03 AM: it says its count and lets go, no step and no checkpoint; built in halt and tested (Take over from a halted page).
+- origin/trial/t40 exists (fe8a4e1b); no mail names it to me, so it is NOT merged.
+
 ## 12:49 PM MT, Dec 4: HAND-IN for the next trial, on the larger trial's head 0592589f: the A7 cure and halt(); ONE RED FILE in the whole run, the head's own
 
 HAND-IN: agent/signs-b 79bb0625425898f0fd52fb75e20a762be5feb582 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 59ab3797 (the A7 cure and halt() on main c4e49921, whole run green there, the section below) merged with origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, as the lead's mail of 11:58 AM asks. Merge, no rebase, no force; no conflict; the trailer once. It takes 4414d8c7's place.
