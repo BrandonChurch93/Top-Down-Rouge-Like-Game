@@ -33,6 +33,59 @@ the wall it stands in did before the gates were laid (shards.ts reads the contra
 gate is the wall's), which the test of O1087 holds for every class of SOLID_STOPS.
 
 NOT DONE: no whole run and no build on this head (none asked).
+
+## Notes of Dec 4, 2026, 10:09 AM MT: THE LEAD'S QUESTIONS OF 7:36 AM AND 9:56 AM (BUILD-55), branch agent/lords-clear-at 1af122453754fcedd0a537ca34d045343e80d267 (not handed in; it rides with clearAt after t39)
+
+WHAT THE BRANCH GAINED (two commits above the merge of main 878347f4)
+- 8d2361fa: a hit on a lord copies the request's `source: 'enemy'` to the event enemyHit (contract 3, H13;
+  J's line of 9:30 AM). frame.ts emitHit, one line; tests/sim/boss/lords/hit-flags.test.ts, two requests more.
+  MEASURED red first: 8 failed, 4 passed; with the mend 12 passed.
+- 1af12245: tests/sim/boss/lords/rooted.test.ts (O1118), 16 tests: the lord of each land on the real loop with
+  his slowMult written 0 before every tick, a knight who stands still and one who steers at his middle, three
+  phases (each ended by the test's hand after 2 whole loops). MEASURED: 16 passed; no throw; no place that is
+  no number; 0 ticks walked in an approach, a rest or a recovery; tells in every phase (6 to 9 a phase).
+  Control (slowMult 1 in the test, restored): 8 failed (he walks: up to 74 ticks).
+- MEASURED on 1af12245: tsc 0; quick list 167 files, 2,580 passed, 0 failed, 1 todo, 115.12 s. No whole run.
+
+THE STRIDE (the lead, 7:36 AM): frame.ts l.959 `stride = c.kit.rideLs / ctx.data.stepHz` is the knight's plain
+stride (numbers.ts l.167, `rideLs: n('knight_ride_speed_L_s')`); l.968 divides the way out of the body by it.
+No status enters it. The lord's own stride is l.1280 (walk) and l.595 (paceHelper): `walkLs * slowMult` over
+the step rate, times a unit vector divided by the distance; l.1279 returns where there is no room and l.594
+where the distance is none. So a root or a full Chill moves him by nothing and divides by nothing.
+
+NO CORNER WITHOUT AN ATTACK (BUILD-55 point 3), MEASURED by a probe (tests/zz-probe.test.ts, deleted, never
+committed; a copy of it is not in the tree): LA1.10 to LA8.10 on the real loop from the lord's mark, seed
+20261203, the knight's health made whole by the test's hand; 9 places a lord (the ring's middle, never
+steered; the rim at 8 bearings, steered there for 600 ticks after the lock and then still); each phase ridden
+for 3 whole loops and ended by a hit through boss.damage.
+- 2,204 tells in all; no whole loop without a tell; no tell that laid a mark with no counted way out (own.way).
+- the longest time between two tells, by lord and phase (ticks): Vane 206, 279, 272; Warden 278, 318, 318;
+  Baron 204, 250, 261; Pharaoh 260, 204, 302; Sovereign 199, (F3, below), 286; Monarch 225, 239, 307;
+  Queen 256, 249, 306; Archon 231, 252, 384.
+- harmless recoveries of l.30 (a slot with no card told): 93. The Warden 64 (W1's slot, at the rim, in every
+  loop of phases I and III at all 8 bearings; none at the middle; W3 and W2, W5 and W6 tell and hit in the
+  same loops); the rest are single slots of phase I: Vane 4, Baron 3, Pharaoh 9, Monarch 8, Queen 5.
+- THE ONE PLACE: the Winter Sovereign's F3. At all 8 bearings the knight stands between the old rim (8 L) and
+  the wall drawn in; from the end of F3's strike the lord is shielded and tells nothing: 60,000 ticks ridden,
+  1 tell (F3), 0 hits, 59,833 ticks shielded. The plan's l.411: "If the rider is still outside, keep the
+  closing sector harmless and passable inward, not outward. No following tell until the rider stands inside
+  or the card falls back to a harmless rim reset"; the manager's BUILD-22 point 3 (sovereign.ts,
+  F3_WAIT_SHIELDS). Asked of the lead: whether BUILD-55 point 3 overrules them. My pick: no change.
+
+VANE AT HIS FIRST GATE'S HEALTH (the screens' builder's find, passed on by D at 9:13 AM), MEASURED by a probe:
+LA1.10, a knight never steered, his health made whole, no levels given: gate 1 at tick 65,330 of the ride;
+after the break Vane stands at his stand, 4.00 L from the knight (l.54 "Reset in the gate-side half", l.27
+"gate-side offset up to 4 L"); phase II's V3, V6 and V2 are told from there with no approach (the Loops'
+"Approach at Walk up to 1.2 s if needed"): 200 tells of each in the next 135,000 ticks; 0 hits on the lord,
+the starter weapon does not reach 4 L. The same knight with 30 levels given wins at tick 29,209 (phases 1,
+2, 3; 91 hits taken). No hang.
+
+SLOW PATCH (BUILD-55 point 6 g): no hazard of src/sim/boss/lords has `effect: 'slow'` or a `share` (grep).
+
+UNTARGETABLE STATES (BUILD-55 point 5), sent to the weapons' builder: the entrance (step warning), a phase
+break, dying, a card's shield (F3's wait). In each boss.damage answers dealt 0 and sends no event; nothing is
+kept for later. The frame clears no status of the weapons' at a gate.
+
 ## Rev 30, O547'S REST: A CREST STOPS THE KNIGHT'S ARROW, A SHARD HITS A KNIGHT IN ITS LINE, OTHER LEVELS AND SEEDS, branch agent/lords-o547 23889cf0c57cd9400f07254684f7113a24ab5c3c (a test file alone; it rides behind the elites' bf1d654d032ff090fedf563dc66f490f9fe563d2, ELITES 23; this section is the commit above the merge of main 878347f4), Dec 4, 2026, 7:24 AM MT
 
 THE ORDER: the lead's mail of 5:48 AM MT ("for each row ... either build it, red first, or say in one line
