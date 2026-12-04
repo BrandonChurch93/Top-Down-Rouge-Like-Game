@@ -1691,7 +1691,7 @@ export class SceneModel {
   }
 
   /**
-   * The props of a lord's fight as the lords' view gives them (lord-props.ts, lordProps; the lead's order of
+   * The props of a lord's fight as the lords' reader gives them (lord-props.ts, lordProps; the lead's order of
    * Dec 3, 2026, 4:05 PM MT), each a `warning` of the look `neutral` with its geometry said in `shape`: none
    * of them hurts (src/sim/boss/lords/seam.ts, LordProp: a thing "for the picture"), so none wears a danger
    * look, and they lie under every hazard's mark. Its two ticks are the prop's own (`from`, `until`).
@@ -1715,8 +1715,9 @@ export class SceneModel {
    * hazard's id is below zero (src/sim/contract/state.ts, takeId: the state's count, which goes up).
    */
   private lordProps(state: State, fight: BossFight, alpha: number): void {
+    const props = lordProps(fight);
+    if (props.length === 0) return;
     const body = enemyById(state, fight.enemyId);
-    const props = lordProps(fight, body);
     for (let k = 0; k < props.length; k++) {
       const p = props[k]!;
       if (p.solid || p.kind === PROP_COPY) continue;
