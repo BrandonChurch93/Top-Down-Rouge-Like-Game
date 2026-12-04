@@ -47,7 +47,8 @@ main and one change of a made file. No code of the rules or of the sound moved.
   L078 yet. UNKNOWN until a sender lands.
 - The list of 140 is lowered only by the trial's run of my tool, or by a sender's rev that runs it (SIGNS B's mail
   of 4:29 PM MT names 16 lines). Not by my hand.
-- 13 ends no rule of today sends are their owners' (the first boss agent 2, the second 10, SIGNS B 1).
+- 13 ends no rule of today sends are their owners' (the first boss agent 2, the second 10, SIGNS B 1): STATED,
+  counted earlier today and not counted again on this sha.
 
 ## SOUND 18 (code c0c9eda3 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
