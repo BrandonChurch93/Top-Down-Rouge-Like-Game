@@ -2,6 +2,80 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev E: the ride no longer pauses itself at its first drawing; MOUNT WON's opener; the edge marker takes a lane laid as a box; Defeat's stand-in ground; the whole run on 457240b0 (main fc03d98d, rev D2 under it). Dec 3, 2026, 6:31 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 457240b02a37d5fdfeb7eebe892f2dbdb91ab900 (rev D2's 24455e05 merged under it: main fc03d98d, rev D c22f118b, G3's 3a740353). The tip adds this section alone.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 24455e05 457240b0 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. Against main: the same 87 of rev C, D and D2. No new repack rides on it.
+
+### What it holds (over 24455e05)
+
+- a6e0ab2b and 457240b0, THE RIDE THAT PAUSED ITSELF (the lead's order of 5:49 PM MT and ruling of 5:55 PM MT; found by the packs' agent, `tests/doorways/self-pause-probe.mjs`, agent/packs b92f4a88).
+  - The cause, READ and MEASURED: the land's first drawing (its pictures laid on the card, the programs made) was done by the ride's first stepped picture; on the software card it took 667 to 1,033 ms, the frame after it was handed to the accumulator whole, and the stall rule (game-plan/BALANCE-feel.md l.412, `src/app/core.ts` `frame`) took a focus lost at step 7 or 8. The page was sent nothing: no blur, resize, visibility change, pointer or key (the probe's own count). It is the build's fault and not the headless page's alone: any card whose first drawing of a land takes more than the stall length meets it.
+  - The mend: `src/app/frame-clock.ts` (new, pure, reads no clock): the first picture after the land has answered is drawn with no step, and the clock handed to the rules begins at the picture after it, at zero. `src/app/game.ts`, `loop`: it asks the clock, and after the land's first picture it waits until the card has drawn it (`finish`, src/core/renderer.ts), so the cost of the first drawing lies in that picture and not one later. The plan's rule is as written: no grace time, no other limit; a frame over the stall length later in the ride pauses it.
+  - Red first: `tests/app/frame-clock.test.ts`, on the loop's clock as it stood: 4 of 5 failed ("expected 1 to be +0": one `focusLost` in the ride's inputs). Now 6 passed. The two tests the lead named: "the frame after the land is entered takes long: no Pause is laid and no tick of the ride is lost" (the ride with the long first drawing ends at the same tick and the same state hash as the ride with a short one) and "a frame just over the stall length at a later step lays Pause still: the plan's rule is kept".
+  - THE PROBE ON THE BUILT PAGE, MEASURED, `node out/work/self-pause-probe.mjs --rides=3 --seconds=12` (the prober's file, laid in the scratch and not committed; the software card, 3 rides in each of the four windows):
+    - Before (the prober, 5:51 PM MT, main's code): 12 of 12 rides laid Pause, each at step 7 or 8.
+    - On a6e0ab2b (the clock alone), 6:00 to 6:03 PM MT: 5 of 12. One at the ride's beginning (phoneSideways, ride 3, step 2: the first drawing's 800 ms came one picture after the picture that asked for it); four in mid-ride.
+    - On 457240b0 (the wait for the card added), 6:04 to 6:07 PM MT: 4 of 12, NONE at the ride's beginning in 12 rides (the first drawing's frames, 517 to 917 ms, are in the rows and paused nothing). wide 0 of 3, iPad 1 of 3, upright phone 2 of 3, sideways phone 1 of 3.
+    - The four that remain, place and length (the lead's point 4; no grace is added): iPad ride 3, 3.52 s into the ride, step 27, after one frame of 683 ms; upright ride 1, 7.53 s, step 104, 633 ms; upright ride 2, 6.63 s, step 86, 617 ms; sideways ride 2, 11.77 s, step 176, 717 ms. The pictures round each are 300 to 350 ms apart: in the three large windows the software card draws about 3 pictures a second (wide: about 5 to 7), so one picture missed is over the stall length. The step differs from ride to ride on the same seed, so it is no moment of the run (STATED from the rows, not proven). This is the plan's rule doing what it says on a card that draws 3 pictures a second.
+  - A PLAYER'S FINGER: the fault at the ride's beginning could be met on a real phone whose first drawing of a land takes over 0.50 s (UNKNOWN whether one does; not measured on a real card); it is mended. The mid-ride pause is met on a real device only where a real frame takes over 0.50 s, which is the plan's own rule (l.412). On a real card: UNKNOWN.
+- `tests/app/map-focus.test.ts`: its walks get their own time limit, `WALK_MS` (the lead's rule of 1:58 PM MT; the time-limit red of rev D2's second list).
+- 293abc84, the edge marker's box (the lead's order of 5:27 PM MT, the box readers' table, "ui edge-marker l.206"). `src/ui/edge-marker.ts`: a stampede's lane laid as a box (contract 3B, `BoxShape`: a middle, a half vector, a half width) has the chevron of the same lane laid as a capsule. A box names no way round, so the lane is run the way of the mark's own `dir` (the director lays it, `src/sim/director/index.ts` l.422), else as the half vector is given. Red first: `tests/ui/edge-marker.test.ts`, 4 new tests (one a window), 4 failed ("expected { names: [], rects: [], turns: [] } to deeply equal ..."), then 32 passed. MEASURED `rg -n "kind === 'capsule'|kind !== 'capsule'" src/ui src/app`: the two lines of `laneEnds` and its caller, no other.
+- 42b0deb3, MOUNT WON's opener, on the seam the stores' agent agreed (its mail of 5:25 PM MT: YES to 1, 2 and 3).
+  - `src/app/settle.ts`: `lordWon(state, end)` names the mount and the land of a lord's first win (the Clear, `stats.lordKilled` held, the ride's `start.clearedBefore` false). The settlement names `mountAwardedId`; `also(draft, receipt)` adds the mount to `unlocks.mounts` where it lacks and one entry `{ run_id, mount, land, ending: false }` at the end of `pending`, where the run has none and one of the two is not ''.
+  - `src/ui/binders/results.ts`: CONTINUE on a lord's level is live.
+  - `src/app/core.ts`: Victory's CONTINUE opens Mount won over the ended run (Back returns to the Victory, exact-rules l.172); its CONTINUE leaves the run and opens the World Map with the fog lifting over the land won; what is seen is emptied, and the emptying that leaves nothing unseen and the taking-out are one `changeAccount`; no write on a read-only page. Main's VIEW VICTORY opens the presentation. A lord's replay (cleared before) awards and owes nothing and goes to the World Map.
+  - `tests/app/mount-road.test.ts` (new, 6 tests), `tests/app/flow.test.ts` (CONTINUE live; with no save it leaves for the World Map).
+- 02ee908b and 624088d7, DEFEAT'S GROUND, A STAND-IN (the lead's ruling of 5:46 PM MT, E). `src/ui/binders/results.ts`: on the Defeat no row named PLACEHOLDER and no plain floor is drawn over the ended run; the stilled field shows dimmed under the panel. (Victory's layouts hold no PLACEHOLDER row: MEASURED by `rg`, Defeat only.)
+  - REGISTERED AS A STAND-IN, the art owed: LR75's Defeat background (the layout's row `PLACEHOLDER backdrop owed: Defeat background (LR75)`, SCREENS-run.md l.856), the left column's Defeat art (`PLACEHOLDER Defeat art`), and on the upright phone `PLACEHOLDER Defeat background: the knight here`. The comment in the binder names them.
+  - The dim's strength: no plan line gives it (SCREENS-run.md l.850, "Dimmed moody Borderland Keep field", names no strength). PICK: Victory's own dim, `dim_layer_victory` of src/data/ui/styles.json (P2-14), laid in the place of the first owed ground.
+  - Red first: `tests/app/results.test.ts`, "lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window" (red twice: "expected [ { kind: 'rect', ... }, ...(1) ] to deeply equal []", then "wide: expected [] to deeply equal [ { kind: 'rect', ...(6) } ]"), now 9 passed. It also holds that no word of the Defeat stands outside the panel's frame, so no word lies on the field.
+  - THE KIT'S CONTRAST MEASURE, run again on the two screens (pipeline/art/ui_kit.contrast.mjs, the measure of tests/world/kit/ui_kit.contrast.test.ts; `node out/work/contrast-count.mjs`, a scratch that prints its counts), MEASURED 5:54 PM MT: Victory 1,061 words in sight, 1,061 measured, 0 off the kit, 0 under the floor (the nearest: NEXT LEVEL 6.58 to 1, asked 3); Defeat 947 words in sight, 947 measured, 0 off the kit, 0 under the floor (the nearest: RETRY 6.58 to 1, asked 3). The measure reads the layouts and the kit's faces; the binder's change moves no word and no face, and every word is inside the panel (the test above), so the grounds it measures are the grounds drawn.
+  - The damage rows' weapon pictures: as said at 5:38 PM MT (they come with the items' pictures under public/assets; none is there yet).
+
+### MEASURED
+
+On 457240b0, in a worktree of its own, niced (`nice -n 15`), 6:07 to 6:31 PM MT (the second register's quick list ran beside it until 6:16 PM):
+- `npm test` (plan-values --check, tsc --noEmit, vitest run): exit 0. 717 test files passed, 0 failed; 10,960 tests passed, 1 expected fail, 45 skipped, 13 todo; 1,284.25 s. tsc 0 (the same command).
+- `npm run build`: exit 0. dist: 3,425 files, 94,835,502 bytes.
+- `npm run hostcheck -- --no-build`: exit 0, its last line "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `node tests/app/page-check.mjs only=live`, `only=fresh`, `only=bar`, `only=menus`, `only=map`: exit 0 each, each "page-check: all passed".
+- THE NEWEST KIT'S REGISTER (the lead's rule of 5:59 PM MT), 457240b0 with the sheets' 06ba4ccb merged over it on a scratch (bb3850f6, never pushed), 6:08 to 6:16 PM MT beside the whole run: tsc 0; the quick list (tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts): 220 files passed, 1 failed; 2,821 tests passed, 1 failed, 1 expected fail, 8 skipped; 472.74 s. The one red a time limit: `tests/ui/binders/upgrades.test.ts` (G2's), "an account shown on another moment's file of its form ...", "Test timed out in 5000ms". Run again on the same tree, the list ended: 15 of 15 passed, that test 1,749 ms. No build and no hostcheck on that scratch.
+- The files of this rev alone, before the run: `tests/app/frame-clock.test.ts` 6 passed; `tests/app/results.test.ts` 9 passed; `tests/app/map-focus.test.ts` 13 passed.
+
+### PICKS (5 new)
+
+- `src/app/settle.ts`: a lord's first win is the ride whose `start.clearedBefore` is false (exact-rules l.89, F6, says "first win" and names no field).
+- `src/app/core.ts`: Main's VIEW VICTORY goes on with the presentation where it stood: the mount's reveal if it is unseen, else the map's (exact-rules l.127, H5; l.89, F6). The saved Victory is not shown again from its receipt.
+- `src/ui/binders/results.ts`: Defeat's dim is Victory's (`dim_layer_victory`; SCREENS-run.md l.850 gives no strength).
+- `src/ui/edge-marker.ts`: a lane laid as a box runs the way of the mark's `dir` (contract 3B's box names no way round).
+- `src/app/frame-clock.ts`: the picture after the land's first drawing is the clock's beginning (zero seconds, no tick); the lead's ruling says "set anew at that frame" (BALANCE-feel.md l.412 names no beginning).
+
+### NOT DONE
+
+- The mid-ride pause on the software card (above): no grace built; the manager's with the numbers above, by the lead's point 4.
+- The probe is not in my tree (it is the prober's, on agent/packs); `finish` at the land's first picture has no test under Node (the page's proof is the probe's count).
+- The lost drawing context (the lead's order of 6:03 PM MT): the rev after this one.
+- `hudTop` with the lord's caption (ruling C) and the sheet of thinning pieces (ruling D): next.
+- `ending` is never written true: the ending and the credits' finale are on no road. `fresh` is not written for a mount won.
+- The saved Victory shown again from its receipt (VIEW VICTORY after the page is closed on the Victory itself).
+- The road on a read-only page (a second tab) is not measured; the code writes nothing there.
+- The test's lord is laid in the state on LA1.1's quiet field: a real lord's level is not ridden to its end in a test of mine.
+- The Defeat's still on the built page was not looked at before the hand-in (it is looked at after it; a word to the lead if it is wrong).
+- The standing list of rev C stands.
+
+## Rev D2: rev D and the cure of the own-words red (G3's, one test file). Dec 3, 2026, 5:58 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Under it 24455e0535a53fcf625b394a8840af38e6b72539 = rev D bc158df7 (code c22f118b) merged with the screens' helper 3's 3a740353602a610470423c08602cd688663dd7a0 (the lead's order of 5:46 and 5:47 PM MT). MEASURED `git diff --stat bc158df7 24455e05`: `tests/ui/own-words.test.ts` and `work/reports/screens_helper_3.md`, nothing else. No line of the game is changed.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only origin/main 24455e05 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 87, all under src/ui/layouts (remap_keys 54, settings 33), the same 87 of rev C and rev D; `src/data/ui/kit_parts.json`, `src/data/ui/styles.json` and `assets-src/ui-kit/`: none.
+
+NO WHOLE RUN (the lead: "No new whole run is asked for a test file alone: the quick list on both registers"). The whole run of the code under it is rev D's (c22f118b, below). MEASURED 5:49 to 5:57 PM MT, the two lists at the same time, niced:
+- Main's register, on 24455e05: `npx tsc --noEmit` 0; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 214 files passed, 0 failed; 2,731 tests passed, 1 expected fail, 4 skipped, 1 todo; 377.78 s; `npm run build` 0; `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- The register that names the bands (the sheets' WORLD 13 rev 2, 06ba4ccb, merged over 24455e05 on a scratch, 3488c08f, never pushed): tsc 0; the same list: 218 files passed, 1 failed; 2,804 tests passed, 1 failed, 1 expected fail, 8 skipped; 387.61 s; build 0; hostcheck exit 0. The one red was a time limit: `tests/app/map-focus.test.ts`, "ipad, 8 lands cleared", "Test timed out in 5000ms" while the two lists ran at once. Run again alone on the same tree (the lead's rule of 1:58 PM MT): `npx vitest run tests/app/map-focus.test.ts`: 13 of 13 passed, that walk 2,618 ms. `tests/ui/own-words.test.ts` passed on both registers.
+- NOT DONE: `tests/app/map-focus.test.ts` has no time limit of its own yet (the rule names the walks of tests/ui; this walk of tests/app is of the same kind). It gets one in the next rev.
+
 ## Rev D: the focus kept through a screen's moments; the road walked whole with a controller and with a keyboard; the whole run on c22f118b (main fc03d98d under it). Dec 3, 2026, 5:45 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is c22f118b276d6fcc2b244955ed6eeed1668e8d7d, which holds main fc03d98d, rev C 7c0cfb5c whole, and the capture's 6373e77a (725b9f8d, merged under 737d95b7). The tip adds this section alone.
@@ -27,140 +101,7 @@ THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-statu
 - MOUNT WON's opener, the edge marker's box and Defeat's ground: built, their whole run is running as this is written (rev E, next section when green).
 - The standing list of rev C stands.
 
-### THE TOP ## wide computer 1920x1080
---- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,1920,1080] -> x 0..1920 y 0.0..1080.0 (100.0%)
-TOP span_top   experience bar                                 box[20,12,1880,27] -> x 20..1900 y 12.0..39.0 (3.6%)
-TOP top_left   health bar                                     box[189,53,303,52] -> x 189..492 y 53.0..105.0 (9.7%)
-TOP top_left   health                                         box[253,53,218,52] -> x 253..471 y 53.0..105.0 (9.7%)
-TOP top_left   level plate                                    box[56,53,176,52] -> x 56..232 y 53.0..105.0 (9.7%)
-TOP top_left   level seal                                     box[20,43,72,72] -> x 20..92 y 43.0..115.0 (10.6%)
-TOP top_left   level                                          box[97,53,114,52] -> x 97..211 y 53.0..105.0 (9.7%)
-TOP top_left   level seal star                                box[39,61,34.5,36] -> x 39..74 y 61.0..97.0 (9.0%)
-TOP top        clock                                          box[887,44.5,146.5,69] -> x 887..1034 y 44.5..113.5 (10.5%)
-TOP top        clock flourish left                            box[820.5,65,55.5,27.5] -> x 821..876 y 65.0..92.5 (8.6%)
-TOP top        clock flourish right                           box[1044.5,65,55.5,27.5] -> x 1045..1100 y 65.0..92.5 (8.6%)
-TOP top_right  gold plate                                     box[1403,53,197.5,52] -> x 1403..1601 y 53.0..105.0 (9.7%)
-TOP top_right  gold icon                                      box[1424,59.5,39,39] -> x 1424..1463 y 59.5..98.5 (9.1%)
-TOP top_right  gold                                           box[1476,53,103.5,52] -> x 1476..1580 y 53.0..105.0 (9.7%)
-TOP top_right  kills plate                                    box[1611.5,53,197.5,52] -> x 1612..1809 y 53.0..105.0 (9.7%)
-TOP top_right  kills icon                                     box[1632.5,59.5,39,39] -> x 1633..1672 y 59.5..98.5 (9.1%)
-TOP top_right  kills                                          box[1684.5,53,103.5,52] -> x 1685..1788 y 53.0..105.0 (9.7%)
-TOP top_left   weapon slot 1                                  box[20,126,72,72] -> x 20..92 y 126.0..198.0 (18.3%)
-TOP top_left   weapon slot 2                                  box[98,126,72,72] -> x 98..170 y 126.0..198.0 (18.3%)
-TOP top_left   weapon slot 3                                  box[176,126,72,72] -> x 176..248 y 126.0..198.0 (18.3%)
-TOP top_left   weapon slot 4                                  box[254,126,72,72] -> x 254..326 y 126.0..198.0 (18.3%)
-TOP top_left   weapon slot 5                                  box[332,126,72,72] -> x 332..404 y 126.0..198.0 (18.3%)
-TOP top_left   weapon slot 6                                  box[410,126,72,72] -> x 410..482 y 126.0..198.0 (18.3%)
-TOP top_left   relic slot 1                                   box[20,207,72,72] -> x 20..92 y 207.0..279.0 (25.8%)
-TOP top_left   relic slot 2                                   box[98,207,72,72] -> x 98..170 y 207.0..279.0 (25.8%)
-TOP top_left   relic slot 3                                   box[176,207,72,72] -> x 176..248 y 207.0..279.0 (25.8%)
-TOP top_left   relic slot 4                                   box[254,207,72,72] -> x 254..326 y 207.0..279.0 (25.8%)
-TOP top_left   relic slot 5                                   box[332,207,72,72] -> x 332..404 y 207.0..279.0 (25.8%)
-TOP top_left   relic slot 6                                   box[410,207,72,72] -> x 410..482 y 207.0..279.0 (25.8%)
-TOP top        boss health bar                                box[647.5,169.5,625,38] -> x 648..1273 y 169.5..207.5 (19.2%)
-TOP top        boss name plate                                box[725,116.5,469.5,53] -> x 725..1195 y 116.5..169.5 (15.7%)
-TOP top        boss name                                      box[678,122.5,564,41] -> x 678..1242 y 122.5..163.5 (15.1%)
-TOP top_right  Pause                                          box[1825,61,76,76] -> x 1825..1901 y 61.0..137.0 (12.7%)
-## ipad ipad 2048x1536
---- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,1024,768] -> x 0..1024 y 0.0..768.0 (50.0%)
-TOP span_top   experience bar                                 box[10,32,932,17] -> x 20..1884 y 64.0..98.0 (6.4%)
-TOP top_left   health bar                                     box[124,53,200,36] -> x 248..648 y 106.0..178.0 (11.6%)
-TOP top_left   health                                         box[168.5,53,141,36] -> x 337..619 y 106.0..178.0 (11.6%)
-TOP top_left   level plate                                    box[35,53,119,36] -> x 70..308 y 106.0..178.0 (11.6%)
-TOP top_left   level seal                                     box[10,46,50,50] -> x 20..120 y 92.0..192.0 (12.5%)
-TOP top_left   level                                          box[63.5,53,76,36] -> x 127..279 y 106.0..178.0 (11.6%)
-TOP top_left   level seal star                                box[23,58.5,24,25] -> x 46..94 y 117.0..167.0 (10.9%)
-TOP top        clock                                          box[459,46,106.5,50] -> x 918..1131 y 92.0..192.0 (12.5%)
-TOP top        clock flourish left                            box[410.5,61,40.5,20] -> x 821..902 y 122.0..162.0 (10.5%)
-TOP top        clock flourish right                           box[573.5,61,40.5,20] -> x 1147..1228 y 122.0..162.0 (10.5%)
-TOP top_right  gold plate                                     box[670,53,132,36] -> x 1340..1604 y 106.0..178.0 (11.6%)
-TOP top_right  gold icon                                      box[684.5,57.5,27,27] -> x 1369..1423 y 115.0..169.0 (11.0%)
-TOP top_right  gold                                           box[720.5,53,67,36] -> x 1441..1575 y 106.0..178.0 (11.6%)
-TOP top_right  kills plate                                    box[810,53,132,36] -> x 1620..1884 y 106.0..178.0 (11.6%)
-TOP top_right  kills icon                                     box[824.5,57.5,27,27] -> x 1649..1703 y 115.0..169.0 (11.0%)
-TOP top_right  kills                                          box[860.5,53,67,36] -> x 1721..1855 y 106.0..178.0 (11.6%)
-TOP top_left   weapon slot 1                                  box[10,104,44,44] -> x 20..108 y 208.0..296.0 (19.3%)
-TOP top_left   weapon slot 2                                  box[58,104,44,44] -> x 116..204 y 208.0..296.0 (19.3%)
-TOP top_left   weapon slot 3                                  box[106,104,44,44] -> x 212..300 y 208.0..296.0 (19.3%)
-TOP top_left   weapon slot 4                                  box[154,104,44,44] -> x 308..396 y 208.0..296.0 (19.3%)
-TOP top_left   weapon slot 5                                  box[202,104,44,44] -> x 404..492 y 208.0..296.0 (19.3%)
-TOP top_left   weapon slot 6                                  box[250,104,44,44] -> x 500..588 y 208.0..296.0 (19.3%)
-TOP top_left   relic slot 1                                   box[10,154,44,44] -> x 20..108 y 308.0..396.0 (25.8%)
-TOP top_left   relic slot 2                                   box[58,154,44,44] -> x 116..204 y 308.0..396.0 (25.8%)
-TOP top_left   relic slot 3                                   box[106,154,44,44] -> x 212..300 y 308.0..396.0 (25.8%)
-TOP top_left   relic slot 4                                   box[154,154,44,44] -> x 308..396 y 308.0..396.0 (25.8%)
-TOP top_left   relic slot 5                                   box[202,154,44,44] -> x 404..492 y 308.0..396.0 (25.8%)
-TOP top_left   relic slot 6                                   box[250,154,44,44] -> x 500..588 y 308.0..396.0 (25.8%)
-TOP top        boss health bar                                box[312,134,400,24] -> x 624..1424 y 268.0..316.0 (20.6%)
-TOP top        boss name plate                                box[358,98,307.5,36] -> x 716..1331 y 196.0..268.0 (17.4%)
-TOP top        boss name                                      box[329,89.5,366,53] -> x 658..1390 y 179.0..285.0 (18.6%)
-TOP top_right  Pause                                          box[950,37,64,64] -> x 1900..2028 y 74.0..202.0 (13.2%)
-## phoneUpright upright_phone 1179x2556
---- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,393,852] -> x 0..393 y 0.0..852.0 (33.3%)
-TOP span_top   experience bar                                 box[16,60,309,10] -> x 48..975 y 180.0..210.0 (8.2%)
-TOP top_left   health bar                                     box[91,82,91,21] -> x 273..546 y 246.0..309.0 (12.1%)
-TOP top_left   health                                         box[116.5,82,57.5,21] -> x 350..522 y 246.0..309.0 (12.1%)
-TOP top_left   level plate                                    box[30.5,82,78,21] -> x 92..326 y 246.0..309.0 (12.1%)
-TOP top_left   level seal                                     box[16,78,29,29] -> x 48..135 y 234.0..321.0 (12.6%)
-TOP top_left   level                                          box[47,82,53.5,21] -> x 141..302 y 246.0..309.0 (12.1%)
-TOP top_left   level seal star                                box[23.5,85,14,14.5] -> x 71..113 y 255.0..298.5 (11.7%)
-TOP top        clock                                          box[190,79,52.5,27] -> x 570..728 y 237.0..318.0 (12.4%)
-TOP top_right  gold plate                                     box[250.5,82,74.5,21] -> x 752..975 y 246.0..309.0 (12.1%)
-TOP top_right  gold icon                                      box[256.5,85,14.5,14.5] -> x 770..813 y 255.0..298.5 (11.7%)
-TOP top_right  gold                                           box[274,82,43,21] -> x 822..951 y 246.0..309.0 (12.1%)
-TOP top_right  kills plate                                    box[250.5,105,74.5,21] -> x 752..975 y 315.0..378.0 (14.8%)
-TOP top_right  kills icon                                     box[256.5,108,14.5,14.5] -> x 770..813 y 324.0..367.5 (14.4%)
-TOP top_right  kills                                          box[274,105,43,21] -> x 822..951 y 315.0..378.0 (14.8%)
-TOP top_left   weapon slot 1                                  box[16,117,24,24] -> x 48..120 y 351.0..423.0 (16.5%)
-TOP top_left   weapon slot 2                                  box[42,117,24,24] -> x 126..198 y 351.0..423.0 (16.5%)
-TOP top_left   weapon slot 3                                  box[68,117,24,24] -> x 204..276 y 351.0..423.0 (16.5%)
-TOP top_left   weapon slot 4                                  box[94,117,24,24] -> x 282..354 y 351.0..423.0 (16.5%)
-TOP top_left   weapon slot 5                                  box[120,117,24,24] -> x 360..432 y 351.0..423.0 (16.5%)
-TOP top_left   weapon slot 6                                  box[146,117,24,24] -> x 438..510 y 351.0..423.0 (16.5%)
-TOP top_left   relic slot 1                                   box[16,144,24,24] -> x 48..120 y 432.0..504.0 (19.7%)
-TOP top_left   relic slot 2                                   box[42,144,24,24] -> x 126..198 y 432.0..504.0 (19.7%)
-TOP top_left   relic slot 3                                   box[68,144,24,24] -> x 204..276 y 432.0..504.0 (19.7%)
-TOP top_left   relic slot 4                                   box[94,144,24,24] -> x 282..354 y 432.0..504.0 (19.7%)
-TOP top_left   relic slot 5                                   box[120,144,24,24] -> x 360..432 y 432.0..504.0 (19.7%)
-TOP top_left   relic slot 6                                   box[146,144,24,24] -> x 438..510 y 432.0..504.0 (19.7%)
-TOP top_left   boss health bar                                box[178,175.5,199,16] -> x 534..1131 y 526.5..574.5 (22.5%)
-TOP top_left   boss name plate                                box[178,131,199,44.5] -> x 534..1131 y 393.0..526.5 (20.6%)
-TOP top_left   boss name                                      box[207,134,141,38.5] -> x 621..1044 y 402.0..517.5 (20.2%)
-TOP top_right  Pause                                          box[329,60,48,48] -> x 987..1131 y 180.0..324.0 (12.7%)
-## phoneSideways sideways_phone 2556x1179
---- undefined  the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field) box[0,0,852,393] -> x 0..852 y 0.0..393.0 (33.3%)
-TOP span_top   experience bar                                 box[59,12,678,10] -> x 177..2211 y 36.0..66.0 (5.6%)
-TOP top_left   health bar                                     box[134.5,26,125.5,21] -> x 404..780 y 78.0..141.0 (12.0%)
-TOP top_left   health                                         box[160.5,26,91,21] -> x 482..755 y 78.0..141.0 (12.0%)
-TOP top_left   level plate                                    box[73.5,26,78.5,21] -> x 221..456 y 78.0..141.0 (12.0%)
-TOP top_left   level seal                                     box[59,22,29,29] -> x 177..264 y 66.0..153.0 (13.0%)
-TOP top_left   level                                          box[90,26,53.5,21] -> x 270..431 y 78.0..141.0 (12.0%)
-TOP top_left   level seal star                                box[66.5,29,14,14.5] -> x 200..242 y 87.0..130.5 (11.1%)
-TOP top        clock                                          box[394,21.5,64,30] -> x 1182..1374 y 64.5..154.5 (13.1%)
-TOP top        clock flourish left                            box[362,30.5,24,12] -> x 1086..1158 y 91.5..127.5 (10.8%)
-TOP top        clock flourish right                           box[466,30.5,24,12] -> x 1398..1470 y 91.5..127.5 (10.8%)
-TOP top_right  gold plate                                     box[566,26,81.5,21] -> x 1698..1943 y 78.0..141.0 (12.0%)
-TOP top_right  gold icon                                      box[574.5,28.5,16,16] -> x 1724..1772 y 85.5..133.5 (11.3%)
-TOP top_right  gold                                           box[596,26,43,21] -> x 1788..1917 y 78.0..141.0 (12.0%)
-TOP top_right  kills plate                                    box[655.5,26,81.5,21] -> x 1967..2211 y 78.0..141.0 (12.0%)
-TOP top_right  kills icon                                     box[664,28.5,16,16] -> x 1992..2040 y 85.5..133.5 (11.3%)
-TOP top_right  kills                                          box[685.5,26,43,21] -> x 2057..2186 y 78.0..141.0 (12.0%)
-TOP top_left   weapon slot 1                                  box[59,59,28,28] -> x 177..261 y 177.0..261.0 (22.1%)
-TOP top_left   weapon slot 2                                  box[89,59,28,28] -> x 267..351 y 177.0..261.0 (22.1%)
-TOP top_left   weapon slot 3                                  box[119,59,28,28] -> x 357..441 y 177.0..261.0 (22.1%)
-TOP top_left   weapon slot 4                                  box[149,59,28,28] -> x 447..531 y 177.0..261.0 (22.1%)
-TOP top_left   weapon slot 5                                  box[179,59,28,28] -> x 537..621 y 177.0..261.0 (22.1%)
-TOP top_left   weapon slot 6                                  box[209,59,28,28] -> x 627..711 y 177.0..261.0 (22.1%)
-TOP top_left   relic slot 1                                   box[59,91,28,28] -> x 177..261 y 273.0..357.0 (30.3%)
-TOP top_left   relic slot 2                                   box[89,91,28,28] -> x 267..351 y 273.0..357.0 (30.3%)
-TOP top_left   relic slot 3                                   box[119,91,28,28] -> x 357..441 y 273.0..357.0 (30.3%)
-TOP top_left   relic slot 4                                   box[149,91,28,28] -> x 447..531 y 273.0..357.0 (30.3%)
-TOP top_left   relic slot 5                                   box[179,91,28,28] -> x 537..621 y 273.0..357.0 (30.3%)
-TOP top_left   relic slot 6                                   box[209,91,28,28] -> x 627..711 y 273.0..357.0 (30.3%)
-TOP top        boss health bar                                box[278,78.5,296,16] -> x 834..1722 y 235.5..283.5 (24.0%)
-TOP top        boss name plate                                box[312.5,53.5,227,25] -> x 938..1619 y 160.5..235.5 (20.0%)
-TOP top        boss name                                      box[294,56,264,19.5] -> x 882..1674 y 168.0..226.5 (19.2%)
-TOP top_right  Pause                                          box[745,12,48,48] -> x 2235..2379 y 36.0..180.0 (15.3%), measured for the lead's three asks of 5:31 PM MT (answered by mail at 5:38 PM MT)
+### THE TOP STRIP, measured for the lead's three asks of 5:31 PM MT (answered by mail at 5:38 PM MT)
 
 `hudTop` (RunStart.view.hudTop and the input `view`) is what `src/ui/hud-top.ts` reads: the lowest bottom of the top-pinned pieces of `boss_bar/bar_giant` that are of the row or of the boss's block, slots left out (the manager's ruling of Dec 2, 9:16 PM MT). It moves the camera's clear band: the rules hold the ring inside what is left under it. MEASURED on c22f118b by a walk of the carried layouts through `pinnedRect` in the four windows of config/showcase.json (a test written for the measure and removed; its print is below). Text 100, 125 and 150 give the same strip.
 

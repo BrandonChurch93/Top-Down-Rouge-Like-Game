@@ -2,6 +2,171 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:10 PM MT)
+
+The lead's order of 6:48 PM MT and its yes of 6:50 PM MT. Test and reader only: no layout, no register, no
+picture, no line of src/ touched. Commits on agent/screens-3: 45a1470a6 (the red), 15643a0b9 (the reader),
+4ee529dd2 (the merge of the screens' rev E 45b4e7a35; the sha handed to the screens' agent).
+
+THE COUNT TODAY WAS NOT 25 (said to the lead at 6:49 PM MT before anything was built): 26 names, the 26th
+cap.trigger. MEASURED on 4ee529dd2, main's register, and the same on WORLD 14's (KIT 14's) register:
+141,924 elements name a part.
+
+| | names | what |
+|---|---|---|
+| THE OLD RULE (a row of `parts`; for a state, a part named under the row's `states`) | 26 | 5 parts with no row (1,874 elements), 21 states with no part named |
+| THE NEW RULE (O500) | 5 | 1,772 elements, each listed below with the reader's reason |
+
+THE NAMES LEFT (each stays counted, as ordered: "What fails (1) or (2) stays counted and is listed by name"):
+
+| name | elements | fails | why, and the px (drawn3) |
+|---|---|---|---|
+| slot, filled | 901 | (2) | `no_look`: the styles give `filled` no filter and no effect; the painter lays the plain part; 0 px of 93,636 change |
+| button.disabled, disabled | 783 | (2) | `painted_as`: the row says the picture IS the disabled plate; the painter lays no look on it (paint.ts `look`); 0 px of 143,916 change |
+| button.tool.spent, disabled | 48 | (2) | `painted_as`: the by_code row says the same; the drawer by code lays no look; 0 px of 153,174 change. NEW BY NAME: the old count read no state of a part with no row. The part itself is drawn by code (33,363 px) |
+| button.disabled.run970, disabled | 24 | (2) | `painted_as`, as button.disabled; 0 px of 324,864 change |
+| cap.trigger | 16 | (1) | `no_row`: no row of `parts`, none of `by_code`, no drawer; 0 px painted. The screens' own to settle (its 8 not-approved remap layouts), the lead's line of 6:50 PM MT, sent to the screens' agent at 6:53 PM MT |
+
+THE 22 THAT COUNT AS DRAWN NOW, each seen by the painter's draw calls (the test) and by pixels (the tool):
+bar.fill.red, bar.fill.cyan, bar.fill.gold, button.tool.spent by code (15,756, 23,760, 19,176 and 33,363 px
+painted in the first box a layout gives each); and 18 states by a look: button.iconbox.pause dimmed (5,495 px
+changed), key.square empty (1,833), path.dash ahead (220), plate.row selected (43,856), button.dock locked
+(23,857), slot ready (10,816), plaque.land selected (41,118), card.frame.default selected (67,887),
+button.small.gold armed (15,259), field.text error (37,963), panel.gold disabled (175,995), plate.row disabled
+(27,328), button.small.gold selected (38,623), cap.round listening (4,024), card.frame.default held (215,733),
+key.square listening (3,805), card.frame.gold selected (46,372), button.iron locked (23,787).
+
+WHAT IS BUILT
+- `tests/ui/fit/drawn.ts`, THE READER: of a part in a state in a box, how the painter draws it, from what the
+  painter reads (`lay`, `rowOf`, `codeOf`, `rampBands`, `dashesOf`, `stateLook`, PAINTED_DEAD), in the painter's
+  order. (1) a part with no row is drawn by code where `by_code` holds a row of a kind with a drawer (ramp,
+  dashed, glyph) and the drawer has paint for the box. (2) a styles' own state is drawn where the painter lays
+  a look that is not the plain part: a matrix that moves a colour, or a glow with alpha that lies beside the
+  part's picture (a blur or a step aside). Each no has a reason (the file's head lists them).
+- `tests/ui/kit_lacking.test.ts`: three tests. The count by both rules, always printed in two lines with the
+  names left (the tables with PRINT_LACKING=1); still a report, no red on a count. Then the reader HELD TO THE
+  PAINTER: for each of the 5 parts with no row, and each of the 21 states and the one state of a by_code part,
+  a carried file that names it is composed as the app composes it and laid by src/ui/paint.ts in node (a list
+  moved a window's height at a time where the part lies under its foot: cap.trigger does in all 8 files), and
+  the draw calls are read: for (1) the fills and strokes with ink on the drawing the painter names with the
+  part; for (2) the holders and glow copies the painter lays for the state, less those it lays for the same
+  file with that state taken off. The reader's yes must be the painter's yes, and its no the painter's no.
+- `tests/ui/stills/drawn3.mjs` with `drawn3.entry.ts`, THE PIXELS (a look tool, not a test: node has no canvas
+  and the repo no decoder): the committed kit's own pictures in a browser, each name laid alone by the painter,
+  the canvas read; a part against the empty canvas, a state against the same part plain. Ends with 1 where the
+  reader and the pixels disagree.
+- `tests/ui/fit/patience.ts`: three rows (984, 594, 1,457 ms, the greatest of three runs with two and three
+  busy loops beside them, 7:02 to 7:03 PM MT); the typed 120_000 of this test is gone.
+
+RED FIRST (MEASURED 6:59 PM MT, commit 45a1470a6: the test with the new rule and a reader that says nothing is
+drawn): 3 failed of 3. "bar.fill.cyan in banish_confirm/banish_carried_computer.json: the painter lays 5 fills
+and strokes with ink on a drawing named bar.fill.cyan; the reader says no_reader"; "button.iconbox.pause |
+dimmed in banish_confirm/banish_carried_computer.json: the painter lays 1 things for the state that it does not
+lay for the plain part; the reader says no_reader".
+RED CONTROLS on the finished reader (MEASURED 7:01 PM MT, each a one-line change, none committed): the reader
+made to call cap.trigger drawn by code: red ("the painter lays 0 fills and strokes with ink"); made to call
+slot filled drawn: red ("the painter lays 0 things for the state"); made to forget that a matrix moves a
+colour: red (button.iconbox.pause dimmed, "the painter lays 1 things"). One control stays green and is said
+here: with the row's `painted_as` unread the count does not move, because compose.ts PAINTED_DEAD names the
+same two plates.
+
+MEASURED
+- On 4ee529dd2 with main's register, 7:04:16 to 7:07:23 PM MT, niced: tsc --noEmit no output; the quick list
+  150 files passed, 0 failed; 1,709 tests: 1,707 passed, 2 skipped; build 0 (3,425 files, 94,835,502 bytes);
+  hostcheck PASS. kit_lacking 3 of 3. drawn3: 27 looked at, the reader and the pixels disagree on 0, page
+  faults 0, pictures not loaded 0.
+- On a scratch never pushed, 4ee529dd2 with public/assets/ui/kit of the sheets' painter's newest (origin/
+  agent/world-sheets 44d7963da; the same kit folder as 97f43fcb9, WORLD 14 with KIT 14), 7:07 PM MT on:
+  kit_lacking 3 of 3 with the same two lines (26 before, the same 5 left); drawn3 the same 27 lines to the
+  px, disagree 0. tests/ui there, 7:08:14 to 7:10:05 PM MT, niced: 103 files passed, 0
+  failed; 1,167 tests: 1,165 passed, 2 skipped.
+- NOT RUN: a whole `npm test`.
+
+STATED, NOT MEASURED
+- The px are counted in the first box a carried layout gives each name, on the wide window's pt, alone on a
+  dark canvas with 96 px of room: not on each of the 141,924 elements, and not on a composed screen. The test
+  reads draw calls on one carried file a name; the count itself asks the reader of every element in its own box.
+- MY READING of "the styles name that state for that part": the styles' states are one list for every part
+  (src/data/ui/styles.json `states` names no part). Which part bears a state is the layout's to say; whether
+  the part takes the look is the painter's (`painted_as`, PAINTED_DEAD, a picture of its own).
+- A bar's fill with no box of its own (659 elements: bar.fill.cyan 647, bar.fill.red 12) lies in its track's
+  well: the count asks the reader of it in a box of one unit, which says only that it has a box.
+
+PICKS: none.
+
+QUESTIONS, each with my pick
+1. The three `painted_as` names (855 elements) fail (2) by the letter: no px changes against the plain part,
+   because the plain part IS the state's picture (the register says so on the row). MY PICK: they stay counted
+   and listed, as ordered, until the lead says a row's `painted_as` counts as the state's picture; then it is
+   one line of the reader and the count is 2.
+2. slot, filled (901): the styles name the state and give it nothing to draw. MY PICK: stays counted; whether
+   a filled slot should look other than an empty one is the record's and the manager's, not the count's.
+
+## KIT 14'S REGISTER: GREEN ON THE SCREENS' REV D2; D2 MERGED (Dec 3, 2026, 6:21 PM MT)
+
+No file of mine changed; no rev. The lead's ask of 6:12 PM MT (one measure by 6:35 PM), answered at 6:14 PM MT to
+the lead and the sheets' painter.
+
+- MEASURED on a scratch never pushed: the screens' rev D2 3b2b07e3 (holds my cure 3a7403536) with
+  public/assets/ui/kit of the sheets' painter's 97f43fcb9 laid over it (WORLD 14's kit). Its register, read: 9
+  rows name a band (card.frame.dark, .default, .evolved, .gold, panel.frame, panel.parchment.frame, tooltip, and
+  the record's plaque.land and plate.row), each with KIT 13's numbers; box.block, button.iconbox,
+  button.iconbox.pause, field.text, panel.gold, plate.lesson and plate.notice name none; no other row differs from
+  WORLD 13 rev 2's register.
+  - 6:12 to 6:13 PM MT, `npx vitest run tests/ui/own-words.test.ts tests/ui/binders tests/ui/paint-kit.test.ts`,
+    niced: 55 files passed, 0 failed; 673 tests passed. own-words 47 of 47; codex_bestiary.test.ts 33 of 33 (THE
+    PANEL GROWS on the kit's own row: panel 326 to 331, padding left 16.5, ink 2.35 clear, gap 14 to 9).
+  - 6:13:50 to 6:16:50 PM MT, the whole quick list there: 148 files passed, 0 failed; 1,690 tests: 1,688 passed,
+    2 skipped.
+- D2 merged into agent/screens-3 (9bb97512c, no conflict). MEASURED on it with main's register, 6:17:05 to 6:20:06
+  PM MT, niced: tsc --noEmit no output; 148 files passed, 0 failed; 1,688 passed, 2 skipped; build 0 (3,425
+  files, 94,833,133 bytes); hostcheck PASS. NOT RUN: a whole `npm test`.
+- MY RULE from 5:52 PM MT (now every screens helper's, the lead): a rev that reads the register is run on the
+  newest kit's register too, by the kit's folder of the sheets' painter's newest sha laid over a scratch.
+
+## A RED OF MINE CURED: THE PANE THAT GROWS WITH ITS PANEL, IN own-words (Dec 3, 2026, 5:52 PM MT)
+
+Commit 3a7403536 on df0182a0f: tests/ui/own-words.test.ts alone, no line of the binder (the lead, 5:46 PM MT).
+
+- THE RED (found by the sheets' painter, measured by the lead in t35's own tree and by the kit's painter): on a
+  register whose row names the band as drawn (KIT 13, in WORLD 13 rev 2 06ba4ccb), tests/ui/own-words.test.ts
+  1 failed, 46 passed: "the Bestiary's entry in ipad ... the pane keeps its box", enemy_la1_brigand_quarrelmaster
+  ipad 1, the pane [653, 282, 347, 446] where the file has [658, 282, 342, 446].
+- THE CAUSE: THE PANEL GROWS (the lead's ruling of 3:44 PM MT (b), built at 92ae85d98) meeting my own test's older
+  line that every pane keeps its composed box. I mended codex_bestiary.test.ts for both states then and missed
+  this walk. MY FAULT, and why my whole run did not show it: it ran on main's register, which names no band; I
+  held the grown state only by a fixture in the Bestiary's own test. NOT box.block: MEASURED on a scratch with the
+  7 rows whose band is not read off a picture stripped of `band_pt` (what KIT 14 was to be), the same red; the
+  entry's panel wears panel.frame, band 13.92 13.92 14.21 13.63.
+- THE CURE: in a place of codex_owed.json `codex_bestiary_reached` (the three iPad places of BRIGAND QUARRELMASTER)
+  a pane keeps its far edge, its top and its height and is no narrower; everywhere else it keeps its box.
+- 1. WHERE THE EXACT BOX IS HELD (the lead: 'no narrower' alone would pass any growth):
+  tests/ui/binders/codex_bestiary.test.ts, "THE PANEL GROWS: on a register whose row names the band as drawn...":
+  l.378 the panel is wider by exactly twice what a side lacks (the lack from the register's band by `frameIn`, the
+  file's pad and the word's measure; nothing typed); l.381 the pane's far edge is the file's; l.382 its near edge
+  moved by exactly as much; l.404 the whole page equals the committed lay (so the pane's top and height). It runs
+  on the committed register with the fixture's row laid over it, and where the committed register names the band
+  (l.345 to l.348) the two must agree to a tenth.
+- 2. RED CONTROLS, MEASURED on a scratch never pushed (3a7403536's tests, WORLD 13 rev 2's kit laid over):
+  - the panel does not grow (the binder's call of `reachHead` without `towardGrid`): codex_bestiary.test.ts 2
+    failed: "OWED..." (the list of places that reached: [] where the list names 3) and "THE PANEL GROWS..."
+    (the head 286 wide, not wider than the 286 composed).
+  - the panel grows by a half unit more a side (own-words.ts l.338): codex_bestiary.test.ts "THE PANEL GROWS..."
+    l.378 "expected 6 to be 5", and own-words.test.ts "where the padding left would pass the bound the panel
+    grows by what lacks on both sides...".
+- 3. THE TWO REGISTERS AFTER THE COMMIT, MEASURED:
+  - main's register (no band), my clone on 3a7403536, the quick list 5:48:06 to 5:50:54 PM MT, niced: tsc
+    --noEmit no output; 147 files passed, 0 failed; 1,659 tests: 1,657 passed, 0 failed, 2 skipped (in it
+    own-words 47 of 47, codex_bestiary 33 of 33); build 0 (3,338 files, 93,666,185 bytes); hostcheck PASS.
+  - WORLD 13 rev 2's kit (public/assets/ui/kit of 06ba4ccb laid over 3a7403536 on a scratch never pushed), 5:51
+    PM MT: own-words 47 of 47, codex_bestiary 33 of 33, 0 failed. PRINTED there, on the kit's own row: panel 326
+    to 331, the padding left 16.5, the ink 2.35 clear of the band, the gap to the grid 14 to 9.
+  - Before the commit, the same scratch with the mended test on df0182a0f, the whole quick list, 5:37:29 to
+    5:40:17 PM MT: 147 files passed, 0 failed; 1,657 passed, 2 skipped.
+  - NOT RUN: a whole `npm test` on 3a7403536 (one test file over df0182a0f, whose code is 72a60d68e's and main's).
+- STILL TRUE AND NOT CURED HERE: the gap between the grown pane and the grid's panel on the iPad is 9 where the
+  file has 14 (the PICK of 92ae85d98: `S.pad_s` or more); Brandon has not seen the grown panel.
+
 ## MAIN fc03d98d (T34 LANDED) AND THE SCREENS' REV B 0d2ba88c MERGED; O769 ANSWERED (Dec 3, 2026, 5:24 PM MT)
 
 No file of mine changed, so no rev is mailed (the lead, 7:30 AM MT). Merges 216486871 (origin/main fc03d98d, no
