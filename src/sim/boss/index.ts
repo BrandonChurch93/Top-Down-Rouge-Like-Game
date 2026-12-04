@@ -3255,14 +3255,6 @@ function roleFor(state: State, ctx: Ctx, fight: BossFight): Role | null {
 }
 
 /**
- * A role's word of its own body, asked of the roles' builder for role.ts (the mail of Dec 4, 2026, 2:37 PM
- * MT) and read here through this stand-in until the Role holds it: true while the plan calls that body
- * invulnerable (boss-cards/LA4-scorched-wastes.md l.187, the Gold-Thief's dive: "invulnerable while
- * submerged"). Left out, or false: the body can be hurt.
- */
-type Shut = (state: State, ctx: Ctx, fight: BossFight, body: Enemy) => boolean;
-
-/**
  * Whether a tick of a status pays on a body of the boss's that is NO TARGET (the manager's BUILD-57, point 3,
  * work/manager/BUILD-57.md: "A TICK OF A BLEED OR A BURN PAYS ON A BODY WHEREVER THE PLAN DOES NOT CALL THAT
  * BODY INVULNERABLE, UNHITTABLE OR GONE. A body the player cannot aim at is not by that a body that cannot be
@@ -3279,8 +3271,10 @@ type Shut = (state: State, ctx: Ctx, fight: BossFight, body: Enemy) => boolean;
  */
 function tickPays(state: State, ctx: Ctx, fight: BossFight | null, enemy: Enemy): boolean {
   if (!fight || fight.stage !== 'fight' || enemy.id !== fight.enemyId) return false;
-  const shut = (roleFor(state, ctx, fight) as { shut?: Shut } | null)?.shut;
-  return shut === undefined || !shut(state, ctx, fight, enemy);
+  // The role's own word of its body (role.ts, `shut`): true while the plan calls that body invulnerable
+  // (boss-cards/LA4-scorched-wastes.md l.187, the Gold-Thief's dive: "invulnerable while submerged"). Left
+  // out, or false: the body can be hurt.
+  return roleFor(state, ctx, fight)?.shut?.(state, ctx, fight, enemy) !== true;
 }
 
 /** The parts of this fight's boss that stand on the field (role.ts, isPart). */
