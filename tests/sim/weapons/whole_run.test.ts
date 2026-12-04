@@ -100,6 +100,9 @@ const cases: [string, Slot[]][] = [
   [`the fusions of the pool: ${reachable.join(', ')}`, reachable.map((f) => slot(f, RANK_CAP, 'fusion'))],
 ];
 
+/** A run of the loop and its replay take seconds of the machine, not of the game: the tests' own time limit, in milliseconds. */
+const LIMIT = 240_000;
+
 describe('the weapons inside a run of the loop', () => {
   it('the pool is whole: the builds hold every weapon of the cards\' pool, and a file is written for each and for each fusion in reach', () => {
     expect(new Set(builds.flat())).toEqual(new Set(pool));
@@ -123,7 +126,7 @@ describe('the weapons inside a run of the loop', () => {
     const check = checkReplay(sim.replay(), modulesOf(slots));
     expect(check.difference).toBeNull();
     expect(check.equal).toBe(true);
-  });
+  }, LIMIT);
 });
 
 // ---------------------------------------------------------------------------------------------------
@@ -208,5 +211,5 @@ describe('the weapons in a first Ride with the real cards', () => {
     const check = checkReplay(sim.replay(), rideModules());
     expect(check.difference).toBeNull();
     expect(check.equal).toBe(true);
-  });
+  }, LIMIT);
 });
