@@ -36,6 +36,16 @@ export type PromptAnswer =
 export type InputBody =
   /** Steering, logged when it changes: the tilt and direction after the device's own settings. */
   | { type: 'steer'; x: number; y: number }
+  /**
+   * R101 (kit/REQUESTS.md; GAME-PLAN-systems.md l.93, D4; GAME-PLAN-settings.md l.49, l.51, l.279): a facing
+   * side the player tells with the mouse (`mouse_control_mode` = `face`) or the controller's right stick
+   * (`right_stick_facing`), logged when it changes, as `steer`: `side` 1 is right and -1 is left, as
+   * rider.facing. An input with no `side` takes the told side away (the stick let go, the mode turned off,
+   * the pointer gone): absent is the one way to say none. Which side a pointer or a stick tells, after the
+   * device's own settings and its dead zone, is the page's; the page sends it only while one of the two
+   * options is on. The rules read no option for it. The loop stores it in state.rider.faceTold.
+   */
+  | { type: 'face'; side?: 1 | -1 }
   /** A card picked by its visible position, from 0. */
   | { type: 'pick'; position: number }
   | { type: 'reroll' }
@@ -89,4 +99,4 @@ export type InputEvent = InputBody & { tick: Tick };
 export type InputType = InputEvent['type'];
 
 /** The inputs a world tick takes (step 1). All others are taken at the gate (step 0). */
-export const WORLD_INPUTS = ['steer', 'view'] as const satisfies readonly InputType[];
+export const WORLD_INPUTS = ['steer', 'view', 'face'] as const satisfies readonly InputType[];

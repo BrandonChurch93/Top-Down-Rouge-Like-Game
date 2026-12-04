@@ -6,7 +6,7 @@
 // The loop holds nothing of the run outside the state but the record of the inputs: the state, the start and
 // the inputs are the whole run.
 import {
-  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setOptions, setViewBase,
+  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setFaceTold, setOptions, setViewBase,
 } from '../contract/index';
 import type {
   CapRow, CapRowName, Checkpoint, CheckpointWhy, InputBody, InputEvent, Modules, Overlay, ReplayFile, RunStart, SimData,
@@ -181,6 +181,11 @@ class Loop implements Sim {
       // no world step.
       case 'steer':
         modules.rider.steer(state, ctx, input);
+        return;
+      case 'face':
+        // R101: a told facing side and its taking away are stored at once, under a closed gate too, as the
+        // stick is. The loop writes the key itself; the rider's step 5 holds the side (R102).
+        setFaceTold(state, input.side);
         return;
       case 'view':
         // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w

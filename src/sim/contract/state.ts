@@ -103,6 +103,15 @@ export function hudOverGround(state: State): HudRect[] {
 }
 
 /**
+ * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
+ * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
+ */
+export function setFaceTold(state: State, side?: 1 | -1): void {
+  if (side === undefined) delete state.rider.faceTold;
+  else state.rider.faceTold = side;
+}
+
+/**
  * R96 (types.ts, ViewSize.hudTray): the foot of what hangs from the window's top over the field, in L at
  * 1.00x, measured from the window's top: the tray's foot where the window has a tray that hangs lower than
  * its top strip, else the strip's foot (base.hudTop; 0 with no strip). It reads state.view.base alone (the

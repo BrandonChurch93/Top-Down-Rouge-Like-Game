@@ -355,6 +355,18 @@ export interface Rider {
   vel: Vec;
   /** 1 facing right, -1 facing left. A run starts facing right. */
   facing: 1 | -1;
+  /**
+   * R101 (kit/REQUESTS.md; game-plan/GAME-PLAN-systems.md l.93, D4: "on a computer or controller, the mouse
+   * or right stick sets the facing for forward weapons only ... When the right stick is let go, facing
+   * follows the riding direction again"; GAME-PLAN-settings.md l.49 `mouse_control_mode` = `face`, l.51
+   * `right_stick_facing`): the facing side the player's last input `face` told, 1 right and -1 left as
+   * `facing`; the key is absent where none is told (a run that never tells holds none, and is hashed as
+   * before the word). Written by the loop alone, at once, under a closed gate too (setFaceTold of state.ts).
+   * R102, the rider's: its step 5 sets `facing` to this side where it stands, and to the riding direction
+   * as before where it is absent. `facing` stays the one facing every reader reads: no reader but the
+   * rider's step reads this key.
+   */
+  faceTold?: 1 | -1;
   /** The steering of the last `steer` input, on the grid of STEER_GRID. */
   steer: Vec;
   hp: number;

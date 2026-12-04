@@ -836,3 +836,14 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 - Optional; absent is 0. The stub holds none.
 - Held by `tests/sim/contract/enemies-promised.test.ts` (3 tests; red first by tsc: 5 lines with no such word). The clauses of the count itself (the tell, the birth, the drop) are the enemies' to hold, on their own casts; the director's two caps are the director's.
 - Who does what: the enemies fill it; the director moves its stand-in to it, red first, once the word is on a main.
+
+### A told facing side: the input `face`, `Rider.faceTold` (Dec 4, 2026, 11:49 AM MT; R101, the lead's order of 9:56 AM MT; the screens' builder's yes of 11:39 AM MT to the shape and the names)
+
+`game-plan/GAME-PLAN-systems.md` l.93 (D4): "Option, off by default: on a computer or controller, the mouse or right stick sets the facing for forward weapons only. Everything else still aims itself. When the right stick is let go, facing follows the riding direction again." The settings are `mouse_control_mode` = `face` and `right_stick_facing` (`GAME-PLAN-settings.md` l.49, l.51, l.279). Both ride ONE input.
+
+- `{ type: 'face'; side?: 1 | -1 }` (`inputs.ts`): 1 right, -1 left, as `rider.facing`. No `side` takes the told side away; absent is the one way to say none. Logged when it changes, as `steer`. A world input (`WORLD_INPUTS`), stored at once under a closed gate too.
+- `state.rider.faceTold?: 1 | -1` (`types.ts`): written by the loop alone (`setFaceTold` of `state.ts`); the key is absent where none is told. No new call of the `RiderModule`.
+- The hash: a ride that never tells holds no key, so no hash of a ride made before the word moves; a ride made anew carries the side in its log and, while one stands, in its state.
+- R102, the rider's: step 5 sets `rider.facing` to `faceTold` where it stands, and to the riding direction as before where it is absent. `rider.facing` stays the one facing every reader reads.
+- The page's (the screens'): which side a pointer or a stick tells, after the device's own settings and its dead zone; it sends `face` only while one of the two options is on, and the taking away when it goes off. The rules read no option for it; that one mouse never has two jobs (D4) stays the settings'.
+- Held by `tests/sim/loop/face.test.ts` (7 tests; red first by tsc: 19 lines with no such word).
