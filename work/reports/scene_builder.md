@@ -3,6 +3,94 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 39 (R85), SCENE 40 (R87) and their whole run (written Dec 4, 5:18 AM MT by my clock)
+
+THE TWO REVS, each over the t39 candidate 59d588e7f7697ee6839e883f8090eee17d34c042 (so each sha carries SCENE 33
+to 38 too): SCENE 39 (R85) 3f56efe8a55c3f7341399ec03d1ec128cf2edee6; SCENE 40 (R87)
+6ea7523e2243c78e4008d4cd04db649aae3a7fad, over SCENE 39. The commit over them holds this file alone.
+
+MEASURED, THE WHOLE RUN ON 6ea7523e (my clone, real node_modules, started 4:52:09 AM MT, ended by 5:15 AM, ALONE:
+I waited on it and ran nothing beside it; two mails were written meanwhile): `nice -n 15 npm test >
+/tmp/whole40.log`, exit 0: plan-values check passed, tsc 0, vitest 870 files passed of 870; 12,888 passed,
+0 failed, 6 expected fail, 52 skipped, 9 todo (12,955); 1,399.93 s. `nice -n 15 npm run build` after it, alone:
+exit 0 (dist/ 3,493 files, 100,187,504 B; 0 paths not relative; 0 outside addresses that could be loaded).
+tests/world/kit/ui_kit.icon.test.ts did not red in it.
+WHICH MAIN: the union is with main 20f1bbd537436b05142e0382ac900c2ad0f3337e. Main has since gone to
+ad9e467ebd81f05cdcab41c0110fb45e270e72f2; MEASURED `git diff --name-only 20f1bbd5 origin/main`: 12 files, all
+under kit/ and work/ (0 outside them); MEASURED by search: no test opens one of the twelve (tests/sim/contract/
+steps.test.ts opens work/PHASE-1-MAP.md, which did not move). I did not merge it and did not run again: the
+handed sha is the one the run was made on. NOT MEASURED: a whole run on the union with ad9e467e.
+
+PICKS, MEASURED (`node tools/picks.mjs`, the scene's rows of work/PICKS.md counted, the file put back): 108
+(105 before): model.ts (the ring's place among the floor paint), table.ts (the ring's form is no case of the
+stand-ins), in-mark.ts (the paint beside a cut sector's sides).
+
+### SCENE 39, R85: the ring of the knight's safety is an item of its own (3f56efe8a55c3f7341399ec03d1ec128cf2edee6)
+
+THE ORDER: kit/REQUESTS.md R85 (the lead, 3:45 AM): the knight's item is drawn once, over the bodies; the ring
+of his safety after a revive is an item of kind `rider` of its own, listed with the floor paint, under every
+body. The contract's word (A, R86): `RiderItemForm = '' | 'safetyRing'`, on agent/contract-knight
+bc45d6bae098f685f77fccaa7fefab58ec541be4, not on main yet.
+WHAT IT HOLDS:
+- kinds.ts: `RIDER_FORM = { own: '', safetyRing: 'safetyRing' }` and `isKnight(it)` (kind rider and not the
+  ring's form). STAND-IN: the two words are typed in kinds.ts until `RiderItemForm` is on main; then RIDER_FORM
+  is held to it by type.
+- model.ts: `riderWord(state)`, one judge for both items ('down' when the run ended by his death, else 'risen'
+  while rider.reviveSafetyUntil is not 0). The ring's item is made right after the floor paint (reviveFloor) and
+  before the loose things, only while that word is 'risen'; it carries the knight's x, y, size, size2, facing,
+  flags, state, stateSince and until. PICK: its place inside the floor paint (right over the revive's paint).
+- table.ts: the scene's own stand-in table lays nothing for the ring's form (the painter draws it); casesOf
+  ('rider') stays the knight's one case. PICK: the form is no case of the stand-ins, because it holds no
+  stand-in id (adding it broke seam.test.ts "keeps standIns() true").
+- 22 readers in 14 test files find the knight by `isKnight` and no longer by `kind === 'rider'` alone
+  (flashing.test.ts l.115 and seam-rider.test.ts l.182 left as they were on purpose: they want every rider item).
+- NEW tests/scenes/level/safety-ring.test.ts (6 tests, RING_TEST_MS 60,000, read from no clock).
+MEASURED red first: safety-ring.test.ts 5 failed, 1 passed before the model's lines; after them the scene's
+folder, tests/no-clock.test.ts, tests/world/rider and tests/world/effects: 85 files of 85, 693 passed, 0 failed
+(out/work/scene/limits/level7.json); tsc 0.
+WHAT IT NEEDS TO BE DRAWN RIGHT: the knight's painter's rev (agent/world-rider-21
+dc25f500b29a5b366632e050e0d05ccae521fb93, STATED by its mail of 5:06 AM: the ring's form painted apart, the
+knight once; LOOKED AT by it on a union with 3f56efe8). WITHOUT that rev the knight's painter, which answers
+any form of kind rider, draws the knight a second time under the bodies while he is risen. NOT MEASURED by me:
+no still of the two revs together.
+A LIST ANOTHER PART READS: none new. tests/world/rider has five readers of `kind === 'rider'`: told to the
+knight's painter (mail of 4:47 AM); it takes the ring by its own constant.
+
+### SCENE 40, R87: inMark answers by the mark as painted (6ea7523e2243c78e4008d4cd04db649aae3a7fad)
+
+THE ORDER: kit/REQUESTS.md R87 (the lead, 4:18 AM): for a danger mark, the card's shape grown outward by
+mark_paint_outset_L on every side, a true offset with round corners (game-plan/BALANCE-feel.md l.189); the
+missile's half (shot_clear_radius_L) as it was.
+WHAT IT HOLDS: in-mark.ts `markOutsetL()` (settingNumber('mark_paint_outset_L')) and `inPaintedMark(it, x, y,
+outset?)`: the distance from the point to the card's shape is at most the outset. Circle, ring, sector and
+capsule by the card; a square-ended lane where the marks' painter draws one (FUNCTIONS CALLED, not copied:
+`squareEnded` of src/world/marks/paint and `paintNumbers().squareLanes` of src/world/marks/numbers); the
+rectangle is the row's own when size2 is over 0, else the one that holds the capsule; a hole (R81) is shrunk by
+the outset; a cut mark (`inCutGrown`): a piece that reaches the card's rim reaches the painted rim. `inMark`
+answers by it. `inHazardItem` is as it was (the rules' own touch, not the paint).
+PICK (in-mark.ts l.149): the paint beside a cut sector's two sides is not counted (the plan says the paint is
+clipped after it is grown and names no way). STATED: the marks' painter does not read `cut` today.
+NOT CALLED: the marks' painter has no function that answers "is this point in the paint"; it strokes a path.
+The outset is read from the setting both sides read. NEED, if the two are to be one: such a function of the
+marks' painter (src/world/marks), which is not mine.
+MEASURED red first: tests/scenes/level/in-mark.test.ts 2 failed before; 8 passed after. The judge in the test
+is the rules' `shapeTouchesRider(paintedShape, p, p, outset)`. Then the scene's folder, no-clock, world/rider,
+world/effects, world/marks and tests/sim/integration/box-readers.test.ts: 95 files of 95, 1,072 passed, 0
+failed (out/work/scene/limits/level8.json); tsc 0.
+SENT: the sha to the effects' painter (4:52 AM), for effect_in_mark_alpha.
+
+### NOT DONE (in the lead's order)
+- R88 (a listed weapon's pictures at effect_in_mark_alpha, to the pixel): the line to the lead comes first (how,
+  the memory, the frame's cost MEASURED on my bed); nothing built.
+- The enemy's turn hold over DV35 37eecbdbc187af960e3f4ea46a03d6daebf39702 (O918).
+- Addendum 019's field stills (O1038): waits on the capture's replay files and steps.
+- The gate's trial items (wall-clip.ts l.95, its two test lines); BossFight.openIds; O722; O865; O922; O959.
+
+### ANSWERED: the effects' painter's question of 5:11 AM
+Its stills of replays/la1-1-none-seed-0.json differ between its a843c543 and the same with 99baba95 in 0 to
+840 px near the knight's feet. STATED from the code (not measured on its stills): SCENE 35 ae70074c alone; a
+take's rings are listed right before the knight where they were over him (the lead's ruling of 2:15 AM).
+
 ## SCENE 37 (R84), SCENE 38 (R81), the merge of the landed main and the whole run for t39 (written Dec 4, 4:37 AM MT by my clock)
 
 THE CANDIDATE FOR T39: agent/scene-32 59d588e7f7697ee6839e883f8090eee17d34c042, the merge of main
