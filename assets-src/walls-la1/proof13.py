@@ -243,7 +243,7 @@ def main():
         ('MEASURED ON THE DRAWN PICTURES, before this sheet was written', f"(1) each gate barred and unbarred: NOT equal pixel for pixel, on both floors in both windows (8 pairs). (2) the ring with its gates and the ring alone: not equal (16 pairs). "
          f"(3) THE CLEAR WAY, read on each unbarred still as the px between the two posts along the wall's inner face: {said}. (4) the bars counted on the still: {look['bars']['count']} barred, 0 unbarred, every gate. "
          f"(5) THE STAND-IN RUNNER read back from the picture (the px that differ from the same still without it): {boss['drawnL']} L wide in each window's px; at the gate's middle it leaves at least {free_mid} px free to each post; "
-         f"{SWEEP_L['medium']} L to the side (the bottom gates) at least {free} px: no px of it past a post's inner face."),
+         f"{SWEEP_L['medium']} L to the side (the bottom gates) {free} px are left to the nearer post at the least: no px of it past a post's inner face."),
         ('THE TREE AND THE PROOF', f"{tree} ({tree_words}). NOT IN THE GAME and on no dev page: no row of the scene hands a ring's gates to a painter yet (the contract holds them: BossRing.gates), so this is the painter's own code run by a tool "
          "(tests/world/floors/dev/ring-gate.ts), its parts read as true shapes, nine places a px, and laid on the floors by this script. No ride, no replay, no tick: nothing of a gate moves."),
         ('THE MARGINS AND THE SIZES', f"each close panel is at 100 percent of its window (wide 80 px to 1 L, upright phone 96.442), {cut_l[0]:.1f} L by {cut_l[1]:.1f} L. The ticks in the left margin: the wall's inner face (the ring's radius, {ring_l:g} L) and its outer edge (the band, {band_l} L). "
