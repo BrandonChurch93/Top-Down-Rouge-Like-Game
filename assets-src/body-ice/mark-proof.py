@@ -45,7 +45,7 @@ LP = module('lays_proof', 'lays-proof.py')
 S, P = LP.S, LP.P
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'icemark')
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - Ice of a Freeze over a danger mark, the cluster gives way and the wash stands whole (as built, the wash at half, the row kept whole, the fallback, every cluster), twelve held Boar Raiders half over a lane in its tell"
+STEM = "Dusk Knight - Ice of a Freeze over a danger mark, no cluster and the wash whole (as built, wash at half, row kept, fallback, every cluster), twelve held Boar Raiders half over a lane in its tell"
 # what the measure stands on: a change of any of these after the measure makes its test red
 SOURCES = ['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts', 'assets-src/body-ice/pieces/index.json', 'assets-src/body-ice/part.json']
 NAMES = {
