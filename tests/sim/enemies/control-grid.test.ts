@@ -3,6 +3,9 @@
 // travelling strike, recovery, under ground, in the air, untargetable) at least once in a test that steps
 // the real loop, on made cases, land 1's behaviours first".
 //
+// THE LANDS: every land of the catalogue, land 1 first, each behaviour of a land's roster that is no elite
+// by its class, on the land's first level (so the land's own rule rides with its carriers).
+//
 // THE BED is the real loop (createSim, sim.step) with the real enemies and a stub for every other module:
 // a rider that stands where the run starts him, one body of the behaviour beside him, no director. THE
 // CELLS ARE FOUND, not typed: an untouched ride of each behaviour (the twin) is read step by step, and each
@@ -19,7 +22,8 @@
 //  - push, pull (l.100 to l.112): the class's share of the asked distance while it moves and in its
 //    recovery ("Full requested distance"; "0.50 x requested distance" on a Heavy regular); in a tell or a
 //    strike that share or none ("an enemy card may only lower it for a pose", l.112); "Use the listed inward
-//    direction for a pulling snare"; a push moves no clock.
+//    direction for a pulling snare"; a push moves no clock. Under the soil a Burrower takes none (the
+//    lead's ruling of Dec 4, 2026, 8:21 AM MT).
 //  - Freeze (l.96, LR80): "its body and all its clocks stop. Its danger marks stay as they are and stop
 //    filling. At the thaw the body, clocks and marks resume from the same point."
 //  - slow (l.110): speed lost on the way it walks; "No slow shortens an attack warning or changes its aim or
@@ -29,7 +33,7 @@
 // Every number here is the data's, the state's or one the test itself hands in and reads back.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { firstRideStart, stubModules } from '../../../src/sim/contract/index';
+import { firstRideStart, levelId, stubModules } from '../../../src/sim/contract/index';
 import type { AnyShape, DataId, Enemy, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, enemies, planNumber } from '../../../src/sim/enemies/index';
 import { createSim } from '../../../src/sim/loop/index';
@@ -43,8 +47,14 @@ const ROUND = 1e-9;
 const SEED = 1;
 /** The length of a made ride, in seconds of the loop: the test's own span, no number of the game. */
 const RIDE_S = 16;
-/** The lands the grid rides: land 1's behaviours first (the order of BUILD-53 point 7 (e)). */
-const LANDS = ['LA1'];
+/** The level of a land a made ride stands on: its first. */
+const FIRST = 1;
+
+/** The loop on a land's first level with the real enemies and a stub for every other module. */
+const loop = (land: number): Sim => createSim({ ...firstRideStart(), level: levelId({ land, level: FIRST }) }, SEED, 'computer', { ...stubModules(), enemies });
+
+/** The lands the grid rides, in the catalogue's order: land 1's behaviours first (BUILD-53 point 7 (e)). */
+const LANDS: { code: string; number: number }[] = loop(FIRST).data.tables.rosters.map((r) => ({ code: r.code, number: r.number }));
 
 /** The behaviour whose warning and band are its flock's, not a body's (the Crow Sweep): a name of the data. */
 const FLOCK = 'Swarmer (event)';
@@ -61,8 +71,11 @@ interface Frame {
   until: number;
   gone: boolean;
   states: StateName[];
-  /** The body's marks that are not spent: id, phase, the tick it goes live, its shape. */
-  marks: { id: number; phase: string; liveAt: number; endAt: number; shape: AnyShape }[];
+  /**
+   * The body's marks that are not spent: id, phase, the tick it goes live, its shape, and `land`: true for
+   * the effect of a land's rule (Hazard.own.rule names it), which is the land's once it is placed.
+   */
+  marks: { id: number; phase: string; liveAt: number; endAt: number; shape: AnyShape; land: boolean }[];
 }
 
 interface Ride {
@@ -92,7 +105,7 @@ interface Laid {
 const marksOf = (sim: Sim, e: Enemy): Frame['marks'] =>
   sim.state.hazards
     .filter((h) => h.ownerId === e.id && h.owner === 'enemies' && h.phase !== 'spent')
-    .map((h) => ({ id: h.id, phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.parse(JSON.stringify(h.shape)) as AnyShape }));
+    .map((h) => ({ id: h.id, phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, shape: JSON.parse(JSON.stringify(h.shape)) as AnyShape, land: typeof h.own['rule'] === 'string' }));
 
 /** The length of each control, in steps, and its size: the data's. */
 function sizes(sim: Sim): { rootN: number; freezeN: number; slowN: number; graceN: number; loss: number; push: number } {
@@ -107,8 +120,8 @@ function sizes(sim: Sim): { rootN: number; freezeN: number; slowN: number; grace
 }
 
 /** A ride of one body beside a standing rider; `laid` lays one control after one step. */
-function ride(body: DataId, laid: Laid | null): Ride {
-  const sim = createSim(firstRideStart(), SEED, 'computer', { ...stubModules(), enemies });
+function ride(land: number, body: DataId, laid: Laid | null): Ride {
+  const sim = loop(land);
   const { state, ctx } = sim;
   const rider = state.rider.pos;
   // A quarter of the view's width from the rider, along the way he faces: in view, out of touch.
@@ -161,7 +174,7 @@ function ride(body: DataId, laid: Laid | null): Ride {
 
 /** The first body of each behaviour of a land's roster that is no elite by its class, in the roster's order. */
 function behaviours(land: string): { role: string; name: string; body: DataId }[] {
-  const sim = createSim(firstRideStart(), SEED, 'computer', { ...stubModules(), enemies });
+  const sim = loop(FIRST);
   const roster = sim.data.tables.rosters.find((r) => r.code === land)!;
   const out: { role: string; name: string; body: DataId }[] = [];
   for (const b of roster.bodies) {
@@ -175,6 +188,8 @@ function behaviours(land: string): { role: string; name: string; body: DataId }[
 
 interface Cell {
   land: string;
+  /** The land's number: the made ride stands on its first level. */
+  n: number;
   role: string;
   name: string;
   body: DataId;
@@ -185,9 +200,9 @@ interface Cell {
 
 const TWINS = new Map<DataId, Ride>();
 const CELLS: Cell[] = [];
-for (const land of LANDS) {
+for (const { code: land, number: n } of LANDS) {
   for (const b of behaviours(land)) {
-    const twin = ride(b.body, null);
+    const twin = ride(n, b.body, null);
     TWINS.set(b.body, twin);
     for (const state of STATES) {
       // PICK (BALANCE-feel.md l.399, LR91: a body "must wait at least `arrival_grace_s`" after it "crosses onto
@@ -195,11 +210,15 @@ for (const land of LANDS) {
       // this one): the grace is the screen's wait, not a clock of the body, and runs on in a Freeze; a
       // state's stretch is looked for from the grace's end, so no control of the grid lands in it. To undo:
       // look from step 0, and shift Enemy.onScreenTick in the module's standStill.
-      const first = twin.frames.findIndex((f, i) => i >= twin.z.graceN && f.states.includes(state));
+      // Not to be hit and above the soil (a Burrower in the first key of its tell, ENEMIES-behaviours.md
+      // l.468) is the cell of 'untargetable' where a ride shows it: under the soil is a cell of its own.
+      const bare = (f: Frame): boolean => f.states.includes('untargetable') && !f.states.includes('under ground');
+      const shows = state === 'untargetable' && twin.frames.some((f, i) => i >= twin.z.graceN && bare(f)) ? bare : (f: Frame): boolean => f.states.includes(state);
+      const first = twin.frames.findIndex((f, i) => i >= twin.z.graceN && shows(f));
       if (first < 0) continue;
       let last = first;
-      while (last + 1 < twin.frames.length && twin.frames[last + 1]!.states.includes(state)) last += 1;
-      CELLS.push({ land, ...b, state, at: Math.floor((first + last) / 2) });
+      while (last + 1 < twin.frames.length && shows(twin.frames[last + 1]!)) last += 1;
+      CELLS.push({ land, n, ...b, state, at: Math.floor((first + last) / 2) });
     }
   }
 }
@@ -282,7 +301,10 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
       // have ended at (the twin's) lies in no mark the body still has.
       const last = firstNot(twin, at, 'strike');
       const goal = t[(last < 0 ? t.length : last) - 1]!.pos;
-      if (far(goal, g[at]!.pos) > twin.radius && g[at + 1]!.marks.some((m) => holds(m.shape, goal))) out.push('the part of its mark it has not reached still stands');
+      // The mark is the strike's own: a land rule's effect is laid from where the body in fact stopped
+      // (ENEMIES-behaviours.md l.517, "Post-strike effects read the legal endpoint at the end of the parent
+      // move, using actual clipped travel") and may well reach that place.
+      if (far(goal, g[at]!.pos) > twin.radius && g[at + 1]!.marks.some((m) => !m.land && holds(m.shape, goal))) out.push('the part of its mark it has not reached still stands');
     }
     if (cell.state === 'recovery') {
       const want = firstNot(twin, at, 'recover');
@@ -303,7 +325,11 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
     const own = twin.stride * 2 + ROUND;
     const whole = far(moved, want) <= own;
     const none = Math.hypot(moved.x, moved.y) <= own;
-    if (actAt === 'tell' || actAt === 'strike') {
+    if (t[at]!.states.includes('under ground')) {
+      // A Burrower under the soil is planted (the lead's ruling of Dec 4, 2026, 8:21 AM MT;
+      // ENEMIES-behaviours.md l.462, "ordinary hits miss"): no push moves it.
+      if (!none) out.push(`under the soil it is moved ${Math.hypot(moved.x, moved.y).toFixed(4)} L by a push`);
+    } else if (actAt === 'tell' || actAt === 'strike') {
       if (!whole && !none) out.push(`in its ${actAt} it is moved ${Math.hypot(moved.x, moved.y).toFixed(4)} L: neither the class's ${Math.abs(d).toFixed(2)} L nor none`);
     } else if (!whole) out.push(`it is moved (${moved.x.toFixed(4)}, ${moved.y.toFixed(4)}) L, the class's share is (${want.x.toFixed(4)}, ${want.y.toFixed(4)}) L`);
     // A push moves no clock.
@@ -329,8 +355,15 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
     }
     // "Its danger marks stay as they are and stop filling. ... Shots already loosed fly on": a mark that
     // is still a warning when the Freeze lands is a warning yet at the thaw.
+    // PICK (BALANCE-build.md l.94, LR80, "Its danger marks stay as they are and stop filling", names the
+    // frozen body's marks; ENEMIES-behaviours.md l.517 calls a land rule's follow-up a "delayed follow-up"
+    // with a warning place of its own, dropped "on an arena boundary or stage end, not merely because their
+    // source gets hit"; no line says whether such an effect, once placed, stops filling while the body that
+    // laid it is frozen): it is the land's and fills on, as a shot already loosed flies on; the marks LR80
+    // stops are those of the body's own attack. As built (landrule.ts, ridges.ts, shards.ts, the Toad's
+    // pool). To undo: drop `!k.land` here and in `warns`, and hold those marks in the module's standStill.
     const kept = g[Math.min(at + n, g.length - 1)]!.marks;
-    for (const m of g[at]!.marks.filter((k) => k.phase === 'tell')) {
+    for (const m of g[at]!.marks.filter((k) => k.phase === 'tell' && !k.land)) {
       const now = kept.find((k) => k.id === m.id);
       if (!now) out.push(`a mark of the frozen body is gone in the Freeze (hazard ${m.id})`);
       else if (now.phase !== 'tell') out.push(`a mark of the frozen body went on filling (hazard ${m.id} is '${now.phase}')`);
@@ -353,7 +386,7 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
         out.push(`after the thaw it does not resume from the same point: ${k} steps on it is ${far(a.pos, b.pos).toFixed(4)} L off the twin`);
         break;
       }
-      const warns = (f: Frame): number => f.marks.filter((m) => m.phase === 'tell').length;
+      const warns = (f: Frame): number => f.marks.filter((m) => m.phase === 'tell' && !m.land).length;
       if (warns(a) !== warns(b)) {
         out.push(`after the thaw its warnings are not the twin's: ${k} steps on it has ${warns(a)}, the twin ${warns(b)}`);
         break;
@@ -397,18 +430,20 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
 
 const GRID = CELLS.flatMap((cell) => CONTROLS.map((control) => ({ cell, control })));
 
-describe('the grid of the controls: land 1', () => {
-  it('holds a cell for every state a behaviour of the land shows beside a standing rider, by every control', () => {
+describe('the grid of the controls: every land, land 1 first', () => {
+  it('holds a cell for every state a behaviour of a land shows beside a standing rider, by every control', () => {
     console.log(`GRID: ${GRID.length} cells: ${CELLS.length} states of ${TWINS.size} behaviours by ${CONTROLS.length} controls. ${[...TWINS].map(([body, t]) => `${t.role}: ${CELLS.filter((c) => c.body === body).map((c) => c.state).join(', ')}`).join('; ')}`);
     expect([...TWINS.values()].filter((t) => t.threw !== null)).toEqual([]);
     expect(GRID.length).toBe(CELLS.length * CONTROLS.length);
-    // Each behaviour shows a state; the states of land 1 the made ride reaches are each in the grid.
+    // Each behaviour shows a state; the states a made ride reaches are each in the grid, and among the lands
+    // each state of the ruling's list is reached but a travelling strike under ground.
     for (const [body] of TWINS) expect(CELLS.some((c) => c.body === body)).toBe(true);
+    for (const state of STATES) expect(CELLS.some((c) => c.state === state), state).toBe(true);
   }, LIMIT_MS);
 
   it.each(GRID.map((row) => [`${row.cell.land} ${row.cell.role} (${row.cell.name}): ${row.control} in the state '${row.cell.state}'`, row] as const))('%s', (_name, row) => {
     const twin = TWINS.get(row.cell.body)!;
-    const got = ride(row.cell.body, { control: row.control, at: row.cell.at });
+    const got = ride(row.cell.n, row.cell.body, { control: row.control, at: row.cell.at });
     expect(faults(row.cell, row.control, twin, got)).toEqual([]);
   }, LIMIT_MS);
 });
