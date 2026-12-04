@@ -36,18 +36,21 @@ vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
-/** The first fight of the data a role plays (`role`), or the first no role and no giant plays (null): its level and its place in it. */
-function fightOf(role: string | null): { level: LevelId; fight: number } {
-  for (const land of levels) {
-    for (const lv of land.levels) {
-      const fight = lv.fights.findIndex((x) => x.lord !== true && x.giantOf === undefined && (role === null ? x.role === 'Breaker' : x.role === role));
-      if (fight >= 0) return { level: `LA${land.number}.${lv.level}` as LevelId, fight };
-    }
+/** The first fight of the data of each kind the boss module plays: a role by its name, a giant as 'a giant'. Its level and its place in it. */
+const FIRST = new Map<string, { level: LevelId; fight: number }>();
+for (const land of levels) {
+  for (const lv of land.levels) {
+    lv.fights.forEach((x, fight) => {
+      if (x.lord === true) return;
+      const kind = x.giantOf !== undefined ? 'a giant' : x.role;
+      if (kind !== undefined && !FIRST.has(kind)) FIRST.set(kind, { level: `LA${land.number}.${lv.level}` as LevelId, fight });
+    });
   }
-  throw new Error(`the data holds no fight of ${role ?? 'the Breaker'}`);
 }
 
-const RUNNER = fightOf('Runner');
+const RUNNER = FIRST.get('Runner')!;
+/** Every kind of fight that is no Runner's. */
+const OTHERS = [...FIRST].filter(([kind]) => kind !== 'Runner');
 
 /** The Runner's fixture, its warning begun: the knight stands where the fixture put him. */
 function warned(where = RUNNER): BossFixture {
@@ -181,8 +184,7 @@ describe('BUILD-57 1 (c): a Runner\'s ring is not locked where a solid makes the
     expect({ x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y }).toEqual(knight);
   });
 
-  it('a ring that is no Runner\'s has no gate: the same prop on the same axis of its own ring moves nothing', () => {
-    const where = fightOf(null);
+  it.each(OTHERS)('a ring that is no Runner\'s has no gate, %s: the same prop on the same axis of its own ring moves nothing', (_kind, where) => {
     for (const gate of GATES) {
       const f = warned(where);
       const knight = { ...f.state.rider.pos };
@@ -192,6 +194,19 @@ describe('BUILD-57 1 (c): a Runner\'s ring is not locked where a solid makes the
       until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
       expect({ x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y }, gate).toEqual(knight);
     }
+  });
+
+  it.each(['wall', 'gate'] as const)('the walls\' seam: a solid of the map\'s own edge (class %s) shuts no gate of a ring, which reads a map\'s wall by the bounds alone; the same solid as a prop does', (cls) => {
+    const f = warned();
+    const knight = { ...f.state.rider.pos };
+    const prop = onAxis(knight, 'top', W.medium, 'medium');
+    const gates = ringGates(f.state, W.bodyR);
+    expect(ringSpot([prop], knight, W.r, W.clear, W.keep, null, gates)).not.toEqual(knight);
+    expect(ringSpot([{ ...prop, class: cls }], knight, W.r, W.clear, W.keep, null, gates)).toEqual(knight);
+  });
+
+  it('the data holds a fight of another role than the Runner\'s, of the Breaker and of a giant', () => {
+    expect(OTHERS.length).toBeGreaterThan(2);
   });
 
   it.each(CASES.filter(([, , cls]) => cls === 'small'))('rule 4\'s own count comes first, %s a map\'s wall that lets the ring no nearer that gate and a reach too short to slide the prop out of the ring: the one spot where the prop makes no pocket is the knight\'s, the gate is shut there, and the ring stays; it takes no pocket to open a gate', (_name, gate, cls) => {

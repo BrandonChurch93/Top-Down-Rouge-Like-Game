@@ -9,21 +9,22 @@
 //
 // What is read at a place: whether a gate is shut at rule 2's spot; whether the ring slides for it; whether
 // a spot with both gates open and no pocket is found; and where none is, what is left: a shut gate (by a
-// prop, or by a map's wall alone) or a pocket. A gate is shut by the roles' own word (runner.ts, runnerLeaves)
+// solid that stands, or by a map's wall alone) or a pocket. A gate is shut by the roles' own word (runner.ts, runnerLeaves)
 // and the frame's stand-in for the drawn gap (ringGates); a pocket is counted by the test's own reading of
 // rule 2's two cases.
 //
 // The lines are printed (RUNNER LOCK ...). What the file holds as a test: the knight is never farther from
 // the ring's middle than the radius less his body; and the gates never cost a pocket (rule 4's own count
 // comes first): the spot with the gates has no more props that make a pocket than the spot without, and
-// where it has as many, no more shut gates.
+// where it has as many, no more shut gates; and a map's own edge in the list of solids moves no ring (the
+// walls' seam: the ring reads a map's wall by the bounds).
 //
 // The sizes: the suite sweeps a coarse lattice; the whole measure runs with RUNNER_LOCK=all in the
 // environment (`RUNNER_LOCK=all npx vitest run tests/sim/boss/runner-lock-sweep.test.ts`).
 import { describe, expect, it } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, State, Vec } from '../../../src/sim/index';
-import { PROP_CLASSES, solidGap } from '../../../src/sim/contract/index';
+import { solidGap } from '../../../src/sim/contract/index';
 import type { Solid, SolidShape } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
 import { ringGates, ringSpot } from '../../../src/sim/boss/index';
@@ -100,7 +101,8 @@ function ends(shape: SolidShape): { x: number; y: number; r: number }[] {
   ];
 }
 
-const isProp = (s: Solid): boolean => (PROP_CLASSES as readonly string[]).includes(s.class);
+/** A solid that stands on the ground: every one but the map's own edge (the walls' seam: a wall and a gate in its line). */
+const stands = (s: Solid): boolean => s.class !== 'wall' && s.class !== 'gate';
 
 /** The props that make a pocket at the wall of a ring round `c` (rule 2's two cases): the test's own reading. */
 function pockets(props: readonly Solid[], c: Vec): number {
@@ -172,11 +174,13 @@ describe('BUILD-57 1 (d): the locks of a Runner\'s ring that find no spot with b
           const near = modules.field.solidsNear?.(state, sim.ctx, knight, reach) ?? [];
           // A place inside a solid is no place of a knight.
           if (near.some((s) => solidGap(s.shape, x, y) < RIDER_R)) continue;
-          const props = near.filter(isProp);
+          const props = near.filter(stands);
           const where = `${level.id} at ${x}, ${y}`;
           const plain = ringSpot(near, knight, R, CLEAR, KEEP, ground);
           const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground, gates);
           asked += 1;
+          // The walls' seam: a map's own edge in the list of solids moves no ring (the ring reads it by the bounds).
+          expect(ringSpot(props, knight, R, CLEAR, KEEP, ground, gates), where).toEqual(spot);
           // Kept always: the knight's whole body inside the wall.
           expect(Math.hypot(spot.x - knight.x, spot.y - knight.y), where).toBeLessThanOrEqual(R - RIDER_R + EDGE);
           const before = [pockets(props, plain), shut(gates, props, plain)] as const;
