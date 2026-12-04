@@ -15,6 +15,7 @@ import { ELITES_HEAD, holdsElites, printTable, withoutElites } from '../../bots/
 import type { TableInput } from '../../bots/table';
 import { DoubleSim } from './doubles';
 import { LEVEL_ID, read, balanceText, buildText, correctedOutputText, data, level, modelOutputText, modelText, systemsText } from './files';
+import { LOOP_MS } from './limits';
 
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
@@ -58,7 +59,7 @@ describe('an elite killed', () => {
     expect(eliteKilled(kill(0, 'regular'))).toBe(false);
     expect(eliteKilled(kill(0, 'helper'))).toBe(false);
     expect(eliteKilled({ type: 'eliteWithdrawn', tick: 0, id: 1, body: 'b', hp: 1 })).toBe(false);
-  });
+  }, LOOP_MS);
 
   it('is kept in the run with the wave clock it fell at, as each elite that came is', () => {
     const came = [2 * hz, 9 * hz];
@@ -70,7 +71,7 @@ describe('an elite killed', () => {
     const none = play('death', 20 * hz, came, []);
     expect(none.eliteCameS).toEqual(record.eliteCameS);
     expect(none.eliteKilledS).toEqual([]);
-  });
+  }, LOOP_MS);
 });
 
 describe('the section of the elites', () => {
@@ -95,7 +96,7 @@ describe('the section of the elites', () => {
     expect(lines.slice(at + 1).some((l) => l.startsWith('#'))).toBe(false);
     const rows = lines.slice(at).filter((l) => l.startsWith('|')).slice(2);
     expect(rows.map((l) => cellsOf(l)[0])).toEqual([...RIDER_NAMES]);
-  });
+  }, LOOP_MS);
 
   it('counts the elites that came and fell, the first one killed and the runs before the first fight, from the runs', () => {
     expect(level.firstFightS).toBe(edgeS);
@@ -116,7 +117,7 @@ describe('the section of the elites', () => {
     // The double's runs are shorter than the level's first clock: both runs that killed one did so before it, and both defeats lie before it.
     expect(row[7]).toBe('2');
     expect(row[8]).toBe('2');
-  });
+  }, LOOP_MS);
 
   it('takes the edge from the level: a kill or a defeat at the clock of the first fight or after it is not before it', () => {
     const edge = 10;
@@ -132,7 +133,7 @@ describe('the section of the elites', () => {
     const without = printTable(input(false, { level: bare }), simIndex.EVENT_TYPES).split('\n');
     const head = cellsOf(without.slice(without.indexOf(ELITES_HEAD)).find((l) => l.startsWith('|'))!);
     expect(head.some((c) => c.includes('before'))).toBe(false);
-  });
+  }, LOOP_MS);
 
   it('moves no other line of the table: over the section every line is the same with the elites and without them', () => {
     const bare = printTable(input(true), simIndex.EVENT_TYPES).split('\n');
@@ -144,7 +145,7 @@ describe('the section of the elites', () => {
     // One section a way of rows, each at that way's end.
     const two = printTable(input(false, { runs: [...runsOf(false), { rider: 'none', modelWay: true, records: [soon(0)] }] }), simIndex.EVENT_TYPES).split('\n');
     expect(two.filter((l) => l === ELITES_HEAD).length).toBe(2);
-  });
+  }, LOOP_MS);
 
   it('is taken out whole when a table made before it is compared: what is left is the table without it, line for line', () => {
     const stripped = withoutElites(lines);
@@ -167,7 +168,7 @@ describe('the section of the elites', () => {
     expect(elitesApart(made, bare)).toBe(false);
     expect(tableDifference(made, bare)).not.toBeNull();
     expect(tableDifference(made, made)).toBeNull();
-  });
+  }, LOOP_MS);
 
   it('is taken out of the committed table\u2019s own layout exactly, with the sections the command prints under it', () => {
     // The committed table, without the section when it holds it: the table as it was before.
@@ -185,5 +186,5 @@ describe('the section of the elites', () => {
     expect(withIt.length).toBe(before.length + block.length);
     expect(withoutElites(withIt)).toEqual(before);
     expect(tableDifference(withIt.join('\n'), before.join('\n'))).toBeNull();
-  });
+  }, LOOP_MS);
 });

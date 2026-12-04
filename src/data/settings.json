@@ -5370,6 +5370,13 @@
     "unit": "L",
     "value": 0.32
   },
+  "rider_picture_reach_up_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.40 L",
+    "unitInValue": "L",
+    "value": 1.4
+  },
   "rider_rear_hoof_back_L": {
     "kind": "number",
     "parsed": true,

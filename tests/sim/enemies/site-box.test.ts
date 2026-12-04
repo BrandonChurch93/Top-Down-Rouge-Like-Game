@@ -1,12 +1,19 @@
 // A rule's site asked with a box (ENEMIES-behaviours.md l.519; the box readers' table of Dec 3, 2026,
 // work/INTEGRATION.md, "the land rules' disksOf ... a chain of discs: the corners and the rim between discs
 // are not read"): the whole rectangle is read, corners and all. The sizes are a card's own measures.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { shapeBox } from '../../../src/sim/contract/index';
 import type { AnyShape, State } from '../../../src/sim/contract/index';
 import { shapeTouches } from '../../../src/sim/enemies/hand';
 import { siteFree } from '../../../src/sim/enemies/landrule';
 import { num } from '../../../src/sim/enemies/reads';
+
+/**
+ * The time limit of one test of this file, in milliseconds: a limit of the test's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "none stands on vitest's own 5,000"). It rides no loop.
+ */
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const RAM = 'Ram, Telegraphed Charger';
 const SNAP = 'Shell Snap, Splitter';

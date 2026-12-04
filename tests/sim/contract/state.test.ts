@@ -9,6 +9,9 @@ import {
 } from '../../../src/sim/contract/index';
 import type { Enemy, InputEvent, RuleStream } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const body = (): Omit<Enemy, 'id'> => ({
   body: 'a', role: '', hpClass: '', form: 'regular', owner: 'enemies', pos: { x: 0, y: 0 }, prev: { x: 0, y: 0 }, vel: { x: 0, y: 0 },
