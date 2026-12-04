@@ -1,5 +1,5 @@
 // The painter of the knight on the Destrier: what it lays, in which order, by which clock, and that it keeps no memory.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
@@ -8,6 +8,11 @@ import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
 import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, auraReach, fallAt, flashShare, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file's tests read carried files and ride no loop.
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };

@@ -3,9 +3,14 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { KNIGHT, MOUNT, PACK } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file's tests read carried files and ride no loop.
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const ROOT = resolve(__dirname, '..', '..', '..');
 const folder = (part: string): string => join(ROOT, 'assets-src', part);

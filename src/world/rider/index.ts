@@ -475,6 +475,41 @@ export interface Gilt {
   sheen: number;
   rim: number;
   dark: number;
+  /**
+   * THE SECOND SHEET's look (the lead's order of Dec 4, 2026, 1:26 AM MT): a light INSIDE his own outline. The
+   * share of gold added over each layer by that layer's `rim-<key>` frame: the key's own alpha, strongest at its
+   * contour and falling inward (made by assets-src/rider/rim-frames.py into a PROOF PACK alone; the game's pack
+   * holds no such frame, and a frame that is not there is not laid). None: 0 or left out.
+   */
+  inner?: number;
+  /**
+   * The breath of that light: between `inner` and `low`, once every `breathS` seconds from the tick of the rise,
+   * strongest on that tick. Left out: it stands at `inner`. With Reduce Motion: one strength, the middle.
+   */
+  low?: number;
+  breathS?: number;
+  /** The light goes out over the last `outS` seconds of the safety, not on one tick. Left out: on one tick. */
+  outS?: number;
+}
+
+/**
+ * How strong the light inside his outline is on this tick (Gilt, `inner`): a share. PICK (the plan gives the
+ * aura its length and no motion, game-plan/SCREENS-run.md l.1130; the breath and the going out are the lead's
+ * order for a sheet): a cosine between the two strengths, and a straight fall to nothing over the last `outS`.
+ */
+export function giltLight(item: WorldItem, steady: boolean, now: number, g: Gilt): number {
+  const high = g.inner ?? 0;
+  if (!(high > 0)) return 0;
+  const hz = stepHz();
+  const low = g.low ?? high;
+  let share = high;
+  if (g.breathS !== undefined && g.breathS > 0 && low !== high) {
+    share = steady || item.stateSince === undefined
+      ? (high + low) * HALF
+      : low + (high - low) * (HALF + HALF * Math.cos(((now - item.stateSince) / (g.breathS * hz)) * TURN));
+  }
+  if (g.outS !== undefined && g.outS > 0 && item.until !== undefined) share *= Math.min(Math.max((item.until - now) / (g.outS * hz), 0), 1);
+  return share;
 }
 
 /** A colour moved a share of the way from white to `to`, channel by channel: the dye of a layer. */
@@ -536,10 +571,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     };
     // the sheet's cure of the aura (Proof.gilt), only while the aura stands; the game gives none
     const gilt = pose.aura > 0 ? proof.gilt : undefined;
+    const glow = gilt ? giltLight(item, (item.flags & world.FLAG.reduceMotion) !== 0, sink.now ?? 0, gilt) : 0;
     const dyed = gilt && gilt.dye > 0 ? dyeToward(p.aura.gold, gilt.dye) : WHITE;
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       one(`${part}/${key}`, at, rot, 1, dyed);
       if (edged) one(`${part}/edge-${key}`, at, rot);
+      // the light inside his outline: the layer's own rim frame, added in gold over the layer and its edge, and
+      // under every layer that lies over this one, so that no contour hidden by another layer shines through
+      if (glow > 0) one(`${part}/rim-${key}`, at, rot, glow, p.aura.gold, true);
     };
     // the knight rides the stride: lifted out of the saddle by the key's `rise`, leaning by its `lean` about
     // his seat; the cape hangs from his collar, which leans with him

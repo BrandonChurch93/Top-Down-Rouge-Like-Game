@@ -2,12 +2,18 @@
 // outline ... NO GOLD IN IT`; the cure is `gold as the kit's gold, on his own picture and the mount's, nothing of
 // it a glow on the floor`, `A SHEET FIRST`). The cure is a proof page's look (src/world/rider/index.ts, `Gilt`,
 // `Proof.gilt`); the game gives none. Its shares here are THE TESTS' OWN, no number of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
-import { CAPE, FLASH_LINE, dyeToward, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { FLAG } from '../../../src/world/index';
+import { CAPE, FLASH_LINE, dyeToward, giltLight, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook, Gilt } from '../../../src/world/rider/index';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own. These tests read
+// the rig's carried file and ride no loop.
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 0, ...over });
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
@@ -20,7 +26,7 @@ const paint = (over: Partial<WorldItem>, now: number, gilt?: Gilt): Laid[] => {
 };
 const WHITE = 0xffffff;
 const GILT: Gilt = { dye: 0.75, sheen: 0.25, rim: 0.5, dark: 0.5 };
-const isLayer = (l: Laid): boolean => !l.frame.includes('/flash-') && !l.frame.includes('/edge-') && l.frame.includes('/');
+const isLayer = (l: Laid): boolean => !l.frame.includes('/flash-') && !l.frame.includes('/edge-') && !l.frame.includes('/rim-') && l.frame.includes('/');
 
 describe('the cure of the aura\'s look, a proof page\'s and not the game\'s', () => {
   const plan = riderPlan();
@@ -84,5 +90,78 @@ describe('the cure of the aura\'s look, a proof page\'s and not the game\'s', ()
   it('stands only while the aura does: with no rise, and on the tick the safety ends, the rig is as painted', () => {
     expect(paint({}, now, GILT)).toEqual(plain);
     expect(paint(risen, 300 + life, GILT)).toEqual(paint({}, 300 + life));
+  });
+});
+
+// THE SECOND SHEET'S LOOK (the lead's order of Dec 4, 2026, 1:26 and 1:34 AM MT): a light inside his own outline,
+// each layer's `rim-<key>` frame added in gold (a proof pack's frame, made by assets-src/rider/rim-frames.py); it
+// breathes between two strengths and goes out over the safety's last part. A proof page's, not the game's. The
+// shares and lengths here are THE TESTS' OWN.
+describe('the light inside his own outline, a proof page\'s and not the game\'s', () => {
+  const plan = riderPlan();
+  const hz = stepHz();
+  const life = settingNumber('revive_safety_s') * hz;
+  const SINCE = 300;
+  const risen = { state: 'risen', stateSince: SINCE, until: SINCE + life } as const;
+  const STILL: Gilt = { dye: 0, sheen: 0, rim: 0, dark: 0, inner: 0.5 };
+  const BREATH: Gilt = { ...STILL, low: 0.25, breathS: 0.5, outS: 0.25 };
+  const now = SINCE + life / 2;
+  const plain = paint({}, now);
+  const lit = paint(risen, now, STILL);
+
+  it('lays each layer\'s rim frame added in gold where that layer lies, right over the layer and its edge and under the next layer', () => {
+    const rims = lit.filter((l) => l.frame.includes('/rim-'));
+    const layers = lit.slice(1).filter(isLayer);
+    expect(rims.map((l) => l.frame.replace('rim-', ''))).toEqual(layers.map((l) => l.frame));
+    for (const l of rims) {
+      const i = lit.indexOf(l);
+      const own = lit.find((o) => o.frame === l.frame.replace('rim-', ''))!;
+      expect([l.x, l.y, l.sx, l.sy, l.rot]).toEqual([own.x, own.y, own.sx, own.sy, own.rot]);
+      expect([l.tint, l.alpha, l.add]).toEqual([plan.aura.gold, STILL.inner, true]);
+      // between its own layer (and that layer's edge) and the next layer: nothing hidden shines through
+      const before = lit.slice(0, i).filter(isLayer);
+      expect(before[before.length - 1]).toBe(own);
+      const edge = lit.findIndex((o) => o.frame === l.frame.replace('rim-', 'edge-'));
+      if (edge >= 0) expect(edge).toBeLessThan(i);
+    }
+  });
+
+  it('is the only thing that look lays: his layers as painted, no light round him, no line, nothing on the floor', () => {
+    expect(lit.filter((l) => !l.frame.includes('/rim-'))).toEqual(plain);
+  });
+
+  it('lays no rim frame where the look names no light inside, and none in the game', () => {
+    expect(paint(risen, now, GILT).filter((l) => l.frame.includes('/rim-'))).toEqual([]);
+    expect(paint(risen, now).filter((l) => l.frame.includes('/rim-'))).toEqual([]);
+    expect(paint({}, now, STILL)).toEqual(plain);
+  });
+
+  it('breathes between the two strengths once a breath from the tick of the rise, strongest on that tick, and stands at their middle under Reduce Motion', () => {
+    const breath = BREATH.breathS! * hz;
+    const at = (t: number, flags = 0): number => giltLight(item({ ...risen, flags }), flags !== 0, SINCE + t, BREATH);
+    expect(at(0)).toBeCloseTo(BREATH.inner!, 9);
+    expect(at(breath / 2)).toBeCloseTo(BREATH.low!, 9);
+    expect(at(breath)).toBeCloseTo(BREATH.inner!, 9);
+    expect(at(breath / 4)).toBeCloseTo((BREATH.inner! + BREATH.low!) / 2, 9);
+    for (const t of [0, breath / 4, breath / 2]) expect(at(t, FLAG.reduceMotion)).toBeCloseTo((BREATH.inner! + BREATH.low!) / 2, 9);
+    // the painter lays that strength
+    const laid = paint(risen, SINCE + breath / 2, BREATH).filter((l) => l.frame.includes('/rim-'));
+    expect(laid.length).toBeGreaterThan(0);
+    for (const l of laid) expect(l.alpha).toBeCloseTo(BREATH.low!, 9);
+    // a look with no breath stands at its one strength
+    expect(giltLight(item(risen), false, SINCE + breath / 2, STILL)).toBe(STILL.inner);
+  });
+
+  it('goes out over the last part named and not on one tick: whole before it, a straight fall through it, nothing on the tick the safety ends', () => {
+    const out = BREATH.outS! * hz;
+    const whole = (t: number): number => giltLight(item(risen), false, SINCE + t, { ...BREATH, outS: 0 });
+    const at = (t: number): number => giltLight(item(risen), false, SINCE + t, BREATH);
+    expect(out).toBeGreaterThan(2);
+    expect(at(life - out)).toBeCloseTo(whole(life - out), 9);
+    expect(at(life - out / 2)).toBeCloseTo(whole(life - out / 2) / 2, 9);
+    expect(at(life - 1)).toBeCloseTo(whole(life - 1) / out, 9);
+    expect(at(life - 1)).toBeGreaterThan(0);
+    expect(at(life)).toBe(0);
+    expect(paint(risen, SINCE + life, BREATH)).toEqual(paint({}, SINCE + life));
   });
 });

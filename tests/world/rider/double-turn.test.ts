@@ -10,6 +10,11 @@ import { poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index'
 import type { FrameBook } from '../../../src/world/rider/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../scenes/level/run';
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file's tests ride the scene's own model on a made state.
+const LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
+
 // THE FLIP'S LENGTH IN THIS FILE IS THE FILE'S OWN HAND'S, ABOVE NO TIME, NOT THE DATA'S (BUILD-38, the manager on
 // Brandon's words of Dec 3, 2026: the data's `facing_flip_s` goes to 0 by a row of pipeline/OVERRIDES.tsv and he is
 // mirrored whole; the flip's code is kept and runs for a value above 0; the lead's ruling of 11:20 PM MT, point 4:

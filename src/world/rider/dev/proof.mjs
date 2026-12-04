@@ -45,7 +45,7 @@
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
-//     --floor ... --gilt "name=dye,sheen,rim,dark;name=..."   A SHEET'S CURE OF THE AURA, NOT THE GAME'S (BUILD-40, 7; index.ts, `Gilt`): beside each
+//     --floor ... --gilt "name=dye,sheen,rim,dark[,inner[,low,breathS,outS]];name=..."   A SHEET'S CURE OF THE AURA, NOT THE GAME'S (BUILD-40, 7; index.ts, `Gilt`): beside each
 //                                               picture with the aura as built, the same moment with each of those looks (gilt-<name>-<i>.png);
 //                                               --window <key>: in that window (into out/work/rider/floor-<key>/); --flashing and --reduce as ever
 //     --revive ... --gilt "name=dye,sheen,rim,dark" [--tag <word>]   the rise's pictures with that look by the page's hand
@@ -88,8 +88,11 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 
 // --gilt "name=dye,sheen,rim,dark;...": the looks of a sheet's cure of the aura (index.ts, `Gilt`), by name
 const gilts = typeof a.gilt !== 'string' ? [] : a.gilt.split(';').map((one) => {
   const [name, shares] = one.split('=');
-  const [dye, sheen, rim, dark] = shares.split(',').map(Number);
-  return [name, { dye, sheen, rim, dark }];
+  // after the four: inner, low, breathS, outS (the second sheet's light inside his outline), each left out if not given
+  const [dye, sheen, rim, dark, inner, low, breathS, outS] = shares.split(',').map(Number);
+  const g = { dye, sheen, rim, dark };
+  for (const [k, v] of Object.entries({ inner, low, breathS, outS })) if (Number.isFinite(v)) g[k] = v;
+  return [name, g];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
 const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : ''].filter(Boolean).join('&');
@@ -344,6 +347,7 @@ try {
         }
       }
       fact.riders = riders;
+      fact.gilts = Object.fromEntries(gilts);
       if (a.near !== undefined) fact.near = near;
       writeFileSync(at(`${dir}/revive.json`), JSON.stringify(fact, null, 2) + '\n');
       console.log(`proof: revive prompt at step ${prompt.step} (tick ${prompt.tick}, health ${prompt.hp}, charges ${prompt.reviveLeft}); risen at tick ${fact.rise.tick} after ${fact.rise.waited} steps of the guard, safety until ${fact.rise.safetyUntil}${fact.death ? `; death at step ${fact.death.step}` : ''}; pictures in ${dir}`);

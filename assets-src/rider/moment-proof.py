@@ -507,5 +507,143 @@ elif mode == 'gilt':
     y += BAR
     bar(d, W, y, tree_words)
     print(save(sheet, f"Golden aura after a rise as built beside the cure offered, a sheet and no look of the game, on the palest and the darkest floor in the four windows and through a rise by the rules"))
+elif mode == 'gilt2':
+    # THE AURA'S SECOND SHEET (the lead's orders of Dec 4, 2026, 1:26 and 1:34 AM MT): the knight with NO aura beside every
+    # offer, six stills a piece, and the light inside his outline through a rise by the rules. Stills: aura-cure-2.sh.
+    # THE SHEET IS NOT WRITTEN unless every two of the six differ, measured here on the stills themselves.
+    import numpy as np
+    def differ(a, b):
+        d = np.abs(np.asarray(a).astype(int) - np.asarray(b).astype(int)).sum(axis=2) > 0
+        if not d.any(): return 0, None
+        ys, xs = np.where(d)
+        return int(d.sum()), (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+    def light(a, b):
+        # how much light a still holds over another: the greatest channel's rise, summed, in whole pixels of full light
+        return float(np.clip(np.asarray(a).astype(int) - np.asarray(b).astype(int), 0, None).max(axis=2).sum()) / 255
+    WINDOWS = (('wide', 'wide 1920x1080', ''), ('phoneUpright', 'upright phone 1179x2556', '-phoneUpright'))
+    PIECES = ('palest', 'darkest')
+    LOOKS = ('none', 'b', 'c', 'd', 'e', 'f')
+    LETTER = dict(none='(a)', b='(b)', c='(c)', d='(d)', e='(e)', f='(f)')
+    BW, BH, BIG, CH, SH, ZW, ZH, ZOOM, RH, LATE = 150, 130, 3, 180, 200, 180, 150, 4, 250, 2
+    W = 6 * BW * BIG
+    CW = W // 12
+    words = sys.argv[4] if len(sys.argv) > 4 else ''
+    rise = json.load(open(os.path.join(ROOT, 'out/work/rider/revive-two/revive.json')))
+    life = rise['rise']['safetyUntil'] - rise['rise']['tick']
+    ticks = [t for t in rise['riseTicks'] if t in (0, 6, 29, 59, 89, life - 9, life - 5, life - 1, life)]
+    if len(ticks) != 9: sys.exit(f'the rise holds the ticks {rise["riseTicks"]}')
+    RW = (W - ZW * ZOOM) // len(ticks)
+    H = BAR * 3 + CH + BAR + 2 * BH * BIG + BAR + SH + BAR * 2 + ZH * ZOOM + BAR * 10
+    sheet, d = new(W, H)
+    small = ImageFont.truetype(FONT, 14)
+    def tag(x, y, t):
+        d.rectangle((x, y, x + d.textlength(t, font=small) + 8, y + 20), fill=GROUND)
+        d.text((x + 4, y + 10), t, font=small, fill=(232, 230, 222), anchor='lm')
+    def still(folder, name): return Image.open(os.path.join(ROOT, folder, name + '.png')).convert('RGB')
+    def crop(im, mid, w, h): return im.crop((round(mid[0]) - w // 2, round(mid[1]) - h // 2, round(mid[0]) - w // 2 + w, round(mid[1]) - h // 2 + h))
+    least, stills, measures, gilts, pale, PALE = None, {}, {}, None, {}, 235
+    for key, _, tail in WINDOWS:
+        folder = f'out/work/rider/floor{tail}'
+        place = json.load(open(os.path.join(ROOT, folder, 'place.json')))
+        if place['step'] != at or place['enemies'] != 0: sys.exit(f"{folder}: step {place['step']}, {place['enemies']} enemies")
+        gilts = place['gilts'] if key == 'wide' else gilts
+        for i, piece in enumerate(PIECES):
+            ims = {look: still(folder, f'gilt-{look}-{i}') for look in LOOKS}
+            for n, x in enumerate(LOOKS):
+                for y_ in LOOKS[n + 1:]:
+                    c, _ = differ(ims[x], ims[y_])
+                    if c == 0: sys.exit(f'THE SAME, pixel for pixel, and the sheet is not written: {key} {piece}: {LETTER[x]} and {LETTER[y_]}')
+                    least = c if least is None else min(least, c)
+            # every crop stands on the middle of what (b), the widest of the offers, changes against (a): measured, none is cut
+            bb = differ(ims['none'], ims['b'])[1]
+            r = place['aura'][i]
+            if not (bb[0] <= r['x'] <= bb[2] and bb[1] <= r['y'] - 40 <= bb[3]): sys.exit(f'{key} {piece}: his picture is not drawn at {r}')
+            lim = (BW, BH) if key == 'wide' else (CW, SH)
+            if bb[2] - bb[0] > lim[0] or bb[3] - bb[1] > lim[1]: sys.exit(f'{key} {piece}: (b), {bb[2] - bb[0]}x{bb[3] - bb[1]}, is cut by a crop {lim[0]}x{lim[1]}')
+            stills[key, piece] = (ims, ((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2))
+            if key == 'wide':
+                # how much of the still stands near white: every channel at PALE or more, counted on the whole still
+                pale[piece] = {look: int((np.asarray(still(folder, f'gilt-{look}-{i}')).min(axis=2) >= PALE).sum()) for look in ('none', 'low', 'd', 'over')}
+                said = []
+                for look in LOOKS[1:]:
+                    n, b = differ(ims['none'], ims[look])
+                    said.append(f"{LETTER[look]} {n} px in a box {b[2] - b[0]}x{b[3] - b[1]}")
+                measures[piece] = ', '.join(said)
+    g = gilts
+    y = 0
+    bar(d, W, y, "THE AURA AFTER A RISE, THE SECOND SHEET: THE KNIGHT WITH NO AURA BESIDE EVERY OFFER. A SHEET AND NO LOOK OF THE GAME: every look is laid by the proof page's hand; (d), (e), (f) from a PROOF PACK's derived frames. The gold: elite_rim_gold_rgb.")
+    y += BAR
+    bar(d, W, y, f"(a) NO AURA.  (b) the first sheet's cure: dye {g['b']['dye']}, light on him {g['b']['sheen']}, gold line with a dark edge.  (c) the same, the dye at {g['c']['dye']}.  (d) NO dye, NO line: gold added as light INSIDE his own outline, strongest at each layer's contour, falling inward over {words.split('|')[0]} L, strength {g['d']['inner']}.")
+    y += BAR
+    bar(d, W, y, f"(e) the light of (d) with the dye at {g['e']['dye']}.  (f) the light of (d) with the gold line at half its width ({g['f']['rim']} of the built aura's reach) and no dark edge outside it.  FIRST ROW: wide window, 100 percent, {place['after']} ticks after a rise by the page's hand; the PALEST piece (left six), the DARKEST (right six).")
+    y += BAR
+    for i, piece in enumerate(PIECES):
+        ims, mid = stills['wide', piece]
+        for k, look in enumerate(LOOKS):
+            sheet.paste(crop(ims[look], mid, CW, CH), ((i * 6 + k) * CW, y))
+            tag((i * 6 + k) * CW, y, LETTER[look])
+    y += CH
+    bar(d, W, y, f"{BIG}00 percent, the same twelve stills: the palest piece above, the darkest below.")
+    y += BAR
+    for i, piece in enumerate(PIECES):
+        ims, mid = stills['wide', piece]
+        for k, look in enumerate(LOOKS):
+            sheet.paste(crop(ims[look], mid, BW, BH).resize((BW * BIG, BH * BIG), Image.NEAREST), (k * BW * BIG, y))
+            tag(k * BW * BIG, y, f'{LETTER[look]} {piece}')
+        y += BH * BIG
+    bar(d, W, y, "UPRIGHT PHONE 1179x2556, 100 percent, on its own palest (left six) and darkest (right six) piece.")
+    y += BAR
+    for i, piece in enumerate(PIECES):
+        ims, mid = stills['phoneUpright', piece]
+        for k, look in enumerate(LOOKS):
+            sheet.paste(crop(ims[look], mid, CW, SH), ((i * 6 + k) * CW, y))
+            tag((i * 6 + k) * CW, y, LETTER[look])
+    y += SH
+    bar(d, W, y, f"LEFT, (d) AT {ZOOM}00 PERCENT (darkest piece): THE LIMIT. The rim is each layer's own, so an INNER contour is lit too where one layer lies over another: his leg on the horse's flank, the cape's edge on the rump. Not his outer outline alone.")
+    y += BAR
+    folder = 'out/work/rider/revive-two'
+    bar(d, W, y, f"RIGHT, (d) THROUGH A RISE BY THE RULES (own ride of {os.path.basename(rise['replay'])[:-5]}, fallen at step {rise['prompt']['step']}), wide, 100 percent, ticks {', '.join(str(t) for t in ticks)} after the rise; under it ticks {', '.join(str(t) for t in ticks[-4:])} at {LATE}00 percent. The ring of dashes and the burst are the effects' painter's.")
+    y += BAR
+    ims, mid = stills['wide', 'darkest']
+    sheet.paste(crop(ims['d'], mid, ZW, ZH).resize((ZW * ZOOM, ZH * ZOOM), Image.NEAREST), (0, y))
+    x0 = ZW * ZOOM
+    lights = []
+    for i, t in enumerate(ticks):
+        a, b = still(folder, f'gilt-d-rise-{t:05d}'), still(folder, f'gilt-none-rise-{t:05d}')
+        n, _ = differ(a, b)
+        if t < life and n == 0: sys.exit(f'tick {t}: (d) and no aura are one still')
+        if t == life and n != 0: sys.exit(f'tick {t}: the safety has ended and (d) is not the still with no aura')
+        lights.append(light(a, b))
+        r = rise['riders'][f'gilt-d-rise-{t:05d}']
+        sheet.paste(crop(a, (r['x'], r['y'] - 40), RW, RH), (x0 + i * RW, y))
+        tag(x0 + i * RW, y, f'tick {t}')
+    LW, LH = (W - x0) // 4 // LATE, (ZH * ZOOM - RH) // LATE
+    for i, t in enumerate(ticks[-4:]):
+        r = rise['riders'][f'gilt-d-rise-{t:05d}']
+        sheet.paste(crop(still(folder, f'gilt-d-rise-{t:05d}'), (r['x'], r['y'] - 40), LW, LH).resize((LW * LATE, LH * LATE), Image.NEAREST), (x0 + i * LW * LATE, y + RH))
+        tag(x0 + i * LW * LATE, y + RH, f'tick {t}')
+    y += ZH * ZOOM
+    top = max(lights)
+    rg = rise['gilts']['d']
+    bar(d, W, y, f"THE BREATH AND THE GOING OUT of (d) in that row, the page's picks: between {rg['inner']} and {rg['low']} once every {rg['breathS']} s, strongest on the tick of the rise; out over the last {rg['outS']} s ({round(rg['outS'] * hz)} ticks), a straight fall. The plan names no way it ends (SCREENS-run.md l.1130: its length alone).")
+    y += BAR
+    bar(d, W, y, "MEASURED on the row's stills, the light (d) adds over the same tick with no aura, of the strongest tick's 100: " + ', '.join(f'tick {t}: {round(100 * v / top)}' for t, v in zip(ticks, lights)) + f". Ticks 0 and 6 stand under the burst's own light, which leaves less to add. On tick {life} (d) and no aura are one still.")
+    y += BAR
+    bar(d, W, y, f"MEASURED by this script: every two of the six stills differ, on both pieces in both windows, the least by {least} pixels. His picture is drawn at each named piece (the changed box holds it).")
+    y += BAR
+    bar(d, W, y, f"MEASURED, wide, PALEST piece, the pixels each offer changes against (a): {measures['palest']}.")
+    y += BAR
+    bar(d, W, y, f"MEASURED, wide, DARKEST piece, the pixels each offer changes against (a): {measures['darkest']}.")
+    y += BAR
+    bar(d, W, y, f"THE STRENGTH, the page's pick by eye at 100 percent: {g['d']['inner']}. MEASURED, wide, pixels of the whole still with every channel at {PALE} or more, palest/darkest piece: (a) {pale['palest']['none']}/{pale['darkest']['none']}; at {g['low']['inner']} {pale['palest']['low']}/{pale['darkest']['low']}; at {g['d']['inner']} {pale['palest']['d']}/{pale['darkest']['d']}; at {g['over']['inner']}, tried and left, {pale['palest']['over']}/{pale['darkest']['over']}.")
+    y += BAR
+    bar(d, W, y, words.split('|')[1] if '|' in words else '')
+    y += BAR
+    bar(d, W, y, words.split('|')[2] if words.count('|') > 1 else '')
+    y += BAR
+    bar(d, W, y, "His picture alone is laid on the pieces by the proof page; the pieces are found by measure (mean Rec. 709 luma of a piece 1.25 L square). Not judged on a paler land: none is built. Reduce Motion is not pictured.")
+    y += BAR
+    bar(d, W, y, tree_words)
+    print(save(sheet, "Golden aura after a rise, the second sheet, the knight with no aura beside six looks on the palest and the darkest floor and the light inside his outline through a rise by the rules, a sheet and no look of the game"))
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt|floor-pick|floor|gilt <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt|floor-pick|floor|gilt|gilt2 <step> "<words of the tree>"')

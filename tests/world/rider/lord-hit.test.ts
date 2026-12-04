@@ -3,7 +3,7 @@
 // land's tenth level begun at its lord as the lords' own test begins it (tests/sim/boss/lords/ride-suite.ts
 // l.146 and l.147), the stick never touched, `keptAlive` on (src/sim/contract/types.ts l.118), until a hit of
 // the lord's own lands. The rider's item is the scene's own, of the rules' own event; the painter lays it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { buildData, buildModules, createSim, enemyById, firstRideStart } from '../../../src/sim/index';
@@ -14,6 +14,11 @@ import { lineNumber } from '../../../src/world/bodies/plan';
 import { poseAt, riderPainter } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { copy } from '../../scenes/level/run';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file rides the rules' own loop.
+const LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 /** The seed of the proofs (the lead's order). */
