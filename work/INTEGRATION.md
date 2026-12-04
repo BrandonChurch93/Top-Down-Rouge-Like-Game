@@ -901,3 +901,18 @@ READERS THAT KNOW A LANE BY `kind === 'capsule'` and would pass a box over witho
 What the test holds from now on (9 tests, 1 of them run only with `BOX_READERS_OUT`): the reference at the four corners of all 80 boxes; the rider's five, the contract's, the bots' two, the enemies' `shapeTouches`, the lords' `inShape` and `placeOf`, and the scene's `keptLane`, each at 0 places that differ. No PICK. No number of the game is typed: the unit and the second middle are settings, the rest counts steps.
 
 NOT DONE: no reader was mended (none is the contract's but `bodyInBox`, which is right); the swept hit of a box was not measured; no ride.
+
+## The walls' clip: the key `Hazard.clip`, its guard and its one reading (`agent/integration`, on `e16c82c2`; Dec 3, 2026, 5:55 PM MT)
+
+The lead's ruling of 5:27 and 5:31 PM MT on the elites' line (game-plan/ENEMIES-elites.md l.20, l.188, l.390, l.479): `Hazard.clip?: 'walls'`, absent = as before. Built as the line says, with one thing more than the order names: the reading itself is in the contract (`src/sim/contract/clip.ts`: `clippedAt`, `clipWalls`, `clipCuts`, `clipCentre`), so that the rider's step 10, his way out and the scene's cut ask one function and cannot part. It is `firstHit` with radius 0 from the shape's centre to the place against the solids of class 'wall' alone, as the order words it. The guard is `clipStrays` (a word not of the list, or the key on a shape with no centre); `isHazardClip` is the guard of the word.
+
+Files: `src/sim/contract/types.ts` (`HAZARD_CLIPS`, `HazardClip`, `Hazard.clip`), `src/sim/contract/clip.ts` (new), `src/sim/contract/index.ts` (one line), `src/sim/contract/README.md` (a row and the last section), `tests/sim/contract/clip.test.ts` (new, 15 tests).
+
+PICK (one, `clip.ts`, `clipCentre`; ENEMIES-elites.md l.20): the line names a centre for a circle and a ring only, so a sector, a capsule and a box have none: the key on one cuts nothing and the guard says it strays. The lead's own pick (the shape's centre as the point the wall shadows from) stands as the line gives it.
+
+MEASURED on the tree of this commit:
+- Red first: the test with no key in the contract, 14 of 14 failed. With it: 15 passed (one test added after the fifth control below).
+- Red by hand on `clip.ts`, each put back and the file compared with its kept copy: every solid cuts (the class not asked), 3 fail; a sector given a centre, 1 fails; the key not asked, 2 fail; the place alone asked (no line), 10 fail; the guard forgetting the shape, 1 fails; a line a thousandth of an L wide: 0 failed at first, so the test of the line's no width was added, and then 1 fails.
+- `npx tsc --noEmit -p .` exit 0. The quick list (`tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`): 44 files, 563 passed, 30 skipped.
+
+NOT DONE: no whole run on this commit (the order: its sha goes to the three readers before any whole run); the rider does not read the key yet, so a hazard with the key hurts as one without it until the rider's rev; the scene does not cut the picture yet; no card writes the key.

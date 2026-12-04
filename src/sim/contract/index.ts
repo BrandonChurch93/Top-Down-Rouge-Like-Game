@@ -14,6 +14,7 @@ export * from './state';
 export * from './solids';
 export * from './shapes';
 export * from './marks';
+export * from './clip';
 export * from './post';
 export * from './ground';
 export * from './hits';
