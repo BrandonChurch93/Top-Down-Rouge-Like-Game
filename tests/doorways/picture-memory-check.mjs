@@ -26,13 +26,20 @@
 // none is held and that showing is made again after a rest until it holds them: each wait a condition under a
 // far limit of the clock (PATIENCE_MS), never a count of rests. While no pack marks a picture so, the check says it in a NOTE line
 // and proves nothing of the menus.
+// The third word (`hold: "over"`, the packs' builder's word of Dec 4, 2026, 1:16 PM MT, with the kit's builder's:
+// a picture only screens over a land draw when its ride neither goes nor stands still; the lead's ruling of
+// Dec 4, 2026, 12:37 PM MT: "what is let go is what is never drawn while a ride goes"): the same three lines for
+// the pictures the ledger groups under that word, told by the sizes no other picture has: held while the
+// screens stand, NONE held in the going ride, held again when the screens are shown after it. The one wait of
+// the going ride is for the pictures of both words, and so is the wait of the showing after it. While no
+// pack marks a picture so, a NOTE line says it and nothing of the word is proved.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, OVER, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
 import { heldOfFiles } from './land-held.mjs';
 
 ensureBuilt();
@@ -69,6 +76,13 @@ try {
   const ofMenus = (held) => menusOwn.reduce((n, size) => n + (held?.[size] ?? 0), 0);
   if (menus.length === 0) console.log(`picture-memory: NOTE  no picture of ${LEDGER} is marked ${MENUS} (no pack names the hold yet): the release of the menus has nothing to count and is not proved here`);
   else say(menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}, ${mb(menus.reduce((n, r) => n + r.bytes, 0))} MB; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
+  // The third word's pictures, told the same way: by a size no picture of another group has.
+  const over = rows.filter((r) => r.group === OVER);
+  const notOver = new Set(rows.filter((r) => r.group !== OVER).map((r) => r.size));
+  const overOwn = [...new Set(over.map((r) => r.size))].filter((size) => !notOver.has(size));
+  const ofOver = (held) => overOwn.reduce((n, size) => n + (held?.[size] ?? 0), 0);
+  if (over.length === 0) console.log(`picture-memory: NOTE  no picture of ${LEDGER} is marked ${OVER}: the release of the pictures of a ride that is over has nothing to count and is not proved here`);
+  else say(overOwn.length > 0, `the ledger holds ${over.length} pictures marked ${OVER}, ${mb(over.reduce((n, r) => n + r.bytes, 0))} MB; ${overOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const shipped = pictureFiles(at('dist'));
   const lacking = shipped.filter((f) => !ledger.includes(f));
   say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
@@ -186,8 +200,9 @@ try {
               await new Promise((done) => setTimeout(done, restMs));
             }
           };
-          // The kit gives the menus' pictures back in its own time once the ride has begun: the ride stands
-          // (no step more) and is drawn until none of them is held. The peak below is the page's own since its
+          // The kit gives the menus' pictures back in its own time once the ride has begun (and those marked
+          // for a ride that is over with them): the ride stands (no step more) and is drawn until none of them
+          // is held. The peak below is the page's own since its
           // beginning, so whatever was held beside the land meanwhile is counted in it.
           const atOnce = snap();
           let run = atOnce;
@@ -201,7 +216,7 @@ try {
           const againWait = await until(async () => { shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
           return { shown, first, stand, atOnce, run, releasedWait, shownAgain, again, againWait };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, patienceMs: patienceLeft, restMs: REST_MS });
+      }, { steps: STEPS, all: name === windows[0][0], own: [...menusOwn, ...overOwn], patienceMs: patienceLeft, restMs: REST_MS });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
@@ -210,6 +225,11 @@ try {
         say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run; ${ofMenus(w.atOnce.held)} held at the first count, the ride drawn ${w.releasedWait.asked} time${w.releasedWait.asked === 1 ? '' : 's'} more in ${w.releasedWait.ms} ms${given(w.releasedWait)})`);
         say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
         say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.againWait.asked} time${w.againWait.asked === 1 ? '' : 's'} in ${w.againWait.ms} ms${given(w.againWait)}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
+        if (overOwn.length > 0) {
+          say(ofOver(w.stand.held) > 0, `${name}: the pictures marked ${OVER} are held while the screens stand (${ofOver(w.stand.held)} textures of their own sizes held)`);
+          say(ofOver(w.run.held) === 0, `${name}: the pictures marked ${OVER} are released while the ride goes (${ofOver(w.run.held)} textures of their own sizes held in the run; ${ofOver(w.atOnce.held)} held at the first count${given(w.releasedWait)})`);
+          say(ofOver(w.first.held) > 0 && ofOver(w.again.held) >= ofOver(w.first.held), `${name}: the pictures marked ${OVER} are loaded again when the screens stand again (${ofOver(w.again.held)} textures of their own sizes held, ${ofOver(w.first.held)} by the same showing before the run${given(w.againWait)})`);
+        }
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
       }
     }
