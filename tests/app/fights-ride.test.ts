@@ -12,9 +12,9 @@
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
-import { firstRideStart, levelId, ticksOf, viewOf } from '../../src/sim/contract/index';
+import { firstRideStart, levelId, ticksOf } from '../../src/sim/contract/index';
 import type { LevelFight, LevelId } from '../../src/sim/contract/index';
-import { BAR_KINDS, barKindOf, barMomentsOf, hudTopShare } from '../../src/ui/hud-top';
+import { BAR_KINDS, barKindOf, barMomentsOf, windowView } from '../../src/ui/hud-top';
 import type { BarKind } from '../../src/ui/hud-top';
 import { makeCore } from './helpers';
 
@@ -66,9 +66,10 @@ describe('a fight of each kind ridden on the real loop under the app\'s core', (
       expect(start.loadout).toEqual(firstRideStart(core.data).loadout);
       expect(start.keptAlive).toBeUndefined();
       expect(start.modelWay).toBe(false);
-      // The strip of the level's first bar, as a screen's ride holds it (src/app/core.ts, ride).
+      // The strip of the level's first bar and the HUD's parts over the field (R82), as a screen's ride holds them
+      // (src/app/core.ts, ride; src/ui/hud-top.ts, windowView).
       const win = core.window();
-      expect(start.view).toEqual(viewOf(win.width / win.height, core.data, hudTopShare(core.layout(), core.store.textSizePct(), barKindOf(core.data.level(level).fights[0]!))));
+      expect(start.view).toEqual(windowView(win, core.layout(), core.data, core.store.textSizePct(), barKindOf(core.data.level(level).fights[0]!)));
       core.rideAt(level, true);
       expect(core.state()!.meta.start.keptAlive).toBe(true);
     }
