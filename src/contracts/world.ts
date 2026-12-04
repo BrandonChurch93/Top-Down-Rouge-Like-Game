@@ -303,6 +303,19 @@ export interface WorldItem {
    * ring is locked. The object is the scene's own, used again at the next picture: read it, do not keep it.
    */
   readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
+  /**
+   * kind solid with the look `wall` (the scene's MAP_WALL) alone, on a wall the scene lays from the state's
+   * bounds (kit/REQUESTS.md R80, the floors' painter's request; the lead's working ruling of Dec 4, 2026,
+   * 2:56 AM MT): the legal ground's four edges in L on the state's ground, the lesser edges `x0`, `y0` and
+   * the greater `x1`, `y1`, null where the way is open: the state's own `field.bounds`
+   * (src/sim/contract/types.ts, Bounds; game-plan/ENEMIES-bosses.md l.78), the inner faces of the walls. A
+   * painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the
+   * two depths (src/scenes/level/model.ts, mapWalls), so the wall's own ends are not the ground's corners:
+   * the corners are read here. Absent: on every other item, and on a wall of a state that has no bounds. The
+   * object is the state's own, the same on every wall of a picture: read it, do not keep it, write nothing
+   * of it.
+   */
+  readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
 }
 
 /**

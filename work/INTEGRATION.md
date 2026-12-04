@@ -1007,3 +1007,13 @@ MEASURED on THE LANDED MERGE (this commit's tree):
 - This rev touches no file the landing made anew (`replays/`, `judged/`, `config/showcase.json`, `bots/out/`, `tests/sound/owed.json`, `tests/engine-math-owed.json`, `pipeline/PICTURE-MEMORY.tsv`, `src/data/`), so by the wait rule no whole run was made on this tree.
 
 NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with its table); `eventNotHeld`, the gate's words and the scene's two optional words (each a rev of its own after this hand-in).
+
+## For t39: the legal ground's edges on a wall's item (`agent/contract-t39`; Dec 4, 2026, 3:00 AM MT)
+
+`WorldItem.bounds` (`src/contracts/world.ts`, lent by the lead by name for this one field and its words; kit/REQUESTS.md R80, the floors' painter's request, the lead's working ruling of 2:56 AM MT): on an item of the kind solid with the look `wall`, the state's own `field.bounds` (x0, y0, x1, y1 in L, null where the way is open), read and not kept; absent on every other item and on a wall of a state with no bounds. Why: a painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the two depths, so its ends are not the corners.
+
+- Red first by tsc: `tests/sim/contract/world-bounds.test.ts` (4 tests) gave 8 lines (TS2339, TS2344, TS2741, TS2578) before the field, 0 after.
+- The three revs ride ONE trial: this word; the scene's fill (`agent/scene-32`, `a12e5224` by the scene's mail of 2:58 AM MT, STATED); the floors' painter's reading (its sha by its own mail).
+- The same branch holds, for t39: `BossFight.openIds`, `BossFight.clearAt`, `settleCamera`'s words, `clipCentre(of: HazardShape)` (the elites' finding in the flip's probe: a holed shape is shadowed from its whole's point), and the gate's words by merge.
+
+NOT DONE: nothing here fills or reads the field (the scene's rev, the painter's rev).
