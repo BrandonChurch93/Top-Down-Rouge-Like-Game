@@ -3,7 +3,7 @@
 // plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the
 // boss's tests). Where the plan's line is silent the test holds the PICK that archon.ts names.
 import { describe, expect, it, vi } from 'vitest';
-import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import type { BoxShape, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
 import { answerable, heldMarks, hold, laid, lay, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
@@ -565,6 +565,73 @@ describe('R4 Marble Sentence', () => {
     expect(hazards(f)).toHaveLength(0);
     expect(f.state.boss!.open).toBe(false);
     expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
+  });
+
+  /** The four corners of a slab's shape: of the contract's box, its middle, its half length along and its half width across (types.ts, BoxShape). */
+  function cornersOf(h: Hazard): Vec[] {
+    const s = h.shape as BoxShape;
+    expect(s.kind).toBe('box');
+    const half = Math.hypot(s.hx, s.hy);
+    const across = { x: (-s.hy / half) * s.w, y: (s.hx / half) * s.w };
+    return [1, -1].flatMap((a) => [1, -1].map((b) => ({ x: s.x + a * s.hx + b * across.x, y: s.y + a * s.hy + b * across.y })));
+  }
+  /** A slab's corner that lies farthest from the board's middle, drawn in toward the slab's middle by the test's nearness. */
+  const outerCorner = (f: LordFixture, board: Vec, i: number): Vec => at(board, gate(f) + QUARTER / 2 + i * QUARTER, side! * Math.SQRT2 - NEAR);
+  /** The place of a slab that lies nearest the board's middle, as far inside the slab. */
+  const innerCorner = (f: LordFixture, board: Vec, i: number): Vec => at(board, gate(f) + QUARTER / 2 + i * QUARTER, NEAR);
+
+  it('a slab is the whole square the card states (l.697 "four adjacent 2.25 L square slabs"): its corners are the board\'s middle, the ends of its two edges on the layout\'s lines and the board\'s outer corner (O526)', () => {
+    const f = archon();
+    enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER, ringOf(f).r / 3);
+    phaseWith(f, 2, spot);
+    untilStep(f, 'tell', 'R4');
+    const board = spot();
+    const marks = marksOf(f, 'Marble Sentence');
+    expect(marks).toHaveLength(slabs);
+    for (let i = 0; i < slabs; i++) {
+      const h = marks.find((m) => inside(m.shape, slab(f, board, i)))!;
+      expect(h).toBeDefined();
+      const corners = cornersOf(h);
+      const stated = [board, at(board, gate(f) + i * QUARTER, side!), at(board, gate(f) + (i + 1) * QUARTER, side!), at(board, gate(f) + QUARTER / 2 + i * QUARTER, side! * Math.SQRT2)];
+      for (const q of stated) expect(corners.some((c) => away(c, q) < NEAR)).toBe(true);
+    }
+  });
+
+  it('a slab hurts to its corners through its pair\'s beat: at the board\'s outer corners and beside the board\'s middle, where the circle inside the square did not reach (O526)', () => {
+    const f = archon();
+    enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER, ringOf(f).r / 3);
+    phaseWith(f, 2, spot);
+    untilStep(f, 'tell', 'R4');
+    const board = spot();
+    // The places asked lie farther outside the circle that stands inside a slab's square than a knight's hurt circle is wide.
+    expect(side! / Math.SQRT2 - NEAR - side! / 2).toBeGreaterThan(f.data.number('rider_hurt_radius_L'));
+    const first = [0, 2].flatMap((i) => [outerCorner(f, board, i), innerCorner(f, board, i)]);
+    const second = [1, 3].flatMap((i) => [outerCorner(f, board, i), innerCorner(f, board, i)]);
+    untilStep(f, 'strike', 'R4');
+    const of = f.ctx.ticks(strikeS!);
+    for (let t = 0; t < of; t++) {
+      const one = t < f.ctx.ticks(firstOff!);
+      const two = t >= f.ctx.ticks(secondOn!);
+      for (const p of first) expect(hurts(f, p)).toBe(one);
+      for (const p of second) expect(hurts(f, p)).toBe(two);
+      tick(f);
+    }
+  });
+
+  it('hurts the rider who stands on a first-pair slab\'s outer corner through the first beat, once, as a Heavy hit of a lord (O526)', () => {
+    const f = archon(true);
+    const body = enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER, ringOf(f).r / 3);
+    phaseWith(f, 2, spot);
+    untilStep(f, 'tell', 'R4');
+    const board = spot();
+    expect(side! / Math.SQRT2 - NEAR - side! / 2).toBeGreaterThan(f.data.number('rider_hurt_radius_L'));
+    struckBy(f, 'R4', () => outerCorner(f, board, 0));
+    const hits = hitsOf(f, 'Marble Sentence');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
   });
 
   it('no part of a slab crosses the rim: for a rider at the wall the board is drawn in along his bearing until its four outer corners stand inside', () => {
