@@ -38,6 +38,7 @@ import { loadConfig } from './config-env.mjs';
 import { approvedNotChecked, m1State } from '../src/core/config.mjs';
 import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
+import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
@@ -175,6 +176,17 @@ export function ledgerCommands(ledger) {
     if (argv[0] === 'node' && typeof argv[1] === 'string') out.set(r.proof, { proof: r.proof, argv, file: argv[1] });
   }
   return [...out.values()];
+}
+
+/** The pictures the seams' ledger names as proofs (how `picture`): their paths, each once. */
+export function ledgerPictures(ledger) {
+  return [...new Set(ledger.filter((r) => r.how === 'picture' && r.proof && r.proof !== 'none').map((r) => r.proof))];
+}
+
+/** What the gate reads of a picture of the ledger: not in the tree, not read (with the cause), or its own facts (pictureFacts). */
+export function pictureOf(file) {
+  if (!existsSync(file)) return { missing: true };
+  try { return pictureFacts(readFileSync(file)); } catch (e) { return { fault: String(e?.message ?? e).split('\n')[0] }; }
 }
 
 const short = (hash) => (typeof hash === 'string' && hash.length > 12 ? hash.slice(0, 12) : String(hash));
@@ -939,7 +951,9 @@ if (two) {
       if (!existsSync(at(c.file))) { commands[c.proof] = { shown: c.proof, code: null, missing: c.file }; continue; }
       commands[c.proof] = { shown: c.proof, code: runWords(c.proof, c.argv).code };
     }
-    for (const l of readM12({ seams, ledger, file: P.seams.plan, tests: p2.tests, exists: tracked, commands, lines: { M4: p2.m4 }, phase: Number(phase) })) say(l.id, l.state, l.text);
+    // The pictures the ledger names (seam 14, the icon): each read here, once.
+    const pictures = Object.fromEntries(ledgerPictures(ledger).map((path) => [path, pictureOf(at(path))]));
+    for (const l of readM12({ seams, ledger, file: P.seams.plan, tests: p2.tests, exists: tracked, commands, pictures, lines: { M4: p2.m4 }, phase: Number(phase) })) say(l.id, l.state, l.text);
   }
   // M13: the packs' tests by name, on the showcase build (npm test) and on the proof build (npm run packs).
   {

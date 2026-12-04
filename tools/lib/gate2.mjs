@@ -516,6 +516,41 @@ export function seamsLedger(tsv) {
   return lines.slice(1).map((l) => Object.fromEntries(l.split('\t').map((c, i) => [head[i] ?? `col${i}`, c.trim()])));
 }
 
+/** The size a line of the plan asks of a square picture ("at 1024 px square"): the number, or null where it names none. */
+export function squareOf(text) {
+  const m = /(\d+) px square/.exec(String(text));
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * A seam proved by a picture (how `picture` of the ledger: seam 14, the app icon, "The icon exists at 1024 px
+ * square with no transparency", game-plan/STORES.md l.181, "Proved by: the file").
+ * PICKS (the lead's order of Dec 3, 2026, 9:17 PM MT, (5): "your M12.14 row reads the 1024 px file (opaque,
+ * sRGB, no transparent pixel)"): the size is read from the plan's own line (`squareOf`) and is typed nowhere; a
+ * picture that is not in the tree reads NOT BUILT; one that cannot be read, is of another size, holds a pixel
+ * that is not opaque, or does not name sRGB reads FAIL. PICK (the order says "opaque" beside "no transparent
+ * pixel", and names no rule for a file whose alpha channel is full everywhere): such a file reads FAIL too,
+ * since a store reads the file's kind and not its pixels; the line says which of the two it is.
+ * @param {{ path: string, asked: number | null, picture: any, note?: string }} m @returns {{ state: string, words: string }}
+ */
+export function readPicture(m) {
+  const note = m.note ? ` (${m.note})` : '';
+  const p = m.picture;
+  if (p === null || p === undefined || p.missing) return { state: 'NOT BUILT', words: `the picture ${m.path}, which is not in the tree${note}` };
+  if (p.fault) return { state: 'FAIL', words: `the picture ${m.path} cannot be read (${p.fault})${note}` };
+  const faults = [];
+  if (m.asked === null) faults.push('the plan\'s line names no size ("<n> px square") to hold it against');
+  else if (p.width !== m.asked || p.height !== m.asked) faults.push(`it is not ${m.asked} px square`);
+  if (p.alpha) faults.push(`it holds ${p.alpha}`);
+  if (p.notOpaque > 0) faults.push(`${plural(p.notOpaque, 'pixel')} ${p.notOpaque === 1 ? 'is' : 'are'} not opaque`);
+  if (p.space === null) faults.push('it names no colour space, so it is not said to be sRGB');
+  else if (!p.srgb) faults.push('its colour space is not sRGB');
+  const words = `the picture ${m.path}: ${p.width} by ${p.height} px (${m.asked === null ? 'the plan\'s line asks no size' : `the plan's line asks ${m.asked} px square`}), ` +
+    `${p.alpha ? p.alpha : 'no alpha channel and no clear colour'}, ${plural(p.notOpaque, 'pixel')} that ${p.notOpaque === 1 ? 'is' : 'are'} not opaque, colour space ${p.space ?? 'not named'}${note}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', words };
+}
+
 /**
  * M12: one line a seam, with its proof's path or `none`.
  * PICKS (kit/07-QUALITY-BAR.md l.44, row M12: "one line for each line of the list, with its proof's path";
@@ -530,6 +565,7 @@ export function seamsLedger(tsv) {
  * FAIL (the plan's list moved under the ledger). A seam the ledger gives to a later phase reads NOT DUE.
  * @param {{
  *   seams: { n: number, line: number, opens: string, provedBy: string | null }[], ledger: Record<string, string>[], file: string,
+ *   pictures?: Record<string, any>,
  *   tests: { file: string, titles: string[], status: string }[], exists: (path: string) => boolean,
  *   commands: Record<string, { shown: string, code: number | null, missing?: string }>, lines: Record<string, string>, phase: number,
  * }} m
@@ -567,6 +603,8 @@ export function readM12(m) {
         const c = m.commands[proof];
         if (c?.missing) proofs.push({ state: 'NOT BUILT', words: `the command ${proof}, whose file ${c.missing} is not in the tree${note}` });
         else proofs.push({ state: c && c.code === 0 ? 'PASS' : 'FAIL', words: `${c ? `${c.shown} exit code ${c.code ?? 'none'}` : `the command ${proof}, which this gate did not run`}${note}` });
+      } else if (r.how === 'picture') {
+        proofs.push(readPicture({ path: proof, asked: squareOf(s.text), picture: m.pictures?.[proof], note: r.note }));
       } else if (r.how === 'line') {
         const state = m.lines[proof];
         proofs.push({ state: state === 'PASS' ? 'PASS' : state === 'NOT GREEN' || state === 'NOT BUILT' ? state : 'FAIL', words: `the line ${proof} of this gate, which reads ${state ?? 'nothing'}${note}` });
