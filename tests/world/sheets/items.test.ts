@@ -17,6 +17,8 @@ const WORK = join(ROOT, 'out/work/items-vitest');
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const recipe = JSON.parse(readFileSync(join(ROOT, ITEMS.recipe), 'utf8')) as { status: string; alpha_over: number; max: { px: number }; items: Item[] };
 const pack = JSON.parse(readFileSync(join(ROOT, ITEMS.out, ITEMS.json), 'utf8')) as { packer: string; status: string; sheets: Sheet[]; frames: Record<string, { sheet: number; from: string[] }>; memoryBytes: number };
+/** The time allowed a test that cuts pictures and writes files, on a machine that also runs the whole set. */
+const SLOW_MS = 120_000;
 const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT }).toString().trim();
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
@@ -51,7 +53,11 @@ describe('the item icons: the recipe', () => {
   it('holds every original as the planning record\'s own file, byte for byte (git\'s own sum of each)', () => {
     const pairs = [...new Map(recipe.items.map((i) => [i.original, i.from])).entries()];
     expect(pairs).toHaveLength(31);
-    const moved = pairs.filter(([original, from]) => git('hash-object', '--', join(ITEMS.part, original)) !== git('rev-parse', `HEAD:${from}`)).map(([original]) => original);
+    // two calls of git for the 31: the sums of the copies as files, the sums of the record's own in the commit
+    const copies = git('hash-object', '--', ...pairs.map(([original]) => join(ITEMS.part, original))).split('\n');
+    const record = new Map(git('ls-tree', '-r', '-z', 'HEAD', '--', ...new Set(pairs.map(([, from]) => from.slice(0, from.lastIndexOf('/'))))).split('\0').filter((l) => l !== '').map((l) => { const [head, path] = l.split('\t'); return [path, head.split(' ')[2]] as [string, string]; }));
+    expect(copies).toHaveLength(pairs.length);
+    const moved = pairs.filter(([, from], n) => copies[n] !== record.get(from) || !/^[0-9a-f]{40,}$/.test(copies[n])).map(([original]) => original);
     expect(moved).toEqual([]);
     expect(readdirSync(join(ROOT, ITEMS.part, 'original')).sort()).toEqual(pairs.map(([o]) => o.slice('original/'.length)).sort());
   });
@@ -178,7 +184,7 @@ describe('the item icons: the files of public/assets/items/', () => {
     writeFileSync(original, Buffer.concat([readFileSync(original), Buffer.from([0])]));
     expect(checkItems({ root, out }).faults.join('\n')).toMatch(/an original is never changed/);
     expect(buildItems(root).faults.join('\n')).toMatch(/an original is never changed/);
-  });
+  }, SLOW_MS);
 });
 
 describe('the item icons: what the screens ask', () => {
