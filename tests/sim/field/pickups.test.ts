@@ -4,7 +4,7 @@
 // tactical.test.ts. What B1 had still to build stands at the end; each of those was run once on a4665707,
 // before it was built, and was red there for the reason its name gives. None is skipped now.
 // No expected number is typed: each is a setting, or a row of the plan.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, stubModules } from '../../../src/sim/contract/index';
 import type { ChestSource } from '../../../src/sim/contract/index';
@@ -12,6 +12,10 @@ import { LINE, PICKUP, field, gemTier, landGoldFactor } from '../../../src/sim/f
 import { rider } from '../../../src/sim/rider/index';
 import { body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TOUCH = settingNumber('pickup_collect_radius_L');
 

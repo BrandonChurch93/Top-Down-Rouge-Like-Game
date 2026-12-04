@@ -294,7 +294,7 @@ export interface LandRule {
   tick?(state: State, ctx: Ctx, host: Host): void;
   /**
    * The aim of a card, asked where the body takes it and before its lane, its place and its way out are
-   * asked (a Skirmisher's shot, a Charger's first leg; never a return leg): `plain` is the body's own unit
+   * asked (a Skirmisher's shot, each leg of a Charger's Ram, the return from its landed feet): `plain` is the body's own unit
    * bearing to the rider. A rule answers `plain` for a body it has no say of, a unit bearing of its own, or
    * null: the card does not begin on this tick. The rules of the list are asked in the list's order, each
    * with the answer of the one before it.

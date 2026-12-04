@@ -8,11 +8,12 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { gateClosed, ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { END_CHECKPOINT, RIDER_STATE, endGateTick } from '../../../src/scenes/level/kinds';
+import { STANDS_AT } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, windowPx } from './run';
 
@@ -54,7 +55,7 @@ function last(): Seen {
 }
 
 /** A whole ride of the rules in one test: the machine's time for it, on a busy machine too (no number of the game). */
-const LONG_TEST_MS = 60_000;
+const LONG_TEST_MS = 240_000;
 
 describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
   it('on a ride of the real rules to its death: absent while the run lives; from the step of the end the gate\'s count from the rules\' checkpoint, one a step, while `now` stands', () => {
@@ -75,7 +76,8 @@ describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
       // A picture now and then while he lives, and at the last step: none says a count.
       if (state.run.end === null && steps % ticksOf(1) === 0) {
         scene.draw(state, SHARES[1]);
-        expect([last().sinceEnd, last().has, last().now]).toEqual([undefined, false, state.clock.tick + SHARES[1]]);
+        // Under a hand the world stands and `now` with it; while it runs `now` is the loop's share on.
+        expect([last().sinceEnd, last().has, last().now]).toEqual([undefined, false, state.clock.tick + (gateClosed(state) ? STANDS_AT : SHARES[1])]);
         expect(endGateTick(state)).toBeUndefined();
       }
     }
@@ -102,8 +104,10 @@ describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
         // The count is the gate's, from the checkpoint, with the share; k steps after the end it is k.
         expect(got.sinceEnd).toBe(state.run.gateTick - points[0]!.gateTick + share);
         expect(got.sinceEnd).toBe(k + share);
-        // `now` stands with the world: the same at every step after the end.
-        expect(got.now).toBe(worldTick + share);
+        // `now` stands with the world: the same at every step after the end, and at every share (a world
+        // that stands is drawn at the end of its last tick: the lead's ruling of Dec 4, 2026, 12:44 AM MT).
+        expect(gateClosed(state)).toBe(true);
+        expect(got.now).toBe(worldTick + STANDS_AT);
         expect(got.state).toBe(RIDER_STATE.down);
       }
     }

@@ -7,7 +7,7 @@
 // plan's check output.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { courtyardPillars, planTable, settingNumber } from '../../../src/data/index';
 import { PROP_CLASSES, STEER_GRID, levelId, planPoint, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Solid } from '../../../src/sim/contract/index';
@@ -19,6 +19,10 @@ import { BED_SEEDS } from '../integration/bed';
 import { ROOT } from '../rider/helpers';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const COUNT = settingNumber('courtyard_pillar_count');

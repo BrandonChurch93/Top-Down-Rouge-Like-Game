@@ -1,7 +1,7 @@
 // The proof of the sound's counts (S1 of work/PHASE-2-MAP.md): the count of cues with a trigger, the list
 // without one, and that no cue fires that the list does not name: over made events of every event name of
 // the contract, and over whole runs of the first level on the modules of today.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { musicList, soundCues } from '../../src/data/index';
 import type { SimEvent } from '../../src/sim/index';
 import {
@@ -10,6 +10,9 @@ import {
 import type { TriggerFacts } from '../../src/sound/index';
 import { EVENT_NAMES, madeFor, theRest } from './events';
 import { BED_SEEDS, ride, start } from './ride';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 /** How long a whole run may take on a slow machine, in milliseconds of the test's own patience. */
 const RIDE_MS = 300_000;

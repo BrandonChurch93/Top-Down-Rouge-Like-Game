@@ -4,12 +4,16 @@
 // ruling O10 (on and off), and ruling O11 (no healing at zero health). No expected number is typed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { MODEL_WAY_STREAM, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { DamageClass, Fixture, RiderHit, RunStart } from '../../../src/sim/contract/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { ROOT, body, exactCase, hazard, planTables } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const fixture = (start: Partial<RunStart> = {}, seed = 1): Fixture => makeFixture({ modules: { rider }, start, seed });
 const hitOf = (raw: number, cls: DamageClass = 'Hit', contact = false): RiderHit => ({ class: cls, raw, attack: 'test-attack', from: -1, contact });

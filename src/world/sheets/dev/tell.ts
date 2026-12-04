@@ -54,13 +54,17 @@ function watching(painter: WorldPainter): WorldPainter {
 }
 
 /** The frame of the body itself among those laid for it: not its shadow, its outline pair, its flash, its head's layer. */
-const ownFrame = (b: Seen): string => b.frames.find((f) => !/shadow|\/(edge|flash|head|nohead)-/.test(f)) ?? '';
+// An elite's body is laid as a pair (`nohead-<clip>-n` under `head-<clip>-n`, its crest's) over a ring of its
+// flash frames (the Veteran ring), so it has no whole frame: its own frame is then the body without the head.
+const ownFrame = (b: Seen): string => b.frames.find((f) => !/shadow|\/(edge|flash|head|nohead)-/.test(f)) ?? b.frames.find((f) => /\/nohead-/.test(f) && !/\/flash-/.test(f)) ?? '';
+/** Flashed white by a hit: the last frame laid for the body, the one on top, is a flash frame (an elite's ring lies under its body). */
+const flashed = (b: Seen): boolean => /\/flash-/.test(b.frames[b.frames.length - 1] ?? '');
 /** The clip of a frame `<part>/<clip>-<n>`. */
-const clipOf = (frame: string): string => (frame.split('/').pop() ?? '').replace(/-\d+$/, '');
+const clipOf = (frame: string): string => (frame.split('/').pop() ?? '').replace(/-\d+$/, '').replace(/^nohead-/, '');
 
 const sheetsTell = {
   /** Why the last `find` gave up, null where it found: the run's end (`runOver`), the page's step cap, or the clock asked for; and how many bodies of the teller's form were seen at its looks. */
-  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number } | null,
+  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number; why: { said: number; inside: number; spent: number; unflashed: number; clear: number; walker: number; frames: string[] } } | null,
   /**
    * Stand between the scene and the painters of `look` in each of `forms`, and the ground's of the first of
    * `grounds` that has one. After the door has entered: before it there is no painter to stand before.
@@ -106,14 +110,16 @@ const sheetsTell = {
    * knight; the `skip` first such moments are passed by. Null where the rules' clock passes
    * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
    */
-  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = ''): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number } | null {
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number } | null {
     const hz = settingNumber('sim_step_hz');
     const { width, height } = window.sheetsLevel;
     const MARGIN = 6, APART = 5, CLEAR = clearRadii;
     const inside = (b: Seen): boolean => b.px !== null && b.py !== null && b.rPx !== null && b.px > MARGIN * b.rPx && b.px < width - MARGIN * b.rPx && b.py > MARGIN * b.rPx && b.py < height - MARGIN * b.rPx;
     let tick = 0, passed = -1, last = 0;
     const ofForm = new Set<number>();
-    const stop = (end: string, clockS: number): null => { sheetsTell.stopped = { end, tick, clockS, tellerForm, ofForm: ofForm.size }; return null; };
+    // why the looks gave no moment: how many looks held a body of the form in the state at all, one whole in the window, one far enough spent, one clear, one with a walker beside
+    const why = { said: 0, inside: 0, spent: 0, unflashed: 0, clear: 0, walker: 0, frames: [] as string[] };
+    const stop = (end: string, clockS: number): null => { sheetsTell.stopped = { end, tick, clockS, tellerForm, ofForm: ofForm.size, why }; return null; };
     sheetsTell.stopped = null;
     for (;;) {
       const went = window.sheetsLevel.rideTo((tick + 1) / hz);
@@ -121,6 +127,8 @@ const sheetsTell = {
       if (went.end !== 'reached') return stop(went.end, went.clockS);
       tick = went.tick;
       if (tick / hz > toSeconds) return stop('clock', tick / hz);
+      // `only`: the spans of the rules' clock a look is worth (a replay's acts, level.ts actsIn); none is taken outside them
+      if (only !== null && !only.some(([from, until]) => tick >= from && tick <= until)) continue;
       if (tick % stride !== 0 && passed < 0) continue;
       const got = sheetsTell.look(alpha);
       for (const b of got.bodies) if (tellerForm !== '' && b.form === tellerForm) ofForm.add(b.id);
@@ -130,13 +138,21 @@ const sheetsTell = {
       const walkers = got.bodies.filter((b) => (b.state === null || b.state === 'move') && clipOf(ownFrame(b)) === walk && inside(b));
       // a moment is one body's one tell: the same body in the same tell is not counted twice
       // not flashed white by a hit, and clear of the knight, who is drawn over a body behind him
-      const clear = (b: Seen): boolean => !b.frames.some((f) => f.includes('/flash-')) && (knight === null || Math.hypot(b.x - knight.x, b.y - knight.y) > CLEAR * b.size);
+      const clear = (b: Seen): boolean => !flashed(b) && (knight === null || Math.hypot(b.x - knight.x, b.y - knight.y) > CLEAR * b.size);
       const t = tellers.find((b) => b.share !== null && b.share >= share && b.stateSince !== last && clear(b));
+      const saying = got.bodies.filter((b) => b.state === state && (tellerForm === '' || b.form === tellerForm));
+      if (saying.length > 0) why.said++;
+      if (tellers.length > 0) why.inside++;
+      if (tellers.some((b) => b.share !== null && b.share >= share)) why.spent++;
+      if (tellers.some((b) => b.share !== null && b.share >= share && !flashed(b))) why.unflashed++;
+      if (t) why.clear++;
+      if (why.frames.length === 0 && tellers.length > 0) why.frames = tellers[0].frames;
       passed = tellers.length > 0 ? 1 : -1;
       if (!t) continue;
       const far = (w: Seen): number => Math.hypot((w.px ?? 0) - (t.px ?? 0), (w.py ?? 0) - (t.py ?? 0));
       const w = walkers.filter((b) => far(b) > APART * (t.rPx ?? 0)).sort((a, b) => far(a) - far(b))[0];
       if (!w) continue;
+      why.walker++;
       if (skip > 0) { skip--; last = t.stateSince ?? 0; continue; }
       return { tick, now: got.now, teller: t, walker: w, tellers: tellers.length, walkers: walkers.length };
     }

@@ -1057,6 +1057,56 @@ function tellBumps(state: State, ctx: Ctx, riding: boolean): void {
   else delete own.bumped;
 }
 
+/** W5: the rear hoof point behind his place as it stands, along the heading he keeps (afterStep). */
+function layHoof(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  const back = ctx.data.number('rider_rear_hoof_back_L');
+  const hx = r.pos.x - own.dirX * back;
+  const hy = r.pos.y - own.dirY * back;
+  if (r.rearHoof === undefined) r.rearHoof = { x: hx, y: hy };
+  else {
+    r.rearHoof.x = hx;
+    r.rearHoof.y = hy;
+  }
+}
+
+/**
+ * Step 5 while a carry stands (the contract's Rider.carry, OWED O885; game-plan/boss-cards/
+ * LA7-gloaming-glade.md l.82: "he comes out of the far arch 0.25 s later, 1.0 L behind her"). The lead's
+ * rulings of Dec 3, 2026, 10:33 PM MT: "(b) YES, while carried he stays at from for every other reader",
+ * "(c) YES, the camera follows by its own rule, no new camera word".
+ *  - In the wait his steering is taken in step 1 as ever and is not read here: he moves nowhere, and his
+ *    heading, his riding speed, his velocity and his facing stand as they were at the ask. So nothing that
+ *    riderMoved, riderTurned, riderBumped or stats.firstSteerTick tell of changes, and none is told.
+ *  - On the first tick at or past `at` he stands at the place, and his last place is the same place: the
+ *    swept test of step 10 and the drawing between two states read rider.prev, so no shape between the two
+ *    ends is swept and no picture slides along the leap. The rear hoof point is laid behind the place and
+ *    the key is taken off. From the next tick step 5 is whole again: he rides on at the pace he rode in, in
+ *    the heading his input asks then.
+ *  - No body shoves him in the wait, and none is asked at the place: one that stands over it shoves him as
+ *    ever from the tick after, its touch turned until his safety ends.
+ *    PICK (LA7-gloaming-glade.md l.84 asks of the exit point "any mark ... live or showing there" and names
+ *    no body; the place lies "1.0 L behind her", l.82): the asker keeps the place clear of its own body. To
+ *    undo: a body's circle asked in carryFree.
+ *  - What he touched at the end of his last whole step (own.bumped) stands through the wait: the first
+ *    whole step at the place tells what he rides into there against it, as after any other tick.
+ * The view's centre is written by the camera as in every step 5, about where he stands on that tick.
+ */
+function carriedStep(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const carry = r.carry!;
+  if (state.clock.tick >= carry.at) {
+    r.pos.x = carry.to.x;
+    r.pos.y = carry.to.y;
+    delete r.carry;
+    layHoof(state, ctx);
+  }
+  r.prev.x = r.pos.x;
+  r.prev.y = r.pos.y;
+  camera(state, ctx);
+}
+
 /**
  * The end of step 5, after his place and his facing are final (Contract 3): stats.firstSteerTick (G3),
  * rider.rearHoof (W5) and the events riderMoved, riderTurned and riderBumped (R6), each on the change only.
@@ -1072,14 +1122,7 @@ function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean,
   // he keeps while he stands, by the setting of its own (kit/addenda/013-the-rear-hoof-point.md, rule 1: "The
   // rear hoof point lies `rider_rear_hoof_back_L` behind the knight's place, along his heading"). His body's
   // circle (rider_body_radius_L) is not read for it: neither moves the other.
-  const back = ctx.data.number('rider_rear_hoof_back_L');
-  const hx = r.pos.x - own.dirX * back;
-  const hy = r.pos.y - own.dirY * back;
-  if (r.rearHoof === undefined) r.rearHoof = { x: hx, y: hy };
-  else {
-    r.rearHoof.x = hx;
-    r.rearHoof.y = hy;
-  }
+  layHoof(state, ctx);
   // R6 (SOUND.md M004: "Input begins after the mount stood still"; M005: "the mount stops in 0.06 s and the
   // knight stands still"). PICK (src/sim/contract/events.ts l.186, "the knight started or stopped moving",
   // does not say whether he moves by his input or by his speed): by his riding speed, which rises from
@@ -1355,9 +1398,44 @@ function holdBySolids(state: State, ctx: Ctx): void {
  * The rider as he is built: the contract's two optional calls of his (shoveWay, R12; rise, item 7 of
  * CONTRACT 3) are here.
  */
-export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise' | 'wayOut' | 'tellWayOut'>> = {
+export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise' | 'wayOut' | 'tellWayOut' | 'carryFree' | 'carry'>> = {
   wayOut,
   tellWayOut,
+
+  /**
+   * The door that moves the knight, the asking (OWED O885; LA7-gloaming-glade.md l.84, "The check is made
+   * again at the moment the knight rides into the near arch"). The lead's ruling of Dec 3, 2026, 10:34 PM
+   * MT: "THE DOOR READS NO MARK. carryFree answers only what is the riders own: he is at zero health, or a
+   * carry stands; to is not a free place for his body ..., or lies outside a locked ring. THE ROLE tests
+   * the marks itself". A free place is one step 5 would not move him from (freeAt: the field's solids, the
+   * map's walls and the locked ring, by his body with no pad), so he stands where he was asked to; the
+   * lead's ruling of 10:48 PM MT: "the door's free place is YOUR freeAt" (the field's freePlace is not it:
+   * it adds the field's pad and names no wall of the map). A place that is no number is no place. Pure: it
+   * writes nothing and draws no random number.
+   */
+  carryFree(state, ctx, ask) {
+    const r = state.rider;
+    if (r.hp <= 0 || r.carry !== undefined) return false;
+    if (!Number.isFinite(ask.to.x) || !Number.isFinite(ask.to.y)) return false;
+    return freeAt(state, ctx, ask.to.x, ask.to.y);
+  },
+
+  /**
+   * The door that moves the knight, the ask: where carryFree is true the key is laid (the ask whole, with
+   * points of its own, and the place he stands on) and his safety is raised to the ask's (the lead's
+   * ruling (a) of 10:33 PM MT: "nothing can hurt him through the 0.25 s in the arch (the cards 0.4 s grace
+   * begins when he comes out)"): one timer turns every hit away, a mark's, a shot's and a body's touch
+   * (land), and a longer safety that stands is not cut. The post-hit phasing through bodies
+   * (BALANCE-feel.md l.251) is the grace after a hit and is not started by a carry. No event is told (the
+   * lead's ruling of 10:39 PM MT). Where carryFree is false nothing is written.
+   */
+  carry(state, ctx, ask) {
+    if (!rider.carryFree(state, ctx, ask)) return false;
+    const r = state.rider;
+    r.carry = { to: { x: ask.to.x, y: ask.to.y }, at: ask.at, safeUntil: ask.safeUntil, by: ask.by, source: ask.source, from: { x: r.pos.x, y: r.pos.y } };
+    r.safetyUntil = Math.max(r.safetyUntil, ask.safeUntil);
+    return true;
+  },
   /**
    * The shove's way for a knight who does not steer (addendum 008, rule 3: the boss's way-out check reads it
    * as ctx.modules.rider.shoveWay?.(...) and copies nothing). From a place where his circle lies over the
@@ -1386,6 +1464,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     r.steer = { x: 0, y: 0 };
     r.safetyUntil = 0;
     r.contactUntil = 0;
+    // A carry does not outlast the start (OWED O885).
+    delete r.carry;
     // STORES.md l.184: "The run save carries extra_try_used from day one, false when the Ride starts."
     state.run.extraTryUsed = false;
     state.stats.rises = 0;
@@ -1438,6 +1518,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     if (r.reviveSafetyUntil !== 0 && state.clock.tick >= r.reviveSafetyUntil) {
       r.reviveSafetyUntil = 0;
       ctx.emit({ type: 'auraEnded' });
+    }
+    // The door that moves the knight: while a carry stands the step is the carry's alone.
+    if (r.carry !== undefined) {
+      carriedStep(state, ctx);
+      return;
     }
     const wasRiding = own.speedUnits > 0;
     const faced = r.facing;
@@ -1498,10 +1583,25 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
 
   /**
    * The camera's step of a tick of the settling, where no step 5 runs (the loop's settleTick calls it before
-   * field.settle): the way back from the last ring goes on. It writes the view and the rider's own camera
-   * state alone: it moves no body, reads no input and draws no random number.
+   * field.settle): the way back from the last ring goes on. It writes the view, the rider's own camera
+   * state and his prev: it moves no body, reads no input and draws no random number.
+   *
+   * HE STANDS IN THE SETTLING, AND HIS prev IS HIS pos (the lead's word of Dec 4, 2026, 12:23 AM MT, on the
+   * scene's finding: over the 72 ticks after the Clear of replays/la1-1-none-seed-0.json rider.pos stood
+   * and rider.prev stayed a stride off, so a drawing between the two states slid him a stride and back on
+   * every tick). No step 5 runs here, so nothing else would lay it. The tick of the Clear itself is a tick
+   * of his, with its stride; from the first tick after it prev equals pos.
+   * STATED: rider.prev is in the state's hash, so the checkpoint `end` of a ride that ends by a Clear moves
+   * by this, and no checkpoint before it: no step before the first tick of the settling reads or writes
+   * anything here, and the settling makes no checkpoint of its own but the end's.
+   * PICK (the word is "a body that does not move has prev equal to pos" and names no speed; the camera's
+   * words above: "his last velocity stands in the state"): rider.vel is left as it stood. To undo: lay it
+   * at 0 here; the camera's lead in the settling is 0 already and reads no velocity.
    */
   settleCamera(state, ctx) {
+    const r = state.rider;
+    r.prev.x = r.pos.x;
+    r.prev.y = r.pos.y;
     camera(state, ctx, false);
   },
 
@@ -1612,6 +1712,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
   death(state, ctx) {
     const r = state.rider;
     if (r.hp > 0 || state.run.phase !== 'live' || state.run.overlay !== null) return;
+    // A carry ends with him (OWED O885): he falls, and rises, where he stands.
+    delete r.carry;
     if (r.reviveLeft > 0) {
       // Exact-rules G1: freeze and show Rise again or Fall. Nothing is settled and no gold is taken.
       state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick + promptGuard(ctx) };

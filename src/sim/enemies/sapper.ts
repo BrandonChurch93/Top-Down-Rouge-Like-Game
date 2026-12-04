@@ -100,6 +100,15 @@ function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): voi
   claimBile(state, ctx, e);
 }
 
+/**
+ * The warning's clearing (ENEMIES-behaviours.md l.697, "Drop their active and pending hazards"; ENEMIES-bosses.md
+ * l.72): a blast that is live outlives its Sapper's leaving (own.stays; `leave` spends the ring whose blast
+ * never came), and a dead Sapper's pop waits its link's delay with no body. Both are spent.
+ */
+export function blastsCleared(state: State): void {
+  for (const h of state.hazards) if (h.own['hand'] === BLAST || h.own['hand'] === DEAD_FUSE) h.phase = 'spent';
+}
+
 export const sapper: Hand = {
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
