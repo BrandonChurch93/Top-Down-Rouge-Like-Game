@@ -72,12 +72,17 @@ vi.mock('../../../src/sim/boss/runner-la7', (load) => watch.file('runner-la7.ts'
 vi.mock('../../../src/sim/boss/runner-la8', (load) => watch.file('runner-la8.ts', load as Load));
 vi.mock('../../../src/sim/boss/marksman-la1', (load) => watch.file('marksman-la1.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la1', (load) => watch.file('bombardier-la1.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la2', (load) => watch.file('marksman-la2.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la3', (load) => watch.file('marksman-la3.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la2', (load) => watch.file('bombardier-la2.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la3', (load) => watch.file('bombardier-la3.ts', load as Load));
 
 /** The files watched above, as the lines above name them: a file of the folder that is not here turns the first test red. */
 const WATCHED: string[] = [];
 for (const role of ['skylord', 'warlord', 'runner']) for (let land = 1; land <= 8; land += 1) WATCHED.push(`${role}-la${land}.ts`);
 // The Marksman's and the Bombardier's, a land as its hand is in (the lead's ruling of Dec 3, 2026, 8:39 PM MT).
 WATCHED.push('marksman-la1.ts', 'bombardier-la1.ts');
+WATCHED.push('marksman-la2.ts', 'marksman-la3.ts', 'bombardier-la2.ts', 'bombardier-la3.ts');
 
 const FOLDER = path.resolve(__dirname, '../../../src/sim/boss');
 const ROLE_OF: Record<string, RoleName> = { skylord: 'Skylord', warlord: 'Warlord', runner: 'Runner', marksman: 'Marksman', bombardier: 'Bombardier' };
