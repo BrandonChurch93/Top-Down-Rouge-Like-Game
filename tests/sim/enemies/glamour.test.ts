@@ -7,11 +7,12 @@ import { describe, expect, it } from 'vitest';
 import { CLOCKWISE, addHazard, sharedStatus, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, Vec } from '../../../src/sim/contract/index';
 import { enemyCards } from '../../../src/data/index';
-import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
-import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
+import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
+import { COPY, GLAMOUR_CARRIERS, GLAMOUR_RULE, carriesGlamour, copyOf, copyOffset, formed, glamour, glamourMeasures, glamourStage, lessonCap } from '../../../src/sim/enemies/glamour';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { carries, ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
+import { onRuleLand } from '../../../src/sim/enemies/ruleland';
 import { bodiesOf, makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -44,6 +45,21 @@ function bedAt(later = true): Bed {
   const own = bed.data.number(CAP);
   for (let level = 1; ruleCap(bed.state, bed.ctx, CAP) !== own; level++) bed.state.meta.level = { ...bed.state.meta.level, level };
   return bed;
+}
+
+/**
+ * Every body of the bed behind a glass that notes each word asked of it (the body's id and the word); the
+ * list of what was asked.
+ */
+function watch(bed: Bed): string[] {
+  const asked: string[] = [];
+  bed.state.enemies = bed.state.enemies.map((e) => new Proxy(e, {
+    get(body, word, self) {
+      asked.push(`${body.id}.${String(word)}`);
+      return Reflect.get(body, word, self) as unknown;
+    },
+  }));
+  return asked;
 }
 
 /** The range of a carrier's own card: from how near to how far its feet may stand from the rider. */
@@ -156,6 +172,51 @@ describe('Fae Glamour: what the rule reads', () => {
     }
     // Each carrier as a regular and as an elite of the enemies, there and back; no other.
     expect(yes).toBe(GLAMOUR_CARRIERS.length * 2 * 2);
+  });
+
+  it('asks the land first: on a level of a land the rule is not of, no call of the rule asks anything of a body (ruleland.ts; l.514, l.517)', () => {
+    // The first Ride: its own bodies and a carrier of each name, each handed to the rule behind a glass.
+    const far = makeBed();
+    expect(onRuleLand(far.state, far.ctx, GLAMOUR_CARRIERS)).toBe(false);
+    for (const name of GLAMOUR_CARRIERS) put(far, name);
+    for (const b of bodiesOf(far)) far.put(b.body, b.form, { x: 0, y: 0 });
+    const host = hostOf(far.state, far.ctx);
+    const asked = watch(far);
+    glamour.tick!(far.state, far.ctx, host);
+    for (const e of far.state.enemies) {
+      expect(glamour.step!(far.state, far.ctx, host, e)).toBe(false);
+      expect(glamour.start!(far.state, far.ctx, host, e, () => null)).toBe(false);
+    }
+    expect(far.state.enemies.length).toBeGreaterThan(GLAMOUR_CARRIERS.length);
+    expect(asked).toEqual([]);
+    // The control: on the rule's land each of the three calls asks a body, one that carries nothing too.
+    const near = bedAt();
+    expect(onRuleLand(near.state, near.ctx, GLAMOUR_CARRIERS)).toBe(true);
+    near.put(bodiesOf(makeBed())[0]!.body, 'regular', { x: 0, y: 0 });
+    const there = hostOf(near.state, near.ctx);
+    const heard = watch(near);
+    const e = near.state.enemies[0]!;
+    glamour.tick!(near.state, near.ctx, there);
+    const atTick = heard.length;
+    expect(atTick).toBeGreaterThan(0);
+    expect(glamour.step!(near.state, near.ctx, there, e)).toBe(false);
+    const atStep = heard.length;
+    expect(atStep).toBeGreaterThan(atTick);
+    expect(glamour.start!(near.state, near.ctx, there, e, () => null)).toBe(false);
+    expect(heard.length).toBeGreaterThan(atStep);
+  });
+
+  it('a carrier on a level of another land keeps its plain attack: no copy beside it; on its own land, one (ruleland.ts, the PICK; l.517)', () => {
+    const ticks = (bed: Bed): number => graceTicks(bed) + appearTicks(bed) + 1;
+    const far = makeBed();
+    const stray = put(far, HOUND);
+    far.step(ticks(far));
+    expect(copies(far, stray)).toEqual([]);
+    expect(glamourStage(stray)).toBe('none');
+    const near = bedAt();
+    const home = put(near, HOUND);
+    near.step(ticks(near));
+    expect(copies(near, home).length).toBe(1);
   });
 
   it('offsets the copy by the greater of GlamourOffset and twice the body radius plus GlamourClearance (l.594)', () => {

@@ -249,6 +249,20 @@ export type FieldNumberFace =${union([...views.fieldNumberSizes.order])};
 /** The window families the sizes are given for: the families of the composed rules' shapes. */
 export type FieldNumberFamily =${union([...views.fieldNumberSizes.families])};
 export interface FieldNumberSize { role: string; growsWithTextSize: boolean; sizes: Record<FieldNumberFamily, number>; raw: string }
+/** A body of the rosters whose own lines name the child it leaves when it dies. */
+export type RosterChildBody =${union([...views.rosterChildren.order])};
+/** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
+export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
+/** A land rule of the plan's table of caps and frequency, by the name its row gives it. */
+export type LandRuleTargetName =${union([...views.landRuleTargets.order])};
+/** A span of the plan, as written: a share in percent (65 is 65%), a count a minute; of, the words of what is counted (null where the cell gives the span alone). */
+export interface LandRuleSpan { min: number; max: number; of: string | null; raw: string }
+/** What the table gives beside a land rule's cap: cap, the name of its setting; shares, the cell "Target share in normal crowds"; starts, the cell "Visible starts per active crowd minute". Targets of the play review, never a roll per body. */
+export interface LandRuleTarget { rule: LandRuleTargetName; cap: SettingName; shares: (LandRuleSpan & { of: string })[]; starts: LandRuleSpan[] }
+/** A key of a composed element that the schema of the composed lists gives a default for (pipeline/compose-defaults.where.tsv names its row). */
+export type ComposeDefaultKey =${union([...views.composeDefaults.order])};
+/** What the key stands at when an element does not give it: the number, the cell of the schema's row and the other line that says it. */
+export interface ComposeDefault { value: number; raw: string; alsoRaw: string }
 /** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
 export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 export interface Views {
@@ -293,6 +307,15 @@ export interface Views {
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
+  composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
+  rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
+  landRuleTargets: {
+    levels: { from: number; to: number; raw: string };
+    lowLevels: { from: number; to: number; cap: number; raw: string };
+    order: LandRuleTargetName[];
+    review: { acolyteFirstHookShare: { min: number; max: number; raw: string }; droughtS: { value: number; raw: string }; sampleLevels: { levels: number[]; raw: string } };
+    rules: Record<LandRuleTargetName, LandRuleTarget>;
+  };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -587,6 +610,22 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
   const v = f.sizes[family];
   if (v === undefined) throw new Error('the number size ' + face + ' holds no size for the window family ' + family);
   return v;
+}
+/** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
+export function rosterChild(body: string): RosterChild | null {
+  return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
+}
+/** What the plan's table of the land rules gives beside a rule's cap: its shares and its visible starts a minute; throws on a name the table does not hold. */
+export function landRuleTarget(rule: LandRuleTargetName): LandRuleTarget {
+  const t = (views.landRuleTargets.rules as Record<string, LandRuleTarget | undefined>)[rule];
+  if (!t) throw new Error('the table of the land rules holds no rule ' + rule);
+  return t;
+}
+/** What a key of a composed element stands at when the element does not give it (the schema's own default; line_height: a word's line height as a multiple of its size). */
+export function composeDefault(key: ComposeDefaultKey): number {
+  const d = views.composeDefaults.defaults[key];
+  if (!d) throw new Error('the schema of the composed lists gives no default for the key ' + key);
+  return d.value;
 }
 /** The unit of the field's number sizes for a window family, as the type table gives it. */
 export function fieldNumberUnit(family: FieldNumberFamily): string {

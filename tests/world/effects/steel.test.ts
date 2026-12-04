@@ -1,5 +1,6 @@
 // The Steel effects: what each painter lays, that it reads nothing but its item, and that the player's two
 // settings do what the plan says of them.
+import { SMITE } from '../../../src/world/effects/smite';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingFlag, settingNumber } from '../../../src/data/index';
@@ -398,7 +399,7 @@ describe('installEffects', () => {
     const lines: string[] = [];
     const reg = { paint: (pack: string, kind: string, look: string, form: string) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: every, ANY };
     const n = installEffects(reg as never);
-    expect(lines.slice(0, DEATH_AND_HIT_LINES)).toEqual([`${PACK}|burst|${ANY}|${ANY}`, `${PACK}|spark||${ANY}`, `${PACK}|spark|${GUARD}|${ANY}`]);
+    expect(lines.slice(0, DEATH_AND_HIT_LINES)).toEqual([`${PACK}|burst|${ANY}|${ANY}`, `${PACK}|spark||${ANY}`, `${PACK}|spark|${GUARD}|${ANY}`, `${PACK}|spark|${SMITE}|${ANY}`]);
     // then the weapons' lines on the kind `shape` (weapons.test.ts)
     expect(n).toBe(lines.length);
     const rings = RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`);

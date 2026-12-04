@@ -83,7 +83,9 @@ describe('the painter of a regular painted body', () => {
 
   it('names its painter for the pack that holds its frames, and nothing while no pack can stand', () => {
     const named: string[] = [];
-    expect(installBodies({ paint: (pack, kind, look, form) => { named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length);
+    // the bodies' lines; the one line a pack more is the ice of the scene's `frozen` item (frozen.test.ts)
+    const packs = new Set(bodyLines().map((l) => l.pack)).size;
+    expect(installBodies({ paint: (pack, kind, look, form) => { if (kind === 'enemy') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length + packs);
     // each body in each form it comes in at the regular's size (work/SAMPLE-MAP.md l.41, l.43); then the big bodies' own lines
     expect(named.slice(0, 7)).toEqual([
       'la1 enemy enemy_la1_boar_raider regular', 'la1 enemy enemy_la1_boar_raider event', 'la1 enemy enemy_la1_boar_raider helper',
