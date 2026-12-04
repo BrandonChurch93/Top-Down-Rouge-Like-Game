@@ -3049,6 +3049,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "dungroller.chain_beat_s": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 100,
+    "nameIsAPick": "PICK: how long the burst of the ignited Skitterer of Chain Blast lasts (game-plan/boss-cards/LA4-scorched-wastes.md l.100); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 136
+    },
+    "words": "the ignited Skitterer bursts (0.15 s, Hit)"
+  },
+  "dungroller.chain_radius_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 99,
+    "nameIsAPick": "PICK: the radius of the Landing ring round a Cinder Husk of Chain Blast (game-plan/boss-cards/LA4-scorched-wastes.md l.99); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 135
+    },
+    "words": ", radius 1.0 L) fills inward around it"
+  },
   "dungroller.chain_tell_s": {
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
     "line": 99,
@@ -5885,6 +5909,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "frostbow.shard_angle_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 54,
+    "nameIsAPick": "PICK: the angle, in degrees off the incoming line, of a reflected Bolt line of Wall-Shatter Ricochet (game-plan/boss-cards/LA5-frostpeak-pass.md l.54); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 139
+    },
+    "words": "angled 35 degrees off the incoming line"
+  },
+  "frostbow.shard_length_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 54,
+    "nameIsAPick": "PICK: the length of a reflected Bolt line of Wall-Shatter Ricochet (game-plan/boss-cards/LA5-frostpeak-pass.md l.54); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 137
+    },
+    "words": "s tell, 2.30 L length,"
+  },
   "frostbow.shard_tell_s": {
     "also": [
       {
@@ -5898,6 +5946,30 @@
     "line": 54,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "frostbow.shard_travel_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 55,
+    "nameIsAPick": "PICK: how long an ice shard of Wall-Shatter Ricochet travels its Bolt line (game-plan/boss-cards/LA5-frostpeak-pass.md l.55); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 140
+    },
+    "words": "streak back along those Bolt lines (0.50 s travel,"
+  },
+  "frostbow.shard_width_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 54,
+    "nameIsAPick": "PICK: the width of a reflected Bolt line of Wall-Shatter Ricochet (game-plan/boss-cards/LA5-frostpeak-pass.md l.54); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 138
+    },
+    "words": "L length, 0.18 L width, angled"
   },
   "full_build_gold": {
     "also": [
@@ -8720,6 +8792,18 @@
     "line": 81,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "mortarman.spike_across_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 80,
+    "nameIsAPick": "PICK: how far across a cluster of ice spikes of Ice-Spike Box-In is (game-plan/boss-cards/LA5-frostpeak-pass.md l.80); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 141
+    },
+    "words": "leaves a solid cluster 1.0 L across"
   },
   "mortarman.spike_life_s": {
     "also": [
@@ -12419,6 +12503,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "sunarcher.mirror_angle_deg": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the angle, in degrees inward, a sun-mirror of Sun-Mirror Flank stands at (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 133
+    },
+    "words": "angled 45 degrees inward"
+  },
+  "sunarcher.mirror_offset_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: how far left and right of the arena's centre a sun-mirror of Sun-Mirror Flank stands (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 130
+    },
+    "words": "stand 3.5 L left and right of arena centre"
+  },
   "sunarcher.mirror_open_s": {
     "also": [
       {
@@ -12438,6 +12546,42 @@
     "line": 65,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "sunarcher.mirror_thick_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the thickness of a sun-mirror of Sun-Mirror Flank (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 132
+    },
+    "words": "L wide, 0.3 L thick, polished gold front face, dark matte slate back) stand"
+  },
+  "sunarcher.mirror_wall_clear_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the least room a sun-mirror of Sun-Mirror Flank keeps to the ring wall (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 134
+    },
+    "words": "so each keeps at least 2.0 L clear of the ring wall"
+  },
+  "sunarcher.mirror_width_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the width of a sun-mirror of Sun-Mirror Flank (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 131
+    },
+    "words": "Two large bronze-framed sun-mirrors (1.0 L wide,"
   },
   "tactical_carrier_share": {
     "file": "game-plan/BALANCE-build.md",

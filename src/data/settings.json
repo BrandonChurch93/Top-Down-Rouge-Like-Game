@@ -1439,6 +1439,20 @@
     "unitInValue": "s",
     "value": 2
   },
+  "dungroller.chain_beat_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.15 s",
+    "unitInValue": "s",
+    "value": 0.15
+  },
+  "dungroller.chain_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
+  },
   "dungroller.chain_tell_s": {
     "kind": "number",
     "parsed": true,
@@ -2612,12 +2626,39 @@
     "raw": "1.6",
     "value": 1.6
   },
+  "frostbow.shard_angle_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "35",
+    "value": 35
+  },
+  "frostbow.shard_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.30 L",
+    "unitInValue": "L",
+    "value": 2.3
+  },
   "frostbow.shard_tell_s": {
     "kind": "number",
     "parsed": true,
     "raw": "0.90 s",
     "unitInValue": "s",
     "value": 0.9
+  },
+  "frostbow.shard_travel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.50 s",
+    "unitInValue": "s",
+    "value": 0.5
+  },
+  "frostbow.shard_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.18 L",
+    "unitInValue": "L",
+    "value": 0.18
   },
   "full_build_gold": {
     "cell": "0.10, 25",
@@ -4017,6 +4058,13 @@
     "parsed": true,
     "raw": "1.8",
     "value": 1.8
+  },
+  "mortarman.spike_across_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
   },
   "mortarman.spike_life_s": {
     "kind": "number",
@@ -6202,11 +6250,45 @@
     "raw": "2.5",
     "value": 2.5
   },
+  "sunarcher.mirror_angle_deg": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "45",
+    "value": 45
+  },
+  "sunarcher.mirror_offset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.5 L",
+    "unitInValue": "L",
+    "value": 3.5
+  },
   "sunarcher.mirror_open_s": {
     "kind": "number",
     "parsed": true,
     "raw": "2.0",
     "value": 2
+  },
+  "sunarcher.mirror_thick_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.3 L",
+    "unitInValue": "L",
+    "value": 0.3
+  },
+  "sunarcher.mirror_wall_clear_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 L",
+    "unitInValue": "L",
+    "value": 2
+  },
+  "sunarcher.mirror_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
   },
   "tactical_carrier_share": {
     "fraction": [

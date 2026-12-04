@@ -112,7 +112,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1252,
+    "settings": 1264,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 128,
@@ -132,8 +132,8 @@
       "game-plan/boss-cards/LA1-borderland-keep.md": 15,
       "game-plan/boss-cards/LA2-blackwood-weald.md": 26,
       "game-plan/boss-cards/LA3-blighted-mire.md": 33,
-      "game-plan/boss-cards/LA4-scorched-wastes.md": 43,
-      "game-plan/boss-cards/LA5-frostpeak-pass.md": 34,
+      "game-plan/boss-cards/LA4-scorched-wastes.md": 50,
+      "game-plan/boss-cards/LA5-frostpeak-pass.md": 39,
       "game-plan/boss-cards/LA6-ashen-citadel.md": 28,
       "game-plan/boss-cards/LA7-gloaming-glade.md": 22,
       "game-plan/boss-cards/LA8-dawnreach-terrace.md": 29,
@@ -141,11 +141,11 @@
       "kit/addenda/013-the-rear-hoof-point.md": 1
     },
     "settingsFromAddenda": 10,
-    "settingsFromProse": 128,
+    "settingsFromProse": 140,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1228,
+    "settingsParsed": 1240,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 14,
@@ -296,7 +296,7 @@
       "views": 47
     }
   },
-  "dataSetHash": "f1befa9f1c0813a9f07c916194021a24258e02df4c9be1bee154a0521a4a0160",
+  "dataSetHash": "608a5882811ccb85ac71573b5d63d8e8b38f257667469f078952d0425d8cd5cb",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -349,7 +349,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "bc56229e5b3c12b43f17204f748751f85903ed43c9480f31f1c0222c56c96604",
+    "provenance/settings.json": "cb0bbe8bce7982f9752923464e03943df194295ab48d8f2da995a9703bc50a9d",
     "provenance/sound-ends.json": "457f4c8a06a00514213bb51e066e5c605fd7737a30ed4dc806a7b6ceb590d8d3",
     "provenance/sound-triggers.json": "2cbc8a6d1f15928e9c073d22f4fcdbcd435c375bd548487d40d9f51ce60ee5bd",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -360,7 +360,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "32a09f7d3d4a05d308bd8173d8f88cb429667dce4be68e3c5f3bde35ad513d9a",
+    "settings.json": "7d9aa87bba273868c8dc2903be706b4c6268357eb94e50794950ade101879573",
     "sound-ends.json": "82a9f7d4b7ed753ba38082f2a0908bffda7689c01e2cd2f7d74815d0f136b104",
     "sound-triggers.json": "01a780fbae7a7f6bd03fcbecc1a720b35fcc23c0ae730506896ee5af2c26343d",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -390,7 +390,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "c01a9a72ec5af7bf3db24e58a4acd4055024572df728d48d46aabf73fc45c535",
+  "provenanceHash": "199aa327455a5e617a12a83ed36778d289044a8aaae9cd3bead083821fbee5d9",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -722,7 +722,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "053afc5ae39310fd75a9f320b554816d519387157b29ed1d01342f8679c53a6e",
+    "settings.ts": "0a0d2ad6dca8609c45bb61ceecc256effde35e483d88361410849abdd732e6c9",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "1dc8d0db1b80f164164af1bb0a3a21bee2408c8b610518680173116198a8d553",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
