@@ -3,6 +3,28 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 12, its whole run (written Dec 3, 5:25 PM MT by my clock)
+
+MEASURED: `nice -n 15 npm test` (the plan-values check, tsc --noEmit, vitest run), alone on the machine, in
+a scratch tree that is never pushed: trial/t34 5e001e6f + rev 12 295f46dc (code c74f5cbd) + WORLD 13 rev 2
+06ba4ccb (origin/agent/world-sheets, which holds the effects' pair) + WEAPONS 13 b015c8b6, merged in that
+order with no conflict (scratch 13e281f8). No tip mail named a main; this is the set the lead's mail of
+5:01 PM MT names for the trial after t34.
+    exit 0; 1157 s by the shell, vitest's own 1148.91s
+    Test Files  721 passed (721)
+    Tests       10984 passed | 1 expected fail | 51 skipped | 12 todo (11048)
+    red files   none
+tsc --noEmit is the second step of that command and passed (the run reached vitest). `npm run build`:
+MEASURED exit 0 on the rev's own tree at c74f5cbd (22 s; paths not relative 0, outside addresses that could
+be loaded 0); NOT run on the scratch.
+BUILD-36, the lead's question of 5:01 PM MT, answered in the mail: footprint.ts `laneOf` sets where a
+lane's two ends lie and its half width, from the printed shape (Hazard.mark.shape where a mark that is not
+`none` stands, else Hazard.shape): a capsule as it is, a contract box as the capsule lying in it end to
+end, which the marks' painter squares back to the box; `keptLane` moves the first end at the cut. With the
+card's rectangle carried as the contract's box in the mark, the ends are right with no change of mine.
+NOT IN REV 12: a box shorter than it is wide (still a square 2w by 2w, footprint.ts l.71's PICK); rev 12
+holds the box with no length alone. It is the next rev's, a test red first.
+
 ## BUILD-32B 6(b) (written Dec 3, 4:50 PM MT by my clock): what the interface's pieces hide of a danger mark under the top strip, sideways phone, a ring's fight, the built page
 
 UNKNOWN until now; MEASURED here. No code of the game is changed by it.
