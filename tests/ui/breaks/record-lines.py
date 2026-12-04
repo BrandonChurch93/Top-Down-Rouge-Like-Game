@@ -132,7 +132,7 @@ def key(text, w, s, n):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; fixture = '--fixture' in sys.argv[1:]; rows = {}
     src = args[0] if args else 'out/work/breaks/page.jsonl'
-    n = collections.Counter(); screens = collections.defaultdict(collections.Counter); why = collections.Counter(); shapes = collections.Counter(); out = []
+    n = collections.Counter(); screens = collections.defaultdict(collections.Counter); why = collections.Counter(); shapes = collections.Counter(); out = []; wider = []
     for line in open(src, encoding='utf-8'):
         f = json.loads(line); ts = float(f.get('text_scale') or 1); n['files'] += 1
         page = collections.defaultdict(list)
@@ -167,7 +167,10 @@ def main():
         n['words drawn on two lines or more'] += sum(1 for it in f['items'] if len(it['page']) > 1)
         n['words drawn with their lines told'] += sum(1 for it in f['items'] if it.get('told'))
         # a told line the canvas finds wider than its room (the painter then draws the word smaller): the canvas's width and the trailing letter spacing against the room, px
-        n['told and wider than the room on the canvas'] += sum(1 for it in f['items'] if it.get('told') and it['wide'] + it.get('spacing', 0) > it['widthPx'] + 1e-6)
+        over = [it for it in f['items'] if it.get('told') and it['wide'] + it.get('spacing', 0) > it['widthPx'] + 1e-6]
+        n['told and wider than the room on the canvas'] += len(over)
+        n['told and wider than the room by the canvas\'s width alone'] += sum(1 for it in over if it['wide'] > it['widthPx'] + 1e-6)
+        wider.extend((f['screen'], f['name'], it) for it in over)
     os.makedirs('out/work/breaks', exist_ok=True)
     json.dump(out, open('out/work/breaks/differ.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     if fixture:
@@ -182,6 +185,9 @@ def main():
     print('shapes:', ', '.join(f'{k} {v}' for k, v in sorted(shapes.items())))
     print(f'screens ({len(screens)}):')
     for s, c in sorted(screens.items(), key=lambda kv: -sum(kv[1].values())): print(f'  {s} {sum(c.values())}: ' + ', '.join(f'{k} {v}' for k, v in c.most_common()))
+    # each of the two counts by name (the lead's mail of Dec 4, 2026, 5:09 AM MT: counted by a check in the tree; no tolerance is built)
+    for d in out: print(f"  break otherwise: {d['screen']}/{d['file']}: {d['who'].split(' > ')[-1]} ({d['how']}; {d['kind']}): the record {json.dumps(d['record'], ensure_ascii=False)}, the page {json.dumps(d['page'], ensure_ascii=False)}")
+    for screen, name, it in wider: print(f"  wider than its room: {screen}/{name}: {json.dumps(it['text'], ensure_ascii=False)}: the canvas {it['wide']:.2f} px and {it.get('spacing', 0):.2f} px of letter spacing after it in {it['widthPx']:g} px")
 
 
 if __name__ == '__main__': main()

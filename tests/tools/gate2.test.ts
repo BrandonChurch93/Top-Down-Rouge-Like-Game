@@ -24,6 +24,35 @@ const ROOT = join(import.meta.dirname, '..', '..');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
 const t = (file: string, titles: string[], status = 'passed') => ({ file, titles, status });
 
+describe('M15, the search for a key or a password in one text', () => {
+  // Every text of this block is laid of pieces, so that this file holds nothing the search finds.
+  const named = ['const PASS', "= 'courtier.arch_pass_s';"].join(' ');
+  const secret = ['pass', 'word = "', 'q7'.repeat(8), '";'].join('');
+  const names = new Set(['courtier.arch_pass_s', 'courtier.arch_mouth_L']);
+  it('reads a name of the data set to a constant named PASS as no secret', () => {
+    expect(g.keysIn(`// a card\n${named}\n`, names)).toEqual([]);
+  });
+  it('is as wide as it was where the value is no name of the data', () => {
+    expect(g.keysIn(`// a card\n${named}\n`)).toEqual([{ what: g.KEY_SET_TO_VALUE, line: 2 }]);
+    expect(g.keysIn(`// a card\n${named}\n`, new Set(['courtier.arch_mouth_L']))).toEqual([{ what: g.KEY_SET_TO_VALUE, line: 2 }]);
+    expect(g.keysIn(`${secret}\n`, names)).toEqual([{ what: g.KEY_SET_TO_VALUE, line: 1 }]);
+  });
+  it('goes on past a name of the data to the secret behind it', () => {
+    expect(g.keysIn(`${named}\n\n${secret}\n`, names)).toEqual([{ what: g.KEY_SET_TO_VALUE, line: 3 }]);
+  });
+  it('finds the other kinds whatever the names', () => {
+    const block = ['-----BEGIN RSA', 'PRIVATE KEY-----'].join(' ');
+    const token = ['gh', 'p_', 'a1'.repeat(18)].join('');
+    expect(g.keysIn(`first\n${block}\n${token}\n`, new Set([block, token])).map((h) => `${h.what}, line ${h.line}`))
+      .toEqual(['a private key block, line 2', 'a GitHub token, line 3']);
+    expect(g.keysIn('nothing here\n', names)).toEqual([]);
+  });
+  it('finds nothing in its own source and in this file', () => {
+    const settings = new Set(Object.keys(JSON.parse(read(gate.PHASE2.settings))));
+    for (const file of ['tools/lib/gate2.mjs', 'tools/gate.mjs', 'tests/tools/gate2.test.ts']) expect(g.keysIn(read(file), settings), file).toEqual([]);
+  });
+});
+
 describe('the tests of a measure, read from the report of npm test', () => {
   const report = {
     testResults: [

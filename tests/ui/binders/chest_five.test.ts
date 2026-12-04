@@ -1,6 +1,7 @@
 // The chest of four and five rows, the war chest and the overflow, on the composed files the flow names
 // (chest_war_chest, chest_overflow), at the four windows. The stubs drop no chest of five: the overlay is laid on
 // the state by hand, as the chests module lays it. Every expectation is read from the state, the data or the words.
+import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { relics, settingNumber } from '../../../src/data/index';

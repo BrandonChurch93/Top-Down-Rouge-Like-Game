@@ -264,14 +264,26 @@ export const burrower: Hand = {
       const left = dist(e.pos, { x: play.tx, y: play.ty });
       const stride = host.stride(e, 'Run');
       let ended = left <= 0 || (play.seenAt >= 0 && tick >= play.seenAt);
-      if (!ended) {
+      // A body with no stride goes no step and keeps its bearing (O347): a root that holds it under the soil
+      // (the weapons write a root as no speed, Enemy.slowMult 0; BALANCE-build.md LR80, "A root stops travel
+      // and nothing else") stops the travel, the travel's time runs on to its cap (l.462, "at most 1.20 s"),
+      // and the body breaks out where it stands, on "the bearing sampled at dig start" where it went no way
+      // at all (l.466).
+      if (!ended && stride > 0) {
         const share = Math.min(stride / left, 1);
         const dx = (play.tx - e.pos.x) * share;
         const dy = (play.ty - e.pos.y) * share;
         const went = host.step(e, dx, dy);
-        if (went > 0) {
-          play.bx = dx / (left * share);
-          play.by = dy / (left * share);
+        // A way of no length is no travel: "A root stops travel and nothing else" (BALANCE-build.md l.108),
+        // and a root is a speed of none while it lasts, so the stride and the share are 0 and the step of
+        // no way answers a whole one. The bearing then stays the last travelled, or the dig's ("If travel
+        // length was zero, use the bearing sampled at dig start", l.466), and is never 0 divided by 0. The
+        // body waits where it is and the travel's time runs on ("at most 1.20 s", l.462): it breaks out or
+        // pops up there when that time ends, the root over or not ("rather than wait invulnerable", l.466).
+        const length = left * share;
+        if (went > 0 && length > 0) {
+          play.bx = dx / length;
+          play.by = dy / length;
         }
         ended = went < 1 || share >= 1;
       }

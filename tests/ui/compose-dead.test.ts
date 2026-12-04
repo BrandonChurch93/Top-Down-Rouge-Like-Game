@@ -8,6 +8,7 @@
 // and the repo holds no reader of one) is not read here: it is named in a printed line as left to the kit's own
 // measure (tests/world/kit), and the PNG plates are read as before, at least one of them (the lead's ruling of
 // Dec 3, 2026, 1:19 PM MT).
+import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEAD_PLATE, DEAD_STATE, PAINTED_DEAD, compose, deadInk } from '../../src/ui/compose';

@@ -6,6 +6,7 @@
 // no input of the rules and it never collects. The lengths are the data's; the chest is dropped under the
 // rider of a real ride and the change is chosen through the app's own controls, as tests/ui/binders/
 // evolution.test.ts makes its chest. No name and no number is typed.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';

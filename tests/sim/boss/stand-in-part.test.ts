@@ -19,6 +19,14 @@ import { bossBody, bossFixture, enter, tick } from './helpers';
 import type { BossFixture } from './helpers';
 import { fightOf } from './role-helpers';
 
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
+
 type Real = typeof import('../../../src/sim/boss/skylord-la4');
 type Beat = Extract<SimEvent, { type: 'attackBeat' }>;
 

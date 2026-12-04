@@ -1,3 +1,4 @@
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { strings as all } from '../../src/data/index';
 import { fill, words } from '../../src/ui/words';

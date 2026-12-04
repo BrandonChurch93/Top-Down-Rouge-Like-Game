@@ -1,6 +1,7 @@
 // The guide arrows to chests and elites out of view (src/ui/edge-marker.ts, guideMarkers and clearOfHud;
 // game-plan/BALANCE-feel.md l.128, l.405; game-plan/GAME-PLAN-settings.md l.39). The chest and the elite are laid
 // on the state by hand at places read from the view; the forms are the composed ones; nothing is typed.
+import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createStore } from '../../src/app/store';

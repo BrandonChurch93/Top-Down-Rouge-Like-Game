@@ -94,6 +94,16 @@ export const OWN_TRACKS: Readonly<Record<string, string>> = /* @__PURE__ */ Obje
  * tracks that meet at the signal, one named at its key and one at `*`, the named one alone (THE ORDER above).
  */
 export function cuesOf(signal: Signal): string[] {
+  const found = cuesAt(signal);
+  // HIS RULING (the lead's mail of Dec 4, 2026, 3:40 AM MT, the map's row O1009: "no second ask, on the sound's
+  // side"): what the first half of one happening asked for, its second half asks for no second time
+  // (Signal.after; src/sound/signals.ts says which signals are such halves).
+  if (signal.after === undefined || found.length === 0) return found;
+  const had = cuesAt(signal.after);
+  return found.filter((cue) => !had.includes(cue));
+}
+
+function cuesAt(signal: Signal): string[] {
   const found = cuesFitting(signal);
   if (found.length < 2) return found;
   const at = NAMED_TRACKS.get(`${signal.trigger} ${signal.key}`);

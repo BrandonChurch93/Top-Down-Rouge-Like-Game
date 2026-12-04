@@ -12,11 +12,19 @@
  * warning over him: what the director and the enemies then do with him is theirs, and is held here only as
  * far as the ruling's words go.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TEST_WEAPON, body, bossBody, bossFixture, events, hit, planNumber, tick, ticks, until, warn } from './helpers';
 import { buildModules, createSim, enemyById } from '../../../src/sim/index';
 import type { Enemy, Sim, SimEvent } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, start } from '../integration/bed';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. It rides the real loop of
+ * the rules (createSim), so it has the long limit of the lead's rule of Dec 4, 1:22 AM MT, and none stands on
+ * vitest's own.
+ */
+const REAL_LOOP_MS = 240_000;
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 describe("the boss module's one call of the director's withdrawal", () => {
   it('is made on the tick the warning starts, before its checkpoint, for a middle fight and for the last, and never again through the warning, the clearing, the lock and the fight', () => {
@@ -174,7 +182,7 @@ describe('an elite alive at a warning, on the real modules', () => {
     for (let i = 0; i < wait && !back && state.run.end === null; i++) back = ride.step().find((e) => e.type === 'eliteReturned');
     expect(back).toMatchObject({ type: 'eliteReturned', body: elite.body, hp });
     expect(state.director.heldElites).toEqual([]);
-  }, 120000);
+  });
 
   it('at the last boss\'s warning he withdraws the same, and no elite returns after its death', () => {
     const { ride, elite } = toElite();
@@ -198,5 +206,5 @@ describe('an elite alive at a warning, on the real modules', () => {
     const returned: SimEvent[] = [];
     for (let i = 0; i < wait && state.run.end === null; i++) returned.push(...ride.step().filter((e) => e.type === 'eliteReturned'));
     expect(returned).toEqual([]);
-  }, 120000);
+  });
 });

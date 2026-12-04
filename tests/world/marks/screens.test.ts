@@ -7,9 +7,13 @@
 // the one the pair was made on, and the game paints no floor of that land yet.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import list from '../../../src/world/marks/dev/screens.json';
 import { LANDS } from '../../../src/world/floors/index';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 interface Row { land: string; marked: string; bare: string; made: string; floor?: { picture: string; blob: string; cut: string } }
 const rows = list.screens as Row[];

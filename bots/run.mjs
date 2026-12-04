@@ -94,7 +94,14 @@ try {
   const textPct = windowRule.textScales()[0] * 100;
   const strip = {
     shareOf: (name, size) => hudTop.hudTopShareOf(windowRule.referenceWindow(name, size), textPct),
-    from: `src/ui/hud-top.ts l.${lineOf('src/ui/hud-top.ts', 'export const hudTopShareOf')}, hudTopShareOf, the block composed with the boss's bar, at Text ${textPct}%, last commit ${lastCommit('src/ui/hud-top.ts')}`,
+    // The window's whole view by the app's one call (windowView: the ground, the strip of the kind of bar, the HUD's parts over the field).
+    viewOf: (name, size, data, kind) => {
+      const win = windowRule.referenceWindow(name, size);
+      return hudTop.windowView(win, windowRule.layoutWindow(win), data, textPct, kind);
+    },
+    // The app's rule of the bar's view, the one its step() calls: a ride holds the view the app tells (bots/bar-view.ts).
+    bar: hudTop,
+    from: `src/ui/hud-top.ts l.${lineOf('src/ui/hud-top.ts', 'export const hudTopShareOf')}, hudTopShareOf, the block composed with the boss's bar, at Text ${textPct}%, last commit ${lastCommit('src/ui/hud-top.ts')}; a run is told the strip of the bar ahead by barOwedNow of the same file, as the app's step() tells it, and every view is the app's whole one (windowView of the same file: the HUD's parts over the field with it)`,
   };
   const result = record === null
     ? bots.runCommand(args, sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip)

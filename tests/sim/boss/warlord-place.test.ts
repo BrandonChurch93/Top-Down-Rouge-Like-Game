@@ -6,7 +6,13 @@
 //
 // The place is the test's own: the land's signature finds the real one (warlord-la8.ts). No land is named
 // here, as none is in the role's file. Every expected number is read from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { kitCardNumber } from '../../../src/data/index';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, Solid, Vec } from '../../../src/sim/contract/index';
