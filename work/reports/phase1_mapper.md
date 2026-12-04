@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 87, PUSHED, not handed in: BUILD-57 and addenda 024 and 025 laid from the files of main; D2's mail laid (Dec 4, 2026, 1:22 PM MT)
+
+- `agent/phase2-map` 2b8cf8eff475d7a8d2ec00151dd494926493533f (OWED rev 87, written 1:18 PM MT, one commit over rev 86 37ca3602ad1ea3c23e3bed66301875785a1c3283). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:22 PM MT). No fetch since rev 84's; one mail since rev 86, D2's of 1:15 PM MT, low, nothing asked.
+- COUNTS (MEASURED by the script that writes the file): 812 open rows of 1,229 ids; 5 new (O1225 to O1229); 0 closed; 22 rows of rev 86 changed; 4 rows under another wait than in rev 86.
+- BY WAIT (MEASURED, the same script): the lead 326, nothing 228, another owner 142, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- BUILD-57 AND ADDENDA 024 AND 025 LAID FROM THE FILES (`work/manager/BUILD-57.md`, `kit/addenda/024-when-the-loop-throws.md`, `kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md` on main 204ce03a, each read whole): 5 new rows (O1225 a ring's gates painted by the floors' builder; O1226 on a boss's part a tick is damage and never a hit, three faults; O1227 the planted staff; O1228 the Title's painting and two things asked; O1229 no root and no Freeze on a part that is an object, of D2's mail). O1190 lists each point with its row.
+- MOVED: O1193 (SCENE 45's three picks ruled no, now F's own), O1184 (the lord's F3 stands, now not owed), O1220 (the lock of a Runner's ring ruled, now the lead's to place), O1180 (ELITES 26 3bcc9d43 handed to the lead for 2:15 PM MT by D2's mail, now the lead's to take).
+- D2'S MAIL OF 1:15 PM MT LAID (O1180, O1227, O1229). The head of `agent/elites` is MEASURED by `git ls-remote` alone (3bcc9d43), with no fetch: its tree is not read.
+- STATED, read after this rev was begun and not laid yet: update 25's Decisions 264 and 265 on main name owners this rev leaves unplaced (the lock of a Runner's ring is the boss's builder's; the knight's health by time is the rider and field agent's, R110; BUILD-57 went to its owners by the lead's mail of 12:17 PM MT; SCENE 45 leaves the next round). Rev 88 lays them.
+- NOT DONE: update 25 (`kit/PROGRESS.md` Decisions 251 to 265 and Open items 175, `kit/REQUESTS.md` R90 to R110, the ledger, the lead's mails 32 to 45 to the manager); the 16 reports of other owners that moved in the fetch of 12:42 PM MT, not read; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 86, PUSHED, not handed in: BUILD-55 and BUILD-56 laid from the files of main (Dec 4, 2026, 1:14 PM MT)
 
 - `agent/phase2-map` 37ca3602ad1ea3c23e3bed66301875785a1c3283 (OWED rev 86, written 1:10 PM MT, one commit over rev 85 0bc6490e384c40070f0bf1c64b2d0e308f6acb5e). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:14 PM MT). No fetch and no mail since rev 85.
