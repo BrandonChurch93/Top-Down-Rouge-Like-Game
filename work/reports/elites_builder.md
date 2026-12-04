@@ -2,6 +2,39 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 25, an elite's shot, mark and sight at a gate, as at the wall (O1084) (Dec 4, 2026, 11:03 AM MT), branch agent/elites, code rev 91ba3533f6ebf7482b651bf138fefceef6b6a6cd
+
+Over ELITES 24 FINAL 979be36bbed0b1bf95c285875df0b59f682a7034 (= ELITES 24 5ac13a93, a report commit, and the
+merge of main c4e49921194f085fe13acf34129f40f56903ac34, the gates landed, the lead's mail of 10:30 AM MT).
+
+WHAT THE PLAN SAYS A GATE DOES TO A SHOT (read first, the lead's order of 5:52 AM MT): ENEMIES-elites.md l.20,
+"danger marks and projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level
+shots), never at field pillars"; BALANCE-feel.md l.307 (LR71) names the barred perimeter gates in the line of
+the boundary's walls, solid to the knight and ordinary enemies, and names no shot that passes one. The
+contract's one table (src/sim/contract, SOLID_STOPS) gives a gate the wall's row, by the lead's PICK there.
+
+WHAT IT HOLDS (red first):
+- RED f65258c9b1a16c60ab405e6c145f5542ab9cf542: tests/sim/enemies/elites/walls.test.ts (each walled case run
+  for 'wall' and for 'gate'; the gate taken out of the list of solids that end nothing; a gate carries its
+  `passableBy`; the Split-Orb's line at a gate; the file's own limit 60,000 ms) and sight.test.ts (a wall and
+  a gate each; the Tri-Orb at one and two of each). MEASURED on 979be36b + it: 17 failed, 79 passed of 96.
+- Code 91ba3533f6ebf7482b651bf138fefceef6b6a6cd: play.ts `wallsOf` asks the contract's words, `stopsShot` for
+  a shot and `clipsMark` for a mark, in the place of the class 'wall' named by hand and the cast to Barrier.
+  A shot of an elite fired at a gate on a walled level ends there; a mark is cut there; sight is cut there.
+
+MEASURED on 91ba3533, alone on my machine (no test, tsc or build beside it; one read of the processes and the
+log at 10:50 AM):
+- tsc 0; the quick list 113 of 113 files, 1,823 passed, 0 failed, 3 skipped, 1 todo (10:33:07 to 10:34:09 AM).
+- the whole run, niced, 10:34:22 to 11:02 AM MT: npm test exit 0: 890 of 890 test files; 13,341 passed,
+  0 failed, 6 expected fail, 54 skipped, 13 todo (1,640.31 s); npm run build exit 0.
+  Logs: /tmp/el/whole31.log, /tmp/el/build31.log (my machine).
+
+STORED RIDES: STATED, not measured by a replay: it moves none; no elite stands in a stored ride.
+
+PICKS 72 (play.ts 45, cards.ts 26, reads.ts 1): none new (the gate's row is the lead's pick in the contract).
+NOT DONE: the summon at the cap (the block below; waits for D's frame on a main). `Host.clear?` in takePlace
+(waits for D's frame). The Huntsman's walk in the real loop (waits for the land rules' rev 22 on a main).
+
 ## A SUMMON AT THE CAP (the manager's BUILD-53, point 10): BUILT ON A SCRATCH, NOT A REV, nothing of it on agent/elites (Dec 4, 2026, 9:43 AM MT)
 
 Why no rev: the hand's code calls two words of the frame (src/sim/enemies/frame.ts, Host.births and
