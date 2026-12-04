@@ -110,9 +110,13 @@ const steps = (f: F) => own(f).phase === 'beat' && sign(f).tries === [f].length;
 const stands = (f: F) => own(f).phase === 'beat' && own(f).inter?.part === 'stand' && sign(f).tries > [f].length;
 const linesOf = (f: F, attack: string): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === attack);
 const lineOf = (h: Hazard) => h.shape as Extract<Shape, { kind: 'capsule' }>;
-const startOf = (h: Hazard): Vec => ({ x: lineOf(h).x0, y: lineOf(h).y0 });
-const endOf = (h: Hazard): Vec => ({ x: lineOf(h).x1, y: lineOf(h).y1 });
-const bearingOf = (h: Hazard) => bearing(startOf(h), endOf(h));
+const bearingOf = (h: Hazard) => bearing({ x: lineOf(h).x0, y: lineOf(h).y0 }, { x: lineOf(h).x1, y: lineOf(h).y1 });
+/**
+ * A line's two ends, from the sceptre to the wall: the two rims of the capsule it is told as (role.ts,
+ * bandOn: the capsule is as wide as the card and drawn in at both ends by its own radius; BUILD-36).
+ */
+const startOf = (h: Hazard): Vec => at({ x: lineOf(h).x0, y: lineOf(h).y0 }, bearingOf(h), -lineOf(h).r);
+const endOf = (h: Hazard): Vec => at({ x: lineOf(h).x1, y: lineOf(h).y1 }, bearingOf(h), lineOf(h).r);
 const said = (f: F, cue: string) => (events(f, 'bossBeat') as Extract<SimEvent, { type: 'bossBeat' }>[]).filter((e) => e.moment === cue);
 /** The one cue of the plan's sound list with a name. */
 function cue(name: string): string {

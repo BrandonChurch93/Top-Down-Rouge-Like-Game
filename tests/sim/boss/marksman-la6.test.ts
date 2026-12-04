@@ -52,6 +52,16 @@ const stands = (f: F) => own(f).phase === 'beat' && own(f).inter?.part === 'stan
 const beads = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === BURST);
 const lineOf = (h: Hazard) => h.shape as Extract<Shape, { kind: 'capsule' }>;
 const bearingOf = (h: Hazard) => bearing({ x: lineOf(h).x0, y: lineOf(h).y0 }, { x: lineOf(h).x1, y: lineOf(h).y1 });
+/**
+ * A line's two ends, from the bow to the wall: the two rims of the capsule it is told as (role.ts, bandOn:
+ * the capsule is as wide as the card and drawn in at both ends by its own radius; BUILD-36).
+ */
+function rimsOf(h: Hazard): { x0: number; y0: number; x1: number; y1: number } {
+  const c = lineOf(h);
+  const from = at({ x: c.x0, y: c.y0 }, bearingOf(h), -c.r);
+  const to = at({ x: c.x1, y: c.y1 }, bearingOf(h), c.r);
+  return { x0: from.x, y0: from.y, x1: to.x, y1: to.y };
+}
 /** The rider parked, the loop is played to the tick the first line of the next Cinder Bead locked. */
 function toBurst(f: F): number {
   const before = beads(f).length;
@@ -109,7 +119,7 @@ describe('Slag-Fused Groove (LA6-ashen-citadel.md l.53 to l.59), the Ruin Arbale
     const f = arbalester();
     const from = toBurst(f);
     const first = beads(f)[from]!;
-    const l = lineOf(first);
+    const l = rimsOf(first);
     expect(own(f).neutral).toHaveLength([f].length);
     const wedge = own(f).neutral[0] as Extract<Shape, { kind: 'sector' }>;
     expect(wedge.kind).toBe('sector');
