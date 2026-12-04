@@ -808,3 +808,9 @@ Both are optional, laid with their lines of the plan and written by no module ye
 - The hash, rule 6: a base with the list is hashed whole; with none it is hashed as before, so no hash of a run made before the word moves.
 - PICK (`types.ts`, HudRect; ENEMIES-behaviours.md l.37 names no part): only what stands for the whole run is handed; a part that lies over the field for a time is not. To undo: the screens add the part under its own name.
 - Who does what: the screens fill it in `src/app/core.ts` beside `hudTop` (the start and every input `view`, sent when it changes; the Text size moves it); the enemies' guard reads `hudOverGround`. The three revs ride ONE trial (t39).
+
+### `eventNotHeld`'s third why: `noRoom` (Dec 4, 2026, 6:19 AM MT; the enemies' ask of 6:16 AM MT on the manager's BUILD-47 (b), O1041)
+
+"An event with room for none waits unsaid in its window, as one with no place does (BUILD-40 1 (b)), and is counted not held, under a name of its own, if the window closes." `NOT_HELD_WHYS` (`events.ts`) holds a third word, `noRoom`: the event's window closed with no room under the event's cap for one body of it. The director sends it once for an event, on the tick the window closes, on an open level as on a walled one. So the row's old line "On an open level none is sent" now reads: neither `noPlace` nor `walled` is sent on an open level; `noRoom` can be. No key of State, no step, no hash rule moves.
+
+The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows: an event not held for no room is no fault on any level; the walls' two whys stay a fault each on an open level; on a walled level the gold runner's why stays `walled`, and `noRoom` said of him there is a fault. Red first: tsc 1 error (the closed list), 4 tests failed of the two files.

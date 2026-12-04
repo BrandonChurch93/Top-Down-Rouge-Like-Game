@@ -22,6 +22,8 @@ function sent(bodies: readonly SimEventBody[]): SimEvent[] {
 const started = (kind: string): SimEventBody => ({ type: 'eventStarted', kind });
 const notHeld = (kind: string, why: NotHeldWhy): SimEventBody => ({ type: 'eventNotHeld', kind, why });
 const [NO_PLACE, WALLED] = [NOT_HELD_WHYS.find((w) => w === 'noPlace')!, NOT_HELD_WHYS.find((w) => w === 'walled')!];
+/** The third why (the manager's BUILD-47 (b)): the window closed with no room under the event's cap for one body of it. */
+const NO_ROOM = NOT_HELD_WHYS.find((w) => w === 'noRoom')!;
 
 describe('the bed reads a ride\'s field events: started, and not held by kind and why', () => {
   it('counts each by its kind, and a not held by its why', () => {
@@ -52,6 +54,25 @@ describe('the bed reads a ride\'s field events: started, and not held by kind an
 
   it('a walled level: the gold runner started is a fault', () => {
     expect(heldFaults({ walled: true, runner: RUNNER }, eventsHeld(sent([started(RUNNER)]))).length).toBe(1);
+  });
+
+  it("the third why is a word of the list, counted by its own name beside the other two", () => {
+    expect(NO_ROOM).toBeDefined();
+    const held = eventsHeld(sent([notHeld(OTHER, NO_ROOM), notHeld(OTHER, NO_PLACE), notHeld(OTHER, NO_ROOM)]));
+    expect(notHeldCount(held, OTHER, NO_ROOM)).toBe(notHeldCount(held, OTHER) - notHeldCount(held, OTHER, NO_PLACE));
+    expect(notHeldCount(held, OTHER, NO_ROOM)).toBeGreaterThan(notHeldCount(held, OTHER, NO_PLACE));
+    expect(heldLine('a level', held)).toContain(`${OTHER} ${notHeldCount(held, OTHER, NO_ROOM)} (${NO_ROOM})`);
+  });
+
+  it("an open level: an event with no room under its cap is not held and is no fault, the gold runner's too; the walls' two whys stay a fault each there", () => {
+    expect(heldFaults({ walled: false, runner: RUNNER }, eventsHeld(sent([started(OTHER), notHeld(OTHER, NO_ROOM), notHeld(RUNNER, NO_ROOM)])))).toEqual([]);
+    expect(heldFaults({ walled: false, runner: RUNNER }, eventsHeld(sent([notHeld(OTHER, NO_ROOM), notHeld(OTHER, NO_PLACE)]))).length).toBe(1);
+    expect(heldFaults({ walled: false, runner: RUNNER }, eventsHeld(sent([notHeld(RUNNER, NO_ROOM), notHeld(RUNNER, WALLED)]))).length).toBe(1);
+  });
+
+  it("a walled level: no room said of another event is no fault; said of the gold runner it is one, his why there is 'walled'", () => {
+    expect(heldFaults({ walled: true, runner: RUNNER }, eventsHeld(sent([notHeld(OTHER, NO_ROOM), notHeld(OTHER, NO_PLACE), notHeld(RUNNER, WALLED)])))).toEqual([]);
+    expect(heldFaults({ walled: true, runner: RUNNER }, eventsHeld(sent([notHeld(RUNNER, NO_ROOM)]))).length).toBe(1);
   });
 
   it("a walled level: 'walled' said of another event is a fault, and 'noPlace' said of the gold runner is a fault", () => {
