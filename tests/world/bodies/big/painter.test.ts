@@ -11,6 +11,12 @@ import { BODIES, GIANT_BOAR_PART, bigPainter, giantBody, installBig } from '../.
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 
+/**
+ * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
+ * a time of its own, at least a minute, and none stands on the runner's own). A time of the test runner, no number of
+ * the game.
+ */
+const FILE_MS = 60_000;
 const body = giantBody();
 const P = GIANT_BOAR_PART;
 const item = (over: Partial<WorldItem> & Record<string, unknown> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'giant', t: 0, value: 1, flags: 0, ...over } as WorldItem);
@@ -91,7 +97,7 @@ describe('the painter of a big painted body', () => {
     expect(s.laid[1]!.alpha).toBe(edgeAndShadow().contourAlpha);
   });
 
-  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' dark tint under reduced, nothing under off', () => {
+  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' tint under reduced, nothing under off', () => {
     const look = edgeAndShadow(), tint = reducedHitTint();
     const hitOf = (flashing: string | undefined, flags: number, more: Record<string, unknown> = {}, now = 0) => {
       const s = sink(now);
@@ -100,10 +106,10 @@ describe('the painter of a big painted body', () => {
     };
     expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
     expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
-    // the tint is the bodies' own (src/world/bodies/plan.ts): the dark edge colour at the contact shadow's opacity
+    // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
+    // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
+    // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
     expect(hitOf('reduced', FLAG.flash)).toMatchObject({ tint: tint.rgb, alpha: tint.alpha });
-    expect([tint.rgb, tint.alpha]).toEqual([look.darkRgb, look.shadowAlpha]);
-    expect(tint.rgb).not.toBe(0xffffff);
     expect(tint.alpha).toBeGreaterThan(0);
     expect(tint.alpha).toBeLessThan(1);
     // a body that cannot be aimed at: the tint takes the body's own opacity with it
@@ -198,7 +204,7 @@ describe('the painter of a big painted body', () => {
     const keys = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
     for (const k of keys) expect(asked.has(`${P}/${k}`), k).toBe(true);
     expect(bigPoseAt(body.clips, { id: 0, open: false }, 0).frame).toBe('move-1');
-  });
+  }, FILE_MS);
 });
 
 describe('the two doors of the big bodies', () => {

@@ -1,5 +1,85 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS FLASHING (the hit of the three bodies under Flashing on, reduced and off in the iPad and the two phones; the Ogre's Smash, Quake and ice whole in the upright phone, his Quake and ice in the sideways phone; the hand-in anew for t39 on the landed main; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:38 AM MT of Dec 4 (1566 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 5ed7ea7c (the merge of main cdde0066, which holds T38's landing 20f1bbd5, into 68c96a84); this report is the commit after it and changes no other file. It carries GIANTS LIMITS whole (the block below: c4487691, the named limits and row R77). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's mail of 3:19 AM MT (no agent stands idle with work in hand) and my answer of 3:20 AM MT: the upright phone's missing moments on rides of my own of the judged list's seed 20261202. The lead's word of 1:29 AM MT: the hit under reduced in the three windows once `tools/view.mjs --flashing` stands. The lead's sample rule of 3:45 AM MT: no take; all of this is by script.
+- The lead's mail of 4:10 AM MT: merge the landed main, hand in anew with a whole run on a union with this main.
+
+### What this rev holds
+
+- `src/world/bodies/big/dev/window-moments.mjs`: `--seed` (the rides go to `out/work/giants/window-seed-<seed>/`), `--moments` (a list of the moments wanted), `--hits` (for each body the first step at which the rules sent an unguarded `enemyHit` of it with no hit in the flash and the rest before it, then that one step shown three times: Flashing on, reduced, off). The table is rewritten only for the windows of the run.
+- `src/world/bodies/big/dev/window-proof.py`: `--only`, `--window <name>` (one window's moments, the body at the game size and enlarged), `--hits` (the body's box cut from the three stills of one step, set side by side, and the proof that they differ).
+- 5 sheets under the three bodies' `proof/`: the Giant's, the Ogre's and the Captain's hit under on, reduced and off in the three windows (3 sheets); the Ogre's later-loop Smash tell, Quake tell and ice in the upright phone; his later-loop Quake tell and ice in the sideways phone. Each names itself a ride of the painter's own, begun in the window's shape, with seed and steps. Each under 3,000,000 B (the largest 2,728,697 B). No film, no ride, no still committed; nothing under `replays/` or the judged list's folders; `tools/` unedited.
+- The three recipes: a bullet each under "In the level" (the Ogre two), with the tree the pictures are of and the commands.
+- No body, key, painter or test changed.
+
+### MEASURED
+
+- The whole `npm test` on 5ed7ea7c, ALONE (nothing beside it on my machine but the shell that waited for it): 4:14 to 4:37 AM MT, exit 0, 865 files passed of 865, 12,867 tests passed, 6 expected fail, 51 skipped, 9 todo. `tests/world/kit/ui_kit.icon.test.ts` (the lead's rule 9) was green in it.
+- On 5ed7ea7c: tsc exit 0; `tests/world/bodies/big` with `tests/no-clock.test.ts`: 7 files, 105 passed. Against main cdde0066 it differs in 17 files, all mine but row R77 of `kit/REQUESTS.md` (kept beside main's R78 in the merge).
+- THE STILLS ARE OF A SCRATCH, dc9e145b, never pushed: my 83c73acc with the capture agent's agent/capture-t39 29b29b20 (its `--flashing`, and its mend f00e5946 of the page's playback). The scratch differs from 83c73acc in 26 files, none under `src/world`, `src/scenes`, `src/sim`, `src/app`, `src/ui` or `public`. They are owed again on a landed main once those two revs of the capture agent's land.
+- Why the scratch: on 83c73acc, and on the committed judged ride, `tools/view.mjs` fails for every step after the first boss's death ("the page does not meet the replay's checkpoints": iPad 59 of 73, upright phone 60 of 72), so no still of the Ogre's fight could be made. The capture agent had mended it already (f00e5946).
+- The rides (LA1.1, rider none, seed 20261202, each begun in its window's shape, each played again equal from its file): iPad 44,970 steps, upright phone 44,399, sideways phone 44,741. The same step counts on my own tree 83c73acc as on the scratch.
+- 36 of 36 stills differ pixel for pixel from one another, each its window's size. Inside each body's box, on, reduced and off differ in every window (the script stops if any two are equal). Differing pixels of the box, on to reduced / on to off / reduced to off, then the box's mean light under on, reduced, off (of 255):
+  - Giant: iPad 17,671 / 17,671 / 16,421 of 114,665; 140.70, 113.47, 116.13. Upright 18,127 / 18,127 / 16,825 of 117,034; 142.13, 114.64, 117.31. Sideways 11,594 / 11,593 / 10,714 of 74,907; 138.66, 111.19, 113.86.
+  - Ogre: iPad 11,602 / 11,599 / 10,600 of 123,840; 135.56, 119.88, 121.60. Upright 11,892 / 11,887 / 10,800 of 109,480; 134.88, 116.72, 118.72. Sideways 7,618 / 7,616 / 6,894 of 81,067; 132.78, 116.94, 118.69.
+  - Captain: iPad 8,530 / 8,525 / 8,004 of 74,448; 124.88, 105.29, 106.65. Upright 6,603 / 6,595 / 6,139 of 71,484; 126.39, 110.77, 111.99. Sideways 6,386 / 6,382 / 5,948 of 71,225; 136.79, 123.44, 124.51.
+- The Ogre in the upright phone (view 12.225 x 26.503 L): the later-loop Smash tell at step 43562, the Quake tell at 43754, the ice at 42902, each whole inside the view under the top strip and the knight not over him. This is the mapper's row O392. In the sideways phone: the Quake tell at 43925 and the ice at 42620, whole and clear.
+- I looked at each of the 5 sheets at 100 percent.
+
+### Findings
+
+- For Brandon's eye: under `reduced` the body is hard to tell from `off` at a glance (its box is darker than off by 1.1 to 2.7 of 255 in the mean). The tint is the bodies' builder's PICK (`reducedHitTint` in `src/world/bodies/plan.ts`), not mine.
+- A ride made headless (`recordRide`; the judged rides too) holds no `view` input, while the app in play tells the rules the next bar's top strip after a fight ends (`src/app/core.ts` l.1077 to 1090). MEASURED in the upright phone: the page's `view.base.hudTop` 6.315 L against the ride's 5.957 L, first differing at step 23898. So a still of the Ogre's fight shows the ride's camera, not to the pixel a player's. The Ogre's three upright moments stand clear even under the 6.315 strip (his top 2.88, 1.02 and 3.44 L under it). My pick: the capture agent's `recordRide` tells the bar's `view` as the app does (its file, its rev); until then the recipes say the limit.
+- The tool's reading "in its flash of a hit" (by health) is cruder than the scene's (by the rules' events, with a rest between flashes): the sideways Quake still is named so in the table and is drawn painted. The hit steps of `--hits` are by the events.
+
+### NOT DONE
+
+- The Giant and the Captain frozen: the rules never freeze them in any of the three windows on seed 20261202 (nor in the upright phone on seeds 0 and 3).
+- The Ogre's later-loop Smash tell in the sideways phone: never whole with the knight not over him on this ride. The Ogre's ice in the iPad: the same.
+- The Giant's hit in the iPad: at its one first hit the knight stands over him (the sheet shows it so).
+- The stills again on a landed main (above).
+- FALLBACK (whole painted keys with squash and tilt by code) stays open until Brandon names the account's plan; nothing is built on it.
+
+### Takes
+
+- None this rev. Giant 24, Ogre 30, Captain 15; the Ogre's piece `Breaker Charge, strike` stands at 11 of 12. No take was ever made for a part outside the look sample (my answer of 3:48 AM MT).
+
+## Dec 4, 2026, GIANTS LIMITS (a named time limit on every test of the big bodies that reads a carried file; R77 into kit/REQUESTS.md; the hand-in of GIANTS WINDOWS on the landed main; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:52 AM MT of Dec 4 (1400 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is c4487691 (it holds main 43ae4af6, T37 landed); this report is the commit after it and changes no other file. A candidate for t39. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### The hand-in of GIANTS WINDOWS (the block below), as it went
+
+- T37 landed as it stood (the lead's mail of 1:22 AM MT; main 43ae4af6). I merged it (0ee0bb2e, never rebased) and mailed the full sha at 1:21 AM MT by my clock. MEASURED on that merge: tsc exit 0; `tests/world/bodies/big` 6 files, 103 passed. The whole run stands on the scratch union 8ae5eedc with trial/t37 (the block below); the merge differs from that union in no file of `src/`, `tests/`, `tools/`, `public/` or `package.json` (`git diff --name-only 8ae5eedc 0ee0bb2e`), and from main in 14 files, all mine. The lead's word of 1:29 AM MT: 0ee0bb2e is in t38's list.
+- Beside that whole run on my machine: one `git push` in its first minute and a text file written; no node, no test. Said in the mail.
+- Seen once, the sheets' painter's test: `tests/world/sheets/held.test.ts` was red once in a set of 8 files run cold right after the merge (I did not keep the message; its limit is 30,000 ms, named in the test); green alone in 25.4 s; green in the same set again, 22.6 s. STATED by the lead (1:29 AM MT): its limit is raised in WORLD 18.
+
+### What this rev holds
+
+- The lead's rule of 1:22 AM MT (a test's time limit is a named number of milliseconds of its own; at least 60,000 for one that reads a pack, a carried file or decodes pictures). MEASURED before: of the tests of `tests/world/bodies/big/` whose body reads a file, 3 named a limit and 9 stood on the runner's own. Now all 12 name one: `captain.test.ts` 1, `ogre.test.ts` 1, `painter.test.ts` 1 and `keys.test.ts` 3 by a new `FILE_MS` (60,000), `top.test.ts` 3 more by its `FILES_MS` (120,000). What each test checks is unchanged; no other line of a test changed. The tests that read no file at their run (the modules' own imports apart) keep the runner's limit.
+- `kit/REQUESTS.md`, row R77, written by me on the lead's word of 1:29 AM MT: `tools/view.mjs --flashing` (`on`, `reduced` or `off`), the capture agent's to build for t39. No branch of origin held an R77 at my fetch (MEASURED: the last row of the file on each).
+
+### MEASURED
+
+- The whole `npm test` on c4487691 (main 43ae4af6 merged), niced, ALONE (nothing beside it on my machine but the shell that waited for it): 1:29 to 1:52 AM MT, exit 0, 807 files passed of 807, 12,105 tests passed, 1 expected fail, 51 skipped, 9 todo.
+- tsc on c4487691: exit 0. `tests/world/bodies/big`: 6 files, 103 passed; with the 4 test files that name `REQUESTS.md`: 10 files, 337 passed.
+- `git config gc.auto 0` in my clone (the lead's rule 3).
+
+### NOT DONE
+
+- The hit under `reduced` in the iPad and the two phones: waits on R77.
+- The Giant and the Captain frozen in the upright phone; the Ogre whole and clear of the knight in the upright phone's Smash, Quake and ice (the block below).
+- FALLBACK (whole painted keys with squash and tilt by code) stays open until Brandon names the account's plan; nothing is built on it.
+
+### Takes
+
+- None this rev. Giant 24, Ogre 30, Captain 15; the Ogre's piece `Breaker Charge, strike` stands at 11 of 12.
+
 ## Dec 4, 2026, GIANTS WINDOWS (the map's rows O392 and O695, the remainders that are my own: the Warcry Rally, the Shield-Wall Rally, a later Ogre loop and each body frozen, in the iPad and the two phones, on rides of my own; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 1:17 AM MT of Dec 4 (1365 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is da15ed2d (it holds main c4b8418a); this report is the commit after it and changes no other file. A candidate for t38: no body, key, painter or test changed, only two dev tools, eight proof pictures and three recipes. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

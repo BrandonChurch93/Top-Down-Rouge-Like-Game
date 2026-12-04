@@ -17,6 +17,12 @@ import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt } from '../../../../src/world/bodies/big/index';
 import { bigLineColour, eliteClipTable, eliteShadowShare } from '../../../../src/world/bodies/big/plan';
 
+/**
+ * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
+ * a time of its own, at least a minute, and none stands on the runner's own). A time of the test runner, no number of
+ * the game.
+ */
+const FILE_MS = 60_000;
 const body = captainBody();
 const P = CAPTAIN_PART;
 const C = body.clips;
@@ -196,7 +202,7 @@ describe('the Captain\'s painter', () => {
     expect(gone.laid).toEqual([]);
   });
 
-  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' dark tint under reduced, nothing under off', () => {
+  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' tint under reduced, nothing under off', () => {
     const look = edgeAndShadow(), tint = reducedHitTint();
     const hitOf = (flashing: string | undefined, flags: number, more: Record<string, unknown> = {}, now = 0) => {
       const s = sink(now);
@@ -205,10 +211,10 @@ describe('the Captain\'s painter', () => {
     };
     expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
     expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
-    // the tint is the bodies' own (src/world/bodies/plan.ts): the dark edge colour at the contact shadow's opacity
+    // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
+    // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
+    // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
     expect(hitOf('reduced', FLAG.flash)).toMatchObject({ tint: tint.rgb, alpha: tint.alpha });
-    expect([tint.rgb, tint.alpha]).toEqual([look.darkRgb, look.shadowAlpha]);
-    expect(tint.rgb).not.toBe(0xffffff);
     expect(tint.alpha).toBeGreaterThan(0);
     expect(tint.alpha).toBeLessThan(1);
     // a body that cannot be aimed at: the tint takes the body's own opacity with it
@@ -298,5 +304,5 @@ describe('the Captain\'s painter', () => {
     const n = C.arrival.starts.length;
     const never = new Set(C.arrival.starts.slice(0, n - 2).map((_, k) => `rim-arrival-${k + 1}`));
     for (const f of part.frames) expect(asked.has(`${P}/${f.name}`), f.name).toBe(!never.has(f.name));
-  });
+  }, FILE_MS);
 });
