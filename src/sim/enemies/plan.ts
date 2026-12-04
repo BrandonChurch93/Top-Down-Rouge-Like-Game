@@ -1,6 +1,6 @@
 // The values the plan words in prose, read through the typed views of src/data/ (proseNumber, proseNumbers).
 // Every such read of the enemies goes through this file.
-import { enemyCards, pickWord, proseNumber, proseNumbers } from '../../data/index';
+import { pickWord, proseNumber, proseNumbers, settingNumber } from '../../data/index';
 
 const READS = {
   flank_near_L: () => proseNumber('flank_near_L'),
@@ -69,25 +69,14 @@ export function startGapS(): number {
   return proseNumber('StartGap');
 }
 
-let probeStep: number | null = null;
-
 /**
  * `route_probe_step_s` (ENEMIES-behaviours.md l.39, "Use `route_probe_step_s` 0.10 s"), in seconds: the step
  * of the way out's probe, and so the least wait before a start that found no way out asks again (the
  * rider's hand's mail of Dec 3, 2026, 7:39 AM MT: "on null, ask again no sooner than one route_probe_step_s
- * later").
- * PICK (l.39; the data's rev DV20 names it `settingNumber('route_probe_step_s')` and is not on the main this
- * branch holds): the number is read from the card's raw words, as the one that follows the name in
- * backticks. To undo: `settingNumber('route_probe_step_s')` here, once DV20 is on main.
+ * later"). The data's setting of that name (DV20).
  */
 export function routeProbeStepS(): number {
-  if (probeStep === null) {
-    const raw = enemyCards.find((c) => c.heading === 'Marks, sound and reserved attacks')?.fields['Keep a way out']?.raw;
-    const found = raw === undefined ? null : /`route_probe_step_s`\s+([0-9]+(?:\.[0-9]+)?)/.exec(raw);
-    if (found === null) throw new Error('The card Marks, sound and reserved attacks names no route_probe_step_s in Keep a way out');
-    probeStep = Number(found[1]);
-  }
-  return probeStep;
+  return settingNumber('route_probe_step_s');
 }
 
 /**
