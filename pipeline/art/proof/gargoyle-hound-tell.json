@@ -1,0 +1,144 @@
+{
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_gargoyle_hound --what \"Gargoyle Hound\" --replay judged/la1-1-none-seed-20261202-wide.json --teller regular --forms regular,event,helper",
+  "tree": "852692aac3b28d71d97373a3fe0c1f0a8a36b0e5",
+  "head": "852692aac3b28d71d97373a3fe0c1f0a8a36b0e5",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 4023,
+  "now": 4023.5,
+  "alpha": 0.5,
+  "ride": {
+    "actsOfTheForm": 535,
+    "replay": "judged/la1-1-none-seed-20261202-wide.json",
+    "sha256": "20cd7ba7fc978fa02b3e59ae2a8babbcb6ed6fb6f174b545670244c830b6041c",
+    "steps": 44946,
+    "checkpoints": {
+      "passed": 12,
+      "equal": 12,
+      "of": 112
+    }
+  },
+  "door": {
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true
+  },
+  "watch": {
+    "forms": [
+      "regular",
+      "event"
+    ],
+    "ground": "LA1"
+  },
+  "counts": {
+    "parts": 252,
+    "pool": 360,
+    "dynamicShapes": 0,
+    "pictures": 251,
+    "standIns": 6,
+    "standInIds": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.shot",
+      "level.weapon.trace"
+    ]
+  },
+  "tellClip": "windup",
+  "walkClip": "move",
+  "tellersInWindow": 1,
+  "walkersInWindow": 3,
+  "teller": {
+    "id": 154,
+    "form": "regular",
+    "state": "tell",
+    "stateSince": 4001,
+    "until": 4045,
+    "card": "Cut-in, Pack Flanker",
+    "x": -14.661309945028954,
+    "y": -5.367870555751729,
+    "size": 0.24,
+    "facing": 1,
+    "px": 788.4105456633265,
+    "py": 581.4683244315725,
+    "rPx": 19.2,
+    "share": 0.5113636363636364,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-gargoyle-hound/windup-2",
+      "body-la1-gargoyle-hound/edge-windup-2"
+    ]
+  },
+  "walker": {
+    "id": 152,
+    "form": "regular",
+    "state": null,
+    "stateSince": null,
+    "until": null,
+    "card": null,
+    "x": -14.39157243849253,
+    "y": -6.803761745251098,
+    "size": 0.24,
+    "facing": 1,
+    "px": 809.9895461862404,
+    "py": 466.597029271623,
+    "rPx": 19.2,
+    "share": null,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-gargoyle-hound/move-2",
+      "body-la1-gargoyle-hound/edge-move-2"
+    ]
+  },
+  "file": "pipeline/art/proof/Dusk Knight - Gargoyle Hound in a tell beside one walking through the door, seed 20261202 tick 4023 - 1920x1080.png",
+  "bytes": 5229589,
+  "sha256": "a18c780b58d86a6b110cec1dd1a8c0ef91adc5e7a0add9c80353c5a8f951bea5",
+  "outside": 0,
+  "errors": [],
+  "drawn": {
+    "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
+    "teller": {
+      "box": [
+        755,
+        555,
+        816,
+        590
+      ],
+      "pixels": 1517
+    },
+    "walker": {
+      "box": [
+        777,
+        436,
+        838,
+        476
+      ],
+      "pixels": 1844
+    },
+    "cuts": [
+      [
+        699,
+        486,
+        872,
+        659
+      ],
+      [
+        721,
+        370,
+        894,
+        543
+      ]
+    ],
+    "side": 173,
+    "unlike": 29928
+  },
+  "sheet": "pipeline/art/proof/Dusk Knight - Gargoyle Hound in its tell beside one walking at 400 percent, seed 20261202 tick 4023 - 1392x860.jpg"
+}

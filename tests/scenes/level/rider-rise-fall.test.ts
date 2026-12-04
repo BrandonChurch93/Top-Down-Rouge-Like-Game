@@ -10,12 +10,14 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, RIDER_STATE } from '../../../src/scenes/level/kinds';
+import { FLAG, RIDER_STATE, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
 
-const riderOf = (model: SceneModel, state: State, alpha = 0): DrawItem => copy(model.list(state, alpha)).find((it) => it.kind === 'rider')!;
+const riderOf = (model: SceneModel, state: State, alpha = 0): DrawItem => copy(model.list(state, alpha)).find(isKnight)!;
+/** How many rings of his safety a picture lists (R85: one while he is `risen`, none at any other time). */
+const ringsIn = (model: SceneModel, state: State): number => model.list(state, 0).filter((it) => it.kind === 'rider' && !isKnight(it)).length;
 const three = (it: DrawItem): [string | undefined, number | undefined, number | undefined] => [it.state, it.stateSince, it.until];
 const NONE: ReturnType<typeof three> = [undefined, undefined, undefined];
 
@@ -69,10 +71,14 @@ describe('the rider\'s fall and the safety after a rise, on his item', () => {
         if (firstSafeStep < 0) firstSafeStep = steps;
         lastUntil = until;
         expect(three(it)).toEqual([RIDER_STATE.risen, roseAt, until]);
+        expect(ringsIn(model, sim.state)).toBe(1);
         expect(until).toBeGreaterThan(sim.state.clock.tick);
         // The rules write it at the rise as the plan's safety from that tick.
         if (rose) expect(until).toBe(rose.tick + safety);
-      } else expect(three(it)).toEqual(NONE);
+      } else {
+        expect(three(it)).toEqual(NONE);
+        expect(ringsIn(model, sim.state)).toBe(0);
+      }
     }
     expect(rises).toBe(settingNumber('revive_charges'));
     // Said from the tick of the rise to the last tick before the rules' end, with no tick missed.
@@ -87,6 +93,7 @@ describe('the rider\'s fall and the safety after a rise, on his item', () => {
       const it = riderOf(model, sim.state, alpha);
       expect(three(it)).toEqual([RIDER_STATE.down, end.tick, undefined]);
       expect(it.flags & FLAG.down).toBe(FLAG.down);
+      expect(ringsIn(model, sim.state)).toBe(0);
     }
     // A scene that saw no tick of the ride says the same fall from the state alone.
     expect(three(riderOf(new SceneModel(), sim.state))).toEqual([RIDER_STATE.down, end.tick, undefined]);

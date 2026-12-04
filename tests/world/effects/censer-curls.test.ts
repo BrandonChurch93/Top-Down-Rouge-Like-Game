@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inflateSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { censerTurnTicks } from '../../../src/world/effects/index';
@@ -21,6 +21,11 @@ import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/e
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import censerPart from '../../../assets-src/fx-censer/part.json';
 import censerPieces from '../../../assets-src/fx-censer/pieces/index.json';
+
+// Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 /** The alpha of every pixel of an 8-bit RGBA PNG that is not interlaced (what cut.py writes). */
 function alphaOf(file: string): { w: number; h: number; a: Uint8Array } {

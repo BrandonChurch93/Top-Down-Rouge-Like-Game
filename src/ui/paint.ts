@@ -1149,6 +1149,22 @@ export class ScreenPainter {
   }
 }
 
+/** The upright strips cut from a picture for a run laid in units, kept by the picture: a strip is made once. */
+const strips = new WeakMap<Texture, Map<string, Texture>>();
+/** The strip of a picture `width` px wide from its column `from`, at the picture's whole height. */
+function partOf(texture: Texture, from: number, width: number): Texture {
+  const key = `${from}/${width}`;
+  let cut = strips.get(texture);
+  if (cut === undefined) { cut = new Map(); strips.set(texture, cut); }
+  let strip = cut.get(key);
+  if (strip === undefined) {
+    const frame = texture.frame;
+    strip = new Texture({ source: texture.source, frame: new Rectangle(frame.x + from, frame.y, width, frame.height) });
+    cut.set(key, strip);
+  }
+  return strip;
+}
+
 /** A picture laid as the register lays it: by its slices or whole, turned where the row is. */
 function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture: Texture): Container {
   // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
@@ -1158,7 +1174,25 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   const turned = laid.turned === true;
   let part: Container;
   let foot = laid.height;
-  if (laid.kind === 'slices') {
+  if (laid.kind === 'slices' && laid.units !== undefined && !turned) {
+    // A plate painted as one unit over and over (the register's `unit`): the two caps whole and the run piece by
+    // piece, each at its painted size, in the picture's own px; the whole is drawn at the plate's scale.
+    const run = new Container();
+    const high = laid.height;
+    const put = (from: number, width: number, at: number): void => {
+      if (!(width > 0)) return;
+      const piece = new Sprite(partOf(texture, from, width));
+      piece.position.set(at, 0);
+      piece.width = width;
+      piece.height = high;
+      run.addChild(piece);
+    };
+    put(0, laid.cut.left, 0);
+    for (const unit of laid.units) put(unit.from, unit.width, laid.cut.left + unit.at);
+    put(texture.width - laid.cut.right, laid.cut.right, laid.width - laid.cut.right);
+    run.scale.set(laid.scale);
+    part = run;
+  } else if (laid.kind === 'slices') {
     const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
     const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
     slices.width = turned ? laid.height : laid.width;

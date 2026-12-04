@@ -12,7 +12,7 @@ import type { LordProp } from '../../../src/sim/boss/lords/index';
 import * as pharaoh from '../../../src/sim/boss/lords/pharaoh';
 import { COPY } from '../../../src/sim/boss/lords/queen';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { LORD_ROLE, WARNING_LOOKS, WARNING_NEUTRAL, asWorldItem, riderRadius } from '../../../src/scenes/level/kinds';
+import { LORD_ROLE, WARNING_LOOKS, WARNING_NEUTRAL, asWorldItem, riderRadius, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from '../../../src/scenes/level/lord-props';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -155,7 +155,7 @@ describe('the props of a lord\'s fight in the picture', () => {
     expect(at((it) => it.kind === 'hazard' && it.id === h.id)).toBeGreaterThan(trail);
     const arena = at((it) => it.kind === 'arena');
     if (arena > -1) expect(trail).toBeGreaterThan(arena);
-    for (const body of list.filter((it) => it.kind === 'enemy' || it.kind === 'rider')) expect(list.indexOf(body)).toBeGreaterThan(trail);
+    for (const body of list.filter((it) => it.kind === 'enemy' || isKnight(it))) expect(list.indexOf(body)).toBeGreaterThan(trail);
   });
 
   it('lays every other prop that is no solid and no figure as the neutral mark of its shape; a solid and a figure not at all', () => {

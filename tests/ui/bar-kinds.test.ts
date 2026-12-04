@@ -136,7 +136,7 @@ describe('the kinds of the boss\'s bar', () => {
     console.log(['THE BLOCK\'S FOOT BY KIND, MEASURED', ...lines].join('\n'));
   }, READS_FILES_MS);
 
-  it('a plain boss keeps the plain bar; a stronger form too, `Dread` before its name, until the pack holds the band; the band\'s layout takes the card\'s own name', () => {
+  it('a plain boss keeps the plain bar; a stronger form\'s stands in its band, `Dread` before its name', () => {
     const plain = firstOf('bar');
     const whole = runState().rider.maxHp; // the test's body: any health, read back below
     const a = runState(plain.id);
@@ -149,22 +149,32 @@ describe('the kinds of the boss\'s bar', () => {
     const b = runState(dread.id);
     const bodyB = stand(b, dread.at, whole / FAMILIES.length, whole);
     const name = words('run.boss.dread_name', { base_boss: dread.fight.card });
-    bound(b, barMomentsOf('bar')[0], (elements) => {
-      expect(nameOf(elements)).toBe(name);
-      expect(named(elements, 'boss health bar fill')!.amount).toBe(share(bodyB.hp, bodyB.maxHp));
-    });
-    // OWED: the band. The pack holds no picture of it, so the flow does not lay it; when it does, this is the row to turn.
-    expect(COMMITTED.parts['bar.boss.dread']).toBeUndefined();
-    // The band's own layout, bound: it sets `Dread` before the card's name itself, and the fill is the body's health.
-    for (const family of FAMILIES) for (const size of TEXT_SIZES) {
-      const file = layout('boss_bar', barMomentsOf('dread')[0], family, size);
-      const elements = structuredClone(file.elements);
-      bind(elements, { screen: 'boss_bar', state: b, ui: freshRunUi(), file });
+    // The band (game-plan/SCREENS-run.md l.973: "a second outer iron band framing the health bar"): the flow lays
+    // its own layout, which sets `Dread` before the card's name itself, and the fill is the body's health.
+    bound(b, barMomentsOf('dread')[0], (elements) => {
       expect(nameOf(elements)).toBe(name);
       expect(named(elements, 'boss health bar fill')!.amount).toBe(share(bodyB.hp, bodyB.maxHp));
       expect(elements.some((el) => el.part === 'bar.boss.dread' && el.hidden !== true)).toBe(true);
-    }
+    });
   }, RIDES_LOOP_MS);
+
+  it('the pack holds a picture of every part and of every icon a carried layout of the boss\'s bar names', () => {
+    // The band was held back while the pack held no picture of it (rev M); none of the bar's kinds is laid as a stand-in now.
+    const asked = new Set<string>();
+    for (const moment of new Set(BAR_KINDS.flatMap((kind) => [...barMomentsOf(kind)])).add(CLEAR)) {
+      for (const family of FAMILIES) for (const size of TEXT_SIZES) {
+        for (const el of each(layout('boss_bar', moment, family, size).elements)) {
+          if (el.part !== undefined) asked.add(el.part);
+          if (el.icon !== undefined) asked.add(el.icon);
+        }
+      }
+    }
+    for (const part of ['bar.boss.dread', 'bar.boss.dread.floor', 'bar.escape.track', 'bar.fill.steel', 'bar.boss.twin', 'icon.gate', 'icon.chevrons']) {
+      expect(asked, part).toContain(part);
+    }
+    // A part is a picture of the register or a row it draws by code (a fill's ramp).
+    expect([...asked].filter((part) => COMMITTED.parts[part] === undefined && COMMITTED.by_code?.[part] === undefined)).toEqual([]);
+  }, READS_FILES_MS);
 
   it('a lord: the notches and his phase of his phases; in his break `Guarded` and the hatch to the end of the held fill; in his death the clear\'s caption', () => {
     const lord = firstOf('captioned');
@@ -210,13 +220,47 @@ describe('the kinds of the boss\'s bar', () => {
     });
   }, RIDES_LOOP_MS);
 
-  it('a Runner: the gate clock holds what is left of its escape time; paused while it cannot be hit; empty once it has run out; with no clock in its record the plain bar', () => {
+  // FOUND by riding a lord's fight on the built page (tests/app/page-check.mjs, only=fights): the lords' frame
+  // writes the stages `break` and `dying` behind a switch that is off (src/sim/boss/lords/seam.ts,
+  // LORD_WRITES_BREAK_AND_DYING_STAGES: "Off, the stage stays 'fight' through both and a reader tells the break
+  // and the dying by `BossFight.pose` ('break', 'dying'), which is written either way"), so a bar that read the
+  // stage alone never showed `Guarded` and never the clear's caption over his death.
+  it('a lord: his break and his death are told by his pose where the stage stays `fight`, as the lords\' frame writes them today', () => {
+    const lord = firstOf('captioned');
+    const [living, guarded] = barMomentsOf('captioned');
+    const state = runState(lord.id);
+    const whole = state.rider.maxHp;
+    stand(state, lord.at, whole / FAMILIES.length, whole);
+    expect(state.boss!.stage).toBe('fight');
+    bound(state, living, () => undefined);
+    state.boss!.pose = 'break';
+    bound(state, guarded!, (elements) => expect(shown(named(elements, 'Guarded'))).toBe(true));
+    state.boss!.pose = 'dying';
+    bound(state, CLEAR, (elements) => expect(words(named(elements, 'Level clear')!.text_key!)).toBe(words('run.boss.stage_clear')));
+    // Any other word of his poses is the living bar's.
+    state.boss!.pose = 'rest';
+    bound(state, living, () => undefined);
+    // A pose of these words on a fight that is no lord's is not read: the kind's own bar stands.
+    const plain = firstOf('bar');
+    const other = runState(plain.id);
+    stand(other, plain.at, whole / FAMILIES.length, whole);
+    for (const pose of ['break', 'dying']) {
+      other.boss!.pose = pose;
+      bound(other, barMomentsOf('bar')[0], () => undefined);
+    }
+  }, RIDES_LOOP_MS);
+
+  it('a Runner: the gate clock holds what is left of its escape time; paused while it cannot be hit; `Escaping` between its chevrons once it has run out; before its record says a clock (its entry) the whole clock', () => {
     const runner = firstOf('runner', (f) => !stronger(f));
-    const [running, paused] = barMomentsOf('runner');
+    const [running, paused, escaping] = barMomentsOf('runner');
     const state = runState(runner.id);
     const whole = state.rider.maxHp;
     const body = stand(state, runner.at, whole / FAMILIES.length, whole);
-    bound(state, barMomentsOf('bar')[0], () => undefined);
+    // FOUND by riding a Runner's fight on the built page (only=fights): the Runner's role says `escapeLeft`
+    // from its first step after its entry (src/sim/boss/runner.ts, sayFight), so through the entry the record
+    // holds no clock, and a bar that showed the plain bar there grew its second bar a moment into the fight.
+    expect(state.boss!.escapeLeft).toBeUndefined();
+    bound(state, running, (elements) => expect(named(elements, 'gate clock fill')!.amount).toBe(1));
     const time = ticksOf(data.number('runner.escape_s'));
     state.boss!.escapeLeft = time;
     bound(state, running, (elements) => expect(named(elements, 'gate clock fill')!.amount).toBe(1));
@@ -237,13 +281,19 @@ describe('the kinds of the boss\'s bar', () => {
       expect(shown(hatch)).toBe(true);
       expect(hatch.box![2]).toBe((drawn.box![2]! * left) / named(composed, 'gate clock (paused) fill')!.amount!);
     });
-    // Run out: the clock stands empty, in reach or out of it (nothing is left to pause).
-    // OWED: `Escaping` in its place (game-plan/SCREENS-run.md l.975), with the kit's icon.chevrons.
+    // Run out: `Escaping` between its chevrons in the clock's place (game-plan/SCREENS-run.md l.975: "the second
+    // bar's text switches to `Escaping`"), in reach or out of it (nothing is left to pause).
     state.boss!.escapeLeft = 0;
     for (const reach of [true, false]) {
       body.targetable = reach;
-      bound(state, running, (elements) => {
-        expect(named(elements, 'gate clock fill')!.amount).toBe(0);
+      bound(state, escaping!, (elements) => {
+        const word = named(elements, 'Escaping')!;
+        expect(shown(word)).toBe(true);
+        expect(words(word.text_key!, word.vars)).toBe(words('run.boss.escape'));
+        expect([...each(elements)].filter((el) => el.icon === 'icon.chevrons' && el.hidden !== true).length).toBe(2);
+        expect(startsWith(elements, 'gate clock fill')).toBeNull();
+        expect(elements.some((el) => el.part === 'icon.gate' && el.hidden !== true)).toBe(true);
+        expect(named(elements, 'boss health bar fill')!.amount).toBe(share(body.hp, body.maxHp));
         expect(nameOf(elements)).toBe(runner.fight.card);
       });
     }

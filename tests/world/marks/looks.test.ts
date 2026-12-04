@@ -17,6 +17,10 @@ import { AURA, BRACKET, CUE, NEUTRAL, SOLID, SPARK, SPOT } from '../../../src/wo
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
 import type { WorldItem } from '../../../src/contracts/world';
 import { count, item, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 /** What two lists do not share: the looks of the first alone and of the second alone, each in its order. */
 function parted(scene: readonly string[], marks: readonly string[]): { sceneAlone: string[]; marksAlone: string[] } {

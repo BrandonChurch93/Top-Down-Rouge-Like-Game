@@ -80,19 +80,30 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
     expect(drawn).toBeGreaterThan(0);
   }, patience('paintFillRows'));
 
-  it('one track, one fill part where the kit has the track\'s picture: no bar is asked in two colours', () => {
-    const asked = new Map<string, Set<string>>();
-    for (const screen of screenFolders()) for (const { file } of layoutsOf(screen)) {
+  it('one track, one fill part in a carried file where the kit has the track\'s picture: no bar is asked in two colours at once', () => {
+    // PICK (R68 has a fill drawn by the row of its own part; game-plan/SCREENS-run.md l.975 has the clock "visibly pause" and names no
+    // colour). Amended with the kit's rev KIT 23 (Dec 4, 2026): the gate clock's track (bar.escape.track) has its picture now,
+    // and the plan's layouts ask it in gold while it runs and in steel while it is paused (game-plan/SCREENS-run.md
+    // l.975), each in a file of its own. So the one part is held a carried file,
+    // and a track asked with more than one over the files is told with the moments that ask each.
+    const asked = new Map<string, Map<string, Set<string>>>();
+    for (const screen of screenFolders()) for (const { name, file } of layoutsOf(screen)) {
+      const here = new Map<string, Set<string>>();
       for (const { el, outer } of everyElement(file)) {
         const track = outer[outer.length - 1];
         if (el.well !== true || el.part === undefined || track?.part === undefined) continue;
         if (COMMITTED.parts[track.part]?.well === undefined) continue;
-        asked.set(track.part, (asked.get(track.part) ?? new Set<string>()).add(el.part));
+        here.set(track.part, (here.get(track.part) ?? new Set<string>()).add(el.part));
+        const by = asked.get(track.part) ?? new Map<string, Set<string>>();
+        asked.set(track.part, by.set(el.part, (by.get(el.part) ?? new Set<string>()).add(`${screen}/${name}`)));
       }
+      for (const [track, parts] of here) expect(parts.size, `${screen}/${name}: ${track} is asked with one fill part`).toBe(1);
     }
-    for (const [track, parts] of asked) {
-      console.log(`fills by the register's rows: ${track} is asked with ${[...parts].sort().join(', ')}`);
-      expect(parts.size, `${track} is asked with one fill part`).toBe(1);
+    for (const [track, by] of asked) {
+      console.log(`fills by the register's rows: ${track} is asked with ${[...by.keys()].sort().join(', ')}`);
+      // No file asks a track that another file asks otherwise without both being told: the files of each part are apart.
+      const files = [...by.values()];
+      expect(new Set(files.flatMap((set) => [...set])).size, `${track}: no file under two parts`).toBe(files.reduce((sum, set) => sum + set.size, 0));
     }
     expect(asked.size).toBeGreaterThan(0);
   }, patience('paintFillOneTrack'));

@@ -1,8 +1,9 @@
 // The Drowned Baron's six cards, one test a card and more, each from its warning to its strike and its
 // recovery (game-plan/ENEMIES-lords.md l.217 to l.281). What a test expects is the plan's own line
 // (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
-import { describe, expect, it } from 'vitest';
-import type { AnyShape, Enemy, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import { describe, expect, it, vi } from 'vitest';
+import { wholeOf } from '../../../../src/sim/contract/index';
+import type { Enemy, Hazard, HazardShape, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { baronAnswer } from './baron-answers';
@@ -10,6 +11,13 @@ import { NEAR, at, enter, events, hazards, inside, kit, lordFixture, own, radian
 import type { LordFixture } from './helpers';
 import { inRange, lasts, rawOf, toTell } from './lord-suite';
 import { take } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const B1 = 'B1. Anchor Fall, The Drowned Baron';
 const B2 = 'B2. Bog Gates, The Drowned Baron';
@@ -28,9 +36,11 @@ const live = (f: LordFixture): Hazard[] => hazards(f).filter((h) => h.phase === 
 /** The tick of the strike under way, from 0, and its whole length. */
 const strikeTick = (f: LordFixture): number => f.state.clock.tick - own(f).from;
 const strikeTicks = (f: LordFixture): number => own(f).until - own(f).from;
-const sector = (s: AnyShape): Shape & { kind: 'sector' } => {
-  if (s.kind !== 'sector') throw new Error(`a ${s.kind} is no sector`);
-  return s;
+const sector = (s: HazardShape): Shape & { kind: 'sector' } => {
+  // What the shape is, its hole filled (CONTRACT 3C, wholeOf): no lord lays a shape with a hole.
+  const whole = wholeOf(s);
+  if (whole.kind !== 'sector') throw new Error(`a ${whole.kind} is no sector`);
+  return whole;
 };
 
 /**

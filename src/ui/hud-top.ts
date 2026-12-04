@@ -3,10 +3,11 @@
 // another kind of bar the layouts of that kind, MOMENTS_OF) as the window rule pins it (LR515 (e)).
 // Pure: no Pixi, no page; the riders and the capture call it under Node with a window of config/showcase.json.
 // The contract carries it as RunStart.view.hudTop (L at 1.00x) and on the input `view` (thousandths of L).
+// Beside it, the HUD's parts that lie over the field under the strip (R82, ViewSize.hudOver): hudOverPx, windowView.
 import type { WindowSpec } from '../core/window';
 import { bossCards } from '../data/boss-cards';
-import { ticksOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
-import type { InputBody, SimData, State, ViewSize } from '../sim/contract/index';
+import { ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { layoutPath } from './layouts';
 import { layoutWindow, pinnedRect } from './window-rule';
@@ -14,6 +15,9 @@ import type { Pin, WindowLayout } from './window-rule';
 
 const files = import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true });
 const SCREEN = 'boss_bar';
+/** The HUD's own composed layout of a live field, by family and Text size: where the slots stand through a whole run. */
+const hudFiles = import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true });
+const HUD: readonly [string, string] = ['hud', 'hud_wave'];
 /**
  * The kinds of the boss's bar, by what the fight shows while its boss lives (the lead's ruling C of Dec 3,
  * 2026, 5:46 PM MT: "ONE number per window per kind of bar, constant for as long as that bar shows (the
@@ -21,16 +25,10 @@ const SCREEN = 'boss_bar';
  * counted where they reach lower"; the lead's yes of Dec 4, 2026, 4:50 AM MT: "each a kind with its own
  * number"; game-plan/SCREENS-run.md l.972 to l.976):
  * `bar` is the name plate and the bar (a standard boss's and a giant's);
- * `dread` is a stronger form's, the bar in its second outer iron band (l.973). PICK (l.973; undone by one
- *   line of `barKindOf`): the number is the band's from this rev on, though flow.ts lays the plain bar under
- *   the Dread name until the pack holds bar.boss.dread and its floor (drawn without them the band is a slab
- *   with no frame). So the strip of a stronger form moves once, now, and not again when the band is painted;
- *   until then the camera fits to a strip deeper than the bar drawn, by the band's own height;
+ * `dread` is a stronger form's, the bar in its second outer iron band (l.973);
  * `captioned` is a lord's: the phase notches, the phase tag and `Guarded` under the bar (l.974, l.989);
- * `runner` is a Runner's: the gate clock under the bar, running or paused (l.975). OWED: the clock run out
- *   with `Escaping` between its chevrons (boss_bar/bar_runner_escaping) is not carried: its icon.chevrons has
- *   no row in the kit's register (tests/world/kit/ui_kit.test.ts), and the kit is not this file's to write.
- *   Composed, its block ends where the other two end, in every family: the number waits for nothing;
+ * `runner` is a Runner's: the gate clock under the bar, running or paused, and once it has run out `Escaping`
+ *   between its chevrons in the clock's place (l.975). The three end at one foot in every family;
  * `twin` is the Twins': the divider and the line `One health for both` under the bar (l.976).
  * A kind's moments are every composed layout of the boss's bar that the fight shows while its boss lives; its
  * number is the deepest of them.
@@ -40,7 +38,7 @@ const MOMENTS_OF: Record<BarKind, readonly [string, ...string[]]> = {
   bar: ['bar_giant'],
   dread: ['bar_dread'],
   captioned: ['bar_lord_phase', 'bar_lord_guarded'],
-  runner: ['bar_runner_running', 'bar_runner_paused'],
+  runner: ['bar_runner_running', 'bar_runner_paused', 'bar_runner_escaping'],
   twin: ['bar_twin'],
 };
 /** The moments of the boss's bar's screen that a kind of bar shows while its boss lives, the one a fight opens on first. */
@@ -179,9 +177,74 @@ export function barOwedNow(memo: BarMemo, state: State, data: SimData): BarKind 
   return ahead;
 }
 
-/** The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. */
+/**
+ * The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. The HUD's parts
+ * over the field go with it every time (R82: "the window is told whole: an input `view` without hudOver takes
+ * the list away"); a view with none carries no such key.
+ */
 export function viewInputOf(view: ViewSize): InputBody & { type: 'view' } {
-  return { type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L), hudTop: Math.round((view.hudTop ?? 0) * VIEW_UNITS_PER_L) };
+  const units = (n: number): number => Math.round(n * VIEW_UNITS_PER_L);
+  const body: InputBody & { type: 'view' } = { type: 'view', w: units(view.w), h: units(view.h), hudTop: units(view.hudTop ?? 0) };
+  if (view.hudOver !== undefined && view.hudOver.length > 0) body.hudOver = view.hudOver.map((r) => ({ part: r.part, x: units(r.x), y: units(r.y), w: units(r.w), h: units(r.h) }));
+  return body;
+}
+
+/**
+ * The HUD's parts that lie over the field under the top strip (R82, src/sim/contract/types.ts, HudRect; the
+ * manager's BUILD-44, 2; game-plan/ENEMIES-behaviours.md l.37, "obscured by UI"): the row of the weapon slots
+ * and the row of the relic slots, by the word their pieces begin with in the composed layouts. One rectangle a
+ * part a window. The strip is no member: hudTop stays its one source.
+ */
+export const HUD_OVER_PARTS = { weapons: /^weapon slot /, relics: /^relic slot / } as const;
+export type HudOverPart = keyof typeof HUD_OVER_PARTS;
+
+/**
+ * The parts as rectangles of the window, in device pixels from its upper left corner, y down: each the union
+ * of its pieces' boxes in the HUD's own layout (hud/hud_wave) as the window rule pins them, an empty slot
+ * counted (it draws its box). A window whose layout holds no piece of a part gives no rectangle for it.
+ * PICK (R82 says "the union of the slots' boxes"; the composed layout lays a ready weapon's frame and star
+ * over its slot, game-plan/SCREENS-run.md, Run HUD, which reach a few px past the slots' row): they are
+ * counted, since the rectangle is one for the whole run and the frame is the slot's own when it shows. To
+ * undo: end the word of `weapons` at the slot's number.
+ */
+export function hudOverPx(lay: WindowLayout, textPct: number): HudRect[] {
+  const file = hudFiles[layoutPath(HUD[0], HUD[1], lay.family, textPct)];
+  if (!file) throw new Error(`There is no layout "${HUD[0]}/${HUD[1]}" for ${lay.family} at text size ${textPct}%.`);
+  const out: HudRect[] = [];
+  for (const [part, word] of Object.entries(HUD_OVER_PARTS)) {
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const el of file.elements) {
+      if (el.pin === undefined || el.box === undefined || !word.test(el.name)) continue;
+      const [x, y, width, height] = el.box as [number, number, number, number];
+      const rect = pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
+      left = Math.min(left, rect.x);
+      top = Math.min(top, rect.y);
+      right = Math.max(right, rect.x + rect.width);
+      bottom = Math.max(bottom, rect.y + rect.height);
+    }
+    if (right > left && bottom > top) out.push({ part, x: left, y: top, w: right - left, h: bottom - top });
+  }
+  return out;
+}
+
+/** The same in L at 1.00x on a view of that window: each side as its share of the window, laid on the view's. */
+export function hudOverOf(view: { w: number; h: number }, lay: WindowLayout, textPct: number): HudRect[] {
+  const across = (px: number): number => (px / lay.widthPx) * view.w;
+  const down = (px: number): number => (px / lay.heightPx) * view.h;
+  return hudOverPx(lay, textPct).map((r) => ({ part: r.part, x: across(r.x), y: down(r.y), w: across(r.w), h: down(r.h) }));
+}
+
+/**
+ * The whole view of a window at 1.00x as the rules are handed it, at a run's start and by every input `view`
+ * (viewInputOf): the ground it shows, the top strip of the kind of bar (hudTopShare) and the HUD's parts over
+ * the field. One function for the app and for a ride under Node. A window with no such part has no key for
+ * them (the start is hashed as it is handed).
+ */
+export function windowView(win: WindowSpec, lay: WindowLayout, data: SimData, textPct: number, kind: BarKind = 'bar'): ViewSize {
+  const view = viewOf(win.width / win.height, data, hudTopShare(lay, textPct, kind));
+  const over = hudOverOf(view, lay, textPct);
+  if (over.length > 0) view.hudOver = over;
+  return view;
 }
 
 /**
