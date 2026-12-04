@@ -2,6 +2,138 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## BUILD-53 points 9 and 7 (b), (d); the Burrower's throw; the search for throws; LA6.5 seed 3 without an end (Dec 4, 2026)
+
+Written at 10:18 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved. No PICK new.
+
+### The revs of this section (all on agent/weapons, over the pushed 9f94b697)
+
+- 25a4a9e3: merge of the walls' main 878347f4. b85fdabe: merge of origin/main 5a9039bf (BUILD-47 to 52, addenda 022 and 023; 9 files, docs only, no code of src).
+- 021eca15 RED FIRST (tests only), 33a08422 the mend and the keeping tests of 7 (b), b5b0b3a8 the tests at 0 of 7 (d). This report's commit is the tip.
+
+### BUILD-53 point 9: the Blightborn spread goes off at a true death alone
+
+The plan: game-plan/BALANCE-build.md l.163 ("On death of a truly Rotted enemy in range ... No direct burst or kill-equivalent proc"). As built before: every kill effect of a boss or a giant (one a health step, boss_kill_proc_every_share) was a line of the kill list, and Blight stage 3 spread at each.
+
+- RED FIRST, MEASURED on 021eca15 (`npx vitest run tests/sim/weapons/mutation.test.ts`): 2 failed, 2 passed of the four new tests; the reds are "a Rotted boss / giant that loses a step of its health and lives spreads no Rot" (`AssertionError: expected [ { until: 230, bonus: 0.1, ... } ] to deeply equal []`); the two "... own death spreads once" were green before and stay.
+- THE MEND (33a08422): src/sim/weapons/frame.ts, `Kill` gains `died` (true on the one line of a body's kill effects that is its own death; `noteKills`); src/sim/weapons/mutation.ts, Blight stage 3 passes by a line that is no death. The Halo reads the count of the lines alone and is not moved (STATED: it is the only other reader of the kill list). The Censer, the Curse and every weapon that reads killEffects are not touched.
+- WHICH STORED RIDES MOVE: MEASURED.
+  - The 30 real rides of the weapons' own tests (their facts, `RIDE_FACTS`, sorted): NONE moves; the 30 lines of this rev's whole run are identical (`diff`) to those of the walls' main (25a4a9e3).
+  - The 9 stored replays (`npm run replay`): TWO MOVE, both judged plays of Dec 3: judged/la1-1-none-seed-20261203-phone-upright.json (checkpoints 1 to 123 of 126 equal; checkpoint 124, world tick 37,425: recorded hash 7ee1961d46fd0d5d, played 69c5742a3504ad48) and judged/la1-1-none-seed-20261203-wide.json (checkpoint 124 of 126, world tick 37,430: recorded d89b73ba9315469f, played a11d6567cd881c34). The other 7 (replays/ 3, judged/ of Dec 2 4) are equal at every checkpoint, twice, at 30, 60 and 120 pictures a second. On the walls' main's tree (25a4a9e3, scratch) the same two pass, 126 of 126 each (`node tools/replay.mjs <the two files>`, 10:15 AM to 10:16 AM MT), and the only lines of src between that tree and this rev are the mend's (frame.ts 13, mutation.ts 5; `git diff --stat b85fdabe HEAD -- src`): so it is the mend that moves them. STATED, not looked into tick by tick: which boss's step it is in those two plays. The two files are not mine; I did not touch them.
+  - The riders' stored tables (bots/out) and the play proof: NOT RUN (no order names them).
+
+### BUILD-53 point 7
+
+- (b) UNDER GROUND NOTHING NEW ROOTS IT: does a snare spring today on a body under ground? NO (STATED, then kept by tests). A snare's trigger (src/sim/weapons/iron_snares.ts l.150), its snap (l.79) and the Maw's pull (l.101) all read `foes` (frame.ts l.302: not gone and targetable); a body under ground is not targetable. Three keeping tests, green from the start (tests/sim/weapons/iron_snares.test.ts): a body not targetable springs no snare though it lies on it for the whole cooldown; a snare another foe springs hits, roots and bleeds no body in its snap that is not targetable; the Maw: no jaw springs under such a body, and a jaw another foe springs bites, roots and pulls none (one inside the snap, one past the snap inside the pull radius).
+- (d) A SHARE OF 0 IS LAWFUL, place by place:
+  - the push at the enemies' share of 0 (frame.ts `push`, `if (share <= 0) return`): tested before (tests/sim/weapons/push_share.test.ts, "a planted tell or strike ... takes no push at all").
+  - the Maw's pull (a push toward the jaw): NEW test at the share 0 (iron_snares.test.ts, "the pull on a body whose share of a push is 0"): bitten, never asked to move, every number a number.
+  - a Freeze of no length (weapons.freeze with 0 seconds) and a control weakened to the share 0 (frame.ts `freeze`, `addChill` with `Control.share` 0): NEW tests (tests/sim/weapons/share_zero.test.ts): no body stops, none is told frozen, the Chill stacks slow by nothing, every number a number. AS BUILT and not pinned by the tests: a Freeze of no length still starts the Freeze immunity (frame.ts l.952 in freezeFrom, l.978 in freeze).
+  - why 0 cannot reach the others (STATED): `Control.share` in the game is `f` of mutation.ts l.79 to l.82, which is above 0 whenever a mutation acts (a stage above 0 gives S above 0, and mutation_damage_cap is a plan number above 0). The root's share is elite_push_root_share and the Freeze's is boss_freeze_resistance, plan numbers (0.5 each in src/data/settings.json today) with no call of the enemies in between; at 0 the root's and the Freeze's end is the tick itself and nothing reads it as standing (`> now`). No file of mine divides by a share: the one division of a control is by status_chill_slow_per_stack (frame.ts l.1005 to l.1006), a plan number.
+- (a) a root that ends in mid-travel and (c) a Freeze under ground are the Burrower's own clocks (D's module); (e) THE GATE'S HOLE: D holds the one line. NOT DONE by me: no cell of (e) is written in my folders yet beyond the tests above; my cells (the root, the pull, the Freeze and the slows my frame writes, by a behaviour's state) wait for D's list of cells.
+
+### The whole run of this rev
+
+MEASURED on b5b0b3a8 (the code and the tests of this rev; the report's commit over it moves no code), 9:17 AM to 10:14 AM MT, on my clone, one chain (`npm test`, then `npm run build`, then `npm run replay`). Beside it ran only readings of files that take milliseconds (sed, awk, cat, rg, grep on logs, on the stored traces and on two source files, for B's and D's asks) and five mails; no ride, no vitest, no tsc, no build beside it.
+- `npm test`: EXIT 1. plan-values passes, `tsc --noEmit` passes, vitest: 881 files passed of 882, 13,218 tests passed, 1 FAILED, 6 expected fail, 52 skipped, 12 todo (13,289), 1,625.54 s. Of these the weapons' own: 61 files of 61 passed, 1,414 tests passed, 1 skipped.
+- THE ONE RED IS A TIME-LIMIT RED OF ANOTHER OWNER'S TEST, not an assertion: tests/world/kit/ui_kit.icon.test.ts, "the kit ships the web's files byte for byte under icon/ ...", `TestTimeoutError: Test timed out in 5000ms` (9,690 ms in the whole run). It stands on vitest's own 5,000 ms (no limit of its own in the file; T37's rule 1). Run again ALONE on my clone, three times: red at 6,654 ms; red (the time not kept); green at 5,000 ms. On a clean scratch tree of this same sha (dk-w at b5b0b3a8): green at 1,378 ms; on the walls' main's tree: green at 1,267 ms and once more green. So its time hangs on what lies in a clone (mine holds a built dist/ of 103 MB and out/), not on this rev: cause UNKNOWN, the test is the kit's (commit f7715806, KIT 16). I changed nothing of it.
+- `npm run build`: exit 0 (dist/ 3,493 files, 100,199,286 bytes; 0 paths not relative, 0 outside addresses that could be loaded).
+- `npm run replay`: EXIT 1, 7 of 9 equal; the two that move are named under point 9 above.
+
+### The walls' main merged (25a4a9e3), before the code above
+
+MEASURED on 25a4a9e3, 7:18 AM to 7:25 AM MT, alone: `RIDE_FACTS=... npx vitest run tests/sim/weapons`: 60 files passed of 60, 1,404 tests passed, 1 skipped, 448.64 s; `npx tsc --noEmit` exit 0. ONE of the 30 lines of the rides' facts moved with the walls: the fusion Frostfire Maelstrom's real ride with the Curse, `"cleared":38` became `"cleared":39`. The other 29 are identical to WEAPONS 14's.
+
+### The Burrower's throw (found 7:34 AM MT, mailed to the lead and to D; D mended it: 9d0f94a9 red, 86a146eb mend, bcbf43ea report)
+
+MEASURED on the walls' main (25a4a9e3), 7:26 AM to 8:13 AM MT, rider all, seeds 0 to 3, the evolved Snares carried from tick 0, three shells abreast: of 35 levels, 11 rides threw, all the same way: `Error: The state holds a number that is no number at enemies[N].ai.burrower.bx: NaN`: LA2.5 seeds 0, 2, 3; LA3.5 seed 3; LA4.6 seeds 0, 1, 2; LA5.6 seeds 0 to 3. LA2.5 seed 0 throws at tick 4112: enemy_la2_root_creeper id 237, rooted (rootUntil 4124), under ground. Cause (STATED, D's file): src/sim/enemies/burrower.ts l.268 to l.274 on that tree, a stride of 0 gives a share of 0, and the way is divided by it. With no Snares carried, 2 rides of 2 pass. LA8.6 on that tree: seed 0 alone was written (a death at tick 30047); seeds 1 to 3 NOT RIDDEN: the process ended without a word in its log about 7:53 AM MT, cause UNKNOWN. The sums of those rides (343 fights, the Snares 280,772 of 2,162,324 = 13.0%) are a by-product with the rider all; they are not O1060's measure and close no row (BUILD-48 8).
+
+Asked by the lead and answered by reading (STATED): the one writer of a root (slowMult 0) is frame.ts `root`, called from iron_snares.ts `snap` alone: Iron Snares ranks 1 to 5, the Maw of the Pit (the snap and each bite), the fusion Stormward Snares. A regular takes the whole time, an elite elite_push_root_share of it, a giant, a boss and a boss's part no root (hard_body_control_slow instead). Chill never brings a body to 0 (three stacks become a Freeze, which writes stunUntil). No file of mine reads a body's speed or stride; my divisions by a length are guarded (frame.ts l.1068 to l.1070; rime_glaive.ts l.44, l.98; rune_stones.ts l.183; storm_falcons.ts l.111; longbow.ts l.40).
+
+Statuses under ground, MEASURED 8:17 AM to 8:19 AM MT on bcbf43ea (a scratch test round `weapons.fire`, deleted): LA2.5 seed 0: 169 Burrowers, 12,073 ticks of a body not targetable, no hit and no kill on one; seed 2: 168, 11,105, none. STATED: frame.ts sends a Bleed's or a Burn's tick for every body not gone, and the enemies' `damage` gives `{ dealt: 0, killed: false }` for a body not targetable: under ground a status's time runs on and its ticks pay nothing; the scene draws on enemyHit alone, so a player sees nothing. The lead took this to the manager as a question, "as built".
+
+### The search for throws on the mend (bcbf43ea = main 878347f4 + the gates' c3ccd9b0 + D's mend)
+
+A SEARCH FOR THROWS, named so by the lead; rider all; not O1060's measure, closes no row. MEASURED 7:59 AM to 9:11 AM MT on a scratch worktree never pushed: 35 levels (lands 2 to 8, levels 3, 5, 6, 8, 9), seeds 0 to 3, 140 rides: NO THROW. 123 end clear, 16 end in death, 1 has no end.
+
+End and tick, seeds 0 to 3:
+
+| level | seed 0 | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| LA2.3 | clear 40303 | clear 39833 | clear 39977 | clear 40266 |
+| LA2.5 | clear 39870 | clear 40332 | clear 42153 | clear 40119 |
+| LA2.6 | clear 40120 | clear 40563 | clear 40032 | clear 40562 |
+| LA2.8 | clear 41038 | clear 41460 | clear 41843 | clear 41899 |
+| LA2.9 | clear 40826 | clear 40518 | clear 40375 | clear 40990 |
+| LA3.3 | clear 39718 | clear 39763 | clear 41011 | clear 40689 |
+| LA3.5 | clear 40578 | clear 40075 | clear 41594 | clear 40350 |
+| LA3.6 | clear 40536 | clear 40548 | clear 42853 | clear 40551 |
+| LA3.8 | clear 42173 | clear 41305 | clear 42209 | clear 41725 |
+| LA3.9 | clear 41930 | clear 41877 | clear 42970 | clear 41577 |
+| LA4.3 | clear 40422 | clear 39780 | clear 40345 | clear 39700 |
+| LA4.5 | clear 40886 | clear 40587 | clear 42509 | clear 40459 |
+| LA4.6 | clear 40655 | clear 40319 | clear 40280 | clear 41089 |
+| LA4.8 | clear 42042 | clear 41798 | clear 43499 | clear 41896 |
+| LA4.9 | clear 42799 | clear 42357 | clear 44072 | clear 42262 |
+| LA5.3 | clear 40439 | clear 40049 | clear 42232 | clear 40740 |
+| LA5.5 | clear 41173 | clear 39950 | clear 40419 | clear 40412 |
+| LA5.6 | clear 41291 | clear 40593 | clear 43038 | clear 41428 |
+| LA5.8 | clear 42847 | clear 41720 | clear 41136 | clear 41866 |
+| LA5.9 | clear 43930 | clear 43155 | clear 47147 | clear 43359 |
+| LA6.3 | clear 40536 | clear 40676 | clear 41888 | clear 41895 |
+| LA6.5 | clear 41772 | clear 41088 | clear 40579 | NONE 287090 |
+| LA6.6 | clear 41317 | clear 41340 | clear 42011 | clear 40815 |
+| LA6.8 | death 26709 | clear 42257 | death 15051 | death 15383 |
+| LA6.9 | clear 42957 | death 14176 | clear 41835 | death 23477 |
+| LA7.3 | clear 40917 | clear 41068 | clear 41892 | clear 42226 |
+| LA7.5 | clear 42338 | clear 41724 | clear 42052 | clear 41680 |
+| LA7.6 | clear 41563 | clear 41702 | death 24051 | clear 43924 |
+| LA7.8 | clear 44797 | clear 44622 | clear 42588 | clear 43447 |
+| LA7.9 | clear 43328 | death 25430 | death 14249 | death 30045 |
+| LA8.3 | clear 41213 | clear 41173 | clear 41391 | clear 40083 |
+| LA8.5 | clear 42758 | clear 41179 | clear 40845 | clear 41424 |
+| LA8.6 | clear 42406 | clear 41689 | clear 40684 | clear 41895 |
+| LA8.8 | death 27441 | death 28456 | death 15166 | clear 42820 |
+| LA8.9 | death 16224 | death 28573 | death 14778 | death 27677 |
+
+### LA6.5 seed 3 has no end (found 9:00 AM MT; mailed to the lead, to D and to H)
+
+MEASURED on bcbf43ea and, by the lead's order, on trial/tg a736b981 (the four gates' revs, without the Burrower mend): run.end is null at the step guard (tick 287,090) on the first and at tick 60,000 on the second; the same numbers on both. Two things meet:
+
+1. THE RUNNER CANNOT COME TO ITS GATE (main's code; src/sim/boss does not differ by a line between 878347f4 and a736b981, `git diff --stat`). At tick 29,520: the Ashen Tithe-Rider (id 4851, body radius 0.6) rides for the gate's point (-8.823, 8.661) drawn in by its radius, (-8.823, 8.061) (src/sim/boss/runner.ts l.1055 to l.1056). A lawful prop stands there: solid id 1, class medium, circle (-8.708, 6.5) r 1; between its edge and the gate's point lie 1.164 L, the body is 1.2 L wide (way_out_clear_L = 1.16, BALANCE.md l.1085). placeFree at that place is false, freeSpot's goal (-8.844, 8.061) is false too (src/sim/boss/role.ts l.778 to l.785); rideToward (l.792 to l.810) never gives true, own.escaped is never set (runner.ts l.1063 to l.1068). The Runner stands at (-8.24, 8.04) from tick 29,400 for ever: phase "gate", no attack, no escape. The lead ordered the mend of J2.
+2. THE RIDER ALL TURNS ABOUT BEFORE A PHIAL (the riders' mind's). From tick 27,750 he goes 3 ticks at steer (707, 707) and 3 at (-707, -707), between (-13.248, -2.329) and (-13.140, -2.220), later between (-13.199, -2.403) and (-13.090, -2.295). At tick 28,000 his goal is the nearest of 192 loose things: pickup id 11, kind phial, at (-12.432, -1.772), 0.838 L from him, 3.883 L from the ring's middle (ring (-8.823, -0.339) r 9, locked), 8.07 L from the nearest solid. Why no heading of his wins there: UNKNOWN (bots/policy.ts not read past l.436 to l.520).
+
+WHERE THE RIDE PARTS, MEASURED (one line a tick to tick 28,200 on five scratch trees): the walls' main and A's merge (adb53b71) are the same for all 28,200 ticks; B's merge (ccb478aa, of 3e54b684: src/sim/field/index.ts and src/sim/field/solids.ts alone in src) first parts at tick 20,524 (342.1 s), between the fights, along the map's lower wall (y -10.64): identical through tick 20,523 (x -23.383025753600602, 0.0542115 L a tick in x); on main and A the stride in x is 0.0293565 from tick 20,524; on B, D's merge (8b69d201) and the scene's (a736b981) it is 0.0542115 through tick 20,526 (x -23.5456603) and 0.0293565 from tick 20,527. D's and the scene's merges are the same as B's for all 28,200 ticks. On the walls' main the same ride ends clear at tick 41,318 (the Runner killed in 26.5 s, before its escape time). B's line (its own measure with my script, 9:32 AM MT; STATED by me): the test rider's own steer (-383, -924) is sent at tick 20,523 on main and tick 20,526 on its rev; his look ahead reckons a farther slide at main's joint of two wall stretches at x -24. The lead RULED at 9:34 AM MT: no hole, the gates land as tried. H's line (STATED by me): the turning about is the test rider's own reckoning (bots/policy.ts l.646 to l.647 against l.630).
+
+STILL OWED: one more ride of LA6.5 seed 3 on the trial's tree with the Runner's mend merged in scratch, when the lead sends its sha.
+
+### BUILD-55 point 5 (the lead's mail of 9:56 AM MT): statuses under ground are overturned
+
+"A Bleed or a Burn pays each tick as it comes due, under ground as above it"; red first, after the larger trial. NOT DONE yet (the order says after the trial). What stands:
+- To D (10:10 AM MT): no new word on the contract is needed: a tick already says `kind: 'status'` (src/sim/contract/modules.ts l.72 to l.74), and one line of my folder writes it (frame.ts l.1098, dotTick, for a Bleed's and a Burn's tick alone; MEASURED by `rg`). My tickStatuses passes by a body gone or at 0 health alone, so the tick reaches the enemies' damage under ground today (STATED).
+- THE LIST ASKED OF ME (every other untargetable state and what a tick does there today), as the owners sent it (STATED by each, gathered here; the roles' builder's line has not come):
+  - D, the enemies: the Burrower under the soil (burrower.ts l.263, l.292) and a body that is gone; D2's: the Chime Caller's planted part outside its tell (elites/play.ts l.763). Arrival grace, birth grace, a Flier aloft, a crow in its sweep: targetable. A tick there today: enemies.damage gives { dealt: 0, killed: false } for any hit on a body not targetable; the status's time runs on.
+  - J, the bosses (src/sim/boss/index.ts at ec6a244a): a living Breaker or giant is never untargetable (true from l.527 through entry and fight; no body in the warning); false only on a body leaving (l.2918, l.2969, l.3082). boss.damage does not read targetable (l.3467 to l.3469): a tick is paid in the entry as in the fight.
+  - L1, the lords (src/sim/boss/lords/frame.ts): four states: the entrance 'warning' (l.698, l.1691), a phase break (l.1447), dying (l.1459), a card's own shield (l.1060; sovereign.ts l.487). A tick in each today: { dealt: 0, killed: false }, lost, not deferred. The frame does not cancel my Burn or Bleed at a gate (the plan's l.38 "cancel every ... old-phase damage over time on the lord" is not done; L1 asks whether I want an event or a call for it).
+  - the five roles (in the air, under ground, a Runner's escape): the roles' builder's, NOT YET RECEIVED.
+
+### FAULTS OF MY OWN in this stretch
+
+- My 8:09 AM mail said a status "pays" under ground; it does not (corrected 8:19 AM, the lead's point withdrawn). A first count behind it (13 hits, 4 kills, the bodies read before the step) was wrong and is thrown away.
+- A probe on trial/tg called the rider's `decide` a second time each tick and so moved the ride; its numbers are thrown away and used nowhere.
+- My 9:12 AM mail named "(-13.09, -2.17)" as one of the two places the knight goes between; that place was not measured (corrected at 9:14 and 9:17 AM).
+- My 9:17 AM mail said "35 of 35 levels, 140 rides, no throw, 139 end" before I had counted the output; counted a minute later, it holds (the table above).
+- My 9:17 AM mail said "on B he rides on": wrong. On B's merge the stride falls too, three ticks later (corrected to the lead and to B at 9:27 and 9:28 AM, from the stored traces).
+- The second of my three runs alone of the kit's icon test: I did not keep its time.
+
+### NOT DONE
+
+- BUILD-53 7 (e): no cell of the gate's hole is written by me yet (D holds the one line); 7 (a) and (c) are the Burrower's.
+- O19 waits on the lead's eye; O1060 waits for the rider who chases (BUILD-48 8).
+- BUILD-55 point 5: the reds for a Bleed and a Burn under ground and the gathered list's last line (the roles').
+- The ride of LA6.5 seed 3 on the Runner's mend.
+- A whole run that is green: this rev's is red by the one time-limit red above. The two judged replays that the mend moves are not recorded again (not mine).
+
 ## BUILD-46 item 13, the four rides of LA7.7 that ended in death: the level, not my stand-in start (Dec 4, 2026)
 
 Written at 04:52 MT (24-hour clock, read at the writing). The manager's ASK (work/manager/BUILD-46.md l.46): "one line on the four rides of level 7 of land 7 that ended in death, whether the stand-in start or the level, when the riders' table has it". A measure, report only; no code, no test, nothing tuned. Main 0062a2f9 (BUILD-43 to 46 laid, four files of work/manager/ over 20f1bbd5) is merged: b5517fd2.
