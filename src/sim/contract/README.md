@@ -826,3 +826,13 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 - It is a second saying of `hudOver`: the lowest foot of the parts `weapons` and `relics` (MEASURED by the screens' builder, Dec 4, 9:52 AM MT: equal in the four reference windows at the three Text sizes). The screens reckon both from one layout; a reader of the foot reads `hudFoot` alone.
 - Held by `tests/sim/contract/hud-tray.test.ts` (11 tests) and `tests/sim/loop/view-tray.test.ts` (3 tests); red first by tsc: 15 lines of the two files with no such word.
 - Who does what: the screens fill it in the start and every input `view`, beside `hudTop` and `hudOver`; the rider and field agent's camera reads `hudFoot`.
+
+### The room a summon has promised: `EnemiesModule.promisedBirths` (Dec 4, 2026, 11:37 AM MT; R97, the lead's order of 9:16 AM MT; the manager's BUILD-53, point 10 (b); the enemies' builder's yes of 9:54 AM MT)
+
+"THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as taken from the tell on)." The director holds, under its caps, the room of the bodies a cast has told and not yet borne. Its stand-in read the casters' own bags (`e.ai['births']`); the word takes that reading's place, so the director reads no bag of a body and imports nothing of the enemies' folder.
+
+- `promisedBirths?(state: State): number` on `EnemiesModule` (`modules.ts`): one for each place a cast has told, from the tick of its tell to the tick of its birth. Reads only.
+- A promise is dropped, and the count falls on that tick: when the body is born, when its caster is gone, when the caster ends the cast itself.
+- Optional; absent is 0. The stub holds none.
+- Held by `tests/sim/contract/enemies-promised.test.ts` (3 tests; red first by tsc: 5 lines with no such word). The clauses of the count itself (the tell, the birth, the drop) are the enemies' to hold, on their own casts; the director's two caps are the director's.
+- Who does what: the enemies fill it; the director moves its stand-in to it, red first, once the word is on a main.
