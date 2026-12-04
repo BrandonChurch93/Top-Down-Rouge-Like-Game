@@ -14269,6 +14269,52 @@
       }
     }
   },
+  "lineBreakRules": {
+    "file": "research/round7/compose/dk/measure.py",
+    "how": "little: the words of the line \"LITTLE = frozenset((...))\", in the order of the letters (asWritten keeps the line's own); sentenceKeys: as sentence_lines() of the record reads them, the keys of the text file with words and no blank that SENTENCE_LINES names or whose cell Fills holds the mark of SENTENCE_LINES_MARK, and every other key of the same words. Read from the record's code as text, never run",
+    "line": 358,
+    "little": {
+      "asWritten": [
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "of",
+        "to",
+        "at",
+        "in",
+        "on",
+        "by",
+        "for"
+      ],
+      "file": "research/round7/compose/dk/measure.py",
+      "line": 358
+    },
+    "sentenceKeys": {
+      "file": "research/round7/compose/dk/strings.py",
+      "keys": {
+        "run.teach.first_chest": {
+          "alsoNamedAt": 908,
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the cell Fills of the key's row holds \"Each sentence starts a line\"",
+          "line": 118
+        }
+      },
+      "mark": "Each sentence starts a line",
+      "markLine": 907,
+      "named": [
+        "run.teach.first_chest"
+      ],
+      "namedLine": 908,
+      "withBlank": []
+    },
+    "sha256": {
+      "research/round7/compose/dk/measure.py": "860c555ed79b6bd908a9e19f0473ff38c88f6f0cc1ede6a3e5d3d2b1593aab15",
+      "research/round7/compose/dk/strings.py": "fd3a818d584b1ff1b07a938e1cc3384856d77a9f990fc833716ac2497b5edf90"
+    }
+  },
   "lordFights": {
     "counts": {
       "entryCards": 2,
