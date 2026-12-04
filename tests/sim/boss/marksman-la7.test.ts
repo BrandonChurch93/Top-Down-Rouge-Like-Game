@@ -12,11 +12,10 @@
 // hand the fixture's rider a door of their own that writes down what it is asked and answers as the test
 // says; one test holds the card with no door at all.
 //
-// FOUR NUMBERS of the card have no name in the data yet (asked of the data's agent for DV31):
+// FOUR NUMBERS of the card had no name in the data; the data names them since DV31 (main):
 // `courtier.arch_mouth_L`, `courtier.arch_pass_s`, `courtier.arch_exit_behind_L`, `courtier.arch_wilt_s`.
-// The signature reads them `namedOrNull`; every fixture here names each for the data it rides on where the
-// data names none, by a stand-in taken from another number of the data (it proves the rule, not the value),
-// so these tests stand before DV31 and after it. One test holds the card off while a name is lacking.
+// The signature reads them as every other number; no stand-in is typed here or there. One test holds that a
+// data set that names one of them not is refused by the data's own word (no number of the card's own).
 import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, bossSignature, kitCard, kitCardNumber, kitNumber, soundCues } from '../../../src/data/index';
 import { CLOCKWISE, addEnemy, addHazard } from '../../../src/sim/contract/index';
@@ -27,7 +26,7 @@ import type { Leap, MarksmanKit } from '../../../src/sim/boss/marksman';
 import { FOLLOW_KEY, HOOF_STEP, archesOf, followHerThrough, followOwn } from '../../../src/sim/boss/marksman-la7';
 import { NEAR, rideTo, roleFixture, tick, ticks, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { bareTells, cueAsks, named, saidAt } from './signs-b-helpers';
+import { bareTells, cueAsks, saidAt } from './signs-b-helpers';
 
 // THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
 // 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
@@ -53,13 +52,6 @@ const PASS = 'courtier.arch_pass_s';
 const BEHIND = 'courtier.arch_exit_behind_L';
 const WILT = 'courtier.arch_wilt_s';
 const ASKED = [MOUTH, PASS, BEHIND, WILT];
-/** The number each of the four rides on where the data names none: another number of the data, no value of the card. */
-const STAND_INS: Record<string, string> = {
-  [MOUTH]: 'enemy_boss_body_radius_L',
-  [PASS]: 'boss_reach_margin_s',
-  [BEHIND]: 'courtier.lure_bulge_L',
-  [WILT]: 'boss_flinch_s',
-};
 /** The kit's Fall Back, by its card's name (ENEMIES-bosses.md, card M3). */
 const FALL = kitCard('M3').name;
 /** "when the rider closes inside 2.5 L" (l.82): the Fall Back's own measure, and its leap's length (card M3). */
@@ -71,24 +63,16 @@ const TELLS = ['marksman.fan.tell_s', 'marksman.burst.tell_s', 'marksman.fallbac
 const HALF = [NAME].length / [NAME, NAME].length;
 
 /**
- * The fixture's data names the four: its own where it names one (after DV31), the stand-in where it names
- * none. `over` puts a number of the test's in a name's place, whatever the data holds (null: no such name).
+ * `over` puts a number of the test's in a name's place, whatever the data holds (null: the data names it
+ * not, and says so in its own way: it throws).
  */
 function named4<T extends F>(f: T, over: Record<string, number | null> = {}): T {
   const real = f.data.number.bind(f.data) as (name: string) => number;
   const number = (name: string): number => {
-    if (name in over) {
-      const value = over[name];
-      if (value === null || value === undefined) throw new Error(`no setting ${name}`);
-      return value;
-    }
-    const standIn = STAND_INS[name];
-    if (standIn === undefined) return real(name);
-    try {
-      return real(name);
-    } catch {
-      return real(standIn);
-    }
+    if (!(name in over)) return real(name);
+    const value = over[name];
+    if (value === null || value === undefined) throw new Error(`no setting ${name}`);
+    return value;
   };
   (f.data as { number: unknown }).number = number;
   expect(f.ctx.data).toBe(f.data);
@@ -234,36 +218,19 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     expect(arches(f)).toBeNull();
   });
 
-  // WAITS for the data (DV31): no stand-in is typed in the signature's file.
-  it.each(ASKED)('is off while the data names no %s: no arches form, nothing is said, the door is never asked, and she plays the kit\'s plain leap tick for tick', (name) => {
+  // DV31 is on main: the four are read as every other number, and no stand-in is typed in the signature's file.
+  it.each(ASKED)('rides on no number of its own: a data set that names no %s is refused by the data\'s own word at the first Fall Back that locks, and the plain role of the same data set is not', (name) => {
     const f = courtier(false, { [name]: null });
-    const d = door(f);
-    const p = plain();
-    lock(f);
-    lock(p);
-    expect(now(f)).toBe(now(p));
-    const end = now(f) + t(f, 'marksman.fallback.tell_s') + t(f, 'courtier.arch_open_s') + t(f, 'courtier.caught_open_s');
-    while (now(f) < end) {
-      // The knight stands where she stood: in the mouth, were there an arch.
-      rideTo(f, leapOf(f).from);
-      rideTo(p, leapOf(p).from);
-      tick(f);
-      tick(p);
-      expect(f.body.pos).toEqual(p.body.pos);
-      expect(own(f).phase).toBe(own(p).phase);
-      expect(arches(f)).toBeNull();
-    }
-    expect(sign(f).formed).toBe([].length);
-    expect(sign(f).plain).toBe([].length);
+    const p = named4(roleFixture((frame) => marksman(frame), 'Marksman', false, LAND), { [name]: null });
+    expect(() => lock(f)).toThrow(name);
+    expect(() => lock(p)).not.toThrow();
+    // Nothing of the card was laid before the data refused it.
+    expect(arches(f)).toBeNull();
     expect(bareTells(f, NAME)).toEqual([]);
-    expect(saidAt(f, cue('vine_arch_wilt'))).toEqual([]);
-    expect(d.probes).toEqual([]);
-    expect(d.asks).toEqual([]);
-    expect(f.state.hazards.map((h) => h.attack)).toEqual(p.state.hazards.map((h) => h.attack));
   });
 
-  // The value of a number asked of the data, by its name: a test from the data set that names it on.
-  named(PASS, 'the pass is the card\'s "0.25 s later" (l.83): the time the sound list writes for the knight\'s own passage (cue vine_arch_step)', () => {
+  // The value of the pass, read from the sound list's own line.
+  it('the pass is the card\'s "0.25 s later" (l.83): the time the sound list writes for the knight\'s own passage (cue vine_arch_step)', () => {
     const f = courtier();
     const step = (soundCues as Record<string, unknown>)[cue('vine_arch_step')];
     expect(JSON.stringify(step)).toContain(`the knight's own passage (${n(f, PASS)} s`);
