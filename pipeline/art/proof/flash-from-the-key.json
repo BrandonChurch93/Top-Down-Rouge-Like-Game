@@ -1,0 +1,2112 @@
+{
+  "made": "node pipeline/art/flash-measure.mjs --windows wide,ipad,phoneUpright,phoneSideways --frames 20 --rounds 5",
+  "tree": "821aa678b27ad42d500f968778aaef41c6554b36",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "alpha": 0.5,
+  "frames": 20,
+  "rounds": 5,
+  "windows": {
+    "wide": {
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "ride": "judged/la1-1-none-seed-20261202-wide.json",
+      "rideSha256": "34886396d762174146498e292de960d33494bf6541a44f153d9c64ac52ad2454",
+      "tick": 40762,
+      "struckAtTheTick": 21,
+      "checkpoints": {
+        "passed": 105,
+        "equal": 105,
+        "of": 117
+      },
+      "pairs": 412,
+      "watched": 10,
+      "states": {
+        "ride-packed": {
+          "flashSprites": 67,
+          "swapped": 0,
+          "flagged": 19,
+          "bodies": 106,
+          "flashed": 19,
+          "none": [
+            "enemy_la1_gargoyle_hound:regular (edge-death-1)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-1)",
+            "enemy_la1_gargoyle_hound:elite (head-idle-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-2)",
+            "enemy_la1_boar_raider:regular (edge-idle-1)",
+            "enemy_la1_boar_raider:regular (edge-idle-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:event (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-recovery-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-arrival-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)"
+          ],
+          "calls": 52,
+          "parts": 853,
+          "pictures": 852
+        },
+        "ride-made": {
+          "flashSprites": 67,
+          "swapped": 67,
+          "flagged": 19,
+          "bodies": 106,
+          "flashed": 19,
+          "none": [
+            "enemy_la1_gargoyle_hound:regular (edge-death-1)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-1)",
+            "enemy_la1_gargoyle_hound:elite (head-idle-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-2)",
+            "enemy_la1_boar_raider:regular (edge-idle-1)",
+            "enemy_la1_boar_raider:regular (edge-idle-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:event (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-recovery-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-arrival-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)"
+          ],
+          "calls": 92,
+          "parts": 853,
+          "pictures": 852
+        },
+        "ride-word": {
+          "flashSprites": 67,
+          "swapped": 67,
+          "flagged": 19,
+          "bodies": 106,
+          "flashed": 19,
+          "none": [
+            "enemy_la1_gargoyle_hound:regular (edge-death-1)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-1)",
+            "enemy_la1_gargoyle_hound:elite (head-idle-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-2)",
+            "enemy_la1_boar_raider:regular (edge-idle-1)",
+            "enemy_la1_boar_raider:regular (edge-idle-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:event (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-recovery-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-arrival-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)"
+          ],
+          "calls": 52,
+          "parts": 853,
+          "pictures": 852
+        },
+        "all-packed": {
+          "flashSprites": 130,
+          "swapped": 0,
+          "flagged": 19,
+          "bodies": 106,
+          "flashed": 106,
+          "none": [],
+          "calls": 52,
+          "parts": 916,
+          "pictures": 915
+        },
+        "all-made": {
+          "flashSprites": 130,
+          "swapped": 130,
+          "flagged": 19,
+          "bodies": 106,
+          "flashed": 106,
+          "none": [],
+          "calls": 263,
+          "parts": 916,
+          "pictures": 915
+        },
+        "all-word": {
+          "flashSprites": 130,
+          "swapped": 130,
+          "flagged": 19,
+          "bodies": 106,
+          "flashed": 106,
+          "none": [],
+          "calls": 52,
+          "parts": 916,
+          "pictures": 915
+        }
+      },
+      "ms": {
+        "ride-packed": {
+          "median": 271.57,
+          "least": 268.53,
+          "most": 277.41
+        },
+        "ride-made": {
+          "median": 273.71,
+          "least": 268.94,
+          "most": 275.96
+        },
+        "ride-word": {
+          "median": 277.98,
+          "least": 271.44,
+          "most": 286.31
+        },
+        "all-packed": {
+          "median": 271.36,
+          "least": 269.75,
+          "most": 277.91
+        },
+        "all-made": {
+          "median": 298.25,
+          "least": 293.28,
+          "most": 305.61
+        },
+        "all-word": {
+          "median": 280.11,
+          "least": 279.19,
+          "most": 283.13
+        }
+      },
+      "stills": {
+        "ride-packed": {
+          "file": "out/work/sheets/flash/wide-ride-packed.png",
+          "bytes": 5398131,
+          "sha256": "287146144cd1a13cb139c72a15a76030b181fd2d8958e01e92b3bb1156b6aee5",
+          "kept": false
+        },
+        "ride-made": {
+          "file": "out/work/sheets/flash/wide-ride-made.png",
+          "bytes": 5395800,
+          "sha256": "1d62a22af596471bca71cc6e814b025f2638bf121f8c8ef5da873606c95d007a",
+          "kept": false
+        },
+        "ride-word": {
+          "file": "out/work/sheets/flash/wide-ride-word.png",
+          "bytes": 5395800,
+          "sha256": "1d62a22af596471bca71cc6e814b025f2638bf121f8c8ef5da873606c95d007a",
+          "kept": false
+        },
+        "all-packed": {
+          "file": "out/work/sheets/flash/wide-all-packed.png",
+          "bytes": 5295675,
+          "sha256": "aba91f4028b84985dbc9d6496235d34956a270d0e25af81a724d67960619be35",
+          "kept": false
+        },
+        "all-made": {
+          "file": "out/work/sheets/flash/wide-all-made.png",
+          "bytes": 5295670,
+          "sha256": "ac4e26210ecdd0b6e9ee1d7f7ea03b0b653b0c8bb5385108d347481f43086e9c",
+          "kept": false
+        },
+        "all-word": {
+          "file": "out/work/sheets/flash/wide-all-word.png",
+          "bytes": 5295670,
+          "sha256": "ac4e26210ecdd0b6e9ee1d7f7ea03b0b653b0c8bb5385108d347481f43086e9c",
+          "kept": false
+        }
+      },
+      "errors": []
+    },
+    "ipad": {
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "ride": "judged/la1-1-none-seed-20261202-ipad.json",
+      "rideSha256": "4f4a77470bc115eb14a24217ea9675edb9650b13698e538a4dcc7d5c8cf7393a",
+      "tick": 38908,
+      "struckAtTheTick": 35,
+      "checkpoints": {
+        "passed": 104,
+        "equal": 104,
+        "of": 123
+      },
+      "pairs": 412,
+      "watched": 10,
+      "states": {
+        "ride-packed": {
+          "flashSprites": 83,
+          "swapped": 0,
+          "flagged": 34,
+          "bodies": 124,
+          "flashed": 34,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-death-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:event (edge-move-2)",
+            "enemy_la1_boar_raider:event (edge-move-4)",
+            "enemy_la1_boar_raider:event (edge-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:event (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-arrival-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-recovery-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-windup-1)"
+          ],
+          "calls": 80,
+          "parts": 1040,
+          "pictures": 1039
+        },
+        "ride-made": {
+          "flashSprites": 83,
+          "swapped": 83,
+          "flagged": 34,
+          "bodies": 124,
+          "flashed": 34,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-death-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:event (edge-move-2)",
+            "enemy_la1_boar_raider:event (edge-move-4)",
+            "enemy_la1_boar_raider:event (edge-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:event (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-arrival-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-recovery-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-windup-1)"
+          ],
+          "calls": 150,
+          "parts": 1040,
+          "pictures": 1039
+        },
+        "ride-word": {
+          "flashSprites": 83,
+          "swapped": 83,
+          "flagged": 34,
+          "bodies": 124,
+          "flashed": 34,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-death-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:event (edge-move-2)",
+            "enemy_la1_boar_raider:event (edge-move-4)",
+            "enemy_la1_boar_raider:event (edge-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:event (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-arrival-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-recovery-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-windup-1)"
+          ],
+          "calls": 80,
+          "parts": 1040,
+          "pictures": 1039
+        },
+        "all-packed": {
+          "flashSprites": 148,
+          "swapped": 0,
+          "flagged": 34,
+          "bodies": 124,
+          "flashed": 124,
+          "none": [],
+          "calls": 80,
+          "parts": 1105,
+          "pictures": 1104
+        },
+        "all-made": {
+          "flashSprites": 148,
+          "swapped": 148,
+          "flagged": 34,
+          "bodies": 124,
+          "flashed": 124,
+          "none": [],
+          "calls": 329,
+          "parts": 1105,
+          "pictures": 1104
+        },
+        "all-word": {
+          "flashSprites": 148,
+          "swapped": 148,
+          "flagged": 34,
+          "bodies": 124,
+          "flashed": 124,
+          "none": [],
+          "calls": 80,
+          "parts": 1105,
+          "pictures": 1104
+        }
+      },
+      "ms": {
+        "ride-packed": {
+          "median": 414.45,
+          "least": 409.83,
+          "most": 424.03
+        },
+        "ride-made": {
+          "median": 421.31,
+          "least": 418.96,
+          "most": 437.31
+        },
+        "ride-word": {
+          "median": 430.19,
+          "least": 418.49,
+          "most": 433.89
+        },
+        "all-packed": {
+          "median": 421.38,
+          "least": 410.26,
+          "most": 427.35
+        },
+        "all-made": {
+          "median": 443.79,
+          "least": 442.02,
+          "most": 454.75
+        },
+        "all-word": {
+          "median": 426.44,
+          "least": 419.94,
+          "most": 430.13
+        }
+      },
+      "stills": {
+        "ride-packed": {
+          "file": "out/work/sheets/flash/ipad-ride-packed.png",
+          "bytes": 7520983,
+          "sha256": "a732797302e80f58a8aa259c1247e7528af23b01c824e7ca8d9bb26cf502f720",
+          "kept": false
+        },
+        "ride-made": {
+          "file": "out/work/sheets/flash/ipad-ride-made.png",
+          "bytes": 7520780,
+          "sha256": "2dfcbbcef00a09812d0809527125d01ca7bfe528a6dbdacdb3e992e6a9625e09",
+          "kept": false
+        },
+        "ride-word": {
+          "file": "out/work/sheets/flash/ipad-ride-word.png",
+          "bytes": 7520780,
+          "sha256": "2dfcbbcef00a09812d0809527125d01ca7bfe528a6dbdacdb3e992e6a9625e09",
+          "kept": false
+        },
+        "all-packed": {
+          "file": "out/work/sheets/flash/ipad-all-packed.png",
+          "bytes": 7365667,
+          "sha256": "c1623ddd6d3105471aed631f1a47c44d6c5d66442d9adc39f2f8dffc0f1fd960",
+          "kept": false
+        },
+        "all-made": {
+          "file": "out/work/sheets/flash/ipad-all-made.png",
+          "bytes": 7365619,
+          "sha256": "2cc26941de035df8d4c5d89910ce40896faf1a5734db8aea5557403bae32a074",
+          "kept": false
+        },
+        "all-word": {
+          "file": "out/work/sheets/flash/ipad-all-word.png",
+          "bytes": 7365619,
+          "sha256": "2cc26941de035df8d4c5d89910ce40896faf1a5734db8aea5557403bae32a074",
+          "kept": false
+        }
+      },
+      "errors": []
+    },
+    "phoneUpright": {
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
+      "rideSha256": "e96015928f1c0deca56fc8333c6e680d7c94ede9643fcecbb518b55fe37a54ae",
+      "tick": 25800,
+      "struckAtTheTick": 20,
+      "checkpoints": {
+        "passed": 65,
+        "equal": 65,
+        "of": 120
+      },
+      "pairs": 412,
+      "watched": 10,
+      "states": {
+        "ride-packed": {
+          "flashSprites": 66,
+          "swapped": 0,
+          "flagged": 17,
+          "bodies": 80,
+          "flashed": 17,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-death-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-death-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-death-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-arrival-1)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_ironclad_captain:namedElite (rim-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-arrival-2)",
+            "enemy_la1_boar_raider:regular (edge-arrival-1)"
+          ],
+          "calls": 52,
+          "parts": 727,
+          "pictures": 726
+        },
+        "ride-made": {
+          "flashSprites": 66,
+          "swapped": 66,
+          "flagged": 17,
+          "bodies": 80,
+          "flashed": 17,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-death-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-death-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-death-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-arrival-1)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_ironclad_captain:namedElite (rim-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-arrival-2)",
+            "enemy_la1_boar_raider:regular (edge-arrival-1)"
+          ],
+          "calls": 88,
+          "parts": 727,
+          "pictures": 726
+        },
+        "ride-word": {
+          "flashSprites": 66,
+          "swapped": 66,
+          "flagged": 17,
+          "bodies": 80,
+          "flashed": 17,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-death-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-death-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-death-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-arrival-1)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_ironclad_captain:namedElite (rim-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-idle-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-hit-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-arrival-2)",
+            "enemy_la1_boar_raider:regular (edge-arrival-1)"
+          ],
+          "calls": 52,
+          "parts": 727,
+          "pictures": 726
+        },
+        "all-packed": {
+          "flashSprites": 127,
+          "swapped": 0,
+          "flagged": 17,
+          "bodies": 80,
+          "flashed": 80,
+          "none": [],
+          "calls": 52,
+          "parts": 788,
+          "pictures": 787
+        },
+        "all-made": {
+          "flashSprites": 127,
+          "swapped": 127,
+          "flagged": 17,
+          "bodies": 80,
+          "flashed": 80,
+          "none": [],
+          "calls": 209,
+          "parts": 788,
+          "pictures": 787
+        },
+        "all-word": {
+          "flashSprites": 127,
+          "swapped": 127,
+          "flagged": 17,
+          "bodies": 80,
+          "flashed": 80,
+          "none": [],
+          "calls": 52,
+          "parts": 788,
+          "pictures": 787
+        }
+      },
+      "ms": {
+        "ride-packed": {
+          "median": 371.82,
+          "least": 361.63,
+          "most": 378.57
+        },
+        "ride-made": {
+          "median": 371.35,
+          "least": 366.27,
+          "most": 380.18
+        },
+        "ride-word": {
+          "median": 374.85,
+          "least": 371.07,
+          "most": 390.09
+        },
+        "all-packed": {
+          "median": 368.87,
+          "least": 364.05,
+          "most": 371.59
+        },
+        "all-made": {
+          "median": 391.22,
+          "least": 383.02,
+          "most": 402.03
+        },
+        "all-word": {
+          "median": 381.25,
+          "least": 374.42,
+          "most": 388.12
+        }
+      },
+      "stills": {
+        "ride-packed": {
+          "file": "out/work/sheets/flash/phoneUpright-ride-packed.png",
+          "bytes": 7392038,
+          "sha256": "f568430943bbdb7aaf34987b74a94b00536507dfbf4389c5a7aa5cf6eadc6d39",
+          "kept": false
+        },
+        "ride-made": {
+          "file": "out/work/sheets/flash/phoneUpright-ride-made.png",
+          "bytes": 7391394,
+          "sha256": "ef7cbd125e55e3f110ea9b9fab1d9f736f69f6946f9739d28723dbda3df89072",
+          "kept": false
+        },
+        "ride-word": {
+          "file": "out/work/sheets/flash/phoneUpright-ride-word.png",
+          "bytes": 7391394,
+          "sha256": "ef7cbd125e55e3f110ea9b9fab1d9f736f69f6946f9739d28723dbda3df89072",
+          "kept": false
+        },
+        "all-packed": {
+          "file": "out/work/sheets/flash/phoneUpright-all-packed.png",
+          "bytes": 7295379,
+          "sha256": "c837cff906e5588567fe2526e7bc5206eef4775042f6d4b8b215bee2b79d818f",
+          "kept": false
+        },
+        "all-made": {
+          "file": "out/work/sheets/flash/phoneUpright-all-made.png",
+          "bytes": 7294828,
+          "sha256": "8dec30a691f70d92aa7c0d61beb73e523be85f9308ce19697ecf2e56973525b0",
+          "kept": false
+        },
+        "all-word": {
+          "file": "out/work/sheets/flash/phoneUpright-all-word.png",
+          "bytes": 7294828,
+          "sha256": "8dec30a691f70d92aa7c0d61beb73e523be85f9308ce19697ecf2e56973525b0",
+          "kept": false
+        }
+      },
+      "errors": []
+    },
+    "phoneSideways": {
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "ride": "judged/la1-1-none-seed-20261202-phone-sideways.json",
+      "rideSha256": "c1eba798568eebc9df3a46aad18a82798b6d0535579dbc003c93213787aa43c4",
+      "tick": 33945,
+      "struckAtTheTick": 17,
+      "checkpoints": {
+        "passed": 94,
+        "equal": 94,
+        "of": 120
+      },
+      "pairs": 412,
+      "watched": 10,
+      "states": {
+        "ride-packed": {
+          "flashSprites": 68,
+          "swapped": 0,
+          "flagged": 19,
+          "bodies": 104,
+          "flashed": 19,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_boar_raider:event (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:event (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_gargoyle_hound:event (edge-move-4)",
+            "enemy_la1_gargoyle_hound:event (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-arrival-3)"
+          ],
+          "calls": 48,
+          "parts": 815,
+          "pictures": 814
+        },
+        "ride-made": {
+          "flashSprites": 68,
+          "swapped": 68,
+          "flagged": 19,
+          "bodies": 104,
+          "flashed": 19,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_boar_raider:event (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:event (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_gargoyle_hound:event (edge-move-4)",
+            "enemy_la1_gargoyle_hound:event (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-arrival-3)"
+          ],
+          "calls": 88,
+          "parts": 815,
+          "pictures": 814
+        },
+        "ride-word": {
+          "flashSprites": 68,
+          "swapped": 68,
+          "flagged": 19,
+          "bodies": 104,
+          "flashed": 19,
+          "none": [
+            "enemy_la1_boar_raider:regular (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-move-3)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-1)",
+            "enemy_la1_boar_raider:event (edge-move-3)",
+            "enemy_la1_boar_raider:regular (edge-move-1)",
+            "enemy_la1_boar_raider:regular (edge-move-4)",
+            "enemy_la1_boar_raider:event (edge-move-1)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-4)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-2)",
+            "enemy_la1_gargoyle_hound:regular (edge-move-3)",
+            "enemy_la1_gargoyle_hound:event (edge-move-4)",
+            "enemy_la1_gargoyle_hound:event (edge-move-2)",
+            "enemy_la1_boar_raider:regular (edge-arrival-3)"
+          ],
+          "calls": 48,
+          "parts": 815,
+          "pictures": 814
+        },
+        "all-packed": {
+          "flashSprites": 128,
+          "swapped": 0,
+          "flagged": 19,
+          "bodies": 104,
+          "flashed": 104,
+          "none": [],
+          "calls": 48,
+          "parts": 875,
+          "pictures": 874
+        },
+        "all-made": {
+          "flashSprites": 128,
+          "swapped": 128,
+          "flagged": 19,
+          "bodies": 104,
+          "flashed": 104,
+          "none": [],
+          "calls": 256,
+          "parts": 875,
+          "pictures": 874
+        },
+        "all-word": {
+          "flashSprites": 128,
+          "swapped": 128,
+          "flagged": 19,
+          "bodies": 104,
+          "flashed": 104,
+          "none": [],
+          "calls": 48,
+          "parts": 875,
+          "pictures": 874
+        }
+      },
+      "ms": {
+        "ride-packed": {
+          "median": 364.64,
+          "least": 345.88,
+          "most": 370.69
+        },
+        "ride-made": {
+          "median": 362.01,
+          "least": 359.62,
+          "most": 369.45
+        },
+        "ride-word": {
+          "median": 368.77,
+          "least": 362.08,
+          "most": 374.51
+        },
+        "all-packed": {
+          "median": 365.68,
+          "least": 350.2,
+          "most": 377.72
+        },
+        "all-made": {
+          "median": 380.04,
+          "least": 373.54,
+          "most": 387.26
+        },
+        "all-word": {
+          "median": 372.09,
+          "least": 361.28,
+          "most": 422.44
+        }
+      },
+      "stills": {
+        "ride-packed": {
+          "file": "out/work/sheets/flash/phoneSideways-ride-packed.png",
+          "bytes": 7468095,
+          "sha256": "b6119c3f6d8a0d3e848c3e4fb536b623dad0f21fa3ac6a6a112acf0ed7997e78",
+          "kept": false
+        },
+        "ride-made": {
+          "file": "out/work/sheets/flash/phoneSideways-ride-made.png",
+          "bytes": 7466812,
+          "sha256": "2355500055757da5e13b6425580f2415a1fd905c7e7dd6307b738c6ca0365cd6",
+          "kept": false
+        },
+        "ride-word": {
+          "file": "out/work/sheets/flash/phoneSideways-ride-word.png",
+          "bytes": 7466812,
+          "sha256": "2355500055757da5e13b6425580f2415a1fd905c7e7dd6307b738c6ca0365cd6",
+          "kept": false
+        },
+        "all-packed": {
+          "file": "out/work/sheets/flash/phoneSideways-all-packed.png",
+          "bytes": 7329443,
+          "sha256": "d430993d6492ab72bdfb7773be23d4b439a14e790c2d4457c8fc0def1aa8fd23",
+          "kept": false
+        },
+        "all-made": {
+          "file": "out/work/sheets/flash/phoneSideways-all-made.png",
+          "bytes": 7329501,
+          "sha256": "355f06a8a701ab3a4b4225d838a34e0df122dbd560471abe9ee2d3d56aeb80ca",
+          "kept": false
+        },
+        "all-word": {
+          "file": "out/work/sheets/flash/phoneSideways-all-word.png",
+          "bytes": 7329501,
+          "sha256": "355f06a8a701ab3a4b4225d838a34e0df122dbd560471abe9ee2d3d56aeb80ca",
+          "kept": false
+        }
+      },
+      "errors": []
+    }
+  },
+  "single": {
+    "ground": "#5a7a46",
+    "tintRgb": 1316118,
+    "rows": [
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-arrival-1",
+        "key": "body-la1-boar-raider/arrival-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1732
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-arrival-1",
+        "key": "body-la1-boar-raider/arrival-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 361
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-arrival-1",
+        "key": "body-la1-boar-raider/arrival-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 3103
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-arrival-1",
+        "key": "body-la1-boar-raider/arrival-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1114
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-move-2",
+        "key": "body-la1-boar-raider/move-2",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1618
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-move-2",
+        "key": "body-la1-boar-raider/move-2",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 2,
+        "most": 1,
+        "differ2": 2,
+        "most2": 1,
+        "drawn": 316
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-move-2",
+        "key": "body-la1-boar-raider/move-2",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 2704
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-move-2",
+        "key": "body-la1-boar-raider/move-2",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 995
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-windup-3",
+        "key": "body-la1-boar-raider/windup-3",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1733
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-windup-3",
+        "key": "body-la1-boar-raider/windup-3",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 339
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-windup-3",
+        "key": "body-la1-boar-raider/windup-3",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 2892
+      },
+      {
+        "kind": "regular",
+        "flash": "body-la1-boar-raider/flash-windup-3",
+        "key": "body-la1-boar-raider/windup-3",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 1012
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-arrival-1",
+        "key": "body-la1-gargoyle-hound/arrival-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1682
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-arrival-1",
+        "key": "body-la1-gargoyle-hound/arrival-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 342
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-arrival-1",
+        "key": "body-la1-gargoyle-hound/arrival-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 9,
+        "most": 1,
+        "differ2": 9,
+        "most2": 1,
+        "drawn": 2864
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-arrival-1",
+        "key": "body-la1-gargoyle-hound/arrival-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1005
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-move-2",
+        "key": "body-la1-gargoyle-hound/move-2",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1699
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-move-2",
+        "key": "body-la1-gargoyle-hound/move-2",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 353
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-move-2",
+        "key": "body-la1-gargoyle-hound/move-2",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 2917
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-move-2",
+        "key": "body-la1-gargoyle-hound/move-2",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1012
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-windup-3",
+        "key": "body-la1-gargoyle-hound/windup-3",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1341
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-windup-3",
+        "key": "body-la1-gargoyle-hound/windup-3",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 2,
+        "most": 1,
+        "differ2": 2,
+        "most2": 1,
+        "drawn": 265
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-windup-3",
+        "key": "body-la1-gargoyle-hound/windup-3",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 2278
+      },
+      {
+        "kind": "regular 2",
+        "flash": "body-la1-gargoyle-hound/flash-windup-3",
+        "key": "body-la1-gargoyle-hound/windup-3",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 801
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-arrival-1",
+        "key": "body-la1-boar-raider-elite/arrival-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 9222
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-arrival-1",
+        "key": "body-la1-boar-raider-elite/arrival-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 1860
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-arrival-1",
+        "key": "body-la1-boar-raider-elite/arrival-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 3,
+        "most": 1,
+        "differ2": 3,
+        "most2": 1,
+        "drawn": 16172
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-arrival-1",
+        "key": "body-la1-boar-raider-elite/arrival-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 5949
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-move-2",
+        "key": "body-la1-boar-raider-elite/move-2",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 9077
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-move-2",
+        "key": "body-la1-boar-raider-elite/move-2",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1765
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-move-2",
+        "key": "body-la1-boar-raider-elite/move-2",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 15355
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-move-2",
+        "key": "body-la1-boar-raider-elite/move-2",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 2,
+        "most": 1,
+        "differ2": 2,
+        "most2": 1,
+        "drawn": 5732
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-windup-4",
+        "key": "body-la1-boar-raider-elite/windup-4",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 30,
+        "most": 1,
+        "differ2": 30,
+        "most2": 1,
+        "drawn": 10317
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-windup-4",
+        "key": "body-la1-boar-raider-elite/windup-4",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 2006
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-windup-4",
+        "key": "body-la1-boar-raider-elite/windup-4",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 31,
+        "most": 1,
+        "differ2": 31,
+        "most2": 1,
+        "drawn": 17427
+      },
+      {
+        "kind": "elite",
+        "flash": "body-la1-boar-raider-elite/flash-windup-4",
+        "key": "body-la1-boar-raider-elite/windup-4",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 6414
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-arrival-1",
+        "key": "body-la1-ironclad-captain/arrival-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 16,
+        "most": 1,
+        "differ2": 16,
+        "most2": 1,
+        "drawn": 8986
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-arrival-1",
+        "key": "body-la1-ironclad-captain/arrival-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1749
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-arrival-1",
+        "key": "body-la1-ironclad-captain/arrival-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 3,
+        "most": 1,
+        "differ2": 3,
+        "most2": 1,
+        "drawn": 15221
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-arrival-1",
+        "key": "body-la1-ironclad-captain/arrival-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 5572
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-hit-3",
+        "key": "body-la1-ironclad-captain/hit-3",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 7702
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-hit-3",
+        "key": "body-la1-ironclad-captain/hit-3",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 2,
+        "most": 1,
+        "differ2": 2,
+        "most2": 1,
+        "drawn": 1503
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-hit-3",
+        "key": "body-la1-ironclad-captain/hit-3",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 3,
+        "most": 1,
+        "differ2": 3,
+        "most2": 1,
+        "drawn": 12989
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-hit-3",
+        "key": "body-la1-ironclad-captain/hit-3",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 4801
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-rally-tell-4",
+        "key": "body-la1-ironclad-captain/rally-tell-4",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 10249
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-rally-tell-4",
+        "key": "body-la1-ironclad-captain/rally-tell-4",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 2090
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-rally-tell-4",
+        "key": "body-la1-ironclad-captain/rally-tell-4",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 18066
+      },
+      {
+        "kind": "named elite",
+        "flash": "body-la1-ironclad-captain/flash-rally-tell-4",
+        "key": "body-la1-ironclad-captain/rally-tell-4",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 6541
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-charge-recovery-1",
+        "key": "body-la1-siege-breaker-ogre/charge-recovery-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 11352
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-charge-recovery-1",
+        "key": "body-la1-siege-breaker-ogre/charge-recovery-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 2,
+        "most": 1,
+        "differ2": 2,
+        "most2": 1,
+        "drawn": 2258
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-charge-recovery-1",
+        "key": "body-la1-siege-breaker-ogre/charge-recovery-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 13,
+        "most": 1,
+        "differ2": 13,
+        "most2": 1,
+        "drawn": 19803
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-charge-recovery-1",
+        "key": "body-la1-siege-breaker-ogre/charge-recovery-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 7330
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-open-1",
+        "key": "body-la1-siege-breaker-ogre/open-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 10691
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-open-1",
+        "key": "body-la1-siege-breaker-ogre/open-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 2142
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-open-1",
+        "key": "body-la1-siege-breaker-ogre/open-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 18712
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-open-1",
+        "key": "body-la1-siege-breaker-ogre/open-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 6920
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-wrongfoot-5",
+        "key": "body-la1-siege-breaker-ogre/wrongfoot-5",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 10614
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-wrongfoot-5",
+        "key": "body-la1-siege-breaker-ogre/wrongfoot-5",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 2046
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-wrongfoot-5",
+        "key": "body-la1-siege-breaker-ogre/wrongfoot-5",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 17912
+      },
+      {
+        "kind": "boss",
+        "flash": "body-la1-siege-breaker-ogre/flash-wrongfoot-5",
+        "key": "body-la1-siege-breaker-ogre/wrongfoot-5",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 3,
+        "most": 1,
+        "differ2": 3,
+        "most2": 1,
+        "drawn": 6586
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-cutin-recovery-1",
+        "key": "body-la1-giant-gargoyle-hound/cutin-recovery-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 9977
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-cutin-recovery-1",
+        "key": "body-la1-giant-gargoyle-hound/cutin-recovery-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 1942
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-cutin-recovery-1",
+        "key": "body-la1-giant-gargoyle-hound/cutin-recovery-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 4,
+        "most": 1,
+        "differ2": 4,
+        "most2": 1,
+        "drawn": 16860
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-cutin-recovery-1",
+        "key": "body-la1-giant-gargoyle-hound/cutin-recovery-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 6134
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-move-1",
+        "key": "body-la1-giant-gargoyle-hound/move-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 7907
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-move-1",
+        "key": "body-la1-giant-gargoyle-hound/move-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 1608
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-move-1",
+        "key": "body-la1-giant-gargoyle-hound/move-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 13928
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-move-1",
+        "key": "body-la1-giant-gargoyle-hound/move-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 5060
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-rest-3",
+        "key": "body-la1-giant-gargoyle-hound/rest-3",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 10491
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-rest-3",
+        "key": "body-la1-giant-gargoyle-hound/rest-3",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 2,
+        "most": 1,
+        "differ2": 2,
+        "most2": 1,
+        "drawn": 2060
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-rest-3",
+        "key": "body-la1-giant-gargoyle-hound/rest-3",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 10,
+        "most": 1,
+        "differ2": 10,
+        "most2": 1,
+        "drawn": 17787
+      },
+      {
+        "kind": "giant",
+        "flash": "body-la1-giant-gargoyle-hound/flash-rest-3",
+        "key": "body-la1-giant-gargoyle-hound/rest-3",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 6392
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-breaker-recovery-1",
+        "key": "body-la1-giant-battering-rammer/breaker-recovery-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 22289
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-breaker-recovery-1",
+        "key": "body-la1-giant-battering-rammer/breaker-recovery-1",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 4291
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-breaker-recovery-1",
+        "key": "body-la1-giant-battering-rammer/breaker-recovery-1",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 9,
+        "most": 1,
+        "differ2": 9,
+        "most2": 1,
+        "drawn": 37582
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-breaker-recovery-1",
+        "key": "body-la1-giant-battering-rammer/breaker-recovery-1",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 13961
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-flinch-3",
+        "key": "body-la1-giant-battering-rammer/flinch-3",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 20436
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-flinch-3",
+        "key": "body-la1-giant-battering-rammer/flinch-3",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 4048
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-flinch-3",
+        "key": "body-la1-giant-battering-rammer/flinch-3",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 35494
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-flinch-3",
+        "key": "body-la1-giant-battering-rammer/flinch-3",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 13232
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-rest-3",
+        "key": "body-la1-giant-battering-rammer/rest-3",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 17099
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-rest-3",
+        "key": "body-la1-giant-battering-rammer/rest-3",
+        "setting": "smaller, between pixels, mirrored, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 3306
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-rest-3",
+        "key": "body-la1-giant-battering-rammer/rest-3",
+        "setting": "larger, between pixels, white, part clear",
+        "w": 1920,
+        "h": 1080,
+        "differ": 1,
+        "most": 1,
+        "differ2": 1,
+        "most2": 1,
+        "drawn": 29047
+      },
+      {
+        "kind": "giant 2",
+        "flash": "body-la1-giant-battering-rammer/flash-rest-3",
+        "key": "body-la1-giant-battering-rammer/rest-3",
+        "setting": "the tint of the reduced flashing (the dark edge colour, part clear)",
+        "w": 1920,
+        "h": 1080,
+        "differ": 0,
+        "most": 0,
+        "differ2": 0,
+        "most2": 0,
+        "drawn": 10814
+      },
+      {
+        "kind": "elite, a layer of the travelling head",
+        "flash": "body-la1-boar-raider-elite/flash-head-arrival-1",
+        "key": "body-la1-boar-raider-elite/head-arrival-1",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 588,
+        "most": 165,
+        "differ2": 588,
+        "most2": 165,
+        "drawn": 1310
+      },
+      {
+        "kind": "elite, a layer of the travelling head",
+        "flash": "body-la1-boar-raider-elite/flash-head-arrival-2",
+        "key": "body-la1-boar-raider-elite/head-arrival-2",
+        "setting": "its own size, on whole pixels, white",
+        "w": 1920,
+        "h": 1080,
+        "differ": 497,
+        "most": 155,
+        "differ2": 497,
+        "most2": 155,
+        "drawn": 1475
+      }
+    ],
+    "frames": 21,
+    "pictures": 84,
+    "equal": 56,
+    "equalWord": 56,
+    "mostPixels": 31,
+    "mostStep": 1,
+    "empty": 0
+  },
+  "byHand": {
+    "note": "made by one-off commands of Dec 4, 2026 on this tree, not by a script of the tree: (files) each flash frame of public/assets/la1 cut from the sheets and held against its key cut from the sheets; (repack) pipeline/art/pack.mjs --src <a copy of the la1 parts with the frames dropped from part.json> --out <scratch> --format png, memoryBytes of its pack.json",
+    "files": {
+      "body-la1-boar-raider-elite whole": {
+        "frames": 31,
+        "alpha equal": 31,
+        "white": 31,
+        "same box": 31
+      },
+      "body-la1-boar-raider-elite head/nohead": {
+        "frames": 52,
+        "alpha equal": 0,
+        "white": 52,
+        "same box": 1,
+        "key px>0": 276835,
+        "flash px>0": 261360
+      },
+      "body-la1-boar-raider whole": {
+        "frames": 23,
+        "alpha equal": 23,
+        "white": 23,
+        "same box": 23
+      },
+      "body-la1-gargoyle-hound-elite whole": {
+        "frames": 31,
+        "alpha equal": 31,
+        "white": 31,
+        "same box": 31
+      },
+      "body-la1-gargoyle-hound-elite head/nohead": {
+        "frames": 52,
+        "alpha equal": 0,
+        "white": 52,
+        "same box": 0,
+        "key px>0": 164710,
+        "flash px>0": 150000
+      },
+      "body-la1-gargoyle-hound whole": {
+        "frames": 23,
+        "alpha equal": 23,
+        "white": 23,
+        "same box": 23
+      },
+      "body-la1-giant-battering-rammer whole": {
+        "frames": 35,
+        "alpha equal": 35,
+        "white": 35,
+        "same box": 35
+      },
+      "body-la1-giant-boar-raider whole": {
+        "frames": 33,
+        "alpha equal": 33,
+        "white": 33,
+        "same box": 33
+      },
+      "body-la1-giant-gargoyle-hound whole": {
+        "frames": 37,
+        "alpha equal": 37,
+        "white": 37,
+        "same box": 37
+      },
+      "body-la1-ironclad-captain whole": {
+        "frames": 42,
+        "alpha equal": 42,
+        "white": 42,
+        "same box": 42
+      },
+      "body-la1-siege-breaker-ogre whole": {
+        "frames": 53,
+        "alpha equal": 53,
+        "white": 53,
+        "same box": 53
+      }
+    },
+    "repack": {
+      "as-packed": {
+        "frames": 1257,
+        "dropped": 0,
+        "memoryBytes": 110824592,
+        "sheets": [
+          [
+            4096,
+            3976
+          ],
+          [
+            4096,
+            2496
+          ],
+          [
+            1094,
+            1094
+          ]
+        ]
+      },
+      "no-whole-flash": {
+        "frames": 949,
+        "dropped": 308,
+        "memoryBytes": 88149136,
+        "sheets": [
+          [
+            4096,
+            4068
+          ],
+          [
+            2048,
+            2040
+          ],
+          [
+            1094,
+            1094
+          ]
+        ]
+      },
+      "no-flash": {
+        "frames": 845,
+        "dropped": 412,
+        "memoryBytes": 85167248,
+        "sheets": [
+          [
+            4096,
+            4064
+          ],
+          [
+            2048,
+            1684
+          ],
+          [
+            1094,
+            1094
+          ]
+        ]
+      },
+      "no-flash-no-edge": {
+        "frames": 537,
+        "dropped": 720,
+        "memoryBytes": 61541520,
+        "sheets": [
+          [
+            4096,
+            3464
+          ],
+          [
+            1094,
+            1094
+          ]
+        ]
+      }
+    }
+  }
+}

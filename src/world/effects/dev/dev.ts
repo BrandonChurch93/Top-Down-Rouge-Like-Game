@@ -36,12 +36,12 @@ import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
 import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
-import { PAINTED } from '../../bodies/index';
+import { PAINTED, bodyLines } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
 import { bodyBoxOf, deathPainter } from '../index';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
-import { MUTATION_BLIGHT, MUTATION_FIRE, trailFire } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, rotBurst, trailFire } from '../mutations';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { STATUS_KIND, STATUS_LOOKS } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
@@ -264,16 +264,68 @@ function reRing(): void {
  * scene will lay itself (`state`, the blight line's id) too; a scene that already lays it is left as it is. 'ground'
  * takes the word off, so that a still of it differs from 'whole' by the burst's two pieces alone. The rules' state
  * is not written.
+ * 'under' (for a sheet alone; R108 of kit/REQUESTS.md asks the scene for this order): the splash of those deaths
+ * LAID BY THE PAGE UNDER THE LIVING BODIES, not where the scene lists the death's burst (after the knight). The
+ * scene lists the bodies by their y, then the knight, then its own marks (src/scenes/level/model.ts, l.2 to l.4),
+ * so the page keeps the rot's burst items of one picture and lays them, by the rot's own painter, before the
+ * first painted body of the NEXT picture; the death's own burst is then laid without the word, as in 'ground'.
+ * A still is drawn twice at one tick and one share (`show`, then `png`), so the second picture lays the items of
+ * that very tick: `stale` counts the kept items that were not the ones the scene then listed (0 wanted; said in
+ * `rotSeen`). A body the scene lays as a stand-in has no painter to stand before: one listed before the first
+ * painted body would lie under the splash (`show` counts the unpainted of a picture).
  */
-type RotMode = 'off' | 'ground' | 'whole';
+type RotMode = 'off' | 'ground' | 'whole' | 'under';
 let rotMode: RotMode = 'off';
 const rotAt = new Map<string, { tick: number; x: number; y: number; body: string; form: string; r: number }>();
+/** 'under': the rot's burst items the scene listed in the picture before (kept), those laid under this picture's bodies (used), whether they are laid yet, and how many of them were not this picture's own. */
+let rotKept: WorldItem[] = [];
+let rotUsed: WorldItem[] = [];
+let rotLaid = false;
+let rotStale = 0;
+/** 'under': the painters the page stood before (the bodies' lines and the knight's), to be named again. */
+const rotBodies: { look: string; form: string; painter: WorldPainter }[] = [];
+let rotRider: WorldPainter | null = null;
 function reRot(): void {
+  for (const b of rotBodies) register('enemy', b.look, b.form, b.painter);
+  rotBodies.length = 0;
+  if (rotRider) { register('rider', ANY, ANY, rotRider); rotRider = null; }
+  rotKept = []; rotUsed = []; rotLaid = false; rotStale = 0;
   if (rotMode === 'off') { register('burst', ANY, ANY, deathPainter(frameInfo)); return; }
   const death = deathPainter(frameInfo);
+  if (rotMode !== 'under') {
+    register('burst', ANY, ANY, (item, sink) => {
+      const here = rotAt.has(placeKey(item.x, item.y));
+      death(here ? ({ ...item, state: rotMode === 'whole' ? MUTATION_BLIGHT : undefined } as WorldItem) : item, sink);
+    });
+    return;
+  }
+  const splash = rotBurst(frameInfo, effects, bodyBoxOf);
+  const under = (sink: WorldSink): void => {
+    if (rotLaid) return;
+    rotLaid = true;
+    rotUsed = rotKept; rotKept = []; rotStale = 0;
+    for (const it of rotUsed) splash(it, sink);
+  };
+  for (const line of bodyLines()) {
+    const painter = lookFor('enemy', line.look, line.form);
+    if (!painter || rotBodies.some((b) => b.look === line.look && b.form === line.form)) continue;
+    rotBodies.push({ look: line.look, form: line.form, painter });
+    register('enemy', line.look, line.form, (item, sink) => { under(sink); painter(item, sink); });
+  }
+  const rider = lookFor('rider', '', '');
+  if (rider) {
+    rotRider = rider;
+    // the knight is listed after every body: the splashes are laid before him at the latest, and the next picture begins after him
+    register('rider', ANY, ANY, (item, sink) => { under(sink); rider(item, sink); rotLaid = false; });
+  }
   register('burst', ANY, ANY, (item, sink) => {
     const here = rotAt.has(placeKey(item.x, item.y));
-    death(here ? ({ ...item, state: rotMode === 'whole' ? MUTATION_BLIGHT : undefined } as WorldItem) : item, sink);
+    if (here) {
+      const own = { ...item, state: MUTATION_BLIGHT } as WorldItem;
+      rotKept.push(own);
+      if (!rotUsed.some((u) => u.id === own.id && u.x === own.x && u.y === own.y && u.t === own.t && u.size === own.size)) rotStale++;
+    }
+    death(here ? ({ ...item, state: undefined } as WorldItem) : item, sink);
   });
 }
 
@@ -287,7 +339,7 @@ const effectsDev = {
    * window: STATED by the bodies' painter's function where it answers (src/world/bodies/index.ts, deathBoxL, the
    * narrower side taken for both), the disc of the body's radius where it answers null (`by`).
    */
-  rotSeen(): { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] {
+  rotSeen(): { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number]; whole: [number, number, number, number]; under?: { laid: number; stale: number } }[] {
     // BY THE CAMERA OF THAT PICTURE (the model's own `camera` and the scene's shake, as in shapesListed below): the
     // state's view of this tick alone would place the box a tick of the camera's ride off the body as drawn
     const st = shownState();
@@ -295,7 +347,7 @@ const effectsDev = {
     const k = Math.max(width / cam.w, height / cam.h);
     const shake = (scene as LevelView).shake();
     const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
-    const out: { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] = [];
+    const out: { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number]; whole: [number, number, number, number]; under?: { laid: number; stale: number } }[] = [];
     const ticks = ticksOf(LIFE_S.burst);
     for (const d of rotAt.values()) {
       if (st.clock.tick - d.tick >= ticks || st.clock.tick < d.tick) continue;
@@ -303,7 +355,11 @@ const effectsDev = {
       const px = width / 2 + dx * cos - dy * sin, py = height / 2 + dx * sin + dy * cos;
       const b = bodyBoxOf(d.body, d.form);
       const half = b ? Math.min(b.left, b.right) : d.r, up = b ? b.up : d.r, down = b ? b.down : d.r;
-      out.push({ tick: d.tick, body: d.body, form: d.form, px, py, rPx: d.r * k, by: b ? 'deathBoxL' : 'the disc of the radius', box: [px - half * k, py - up * k, px + half * k, py + down * k] });
+      // `whole`: the box as the bodies' painter gives it at facing 1, both its sides (take 3's splash is as wide as ROT_KEYS.wide of the two together, about the body's place)
+      const left = b ? b.left : d.r, right = b ? b.right : d.r;
+      const laid = rotUsed.filter((u) => placeKey(u.x, u.y) === placeKey(d.x, d.y)).length;
+      out.push({ tick: d.tick, body: d.body, form: d.form, px, py, rPx: d.r * k, by: b ? 'deathBoxL' : 'the disc of the radius', box: [px - half * k, py - up * k, px + half * k, py + down * k], whole: [px - left * k, py - up * k, px + right * k, py + down * k],
+        ...(rotMode === 'under' ? { under: { laid, stale: rotStale } } : {}) });
     }
     return out;
   },
@@ -572,6 +628,22 @@ const effectsDev = {
         const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
         const long = settingNumber('rider_body_radius_L') + (reach ?? 0);
         for (const side of [1, -1]) lay(what, 'mutation_holy', { kind: 'box', x: at.x, y: at.y + (side * long) / 2, hx: 0, hy: (side * long) / 2, w: (wide ?? 0) / 2 });
+      }
+      // the frost line's breath at a stage of the data (frost1, frost2, frost3): the rules' sector at the knight (src/sim/weapons/mutation.ts l.439), its length and its
+      // whole angle the data's with no growth of the mount's power; no ride of the page reaches the line, so it is AIMED BY THE PAGE where the most living bodies stand in the cone
+      // `frost3clear` (and 1, 2): the same stage aimed where the FEWEST living bodies stand in the cone (the first such of the round), for a still of the breath on the bare floor
+      const clear = what.endsWith('clear');
+      const stage = ({ frost1: 'mutation_frost_frost_breath', frost2: 'mutation_frost_rime_horns', frost3: 'mutation_frost_winter_crown' } as const)[what.replace(/clear$/, '') as 'frost1'];
+      if (stage) {
+        const [, length = 0, deg = 0] = settingNumbers(stage);
+        const half = (deg * Math.PI) / 360;
+        let dir = 0, most = -1;
+        for (let i = 0; i < 72; i++) {
+          const d = (i * Math.PI) / 36;
+          const n = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0 && Math.hypot(e.pos.x - at.x, e.pos.y - at.y) <= length && Math.abs(Math.atan2(Math.sin(Math.atan2(e.pos.y - at.y, e.pos.x - at.x) - d), Math.cos(Math.atan2(e.pos.y - at.y, e.pos.x - at.x) - d))) <= half).length;
+          if (most < 0 || (clear ? n < most : n > most)) { most = n; dir = d; }
+        }
+        lay(what, 'mutation_frost', { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length, dir, halfAngle: half });
       }
       if (what === 'blight') lay(what, 'mutation_blight', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_blight_plague_hide')[1] ?? 0 });
       if (what === 'spread') lay(what, 'mutation_blight', { kind: 'circle', x: near.x, y: near.y, r: settingNumbers('mutation_blight_blightborn')[1] ?? 0 });

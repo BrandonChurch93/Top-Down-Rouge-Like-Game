@@ -1,0 +1,198 @@
+{
+  "take": "original/t1_frost.png",
+  "sha256": "0254e55f906cc4324096f6c43b3ce22f3c0eb51ef3af9d64eb830dddb1ae6853",
+  "shares": {
+    "soft": 0.08,
+    "sideDeg": 3.0,
+    "from": 0.45,
+    "gone": 0.6,
+    "mist": 1.6,
+    "piece": 0.5
+  },
+  "fanDeg": 69.72,
+  "lengthPx": 516.5,
+  "longestL": 3.6,
+  "longestSetting": "mutation_frost_winter_crown",
+  "bodySetting": "rider_body_radius_L",
+  "stages": [
+    {
+      "setting": "mutation_frost_frost_breath",
+      "lengthL": 1.6,
+      "angleDeg": 45
+    },
+    {
+      "setting": "mutation_frost_rime_horns",
+      "lengthL": 2.5,
+      "angleDeg": 55
+    },
+    {
+      "setting": "mutation_frost_winter_crown",
+      "lengthL": 3.6,
+      "angleDeg": 60
+    }
+  ],
+  "pieces": {
+    "breath-45": {
+      "file": "pieces/breath-45.png",
+      "px": [
+        230,
+        351
+      ],
+      "anchor": [
+        0,
+        175.5
+      ],
+      "box": [
+        51,
+        94,
+        228,
+        260
+      ],
+      "painted": 18106
+    },
+    "front-45": {
+      "file": "pieces/front-45.png",
+      "px": [
+        230,
+        351
+      ],
+      "anchor": [
+        0,
+        175.5
+      ],
+      "box": [
+        51,
+        141,
+        102,
+        210
+      ],
+      "painted": 2699
+    },
+    "tail-45": {
+      "file": "pieces/tail-45.png",
+      "px": [
+        230,
+        351
+      ],
+      "anchor": [
+        0,
+        175.5
+      ],
+      "box": [
+        130,
+        94,
+        228,
+        260
+      ],
+      "painted": 12164
+    },
+    "breath-55": {
+      "file": "pieces/breath-55.png",
+      "px": [
+        360,
+        442
+      ],
+      "anchor": [
+        0,
+        221.0
+      ],
+      "box": [
+        50,
+        62,
+        358,
+        380
+      ],
+      "painted": 57352
+    },
+    "front-55": {
+      "file": "pieces/front-55.png",
+      "px": [
+        360,
+        442
+      ],
+      "anchor": [
+        0,
+        221.0
+      ],
+      "box": [
+        50,
+        150,
+        161,
+        288
+      ],
+      "painted": 10070
+    },
+    "tail-55": {
+      "file": "pieces/tail-55.png",
+      "px": [
+        360,
+        442
+      ],
+      "anchor": [
+        0,
+        221.0
+      ],
+      "box": [
+        196,
+        62,
+        358,
+        380
+      ],
+      "painted": 37172
+    },
+    "breath-60": {
+      "file": "pieces/breath-60.png",
+      "px": [
+        516,
+        490
+      ],
+      "anchor": [
+        0,
+        245.0
+      ],
+      "box": [
+        48,
+        18,
+        509,
+        469
+      ],
+      "painted": 116500
+    },
+    "front-60": {
+      "file": "pieces/front-60.png",
+      "px": [
+        516,
+        490
+      ],
+      "anchor": [
+        0,
+        245.0
+      ],
+      "box": [
+        48,
+        139,
+        231,
+        352
+      ],
+      "painted": 24756
+    },
+    "tail-60": {
+      "file": "pieces/tail-60.png",
+      "px": [
+        516,
+        490
+      ],
+      "anchor": [
+        0,
+        245.0
+      ],
+      "box": [
+        277,
+        18,
+        509,
+        469
+      ],
+      "painted": 68723
+    }
+  }
+}

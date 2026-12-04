@@ -197,7 +197,10 @@ try {
   seen(`A6, the storage ${(await letters(o1.page)) === held6 ? 'stands letter for letter' : 'moved'} after the older page's two deeds; rides now ${JSON.stringify(rideNames(r6).map(short))}`);
 
   const n1Reader = await reopen(n1.page);
-  seen(`A7, the new page loaded again beside the older page that holds the claim shows: ${brief(n1Reader)}, wallet ${(await state(n1.page)).gold} (the store's wallet is ${G2})`);
+  const held7 = await letters(n1.page);
+  const n1Reads = await state(n1.page);
+  say(n1Reader.status === 'elsewhere' && n1Reader.local === 'loaded' && n1Reads.gold === G2 && n1Reader.run.kind === 'ready' && n1Reader.hash === n1Lost.hash && held7 === held6,
+    `A7, the new page loaded again beside the older page that holds the claim: it reads (${JSON.stringify(n1Reader.status)}) and shows no first launch: the wallet a new page last wrote (${n1Reads.gold}) and the ride as the new page gave it when it was asked to let go (hash ${n1Reader.hash}), what a Take over brings (A8); it writes nothing`);
 
   const back = await timed(() => n1.page.evaluate(() => window.saveCheck.takeOver()));
   const r8 = await records(n1.page);
@@ -254,6 +257,26 @@ try {
   say(begunD.saved === true && n5.opened.status === 'saved' && n5.opened.local === 'loaded' && (await state(n5.page)).gold === G1 && n5.opened.hash === riddenD.keptHash
     && goldOf(rD.newest[`${PLAIN}.${rD.token}`]) === G1 && goldOf(rD.newest[PLAIN]) === null,
     `D, an older build's profile and no page alive, the new build's first launch: it writes ("${n5.opened.status}"), shows the wallet ${G1} and offers the ride as last saved (hash ${n5.opened.hash}); the account is brought under its own name, once, and the plain name holds the record that is no account`);
+
+  // ------------------------------------------------------------------------------------------------
+  // E. The new build's own Delete save on that profile (exact-rules l.133, H8; the manager's BUILD-55): no
+  // record under an older build's name is left that a later launch would bring over.
+  const deleted = await n5.page.evaluate(() => window.saveCheck.deleteAll());
+  const rE = await records(n5.page);
+  await n5.page.close();
+  const n6 = await tab(d, 'new');
+  const n6State = await state(n6.page);
+  await n6.page.close();
+  const o5 = await tab(d, 'old');
+  const o5State = await state(o5.page);
+  await o5.page.close();
+  const n7 = await tab(d, 'new');
+  const n7State = await state(n7.page);
+  say(deleted.saved === true && accountNames(rE).length === 0 && rideNames(rE).length === 0
+    && n6.opened.local === 'new' && n6.opened.run.kind === 'none' && n6State.gold === 0
+    && o5.opened.run.kind === 'none' && o5State.gold === 0
+    && n7.opened.run.kind === 'none' && n7State.gold === 0,
+    `E, Delete save in the new page on the profile brought from the older build (answered ${JSON.stringify(deleted.saved)}): the storage holds no name of an account (${JSON.stringify(accountNames(rE).map(short))}) and none of a ride (${JSON.stringify(rideNames(rE).map(short))}); a new page launched after it finds a first launch (${brief(n6.opened)}, wallet ${n6State.gold}); the older page launched after that shows ${brief(o5.opened)}, wallet ${o5State.gold}; a new page after it ${brief(n7.opened)}, wallet ${n7State.gold}: nothing of the deleted profile (wallet ${G1}, its ride) comes back`);
 
   say(faults.length === 0, faults.length === 0 ? 'no fault of a page' : `faults of a page: ${JSON.stringify(faults)}`);
   say(outside.length === 0, outside.length === 0 ? 'nothing asked of another site' : `asked of another site: ${JSON.stringify(outside)}`);
