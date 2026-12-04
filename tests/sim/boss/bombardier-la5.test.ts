@@ -301,6 +301,40 @@ describe('Happens (l.81): hemmed in by all three fresh Bo1 clusters he staggers,
   });
 });
 
+describe('The fight\'s end and a Rise again (bombardier.ts, `ended`): "When a boss dies, everything it made is cleared at once" (ENEMIES-bosses.md l.161)', () => {
+  it('told of his death, or of a Rise again, with him boxed in and the stagger not yet given: every cluster is lowered on that tick and forgotten, he is boxed in no more, and the role\'s next asking gives no stagger; nothing is said', () => {
+    for (const why of ['died', 'rose'] as const) {
+      const m = mortarman();
+      const f = m.f;
+      lobAt(m, round(f, within(f)));
+      // One of the bowl's too: not the lob's alone are his.
+      m.burst('roll', 0, shell(f, at(middle(f), 1, 1)));
+      expect(barriers(f), why).toHaveLength(count(f) + 1);
+      expect(mine(f).boxed, why).toBe(true);
+      const rises = said(f, RISE).length;
+      if (why === 'died') f.role.died!(f.state, f.ctx, f.fight, f.body);
+      else f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
+      expect(barriers(f), why).toEqual([]);
+      expect(mine(f), why).toMatchObject({ spikes: [], boxed: false });
+      expect(m.staggers(), why).toBeNull();
+      expect(said(f, JAM), why).toEqual([]);
+      expect(said(f, RISE), why).toHaveLength(rises);
+    }
+  });
+
+  it('after a Rise again the fight goes on as it began: the next lob\'s clusters rise and stand their own life, and three round him box him in', () => {
+    const m = mortarman();
+    const f = m.f;
+    lobAt(m, round(f, box(f) + NEAR));
+    f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
+    lobAt(m, round(f, within(f)));
+    expect(barriers(f)).toHaveLength(count(f));
+    for (const b of barriers(f)) expect(b.until - f.state.clock.tick).toBe(life(f));
+    expect(mine(f).boxed).toBe(true);
+    expect(m.staggers()).toEqual({ openS: n(f, 'mortarman.boxed_open_s') });
+  });
+});
+
 describe('Can do (l.82): circle tight round him so all three shells land within the box\'s radius', () => {
   /** Through the role: the rider at a place before him at each throw, then off to the ring's middle; gives the lob's rings. */
   function circled(f: F, away: number) {
