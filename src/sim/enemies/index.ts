@@ -1910,6 +1910,17 @@ export function hostOf(state: State, ctx: Ctx): Host {
 }
 
 /**
+ * R113 (src/sim/contract/events.ts, enemyHit.from): the place a foe's blow came from, for the event of a hit
+ * this module lands: the request's own `from` where the request says `source: 'enemy'` and names a place,
+ * as a place of the event's own (never the request's object); nothing on a foe's hit with no place, and
+ * nothing on any other hit, whatever its request holds ("there the blow's way is from the knight, as
+ * before, so no event of the knight's hits moves").
+ */
+function fromOf(hit: EnemyHit): { from?: Vec } {
+  return hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {};
+}
+
+/**
  * Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'; ENEMIES-elites.md l.551, l.554: the Chime
  * Caller's planted Chime-Staff): a part of the enemies' own, a thing an elite planted. It names the body
  * that holds it in `parent`; it never thinks, moves or touches, pays nothing, stands in no cap, and no
@@ -2312,6 +2323,7 @@ export const enemies: EnemiesModule = {
         type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: landed, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
         ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
         ...(hit.source === undefined ? {} : { source: hit.source }),
+        ...fromOf(hit),
       });
       return { dealt: landed, killed: false };
     }
@@ -2355,6 +2367,7 @@ export const enemies: EnemiesModule = {
       // Contract 3, H13 (EnemyHit.weapon: "the event enemyHit then carries `source: 'enemy'` too"): a hit no
       // weapon of the rider dealt says so on the event as on the request; absent when the request has none.
       ...(hit.source === undefined ? {} : { source: hit.source }),
+      ...fromOf(hit),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
