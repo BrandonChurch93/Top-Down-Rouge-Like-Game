@@ -1,6 +1,7 @@
 // The shapes of a mark, laid as the scene's unit shapes (src/contracts/world.ts, WorldSink.add). A card's
-// shape is one of three: a round (a circle, or a ring with its hole), a lane (a capsule) and a wedge (a
-// sector, with or without a hole; a ring with an open gap is a wedge whose safe wedge is the gap).
+// shape is one of three: a round (a circle, or a ring with its hole), a lane (a capsule, or with `square`
+// the rectangle that holds it) and a wedge (a sector, with or without a hole; a ring with an open gap is a
+// wedge whose safe wedge is the gap).
 //
 // `fill` lays the shape grown by a length as pieces that touch and never lie over one another, so a
 // translucent paint is laid once on every place. `stroke` lays a line of a width inward from the grown
@@ -54,6 +55,75 @@ function closingFrom(half: number, g: number): number {
   return g / Math.tan(Math.PI - half);
 }
 
+// How many slices a round corner of a square-ended lane is cut into where a part of the lane ends inside it.
+const CORNER_SLICES = 32;
+// A grown end counts as whole where no more than this share of it is missing: the rounding of a sum.
+const WHOLE_SLACK = 1e-9;
+
+/**
+ * How wide the paint of a square-ended lane grown by `g` is at a place along it, `at` from the card's first
+ * end: the card's rectangle (the rectangle that holds the capsule, src/scenes/level/footprint.ts, laneOf)
+ * grown as a true offset, so its four corners are quarters of a circle of the radius `g` (GAME-PLAN-
+ * settings.md l.132: "as a true offset with round corners"; the manager's BUILD-36, Dec 3, 2026, 4:54 PM MT:
+ * "the paint's corners are round, not square"). Nothing beyond its two painted ends.
+ */
+export function squareAcross(card: Extract<Card, { kind: 'lane' }>, g: number, at: number): number {
+  const len = Math.hypot(card.x2 - card.x, card.y2 - card.y);
+  const big = card.r + g;
+  if (!(big > 0) || at < -big || at > len + big) return 0;
+  if (!(g > 0)) return big * 2;
+  const off = at < -card.r ? -card.r - at : at > len + card.r ? at - len - card.r : 0;
+  return (card.r + Math.sqrt(Math.max(0, g * g - off * off))) * 2;
+}
+
+/**
+ * The part of a square-ended lane grown by `g` that lies between two places along it, `from` and `to` from
+ * the card's first end, in pieces that do not lie over one another: the whole of it from `-(r + g)` to the
+ * length and `r + g`. Where the part ends inside a round corner the corner is laid in slices that end
+ * inside the round, none thinner than `thin`; a corner that is whole is laid as its true quarter circles.
+ */
+export function squareBand(lay: Lay, card: Extract<Card, { kind: 'lane' }>, g: number, from: number, to: number, thin: number): void {
+  const big = card.r + g;
+  if (!(big > 0)) return;
+  const len = Math.hypot(card.x2 - card.x, card.y2 - card.y);
+  const turn = Math.atan2(card.y2 - card.y, card.x2 - card.x);
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  const a = Math.max(from, -big);
+  const b = Math.min(to, len + big);
+  if (!(b > a)) return;
+  const box = (x0: number, x1: number, across: number): void => {
+    if (x1 > x0 && across > 0) lay('box', card.x + ux * ((x0 + x1) / 2), card.y + uy * ((x0 + x1) / 2), x1 - x0, across, turn);
+  };
+  if (!(g > 0)) {
+    // Not grown, or drawn in: a rectangle, its corners square.
+    box(a, b, big * 2);
+    return;
+  }
+  // The two ends of the card's rectangle: between them the paint is as wide as the rectangle grown.
+  const back = -card.r;
+  const far = len + card.r;
+  /** The grown end beyond a short side: the side's own strip and a quarter circle at each of its corners. */
+  const end = (at: number, dir: number, x0: number, x1: number): void => {
+    if (!(x1 > x0)) return;
+    // Whole, but for what the sum of two lengths loses.
+    if (x1 - x0 >= g * (1 - WHOLE_SLACK)) {
+      box(x0, x1, card.r * 2);
+      for (const side of [-1, 1]) lay('sector', card.x + ux * at - uy * card.r * side, card.y + uy * at + ux * card.r * side, g, g, turn + (dir > 0 ? 0 : Math.PI) + side * dir * QUARTER, QUARTER, 0);
+      return;
+    }
+    const each = Math.max(g / CORNER_SLICES, thin);
+    for (let x = x0; x < x1; x += each) {
+      const y = Math.min(x + each, x1);
+      const off = Math.max(Math.abs(x - at), Math.abs(y - at));
+      box(x, y, (card.r + Math.sqrt(Math.max(0, g * g - off * off))) * 2);
+    }
+  };
+  end(back, -1, a, Math.min(b, back));
+  box(Math.max(a, back), Math.min(b, far), big * 2);
+  end(far, 1, Math.max(a, far), b);
+}
+
 /** The shape grown by `g`, in pieces that do not lie over one another. */
 export function fill(lay: Lay, card: Card, g: number): void {
   if (card.kind === 'round') {
@@ -70,8 +140,8 @@ export function fill(lay: Lay, card: Card, g: number): void {
     const len = Math.hypot(dx, dy);
     const turn = Math.atan2(dy, dx);
     if (card.square) {
-      // Square ends: the rectangle that holds the grown capsule, so the area that hurts stays inside it.
-      lay('box', (card.x + card.x2) / 2, (card.y + card.y2) / 2, len + big * 2, big * 2, turn);
+      // Square ends: the card's rectangle (the one that holds the capsule) grown as a true offset.
+      squareBand(lay, card, g, -big, len + big, 0);
       return;
     }
     if (len > 0) lay('box', (card.x + card.x2) / 2, (card.y + card.y2) / 2, len, big * 2, turn);
@@ -150,9 +220,25 @@ export function stroke(lay: Lay, card: Card, g: number, w: number): void {
       const my = (card.y + card.y2) / 2;
       const off = big - w / 2;
       const along = len / 2 + off;
+      if (!(g > 0)) {
+        // Not grown, or drawn in: the outline is a rectangle, its corners square.
+        for (const side of [-1, 1]) {
+          lay('box', mx - uy * off * side, my + ux * off * side, len + big * 2, w, turn);
+          if (big > w) lay('box', mx + ux * along * side, my + uy * along * side, w, (big - w) * 2, turn);
+        }
+        return;
+      }
+      // Grown: a line beside each side of the card's rectangle, as long as the side, and at each corner a
+      // quarter of a ring about it. A line wider than the growth reaches into the rectangle, where the
+      // lines of two sides lie over one another at the corner.
+      const corner = share((g - w) / g);
+      const h = len / 2 + card.r;
       for (const side of [-1, 1]) {
-        lay('box', mx - uy * off * side, my + ux * off * side, len + big * 2, w, turn);
-        if (big > w) lay('box', mx + ux * along * side, my + uy * along * side, w, (big - w) * 2, turn);
+        if (h > 0) lay('box', mx - uy * off * side, my + ux * off * side, h * 2, w, turn);
+        if (card.r > 0) lay('box', mx + ux * along * side, my + uy * along * side, w, card.r * 2, turn);
+        for (const end of [-1, 1]) {
+          lay('sector', mx + ux * h * end - uy * card.r * side, my + uy * h * end + ux * card.r * side, g, g, turn + (end > 0 ? 0 : Math.PI) + side * end * QUARTER, QUARTER, corner);
+        }
       }
       return;
     }

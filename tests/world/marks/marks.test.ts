@@ -120,9 +120,13 @@ describe('a lane as the approved picture shows it', () => {
         const glow = parts.filter((p) => p.colour === pal.bright && p.alpha < 1);
         const dark = parts.filter((p) => p.colour === n.edge);
         for (const p of core) expect(p.alpha).toBe(n.coreStrength);
-        expect(glow.length).toBeLessThanOrEqual(GLOW_STEPS);
+        // A step is one strength; inside a grown end it is laid in pieces (the corners are round), so the
+        // steps are counted by their strengths: no more than GLOW_STEPS, rising to the head, none laid back.
+        const steps = [...new Set(glow.map((p) => p.alpha))];
+        expect(steps.length).toBeLessThanOrEqual(GLOW_STEPS);
         for (const p of glow) expect(p.alpha).toBeLessThanOrEqual(n.glowMost);
-        for (let i = 1; i < glow.length; i++) expect(glow[i]!.alpha).toBeGreaterThan(glow[i - 1]!.alpha);
+        for (let i = 1; i < steps.length; i++) expect(steps[i]!).toBeGreaterThan(steps[i - 1]!);
+        for (let i = 1; i < glow.length; i++) expect(glow[i]!.alpha).toBeGreaterThanOrEqual(glow[i - 1]!.alpha);
         const edge = w.dark + w.pale;
         let checked = 0;
         for (const [x, y] of grid(card, o + 0.3, STEP)) {

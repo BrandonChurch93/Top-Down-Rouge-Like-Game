@@ -86,7 +86,7 @@ export interface PaintNumbers {
   readonly glowMost: number;
   /** The colour of the outer edge line and of a front's surround. */
   readonly edge: number;
-  /** Whether a lane is painted with square ends (the rectangle that holds the grown capsule). */
+  /** Whether a lane is painted with square ends (the rectangle that holds the capsule, grown with round corners). */
   readonly squareLanes: boolean;
   /** The boss's ring: the band's width outside the wall, and its share of strength in the warning. */
   readonly arenaBandL: number;
@@ -136,8 +136,13 @@ const EDGE_APPROVED: Readonly<Record<string, number>> = { default: 0xce1441 };
 // painted floor and 1.87:1 on land 8's, so the edge in use is the plan's `Dark outer rim` again. The crimson
 // stays above by its name; this one line turns it on ('approved'), and a dev page turns it by `edgeLook`.
 const EDGE_IN_USE: EdgeLook = 'plan';
-//   - a lane's ends are square: the painted rectangle holds the capsule grown by `mark_paint_outset_L`, so
-//     the area that hurts (the card's capsule) lies inside it as before and no number of a card is changed.
+//   - a lane's ends are square: the paint is the card's rectangle (the rectangle that holds the handed
+//     capsule; a box of the contract is handed as the capsule that lies in it end to end,
+//     src/scenes/level/footprint.ts, laneOf) grown by `mark_paint_outset_L` as a true offset, so its four
+//     corners are round by that length (GAME-PLAN-settings.md l.132; the manager's BUILD-36, Dec 3, 2026,
+//     4:54 PM MT: "the paint's corners are round, not square"). The rectangle holds the capsule, so the
+//     paint holds the capsule grown by the same length: the area that hurts lies inside it whether the
+//     rules carry the capsule or the card's rectangle, and no number of a card is changed.
 const SQUARE_LANES = true;
 
 /** `approved`: built to the approved picture (in use). `plan`: as the plan words it (the pair's lower half). */

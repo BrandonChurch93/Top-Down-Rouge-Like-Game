@@ -14,7 +14,7 @@ import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOIN
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import type { MarkKind } from './seam';
-import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
+import { arcLine, fill, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -74,6 +74,8 @@ export function widths(n: PaintNumbers, pointL: number | undefined, danger = tru
  * where the data's shape of the kind's term is `line`; square for every other kind, for an item that names
  * no footprint (every lane of main today), for `none` (types.ts l.653, "no mark at all") and for a word the
  * data has no term of. tests/world/marks/footprints.test.ts holds every card of the data against it.
+ * A square-ended lane is painted as the card's rectangle grown by the outset as a true offset, its four
+ * corners round (the manager's BUILD-36, Dec 3, 2026, 4:54 PM MT; shapes.ts, squareBand).
  */
 export const ROUND_SHAPE: AttackMarkShape = 'line';
 /** A kind in the plan's words: `boltLine` reads "bolt line". */
@@ -369,12 +371,19 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
     }
   };
   if (card.square) {
-    // Square ends: one box from the painted back end to the head, and the head's line right across.
-    core('box', card.x + ux * ((head - big) / 2), card.y + uy * ((head - big) / 2), head + big, big * 2, turn);
+    // Square ends: the grown rectangle from its painted back end to the head, and the head's line across
+    // it. The rectangle's corners are round (BUILD-36; shapes.ts, squareBand), so inside a grown end the
+    // fill and the line are as wide as the paint is there and never reach past a corner.
+    squareBand(core, card, under, -big, head, w.point);
     if (live) return;
-    const mid = head - w.pale / 2;
-    dark('box', card.x + ux * mid, card.y + uy * mid, w.pale + w.surround * 2, big * 2, turn);
-    pale('box', card.x + ux * mid, card.y + uy * mid, w.pale, big * 2, turn);
+    const line = (lay: Lay, from: number, to: number): void => {
+      const a = Math.max(from, -big);
+      const b = Math.min(to, len + big);
+      const across = Math.min(squareAcross(card, under, a), squareAcross(card, under, b));
+      if (b > a && across > 0) lay('box', card.x + ux * ((a + b) / 2), card.y + uy * ((a + b) / 2), b - a, across, turn);
+    };
+    line(dark, head - w.pale - w.surround, head + w.surround);
+    line(pale, head - w.pale, head);
     return;
   }
   if (head >= 0) core('half', card.x, card.y, big, big, turn + Math.PI);
@@ -396,6 +405,7 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
  * The brightening of a lane's fill toward its head (numbers.ts, the look ruled by the approved FX6-3): steps
  * of `Bright interior motion` over the fill, rising evenly from nothing `glowReachL` behind the head to
  * `glowMost` at it. Laid on a lane with square ends only: across a round end the steps would overrun it.
+ * Inside a grown end of the rectangle a step is as wide as the paint is there (shapes.ts, squareBand).
  */
 function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
   if (!card.square) return;
@@ -404,16 +414,13 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
   const dy = card.y2 - card.y;
   const len = Math.hypot(dx, dy);
   if (big <= 0) return;
-  const turn = Math.atan2(dy, dx);
-  const ux = Math.cos(turn);
-  const uy = Math.sin(turn);
   const head = -big + p * (len + big * 2) - w.pale - w.surround;
   const each = n.glowReachL / GLOW_STEPS;
   for (let i = 0; i < GLOW_STEPS; i++) {
     const to = head - each * (GLOW_STEPS - 1 - i);
     const from = Math.max(to - each, -big);
     if (to <= from) continue;
-    layer(sink, n.palette.bright, (n.glowMost * (i + 1)) / GLOW_STEPS)('box', card.x + ux * ((from + to) / 2), card.y + uy * ((from + to) / 2), to - from, big * 2, turn);
+    squareBand(layer(sink, n.palette.bright, (n.glowMost * (i + 1)) / GLOW_STEPS), card, under, from, to, w.point);
   }
 }
 
