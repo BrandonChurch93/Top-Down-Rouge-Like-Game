@@ -50,8 +50,12 @@ MEASURED on `7350672a`: `lay.py teach_captions` 15 files, lint PASS; `lay.py tea
 0 differ (the tool lays the planning's own files of this screen byte for byte); `npx tsc --noEmit -p .` printed
 nothing; `node --test pipeline/tests/` 162 pass, 0 fail; `tests/ui tests/app tests/tools tests/packs
 tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`: 181 files, 181 passed; 2,154 tests: 2,152
-passed, 0 failed, 2 skipped (neither carry test is red: the screen is not carried by its folder). Whole
-`npm test` and the build on it: NOT RUN (run over the landed t37, then handed in).
+passed, 0 failed, 2 skipped (neither carry test is red: the screen is not carried by its folder).
+- ADDED 10:54 PM MT: whole `npm test` on `7bb9ba383ed0c003025deb6bcb3f07391643d3f8` (7350672a and this report; 10:32
+  to 10:54 PM MT, niced, alone): exit 0; 781 files, 781 passed; 11,792 tests: 11,731 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS. Mailed to the lead 10:55 PM
+  MT as O83 rev 1. G's mail of 10:41 PM MT: 7350672a is merged into his t38 tree (77ce0e16); the carry of the 15
+  files is not in his rev ("nothing reads them until G3's road exists, and a layout rev is Brandon's to order").
 
 ---
 
