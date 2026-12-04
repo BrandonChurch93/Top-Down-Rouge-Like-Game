@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 63, PUSHED, NOT HANDED IN: G3's mail, the fetches of 6:25 and 6:28 AM MT (Dec 4, 2026, 6:32 AM MT)
+
+- THE PUSH: `agent/phase2-map` c5706a89 (OWED rev 63, written 6:29 AM MT on main 94be93b7, one commit over rev 62's 1be901f1; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 62: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 701 open rows of 1,098 ids; 2 new (O1097, O1098); 0 closed; 2 rows under another wait than in rev 62 (O1050, O655, both to the lead), none of them under nothing now.
+- BY WAIT (MEASURED, the same script): the lead 243, nothing 208, another owner 141, not owed 48, Brandon 48, CONTRACT 4 8, the data 3, UNKNOWN 2 (O732, O1078), CONTRACT 3 0.
+- G3'S MAIL (headed 6:27 AM MT; it reached me at 6:26 AM by my clock) AND ITS BLOCK OF 6:22 AM MT, read whole: O1050, the pair of the word of another colour, handed in and taken by the lead at 6:22 AM MT by G3's word (`agent/screens-3` 499bb773, the report alone over 4701305d, which holds main 94be93b7: MEASURED by me), its whole run alone green by G3. New row O1097 (the lead's yes, after t39, by G3): beside an icon the page breaks a name over two lines.
+- A MEND OF MINE in O640 and O655: their details said counts were not made again that G3's block of 5:42 AM MT had made (the rows' own words held the counts); the details say it now. The letter spacing is measured and no fault found, by G3.
+- Q4'S SHEET OF TWO OFFERS, read whole: nothing of the game changed (MEASURED by me: no file of `src/` or `tests/` in `agent/world-rider-21` 832532c5 over the taken ab48ee51); the manager upholds the ruling, as Q4 quotes its BUILD-48; O1075 waits on the lead's eye on the first offer, then Q4's rev without the band (begun, by Q4).
+- Q3'S BLOCK ON THE REDUCED HIT, read whole: ruled by the lead at 6:12 and 6:17 AM MT as Q3 quotes it, built red first, the pictures made; its whole run is not yet measured, so O1080 stays under nothing. New row O1098: the box of a dying body's own picture is not answered for the three big bodies (Q3: the giants' painter's to answer); laid on the lead to order or not, since no ask of that painter is in a line I read.
+- BY SUBJECT ALONE: `agent/boss-39` 5d585b2c and e1b5a289 (O1063, O1062: two revs of J's tests); `agent/lords` 9c5424c1 (O1087: a shard ends at what ends an enemy's shot, a gate too); `agent/capture-t39` 562b271d (O856: a judged ride holds the view the app tells); `agent/screens-hudover` cb59106b (O1012); `agent/world-kit` 78b3b5b8 (O1089: KIT 23); `agent/screens-3` 6b745069 (a merge of Rev M over the taken rev).
+- UNKNOWN: what the manager's BUILD-47 and BUILD-48 say. Reports and subjects name both; neither is on a branch of origin (MEASURED: `git log --all` finds no such file at the fetch of 6:25 AM MT). They are laid as the owners quote them.
+- NOT LINES I HOLD: the lead's taking of G3's pair and of the bodies' 6ae5b8f5, its yes of 6:22 AM MT, its mail of 6:12 AM MT, its rulings of 6:12 and 6:17 AM MT.
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 6:32 AM MT). No fetch since 6:28 AM MT. No owner mail for this rev: no row came newly under nothing.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 62, PUSHED, NOT HANDED IN: E's two mails, the fetches of 6:16 and 6:20 AM MT (Dec 4, 2026, 6:25 AM MT)
 
 - THE PUSH: `agent/phase2-map` 1be901f13f61f814436859c993338a5d3f6226d3 (OWED rev 62, written 6:22 AM MT on main 94be93b7, one commit over rev 61's 0e01e827; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 61: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
