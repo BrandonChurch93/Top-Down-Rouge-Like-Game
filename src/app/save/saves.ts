@@ -239,6 +239,16 @@ export interface Saves {
   stopTakeOver(): void;
   /** Hear when the profile goes to another page. */
   onClaim(listener: (event: ClaimEvent) => void | Promise<void>): void;
+  /**
+   * The page's loop has thrown (the manager's BUILD-55, point 2, 9:44 AM MT, Dec 4, 2026: "From the throw
+   * on, that page changes no record of the ride and none of the account"; game-plan/
+   * GAME-PLAN-exact-rules.md l.121, H2: "An interrupted write keeps the last valid commit"). From this call
+   * on, each door of this page that writes the ride or the account answers saved false, writes nothing and
+   * leaves memory as it stood. Asked by another page, this page says the count of its last write of the
+   * account and lets go of its claim with no write (addendum 021, rule 3). At a close nothing is asked of
+   * it: the browser frees the claim.
+   */
+  halt(): void;
 }
 
 export interface SavesOptions {
@@ -1256,5 +1266,8 @@ export function createSaves(options: SavesOptions): Saves {
     onClaim(listener) {
       listeners.push(listener);
     },
+
+    // The red rev: the door is named and does nothing yet (tests/app/save/halt.test.ts).
+    halt() {},
   };
 }
