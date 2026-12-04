@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -23,7 +23,7 @@ import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
-import { cardBox, rooted, strikeClass } from './hand';
+import { cardBox, insideRing, ringWall, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
@@ -1638,9 +1638,15 @@ function childForm(parent: Enemy | null): 'helper' | 'regular' {
   return parent !== null && parent.form === 'helper' ? 'helper' : 'regular';
 }
 
-/** True where a child of this build may be born: a ground body stands free there, by the field's own answer. */
+/**
+ * True where a child of this build may be born: a ground body stands free there, by the field's own answer,
+ * which holds it inside a map's wall; and no child, on the ground or aloft, is born past a wall the knight
+ * cannot pass (the manager's BUILD-55, point 6 (f), Dec 4, 2026): the wall of a locked ring, and for a body
+ * that flies the map's (ENEMIES-behaviours.md l.436, "cannot leave the playable world or cross an arena wall").
+ */
 function legalBirth(state: State, ctx: Ctx, def: BodyDef, pos: Vec): boolean {
-  if (def.flies) return true;
+  if (!insideRing(state, pos, def.radius)) return false;
+  if (def.flies) return insideBounds(state.field.bounds, pos.x, pos.y, def.radius);
   const free = ctx.modules.field.freePlace?.(state, ctx, pos, def.radius);
   return free === undefined || (free.x === pos.x && free.y === pos.y);
 }
@@ -1733,6 +1739,22 @@ export function hostOf(state: State, ctx: Ctx): Host {
         // promised child is born at the field's nearest free place, and its circle stays where it was told.
         // To undo: `return null` where the place is not free, and the count born falls under the count told.
         if (!def.flies) pos = ctx.modules.field.freePlace?.(state, ctx, pos, def.radius) ?? pos;
+        // BUILD-55, point 6 (f): "a child is never born where the knight cannot come to it, past a ring's
+        // wall". The field's nearest free place knows no ring (contract 3B, freePlaceAlong: "NO wall, a
+        // map's or a ring's: its caller holds the place to those").
+        // PICK (no line says where the promised child goes when that place lies past the wall): it is
+        // brought straight toward the ring's middle until its circle touches the wall from inside, and
+        // from there on the same way to the first place the field leaves free (freePlaceAlong, "moved
+        // straight toward the ring's middle to the first place where one may"). To undo: `return null`.
+        const ring = ringWall(state);
+        if (ring !== null && !insideRing(state, pos, def.radius) && (pos.x !== ring.x || pos.y !== ring.y)) {
+          const out = hypot(pos.x - ring.x, pos.y - ring.y);
+          const most = Math.max(0, ring.r - def.radius);
+          const wx = (ring.x - pos.x) / out;
+          const wy = (ring.y - pos.y) / out;
+          const at = { x: ring.x - wx * most, y: ring.y - wy * most };
+          pos = def.flies ? at : ctx.modules.field.freePlaceAlong?.(state, ctx, at, def.radius, wx, wy) ?? at;
+        }
       } else {
         // The cap (./birthRoom): no child is born past it, nor in the room a warning or a cast has promised.
         if (birthRoom(state, null) === 0) return null;

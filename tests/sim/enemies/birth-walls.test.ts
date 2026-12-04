@@ -10,12 +10,13 @@
 // and from the cards' own measures by their names; every length is the data's.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { firstRideStart, levelId, stubModules } from '../../../src/sim/contract/index';
+import { firstRideStart, levelId, solidGap, stubModules } from '../../../src/sim/contract/index';
 import type { BossFight, DataId, Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { mapShapes, walledLevel } from '../../../src/sim/director/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
+import { broodPlaces } from '../../../src/sim/enemies/splitter';
 import { swarmBody } from '../../../src/sim/enemies/summoner';
 import { field } from '../../../src/sim/field/index';
 import { createSim } from '../../../src/sim/loop/index';
@@ -27,6 +28,7 @@ const LIMIT_MS = 240_000;
 const ROUND = 1e-9;
 
 const RAISE = 'Raise, Summoner';
+const SPLIT = 'Split, Splitter on death';
 /** A land whose roster holds a Summoner (ENEMIES-catalogue, LA2: the Coven Hexer), and its number. */
 const LAND = { code: 'LA2', number: 2, hexer: 'Coven Hexer' };
 const CUE = 'summoner.cue';
@@ -75,9 +77,10 @@ const patience = (sim: Sim): number => (1 + 1) * (sim.ctx.ticks(sim.data.number(
  * A cast by the ring's wall: the caster's circle touches the wall from inside at the angle `turn`, the knight
  * stands the middle of the Raise's band from it, his own circle touching the wall too, on the side `side`
  * (+1 or -1) of the caster round the ring. So the cast's line runs along the wall and one side spot of the
- * card lies past it. Steps to the births; gives what was told and what was born.
+ * card lies past it. Steps to the births; gives what was told and what was born. `inTell` is called once
+ * with the told places on the tick the tell begins.
  */
-function castByWall(sim: Sim, ring: Vec & { r: number }, turn: number, side: number): { e: Enemy; told: Vec[]; born: Enemy[] } {
+function castByWall(sim: Sim, ring: Vec & { r: number }, turn: number, side: number, inTell: (told: Vec[]) => void = () => {}): { e: Enemy; told: Vec[]; born: Enemy[] } {
   const body = hexer(sim);
   const mid = (num(RAISE, 'rangeFrom_L') + num(RAISE, 'range_L')) / 2;
   const a = ring.r - bodyDef(sim.data, body, 'regular').radius;
@@ -91,7 +94,9 @@ function castByWall(sim: Sim, ring: Vec & { r: number }, turn: number, side: num
   for (let i = 0; i < patience(sim) && keysOf(e).st !== 'tell'; i++) sim.step();
   if (keysOf(e).st === 'tell') {
     told = cues(sim, e).map(placeOf);
-    for (let i = 0; i < sim.ctx.ticks(num(RAISE, 'tell_s')) + 1; i++) sim.step();
+    inTell(told);
+    // To the tick of the births, and no step on: a child is read where it was born.
+    for (let i = 0; i < sim.ctx.ticks(num(RAISE, 'tell_s')) + 1 && childrenOf(sim, e).length === 0; i++) sim.step();
   }
   return { e, told, born: childrenOf(sim, e) };
 }
@@ -213,6 +218,99 @@ describe('a child is never born where the knight cannot come to it', () => {
     // On the line from the place the field gave to the ring's middle, its circle touching the wall.
     expect(Math.abs(kid!.pos.y - ring.y)).toBeLessThanOrEqual(ROUND);
     expect(Math.abs(kid!.pos.x - (ring.x + ring.r - r))).toBeLessThanOrEqual(ROUND);
+  }, LIMIT_MS);
+
+  it('a brood\'s place past the wall of a locked ring is no clear ground: it goes a quarter turn along its circle to one inside (ENEMIES-behaviours.md l.340)', () => {
+    const sim = simOf(false);
+    const c = sim.state.rider.pos;
+    const offset = num(SPLIT, 'childOffset_L');
+    const r = childR(sim);
+    // The corpse lies a brood's offset inside the wall's line, the knight far behind it: the first place,
+    // straight out, has its circle across the wall.
+    const corpse = { x: c.x + RING_R - offset, y: c.y };
+    const open = broodPlaces(sim.state, sim.ctx, corpse, 0, 1, r);
+    expect(open).toEqual([{ x: corpse.x + offset, y: corpse.y }]);
+    const ring = ringAt(sim, c);
+    expect(past(ring, open[0]!, r)).toBeGreaterThan(ROUND);
+    const held = broodPlaces(sim.state, sim.ctx, corpse, 0, 1, r);
+    expect(held.length).toBe(1);
+    expect(past(ring, held[0]!, r)).toBeLessThanOrEqual(ROUND);
+    expect(Math.abs(held[0]!.x - corpse.x)).toBeLessThanOrEqual(ROUND);
+    expect(Math.abs(Math.abs(held[0]!.y - corpse.y) - offset)).toBeLessThanOrEqual(ROUND);
+    // A corpse whose every quarter lies past the wall bears none there (l.340, "otherwise skip it").
+    expect(broodPlaces(sim.state, sim.ctx, { x: c.x + RING_R + offset + r + r, y: c.y }, 0, 1, r)).toEqual([]);
+  }, LIMIT_MS);
+
+  it('a ring that locks between the promise and the birth: the promised child, on the ground or aloft, is born inside it, its circle touching the wall on the line to the ring\'s middle', () => {
+    for (const flies of [false, true]) {
+      const sim = simOf(false);
+      const names = sim.data.tables.rosters.find((x) => x.code === LAND.code)!.bodies.map((x) => x.name);
+      const body = flies ? bodyId(sim.data, LAND.code, names.find((n) => bodyDef(sim.data, bodyId(sim.data, LAND.code, n), 'regular').flies)!) : childOf(sim);
+      const r = bodyDef(sim.data, body, 'regular').radius;
+      const c = sim.state.rider.pos;
+      const host = hostOf(sim.state, sim.ctx);
+      const e = enemies.spawn(sim.state, sim.ctx, { body: hexer(sim), form: 'regular', pos: { x: c.x, y: c.y + r + r + r }, hpMult: 1, hp: null, slot: -1 });
+      const site = { x: c.x + RING_R + r + r, y: c.y };
+      expect(host.promise!(e, body, [site]), `flies ${flies}`).toEqual([site]);
+      const ring = ringAt(sim, c);
+      const kid = host.spawnChild(body, site, e);
+      expect(kid, `flies ${flies}`).not.toBeNull();
+      expect(Math.abs(past(ring, kid!.pos, r)), `flies ${flies}`).toBeLessThanOrEqual(ROUND);
+      expect(Math.abs(kid!.pos.y - ring.y), `flies ${flies}`).toBeLessThanOrEqual(ROUND);
+    }
+  }, LIMIT_MS);
+
+  it('a real solid risen on a told place of a cast by the wall, on the side of the ring\'s middle: every child is born inside and in no solid, the count told is born, and no child lies farther from its circle than across the solids of its cast', () => {
+    // The solid: a round one as wide as the circle told, its middle the child's radius from the told place
+    // toward the ring's middle, so the field's nearest free place lies outward, toward the wall. On the
+    // told place nearest the wall alone, then on each.
+    const wide = num(RAISE, 'circleRadius_L');
+    const sim0 = simOf(false);
+    const r = childR(sim0);
+    // A solid grown by the child's radius and the field's clear (the half of way_out_clear_L: contract 2,
+    // freePlace): what a child's middle keeps out of.
+    const grown = wide + r + sim0.data.number('way_out_clear_L') / 2;
+    for (const each of [false, true]) {
+      let farthest = 0;
+      let pulled = 0;
+      let born = 0;
+      let most = 0;
+      for (const turn of TURNS) {
+        for (const side of SIDES) {
+          const sim = simOf(false);
+          const ring = ringAt(sim, sim.state.rider.pos);
+          const free: Vec[] = [];
+          let solids = 0;
+          const got = castByWall(sim, ring, turn, side, (told) => {
+            for (const p of each ? told : [...told].sort((a, b) => far(ring, b) - far(ring, a)).slice(0, 1)) {
+              const d = far(ring, p);
+              const at = { x: p.x + ((ring.x - p.x) / d) * r, y: p.y + ((ring.y - p.y) / d) * r };
+              field.raise!(sim.state, sim.ctx, { shape: { kind: 'circle', x: at.x, y: at.y, r: wide }, until: sim.state.clock.tick + patience(sim), owner: 'field' });
+              solids += 1;
+            }
+            for (const p of told) free.push(field.freePlace!(sim.state, sim.ctx, p, r));
+          });
+          const name = `the cast at ${turn.toFixed(3)}, the knight on the side ${side}, a solid on ${each ? 'each place' : 'the place nearest the wall'}`;
+          expect(got.born.length, `${name}: the count told is the count born`).toBe(got.told.length);
+          got.born.forEach((c, i) => {
+            expect(past(ring, c.pos, c.radius), `${name}: a child born past the wall`).toBeLessThanOrEqual(ROUND);
+            // In no solid (the place is read at the end of the tick of its birth, a step of its own walk on).
+            for (const s of field.solidsNear!(sim.state, sim.ctx, c.pos, c.radius)) expect(solidGap(s.shape, c.pos.x, c.pos.y, c.radius), `${name}: a child born in a solid`).toBeGreaterThanOrEqual(0 - ROUND);
+            farthest = Math.max(farthest, far(c.pos, got.told[i]!));
+            if (past(ring, free[i]!, r) > ROUND) pulled += 1;
+          });
+          born += got.born.length;
+          most = Math.max(most, solids);
+        }
+      }
+      // No empty proof: children were born, and the field's nearest free place of some lay past the wall.
+      expect(born).toBeGreaterThan(0);
+      expect(pulled).toBeGreaterThan(0);
+      // The farthest: no child goes farther than across every solid of its cast.
+      expect(farthest).toBeGreaterThan(0);
+      expect(farthest).toBeLessThanOrEqual(most * (grown + grown));
+      console.log(`MEASURED the farthest birth from its circle, a solid on ${each ? 'each told place' : 'the told place nearest the wall'}: ${farthest.toFixed(4)} L (${born} births, ${pulled} brought back from past the wall; the solid ${wide} L in radius, the child ${r} L, the field's clear ${grown - wide - r} L)`);
+    }
   }, LIMIT_MS);
 
   it('past a map\'s wall, in it or across its line no child is born (the field\'s own answer of a free place, pinned here)', () => {
