@@ -23,7 +23,7 @@
 // "never draw above this opacity anywhere, so a ground danger mark under them reads"), and two stamps that
 // lie on each other must hold that cap together, as one.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { BELL_PART, CENSER_PART, CURSE_PART } from './open';
+import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { shareOf } from './steel';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -331,11 +331,15 @@ export const PUFF = {
   /** The blight's green over the curls' chalk (the Blight Curse's vine and strike are of this green). A colour, not a number of the game. */
   tint: 0x9dff4a,
   /**
-   * The curls' opacity on the tick they are laid. ONE picture of paint and no added light (BUILD-37 4, the
-   * lead, Dec 3, 2026, 11:13 PM MT: the puff laid the Censer's first take with its closed rim, twice, once as
-   * light; a closed loop and glow on the floor are danger's alone, game-plan/LEAD-RULINGS.md l.377).
+   * The curls' opacity on the tick they are laid, as a share of the plan's most for a ground effect: the
+   * Censer's own (open.ts, CENSER.under), so the puff is as strong as the smoke it is made of and no stronger
+   * (BUILD-41A (b), the lead, Dec 4, 2026, 12:44 AM MT: "the blight line's puff under the Censer's cap";
+   * game-plan/BALANCE-weapons.md l.1211, `weapon_ground_alpha_max`). It was 0.9 of the whole, a PICK of FX 16
+   * that read the puff as a flash and no ground effect; MEASURED then, the curls at that strength hid the floor.
+   * ONE picture of paint and no added light (BUILD-37 4, the lead, Dec 3, 2026, 11:13 PM MT; a closed loop and
+   * glow on the floor are danger's alone, game-plan/LEAD-RULINGS.md l.377).
    */
-  body: 0.9,
+  body: CENSER.under,
   /** At a death: the strike's second lay, as light on the body that bursts (LR328 (3): light sits on a thing or a body). */
   glow: 0.45,
   /** At a death: the strike in the middle is laid at the most as large as the pack holds it, from this share of that. */
@@ -359,10 +363,12 @@ export const PUFF_FRAME = `${CENSER_PART}/curls`;
  * share of the shown life. `radiusL`: the radius the curls end at as painted (the Censer's part.json).
  * The curls are thrown out to the rules' radius in the blight's green and thin to nothing: paint, once. Where the
  * circle is not the knight's own (a death's; `PUFF.own`), the Blight Curse's strike is laid in its middle: the rot
- * bursts from the body. A puff is a flash of a few ticks and no ground effect that stays: the cap of
- * game-plan/BALANCE-weapons.md l.1211 is not read here (a PICK, said in work/reports).
+ * bursts from the body. `mostAlpha`: the plan's most opacity of a ground effect (game-plan/BALANCE-weapons.md
+ * l.1211): the curls lie on the floor and are laid at `PUFF.body` of it on the tick they are laid and at less
+ * after. The strike at a death is no paint of the floor: it sits on the body that bursts and keeps its own
+ * strength (a PICK, said in work/reports).
  */
-export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
+export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number, mostAlpha: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const smoke = book(PUFF_FRAME);
@@ -374,7 +380,8 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     const out = 1 - u * u * u;
     const k = (item.size / radiusL) * (PUFF.from + (1 - PUFF.from) * out);
     const rot = shareOf(Number(item.id) || 0, 0) * TURN;
-    sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * PUFF.body, smoke.ax, smoke.ay, false);
+    const most = mostAlpha < 0 ? 0 : mostAlpha > 1 ? 1 : mostAlpha;
+    if (most > 0) sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * most * PUFF.body, smoke.ax, smoke.ay, false);
     if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
     const strike = book(`${CURSE_PART}/strike`);
     if (!strike || !(strike.wL > 0)) return;

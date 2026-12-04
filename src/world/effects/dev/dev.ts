@@ -720,12 +720,17 @@ const effectsDev = {
    * put back as they stood. Gives the greatest opacity, by the mean of the three channels and by the
    * strongest channel, each with its pixel, the count of floor pixels over `cap`, and the ground shapes
    * listed in this picture by look.
+   * `more`: looks measured WITH the ground's, for a shape the scene lays outside its ground layer that paints
+   * the floor all the same (the blight line's puff, BUILD-41A (b)): the share then is what the ground looks and
+   * those lay together. `share`: the share of the tick the four pictures are drawn at (1 for a stand-in of
+   * `flashHere` on its own tick, as its still is: `standsNow`).
    */
-  groundSum(): { tick: number; cap: number; mean: number; meanAt: [number, number]; most: number; mostAt: [number, number]; over: number; floor: number; pixels: number; listed: Record<string, number>; rider: [number, number]; pxPerL: number } {
+  groundSum(more: string[] = [], share = 0): { tick: number; cap: number; mean: number; meanAt: [number, number]; most: number; mostAt: [number, number]; over: number; floor: number; pixels: number; listed: Record<string, number>; rider: [number, number]; pxPerL: number } {
     const cap = settingNumber('weapon_ground_alpha_max');
     const lands = [...LANDS];
     const flat = (colour: number): WorldPainter => (item, sink) => { sink.add('box', item.x, item.y, item.x2 * 2, item.y2 * 2, 0, colour, 1); };
-    const cases = shapeCases().filter(([look]) => GROUND_SHAPE_LOOKS.includes(look));
+    const looks = [...GROUND_SHAPE_LOOKS, ...more];
+    const cases = shapeCases().filter(([look]) => looks.includes(look));
     const none: WorldPainter = () => {};
     const pad = document.createElement('canvas');
     pad.width = canvas.width; pad.height = canvas.height;
@@ -733,7 +738,7 @@ const effectsDev = {
     const read = (colour: number, shapes: boolean): Uint8ClampedArray => {
       for (const land of lands) register('ground', land, '', flat(colour));
       for (const [look, form] of cases) { if (shapes) unregister('shape', look, form); else register('shape', look, form, none); }
-      effectsDev.show(0);
+      effectsDev.show(share);
       g.clearRect(0, 0, pad.width, pad.height);
       g.drawImage(canvas, 0, 0);
       return g.getImageData(0, 0, pad.width, pad.height).data;
@@ -760,11 +765,11 @@ const effectsDev = {
       if (top > most) { most = top; mostAt = i; }
       if (m > cap) over++;
     }
-    effectsDev.show(0);
+    effectsDev.show(share);
     const st = shownState(), v = st.view;
     const k = Math.max(width / v.w, height / v.h);
     const listed: Record<string, number> = {};
-    for (const it of (scene as unknown as { model: { out: { kind: string; look: string }[] } }).model.out) if (it.kind === 'shape' && GROUND_SHAPE_LOOKS.includes(it.look)) listed[it.look] = (listed[it.look] ?? 0) + 1;
+    for (const it of (scene as unknown as { model: { out: { kind: string; look: string }[] } }).model.out) if (it.kind === 'shape' && looks.includes(it.look)) listed[it.look] = (listed[it.look] ?? 0) + 1;
     const at = (i: number): [number, number] => [i % pad.width, Math.floor(i / pad.width)];
     return { tick: st.clock.tick, cap, mean, meanAt: at(meanAt), most, mostAt: at(mostAt), over, floor, pixels: n, listed, rider: [Math.round(width / 2 + (st.rider.pos.x - v.x) * k), Math.round(height / 2 + (st.rider.pos.y - v.y) * k)], pxPerL: k };
   },
