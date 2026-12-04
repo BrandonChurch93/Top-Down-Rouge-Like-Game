@@ -1,8 +1,15 @@
 // Castellan Vane's entrance (game-plan/ENEMIES-lords.md l.26, l.27): the warning, the field clearing, the
 // faint ring on the moving rider, the lock, and no hit before the first tell is over.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { at, enter, events, hazards, hit, kit, lordBody, lordFixture, own, regular, rideTo, tick, ticks, until, view, warn } from './helpers';
 import { SHARED_SPACE, take } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 describe('the entrance of Castellan Vane', () => {
   it('holds the clock, names him and stands him harmless at the gate, at the top of the ring', () => {

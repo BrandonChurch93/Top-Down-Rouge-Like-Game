@@ -3,6 +3,7 @@
 // window). The page frame is laid as windows with `clip: true`, each holding the whole frame's picture at its
 // own size (research/round7/compose/SCHEMA.md, `page_frame`): the picture keeps its box and is cut by the
 // window, never squeezed into it. What is drawn of it is the item's `clip`, the window; the painter masks by it.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

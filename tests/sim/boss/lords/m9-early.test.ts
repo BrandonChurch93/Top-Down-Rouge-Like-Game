@@ -16,14 +16,22 @@
 // by row (pipeline/GROUND-MARKS.tsv, the cell `mark`). Nothing of the game is typed here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AttackMarkShape } from '../../../../src/data/index';
+import { wholeOf } from '../../../../src/sim/contract/index';
 import type { AnyShape } from '../../../../src/sim/contract/index';
 import { attackCard, attackCardLaysMark, attackCardsOf } from '../../../../src/data/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { enter, hazards, lordFixture, own, tick, toGate, until } from './helpers';
 import { inRange } from './lord-suite';
 import { ROOT } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4];
 /** The whole loops played of each phase: of the test, no number of the game. */
@@ -95,7 +103,7 @@ function play(land: number): Played {
       const now = f.state.clock.tick;
       for (const h of hazards(f)) {
         const s = byId.get(h.id);
-        if (!s) byId.set(h.id, { card: o.card, play: key, loop: o.loop - from, first: h.phase, at: now, liveAt: h.phase === 'live' ? now : -1, neutral: h.own['effect'] === 'none', kind: h.shape.kind, mark: h.own['piece'] === undefined ? `${h.id}` : `${key}/side ${String(h.own['side'])}` });
+        if (!s) byId.set(h.id, { card: o.card, play: key, loop: o.loop - from, first: h.phase, at: now, liveAt: h.phase === 'live' ? now : -1, neutral: h.own['effect'] === 'none', kind: wholeOf(h.shape).kind, mark: h.own['piece'] === undefined ? `${h.id}` : `${key}/side ${String(h.own['side'])}` });
         else if (s.liveAt < 0 && h.phase === 'live') s.liveAt = now;
       }
       tick(f);

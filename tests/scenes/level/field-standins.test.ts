@@ -34,6 +34,12 @@ beforeAll(async () => {
   viewModule = await import('../../../src/scenes/level/view');
 });
 
+/**
+ * A test of this file reads the committed pack: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own).
+ * No number of the game.
+ */
+const PACK_TEST_MS = 60_000;
+
 describe('the list through the door, before and after the field\'s painters', () => {
   afterAll(() => {
     unregister('number', ANY, ANY);
@@ -45,13 +51,13 @@ describe('the list through the door, before and after the field\'s painters', ()
     expect(NUMBER_ID.length).toBe(1);
     expect(HEALTH_ID.length).toBe(1);
     for (const id of THE_TWO) expect(STAND_INS.some((s) => s.id === id), id).toBe(true);
-  });
+  }, PACK_TEST_MS);
 
   it('with no pack held the painters are not registered and both stay on the list, in every land', () => {
     expect(fieldPictures()).toBe(false);
     expect(installField()).toBe(false);
     for (const land of LANDS) for (const id of THE_TWO) expect(standInIdsLeft(land).has(id), `${land} ${id}`).toBe(true);
-  });
+  }, PACK_TEST_MS);
 
   it('with the committed pack held the painters stand and both have left, in every land; no other id moved', () => {
     const before = new Map(LANDS.map((land) => [land, standInIdsLeft(land)]));
@@ -65,7 +71,7 @@ describe('the list through the door, before and after the field\'s painters', ()
       const why = standInsWhy(land);
       for (const id of THE_TWO) expect(why.has(id), `${land} ${id}`).toBe(false);
     }
-  });
+  }, PACK_TEST_MS);
 
   it('every case of the two rows has the painter, and the row lays its pictures, no shape of the stand-in', () => {
     for (const land of LANDS) {
@@ -87,7 +93,7 @@ describe('the list through the door, before and after the field\'s painters', ()
       expect(rec.parts.length, `${it.kind}: shapes of the stand-in`).toBe(0);
       expect(rec.pictures.length, `${it.kind}: pictures`).toBeGreaterThan(0);
     }
-  });
+  }, PACK_TEST_MS);
 
   it('the scene\'s own door gives neither, and its list is the table\'s for the land of the level drawn', () => {
     const name = PHASE_1_WINDOWS[0];
@@ -102,5 +108,5 @@ describe('the list through the door, before and after the field\'s painters', ()
     const land = landCodeOf(parseLevelId(dev.state.meta.start.level).land);
     expect([...ids].sort()).toEqual([...standInIdsLeft(land)].sort());
     scene.destroy();
-  });
+  }, PACK_TEST_MS);
 });

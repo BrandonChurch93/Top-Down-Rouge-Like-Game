@@ -4,7 +4,7 @@
 // (the logged input `options`), and the data's default quick_chests only when the run gave none. Rides of the
 // REAL rules under the loop (createSim on buildModules()): an enemies module of the test lets a chest fall under
 // the rider whenever none waits, the field notes the touch, the loop opens it. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingFlag } from '../../../src/data/index';
 import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestOverlay, Modules, RunStart, Sim } from '../../../src/sim/index';
@@ -12,6 +12,10 @@ import { optionOn } from '../../../src/sim/contract/index';
 import { RELIC_IDS } from '../../../src/sim/cards/pool';
 import { scripted } from '../cards/helpers';
 import { waitGuard } from './fixtures';
+import { REAL_RIDE_MS } from '../cards/helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The data's default of Quick Chests: what a run that gave no option rides on. */
 const BY_DATA = settingFlag('quick_chests');

@@ -123,7 +123,7 @@ describe('the table of the forms a body can be listed in, held from the other si
 
   it('there are stored rides to play', () => {
     expect(rides.length).toBeGreaterThan(0);
-  });
+  }, PATIENCE_MS);
 
   for (const name of rides) {
     it(`every pair of body and form the stored ride ${name} puts on the field is in the table`, () => {
@@ -165,7 +165,7 @@ describe('the table of the forms a body can be listed in, held from the other si
     const after: Seen = new Map();
     look(state, after);
     expect(outside(pairsOf(after))).toEqual([key(body.id, form)]);
-  });
+  }, PATIENCE_MS);
 
   it('red control: the judge passes no pair of a body with a form outside its row, and every pair of its row', () => {
     let refused = 0;

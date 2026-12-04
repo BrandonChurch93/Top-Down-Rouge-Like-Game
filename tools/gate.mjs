@@ -41,7 +41,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
-  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
+  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
   readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
@@ -1001,18 +1001,8 @@ if (two) {
   let skippedBinary = 0;
   const over = [];
   const hits = [];
-  // Each pattern is written so that its own source text does not match it.
-  const patterns = [
-    ['a private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
-    ['a GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/],
-    ['an API key of the sk- kind', /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{32,}\b/],
-    ['an AWS access key', /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
-    ['a Slack token', /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/],
-    ['a Google API key', /\bAIza[0-9A-Za-z_-]{35}\b/],
-    ['a Perplexity API key', /\bpplx-[A-Za-z0-9]{40,}\b/],
-    ['an address with a password in it', /\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@'"]+:[^\s/@'"]{3,}@[A-Za-z0-9.-]+/],
-    ['a password, secret, token or key set to a value', /\b(?:pass(?:word|wd)?|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)["']?\s*[:=]\s*["'][A-Za-z0-9+/_\-.=]{12,}["']/i],
-  ];
+  // The names of the data's settings: a quoted value that is one of them is no secret (tools/lib/gate2.mjs, keysIn).
+  const names = existsSync(at(PHASE2.settings)) ? new Set(Object.keys(JSON.parse(readFileSync(at(PHASE2.settings), 'utf8')))) : null;
   const binary = /\.(png|jpe?g|webp|gif|avif|ico|mp4|mov|webm|mp3|wav|ogg|flac|m4a|pdf|zip|gz|woff2?|ttf|otf|psd|glb|bin|ktx2|basis)$/i;
   for (const path of tracked) {
     const file = at(path);
@@ -1025,10 +1015,7 @@ if (two) {
     if (binary.test(path) || st.size > 8 * 1024 * 1024) { skippedBinary++; continue; }
     const text = readFileSync(file, 'latin1');
     searched++;
-    for (const [what, re] of patterns) {
-      const m = re.exec(text);
-      if (m) hits.push({ path, line: text.slice(0, m.index).split('\n').length, what });
-    }
+    for (const h of keysIn(text, names)) hits.push({ path, line: h.line, what: h.what });
   }
   // The files a sparse clone does not hold: their sizes are asked of the host (GitHub's tree listing,
   // through the gh command), never fetched. With --no-remote, or with no gh, they stay NOT MEASURED.

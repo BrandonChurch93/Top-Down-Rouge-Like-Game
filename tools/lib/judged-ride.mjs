@@ -15,9 +15,13 @@ const FLOW = 'src/ui/flow.ts';
 export const SCREEN_LISTS = ['src/data/ui/screens_run.json', 'src/data/ui/screens_menus.json'];
 
 /**
- * What a run starts with in a window: the camera's rectangle at 1.00x with the top HUD strip, and the cap row.
- * It is what src/app/core.ts gives a run started from a screen (viewNow, capRowOfWindow): the window as the
- * reference shape it is, its layout by the window rule, the strip at the Text size a new save has.
+ * What a run starts with in a window: the camera's rectangle at 1.00x with the top HUD strip and the HUD's
+ * parts over the field, and the cap row. It is what src/app/core.ts gives a run started from a screen
+ * (viewNow, capRowOfWindow): the window as the reference shape it is, its layout by the window rule, the
+ * strip at the Text size a new save has. The view is the app's whole view by its one call
+ * (src/ui/hud-top.ts, windowView), under a kind of the boss's bar: `viewOfKind(kind)` gives it for a kind,
+ * and with no kind named the plain bar's, which `view` holds for readers. `hudTop` is the app's module, whose
+ * rule of the bar's view a ride is told by (recordRide).
  * @param {{ sim: object, data: object, load: (file: string) => Promise<object> }} rules tools/lib/replay-run.mjs, openRules()
  * @param {object} cfg config/showcase.json
  * @param {string} name a window of the config
@@ -28,22 +32,30 @@ export async function windowStart(rules, cfg, name) {
   const windowRule = await rules.load(WINDOW_RULE);
   const hudTop = await rules.load(HUD_TOP);
   const settings = await rules.load(DATA_INDEX);
-  const layout = windowRule.layoutWindow(windowRule.referenceWindow(name, size));
-  const share = hudTop.hudTopShare(layout, settings.settingNumber('text_size_pct'));
+  const win = windowRule.referenceWindow(name, size);
+  const layout = windowRule.layoutWindow(win);
+  const textPct = settings.settingNumber('text_size_pct');
+  const share = hudTop.hudTopShare(layout, textPct);
+  /** The app's whole view of this window under a kind of bar (none named: the plain bar's). */
+  const viewOfKind = (kind) => hudTop.windowView(win, layout, rules.data, textPct, kind);
   // LR515 (i), as src/app/core.ts reads it: no touch, the computer's row; else the row of the family the window got.
   const capRow = layout.family === 'computer' ? 'computer' : layout.family === 'ipad' ? 'ipad' : 'phone';
-  return { window: name, view: rules.sim.viewOf(size.width / size.height, rules.data, share), capRow, family: layout.family, hudTopShare: share };
+  return { window: name, view: viewOfKind(), viewOfKind, hudTop, capRow, family: layout.family, hudTopShare: share };
 }
 
 /**
  * One ride: the rider of that name on that level and seed, in the window whose start is given. Gives the
  * replay file as `sim.replay()` holds it. `firstRun` marks the run as the first of a new save, as the game's
  * page does for the Ride of the Title.
+ * The ride holds the view the app tells: the riders' one function (bots/bar-view.ts, barViewOf) joins the
+ * app's rule of the bar's view (the start's `hudTop`) to the level and the window's view of a kind (the
+ * start's `viewOfKind`); the run starts on the view of the level's first bar and is told a view by one teller
+ * of its own (it holds a memo: never shared between two rides). No line of the rule is here.
  * @param {{ sim: object, data: object, load: (file: string) => Promise<object> }} rules
  * @param {{ read: (file: string) => string }} io
  * `keptAlive` is the contract's switch of a test (RunStart.keptAlive, src/sim/contract/types.ts): off unless
  * asked, and a ride that has it says so in its file's start.
- * @param {{ level: string, rider: string, seed: number, start: { view: object, capRow: string }, firstRun?: boolean, buildCommit?: string, keptAlive?: boolean }} ask
+ * @param {{ level: string, rider: string, seed: number, start: { view: object, capRow: string, viewOfKind: (kind?: string) => object, hudTop: object }, firstRun?: boolean, buildCommit?: string, keptAlive?: boolean }} ask
  */
 export async function recordRide(rules, io, ask) {
   const bots = await rules.load(BOTS);
@@ -51,12 +63,15 @@ export async function recordRide(rules, io, ask) {
   if (!bots.RIDER_NAMES.includes(ask.rider)) throw new Error(`There is no rider "${ask.rider}". The riders are: ${bots.RIDER_NAMES.join(', ')}.`);
   const score = bots.readCardScore(io.read(bots.MODEL_FILE)).value;
   const recipes = bots.readRecipes(io.read(bots.SYSTEMS_FILE), io.read(bots.BUILD_FILE), bots.weaponIdsByName(data)).value;
-  const start = bots.riderStart(ask.rider, { level: ask.level, view: ask.start.view, modelWay: false, data });
+  if (typeof ask.start?.viewOfKind !== 'function' || !ask.start.hudTop) throw new Error('A ride\'s start holds no viewOfKind and hudTop: take it from windowStart (tools/lib/judged-ride.mjs), which asks the app for the window\'s view under a kind of bar.');
+  const barView = bots.barViewOf(ask.start.hudTop, data, ask.level, ask.start.viewOfKind);
+  const start = bots.riderStart(ask.rider, { level: ask.level, view: barView.start, modelWay: false, data });
   if (ask.firstRun) start.firstRun = true;
   if (ask.keptAlive) start.keptAlive = true;
   const run = sim.createSim(structuredClone(start), ask.seed, ask.start.capRow, sim.buildModules(), { data, buildCommit: ask.buildCommit ?? '' });
   const mind = bots.makeMind({ data, seed: ask.seed, score, recipes, modelWay: false, lord: bots.levelFactsOf(ask.level, data).lord });
-  const replay = bots.playRun(run, mind, { data, aliveAtS: [] }).replay;
+  const tell = barView.teller();
+  const replay = bots.playRun(run, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) }).replay;
   if (replay.end === null || replay.end === undefined) throw new Error(`the ride of ${ask.level} (rider ${ask.rider}, seed ${ask.seed}) reached no end`);
   return replay;
 }

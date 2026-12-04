@@ -1,7 +1,7 @@
 // The eight screens of G2 walked as the road walks them (src/ui/road.ts): a press gives a step, an `open`
 // step's `with` is the opened screen's view, a deed changes the account (src/ui/binders/g2/change.ts), and
 // the view after it is made again of the account. Every expectation is read from the data or the binders.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Deed, Step } from '../../../src/ui/road';
 import * as buy from '../../../src/ui/binders/buy_confirm';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
@@ -15,6 +15,10 @@ import * as store from '../../../src/ui/binders/store';
 import * as forge from '../../../src/ui/binders/upgrades';
 import { STEPPER_ENDS } from '../../../src/ui/compose';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
+import { G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** A step of a kind, or a failure that says which it was. */
 function taken<V, K extends Step<V>['kind']>(step: Step<V> | null, kind: K): Extract<Step<V>, { kind: K }> {

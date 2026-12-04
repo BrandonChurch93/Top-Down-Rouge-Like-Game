@@ -93,6 +93,12 @@ const sprites = (nodes: Container[]): InstanceType<Pixi['Sprite']>[] => nodes.fi
 /** What lies over the ground where every one of the parts lies, each laid over the one before. */
 const together = (alphas: number[]): number => 1 - alphas.reduce((through, a) => through * (1 - a), 1);
 
+/**
+ * A test that reads the files of the tree: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own).
+ * No number of the game.
+ */
+const FILES_TEST_MS = 60_000;
+
 describe('the cap of the ground effects over a painter\'s work: kinds over each other, pictures and added light', () => {
   it('the test\'s painter asks under the cap, at it and over it, and there are two ground kinds at least', () => {
     expect(groundAlphaMax()).toBe(MOST);
@@ -222,5 +228,5 @@ describe('the cap of the ground effects over a painter\'s work: kinds over each 
     expect(named.filter((path) => path !== own && !path.startsWith(dev))).toEqual([]);
     // The control's own control: the dev page does name it.
     expect(named.some((path) => path.startsWith(dev))).toBe(true);
-  });
+  }, FILES_TEST_MS);
 });

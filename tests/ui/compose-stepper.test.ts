@@ -5,6 +5,7 @@
 // first"; research/round7/compose/look/stable/RULES.md l.185). The strength is styles.json
 // `states["at end"].opacity`, the cell's side rules.json shapes.<family>.sizes.stepper.h at most. No number is
 // typed here.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose, SPENT_ARROW, STEPPER_ENDS, STEPPER_ICONS, STEPPER_PLATE } from '../../src/ui/compose';
 import { FILLED_ICONS } from '../../src/ui/icon-strokes';

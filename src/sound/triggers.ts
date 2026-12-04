@@ -156,6 +156,12 @@ export interface Signal {
   trigger: TriggerName;
   /** The key's parts joined by `|`; empty when the trigger has no key. */
   key: string;
+  /**
+   * A signal of the same body heard before this one on the same tick, of which this one is the second half (a
+   * body's snap of its links, then its fall): the cues that one asked for are not asked for again by this one
+   * (src/sound/pairing.ts, `cuesOf`). Absent on every other signal.
+   */
+  after?: Signal;
 }
 
 /** One line of the pairing: this cue is fired by this trigger with this key (`*` in a part: any). */

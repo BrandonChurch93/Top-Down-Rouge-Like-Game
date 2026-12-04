@@ -1,7 +1,7 @@
 // The forge's binder: ranks, prices, the wallet, the row picked and its detail card, BUY and REFUND, from the
 // plan's table of Permanent upgrades. Every expectation is read from the data or from the layouts as carried.
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, pricePerRankWeights, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { BUILT, BUY, KINDS, MOMENT, NONE_BOUGHT, OWN, REFUND, ownOf, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowControl, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
@@ -14,7 +14,10 @@ import { words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { g2Patience, pressable, unanswered } from './g2-kit';
+import { g2Patience, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const TEXT_SIZES = ['', '_t125', '_t150'] as const;

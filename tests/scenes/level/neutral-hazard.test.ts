@@ -15,7 +15,7 @@ import { addHazard, shapeBox, stepHz, ticksOf } from '../../../src/sim/contract/
 import type { AnyShape, Hazard, Shape, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { rideInputs } from '../../../src/scenes/level/dev/ride';
-import { DAMAGE_CLASSES, EFFECT_SOLID, HAZARD_SHAPES, WARNING_DANGER_LOOKS, WARNING_LOOKS, WARNING_NEUTRAL, WARNING_SOLID, hazardLook, isNeutralHazard, isPlainNeutral, isSolidHazard, riderRadius, warningLook } from '../../../src/scenes/level/kinds';
+import { DAMAGE_CLASSES, EFFECT_SOLID, HAZARD_SHAPES, WARNING_DANGER_LOOKS, WARNING_LOOKS, WARNING_NEUTRAL, WARNING_SOLID, hazardLook, isNeutralHazard, isPlainNeutral, isSolidHazard, riderRadius, warningLook, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ALPHA, BRACKET, COLOUR, LIFE_S, RATIO } from '../../../src/scenes/level/standin-style';
@@ -242,7 +242,7 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
     expect(byLanding).not.toEqual(drawn.map((it) => it.id));
     expect(byLanding.indexOf(auraFirst.id)).toBeGreaterThan(byLanding.indexOf(soon.id));
     // And no mark of them over a body.
-    const firstBody = list.findIndex((it) => it.kind === 'enemy' || it.kind === 'rider');
+    const firstBody = list.findIndex((it) => it.kind === 'enemy' || isKnight(it));
     expect(firstBody).toBeGreaterThan(Math.max(...drawn.map((it) => list.indexOf(it))));
   });
 

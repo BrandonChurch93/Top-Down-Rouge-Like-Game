@@ -10,7 +10,7 @@
 //
 // A found weapon no file is written for cannot be picked (the registry's own rule): the pick of each such loan
 // is skipped until its file stands, and starts by itself then. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, settingNumber, settingNumbers } from '../../../src/data/index';
 import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, HandCard, HandOverlay, InputBody, Modules, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
@@ -19,6 +19,10 @@ import { ALWAYS_OPEN, WEAPON_IDS } from '../../../src/sim/cards/pool';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { firstRank, scripted, worked } from './helpers';
 import type { Script } from './helpers';
+import { REAL_RIDE_MS } from './helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The first tick of the world, the first hand, one step: a count of one, not a number of the game. */
 const FIRST = 1;

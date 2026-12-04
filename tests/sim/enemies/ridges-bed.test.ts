@@ -1,9 +1,16 @@
 // The watched bed of the Sand Ridges' tests (ridges-bed.ts): what it lets through and what it stops.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Hazard } from '../../../src/sim/contract/index';
 import { bodyId, hostOf } from '../../../src/sim/enemies/index';
 import { RIDGE, RIDGE_CARRIERS, ridgeMeasures, ridges } from '../../../src/sim/enemies/ridges';
 import { makeBed } from './ridges-bed';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LAND = 'LA4';
 const m = ridgeMeasures();

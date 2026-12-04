@@ -2,13 +2,17 @@
 // mail of Dec 2, 2026, 9:45 PM MT; game-plan/GAME-PLAN-exact-rules.md D6, l.57): the cost, the once-only, what
 // is drawn anew and what is not. And the overflow as the screen needs it (game-plan/SCREENS-run.md l.590): which
 // positions rank, and what the note's amount is made of. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber, settings } from '../../../src/data/index';
 import { checkReplay } from '../../../src/sim/index';
 import type { ChestPlace, SimEvent, State } from '../../../src/sim/index';
 import { landGoldFactor } from '../../../src/sim/field/index';
 import { chestGoldOf, chestOfFive, fiveWithOverflow, noRankChest, overflowChest, waitGuard } from './fixtures';
 import type { ChestRide } from './fixtures';
+import { REAL_RIDE_MS } from '../cards/helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 const FIRST = 1;
 const COUNTS = Object.keys(settings.chest_odds.value as Record<string, number>).map(Number).sort((a, b) => a - b);

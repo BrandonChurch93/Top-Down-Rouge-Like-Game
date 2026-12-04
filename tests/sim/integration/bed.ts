@@ -17,7 +17,7 @@ import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
 import type { MarkFacts } from './marks';
-import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
+import { knightRoom, newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
 import { newPostFacts, newPostWatch, postFaults, postLine, postsAfter, postsBefore } from './posts';
 import type { PostFacts } from './posts';
@@ -885,7 +885,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const zeros: string[] = [];
   const saves: BedSave[] = [];
   const watch = newWatch(sim.state);
-  const ringWatch = newRingWatch();
+  const ringWatch = newRingWatch(knightRoom(data));
   const fillWatch = newFillWatch(sim.state);
   const markWatch = newMarkWatch();
   const solidWatch = newSolidWatch();
