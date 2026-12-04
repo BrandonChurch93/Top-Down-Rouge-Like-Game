@@ -2,7 +2,7 @@
 // the field's row): state.field.bounds (S3), cards.atClear in beginClear (C1), the events propBroken,
 // itemDropped and freezeEnded (R7) and the size of a gem on pickupCollected (R8). Every expected number is
 // read from the data, computed from it, or made by the test itself; none of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { Bounds, SimEvent } from '../../../src/sim/contract/index';
@@ -11,6 +11,10 @@ import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { OPEN_FIELD } from '../../../src/sim/field/solids';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TOUCH = settingNumber('pickup_collect_radius_L');
 const TWO = 1 + 1;

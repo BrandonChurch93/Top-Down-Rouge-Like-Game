@@ -3,6 +3,179 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 32 rev 1 (with SCENE FLIP rev 2): the walls from the bounds and as deep as a window shows, the turn's rev, cuedBodies, Guide arrows, the bar (rule and lift), the Censer, O773, O722 (written Dec 4, 12:25 AM MT by my clock)
+
+THE ORDERS: the lead's mails of Dec 3: 8:33 PM (O722), 10:42 PM and 10:51 PM (the walls), 10:48 PM (BUILD-37,
+points 3 (d) to (g), 4, 5), 10:57 PM (BUILD-38), 11:20 PM (the turn, RULED), 11:30 PM (BUILD-39); the mapper's
+rows of 10:07 PM (O773). Every script, table
+and still is under out/work/scene/ (git ignores it). No file outside src/scenes/level/, tests/scenes/level/
+and this report is touched. src/data/MANIFEST.json is moved by the merge of the data's DV32 952e02c6 alone (the lead's order).
+
+THE WHOLE RUN IN THE WAIT, MEASURED, on a scratch union that is never pushed: 31fc20e5 = trial/t37 8bfbdb14
++ a8312ce7 (the bodies' mend of plan.ts; the tree's blob of src/world/bodies/plan.ts is a8312ce7's, 0695526a)
++ 431b041f (the contract's ticks test) + scene-32 db846186 (which holds scene-flip 95c055dd, DV31 8a1c5e60 and
+DV32 952e02c6). `nice -n 15 npm test`, begun 12:01 AM, ended 12:24 AM MT Dec 4: plan-values ok, tsc exit 0,
+vitest 818 files: 815 passed, 3 failed; tests 12,156 passed, 5 failed, 52 skipped, 1 expected fail, 10 todo;
+1,352 s; exit 1. THE 5 REDS are all in tests/world/rider, the rider painter's tests of the squash, which ask
+a turn that takes time and meet facing_flip_s at 0: double-turn.test.ts l.37 (1), painter.test.ts l.161,
+l.189, l.212 (3), reduce-motion.test.ts l.61 (1). They are RIDER 18's (the three go together); none is in a
+file of the scene's. `nice -n 15 npm run build` on the same tree: exit 0 (paths not relative 0, outside
+addresses 0). The scene's folder on db846186 by itself: 56 files, 370 passed; tsc exit 0.
+THE FIRST WHOLE RUN (scratch 8e081b7f = trial/t37 + 95c055dd, plan.ts mended by hand) DOES NOT STAND (the
+lead, 12:13 AM): 810 files, 806 passed, 4 failed; 12,106 passed, 6 failed (the five above and the contract's
+ticks test l.63, since mended by 431b041f), 52 skipped; 1,411 s. It found the two reds of the union that are
+no fault of the scene's: plan.ts (TS2339 at l.35 and l.41 with all 30 names in the data) and the ticks test.
+
+THE CENSER'S CIRCLE AGAINST THE KNIGHT (the lead's question of 12:14 AM), MEASURED on db846186 (scratch
+out/work/scene/censer/zz-censer.test.ts.txt, CENSER-draw.json; replays/la1-1-none-seed-0.json's inputs through
+createSim and the model): the circle is listed on 39,490 ticks under one id; in the rules it lies on rider.pos
+on all of them; drawn at the shares 0, 0.25, 0.5, 0.75, 1 the circle's item and the knight's are 0 L apart on
+39,417 ticks, and at the share 1 on every tick. The exceptions: (1) the shape's first tick (873): it has no
+last place, 0.067 L apart at the share 0; the lead: no mend in the game. STATED from the effects' dev page
+(flashHere lays a Censer by hand under a fresh id and the still is shown at the share 0): that is the 5.5 to
+6.6 px of its stills. (2) the last 72 ticks (40,291 to 40,362, clock.held cleared): rider.pos stands and
+rider.prev stays a stride (0.0733 L) off: the knight's own picture is off his place between two ticks; sent
+by the lead to the rider's agent.
+
+THE REVS, ONE A COMMIT (branch agent/scene-32):
+- 7ca247eb O773: the props of a lord's fight by the lords' lordProps(fight); no view and no data built a picture.
+- 929365be O722: the model's row of a body writes WorldItem.picture: a regular (Enemy.form regular alone,
+  RULED by the lead 10:33 PM) of the tougher tier, a lord's phase from the second on. NOT DONE:
+  a boss no lord in its stronger form (BossFight.stronger is not on main: after t37 lands).
+- 638084f4 THE WALLS (stand-in, the lead's YES of 10:42 PM): a Long solid along each bound of
+  state.field.bounds, drawn OUTSIDE the inner face, look of the stand-in `level.solid.long` (its text widened
+  in standins.ts and STAND-INS.md; no new id, parts/PARTS.json untouched); the class `gate` by the wall's row
+  (10:51 PM). No camera change. tests/scenes/level/map-walls.test.ts, 6 tests, red first (5 failed);
+  wall-clip.test.ts holds a gate as the wall. When the field lays walls as solids of class `wall` (A's seam on
+  agent/integration, not landed), the stand-in from the bounds is taken out and the row WALL takes over:
+  NOT DONE here, it waits on the field. wall-clip.ts moves to A's table word after A's table is on main
+  (A, 11:03 PM: the clip does not move in this cut).
+- THE TURN'S REV (BUILD-38 as RULED by the lead at 11:20 PM; branch agent/scene-flip, tip 95c055dd, merged
+  here by abd1d218; ba4265b8, this branch's older form of it, is gone in that merge):
+  e701f207 the merge of DV32 952e02c6 (facing_flip_s 0.10 to 0 by a row of the overrides); 4b74725a the rev;
+  95c055dd the model's line of imports from the contract as on main (so it merges clean with trial/t37).
+  1. AN ENEMY'S TURN STAYS: its hold between two turns is the scene's own ENEMY_TURN_HOLD_S / enemyTurnHoldS()
+     (bodies.ts; a PICK, 0.10 s typed, held by two tests to the plan's number in
+     src/data/provenance/settings.json, facing_flip_s.overridden.plan_value). AN OWED LINE OF THE SCENE'S: it
+     goes when the data's pickNumber('enemy_turn_hold_s') is on main (the lead, 11:39 PM: t39). THE TYPED
+     NUMBER IS src/scenes/level/bodies.ts l.109 (`export const ENEMY_TURN_HOLD_S = 0.10;`), read at l.111 by
+     enemyTurnHoldS(); BUILD-40 5 (a): it stands for the one trial t38 and is a fault after it.
+  2. THE RIDER's flip reads facing_flip_s by riderFlipS(); at 0 a turn's turnFrom is the turn itself and no
+     squash is laid; the flip's code stays and runs above 0.
+  3. The dev sheets' spans: devMarkTicks() (dev/demo-state.ts; twice arrival_grace_s, a PICK).
+  4. Tests: flip-none.test.ts (4, the setting mocked to 0), seam-rider.test.ts (the flip by the file's own
+     hand: the plan's number from the provenance), seam-bodies.test.ts. MEASURED: red first on DV32's tree,
+     5 failed of 28; then 28 passed with the row and 28 passed with main's settings laid back.
+  NO ENEMY'S PICTURE CHANGES, MEASURED: replays/la1-1-none-seed-0.json played through the model, every
+  enemy item's facing at every tick: 1,802,331 items, 4,152 bodies, 3,263 turns, sha256
+  28aea1a5732f6574ae5e29f52f18fb4beef890d68ce2a77c42f6d3f58c9d4fb6 on main bced987f (setting 0.1) and on the
+  rev (setting 0): equal (out/work/scene/flip/FACINGS-*.json).
+- 1942feaa and db846186 BUILD-39, point 1 (addendum 016, rule 6): A WALL IS DRAWN AS DEEP AS A WINDOW CAN SHOW
+  PAST ITS FACE, and one stretch more for a shake (kinds.ts mapWallDepths, model.ts mapWalls): the stretch
+  (camera_wall_overscan_L) on the three sides with no strip; the strip's depth (view.base.hudTop times the
+  zoom) and the stretch on the top side; half the surplus in place of the stretch on an axis where the
+  rectangle is larger than the map. The depth reads the view's size, strip and zoom, never its place: the
+  wall does not change as the camera moves. A PICK: the surplus is read on the WINDOW for the three sides
+  (today's hold) and on the HUD-clear rectangle with the strip for the top side (the ordered hold), so that
+  nothing is void under either camera. STATED from the code: the top wall is the strip and two stretches
+  deep, the other three two stretches (as before) where the window is not larger than the map.
+  tests/scenes/level/map-walls.test.ts: 8 tests. Red first: the test of the hold under the strip (every
+  judged window under its composed strip, at no zoom and at boss_camera_max_zoom_out, three places along the
+  top wall: "expected 3 to be greater than or equal to 4.09375"). The test of a window larger than the map
+  was GREEN before the change (the upright phone on the Bridge shows 2.25 L past each rail, under the old
+  3.0 L): it is a guard, no red.
+  1942feaa DOES NOT COMPILE (a quote inside a string of standins.ts, pushed in one chain with the commit: my
+  fault); db846186 mends it two minutes later. Never hand in 1942feaa.
+  NOT DONE: the proof asked for the walls' trial (per window, the top wall at the hold on LA1.6 and LA1.5,
+  nothing void in the strip's depth): it waits on the camera's hold in the sim; no still was made of it.
+- 760ae787 cuedBodies(): on SceneModel and LevelView, the ids of the elites whose COMING cue the pictures of
+  the last tick() list, filled at tick() as G asked (the app lays its markers before the draw). list() draws
+  the coming cue of exactly those. tests/scenes/level/cued.test.ts, 3 tests, red first (3 failed).
+- da424309 BUILD-37 3 (f): setGuideArrows(on) on the model and the view; on until called; off: no going cue
+  and no coming cue is listed and cuedBodies() names nobody; it stands through reset().
+  tests/scenes/level/guide-arrows.test.ts, 4 tests, red first (4 failed). THE ANSWER TO (f): NO, the two cues
+  did not read the setting before this rev (the scene had no word to hear it by). The app has to call it
+  with core.store.guideArrows(): G's.
+- 396f2833 BUILD-37 5, THE RULE: no small bar over a body whose health the large bar at the top shows
+  (barAtTopShows: the bodies of the fight that stands, enemyIds, else enemyId). An elite and a named elite
+  keep theirs. The damage figure over a giant and a boss starts at the same height as before.
+  tests/scenes/level/bar-top.test.ts, 5 tests, red first (3 failed).
+- 1893f54f BUILD-37 4, THE CENSER: no code moved. The scene's item of the Censer's shape is sized to the
+  circle that hits (item.size = the shape's r) at every rank of w_censer_radius_L, the evolved one and one
+  past it; held now by a test in weapon-shapes.test.ts. The painter scales his smoke by item.size.
+- 8c5ed66a BUILD-37 5, ONE NUMBER A BODY: the health mark over a painted body lies one fill-height above the
+  body's own top (src/world/bodies/top.ts, bodyTopL: the highest drawn top over all its poses), the same in
+  every pose; a painted body that says no top keeps the class's drawn length. seam-marks.test.ts: 9 tests
+  (the control: three went red by the code before the expected values were read from bodyTopL).
+  MEASURED on the demo state (out/work/scene/b37/TOPS-demo.txt), the lift of the mark's middle in L, was to now:
+      Boar Raider elite 1.561 to 1.887; Gargoyle Hound elite 1.561 to 1.409; Ironclad Captain 1.561 to 2.332;
+      Giant Boar Raider 2.144 to 3.059; Siege Breaker Ogre 2.144 to 3.755 (the last two bear no bar when the
+      top shows them; the number serves their damage figure).
+  NOT IN IT: the elite's rim by code (bodyTopOf needs the sink; the model has none): the rim's few px stand
+  inside the fill-height of clear air.
+
+BUILD-37 3 (d), THE STILL OF STEP 21158: UNKNOWN BY MEASUREMENT. The painter's still was made on his
+never-pushed scratch 3e3a1681 from `node bots/run.mjs --level LA1.1 --seeds 1 --rider none` (41,522 steps).
+MEASURED today: the same command gives 41,072 steps (out/work/bots/LA1.1/none/seed-0.json), so that step is
+not the same tick. STATED from his picture and the code: the clock stands at 05:00 with no boss bar, two dim
+squares lie exactly over the two gold coming cues and one opaque square stands at the left with no cue. The
+squares follow the bodies' x, which is the standing marker's way (guideMarkers: a living elite off the ground
+shown); a withdrawal's square is held where he left. Today (O717 on main: the square ends at eliteReturned)
+only the standing marker can stand beside a coming cue, and cuedBodies() is what takes it away.
+
+THE STILLS, each looked at (the built page of 8c5ed66a, the wide window, the bots' ride LA1.1 rider none
+seed 0 of 41,072 steps; `node out/work/scene/b37/find.mjs wide out/work/bots/LA1.1/none/seed-0.json
+out/work/scene/b37/ride`, exit 0, no page error; whole pictures 1920 by 1080 of about 5.1 MB, the halves
+`-half.png` of about 1.2 MB beside them). The app of this build does not read cuedBodies yet (G's).
+- (e) going-step18350-tick18090 (the warning of the Giant Boar Raider, 90 ticks of its 180 left): BOTH MARKS
+  OF ONE BODY. The going Captain stands by a chest low in the ring with the scene's gold double chevron under
+  him, pointing down; the app's dim square with its small arrow stands on the bottom border about 1.5 body
+  lengths to his left. going-step18395-tick18135 (45 left): his head alone shows at the bottom border, about
+  200 px of 1430 to the RIGHT of the app's square, which has not moved (the view went on with the knight).
+  going-step18428-tick18168 (12 left): he is gone, the square alone stands. FAULT SEEN: the two marks are
+  never at one place, and the square does not stand where he leaves.
+  MY PICK for (e): the coming's rule, mirrored: while the scene lists a body's going cue the app lays no
+  square of that body; when the scene lists it no more, the app's square stands to the warning's end. The
+  scene would name the goings in cuedBodies() too (one list; not built: at your word).
+- (g) captain-coming-step20397-tick19993: THREE MARKS IN ONE STACK over the Captain coming up through the
+  bottom border after the Giant's fight: his head at the border, the app's dim square on it, his red health
+  bar above the square, and the scene's gold double chevron above the bar. A second dim square stands at the
+  top, under the HUD's row, with no body in sight. The Giant stands at the knight in a red lane.
+  captain-coming-step5544-tick5424 (01:30, the Captain's first coming, top right): the app's square and the
+  scene's gold chevron right under it, at the right border below the pause button; no body in sight yet.
+- THE BAR: giant-no-bar-step18909-tick18649: the Giant Boar Raider in his ring beside the knight, hurt
+  (1,408 of 1,760), NO small bar over him, the large bar at the top shows it; a figure 378 stands well above
+  him. elite-bar-step12198-tick11998: a Boar Raider elite, hurt, his red bar over him; FAULT SEEN: the bar
+  stands about half a body length of air over his head (the number is his wind-up's top, the highest of his
+  poses, and he stands); a Captain low at the left bears his bar the same way. named-bar-step10437-tick10257:
+  the Captain striking, his bar above his raised blade.
+
+THE WALLS, MEASURED before (out/work/scene/walls/): WALLS-la1.json: bounds on LA1.3, 1.6, 1.9 (-18 to 18
+both ways) and LA1.5, 1.8 (y -11 to 11), none on the other five; WALLS-la1-6-ride.json (a ride of LA1.6,
+46,422 steps, clear): the knight 0 ticks past a bound; 287 bodies of 3,645 went with their centre past one.
+Stills looked at: walls-phoneSideways-LA1.6-tick13497-half.png (a flat pale grey band along the top, mostly
+behind the HUD strip, and down the left with a dark rim line, the corner filled, no void, no parapet
+picture; the knight still behind the name plate) and walls-wide-LA1.5-small.png (the Bridge's lower rail a
+flat grey band across the bottom, the knight against it, no void). The LA1.3 corner still FAILED: not cited.
+
+HUD FIGURES ON 36e6bd11 (out/work/scene/hudfig-36e6bd11/), MEASURED before: wide 21 of 695 figures touched
+the HUD, iPad 4 of 341, upright phone 8 of 1,469, sideways phone 92 of 1,231.
+
+PICKS NEW IN THIS REV (each marked in the code): MAP_WALL_IDS (a bound has no id: under zero) and
+mapWallDepthL and mapWallDepths (kinds.ts); the gate by the wall's row (table.ts); the cue's distance test
+taken at the tick (model.ts); ENEMY_TURN_HOLD_S (bodies.ts) and devMarkTicks (dev/demo-state.ts);
+barAtTopShows (kinds.ts). The picks' list counts 99 lines of the scene's (`node tools/picks.mjs`, then
+`rg -c` on the scene's paths; work/PICKS.md put back, not committed); 91 before. O722's form regular is RULED now, a pick no more.
+
+ASKS: (1) two optional lines in src/contracts/level-scene.ts, the lead's or A's: `cuedBodies?(): readonly
+number[]` and `setGuideArrows?(on: boolean): void`; G reaches them by an optional interface of his own until
+then. (2) The rider's painter: with the row his five tests of the squash are red (tests/world/rider:
+double-turn l.37, painter l.161, l.189, l.212, reduce-motion l.61); they are RIDER 18's.
+
+NOT DONE: O825 (the rides of LA2.10, 3.10, 4.10 never reached a lord; STATED: a lord's live boltLine is
+listed as ground and as a shot, model.ts hazard(); it needs a made state); O781's leftovers; O869; the
+going in cuedBodies (at your word); the wall as a solid of class `wall` (waits on the field).
+
 ## SCENE 31 rev 1: hudTop by the bar's kind, figures under the HUD, a Runner's and a lord's ring, the wind still, O850 (written Dec 3, 10:23 PM MT by my clock)
 
 THE ORDER: the lead, 8:49 PM MT (after O845 measure 1), with the 8:06 PM list (the wind still, O850) and BUILD-24's

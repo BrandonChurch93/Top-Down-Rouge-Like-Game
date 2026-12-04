@@ -45,6 +45,9 @@ function measure(r: CheckRow, n: number): number {
   return settled(fx, cooldown(r), liftMarks);
 }
 
+/** A long count of the fixture takes seconds of the machine, not of the game: these tests' own time limit, in milliseconds. */
+const LIMIT = 60_000;
+
 describe('the Plague Mire against the plan\'s check (check_weapons.py)', () => {
   it('the check holds its five ranks and its evolved row', () => {
     expect(rows.length).toBe(settingNumber('rank_cap') + 1);
@@ -62,7 +65,7 @@ describe('the Plague Mire against the plan\'s check (check_weapons.py)', () => {
       });
       it(`${r.label}: a crowd takes the Crowd column, ${r.crowd}`, () => {
         expect(crowdReads(r, (n) => measure(r, n)).off).toBeLessThanOrEqual(checkTolerance());
-      });
+      }, LIMIT);
     } else {
       it(`${r.label}: a still target takes what the rule's settings give, over the One target column, ${r.one} (a fault of the plan: the check counts no overlap of two casts' pools)`, () => {
         expect(measure(r, 1)).toBeCloseTo(ruleOne(fx, r));
@@ -74,7 +77,7 @@ describe('the Plague Mire against the plan\'s check (check_weapons.py)', () => {
         const over = ruleOne(fx, r) / r.one;
         const { read } = crowdReads(r, (n) => measure(r, n));
         expect(Math.abs(read / over - r.crowd) / r.crowd).toBeLessThanOrEqual(checkTolerance());
-      });
+      }, LIMIT);
     }
   }
 });

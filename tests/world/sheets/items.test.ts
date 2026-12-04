@@ -6,9 +6,19 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { ITEMS, ROOT, buildItems, checkItems, isolate, readRecipe, webpSize, writeItems } from '../../../pipeline/art/items.mjs';
 import { mine } from '../../../pipeline/art/pack.mjs';
+
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
 
 type Item = { id: string; kind: string; original: string; from: string; sha256: string; box: [number, number, number, number] | null; join: number | null; status: string };
 type Sheet = { file: string; width: number; height: number; bytes: number; sha256: string };
@@ -48,6 +58,31 @@ describe('the item icons: the recipe', () => {
     expect(ids('evolved icon')).toEqual(Object.values(weapons.weapons).map((w) => w.armoury['Evolved ID']).sort());
     expect(ids('fused icon')).toEqual(Object.keys(weapons.fusions).sort());
     expect(ids('relic icon')).toEqual(Object.keys(relics.items).sort());
+    // the red control: the same reading, as a list of what is off, finds a renamed id, a dropped one and one of the wrong kind
+    const own: Record<string, string[]> = {
+      'weapon icon': Object.keys(weapons.weapons),
+      'evolved icon': Object.values(weapons.weapons).map((w) => w.armoury['Evolved ID']),
+      'fused icon': Object.keys(weapons.fusions),
+      'relic icon': Object.keys(relics.items),
+    };
+    const off = (items: { id: string; kind: string }[]) => {
+      const out: string[] = [];
+      for (const [kind, want] of Object.entries(own)) {
+        const have = items.filter((i) => i.kind === kind).map((i) => i.id);
+        for (const id of want) if (!have.includes(id)) out.push(`${kind}: the data's ${id} has no icon`);
+        for (const id of have) if (!want.includes(id)) out.push(`${kind}: ${id} is no id of the data`);
+      }
+      return out;
+    };
+    const plain = recipe.items.map((i) => ({ id: i.id, kind: i.kind }));
+    expect(off(plain)).toEqual([]);
+    const first = plain[0];
+    const renamed = plain.map((i, n) => (n === 0 ? { ...i, id: `${i.id}-renamed` } : i));
+    expect(off(renamed)).toEqual([`${first.kind}: the data's ${first.id} has no icon`, `${first.kind}: ${first.id}-renamed is no id of the data`]);
+    expect(off(plain.slice(1))).toEqual([`${first.kind}: the data's ${first.id} has no icon`]);
+    const relic = plain.find((i) => i.kind === 'relic icon')!;
+    const moved = plain.map((i) => (i === relic ? { ...i, kind: 'fused icon' } : i));
+    expect(off(moved)).toEqual([`fused icon: ${relic.id} is no id of the data`, `relic icon: the data's ${relic.id} has no icon`]);
     // and pack.json names each id's file, width and height
     for (const i of recipe.items) {
       const sheet = pack.sheets[pack.frames[`${i.id}/whole`].sheet];

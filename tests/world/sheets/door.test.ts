@@ -10,6 +10,16 @@ import { ROOT, mine } from '../../../pipeline/art/pack.mjs';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { FLAG as SCENE_FLAG } from '../../../src/scenes/level/kinds';
 
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe('the door of the painted world', () => {

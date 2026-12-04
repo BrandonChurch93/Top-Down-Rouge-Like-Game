@@ -2,6 +2,119 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A for T38, on the landed main: the quick list on the merge, and BUILD-41B 3. Dec 4, 2026, 1:24 AM MT
+- THE MERGE: agent/signs-a 69144c21b02669e51a121ea3c703996e2adfd402 = 8792dbd9 merged with the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37; e1805048) and with the takeoff's move 0b7eac86 and the report (never rebased). Over main it changes five files: src/sim/boss/skylord-la4.ts, src/sim/boss/warlord-la5.ts, their two tests and this report; none that the landing made anew (STATED: git diff --name-only origin/main).
+- QUICK LIST ON THE LANDED MERGE 69144c21 (MEASURED 1:21 to 1:24 AM MT Dec 4, niced, nothing beside it): tsc clean; tests/sim/boss + tests/sound exit 0, 163 files of 163; 2,804 tests passed, 0 failed, 10 skipped, 8 todo.
+- THE WHOLE RUN is the one on the scratch union with trial/t37 (WHOLE RUN 2 of the section below, 5c8af135: 807 files of 807; 12,107 passed, 1 expected fail, 52 skipped, 9 todo; build 0; mathcheck 0), by the lead's rule of 11:29 PM MT. NOT MEASURED: a whole run on the landed merge itself.
+- The sha handed in holds this section over 69144c21: a commit of this file alone.
+
+### THE CARDS: BUILD-41B 3 of the manager (the lead, 1:12 AM MT), WHERE AN M1 LINE ENDS
+- RULED: the pick STANDS. Thorn Stakes' stake (LA2) and Acid Backwash's pool (LA3, marksman-la3.ts, THE POOL'S PLACE) stand whole inside the ring, the edge at the wall (boss-cards/LA3-blighted-mire.md l.60, l.61; ENEMIES-bosses.md l.336, l.154, l.315: the line reaches the wall and the thing stands at its end, inside). NO NUMBER IS MOVED.
+- PLAY REVIEW: Acid Backwash joins the signatures that most need play review. By the manager's sums (STATED, not run by me) the opening is narrow: the landing spot lies 1.00 L in and the pool reaches 1.20 L in, so the wake's landing end goes at most 0.20 L into the pool.
+- The PICK mark at its line will say RULED BUILD-41B 3 with the cards' next sha (a comment alone; marksman-la3.ts and marksman-la2.ts are not on main: they ride J2's hook).
+
+## SIGNS A for T38, the hand-in: the takeoff's move, the cards on J2's doors, the two runs. Dec 4, 2026, 12:55 AM MT
+Branch agent/signs-a. It holds the section below (7 (d), 9 (b)) and the takeoff's move; no card of the Marksman's or the Bombardier's.
+
+WHOLE RUN 1 (MEASURED 11:32 to 11:55 PM MT Dec 3, niced, alone) on the SCRATCH UNION 261302fc5200f8125ba358ecd28e4aa2ffd45f4c = agent/signs-a 8792dbd9 merged with trial/t37 8bfbdb14 (never pushed, never handed in; the lead's rule of 11:29 PM MT): npm test exit 0, 807 files of 807; 12,105 tests passed, 1 expected fail, 52 skipped, 9 todo. npm run build exit 0. npm run mathcheck exit 0.
+WHOLE RUN 2 (MEASURED 12:10 to 12:33 AM MT Dec 4, niced, alone) on the SCRATCH UNION 5c8af13594bd03cc5e28a9e4fd0e3e0060d2a762 = the first union merged with the takeoff's move 0b7eac86 (never pushed): npm test exit 0, 807 files of 807; 12,107 tests passed, 1 expected fail, 52 skipped, 9 todo. npm run build exit 0. npm run mathcheck exit 0.
+QUICK LIST on the landed merge: in the section added over this one at the landing mail (the lead's rule of 11:29 PM MT).
+
+CORRECTION to the section below (7 (d)): the mutants by hand were 8, not 9; 8 of 8 caught. "The lines not cleared" LIVED first and was caught after one line more in the test, before the tests were pushed.
+
+### THE TAKEOFF'S MOVE (J, 10:21 PM MT: once cardOf in stoodFor, agent/boss-37 89a39c5d, is on main; it is in trial/t37, MEASURED by merge-base)
+- 1081ab8f the tests alone (MEASURED 11:55 PM MT on the scratch union: 18 failed, 8 passed); 0b7eac86 the mend in src/sim/boss/skylord-la4.ts (MEASURED: 26 of 26; tsc clean; tests/sim/boss + tests/sound 163 files, 2,804 pass, 0 fail, 10 skipped, 8 todo, 11:58 PM MT).
+- What moved: the takeoff answers the joint `last` 'call', `next` 'recovery' (it was `next` 'rest'), and stands IN THE PLACE of the Rookery Call's kit recovery (`instead: true`); the role then sets him in the air and rests. LA4-scorched-wastes.md l.124 and l.128.
+- So the Cry's recovery is said once, on the tick the takeoff's tell begins (B183 is keyed `enemy_la4_great_roc|Rookery Call|recovery`), and not before it: MEASURED by a test through the frame's own sender.
+- 9 (b) with it: he stands on the ground through the whole takeoff and the Stall (air 'ground'), and is in flight from its end; the takeoff still moves him nowhere (the test of e47dd7de stands, 26 of 26).
+- Mutants by hand: 4 of 4 caught (MEASURED 11:59 PM MT).
+- RED ALONE on a tree without 89a39c5d (the role has no joint `call` to `recovery` for a card there). agent/signs-a-takeoff 0b7eac8627adef6318ef3600a559279a25b6946a was the backup of it (no data rev, no trial merge).
+
+### THE CARDS ON J2'S DOORS (not on agent/signs-a; J2 hands them, card by card, with the two table tests)
+| Branch | Sha | What | MEASURED |
+|---|---|---|---|
+| agent/signs-a-told | 0b2422acf18c6f98381a683fb26a0c7a193f4958 | Thorn Stakes on `ended` (A7), over J2's ceb68fe5: 245be611 the red test alone (1 red of 20), 0b2422ac the mend: at `ended` every standing stake is lowered through the field, the tether dropped, nothing reserved or earned left. In J2's agent/boss-2 (1ec33d4a), for hook 3. | 12:08 to 12:10 AM MT: marksman-la2 21 of 21; tsc clean; 6 hand mutants of 6; tests/sim/boss + tests/sound 166 files, 165 pass; 2,999 pass, 1 red (beats.test.ts: runner-la2.ts names B643; red on ceb68fe5 alone, 26 of 27: the data that keys B643 rides trial/t37) |
+| agent/signs-a-told | b426a124e1a32d289e4ee363e2afd861dc18c018 | A comment alone over it: False Moorings' head no longer says it waits for `lays`. | 12:54 AM MT: bombardier-la3 20 of 20; tsc clean |
+| agent/signs-a-cards-dv31 | 43f61ff022febe4775f0e0401eb311a3b0601420 | BACKUP, RED ALONE (tsc: it reads DV31's twelve names, which are not on main; it holds NO data rev): J2's cbf08812 (`travels` as a list, merged over 75e85315, which stood on J2's 06dc9c08) and the four cards below on J2's doors. Not handed in; the hand-in follows DV31 onto main (t39's, J2 12:57 AM MT). | 1:02 to 1:05 AM MT over my scratch stand-in of the twelve names (never committed): tsc clean; tests/sim/boss + tests/sound 171 files, 168 pass; 3,140 pass, 13 red, 10 skipped, 9 todo. The 13: beats.test.ts B643 (as above), roles-table.test.ts 6 and roles-wired.test.ts 6 (the four files are handed by no role until J2's hook) |
+DV31's twelve names on origin/agent/data-views 4fc5848f are equal to my stand-in's, 12 of 12 (MEASURED 12:34 AM MT).
+
+The four, each red first where the door changed what the card does:
+- Sun-Mirror Flank (marksman-la4.ts; LA4-scorched-wastes.md l.69 to l.75), NEW. 23 tests; 16 generic mutants of 16 and the hand mutants caught (five lived first, each mended by a test or by taking the dead line out; one left equal but at the hair: `>` for `>=` at exactly sunarcher.flank_range_L). On `ended`: the mirrors are raised ONCE and lowered at his death (4 red of 23, then 23 of 23; of 8 hand mutants 7 caught, the one that lived was a dead line, taken out). B170 by one sayBeat at the Flank's tell; B171 is keyed by the data to that same tell (the sound, 11:33 PM MT, STATED), no second call; B172 by sayMoment.
+- Chain Blast (bombardier-la4.ts; l.98) on `staggersInStand`: a husk's burst that catches him while he stands in the kit's stun (the card's own case, l.101: one keg lights the Skitterer under him and catches him too) takes the share again and he stands open dungroller.overturn_open_s from the burst, never shorter than the stand he stood in (l.100 "overriding the kit's 1.5 s self-blast stun"). 2 red of 22, then 22 of 22; 7 hand mutants of 7.
+- Ice-Spike Box-In (bombardier-la5.ts; LA5-frostpeak-pass.md l.79) on `ended`: the clusters are lowered and a box-in not yet given is dropped. 2 red of 21, then 21 of 21; 6 hand mutants (one lived: a guard of a cluster with no solid; the guard is gone).
+- Wall-Shatter Ricochet (marksman-la5.ts; l.53) on `Ground.shared` and `groundLaid`: the pair is one cast by the role's word; each shard has its hazard and clock from the role. The card's own search of its hazards and its write of `group` are gone. 17 of 17; 12 generic mutants of 12; 9 hand mutants (one lived, mended by a test line; one equal: which pair is the one just handed).
+- The same on `Ground.travels` as a list (J2's cbf08812, built on my ask of 12:30 AM MT): each shard flies its own line as a shot by the role's word, and the file writes NOTHING on a hazard. d39b779f the red tests alone (2 red of 18), 625db5ba the mend, 43f61ff0 one test more (MEASURED 12:59 AM to 1:02 AM MT: 19 of 19; tsc clean; 9 hand mutants of 9; generic 11 of 12 first: "a line in its tell reaches nobody" LIVED once the lines' shapes were the role's, and is caught by the test of 43f61ff0, he on the wall impact itself).
+
+PICKS (in the files, each with its line):
+- A Rise again (ENEMIES-bosses.md l.1263, D17: "a revive clears every shot and mark ... and restarts the boss's loop"; it names no solid): Thorn Stakes' stakes and Ice-Spike Box-In's clusters are lowered at a Rise again as at his death (things of one attack, with a life of their own); Sun-Mirror Flank's mirrors stand through it (they "stand" for the fight, l.70). To undo, each: act on `why` 'died' alone, or lower on 'rose' too.
+- Sun-Mirror Flank: the axis the mirrors stand on; the line the 45 degrees are taken from; a mirror's reach; its solid as a capsule; which face (the nearer, of two as near the first); the middle of the face; no gold face turned toward him: the kit's own third shot; the shaded side; flank range middle to middle; the way round the slate back is not asked. The mirrors' `until` is the last whole number there is (as the Breaker's stand of land 7: no number of the game).
+- `drops` (J2's door, d9995b5b) is NOT used: a rider on the shaded flank staggers him, and the role's stagger clears the lines not yet live by the plan's own rule (ENEMIES-bosses.md l.161); in the Burst's tell and strike `staggers` is asked on every tick (STATED: marksman.ts, move).
+
+WAITS (J2's; the list of ways asked at 12:30 AM MT is built, above):
+- In the kit's own opening and in a beat neither `staggers` nor `staggersInStand` is asked: a husk's burst that catches him only then takes no share.
+
+### OWED OF SOUND (nothing built)
+- B093 (the sound, 11:33 PM MT; agent/sound 3e1b7828, WIP for t38): to be keyed as the Sporemother's own beat; then Backdraft Bloom says it by `sayMoment(ctx, body, 'B093')` in bombardier-la2.ts on the tick the last ring's strike begins, where that ring carries the second rim. Not built: beats.test.ts is red on a moment the data does not hold, so the call follows the data onto main.
+
+## SIGNS A for T38: BUILD-37 7 (d) and 9 (b), the cards on the hook, three cards more (local). Dec 3, 2026, 11:24 PM MT
+Branch agent/signs-a. WHOLE RUN: see the line added under this head after the landed main is merged (rule 5 of the lead's 10:28 PM mail).
+
+### BUILD-37 7 (d), THE MAMMOTH'S RATTLE (the manager, 10:45 PM MT; HIS RULING, built red first)
+- The first part stands as built (the beat missed is the next crew beat, the next loop's first after a loop's last; once a loop by the loop the rattle fell in): no change.
+- THE SECOND IS TURNED: the beat a silenced crew misses now PASSES, as a silent beat. 20cb885a the two tests alone, red (MEASURED 11:10 PM MT: 2 failed, 23 passed); 3290c470 the mend in src/sim/boss/warlord-la5.ts (MEASURED 11:14 PM MT: 25 of 25; tsc clean; tests/sim/boss and tests/sound 154 files, 2,735 pass, 0 fail, 11:17 PM MT).
+- What a silent beat is: a beat of its own name (`PLATFORM_CREW_SILENT`, not the card's), no mark, the Bolt line's time as its tell (the first loop's longer tell with it, as a thrown beat), one step of strike, the crew's recovery; so no Bolt line, no throw said (B236 is keyed to the card's name), no rattle window (`hit` reads the card's name), and the loop is tick for tick the loop of a Mammoth never rattled (MEASURED by the test, both forms).
+- PICK (the ruling's "the loop keeps its length"; LA5-frostpeak-pass.md l.137 names the window, not the throw's tick): as long TO THE TICK as a thrown beat, whose least strike is one step; written as the whole thousandths of a second in a step (a step is not a whole thousandth at sim_step_hz, and 1 / stepHz rounds up to two steps: MEASURED, a mutant of the test).
+- Mutants by hand (MEASURED 11:15 PM MT), 8 of 8 caught (CORRECTED Dec 4: this line said 9 of 9): the silent name as the card's; strike 0; strike 1 / stepHz; tell 0; recovery 0; the old answer (no beat); the silence not cleared; the lines not cleared.
+- O52's second row of the T37 table (the missed beat's window does not pass, 18f341bb) is overturned by this.
+
+### BUILD-37 9 (b), THE GREAT ROC and a map's wall: the takeoff's line
+- NO: the takeoff (src/sim/boss/skylord-la4.ts) cannot set him past a wall. It moves him nowhere: its beat names no place (no `under`, no `guardsTo`, not `instead`), and the file never writes his place. MEASURED (e47dd7de, tests/sim/boss/skylord-la4.test.ts, 24 of 24, 11:23 PM MT): through the role his middle stands tick for tick where the cry left it through the whole takeoff and the Stall, a wall of the map a hair beyond his body or none, bucked or whole.
+- The cone's root (his chest) is on a bearing with greatroc.gust_clear_L clear of the first wall, a map's wall among them (STATED: chestAt, toFirstWall; MEASURED by the test of T35 at l.257).
+- Where he stands when the cry ends, and where he hangs aloft, is the role's: src/sim/boss/skylord.ts, OWNER J2.
+- Not yet done (J, 10:21 PM MT): the takeoff moves to the joint `last` call, `next` recovery once cardOf in stoodFor (agent/boss-37 89a39c5d) is on main.
+
+### The cards on J2's hook (not on agent/signs-a; J2 hands them)
+| Branch | Sha | What | Label |
+|---|---|---|---|
+| agent/signs-a-cards | 8b9546f53021fbaa75f97e78151c7aa15a240cfb | main 36e6bd11 + the four cards; one tsc stop mended (a reader of Hazard.shape takes AnyShape) | MEASURED tsc clean, 10:32 PM MT |
+| agent/signs-a-told | cb15fb010c109489aced6ad87a4f3ba0cdf0642e | J2's 030d306a + `told: true` on the acid pool and the bloom's cloud; six tests turned; owed.json by the sound's own tool (B094 falls) | MEASURED 11:05 to 11:09 PM MT: tests/sim/boss + owed.test.ts 158 files, 2,909 pass; 2 red that are red on 030d306a itself (beats.test.ts B643 of runner-la2.ts; marksman-la8.test.ts l.499) |
+| agent/signs-a-told | 09d35ac88aba9cdbe96f1c921a26eb2b57c4843d | J2's c0ea47e6 (fast-forwarded) + `lands: true` on the pool's ring (J2's ask of 11:16 PM MT): the fan's lock counts the ring in its one check | MEASURED 11:18 to 11:22 PM MT: marksman-la3.test.ts 11 red before, 25 of 25 after; tests/sim/boss + tests/sound 166 files, 2,991 pass, 1 red (beats.test.ts B643, red on c0ea47e6 itself) |
+agent/signs-a-told is a branch over J2's tree, made for J2's ask; it is not merged into a branch of mine that is handed in.
+
+### Three cards more, LOCAL (never pushed: they read DV31's twelve names, which are not on main)
+| Card | File | Sha (local) | MEASURED |
+|---|---|---|---|
+| Ice-Spike Box-In (LA5) | bombardier-la5.ts | 319943db | 19 tests pass, mutants caught |
+| Chain Blast (LA4) | bombardier-la4.ts | 53a1128d | 20 tests pass, tsc clean, 11 generic mutants of 11 and the hand mutants caught |
+| Wall-Shatter Ricochet (LA5) | marksman-la5.ts | d935889c | 17 tests pass, tsc clean, 13 generic mutants (3 lived, mended by tests or removal), hand mutants caught |
+They run over a scratch stand-in of the data's twelve names (never committed). When DV31 is on main: the stand-in dropped, the three commits picked onto a branch of main alone, tests, sha to J2 and the lead.
+PICKS (in the files, with the card's line). Chain Blast: the husk's hold is its stunUntil; a husk caught again keeps its clock; a ring taken off kills the helper with no pop; a husk the knight fells still bursts. Wall-Shatter Ricochet: an arrow that hit the knight strikes no wall; a spent shard flies no more; a shard is not stopped by the boss.
+WAITS (asked of J2 for after hook 2): Ground with marks that share one hit (`group`) and a mark that flies its line (the Ricochet writes `group` and `shape` on its own hazards meanwhile); `staggers` asked during the kit's own blasted stand (a husk's burst under him then cannot flip him).
+STILL TO BUILD: Sun-Mirror Flank (marksman-la4.ts). `ended` and `drops` (J2's doors after hook 2).
+
+## SIGNS A, after the hand-in: the one number MEASURED (4.24 L, not 4.25), cards rev 2. Dec 3, 2026, 10:27 PM MT
+Report alone; the code handed in for T37 is 727547d6 (head 0dede66c) and is not changed.
+
+THE ONE NUMBER, CORRECTED: 4.24 L (4.2379), not 4.25. MEASURED 10:26 to 10:27 PM MT on agent/signs-a-cards 2cfad3b8 by
+a scratch sweep through the role's maker (never committed; 81 fights, the last bulb landed 3.90 to 4.70 L
+from her middle in steps of 0.01 L, the rider beyond the cloud on her line, she standing still, first loop):
+earned at every distance to 4.23 L, at none from 4.24 L on. In each fight: cloud's end 192 ticks after
+impact, the ball live 163 after impact (both with the first loop's 12), 29 ticks beside a live cloud, the
+lane 7.000 L, its travel 132 ticks. My arithmetic below took 131: the role's ticks round 2.1875 s (131.25
+ticks) up. So the front is 7 x 29 / 132 = 1.538 L and 0.8 + 1.538 + 1.9 = 4.238 L.
+
+CARDS REV 2 (mailed to J2 and the lead, 10:26 PM MT): agent/signs-a-cards
+2cfad3b80169a008094a13844c0fc5a265f8391f = main 36e6bd11 and the eight files, nothing else (MEASURED: 8 A in
+git diff --name-status origin/main). agent/signs-a-mb f7e1326b holds main merged and the same four.
+MEASURED on 2cfad3b8 (10:25 PM MT, tests/sim/boss and tests/sound/owed.test.ts, not a whole run): tsc clean;
+150 files, 148 pass; 2,739 tests pass, 11 fail, 10 skipped, 9 todo; the 11 are roles-table.test.ts 6 and
+roles-wired.test.ts 5, until J2's hook.
+FACT 5 (MEASURED): over the landed main 5 tests of the Marksman's two cards were red: they read a line's end
+off the hazard's told shape, and the told lane (role.ts, laneTold) now ends half a width short of the wall.
+Fixed in the two tests alone (they read the shot's own line); no card's source changed.
+The Roc's takeoff: J's cardOf in stoodFor is on agent/boss-37 89a39c5d (J, 10:21 PM MT, STATED); the takeoff
+moves when that is on main.
+
 ## SIGNS A for T37: O678, O52, O677's rides, O820, and four of the eight new cards. Dec 3, 2026, 10:19 PM MT
 Branch agent/signs-a, head this commit (the code is 727547d6), which holds main 36e6bd11 (T36's landing) merged (c8eb1f39), never rebased.
 The cards are on their own branches (below): no file of the Marksman's or the Bombardier's is on agent/signs-a.
@@ -77,7 +190,7 @@ PICKS (each at its line in the file, with the card's line):
   rest 46 and the Roll's tell 60 leave the ball 29 ticks, about 1.55 L of travel: earnable only when the
   last bulb lands near her, not from the wall with the knight mid-ring. Nothing changed for it: THE CARD
   BINDS (the lead, 9:56 PM MT; l.87, l.89).
-  THE ONE NUMBER (the lead's ask): the last ring's middle may lie at most 4.25 L from her middle at the
+  THE ONE NUMBER (the lead's ask; CORRECTED above to 4.24 L, measured): the last ring's middle may lie at most 4.25 L from her middle at the
   Roll's lock, on the Roll's own line, for the opening still to be earned. COMPUTED from the data's names
   (the ticks are the measured ones above; no ride of it: NOT RIDDEN):
     cloud's end = impact + sporemother.cloud_life_s 3.0 s = 180 ticks at sim_step_hz 60;

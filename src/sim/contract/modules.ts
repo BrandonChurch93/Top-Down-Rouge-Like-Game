@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
+import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -309,6 +309,11 @@ export interface RiderModule {
    * he has none. One pure function of the state: it writes nothing, draws no random number and tells no
    * event. Optional: a rider that has none is read guarded, `ctx.modules.rider.wayOut?.(...)`, and a hand
    * that gets `undefined` goes on as it did before the call was there.
+   * PICK (the lead's, of Dec 3, 2026, 10:48 PM MT; game-plan/boss-cards/LA7-gloaming-glade.md l.82, which
+   * says nothing of an attack begun while he is carried: the reading is null): while `state.rider.carry`
+   * stands the answer is null. No way out is answered for a knight who is carried, so no strike is formed on
+   * him; the asker asks again when the carry has ended. To undo: answer for a knight at `carry.to` whose
+   * travel starts at `carry.at`.
    */
   wayOut?(state: State, ctx: Ctx, laid: readonly LaidShape[]): WayOut | null;
   /**
@@ -319,6 +324,36 @@ export interface RiderModule {
    * count. It takes no ctx (B's signature). Optional, read guarded as `wayOut`.
    */
   tellWayOut?(state: State, outcome: WayOutOutcome): void;
+  /**
+   * Contract 4, THE DOOR THAT MOVES THE KNIGHT (OWED O885; types.ts, RiderCarry and Rider.carry;
+   * game-plan/boss-cards/LA7-gloaming-glade.md l.82, l.84), the probe: true when the rider would take this
+   * ask. It answers only what is the rider's own (the lead's ruling of Dec 3, 2026, 10:34 PM MT): false where
+   * he is at zero health or under, where a carry stands, or where `to` is a place his own move of step 5
+   * would not leave him at, by his body's circle: in a solid of the field or a wall of the map, or outside a
+   * locked ring. THE DOOR READS NO MARK and no body: the check of the card's l.84 ("if any mark is live or
+   * showing there, or would go live inside his 0.4 s grace") is the ASKER's, made by its own reader over the
+   * larger of his body's circle and his hurt circle at `to`, at the forming and again at the entry; a body
+   * over `to` is the asker's to keep clear. A pure function: it writes nothing, draws no random number and
+   * tells no event. Optional: a rider that has none is read guarded, `ctx.modules.rider.carryFree?.(...)`,
+   * and an asker that gets `undefined` moves nobody (the card's arch wilts).
+   */
+  carryFree?(state: State, ctx: Ctx, ask: RiderCarry): boolean;
+  /**
+   * Contract 4 (OWED O885), the door itself, for a boss's role in step 6 (boss.move) on the tick its card
+   * finds the knight where the card carries him from: it asks `carryFree` itself and, on true alone, writes
+   * `rider.carry` (the ask and `from`, his place) and holds `rider.safetyUntil` at `ask.safeUntil` or later;
+   * the answer is carryFree's. On false nothing is written and the asker does its plain (l.84: "the near
+   * arch wilts shut in front of him ... and he simply rides on"). What the rider owes while it stands: in
+   * step 5 nothing of his steering runs (the rider's agent's words of 10:42 PM MT): it writes `prev` = `pos`
+   * (`from`) and no more, so his heading, his speed, `vel` and his facing stand as they were at the ask and
+   * no riderMoved, riderTurned or riderBumped comes of the wait; `rider.steer` is taken in step 1 as ever
+   * and first read by the step after he comes out. On the first tick at or past `at` it writes
+   * `pos` = `to` AND `prev` = `to` (the swept tests and the drawing between two states read `prev`: no hit
+   * and no picture sweeps the leap), the view's centre and the rear hoof point as its move writes them, and
+   * takes the key off. A stored ride records nothing new: the carry is made by the rules from the state
+   * alone, with no random draw, so the same inputs make it again. Optional, read guarded as `carryFree`.
+   */
+  carry?(state: State, ctx: Ctx, ask: RiderCarry): boolean;
 }
 
 /** S9, src/sim/field/: the things on the ground, collection, gold credit, settlement, the results receipt. */

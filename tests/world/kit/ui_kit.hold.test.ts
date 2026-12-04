@@ -53,9 +53,14 @@ describe('the hold of the kit\'s pictures', () => {
   });
 
   it('every picture of the pack has one of the two words, and what is no picture has none', () => {
+    // But the app's icon (LR159): of its files under icon/ the game loads one, the register's part's, which
+    // has its word as every part's picture has; the others are the page's (the manifest's, the tab's), which
+    // no painter loads and no hold holds, so they have no word.
+    const held = new Set(Object.values(parts).flatMap((r) => (r.well_mask ? [r.file, r.well_mask] : [r.file])));
     let pictures = 0;
     for (const s of pack.sheets) {
-      if (PICTURE.test(s.file)) { pictures += 1; expect(HOLDS, s.file).toContain(s.hold); }
+      if (s.file.startsWith('icon/') && !held.has(s.file)) expect(s.hold, s.file).toBeUndefined();
+      else if (PICTURE.test(s.file)) { pictures += 1; expect(HOLDS, s.file).toContain(s.hold); }
       else expect(s.hold, s.file).toBeUndefined();
     }
     expect(pictures).toBeGreaterThan(0);
@@ -121,8 +126,11 @@ describe('one file for two rows of one original', () => {
   const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort());
 
   it('no picture ships twice', () => {
+    // But the two the plan's own list asks as two: the web manifest's `maskable` and `any` entries of one
+    // size (game-plan/LEAD-RULINGS.md l.216, LR159: "separate ... entries ... never combined"), which are one
+    // picture under two names; only the `any` ones are asked here. Neither is a picture the game holds twice.
     const seen = new Map<string, string>();
-    for (const s of pack.sheets.filter((x) => PICTURE.test(x.file))) {
+    for (const s of pack.sheets.filter((x) => PICTURE.test(x.file) && !/^icon\/icon-maskable-\d+\.png$/.test(x.file))) {
       expect(seen.get(s.sha256), `${s.file} is byte for byte ${seen.get(s.sha256)}`).toBeUndefined();
       seen.set(s.sha256, s.file);
     }

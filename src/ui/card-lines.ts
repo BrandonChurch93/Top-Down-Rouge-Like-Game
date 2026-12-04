@@ -94,6 +94,22 @@ export function bodyLines(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: stri
 /** The weapons a relic evolves, by their shown names, as the relics' table writes them. */
 const evolves = (relic: string): string[] => (relicRows[relic]?.cells['Evolves'] ?? '').split(',').map((n) => n.trim()).filter((n) => n !== '');
 
+/**
+ * The partners of a card's item, as its partner line names them and in its order: a relic's are the weapons it
+ * evolves, a weapon's is the relic that evolves it. None where the plan gives no line.
+ */
+export function partnerItems(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null): string[] {
+  if (item === null) return [];
+  const byName = (name: string): string | undefined => Object.keys(weaponRows).find((id) => weaponRows[id]!.armoury['Shown name'] === name);
+  if (kind === 'relic') return evolves(item).slice(0, PARTNERS_TOLD).map(byName).filter((id): id is string => id !== undefined);
+  if (kind !== 'weapon') return [];
+  const name = weaponRows[item]?.armoury['Shown name'];
+  const relic = name === undefined ? undefined : Object.keys(relicRows).find((id) => evolves(id).includes(name));
+  return relic === undefined ? [] : [relic];
+}
+/** The most weapons a relic's partner line names (the line's two forms, `partner_evolves_one` and `_two`). */
+const PARTNERS_TOLD = 2;
+
 /** The partner line of a card; null where the plan gives none (a fallback, an item with no recipe). */
 export function partnerLine(kind: 'weapon' | 'relic' | 'heal' | 'gold', item: string | null): Line | null {
   if (item === null) return null;
