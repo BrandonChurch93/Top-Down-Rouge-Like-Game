@@ -36,68 +36,77 @@ def feet(alpha, share):
     return int(xs[0]), int(xs[-1]) + 1
 
 
-def main():
-    spec = json.load(open(os.path.join(HERE, 'keys.json')))
+def cut(spec, sheet, names):
+    """The keys of one sheet on the keys' canvas: a list of (name, canvas, facts) and how many did not fit."""
     cv = spec['canvas']
     ref_h = spec['reference']['heightPx']
+    path = os.path.join(HERE, 'original', sheet)
+    sha = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    im = Image.open(path).convert('RGBA')
+    a = np.array(im)[:, :, 3]
+    lab, n = ndimage.label(a > ALPHA_MIN)
+    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    order = np.argsort(-sizes)
+    if n < len(names):
+        print(f'{sheet}: {n} pieces found, {len(names)} named', file=sys.stderr)
+        return [], 1
+    bodies = sorted([int(i) + 1 for i in order[:len(names)]], key=lambda i: ndimage.center_of_mass(lab == i)[1])
+    centres = [ndimage.center_of_mass(lab == i)[1] for i in bodies]
+    owner = np.full(n + 1, -1, dtype=int)
+    for i in range(1, n + 1):
+        if sizes[i - 1] > DUST:
+            owner[i] = int(np.argmin([abs(ndimage.center_of_mass(lab == i)[1] - c) for c in centres]))
+    own = owner[lab]
+    parts = []
+    for k in range(len(names)):
+        m = own == k
+        ys, xs = np.where(m)
+        box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+        px = np.array(im.crop(box))
+        px[~m[box[1]:box[3], box[0]:box[2]]] = 0
+        parts.append((box, Image.fromarray(px, 'RGBA')))
+    cal = parts[names.index('cal')][1]
+    factor = ref_h / cal.height
+    heel = sheet in spec.get('rearHeel', [])
+    scaled = []
+    for box, part in parts:
+        w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
+        scaled.append(part.resize((w, h), Image.LANCZOS))
+    ca = np.array(scaled[names.index('cal')])[:, :, 3]
+    x0, x1 = feet(ca, FEET)
+    back = (x0 + x1) / 2 - feet(ca, SOLE)[0]   # from the rear heel to the middle of the stance, on the first figure
+    out, bad = [], 0
+    for name, (box, _), part in zip(names, parts, scaled):
+        if name in ('cal', 'unused'):
+            continue
+        pa = np.array(part)[:, :, 3]
+        if heel:
+            stance = feet(pa, SOLE)[0] + back
+        else:
+            x0, x1 = feet(pa, FEET)
+            stance = (x0 + x1) / 2
+        ox, oy = round(cv['footX'] - stance), cv['footY'] - part.height
+        canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+        canvas.paste(part, (ox, oy))
+        if ox < 0 or oy < 0 or ox + part.width > cv['width']:
+            print(f'{name}: does not fit the canvas ({ox},{oy},{part.width},{part.height})', file=sys.stderr)
+            bad += 1
+        out.append((name, canvas, {'sheet': 'original/' + sheet, 'sheetSha256': sha, 'sheetBox': list(box), 'factor': round(factor, 5),
+                                   'box': [ox, oy, part.width, part.height], 'setBy': 'rear heel' if heel else 'stance'}))
+    return out, bad
+
+
+def main():
+    spec = json.load(open(os.path.join(HERE, 'keys.json')))
     os.makedirs(os.path.join(HERE, 'keys'), exist_ok=True)
     index, bad = {}, 0
     for sheet, names in spec['sheets'].items():
-        path = os.path.join(HERE, 'original', sheet)
-        sha = hashlib.sha256(open(path, 'rb').read()).hexdigest()
-        im = Image.open(path).convert('RGBA')
-        a = np.array(im)[:, :, 3]
-        lab, n = ndimage.label(a > ALPHA_MIN)
-        sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
-        order = np.argsort(-sizes)
-        if n < len(names):
-            print(f'{sheet}: {n} pieces found, {len(names)} named', file=sys.stderr)
-            bad += 1
-            continue
-        bodies = sorted([int(i) + 1 for i in order[:len(names)]], key=lambda i: ndimage.center_of_mass(lab == i)[1])
-        centres = [ndimage.center_of_mass(lab == i)[1] for i in bodies]
-        owner = np.full(n + 1, -1, dtype=int)
-        for i in range(1, n + 1):
-            if sizes[i - 1] > DUST:
-                owner[i] = int(np.argmin([abs(ndimage.center_of_mass(lab == i)[1] - c) for c in centres]))
-        own = owner[lab]
-        parts = []
-        for k in range(len(names)):
-            m = own == k
-            ys, xs = np.where(m)
-            box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
-            px = np.array(im.crop(box))
-            px[~m[box[1]:box[3], box[0]:box[2]]] = 0
-            parts.append((box, Image.fromarray(px, 'RGBA')))
-        cal_box, cal = parts[names.index('cal')]
-        factor = ref_h / cal.height
-        heel = sheet in spec.get('rearHeel', [])
-        scaled = []
-        for box, part in parts:
-            w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
-            scaled.append(part.resize((w, h), Image.LANCZOS))
-        ca = np.array(scaled[names.index('cal')])[:, :, 3]
-        x0, x1 = feet(ca, FEET)
-        back = (x0 + x1) / 2 - feet(ca, SOLE)[0]   # from the rear heel to the middle of the stance, on the first figure
-        for name, (box, _), part in zip(names, parts, scaled):
-            if name in ('cal', 'unused'):
-                continue
-            pa = np.array(part)[:, :, 3]
-            if heel:
-                stance = feet(pa, SOLE)[0] + back
-            else:
-                x0, x1 = feet(pa, FEET)
-                stance = (x0 + x1) / 2
-            ox, oy = round(cv['footX'] - stance), cv['footY'] - part.height
-            canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
-            canvas.paste(part, (ox, oy))
-            if ox < 0 or oy < 0 or ox + part.width > cv['width']:
-                print(f'{name}: does not fit the canvas ({ox},{oy},{part.width},{part.height})', file=sys.stderr)
-                bad += 1
+        keys, wrong = cut(spec, sheet, names)
+        bad += wrong
+        for name, canvas, facts in keys:
             canvas.save(os.path.join(HERE, 'keys', name + '.png'), optimize=True)
-            index[name] = {'sheet': 'original/' + sheet, 'sheetSha256': sha, 'sheetBox': list(box), 'factor': round(factor, 5),
-                           'box': [ox, oy, part.width, part.height], 'setBy': 'rear heel' if heel else 'stance'}
-    json.dump({'canvas': cv, 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
+            index[name] = facts
+    json.dump({'canvas': spec['canvas'], 'keys': index}, open(os.path.join(HERE, 'keys', 'index.json'), 'w'), indent=1)
     print(f'{len(index)} keys written')
     sys.exit(1 if bad else 0)
 
