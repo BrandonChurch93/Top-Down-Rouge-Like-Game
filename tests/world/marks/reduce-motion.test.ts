@@ -1,0 +1,58 @@
+// The bit `reduceMotion` on a row of the marks (src/contracts/world.ts, WorldFlags, reduceMotion). The scene
+// sets it on the two rings its model lays itself, the gold cue of an elite going off and of one coming back,
+// while the player's Reduce Motion is on (the scene agent's mail of Dec 3, 2026, 8:07 PM MT: its rev 14, "the
+// items of kind `ring` with look `going` and `coming` ... carry FLAG.reduceMotion while Reduce Motion is on").
+// The marks' painters read the bit nowhere: both cues are steady already (paint.ts, going and coming:
+// "nothing changes with `t` or with the moment"), so there is no motion of theirs to still, and a row paints
+// the same with the bit and without it. The sizes here are the test's own.
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldPainter } from '../../../src/contracts/world';
+import { FLAG } from '../../../src/scenes/level/kinds';
+import { COMING_LOOK, GOING_LOOK, coming, going, hazard, warning } from '../../../src/world/marks/paint';
+import { item, recorder, type Part } from './raster';
+
+const paint = (by: WorldPainter, it: WorldItem, now: number): Part[] => {
+  const rec = recorder(1 / 32, now);
+  by(it, rec.sink);
+  return rec.parts;
+};
+
+const ROWS: readonly (readonly [string, WorldPainter, WorldItem])[] = [
+  ['the going\'s cue', going, item('ring', { look: GOING_LOOK, form: 'elite', x: 3, y: 4, size: 0.5, angle: 0.7 })],
+  ['the going\'s cue of a named elite', going, item('ring', { look: GOING_LOOK, form: 'namedElite', x: 3, y: 4, size: 0.6, angle: -2.2 })],
+  ['the coming\'s cue, outside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: -2, y: 5, x2: 0, y2: 5, size: 0.5, angle: 0 })],
+  ['the coming\'s cue, inside the view', coming, item('ring', { look: COMING_LOOK, form: 'elite', x: 6, y: 5, x2: 6, y2: 5, size: 0.5, size2: 1.1, angle: 0.4 })],
+  ['a lane\'s tell', hazard, { ...item('hazard', { look: 'capsule.Hit', form: 'tell', x: 1, y: 1, x2: 5, y2: 2, size: 0.8 }), mark: 'lane' } as WorldItem],
+  ['a circle\'s strike', hazard, item('hazard', { look: 'circle.Hit', form: 'live', x: 1, y: 1, size: 1.5, t: 1 })],
+  ['a warning', warning, item('warning', { look: 'circle', form: 'tell', x: 2, y: 2, size: 1.2 })],
+];
+
+describe('the bit `reduceMotion` on a row of the marks', () => {
+  for (const [name, by, row] of ROWS) {
+    it(`${name}: the same paint with the bit and without it, at every share of its time and at every moment`, () => {
+      for (const t of [0, 0.2, 0.5, 1]) {
+        for (const now of [0, 7, 120.5]) {
+          const plain = paint(by, { ...row, t } as WorldItem, now);
+          const still = paint(by, { ...row, t, flags: row.flags | FLAG.reduceMotion } as WorldItem, now);
+          expect(plain.length).toBeGreaterThan(0);
+          expect(still).toEqual(plain);
+        }
+      }
+    });
+  }
+
+  it('the two gold cues are steady: the same paint at every share of their time and at every moment', () => {
+    for (const [name, by, row] of ROWS.filter(([, by]) => by === going || by === coming)) {
+      const first = paint(by, row, 0);
+      for (const t of [0.2, 0.5, 1]) for (const now of [7, 120.5]) expect(paint(by, { ...row, t } as WorldItem, now), name).toEqual(first);
+    }
+  });
+
+  it('no file of the marks reads the bit', () => {
+    const dir = new URL('../../../src/world/marks/', import.meta.url);
+    const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
+    expect(files.length).toBeGreaterThan(3);
+    for (const f of files) expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toContain('reduceMotion');
+  });
+});

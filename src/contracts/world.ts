@@ -81,10 +81,14 @@ export interface WorldItem {
   readonly y2: number;
   /** The radius, or the outer radius. */
   readonly size: number;
-  /** The inner radius of a ring or a sector; the half length of the rider's mount. */
+  /**
+   * The inner radius of a ring or a sector; the half length of the rider's mount; half the length of a
+   * hazard's square lane (see `mark`).
+   */
   readonly size2: number;
   /**
-   * The direction and the half angle of a sector, in radians. spark and burst: `angle` is the direction of
+   * The direction and the half angle of a sector, in radians; `angle` is the way of the length of a hazard's
+   * square lane (see `mark`). spark and burst: `angle` is the direction of
    * the blow, the way it went from the one who dealt it to the place it landed (0 to the right, a quarter
    * turn down the screen), so that what flies off flies on that way.
    */
@@ -234,11 +238,63 @@ export interface WorldItem {
    * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
    * `clamp`, `stampede`); the item's places and sizes are then that footprint's, not the shape that hurts.
    * Absent where the hazard carries no footprint (it is drawn from the shape that hurts, as before) and on
-   * every other kind. A footprint that is a box (a lane with square ends) is given as the capsule that lies
-   * in it end to end: the rectangle that holds that capsule is the box. A lane of a run that is live is
-   * given from the back of the body that runs it to its far end (the part behind it is cleared).
+   * every other kind. A footprint that is a box (a lane with square ends) is given as the capsule that lies in
+   * it end to end (`x`, `y` and `x2`, `y2` its two ends, `size` its half width) and, with it, `size2`, half
+   * the box's length from flat end to flat end, and `angle`, the way of its length in radians: the rectangle
+   * is the middle between the two ends, `size2` along `angle` either way, `size` across. A box not longer than
+   * it is wide has its two ends at one place, its middle; a painter knows a square lane by `size2 > 0`, never
+   * by its two ends being one place (a square box turned has them a rounding apart). A lane with round ends (a
+   * capsule) has `size2` 0 and `angle` 0. A box with no length is its middle alone, `size` 0 and `size2` 0. A
+   * lane of a run that is live is given from the cut behind the body that runs it to its far end: a round
+   * lane's first end moves; a square lane is the rectangle from the cut to its far flat end, said the same
+   * way, and where nothing is left it is the far end's middle with `size` 0 and `size2` 0.
+   * A hazard with no footprint whose shape that hurts is a box is laid as a lane in the same way: its look's
+   * shape capsule (`look`, `capsule.<class>`), `size2` and `angle` as above.
+   * (A hazard's box is said by its two ends; a weapon's box, kind shape, by its middle and the middle of one
+   * short side: see `shape`.)
    */
   readonly mark?: string | undefined;
+  /**
+   * kind hazard, on a mark whose shape is a circle, a ring or a sector and whose hazard carries the walls'
+   * clip (src/sim/contract/types.ts, Hazard.clip; src/sim/contract/clip.ts): what the walls leave of the mark,
+   * as pieces about the item's own `x`, `y`. Absent: the mark is whole (no key, or no wall cuts it). A painter
+   * that does not read it paints the mark whole: more than hurts, never less.
+   * A piece is a wedge from the way `from` to the way `to` that reaches `r` from `x`, `y`. The mark is seen
+   * only at a place that lies in the mark's own shape as the item says it (a ring and a sector no nearer than
+   * `size2`, a sector between its own two sides) AND in a piece's wedge, no farther from `x`, `y` than that
+   * piece's `r`. A place on the side two pieces share lies in both.
+   * Frame: L on the state's ground, y down the screen; `from` and `to` in radians as atan2(y, x) of
+   * src/core/math.ts measures them, the sense of a sector's `angle`; 0 <= `r` <= `size`.
+   * Order: the pieces rise by their way; each `to` is greater than its `from`, and each `from` is the `to` of
+   * the piece before it, the same number: they lie over nothing and leave no gap. A circle, a ring and a
+   * sector whose `arc` is pi or more: once round, the first `from` in [0, 2 pi), the last `to` the first
+   * `from` and a whole turn. A sector whose `arc` is under pi: across its own wedge alone, the first `from` =
+   * `angle` - `arc` and the last `to` = `angle` + `arc` as the item gives them (not brought into [0, 2 pi)).
+   * An empty list: nothing of the mark is seen (its middle stands in a wall).
+   * A piece with `r` = `size` ends at the mark's own rim, and the rim's line belongs there; a piece with less
+   * ends at a wall and carries no rim line. A side that is a sector's own side keeps the sector's side line;
+   * every other side is a seam between two pieces and carries no line.
+   * In front of a wall the pieces are thin slices, each reaching as far as the wall's face lies at the farther
+   * of its two sides: a stair along the wall, a STAND-IN for the wall's own line. It is never less than what
+   * the contract's clipCuts leaves; what it shows more lies in the wall's own body.
+   */
+  readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
+  /**
+   * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
+   * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
+   * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
+   * level of its land from the setting `tier2_from_level` on, the tougher tier (game-plan/BALANCE.md l.958;
+   * the rules give the tier by the level's number alone). A boss that is no lord: 2 in its stronger form
+   * (game-plan/ENEMIES-bosses.md l.202, l.96, "Dread"; the rules' BossFight.stronger). A lord: the fight's
+   * phase, 1 to its `phases` (the rules' BossFight.phase and phases; game-plan/ENEMIES-lords.md l.38). A
+   * veteran elite is not said here: it is the bit `veteran` of the flags. A painter that has no further
+   * picture of a body draws its first.
+   * The number is the place of the picture inside the body's Bestiary entry as the catalogue orders them, so
+   * that a painter and the Bestiary read one order (game-plan/GAME-PLAN-catalogue.md l.218, the entries'
+   * columns: "| Base picture | Further pictures in the same entry |"): 1 is the base picture, 2 the first
+   * of the further pictures as that column lists them, and so on.
+   */
+  readonly picture?: number | undefined;
   /**
    * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
    * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`

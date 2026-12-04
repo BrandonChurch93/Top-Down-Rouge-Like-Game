@@ -1,5 +1,194 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 20, the acted rides and the maker's three rows, HANDED IN for t37 on 1280240228e1a6a1803b3b125eae67e9dc493b6a (the code; this report's commit on top changes this file alone), Dec 3, 2026, Mountain Time
+
+### MEASURED on 12802402 (holds main 36e6bd11 by the merge 0fd9f903), 9:57 PM to 10:20 PM MT, each stamp read
+
+- `nice -n 15 npm test`, alone, 9:57:39 PM to 10:20:12 PM MT: exit 0; 776 files passed of 776; 11,684 tests
+  passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,746; 1,344.74 s).
+- `nice -n 15 npm run build`: exit 0 (3,428 files, 95,429,033 bytes in dist/). `nice -n 15 npx tsc --noEmit`: exit 0.
+- Before the commit, on the merge: `SOUND_PAIRING_WRITE=1` pairing.test 9 passed, the file unchanged ("1356 cues by
+  the data's view; 5 ahead of it"); `SOUND_OWED_WRITE=1` owed.test 4 passed, owed.json 117 lines to 105: the eleven
+  acts' lines and B145's fall; B632 and B643 stay.
+- `git diff --name-only 8202f7df 12802402` (the scratch of the section below): 44 files, none under src/, tests/,
+  tools/ or pipeline/.
+- PICKS: 31 marked (STATED: SOUND 18's count); none new (MEASURED: `git diff faa923c6 HEAD -- src/sound tests/sound`
+  adds no PICK mark, one mention of the PICK that stands).
+- NOT DONE: no sender of B632 (the boss agent's, O851) nor of B643 (J2's, for t37); B590 and B261 (no body in a
+  slab); the rides and ends of the senders told below (SOUND 21); B171 (the mapper's O868), B093 (O881), B302's stop
+  (O880): not read yet.
+
+
+HIS RULING (the lead's mail of 6:27 PM MT): "you make the rides that reach an act, in tests/sound (one acted ride a
+moment, through tests/sim/boss/helpers and the owners' exported own-state, added to that boss's rides in
+owed.test.ts); the list falls by your tool where sender and ride meet; an act is handed in only after its sender is
+on main; the list's note reworded to \"no ride asked for it\"". The mapper's row O821 is this (OWED rev 32 7b1136eb).
+
+### The maker's three rows (stamp 8:02 PM MT; the data agent's mail of 7:54 PM MT, the mapper's rows O818, O819)
+
+Three cues were keyed to another attack's tell by my maker and by the data's reader alike. The maker leads, so
+tests/sound/gen/pairing-gen.ts is mended and src/sound/pairing-ahead.json remade by SOUND_PAIRING_WRITE=1:
+
+| Cue | The plan's words (game-plan/sound/cues.tsv) | Was | Is |
+| --- | --- | --- | --- |
+| B145 | l.457 "tell of the signature Empty-Bank Clapper, after W2" | attackBeat enemy_la3_drowned_bell_captain\|Rallying Roar\|tell | attackBeat enemy_la3_drowned_bell_captain\|Empty-Bank Clapper\|tell |
+| B632 | l.934 "tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery)" | attackBeat enemy_la2_hollow_sentinel\|Quake Stomp\|tell | attackBeat enemy_la2_hollow_sentinel\|Crossed Graft\|tell |
+| B643 | l.945 "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" | attackBeat enemy_la2_reliquary_hart\|Caltrop Spill\|tell (B105's line) | bossBeat enemy_la2_reliquary_hart\|B643 |
+
+- Rule 1 (`attacksIn`): a row whose first words are "(the) signature <name>", where a boss owns that name, is that
+  signature's; the kit code after it says when in the loop, not whose tell. B632 was not asked of me: the same
+  rule moves it, and its words are of the same make as B145's.
+- Rule 2: a tell row holding "last beat of" is a moment inside a tell, so the body's own beat keyed by the cue's
+  id, under the PICK that already stands there (game-plan/SOUND.md section 6.6). No new PICK.
+- MEASURED on the main tree (merge of 7a5b39ce): pairing.test 9 passed, "1356 cues by the data's view; 5 ahead of
+  it" (B145, B632, B643, E087, L078; 2 before); owed.test without the raise: 1 failed, 5 passed, the three lines
+  silent and unlisted; after the raise 4 passed (write), then the focused list 12 files, 99 passed, 0 failed;
+  `nice -n 15 npx tsc --noEmit` exit 0.
+- MEASURED on the never-pushed scratch dk-a (SIGNS A 8148904e + SOUND 19 + SIGNS B c9ed4e23 + the acts) with the
+  mended maker: B145's new line is asked for (SIGNS A's sender, warlord-la3.ts); B632 and B643 are silent and
+  unlisted (1 failed, 14 passed of owed.test + pairing.test).
+- NOT DONE, not mine: no sender of B632 (breaker-la2.ts says B633 only: STATED) nor of B643 (runner-la2.ts says
+  B644 only: STATED) on any tree I hold. B632 is named to SIGNS A in one line (8:02 PM MT, low). B643: "J2 is
+  ordered by the lead to send B643 for t37" (the data agent's mail of 8:02 PM MT; the lead's order is not read
+  by me). Until then both stand on the owed list.
+- The data agent's DV30 holds the same three keys and is handed in over this rev's line (its mail of 8:02 PM MT;
+  my answer of 8:02 PM MT names eb6a0dce). When DV30 is on main the three leave pairing-ahead.json by a remake.
+
+### Measured ahead of the landing, on never-pushed scratches (8:06 PM to 8:57 PM MT, each stamp read)
+
+- Scratch 5eec943d (422e78b9 + SIGNS A 8148904e + SIGNS B c9ed4e23), 8:06 PM MT: the merged owed list 117;
+  owed.test 1 failed, 5 passed, with twelve lines "is asked for now" (the eleven acts and B145 under its new key);
+  the tool lowers it 117 to 105; then the focused list 12 files, 99 passed, 0 failed; tsc exit 0.
+- Scratch 8202f7df (e3586061 = 422e78b9 merged with trial/t36 3e2a662d, read only; then owed.json lowered by the
+  tool 117 to 105): pairing remade, unchanged ("5 ahead of it"); `nice -n 15 npm test`, alone, 8:34 to 8:56 PM MT:
+  776 files passed, 11,684 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (1,324.54 s);
+  `nice -n 15 npm run build` exit 0 (3,428 files, 95,430,656 bytes in dist/); `nice -n 15 npx tsc --noEmit` exit 0.
+- These are the scratches' numbers, not the hand-in's: the hand-in sha is made over the landed main.
+
+### Told to me while SOUND 20 waits on t36 (noted 9:49 PM MT; none of it built in SOUND 20, all for SOUND 21)
+
+All STATED from the senders' mails; none of these revs is on main or read by me yet.
+
+- SIGNS LA1 (weapons_helper, 8:53 PM MT, agent/signs-la1 2be1d7ef): B024, B033, B034, B540 by sayMoment, not hooked;
+  B023 (Fan Volley recovery) is silent in a jam that takes the recovery's place.
+- SIGNS B (8:57 PM MT, agent/signs-b 7ac8b716): the Moth's B314 and its end `cloudGone` are sent; owed fell by one.
+- SIGNS B (9:21 PM MT, agent/signs-b-mb ed1acd0d): B254; B302, B303, B305. Reads for acted rides: slagGrooveOwn,
+  grooveOf; trampleOwn. ITS QUESTION: B302 "stopped at once if the bud is crushed" (cues.tsv l.614). My answer: no
+  new word; B303 is said on the crush's tick and is the moment to stop B302 by, on the sound's side. NOT DONE: the
+  ends are made for loops only and B302 is a one-shot; a bossBeat names no bud, so one crush would stop every B302
+  of the body (up to three). To be built and marked PICK in SOUND 21.
+- SIGNS B (9:48 PM MT, agent/signs-b-mb 29aa2276): B369, B370, off until DV31 names arbiter.bearing_step_deg. Reads:
+  fixedAnglesOwn, haloOf.
+- SIGNS A (9:32 PM MT, agent/signs-a-mb 5987249d): B086 (sayBeat 'Thorn Stakes' tell), B087, B094, B130, B134, B556.
+  Reads: thornOwn, bloomOwn, bloomClouds, acidOwn, acidPool, mooringsOwn. ITS FACT, to weigh with the data: B093
+  (cues.tsv l.405 "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft
+  Bloom") is keyed "enemy_la2_rotcap_sporemother|Keg Lob|strike", every bulb's strike; the hazard 'Backdraft
+  Bloom' has a tell on the last ring only. UNKNOWN until read: whether the maker should key B093 there.
+- SIGNS A (8:33 PM MT) and my YES of 8:32 PM MT by my clock: B632's sender is the boss agent's, by sayBeat(ctx,
+  boss, 'Crossed Graft', 'none', 'tell', ...) on the tick the seam is locked (the mapper's row O851).
+- The data (9:22 PM MT): DV29 6b52e6a0 (E087, L078) and DV30 cfeba6d6 (B145, B632, B643) are handed in for t37;
+  order SOUND 20, DV30, J2. When each is on main its rows leave pairing-ahead.json by a remake.
+
+### What it holds
+
+- tests/sound/acts.ts (new): eleven acts, each named by its cue, its boss found by the body the pairing keys that
+  cue to by bossBeat. `actedRides(row, body, idle)` makes one ride an act in each form the boss is fought in (22
+  rides). A ride enters the real boss module by its warning, makes its act, throws if the owner's own state does
+  not show the act made, and rides on AFTER_S seconds.
+- tests/sound/acts.test.ts (new), three tests: each act named once and ridden in every form; each act made, with a
+  printed line a ride (ticks fought, the ticks its cue was asked for); the red control: the same ride with the act
+  left out (`idle`) never asks for the cue, and throws if the owner's state shows the act made all the same.
+- tests/sound/owed.test.ts: the acted rides are added to their boss's rides; the note reworded ("no ride asked for
+  it (its sender is not there yet, or no ride reaches its act yet)"). tests/sound/bosses.ts: `BossRide.rider` may be
+  `'acting'`, with `act` its cue.
+- tests/sound/owed.json: not touched by the acts. Raised by three lines by the maker's fix below, by the tool
+  (the file removed and written anew; 140 lines to 143 on main 7a5b39ce): to be told to the lead in the hand-in.
+
+### The eleven acts, and the own state each reads (the first bound of the ruling: named here)
+
+Seven are SIGNS A's (senders 8148904e), four are SIGNS B's (senders c9ed4e23).
+
+| Cue | Boss | The act | Read through the owner's exports |
+| --- | --- | --- | --- |
+| B644 | LA2 Reliquary Hart | the knight rides at its inside flank (half of hart.cutoff.range_L, toward the ring's middle) until a wall is live, then a blow | `runnerOwn(...).head` (runner.ts); `cutoffOwn(...).from, .until, .hinge` (runner-la2.ts) |
+| B146 | LA3 Drowned Bell-Captain | the knight at the empty bank, a blow on the clapper in its window | `warlordOwn(...).clapper` (warlord.ts); `clapperOwn(...).window, .rung`, `bankPlaces` (warlord-la3.ts); `boss.damage` (index.ts) |
+| B184 | LA4 Great Roc | the knight waits outside the cry's ring, is seen outside in the downdraft, then rides up the cone to its chest at his pace | `skylordOwn(...).phase, .attack`, `skylordKit(...).call.radiusL` (skylord.ts); `BUCK_THE_DOWNDRAFT`, `downdraftOwn(...).shown, .outside, .x, .y, .bucked` (skylord-la4.ts) |
+| B190 | LA4 Sand-Khan of the Jackals | an Outrider of his fork felled | `forkOwn(...).riders` (warlord-la4.ts); `ctx.modules.enemies.kill` |
+| B232 | LA5 Crag Wyvern Matriarch | a blow from straight behind her in her inhale | `skylordOwn(...).phase, .attack` (skylord.ts); `FROST_BREATH`, `breathOwn(...).dir, .cut` (skylord-la5.ts) |
+| B237 | LA5 Mammoth Bull | a blow on its rump while the crew recovers | `warlordOwn(...).phase, .attack, .inter.part, .aim, .loop` (warlord.ts); `PLATFORM_CREW`, `crewOwn(...).rattled` (warlord-la5.ts) |
+| B239 | LA5 Draugr Sled-Robber | blows that leave it at sled.cut_loose_share, then the release ring left to run out | `runnerOwn(...).phase, .head` (runner.ts); `cutLooseOwn(...).stalled` (runner-la5.ts) |
+| B334 | LA7 Hob Horse-Thief | the knight at its rump turns back and rides, at his pace, to the head of its stretched shadow | `runnerOwn(...).head` (runner.ts); `shadowOwn(...).stretch, .pinned`, `shadowOf(...).head` (runner-la7.ts) |
+| B395 | LA8 Hierarch of the Host | the knight rides, at his pace, to the square's open side (out by it from inside, else round) and is out there at the chime | `squareOwn(...).formed, .turns, .place, .posts[].out` (warlord-la8.ts) |
+| B397 | LA8 Hierarch of the Host | the same ride, then in through the open side to the Hierarch | `squareOwn(...).formed, .through, .place, .posts[].out, .broke` (warlord-la8.ts); `warlordOwn(...).loop` (warlord.ts) |
+| B406 | LA8 Treasury Chariot | the knight rides, at his pace, to the nearest spoke's line outside the outer rail and stands there | `railsOwn(...).on, .leg.rail` (runner-la8.ts) |
+
+- The helpers used: `TEST_WEAPON, at, bossFixture, hit, rideTo, tick, warn` of tests/sim/boss/helpers, and `start`
+  of tests/sim/integration/bed. No bag is reached by a string of mine.
+- Settings read by name: hart.cutoff.range_L, knight_ride_speed_L_s, sled.cut_loose_share, hierarch.square_L,
+  chariot.rail_outer_L, level_length_s (the longest a ride waits for its opening). The fight's ring (its middle
+  and its radius) is read off `fight.ring`.
+- The script's own numbers, no number of the game: BLOW 0.01 (a blow's share of the body's whole health), AFTER_S 5
+  (seconds ridden after the act), HALF 0.5 (half way into a reach or between two lengths, and a quarter turn as
+  half of pi).
+- What a ride holds itself by where the owner's state has no word for the act:
+  - the Khan's fork has no field that says an Outrider fell (no `parted` in `ForkOwn`; STATED by reading main
+    fc03d98d and 8148904e): the ride holds itself by the body (`gone`, `hp`).
+  - the Chariot's `RailsOwn.up` (told it tips) is c9ed4e23's and not on main fc03d98d, so the ride holds itself by
+    `leg.rail === 'inner'`, which both trees have: the knight's act is the herding inward; the tip is the role's.
+- The Hierarch's open side is read off the posts: three sides hold posts, each with its outward step (`out`), and
+  the open side lies across from the one side whose step no other post turns back. No compass of mine.
+- The Horse-Thief: MEASURED on the scratch below, a knight who only stops at its rump when the shadow stretches is
+  passed over by the head as well (the cue asked for at tick 570, against 558 when he rides to meet it). So the idle
+  ride of this act keeps chasing at the rump, as the chasing rider does.
+
+### The second bound: is each act within a knight's reach as the game is played?
+
+Eleven are (MEASURED below: each is made, and where its sender stands its cue is asked for once). The three I
+named to the lead at 6:26 PM MT as out of reach were limits of my four rides, not of the roles:
+
+- the kill is never passed to a role (src/sim/boss/index.ts, `damage`), but a blow that does not kill is, and one
+  from behind in the inhale cuts the Matriarch's breath;
+- the Roc's cone is reached: the knight, seen outside the ring, rides to the chest at knight_ride_speed_L_s inside
+  the downdraft;
+- the Sled's ring runs out where the knight does not kill it.
+
+Two are NOT, and have no acted ride: B590 and B261 (LA6 Ember Wyrm, Shatter the Hot Slab). STATED, by reading:
+the slab breaks under a weapon's hits on "a body of the fight that stands in a fallen block", and "the frame lays
+no such body yet, so no weapon reaches the slab" (src/sim/boss/skylord-la6.ts l.31 to l.33, the owner's own WAITS;
+src/sim/boss/skylord.ts l.1305, "WAITS for the frame: a block has no body of its own yet"; src/sim/boss/index.ts,
+`damage`, passes to a role only a hit on the boss or on a part of it). SIGNS B's own test stands a body in the slab
+by hand (tests/sim/boss/skylord-la6.test.ts, `bodyIn`). That is a question of the frame and the role, not of the
+sound: said in one line to SIGNS B and to the lead. The two lines stay in the owed list until the slab has a body.
+
+### PICKS: 31 marked, none new (the acted rides are HIS RULING, not a pick)
+
+### MEASURED
+
+- On agent/sound's tree (main fc03d98d and SOUND 19, with these files), 6:51 PM to 6:52 PM MT:
+  - `nice -n 15 npx tsc --noEmit`: exit 0.
+  - `nice -n 15 npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 12 files, 99 passed,
+    0 failed, 0 skipped. The acted rides' line: 22 rides of 11 acts; 0 ask for their cue (no sender is on main).
+    tests/sound/owed.json unchanged and green.
+- On scratches, never pushed, 6:35 PM to 6:51 PM MT:
+  - 1b342fb7 (parents: SIGNS A SENDERS 8148904e and SOUND 19 faa923c6) with the first seven acts on top: before the
+    tool, tests/sound/owed.test.ts fails with seven lines "is asked for now" (B644, B146, B184, B190, B237, B239,
+    B232) and no other; `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: exit 0, the list falls from
+    130 lines to 123.
+  - e8eea35b (parents: 8de76c16, which is that tree committed, and SIGNS B c9ed4e23) with the eleven acts on top:
+    the merged list holds 107 lines; before the tool, four lines "is asked for now" (B334, B395, B397, B406) and no
+    other; after it, 103 lines, the four gone and none added. The focused run after it: 12 files, 99 passed,
+    0 failed, 0 skipped; `npx tsc --noEmit` exit 0. 22 of 22 acted rides ask for their cue once, alike in both
+    forms: B644 tick 308, B146 638, B184 817, B190 338, B237 415, B239 372, B232 639, B334 558, B395 540, B397 516,
+    B406 888. The red control passes with the senders present: no idle ride asks for its cue.
+  - Those made lists are the scratches'; I commit them nowhere.
+- NOT MEASURED on this rev: `npm test` whole and `npm run build`. They are owed at the hand-in, on the tree merged
+  with the main that holds the senders.
+
+### NOT DONE
+
+- The hand-in: waits on the senders (SIGNS A 8148904e, SIGNS B c9ed4e23) on main, by the ruling.
+- B590 and B261: no ride of the game as played reaches them (above).
+
 ## SOUND 19 (code 20ecb446 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
 For the trial after t35. It is SOUND 18 (b8bb7320, in t35 by the lead's mail of 5:19 PM MT) merged with the landed

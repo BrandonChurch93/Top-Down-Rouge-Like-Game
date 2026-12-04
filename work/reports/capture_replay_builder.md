@@ -1,5 +1,72 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## PLAYPROOF 4: the gate's rides have their time; trial t35's judged rides and play proof; the giants' stills; what a ride by real frames is, written Dec 3, 2026, 7:37 PM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of 5:58 PM MT ("60 min for the whole --gate 2, 10 min a ride; a run past it reads NOT GREEN with the command, never FAIL; the record keeps wallMs for the gate's row"), 6:17 PM MT (the judged rides and the play proof by the first route on trial/t35 5cf870e5), 5:26 PM MT (the giants' painter's ask) and 5:58 and 6:12 PM MT (does a ride of the play proof step the page by its own clock).
+
+### What PLAYPROOF 4 holds, a line a thing (code beebf079 on main fc03d98d; two files, both mine)
+1. tools/playproof.mjs, `GATE_TIME = { wholeMin: 60, rideMin: 10 }` and `gateLimits()`: the two times, of this tool on a machine, no numbers of the game.
+2. `withinTime(work, ms, stop)` and `class PastTime`: under `--gate` each ride is raced against its 10 min; when the time wins, the ride's page is closed (so its calls end), the pair says `pastTime: true` and its line reads NOT GREEN with "stopped past its time (10 min a ride)". A page is closed once.
+3. Before each pair, past the whole's 60 min no pair is begun: the pairs left are owed a run again.
+4. `gateTime(old, riding, ms)`: the record's `wallMs` is this run's time and the time of the record's kept pairs (a run of some pairs, `--pairs`, laid into the record of the same commit, tree and site); a run that rides every pair the record held begins the time anew. The record of the same commit, tree and site is now read before the rides, not after.
+5. `gateVerdict(...)`: the gate's word, PASS, FAIL or NOT GREEN, with the pairs to ride again. The record gains `limits`, `notGreen`, `pastTime` (the words) and, when NOT GREEN, `command` (`npm run playproof -- --gate N --pairs <the pairs owed>`); the last line says `GATE N NOT GREEN ...; past its time: ...; run: <command>`, never FAIL, and the exit code is 1.
+6. tests/capture/playproof-time.test.ts, 15 tests: the limits; a piece of work within and past its time, its stop called once; the record's time over runs; the verdict's three words and the pairs owed.
+
+### PICKS of PLAYPROOF 4 (2; 45 in 13 files with them)
+- tools/playproof.mjs, GATE_TIME: the ruling names `--gate 2`; the two limits hold under `--gate` of either phase, the two being one ride list.
+- tools/playproof.mjs, gateTime: the ruling names "the whole --gate 2" and not how a record filled by several runs counts; the limit is on the sum the gate's row says, and a run that rides every held pair begins the time anew.
+
+### MEASURED for PLAYPROOF 4
+- The whole `npm test`, niced, alone on the machine, on a never-pushed scratch f59f46e4 = trial/t35 5cf870e5 + beebf079 (the scratch differs from 5cf870e5 by three files of mine: the two above and this report), 7:17 to 7:36 PM MT: exit 0; 747 files passed, 0 failed; 11,277 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; tsc 0 lines (the same command).
+- THE RUN BEFORE IT, the same scratch, 6:56 to 7:16 PM MT, was RED by one test that is not mine: exit 1, 746 of 747 files, 11,276 passed, 1 failed: tests/sim/boss/lords/archon-cards.test.ts, "R3 Procession of Blades > where the nearer axis of the phase's kind leaves no room to answer ...", l.437, `Test timed out in 5000ms`, no assertion failed. The file alone, niced, 3 of 3 runs: 37 of 37 passed, that test 3,847 ms by itself. Mailed to the lead at 7:17 PM MT as a fault of trial t35's tree (a test near its time limit); UNKNOWN whether t35's changes under it (src/sim/boss/lords/frame.ts, geometry.ts, pharaoh.ts) made it slower or the load alone did.
+- `npm run build` on the scratch: 7:36 to 7:37 PM MT, exit 0; 0 paths that are not relative, 0 outside addresses that could be loaded.
+- tests/capture/playproof-time.test.ts and playproof.test.ts on beebf079: 2 files, 44 passed; `npx tsc --noEmit` exit 0.
+- The stop in a real ride, 6:09 to 6:10 PM MT, on the built site of 22d9b04d (main fc03d98d's game), by a scratch copy of the tool with a ride's time set to a quarter of a minute (deleted after): `--gate 1 --pairs wide-keyboard` stopped the first route ("the first route: stopped past its time"), said `GATE 1 NOT GREEN` and left with 1. Run before the last two refinements of the words (the summary line's word; `again` names the missing pairs only when the whole's time stopped the run).
+- NOT MEASURED on a real site: the whole's limit (no run of mine has taken 60 min); it is held by the tests alone.
+- The times it stands beside (MEASURED today): the gate's 12 rides about 1,530 s on this machine; a ride by keys or controller 54 to 63 s, by a finger 227 to 245 s.
+
+### ONE ASK outside my files
+- tools/gate.mjs (the tools agent's): the PLAY row reads NOT GREEN only when the record is missing or of another build. A record that says `notGreen: true` has `pass: false` and, where the whole's time stopped it, pairs missing: the row should read it NOT GREEN with the record's `command`, not FAIL. My pick: yes.
+
+### Trial t35 (5cf870e54040b527654864c9f56e68a53b81d828), MEASURED on a tree that is exactly that tip (detached, clean, built anew)
+- JUDGED T35, by path: agent/capture-t35 c293954e30f1b16b168a31f4c09d4cc18441b516 (parent 5cf870e5). `npm run judged -- --set`, 6:10 to 6:20 PM MT, exit 0: PASS, 6 units from 4 rides, data set 4477112bf688 (was 850ac3a4f170), seed 20261202 for every window; `npm run judged -- --check`, 6:20 to 6:23 PM MT, exit 0: PASS, 15 views.
+- The end of each window's ride (rider none, all Victory, the screen's name): wide step 44,946 (112 checkpoints); ipad 45,052 (114); phoneUpright 44,399 (123); phoneSideways 44,741 (119).
+- The rows of still 4 that show an end: game still4 (ipad) Victory, second 750.867; screens-run still4 (phoneSideways) Victory, second 745.683.
+- Each move against ef0676da (seconds): sample still1 561.933 to 286.883, still2 713.733 to 701.617, still3 672.217 to 674.75, still4 416.1 to 399.133; game still3 310.5 to 308.133, still4 727.517 to 750.867; rider still1 665.183 to 640.783; screens-run still1 729.55 to 724.6, still2 732.6 to 682.817, still3 402.533 to 396.233, still4 749.967 to 745.683; arsenal and screens-menus stand.
+- THE PLAY PROOF BY THE FIRST ROUTE, `node tools/playproof.mjs --gate 2 --routes first`, 6:23:41 to 6:48:15 PM MT, alone, 9 rides, 1,456 s; dist 3,341 files, sum adbcdc50a0a4; 26 stand-ins named by the page. No fault found: all nine pairs, seed 0, LA1.1, end clear, the headless replay of the page's own events EQUAL, 19 stills each, 0 inputs the rider never gave, every answer taken as given, no page error, no outside address.
+  - wide: keyboard 41,050 steps 3c1465b9364c7df6 (119 checkpoints, 61.9 s); touch 41,345 756a4a078c160240 (121, 228.2 s); controller 41,710 37415ccc6c10420f (119, 59.9 s).
+  - ipad: keyboard 41,161 da9288f98ccf7529 (120, 60.6 s); touch 41,520 de3292dfadbf5bae (116, 240.4 s); controller 41,354 507720b2895fce77 (122, 58.8 s).
+  - phoneUpright: keyboard 40,997 4a79f246ff4197b7 (118, 63.4 s); touch 42,111 5727c8d270e6ba00 (121, 244.9 s); controller 41,750 6bfbf576733d26c6 (120, 60.9 s).
+  - The tool's own lines say FAIL for each pair and `GATE 2 FAIL 0 of 9`, exit 1, by one fault alone: "not ridden, and owed to the gate: the returning route (--routes first)". That is the proof refusing a gate of one route (PLAYPROOF 3), no fault of the tree; the record of this run is no gate's record. NOT RIDDEN: the returning route.
+
+### The giants' painter's ask (kit/02-SUBJECT.md l.19: nothing owed to the lead; mailed to him 5:50 to 5:51 PM MT), MEASURED on main fc03d98d
+- Three new seed-0 rides of LA1.1, rider none, each begun in its own window's shape (`windowStart`, `recordRide` of tools/lib/judged-ride.mjs), all clear: ipad 20.785 by 15.588, cap row ipad, 41,665 steps (file sha256 1ba695a09321); phoneUpright 12.225 by 26.503, cap row phone, 41,201 steps (8b0779d88203); phoneSideways 26.503 by 12.225, cap row phone, 41,138 steps (3024ab8424ac). Kept in out/work/giants/ (git ignores it), not in the repo.
+- The moments were read from the rules' state, none by eye: the Ogre's entry, Charge, Smash and Quake (`state.boss.own`), the Boar's Hook, the Captain's Heavy Cleave and his arrival. Steps: ipad 39,672, 39,791, 40,112, 40,335, 18,697, 5,861, 5,544; phoneUpright 39,583, 39,702, 39,932, 40,133, 18,679, 6,114, 5,544; phoneSideways 39,290, 39,409, 39,654, 39,980, 18,614, 6,294, 5,582. 21 stills by `tools/view.mjs --replay <file> --tick <STEP> --window <own>`.
+- SEEN in the state, not judged: the fight's view on the iPad 21.487 by 16.115, fixed on the ring's middle; sideways phone 33.129 by 15.281; the upright phone stays 12.225 by 26.503 and follows the rider, the ring wider than the window, the Ogre 0.57 from the right edge at his entry and at the Charge's tell (cut by the edge).
+- His question answered: my judged rides each begin in their own window's shape; only `view --window <another>` plays one recording in a window not its own, and says so.
+
+### Does a ride of the play proof step the page by its own clock (the lead's question, the prober's note of 5:55 PM MT)
+- STATED by the code: no. Every ride opens `?mode=capture&window=..&scene=game` (SEAM.url) and steps by `showcase.advance` and `advanceUntil`; the page's own frames move nothing. So the Pause a ride lays on itself by the stall rule (src/app/core.ts l.1113, game-plan/BALANCE-feel.md l.412) is never met by the play proof, the judged rides or the stored replays.
+- `window.showcase` is installed on the plain address too (src/app/main.ts l.48 to 50, drive `clock`), so a short leg by the page's own frames can read the page the same way. Ruled YES at 6:25 PM MT (and at 6:32 PM MT what is red): it is the next rev, red first, with its own report.
+
+### UNKNOWN
+- Whether the whole's limit of 60 min ever stops a real run: not met.
+- A ride's time on the tools agent's machine and on the lead's: only this machine's times are measured here.
+
+## The death moment on the main that holds t34's landing, in four windows and by the press of Fall, written Dec 3, 2026, 5:23 PM MT (sandbox clock, TZ=America/Boise date)
+
+Order: the lead's mails of 1:58 PM, 4:57 PM and 5:19 PM MT ("the death moment in the four windows and by Fall on fc03d98d"). No code of mine changes; this branch merges main fc03d98d in ed63287.
+
+### MEASURED on a tree that is exactly main fc03d98d01b52e31504c22ee233e30c3a0caebb0 (clean, built anew: `rm -rf dist`), 5:20 to 5:22 PM MT
+- A real ride, the riders' stored death ride replays/la1-1-none-seed-3.json (seed 3, LA1.1, rider none, 11,133 steps, ends by death at tick 10,913, data 850ac3a4f170, recorded on the cap row computer). `node tools/view.mjs --replay replays/la1-1-none-seed-3.json --tick 11133 --window all`: exit 0, 4 of 4 files; wide, ipad, phoneUpright and phoneSideways each "step 11133 (world tick 10913, second 185.55), the screen defeat/defeat_standard, 35 checkpoints met" (the three that are not the ride's own window with the tool's note "NOT this window's own replay"). The step before, `--tick 11132 --window wide`: "the screen hud/hud_wave, 34 checkpoints met". 220 steps before the end (`--tick 10913`, all four windows): hud/hud_wave.
+- I looked at the wide and the ipad stills of step 11,133: DEFEAT, Time 03:01, Kills 779, Level 12, gold +50 (kept 15, lost 6, survival bonus 25, base pay 10), six rows of damage by weapon, RETRY, UPGRADES, MAIN MENU. SEEN, not judged by me, and the same on t33d's scratch at 2:07 PM MT: the panel stands right of the middle on a plain purple ground (wide: its left edge at about 27 percent of the width, its right edge near the window's), and the rows of damage have no picture.
+- The press of Fall and the lethal hit, by a state struck by hand (the scratch script of the section of 2:35 PM MT, unchanged, outside the repo; it opens the built page in each window, presses Ride, takes two steps, sets the rider's health to 0 with no revive left or with one, and for the revive presses Fall by the pointer until the run ends): exit 0, "PASS 0 of 16 cases wrong" (4 windows by 2 ways of dying by 2 ways of taking the ending step). death_moment_s 1.8 s, 60 steps a second, ticksOf 108. In every window and both ways: with the ending step by `advance(1)` the screen right after it is hud/hud_wave and 107 further `advance(1)` bring defeat/defeat_standard; with the ending step by `advanceUntil(1)` the screen right after the call is defeat/defeat_standard and 0 further calls are needed; the state's hash is the same before and after the moment; the route is death; 0 faults of the page. The lethal hit ended the run at step 3, Fall at step 24, in all four windows. Pointer presses before the prompt took Fall: 5 to 20.
+- So nothing moved against t33d's scratch but the ride's own numbers (the stored ride is the riders' new one).
+
+### UNKNOWN
+- A death by the press of Fall in a real ride with its replay: no stored ride ends so.
+- The view of a replay takes the ending step by the capture's `advanceUntil`, so the 107 steps of the moment are not drawn by `tools/view.mjs`; they are measured by the scratch script alone.
+
 ## PLAYPROOF 3: the gate rides ruling O2's routes; the follower of both focus rules, written Dec 3, 2026, 4:54 PM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mail of 4:24 PM MT ("THE ROUTES: YES, PLAYPROOF 3 as your pick, by O2 word for word ... the gate's default is the returning route in all nine pairs and the first launch once a window by its own input, 12 rides. My ruling of Dec 2, 9:34 PM that the gate rides the first launch alone is withdrawn with it; say so at the PICK's place ... The follower of both focus rules rides in the same rev") and of 4:12 PM MT (the focus that stays on its control through a screen's moment: yes); the screens' agent's mail of 4:20 PM MT (the rule in its words; "yours first").

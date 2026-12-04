@@ -15,13 +15,13 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, State, Tick, Vec } from '../contract/index';
 import { dist, footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
 export interface BeatMark {
-  shape: Shape;
+  shape: AnyShape;
   class: DamageClass | null;
   /** True when the mark is spent by its first landed hit (a bolt); left out, it stays for the strike. */
   once?: boolean;
@@ -43,7 +43,7 @@ export interface Beat {
    */
   marks: BeatMark[];
   /** The way-out check runs on these instead (a rim he must be able to leave); null: on the danger marks. */
-  clearOf: Shape[] | null;
+  clearOf: AnyShape[] | null;
   /** The role adds boss_first_loop_extra_tell_s in a first loop (tellSeconds). */
   tellS: number;
   /** The danger marks are live this long; nothing with no danger mark. */
@@ -158,7 +158,7 @@ export interface Ground {
    */
   once: boolean;
   /** Checked as one mark; with no way out none is laid. */
-  marks: Shape[];
+  marks: AnyShape[];
 }
 
 /** The seams every role asks at. Each role's own seams extend these. */
@@ -196,9 +196,9 @@ export type Interlude = {
   began: Tick;
   /** The ids of the beat's hazards, and its neutral marks. */
   hazards: number[];
-  neutral: Shape[];
+  neutral: AnyShape[];
   /** The danger marks that lock later in the tell (BeatMark.afterS), each with the tick it locks. */
-  later: { shape: Shape; class: DamageClass; once: boolean; by: number; raw: number; at: Tick }[];
+  later: { shape: AnyShape; class: DamageClass; once: boolean; by: number; raw: number; at: Tick }[];
   /** True while the beat's own end asks its joint once more (Beat.again). */
   again: boolean;
   strikeS: number;
@@ -381,7 +381,7 @@ export function beats(host: BeatHost) {
     const liveAt = tick + ctx.ticks(tellSeconds(ctx.data, own, beat.tellS));
     const endAt = liveAt + Math.max(1, ctx.ticks(beat.strikeS));
     const hazards: number[] = [];
-    const neutral: Shape[] = [];
+    const neutral: AnyShape[] = [];
     const later: Interlude['later'] = [];
     for (const m of beat.marks) {
       if (m.class === null) {

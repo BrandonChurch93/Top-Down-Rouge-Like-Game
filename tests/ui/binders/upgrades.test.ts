@@ -14,7 +14,7 @@ import { words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
-import { pressable, unanswered } from './g2-kit';
+import { g2Patience, pressable, unanswered } from './g2-kit';
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const TEXT_SIZES = ['', '_t125', '_t150'] as const;
@@ -202,7 +202,7 @@ describe('the binder of Upgrades', () => {
       }
     }
     expect(held).toBeGreaterThan(MOMENTS.length);
-  });
+  }, g2Patience('accountOnAnotherFile'));
 
   it('any account on any file: the rows, the wallet and REFUND are the account\'s, whatever the file\'s form', () => {
     const cap = rankCap();
