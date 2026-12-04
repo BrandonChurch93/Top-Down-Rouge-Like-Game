@@ -29,11 +29,12 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
+// THE RIDER'S HALF:
 // - "the Herald's body gives no shove ... and the stilts are thin posts that do not block the knight"
-//   (l.166): a boss's body stands solid against the mount in the rider's module (src/sim/rider/index.ts,
-//   standOf and shoveOff), which reads no state of a role yet. Until it reads `wide` of this state the
-//   knight cannot ride through the Herald's body, and so not between its stilts. Nothing here moves him.
+//   (l.166): the rider's module reads `wide` of this state by its key and its field's name
+//   (src/sim/rider/stand.ts, onWideStilts and standOf): while it is true the Herald's body stands against
+//   the mount as nothing. Nothing here moves him. A rename of the key or of `wide`: a line to the rider's
+//   agent first. Ridden in the real loop by tests/sim/boss/warlord-la7-ride.test.ts.
 import type { BossFight, Json, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
