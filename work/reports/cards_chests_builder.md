@@ -2,6 +2,119 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A SENDERS (O704): the twelve signatures of lands 2 to 5 say their sounds. Dec 3, 2026, 6:17 PM MT
+Code ca916014 (22 files: eleven signature files of mine and their tests), 4932ba27 (tests/sound/owed.json
+alone, by the lead's word of 5:46 PM MT) and fd975b6e (the Roc's takeoff, two files), on ae6001a8, which holds main fc03d98d (T34's landing), merged,
+never rebased. The seam is J's (src/sim/boss/beats.ts, on main): `sayBeat` for a signature's beat that lays
+no hazard, `sayMoment` for a bossBeat moment, each cue named at one place of the folder.
+
+WHAT WAS FOUND FIRST (MEASURED 5:25 PM MT on ae6001a8, a scratch test never committed: each of my twelve
+bodies ridden through its role, standing, chasing, sweeping, killing; the attackBeat events listed):
+- Five of J's six "tells with no hazard" already sound by the looking of beats.ts, the hazard carrying the
+  signature's name: Bare-Wing Volley (B098), Broken Hunt Count (B100), Feeding Reach (B139), Committed
+  Landing (B151), Interruptible Frost Breath (B230). Nothing is built for them. Platform Crew the same.
+- One lays no hazard and has a line: the Gold-Thief's dig, `Sand-Plunge Collapse|tell` (B197). Built.
+- Three more lay no hazard and have NO line in the data today (STATED, src/data/sound-triggers.json read):
+  the Bell-Captain's toll (`Empty-Bank Clapper|tell`), the Sled-Robber's release ring (`Cut Loose|tell`)
+  and the Roc's takeoff (`Buck the Downdraft|tell`; its cone is `class: null`). Said all the same (rule 2
+  of the seam): they sound nothing until a row keys them.
+
+BUILT (file l., the cue's words of game-plan/sound/cues.tsv, the tick):
+| Cue | Where | Said |
+|---|---|---|
+| B489 | skylord-la2.ts l.157 | the tick the quills go live (the wing is settled there) |
+| B644 | runner-la2.ts l.217 | the tick of the hit on the hinge (PICK 1) |
+| B140 | skylord-la3.ts l.142 | the first tick of the Feeding Reach's strike |
+| B141 | skylord-la3.ts l.151 | the tick the feeding opening starts; never when she smelt him |
+| B152 | runner-la3.ts l.137 | the tick the end ring goes live (PICK 2) |
+| toll, no line | warlord-la3.ts l.154 | sayBeat, the tick the toll is told; liveAt its tell's end |
+| B146 | warlord-la3.ts l.217 | the tick the hit on the clapper counts |
+| takeoff, no line | skylord-la4.ts l.178 | sayBeat, the tick the takeoff is laid, cone or no cone; liveAt the tick the wingbeats begin |
+| B184 | skylord-la4.ts l.228 | the tick the takeoff breaks and the Stall opens |
+| B190 | warlord-la4.ts l.227 | once an Outrider, the first tick the Khan is moved with it fallen (PICK 3) |
+| B197 | runner-la4.ts l.201 | sayBeat, the dig's first tick; liveAt the dig's end |
+| B198 | runner-la4.ts l.246 | the tick the dig collapses |
+| B656 | runner-la4.ts l.234 | one tick after it goes under (PICK 4) |
+| B199 | runner-la4.ts l.236 | the first tick of the breach's strike |
+| ring, no line | runner-la5.ts l.158 | sayBeat, one tick after the ring shows (PICK 5); liveAt the ring's end |
+| B239 | runner-la5.ts l.169 | the tick the ring ends and the traces part (PICK 6) |
+| B231 | skylord-la5.ts l.124 | the first tick of the breath's strike |
+| B232 | skylord-la5.ts l.147 | the tick of the blow that cuts the breath |
+| B236 | warlord-la5.ts l.172 | the tick the javelins go live |
+| B237 | warlord-la5.ts l.200 | the tick of the blow that rattles the platform |
+Sixteen moments, four tells (one with a line, B197). warlord-la2.ts is untouched (its tell sounds by the looking; no bossBeat line).
+One new field of state: `parted` in the Outrider Fork's own bag (warlord-la4.ts), the Outriders whose chime
+is said. No number of the game is typed; no seam of the role is new; no role file is touched.
+
+PICKS (each a comment at its line, with the plan's file and line and how to undo it):
+1. B644 (cues.tsv l.946 "start of the 1.5 s opening"): said on the hit's tick; the role may hold an earned
+   opening to the end of the beat under way, and this file knows the hit's tick alone.
+2. B152 (cues.tsv l.464 "landing or hit"): once, as it lands, hit or miss; a landing with no ring says nothing.
+3. B190 (boss-cards/LA4-scorched-wastes.md l.157): in the window or after it (the ribbon is the Outrider's,
+   the window the opening's, l.158); an Outrider of a fork a later call replaced says nothing.
+4. B656 (cues.tsv l.958): the role may refuse a dive with no way out and tells no signature that a beat was
+   laid, so it is said on the dive's first stepped tick: ONE TICK LATE.
+5. The release ring's tell (boss-cards/LA5-frostpeak-pass.md l.159): the same cause: ONE TICK LATE.
+6. B239 (cues.tsv l.551, "two moments"): the one shot at the slash is said; the panting loop is no bossBeat
+   moment and has no line of its own.
+
+NOT BUILT, AND WHY:
+- B183 (cues.tsv l.495, the Roc's downdraft boom): its line is `Rookery Call|recovery`, the role's, and it
+  sounds today (MEASURED, the plain Roc, first loop: said at tick 741, the ring's end; my downdraft beat is
+  laid at 777, after the role's S3 recovery). I say nothing there: it would sound twice. The takeoff stands
+  36 ticks after its boom: asked of J2 as a joint at the call's strike end (LA4 l.124, l.128). The
+  takeoff's own beat is said (the table), under its own name, which no line keys: no second boom.
+- B145 (cues.tsv l.457, "tell of the signature Empty-Bank Clapper") is keyed `Rallying Roar|tell` in
+  src/data/sound-triggers.json: it sounds at W2's tell, not at the toll. B643 (l.945, "last beat of the
+  linked R1 tell") is keyed `Caltrop Spill|tell`: it sounds at every R1's first tick. Both STATED (the data
+  read); the data is not mine: for the data agent through the lead.
+
+TESTS: 34 new tests in eleven files of tests/sim/boss (skylord-la2 2, -la3 2, -la4 4, -la5 4; warlord-la3 3,
+-la4 3, -la5 3; runner-la2 2, -la3 3, -la4 5, -la5 3). No cue id is typed in a test: the moment is found by
+the plan's words (`momentOf`), the tick is read from the state.
+- RED BEFORE (MEASURED, the source held in a stash, the tests in the tree): every new describe red, each
+  red test on its positive line ("expected [] to deeply equal [tick]", "to have a length of 1"). Counted in
+  the six files of lands 4 and 5: 14 red of the 18 new; the takeoff's 2 of 2 (before fd975b6e's source).
+  The five files of lands 2 and 3 were red the same way earlier today; their count was not kept. The
+  tests that hold only a "says nothing" line are green before, as they must be: the mutants hold them.
+  With the source back four tests were red by MY FAULT IN THE TEST (the "not yet said" line read after
+  the tick it is said on): mended in the test, no source changed. Two more tests came after the mutants
+  (below): red by mutant, not by stash.
+- MUTANTS, by hand, of the new lines alone (a sender left out, said every tick, a tick late, in the wrong
+  part, before its rule, one cue for another, the tell's class, place and liveAt): 69. First run 66 caught,
+  3 lived (B231 of any beat; B236 of any beat; B236 on every strike tick: the fixtures hold one signature,
+  and the crew's strike is one tick). Two tests at the seam added; the 3 run again with their kin: 6 of 6
+  caught. So 69 of 69; and 8 of 8 of the takeoff's line (fd975b6e): 77 of 77. The old mutants of the eleven files (a number for another, a rule off): 143, 140
+  caught; the 3 that live swap two names of one value (5 and 5, 2.0 and 2.0, 1.5 and 1.5), as before.
+- tests/sim/boss/beats.test.ts (each cue named once, each a moment of the data) passes with the 16.
+
+THE OWED LIST (tests/sound/owed.json, the sound agent's; lowered by `SOUND_OWED_WRITE=1 npx vitest run
+tests/sound/owed.test.ts`, its own commit 4932ba27, by the lead's word of 5:46 PM MT). MEASURED: red on my
+tree before ("is asked for now", ten lines); 140 lines become 130, 54 bosses 53 (the Mosquito Queen's list
+is empty and gone); out: B489, B140, B141, B152, B197, B198, B199, B656, B236, B231; no line added, no
+other line moved, the note the same (the two files read and held line against line).
+Seven of my sixteen moments stay in the list: B644, B146, B184, B190, B232, B237, B239. MEASURED: the
+sound's rides do not ask for them; each is said in my own test through the role. Why the rides do not
+reach them is UNKNOWN (not measured); by the cards each needs an act of the knight.
+
+WHOLE RUN: MEASURED on fd975b6e (ae6001a8, which holds main fc03d98d, and the three commits of this rev;
+the tree clean), niced, nothing beside it, 5:58 to 6:17 PM MT:
+- npm test exit 0: 707 files, 707 passed, 0 failed; 10,886 tests passed, 0 failed, 1 expected fail,
+  47 skipped, 10 todo (10,944 in all); 1,083.04 s.
+- npm run build exit 0: "dist/ holds 3338 files, 93544832 bytes". npm run mathcheck exit 0.
+- Against the lead's count on main fc03d98d (STATED, his mail of 5:19 PM MT: 10,832 passed, 46 skipped, 13
+  todo; 10,892 in all): 52 tests more, which are this rev's 34 and O52's 18 (0466485a, in t35, not on
+  fc03d98d); 3 todo fewer (O52's). One more is skipped here than there: UNKNOWN why, not measured;
+  tests/ui/carry.test.ts skips 2 in my partial clone, by what the clone holds (its own words).
+- `npx tsc --noEmit -p .`: no output. A first whole run on 4932ba27 was stopped by me at 5:57 PM MT,
+  unfinished and never counted, to build the takeoff's line before the hand-in.
+
+ASKED OF J2 (one mail): (a) a joint at the Roc's call's strike end; (b) a word of the role on the tick a
+beat is laid, which takes the one tick off PICKS 4 and 5.
+WAITING, not mine to end: `Beat.skip` on main (then `restart` of runner-la4.ts answers it at the joint
+`opening`, test first); the manager's ruling on the Mammoth (BUILD-32 2 (c)), its two tests; the riders'
+cure of LA4.9 seed 8, then my ride again; the fusions' proof only if the manager names a row.
+
 ## SIGNS A O52: the Reliquary's three proofs in play; the Origin line's citation. Dec 3, 2026, 4:20 PM MT
 Code 05b2b7b8 (two files), merged with main f7c9f80a (T33D's landing) as ec2a15b0. Ordered by the lead, 2:51 and 2:52 PM MT.
 

@@ -455,10 +455,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
   return (given: WorldItem, sink: WorldSink): void => {
     const p = riderPlan();
     const item = proof.alter ? proof.alter(given, sink.now ?? 0) : given;
-    // PICK, a stopgap: `sinceEnd` is read by its name through a cast until WorldSink (src/contracts/world.ts)
-    // holds it (R79, the scene's next rev); on a tree without it the fall shows its last picture. To undo
-    // then: the cast, for `sink.sinceEnd`.
-    const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? (sink as { sinceEnd?: number }).sinceEnd;
+    // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
+    // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.
+    const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? sink.sinceEnd;
     const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd);
     const join = RIG.states[pose.state];
     if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
