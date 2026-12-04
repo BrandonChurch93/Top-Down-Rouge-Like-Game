@@ -686,11 +686,12 @@ describe('Fae Glamour: the card\'s attempt', () => {
     });
   });
 
-  it('ends the copy and tells from the feet where the copy\'s point is out of range and the feet are in it (l.595)', () => {
+  it('ends the copy and tells from the feet where the feet are in range and the copy\'s point fails by aim: it stands across the rider\'s line from the Hound\'s half (l.595; l.129)', () => {
     const bed = bedAt();
     const e = put(bed, HOUND);
     const h = shown(bed, e);
-    // The rider stands still and the body walks at it: the feet come into range before the copy beside them.
+    // The rider stands still, turned to the body, and the body walks to its half of his line: its copy stands
+    // on the inner side of its way, nearer the rider than its feet and past his line.
     let steps = 0;
     for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(e).st !== 'tell'; i++) {
       bed.step(1);
@@ -701,6 +702,187 @@ describe('Fae Glamour: the card\'s attempt', () => {
     expect(h.own['out']).toBe('end');
     expect(glamourStage(e)).toBe('over');
     expect(gap(e.pos, at(h))).toBeGreaterThan(e.radius);
+    // By aim and not by range: the point lay in the card's range, nearer than the feet.
+    const { lo, hi } = band(bed, e);
+    const far = gap(at(h), bed.state.rider.pos);
+    expect(far).toBeLessThan(gap(e.pos, bed.state.rider.pos));
+    expect(far).toBeGreaterThanOrEqual(lo);
+    expect(far).toBeLessThanOrEqual(hi);
+  });
+
+  // The ruling of Dec 4, 2026, 6:12 AM MT (O1029; ENEMIES-behaviours.md l.595, "rather than requiring the
+  // original feet to be in range"; LEAD-RULINGS.md l.81, "Fae Glamour must cost a rider who ignores it"):
+  // "While a fully formed copy stands, the card's range is asked of the copy's point and not of the boots. A
+  // carrier whose point is still too far goes on approaching with its copy though its boots are in range ...,
+  // then steps, and gives its whole tell from there."
+  it('goes on approaching with its copy while its feet are in range and the copy\'s point is still too far, then steps and tells from there: a Gloam Hound in the real loop (l.595)', () => {
+    const bed = bedAt();
+    // The rider looks away from the body: the Hound's half of his line is then the outer side of its way,
+    // where its copy stands, so the point is the farther of the two and fails by range alone.
+    bed.state.rider.facing = -1;
+    const e = put(bed, HOUND);
+    const h = shown(bed, e);
+    const { hi } = band(bed, e);
+    const rider = bed.state.rider.pos;
+    let waited = 0;
+    for (let i = 0; i < bed.ctx.data.stepHz * 6 && glamourStage(e) === 'copy'; i++) {
+      const was = gap(e.pos, rider);
+      bed.step(1);
+      if (glamourStage(e) !== 'copy' || was > hi) continue;
+      // Its feet were in range when it thought, and its point was not: no card began, no place was taken,
+      // the copy stands and the body came nearer.
+      waited += 1;
+      expect(keysOf(e).st).toBe('move');
+      expect(placeOf(e)).toBeUndefined();
+      expect(gap(e.pos, rider)).toBeLessThan(was);
+    }
+    expect(waited).toBeGreaterThan(0);
+    expect(glamourStage(e)).toBe('step');
+    expect(gap(at(h), rider)).toBeLessThanOrEqual(hi);
+    const point = at(h);
+    bed.step(stepTicks(bed));
+    expect(h.own['out']).toBe('used');
+    expect(e.pos.x).toBeCloseTo(point.x);
+    expect(e.pos.y).toBeCloseTo(point.y);
+    expect(keysOf(e).st).toBe('tell');
+  });
+
+  /**
+   * A carrier held from its own hand (stunned) with a whole copy, set down by the test on its line to the
+   * standing rider at `d` from him, the copy across that line at the rule's offset; `ask` is a hand's asking
+   * of the rule by the test, for a card that may begin where the feet stand in the body's own band of the
+   * rider and lays nothing; `walk` is a hand's step toward the rider under the solids' rule and the tick after.
+   */
+  function heldAt(name: string, d: (lo: number, hi: number, e: Enemy) => number) {
+    const bed = bedAt();
+    const e = put(bed, name);
+    e.stunUntil = Number.MAX_SAFE_INTEGER;
+    const h = shown(bed, e);
+    const rider = bed.state.rider.pos;
+    const { lo, hi } = band(bed, e);
+    const len = gap(e.pos, rider);
+    const out = { x: (e.pos.x - rider.x) / len, y: (e.pos.y - rider.y) / len };
+    const off = { x: at(h).x - e.pos.x, y: at(h).y - e.pos.y };
+    expect(off.x * out.x + off.y * out.y).toBeCloseTo(0);
+    const at0 = d(lo, hi, e);
+    e.pos = { x: rider.x + out.x * at0, y: rider.y + out.y * at0 };
+    bed.step(1);
+    expect([glamourStage(e), formed(bed.state, h)]).toEqual(['copy', true]);
+    const host = hostOf(bed.state, bed.ctx);
+    const ready = (): [] | null => {
+      const from = gap(e.pos, rider);
+      return from >= lo && from <= hi ? [] : null;
+    };
+    const ask = (): boolean => glamour.start!(bed.state, bed.ctx, host, e, ready);
+    const walk = (by: number): number => {
+      const went = host.step(e, -out.x * by, -out.y * by);
+      bed.step(1);
+      return went;
+    };
+    return { bed, e, h, rider, lo, hi, out, offset: gap(off, { x: 0, y: 0 }), ready, ask, walk };
+  }
+
+  it('on a straight walk at a standing rider the rule waits, with no place taken and the copy standing, from the feet\'s range until the point\'s, and steps on the first tick the point is in it (l.595)', () => {
+    const { bed, e, h, rider, hi, offset, ready, ask, walk } = heldAt(HOUND, (_lo, top, body) => top - body.radius / 2);
+    // Where the point comes into the card's range on that walk: the feet nearer by the offset's share.
+    const need = Math.sqrt(hi * hi - offset * offset);
+    const from = gap(e.pos, rider);
+    expect(from).toBeGreaterThan(need);
+    const stride = (from - need) / 2.5;
+    const word = (): SimEvent[] => bed.ctx.takeEvents().filter((ev) => ev.type === 'enemyBeat' && ev.beat === 'copyStep');
+    for (let i = 0; i < 3; i++) {
+      // The feet are in range and the point is not: the rule takes the tick and no place.
+      expect(ready()).not.toBeNull();
+      expect(gap(at(h), rider)).toBeGreaterThan(hi);
+      expect(ask(), `tick ${i}`).toBe(true);
+      expect([glamourStage(e), placeOf(e), h.phase], `tick ${i}`).toEqual(['copy', undefined, 'tell']);
+      expect(word()).toEqual([]);
+      expect(walk(stride)).toBe(1);
+    }
+    // The point is in range: the step begins, on the feet's walk of `from - need` and a part of a stride.
+    expect(gap(at(h), rider)).toBeLessThanOrEqual(hi);
+    expect(from - gap(e.pos, rider)).toBeCloseTo(3 * stride);
+    expect(ask()).toBe(true);
+    expect(glamourStage(e)).toBe('step');
+    expect(placeOf(e)).toBeDefined();
+    expect(word()).toHaveLength(1);
+    expect(h.phase).toBe('tell');
+  });
+
+  // The ruling's last case: "The copy ends and the plain attack is tried from the boots ... where approaching
+  // does not bring it into range: a carrier that can come no nearer never holds its card for the copy. How
+  // that last case is told is the land rules' agent's marked pick, with a test of a carrier pressed to the
+  // knight and one of a carrier at a solid."
+  it('ends the copy at the first asking where the point is too far with the carrier pressed to the knight: the card is not held and the plain attack is the feet\'s (l.595; Shell Snap, "Rider at most" its range)', () => {
+    const riderR = makeBed().data.number('rider_body_radius_L');
+    const { e, h, rider, hi, offset, ready, ask } = heldAt(CHANGELING, (_lo, top, body) => (body.radius + riderR + top) / 2);
+    // Body to body with the knight its copy would stand farther than the card reaches.
+    const pressed = Math.hypot(e.radius + riderR, offset);
+    expect(e.radius + riderR).toBeLessThan(hi);
+    expect(pressed).toBeGreaterThan(hi);
+    expect(gap(at(h), rider)).toBeGreaterThan(hi);
+    expect(ready()).not.toBeNull();
+    expect(ask()).toBe(false);
+    expect([glamourStage(e), h.own['out'], h.phase, placeOf(e)]).toEqual(['over', 'end', 'spent', undefined]);
+    expect(ready()).not.toBeNull();
+  });
+
+  it('a Glamour Changeling that walks to a standing rider tells its Snap from its feet on the tick they come into range, its copy ended with no step: no tick is held for a point its walk cannot bring in (l.595)', () => {
+    const bed = bedAt();
+    const e = put(bed, CHANGELING);
+    const h = shown(bed, e);
+    const { hi } = band(bed, e);
+    const rider = bed.state.rider.pos;
+    let held = 0;
+    for (let i = 0; i < bed.ctx.data.stepHz * 8 && keysOf(e).st === 'move'; i++) {
+      const was = gap(e.pos, rider);
+      bed.step(1);
+      expect(glamourStage(e)).not.toBe('step');
+      // A tick it thought on with its feet in range and began no tell.
+      if (keysOf(e).st === 'move' && was <= hi) held += 1;
+    }
+    expect(keysOf(e).st).toBe('tell');
+    expect(held).toBe(0);
+    expect(h.own['out']).toBe('end');
+    expect(gap(e.pos, rider)).toBeLessThanOrEqual(hi);
+  });
+
+  it('ends the copy where a solid stops the carrier\'s walk before the point is in range: on the first asking after the tick it came no nearer, the plain attack is the feet\'s (l.595)', () => {
+    const { bed, e, h, rider, hi, offset, ready, ask, walk } = heldAt(HOUND, (_lo, top, body) => top - body.radius / 2);
+    const need = Math.sqrt(hi * hi - offset * offset);
+    const from = gap(e.pos, rider);
+    const stride = (from - need) / 2.5;
+    expect(ask()).toBe(true);
+    // A solid on its line to the rider, less than a stride ahead of its body.
+    const small = e.radius / 4;
+    const gapTo = e.radius + small + stride / 2;
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle(e.pos.x - (e.pos.x - rider.x) / from * gapTo, e.pos.y - (e.pos.y - rider.y) / from * gapTo, small) }];
+    // It walks up to the solid, nearer than it was: the rule waits still.
+    const first = walk(stride);
+    expect(first).toBeGreaterThan(0);
+    expect(first).toBeLessThan(1);
+    expect(gap(at(h), rider)).toBeGreaterThan(hi);
+    expect(ask()).toBe(true);
+    expect([glamourStage(e), placeOf(e)]).toEqual(['copy', undefined]);
+    // It can come no nearer: the copy ends at the next asking and the card is the feet's.
+    const stood = gap(e.pos, rider);
+    walk(stride);
+    expect(gap(e.pos, rider)).toBeCloseTo(stood, 9);
+    expect(gap(e.pos, rider)).toBeGreaterThanOrEqual(stood);
+    expect(ready()).not.toBeNull();
+    expect(ask()).toBe(false);
+    expect([glamourStage(e), h.own['out'], h.phase, placeOf(e)]).toEqual(['over', 'end', 'spent', undefined]);
+    expect(ready()).not.toBeNull();
+  });
+
+  it('never holds the card of a carrier that stood at a solid already when its card came due: the copy ends at the first asking (l.595)', () => {
+    const { e, h, rider, hi, ready, ask, walk } = heldAt(HOUND, (_lo, top, body) => top - body.radius / 2);
+    // It stood through the last tick (a walk of no length, as a body at a solid goes): it came no nearer.
+    expect(walk(0)).toBe(1);
+    expect(gap(at(h), rider)).toBeGreaterThan(hi);
+    expect(ready()).not.toBeNull();
+    expect(ask()).toBe(false);
+    expect([glamourStage(e), h.own['out'], placeOf(e)]).toEqual(['over', 'end', undefined]);
   });
 
   it('ends a copy that is not whole yet and tells from the feet (l.595)', () => {
