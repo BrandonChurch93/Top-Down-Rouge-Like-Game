@@ -7,13 +7,14 @@
 // cases (src/world/marks/paint.ts, WARNING_CASES, built from the table of its cases). No look is typed here
 // but the words of a red control, which are no look of anybody.
 import { describe, expect, it, vi } from 'vitest';
+import * as contract from '../../../src/sim/contract/types';
 import * as kinds from '../../../src/scenes/level/kinds';
 import { HAZARD_SHAPES, RING_GOING, RING_LOOKS, WARNING_LOOKS, type ItemKind } from '../../../src/scenes/level/kinds';
 import { casesOf } from '../../../src/scenes/level/table';
 import { ANY } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, painterFaults, paintNumbers, unknownLooks } from '../../../src/world/marks/index';
-import { BRACKET, CUE, NEUTRAL, SOLID } from '../../../src/world/marks/numbers';
-import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
+import { AURA, BRACKET, CUE, NEUTRAL, SOLID, SPARK, SPOT } from '../../../src/world/marks/numbers';
+import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, SOLID_LOOK, WARNING_CASES, hazard, warning, widths } from '../../../src/world/marks/paint';
 import type { WorldItem } from '../../../src/contracts/world';
 import { count, item, recorder, type Part } from './raster';
 
@@ -24,6 +25,25 @@ function parted(scene: readonly string[], marks: readonly string[]): { sceneAlon
 /** The check itself: red where the two lists part, either way. */
 function agree(scene: readonly string[], marks: readonly string[]): void {
   expect(parted(scene, marks), 'the looks of the row warning: the scene\'s list and the marks\' cases').toEqual({ sceneAlone: [], marksAlone: [] });
+}
+
+/** The corners of a laid box and the middles of its sides, and its own middle. */
+function rim(p: Part): [number, number][] {
+  const c = Math.cos(p.rot);
+  const s = Math.sin(p.rot);
+  const at: [number, number][] = [];
+  for (const a of [-1, -0.5, 0, 0.5, 1]) for (const b of [-1, -0.5, 0, 0.5, 1]) at.push([p.x + ((a * p.sx) / 2) * c - ((b * p.sy) / 2) * s, p.y + ((a * p.sx) / 2) * s + ((b * p.sy) / 2) * c]);
+  return at;
+}
+/** How many pairs of the laid boxes touch: a place of the one lies in the other. */
+function touching(boxes: readonly Part[]): number {
+  let pairs = 0;
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      if (rim(boxes[i]!).some(([x, y]) => count([boxes[j]!], x, y) > 0) || rim(boxes[j]!).some(([x, y]) => count([boxes[i]!], x, y) > 0)) pairs++;
+    }
+  }
+  return pairs;
 }
 
 // A base of before SCENE 29 has no word WARNING_SOLID and its list no `solid`, and one of before the scene's
@@ -107,7 +127,18 @@ describe('the looks of the row ring the marks register are looks the scene lists
     const isList = listed.every(([l, f]) => !l.includes('\u0000') && !f.includes('\u0000'));
     if (!isList) return;
     const looks = listed.map(([l]) => l);
-    for (const look of mine) expect(looks, `the scene lists the ring look ${look}`).toContain(look);
+    // A base whose scene lists the row's looks and has not the word RING_COMING yet (main from T32 to T33:
+    // SCENE 28 alone) lists no `coming`: the marks' cue of a coming elite is then ahead of the scene's list,
+    // and that look alone. Where the scene has the word, its list must hold the look.
+    const missing = (list: readonly string[], hasWord: boolean): string[] => mine.filter((look) => !list.includes(look) && !(look === COMING_LOOK && !hasWord));
+    expect(missing(looks, 'RING_COMING' in kinds), 'the ring looks of the marks that the scene lists not').toEqual([]);
+    // RED CONTROL: a list without the going cue is red on any base; a list without the coming cue is red
+    // where the scene has the word, and is the look ahead where it has not.
+    const without = (look: string): string[] => looks.filter((l) => l !== look);
+    expect(missing(without(GOING_LOOK), true)).toContain(GOING_LOOK);
+    expect(missing(without(GOING_LOOK), false)).toEqual([GOING_LOOK]);
+    expect(missing(without(COMING_LOOK), true)).toEqual(looks.includes(GOING_LOOK) ? [COMING_LOOK] : [GOING_LOOK, COMING_LOOK]);
+    expect(missing(without(COMING_LOOK), false)).not.toContain(COMING_LOOK);
   });
 });
 
@@ -261,31 +292,78 @@ for (const [LOOK, INNER, title] of BROKEN) describe(title, () => {
     });
   }
 
-  if (LOOK === SOLID_LOOK) it('the ridge wears two square brackets open toward each other: each end whole, an arm along each long side, the long middle bare', () => {
-    const it0 = solid('capsule', { x: -1, y: 0, x2: 1, y2: 0, size: 0.5 });
+  // The lead's ruling of Dec 3, 2026, 12:16 PM MT, on the sheet of the two forms at four angles: "B goes in,
+  // as your PICK 20 (gap half a line width, dash two and a half), as a case of the painter with its test and
+  // red control". Asked of the look `solid` (the ridge's own) and of a neutral lane whose footprint's word
+  // is the contract's `bracket` (R71).
+  it('the ridge wears a bracket broken at its corners: each end whole, a gap, a dash along each long side; no two pieces touch, the long middle bare', () => {
+    const it0 = solid('capsule', { x: -1, y: 0, x2: 1, y2: 0, size: 0.5, ...(LOOK === NEUTRAL_LOOK ? { mark: 'bracket' } : {}) });
     const parts = paint(it0);
     const h = 1 + 0.5;
     const wide = Math.min(widths(n, 1 / 32, false).dark * CUE.widthInDarks, 0.5 * BRACKET.mostOfRoom);
+    const gap = wide * BRACKET.gap;
+    const dash = wide * BRACKET.dash;
+    const pale = parts.filter((p) => p.colour === INNER);
+    const dark = parts.filter((p) => p.colour === NEUTRAL.outer);
+    // six pieces: two backs and four dashes, each a dark box with its pale one inside
+    expect(dark).toHaveLength(6);
+    expect(pale).toHaveLength(6);
     for (const sx of [-1, 1]) {
-      // the back: the whole end is painted, its middle and near both corners, dark at its two sides and tan between
+      // the back: the whole end is painted, its middle and near both corners, and pale along its middle
       for (const v of [0, 0.25, -0.25, 0.5 - wide / 2, -(0.5 - wide / 2)]) expect(count(parts, sx * (h - wide / 2), v)).toBeGreaterThan(0);
-      expect(count(parts.filter((p) => p.colour === SOLID.tan), sx * (h - wide / 2), 0)).toBe(1);
+      expect(count(pale, sx * (h - wide / 2), 0)).toBe(1);
       for (const sy of [-1, 1]) {
-        // the arms: painted from the corner as far as the fixture's share, bare beyond it
-        expect(count(parts, sx * (h - (h * BRACKET.along) / 2), sy * (0.5 - wide / 2))).toBeGreaterThan(0);
-        expect(count(parts, sx * (h - h * BRACKET.along - 0.05), sy * (0.5 - wide / 2))).toBe(0);
-        // the tan runs unbroken round the corner: at the corner's own middle it is laid, and not twice over dark
-        expect(count(parts.filter((p) => p.colour === SOLID.tan), sx * (h - wide / 2), sy * (0.5 - wide / 2))).toBeGreaterThan(0);
+        const y = sy * (0.5 - wide / 2);
+        // the gap: bare floor between the back and the dash, the corner is broken
+        expect(count(parts, sx * (h - wide - gap / 2), y)).toBe(0);
+        // the dash: painted for its length, pale in its middle, bare beyond it
+        for (const f of [0.1, 0.5, 0.9]) expect(count(parts, sx * (h - wide - gap - dash * f), y)).toBeGreaterThan(0);
+        expect(count(pale, sx * (h - wide - gap - dash / 2), y)).toBe(1);
+        expect(count(parts, sx * (h - wide - gap - dash - gap / 2), y)).toBe(0);
       }
-      // the bracket is open: inside it, between its arms, bare floor
-      expect(count(parts, sx * (h - wide - 0.05), 0)).toBe(0);
+      // the bracket is open: inside it, between its dashes, bare floor
+      expect(count(parts, sx * (h - wide - gap), 0)).toBe(0);
     }
     // the long sides' middles and the footprint's middle are bare: two brackets, never a closed box
     for (const sy of [-1, 1]) expect(count(parts, 0, sy * (0.5 - wide / 2))).toBe(0);
     expect(count(parts, 0, 0)).toBe(0);
-    // no dark lies over the tan: the tan is laid after every dark piece
-    const firstTan = parts.findIndex((p) => p.colour === SOLID.tan);
-    expect(parts.slice(firstTan).every((p) => p.colour === SOLID.tan)).toBe(true);
+    // no piece has a corner: no two pieces touch
+    expect(touching(dark)).toBe(0);
+    // RED CONTROL: the same paint with one dash slid along its side onto its back (MARKS 14's joined arm)
+    // is caught by the same count.
+    const slid = dark.map((p, i) => (i === 1 ? { ...p, x: p.x + Math.sign(p.x) * gap * 2 } : p));
+    expect(Math.abs(dark[1]!.y)).toBeCloseTo(0.5 - wide / 2, 9);
+    expect(touching(slid)).toBe(1);
+    // no dark lies over the pale: the pale of a piece is laid after its own dark, and no other piece reaches it
+    for (const p of pale) expect(count(dark, p.x, p.y)).toBe(1);
+  });
+
+  it('a ridge too short for its dashes keeps its backs and the bare middle; turned to any bearing it is the same bracket', () => {
+    const more = LOOK === NEUTRAL_LOOK ? { mark: 'bracket' } : {};
+    const wide = Math.min(widths(n, 1 / 32, false).dark * CUE.widthInDarks, 0.25 * BRACKET.mostOfRoom);
+    // a box as long as it is thick: two backs, nothing between them
+    const stub = paint(solid('capsule', { x: 0, y: 0, x2: 0.01, y2: 0, size: 0.25, ...more }));
+    expect(count(stub, 0.005, 0)).toBe(0);
+    expect(count(stub, 0.005 + 0.255 - wide / 2, 0)).toBeGreaterThan(0);
+    expect(touching(stub.filter((p) => p.colour === NEUTRAL.outer))).toBe(0);
+    for (const sy of [-1, 1]) expect(count(stub, 0.005, sy * (0.25 - wide / 2))).toBe(0);
+    // the ridge of the plan's size (its own numbers are the data's; these are the test's) at four bearings
+    const level = paint(solid('capsule', { x: -0.525, y: 0, x2: 0.525, y2: 0, size: 0.225, ...more }));
+    for (const a of [0.3, Math.PI / 4, 1.2, Math.PI / 2]) {
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      const turned = paint(solid('capsule', { x: -0.525 * c, y: -0.525 * s, x2: 0.525 * c, y2: 0.525 * s, size: 0.225, ...more }));
+      expect(turned).toHaveLength(level.length);
+      turned.forEach((p, i) => {
+        const q = level[i]!;
+        expect(p.x).toBeCloseTo(q.x * c - q.y * s, 9);
+        expect(p.y).toBeCloseTo(q.x * s + q.y * c, 9);
+        expect(p.sx).toBeCloseTo(q.sx, 9);
+        expect(p.sy).toBeCloseTo(q.sy, 9);
+        expect(p.colour).toBe(q.colour);
+      });
+      expect(touching(turned.filter((p) => p.colour === NEUTRAL.outer))).toBe(0);
+    }
   });
 
   if (LOOK === NEUTRAL_LOOK) it('a lane wears four dashes on its straight sides, apart: its ends, its corners and its middle bare; a ring is whole whatever its arc holds', () => {
@@ -372,6 +450,264 @@ for (const [LOOK, INNER, title] of BROKEN) describe(title, () => {
       const rec = recorder(1 / 32);
       expect(() => hazard(item('hazard', { ...SOLIDS['circle'], look: 'circle.Heavy', form: 'tell', t: 0.4 }), rec.sink)).not.toThrow();
       expect(rec.parts.some((p) => dangers.has(p.colour))).toBe(true);
+    } finally {
+      said.mockRestore();
+    }
+  });
+});
+
+// The contract's R71 (src/sim/contract/types.ts, NEUTRAL_MARK_KINDS): four words on Hazard.mark for the
+// marks that hurt nobody. The plan's words for them (read by the lead, Dec 3, 2026, 12:03 PM MT):
+// game-plan/ENEMIES-behaviours.md l.303 (the Dead Fuse: "a neutral broken spark at the death point ... a
+// growing neutral spark"), l.784 with ENEMIES-elites.md l.43 (the Captain's rally: "Broken ... circle,
+// radius 3.00 L, expands with notched shield-rim ticks"), l.367 ("Neutral broken spawn circles at child
+// spots ... broken rings rotate toward the centres"), l.562 (the bracket, asked above with the solids).
+// The item carries the word in `mark` (src/contracts/world.ts), as it carries every footprint's kind.
+describe('the neutral families of the contract (spark, aura, spot, bracket): each a form of the broken mark', () => {
+  const n = paintNumbers();
+  const cue = new Set<number>([NEUTRAL.outer, NEUTRAL.inner]);
+  const dangers = new Set<number>([n.edge, ...Object.values(n.palette), ...Object.values(dangerPalette('default'))]);
+  // The test's own circle; it reaches no picture of the game.
+  const AT = { shape: 'circle', x: 1, y: -1, size: 3 } as const;
+  const of = (word: string | undefined, over: Partial<WorldItem> = {}): WorldItem => item('warning', { look: NEUTRAL_LOOK, form: 'tell', t: 0.4, ...AT, ...(word === undefined ? {} : { mark: word }), ...over });
+  const paint = (it0: WorldItem, now = 0): Part[] => {
+    const rec = recorder(1 / 32, now);
+    const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } };
+    warning(it0, sink);
+    return rec.parts;
+  };
+  const far = (p: Part): number => Math.max(...rim(p).map(([x, y]) => Math.hypot(x - AT.x, y - AT.y)));
+  const near = (p: Part): number => Math.min(...rim(p).map(([x, y]) => Math.hypot(x - AT.x, y - AT.y)));
+  const reach = (parts: readonly Part[]): number => Math.max(...parts.map(far));
+  const CIRCLE = ['spark', 'aura', 'spot'] as const;
+  const MOMENTS: readonly Partial<WorldItem>[] = [{ t: 0 }, { t: 0.2 }, { t: 0.6 }, { t: 1 }, { form: 'live', t: 1, liveAt: 3 }];
+
+  it('the painter\'s words are the contract\'s, where the contract has them (R71), with its red control', () => {
+    const theirs = (contract as Record<string, unknown>)['NEUTRAL_MARK_KINDS'];
+    // A base of before R71 has no such list: the painter's words are then ahead of the contract, and held to
+    // the four the lead read out of it (12:03 PM MT).
+    const held: readonly string[] = Array.isArray(theirs) ? (theirs as string[]) : ['spark', 'aura', 'spot', 'bracket'];
+    const apart = (a: readonly string[], b: readonly string[]): string[] => [...a.filter((w) => !b.includes(w)), ...b.filter((w) => !a.includes(w))];
+    expect(apart(held, NEUTRAL_WORDS), 'the neutral words: the contract\'s list and the painter\'s').toEqual([]);
+    // RED CONTROL: a word the contract gains, and a word the painter has alone, each part the two lists.
+    expect(apart([...held, 'a word nobody has'], NEUTRAL_WORDS)).toEqual(['a word nobody has']);
+    expect(apart(held, NEUTRAL_WORDS.slice(1))).toEqual([NEUTRAL_WORDS[0]]);
+  });
+
+  for (const word of CIRCLE) {
+    it(`${word}: the cue's two colours at full strength at every moment; no wash, no danger colour, the pale inside the dark, inside its footprint`, () => {
+      for (const m of MOMENTS) {
+        const parts = paint(of(word, m));
+        expect(parts.length, `${word} at ${JSON.stringify(m)}`).toBeGreaterThan(0);
+        const dark = parts.filter((p) => p.colour === NEUTRAL.outer);
+        for (const p of parts) {
+          expect(cue.has(p.colour)).toBe(true);
+          expect(dangers.has(p.colour)).toBe(false);
+          expect(p.alpha).toBe(1);
+          expect(p.shape).toBe('box');
+          // not grown (GAME-PLAN-settings.md l.138): a chord's corners stand off the rim by less than a hair of the line
+          expect(far(p)).toBeLessThanOrEqual(AT.size + widths(n, 1 / 32, false).dark * CUE.widthInDarks / 4);
+          if (p.colour === NEUTRAL.inner) expect(count(dark, p.x, p.y)).toBeGreaterThan(0);
+        }
+        expect(parts.some((p) => p.colour === NEUTRAL.inner)).toBe(true);
+      }
+    });
+
+    it(`${word}: nothing at its centre and never a closed ring: on every circle about the centre some floor is bare`, () => {
+      for (const m of MOMENTS) {
+        const parts = paint(of(word, m));
+        // no point at the origin (LEAD-RULINGS.md l.377, LR290 (2)): a quarter of the radius about it is bare
+        for (const p of parts) expect(near(p), `${word} at ${JSON.stringify(m)}`).toBeGreaterThan(AT.size / 4);
+        expect(count(parts, AT.x, AT.y)).toBe(0);
+        const steps = 720;
+        for (let k = 1; k <= 40; k++) {
+          const r = (AT.size * k) / 40;
+          let bare = 0;
+          for (let i = 0; i < steps; i++) {
+            const a = (Math.PI * 2 * i) / steps;
+            if (count(parts, AT.x + Math.cos(a) * r, AT.y + Math.sin(a) * r) === 0) bare++;
+          }
+          // at least a fifth of every circle is bare floor
+          expect(bare, `${word} at ${JSON.stringify(m)}, on the circle of ${r.toFixed(2)}`).toBeGreaterThan(steps / 5);
+        }
+      }
+    });
+  }
+
+  it('spark: separate strokes on a star\'s bearings, long and short by turns, that grow over the tell and are whole in the strike', () => {
+    const dark = (m: Partial<WorldItem>): Part[] => paint(of('spark', m)).filter((p) => p.colour === NEUTRAL.outer);
+    const whole = dark({ form: 'live', t: 1 });
+    expect(whole).toHaveLength(SPARK.rays);
+    expect(touching(whole)).toBe(0);
+    // each stroke lies along its bearing from the centre, and they run out to two lengths by turns
+    whole.forEach((p, i) => {
+      const bearing = Math.atan2(p.y - AT.y, p.x - AT.x);
+      expect(Math.abs(Math.sin(bearing - p.rot))).toBeLessThan(1e-9);
+      expect(near(p)).toBeGreaterThanOrEqual(AT.size * SPARK.from - 1e-9);
+      expect(p.sx / 2 + Math.hypot(p.x - AT.x, p.y - AT.y)).toBeCloseTo(AT.size * (i % 2 === 0 ? SPARK.long : SPARK.short), 9);
+    });
+    // growing (ENEMIES-behaviours.md l.303): on the floor from the first step, longer at every later one
+    const at = [0, 0.2, 0.6, 1].map((t) => reach(dark({ t })));
+    expect(dark({ t: 0 })).toHaveLength(SPARK.rays);
+    for (let i = 1; i < at.length; i++) expect(at[i]!).toBeGreaterThan(at[i - 1]!);
+    expect(at[at.length - 1]).toBeCloseTo(reach(whole), 9);
+    // the inner ends stand still: it grows outward, it does not fly
+    for (const t of [0, 0.5]) expect(Math.min(...dark({ t }).map(near))).toBeCloseTo(Math.min(...whole.map(near)), 9);
+    // it has no clock of its own: the same paint at any moment of the page
+    expect(paint(of('spark', { t: 0.5 }), 7.3)).toEqual(paint(of('spark', { t: 0.5 }), 0));
+  });
+
+  it('aura: short segments with bare notches between them, the rim running out to its radius over the tell, whole in the strike', () => {
+    const dark = (m: Partial<WorldItem>): Part[] => paint(of('aura', m)).filter((p) => p.colour === NEUTRAL.outer);
+    const whole = dark({ form: 'live', t: 1 });
+    // every segment on one rim, at the footprint's edge and inside it
+    const wide = widths(n, 1 / 32, false).dark * CUE.widthInDarks;
+    for (const p of whole) expect(Math.hypot(p.x - AT.x, p.y - AT.y)).toBeCloseTo(AT.size - wide / 2, 9);
+    // as many notches as segments: walking the rim, the paint starts as often as the fixture's segments
+    const starts = (parts: readonly Part[], r: number): number => {
+      let n0 = 0;
+      const steps = 1440;
+      let was = count(parts, AT.x + Math.cos(-Math.PI * 2 / steps) * r, AT.y + Math.sin(-Math.PI * 2 / steps) * r) > 0;
+      for (let i = 0; i < steps; i++) {
+        const a = (Math.PI * 2 * i) / steps;
+        const is = count(parts, AT.x + Math.cos(a) * r, AT.y + Math.sin(a) * r) > 0;
+        if (is && !was) n0++;
+        was = is;
+      }
+      return n0;
+    };
+    expect(starts(whole, AT.size - wide / 2)).toBe(AURA.segments);
+    // more of the rim is painted than bare (mark_paint.py l.378: 17 degrees of every 30), and the notch is real
+    const painted = AURA.segmentDeg * AURA.segments / 360;
+    expect(painted).toBeGreaterThan(0.5);
+    expect(painted).toBeLessThan(0.8);
+    // expands (ENEMIES-elites.md l.43): from a share of its radius at the first step to the whole
+    const at = [0, 0.2, 0.6, 1].map((t) => reach(dark({ t })));
+    for (let i = 1; i < at.length; i++) expect(at[i]!).toBeGreaterThan(at[i - 1]!);
+    expect(at[0]! / at[at.length - 1]!).toBeCloseTo(AURA.from, 1);
+    expect(at[at.length - 1]).toBeCloseTo(reach(whole), 9);
+    for (const t of [0, 0.2, 0.6]) expect(starts(dark({ t }), AT.size * (AURA.from + (1 - AURA.from) * t) - wide / 2)).toBe(AURA.segments);
+    expect(paint(of('aura', { t: 0.5 }), 7.3)).toEqual(paint(of('aura', { t: 0.5 }), 0));
+  });
+
+  it('spot: the cue\'s three arcs, turning and drawing in toward the centre over the tell', () => {
+    const plain = paint(of(undefined));
+    // at its first step it is the plain broken circle: the cue's own three arcs on the rim
+    expect(paint(of('spot', { t: 0 }))).toEqual(plain);
+    const dark = (m: Partial<WorldItem>): Part[] => paint(of('spot', m)).filter((p) => p.colour === NEUTRAL.outer);
+    const bearing = (p: Part): number => Math.atan2(p.y - AT.y, p.x - AT.x);
+    const first = dark({ t: 0 });
+    let last = reach(first);
+    let turned = 0;
+    for (const t of [0.25, 0.5, 0.75, 1]) {
+      const now = dark({ t });
+      expect(now).toHaveLength(first.length);
+      // draws in
+      expect(reach(now)).toBeLessThan(last);
+      last = reach(now);
+      // turns, the same way at every step, by the share of a turn the pick names
+      let by = bearing(now[0]!) - bearing(first[0]!);
+      while (by < 0) by += Math.PI * 2;
+      expect(by).toBeGreaterThan(turned);
+      expect(by).toBeCloseTo(Math.PI * 2 * SPOT.turn * t, 6);
+      turned = by;
+    }
+    expect(last / reach(first)).toBeCloseTo(SPOT.close, 1);
+    // three arcs still: walking its rim the paint starts three times
+    const wide = widths(n, 1 / 32, false).dark * CUE.widthInDarks;
+    const end = paint(of('spot', { form: 'live', t: 1 }));
+    const r = AT.size * SPOT.close - wide / 2;
+    let starts = 0;
+    let was = count(end, AT.x + Math.cos(-0.005) * r, AT.y + Math.sin(-0.005) * r) > 0;
+    for (let i = 0; i < 1440; i++) {
+      const a = (Math.PI * 2 * i) / 1440;
+      const is = count(end, AT.x + Math.cos(a) * r, AT.y + Math.sin(a) * r) > 0;
+      if (is && !was) starts++;
+      was = is;
+    }
+    expect(starts).toBe(CUE.arcs);
+    expect(end).toEqual(paint(of('spot', { t: 1 })));
+    expect(paint(of('spot', { t: 0.5 }), 7.3)).toEqual(paint(of('spot', { t: 0.5 }), 0));
+  });
+
+  it('the three are three looks: no two lay the same paint, and none is the plain broken circle past its first step', () => {
+    const plain = paint(of(undefined));
+    const looks = CIRCLE.map((w) => JSON.stringify(paint(of(w))));
+    expect(new Set([...looks, JSON.stringify(plain)]).size).toBe(CIRCLE.length + 1);
+    // RED CONTROL: a word that is no neutral family (a danger's footprint the scene hands on, or a word
+    // nobody has) lays the plain broken circle, and so does `bracket` on a circle: the count above would be short.
+    for (const w of ['ring', 'cone', 'bracket', 'a word nobody has']) expect(paint(of(w))).toEqual(plain);
+    expect(new Set([JSON.stringify(paint(of('ring'))), JSON.stringify(plain)]).size).toBe(1);
+    // the plain circle and the bracket's are steady
+    for (const m of MOMENTS) expect(paint(of('bracket', m))).toEqual(plain);
+  });
+
+  it('a thing that will stand solid wears its family in tan: the word chooses the form, the look the colour', () => {
+    for (const word of CIRCLE) {
+      const tan = paint(of(word, { look: SOLID_LOOK }));
+      const white = paint(of(word));
+      expect(tan.map((p) => ({ ...p, colour: 0 }))).toEqual(white.map((p) => ({ ...p, colour: 0 })));
+      expect(new Set(tan.map((p) => p.colour))).toEqual(new Set([NEUTRAL.outer, SOLID.tan]));
+    }
+  });
+
+  it('a circle\'s word on a shape that is no whole circle never throws: the look\'s own broken rim, said once', () => {
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const before = said.mock.calls.length;
+      const ring = { shape: 'ring', size2: 2 } as const;
+      const lane = { shape: 'capsule', x: -2, y: 1, x2: 1, y2: 2, size: 0.4 } as const;
+      const wedge = { shape: 'sector', size2: 0, angle: 0.4, arc: 0.7 } as const;
+      let shapes = 0;
+      for (const word of CIRCLE) {
+        for (const shape of [ring, lane, wedge]) {
+          expect(() => paint(of(word, shape))).not.toThrow();
+          expect(paint(of(word, shape))).toEqual(paint(of(undefined, shape)));
+          expect(unknownLooks()).toContain(`warning ${NEUTRAL_LOOK} ${word} ${shape.shape}`);
+          shapes++;
+        }
+      }
+      // once for each word on each shape, however often it is painted
+      expect(said.mock.calls.length - before).toBe(shapes);
+      // and on a whole circle nothing is said
+      for (const word of CIRCLE) paint(of(word));
+      expect(said.mock.calls.length - before).toBe(shapes);
+      // no size: nothing, and no throw
+      for (const word of NEUTRAL_WORDS) expect(paint(of(word, { size: 0 }))).toEqual([]);
+    } finally {
+      said.mockRestore();
+    }
+  });
+
+  // The lead's mail of Dec 3, 2026, 10:02 AM MT: "a caught throw must never pass silently in a trial, so the
+  // test of every look asking that the guard caught nothing is the line that counts". The four neutral words
+  // (the contract's R71) are asked the same through the row's own guarded painter: each on every shape of the
+  // scene's, under both looks that hurt nobody, at the start of a tell, within it and in the strike.
+  // It stands last in this file: the test before it counts what is said of a word on a wrong shape.
+  it('every neutral word on every shape, under both looks that hurt nobody: it draws and the guard catches nothing', () => {
+    const [, , painter] = MARK_ROWS.find(([kind, look]) => kind === 'warning' && look === ANY)!;
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const caught = painterFaults().length;
+      let asked = 0;
+      for (const word of NEUTRAL_WORDS) {
+        for (const look of [SOLID_LOOK, NEUTRAL_LOOK]) {
+          for (const shape of HAZARD_SHAPES) {
+            for (const moment of [{ form: 'tell', t: 0 }, { form: 'tell', t: 0.5 }, { form: 'live', t: 1 }]) {
+              const it0 = item('warning', { x: 3, y: 4, x2: 6, y2: 5, size: 2, size2: shape === 'circle' ? 0 : 1, angle: 0.3, arc: 0.6, look, shape, mark: word, ...moment });
+              const rec = recorder(1 / 32);
+              expect(() => painter(it0, rec.sink), `${word} ${look} ${shape}`).not.toThrow();
+              expect(rec.parts.length, `${word} ${look} ${shape} lays something`).toBeGreaterThan(0);
+              asked++;
+            }
+          }
+        }
+      }
+      expect(asked).toBe(NEUTRAL_WORDS.length * 2 * HAZARD_SHAPES.length * 3);
+      expect(painterFaults().slice(caught)).toEqual([]);
+      // RED CONTROL: the guard does catch and keep a throw of a painter: an item with no sink to lay on.
+      expect(() => painter(item('warning', { look: NEUTRAL_LOOK, shape: 'circle', size: 2, mark: 'spark' }), undefined as never)).not.toThrow();
+      expect(painterFaults().slice(caught)).toHaveLength(1);
     } finally {
       said.mockRestore();
     }

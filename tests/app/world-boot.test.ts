@@ -143,3 +143,38 @@ describe('WORLD BOOT: the scene is told the graphics quality', () => {
     expect(() => new WorldBoot(noWorld).quality({}, store.graphicsQuality())).not.toThrow();
   });
 });
+
+describe('WORLD BOOT: the screens\' kit is told the time of its pictures', () => {
+  it('nothing at boot, `run` at a ride\'s beginning, `menus` when it is left, each once at the change', () => {
+    const told: string[] = [];
+    const kit = { hold: (word: 'run' | 'menus') => { told.push(word); return Promise.resolve(); } };
+    const world = new WorldBoot(noWorld);
+    expect(world.report().held).toBe('menus');
+    // Every drawing outside a ride says `menus` again: the kit hears nothing.
+    world.holds(kit, 'menus'); world.holds(kit, 'menus');
+    expect(told).toEqual([]);
+    // A ride, a Retry inside it, and its leaving drawn more than once.
+    world.holds(kit, 'run'); world.holds(kit, 'run');
+    expect(told).toEqual(['run']);
+    expect(world.report().held).toBe('run');
+    world.holds(kit, 'menus'); world.holds(kit, 'menus');
+    expect(told).toEqual(['run', 'menus']);
+    world.holds(kit, 'run');
+    expect(told).toEqual(['run', 'menus', 'run']);
+  });
+
+  it('a kit with no such part is left alone; a kit whose letting go fails is no fault of the ride', async () => {
+    const world = new WorldBoot(noWorld);
+    expect(() => world.holds({}, 'run')).not.toThrow();
+    expect(world.report().held).toBe('run');
+    const unhandled: unknown[] = [];
+    const keep = (why: unknown): void => { unhandled.push(why); };
+    process.on('unhandledRejection', keep);
+    world.holds({ hold: () => Promise.reject(new Error('the loader threw')) }, 'menus');
+    await new Promise((done) => setImmediate(done));
+    await new Promise((done) => setImmediate(done));
+    process.off('unhandledRejection', keep);
+    expect(unhandled).toEqual([]);
+    expect(world.report().held).toBe('menus');
+  });
+});

@@ -3,7 +3,7 @@
 //
 // No number of the game is typed here. The numbers a test expects are read from the data (the settings, the
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
-import { catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
+import { SOUND_KEY_JOIN, catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters, soundCues, soundTriggers } from '../../../src/data/index';
 import { RIDER_PASSING, addEnemy, makeFixture, solidGap, stubModules } from '../../../src/sim/contract/index';
 import type { AnyShape, DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, LevelId, Modules, RemoveHow, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
@@ -335,6 +335,33 @@ export function body(f: BossFixture, pos: Vec, form: EnemyForm = 'regular'): Ene
 
 export function events(f: BossFixture, type: SimEvent['type']): SimEvent[] {
   return f.ctx.events.filter((e) => e.type === type);
+}
+
+/** The boss's moments said so far (`bossBeat`; src/sim/boss/beats.ts, sayMoment), each with the tick it was said on; all, or those named. */
+export function moments(f: BossFixture, ...names: string[]): { moment: string; tick: number }[] {
+  const out: { moment: string; tick: number }[] = [];
+  for (const e of f.ctx.events) if (e.type === 'bossBeat' && (names.length === 0 || names.includes(e.moment))) out.push({ moment: e.moment, tick: e.tick });
+  return out;
+}
+
+/**
+ * The one moment the data's sound triggers key to the boss's body under `bossBeat` whose cue the plan words
+ * so (src/data/sound.json: the cue's name, then when it plays). A test names a moment by the plan's words:
+ * no cue's id is typed.
+ */
+export function momentOf(f: BossFixture, words: RegExp): string {
+  const body = bossBody(f).body;
+  const found: string[] = [];
+  for (const [cue, lines] of Object.entries(soundTriggers.cues)) {
+    const row = (soundCues as Record<string, Record<string, string | number | null>>)[cue];
+    if (!row || !words.test(`${row['name']}: ${row['plays_when']}`)) continue;
+    for (const l of lines) {
+      const [who, moment] = l.key.split(SOUND_KEY_JOIN);
+      if (l.trigger === 'bossBeat' && who === body) found.push(moment!);
+    }
+  }
+  if (found.length !== 1) throw new Error(`momentOf: ${found.length} moments of ${body} worded ${words}`);
+  return found[0]!;
 }
 
 /** The phases the boss went through, each with its attack and how many ticks it lasted, over a run of ticks. */

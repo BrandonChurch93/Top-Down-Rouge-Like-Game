@@ -1,5 +1,76 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## PLAYPROOF 1: the reveal of a change a chest made, in the play proof's seam, written Dec 3, 2026, 3:06 PM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: G's mail of 1:59 PM MT (a chest that evolves or fuses plays the reveal of kit/addenda/012-sizes-and-lengths.md rule 9: before Collect the screen is `evolution` or `fusion`, not `chest`; passed by `run.chest.skip`, then `run.evolve.continue`; with Quick Chests on no reveal starts) and the lead's of 2:39 PM MT ("YES to your pick: teach the play proof's seam the two screens and the one control, tolerant of a build without the reveal ... hand the rev in with its tests on the fake BEFORE t34 starts").
+
+### What it holds, a line a thing (code b8e48a89 on main 3717e06c; two files, both mine)
+1. tools/playproof.mjs, `SEAM.screens.reveals` = the two screens, `SEAM.controls.revealContinue` = the one control, with G's mail and the addendum named in the comment.
+2. tools/playproof.mjs, `chestOwnPress(controls)`, exported and pure: the enabled Skip, else the enabled Continue, else null (the rider waits a step).
+3. The state-reading rider's ride (--live, the gate's): where the screen gives no control for his chest answer, the proof presses `chestOwnPress` in the place of the Skip alone. It is the proof's own press and no answer of the rider's, as the Skip was; he gives his answer again after it.
+4. The tape's ride (--rider FILE, --hand-rider): on a screen of `reveals` the proof presses `chestOwnPress` and steps on; before, such a screen threw "the proof has no device action for".
+5. The count `collected` of a ride's record: a press of the proof's own counts no chest collected (it rose with the rider's answer and fell only where there was nothing to press, so every Skip left it one too high; with the Continue it would have been two). Nothing reads the count but the record and the moment Quick Chests is given (after the first chest collected, on a screen of the run).
+6. tests/capture/playproof.test.ts, three tests: Skip before Continue and nothing else; never a control that takes no press; the reveal screens are named apart from the chest, the run and the results, and the four controls are four names.
+7. A build without the reveal never shows the two screens and never gives the Continue: nothing of the proof asks for them (the tolerance the lead asked for).
+
+### MEASURED on this machine
+- On b8e48a89 (agent/capture with main 3717e06c merged), whole `npm test`, niced, 2:46 to 3:04 PM MT: exit 0, 620 files passed, 9,514 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo. `npx tsc --noEmit -p .` exit 0. `npm run build` exit 0 (2,911 files, 77,476,236 bytes; 0 outside addresses that could be loaded).
+- tests/capture alone on f90a55ad: 12 files, 187 passed (184 before; the three new).
+- With the screens' tip, on a scratch never pushed (JUDGED T33d 922c415b + origin/agent/screens 87234d42 + f90a55ad, no conflict, src/data not moved), built: `node tools/judged.mjs --check`, 2:45 to 2:48 PM MT, exit 0, "PASS 15 views of the config found again at their seconds in their replays"; `node tools/view.mjs --replay judged/la1-1-none-seed-20261202-ipad.json --second 402.533 --window ipad` (the view screens-run still3, "iPad: Chest"): step 24,152, "the screen chest/chest_summary_no_redraw", 61 checkpoints met. The reveal does not move that view.
+- Read, not run: in the screens' src/app/core.ts (87234d42) the reveal is the app's own (it starts at the step that takes a chest's choice of a change; its Skip and Continue are no inputs of the rules), so a replay in the page steps through it by the stored Collect and my capture needs no change for it. The riders' stored rides hold such chests: replays/la1-1-all-seed-0.json chooses a change at steps 19,855, 24,804, 29,639, 35,903; la1-1-none-seed-0.json at 27,235, 32,078, 33,210.
+
+### STATED
+- The names of the two screens and of the control: G's mail. On main today (3717e06c) src/data/text.json holds `run.evolve.continue` once and src/ui/layouts holds the folders evolution and fusion (counted).
+
+### UNKNOWN
+- The ride itself. No test rides the proof's loop on a page (the fake's page shows a chest with its Collect alone, tests/capture/fake/game.ts l.128 to 129, and no reveal), so points 3, 4 and 5 are measured by no test: only the function they call is. The one play proof ride the lead ordered (landed main + 87234d42 + this rev, a scratch never pushed) measures point 3 and 5; its line follows.
+- Point 4 (the tape's ride) after that ride too: a rider's file as a tape reaches no late chest by keys or a stick (the proof's own word, tools/playproof.mjs l.12 to 13), so no ride of today reaches a reveal that way.
+
+### NOT DONE
+- A reveal in the fake's page, so that `node tools/playproof.mjs --fake` rides point 4: not written; it is a change of tests/capture/fake/game.ts and a whole run more, and t34's list closes first. Next rev, if the lead wants it.
+
+### PICKS
+None new: 44 in 13 files, as before.
+
+### Not taken up
+- The tools agent's mail of 2:52 PM MT (tools/walk-not-owed.tsv on agent/gate f9c6cc54: whether `npm run walk` itself reads the list and exits red on a ninth pair with no layout): my pick is that the walk stays as it is, a pair with no layout counted "not composed for it", and the gate's line WALK judges by the list. One reader of the list, one place that turns red; easiest to undo. Said to the lead as a question.
+
+## JUDGED T33d, and the death moment in four windows and by the press of Fall, written Dec 3, 2026, 2:35 PM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of 1:58 PM MT (t33c will not land; record anew on t33d's tip; the two UNKNOWN of the section below: "one line to me before, if either can be measured on a scratch of trial/t33d's tip with 86bd35c9 and your tip today") and 2:01 PM MT (trial/t33d 50d5c2e4: "Record anew on exactly this parent, by path ... then --check and npm run replay; one mail with the sha, and whether a single step or view moved against ca79e95f").
+
+### What it holds, a line a thing
+1. JUDGED T33d 922c415b, branch agent/capture-t33d, parent exactly trial/t33d 50d5c2e4: config/showcase.json, judged/README.md and the four judged replays (ipad, phone-upright, wide, phone-sideways). Files alone, by path.
+2. JUDGED T33 ca79e95f, branch agent/capture-t33, parent trial/t33c c50ac05f: recorded ahead of an order at 1:47 PM MT; t33c will not land, so it is of no use but as the thing 922c415b is compared with.
+3. The two UNKNOWN of the section below, measured on scratch trees (never pushed). No code of mine changes.
+
+### MEASURED on this machine
+- `node tools/judged.mjs --set all` on a tree that is exactly trial/t33d 50d5c2e4, 2:03 to 2:13 PM MT: exit 0, "PASS 6 units set from 4 rides", the data set 4e0298f7cd44 to c7e1bc39ca01, seed 20261202 for every window, rider none, LA1.1. Ends, all Victory: phoneUpright clear at step 45,647 (120 checkpoints), wide 44,791 (119), ipad 43,651 (120), phoneSideways 44,998 (116).
+- Against ca79e95f (t33c): NOT ONE step and NOT ONE view moved. `git diff ca79e95f 922c415b -- config judged` holds only the time of setting (1:57 PM to 2:13 PM MT) in config/showcase.json's six `viewsNote` and in judged/README.md, the build there (c50ac05f to 50d5c2e4), and the four replays' `buildCommit` with the hashes that carry it.
+- Against t32 (6625c582), every ride's last step moved (44,786, 45,712, 43,765, 47,281 there) and these views: sample still1 671.933 to 561.933, still2 731.817 to 713.733, still3 652.633 to 672.217, still4 446.417 to 416.1; game still3 309.383 to 310.5, still4 729.417 to 727.517; rider still1 671.1 to 665.183; screens-run still1 745.383 to 729.55, still2 708.517 to 732.6, still3 377.967 to 402.533, still4 788.017 to 749.967. These stood: sample clip 0; game still1 title/first_ride, still2 9.783, clip 0; arsenal still4 9.183; screens-menus still1 main_menu/saved, still3 loadout/save_a. 18 of 70 views set.
+- Keep a way out, as the hands told it: phoneUpright 557 starts asked, 557 begun; wide 599, 599; ipad 581, 581; phoneSideways 619, 619; 0 cancelled, 0 begun with no way out, 0 delayed first in all four.
+- On 922c415b: `node tools/judged.mjs --check`, 2:14 to 2:17 PM MT: exit 0, "PASS 15 views of the config found again at their seconds in their replays". `npm run -s replay` (niced), 2:17 to 2:34 PM MT: exit 1, "FAIL 4 of 7": my four PASS with checkpoints, twice, 30, 60 and 120 pictures a second (20 lines "pass", none failed): ipad 43,651 steps, 120 checkpoints, end hash 96f1258467e292c9; phone-sideways 44,998, 116, 4cba4da24c67ef42; phone-upright 45,647, 120, 61ae23dede45e291; wide 44,791, 119, 25521c1cae344637. The riders' three (replays/la1-1-all-seed-0.json, la1-1-none-seed-0.json, la1-1-none-seed-3.json) REFUSED (ReplayDataSetError): made on data 4e0298f7, the data here is c7e1bc39. The working tree after both: clean.
+- THE OTHER THREE WINDOWS, with a real ride: a scratch merge of agent/capture e9dd53d8 (main 470a8a74, T32's data, where the riders' stored death ride is good) with origin/agent/screens 86bd35c9; `node tools/view.mjs --replay replays/la1-1-none-seed-3.json --tick 10244 --window all`, 2:07 PM MT: exit 0, 4 of 4 files; wide, ipad, phoneUpright and phoneSideways each "the screen defeat/defeat_standard, 31 checkpoints met" (the three that are not the ride's own window with the tool's note "NOT this window's own replay"). I looked at the wide still: the Defeat screen, Time 02:47, Kills 683, Level 11.
+- THE PRESS OF FALL, and the lethal hit, by a state struck by hand: a scratch merge of trial/t33d 50d5c2e4 with 86bd35c9 (no conflict; my JUDGED 6 is in t33d), built; a scratch script (kept outside the repo) opens the built page in each of the four windows, presses Ride on the title, takes two steps, sets the rider's health to 0 with no revive left or with one (as tests/app/death-moment.test.ts strikes it), and for the revive presses Fall by the pointer on its control's box each step until the run ends. 2:06 PM MT: exit 0, "PASS 0 of 16 cases wrong" (4 windows by 2 ways of dying by 2 ways of taking the ending step). In every window and both ways: with the ending step taken by plain `advance(1)` the screen right after it is hud/hud_wave (after Fall too: revive_prompt gives way to the HUD at that step) and 107 further `advance(1)` bring defeat/defeat_standard (ticksOf(1.8 s) at 60 steps a second is 108, less the ending step); with the ending step taken by `advanceUntil(1)` the screen right after the call is defeat/defeat_standard and 0 further calls are needed; the state's hash is the same before and after the moment; the route is death; no fault of the page. The lethal hit ended the run at step 3, Fall at step 24, in all four windows.
+
+### UNKNOWN
+- A death by the press of Fall in a real ride with its replay: no stored ride ends so, and a state struck by hand has no replay that holds. The measurement above proves the screens and the count of calls, not a replay.
+- The number of pointer presses before the prompt took Fall differed from run to run (4 to 20): the prompt's controls are composed with the picture, not with the step. The ending step did not differ (24).
+- Both again on the main that holds t34's landing: owed, not yet possible.
+
+## The death moment against the real app, measured on a scratch merge, written Dec 3, 2026, 1:20 PM MT (sandbox clock, TZ=America/Boise date)
+
+This closes the NOT DONE of JUDGED 6 below ("no test against the real app's moment"). No code of mine changes; agent/capture is e9dd53d8 (JUDGED 6 1ccce310 with main 470a8a74, T32 LANDED, merged: tsc exit 0, tests/capture 12 files, 184 passed, 12:45 PM MT).
+
+### MEASURED on this machine, in a scratch tree, never pushed
+The ride: replays/la1-1-none-seed-3.json as it stands on main 470a8a74 (the riders' own, 10,244 steps, ends by death at world tick 10,044). The command: `node tools/view.mjs --replay replays/la1-1-none-seed-3.json --tick <n> --window wide`, the built game in Chromium (SwiftShader), a fresh build each tree.
+- On origin/agent/screens 86bd35c9 alone (rule 4 of kit/addenda/012 in the app; the capture as on main, with no passing of the moment), tick 10,244, the ride's last step: "the screen hud/hud_wave", 31 checkpoints met. The moment is still on: a view of the end shows the field.
+- On the local merge of agent/capture e9dd53d8 with origin/agent/screens 86bd35c9 (no conflict), tick 10,244: "the screen defeat/defeat_standard", 31 checkpoints met. Tick 10,243, a step before: "the screen hud/hud_wave", 30 checkpoints met.
+- On the same merge: `npx tsc --noEmit -p .` exit 0; tests/capture with tests/app/death-moment.test.ts: 13 files, 190 passed; `node tools/replay.mjs replays/la1-1-none-seed-3.json`: exit 0, "31 of 31 checkpoints equal, the end equal", end hash 4002ac2020a3ca9e (the passing takes no step of the rules).
+
+### UNKNOWN
+- The same on the other three windows, and on a death by the press of Fall (the screen under the moment after `revive_prompt`): not run; no stored ride ends that way.
+
 ## JUDGED 6 for t33: the tightening owed, and the death moment passed, written Dec 3, 2026, 11:47 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mail of 10:15 AM MT ("OWED in your next rev (t33), a tightening: the units the command sets whole (sample, game) keep the equality and the one clip, by name; only the units of the eight views may be partial, each named in the test with the views it waits on"), the app builder's mails of 10:22 and 10:26 AM MT (kit/addenda/012-sizes-and-lengths.md l.39, rule 4, the death moment: his ask that the capture's calls pass it, and his pick of the way), the lead's mail of 11:02 AM MT (T31 LANDED, main 2b954df4; merge before the next hand-in).
