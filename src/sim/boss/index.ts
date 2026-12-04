@@ -10,7 +10,7 @@ import { asin, atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import { landMult, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -573,10 +573,20 @@ function toRingWall(ring: { x: number; y: number; r: number }, from: Vec, aim: n
 /**
  * The leading edge of a travelling body: a band as wide as the lane and boss_leading_edge_L deep at its front (l.155).
  * PICK (the same line gives the depth and no shape): a capsule across the lane, its radius half the depth.
+ * `ran` is how far the front has gone from the lane's start. The band is cut at the lane's start (the lead's
+ * ruling of Dec 3, 2026, 5:25 PM MT, by the manager's BUILD-36, point one: "the Charge's and the Twin's
+ * leading edge hurts nowhere behind the card's near end (the lane's start); its depth (boss_leading_edge_L),
+ * its width and its place at the body's front are otherwise untouched"; l.153, the lane starts at the body's
+ * front): until the front is the band's depth past the start, the band is as deep as the front has gone, and
+ * its shape is that of a lane so long (lane.ts, laneTold).
  */
-function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
+function leadingEdge(boss: Enemy, aim: number, kit: Kit, ran: number): Shape {
   const r = kit.leadingEdgeL / 2;
   const f = front(boss, aim);
+  if (ran < kit.leadingEdgeL) {
+    const back = Math.max(0, ran);
+    return laneTold({ x0: f.x - cos(aim) * back, y0: f.y - sin(aim) * back, x1: f.x, y1: f.y, r: boss.hurtRadius });
+  }
   // The band's middle line lies half its depth behind the front; its ends stop short of the lane's sides by
   // the cap's radius, so the shape is as wide as the lane.
   const cx = f.x - cos(aim) * r;
@@ -1235,9 +1245,15 @@ function pieceMark(piece: Shape & { kind: 'sector' }): (fromDamage: number) => K
   };
 }
 
-/** The mark of one shape of the contract, as the way-out check reads it. */
-function shapeMark(shape: Shape): (fromDamage: number) => Kept {
+/**
+ * The mark of one shape of the contract, as the way-out check reads it. A box (the contract's AnyShape; the
+ * lead's word of Dec 3, 2026, 5:27 PM MT: "opened so a box can be laid and checked") is read as the lane it
+ * is: its rectangle grown as a true offset (laneMark).
+ */
+function shapeMark(shape: AnyShape): (fromDamage: number) => Kept {
   switch (shape.kind) {
+    case 'box':
+      return laneMark({ x0: shape.x - shape.hx, y0: shape.y - shape.hy, x1: shape.x + shape.hx, y1: shape.y + shape.hy, r: shape.w });
     case 'circle':
       return roundMark({ x: shape.x, y: shape.y, r: shape.r });
     case 'capsule':
@@ -1256,7 +1272,7 @@ function shapeMark(shape: Shape): (fromDamage: number) => Kept {
  * meet at an angle (the two sides of a fan wider than a half turn): every crossing of two of the edges is a
  * corner of the whole.
  */
-function shapesMark(shapes: readonly Shape[]): (fromDamage: number) => Kept {
+function shapesMark(shapes: readonly AnyShape[]): (fromDamage: number) => Kept {
   return marksAsOne(shapes.map((shape) => shapeMark(shape)), shapes.length > 1 || shapes.some((shape) => shape.kind === 'sector'));
 }
 
@@ -1936,9 +1952,9 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
  * contract's box (lane.ts, laneBox; the ruling BUILD-36, point three). Over the strike the hazard's shape
  * becomes the leading body, and the scene still holds the lane to paint ahead of the body and clear behind
  * it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). The frame's own rules do not read the
- * mark; a land's signature reads the lane off it (breaker.ts, laneOfMark).
+ * mark; a land's signature reads the lane off it (lane.ts, laneOfMark).
  */
-function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: Shape, tellS: number, strikeS: number, printed: Lane | null = null): void {
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: AnyShape, tellS: number, strikeS: number, printed: Lane | null = null): void {
   const own = bossOwn(fight);
   const tick = state.clock.tick;
   const liveAt = tick + ctx.ticks(tellS);
@@ -2705,7 +2721,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         const stride = own.lane / Math.max(1, own.until - own.from);
         boss.pos.x += cos(own.aim) * stride;
         boss.pos.y += sin(own.aim) * stride;
-        if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit);
+        // How far the front has gone from the lane's start, this tick's stride with it.
+        if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit, stride * (tick - own.from + 1));
       } else if (isLunge(own.attack)) {
         // A lunge: the body travels its lane in the strike's ticks and stands at its end; what hurts is the
         // leading body on the ground it swept in this tick.
