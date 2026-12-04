@@ -2,6 +2,23 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 1:55 AM MT: PACKS 3b488c61 handed in, rev 29 of t38's list; its whole run
+
+HANDED IN, 1:32 AM MT: PACKS 3b488c61f5701c0d33c02070671f1e5e3c05765f (the entry below is its tree's; the sha
+that entry left to the mail is this one). In t38's list as rev 29 of 33 (the lead, 1:53 AM MT; the trial runs on
+main f7132890 = 43ae4af6 with addenda 017 and 018).
+MEASURED on 3b488c61 (holds main 43ae4af6), niced (nice -n 15), alone, 1:31:54 to 1:54:29 AM MT: `npm test` exit
+0: 807 test files passed, 0 failed; 12,105 tests passed, 0 failed, 51 skipped, 9 todo, 1 expected fail; tsc 0
+inside it; vitest's own time 1,347.55 s. ALONE: no run, build or check beside it; I read its log twice by a grep
+(1:40 and 1:48 AM MT). The count is the one the lead named for the landed main (807 files, 12,105 passed): the
+rev adds no test. Mailed to the lead at 1:55 AM MT, inside the count's window (until 2:07 AM MT).
+SAID STRAIGHT: the commit's title of 3b488c61 says "every test"; two tests of tests/doorways/phone.test.ts that
+neither step the core nor read a file stand on vitest's default. Told to the lead with my pick (leave them).
+THE WAIT RULE NOW (the lead, 1:53 AM MT): nothing more for t38; trial/t38 is merged only on a scratch that is
+never pushed; at the landing mail (not before about 3:25 AM MT): merge the landed main, tsc and the quick list,
+the full sha with both counts named by tree. pipeline/PICTURE-MEMORY.tsv is a file the landing makes anew: a rev
+of mine that touches it keeps the old rule (a whole run on the merge).
+
 ## Dec 4, 2026, 1:32 AM MT: T37 landed; main 43ae4af6 merged; O732's row and the named limits for t38
 
 MERGED: origin/main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37 landed, the lead 1:22 AM MT) into agent/packs,
