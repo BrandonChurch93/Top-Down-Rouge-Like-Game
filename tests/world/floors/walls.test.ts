@@ -7,11 +7,15 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { blankItem } from '../../../src/scenes/level/kinds';
+import { settingNumber } from '../../../src/data/index';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { WALL_FRAMES, fitted, groundOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
+import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
 import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -223,6 +227,36 @@ describe('the map wall\'s working painter', () => {
       p(wall('y0'), sinkOf(a)); painter('x0')(wall('x0'), sinkOf([])); p(wall('y0'), sinkOf(b));
     } finally { drop(PACK as never); }
     expect(b).toEqual(a);
+  });
+});
+
+// R80 (kit/REQUESTS.md: "red test first (the painter's tests/world/floors/walls.test.ts), the scene's fill and
+// the painter's read in ONE trial"). This test asks the SCENE's own list, not an item built here: it is RED on
+// a tree whose scene does not fill `bounds` on its walls (the painter is handed no legal ground and lays
+// nothing), and green once the scene's fill rides the same tree. The ground is the Walled Courtyard's, read by
+// name; the view is put by its upper left corner, where two walls are in the picture.
+describe('R80: the scene\'s own walls carry the legal ground the painter reads', () => {
+  it('every wall the scene lists on a walled ground carries state.field.bounds on its item, and the painter lays each of them', { timeout: SUMS_MS }, () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const half = settingNumber('courtyard_size_L') / 2;
+    const ground: Bounds = { x0: -half, y0: -half, x1: half, y1: half };
+    state.field.bounds = ground;
+    state.view.x = ground.x0!;
+    state.view.y = ground.y0!;
+    const model = new SceneModel();
+    model.tick(state, dev.events);
+    const walls = model.list(state, 0).filter((it) => it.kind === 'solid' && it.look === MAP_WALL).map((it) => ({ ...it }) as unknown as WorldItem);
+    const sideOf = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
+    expect(walls.map((w) => sideOf.get(w.id)).sort()).toEqual(['x0', 'y0']);
+    for (const w of walls) {
+      expect(groundOf(w), `the wall ${sideOf.get(w.id)} carries the legal ground`).toEqual(ground);
+      const laid: Laid[] = [];
+      wallPainter(PART, { side: (item) => sideOf.get(item.id) ?? null })(w, sinkOf(laid));
+      expect(laid.length, `the painter lays the wall ${sideOf.get(w.id)}`).toBeGreaterThan(0);
+    }
+    // Read and not kept: the state's ground is as it was.
+    expect(state.field.bounds).toEqual({ x0: -half, y0: -half, x1: half, y1: half });
   });
 });
 
