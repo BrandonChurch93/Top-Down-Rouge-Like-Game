@@ -157,6 +157,27 @@ describe('the reading: a line of no width from the shape\'s centre, cut by a wal
     expect(clippedAt(f.state, h, c.x - (p.x - c.x), c.y)).toBe(false);
   });
 
+  it('a sector is read from its own origin, the planted staff\'s place (ENEMIES-elites.md l.541 to l.543; the manager\'s BUILD-36A): one point for every place of the arc', () => {
+    // An arc that opens toward the wall, and one that opens away from it: the point is the same.
+    for (const dir of [0, Math.PI]) {
+      const { f, h, p, c, across } = ground('wall', 'walls', (at, reach) => ({ kind: 'sector', x: at.x, y: at.y, rInner: U, rOuter: reach, dir, halfAngle: SHARE }));
+      expect(clipCentre(h.shape)).toEqual(c);
+      expect(clipStrays(h)).toBe(false);
+      // Behind the wall, on the line and off it while the line still crosses the bar; short of the wall; the far side.
+      expect(clippedAt(f.state, h, p.x, p.y)).toBe(true);
+      expect(clippedAt(f.state, h, p.x, p.y + U)).toBe(true);
+      expect(clippedAt(f.state, h, across.shape.x - U, c.y)).toBe(false);
+      expect(clippedAt(f.state, h, c.x - (p.x - c.x), c.y)).toBe(false);
+      // A pillar in the wall's place cuts nothing.
+      f.state.field.solids = [solid('pillar', across.shape)];
+      expect(clippedAt(f.state, h, p.x, p.y)).toBe(false);
+      // With no key: as before.
+      f.state.field.solids = [across];
+      delete h.clip;
+      expect(clippedAt(f.state, h, p.x, p.y)).toBe(false);
+    }
+  });
+
   it('a centre that stands inside a wall: every place is cut', () => {
     const { f, h, c, p } = ground('wall', 'walls');
     f.state.field.solids = [solid('wall', solidCircle(c.x, c.y, U))];
@@ -218,13 +239,13 @@ describe('the guard: clipStrays', () => {
     shapeBox(c.x, c.y, c.x + U, c.y, U),
   ];
 
-  it('the key on a circle or a ring keeps the rule; on a shape the line names no centre for it strays, and is read as no key', () => {
+  it('the key on a circle, a ring or a sector keeps the rule; on a capsule or a box, which have no centre named, it strays and is read as no key', () => {
     const f = makeFixture();
     const c = f.state.rider.pos;
     const kinds = new Set<string>();
     for (const shape of shapes(c)) {
       kinds.add(shape.kind);
-      const centred = shape.kind === 'circle' || shape.kind === 'ring';
+      const centred = shape.kind === 'circle' || shape.kind === 'ring' || shape.kind === 'sector';
       const h = lay(f, shape, 'walls');
       expect(clipCentre(shape) !== null, shape.kind).toBe(centred);
       expect(clipStrays(h), shape.kind).toBe(!centred);

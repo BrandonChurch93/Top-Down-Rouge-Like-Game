@@ -930,10 +930,11 @@ export interface Hazard {
    * The walls' clip (game-plan/ENEMIES-elites.md l.20 "danger marks and projectiles clip strictly at solid
    * boundary walls ... never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls"; l.390,
    * l.479). Absent = as before: the whole shape hurts. 'walls': the hazard does not hurt, and is no danger to
-   * the way out, at a place whose line of no width from the shape's centre (a circle's or a ring's x, y) is
-   * cut by a solid of class 'wall'; the scene cuts the mark's picture at the same walls. Its maker writes the
-   * key and nothing else: no second shape. The one reading is clippedAt and clipCuts of clip.ts; the guard
-   * of the key is clipStrays there.
+   * the way out, at a place whose line of no width from the shape's centre (a circle's or a ring's x, y; a
+   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall'; the
+   * scene cuts the mark's picture at the same walls. Its maker writes the key and nothing else: no second
+   * shape. On a capsule or a box the key cuts nothing. The one reading is clippedAt and clipCuts of clip.ts;
+   * the guard of the key is clipStrays there.
    */
   clip?: HazardClip;
 }
