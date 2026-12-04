@@ -115,6 +115,17 @@ export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: nu
  */
 let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean } | null = null;
 
+/**
+ * The box the ice was laid round last: the body's id, the box's middle and its sides in L, the body's opacity;
+ * null where the last body told wears no ice. For a dev page and a test that holds where the ice lies, by
+ * the box and never by the shapes of its look.
+ */
+export function icedBox(): { id: number; cx: number; cy: number; w: number; h: number; alpha: number } | null {
+  if (last === null || !last.iced) return null;
+  const { id, cx, cy, w, h, alpha } = last;
+  return { id, cx, cy, w, h, alpha };
+}
+
 /** A painter tells the box of the body it has just painted (its middle and its sides in L, and its opacity). */
 export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number): void {
   last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false };

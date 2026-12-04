@@ -7,7 +7,7 @@ import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/wo
 import { FLAG } from '../../../src/world/index';
 import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
-import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf } from '../../../src/world/bodies/ice';
+import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, icedBox } from '../../../src/world/bodies/ice';
 import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
@@ -300,6 +300,23 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(block.sx).toBeCloseTo(2 * r * (1 + 2 * ICE.pad), 12);
     expect(block.alpha).toBe(ICE.fill);
     expect(s.pics).toHaveLength(0);
+  });
+
+  it('says the box its ice was laid round last, whatever the look of the ice: a painted body\'s own box, a helper\'s told box, a stand-in\'s disc; none after a held helper', () => {
+    const mark = (id: number, size: number): WorldItem => ({ ...item({ id, size, flags: FLAG.stunned }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem);
+    const f = every('')!, s = sink(40), r = 0.4;
+    const own = { cx: 3, cy: 4 - f.hL / 2, w: f.wL, h: f.hL, alpha: 1 };
+    // a frozen regular lays its ice itself
+    paint(item({ id: 7, flags: FLAG.stunned }), s.sink);
+    expect(icedBox()).toEqual({ id: 7, ...own });
+    // a helper held by its lord tells its box and wears none: no box until the scene's item lays the ice round it
+    paint(item({ id: 8, form: 'helper', flags: FLAG.stunned }), s.sink);
+    expect(icedBox()).toBeNull();
+    frozenMark(mark(8, r), s.sink);
+    expect(icedBox()).toEqual({ id: 8, ...own });
+    // a stand-in of the scene's: the disc of the rules about the item's place
+    frozenMark(mark(31, r), s.sink);
+    expect(icedBox()).toEqual({ id: 31, cx: 3, cy: 4, w: 2 * r, h: 2 * r, alpha: 1 });
   });
 
   it('is named with the bodies\' painters, once a pack that holds painted bodies', () => {
