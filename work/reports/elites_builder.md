@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 23, the Sand Ridge: its mark live under its crest, the land's rule named, one count (Dec 4, 2026, 6:12 AM MT), branch agent/elites, code rev bf1d654d032ff090fedf563dc66f490f9fe563d2
+## ELITES 23, the Sand Ridge: its mark live under its crest, the land's rule named, one count (Dec 4, 2026, 6:10 AM MT), branch agent/elites, code rev bf1d654d032ff090fedf563dc66f490f9fe563d2
 
 The order: D's red of 5:49 AM MT (tests/sim/enemies/land-rules-ride.test.ts O771 on its t39 scratch, "expected
 120 to be 0": a crest of the Obsidian Scarab-Guard's Lance-Charge stood 120 ticks with no live mark under it);
@@ -74,7 +74,13 @@ cc50f7c0f42a705934ee719c3feb3ad0c7954879, the merge of main 94be93b7 over the fi
   under a live ridge of the rule 1080, of an elite 120, of nobody 0; most ridges in play, the rule's and the
   elites' together, 1, ticks over the cap 0". (Before the count's mend, on bc7c18fc = cc50f7c0 + 0ca0f86d +
   the lords' cb67dd51: 48 passed, the cap not yet asserted by that file.)
-- WHOLE RUN: see the block "WHOLE RUN" under this heading when it is there; until then NOT RUN on this rev.
+- WHOLE RUN on 82a18a404f1044cc7ee80a17e16c97308a69247c (bf1d654d and this report's commit over it; the
+  union with main 94be93b7 is the branch), alone and niced, 6:10:39 AM to 6:37:07 AM MT: `npm test` exit 0,
+  869 of 869 files passed, 12,933 passed, 0 failed, 6 expected fail, 54 skipped, 9 todo (1557.13 s);
+  `npm run build` exit 0. Beside it: the wait's own `sleep` and `rg` of the log; no test, no tsc, no git, no
+  edit of the tree. Five mails came in the run and were read after it. The commit after 82a18a40 is this
+  report alone. (This block's heading first read 6:12 AM, written ahead of the clock; the clock read 6:10:39
+  as the run began.)
 
 ### PICKS
 
@@ -87,8 +93,11 @@ by barriers (`ridgesInPlay`), in whose place the frame's count stands by the lea
 - SEEN, not built: the Alpha Dire Wolf's Thorn Snag patch carries `own.rule` and `cast: bag.cast` (since Dec
   3), so D's `ruleInPlay` may key two snags, or a snag and a rule's hazard, as one. My pick: drop its cast
   too, red first, a next rev, on D's word.
-- SEEN, not built: the rest of my ridge's site is the bag's own list (`bag.sites`), not the module's mark
-  (Host.rest), so the rule's `siteFree` does not see it at rest; the standing ridge it does see ('solid').
+- SEEN, not built (O1093): the rest of my ridge's site is the bag's own list (`bag.sites`), not the module's
+  mark (Host.rest), so the rule's `siteFree` does not see it at rest; the standing ridge it does see ('solid').
+- D's word of 6:14 AM on the Thorn Snag (O1092): YES, drop its cast, red first, my next rev. Not built yet.
+- O1093 (the ridge's site at rest is the bag's list, not the module's mark): STANDS; my pick: ask Host.rest
+  for it in the next rev, red first, with the snag's cast.
 - O1088: a mark of mine that leaves the list between two steps (no `spent` on Hand) is not handled: its
   crest would stand to its `until`. STANDS; no path of the game does it today by my reading of index.ts
   (the module's clean-up drops the spent after the hands' tick), not tested.
