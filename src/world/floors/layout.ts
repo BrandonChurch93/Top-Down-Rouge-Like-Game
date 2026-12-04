@@ -9,7 +9,7 @@
 // each in a cell of its own kind's grid, so that no group of paving repeats with the tile.
 import { mix32 } from '../../core/rng';
 import meta from './frames.json';
-import { DECALS, KEEP } from './look';
+import { DECALS, DECK, KEEP, type DecalKind } from './look';
 
 /** One picture to lay: the words of `WorldSink.picture`. */
 export interface FloorPart {
@@ -73,16 +73,26 @@ const spot = (): Spot => ({ on: false, n: 0, m: 0, name: '', x: 0, y: 0, rot: 0,
 const MINE = spot();
 const NEXT = spot();
 
+/** A Bridge's deck: the legal ground's two walls along x, the lesser y and the greater, in L (look.ts, DECK). */
+export interface Deck { readonly y0: number; readonly y1: number }
+
+/** The kinds as they lie on a deck (look.ts, DECK): the deck's own row where one is named, else the field's own (the same object). */
+const ON_DECK: readonly DecalKind[] = DECALS.map((kind) => DECK[kind.name] ?? kind);
+
+/** Where row iy of a kind's cells begins along y and how high it is, and how far the row is moved along x. */
+const cellH = (kind: DecalKind): number => kind.cellHL ?? kind.cellL;
+const bondOf = (kind: DecalKind, iy: number): number => (kind.bond && (iy & 1) !== 0 ? kind.cellL / 2 : 0);
+
 /** Fills `s` with what cell (ix, iy) of kind number k holds before the player's word thins it: a plain sum of the cell's numbers. */
-function spotOf(k: number, ix: number, iy: number, s: Spot): void {
-  const kind = DECALS[k]!;
+function spotOf(kind: DecalKind, k: number, ix: number, iy: number, s: Spot): void {
   const c = kind.cellL;
+  const ch = cellH(kind);
   const n = cellHash(ix, iy, k + 1);
   let share = kind.tries ?? kind.share;
   if (kind.stretchL !== undefined) {
     // The larger square the cell's middle lies in: thick there, or thin.
     const bx = Math.floor(((ix + 0.5) * c) / kind.stretchL);
-    const by = Math.floor(((iy + 0.5) * c) / kind.stretchL);
+    const by = Math.floor(((iy + 0.5) * ch) / kind.stretchL);
     if (share8(cellHash(bx, by, k + 201), 0) >= (kind.stretchShare ?? 1)) share *= kind.thin ?? 1;
   }
   s.n = n;
@@ -101,9 +111,9 @@ function spotOf(k: number, ix: number, iy: number, s: Spot): void {
   // Its centre: anywhere in the cell that keeps it inside the cell (a decal larger than a cell sits mid cell);
   // a kind that roams lies with its centre anywhere in its cell, whatever its size.
   const fx = kind.roam ? c : Math.max(0, c - s.wide);
-  const fy = kind.roam ? c : Math.max(0, c - s.high);
-  s.x = ix * c + (c - fx) / 2 + fx * share8(m, 8);
-  s.y = iy * c + (c - fy) / 2 + fy * share8(m, 16);
+  const fy = kind.roam ? ch : Math.max(0, ch - s.high);
+  s.x = bondOf(kind, iy) + ix * c + (c - fx) / 2 + fx * share8(m, 8);
+  s.y = iy * ch + (ch - fy) / 2 + fy * share8(m, 16);
 }
 
 /**
@@ -112,55 +122,85 @@ function spotOf(k: number, ix: number, iy: number, s: Spot): void {
  * A kind with `apartL` (the paving): of two that would lie nearer than that, box to box, only the one with
  * the larger number of its cell lies; which those are is settled before the player's word thins the field,
  * so that the word takes groups away and brings none.
+ * `deck` (a Bridge's): a kind that has a row of its own on a deck (look.ts, DECK) lies by that row in the
+ * cells whose middle lies between the deck's two walls; its field's row lies only where its box keeps
+ * wholly off the deck. Every other kind lies as on the field.
  */
-export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = []): FloorPart[] {
+export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = [], deck?: Deck): FloorPart[] {
   for (let k = 0; k < DECALS.length; k++) {
-    const kind = DECALS[k]!;
-    const c = kind.cellL;
-    let reach = 0;
-    for (const f of [...kind.frames, ...(kind.under ?? [])]) reach = Math.max(reach, Math.hypot(SIZES[f]!.wL, SIZES[f]!.hL) / 2);
-    // A decal's centre lies in its own cell, so the cells within its reach of the box are enough.
-    const x0 = Math.floor((cx - w / 2 - reach) / c);
-    const x1 = Math.floor((cx + w / 2 + reach) / c);
-    const y0 = Math.floor((cy - h / 2 - reach) / c);
-    const y1 = Math.floor((cy + h / 2 + reach) / c);
-    for (let iy = y0; iy <= y1; iy++) {
-      for (let ix = x0; ix <= x1; ix++) {
-        spotOf(k, ix, iy, MINE);
-        if (!MINE.on) continue;
-        const { n, m, name, x, y, rot } = MINE;
-        if (share8(m, 0) >= keep) continue;
-        if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
-        if (kind.apartL !== undefined) {
-          // Its eight neighbours' cells: a neighbour that lies too near and has the larger number takes the place.
-          let taken = false;
-          for (let dy = -1; dy <= 1 && !taken; dy++) {
-            for (let dx = -1; dx <= 1 && !taken; dx++) {
-              if (dx === 0 && dy === 0) continue;
-              spotOf(k, ix + dx, iy + dy, NEXT);
-              if (!NEXT.on) continue;
-              const first = NEXT.n !== n ? NEXT.n >>> 0 > n >>> 0 : dy < 0 || (dy === 0 && dx < 0);
-              if (!first) continue;
-              taken = Math.abs(NEXT.x - x) < (NEXT.wide + MINE.wide) / 2 + kind.apartL && Math.abs(NEXT.y - y) < (NEXT.high + MINE.high) / 2 + kind.apartL;
-            }
-          }
-          if (taken) continue;
-        }
-        const size = SIZES[name]!;
-        if (kind.under && share8(m, 24) < (kind.underShare ?? 1)) {
-          // What lies under it, at its own place, turned any way: one more picture, dropped with it.
-          const u = kind.under[(n >>> 20) % kind.under.length]!;
-          const us = SIZES[u]!;
-          out.push({ frame: frameName(u), x, y, sx: (n >>> 17) & 1 ? -us.wL : us.wL, sy: us.hL, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.underAlpha ?? kind.alpha });
-        }
-        out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
-      }
-    }
+    const field = DECALS[k]!;
+    const split = deck !== undefined && ON_DECK[k] !== field;
+    if (deck === undefined) { lay(field, k, cx, cy, w, h, keep, out, undefined, false); continue; }
+    if (!split) { lay(field, k, cx, cy, w, h, keep, out, undefined, false); continue; }
+    lay(ON_DECK[k]!, k, cx, cy, w, h, keep, out, deck, true);
+    // The deck's outermost rows of cells reach half a cell past its walls (under the wall's picture): the field's row keeps off them too.
+    const past = cellH(ON_DECK[k]!) / 2;
+    lay(field, k, cx, cy, w, h, keep, out, { y0: deck.y0 - past, y1: deck.y1 + past }, false);
   }
   return out;
 }
 
-/** All of the floor for a box: the base tiles, then the decals a word of `graphics_quality` keeps. */
-export function floor(cx: number, cy: number, w: number, h: number, quality: string): FloorPart[] {
-  return decals(cx, cy, w, h, keepShare(quality), tiles(cx, cy, w, h));
+/** One kind's decals that touch the box. With `deck`: `on` true, the cells whose middle lies on the deck alone; false, the decals whose box keeps off it. */
+function lay(kind: DecalKind, k: number, cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[], deck: Deck | undefined, on: boolean): void {
+  const c = kind.cellL;
+  const ch = cellH(kind);
+  let reach = 0;
+  for (const f of [...kind.frames, ...(kind.under ?? [])]) reach = Math.max(reach, Math.hypot(SIZES[f]!.wL, SIZES[f]!.hL) / 2);
+  // A decal's centre lies in its own cell, so the cells within its reach of the box are enough (a bonded row lies half a cell on).
+  const x0 = Math.floor((cx - w / 2 - reach) / c) - (kind.bond ? 1 : 0);
+  const x1 = Math.floor((cx + w / 2 + reach) / c);
+  const y0 = Math.floor((cy - h / 2 - reach) / ch);
+  const y1 = Math.floor((cy + h / 2 + reach) / ch);
+  for (let iy = y0; iy <= y1; iy++) {
+    if (deck !== undefined && on) {
+      const mid = (iy + 0.5) * ch;
+      if (mid < deck.y0 || mid > deck.y1) continue;
+    }
+    for (let ix = x0; ix <= x1; ix++) {
+      spotOf(kind, k, ix, iy, MINE);
+      if (!MINE.on) continue;
+      const { n, m, name, x, y, rot } = MINE;
+      if (share8(m, 0) >= keep) continue;
+      if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
+      if (deck !== undefined && !on && y + MINE.high / 2 > deck.y0 && y - MINE.high / 2 < deck.y1) continue;
+      if (kind.apartL !== undefined) {
+        // Its eight neighbours' cells: a neighbour that lies too near and has the larger number takes the place.
+        let taken = false;
+        for (let dy = -1; dy <= 1 && !taken; dy++) {
+          for (let dx = -1; dx <= 1 && !taken; dx++) {
+            if (dx === 0 && dy === 0) continue;
+            spotOf(kind, k, ix + dx, iy + dy, NEXT);
+            if (!NEXT.on) continue;
+            const first = NEXT.n !== n ? NEXT.n >>> 0 > n >>> 0 : dy < 0 || (dy === 0 && dx < 0);
+            if (!first) continue;
+            taken = Math.abs(NEXT.x - x) < (NEXT.wide + MINE.wide) / 2 + kind.apartL && Math.abs(NEXT.y - y) < (NEXT.high + MINE.high) / 2 + kind.apartL;
+          }
+        }
+        if (taken) continue;
+      }
+      const size = SIZES[name]!;
+      if (kind.under && share8(m, 24) < (kind.underShare ?? 1)) {
+        // What lies under it, at its own place, turned any way: one more picture, dropped with it.
+        const u = kind.under[(n >>> 20) % kind.under.length]!;
+        const us = SIZES[u]!;
+        out.push({ frame: frameName(u), x, y, sx: (n >>> 17) & 1 ? -us.wL : us.wL, sy: us.hL, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.underAlpha ?? kind.alpha });
+      }
+      out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
+    }
+  }
+}
+
+/** All of the floor for a box: the base tiles, then the decals a word of `graphics_quality` keeps (on a Bridge's `deck`, as its deck holds them). */
+export function floor(cx: number, cy: number, w: number, h: number, quality: string, deck?: Deck): FloorPart[] {
+  return decals(cx, cy, w, h, keepShare(quality), tiles(cx, cy, w, h), deck);
+}
+
+/**
+ * The deck of a ground, read from the legal ground an item carries (src/contracts/world.ts, `bounds`: the
+ * state's own field.bounds, null where the way is open): a ground open along x and walled above and below
+ * is a Bridge's (BALANCE-feel.md l.306); every other ground, and an item that carries none, has no deck.
+ */
+export function deckOf(bounds: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | null | undefined): Deck | undefined {
+  if (!bounds || bounds.x0 !== null || bounds.x1 !== null || bounds.y0 === null || bounds.y1 === null) return undefined;
+  return { y0: bounds.y0, y1: bounds.y1 };
 }

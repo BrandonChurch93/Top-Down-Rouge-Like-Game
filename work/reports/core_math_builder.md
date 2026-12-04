@@ -1,5 +1,94 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 25, over SOUND 24 for the round after the larger trial: the ends held to the data's view; four rows of the map read (Dec 4, 2026; written 1:26 PM MT)
+
+One commit of code over SOUND 24 (173ff789, taken by the lead's mail of 12:48 PM MT): b153a22f, a test alone.
+The base is still the larger trial's head 0592589f with main 204ce03a merged (the section below).
+
+- b153a22f, the map's row O217 ("the ends are held to the view by no test of the sound's"):
+  tests/sound/ends.test.ts gains one test and one comparer, `notAsTheView`. The sound's ends (src/sound/ends.json,
+  made from the pairing by tests/sound/gen/ends-gen.ts) are held to the data's view `soundEnds.ends`
+  (src/data/sound-ends.json, made by pipeline/data.mjs from the plan): the same loops in the same order, each
+  loop's lines the same, trigger and key, in order. MEASURED: 83 loops, 242 lines, 0 loops differ.
+  RED FIRST, said as it went: the two files were equal before the test was written, so the test's own red is
+  its three controls on copies of the sound's ends (a key moved, a line more, a loop gone: each is seen, at
+  its own loop alone, from either side). A red I did not plan came first all the same: my first form also
+  held the order of `soundEnds.loops`, which is another order than the view's keys (it begins M001; the
+  ends begin A001); that line now holds the two as sets and the keys of `ends` to the keys of the view.
+  No file the game loads moved; no number is typed.
+- The other half of O217 is done since SOUND 9: src/sound/pairing.ts l.17 reads the data's view
+  (`soundTriggers.cues`) with pairing-ahead.json laid over, and that file is `{}` since SOUND 24. What stays
+  as the row has it: src/sound/ends.ts reads the sound's own made file (now held to the view), and
+  `TriggerSource` keeps the word `contract3` (src/sound/triggers.ts l.18), used by nothing. Not built: both
+  move a file the game loads for no change that is heard.
+- MEASURED, whole run on b153a22f, main clone (node_modules a real folder), niced, alone (nothing beside it
+  on my machine), 12:53:08 to 1:26:00 PM MT: `npm test` exit 1: 985 files, 984 passed, 1 FAILED; 14,682
+  tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (1,945.80 s); `npm run build` exit 0 (dist
+  3,649 files, 112,759,116 bytes); `npx tsc --noEmit` exit 0. Log /tmp/s25-t39head.log.
+  THE ONE RED FILE is again tests/bots/bar-view.test.ts, 5 of 17: the trial head's own (the lead's mail of
+  11:58 AM MT; its mend eeb09f67 is in the trial's second pass, the lead's mail of 12:48 PM MT). Not touched.
+- MEASURED before it on b153a22f (12:51 to 12:52 PM MT, alone): tsc exit 0; the quick list 15 files,
+  127 passed, 0 failed (one test more than SOUND 24's 126).
+
+### Four rows of the map, read on this tree (no code)
+
+- O146 (the count of cues over the rides of the 80 levels) is made by the riders' tool and stands on main:
+  bots/out/levels.md l.155 (STATED by that file, made by `npm run levels` through `SoundCounter` and `reachOf`
+  of src/sound/count.ts; not run by me): "1073 cues fired in 320 rides, of 1275 the rules of today can fire,
+  of 1356 in the sound list"; l.1233 names the 202 not reached; l.1235 "Fired and not named by the list (0;
+  there must be none): none." It was made with the sound at fcdc73a1 (SOUND 21), so before SOUND 22 to 25 and
+  before the senders of the larger trial: the 202 are older than tests/sound/owed.json's 59 lines.
+- O362 (whether the three giant moves are sent under the pairing's names): MEASURED by rg. The kit names them
+  as the pairing does: src/sim/boss/kit.ts l.136 `Giant Hook`, l.157 `Giant Cut-in`, l.214 `Giant Ram`, l.238
+  `Giant Shield Shove`; the data's view holds 11, 9, 5 and 5 lines that name them; tests/sound/owed.json
+  holds no line that names any of the four, and that list is every line of a middle boss that no ride of
+  tests/sound/owed.test.ts asks for.
+- O881 (whether B093 is keyed at the right strike): yes, by my reading (STATED from the code, and the owed
+  list). The data keys it at a moment of its own, `bossBeat enemy_la2_rotcap_sporemother|B093` (DV35); the
+  first signs' sender says that moment in src/sim/boss/bombardier-la2.ts l.141, on the tick the last lob's
+  ring bursts and only where it is rimmed, which is the row's own words (game-plan/sound/cues.tsv l.405:
+  "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft Bloom: at
+  the blast"). The Sporemother has no line left in owed.json, so a ride asks for it.
+- O868 (B171): the data's view keys B171 with B170 at `Sun-Mirror Flank|tell`, as its words name; no line of
+  the Sun-Archer naming B171 or B170 is left in owed.json.
+- PICKS: none new (33 stand).
+
+## SOUND 24, for the round after the larger trial: pairing-ahead.json made anew (Dec 4, 2026; written 12:36 PM MT)
+
+The map's rows O868 and O881. Built on the larger trial's head by the lead's mail of 11:58 AM MT ("The base
+of the next round is the trial's head: origin/trial/t39 0592589f ... Merge it into your branch now"): that
+mail is why a trial's branch lies in agent/sound this once.
+
+- d8d5620f: the merge of origin/trial/t39 0592589f (36 revs on main c4e49921) into agent/sound dbccc8b3. It
+  holds the data's DV35 37eecbdb and the first signs' B093 sender 3b34da89 (MEASURED by ancestry). It brought
+  one change into my folders: tests/sound/owed.json as the trial lowered it by my tool, 74 lines to 59
+  (the trial's commit 0592589f, "the sound's owed lines made anew").
+- 7205a7e2: src/sound/pairing-ahead.json made by `SOUND_PAIRING_WRITE=1 npx vitest run
+  tests/sound/pairing.test.ts`, never by hand: B093 and B171 leave, the file is `{}`; the pairing reads
+  1,356 cues by the data's view, 0 ahead of it. NO RED CAME FIRST AND NONE COULD: the two lines said what the
+  view says by now, so the pairing test was green before the tool (it printed "2 more of the file the view
+  holds by now") and is green after it; no cue is paired otherwise than before.
+- The owed tool (SOUND_OWED_WRITE=1) run after it moved nothing: 59 lines stand.
+- MEASURED on 7205a7e2, alone, niced, 12:01 to 12:02 PM MT: tsc exit 0; the quick list 15 files, 126 passed,
+  0 failed; the acted rides 38 of 19 acts, 38 ask for their cue.
+- MEASURED, whole run on 7205a7e2, main clone (node_modules a real folder), niced, alone (nothing beside it
+  on my machine), 12:02:31 to 12:35:49 PM MT: `npm test` exit 1: 985 files, 984 passed, 1 FAILED; 14,681
+  tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (1,972.00 s); `npm run build` exit 0 (dist
+  3,649 files, 112,759,116 bytes); `npx tsc --noEmit` exit 0. Log /tmp/s24-t39head.log.
+- THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 failed: the red of the trial's head itself, which
+  the lead's mail of 11:58 AM MT names ("5 of 17 failed ... nobody else touches it"). Not mended and not
+  touched by me. The file names no path of the sound (MEASURED: `rg -n sound tests/bots/bar-view.test.ts`
+  finds nothing); its first failure is at its l.202, `levelFactsOf(TOLD_LEVEL, data).lord` false. UNKNOWN by
+  my own run: that it is red on 0592589f without my commit (I ran no whole run on the bare head; the lead's
+  count is the same 5 of 17).
+- 7c0aa425: the merge of main 204ce03a over it (BUILD-53 to 57, addenda 024 and 025, update 25: 28 files of
+  kit/ and work/, none the game loads; MEASURED by `git diff --name-only c4e49921 origin/main`). MEASURED on
+  it, alone, 12:36 to 12:37 PM MT: tsc exit 0; `node tools/plan-values.mjs --check` exit 0; the quick list
+  15 files, 126 passed, 0 failed. No whole run on it.
+- PICKS: none new (33 stand).
+- NOT DONE: when the lead names the mended head, one more merge, tsc and the quick list alone; a second whole
+  run only if the mend touches a file under src/.
+
 ## SOUND 23 on the gates' main, the final for the larger trial (Dec 4, 2026; written 10:33 AM MT)
 
 No code of the sound moved since 86f60329 (taken by the lead's mail of 7:49 AM MT). One merge lies over it:

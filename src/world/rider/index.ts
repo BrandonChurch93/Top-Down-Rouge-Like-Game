@@ -44,8 +44,11 @@ export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
  */
 export const ABOUT_HIM_FRAMES: readonly string[] = [SHADOW_FRAME, SEGMENT_FRAME, FLECK_FRAME];
 
-/** Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key. */
-interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number; rise: number; lean: number }
+/**
+ * Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key.
+ * `muzzle`: the front of the horse's nose on that key, measured on the key's picture (build-rig.py, `muzzle_of`).
+ */
+interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; muzzle: number[]; maneRot: number; rise: number; lean: number }
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
@@ -417,6 +420,52 @@ export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks
     at: [from[0]! + (play.land[0]! - from[0]!) * s, from[1]! + (play.land[1]! - from[1]!) * s - play.arc * ARC_PEAK * s * (1 - s)],
     rot: play.turn[0]! + (play.turn[1]! - play.turn[0]!) * s,
   };
+}
+
+/**
+ * The muzzle's point of the mount on one key of the horse (a name of rig.json's `gallop`, `halt` or `rear`), for
+ * a rider looking right: [L toward the muzzle, L down the screen] from the rider's place on the ground. Null for
+ * a name that is no key of the horse. For a rider looking left the first is times -1.
+ */
+export function muzzleOf(key: string): readonly number[] | null {
+  return RIG.states[key]?.muzzle ?? null;
+}
+
+/** The muzzle's point of the mount as it is drawn on a tick; see `muzzleAt`. */
+export interface Muzzle {
+  /** Where the front of the horse's nose is laid, in the world's L (y down the screen, over his place on the ground). */
+  x: number;
+  y: number;
+  /** The side the muzzle looks to: 1 to the right, -1 to the left. */
+  side: 1 | -1;
+  /** The key of the horse that is laid. */
+  key: string;
+}
+
+/**
+ * Where the mount's muzzle is drawn on a tick (BUILD-56, point 4: the frost breath is the mount's and leaves the
+ * muzzle; the lead's word of Dec 4, 2026, 11:18 AM MT). `item` is the rider's own item, `now` the sink's tick,
+ * `sinceEnd` the sink's own in the death moment: the same three the rider's painter reads, and the point is on
+ * the horse it lays with them. It reads the item and changes nothing, keeps no memory and reads no clock.
+ *  - At a gallop and at a halt: the point of the key laid on that tick. It moves from key to key (the head drops
+ *    as he stretches, nods at a halt), so a thing that leaves the muzzle asks on every tick.
+ *  - ON THE TICK HIS FACING CHANGES he is laid mirrored, whole (the data's `facing_flip_s` is 0, BUILD-38), and
+ *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
+ *    What has already left the muzzle is the asker's and stays where it is in the world; this answers only where
+ *    the muzzle is now. (For a flip of any ticks the point follows the squashed width, as the horse does.)
+ *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
+ *  - IN THE DEATH MOMENT (`state` 'down'): the point of the key the horse is laid on, the rearing keys while he
+ *    rears, high over his place and little ahead of it, then the standing key's. The rules fire nothing then.
+ *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no horse.
+ * The rules root the breath's sector at his place on the ground and aim it by his facing alone
+ * (src/sim/weapons/mutation.ts, `frost`); this point is where its paint may begin, and is no part of the hit.
+ */
+export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
+  if (item.form === SAFETY_RING) return null;
+  const pose = poseAt(item, now, p, undefined, sinceEnd);
+  const at = muzzleOf(pose.state);
+  if (!at) return null;
+  return { x: item.x + pose.dx + at[0]! * pose.width, y: item.y + pose.dy + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
 }
 
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
