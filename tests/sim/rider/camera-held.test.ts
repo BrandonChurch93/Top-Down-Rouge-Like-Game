@@ -13,8 +13,9 @@ import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, ZOOM_NONE, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, SimData } from '../../../src/sim/contract/index';
 import { ringFit, rider } from '../../../src/sim/rider/index';
-import { bossBarFile, stripBottomPx } from '../../../src/ui/hud-top';
-import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
+import { hudTopShareOf } from '../../../src/ui/hud-top';
+import type { BarKind } from '../../../src/ui/hud-top';
+import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { planTables } from './helpers';
 import { BARE, ROOMY, UP, frameLack, heldAtCap } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
@@ -49,15 +50,23 @@ function planWindows(): { name: string; aspect: number; share: number }[] {
     return { name: `${cell.slice(0, cell.indexOf('(')).trim()} under the plan's share`, aspect: Number(size[1]) / Number(size[2]), share: parseFloat(row[shapes.header.indexOf('Top HUD share')]!) / PER_CENT };
   });
 }
-/** The judged windows of config/showcase.json under their strips as composed: the row with the boss's block (the manager's ruling of Dec 2, 2026, 9:16 PM MT). */
-function composedWindows(): { name: string; aspect: number; share: number }[] {
-  return Object.entries(showcase.windows as Record<string, unknown>)
-    .filter((e): e is [string, { width: number; height: number }] => typeof e[1] === 'object' && e[1] !== null && 'width' in e[1])
-    .map(([key, win]) => {
-      const lay = layoutWindow(referenceWindow(key, win));
-      const share = stripBottomPx(bossBarFile(lay, textScales()[0]! * PER_CENT), lay, ['row', 'boss']) / lay.heightPx;
-      return { name: `${key} ${win.width}x${win.height} under its composed strip, the row with the boss's block`, aspect: win.width / win.height, share };
-    });
+/** The kinds of the boss's bar (src/ui/hud-top.ts, BarKind): the plain one, and the one with a row of words under it. */
+const BARS: readonly (readonly [BarKind, string])[] = [['bar', 'the plain bar'], ['captioned', 'the bar with a row of words']];
+/** The judged windows of config/showcase.json, by their keys. */
+const JUDGED = Object.entries(showcase.windows as Record<string, unknown>)
+  .filter((e): e is [string, { width: number; height: number }] => typeof e[1] === 'object' && e[1] !== null && 'width' in e[1]);
+/**
+ * The judged windows under their strips as composed, the row with the boss's block, under each kind of bar
+ * (the manager's ruling of Dec 2, 2026, 9:16 PM MT: hudTop is the bottom of the boss's block; src/ui/hud-top.ts
+ * hudTopShareOf, the share the app sends).
+ */
+function composedWindows(): { name: string; key: string; aspect: number; share: number }[] {
+  return JUDGED.flatMap(([key, win]) => BARS.map(([kind, bar]) => ({
+    name: `${key} ${win.width}x${win.height} under its composed strip, ${bar}`,
+    key,
+    aspect: win.width / win.height,
+    share: hudTopShareOf(referenceWindow(key, win), textScales()[0]! * PER_CENT, kind),
+  })));
 }
 const baseOf = (w: { aspect: number; share: number }): { w: number; h: number; hudTop: number } => {
   const size = viewOf(w.aspect, undefined, w.share);
@@ -139,6 +148,37 @@ describe('addendum 019: a standard ring held at the cap', () => {
       expect(w.aspect).toBeGreaterThan(1);
       expect(frameLack(w.data, baseOf(w), RING_R)).toBeGreaterThan(0);
     }
+  });
+
+  // The lead's ruling of Dec 4, 2026, 3:17 AM MT (a working reading; the manager's word replaces it): "the
+  // rules' state names no device, so a standard ring is held where the outer ring fits the HUD-clear
+  // rectangle's WIDTH at the cap and the frame of 018 misses by its height ... To hold by test and not by
+  // guess: wide, ipad and phoneSideways come out as rule 1 says, phoneUpright stays with l.176."
+  it('the reading by the judged windows\' names: in wide, ipad and phoneSideways the width holds the outer ring at the cap, and the ring is held under every kind of bar whose strip leaves the frame short by the height at the cap, and under no other; in phoneUpright it is never held', () => {
+    const three = composedWindows().filter((w) => w.key !== 'phoneUpright');
+    const upright = composedWindows().filter((w) => w.key === 'phoneUpright');
+    expect(new Set(three.map((w) => w.key)).size).toBe(JUDGED.length - 1);
+    expect(upright.length).toBe(BARS.length);
+    let held = 0;
+    for (const data of [ROOMY, BARE]) {
+      for (const w of three) {
+        const base = baseOf(w);
+        const fit = ringFit(data, base, RING_R);
+        expect(fit.outer / base.w, w.name).toBeLessThanOrEqual(fit.cap);
+        const short = (fit.outer + fit.room) / (base.h - base.hudTop) > fit.cap;
+        expect(fit.held, w.name).toBe(short);
+        expect(fit.zoom, w.name).toBe(short ? fit.cap : Math.max(fit.need, (fit.outer + fit.room) / (base.h - base.hudTop)));
+        if (short) held += 1;
+      }
+      for (const w of upright) {
+        const base = baseOf(w);
+        const fit = ringFit(data, base, RING_R);
+        expect(fit.held, w.name).toBe(false);
+        // A miss by the window's width (rule 4): its cap leaves its width short of the outer ring.
+        expect(fit.outer / base.w, w.name).toBeGreaterThan(fit.cap);
+      }
+    }
+    expect(held).toBeGreaterThan(0);
   });
 
   for (const w of HELD) describe(w.name, () => {

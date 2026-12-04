@@ -177,6 +177,11 @@ function knightRoom(data: Ctx['data']): number {
  * "a miss by the window's width"; the rules' state holds a window's sides and no device's name): a ring is
  * held where the window's width holds the outer ring at the window's cap. A phone held upright is no case
  * of it: its cap leaves its width short of the ring. To undo: ask the window's shape beside it here.
+ * The lead ruled it a working reading (mail of Dec 4, 3:17 AM MT, point 3, on rule 1's "does not fit the
+ * HUD-clear rectangle by its height at the cap" and rule 4's "a miss by the window's width"): "a standard
+ * ring is held where the outer ring fits the HUD-clear rectangle's WIDTH at the cap and the frame of 018
+ * misses by its height"; a window that is none of the three named and still fits by width is held by the
+ * reading and is named where it parts from the letter (work/reports/rider_field_builder.md, B HOLD 1).
  * PICK (the addendum speaks of the zoom at the cap; with boss_camera_fit off no window zooms to its cap):
  * no ring is held with boss_camera_fit off, and the camera is as it was built for that word.
  */
