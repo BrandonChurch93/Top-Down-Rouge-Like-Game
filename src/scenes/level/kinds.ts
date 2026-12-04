@@ -118,6 +118,14 @@ export interface DrawItem {
    */
   keptUntil: number | undefined;
   /**
+   * kind solid, on a solid that stands (STANDING_SOLIDS) alone: the share of its strength its picture is laid
+   * at while it gives way to what lies behind it (the lead's mail of Dec 4, 2026, 12:17 PM MT, BUILD-57,
+   * point 9 (d): "It is the solid that gives way, never the mark or the body"; solidSeenThroughShare). The
+   * scene lays the picture at the share itself (table.ts, layItem); a painter reads nothing for it. Absent:
+   * the solid is whole. Not a word of src/contracts/world.ts.
+   */
+  seenThrough: number | undefined;
+  /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
    * its death (`mutation_blight`: the Blight's strike at a death, the manager's BUILD-47, point 4); absent on
@@ -213,7 +221,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, seenThrough: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
   };
@@ -561,6 +569,20 @@ export const STANDING_SOLIDS: readonly SolidClass[] = SOLID_CLASSES;
  */
 export function solidAnchorY(shape: { readonly y: number }): number {
   return shape.y;
+}
+
+/**
+ * The share of its strength a standing solid's picture is laid at while a danger mark, a living body or the
+ * knight lies behind it (BUILD-57, point 9 (a) to (d): "NO PART OF A DANGER MARK IS HIDDEN BY A PROP", "A
+ * LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP", "THE KNIGHT IS NEVER HIDDEN BY A PROP", "It is the solid that
+ * gives way").
+ * PICK (the ruling names the outcome and no share; the plan has one share for a thing that is drawn over a
+ * danger mark and must leave it readable, game-plan/BALANCE-weapons.md l.1208 to l.1210: "inside an enemy
+ * danger mark, the listed weapons draw at this share of their opacity", `effect_in_mark_alpha`): that
+ * setting, by the like rule. To undo: this function.
+ */
+export function solidSeenThroughShare(): number {
+  return settingNumber('effect_in_mark_alpha');
 }
 
 /**

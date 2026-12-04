@@ -1230,6 +1230,34 @@ export function painterOf(it: DrawItem): WorldPainter | null {
   return lookFor(it.kind, it.look, it.form);
 }
 
+/** A sink that lays into another at a share of the strength: one for each sink it thins, made once. */
+interface Thinner { sink: PictureSink; share: number; shapes: boolean }
+const thinners = new WeakMap<PictureSink, Thinner>();
+
+/**
+ * The sink `s` with every picture laid into it at `share` of its strength, and nothing else of it changed
+ * (the moment, the sizes and the settings are read through to `s`). `painted`: the thing has a painter, and
+ * the shapes it lays stay as they are (a solid's coded shadow lies on the ground whatever stands on it);
+ * else the thing is the scene's stand-in, which is made of shapes alone, and each of them is thinned.
+ * PICK (BUILD-57, point 9 (d), says the solid gives way and not which of its parts): the picture, and not
+ * the shadow under it. To undo: thin `add` in both cases.
+ */
+function thinned(s: PictureSink, share: number, painted: boolean): PictureSink {
+  let t = thinners.get(s);
+  if (!t) {
+    const made: Thinner = { sink: s, share: 1, shapes: false };
+    const sink = Object.create(s) as { add: PictureSink['add']; picture: PictureSink['picture'] };
+    sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.add(shape, x, y, sx, sy, rot, colour, made.shapes ? alpha * made.share : alpha, p0, p1);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => s.picture(frame, x, y, sx, sy, rot, tint, alpha * made.share, ax, ay, add);
+    made.sink = sink as PictureSink;
+    thinners.set(s, made);
+    t = made;
+  }
+  t.share = share;
+  t.shapes = !painted;
+  return t.sink;
+}
+
 /**
  * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
  * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
@@ -1241,6 +1269,8 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   const row = DRAW_TABLE[it.kind];
   if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
   const painter = lookFor(it.kind, it.look, it.form);
+  // A solid that gives way (kinds.ts, DrawItem.seenThrough): laid through a sink that thins it.
+  if (it.seenThrough !== undefined) s = thinned(s, it.seenThrough, painter !== null);
   if (!painter) {
     row.parts(it, s);
     return false;

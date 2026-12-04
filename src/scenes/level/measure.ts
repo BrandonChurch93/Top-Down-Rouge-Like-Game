@@ -47,3 +47,60 @@ export function topOver(painter: WorldPainter, it: DrawItem): number {
   painter(asWorldItem(it), sink);
   return sink.top;
 }
+
+/** The box of the pictures a painter lays: L on the ground, y down the screen. */
+export interface PictureBox { x0: number; y0: number; x1: number; y1: number }
+
+class Pictures implements WorldSink {
+  any = false;
+  readonly box: PictureBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
+
+  add(): void {
+    // A shape is no picture: a painter's coded shadow lies flat on the ground and is not what stands.
+  }
+
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    // The frame about its anchor, before it is turned: a negative size mirrors it about the anchor.
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
+    const top = -Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
+    const right = left + Math.abs(sx);
+    const bottom = top + Math.abs(sy);
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    // Turned about the anchor: the box that holds its four corners.
+    this.corner(x + left * c - top * s, y + left * s + top * c);
+    this.corner(x + right * c - top * s, y + right * s + top * c);
+    this.corner(x + left * c - bottom * s, y + left * s + bottom * c);
+    this.corner(x + right * c - bottom * s, y + right * s + bottom * c);
+  }
+
+  private corner(x: number, y: number): void {
+    const b = this.box;
+    if (!this.any) {
+      b.x0 = x; b.x1 = x; b.y0 = y; b.y1 = y;
+      this.any = true;
+      return;
+    }
+    if (x < b.x0) b.x0 = x;
+    if (x > b.x1) b.x1 = x;
+    if (y < b.y0) b.y0 = y;
+    if (y > b.y1) b.y1 = y;
+  }
+}
+
+const pictures = new Pictures();
+
+/**
+ * The box that holds every picture `painter` lays for the item where the item stands, in L on the ground;
+ * null where it lays no picture (a painter whose pack is not entered yet lays none). The shapes it lays (a
+ * coded shadow) are not counted. The whole frame counts, its
+ * clear rim with it: the box is never smaller than what is seen. The box is the measure's own, used again
+ * at the next call: read it, do not keep it.
+ */
+export function boxOf(painter: WorldPainter, it: DrawItem): PictureBox | null {
+  pictures.any = false;
+  painter(asWorldItem(it), pictures);
+  return pictures.any ? pictures.box : null;
+}

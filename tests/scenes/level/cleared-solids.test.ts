@@ -204,6 +204,9 @@ describe('a solid prop a lord\'s ring cleared', () => {
     clear(solids[0]!, state.clock.tick);
     step(model, state);
     const list = copy(model.list(state, 0.5)).filter((item) => item.kind === 'solid');
+    // The model asks a standing solid's painter once more, into a sink that lays nothing, to measure its
+    // picture (measure.ts, boxOf: tests/scenes/level/solid-gives-way.test.ts): counted from here, the laying.
+    asked.length = 0;
     for (const item of list) {
       const rec = recorder();
       expect(layItem(item, rec.sink)).toBe(true);

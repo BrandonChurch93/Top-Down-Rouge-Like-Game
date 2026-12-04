@@ -15,8 +15,9 @@ import {
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
+import type { DeadBody } from './bodies';
 import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { topOver } from './measure';
+import { boxOf, topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
@@ -24,7 +25,8 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
-import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine } from './kinds';
+import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidSeenThroughShare } from './kinds';
+import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -142,6 +144,48 @@ interface Going { id: number; born: number; end: number; x: number; y: number; d
 
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
+
+/**
+ * A solid that stands in the picture being listed (kinds.ts, STANDING_SOLIDS): its anchor, the box of its
+ * picture as the scene knows it (measure.ts, boxOf: what its painter lays; with no painter its foot, which is
+ * all the stand-in draws), and what this picture makes of it. `thin`: it gives way (DrawItem.seenThrough).
+ * `overRider`: the knight is behind it, so it is laid right after him. `laid`: its item is in the list.
+ */
+interface Standing { so: Solid; anchor: number; x0: number; y0: number; x1: number; y1: number; thin: boolean; overRider: boolean; laid: boolean }
+
+/**
+ * Whether the picture of a body of the radius `r` whose feet stand at (x, y) reaches into the box of a
+ * standing solid. The body's picture is taken as high over its feet as its class is drawn (bodies.ts,
+ * drawnHeightL: game-plan/BALANCE-feel.md l.233 to l.242).
+ * PICK (those rows give a drawn length a class and no width of a picture): as wide as it is high, about the
+ * feet. To undo: the half width here.
+ */
+function bodyReaches(b: Standing, x: number, y: number, r: number): boolean {
+  const high = drawnHeightL(r);
+  return x + high / 2 > b.x0 && x - high / 2 < b.x1 && y > b.y0 && y - high < b.y1;
+}
+
+/**
+ * Whether the danger mark `it` (an item of the kind `hazard`), AS PAINTED (in-mark.ts, inPaintedMark: its
+ * card's shape grown by `outset`), reaches into the box of a standing solid. The box is covered by rounds
+ * along its longer side, each as wide as the square that fills its shorter side from corner to corner, and
+ * the mark is asked for each: never a mark missed that lies under the box, and one that passes a corner
+ * nearer than that round's rim is counted too (a solid seen through with no need hides nothing).
+ */
+function markUnder(it: DrawItem, b: Standing, outset: number): boolean {
+  const w = b.x1 - b.x0;
+  const h = b.y1 - b.y0;
+  const half = Math.min(w, h) / 2;
+  const n = half > 0 ? Math.ceil(Math.max(w, h) / (2 * half)) : 1;
+  const r = half * Math.SQRT2;
+  for (let i = 0; i < n; i++) {
+    const t = n > 1 ? i / (n - 1) : 0.5;
+    const x = w >= h ? lerp(b.x0 + half, b.x1 - half, t) : (b.x0 + b.x1) / 2;
+    const y = w >= h ? (b.y0 + b.y1) / 2 : lerp(b.y0 + half, b.y1 - half, t);
+    if (inPaintedMark(it, x, y, outset + r)) return true;
+  }
+  return false;
+}
 
 /** Nobody (cuedBodies with the cues off). */
 const NO_BODIES: readonly number[] = Object.freeze([]);
@@ -302,7 +346,15 @@ export class SceneModel {
   private readonly out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
   /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
-  private readonly standing: Solid[] = [];
+  private readonly standing: Standing[] = [];
+  /** The records `standing` is filled from, kept from picture to picture: none is made anew. */
+  private readonly standPool: Standing[] = [];
+  /** The item a standing solid's painter is asked with, to measure its picture (measure.ts, boxOf): never listed. */
+  private readonly probe: DrawItem = blankItem();
+  /** The dead and the goings that lie before a standing solid, each as its place in its own list and the solid's place in `standing`: laid right after that solid. */
+  private readonly beforeSolid: { dead: boolean; at: number; solid: number }[] = [];
+  private readonly markOutset = markOutsetL();
+  private readonly seenThrough = solidSeenThroughShare();
   /** The items of the bodies that wind up or strike in the picture being listed (their striking parts are laid over the rider). */
   private readonly winders: DrawItem[] = [];
   /** The danger marks of a picture, in the order they are laid. */
@@ -1042,6 +1094,113 @@ export class SceneModel {
     return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
+  /** Takes a solid into the standing ones of the picture being listed: its record, filled by decideStanding. */
+  private stand(so: Solid): void {
+    const n = this.standing.length;
+    let st = this.standPool[n];
+    if (!st) {
+      st = { so, anchor: 0, x0: 0, y0: 0, x1: 0, y1: 0, thin: false, overRider: false, laid: false };
+      this.standPool.push(st);
+    }
+    st.so = so;
+    this.standing.push(st);
+  }
+
+  /**
+   * What each standing solid of the picture gives way to (the lead's mail of Dec 4, 2026, 12:17 PM MT,
+   * BUILD-57, point 9; work/manager/BUILD-57.md l.50 to l.56). The solids are put in their order (by their
+   * anchors, then their ids), and of each is read:
+   *  - its picture's box: what its painter lays for it, measured (measure.ts, boxOf), so no size of a picture
+   *    is known to the scene; where no painter answers, or it lays no picture, the box of its foot, which is
+   *    all the stand-in draws;
+   *  - (a) "NO PART OF A DANGER MARK IS HIDDEN BY A PROP": whether a danger mark of this picture (the items
+   *    of the kind `hazard` laid from `marksFrom` to `marksTo`; a `warning` is no danger mark, in-mark.ts)
+   *    reaches under the box as painted (markUnder);
+   *  - (b) "A LIVING BODY IS NEVER HIDDEN WHOLE BY A PROP": whether a living body that is laid under it (higher
+   *    up than its anchor, and neither winding up nor striking: such a body is laid over every solid) has the
+   *    middle of its picture in the box (its picture as high over its feet as its class is drawn, bodies.ts,
+   *    drawnHeightL);
+   *  - (c) "THE KNIGHT IS NEVER HIDDEN BY A PROP, AND HE NEVER READS AS STANDING ON ONE HE IS BEHIND": whether
+   *    the knight stands higher up than its anchor with his picture reaching into the box.
+   * Any of the three: the solid is seen through (`thin`). The third: it is laid after him (`overRider`).
+   * PICKS (the ruling gives the outcomes; "how is yours"):
+   *  - (a) and (b) are read on the box and not on the picture's own outline, which the scene cannot know: a
+   *    solid may give way where its picture's clear corner alone lies over the mark or the body;
+   *  - (b) a body counts by the middle of its picture: one whose middle lies outside the box is seen, half
+   *    of it or more, beside the solid or over its top;
+   *  - (c) the knight's picture is taken as wide as his mount is long (MOUNT_HALF_LENGTH_L either way, the
+   *    size his own item says) and as his body's round up and down (riderR);
+   *  - while the knight is behind a solid, a body that stands BEFORE that solid is drawn under its thinned
+   *    picture, and the dead before it stay under it: the solid is laid once, and after him.
+   * To undo any: its own lines below.
+   */
+  private decideStanding(state: State, a: number, rx: number, ry: number, marksFrom: number, marksTo: number): void {
+    const standing = this.standing;
+    if (standing.length === 0) return;
+    const probe = this.probe;
+    for (const st of standing) {
+      const so = st.so;
+      const sh = so.shape;
+      st.anchor = solidAnchorY(sh);
+      st.thin = false;
+      st.overRider = false;
+      st.laid = false;
+      const hx = sh.kind === 'capsule' ? Math.abs(sh.hx) : 0;
+      const hy = sh.kind === 'capsule' ? Math.abs(sh.hy) : 0;
+      st.x0 = sh.x - hx - sh.r; st.x1 = sh.x + hx + sh.r; st.y0 = sh.y - hy - sh.r; st.y1 = sh.y + hy + sh.r;
+      const painter = lookFor('solid', so.class, '');
+      if (!painter) continue;
+      probe.kind = 'solid'; probe.id = so.id; probe.x = sh.x; probe.y = sh.y; probe.size = sh.r; probe.look = so.class;
+      probe.x2 = sh.kind === 'capsule' ? sh.hx : 0;
+      probe.y2 = sh.kind === 'capsule' ? sh.hy : 0;
+      const box = boxOf(painter, probe);
+      if (box) { st.x0 = box.x0; st.y0 = box.y0; st.x1 = box.x1; st.y1 = box.y1; }
+    }
+    standing.sort((p, q) => p.anchor - q.anchor || p.so.id - q.so.id);
+    const out = this.out;
+    for (const st of standing) {
+      // (c) The knight behind it.
+      if (ry < st.anchor && ry + this.riderR > st.y0 && rx + MOUNT_HALF_LENGTH_L > st.x0 && rx - MOUNT_HALF_LENGTH_L < st.x1) {
+        st.thin = true;
+        st.overRider = true;
+        continue;
+      }
+      // (a) A danger mark under its picture.
+      for (let i = marksFrom; i < marksTo && !st.thin; i++) {
+        const it = out[i]!;
+        if (it.kind === 'hazard' && markUnder(it, st, this.markOutset)) st.thin = true;
+      }
+      if (st.thin) continue;
+      // (b) A living body behind it.
+      for (const e of state.enemies) {
+        if (e.gone || winds(e) !== 0) continue;
+        const y = lerp(e.prev.y, e.pos.y, a);
+        if (y >= st.anchor || y < st.y0) continue;
+        const x = lerp(e.prev.x, e.pos.x, a);
+        if (x < st.x0 || x > st.x1) continue;
+        const middle = y - drawnHeightL(e.radius) / 2;
+        if (middle < st.y0 || middle > st.y1) continue;
+        st.thin = true;
+        break;
+      }
+    }
+  }
+
+  /**
+   * The standing solid a body whose feet are at (x, y), of the radius `r`, lies BEFORE: as low as the solid's
+   * anchor or lower, and its picture reaching into the solid's (bodyReaches); of several the lowest. Its place in
+   * `standing`, or -1: none, or the knight is behind that solid (it is then laid after him, and nothing that
+   * lies on the ground is laid over him for it).
+   */
+  private solidBehind(x: number, y: number, r: number): number {
+    const standing = this.standing;
+    for (let k = standing.length - 1; k >= 0; k--) {
+      const st = standing[k]!;
+      if (st.anchor <= y && bodyReaches(st, x, y, r)) return st.overRider ? -1 : k;
+    }
+    return -1;
+  }
+
   /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
   private solidItem(so: Solid, bounds: Bounds | undefined): DrawItem {
     const sh = so.shape;
@@ -1136,7 +1295,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
-    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
+    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.seenThrough = undefined;
     this.out.push(it);
     return it;
   }
@@ -1287,7 +1446,7 @@ export class SceneModel {
         continue;
       }
       if (cleared === undefined && STANDING_SOLIDS.includes(so.class)) {
-        standing.push(so);
+        this.stand(so);
         continue;
       }
       const it = this.solidItem(so, bounds);
@@ -1369,7 +1528,9 @@ export class SceneModel {
     // layer (the manager's BUILD-47, point 4 (b)). The stain that stays is not this item: it is the line's
     // own shape, kept by `keptUntil` among the ground shapes. To undo: move this one line.
     for (const fx of this.effects) if (isSplash(fx)) this.effect(fx, flashNow, a, rx, ry);
+    const marksFrom = this.out.length;
     for (const h of marks) this.hazard(h, now, a, false, state.enemies);
+    const marksTo = this.out.length;
     if (fight) this.wallMarks(state, fight, now, a);
 
     // The knight's weapons' shapes that lie on the ground (kit/REQUESTS.md R60; the lead's ruling of Dec 3,
@@ -1443,12 +1604,15 @@ export class SceneModel {
     // between his place of the tick before and his place of this one.
     // One whose way is done in this picture (his middle a body's width past the edge, and past what a shake
     // can bring in) is not listed.
-    for (const g of this.goings) {
+    //
+    // What each standing solid of this picture gives way to (BUILD-57, point 9; decideStanding), before the
+    // first thing is laid that keeps a side of one.
+    this.decideStanding(state, a, rx, ry, marksFrom, marksTo);
+    const beforeSolid = this.beforeSolid;
+    beforeSolid.length = 0;
+    const layGoing = (g: Going): void => {
       const x = lerp(g.px, g.x, a);
       const y = lerp(g.py, g.y, a);
-      const past = g.dx !== 0 ? g.dx * (x - cam.x) - halfW : g.dy * (y - cam.y) - halfH;
-      if (past >= 2 * g.radius + reach - GOING.slackL) continue;
-      if (!seen(x, y, g.radius)) continue;
       const it = this.item('enemy', g.id, x, y, g.radius);
       it.look = bodyLook(g.body).id;
       it.form = g.form;
@@ -1456,15 +1620,29 @@ export class SceneModel {
       it.angle = Math.atan2(g.dy, g.dx);
       it.flags = FLAG.leaving | this.veteranBit(state, g.form);
       it.picture = this.pictureOf(state, g.form, g.id, fight);
+    };
+    for (let k = 0; k < this.goings.length; k++) {
+      const g = this.goings[k]!;
+      const x = lerp(g.px, g.x, a);
+      const y = lerp(g.py, g.y, a);
+      const past = g.dx !== 0 ? g.dx * (x - cam.x) - halfW : g.dy * (y - cam.y) - halfH;
+      if (past >= 2 * g.radius + reach - GOING.slackL) continue;
+      if (!seen(x, y, g.radius)) continue;
+      // One that goes off before a standing solid keeps that side of it (see the dead, below).
+      const solid = this.solidBehind(x, y, g.radius);
+      if (solid >= 0) beforeSolid.push({ dead: false, at: k, solid });
+      else layGoing(g);
     }
 
     // The bodies that died: each at the place it died, for a painter alone (bodies.ts).
     // PICK (game-plan/ENEMIES-behaviours.md l.629, a death settles or goes down, and no line orders the dead
     // among the living): the dead are laid under every living body, in the order they died.
-    for (const d of this.moments.dead) {
-      if (now + a >= d.until || !seen(d.x, d.y, d.radius)) continue;
+    // But one: "A BODY DOES NOT CHANGE ITS SIDE OF A SOLID WHEN IT DIES" (BUILD-57, point 9 (e)). A body that
+    // died before a standing solid (as low as its anchor or lower, and touching its picture) is laid right
+    // after that solid, so over it, and under every living body that is laid after the solid. One that died
+    // behind a solid lies under it here, as every living body higher up than its anchor does.
+    const layDead = (d: DeadBody): void => {
       const look = bodyLook(d.body).id;
-      if (!lookFor('enemy', look, d.form)) continue;
       const it = this.item('enemy', d.id, d.x, d.y, d.radius);
       it.look = look;
       it.form = d.form;
@@ -1481,7 +1659,28 @@ export class SceneModel {
       it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
+    };
+    const deadBodies = this.moments.dead;
+    for (let k = 0; k < deadBodies.length; k++) {
+      const d = deadBodies[k]!;
+      if (now + a >= d.until || !seen(d.x, d.y, d.radius)) continue;
+      if (!lookFor('enemy', bodyLook(d.body).id, d.form)) continue;
+      const solid = this.solidBehind(d.x, d.y, d.radius);
+      if (solid >= 0) beforeSolid.push({ dead: true, at: k, solid });
+      else layDead(d);
     }
+    // Lays the standing solid at the place `k` of their order, and after it the dead and the goings before it.
+    const layStanding = (k: number): void => {
+      const st = standing[k]!;
+      st.laid = true;
+      const it = this.solidItem(st.so, bounds);
+      if (st.thin) it.seenThrough = this.seenThrough;
+      for (const b of beforeSolid) {
+        if (b.solid !== k) continue;
+        if (b.dead) layDead(deadBodies[b.at]!);
+        else layGoing(this.goings[b.at]!);
+      }
+    };
 
     // Bodies by their y, the farther first; two at one y in id order. A regular or an elite that winds up
     // or strikes is laid after all that do not, over the pack it stands in.
@@ -1504,14 +1703,21 @@ export class SceneModel {
     //  - the dead and the elites going off stay where they lay, under every living body and so under every
     //    standing solid, and the knight, the health marks and all that is laid after them stay over it: R93
     //    names the bodies' order, and each of those has an order of its own that it does not name.
-    standing.sort((p, q) => solidAnchorY(p.shape) - solidAnchorY(q.shape) || p.id - q.id);
+    //
+    // BUILD-57, point 9 (c): a solid the knight is behind is not laid here; it is laid right after him.
     let stood = 0;
+    const layUpTo = (windsUp: boolean, y: number): void => {
+      while (stood < standing.length && (windsUp || standing[stood]!.anchor <= y)) {
+        if (!standing[stood]!.overRider) layStanding(stood);
+        stood++;
+      }
+    };
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
       // Before a body that winds up, every solid left: the bodies that wind are the last of the order.
       const windsUp = winds(e) !== 0;
-      while (stood < standing.length && (windsUp || solidAnchorY(standing[stood]!.shape) <= y)) this.solidItem(standing[stood++]!, bounds);
+      layUpTo(windsUp, y);
       if (!seen(x, y, e.radius)) continue;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
@@ -1595,7 +1801,7 @@ export class SceneModel {
       }
     }
     // The solids lower down than every body.
-    while (stood < standing.length) this.solidItem(standing[stood++]!, bounds);
+    layUpTo(true, 0);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
     // every body and under the rider. Its place is the bar's middle: clear of the body as drawn where a
@@ -1684,6 +1890,10 @@ export class SceneModel {
       safetyRing.facing = r.facing; safetyRing.flags = r.flags;
       safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
     }
+
+    // The solids the knight is behind (BUILD-57, point 9 (c): "THE KNIGHT IS NEVER HIDDEN BY A PROP, AND HE
+    // NEVER READS AS STANDING ON ONE HE IS BEHIND"): each right after him, seen through, in their own order.
+    for (let k = 0; k < standing.length; k++) if (standing[k]!.overRider) layStanding(k);
 
     // The striking parts of the bodies that wind up or strike (kinds.ts, windShare), over the rider: a second
     // item of the body, which lays that part alone (table.ts, enemy). Only where the stand-in lays the body:
