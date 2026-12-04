@@ -122,7 +122,12 @@ of the walls), 6205998d and 615096fc (`dread`), 4caad849 (the Loose Drum's kept 
 - THE REPLAY on the union: NOT MEASURABLE there. `npm run replay` on 4fbe58dd: 0 of 7, every file REFUSED
   (ReplayDataSetError: the stored rides were made on the data set 6bdb4e7a..., the union's is 882170ab...;
   the landing makes them anew). On the landed merge it is run, alone, from Dec 4, 1:21 AM MT:
-  its line is added here when it ends.
+  it ended at 1:43 AM MT, Dec 4 (begun 1:21 AM): `npm run replay` (node tools/replay.mjs --twice
+  --all-rates) exit 0, PASS 7 of 7 replays equal at every checkpoint and at the end, and at 30, 60 and 120
+  pictures a second. End hashes: la1-1-all-seed-0 c923550014200397; la1-1-none-seed-0 1cec6d55cf1f530d;
+  la1-1-none-seed-3 0ec263fe811ae4a7; judged ipad e47a4582223d8feb, phone-sideways d64100cd8de05afe,
+  phone-upright d2e08a245e2218d8, wide d6f12d3852e77831. No vitest, tsc or build ran beside it; beside it ran only this report's
+  commit and push and short reads of files (rg, sed, node reading JSON) for the lead's line on helpers.
 - STATED why no stored ride should move: `enemyIds` and the shared part's door are taken by no fight of the
   data (test (d)); `raised` absent is the check as it was; `stronger` and `dread` are told only for a
   stronger form, and the stored rides are of LA1.1.
