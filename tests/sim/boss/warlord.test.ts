@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
+import type { HazardShape, Shape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -359,7 +359,7 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     expect(own(f).hazards).toHaveLength(2);
     return own(f).hazards.map((id) => hazardById(f, id));
   }
-  const hurts = (hs: { shape: AnyShape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
+  const hurts = (hs: { shape: HazardShape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
   const gapL = () => kitCardNumber('W4', 'Tell', 'wide_L');
   const deepL = () => kitCardNumber('W4', 'Tell', 'deep_L');
 

@@ -696,7 +696,11 @@ export function beats(host: BeatHost) {
     if (ground.shared === true) laid.forEach((h, nth) => {
       if (ground.once || nth >= first) h.group = laid[0]!.id;
     });
-    if (ground.mark !== undefined) for (const h of laid) h.mark = { kind: ground.mark, shape: { ...h.shape }, from: tick };
+    // The print is the mark as the signature gave it (the hazard was laid with that shape on this tick).
+    const kind = ground.mark;
+    if (kind !== undefined) laid.forEach((h, nth) => {
+      h.mark = { kind, shape: { ...ground.marks[nth]! }, from: tick };
+    });
     laid.forEach((h, nth) => {
       const travel = travelOf(nth);
       own.ground.push(travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });

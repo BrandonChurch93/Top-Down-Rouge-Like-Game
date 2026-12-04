@@ -30,7 +30,7 @@
 //   strike; the hazard's shape is what hurts on the tick (`laneMark`).
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard, enemyById } from '../contract/index';
+import { addHazard, enemyById, wholeOf } from '../contract/index';
 import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
@@ -1182,7 +1182,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           own.preview = -1;
           // The lane as it was laid: a capsule today (the STAND-IN), a box where the lane's form is one; the
           // way-out check reads either (role.ts, ownShape; BUILD-36, the box readers).
-          const lane = second ? ownShape(second.shape) : null;
+          const lane = second ? ownShape(wholeOf(second.shape)) : null;
           if (second && lane && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [lane])) {
             second.own['mark_state'] = 'tell';
             if (second.mark) delete second.mark.preview;
