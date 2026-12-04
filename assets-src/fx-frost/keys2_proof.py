@@ -82,6 +82,7 @@ def life_of(s, sh):
 
 # ------------------------------------------------------------------------------------------------------ the breath
 def frost():
+    whole_spans, late_spans = [], []
     places = json.load(open(os.path.join(ROOT, 'src', 'world', 'effects', 'frost.json')))
     keys = json.load(open(os.path.join(HERE, 'pieces', 'measured.json')))
     mx, my = places['muzzleL']
@@ -95,7 +96,7 @@ def frost():
                 + 'THE BREATH FOLLOWS THE PICTURE, RIGHT OR LEFT (the manager\'s BUILD-57): the page aims it as the rules aim it, by the way the knight faces. THE PAINT BEGINS AT THE MUZZLE; THE HIT SHAPE STAYS THE RULES\' SECTOR FROM THE KNIGHT\'S PLACE (the same order). '
                 + f'THE OUTCOME THE KEYS ARE HELD TO is MEASURED ON THE KEYS by assets-src/fx-frost/measure.py (pieces/measured.json, held by tests/world/effects/keys.test.ts), the span as the share of the sector\'s breadth with paint of 128 of 255 and over: {on_keys}. '
                 + f'ON THE STILLS BELOW the same is read from the drawn picture as the change between the still with the breath and the still without (a pixel counts where its three channels changed by more than {SEEN} of 765 in sum): a weaker reading, since thin mist over a floor of its own light changes little. '
-                + f'HOW LONG THE BREATH IS SHOWN, of every {setting("mutation_frost_winter_crown")[0]} s: where the scene names a kept time on the item (R94, `keptUntil`), its own tick and the kept ticks after it, the last of them the whole of the life; where it names none, {life} ticks ({setting("w_lance_hit_s")} s, the shortest hit of the data, read by name): each row says which. The stills are 1, 3 and 5 ticks after it was laid. ' + STATUS, size=24)]
+                + f'HOW LONG THE BREATH IS SHOWN, of every {setting("mutation_frost_winter_crown")[0]} s: where the scene names a kept time on the item (R94, `keptUntil`), its own tick and the kept ticks after it, the last of them the whole of the life; where it names none, {life} ticks ({setting("w_lance_hit_s")} s, the shortest hit of the data, read by name): each row says which. Each row says how many ticks after it was laid a still is. ' + STATUS, size=24)]
     numbers = {}
     for window, title in WINDOWS:
         got, replay = stills_of(window)
@@ -137,6 +138,13 @@ def frost():
                         bins[np.clip((rel / BIN).astype(int), 0, len(bins) - 1)] = True
                         spans.append(float(bins.mean()))
                     reach = float(far[inside].max()) if inside.any() else 0.0
+                    # THE OUTCOME ON THE STILLS (the lead, 1:14 PM MT: at least 0.8 at half the length and at the far end): held while the whole key
+                    # stands (to half the life); after it the key thins under its tail and the still reads less, which the sheet says in its faults
+                    if t <= 0.5:
+                        assert min(spans) >= 0.8, (s['file'], 'the breath spans less than 0.8 of the sector while the whole key stands', spans)
+                        whole_spans.extend(spans)
+                    else:
+                        late_spans.append(spans[0])
                     said.append(f'+{s["after"]} (t {t:.2f}): {n} px changed; outside the sector beyond the fall 0 px; the fall\'s nearest paint {float(from_muzzle.min()):.1f} px from the muzzle it was given (0 wanted); '
                                 f'the farthest paint {reach / k:.2f} L from the knight\'s place (the rule\'s reach {length} L); span at half the length {spans[0]:.2f}, at the far end {spans[1]:.2f}')
                     mid = cx + side * length * k / 2
@@ -147,16 +155,18 @@ def frost():
                 tall = int(2 * length * k * math.sin(half) + 2.2 * k)
                 wide, tall = min(wide, 440), min(tall, 420)   # five cells a row on a sheet of 2400
                 rows.append(row(f'{title}, {stage} ({length} L, {deg} degrees, `{name}`), THE KNIGHT FACING {"RIGHT" if side == 1 else "LEFT"}, laid at tick {at} of {replay}; one L is {k:.1f} px. MEASURED on the stills, each against the same tick with nothing laid: '
-                                + ' | '.join(said) + '. Left: the three moments at 100 percent, the game\'s size. Middle: the same tick with nothing laid. Right: the moment +3 at 200 percent (enlarged: not the game\'s size).',
+                                + ' | '.join(said) + '. Left: the three moments at 100 percent, the game\'s size. Middle: the same tick with nothing laid. Right: the middle moment at 200 percent (enlarged: not the game\'s size).',
                                 [cell(about(a, mx_, my_, wide, tall), f'+{m}') for a, _, mx_, my_, m in cells]
-                                + [cell(about(cells[1][1], cells[1][2], cells[1][3], wide, tall), '+3, NOTHING LAID')]
-                                + [cell(about(cells[1][0], cells[1][2], cells[1][3], wide // 2 + 20, tall // 2 + 20), '+3, 200 percent', 2)], size=20))
+                                + [cell(about(cells[1][1], cells[1][2], cells[1][3], wide, tall), f'+{cells[1][4]}, NOTHING LAID')]
+                                + [cell(about(cells[1][0], cells[1][2], cells[1][3], wide // 2 + 20, tall // 2 + 20), f'+{cells[1][4]}, 200 percent', 2)], size=20))
     rows.append(palest('frost'))
+    thin = (f'(6) IN ITS LAST TICKS the breath thins from the middle: while the whole key stands (to half the life) the stills read a span of {min(whole_spans):.2f} to {max(whole_spans):.2f}; after it, on the thinning tail, '
+            f'{min(late_spans):.2f} to {max(late_spans):.2f} at half the length: the paint that is left is too weak there to be read over a busy floor. ') if late_spans else ''
     rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) LEGIBILITY: the far end of the fan and its two sides stand as a drawn line (the take\'s dark line, kept at half): the breath reads as a paper fan more than as air where the floor is pale. '
                     '(2) PLACE: the paint begins at the mean muzzle of the six gallop keys, the hit shape at the knight\'s place: a body between the knight\'s place and the muzzle, under the horse\'s neck, is frozen with no breath on it; and the first stage is short, so on its first tick it is almost only the fall. '
                     '(3) MOTION: the breath is seen an eighth of a second in every four: at the game\'s speed it is a flash, not a breath (the film beside this sheet). (4) ORDER: the breath lies over the bodies and a body in it is tinted cold though the rules froze nobody on this page. '
                     '(5) ON THE PALEST FLOOR the breath is a faint blue film at the most 0.45 (the row above: the floor\'s mean light rises by 6 to 8 of 255): seen, but only just, and its drawn line is what carries it. '
-                    'MY PICK: the keys stand as built; the time a breath is seen is asked of the lead with `keptUntil` (the painters read it from this rev on).', size=22))
+                    + thin + 'MY PICK: the keys stand as built; the time a breath is seen is the scene\'s kept time (`keptUntil`, read by the painters), and a longer one is asked of the lead.', size=22))
     out = os.path.join(HERE, 'proof')
     finish(rows, out, 'Dusk Knight - The frost breath from the keys of take 2 as built stills of the game on the new rides the three stages right and left upright phone and wide 100 and 200 percent')
     json.dump(numbers, open(os.path.join(out, 'keys2-frost-measured.json'), 'w'), indent=1)
@@ -229,7 +239,7 @@ def pulse():
                 + f'ON THE KEYS (assets-src/fx-pulse/cut.py, pieces/index.json, held by tests/world/effects/keys.test.ts): four wedges without one painted pixel, of {", ".join(str(w[1]) for w in pieces["wedgesDeg"])} degrees: THE LEAST WEDGE {pieces["leastWedgeDeg"]} DEGREES; all four crescents turn together ({turn} of a turn over the life), so the wedges stand on every tick; '
                 + f'the farthest paint is the rules\' radius ({radius} L), the nearest paint at {pieces["nearestPaintOfRadius"]} of it. The front runs from {frm} of the radius to the whole; nothing in the first {left_out} of the life; the opacity 1 less {fade} of the cube of the share of life. '
                 + f'THE STREAKS: one bundle a pushed body, on the line from the knight through the body, its bright end {near} of the body\'s radius short of its middle, {push} L long (the plan\'s push, read by name). UNTIL R114 RIDES nobody lists a pushed body: on this page the bundle lies by every living body inside the radius (the lead\'s pick). '
-                + f'HOW LONG THE PULSE IS SHOWN: where the scene names a kept time on the item (R94, `keptUntil`), its own tick and the kept ticks after it; where it names none, {life} ticks ({setting("w_lance_hit_s")} s): each row says which. The stills are 1, 3 and 5 ticks after it was laid. ' + STATUS, size=24)]
+                + f'HOW LONG THE PULSE IS SHOWN: where the scene names a kept time on the item (R94, `keptUntil`), its own tick and the kept ticks after it; where it names none, {life} ticks ({setting("w_lance_hit_s")} s): each row says which. Each row says how many ticks after it was laid a still is. ' + STATUS, size=24)]
     numbers = {}
     for window, title in WINDOWS:
         got, replay = stills_of(window)
@@ -247,13 +257,15 @@ def pulse():
                 front = radius * (frm + (1 - frm) * (1 - u * u * u)) * k
                 caps = [x for x in s['shapes'] if x['look'] == 'mutation_steel' and x['shape'] == 'capsule']
                 pushed = s['laid']['pushed']
-                assert len(caps) == len(pushed), (s['file'], len(caps), len(pushed))
+                # a bundle is kept its own time (the scene's short one), the round a longer one: on a late still the bundles are listed no more
+                assert len(caps) in (0, len(pushed)), (s['file'], len(caps), len(pushed))
+                listed = pushed if caps else []
                 # the streaks' places on the still: by every pushed body, from its place toward the knight's (the body's place by the ride's own view at the tick it was laid)
                 r0 = s['riderAtLay']
                 streak = np.zeros(d.shape, bool)
                 yy0, xx0 = np.mgrid[0:d.shape[0], 0:d.shape[1]]
                 seen_by = []
-                for p in pushed:
+                for p in listed:
                     bx, by = cx + (p['x'] - r0['x']) * k, cy + (p['y'] - r0['y']) * k
                     ang = math.atan2(by - cy, bx - cx)
                     ex, ey = bx - math.cos(ang) * p['r'] * near * k, by - math.sin(ang) * p['r'] * near * k
@@ -276,6 +288,15 @@ def pulse():
                 assert farthest <= front + EDGE, (s['file'], 'paint beyond the front', farthest, front)
                 bins = np.zeros(int(round(360 / BIN)), bool)
                 bins[(ang % 360 / BIN).astype(int) % len(bins)] = True
+                # where a bundle lies across the round, the round under it cannot be read apart from the bundle: those directions are
+                # counted as painted (never as an empty wedge), so a wedge said here is PROVED empty of both
+                hidden = 0
+                if streak.any():
+                    _, _, sfar, sang = polar(streak, cx, cy)
+                    under = np.zeros(len(bins), bool)
+                    under[(sang[sfar <= front + EDGE] % 360 / BIN).astype(int) % len(bins)] = True
+                    hidden = int((under & ~bins).sum())
+                    bins |= under
                 first = int(np.nonzero(bins)[0][0])
                 gaps, start = [], None
                 for i in range(first, first + len(bins) + 1):
@@ -285,29 +306,31 @@ def pulse():
                         if (i - start) * BIN >= MIN_GAP:
                             gaps.append((i - start) * BIN)
                         start = None
-                assert len(gaps) == pieces['crescents'], (s['file'], 'not four empty wedges on the still', gaps)
+                assert len(gaps) == pieces['crescents'] or (listed and 0 < len(gaps) < pieces['crescents']), (s['file'], 'not four empty wedges on the still', gaps)
                 # over the knight: the changed pixels in a box about his picture (his place on this tick; the box is this script's own, the rider's body's round wide and three of it tall over his ground place)
                 kx = cx + (s['rider']['x'] - r0['x']) * k
                 ky = cy + (s['rider']['y'] - r0['y']) * k
                 over = int(d[max(0, int(ky - 3 * body_l * k)):int(ky + 0.2 * body_l * k) + 1, max(0, int(kx - body_l * k)):int(kx + body_l * k) + 1].sum())
                 said.append(f'+{s["after"]} (t {t:.2f}): the crescents {n} px changed; their farthest paint {farthest:.1f} px from the knight\'s place, the front {front:.1f} px ({farthest - front:+.1f}; 0 or under wanted); '
-                            f'{len(gaps)} empty wedges on the still, of {", ".join(f"{g:.0f}" for g in gaps)} degrees, the least {min(gaps):.0f}; '
-                            + (f'{len(pushed)} bodies inside the radius, a bundle seen by each ({", ".join(f"{nb} px, its paint to within {e:.1f} px of the end it was laid with" for nb, e in seen_by)}); ' if pushed else 'no body inside the radius; ')
+                            f'{len(gaps)} empty wedges on the still, of {", ".join(f"{g:.0f}" for g in gaps)} degrees, the least {min(gaps):.0f}' + (f' ({hidden} degrees of the round lie under the bundles and are counted as painted)' if hidden else '') + '; '
+                            + (f'{len(pushed)} bodies inside the radius, a bundle seen by each ({", ".join(f"{nb} px, its paint to within {e:.1f} px of the end it was laid with" for nb, e in seen_by)}); ' if listed
+                               else f'{len(pushed)} bodies inside the radius, their bundles listed no more on this tick (a bundle is kept the scene\'s short time); ' if pushed else 'no body inside the radius; ')
                             + f'OVER THE KNIGHT (a box of his body\'s round wide and three of it tall over his place): {over} px changed')
                 cells.append((a, c, cx, cy, s['after']))
+                seen_for = (sh['keptUntil'] - sh['endAt'] + 1) if sh.get('keptUntil') is not None and sh.get('endAt') is not None else life
             said[-1] += f'. The life is counted {counted}'
             numbers[f'{window} pulse @{at}'] = said
             side = min(int(2 * radius * k + 1.6 * k), 440)   # five cells a row on a sheet of 2400
             rows.append(row(f'{title}, THE PULSE ({radius} L, `mutation_steel_ironclad`), laid at tick {at} of {replay}; one L is {k:.1f} px. MEASURED on the stills, each against the same tick with nothing laid: ' + ' | '.join(said)
-                            + '. Left: the three moments at 100 percent, the game\'s size. Middle: the same tick with nothing laid. Right: the moment +3 at 200 percent (enlarged: not the game\'s size).',
+                            + '. Left: the three moments at 100 percent, the game\'s size. Middle: the same tick with nothing laid. Right: the middle moment at 200 percent (enlarged: not the game\'s size).',
                             [cell(about(a, mx_, my_, side, side), f'+{m}') for a, _, mx_, my_, m in cells]
-                            + [cell(about(cells[1][1], cells[1][2], cells[1][3], side, side), '+3, NOTHING LAID')]
-                            + [cell(about(cells[1][0], cells[1][2], cells[1][3], side // 2 + 20, side // 2 + 20), '+3, 200 percent', 2)], size=20))
+                            + [cell(about(cells[1][1], cells[1][2], cells[1][3], side, side), f'+{cells[1][4]}, NOTHING LAID')]
+                            + [cell(about(cells[1][0], cells[1][2], cells[1][3], side // 2 + 20, side // 2 + 20), f'+{cells[1][4]}, 200 percent', 2)], size=20))
     rows.append(palest('pulse'))
     rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) ORDER, THE KNOWN FAULT: the scene draws a shape over the bodies and the knight, so the far blades cross his picture and a bundle lies OVER its body, not under it; '
                     'asked of the scene\'s builder in one line (the look mutation_steel listed as his floor paint is: under every body and the knight, outside the ground looks\' capped layer). MY PICK of the two the lead named: THE ORDER; a first key opening outside him cannot do it, since a round on the ground behind a standing picture lies behind that picture at every size. '
                     '(2) R114, THE KNOWN FAULT: a bundle lies by every body inside the radius, also by a body the rule does not push (one behind a wall, one whose control cap is spent); and on this page nobody is moved, so a bundle points at a body that stands still. '
-                    '(3) MOTION: the pulse is seen an eighth of a second: at the game\'s speed four blades flash once (the film beside this sheet). (4) LEGIBILITY: at +1 the blades are small and near the horse and read as a glint on him. '
+                    f'(3) MOTION: the pulse is seen {seen_for} ticks ({seen_for / setting("sim_step_hz"):.2f} s) and a bundle the scene\'s short time: at the game\'s speed four blades open once and the bundles are a blink (the film beside this sheet). (4) LEGIBILITY: on its first ticks the blades are small and near the horse and read as a glint on him. '
                     '(5) ON THE PALEST FLOOR the white blades are weaker than on grass (the row above: the floor\'s mean light 170, with the pulse 199 of 255): seen by their blue-grey inner side more than by their white. '
                     'MY PICK: the keys stand as built; the order and R114 are the scene\'s and the rules\'.', size=22))
     out = os.path.join(HERE, '..', 'fx-pulse', 'proof')
