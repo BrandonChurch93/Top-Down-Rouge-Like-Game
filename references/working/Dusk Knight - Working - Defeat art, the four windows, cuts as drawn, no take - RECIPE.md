@@ -4,7 +4,7 @@ NOTHING WAS GENERATED AND NOTHING WAS PAINTED. No take was made (the lead's word
 
 ## Files
 
-- `Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.png`: the sheet, nine tiles at half size with their captions and a block of notes. sha256 `f557953da39e5daa4f2765eb3dfda2668758fb8fa13b505ffc59d012e41f85ee`.
+- `Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.jpg`: the sheet, nine tiles at half size with their captions and a block of notes. sha256 `cd642aa7e18d165d6ee102de60327fdf5592dda58cf7776f6d450d5848c58aec`, 2,817,668 bytes. A JPEG (quality 87) since Dec 3, 2026, 10:07 PM MT, by the lead's word of 10:06 PM MT (no proof over 3 MB): `python3 assets-src/ui-kit/proof_defeat_art.py --lighten 79ab798a` read the sheet's PNG (5,398,326 bytes, sha256 `f557953da39e5daa4f2765eb3dfda2668758fb8fa13b505ffc59d012e41f85ee`) from git and wrote it again; nothing was composed again, and the PNG is out of the tree (it stands in the history at 79ab798a).
 - `Dusk Knight - Working - Defeat art, the wide window whole, cuts as drawn, no take - 1920x1080.png`: the wide window at full size. sha256 `6e8eb3da83e4d45d1c36ad06a0253e6a3a6c3c7403c9cdd5008c43e08568e340`.
 - A byte copy of both under `assets-src/ui-kit/proof/` (`Dusk Knight - Defeat art, ... .png`), the names the mail to the lead carries.
 - The script: `assets-src/ui-kit/proof_defeat_art.py` (`python3 assets-src/ui-kit/proof_defeat_art.py`). It reads no clock and no random number; a second run writes the same bytes (MEASURED: run twice, both files the same sha256 both times).
@@ -45,7 +45,7 @@ Sideways phone: B, the knight whole with his sword: the picture's x 50 to 460, y
 Sideways phone: C (not asked), the art box 96.5 x 357 pt is the picked picture where it already lies (scaled 1.529): its left 190 px, left of its painted panel at 460
 Upright phone: A, the box as the layout has it (361 x 88.5 pt), filled by a cut centred on cloak and helm: the picture's x 0 to 460, y 432 to 544, scaled 2.354; of the knight (387 x 127 px) it cuts off 0 px on the left, 0 on the right, 7 above, 8 below
 Upright phone: B, the knight whole: the picture's x 50 to 460, y 418 to 559, scaled 1.887; the box would be 257.7 x 88.7 pt where the layout has 361 x 88.5 (not changed: the screens'), the rest of the old box shows the ground
-references/working/Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.png: 5398326 bytes, sha256 f557953da39e5daa4f2765eb3dfda2668758fb8fa13b505ffc59d012e41f85ee
+references/working/Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.png: 5398326 bytes, sha256 f557953da39e5daa4f2765eb3dfda2668758fb8fa13b505ffc59d012e41f85ee (the PNG as the run wrote it; kept since as the JPEG named above)
 references/working/Dusk Knight - Working - Defeat art, the wide window whole, cuts as drawn, no take - 1920x1080.png: 2792331 bytes, sha256 6e8eb3da83e4d45d1c36ad06a0253e6a3a6c3c7403c9cdd5008c43e08568e340
 the picked picture: references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png at origin/main, 1672 x 941, sha256 9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976
 ```
