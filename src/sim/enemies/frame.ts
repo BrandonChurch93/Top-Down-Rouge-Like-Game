@@ -62,6 +62,15 @@ export interface Host {
    */
   mayStart(e: Enemy): boolean;
   /**
+   * The one reading of the arrival grace (BALANCE-feel.md l.399; ENEMIES-behaviours.md l.29), for every file
+   * that asks after it alone (a land rule's bracket; the lead, Dec 4, 2026, 1:19 PM MT: "the land rules' file
+   * keeps no reading of its own of the grace"): false until the body has been on screen for the grace, the
+   * ticks it was held inside it (a Freeze, a stun: BALANCE-build.md l.94, LR80) not counted; true from the
+   * tick the grace ends. Nothing of the screen now or of a boss's hold, which `mayStart` adds. The module's
+   * host (hostOf) always gives it; optional as the frame's later words are, for a bed's stand-in host.
+   */
+  graceOver?(e: Enemy): boolean;
+  /**
    * The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331): one count of places for every
    * card of the module and of every hand. A hand asks it on the tick a card would begin, after `mayStart` and
    * after every condition of its own: true, and one place is the body's from this tick, the tell's first,
@@ -228,8 +237,11 @@ export interface Host {
    * A strike of a body lands on another body (a Sapper's blast, "Heavy to rider and enemies"): the class's
    * damage of the level is dealt to `target`; true when it died of it. The module rules what such a death
    * pays; it calls the dead body's hand (`died`, weapon null) as for a kill.
+   * R113 (src/sim/contract/events.ts, enemyHit.from: "the middle of the blast or of the body that dealt it
+   * on the tick of the hit"): `from` is the blast's middle, where the strike has one; without it the place
+   * is `by`'s; with neither the hit that is told names no place.
    */
-  hurt(target: Enemy, cls: DamageClass, by: Enemy | null): boolean;
+  hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean;
   /** The body dies by its own card (a Sapper at its blast): what it leaves is the module's rule; no `died` is called. */
   perish(e: Enemy): void;
   /** The body leaves the field alive by its own card (a Plunderer that got away): no kill, nothing left. */

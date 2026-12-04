@@ -61,7 +61,7 @@ function tick(f: Fire): void {
     if (!heals) continue;
     // On a boss the kill effect goes off once for each step of its health this tick took it past
     // (BALANCE-weapons.md l.815; ENEMIES-bosses.md l.175): the one count of frame.ts, killEffects.
-    kills += killEffects(e, before, result.killed);
+    kills += killEffects(e, before, result.killed, f.state);
   }
   // "Resolve mutation before weapon on a shared kill" (BALANCE-build.md l.200): Halo first, then the Thurible.
   if (kills > 0) {

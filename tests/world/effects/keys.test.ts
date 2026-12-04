@@ -11,8 +11,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import settings from '../../../src/data/settings.json';
-import { frostStagesOfTheData, mutationLines, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
-import { FLASH, FROST, FROST_PART, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
+import { frostStagesOfTheData, mutationLines, pulsePushL, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
+import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { CENSER_PART, CENSER_PART_SETTING, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
@@ -24,6 +24,8 @@ import pulsePart from '../../../assets-src/fx-pulse/part.json';
 import pulsePieces from '../../../assets-src/fx-pulse/pieces/index.json';
 import frostPart from '../../../assets-src/fx-frost/part.json';
 import frostPieces from '../../../assets-src/fx-frost/pieces/index.json';
+import frostMeasured from '../../../assets-src/fx-frost/pieces/measured.json';
+import frostPlaces from '../../../src/world/effects/frost.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 
 // Every test of this file reads carried files (the parts' pieces, decoded by the pack's script): its time limit is a named
@@ -90,39 +92,93 @@ describe('the three parts of the keys', () => {
     expect(sha(`assets-src/${PULSE_PART}/${pulsePieces.take}`)).toBe(pulsePieces.sha256);
     expect(sha(`assets-src/${FROST_PART}/${frostPieces.take}`)).toBe(frostPieces.sha256);
   });
-  it('the pulse: the brightest round its cut script measured stands for the pulse\'s radius of the plan, and the crescents are as many as the painter lays', () => {
+  it('the pulse: take 2\'s crescents made round; their farthest paint stands for the pulse\'s radius of the plan; the crescents are as many as the painter lays, with the streaks as a key of their own', () => {
     const radius = settingNumbers('mutation_steel_ironclad')[1]!;
+    expect(pulsePieces.take).toBe('original/t2_pulse.png');
     expect(pulsePart.size.L).toBe(radius);
     expect(pulsePieces.radiusL).toBe(radius);
     expect(pulseRadiusL()).toBe(radius);
     expect(pulsePart.size.px).toBe(pulsePieces.radiusPx);
-    expect(pulsePart.anchor).toEqual(pulsePieces.anchor);
-    expect(pulsePart.frames.map((f) => f.name)).toEqual(Array.from({ length: PULSE.crescents }, (_, i) => `crescent-${i + 1}`));
+    expect(pulsePart.frames.map((f) => f.name)).toEqual([...Array.from({ length: PULSE.crescents }, (_, i) => `crescent-${i + 1}`), 'streak']);
+    for (const f of pulsePart.frames) expect(sha(`assets-src/${PULSE_PART}/${f.file}`)).toBe((pulsePieces.pieces as Record<string, { sha256: string }>)[f.name]!.sha256);
     for (const f of pulsePart.frames) expect(book(`${PULSE_PART}/${f.name}`)).not.toBeNull();
+    // the streaks: longer than tall, their anchor the middle of their bright end (the right side)
+    const streak = book(`${PULSE_PART}/streak`)!;
+    expect(streak.wL).toBeGreaterThan(streak.hL * 2);
+    expect(streak.ax).toBeCloseTo(1, 6);
+    expect(streak.ay).toBeCloseTo(0.5, 6);
+    // RULED (the lead, Dec 4, 2026, 9:21 AM and 1:14 PM MT): in the offer's colour, the take's brought half way to steel white
+    expect(pulsePieces.shares.steel).toBe(0.5);
+    expect(pulsePieces.blueOverRed.pieces).toBeCloseTo(pulsePieces.blueOverRed.take * (1 - pulsePieces.shares.steel), 0);
   });
-  it('the frost: the whole fan\'s length stands for the longest breath of the plan, and there are three keys for each stage of the data, named by its angle', () => {
+  it('THE OUTCOME (the lead, Dec 4, 2026, 1:14 PM MT): "the four parted so that four wedges stand empty on every tick": MEASURED by the cut script on the crescents as written, all four as one: four wedges without one painted pixel, the least of them said, and all turn together, so they stand on every tick', () => {
+    /** Degrees: a wedge narrower than this would not read as a break at the game's size (a paint's measure, no number of the game). */
+    const LEAST_WEDGE_DEG = 20;
+    expect(pulsePieces.wedgesDeg.length).toBe(PULSE.crescents);
+    expect(pulsePieces.leastWedgeDeg).toBe(Math.min(...pulsePieces.wedgesDeg.map((w) => w[1]!)));
+    expect(pulsePieces.leastWedgeDeg).toBeGreaterThanOrEqual(LEAST_WEDGE_DEG);
+    // no closed loop (game-plan/LEAD-RULINGS.md l.377: a closed loop on the floor is danger's alone), and a crescent is longer than a wedge
+    expect(pulsePieces.wedgesDeg.reduce((a, w) => a + w[1]!, 0)).toBeLessThan(180);
+  });
+  it('the frost: the keys\' size stands for the longest breath of the plan, and there are four keys for each stage of the data, named by its angle: the cone\'s three from the knight\'s place and the fall from the muzzle', () => {
     const stages = (['mutation_frost_frost_breath', 'mutation_frost_rime_horns', 'mutation_frost_winter_crown'] as const).map((k) => ({ lengthL: settingNumbers(k)[1]!, deg: settingNumbers(k)[2]! }));
     const longest = Math.max(...stages.map((s) => s.lengthL));
     expect(frostPart.size.L).toBe(longest);
     expect(settingNumbers('mutation_frost_winter_crown')[1]).toBe(longest);
     expect(frostPart.size.px).toBe(frostPieces.lengthPx);
+    expect(frostPieces.lengthPx).toBeCloseTo(frostPieces.pxPerL * longest, 6);
+    expect(frostPieces.take).toBe('original/t2_frost.png');
     expect(frostStagesOfTheData()).toEqual(stages);
     expect(frostPieces.stages.map((s) => ({ lengthL: s.lengthL, deg: s.angleDeg }))).toEqual(stages);
     expect(frostPieces.bodySetting).toBe('rider_body_radius_L');
-    expect(frostPart.frames.map((f) => f.name).sort()).toEqual(stages.flatMap((s) => [`breath-${s.deg}`, `front-${s.deg}`, `tail-${s.deg}`]).sort());
+    // RULED (the lead, Dec 4, 2026, 1:14 PM MT): the dark line at half
+    expect(frostPieces.shares.line).toBe(0.5);
+    expect(frostPart.frames.map((f) => f.name).sort()).toEqual(stages.flatMap((s) => [`breath-${s.deg}`, `fall-${s.deg}`, `front-${s.deg}`, `tail-${s.deg}`]).sort());
+    for (const f of frostPart.frames) expect(sha(`assets-src/${FROST_PART}/${f.file}`)).toBe((frostPieces.pieces as Record<string, { sha256: string }>)[f.name]!.sha256);
+    // the place the painter reads is the cut script's: the muzzle the keys were baked with, the mean of the gallop keys the knight's painter measured
+    expect(FROST_PLACES).toEqual(frostPlaces);
+    expect(frostPlaces.muzzleL).toEqual(frostPieces.muzzle.L);
+    const gallop = Object.entries(frostPieces.muzzle.keys as Record<string, number[]>).filter(([k]) => frostPieces.muzzle.meanOf.includes(k));
+    expect(gallop.length).toBe(frostPieces.muzzle.meanOf.length);
+    expect(gallop.length).toBeGreaterThanOrEqual(2);
+    for (const i of [0, 1]) expect(frostPlaces.muzzleL[i]).toBeCloseTo(gallop.reduce((a, [, v]) => a + v[i]!, 0) / gallop.length, 3);
+    // the muzzle is ahead of the knight and above the ground line, outside his body's round
+    expect(frostPlaces.muzzleL[0]!).toBeGreaterThan(0);
+    expect(frostPlaces.muzzleL[1]!).toBeLessThan(0);
+    expect(Math.hypot(frostPlaces.muzzleL[0]!, frostPlaces.muzzleL[1]!)).toBeGreaterThan(settingNumber('rider_body_radius_L'));
     for (const s of stages) {
-      const whole = book(`${FROST_PART}/breath-${s.deg}`)!, front = book(`${FROST_PART}/front-${s.deg}`)!, tail = book(`${FROST_PART}/tail-${s.deg}`)!;
+      const whole = book(`${FROST_PART}/breath-${s.deg}`)!, front = book(`${FROST_PART}/front-${s.deg}`)!, tail = book(`${FROST_PART}/tail-${s.deg}`)!, fall = book(`${FROST_PART}/fall-${s.deg}`)!;
       // as the pack holds it: the key's far end on the stage's length, no paint inside the rider's body's round, no wider than the cone at its end
       const far = (1 - whole.ax) * whole.wL, near = -whole.ax * whole.wL;
       expect(far).toBeLessThanOrEqual(s.lengthL + 0.02);
       expect(far).toBeGreaterThan(s.lengthL * 0.95);
       // (the round's nearest point to the knight ALONG the cone lies at the cone's side: the radius times the cosine of the half angle)
       expect(near).toBeGreaterThanOrEqual(settingNumber('rider_body_radius_L') * Math.cos((s.deg * Math.PI) / 360) - 0.02);
-      expect(whole.hL).toBeLessThanOrEqual(2 * s.lengthL * Math.tan((s.deg * Math.PI) / 360) + 0.02);
+      expect(whole.hL).toBeLessThanOrEqual(2 * s.lengthL * Math.sin((s.deg * Math.PI) / 360) + 0.02);
       // the front is the near part and the tail the far part of the same key
       expect((1 - front.ax) * front.wL).toBeLessThan(far * 0.6);
       expect(-tail.ax * tail.wL).toBeGreaterThan(far * 0.5);
       expect((1 - tail.ax) * tail.wL).toBeCloseTo(far, 1);
+      // the fall: about its anchor, the muzzle, no farther than the cut script's share
+      const reach = Math.max(Math.abs(fall.ax) * fall.wL, Math.abs(1 - fall.ax) * fall.wL, Math.abs(fall.ay) * fall.hL, Math.abs(1 - fall.ay) * fall.hL);
+      expect(reach).toBeLessThanOrEqual(frostPieces.shares.fallL + 0.02);
+    }
+  });
+  it('THE OUTCOMES (the lead, Dec 4, 2026, 1:14 PM MT), MEASURED by assets-src/fx-frost/measure.py on the keys as written, laid as the painter lays them, at all three stages, right and left: the paint spans at least 0.8 of the sector\'s breadth at its far end and at half its length; no paint lies outside the sector but the fall from the muzzle; the pictures as one are nowhere more opaque than a plume', () => {
+    const SPAN = 0.8;
+    const rows = frostMeasured.rows as { deg: number; side: string; spanHalf: number; spanFar: number; outsideBeyondFallPx: number; fallOutsidePx: number; fallFarthestFromMuzzleL: number; mostTogether: number; muzzleOffsetL: number }[];
+    expect(rows.map((r) => `${r.deg} ${r.side}`).sort()).toEqual(frostStagesOfTheData().flatMap((s) => [`${s.deg} left`, `${s.deg} right`]).sort());
+    // measured on THESE files
+    expect(frostMeasured.pieces).toEqual(Object.fromEntries(Object.entries(frostPieces.pieces as Record<string, { sha256: string }>).map(([k, v]) => [k, v.sha256])));
+    for (const r of rows) {
+      expect(r.spanHalf).toBeGreaterThanOrEqual(SPAN);
+      expect(r.spanFar).toBeGreaterThanOrEqual(SPAN);
+      expect(r.outsideBeyondFallPx).toBe(0);
+      expect(r.fallOutsidePx).toBeGreaterThan(0);
+      expect(r.fallFarthestFromMuzzleL).toBeLessThanOrEqual(frostPieces.shares.fallL + 0.01);
+      expect(r.mostTogether).toBeLessThanOrEqual(255);
+      // the paint's point lies on the muzzle the keys were baked with: 0 wanted, a pixel of the keys allowed
+      expect(r.muzzleOffsetL).toBeLessThanOrEqual(2 / frostPieces.pxPerL);
     }
   });
   it('the rot: the widest key\'s width stands for the splash of the largest body the data names (twice its radius, ROT_KEYS.wide times), each key is low and anchored on the middle of its widest row, and the stain is as wide as the rider\'s body\'s round', () => {
@@ -322,7 +378,7 @@ describe('the steel line\'s pulse, from its crescents', () => {
   const radius = pulseRadiusL();
   const wave: WorldPainter = (it0, sink) => sink.picture('the-wave-of-before', it0.x, it0.y, 1, 1, 0, WHITE, 1);
   const pulse = (t: number, size = radius): WorldItem => item({ look: MUTATION_STEEL, shape: 'circle', id: 3, x: 6, y: -4, size, t });
-  it('lays every crescent of the part about the knight\'s place, paint and no light, their brightest round on the front, turned a quarter turn clockwise over the wave\'s life, and nothing in its first tenth', () => {
+  it('lays every crescent of the part about the knight\'s place, paint and no light, their farthest paint on the front, turned a quarter turn clockwise over the wave\'s life, and nothing in its first tenth', () => {
     const painter = steelPulse(book, bright, radius, wave);
     for (const t of SHARES) {
       for (const size of [radius, radius * 0.5]) {
@@ -346,9 +402,12 @@ describe('the steel line\'s pulse, from its crescents', () => {
     expect(PULSE.turn).toBe(0.25);
     expect(PULSE.leftOut).toBe(0.1);
   });
-  it('no pixel of a crescent, as the pack holds it, lies beyond the front by more than the take\'s soft edge', () => {
+  it('no pixel of a crescent, as the pack holds it, lies beyond the front: the farthest paint IS the front', () => {
     // the farthest corner of a frame's box is no measure of its paint; the cut script measured the paint (pieces/index.json, farthestPx)
-    for (const p of Object.values(pulsePieces.pieces)) expect(p.farthestPx / pulsePieces.radiusPx).toBeLessThanOrEqual(1 + pulsePieces.shares.feather + 0.01);
+    const crescents = Object.entries(pulsePieces.pieces as Record<string, { farthestPx?: number }>).filter(([k]) => k.startsWith('crescent-'));
+    expect(crescents.length).toBe(PULSE.crescents);
+    for (const [, p] of crescents) expect(p.farthestPx! / pulsePieces.radiusPx).toBeLessThanOrEqual(1 + 1e-9);
+    expect(Math.max(...crescents.map(([, p]) => p.farthestPx!))).toBeCloseTo(pulsePieces.radiusPx, 0);
   });
   it('obeys the slider, and never over the whole', () => {
     const t = 0.5;
@@ -374,19 +433,87 @@ describe('the steel line\'s pulse, from its crescents', () => {
   });
 });
 
+describe('the steel line\'s streaks by a pushed body, from take 2\'s bundle', () => {
+  const push = pulsePushL();
+  const wave: WorldPainter = () => undefined;
+  /** The scene's item for a pushed body (asked, R114): a capsule from the knight's place (x, y) to the body's (x2, y2), size the body's radius. */
+  const pushed = (t: number, o: Partial<WorldItem> = {}): WorldItem => item({ look: MUTATION_STEEL, shape: 'capsule', id: 9, x: 1, y: 2, x2: 2.2, y2: 2.9, size: 0.3, t, ...o });
+  it('the push is the plan\'s, read by name', () => {
+    expect(push).toBe(settingNumbers('mutation_steel_ironclad')[2]);
+    expect(push).toBeGreaterThan(0);
+  });
+  it('BUILD-55 ("every body the pulse pushes is seen to be pushed"): ONE bundle a body, paint and no light, in its own colours, along the line from the knight through the body, its bright end toward the body and PULSE.streakNear of the body\'s radius short of its middle, as long as the plan\'s push, as tall as painted and never under PULSE.streakTall of the body', () => {
+    const painter = pushStreak(book, bright, push);
+    const f = book(`${PULSE_PART}/streak`)!;
+    for (const [bx, by, r] of [[2.2, 2.9, 0.3], [-0.5, 2, 0.25], [1, -1, 0.9], [0.2, 2.6, 0.12]] as const) {
+      for (const t of SHARES) {
+        const laid = run(painter, pushed(t, { x2: bx, y2: by, size: r }));
+        expect(laid.length).toBe(1);
+        const p = laid[0]!;
+        expect(p.frame).toBe(`${PULSE_PART}/streak`);
+        expect(p.add).toBe(false);
+        expect(p.tint).toBe(WHITE);
+        const far = Math.hypot(bx - 1, by - 2), ux = (bx - 1) / far, uy = (by - 2) / far;
+        expect(p.rot).toBeCloseTo(Math.atan2(uy, ux), 12);
+        expect(p.x).toBeCloseTo(bx - ux * r * PULSE.streakNear, 12);
+        expect(p.y).toBeCloseTo(by - uy * r * PULSE.streakNear, 12);
+        expect([p.ax, p.ay]).toEqual([f.ax, f.ay]);
+        expect(p.sx).toBeCloseTo(push, 12);
+        expect(p.sy).toBeCloseTo(Math.max((push * f.hL) / f.wL, 2 * r * PULSE.streakTall), 12);
+        expect(p.alpha).toBeCloseTo(1 - PULSE.fade * t * t * t, 12);
+        expect(p.alpha).toBeGreaterThan(0);
+      }
+    }
+    expect(0 < PULSE.streakNear && PULSE.streakNear <= 1).toBe(true);
+    expect(0 < PULSE.streakTall && PULSE.streakTall <= 1).toBe(true);
+  });
+  it('obeys the slider; nothing without a body\'s radius, where the body stands on the knight\'s place, without a push, or until the pack carries the key', () => {
+    const full = run(pushStreak(book, bright, push), pushed(0.5)), half = run(pushStreak(book, dim, push), pushed(0.5)), more = run(pushStreak(book, over, push), pushed(0.5));
+    expect(half[0]!.alpha).toBeCloseTo(full[0]!.alpha / 2, 12);
+    expect(more).toEqual(full);
+    expect(run(pushStreak(book, bright, push), pushed(1))[0]!.alpha).toBeCloseTo(1 - PULSE.fade, 12);   // it ends seen, as the crescents do
+    expect(run(pushStreak(book, bright, push), pushed(0.5, { size: 0 }))).toEqual([]);
+    expect(run(pushStreak(book, bright, push), pushed(0.5, { x2: 1, y2: 2 }))).toEqual([]);
+    expect(run(pushStreak(book, bright, 0), pushed(0.5))).toEqual([]);
+    expect(run(pushStreak(book, () => ({ blood: true, brightness: 0 }), push), pushed(0.5))).toEqual([]);
+    expect(run(pushStreak(bookBefore, bright, push), pushed(0.5))).toEqual([]);
+    void wave;
+  });
+  it('in the register: the steel line answers its circle with the crescents and a capsule with the streaks, each counted over the shortest hit\'s time from the tick it was laid; the scene of today lists no capsule of the look', () => {
+    const painter = mutationLines(book).find((l) => l.look === MUTATION_STEEL)!.painter;
+    const it0 = pushed(1, { stateSince: 200, until: 200 });
+    expect(run(painter, it0, 200).map((p) => p.frame)).toEqual([`${PULSE_PART}/streak`]);
+    expect(run(painter, it0, 200)[0]!.alpha).toBeCloseTo(1, 12);
+    expect(run(painter, it0, 200 + LIFE - 1).map((p) => p.frame)).toEqual([`${PULSE_PART}/streak`]);
+    expect(run(painter, it0, 200 + LIFE)).toEqual([]);
+    const circle = item({ look: MUTATION_STEEL, shape: 'circle', id: 3, x: 1, y: 1, size: pulseRadiusL(), stateSince: 200, until: 200, t: 1 });
+    expect(run(painter, circle, 200 + LIFE - 1).map((p) => p.frame)).toEqual(Array.from({ length: PULSE.crescents }, (_, i) => `${PULSE_PART}/crescent-${i + 1}`));
+  });
+});
+
 describe('the frost line\'s breath, from its keys', () => {
   const stages = frostStagesOfTheData();
   const gust: WorldPainter = (it0, sink) => sink.picture('the-gust-of-before', it0.x, it0.y, 1, 1, 0, WHITE, 1);
-  const cone = (s: { deg: number; lengthL: number }, t: number, o: Partial<WorldItem> = {}): WorldItem => item({ look: MUTATION_FROST, shape: 'sector', id: 5, x: 2, y: 3, size: s.lengthL, angle: 0.7, arc: (s.deg * Math.PI) / 360, t, ...o });
-  it('THE MEASURE: at every stage and every share of its life the breath\'s paint, all its pictures as one, is at the most FROST.most (the lead\'s ruling: 0.45), paint and no light, in its own colours', () => {
+  const cone = (s: { deg: number; lengthL: number }, t: number, o: Partial<WorldItem> = {}): WorldItem => item({ look: MUTATION_FROST, shape: 'sector', id: 5, x: 2, y: 3, x2: 2, y2: 3, size: s.lengthL, angle: 0.7, arc: (s.deg * Math.PI) / 360, t, ...o });
+  const kind = (p: Laid): string => p.frame.split('/')[1]!.split('-')[0]!;
+  const ofCone = (laid: Laid[]): Laid[] => laid.filter((p) => kind(p) !== 'fall');
+  const fallOf = (laid: Laid[]): Laid[] => laid.filter((p) => kind(p) === 'fall');
+  /** The opacity of the cone's NEAR part at a share of the breath's life: the most until the near part goes, then what is left of it. */
+  const nearAt = (t: number): number => {
+    const late = Math.min(1, Math.max(0, (t - FROST.tailFrom) / (1 - FROST.tailFrom)));
+    return FROST.most * (1 - FROST.fade * late) * (1 - late);
+  };
+  it('THE MEASURE: at every stage and every share of its life the breath\'s paint is at the most FROST.most (the lead\'s ruling: 0.45): the cone\'s pictures as one, and the fall, which lies where the cone\'s keys have no paint (measure.py); paint and no light, in its own colours', () => {
     expect(FROST.most).toBe(0.45);
     const painter = frostBreath(book, bright, stages, gust);
     for (const s of stages) {
       for (const t of SHARES) {
         const laid = run(painter, cone(s, t));
-        if (t >= 1) { expect(laid).toEqual([]); continue; }
-        expect(laid.length).toBeGreaterThanOrEqual(1);
-        expect(laid.length).toBeLessThanOrEqual(2);
+        // the whole of its life is its last picture (R94: the last tick a kept breath is listed); past it nothing
+        if (t > 1) { expect(laid).toEqual([]); continue; }
+        expect(ofCone(laid).length).toBeGreaterThanOrEqual(1);
+        expect(ofCone(laid).length).toBeLessThanOrEqual(2);
+        expect(fallOf(laid).length).toBeLessThanOrEqual(1);
         let as1 = 0;
         for (const p of laid) {
           expect(p.frame.startsWith(`${FROST_PART}/`)).toBe(true);
@@ -394,17 +521,20 @@ describe('the frost line\'s breath, from its keys', () => {
           expect(p.add).toBe(false);
           expect(p.tint).toBe(WHITE);
           expect(p.alpha).toBeGreaterThan(0);
-          as1 = together(as1, p.alpha);
+          if (kind(p) !== 'fall') as1 = together(as1, p.alpha);
+          else expect(p.alpha).toBeLessThanOrEqual(FROST.most + 1e-12);
         }
         expect(as1).toBeLessThanOrEqual(FROST.most + 1e-12);
       }
     }
   });
-  it('is laid from the knight\'s place along the cone, at the size of the rules\' length and the width of the rules\' angle, the key of the stage whose angle is nearest', () => {
+  it('the cone is laid from the knight\'s place along the cone, at the size of the rules\' length and the width of the rules\' angle, the key of the stage whose angle is nearest', () => {
     const painter = frostBreath(book, bright, stages, gust);
     for (const s of stages) {
       for (const [size, arc] of [[s.lengthL, (s.deg * Math.PI) / 360], [s.lengthL * 0.5, ((s.deg + 2) * Math.PI) / 360]] as const) {
-        for (const p of run(painter, cone(s, 0.4, { size, arc }))) {
+        const laid = ofCone(run(painter, cone(s, 0.4, { size, arc })));
+        expect(laid.length).toBe(1);
+        for (const p of laid) {
           const f = book(p.frame)!;
           expect(p.frame).toBe(`${FROST_PART}/breath-${s.deg}`);
           expect([p.x, p.y, p.rot]).toEqual([2, 3, 0.7]);
@@ -417,36 +547,119 @@ describe('the frost line\'s breath, from its keys', () => {
       }
     }
   });
+  it('THE BREATH FOLLOWS THE PICTURE, RIGHT OR LEFT (BUILD-57): to the left every picture is the right one\'s true mirror about the knight, never a picture turned upside down', () => {
+    const painter = frostBreath(book, bright, stages, gust);
+    for (const s of stages) {
+      for (const t of [0, 0.2, 0.45, 0.8]) {
+        const right = run(painter, cone(s, t, { angle: 0 })), left = run(painter, cone(s, t, { angle: Math.PI }));
+        expect(left.map((p) => p.frame)).toEqual(right.map((p) => p.frame));
+        expect(right.length).toBeGreaterThan(0);
+        right.forEach((r, i) => {
+          const l = left[i]!;
+          expect(r.sx).toBeGreaterThan(0);
+          expect(r.rot).toBeCloseTo(0, 12);
+          expect(l.rot).toBeCloseTo(0, 12);
+          expect(l.sx).toBeCloseTo(-r.sx, 12);
+          expect(l.sy).toBeCloseTo(r.sy, 12);
+          expect(l.sy).toBeGreaterThan(0);
+          expect(l.x - 2).toBeCloseTo(-(r.x - 2), 12);
+          expect(l.y).toBeCloseTo(r.y, 12);
+          expect([l.ax, l.ay, l.alpha]).toEqual([r.ax, r.ay, r.alpha]);
+        });
+      }
+    }
+  });
+  it('THE PAINT BEGINS AT THE MUZZLE (BUILD-57, point 8): the fall is laid with its anchor on the muzzle, the muzzle of the keys where the item names none, as large as cut where the breath is as long as its stage, and as strong as the cone\'s near part', () => {
+    const painter = frostBreath(book, bright, stages, gust);
+    const [mx, my] = frostPlaces.muzzleL as [number, number];
+    for (const s of stages) {
+      const f = book(`${FROST_PART}/fall-${s.deg}`)!;
+      for (const t of SHARES.filter((x) => x < 1)) {
+        for (const side of [1, -1]) {
+          const fall = fallOf(run(painter, cone(s, t, { angle: side > 0 ? 0 : Math.PI })));
+          if (nearAt(t) <= 0) { expect(fall).toEqual([]); continue; }
+          expect(fall.length).toBe(1);
+          const p = fall[0]!;
+          expect(p.x).toBeCloseTo(2 + side * mx, 12);
+          expect(p.y).toBeCloseTo(3 + my, 12);
+          expect(p.sx).toBeCloseTo(side * f.wL, 9);
+          expect(p.sy).toBeCloseTo(f.hL, 9);
+          expect(p.rot).toBeCloseTo(0, 9);
+          expect([p.ax, p.ay]).toEqual([f.ax, f.ay]);
+          expect(p.alpha).toBeCloseTo(nearAt(t), 12);
+        }
+      }
+    }
+  });
+  it('the fall ends on the cone\'s upper side whatever muzzle it is GIVEN and whatever the rules\' reach: where the item names another place than the knight\'s (x2, y2), the fall is laid there, unturned, one scale both ways: as much larger or smaller as that muzzle stands higher or lower over the cone\'s upper side than the keys\' own; a muzzle under that side has no fall', () => {
+    const painter = frostBreath(book, bright, stages, gust);
+    const [mx, my] = frostPlaces.muzzleL as [number, number];
+    const [lo, hi] = settingNumbers('mutation_reach_mult_bounds') as [number, number];
+    for (const s of stages) {
+      const half = (s.deg * Math.PI) / 360;
+      /** How far over the cone's upper side a place stands (the knight at 0, 0, facing right; y down). */
+      const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
+      for (const side of [1, -1]) {
+        for (const k of [lo, 1, hi]) {
+          for (const given of [null, [0.522, -0.424], [0.474, -0.662]] as const) {
+            const at = given ? { x2: 2 + side * given[0], y2: 3 + given[1] } : {};
+            const fall = fallOf(run(painter, cone(s, 0.4, { angle: side > 0 ? 0 : Math.PI, size: s.lengthL * k, ...at })));
+            expect(fall.length).toBe(1);
+            const p = fall[0]!, f = book(p.frame)!;
+            // its anchor on the muzzle
+            const [gx, gy] = given ?? [mx, my];
+            expect(p.x).toBeCloseTo(2 + side * gx, 12);
+            expect(p.y).toBeCloseTo(3 + gy, 12);
+            expect(p.rot).toBeCloseTo(0, 12);
+            const scale = over(gx, gy) / over(mx, my);
+            expect(p.sx).toBeCloseTo(side * f.wL * scale, 9);
+            expect(p.sy).toBeCloseTo(f.hL * scale, 9);
+            // so the key's lower edge, which was cut on the cone's upper side, lies on it again: a point of the key on that side lands on that side
+            const onSide = [Math.cos(half) * 0.9 - mx, -Math.sin(half) * 0.9 - my];
+            expect(over(gx + onSide[0]! * scale, gy + onSide[1]! * scale)).toBeCloseTo(0, 9);
+          }
+        }
+        // a muzzle under the cone's upper side, inside the cone: no fall, the cone alone
+        for (const given of [[0.7, -0.05], [0.6, 0.1]] as const) {
+          const laid = run(painter, cone(s, 0.4, { angle: side > 0 ? 0 : Math.PI, x2: 2 + side * given[0], y2: 3 + given[1] }));
+          expect(fallOf(laid)).toEqual([]);
+          expect(ofCone(laid).length).toBe(1);
+        }
+      }
+    }
+  });
   it('runs out, stands, and goes from the knight outward: the front alone on the tick it is laid, the whole key from FROST.outBy, and from FROST.tailFrom the near part thins while the far part stays, the whole losing FROST.fade of its opacity by its end', () => {
     const s = stages[stages.length - 1]!;
     const painter = frostBreath(book, bright, stages, gust);
-    const names = (t: number): string[] => run(painter, cone(s, t)).map((p) => p.frame.split('/')[1]!.split('-')[0]!);
-    const first = run(painter, cone(s, 0));
+    const laidAt = (t: number): Laid[] => ofCone(run(painter, cone(s, t)));
+    const names = (t: number): string[] => laidAt(t).map(kind);
+    const first = laidAt(0);
     expect(names(0)).toEqual(['front']);
     expect(first[0]!.alpha).toBeCloseTo(FROST.most, 12);
     // running out: the whole key comes in under the front; the near part, the two as one, holds the most
     let was = 0;
     for (const t of SHARES.filter((x) => x > 0 && x < FROST.outBy)) {
-      const laid = run(painter, cone(s, t));
-      expect(laid.map((p) => p.frame.split('/')[1]!.split('-')[0])).toEqual(['breath', 'front']);
+      const laid = laidAt(t);
+      expect(laid.map(kind)).toEqual(['breath', 'front']);
       expect(laid[0]!.alpha).toBeGreaterThan(was);
       was = laid[0]!.alpha;
       expect(together(laid[0]!.alpha, laid[1]!.alpha)).toBeCloseTo(FROST.most, 12);
     }
     for (const t of SHARES.filter((x) => x >= FROST.outBy && x <= FROST.tailFrom)) {
-      const laid = run(painter, cone(s, t));
-      expect(laid.map((p) => p.frame.split('/')[1]!.split('-')[0])).toEqual(['breath']);
+      const laid = laidAt(t);
+      expect(laid.map(kind)).toEqual(['breath']);
       expect(laid[0]!.alpha).toBeCloseTo(FROST.most, 12);
     }
     // going: the near part (the whole key alone) thins faster than the far part (the two as one)
     let near: number = FROST.most, far: number = FROST.most;
     for (const t of SHARES.filter((x) => x > FROST.tailFrom && x < 1)) {
-      const laid = run(painter, cone(s, t));
-      expect(laid.map((p) => p.frame.split('/')[1]!.split('-')[0])).toEqual(['breath', 'tail']);
+      const laid = laidAt(t);
+      expect(laid.map(kind)).toEqual(['breath', 'tail']);
       const late = (t - FROST.tailFrom) / (1 - FROST.tailFrom);
       const whole = together(laid[0]!.alpha, laid[1]!.alpha);
       expect(whole).toBeCloseTo(FROST.most * (1 - FROST.fade * late), 12);
       expect(laid[0]!.alpha).toBeCloseTo(whole * (1 - late), 12);
+      expect(laid[0]!.alpha).toBeCloseTo(nearAt(t), 12);
       expect(laid[0]!.alpha).toBeLessThan(near);
       expect(whole).toBeLessThan(far);
       near = laid[0]!.alpha;
@@ -459,7 +672,8 @@ describe('the frost line\'s breath, from its keys', () => {
     for (const t of [0, 0.2, 0.45, 0.8]) {
       const full = run(frostBreath(book, bright, stages, gust), cone(s, t)), more = run(frostBreath(book, over, stages, gust), cone(s, t)), half = run(frostBreath(book, dim, stages, gust), cone(s, t));
       expect(more).toEqual(full);
-      expect(half.reduce((a, p) => together(a, p.alpha), 0)).toBeCloseTo(full.reduce((a, p) => together(a, p.alpha), 0) / 2, 12);
+      expect(ofCone(half).reduce((a, p) => together(a, p.alpha), 0)).toBeCloseTo(ofCone(full).reduce((a, p) => together(a, p.alpha), 0) / 2, 12);
+      expect(fallOf(half)[0]!.alpha).toBeCloseTo(fallOf(full)[0]!.alpha / 2, 12);
     }
     expect(run(frostBreath(book, () => ({ blood: true, brightness: 0 }), stages, gust), cone(s, 0.2))).toEqual([]);
     expect(run(frostBreath(book, bright, stages, gust), cone(s, 0.2, { size: 0 }))).toEqual([]);
@@ -469,12 +683,25 @@ describe('the frost line\'s breath, from its keys', () => {
   it('until the pack carries the part: the gust of before, on every picture', () => {
     for (const t of [0, 0.3, 0.9]) expect(run(frostBreath(bookBefore, bright, stages, gust), cone(stages[0]!, t)).map((p) => p.frame)).toEqual(['the-gust-of-before']);
   });
+  it('R94: on the last tick a scene that names `keptUntil` lists a kept breath (the whole of its life) the far part is still seen: the tail alone, at FROST.most less FROST.fade of it, and no fall; past it nothing', () => {
+    const s = stages[stages.length - 1]!;
+    const painter = frostBreath(book, bright, stages, gust);
+    const last = run(painter, cone(s, 1));
+    expect(last.map((p) => p.frame)).toEqual([`${FROST_PART}/tail-${s.deg}`]);
+    expect(last[0]!.alpha).toBeCloseTo(FROST.most * (1 - FROST.fade), 12);
+    expect(run(painter, cone(s, 1.0001))).toEqual([]);
+    // in the register, on an item of the scene's kept time: its last listed tick is that picture, the tick after it nothing
+    const line = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
+    const kept = cone(s, 1, { stateSince: 300, until: 300, endAt: 300, keptUntil: 306 });
+    expect(run(line, kept, 306).map((p) => p.frame)).toEqual([`${FROST_PART}/tail-${s.deg}`]);
+    expect(run(line, kept, 307)).toEqual([]);
+  });
   it('in the register: the rules\' sector of one tick is shown over the shortest hit\'s time, from the front on its first picture', () => {
     const painter = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
     const s = stages[1]!;
     const it0 = cone(s, 1, { stateSince: 300, until: 300 });
-    expect(run(painter, it0, 300).map((p) => p.frame)).toEqual([`${FROST_PART}/front-${s.deg}`]);
-    expect(run(painter, it0, 300 + LIFE - 1).map((p) => p.frame)).toEqual([`${FROST_PART}/breath-${s.deg}`, `${FROST_PART}/tail-${s.deg}`]);
+    expect(run(painter, it0, 300).map((p) => p.frame)).toEqual([`${FROST_PART}/front-${s.deg}`, `${FROST_PART}/fall-${s.deg}`]);
+    expect(ofCone(run(painter, it0, 300 + LIFE - 1)).map((p) => p.frame)).toEqual([`${FROST_PART}/breath-${s.deg}`, `${FROST_PART}/tail-${s.deg}`]);
     expect(run(painter, it0, 300 + LIFE)).toEqual([]);
     // with the pack of today, the register lays the Frost Horn's gust as before
     const before = mutationLines(bookBefore).find((l) => l.look === MUTATION_FROST)!.painter;

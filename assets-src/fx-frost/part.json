@@ -2,92 +2,119 @@
   "part": "fx-frost",
   "pack": "common",
   "size": {
-    "px": 516.5,
+    "px": 518.4,
     "L": 3.6,
-    "pick": "game-plan/BALANCE-build.md l.157: Frost 3, Winter Crown, `mutation_frost_winter_crown`, its second number: the longest breath, 3.60 L. The number is the second of a tuple, which no single setting holds; 516.5 px is the length of the whole fan cut.py MEASURED on the take, at the share of its size the pieces are written at (pieces/index.json, lengthPx). tests/world/effects/keys.test.ts reads both and fails if either parts from this line."
+    "pick": "game-plan/BALANCE-build.md l.157: Frost 3, Winter Crown, `mutation_frost_winter_crown`, its second number: the longest breath, 3.60 L. The number is the second of a tuple, which no single setting holds. The keys are LAID by cut.py at 144 px a length unit (PX_PER_L, a size of the files and no number of the game: over the pack's sharpest size, under take 2's own), so 518.4 px stand for 3.6 L (pieces/index.json, lengthPx). cut.py writes `px`, `L` and the frames here; tests/world/effects/keys.test.ts reads both and fails if either parts from this line."
   },
   "alpha": "asis",
   "frames": [
     {
       "name": "breath-45",
       "anchor": [
-        0,
-        175.5
+        0.0,
+        90.0
       ],
       "file": "pieces/breath-45.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
     },
     {
       "name": "front-45",
       "anchor": [
-        0,
-        175.5
+        0.0,
+        90.0
       ],
       "file": "pieces/front-45.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
     },
     {
       "name": "tail-45",
       "anchor": [
-        0,
-        175.5
+        0.0,
+        90.0
       ],
       "file": "pieces/tail-45.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "fall-45",
+      "anchor": [
+        4.5120000000000005,
+        20.488
+      ],
+      "file": "pieces/fall-45.png",
+      "from": "original/t2_frost.png"
     },
     {
       "name": "breath-55",
       "anchor": [
-        0,
-        221.0
+        0.0,
+        168.0
       ],
       "file": "pieces/breath-55.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
     },
     {
       "name": "front-55",
       "anchor": [
-        0,
-        221.0
+        0.0,
+        168.0
       ],
       "file": "pieces/front-55.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
     },
     {
       "name": "tail-55",
       "anchor": [
-        0,
-        221.0
+        0.0,
+        168.0
       ],
       "file": "pieces/tail-55.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "fall-55",
+      "anchor": [
+        3.5120000000000005,
+        36.488
+      ],
+      "file": "pieces/fall-55.png",
+      "from": "original/t2_frost.png"
     },
     {
       "name": "breath-60",
       "anchor": [
-        0,
-        245.0
+        0.0,
+        261.0
       ],
       "file": "pieces/breath-60.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
     },
     {
       "name": "front-60",
       "anchor": [
-        0,
-        245.0
+        0.0,
+        261.0
       ],
       "file": "pieces/front-60.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
     },
     {
       "name": "tail-60",
       "anchor": [
-        0,
-        245.0
+        0.0,
+        261.0
       ],
       "file": "pieces/tail-60.png",
-      "from": "original/t1_frost.png"
+      "from": "original/t2_frost.png"
+    },
+    {
+      "name": "fall-60",
+      "anchor": [
+        4.5120000000000005,
+        43.488
+      ],
+      "file": "pieces/fall-60.png",
+      "from": "original/t2_frost.png"
     }
   ]
 }

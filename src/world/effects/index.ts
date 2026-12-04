@@ -22,7 +22,7 @@ import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
-import { WINGS, frostBreath, mutationShapeLines, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
+import { WINGS, frostBreath, mutationShapeLines, pushStreak, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
 import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
@@ -298,6 +298,10 @@ export function frostStagesOfTheData(): FrostStage[] {
 export function pulseRadiusL(): number {
   return settingNumbers('mutation_steel_ironclad')[1] ?? 0;
 }
+/** The steel line's requested push in L: the third number of `mutation_steel_ironclad` (game-plan/BALANCE-build.md l.148: "reactive pulse radius, requested push L and cooldown s"). */
+export function pulsePushL(): number {
+  return settingNumbers('mutation_steel_ironclad')[2] ?? 0;
+}
 /** The painter of the fire line's trail over a frame book. */
 export function trailPainter(book: FrameBook): WorldPainter {
   return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL());
@@ -317,6 +321,7 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
     sparks: (s) => stormSparks(book, s),
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),
     puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING), settingNumber('weapon_ground_alpha_max')),
+    streak: (s) => pushStreak(book, s, pulsePushL()),
   }, effects, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg(), riderBodyL: settingNumber(RINGS_PART_SETTING) });
 }
 

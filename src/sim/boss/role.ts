@@ -89,6 +89,14 @@ export interface Role<K extends RoleKit = RoleKit> {
    * loop. `stamped` gives it to every role of the kit.
    */
   cardOf?(word: string): KitCardCode | '';
+  /**
+   * True while the plan calls this body invulnerable (LA4-scorched-wastes.md l.187, the dive, "invulnerable
+   * while submerged"): no tick of a status pays on it. Left out, or false: a tick pays, as on a body that is
+   * no target for another cause (the Marksman's unseen leap, the Skylord out of the view). The frame asks it
+   * of a status's tick on the boss's own body that is no target (the boss's builder's ask of Dec 4, 2026,
+   * 2:37 PM MT, by the lead's ruling R117). A reading alone: it writes nothing and no state moves by it.
+   */
+  shut?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
 }
 
 /**
