@@ -206,6 +206,8 @@ type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; b
 const ringsAs = new Map<RingLook, RingLook>();
 /** For a sheet alone (`reduceRings`): every ring is painted from a copy of its item with the bit of Reduce Motion on it. */
 let ringsReduced = false;
+/** For a sheet alone (`muteRings`): the rings of these looks are painted by nothing, so that a still with and a still without tell what such a ring painted and where. */
+const ringsMuted = new Set<RingLook>();
 /** For a sheet alone (`stillRays`): the Smite's spark is painted from a copy of its item with the bit of Reduce Motion on it. */
 let raysStill = false;
 function reRing(): void {
@@ -220,6 +222,7 @@ function reRing(): void {
       register('ring', look, ANY, (item, sink) => painter({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
     }
   }
+  for (const look of ringsMuted) register('ring', look, ANY, () => undefined);
   if (smiteMode === 'off') return;
   const plain = hitSpark(frameInfo, effects, paintedForL());
   const rays = smiteSparkPainter(frameInfo);
@@ -471,6 +474,12 @@ const effectsDev = {
    * WorldFlags.reduceMotion). The page lays it on a copy of each ring's item, as the scene does itself while
    * the option is on (model.ts, STILLED; sceneMotion below turns the scene's own option). Nothing of the state changes.
    */
+  /**
+   * For a sheet alone: the rings of the looks named are painted by nothing (an empty list: all painted again).
+   * A still with and a still without, at one tick of one ride, differ by that ring's paint alone: what it
+   * painted and where is read from the drawn pictures. Answers the looks left out.
+   */
+  muteRings(looks: RingLook[]): string[] { ringsMuted.clear(); for (const l of looks) ringsMuted.add(l); installEffects(); reRing(); return [...ringsMuted]; },
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
    * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
