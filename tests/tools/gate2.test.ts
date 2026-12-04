@@ -1,7 +1,7 @@
 // The Phase 2 gate's readers (tools/lib/gate2.mjs), each on records and texts of the test's own: none stands
 // on what the repo holds today, but for the last block, which asks only that the plan's files still give the
 // readers something to read.
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -326,6 +326,81 @@ describe('M9, the list of ground marks card by card', () => {
     const bySet = g.groundMarks(['kind\tset\tcard\tmark', 'enemy\tbehaviours\tHook\tCone', 'enemy\tbehaviours\tSplit\tnone', 'boss\tboss\tW1\tRing'].join('\n'));
     expect(bySet!.sets).toEqual([{ set: 'behaviours', cards: 2, withMark: 1, without: 1 }, { set: 'boss', cards: 1, withMark: 1, without: 0 }]);
     expect(g.readGroundMarks({ path: 'p', list: bySet, exists: true, printed: [] }).text).toBe('the list p: 3 cards, 2 with a mark, 1 with none, by set: behaviours 2 (1 and 1), boss 1 (1 and 0)');
+  });
+});
+
+describe('M9, the condition of the reader\'s mend (the lead, Dec 3, 2026, 9:17 PM MT)', () => {
+  // "Every line the reader reads today must still be there with both its count phrases (take one out: red), and
+  // the sum must still be the list's; the line that holds neither phrase is printed in the gate's row as named
+  // and not read."
+  const root = new URL('../../', import.meta.url);
+  const [withMark, without] = [g.MARK_PHRASES.withMark, g.MARK_PHRASES.without];
+  // The tests that print a counted line of M9 today, a line an owner: the enemies, the named elites, the bosses'
+  // loop, the roles, the lords of lands 1 to 4 and of lands 5 to 8. A name of a file, no value of the game.
+  const COUNTED_TODAY = [
+    'tests/sim/enemies/m9.test.ts', 'tests/sim/enemies/elites/m9.test.ts', 'tests/sim/boss/m9.test.ts',
+    'tests/sim/boss/m9-roles.test.ts', 'tests/sim/boss/lords/m9-early.test.ts', 'tests/sim/boss/lords/m9-late.test.ts',
+  ];
+  // Every statement of tests/sim that prints a line beginning "M9: ", as it stands in its file.
+  const printers = (readdirSync(new URL('tests/sim', root), { recursive: true }) as string[])
+    .map((f) => `tests/sim/${f.split('\\').join('/')}`).filter((f) => f.endsWith('.test.ts')).sort()
+    .flatMap((file) => readFileSync(new URL(file, root), 'utf8').split('\n').filter((l) => l.includes('console.log(`M9: ')).map((line) => ({ file, line })));
+  // A phrase followed by the place of a number of the test's own.
+  const gives = (line: string, phrase: string) => new RegExp(`(^|[^A-Za-z])${phrase} \\$\\{`).test(line);
+  const holds = (line: string, phrase: string) => new RegExp(`(^|[^A-Za-z])${phrase}([^A-Za-z]|$)`).test(line);
+
+  it('finds each counted line of today in its test, with both count phrases, each before a number', () => {
+    const counted = printers.filter((p) => gives(p.line, withMark) && gives(p.line, without));
+    for (const file of COUNTED_TODAY) expect(counted.filter((p) => p.file === file).map((p) => p.file), `${file} prints no line "M9: " with "${withMark} <n>" and "${without} <n>"`).toEqual([file]);
+    // No statement holds one of the phrases alone, or a phrase with no number after it: the gate would read it as a fault.
+    for (const p of printers) {
+      const any = holds(p.line, withMark) || holds(p.line, without);
+      expect(!any || (gives(p.line, withMark) && gives(p.line, without)), `${p.file}: ${p.line.trim().slice(0, 120)}`).toBe(true);
+    }
+    // The other statements hold neither phrase: the reader names them beside the count and reads no card from them.
+    const others = printers.filter((p) => !counted.includes(p));
+    for (const p of others) expect(g.countsPrinted([p.line]), p.file).toMatchObject({ read: 0, unread: [], beside: [p.line] });
+  });
+
+  it('goes red when a counted line is taken out or loses a phrase, and holds the sum against the list\'s own count', () => {
+    const path = 'pipeline/GROUND-MARKS.tsv';
+    const list = g.groundMarks(readFileSync(new URL(path, root), 'utf8'))!;
+    expect(list.cards).toBeGreaterThan(0);
+    expect(list.withMark + list.without).toBe(list.cards);
+    // A line a set of the real list, with the list's own two counts of the set: together they are the list.
+    const sets = list.sets!.filter((s) => s.cards > 0);
+    expect(sets.length).toBeGreaterThan(1);
+    const line = (s: { set: string, withMark: number, without: number }) => `M9: the cards of the set ${s.set}: ${withMark} ${s.withMark} (the plan's ${s.withMark}), ${without} ${s.without}; ${s.withMark + s.without} cards played`;
+    const lines = sets.map(line);
+    const pieces = 'M9: marks laid in pieces (two made-up casts): 2 casts, 0 untold';
+    const read = (printed: string[]) => g.readGroundMarks({ path, list, exists: true, printed });
+    const notTheLists = `the count the tests print is not the list's (${list.withMark} with a mark, ${list.without} with none)`;
+
+    // Every line there, and the line with neither phrase beside them: no fault, the sum is the list's count of
+    // cards, and the other line is printed in the row as named and not read.
+    const whole = read([...lines, pieces]);
+    expect(whole.faults).toEqual([]);
+    expect(whole.text).toContain(`the tests' printed lines (${lines.length} read) sum to ${list.withMark} with a mark and ${list.without} with none: ${list.cards} of the ${list.cards} cards played`);
+    expect(whole.text).toContain(`; 1 printed line beside the count, with neither phrase, counting no card: ${pieces}`);
+
+    for (const [i, s] of sets.entries()) {
+      const rest = lines.filter((_, at) => at !== i);
+      // Taken out: the sum is no longer the list's.
+      expect(read([...rest, pieces]).faults, `${s.set} taken out`).toEqual([notTheLists]);
+      // Both phrases gone: the line is beside the count, counts nothing, and the sum is red as before.
+      const neither = `M9: the cards of the set ${s.set}: ${s.withMark} and ${s.without}`;
+      const gone = read([...rest, neither, pieces]);
+      expect(gone.faults, `${s.set} with neither phrase`).toEqual([notTheLists]);
+      expect(gone.text).toContain('2 printed lines beside the count');
+      // One phrase gone, or a phrase with no number: a fault by itself, beside the sum's.
+      for (const half of [`M9: the cards of the set ${s.set}: ${withMark} ${s.withMark}`, `M9: the cards of the set ${s.set}: ${s.withMark} cards, ${without} ${s.without}`, `M9: the cards of the set ${s.set}: ${withMark} some, ${without} ${s.without}`]) {
+        const faults = read([...rest, half, pieces]).faults;
+        expect(faults.some((f) => f.includes('gives no pair of counts')), half).toBe(true);
+        expect(faults, half).toContain(notTheLists);
+      }
+    }
+    // A line counted twice is more than the list: red.
+    expect(read([...lines, lines[0], pieces]).faults).toEqual([notTheLists]);
   });
 });
 
