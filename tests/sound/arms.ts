@@ -18,7 +18,7 @@ import type { InputBody, Modules, RunStart, SimEvent, Slot, State, WeaponsModule
 import { weapons } from '../../src/sim/weapons/index';
 import { BED_SEEDS, EveryTickRider, level, start } from '../sim/integration/bed';
 
-export { start };
+export { level, start };
 
 export interface Arm {
   /** The word the pairing names it by. */
@@ -89,18 +89,14 @@ class AtRider {
   inputs(state: State): InputBody[] {
     const wander = this.kiter.inputs(state);
     if (state.run.overlay !== null) return wander;
-    let dx = 0;
-    let dy = 0;
-    let nearest = Infinity;
-    for (const enemy of state.enemies) {
-      const x = enemy.pos.x - state.rider.pos.x;
-      const y = enemy.pos.y - state.rider.pos.y;
-      const d = hypot(x, y);
-      if (d > 0 && d < nearest) [dx, dy, nearest] = [x / d, y / d, d];
-    }
-    if (nearest === Infinity) return wander;
+    const from = state.rider.pos;
+    const far = (enemy: State['enemies'][number]) => hypot(enemy.pos.x - from.x, enemy.pos.y - from.y);
+    let aim: State['enemies'][number] | undefined;
+    for (const enemy of state.enemies) if (aim === undefined || far(enemy) < far(aim)) aim = enemy;
+    const d = aim === undefined ? 0 : far(aim);
+    if (aim === undefined || !(d > 0)) return wander;
     // `+ 0` as the bed's riders do: no minus zero goes into an input.
-    return [{ type: 'steer', x: Math.round(dx * STEER_GRID) + 0, y: Math.round(dy * STEER_GRID) + 0 }];
+    return [{ type: 'steer', x: Math.round(((aim.pos.x - from.x) / d) * STEER_GRID) + 0, y: Math.round(((aim.pos.y - from.y) / d) * STEER_GRID) + 0 }];
   }
 }
 
@@ -110,7 +106,7 @@ export function armRide(arm: Arm, seconds: number = level.lengthS, way: Way = 'a
   const seed = BED_SEEDS[0];
   const begun: RunStart = arm.form === 'fusion' ? start : { ...start, loadout: { ...start.loadout, starter: arm.item } };
   const sim = createSim(begun, seed, 'computer', modules);
-  const rider = way === 'at' ? new AtRider(seed) : new EveryTickRider(seed);
+  const rider = way === 'away' ? new EveryTickRider(seed) : new AtRider(seed);
   const cap = ticksOf(seconds);
   const out: ArmRide = { arm, way, start: begun, events: [], ticks: 0, end: null };
   // The build is laid in the module's init, where the rules say no `evolved`: the ride says it for them, as

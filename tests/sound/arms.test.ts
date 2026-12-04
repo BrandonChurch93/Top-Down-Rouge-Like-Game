@@ -8,9 +8,10 @@
 // line no ride asked for is silent: its sender is not there, or the ride does not reach its moment.
 //
 // An arm is ridden by the bed's rider, who turns from the bodies. An arm with a line that ride leaves silent is
-// ridden again by a rider who rides at the nearest body (tests/sound/arms.ts, 'at'): the weapons' owner's word
-// (mail of Dec 4, 2026, 4:19 PM MT) is that no sender is missing in the lines the first rider leaves, each
-// needs a hit taken, a wound, or a body in the weapon's lane.
+// ridden again by a rider who rides at the nearest body (tests/sound/arms.ts, 'at'), and if a line is silent
+// still, by that rider for the level's whole length or till he falls (RIDES): the weapons' owner's word (mail
+// of Dec 4, 2026, 4:19 PM MT) is that no sender is missing in the lines the first rider leaves, each needs a
+// hit taken, a wound, or a body in the weapon's lane.
 //
 // tests/sound/owed-arms.json lists the silent lines, by arm. A line outside the list that is silent fails: a
 // sender was dropped. A listed line that sounds fails too: the list is lowered in the rev that brings the
@@ -29,8 +30,8 @@ import { readerOf } from '../../src/sound/match';
 import { mutationId } from '../../src/sim/weapons/frame';
 import type { Pair, Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
-import { ARMS, armRide, start } from './arms';
-import type { Arm, ArmRide } from './arms';
+import { ARMS, armRide, level, start } from './arms';
+import type { Arm, ArmRide, Way } from './arms';
 import { SOUND_TEST_LIMIT_MS } from './limits';
 
 vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
@@ -42,6 +43,13 @@ const NOTE = 'The lines of the pairing (cue, trigger, key) of each weapon, evolv
 const SPANS = 6;
 const RIDE_S = settingNumber('run_checkpoint_s') * SPANS;
 
+/** The rides of an arm, in order: the next only when the rides before it left a line of the arm silent. */
+const RIDES: readonly { way: Way; seconds: number }[] = [
+  { way: 'away', seconds: RIDE_S },
+  { way: 'at', seconds: RIDE_S },
+  { way: 'at', seconds: level.lengthS },
+];
+
 const lineOf = (cue: string, pair: Pair) => `${cue} ${pair.trigger} ${pair.key}`;
 const cueOf = (line: string) => line.split(' ')[0]!;
 const wordOf = (key: string) => key.split(KEY_JOIN)[0]!;
@@ -51,7 +59,7 @@ const OF_A_WEAPON = ['weaponFired', 'weaponFired.last', 'weaponCarried', 'weapon
 
 interface Ridden {
   arm: Arm;
-  /** Its rides: the bed's rider's, and the ride at the bodies where the first left a line silent. */
+  /** Its rides, in the order of RIDES: the bed's rider's, and the next where the rides before left a line silent. */
   rides: ArmRide[];
   /** Its lines of the pairing, in the pairing's order. */
   lines: string[];
@@ -86,11 +94,13 @@ function silentOf(one: Pick<Ridden, 'arm' | 'lines'>, signals: readonly Signal[]
 /** The arms, ridden as the file is read (as tests/sound/owed.test.ts rides its bosses): no test's clock runs on the rides. */
 const ridden: Ridden[] = ARMS.map((arm) => {
   const lines = Object.entries(pairing).flatMap(([cue, pairs]) => pairs.filter((pair) => wordOf(pair.key) === arm.word).map((pair) => lineOf(cue, pair)));
-  const rides = [armRide(arm, RIDE_S)];
-  const signals = signalsOfRide(rides[0]!);
-  if (silentOf({ arm, lines }, signals).length > 0) {
-    rides.push(armRide(arm, RIDE_S, 'at'));
-    signals.push(...signalsOfRide(rides[1]!));
+  const rides: ArmRide[] = [];
+  const signals: Signal[] = [];
+  for (const { way, seconds } of RIDES) {
+    if (rides.length > 0 && silentOf({ arm, lines }, signals).length === 0) break;
+    const ride = armRide(arm, seconds, way);
+    rides.push(ride);
+    signals.push(...signalsOfRide(ride));
   }
   return { arm, rides, lines, signals };
 });
@@ -209,7 +219,7 @@ describe('the lines of the weapons that nothing asks for, as an owed list that o
     const lines = Object.values(owed).flat();
     const all = ridden.flatMap((one) => one.lines);
     const again = ridden.filter((one) => one.rides.length > [one].length);
-    console.log(`sound owed, the weapons: ${lines.length} lines in ${new Set(lines.map(cueOf)).size} cues of ${Object.keys(owed).length} of ${ridden.length} arms are asked for by nothing on a ride of ${RIDE_S} s (tests/sound/owed-arms.json), of ${all.length} lines; ${again.length} arms were ridden again at the bodies, ${again.filter((one) => one.rides.some((ride) => ride.end !== null)).length} of those rides ended before their time`);
+    console.log(`sound owed, the weapons: ${lines.length} lines in ${new Set(lines.map(cueOf)).size} cues of ${Object.keys(owed).length} of ${ridden.length} arms are asked for by nothing on the rides of this test (tests/sound/owed-arms.json), of ${all.length} lines; ${again.length} arms were ridden again at the bodies, ${ridden.filter((one) => one.rides.length === RIDES.length).length} of them for the level's length too; ${ridden.flatMap((one) => one.rides).filter((ride) => ride.end !== null).length} rides ended before their time`);
     for (const [word, list] of Object.entries(owed)) console.log(`  ${word}: ${list.join('; ')}`);
     for (const [word, list] of Object.entries(owed)) expect(new Set(list).size, word).toBe(list.length);
   });
