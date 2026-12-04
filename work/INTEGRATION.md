@@ -1078,3 +1078,15 @@ NOT DONE: on this branch alone `run-held.test.ts` stays red until the main it is
 The lead's ruling of 5:57 AM MT on the scene's line of the 40 percent rule inside a danger mark (game-plan/BALANCE-weapons.md l.1206, l.1208). `src/contracts/world.ts`, lent for it: `WorldPainter` is a function with one optional word, `readonly dimInMark?: true`; a bare function is a painter as before. The effects' painter sets it on the listed looks, the scene reads it off the answer of `lookFor` (a stand-in is never listed). The form alone: the rule is built by the two after t39.
 
 MEASURED: red first by tsc on the test alone (`tests/sim/contract/world-dim-in-mark.test.ts`: TS2339 three times, TS2578 once); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 3 tests passed.
+
+## For t39: `eventNotHeld`'s third why, the burst's `state`, and `WorldItem.keptUntil` (R94; `agent/contract-t39`; Dec 4, 2026, 9:02 AM MT)
+
+- `noRoom` (`04165fca`, a merge of `agent/contract-noroom` `8f915d61`; kit/addenda/023 rule 2, "counted not held, under a name of its own"): `NOT_HELD_WHYS` holds a third word; the bed's reader `heldFaults` takes it as no fault on any level. It rides only in a trial that holds the enemies' O1041 `6f6a1498`: without that rev tsc is red at four places of the director's tests.
+- `WorldItem.state` on a burst (`cce2da43`; a doc line of `src/contracts/world.ts`, lent by the lead at 6:26 AM MT): the id of the mutation line whose circle lay about the fallen body. No type moved.
+- `WorldItem.keptUntil` (R94, the lead's ruling of 8:47 AM MT on the scene's pick; `src/contracts/world.ts`, lent for it): on a kept shape alone, the last tick the scene lists it, beside `endAt`, the last tick it was in the rules' list; the sentence on a kept shape names R91's sort (a mutation line's circle of one tick, listed as long as a burst). The form alone: the scene lays it red first, the effects' painter reads it.
+
+MEASURED: `keptUntil` red first by tsc on the test alone (`ad935619`: 12 errors, TS2339 and TS2353, all in `tests/sim/contract/world-kept-until.test.ts`); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 4 tests passed.
+
+MEASURED ahead of the gates' landing, a whole run ALONE, niced, on a scratch never pushed (`c03468d9`: main `5a9039bf` + the gates' trial `2bc2c8fd`, `3e54b684`, `c3ccd9b0`, `7d720607` + this branch's `04165fca` + DV38 `1053bcfa` + SCENE 41 `7b4d4479` + RIDER 22 `d4dade31` + the enemies' `6f6a1498`), 8:31:47 to 8:59:50 AM MT: `npm test` exit 1; 914 files: 913 passed, 1 failed; 13,544 tests: 13,464 passed, 1 failed, 6 expected fail, 59 skipped, 14 todo. The one red is `tests/world/sheets/held.test.ts` ("the source assets-src/rider/rim/... is not in pack.json; run npm run art"): the knight's rim frames are in the union and the sheets' pack of them is not. `npm run build` exit 0: 3,493 files, 100,214,506 bytes. That run does not hold `keptUntil`.
+
+NOT DONE: the whole run on the gates-landed main; the union needs the sheets' rev that packs the knight's frames.
