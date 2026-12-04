@@ -210,9 +210,13 @@ export const charger: Hand = {
       if (tierOf(e) === 'elite' && play.leg === 0) {
         const short = play['short'] === 1;
         delete play['short'];
-        const dir = toRider();
+        // The return's bearing: at the rider from the landed feet, or a land rule's, asked as the first leg
+        // asks it (the lead's ruling of 10:09 PM MT, Dec 3, O875; l.605, "a legal grid-axis Ram"); null, and
+        // "the return is skipped" (l.216). Asked only when the rider is in the card's range, as the first is.
+        const plain = toRider();
+        const dir = !inRange() ? null : host.aim ? host.aim(e, heading, plain) : plain;
         const back = legOf(state, ctx, e, 1);
-        if (inRange() && host.way(e, dir.x * back.len, dir.y * back.len) >= 1 && hasRoom(host, e, legLaid(state, ctx, e, heading, 1, dir))) {
+        if (dir !== null && host.way(e, dir.x * back.len, dir.y * back.len) >= 1 && hasRoom(host, e, legLaid(state, ctx, e, heading, 1, dir))) {
           startTell(state, ctx, e, host, heading, 1, dir);
           return 'busy';
         }
@@ -233,7 +237,7 @@ export const charger: Hand = {
     // Between attacks the module walks the body after the rider (l.201).
     if (tick < (k.cds[0] ?? 0) || !inRange() || !host.mayStart(e)) return 'free';
     // The first leg's bearing: at the rider, or a land rule's (Host.aim; Geometric Formation, l.605, "a legal
-    // grid-axis Ram"); null is no Ram on this tick. A return leg is never asked.
+    // grid-axis Ram"); null is no Ram on this tick. The return leg asks the same way, above.
     const plain = toRider();
     const dir = host.aim ? host.aim(e, heading, plain) : plain;
     if (dir === null) return 'free';

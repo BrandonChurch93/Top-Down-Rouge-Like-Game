@@ -67,8 +67,6 @@ export interface RiderPlan {
   shadowWL: number;
   shadowRgb: number;
   shadowAlpha: number;
-  /** The share a rider at no health is drawn at. */
-  downAlpha: number;
   /** `death_moment_s` in ticks: the length of the fall (kit/addenda/012-sizes-and-lengths.md, rule 4). */
   deathTicks: number;
   /** The hit's flash in the rules' ticks: `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96), for the fall alone. */
@@ -126,9 +124,6 @@ export function riderPlan(): RiderPlan {
     shadowWL: lineNumber('contact_shadow_w_L'),
     shadowRgb: lineColour('contact_shadow_rgb'),
     shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
-    // PICK (game-plan/BALANCE-feel.md l.214 names one share of alpha, the contour's; the plan gives the fallen
-    // rider none): the rider at no health is drawn at that share, as the bodies draw one that cannot be hit.
-    downAlpha: lineNumber('edge_contour_alpha_pct') / PER_CENT,
     hurt: {
       // Rule 7 gives the least width (`edge_dark_L`) and leaves colour and strength to the painter.
       // PICK (game-plan/BALANCE-feel.md l.214 and l.215, the rig's own two lines; l.217, `not a larger
@@ -346,6 +341,9 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
       tailRot = RIG.haltTurn.tail * slack;
     }
   }
+  // BUILD-38 (the manager on Brandon's words, Dec 3, 2026): `A turn narrows the rider by nothing. On the tick his
+  // facing changes he is laid mirrored, whole`. That is the data's `facing_flip_s` at 0: the flip then has no
+  // ticks and the lines below are not run; they stay for a value above 0 (the lead's pick: nothing deleted).
   // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
   // It steps by the whole tick of the rules and is read at the middle of that tick, so the steps stand evenly
   // either side of nothing and no picture lays a rider of no width: the least is one part in `flipTicks` of his
@@ -444,7 +442,16 @@ export function flashShare(flags: number, cap: number = world.FLAG.hitTint): num
  * `reduced` lays the capped shape wherever the item carries `flash`, `off` lays none. `sinceEnd`: the ticks
  * since the run's end, where the page's sink carries none.
  */
-export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; flashing?: 'reduced' | 'off'; sinceEnd?: (now: number) => number | undefined }
+export interface Proof {
+  alter?: (item: WorldItem, now: number) => WorldItem;
+  flashing?: 'reduced' | 'off';
+  sinceEnd?: (now: number) => number | undefined;
+  /**
+   * A length of the squash flip that is not the data's, in ticks: the flip's own tests and a proof of the turn as
+   * it was. The game gives none: since BUILD-38 the data's `facing_flip_s` is to be 0 and he is mirrored whole.
+   */
+  flipTicks?: number;
+}
 
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
@@ -452,8 +459,9 @@ export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; fl
  * `line` is one of the two ways the outline meets the white shape (FlashLine); `proof` is a proof page's.
  */
 export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true, line: FlashLine = FLASH_LINE, proof: Proof = {}): WorldPainter {
+  let own: RiderPlan | undefined;
   return (given: WorldItem, sink: WorldSink): void => {
-    const p = riderPlan();
+    const p = proof.flipTicks === undefined ? riderPlan() : (own ??= { ...riderPlan(), flipTicks: proof.flipTicks });
     const item = proof.alter ? proof.alter(given, sink.now ?? 0) : given;
     // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
     // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.
@@ -461,9 +469,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd);
     const join = RIG.states[pose.state];
     if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
-    // PICK (the plan gives the fallen rider no share of alpha; see `downAlpha`): under the revive prompt he is
-    // drawn at that share; in the death moment (`state` 'down') whole, so that the fall is seen.
-    const alpha = (item.flags & world.FLAG.down) !== 0 && !pose.fall ? p.downAlpha : 1;
+    // The rider at no health is drawn whole, under the revive prompt as in the death moment (BUILD-37 10 (b),
+    // the manager's word of Dec 3: `Faint is not the plan's`; game-plan/SCREENS-run.md l.1129, `nothing is
+    // tinted within 4 L of the rider's ground pivot`). The PICK of a share of alpha for him is ended.
     // In the death moment the world's tick stands still, so the scene's bit of the hit that felled him never
     // ends by it (seen on a death by the rules with the scene's rev 05e31912: a flat white figure through the
     // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
@@ -485,12 +493,12 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const shadow = frames(SHADOW_FRAME);
     if (shadow) {
       const k = p.shadowWL / shadow.wL;
-      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha * alpha, shadow.ax, shadow.ay);
+      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha, shadow.ax, shadow.ay);
     }
     const x0 = item.x + pose.dx, y0 = item.y + pose.dy;
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);
-      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, alpha * share, f.ax, f.ay, add ? true : undefined);
+      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
     };
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       one(`${part}/${key}`, at, rot);

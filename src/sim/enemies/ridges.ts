@@ -236,11 +236,6 @@ function routeOpen(state: State, ctx: Ctx, h: Hazard): boolean {
 }
 
 /**
- * The harmless crumble (l.564, l.565): the ridge is over on this tick, and the rest of a site no crest stood
- * on with it. Spent on the tick it would have stood from, so that no later asking reads a solid that never
- * stood (contract 3B).
- */
-/**
  * A ridge, and nothing else that carries the rule's name: a rest of a site and a claim are named to the rule
  * too (`own.rest`, `own.claim`; LandRule.spent) and hold no crest.
  */
@@ -257,6 +252,11 @@ function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
   delete h.own['solid'];
 }
 
+/**
+ * The harmless crumble (l.564, l.565): the ridge is over on this tick, and the rest of a site no crest stood
+ * on with it. Spent on the tick it would have stood from, so that no later asking reads a solid that never
+ * stood (contract 3B).
+ */
 function crumble(state: State, h: Hazard): void {
   h.phase = 'spent';
   for (const rest of state.hazards) if (rest.own['rest'] === true && rest.own['rule'] === RIDGE_RULE && rest.own['of'] === h.id) rest.phase = 'spent';

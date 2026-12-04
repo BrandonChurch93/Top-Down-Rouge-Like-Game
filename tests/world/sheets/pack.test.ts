@@ -4,12 +4,22 @@
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { LIST, MAX_SIDE, PAD, ROOT, buildAll, checkAll, foreign, listText, mine, readPart, sharpest, writeAll } from '../../../pipeline/art/pack.mjs';
 import { decodePng, encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { alphaBox, cleanAlpha, cutByAlpha, resize, shelves } from '../../../pipeline/art/lib/image.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
+
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
 
 const TEST_PART = join(ROOT, 'pipeline/art/test-part');
 const WORK = join(ROOT, 'out/work/pack-vitest');
