@@ -50,14 +50,14 @@ The proof's own numbers (no number of the game): the floor's cut 3.4 L a side (w
 
 ### NOT DONE
 
-- The whole run for t39 is made again (dev.ts, still.mjs, sheet.py changed after the run on cf058660): named in the hand-in.
+- (done at 4:46 AM: the whole run on the landed main, in the section below.)
 - The Chime Caller's planted Chime-Staff (the lead's 3:36 AM, 4; 3:45 AM): outside the sample, by script or prepared up to the take, with land 8's elite bodies. Nothing of it is made.
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 ## Dec 4, 2026, 3:02 AM MT, BODY SHEETS 2 for t39: the regulars' keys and the four deaths under a legend; every still carries the zoom of its own tick; one false line of mine mended
 
-Rev: `agent/world-bodies`, the sha of the hand-in mail. Over BODY SHEETS 4f38e19c (t38 #19) it holds ae05f0c0, 7364888b, d52288c7, this report, and at the landing of t38 the merge of the landed main (@@MAIN@@). No pack file, no file of public/assets/, no take, no new PICK, no number of the game typed.
+Rev: `agent/world-bodies`, the sha of the hand-in mail. Over BODY SHEETS 4f38e19c (t38 #19) it holds ae05f0c0, 7364888b, d52288c7, this report, and at the landing of t38 the rim's two commits 916f7e47 and 754af1d4 (the section above), and the merge af74a7c7 of origin/main cdde0066 (the landed main 20f1bbd537436b05142e0382ac900c2ad0f3337e of t38 and the manager's three files BUILD-43 to 45 over it). No pack file, no file of public/assets/, no take, no new PICK, no number of the game typed.
 
 ### A FALSE LINE OF MINE, MENDED (mailed to the lead at 2:17 AM, low)
 
@@ -81,7 +81,11 @@ Rev: `agent/world-bodies`, the sha of the hand-in mail. Over BODY SHEETS 4f38e19
 - On d52288c7 (the tree before the merge of the landed main), main clone: `npx tsc --noEmit` exit 0; the quick list (tests/world/bodies, tests/engine-math.test.ts, tests/no-clock.test.ts): 18 files, 266 passed, 0 failed, 9 skipped (20.38 s).
 - The proofs' run on 7364888b: 14 of 14 steps exit 0 (8 scripts, 6 rides), 2:18 to 2:35 AM.
 - THE WHOLE RUN, on the scratch cf058660454456154df2b71d8ce61a5bc3faffa8 = d52288c7 merged with origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d (a thrown-away worktree, never pushed, never handed in; trial/t38 holds 4f38e19c and WORLD 18 624b92ba), after `npm run art` (exit 0), nothing of public/assets/ committed, niced, 2:37:08 to 3:01:48 AM: `npm test` exit 0 (plan-values --check, tsc --noEmit, vitest): 865 files passed of 865; 12,933 tests: 12,867 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,379.53 s. `npm run build` exit 0. `git status` after it: nothing changed. ALONE: no other run, ride, proof or test on the machine; beside it I wrote this report's draft and, in its first minute, read one JSON file and two logs.
-- ON THE LANDED MAIN: @@LANDED@@
+- That run was of the tree before the rim's code (dev.ts, still.mjs, sheet.py, rim-proof.py), so it is not the hand-in's measure. TWO WHOLE RUNS SINCE, each alone on the machine (beside each only waiting), niced, in the thrown-away worktree (its node_modules is a link to my clone's; no gate and no sum of dist/ is read there):
+  - on the scratch 7ac3d30114cab8fb0ae26d0a075afdc11e35b18b = 754af1d4 merged with origin/trial/t38 aeaaa6a4 (never pushed), 3:55:42 to 4:20:46 AM: `npm run art` exit 0; `npm test` exit 0: 865 files of 865; 12,933 tests: 12,867 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,401.42 s; `npm run build` exit 0; git status clean.
+  - ON THE LANDED MAIN, on af74a7c7d7040949e9a318993abf32b51f419652 itself (the pushed merge of 754af1d4 with origin/main cdde0066), 4:21:46 to 4:46:19 AM: `npm run art` exit 0; `npm test` exit 0: 865 files of 865; 12,933 tests: 12,867 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,374.86 s; `npm run build` exit 0; git status clean (nothing of public/assets/ committed).
+  - on af74a7c7, main clone: `npx tsc --noEmit` exit 0; the quick list 18 files, 266 passed, 0 failed, 9 skipped (7.21 s).
+- The hand-in's sha is af74a7c7 and this report's commit over it (this file alone; `git diff --stat af74a7c7 <sha>` names one file).
 
 ### Sizes, as in every mail
 
@@ -95,7 +99,8 @@ Whether generated pictures may ship in the game that is sold is open until Brand
 
 - A still of a body inside a ring's zoom (1.00 to 1.25): none of my rides catches one; a ride that asks for it needs the rider held in a fight's ring, which is the scene's and the rules' to offer.
 - The sheets named under NOT MADE AGAIN.
-- When DV31 lands: `rim-measure.py` and the 12 names of plan-lines.json read from src/data.
+- DV31 is on the landed main (the mapper's O173, 4:31 AM): `rim-measure.py`, `rim-proof.py` and plan.ts read the 12 names from src/data in my NEXT rev, with what of the row's values has no name yet. Not in this one.
+- O421 (the keys that need a take): waits; no take is allowed me.
 
 ## Dec 4, 2026, 1:47 AM MT, BODY SHEETS handed in for t38 on the landed main; the elite rim's width measured
 
