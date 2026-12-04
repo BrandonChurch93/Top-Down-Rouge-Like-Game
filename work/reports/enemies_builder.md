@@ -1,5 +1,59 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 11:23 AM MT. D UNDER 1 (agent/enemies-summon, on top of D WALLS 1 68cb60ac): a status pays under ground; a true death there
+
+MANIFEST NOT MOVED. Two commits over 68cb60ac; the tree holds main 878347f4 as SUMMON 1 does (NOT yet the
+gates' main c4e49921: the lead's word of 11:07 AM is that this line comes after the larger trial, on the main
+it leaves).
+
+THE RULING (the manager's BUILD-55, point 5, by the lead's 9:56 AM): "a Bleed or a Burn pays each tick as it
+comes due, under ground as above it"; "A body that dies under ground dies a true death: it is seen to die at
+the ripple's head, its drop lies there, and it does not come up." The tick's word is the contract's own
+(EnemyHit.kind 'status'; the weapons' builder's line of 10:10 AM: one sender writes it, dotTick, for a Bleed's
+and a Burn's tick; no new word).
+
+RED 64cf37c3 (tests/sim/enemies/under-ground-death.test.ts on the real loop with the real field: 6 red of 8).
+CODE 2944d3f8 (9 tests, one pin added with it).
+
+THE MEND, one line of src/sim/enemies/index.ts, enemies.damage: a hit of kind 'status' lands on a body of the
+enemies' own that is not targetable; every other hit on it misses as before. Each clause red without it
+(MEASURED, each taken out alone): no mend, 6 red; any kind let through, 1 red (a blow must still miss); the
+part's clause out, 1 red; the owner's clause out, 1 red.
+What then holds with no other line, MEASURED by the test, for a regular and an elite Burrower, under the soil
+and in the first key of its tell (W1, above the line and not yet to be hit):
+- a tick that leaves it alive is dealt and told (enemyHit at the ripple's head, the body's own place), and
+  its way goes on tick for tick as an untouched twin's: place, stage, strips.
+- the tick that takes its last health: the one kill there is (enemies.kill). The body is gone where it was;
+  the departure is noted once, with credit; enemyHit and enemyKilled are told once each at that place; its
+  gem lies at the field's free place of it, an elite's chest is asked there; the strip it had told is spent
+  with it; and through the whole of the card after, and a second break's, no body, no strip, no blow on the
+  knight, no word of it, no second leaving.
+- a body that is gone takes no tick.
+PICK (1 new, marked): BUILD-55 point 5 speaks of a body under ground; a part that is not to be hit (D2's
+Chime-Staff outside its holder's tell) and a body of the boss's that is not turn a tick away as before, and
+boss.damage is not asked. To undo: the two clauses after `kind`.
+
+SEEN TO DIE: the events carry the place; the scene reads Enemy.pose 'under' of the body on that tick. No new
+field of the contract is asked.
+
+WHICH RIDES MOVE. MEASURED: the roster of LA1 holds no Burrower (LA2 Root Creeper, LA3 Mud Lurker, LA4 Dune
+Wyrmling, LA5 Ice Burrower); the three stored rides under replays/ are of LA1.1, so none of them can move by
+this. The six judged rides: of LA1.1 by the capture's tables as I know them, STATED, not read by me. A ride
+of lands 2 to 5 in which a Burrower goes under with a Bleed or a Burn on it moves: the weapons' tick reaches
+enemies.damage under ground today (the weapons' builder's word) and was turned away.
+STATED for the contract's builder (mailed 10:45 AM): src/sim/contract/types.ts l.667 to l.669 (E12, "a tick of
+it deals nothing (enemies.damage turns it away)") and events.ts l.69 ("none for a hit on a gone or
+untargetable body") are overturned by the ruling; the words are the contract's to move.
+
+MEASURED, alone on this machine (nothing beside it), 11:16 to 11:22 AM MT, on 2944d3f8: tsc 0; the quick
+list: 152 files, 151 passed, 1 failed; 2,382 passed, 1 failed (walls-ride's stored ride, the known one on
+this tree), 3 skipped (the elites'), 2 todo. NO WHOLE RUN and no build on this rev: UNKNOWN there.
+PICKS: 162 in 23 files.
+
+NOT DONE: the weapons' builder's reds on the real loop with its real Bleed and Burn (its own, on this rev);
+this line (SUMMON 1, SOURCE and GRID 1, WALLS 1, UNDER 1) merged with the main the larger trial leaves, and
+its whole run; Host.hurt as a sender of enemyHit.
+
 ## Dec 4, 2026, 10:28 AM MT. D WALLS 1 (agent/enemies-summon, on top of D SOURCE AND D GRID 1 1d201d02)
 
 MANIFEST NOT MOVED. Three commits over 1d201d02; the tree holds main 878347f4 as SUMMON 1 does.
