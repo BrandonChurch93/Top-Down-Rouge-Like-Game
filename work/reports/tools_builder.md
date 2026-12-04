@@ -1,5 +1,59 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE LANDS' RED ON 43ae4af6, THE HALVING, NAMED LIMITS (Dec 4, 2026, 1:29 to 2:20 AM MT)
+
+### The landed t37, main 43ae4af6: build, walk, lands, and a gate stopped by order
+
+- MEASURED, alone, on a detached tree of 43ae4af65b8599bed82c3db995d1442215cdc460: `npm run build` exit 0
+  (1:29:16 to 1:29:28 AM MT); `node tools/walk.mjs` exit 0 (1:29:28 to 1:39:31 AM; 1,068 stills, 47 of 47
+  screens, 4 windows); `node tools/playproof.mjs --lands` exit 1 (1:39:31 to 1:49:40 AM): 0 of 8 lands, each
+  "the page does not meet the replay's checkpoints on the way to step N": LA1 72 of 126 equal, LA2 71 of 124,
+  LA3 67 of 128, LA4 70 of 121, LA5 66 of 128, LA6 67 of 125, LA7 64 of 127, LA8 64 of 126. Rider all, seed
+  20261202, window wide, data 882170ab990b; the site 3,485 files, 99,157,478 bytes, sha256
+  bf6d156db21540c99517b653d3b97b8edbde0ceb5bb514fbb7d6fc892d1c0d84. On 6546cfec at 10:41 PM MT: 8 of 8.
+- The gate on 43ae4af6 was started at 1:49:40 AM and STOPPED at about 2:00:35 AM MT by the lead's order of
+  1:55 AM MT. It printed no row. NOT DONE: a gate on 43ae4af6 (OWED O941); the next whole gate is on the landed t38.
+
+### The halving (the lead's order of 1:55 AM MT, stopped by his mail of 2:08 AM MT)
+
+- The chain: `git log --first-parent --reverse 6546cfec..43ae4af6`, 31 commits. Each step, alone: a detached
+  tree, `npm run build` (exit 0 each time), `node tools/playproof.mjs --lands LA7`. package-lock.json did not
+  move in the range.
+- MEASURED: step 16, 44247580 (Merge DV30): FAIL, 64 of 127 equal. Step 8, 9b40b87e (Merge SCENE 31): FAIL, 64 of
+  127. Step 4, c574dff5eba7a014320d5cc03d13733dc567b134 (Merge CONTRACT e58ffb5d): PASS, LA7.1 clear at step
+  41801, the page's state equal by checkpoints: the last good. Step 6,
+  bcb922b603d72a243e960324450c4368cbf3c875 (Merge SCENE rev 14): FAIL, 64 of 127: the first known bad.
+- NOT RUN: step 5, d3d2da8c89e18b55a25a87c84e590eb2b4ecbac1 (Merge WORLD 16 39007fc5).
+- MEASURED (`git merge-base --is-ancestor`): the rev the capture's agent found, 6130aeb1cb20c1e84a2020ef5c212f9b6cecbdaf
+  ("The top strip is one number per window per kind of bar"), enters main's first-parent chain in step 5, inside
+  39007fc5, and is not held by step 4. The halving's open pair (5 or 6) holds it: the two readings agree.
+- STATED (the lead's mail of 2:08 AM MT, the capture's finding, not run by me): the app tells the rules a new top
+  strip by an input when the kind of bar changes, skipped only under playback; the capture's loadReplay never
+  turns playback on, so the page adds one input the file does not hold and every tool that plays a file by
+  loadReplay parts there. No rule of the game and no fault of the lands' tool. The capture mends it.
+- NOT DONE: my own reading of the first unequal checkpoint (the two hashes, the step, the level's clock). The
+  eight bad page replays of 43ae4af6 are kept on my machine (/tmp/g/bis/bad-43ae4af6).
+- Owed by the lead's mail: `--lands` alone, 8 lands, on the main that holds the capture's mend, one line. Until
+  then the LANDS row of a gate is expected red by this cause and stands as a foot line of the gate's table.
+
+### What the rev gained after b64d46c7
+
+- A named limit in each file of tests/tools (the lead's rule 1 of 1:22 AM MT; OWED O948): `FILE_LIMIT_MS`, 60,000
+  ms, set by `vi.setConfig({ testTimeout })` at the head of the 16 files. No test of tests/tools rides the real
+  loop (STATED: none imports src/sim or bots/). A test with a limit of its own keeps it.
+- M6 and addendum 017 (on main since f7132890): the reader already does rule 4 (both counts printed, the
+  director's judged). Added, red first: where all bodies pass the cap the line says by how many and prints the
+  record's `ofBoss` and `parts` of its highest count, "all bodies 151 (LA8.7), 1 over the cap, of them the
+  boss's 1 and parts 0"; nothing is judged by them. PICK: tools/lib/gate2.mjs readM6.
+- M9, for the manager's BUILD-41C 2 (b). The plan's number: the list pipeline/GROUND-MARKS.tsv, 228 cards, 203
+  with a mark and 25 with none. The reader's count before the change (the gate on main fc03d98d): 203 and 25,
+  228 of 228 cards played, and FAIL by one fault: the bosses' printed line "M9: marks laid in pieces ...", which
+  holds neither count phrase, was called a line with no pair. After (MEASURED, the gate on 6546cfec): the same
+  203 and 25, 228 of 228, PASS, that line named beside the count. The change is in the reader (4cf68c2c: a
+  line with neither phrase counts no card and fails nothing; 2351c10b: the six counted lines are held in the
+  tests, one taken out is red). No count moved and no card of the game changed: the row was cured in the reader,
+  which had not miscounted and had faulted a line that counts no card.
+
 ## GATE T36, PLAY NOT RUN and M6 BOTH COUNTS (Dec 3, 2026, 9:57 PM to Dec 4, 1:45 AM MT)
 
 ### The gate on the landed t36
