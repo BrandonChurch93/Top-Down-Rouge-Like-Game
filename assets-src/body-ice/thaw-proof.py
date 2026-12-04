@@ -144,8 +144,8 @@ def main():
                     r = row['held'] if t == held else row['ticks'][t]
                     cells.append(P.captioned(pic((body, mode, way, t, w, floor)), f"{word(t)}: {r['pixels']} px, {r['mean']:.1f}"))
                 rows.append(P.under([P.label(what, colour=S.TITLE), P.beside(cells)], gap=4))
-            parts.append(P.under(rows, gap=P.GAP // 2))
-        sheets.append((w, P.under(parts, gap=P.GAP // 2)))
+            # a sheet a floor (a sheet is 3,000,000 bytes at the most): the window's head on each
+            sheets.append((w, floor, P.under([parts[0], P.under(rows, gap=P.GAP // 2)], gap=P.GAP // 2)))
     measures['pairs'], measures['gone'], measures['worst'] = pairs, gone, worst
     print(f'MEASURED {pairs} pairs of stills set side by side: each two differ')
     print(f'MEASURED {gone} stills on which the thaw lays nothing: each is the free body alone, pixel for pixel')
@@ -186,8 +186,8 @@ def main():
     json.dump(measures, open(os.path.join(ROOT, 'out', 'work', 'bodies', 'thaw-measures.json'), 'w'), indent=1)
     faults = os.path.join(HERE, 'thaw-faults.txt')
     if not os.path.exists(faults):
-        for w, body in sheets:
-            body.save(os.path.join(ROOT, 'out', 'work', 'bodies', f'thaw-look-{w}.png'))
+        for w, floor, body in sheets:
+            body.save(os.path.join(ROOT, 'out', 'work', 'bodies', f'thaw-look-{w}-{floor}.png'))
         P.under(rows3, gap=P.GAP).save(os.path.join(ROOT, 'out', 'work', 'bodies', 'thaw-look-300.png'))
         sys.exit(f'STOPPED before the sheets: {faults} is not written: what a fresh eye faults is said on the sheet, after a look at out/work/bodies/thaw-look-*.png')
     common[common.index('__FAULTS__')] = ' '.join(open(faults).read().split())
@@ -196,7 +196,7 @@ def main():
         if f.startswith(STEM):
             os.remove(os.path.join(PROOF, f))
     half = len(rows3) // 2
-    out = [(body, f'{S.WINDOWS[w]} at 100 percent') for w, body in sheets]
+    out = [(body, f'{S.WINDOWS[w]} at 100 percent on the {floor} place') for w, floor, body in sheets]
     out += [(P.under(rows3[:half], gap=P.GAP), f'wide at {ZOOM}00 percent on the palest place'), (P.under(rows3[half:], gap=P.GAP), f'wide at {ZOOM}00 percent on the darkest place')]
     for n, (body, where) in enumerate(out):
         sheet = S.legend(body, f"THE THAW OF A HOLD OF ICE ON A LIVING BODY, tick by tick, with motion and under Reduce Motion (BUILD-56 point 1; a WORKING picture): {where} (part {n + 1} of {len(out)})", common)
