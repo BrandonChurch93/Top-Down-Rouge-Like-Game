@@ -14,7 +14,7 @@ import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObjec
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
+import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -378,6 +378,63 @@ function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark
   if (form === 'rush' || form === 'lash') return 'lane';
   if (form === 'strip') return 'fissure';
   return null;
+}
+
+/**
+ * Rings locked ahead of the rider, "clamped to valid clear ground ensuring `EscapeGap` sideways (2.1 L to
+ * another damage shape, 1.63 L to a solid), per LR471 (13) point 11" (ENEMIES-elites.md l.218; l.224, the
+ * veteran's third ring: "always verifying a clean sideways exit of the same width"): how far ahead of the
+ * rider each ring lies on his bearing, in the card's order; null when a ring has no such place (l.217, "with
+ * valid open ground ahead of rider's heading": the card does not begin).
+ * PICK (l.218 "clamped ... ahead along the rider's current velocity bearing"; no line says which way a ring
+ * moves): a ring keeps the rider's bearing and is moved back along it toward him, never sideways and never
+ * farther than its card locks it, to the first place that passes; the first ring no nearer than the rider's
+ * own place, each later ring no nearer than the ring before it (the card's "1-2 beat" keeps its order). To
+ * undo: `floor` below.
+ * PICK (l.218 "valid clear ground"; the plan names no test of it): the ring's centre is a place the field
+ * leaves as it is for a thing of no size (`freePlace`: in no solid). The disk itself may lie over a pillar
+ * or a prop: "danger marks ... clip strictly at solid boundary walls ..., never at field pillars" (l.20).
+ * To undo: `ground` below.
+ * PICK (l.218 "ensuring `EscapeGap` sideways"; the form of the ridge's and the patch's way round, `seedRidge`
+ * and `seedPatch` below): on one side at least, across the bearing, a circle as wide as the width to a solid
+ * set against the ring's rim is free of every solid (the field's `freePlace` leaves it), and no other damage
+ * shape comes within the width between two damage shapes of the rim's point on that side. The card's own
+ * rings are not on the ground yet on the tick of the lock, and are no "other" shape to each other: they lie
+ * over one another by the card's own distances. To undo: `side` below.
+ * A field with no `freePlace` (a bed of one hand) refuses no ground.
+ */
+function clamped(state: State, ctx: Ctx, clear: Clear, lock: Lock): number[] | null {
+  const free = (p: Vec, r: number): boolean => {
+    const got = ctx.modules.field.freePlace?.(state, ctx, p, r);
+    return got === undefined || (got.x === p.x && got.y === p.y);
+  };
+  const others = state.hazards.filter((h) => h.phase !== 'spent' && h.effect === undefined && h.own['harm'] !== false);
+  const fits = (d: number, r: number): boolean => {
+    const p = { x: lock.ax + lock.vx * d, y: lock.ay + lock.vy * d };
+    const ground = free(p, 0);
+    if (!ground) return false;
+    const side = (sign: number): boolean => {
+      const sx = sign * -lock.vy;
+      const sy = sign * lock.vx;
+      if (!free({ x: p.x + sx * (r + clear.toSolid / 2), y: p.y + sy * (r + clear.toSolid / 2) }, clear.toSolid / 2)) return false;
+      const rim = { x: p.x + sx * r, y: p.y + sy * r };
+      return !others.some((h) => shapeTouches(h.shape, rim, clear.toDamage));
+    };
+    return side(-1) || side(1);
+  };
+  const out: number[] = [];
+  let floor = 0;
+  for (const ring of clear.rings) {
+    let d = ring.ahead;
+    while (d > floor && !fits(d, ring.r)) d -= clear.step;
+    if (d <= floor) {
+      if (!fits(floor, ring.r)) return null;
+      d = floor;
+    }
+    out.push(d);
+    floor = d;
+  }
+  return out;
 }
 
 /**
@@ -1573,6 +1630,14 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
       const lock = cards[at]!.when(look);
       if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!)) continue;
+      // "With valid open ground ahead of rider's heading" (l.217): the rings are clamped on the tick of the
+      // lock, and a card none of whose places is clear ground with a way out sideways does not begin.
+      const clear = cards[at]!.clear;
+      if (clear) {
+        const rings = clamped(state, ctx, clear, lock);
+        if (rings === null) continue;
+        lock.at = rings;
+      }
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
       if (!takePlace(e, host, bag, () => askedOf(state, cards[at]!.acts[0]!, lock, tick))) break;

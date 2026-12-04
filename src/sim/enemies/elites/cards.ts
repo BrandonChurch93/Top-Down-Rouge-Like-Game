@@ -26,6 +26,11 @@ export interface Lock {
   vx: number; vy: number;
   /** For a mark that follows a shot (`Mark.ends`): how far that shot's middle went, when a wall ended it short of its length. */
   far?: number;
+  /**
+   * For a card whose rings are clamped to clear ground (`Card.clear`): how far ahead of the rider each ring
+   * lies on his bearing, in the order of `Clear.rings`, written by ./play.ts on the tick of the lock.
+   */
+  at?: number[];
 }
 
 /** How a live mark's shape moves from tick to tick. Kept in `Hazard.own.m`. */
@@ -121,6 +126,19 @@ export interface Look {
   /** The children of this body that live. */
   adds: number;
   lock(): Lock;
+}
+
+/**
+ * Rings locked ahead of the rider on his bearing and "clamped to valid clear ground ensuring `EscapeGap`
+ * sideways (2.1 L to another damage shape, 1.63 L to a solid)" (ENEMIES-elites.md l.218; l.224 "always
+ * verifying a clean sideways exit of the same width"): how far ahead the card locks each, in the order of its
+ * marks, each ring's radius, the two widths and the step a ring is moved back by. ./play.ts `clamped`.
+ */
+export interface Clear {
+  rings: { ahead: number; r: number }[];
+  toDamage: number;
+  toSolid: number;
+  step: number;
 }
 
 export interface Summon {
@@ -311,6 +329,8 @@ export interface Card {
   forms: string;
   /** What of the card waits for CONTRACT 3 or for a name of the data. */
   waits: string[];
+  /** Rings locked ahead of the rider that are clamped to clear ground (l.218); absent: the card has none. */
+  clear?: Clear;
   acts: Act[];
   /**
    * "With clear line of sight" (l.85, l.283), "centre sightline" (l.140, l.338, l.483), "unobstructed sightline"
@@ -438,6 +458,8 @@ function cone(x: number, y: number, ux: number, uy: number, r: number, wholeDeg:
 }
 
 const STAND: Motion = { k: 'stand' };
+/** The places of Mire Grasp's rings in its lock's list (`Lock.at`, `Clear.rings`): the order of its marks. */
+const [RING1, RING2, RING3] = [0, 1, 2] as const;
 
 interface MarkInit {
   form: Form;
@@ -500,6 +522,7 @@ interface CardInit {
   patch?: Patch;
   prop?: Prop;
   trim?: string;
+  clear?: Clear;
 }
 
 /** The ticks of a number of seconds: ctx.ticks. */
@@ -519,6 +542,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
+      ...(c.clear ? { clear: c.clear } : {}),
     });
   };
   /**
@@ -837,9 +861,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     });
     const g = 'Mire Grasp, Coven Mire-Witch';
     const m = (k: string): number => eliteNumber(g, k);
-    const ring = (ahead: string, tell: string): Mark => mark({
+    // A ring lies where its lock says (`Lock.at`, the card's distance clamped to clear ground, l.218), and at
+    // the card's own distance on a lock that says none.
+    const ring = (i: number, ahead: string, tell: string): Mark => mark({
       form: 'disk', cls: cls(g), tell: ticks(m(tell)), live: ticks(m('strike_s')),
-      make: (l) => ({ shape: disk(l.ax + l.vx * m(ahead), l.ay + l.vy * m(ahead), m('reach_L')), motion: STAND }),
+      make: (l) => ({ shape: disk(l.ax + l.vx * (l.at?.[i] ?? m(ahead)), l.ay + l.vy * (l.at?.[i] ?? m(ahead)), m('reach_L')), motion: STAND }),
     });
     // "Level 6 veteran trim adds Three-Ring Snare: locks a third staggered 1.35 L Landing ring at W1 onset 2.80 L
     // along the same bearing with a 1.55 s tell ... and a dedicated third 0.14 s Strike impact beat S3b at 1.55 s
@@ -849,14 +875,23 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const t = trimOf(g);
     const third: Mark[] = t ? [mark({
       form: 'disk', cls: t.cls ?? cls(g), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
-      make: (l) => ({ shape: disk(l.ax + l.vx * t.n('trimAlong_L'), l.ay + l.vy * t.n('trimAlong_L'), t.n('trimRing_L')), motion: STAND }),
+      make: (l) => ({ shape: disk(l.ax + l.vx * (l.at?.[RING3] ?? t.n('trimAlong_L')), l.ay + l.vy * (l.at?.[RING3] ?? t.n('trimAlong_L')), t.n('trimRing_L')), motion: STAND }),
     })] : [];
+    // "Clamped to valid clear ground ensuring `EscapeGap` sideways (2.1 L to another damage shape, 1.63 L to a
+    // solid), per LR471 (13) point 11" (l.218): the two widths are the data's by their own names (BALANCE.md,
+    // `EscapeGap` and `way_out_solid_L`).
+    // PICK (l.218 says "clamped" and names no step): a ring is moved back by the plan's own measure of clear
+    // ground, `ClearancePad` (ENEMIES-behaviours.md l.39). To undo: `step`.
+    const clear: Clear = {
+      rings: [{ ahead: m('ahead_L'), r: m('reach_L') }, { ahead: m('ahead2_L'), r: m('reach_L') }, ...(t ? [{ ahead: t.n('trimAlong_L'), r: t.n('trimRing_L') }] : [])],
+      toDamage: settingNumber('EscapeGap'), toSolid: settingNumber('way_out_solid_L'), step: settingNumber('ClearancePad'),
+    };
     // The strike runs from the first ring's beat to the end of the last ring's (l.220, l.221).
     const last = t ? ticks(t.n('trimTell_s')) + ticks(t.n('trimStrike_s')) : ticks(m('tell2_s')) + ticks(m('strike_s'));
     add({
       heading: g, line: 215, form: 'disk', forms: t ? 'disk x3, remote, staggered' : 'disk x2, remote, staggered', ...(t ? { trim: t.name } : {}),
-      waits: ['the rings moved to clear ground (l.218, "clamped"): they are asked their way out where they lock, and the start is held while there is none'],
-      acts: [{ tell: ticks(m('tell_s')), strike: last - ticks(m('tell_s')), rush: 0, marks: [ring('ahead_L', 'tell_s'), ring('ahead2_L', 'tell2_s'), ...third] }],
+      waits: [], clear,
+      acts: [{ tell: ticks(m('tell_s')), strike: last - ticks(m('tell_s')), rush: 0, marks: [ring(RING1, 'ahead_L', 'tell_s'), ring(RING2, 'ahead2_L', 'tell2_s'), ...third] }],
       when: (look) => (inRange(g, look) ? look.lock() : null),
     });
   }
