@@ -13,8 +13,8 @@ import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
-import { births, cardsOfElite, flight, lane } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
+import { births, cardsOfElite, flight, lane, rect } from './cards';
+import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -266,6 +266,7 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
  * its half way, for a cone the point of its axis half way between its two reaches. To undo: this function.
  */
 function placeOf(s: Hazard['shape']): Vec {
+  // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
     const r = (s.rInner + s.rOuter) / 2;
@@ -379,6 +380,72 @@ function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark
   return null;
 }
 
+/**
+ * Rings locked ahead of the rider, "clamped to valid clear ground ensuring `EscapeGap` sideways (2.1 L to
+ * another damage shape, 1.63 L to a solid), per LR471 (13) point 11" (ENEMIES-elites.md l.218; l.224, the
+ * veteran's third ring: "always verifying a clean sideways exit of the same width"): how far ahead of the
+ * rider each ring lies on his bearing, in the card's order; null when a ring has no such place (l.217, "with
+ * valid open ground ahead of rider's heading": the card does not begin).
+ * PICK (l.218 "clamped ... ahead along the rider's current velocity bearing"; no line says which way a ring
+ * moves): a ring keeps the rider's bearing and is moved back along it toward him, never sideways and never
+ * farther than its card locks it, to the first place that passes; the first ring no nearer than the rider's
+ * own place, each later ring no nearer than the ring before it (the card's "1-2 beat" keeps its order). To
+ * undo: `floor` below.
+ * PICK (l.218 "valid clear ground"; the plan names no test of it): the ring's centre is a place the field
+ * leaves as it is for a thing of no size (`freePlace`: in no solid). The disk itself may lie over a pillar
+ * or a prop: "danger marks ... clip strictly at solid boundary walls ..., never at field pillars" (l.20).
+ * To undo: `ground` below.
+ * PICK (l.218 "ensuring `EscapeGap` sideways"; the form of the ridge's and the patch's way round, `seedRidge`
+ * and `seedPatch` below): on one side at least, across the bearing, a circle as wide as the width to a solid
+ * set against the ring's rim is free of every solid (the field's `freePlace` leaves it), and no other damage
+ * shape comes within the width between two damage shapes of the rim's point on that side. The card's own
+ * rings are not on the ground yet on the tick of the lock, and are no "other" shape to each other: they lie
+ * over one another by the card's own distances. To undo: `side` below.
+ * A field with no `freePlace` (a bed of one hand) refuses no ground.
+ */
+function clamped(state: State, ctx: Ctx, clear: Clear, lock: Lock): number[] | null {
+  const free = (p: Vec, r: number): boolean => {
+    const got = ctx.modules.field.freePlace?.(state, ctx, p, r);
+    return got === undefined || (got.x === p.x && got.y === p.y);
+  };
+  const others = state.hazards.filter((h) => h.phase !== 'spent' && h.effect === undefined && h.own['harm'] !== false);
+  const fits = (d: number, r: number): boolean => {
+    const p = { x: lock.ax + lock.vx * d, y: lock.ay + lock.vy * d };
+    const ground = free(p, 0);
+    if (!ground) return false;
+    const side = (sign: number): boolean => {
+      const sx = sign * -lock.vy;
+      const sy = sign * lock.vx;
+      if (!free({ x: p.x + sx * (r + clear.toSolid / 2), y: p.y + sy * (r + clear.toSolid / 2) }, clear.toSolid / 2)) return false;
+      const rim = { x: p.x + sx * r, y: p.y + sy * r };
+      return !others.some((h) => shapeTouches(h.shape, rim, clear.toDamage));
+    };
+    return side(-1) || side(1);
+  };
+  const out: number[] = [];
+  let floor = 0;
+  for (const ring of clear.rings) {
+    let d = ring.ahead;
+    while (d > floor && !fits(d, ring.r)) d -= clear.step;
+    if (d <= floor) {
+      if (!fits(floor, ring.r)) return null;
+      d = floor;
+    }
+    out.push(d);
+    floor = d;
+  }
+  return out;
+}
+
+/**
+ * True for a shape that is long: a lane, a strip or a shot's line. Today the STAND-IN's capsule (./cards.ts
+ * `lane`) or a shot's flight; the contract's box the day a lane is laid as one (BUILD-36; the lead's order of
+ * Dec 3, 2026, 5:27 PM MT, point 2: a line that knows a lane by its kind takes a box).
+ */
+function long(s: AnyShape): boolean {
+  return s.kind === 'capsule' || s.kind === 'box';
+}
+
 /** A mark as it lies on the tick it is laid: its card's shape, no farther than the solids of this tick let it go. */
 function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   const laid = m.make(lock);
@@ -387,19 +454,22 @@ function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   // solid boundary walls ..., never at field pillars"; LR71; the manager's BUILD-31, item 7c: "a Lash or an orb
   // is held back behind a pillar it would pass"), met by the lane's centre line (the pick of `openTo`).
   const sweep = laid.motion;
-  if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
+  if (sweep.k === 'sweep' && sweep.clip === true && long(laid.shape)) {
     sweep.open = openTo(wallsOf(state, false), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
+    // The card's rectangle is printed as far as the lane is open, as the stand-in is told.
+    if (laid.line) laid.line = { ...laid.line, len: sweep.open };
   }
   // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
   // its first wall (l.20; l.143, l.341, l.519; the manager's BUILD-28, 2d and 2e).
-  if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
+  if (sweep.k === 'sweep' && sweep.walls === true && long(laid.shape)) {
     sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len, sweep.r);
     laid.shape = flight(sweep.x, sweep.y, sweep.ux, sweep.uy, 0, sweep.open, sweep.r);
   }
   if (m.form === 'strip' && laid.line) {
-    const c = laid.line;
-    laid.shape = lane(c.x, c.y, c.ux, c.uy, openTo(wallsOf(state, false), c.x, c.y, c.ux, c.uy, c.len), c.wide);
+    const c = { ...laid.line, len: openTo(wallsOf(state, false), laid.line.x, laid.line.y, laid.line.ux, laid.line.uy, laid.line.len) };
+    laid.shape = lane(c.x, c.y, c.ux, c.uy, c.len, c.wide);
+    laid.line = c;
   }
   return laid;
 }
@@ -438,7 +508,7 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   const laid = shaped(state, m, lock);
   const sweep = laid.motion;
   const liveAt = tick + m.tell;
-  const printed = m.cls !== null && laid.shape.kind === 'capsule' ? printedOf(m.form, sweep) : null;
+  const printed = m.cls !== null && long(laid.shape) ? printedOf(m.form, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
@@ -457,7 +527,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     // began; the shape that hurts is the disk's flight of the tick. So a reader tells the line from a missile.
     // By the lead's ruling of 8:22 AM MT the other marks whose shape that hurts is a capsule say theirs too
     // (`printedOf` above): a live `once` capsule with no printed footprint is drawn as a missile.
-    ...(printed ? { mark: { kind: printed, shape: { ...laid.shape }, from: tick } } : {}),
+    // BUILD-36, by the lead's order of Dec 3, 2026, 5:27 PM MT, point 1: a lane, a lash and a strip print their
+    // card's rectangle as the contract's box (./cards.ts `rect`), as far as the lane is open on this tick; the
+    // shape that is told, asked its way out and hurts is the STAND-IN inside it (./cards.ts `lane`). A shot
+    // has no lane: it prints the ground its disk sweeps, the shape of its tell.
+    ...(printed ? { mark: { kind: printed, shape: laid.line ? rect(laid.line) : { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
@@ -1556,6 +1630,14 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
       const lock = cards[at]!.when(look);
       if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!)) continue;
+      // "With valid open ground ahead of rider's heading" (l.217): the rings are clamped on the tick of the
+      // lock, and a card none of whose places is clear ground with a way out sideways does not begin.
+      const clear = cards[at]!.clear;
+      if (clear) {
+        const rings = clamped(state, ctx, clear, lock);
+        if (rings === null) continue;
+        lock.at = rings;
+      }
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
       if (!takePlace(e, host, bag, () => askedOf(state, cards[at]!.acts[0]!, lock, tick))) break;
