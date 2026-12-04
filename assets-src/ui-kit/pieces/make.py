@@ -33,7 +33,16 @@ picture's widest row, and the middle of that row), and the take whose body is th
 same rule (the reduction leaves pixels that near whole at the shape's edge): no picture is enlarged; (4) each is laid
 on a clear canvas of one width for both, its waist's middle on the canvas's middle, its foot on the canvas's
 foot, no clear row under it: laid in two boxes of one width that stand on one line, the body is at one place
-and one scale, and the open chest is the taller by its lid. No pixel is repainted.
+and one scale, and the open chest is the taller by its lid. No pixel is repainted, but for:
+THE OPEN CHEST'S LID RIMMED IN IRON (`lid`, KIT 24; the manager's BUILD-53, point 11 (a), by the lead's mail of
+Dec 4, 2026, 8:47 AM MT: "THE FIRST FAULT to mend: the open lid is rimmed in gold where the closed lid is banded in
+iron (an edit of the take, or by script: your way)"). By script, after step (2) and before any scaling
+(`iron_lid`): THE COLOUR of the lid's rim, of its corner blocks, its clasp and its hinge blocks is set to the iron
+of the chest's own body, and nothing else: no alpha is touched, no shape is moved, no pixel under the lid's neck
+and none of the lid's wood, straps or inner walls is repainted. Each pixel of the rim keeps its place in the
+rim's order from dark to light and takes the tone of the same place in the order of the body's iron, in the
+iron's own tint: the rim's hammered face, its lit edges and its dark line stay as drawn, in iron. No rivet is
+painted on it. What is the rim is READ on the picture (`iron_lid`), not typed.
 THE DIVIDER'S PARTS (`divider`, KIT 24; the lead's words of 7:47 AM MT: "offer the whole divider as three parts in
 one box, the star at the box's height, each arm laid ALONG to the box's end at the thickness the box's height
 gives it"). The take holds an arm, the star and an arm, with clear columns between (read here, not typed). Each
@@ -43,7 +52,7 @@ arm is as high a picture as the star and a box of the rule's height gives it its
 gap the take leaves there is the arm's own, so the three boxes of a rule abut). The right arm is the same piece
 mirrored by the layout (`flip`, src/ui/compose.ts l.821): no second picture is made. Nothing is scaled.
 A piece is bound to its name in binds.json only after the lead has seen its take.
-Needs Pillow; a piece with `line_of`, a chest and a part of the divider need numpy (`line_of` scipy too). Reads
+Needs Pillow; a piece with `line_of`, a chest and a part of the divider need numpy (`line_of` and `lid` scipy too). Reads
 no clock and no random number.
 """
 import io, os, sys
@@ -101,7 +110,8 @@ PIECES = {
     # words of Dec 4, 2026, 7:47 and 7:57 AM MT, NOT APPROVED (the faults: binds.json and RECIPE.md). The two are
     # made together (`chests`): one width, the body at one scale.
     'chest.front.closed.png': {'take': 'original/takes/chest_closed_t1.png', 'chest': True},
-    'chest.front.open.png': {'take': 'original/takes/chest_open_t1.png', 'chest': True},
+    # Its lid's rim is set in iron by script (`lid`, `iron_lid`; BUILD-53, point 11 (a)).
+    'chest.front.open.png': {'take': 'original/takes/chest_open_t1.png', 'chest': True, 'lid': 'iron'},
     # KIT 24. The pointed divider's parts: take 1, KEPT by the lead's word of 7:47 AM MT ("KEEP take 1, no second
     # take ... MEND BY SCRIPT"), NOT APPROVED.
     'divider.arm.png': {'take': 'original/takes/divider_t1.png', 'divider': 'arm'},
@@ -160,11 +170,98 @@ def body(im):
     return int(wide[waist]), (int(first[waist]) + int(last[waist]) + 1) / 2
 
 
+# READ on the open take (px and tones of the take's own picture, no number of the game).
+# Gold as against the lid's wood and iron: a pixel at least this light (its greatest channel, of 1) and at least
+# this far from red (its hue, in degrees). The rim's gold is nowhere dimmer or redder but in its dark line; the
+# lid's wood beside it is (MEASURED: the rim 0.58 to 1.00 and 28 to 60 degrees; the inner wall 0.31 to 0.57).
+LIGHT = 0.58
+WARM = 28
+# The LIGHT GOLD of the body's rim, lit from inside the chest: far lighter and yellower than the lid's wood ever
+# is. The body's back rim, on which the open lid stands, is the first row under the lid's widest row that is
+# light gold along more than half its width.
+LIT = 0.9
+YELLOW = 38
+# Iron, as the body's bands are drawn: a grey pixel (its least channel no further than this from its greatest,
+# as a part of the greatest), neither a rivet's glint nor the dark line.
+GREY = 0.30
+DIM, GLINT = 0.12, 0.75
+# A gap in the rim's gold narrower than this, in px of the take, is of the rim: a dent of its hammered face.
+GAP = 5
+
+
+def iron_lid(im):
+    """The open chest, cut to its drawn box and not scaled, with the rim of its lid set in the iron of its body.
+    THE LID: the rows above the neck, the narrowest row of the lower half of the way from the top down to the
+    picture's widest row. THE RIM, read on the rows of the lid's middle third, from the left: from the outline in
+    to the last pixel of gold before the inner wall's dark; the rim is that deep all the way round. ITS BLOCKS (the corner blocks, the
+    clasp, the hinge blocks): the gold that hangs on the rim and stands no deeper than twice the rim. Above the
+    body's back rim that is the whole of it; from the back rim's top line down to the neck, the columns the rim
+    and its hinge blocks hold on the last row above that line, straight down: the back rim itself stays gold.
+    The pixels half there at the outline keep their tone and take the iron's tint, so no gold line is left round
+    the iron."""
+    import numpy as np
+    from scipy import ndimage
+    a = np.array(im.convert('RGBA'))
+    rgb = a[..., :3] / 255.0
+    most, least = rgb.max(axis=2), rgb.min(axis=2)
+    span = np.maximum(most - least, 1e-6)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    hue = np.where(most == r, ((g - b) / span) % 6, np.where(most == g, (b - r) / span + 2, (r - g) / span + 4)) * 60
+    tone = rgb @ np.array([0.2126, 0.7152, 0.0722])
+    shape = a[..., 3] > HALF
+    wide = shape.sum(axis=1)
+    rows = np.arange(a.shape[0])[:, None]
+    widest = int(wide.argmax())
+    neck = widest // 2 + int(wide[widest // 2:widest].argmin())
+    lid_widest = int(wide[:neck].argmax())
+    gold = shape & (most >= LIGHT) & (hue >= WARM)
+    lit = (shape & (most >= LIT) & (hue >= YELLOW)).sum(axis=1) / np.maximum(wide, 1)
+    back = lid_widest + int(np.flatnonzero(lit[lid_widest:neck] > 0.5)[0])
+    # The rim's depth, on the lid's widest row, from the left: the outline's dark, then gold, then the wall's dark.
+    # (A pixel or two of the hammered face fall out of the gold: a gap of under GAP px is of the rim. The middle
+    # value over the rows of the lid's middle third, where the rim runs straight down.)
+    depths = []
+    for y in range(neck // 3, neck - neck // 3):
+        row = ndimage.binary_closing(gold[y, int(shape[y].argmax()):][:a.shape[1] // 4], structure=np.ones(GAP))
+        first = int(row.argmax())
+        depths.append(first + int((~row[first:]).argmax()))
+    rim = int(np.median(depths))
+    deep = ndimage.distance_transform_edt(shape)
+    above = shape & (rows < back)
+    core = above & (deep <= rim)
+    label, _ = ndimage.label(core | (above & gold & (deep <= rim + rim)))
+    kept = np.unique(label[core])
+    mask = np.isin(label, kept[kept > 0])
+    mask = ndimage.binary_fill_holes(ndimage.binary_closing(mask, structure=np.ones((5, 5))) & above) & above
+    # From the back rim's top line down to the neck: the columns held on the last row above it, on each side.
+    last = np.flatnonzero(mask[back - 1])
+    middle = a.shape[1] // 2
+    left, right = int(last[last < middle].max()), int(last[last >= middle].min())
+    cols = np.arange(a.shape[1])[None, :]
+    mask |= shape & (rows >= back) & (rows < neck) & ((cols <= left) | (cols >= right))
+    soft = (a[..., 3] > 0) & ~shape & ndimage.binary_dilation(mask, iterations=2) & (rows < neck)
+    iron = shape & (rows >= neck) & (most - least < GREY * most) & (most > DIM) & (most < GLINT)
+    tones = np.sort(tone[iron])
+    tint = rgb[iron].mean(axis=0) / tone[iron].mean()
+    was = tone[mask]
+    place = np.argsort(np.argsort(was, kind='stable'), kind='stable') / (len(was) - 1)
+    out = rgb.copy()
+    out[mask] = np.clip(np.quantile(tones, place)[:, None] * tint[None, :], 0, 1)
+    out[soft] = np.clip(tone[soft][:, None] * tint[None, :], 0, 1)
+    a[..., :3] = (out * 255 + 0.5).astype(np.uint8)
+    return Image.fromarray(a, 'RGBA'), {'neck': neck, 'back rim': back, 'rim': rim, 'px': int(mask.sum()), 'px half there': int(soft.sum())}
+
+
+LID = {}
+
+
 def chests():
     """The two chests, by name: one canvas width, the body at one scale and in the canvas's middle, the foot on
     the canvas's foot."""
     import math
     cut = {name: drawn(lifted(Image.open(os.path.join(SRC, spec['take'])))) for name, spec in PIECES.items() if spec.get('chest')}
+    for name in cut:
+        if PIECES[name].get('lid') == 'iron': cut[name], LID[name] = iron_lid(cut[name])
     narrow = min(body(im)[0] for im in cut.values())
     for name, im in cut.items():
         k = narrow / body(im)[0]
@@ -259,6 +356,7 @@ def main():
             open(path, 'wb').write(data)
         print(f'pieces: {name} {size[0]} x {size[1]} from {spec["take"]}')
         if spec.get('chest'): print(f'pieces: {name}: its waist {body(made[name])[0]} px wide, its middle at {body(made[name])[1]} of {size[0]}')
+        if name in LID: print(f'pieces: {name}: its lid\'s rim set in iron: {LID[name]}')
         if spec.get('divider') == 'arm': print(f'pieces: {name}: its caps {caps(divider(spec))} px (the tip, the end with the gap)')
     if check: print(f'pieces: {len(PIECES)} checked, {faults} faults')
     sys.exit(1 if faults else 0)

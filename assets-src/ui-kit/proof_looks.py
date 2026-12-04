@@ -407,6 +407,98 @@ def open_chest_sheet(word):
     ], 'The open front-view chest, one take at game size')
 
 
+# ---------------------------------------------------------------- 2c. the open chest's lid rimmed in iron
+def lid_sheet(word):
+    """The open chest's lid as the take gave it (rimmed in gold) beside the piece as pieces/make.py makes it now
+    (`iron_lid`: the rim's colour set to the iron of the chest's body; BUILD-53, point 11 (a)). The first is built
+    here from the take: its alpha lifted, cut to its drawn box, laid where the piece's own drawn box is; nothing
+    else. Grounds for the game's size: the stills of the open chest's sheet (above)."""
+    moment = 'chest/chest_summary_one'
+    after = Image.open(os.path.join(HERE, 'pieces', 'chest.front.open.png')).convert('RGBA')
+    shut = Image.open(os.path.join(HERE, 'pieces', 'chest.front.closed.png')).convert('RGBA')
+    take = Image.open(os.path.join(TAKES, 'chest_open_t1.png')).convert('RGBA')
+    take.putalpha(take.getchannel('A').point(lambda v: 255 if v >= 250 else v))
+    cut = drawn(take)
+    place = Image.fromarray(((np.array(after)[..., 3] > SEEN) * 255).astype(np.uint8)).getbbox()
+    assert (place[2] - place[0], place[3] - place[1]) == cut.size, (place, cut.size)
+    before = Image.new('RGBA', after.size, (0, 0, 0, 0))
+    before.paste(cut, (place[0], place[1]))
+    was, now = np.array(before), np.array(after)
+    # PROVEN before a word is written: the alpha is the take's own, the colours differ, and only above the lid's neck.
+    assert (was[..., 3] == now[..., 3]).all(), 'the alpha of the piece is not the take\'s lifted alpha'
+    differ = (was[..., :3] != now[..., :3]).any(axis=2) & (now[..., 3] > 0)
+    count = int(differ.sum())
+    assert count > 0, 'the piece is the take, pixel for pixel: nothing was mended'
+    ys, xs = np.where(differ)
+    shape = now[..., 3] > 127
+    wide = shape.sum(axis=1)
+    widest = int(wide.argmax())
+    neck = widest // 2 + int(wide[widest // 2:widest].argmin())
+    assert int(ys.max()) < neck, (int(ys.max()), neck)
+    assert not differ[neck:].any()
+
+    def gold_share(px):
+        """The share of the lid's outline band (12 px deep along the rows and the columns, above the neck) that is
+        gold: its greatest channel at least 140, its least under half of it. The test's own measure, written again."""
+        inside = np.pad(shape, 12, constant_values=False)
+        near = np.zeros_like(shape)
+        for d in range(-12, 13):
+            near |= ~inside[12:-12, 12 + d:inside.shape[1] - 12 + d]
+        rows = np.pad(near, ((12, 12), (0, 0)), constant_values=True)
+        band = np.zeros_like(shape)
+        for d in range(-12, 13):
+            band |= rows[12 + d:rows.shape[0] - 12 + d]
+        band &= shape
+        band[neck:] = False
+        most, least = px[..., :3].max(axis=2).astype(int), px[..., :3].min(axis=2).astype(int)
+        return float(((most >= 140) & (least * 2 < most) & band).sum() / band.sum())
+
+    g0, g1 = gold_share(was), gold_share(now)
+    assert g1 < 0.05 < g0, (g0, g1)
+
+    def alone(img, times=0.5):
+        img = img.resize((round(img.width * times), round(img.height * times)), Image.LANCZOS)
+        return Image.alpha_composite(Image.new('RGBA', (img.width + 40, img.height + 40), GROUND + (255,)), _centre(img, 20))
+
+    rows = [row([
+        panel(alone(shut), ['The closed chest, the piece chest.front.closed, at half its own px', f'{shut.width} x {shut.height} px; its lid is banded in iron']),
+        panel(alone(before), ['THE OPEN CHEST AS THE TAKE GAVE IT, at half its own px', f'MEASURED: {g0 * 100:.1f}% of the lid\'s outline band is gold']),
+        panel(alone(after), ['THE PIECE NOW, chest.front.open: the lid\'s rim in iron, by script', f'MEASURED: {g1 * 100:.1f}% of that band is gold; {count} px differ, in x {int(xs.min())} to {int(xs.max())}, y {int(ys.min())} to {int(ys.max())}, all above the neck (row {neck}); no alpha differs']),
+    ], f'The two pieces and the open chest before the mending ({after.width} px wide each, the body at one scale)')]
+    pairs = []
+    for said, box in (('the lid\'s left corner and its clasp', (80, 0, 640, 200)), ('the left hinge block, on the body\'s back rim', (80, 290, 380, 480))):
+        a, b = alone(before.crop(box), 1.5), alone(after.crop(box), 1.5)
+        n, _ = apart(a, b, None, said)
+        pairs += [panel(a, [f'As the take gave it: {said}', 'one and a half times its own px']), panel(b, ['The piece now', f'{n} px of this panel differ'])]
+    rows.append(row(pairs, 'Near: the rim, its corner block, its clasp and a hinge block; the wood, the straps, the inner wall and the body\'s rim are the take\'s own pixels'))
+    for window, (shape_name, said) in WINDOWS.items():
+        tree = layout(moment, shape_name)
+        as_is, bare = still(AS_IS, moment, window), still(BARE, moment, window)
+        unit = unit_of(tree, as_is)
+        box = px(named(elements(tree), 'chest, open')[1], unit)
+        later = (np.array(as_is) != np.array(bare)).any(axis=2)
+        laid = []
+        for piece in (before, after):
+            got = contain(piece, box)
+            under = np.array(lay(bare, [got]))
+            under[later] = np.array(as_is)[later]
+            laid.append((Image.fromarray(under), got))
+        crop = grown(box, 150 * unit if window == 'wide' else 60 * unit, as_is.size)
+        a, b = laid[0][0].crop(crop), laid[1][0].crop(crop)
+        n, d = apart(a, b, within(box, crop), f'the lid in the summary, {window}')
+        got = laid[1][1][0]
+        rows.append(row([
+            panel(a, ['The open chest as the take gave it, laid by the sheet as a piece in the layout\'s box', f'the piece {got.width} x {got.height} px in the box {box[2]:.0f} x {box[3]:.0f} px']),
+            panel(b, ['THE PIECE NOW, laid the same way, under the plates the layout draws after it', f'MEASURED on this still: {n} px differ, in {d[2] - d[0]} x {d[3] - d[1]} px, inside the chest\'s box']),
+        ], f'{said}, {as_is.width} x {as_is.height}: the chest\'s summary of one item ({moment}), at the game\'s own px'))
+    return sheet(rows, 'The open chest\'s lid, rimmed in iron by script, beside the lid as the take gave it (WORKING LOOK, NOT APPROVED)', [
+        f'Take chest_open_t1, generated by a machine (generate_image, gpt_image_2_6_flare), not approved, offered to Brandon. No take was made for the mending. Made by assets-src/ui-kit/proof_looks.py on {word}.',
+        'The mending (assets-src/ui-kit/pieces/make.py, iron_lid): the colour of the lid\'s rim, corner blocks, clasp and hinge blocks is set to the iron of the chest\'s own body, tone for tone; no alpha, no shape.',
+        'Each pair was proven apart by the script before the sheet was written; what differs was counted and placed on the pictures themselves. The game\'s stills: not the game\'s painter, the piece is laid by the sheet.',
+        'No layout names the piece yet: where the chest stands in the game is the screens\' agent\'s to lay.',
+    ], 'The open chest\'s lid rimmed in iron by script, beside the take\'s')
+
+
 # ---------------------------------------------------------------- 3. the picture field as a nine-slice
 def well_rim(img):
     """Read from the picture itself: how far its cut corner reaches, and how thick its rim is at the middle of its left side."""
@@ -465,8 +557,9 @@ def nine_sheet(word):
 def main():
     word = sys.argv[1] if len(sys.argv) > 1 else 'a tree not named'
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-    # The second word names the sheets to make; with none, the three of the first look. `open`: the open chest's alone.
-    sheets = {'divider': divider_sheet, 'chest': chest_sheet, 'nine': nine_sheet, 'open': open_chest_sheet}
+    # The second word names the sheets to make; with none, the three of the first look. `open`: the open chest's alone;
+    # `lid`: the open chest's lid rimmed in iron beside the take's (the same stills as `open`).
+    sheets = {'divider': divider_sheet, 'chest': chest_sheet, 'nine': nine_sheet, 'open': open_chest_sheet, 'lid': lid_sheet}
     for name in (sys.argv[2].split(',') if len(sys.argv) > 2 else ['divider', 'chest', 'nine']):
         sheets[name](word)
 
