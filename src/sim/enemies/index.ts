@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, levelId, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import { landMult } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -22,7 +22,7 @@ import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
 import { shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
-import { rooted, strikeClass } from './hand';
+import { cardBox, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
@@ -955,6 +955,15 @@ function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: nu
   return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
 }
 
+/**
+ * The card's rectangle of a lane between two distances along it, for the hazard's mark (the manager's
+ * BUILD-36, "a lane ... is painted as its card's rectangle, square at its two ends"; ./hand.ts, cardBox):
+ * what hurts stays laneShape, the capsule that lies in this rectangle, until the lead's word on the boxes.
+ */
+function laneMark(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): AnyShape {
+  return cardBox(ai.ox + ai.dx * from, ai.oy + ai.dy * from, ai.ox + ai.dx * to, ai.oy + ai.dy * to, width / 2);
+}
+
 /** The shape of a card's strike from a place along a bearing: its fan, or the whole of its lane. */
 function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): Shape {
   return card.kind === 'cone'
@@ -997,7 +1006,10 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
     shape,
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
     // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
-    ...(card.mark ? {} : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
+    // A lane that lays its mark carries its card's rectangle as the mark (laneMark); a fan's mark is its shape.
+    ...(card.mark
+      ? (card.kind === 'lane' ? { mark: { kind: 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
+      : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
 }
@@ -1328,6 +1340,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         if (h && h.phase !== 'spent' && front > rear) {
           h.shape = laneShape(ai, rear, front, card.widthL);
           if (h.mark?.kind === 'none') h.mark.shape = h.shape;
+          else if (h.mark) h.mark.shape = laneMark(ai, rear, front, card.widthL);
         }
       }
     }
