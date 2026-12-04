@@ -762,6 +762,9 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  */
 function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
+  // A Burrower under the soil is planted (the lead's ruling of Dec 4, 2026, 8:21 AM MT; ENEMIES-behaviours.md
+  // l.462, untargetable, "ordinary hits miss"): no push moves it, asked or not; its dig is no such pose.
+  if (handOf(e) === burrower && underground(e)) return true;
   const ai = aiOf(e);
   if (ai.st !== 'tell' && ai.st !== 'strike') return false;
   if (isElite(e)) return true;
