@@ -5,7 +5,12 @@
 // the wall at the lane's far end, so it can always be reached"; l.421 has the Skylord fly "over the arena,
 // ignoring nothing but the ring wall". So (the lead's word of Dec 3, 2026, 2:49 PM MT): on the ground the
 // Skylord stands inside the map's walls, its perch that far inside the nearer wall along its lane, the ring's
-// or the map's; in the air it flies over a map's wall as before.
+// or the map's. In the air it flew over a map's wall then; the manager's BUILD-37 9 (b) of Dec 3, 2026,
+// 10:45 PM MT overturned that ("he does not hang beyond a map's wall"): BALANCE-feel.md l.332 names the kit
+// among the flyers ("Flyers (Crows, Bats, Skylord)") and has them "blocked only by outer map walls on Walled
+// Courtyard and Bridge and by active arena rings". So aloft, and out of the view, it is inside the map's
+// walls as on the ground, on every tick, and a dive starts as it ends: that far inside the nearer wall along
+// its lane.
 //
 // The test sets its own walls: a wall `cut` inside the ring's wall, on one side or on all four. The cuts are
 // shares of the kit's own lengths, read by name; no number of the game is typed. Every distance to a wall is
@@ -89,6 +94,12 @@ interface Seen {
   step: number;
   /** Every place of the body, tick by tick. */
   places: string[];
+  /** Ticks off the ground (in the air, or out of the view), and the farthest its middle was beyond a wall of the map on one of them. */
+  aloft: number;
+  farthestAloft: number;
+  /** Dives begun, and those whose lane's near end, at the ring's wall, lies beyond a wall of the map. */
+  dives: number;
+  fromBeyond: number;
 }
 
 /** A play of so many loops; each perch is held against the plan's line as it is taken. */
@@ -98,7 +109,7 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
   const ring = f.fight.ring!;
   const own = skylordOwn(f.fight);
   const inside = f.kit.insideL;
-  const seen: Seen = { ground: 0, farthest: -Infinity, perches: 0, byMapWall: 0, short: 0, step: -Infinity, places: [] };
+  const seen: Seen = { ground: 0, farthest: -Infinity, perches: 0, byMapWall: 0, short: 0, step: -Infinity, places: [], aloft: 0, farthestAloft: -Infinity, dives: 0, fromBeyond: 0 };
   let was = { phase: '', attack: '', pos: { ...f.body.pos }, stride: 0 };
   const limit = f.ctx.ticks(f.data.number('level_length_s'));
   for (let i = 0; i < limit && loopOf(f).loop < LOOPS; i++) {
@@ -108,6 +119,29 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
     if (own.air === 'ground' && bounds) {
       seen.ground += 1;
       seen.farthest = Math.max(seen.farthest, beyond(bounds, pos));
+    }
+    if (own.air !== 'ground' && bounds) {
+      seen.aloft += 1;
+      seen.farthestAloft = Math.max(seen.farthestAloft, beyond(bounds, pos));
+    }
+    if (was.phase === 'tell' && own.phase === 'strike' && (own.attack === 'swoop' || own.attack === 'cross')) {
+      // The dive begins: where its body is on the strike's first tick, against the plan's line of the perch
+      // read from the lane's near end (l.433 "slides to the start of the lane"; skylord.ts onLane).
+      seen.dives += 1;
+      const lane = own.lane;
+      const u = { x: (lane.x1 - lane.x0) / lane.length, y: (lane.y1 - lane.y0) / lane.length };
+      if (bounds && beyond(bounds, { x: lane.x0, y: lane.y0 }) > EPS) seen.fromBeyond += 1;
+      const across = (pos.x - lane.x0) * -u.y + (pos.y - lane.y0) * u.x;
+      expect(Math.abs(across), 'the dive begins on its lane').toBeLessThanOrEqual(EPS);
+      const back = { x: -u.x, y: -u.y };
+      const behind = Math.min(toRing(ring, pos, back), bounds ? toMapWall(bounds, pos, back) : Infinity);
+      const ahead = Math.min(toRing(ring, pos, u), bounds ? toMapWall(bounds, pos, u) : Infinity);
+      // The body is the middle of what hurts, and that has run one tick of the lane.
+      const run = lane.length / Math.max(1, own.until - own.from);
+      if (ahead + behind >= inside * 2 - EPS) {
+        expect(behind, `the dive begins ${inside} L inside the nearer wall at its lane's near end`).toBeGreaterThanOrEqual(inside - EPS);
+        expect(behind, `the dive begins ${inside} L inside the nearer wall at its lane's near end`).toBeLessThanOrEqual(inside + run + EPS);
+      }
     }
     const dived = was.phase === 'strike' && (was.attack === 'swoop' || was.attack === 'cross');
     if (dived && own.phase !== 'strike') {
@@ -181,6 +215,33 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
     console.log(`THE SKYLORD AT A MAP WALL: ${perches} perches, ${byMapWall} of them at a wall of the map, ${short} on a lane too short; ${ground} ticks on the ground`);
   });
 
+  it('aloft and out of the view its middle is inside the map\'s walls on every tick, and a dive begins the kit\'s length inside the nearer wall at its lane\'s near end (BUILD-37 9 (b); BALANCE-feel.md l.332)', () => {
+    let aloft = 0;
+    let dives = 0;
+    let fromBeyond = 0;
+    for (const strong of [false, true]) {
+      for (const sides of ['east', 'all'] as const) {
+        for (let c = 0; c < cuts(fixture(strong)).length; c++) {
+          for (let r = 0; r < riders(fixture(strong)).length; r++) {
+            const f = fixture(strong);
+            const cut = cuts(f)[c]!;
+            const seen = play(f, walled(f, cut, sides), riders(f)[r]!);
+            const what = `${strong ? 'stronger' : 'plain'}, a wall ${cut} L inside the ring's on ${sides === 'all' ? 'all four sides' : 'the east'}, rider ${r}`;
+            expect(seen.aloft, `${what}: it was off the ground`).toBeGreaterThan(0);
+            expect(seen.farthestAloft, `${what}: its middle beyond a wall of the map while off the ground`).toBeLessThanOrEqual(EPS);
+            aloft += seen.aloft;
+            dives += seen.dives;
+            fromBeyond += seen.fromBeyond;
+          }
+        }
+      }
+    }
+    // The test asked what it says: dives were played whose lane begins beyond a wall of the map.
+    expect(fromBeyond).toBeGreaterThan(0);
+    expect(dives - fromBeyond).toBeGreaterThan(0);
+    console.log(`THE SKYLORD ALOFT AT A MAP WALL: ${aloft} ticks off the ground; ${dives} dives, ${fromBeyond} of them on a lane that begins beyond a wall of the map`);
+  });
+
   it('a lane whose part inside the map\'s walls is too short for the kit\'s length from both ends: the perch is that part\'s middle, inside the walls', () => {
     let short = 0;
     for (const strong of [false, true]) {
@@ -188,6 +249,7 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
       // Walls so near the ring's middle that no lane has twice the kit's length between them.
       const seen = play(f, walled(f, f.fight.ring!.r - f.kit.insideL / 2, 'all'), null);
       expect(seen.farthest).toBeLessThanOrEqual(EPS);
+      expect(seen.farthestAloft, 'off the ground').toBeLessThanOrEqual(EPS);
       expect(seen.step).toBeLessThanOrEqual(EPS);
       expect(seen.short).toBe(seen.perches);
       short += seen.short;
