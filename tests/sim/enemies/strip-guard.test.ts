@@ -9,6 +9,10 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { setViewBase } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
+import { bodyId } from '../../../src/sim/enemies/bodies';
+import type { Laid } from '../../../src/sim/enemies/frame';
+import { hostOf } from '../../../src/sim/enemies/index';
+import { num } from '../../../src/sim/enemies/reads';
 import { bodiesOf, cardOf, first, hazardsOf, isLane, makeBed, nearOf } from './driver';
 import type { Bed } from './driver';
 
@@ -74,5 +78,64 @@ describe('the crowd\'s guard: an attack under the top HUD strip does not enter w
     const b = above(clear);
     strip(clear, b, -b.radius);
     expect(begins(clear, b, watchOf(clear))).toBe(at);
+  });
+});
+
+// The hands' cards (the manager's BUILD-44, 3: "then the hands' cards without the Rally"; BUILD-44, 1: "A
+// support cast is no attack attempt", so a card that lays no shape that hurts is not bound). Every hand asks
+// the module's `Host.place` on the tick a card would begin, with the shapes the card would lay that hurt.
+const SNAP = 'Shell Snap, Splitter';
+
+/** A Splitter of a fight (a hand's body) straight above the rider, in range of its Snap, held where it stands. */
+function snapper(bed: Bed): Enemy {
+  const rider = bed.state.rider.pos;
+  const e = bed.put(bodyId(bed.data, 'LA4', 'Sand Wraith'), 'helper', { x: rider.x, y: rider.y - num(SNAP, 'range_L') / 2 });
+  e.slowMult = 0;
+  return e;
+}
+
+/** The whole of the grace and of the Snap: long enough for the hand to begin it. */
+const snapWatch = (bed: Bed): number => bed.ctx.ticks(settingNumber('arrival_grace_s') + num(SNAP, 'tell_s') + num(SNAP, 'strike_s') + num(SNAP, 'recovery_s')) + 1;
+
+const told = (bed: Bed, e: Enemy): boolean => e.act?.state === 'tell' || hazardsOf(bed, e).length > 0;
+
+describe('the hands\' guard: a hand\'s card that would hurt does not begin under the top HUD strip (l.37)', () => {
+  it('Host.place: a part of the body\'s box under the strip and a shape that hurts to lay: refused, no place taken and no claim noted; a card that lays none (a support cast) and a body clear of the strip are not bound', () => {
+    const bed = makeBed();
+    const e = snapper(bed);
+    strip(bed, e, e.radius);
+    const host = hostOf(bed.state, bed.ctx);
+    // A shape that hurts, where the body stands and off the rider: for one tick, a tell's length from now.
+    const from = bed.state.clock.tick + bed.ctx.ticks(num(SNAP, 'tell_s'));
+    const hurts: Laid[] = [{ shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, from, to: from + 1 }];
+    expect(host.place!(e, () => hurts)).toBe(false);
+    expect(e.ai['place']).toBeUndefined();
+    expect(e.ai['ask']).toBeUndefined();
+    // Clear of the strip: the place is the body's.
+    const clear = makeBed();
+    const c = snapper(clear);
+    strip(clear, c, -c.radius);
+    expect(hostOf(clear.state, clear.ctx).place!(c, () => hurts)).toBe(true);
+    // Under the strip with nothing that hurts to lay (the Shield-Wall Rally's way, ENEMIES-elites.md l.45
+    // "zero direct damage"), and with no shapes said at all (the Banner's call): not bound.
+    expect(host.place!(e, () => [])).toBe(true);
+    const bare = makeBed();
+    const b = snapper(bare);
+    strip(bare, b, b.radius);
+    expect(hostOf(bare.state, bare.ctx).place!(b)).toBe(true);
+  });
+
+  it('a hand\'s body in the real module (the Splitter\'s Shell Snap): under the strip it tells nothing for the whole of its grace and its card; the strip gone, it tells', () => {
+    const bed = makeBed();
+    const e = snapper(bed);
+    strip(bed, e, e.radius);
+    let hit = false;
+    bed.step(snapWatch(bed), () => { hit = hit || told(bed, e); });
+    expect(hit).toBe(false);
+    expect(e.gone).toBe(false);
+    const v = bed.state.view;
+    setViewBase(bed.state, v.base.w, v.base.h, 0);
+    bed.step(snapWatch(bed), () => { hit = hit || told(bed, e); });
+    expect(hit).toBe(true);
   });
 });
