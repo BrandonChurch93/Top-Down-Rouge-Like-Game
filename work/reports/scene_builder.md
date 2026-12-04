@@ -3,6 +3,39 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## The 60 ticks before the Smite at 14274 on the upright phone's judged ride: measured, no rev (written Dec 4, 9:02 AM MT by my clock)
+
+ASKED: the lead, 8:55 AM: "guarded or not, and whether an unguarded hit began a flash on that body in ticks
+14214 to 14273", on the ride the effects' painter's script plays (agent/world-effects 514ef647,
+assets-src/fx-rings/smite_settings_windows_proof.py l.54: judged/la1-1-none-seed-20261202-phone-upright.json,
+tick 14274).
+
+HOW: a scratch tree at 514ef647; a dev door `flashRide` laid by out/work/scene/flash/apply-flash-door.py (never
+committed, taken off after): the file is played from its start on the real rules, a SceneModel is ticked with
+every step's events as the app ticks it, every enemyHit event of the window is kept as it came, and at every
+tick the ids of the bodies whose item carries FLAG.flash in the scene's list. `node
+out/work/scene/flash/flash-ride.mjs --replay judged/la1-1-none-seed-20261202-phone-upright.json --from 14100
+--to 14290 --hit 14274`, exit 0. The ride is the file's: 37 of 37 checkpoints made to tick 14290 have the
+file's tick, cause and hash (the file holds 120; its buildCommit is bc913752).
+
+MEASURED: the body is id 419, enemy_la1_boar_raider, form elite. The Smite at 14274 (weapon censer, amount
+4.48) is NOT guarded. An unguarded hit DID begin a flash on it at 14267, seven ticks before: the rest of 60
+ticks (PICK hitFlashMostPerS) left the Smite's flash out. Every hit on it from 14207 to 14274, all unguarded:
+
+    tick    weapon      amount   Smite   began a flash
+    14207   greatsword  12       no      yes (flag at 14207, 14208, 14209)
+    14222   greatsword  0.12     no      no
+    14226   censer      4.48     yes     no
+    14237   greatsword  0.12     no      no
+    14252   greatsword  0.12     no      no
+    14267   greatsword  0.12     no      yes (flag at 14267, 14268, 14269)
+    14274   censer      4.48     yes     no
+
+So 14274 is not the first Smite on him in that stretch (14226 began none either), and the flash he got at
+14267 was spent on a hit of 0.12. MY PICK, sent on by the lead, not built before a word: a Smite's hit begins a
+flash whatever the rest; the rest stays for every other hit. NOT DONE: no still (the door reads the list and
+draws nothing); the other windows' rides.
+
 ## Addendum 019's field stills in the repo, the Cross Swoop's second lane, SCENE 43 and 44, the Smite's flash (written Dec 4, 8:59 AM MT by my clock)
 
 ### (1) Addendum 019's three sheets and their scripts, committed at the lead's word of 8:55 AM (no rev, no whole run)
