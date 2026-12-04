@@ -63,21 +63,24 @@ export const ZOOM_NONE = 1;
 
 /** The view of a run's first tick: the window at 1.00x round the origin, its top HUD strip in `base` (absent is 0). */
 export function viewAtStart(view: ViewSize): State['view'] {
-  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver) };
+  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver, view.hudTray) };
 }
 
 /** The view's base: the window at 1.00x, its top strip, and (R82) a copy of the HUD's parts over the field where one is given. */
-function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined): State['view']['base'] {
-  if (hudOver === undefined || hudOver.length === 0) return { w, h, hudTop };
-  return { w, h, hudTop, hudOver: hudOver.map((p) => ({ part: p.part, x: p.x, y: p.y, w: p.w, h: p.h })) };
+function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined, hudTray: number | undefined): State['view']['base'] {
+  const base: State['view']['base'] = { w, h, hudTop };
+  if (hudOver !== undefined && hudOver.length > 0) base.hudOver = hudOver.map((p) => ({ part: p.part, x: p.x, y: p.y, w: p.w, h: p.h }));
+  // R96: a tray is one only where it hangs lower than the strip's foot; else the key is left off.
+  if (hudTray !== undefined && hudTray > hudTop) base.hudTray = hudTray;
+  return base;
 }
 
 /**
  * The loop's write of a window (the start, the input `view`): the base, and w and h as the base's times the
  * zoom that stands, so that nothing is stale before the rider's step writes them.
  */
-export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[]): void {
-  state.view.base = baseOf(w, h, hudTop, hudOver);
+export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[], hudTray?: number): void {
+  state.view.base = baseOf(w, h, hudTop, hudOver, hudTray);
   state.view.w = w * state.view.zoom;
   state.view.h = h * state.view.zoom;
 }
@@ -97,6 +100,27 @@ export function hudOverGround(state: State): HudRect[] {
   const left = v.x - v.w / 2;
   const top = v.y - v.h / 2;
   return over.map((p) => ({ part: p.part, x: left + p.x * v.zoom, y: top + p.y * v.zoom, w: p.w * v.zoom, h: p.h * v.zoom }));
+}
+
+/**
+ * R101 (types.ts, Rider.faceTold): the loop's write of the input `face`: the told side stands in
+ * state.rider.faceTold; with no side the key is taken away, so a rider told none holds none.
+ */
+export function setFaceTold(state: State, side?: 1 | -1): void {
+  if (side === undefined) delete state.rider.faceTold;
+  else state.rider.faceTold = side;
+}
+
+/**
+ * R96 (types.ts, ViewSize.hudTray): the foot of what hangs from the window's top over the field, in L at
+ * 1.00x, measured from the window's top: the tray's foot where the window has a tray that hangs lower than
+ * its top strip, else the strip's foot (base.hudTop; 0 with no strip). It reads state.view.base alone (the
+ * rider and field agent's ask of Dec 4, 2026, 9:14 AM MT): no zoom and no place of the view is in it, so a
+ * reader lays it under the view's top times the zoom that stands, as it does the strip.
+ */
+export function hudFoot(state: State): number {
+  const base = state.view.base;
+  return base.hudTray ?? base.hudTop;
 }
 
 /**

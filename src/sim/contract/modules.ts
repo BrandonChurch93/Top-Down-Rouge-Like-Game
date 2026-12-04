@@ -539,6 +539,20 @@ export interface EnemiesModule {
    * before, and no card of Phase 1 reads it.
    */
   pushShare?(state: State, ctx: Ctx, enemy: Enemy, from?: Vec): number;
+  /**
+   * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
+   * and its word of 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places
+   * count as taken from the tell on)"), for the director: the count of bodies the summons that stand have
+   * promised and not yet borne, one for each place a cast has told, from the tick of its tell to the tick of
+   * its birth. The director holds that room under its caps: the room of an event that falls due and the
+   * count at which the arrivals stop are lower by it. A promise is dropped, and the count falls on that
+   * tick, when the body is born, when its caster is gone, and when the caster ends the cast itself. Reads
+   * only; moves nothing and draws no number of a stream.
+   * Optional as every call added after the first contract, with the state alone (it asks nothing of a
+   * context); absent is 0: a module that summons nothing holds no word, and the stub holds none. The
+   * director reads this word and no bag of a body's `ai`.
+   */
+  promisedBirths?(state: State): number;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
