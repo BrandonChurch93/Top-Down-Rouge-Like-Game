@@ -1,5 +1,25 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 30: five revs listed for t36; the stall rule and the walls' clip ruled; `trial/t35` read by ancestry (Dec 3, 2026, 6:21 PM MT, read from the clock)
+
+OWED rev 30 is `419abf5f` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:21 PM MT; MEASURED by `git ls-remote`: 419abf5f9a05b9b40d0005a6399d02e06b810cc9). It holds rev 29 (1e07d3f1, pushed 6:11 PM MT, not mailed). Main is still fc03d98d (MEASURED by a fetch at 6:21 PM MT); `trial/t35` is on origin at 5cf870e5 at the fetch of 6:12 PM MT, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 547 open rows of 817 ids; 4 new (O814 to O817), 0 closed, 7 moves of a wait, 32 open rows changed. By wait: nothing 221, the lead 158, another owner 109, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 29 held 543 open: nothing 221, the lead 154, another owner 109.
+- Read for it: the lead's mails of 6:12 and 6:17 PM MT, L1's mail of 6:16 PM MT, the added lines of 2 reports beside my own between the fetches of 6:07 and 6:12 PM MT (B's, Q6's), the subjects of the heads that moved, `trial/t35` by ancestry and its first-parent log.
+- Listed for t36, the trial after t35 (the lead, STATED): ENEMIES 25 6244f996, ELITES 18 ea5bb9ff, RIDERS 7de0062b, B BOX SWEPT f38fff66, J2 LANES 507abdd3, LORD 23 13c6c830; each is on neither main nor `trial/t35` (MEASURED by ancestry). WORLD 14 97f43fcb \"rides t36 if its whole run is green by 6:50 PM\" (the lead, 6:17 PM MT).
+- Ruled: O794 (the stall rule stands unloosened; the ride's first tick waits for the level's first view; G's own, `src/app/frame-clock.ts`, red test first); O807 (by the manager, BUILD-36A, unread by me: the contract gives the walls' key a sector's form, then the elites build it).
+- New: O814 B (the way out does not ask the place the rider stands on at the asking, and a swept box can hit him as he rides off it; named by B, not changed; the lead); O815 G (when the drawing context is lost the build goes on with no press; pause at the loss, no step until a fresh press; nothing); O816 K1 (its check of the lost context is to be turned; waits on G); O817 F (under Reduce Motion the bit goes on every spark and ring; nothing).
+- Moves (7): O790, O784, O737 to the lead (handed in, listed for t36); O773, O774 nothing to the lead (built in LORD 23, STATED by L1's mail; listed); O807 the lead to another owner (the contract's); O811 the lead to nothing (Q7's still rays).
+- O801 answered by T1 (the lead's mail of 6:17 PM MT): the 46 skipped are named; the 47th is one of two that skip by the machine or the clone (`tests/world/kit/ui_kit.proof.test.ts` l.34, `tests/tools/review.test.ts` l.47; both lines stand on main, MEASURED by `git show`); which of the two is UNKNOWN.
+- `trial/t35` 5cf870e5 (MEASURED by ancestry): it holds main fc03d98d and 19 of the 20 revs of the lead's list; the screens' rev B 0d2ba88c is no ancestor of it. Why is not said in a mail I read. Rows O384, O717, O732, O753, O766, O769, O800 say so.
+- Whole run STATED by its owner: B BOX SWEPT 69356bb3, 714 files, 10,882 passed, 47 skipped. MARKS 19 (`agent/world-marks-stampede` 8bd3afc3) is built, not handed in (O802, O793).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (58 pieces, 0 not found), the generator's asserts (the 19 and the 1 of t35's list against the trial's tip among them). No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT of rev 29 and before, mended: six rows held the screens' rev B 0d2ba88c as \"in t35's list\" by the lead's mail of 5:19 PM MT; the pushed `trial/t35` does not hold it, and the rows and the tables say so now.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:12 PM MT; the lead: after t35's landing). Laid on no row: B's table of seven red controls, five of the six lines of Q6's proofs owed again, `agent/world-giants` cc3c84ad (by its subject alone). L1's report block at a418fdb0 came after the fetch and is not read. The mails behind the lead's new rows are not read by me.
+
 ## OWED rev 29: J2's LANES and KIT 14 with their whole runs, each with one red; the Smite's rays under the settings (Dec 3, 2026, 6:12 PM MT, read from the clock)
 
 OWED rev 29 is `1e07d3f1` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:11 PM MT; MEASURED by `git ls-remote`: 1e07d3f1d40bc1b3bfe35e56a5e595a134fbc274). Main is still fc03d98d (MEASURED by a fetch at 6:11 PM MT); no `trial/t35` on origin at the fetch of 6:07 PM MT. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
