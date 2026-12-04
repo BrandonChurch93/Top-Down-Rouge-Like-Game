@@ -66,6 +66,13 @@ export interface Flown extends Bolt {
   hit: boolean;
 }
 
+/** An unseen leap is over, or broken off: the body is a target again, and the bag's word of it is gone. */
+function seen(own: { unseen?: boolean }, body: Enemy): void {
+  if (own.unseen === undefined) return;
+  delete own.unseen;
+  body.targetable = true;
+}
+
 /** A Fall Back that has locked. */
 export interface Leap {
   from: Vec;
@@ -115,10 +122,28 @@ export interface MarksmanSeams extends BeatSeams {
   staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number } | null;
   /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
   recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack): { openS: number } | null;
+  /**
+   * Told of a Rise again ('rose': the role has spent its marks and begun its rest) and of the fight's end
+   * ('died'), each once and apart: what a signature raised or keeps waiting for the whole fight is its own
+   * to lower then (LA4-scorched-wastes.md l.70; LA3-blighted-mire.md l.85 "vent once per fight").
+   */
+  ended?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, why: 'rose' | 'died'): void;
+  /**
+   * Asked on every tick of each line not yet live, never of one in flight: true clears that line alone (its
+   * mark spent, no `flown` told of it), the others fly, and the strike is over when the lines that are left
+   * have flown (LA4-scorched-wastes.md l.72 "cancels the reflected shot").
+   */
+  drops?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, shot: { attack: MarksmanVolley; nth: number; x0: number; y0: number; x1: number; y1: number; liveAt: Tick }): boolean;
   /** The length of the Fall Back's leap in the place of the card's, in L. */
   retreatL?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number | null;
-  /** Told when a Fall Back has locked: where it leaps from and to, and its rings. */
-  leaps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap): void;
+  /**
+   * Told when a Fall Back has locked: where it leaps from and to, and its rings. An answer of `unseen`
+   * has it be no target on every tick of that leap (the phase 'strike' of the attack 'fallback') and a
+   * target again on the tick it is out, the first of its recovery, at the leap's end
+   * (LA7-gloaming-glade.md l.77 "through the arches (unseen, same 3 L in 0.4 s)"); a Rise again in the
+   * leap makes it a target again. Null or no answer: the kit's leap.
+   */
+  leaps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap): { unseen: true } | null | void;
 }
 
 interface Card {
@@ -274,6 +299,8 @@ export type MarksmanOwn = LoopOwn & BeatsOwn & {
   noFall: boolean;
   leap: { x0: number; y0: number; x1: number; y1: number };
   leapShare: number;
+  /** True from the lock of a Fall Back whose `leaps` answered `unseen` to that leap's end; left out otherwise. */
+  unseen?: boolean;
   /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
   round: Round;
   /** Its ride while it rests: where it heads, the side it circles to, whether its last stride was along the wall. */
@@ -405,9 +432,16 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const seams = seamsFor(state);
     if (own.shots.length > 0) {
       const over: Shot[] = [];
+      const dropped: Shot[] = [];
       for (const s of own.shots) {
         const hazard = state.hazards.find((h) => h.id === s.id);
-        if (tick >= s.endAt) {
+        if (tick < s.liveAt) {
+          // A line still in its tell is the signature's to drop (drops): it alone is cleared.
+          if (seams?.drops?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, liveAt: s.liveAt }) === true) {
+            if (hazard) hazard.phase = 'spent';
+            dropped.push(s);
+          }
+        } else if (tick >= s.endAt) {
           over.push(s);
           // A shot that landed is spent by the rider's hand before its strike ends.
           const hit = !hazard || hazard.phase === 'spent';
@@ -430,6 +464,15 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         }
       }
       if (over.length > 0) own.shots = own.shots.filter((s) => !over.includes(s));
+      if (dropped.length > 0) {
+        own.shots = own.shots.filter((s) => !dropped.includes(s));
+        // The strike is over when the lines that are left have flown; a burst's lines yet to show keep
+        // their own ticks (burstOn).
+        if (dropped.some((s) => s.attack === 'burst')) own.burst.ends = lastEnd(own, 'burst');
+        const volley = own.attack === 'fan' || own.attack === 'burst' || own.attack === 'wall' ? own.attack : null;
+        const toShow = volley === 'burst' && !own.burst.cancelled && own.burst.shown < kitFor(state, ctx).burst.count;
+        if (volley !== null && own.phase === 'strike' && !toShow && dropped.some((s) => s.attack === volley)) own.until = Math.max(tick, lastEnd(own, volley));
+      }
     }
     for (const list of [own.also, own.patches]) {
       for (const p of list) {
@@ -665,10 +708,12 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338).
     lingering(ctx, patches);
     for (const hazard of patches) own.patches.push({ id: hazard.id, liveAt, endAt });
-    seams?.leaps?.(state, ctx, fight, body, {
+    const leapt = seams?.leaps?.(state, ctx, fight, body, {
       from: { x: own.leap.x0, y: own.leap.y0 }, to: { x: own.leap.x1, y: own.leap.y1 },
       rings: marks.map((m) => (m.kind === 'circle' ? { x: m.x, y: m.y, r: m.r } : { x: 0, y: 0, r: 0 })), tellS,
     });
+    if (leapt && leapt.unseen === true) own.unseen = true;
+    else delete own.unseen;
     return true;
   }
 
@@ -864,6 +909,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           default:
             // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
             own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS * own.leapShare));
+            // A leap the signature called unseen: no target from its first tick to its end.
+            if (own.unseen) body.targetable = false;
             return;
         }
       case 'strike':
@@ -874,6 +921,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           default:
             body.pos.x = own.leap.x1;
             body.pos.y = own.leap.y1;
+            seen(own, body);
             return recover(state, ctx, fight, body, 'fallback', kit.fallback.recoveryS, false);
         }
       case 'recovery':
@@ -1042,6 +1090,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.burst.cancelled = true;
       own.fellBack = false;
       own.noFall = false;
+      seen(own, body);
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       bt.clear(state, fight);
       own.attack = '';
@@ -1051,6 +1100,12 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
+    },
+
+    /** The Marksman dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
+    died(state, ctx, fight, body) {
+      seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
     /** A hit on the Marksman's own body goes to its signature's `hit` (beat.ts). */

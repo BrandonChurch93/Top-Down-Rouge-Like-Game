@@ -9,6 +9,7 @@ import type { KitCardCode } from '../../../src/data/index';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
+import { spend, tellSeconds } from '../../../src/sim/boss/role';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
 import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
@@ -486,6 +487,57 @@ describe('card M2, Tracking Burst (l.323 to l.330)', () => {
     // The first was asked, the second was asked and failed, the third was never asked.
     expect(f.calls.wayOut.slice(checks).map((c) => c.answer)).toEqual([true, false]);
     expect(f.state.hazards.filter((h) => h.attack === kitCard('M2').name)).toHaveLength(1);
+  });
+
+  it('drops (DOOR Q2): asked on every tick of a line not yet live, never of one in flight; the line it drops is cleared alone, no `flown` is told of it, the others fly, and the recovery starts when the lines that are left have flown', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const asked: { attack: string; nth: number; on: number; liveAt: number }[] = [];
+    const flown: number[] = [];
+    let drop = -1;
+    seams.drops = (state, _c, _f, _b, shot) => {
+      // The fan before the burst is asked of its own lines.
+      if (shot.attack !== 'burst') return false;
+      asked.push({ attack: shot.attack, nth: shot.nth, on: state.clock.tick, liveAt: shot.liveAt });
+      return shot.nth === drop;
+    };
+    seams.flown = (_s, _c, _f, _b, bolt) => {
+      // The fan before the burst tells its own.
+      if (bolt.attack === 'burst') flown.push(bolt.nth);
+      return null;
+    };
+    toBurst(f);
+    const count = countOf('M2', /^(\w+) single Bolt lines/);
+    const gap = f.ctx.ticks(n(f, 'marksman.burst.gap_s'));
+    const tell = f.ctx.ticks(n(f, 'marksman.burst.tell_s') + extra(f));
+    const strike = f.ctx.ticks(kitCardNumber('M2', 'Strike', 'time_s'));
+    tick(f);
+    const began = f.state.clock.tick;
+    until(f, () => own(f).burst.shown === count, 'the burst\'s last line');
+    const lines = linesOf(f, 'burst');
+    expect(lines).toHaveLength(count);
+    expect(lines.every((l) => l.hazard.phase === 'tell')).toBe(true);
+    // The last line is dropped on the next tick: it alone is cleared.
+    drop = count - 1;
+    tick(f);
+    const on = f.state.clock.tick;
+    expect(lines.map((l) => l.hazard.phase)).toEqual(lines.map((_, k) => (k === drop ? 'spent' : 'tell')));
+    expect(own(f).shots.map((s) => s.nth)).toEqual(lines.slice(0, drop).map((_, k) => k));
+    expect(own(f).burst).toMatchObject({ shown: count, cancelled: false });
+    untilPhase(f, 'recovery', 'burst');
+    // The recovery starts when the line before the dropped one has flown.
+    expect(f.state.clock.tick).toBe(began + (drop - 1) * gap + tell + strike);
+    expect(flown).toEqual(lines.slice(0, drop).map((_, k) => k));
+    // Asked of each line by its own name and clock, on every tick before it is live and on none after;
+    // of the dropped line never again.
+    lines.forEach((l, k) => {
+      const mine = asked.filter((a) => a.nth === k);
+      expect(mine.every((a) => a.liveAt === l.shot.liveAt && a.on < l.shot.liveAt)).toBe(true);
+      const last = k === drop ? on : l.shot.liveAt - 1;
+      expect(mine.at(-1)!.on).toBe(last);
+      expect(mine.map((a) => a.on)).toEqual(Array.from({ length: mine.length }, (_, i) => last - mine.length + 1 + i));
+      expect(mine.length).toBeGreaterThanOrEqual(k === drop ? 1 : tell - 1);
+    });
   });
 
   it('is the plain attack (l.145): with no way out of its first line the Marksman rests, and the loop goes on', () => {
@@ -1450,6 +1502,95 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(f.calls.wayOut.filter((c) => c.marks.length === 1 && c.marks[0]!.kind === 'circle' && c.marks[0]!.x === place().x && c.marks[0]!.y === place().y)).toHaveLength(1);
   });
 
+  it('groundLaid (DOOR A4, B10): the signature is told of the ground it asked for on the tick the role answers it: laid, with the ids of its hazards in the order of its marks and the ticks it goes live and ends; not laid (no way out), with null; a hazard it spends by its id before it is live never goes live', () => {
+    for (const mode of ['laid', 'refused'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = (k: number) => at(middle(f), 2 + k, 1);
+      const marks = (): AnyShape[] => [0, 1].map((k) => ({ kind: 'circle' as const, x: place(k).x, y: place(k).y, r: 1 / 2 }));
+      const cloud = (): Ground => ({ name: 'a cloud', class: 'Graze', tellS: T.life, lifeS: T.life, once: false, marks: marks() });
+      const isCloud = (given: AnyShape[]) => JSON.stringify(given) === JSON.stringify(marks());
+      if (mode === 'refused') f.answer = (given) => (isCloud(given) ? false : undefined);
+      let askedOn = -1;
+      const heard: { on: number; ground: Ground; laid: { ids: number[]; liveAt: number; endAt: number } | null }[] = [];
+      seams.flown = () => {
+        if (askedOn >= 0) return null;
+        askedOn = f.state.clock.tick;
+        return cloud();
+      };
+      seams.groundLaid = (_s, _c, _f, body, ground, laid) => {
+        expect(body.id).toBe(f.body.id);
+        heard.push({ on: f.state.clock.tick, ground: structuredClone(ground), laid: laid === null ? null : structuredClone(laid) });
+      };
+      until(f, () => {
+        park(f);
+        return askedOn >= 0;
+      }, 'the end of a line that struck');
+      expect(heard).toHaveLength(1);
+      expect(heard[0]!.on).toBe(askedOn);
+      expect(heard[0]!.ground).toEqual(cloud());
+      const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
+      if (mode === 'refused') {
+        expect(heard[0]!.laid).toBeNull();
+        expect(clouds).toEqual([]);
+        continue;
+      }
+      const laid = heard[0]!.laid!;
+      expect(clouds).toHaveLength(2);
+      // The ids, in the order of the marks; the clock the role gave them.
+      expect(laid.ids).toEqual(clouds.map((h) => h.id));
+      expect(clouds.map((h) => h.shape)).toEqual(marks());
+      expect(laid.liveAt).toBe(clouds[0]!.liveAt);
+      expect(laid.endAt).toBe(clouds[0]!.endAt);
+      expect(laid.liveAt).toBe(askedOn + f.ctx.ticks(tellSeconds(f.data, own(f), T.life)));
+      expect(laid.liveAt).toBeGreaterThan(askedOn + 1);
+      // The right to spend one before it is live: it never goes live; its fellow does.
+      spend(f.state, laid.ids[0]!);
+      ticks(f, laid.liveAt - askedOn);
+      expect(clouds[0]!.phase).toBe('spent');
+      expect(clouds[1]!.phase).toBe('live');
+    }
+  });
+
+  it('Ground.mark and Ground.shared (SIGNS B\'s one mark word; SIGNS A\'s one hit): a ground that names its footprint\'s family has it printed on each of its marks from the tick it is laid, the shape its own; one that says its marks share one hit has them in one group, the first mark\'s; a ground that says neither is laid as before', () => {
+    for (const mode of ['said', 'plain'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = (k: number) => at(middle(f), 2 + k, 1);
+      const marks = (): AnyShape[] => [0, 1].map((k) => ({ kind: 'circle' as const, x: place(k).x, y: place(k).y, r: 1 / 2 }));
+      let askedOn = -1;
+      seams.flown = () => {
+        if (askedOn >= 0) return null;
+        askedOn = f.state.clock.tick;
+        const ground: Ground = { name: 'a spark', class: 'Graze', tellS: T.life, lifeS: T.life, once: true, marks: marks() };
+        return mode === 'said' ? { ...ground, mark: 'ring', shared: true } : ground;
+      };
+      until(f, () => {
+        park(f);
+        return askedOn >= 0;
+      }, 'the end of a line that struck');
+      const sparks = f.state.hazards.filter((h) => h.attack === 'a spark');
+      expect(sparks).toHaveLength(2);
+      if (mode === 'plain') {
+        for (const h of sparks) {
+          expect('mark' in h).toBe(false);
+          expect('group' in h).toBe(false);
+        }
+        continue;
+      }
+      sparks.forEach((h, k) => {
+        // The tell's first tick is the role's word on every hazard of a boss (role.ts, H6).
+        expect(h.tellAt).toBe(askedOn);
+        expect(h.mark).toEqual({ kind: 'ring', shape: marks()[k], from: askedOn });
+        // The print is its own copy: moving the hazard's shape moves no print.
+        expect(h.mark!.shape).not.toBe(h.shape);
+        expect(h.group).toBe(sparks[0]!.id);
+        expect(h.once).toBe(true);
+        expect('again' in h).toBe(false);
+      });
+    }
+  });
+
   it('flown: told when each line\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
@@ -1616,6 +1757,81 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     untilPhase(f, 'recovery', 'fallback');
     expect(f.body.pos.x).toBeCloseTo(spot.x, 9);
     expect(f.body.pos.y).toBeCloseTo(spot.y, 9);
+  });
+
+  it('leaps answering `unseen` (DOOR B5; LA7-gloaming-glade.md l.77 "through the arches (unseen, same 3 L in 0.4 s)"): it is no target on every tick of that leap and a target again on the tick it is out (its recovery); through the tell it is a target; a Rise again in the leap makes it a target again; with no answer the leap is as the kit\'s and the bag holds no word of it', () => {
+    for (const mode of ['unseen', 'plain', 'risen'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      let told = 0;
+      seams.leaps = () => {
+        told += 1;
+        return mode === 'plain' ? null : { unseen: true };
+      };
+      lastTickOf(f, 'recovery', 'fan');
+      const body = middle(f);
+      stage(f, body, at(body, 2 / 3, kitCardNumber('M3', 'When', 'within_L') / 2));
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+      expect(told).toBe(1);
+      // Through the tell it is a target as ever.
+      until(f, () => {
+        if (own(f).phase === 'tell') expect(f.body.targetable, `${mode}: the tell`).toBe(true);
+        return own(f).phase === 'strike';
+      }, 'the leap');
+      expect(own(f).attack).toBe('fallback');
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+      expect('unseen' in own(f)).toBe(mode !== 'plain');
+      if (mode === 'risen') {
+        expect(f.body.targetable).toBe(false);
+        f.role.rest(f.state, f.ctx, f.fight, f.body, T.life);
+        expect(f.body.targetable).toBe(true);
+        expect('unseen' in own(f)).toBe(false);
+        continue;
+      }
+      // Every tick of the leap.
+      let leapt = 0;
+      until(f, () => {
+        if (own(f).phase !== 'strike') return true;
+        leapt += 1;
+        expect(f.body.targetable, `${mode}: tick ${leapt} of the leap`).toBe(mode === 'plain');
+        return false;
+      }, 'she is out');
+      expect(leapt).toBeGreaterThan(0);
+      // Out: the recovery's first tick, at the leap's end, a target.
+      expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'fallback' });
+      expect(f.body.pos).toEqual({ x: own(f).leap.x1, y: own(f).leap.y1 });
+      expect(f.body.targetable).toBe(true);
+      expect('unseen' in own(f)).toBe(false);
+    }
+  });
+
+  it('ended (DOOR A7): the signature is told of a Rise again and of the fight\'s end, each once and apart, with the role\'s own body, after the role has cleared what is its own; nothing is told while the fight goes on', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const heard: { why: string; on: number; body: number; phase: string; live: number }[] = [];
+    seams.ended = (state, _c, fight, body, why) => {
+      heard.push({ why, on: state.clock.tick, body: body.id, phase: own(f).phase, live: state.hazards.filter((h) => h.ownerId === fight.enemyId && h.phase !== 'spent').length });
+    };
+    untilPhase(f, 'tell', 'fan');
+    ticks(f, 2);
+    expect(heard).toEqual([]);
+    expect(f.state.hazards.filter((h) => h.ownerId === f.body.id && h.phase !== 'spent').length).toBeGreaterThan(0);
+    // A Rise again: told once, on that tick, the role's marks spent and its rest begun.
+    f.role.rest(f.state, f.ctx, f.fight, f.body, T.life);
+    expect(heard).toEqual([{ why: 'rose', on: f.state.clock.tick, body: f.body.id, phase: 'rest', live: 0 }]);
+    ticks(f, 2);
+    expect(heard).toHaveLength(1);
+    // The fight's end: told once, apart.
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    expect(heard.map((h) => h.why)).toEqual(['rose', 'died']);
+    expect(heard[1]).toMatchObject({ on: f.state.clock.tick, body: f.body.id });
+    // With no such seam a death is nothing to the role.
+    const plain = fixture(false, {});
+    untilPhase(plain, 'tell', 'fan');
+    const before = JSON.stringify(plain.fight.own);
+    plain.role.died?.(plain.state, plain.ctx, plain.fight, plain.body);
+    expect(JSON.stringify(plain.fight.own)).toBe(before);
   });
 
   it('a beat that calls helpers gets none past its cap: the Marksman\'s cap is the data\'s', () => {
