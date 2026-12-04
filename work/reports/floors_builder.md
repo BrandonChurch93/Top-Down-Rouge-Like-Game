@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 3:37 PM MT, Dec 4: HAND-IN for the round after: agent/world-floors 9afb20b048f4f1142b63452fef45085e91e57fce (mailed to the lead 3:36 PM MT, with the fifteenth sheet). This block is a commit of the report alone, after the handed sha.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE SHA: 27fad576 (the cut, the sheet, the ring's gates, the measure), then main a5415529 by a merge (acd2ad59, the landing mail of 2:39 PM), then trial/t41 19c2c122 by a merge (9afb20b0, the lead's mail of 2:56 PM). src/data/MANIFEST.json does not move (equal to trial/t41's). Against trial/t41 the sha differs in ASSETS.md (my rows), assets-src/walls-la1/ (46 files), src/world/floors/ (4), tests/world/floors/ (12) and this report, and in nothing else (MEASURED by git diff --name-only).
+- WHOLE RUN ALONE on 9afb20b0, nothing beside it, niced, 2:57:56 to 3:35:01 PM MT: `npm test` 1,049 files, 1,047 passed, 2 failed; tests 16,577 passed, 2 failed, 6 expected fail, 77 skipped, 15 todo; 2,203.72 s; tsc 0 (in npm test); `npm run build` 0; the tree clean after it.
+- THE 2 REDS, both the pack's: `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts`, one test each, the same 104 lines, every one of walls-la1 in public/assets/la1 (70 of sources and originals not in pack.json, 34 of frames named by the manifest and not in the pack): the committed pack is of 0f158128's sources. Not mended by me (the pack is Q1's; never commit public/assets/). Q1 has the sha.
+- RUNS BEFORE IT: 27fad576 alone, 2:07:36 to 2:41:00 PM MT: 988 files, 986 passed, 2 failed (tests/bots/bar-view.test.ts 5 tests, the riders', mended in main since; held.test.ts 1), tests 14,712 passed, 6 failed; build 0. THROWN AWAY: a run on a local union with trial/t41's earlier head aff077ff, started 2:47:48 PM, stopped at 2:57 PM when the lead's mail named 19c2c122 as the head to hold.
+- A THING OF MY MACHINE, not of the tree: I ran the packer once on the scratch union to read what the two reds meant (it writes public/assets/, tracked and Q1's); put back by `git checkout -- public/assets` before the whole run; nothing of it is committed.
+- THE DISK: two worktrees of mine removed (/tmp/walls 3.5 GB, /tmp/g1 2.4 GB) and old stills; 8.3 GB free after. /tmp/pillar4b stays for the pillar pass.
+- WHAT LANDS TOGETHER: this rev, its pack and R116. With the rev alone the small stones and flowers are gone from a wall's foot (the foot's painter lays them and no row lists it); with the pack the cast shade too; with R116 both lie under the marks.
+- NEXT: the deck's mend sheet (the lead, 1:01 PM), then the pillar pass after R93.
+- Working minutes: 1,633 at 3:36 PM MT.
+
 ## 2:06 PM MT, Dec 4: THE WALL CUT INTO WALL AND FOOT (the lead's ruling of 1:25 PM MT), and THE FIFTEENTH SHEET: a mark at a wall's foot, before and after. By script, no take, no new picture.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
