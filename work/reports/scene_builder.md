@@ -3,6 +3,196 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## Four lines asked, read only, nothing built (written Dec 4, 10:12 AM MT by my clock)
+
+Asked by the lead at 9:28 and 9:38 AM (owed again at 9:56 AM, point 6), and the contract's word of 9:14 AM.
+All four are STATED: read in the code, nothing run.
+- A DEAD ITEM KEEPS FLAG.stunned WHEN THE BODY DIED INSIDE A FREEZE. The bit is free on a dead item: the model
+  sets only the veteran's bit and the flash on one (model.ts, "The bodies that died"). The cost: one word kept
+  for each living body each tick in the memory the dead are made from (bodies.ts, BodyMoments.tick, a loop
+  that runs today), and one OR for each dead item of a picture; nothing more in a frame. Two things to settle
+  in its row: on a LIVING item the bit says any stun (Enemy.stunUntil: a Freeze, a Breaker stunned at a wall,
+  a lord's hold), so "inside a Freeze" is read from the rules' own word of what the body showed at its last
+  living tick (Enemy.shown holds 'frozen'), and on a dead item the bit then means ice alone; and a body frozen
+  and killed on one tick was never seen frozen by the scene, so it carries the bit only if the state still
+  holds it, frozen, when the death's event comes. My pick: the bit by `shown` 'frozen' at the last tick the
+  scene saw it alive.
+- THE FROST BREATH'S CONE UNDER A HELD BODY'S ICE AND OVER THE BODIES (R98). It can: the ice is an item of its
+  own (kind status, look 'frozen', R78), listed right after its body among the bodies; the cone is a weapon's
+  shape, listed after the bodies, the knight and the shots. The way: every 'frozen' item of a picture is kept
+  and laid after the weapons' shapes in place of right after its body. The cost in frame time: none found to
+  expect (the same items; R93's measure found no draw call more from a pack laid among another). The cost in
+  the ORDER: that ice then lies over every body in front of its own, over the knight where he stands south of
+  a frozen body, over the shots, and over every other weapon's look, not the breath's alone. My pick: so
+  built only if the ice may lie over the knight; else the ice over the breath's cone alone has no place in
+  one list (it would want the cone's look laid in two parts, by the effects' painter).
+- THE SAFETY RING AT A WALL (R99) AND THE GREY PILL. On the larger trial's tree the walls lie UNDER the floor's
+  paint in my order: the map's walls are listed first after the ground, before the danger marks, the weapons'
+  ground looks, the revive's floor ring and R85's ring (model.ts of 6ea7523e, l.1332). My pick of the two
+  ways: THE WALL DRAWN OVER THE FLOOR'S PAINT (the map's walls and a gate in their line listed after the
+  floor's paint, still under every body). One move in the list covers every floor paint at once (the ring, a
+  pool, the glory, a mark's stair at a wall), needs no word in the contract and no painter to read a cut, and
+  a wall is already drawn as deep as a window can show past its face (kinds.ts, mapWallDepths), so nothing
+  beyond it is left bare. What it does not stop: the flecks, which are no floor paint; they rise in front of
+  the north wall's face, which is where a fleck at the wall's foot is. The grey pill beyond the top wall in
+  the knight's painter's stills (cb061f32, looked at by me in the wide one) is MY STAND-IN for the field's
+  gate at the wall's middle: a solid of the class gate is drawn "as a Long solid is" (table.ts l.988), a grey
+  capsule with its spine line, no painter being named for it.
+- R94, `keptUntil` (the contract's mail of 9:14 AM, agent/contract-t39 028c227a): the sentence says my R91
+  rightly (a mutation line's circle of one tick is listed on ticksOf(LIFE_S.burst) ticks in all: its own and
+  the burst's life less one after it; model.ts, keptAfter). NOT FILLED: the field is not on main and my
+  branch merges main only; red first when it lands.
+
+## SCENE 45: R93, a standing solid is listed among the bodies by its ground anchor (written Dec 4, 10:11 AM MT by my clock)
+
+ORDERED: the lead, 8:47 AM: "R93, from the floors' sheet O343: a standing solid is listed among the bodies by
+its ground anchor (kit/02-SUBJECT.md l.82) in place of under every body (model.ts l.1211). Red first; as SCENE
+45, for after the larger trial; say which stored rides and stills move, and what it costs per frame at each
+window's cap."
+
+Branch agent/scene-solid-anchor, rev cdc9295f43b58ae627bf3814eb14102a6f525d66, over SCENE 44 (aec9c50d551396a468bc9f645401590296821e35), which
+holds main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c.
+
+### What it holds
+- `src/scenes/level/kinds.ts`: `STANDING_SOLIDS` (the classes that stand) and `solidAnchorY` (a solid's anchor).
+- `src/scenes/level/model.ts`: a solid of those classes that no ring cleared is no longer listed with the
+  ground's things; it is laid among the living bodies: right before the first body whose drawn y is its
+  anchor's or more. So a body higher up the screen lies under it, a body lower down over it. Two solids by
+  their anchors, then their ids. Nothing else of the list moved; no rule of the game is touched.
+- `tests/scenes/level/solid-anchor.test.ts`, new, 6 tests, each with a time limit of its own (60,000 ms).
+  RED FIRST, MEASURED (`npx vitest run tests/scenes/level/solid-anchor.test.ts`, the names in kinds.ts and the
+  model as it was): 5 failed, 1 passed; with the model's change: 6 passed.
+- Five older tests of mine pinned the old order (a solid under every mark and every body) and are moved to the
+  new one: cleared-solids, model (the LAYER table), solids, weapon-shapes, wind-up. MEASURED before they were
+  moved: 5 files failed of 60 (5 tests failed, 380 passed); after: 60 files, 385 passed.
+
+### MEASURED
+- tsc: `npx tsc --noEmit -p .`: 0 lines.
+- The quick list alone: `npx vitest run tests/scenes/level`: 60 files, 385 passed, 0 failed.
+- The other parts' tests that read the scene (22 files: `rg -l "scenes/level" tests`, mine left out; the
+  floors' solids, courtyard and props among them): 22 files, 527 passed, 0 failed. No other part's test reads
+  the order of a solid in the list; no list another part's test reads has a class more.
+- The whole run in the main clone on that rev (`nice -n 15 npm test`, 9:44:35 to 10:10:57 AM): 884 files of 884
+  passed; 13,221 tests passed, 0 failed, 6 expected fail, 52 skipped, 12 todo. No other run stood beside it;
+  beside it I read files, looked at stills and wrote three small JPEGs (light work, said plainly).
+- `npm run build` (10:10:57 to 10:11:08 AM): exit 0; paths in dist/index.html that are not relative: 0; outside
+  addresses that could be loaded: 0.
+- PICKS under src/scenes/level and tests/scenes/level: 104 (102 at SCENE 44: one mark gone, the flat solid's; three
+  new marks that hold the seven readings below) (`node tools/picks.mjs`, counted, the file put back).
+
+### WHICH STORED RIDES AND STILLS MOVE
+- RIDES: none. MEASURED by the whole run above: every stored replay's checkpoints are as they were (the
+  replay tests pass); STATED why: two files of the scene changed and no file of the rules.
+- A PICTURE'S HASH HELD BY A TEST: none moved (MEASURED: the whole run has no failure).
+- STORED STILLS (the painters' proofs under assets-src/*/proof, 359 pictures by `git ls-files`, made by their owners
+  through the scene): none is made again by a test. STATED, not measured picture by picture: a still moves
+  when it is made again if a living body, a danger mark, a gem, a coin, a pickup, a chest, a breakable prop, a
+  ground look of a weapon, a dead body or an elite going off lies within a standing solid's picture. The
+  floors' sheet O343 is the one that shows the fault itself and is the one to make again.
+- MY OWN DEV STILLS (out/work/scene, git ignores them): the demo's four solids stand at the picture's sides
+  with no body behind them; UNKNOWN whether one of them moves, none was made again but the ones below.
+
+### WHAT IT COSTS A PICTURE, AT EACH WINDOW'S CAP
+MEASURED on a scratch tree at this rev with a dev door laid by a script and never committed
+(out/work/scene/r93/apply-r93-door.py, r93-measure.mjs; FACTS.json beside them). One page shows the same
+state in both orders (the door empties and fills STANDING_SOLIDS). The crowd is the cap row's (dev.ts, load
+'cap': 450 bodies in the wide window, 300 on the iPad, 220 on each phone; the settings cap_event_<row>), the
+game's packs entered (shared and land 1, no fault), the solids painted by the floors' painter. Three counts
+of solids at hashed places of the view: 0; 3 (the open field's prop_density_per_100L2 times the view, 2.27,
+rounded up); 8 (courtyard_pillar_count, more than a window shows of a courtyard at once).
+Chromium 159 headless, drawn in software (SwiftShader), so the times are this machine's and not a phone's.
+
+| window (row, bodies) | solids | draw calls before / R93 | parts before / R93 | draw() alone, ms, before / R93 | drawn and put on the canvas, ms, before / R93 |
+|---|---|---|---|---|---|
+| wide 1920x1080 (computer, 450) | 0 | 49 / 49 | 3548 / 3548 | 1.850 / 1.808 | 407.7 / 410.3 |
+| | 3 | 49 / 49 | 3554 / 3554 | 1.960 / 1.967 | 393.1 / 399.8 |
+| | 8 | 49 / 49 | 3564 / 3564 | 1.897 / 1.910 | 414.5 / 392.5 |
+| iPad 2048x1536 (ipad, 300) | 0 | 49 / 49 | 2638 / 2638 | 1.299 / 1.423 | 522.0 / 522.6 |
+| | 3 | 49 / 49 | 2644 / 2644 | 1.308 / 1.311 | 518.9 / 520.2 |
+| | 8 | 49 / 49 | 2654 / 2654 | 1.381 / 1.290 | 545.1 / 536.6 |
+| upright phone 1179x2556 (phone, 220) | 0 | 49 / 49 | 2187 / 2187 | 1.091 / 1.206 | 464.1 / 458.5 |
+| | 3 | 49 / 49 | 2193 / 2193 | 1.128 / 1.133 | 463.8 / 457.0 |
+| | 8 | 49 / 49 | 2203 / 2203 | 1.091 / 1.110 | 459.7 / 474.4 |
+| sideways phone 2556x1179 (phone, 220) | 0 | 49 / 49 | 2194 / 2194 | 1.200 / 1.039 | 464.7 / 470.6 |
+| | 3 | 49 / 49 | 2200 / 2200 | 1.143 / 1.070 | 454.2 / 459.3 |
+| | 8 | 49 / 49 | 2210 / 2210 | 1.165 / 1.119 | 464.1 / 486.7 |
+
+Each time is the middle of 5 (200 calls of draw(); 20 pictures drawn and put on the canvas), the cost of a
+call into the page taken out. WHAT IT SAYS: the draw calls and the indices drawn are the same number before
+and after in all 12 rows (the engine's batch holds the solids' pack beside the bodies'); the two rows with 0
+solids differ by as much as the rows with 8 (0.12 ms of draw() on the iPad with no solid at all), so the
+order's cost is under what this measure can tell apart: no cost found. The model's own work more: one sort of
+the solids in view (3 to 8 things) and one compare a body. FAULTS OF THE MEASURE: I read files beside part of
+it (rg, git show: light, said plainly); the hashed places lay solids over bodies as the rules never would; one
+404 of the dev page in the wide window's first load, which resource UNKNOWN (no pack reported a fault).
+
+### THE STILLS (out/work/scene/r93/, looked at by me)
+The show: one solid of each class in a row, a body right north and right south of each as near as the rules
+let it stand, a danger mark (a tell, a circle) whose middle lies north of the pillar; the demo's ring wall is
+in the picture too. Made in the four windows in both orders; sheet.py PROVES each pair differs before it makes
+a sheet. MEASURED: wide 9,055 pixels differ, iPad 13,615, upright phone 15,701, sideways phone 13,187, all of
+them inside the sheet's crop; the lists differ as ordered (before: solid 1 to 4, the hazard, the bodies;
+R93: the hazard, the four bodies north, solid 1 to 4, the four bodies south, the rider).
+- `Dusk Knight - R93 a standing solid among the bodies, before over after, wide - 1920x984.jpg` and `...
+  phoneUpright - 1179x1168.jpg`. WHAT I SEE. Before: the Boar Raider north of the standing stone is drawn on
+  the stone's face, and the Hound north of the pillar stands on the pillar's top; the danger mark's wash lies
+  over the pillar and tints it. R93: the stone hides that Raider WHOLE (a body of 0.2 L right behind a Small
+  solid is not seen at all); the pillar hides the Hound but for its back and tail over the pillar's top; the
+  pillar is drawn clean over the mark and hides the mark's wash behind it (a strip as wide as the pillar, from
+  its foot to its top); the long wall's east end, washed by the mark before, is clean. The Medium ruin and the
+  Long wall are low: the bodies north of them are clear of their pictures and nothing changes there. The
+  bodies south of each solid are whole in both orders.
+- `Dusk Knight - R93 the knight right north of a pillar stays over it, wide at 200 percent - 1040x840.jpg`:
+  R93's order, the knight as near north of the pillar as the rules let him. WHAT I SEE: his mount's legs and
+  belly are drawn over the pillar's top; he reads as riding on the pillar. This is as before R93 and is the
+  question below.
+- A solid's contact shadow is laid by the floors' painter in the solid's own item, so it now lies over the
+  feet of a body right north of it (STATED from src/world/floors/solids.ts l.94; not seen in the stills at 100
+  percent).
+
+The three JPEGs by sha256 (taken from the files in their place): wide sheet 91e2a28dbf238c4135aa520ebebe7274b7440eb6e13b1a66963fb3c21a75344b
+(718,780 B); upright phone sheet 99834291768fe7510ec6c4c971e569c8c8b13b97fcf280af881b76d56e0bb392 (527,391 B);
+the knight c1c00c6585584fb8d546942a7557680489859c0f2043d683a784679ad9e400e3 (231,156 B). None is committed.
+
+### PICKS (each in a comment with its line; all in kinds.ts or model.ts)
+1. Every class of a solid prop stands (small, medium, long, pillar); the ruling says "a standing solid" and
+   names no class. To undo for a class: drop it from STANDING_SOLIDS.
+2. The anchor is the middle of the shape as the rules hold it (the floors' painter lays the picture "with its
+   ground pivot on the place the rules hold"). One number a solid: a long wall that runs askew is sorted by
+   its middle, so a body north of its lower end can be drawn over it. An order by where the body stands along
+   the wall can run in a circle between three things and is not built.
+3. At one height with a body the solid lies under it.
+4. A solid lies under every body that winds up or strikes, wherever it stands (such a body is laid over the
+   pack so that its warning is seen, an older PICK; a warning behind a pillar warns nobody).
+5. The dead and the elites going off stay under every living body and so under every standing solid: a body
+   that dies south of a pillar's picture is drawn under the pillar for its death.
+6. A solid a lord's ring cleared, the map's walls and a gate stay where they lay, under every mark.
+7. The knight, the health marks, the shots, the weapons' looks over the bodies and the numbers stay over
+   every solid.
+
+### NEEDS (no word in the contract; not read by guessing)
+- A FLYER. The plan lets flyers pass over every interior prop (BALANCE-feel.md l.332) and the contract's
+  Enemy holds no word for one (src/sim/contract/solids.ts l.10 says so). So a flyer is sorted by its place as
+  the rest are: flying over a pillar it is drawn behind it while north of the anchor and before it south of
+  it. Needed to mend: a word on Enemy that it flies; then a flyer is laid over every solid.
+
+### QUESTIONS, each with my pick
+1. The knight north of a pillar is drawn over its top (the still). My pick: KEEP for this rev (the plan keeps
+   him over every body; R93 names the bodies). The other reading, the knight sorted by his anchor as the
+   bodies are, hides him behind a pillar and is one line; it wants a word.
+2. A standing solid now hides the part of a danger mark behind its picture (before, a mark lay over every
+   solid: BALANCE-feel.md l.326, a solid never blocks "danger marks", which is a rule of what stops and not
+   of what is seen). My pick: KEEP; what is hidden is the strip behind the picture, where a body is hidden
+   too. If the mark must be read through a solid: the solid's picture dimmed inside a mark, which is R88's
+   means and belongs to that rev.
+3. A small body right behind a Small solid is hidden whole. My pick: KEEP (it is what the order means); the
+   health mark of a hurt body still lies over the solid.
+
+### NOT DONE
+- No still from a ride of the real rules (the show is a made state on the dev page); no still of a flyer, of
+  a death behind a solid, of the stand-in solids (no painter); land 1's pictures alone.
+- The cost on a real graphics card: not measured (software drawing).
+
 ## The 60 ticks before the Smite at 14274 on the upright phone's judged ride: measured, no rev (written Dec 4, 9:02 AM MT by my clock)
 
 ASKED: the lead, 8:55 AM: "guarded or not, and whether an unguarded hit began a flash on that body in ticks
