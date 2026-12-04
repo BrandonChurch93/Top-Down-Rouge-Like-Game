@@ -1,27 +1,142 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J 39, in work, not handed in: the time limits of the frame's long tests (Dec 4, 2026, 1:50 AM MT)
+## J 39: named limits, my lines mended before the flip, O532, O245, O110's rest (the Venom Spray's way-out check, A RULE MOVER with a PICK), O747 (Dec 4, 2026, 4:44 AM MT)
 
-agent/boss-39, made from agent/boss-38 (the handed J 38 47cb1edb and its report). One commit so far, 0569cf8d:
-tests alone, no rule moved, no test's body changed.
+agent/boss-39, made from agent/boss-38 (the handed J 38 47cb1edb and its report); origin/main 20f1bbd5, the
+landed t38, is merged in (d280f59f, no conflict). THE HANDED SHA IS 7fb8f6805b7bc864b92c0e02ab7a1033702832ba, the
+measured code; this report alone lies above it. ONE RULE MOVED: O110 below. The rest is tests, test helpers
+and one line of src/sim/boss/beats.ts that reads a shape through `wholeOf`.
 
-- The lead's rule (1) of Dec 4, 1:22 AM MT. The five files of mine that ride the real loop of the rules
-  (createSim): loop, ring, rest, clear-marks, elites-t0: `REAL_LOOP_MS = 240_000` for every test of the file
-  (vi.setConfig). m9 and raw: `LONG_TEST_MS = 60_000`. breaker-la7: its `FLOOR_MS = 60_000` now for every test
-  of the file. shared-part: the bare 120,000 of test (d) is `EVERY_FIGHT_MS`. beats had `WHOLE_CAST_MS =
-  120_000` already.
-- MEASURED that a file's limit is read: clear-marks with the constant at 100: `npx vitest run
-  tests/sim/boss/clear-marks.test.ts`: 1 failed, 2 passed, "Test timed out in 100ms"; put back to 240,000.
-- MEASURED, alone, niced, Dec 4, 1:47 to 1:50 AM MT, on the tree of 0569cf8d: `npx tsc --noEmit -p .` 0;
-  `npx vitest run tests/sim/boss`: 157 files, 157 passed; 2,742 passed, 0 failed, 10 skipped, 8 todo.
-- MEASURED how long my tests take alone (the same list with the json reporter, 1:44 to 1:46 AM MT): 49 tests
-  of the folder take a second or more; of mine the longest are beats' whole cast 5,246 ms, shared-part (d)
-  4,846 ms, elites-t0 4,201 and 3,802 ms, clear-marks 3,337 ms, breaker-la7 3,255 ms, m9 2,573 ms.
-- NOT DONE, no whole run: the rev is not handed in. The tests of J2, of the SIGNS and of L1 in the folder are
-  theirs: bombardier-run (24,053 and 23,469 ms), warlord-stored-rides (12,499 ms), fox-trail (8,893 ms),
-  runner-ring (7,538 ms), the lords' rides (up to 7,993 ms): each read in this list, none touched.
-- WAITS: `BossFight.openIds` (the lead's yes of 1:29 AM: A lays the word for t39, I fill it the rev after, red
-  first); 12 (c) on A's flip of Hazard.shape; the walls' tests on the field's own walls on B's laying.
+What it holds, a commit a thing:
+
+- 0569cf8d THE LIMITS (the lead's rule 1 of 1:22 AM MT): loop, ring, rest, clear-marks, elites-t0
+  `REAL_LOOP_MS = 240_000` (vi.setConfig); m9 and raw `LONG_TEST_MS = 60_000`; breaker-la7 `FLOOR_MS` for the
+  whole file; shared-part `EVERY_FIGHT_MS = 120_000`. MEASURED that a file's limit is read: clear-marks at 100:
+  1 failed, "Test timed out in 100ms"; put back.
+- 0d4ebd9e, 8825aec7 THE FLIP (A's mail of 1:55 AM MT; O987), red first. 0d4ebd9e:
+  tests/sim/boss/holed-helpers.test.ts, 4 tests of `inside`, `held`, `groundOf`, `untold` with a HoledShape:
+  MEASURED red 4 of 4, and tsc red, before the mend. 8825aec7 the mend: helpers.ts (`inside` takes
+  HazardShape and asks `touchesHoled`; `held`'s list is `{ shape: HazardShape }`; `groundOf` takes its bounds
+  from `wholeOf` and asks its places of the holed shape; `untold`), src/sim/boss/beats.ts l.181 and
+  beats.test.ts (`placeOf(wholeOf(h.shape))`; placeOf is L1's), lanes.test.ts, lane-ends.test.ts,
+  giant-heavy.test.ts, breaker-la7.test.ts, m9.test.ts.
+  THE PROBE (A's, never committed; /tmp/probe.sh: Hazard.shape and LaidShape.shape flipped to HazardShape, tsc,
+  `git checkout src/sim/contract`), MEASURED on the tree of 8825aec7, 3:23 to 3:25 AM MT: 0 lines in my files
+  (119 before the mend). AGAIN on the tree of 7fb8f680 (the landed main in it; Hazard.shape is l.894 of
+  types.ts there), 4:18 AM MT: 0 lines in my files; 883 lines over the repo; in sim/boss outside lords 93,
+  none mine: warlord.test 25, skylord.test 18, runner.test 10, marksman.test 10, bombardier.test 9,
+  skylord-la1.test 4, skylord-la8.test 3, skylord-roll.test 2, marksman-la1.test 2, bombardier-la8.test 2,
+  skylord-la6.test 1, marksman-la6.test 1, bombardier-la1.test 1, beat.test 1, warlord-la8.ts 1, skylord.ts 1,
+  runner-la2.ts 1, beat.ts 1.
+- d6578a98 O532 (J LA7, "NOT DONE, NOT TESTED"): five tests in breaker-la7.test.ts, no rule moved.
+  A Rise again (`boss.rest`) in a Quake with a strip: in the tell with the strip shown; in the strike after
+  the band passed the stone with the knight in the strip (tantrum owed); in the recovery with the tantrum
+  owed; in the tantrum itself. Each: every mark of the boss spent, the signature holds no strip, no mark, no
+  tantrum, the frame no lee and no pieces, the stone off the field, the opening closed, the loop begins again
+  at the Charge after the rest, no tantrum and no pound in it.
+  The strip against the real rider's hit (the rider's own module, its step 10): a knight held on the strip's
+  middle line at nine places from the stone's far side to the ring wall is hit by nothing through the Quake's
+  whole tell and strike; the same knight two hurt radii beyond the strip's edge, out of the kit's
+  gap, is hit, by the Quake, on both sides.
+  KEPT TESTS (the code of J LA7 cleared both already), so their bite is MEASURED by mutants
+  (/tmp/mut532.py, not in the repo), 6 of 6 caught: the `rose` seam empty (3 red); `hauled` keeping the strip
+  and the tantrum (3 red); the frame keeping `pieces` and `lee` at a Rise (2 red); a Rise that leaves the
+  opening open (1 red); the band laid whole with no strip cut (2 red, the real rider's among them); `rose`
+  leaving the stone on the floor (3 red).
+  NOT DONE of O532: "the strip's near end as laid is an arc, so a lens beside the stone is clear too": it
+  goes with 12 (c), the band less the box, after the flip.
+- b159dcae O245 (addendum 009, two lines of mine "STATED, not run"): (1) the slide is never taken by a lord's
+  ring: two tests in ringspot.test.ts: the data holds a lord in every land; this frame's warning of each
+  lord's row, with a prop at the knight and with none, throws naming the fight before a ring is laid (no
+  fight, no warning said, the clock not held). Where a lord's ring locks is L1's test
+  (tests/sim/boss/lords/clear.test.ts l.94, "the ring locks at the rider's point; nothing slid it": STATED,
+  read). (2) No reader of mine reads the field's solids bare: MEASURED `rg -n "state\.field\.solids"
+  src/sim/boss/*.ts`: 0 lines.
+
+- 9116d4df, 7fb8f680 O110's REST, A RULE MOVER: the Venom Spray's way-out check (J GIANTS 2, NOT DONE: "the
+  Venom Spray is put to no way-out check"). Red first: 9116d4df, four tests in breaker-la4.test.ts, MEASURED 2
+  of 4 red before the mend (the other two are the cases that stay as they were). 7fb8f680 the mend:
+  `BreakerNow.wayOut(rider, tellS, marks)` hands a signature the frame's own check (index.ts, `wayOutOf`; it
+  writes nothing, `own.way` stays the kit's); breaker-la4.ts asks it of the eight lines as one mark on the
+  tick they lock (the Smash's strike over), from the knight's place, over the fill (the first loop's longer)
+  less boss_reach_margin_s. No place that counts in his reach: no line is told, the Scorpion unpins in card
+  B2's own open recovery, nothing is spat, no wrench.
+  WHAT IT MOVES IN PLAY, MEASURED from the data (a one-off print, not in the repo) and by the test "to the
+  hair": the nearest place that counts lies 3.070 L from the tip on a wedge's middle line; his pivot must get
+  within way_out_clear_L / 2 (0.58 L) of it; his reach is 2.400 L in a later loop and 3.200 L in the first.
+  So on open floor only a knight within 0.090 L of the tip in a later loop is told no lines (he stood in the
+  Smash's ring to its end); in the first loop every knight on open floor is told them. A knight shut in by a
+  prop, the wall or the body is judged as the check judges every card.
+  FOUR OLDER TESTS MOVED WITH THE RULE, said plainly: they kept their knight on the tip in a later loop
+  (the helper `smashed` puts him there), where no line is told now; he is stepped off the tip for the tick
+  the lines lock, to where the card sends him (`sprayedAt`: a wedge's middle line, scorpion.spray_clear_from_L
+  out). What each asks of the lines is unchanged.
+  MUTANTS (/tmp/mut110.py, not in the repo), 6 of 6 caught: the check dropped (2 red); never passing (9 red);
+  over the fill with no first-loop extension (4 red); from the tip, not from the knight (6 red); of the first
+  line alone (2 red); the frame's margin not taken off (2 red).
+- O747, THE PLAIN-KIT COUNT on main 20f1bbd5: 20 of the data's 224 fights (of the 64 of a Marksman or a
+  Bombardier that is no lord) play a role's plain kit with no signature: the Marksman of lands 4 and 5 and
+  the Bombardier of lands 4, 5 and 6, 4 fights each (MEASURED from src/data/levels.json by a python line, not
+  in the repo; STATED from src/sim/boss/roles.ts, `rolesOn`, and the `land` of each signature file: the
+  Marksman is handed lands 1, 2, 3, 6, 7, 8, the Bombardier lands 1, 2, 3, 7, 8). The 5 bodies, by
+  src/data/boss-cards.json: Jackal Sun-Archer (LA4), Frostbow Draugr (LA5); Cinder Dung-Roller (LA4),
+  Icebound Mortarman (LA5), Twin Forge-Wardens (LA6). They are J2's and the SIGNS' to bring, none mine.
+
+MEASURED, each alone, niced, nothing beside it but reads of files (rg, sed, python lines that read JSON) and
+text edits in another tree:
+
+- THE WHOLE RUN ON THE UNION WITH THE LANDED MAIN: the tree of 7fb8f680 (origin/main 20f1bbd5 in it,
+  MEASURED by `git merge-base --is-ancestor`), in /tmp/wedge/tree2, Dec 4, 4:18 to 4:43 AM MT: `npm test` 0:
+  866 files, 866 passed; 12,881 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; `npx tsc --noEmit -p .` 0; `npm run build` 0. No
+  time-limit red.
+- The quick list on the same tree, 4:15 to 4:18 AM MT: `npx vitest run tests/sim/boss`: 170 files, 170 passed;
+  3,072 passed, 0 failed, 10 skipped, 7 todo; `npx tsc --noEmit -p .` 0.
+- An earlier whole run, on a scratch never pushed: be28a518 = 8825aec7 (the limits and the flip's mend)
+  merged with origin/trial/t38 aeaaa6a4, 3:26 to 3:50 AM MT: `npm test` 0: 866 files, 866 passed; 12,870
+  passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; tsc 0; build 0.
+- THROWN AWAY: a whole run on 05923663 (d6578a98 merged with trial/t38), begun 3:53 AM MT, stopped by me at
+  4:12 AM MT on the landing mail (a whole run is owed on a union with the landed main): no result.
+- `npm run replay`: NOT RUN on this rev. The three stored rides are of LA1.1 (MEASURED: `ls replays`), the
+  mover is the Scorpion's of land 4 and `nowOf` writes nothing (STATED); the replay tests inside `npm test`
+  passed in the whole run above.
+
+PICKS: 1 new, src/sim/boss/breaker-la4.ts (the Venom Spray's lines are checked as one mark on the tick they
+lock; no way out, no line told; ENEMIES-bosses.md l.144, LA4-scorched-wastes.md l.44; to undo: drop the
+check). `node tools/picks.mjs --check` was not run.
+
+ROWS, a line each:
+- O898 (the mapper's ask of 4:31 AM MT): STATED from D's report on main (work/reports/enemies_builder.md, the
+  block of 1:33 AM MT, item 3; not run by me): D's clearing takes a dead Sapper's pop and a Splitter's brood
+  that has not risen, the two of my three that lay a hurt or a body later; the third, a land rule's site
+  rest, lays neither. Nothing of the row stands as mine. A test of my own over the three with the real
+  enemies module: NOT DONE (D's twelve hold it, one on the real boss's warning: STATED).
+- O702's rest: the Loose Drum's B358, B359 and B666 are sent and tested (src/sim/boss/breaker-la8.ts,
+  tests/sim/boss/breaker-la8.test.ts, the describe of the drum's moments: STATED, green in the whole run).
+  Their three lines in tests/sound/owed.json stand because no ride of tests/sound/owed.test.ts pushes the
+  drum (STATED from the file's own note): the sound's ride to bring, not a sender of mine.
+
+- L1's ask of 4:39 AM MT (its 135 probe lines at `inside` of tests/sim/boss/helpers.ts): `inside` takes
+  HazardShape since 8825aec7 of this rev.
+
+NOT DONE: O376 (the land rules on a giant's lunge, LR74 and LR55; the flanker's approach from the side): not
+begun, see the question. Of tests/sound/owed.json's lines of my bodies (STATED from the file): B120, B203 and
+B158 (three giants' own strikes) have no sender yet: my next rev, its red test is written and is not in this
+sha; B213, B613, B347 and B611 wait on the questions below; B429 and B247 are the scene's steps; B633, B650
+and B566 are sent, no ride of the sound's reaches them. O532's lens beside the stone (with 12 (c), after
+the flip). `BossFight.openIds` and `clearAt` (after A's contract-t39 lands). The walls' tests on the
+field's own walls (after B's laying).
+
+QUESTIONS, each with my pick:
+1. O376: the land rules live in src/sim/enemies (`LandRule` over the enemies' own Host and bodies:
+   landrule.ts, glamour.ts, frame.ts), which the boss module may not import, and the contract holds no word
+   for a land rule on a boss's body (MEASURED: `rg -n -i "landrule|glamour" src/sim/contract/*.ts` gives the
+   event `landRuleMet` alone). Who lays a giant's land rule (ENEMIES-behaviours.md l.159; B347 and B611 hang
+   on it)? MY PICK: A lays a seam in the contract, the enemies' builder fills it with its own rules, I call
+   it where a giant's inherited attack starts and ends; until then O376 stays NOT DONE and I type nothing.
+2. B213, the Giant Sandstone Golem's "landing or hit of shield block" (game-plan/sound/cues.tsv l.525: "A
+   blow lands on a great stone slab shield"): no attack of the card is a shield block. MY PICK: the tick a
+   hit of the rider lands on the planted shield of a Bulwark Slam's recovery (index.ts, `onShield`), once a
+   tick; not built until said. B613 stays UNKNOWN by its own row.
 
 ## J 38: Crossfire's door, `raised`, the stronger form told, the walls' kept test, three cases of the Loose Drum (Dec 4, 2026, 1:22 AM MT)
 
