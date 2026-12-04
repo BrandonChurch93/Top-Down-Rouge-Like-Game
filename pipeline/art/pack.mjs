@@ -132,7 +132,9 @@ export function readPart(dir, root = ROOT) {
       if (f.alone) say(`the frame ${f.name}: "alone" is for one "file", not for a "sheet"`);
     }
     if (f.lossy !== undefined && !(f.alone && f.opaque && Number.isInteger(f.lossy) && f.lossy >= 1 && f.lossy <= 100)) say(`the frame ${f.name}: "lossy" is a quality from 1 to 100, for an "alone", "opaque" file only`);
-    if (f.repeat !== undefined && !((f.repeat === true || f.repeat === 'x' || f.repeat === 'y') && f.alone && f.opaque)) say(`the frame ${f.name}: "repeat" is true, for an "alone", "opaque" file only (a tile that joins itself: its sheet is drawn as one repeating picture), or "x" or "y" on such a file (a run that repeats along that axis alone and is held at its other two sides)`);
+    // a see-through run (a wall with gaps between its merlons and a shade at its foot) may repeat by one axis where its part says "alpha": "asis": its alpha is then not cleaned and, alone, no side of it is trimmed
+    const axis = f.repeat === 'x' || f.repeat === 'y';
+    if (f.repeat !== undefined && !(f.alone && ((f.opaque && (f.repeat === true || axis)) || (!f.opaque && axis && m.alpha === 'asis')))) say(`the frame ${f.name}: "repeat" is true, for an "alone", "opaque" file only (a tile that joins itself: its sheet is drawn as one repeating picture), or "x" or "y" on such a file (a run that repeats along that axis alone and is held at its other two sides) or on an "alone" see-through file of a part whose "alpha" is "asis" (such a run with clear pixels: no side of it is trimmed and its alpha is not cleaned)`);
     const names = f.sheet ? Array.from({ length: cols * rows }, (_, i) => `${f.name}_${i}`) : [f.name];
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
     const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;

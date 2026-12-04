@@ -125,6 +125,70 @@ describe('a run that repeats by axis: the pack', () => {
   });
 });
 
+describe('a see-through run that repeats by axis: the pack (the ask of the floors of Dec 4, 2026, 2:40 AM MT)', () => {
+  // The test body's `soft` (a soft round with a clear margin about it, its alpha never whole; the part's
+  // "alpha" is "asis") stands for a wall's run with gaps between its merlons and a shade at its foot.
+  const soft = (frames: Record<string, unknown>[]) => frames.find((f) => f.name === 'soft')!;
+  const plain = buildAll({ src: TEST_PART, format });
+  const alone = scratch('glass-alone', () => undefined, (frames) => { soft(frames).alone = true; });
+  const byAxis = (['x', 'y'] as const).map((axis) => ({ axis, built: scratch(`glass-${axis}`, () => undefined, (frames) => { soft(frames).alone = true; soft(frames).repeat = axis; }) }));
+
+  it('carries "x" and "y" of an alone, see-through frame of an "asis" part to a sheet of its own, and to no other sheet', () => {
+    for (const { axis, built } of byAxis) {
+      expect(built.faults, axis).toEqual([]);
+      const json = built.packs.get('test')!.json as PackJson;
+      const run = json.frames['test-body/soft'];
+      expect(json.sheets[run.sheet].repeat, axis).toBe(axis);
+      expect(json.sheets.filter((s, n) => n !== run.sheet && 'repeat' in s), axis).toEqual([]);
+      expect(Object.values(json.frames).filter((f) => f.sheet === run.sheet), axis).toEqual([run]);
+      expect([run.x, run.y, run.w, run.h], axis).toEqual([0, 0, json.sheets[run.sheet].width, json.sheets[run.sheet].height]);
+    }
+  });
+
+  it('trims no side of it and keeps its anchor (control: the same frame packed with the others is trimmed)', () => {
+    const packed = (plain.packs.get('test')!.json as PackJson).frames['test-body/soft'];
+    for (const { axis, built } of byAxis) {
+      const run = (built.packs.get('test')!.json as PackJson).frames['test-body/soft'];
+      // the source is 400 by 200 px and its paint 340 by 170 (pipeline/art/test-part/make.mjs): a ratio of 2 whole, of 2 trimmed too,
+      // so the proof is the size itself: the whole picture is wider and taller than its paint by the margin
+      expect(run.w / packed.w, axis).toBeCloseTo(400 / 340, 1);
+      expect(run.h / packed.h, axis).toBeCloseTo(200 / 170, 1);
+      expect(run.wL / packed.wL, axis).toBeCloseTo(400 / 340, 5);
+      expect([run.ax, run.ay], axis).toEqual([0.5, 0.5]);
+    }
+  });
+
+  it('moves no byte of the picture by the axis (control: the frame alone with no word; its alpha as the part says, "asis")', () => {
+    const fileOf = (built: ReturnType<typeof buildAll>) => {
+      const json = built.packs.get('test')!.json as PackJson;
+      return sha(built.packs.get('test')!.files.get(json.sheets[json.frames['test-body/soft'].sheet].file)!);
+    };
+    expect(alone.faults).toEqual([]);
+    expect('repeat' in (alone.packs.get('test')!.json as PackJson).sheets[(alone.packs.get('test')!.json as PackJson).frames['test-body/soft'].sheet]).toBe(false);
+    for (const { axis, built } of byAxis) expect(fileOf(built), axis).toBe(fileOf(alone));
+  });
+
+  it('refuses it where the part does not say "asis", where the frame is not alone, and the word true on a see-through frame', () => {
+    const words = /"repeat" is true, for an "alone", "opaque" file only .*or "x" or "y".*"asis"/;
+    const noAsis = (name: string, alpha: unknown) => {
+      const src = join(WORK, name);
+      rmSync(src, { recursive: true, force: true });
+      cpSync(TEST_PART, src, { recursive: true });
+      const path = join(src, 'test-body', 'part.json');
+      const m = JSON.parse(readFileSync(path, 'utf8')) as { alpha?: unknown; frames: Record<string, unknown>[] };
+      if (alpha === undefined) delete m.alpha; else m.alpha = alpha;
+      soft(m.frames).alone = true; soft(m.frames).repeat = 'x';
+      writeFileSync(path, JSON.stringify(m));
+      return buildAll({ src, format });
+    };
+    expect(noAsis('glass-clean', 'clean').faults.join('\n')).toMatch(words);
+    expect(noAsis('glass-no-word', undefined).faults.join('\n')).toMatch(words);
+    expect(scratch('glass-packed', () => undefined, (frames) => { soft(frames).repeat = 'y'; }).faults.join('\n')).toMatch(words);
+    expect(scratch('glass-true', () => undefined, (frames) => { soft(frames).alone = true; soft(frames).repeat = true; }).faults.join('\n')).toMatch(words);
+    for (const word of ['z', 'xy', 1]) expect(scratch('glass-word', () => undefined, (frames) => { soft(frames).alone = true; soft(frames).repeat = word; }).faults.join('\n'), String(word)).toMatch(words);
+  });
+});
+
 describe('a tile that joins itself: the game\'s packs', () => {
   const said: string[] = [];
   for (const part of readdirSync(join(ROOT, 'assets-src'))) {
