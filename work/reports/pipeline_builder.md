@@ -2,6 +2,67 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 3, 2026, 10:21 PM MT: DV30 over the landed main (T36, 36e6bd11), for t37
+
+**Does not move the data set:** `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181`, as DV30 cfeba6d6 (MEASURED by `npm run data` on the merge). The rev is this report over two merges of origin/main into DV30 cfeba6d6a1cc59f5ba351391643d954898ef8115: 473e735a45ee50652701984bca38312951f50e8d (main 36e6bd111462ccba22b83b48fbf73dcf288da059, T36 landed) and aea5208a8337d817e9805e30273396430c550732 (main bced987f00cf72a2933b56e8ecf0bf4cfaaf3038, progress update 22: kit/CLOCK.json, kit/PROGRESS.md and two files of work/lead/, nothing else, MEASURED by the names of the diff). Nothing of the work changed; what it holds is in the block below.
+
+**ORDER, unchanged:** SOUND 20, then this rev, then the roles' B643. Without SOUND 20 this rev is red in `tests/sound/pairing.test.ts` (2) and `tests/sound/owed.test.ts` (1), by design (MEASURED on the tree before the landing, the block below; not run again on this one).
+
+### MEASURED
+
+- On 473e735a: `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 165 pipeline tests pass, 0 fail; working tree clean after it.
+- On the never-pushed tree 3a101f8a889b8456f560396f2709c615ec91a62e = 473e735a merged with agent/sound 1280240228e1a6a1803b3b125eae67e9dc493b6a ("SOUND 20: the owed list lowered by the tool over the landed main", which holds main 36e6bd11), whole run niced, started 9:58 PM MT: data:check 0, plan-values 0, touch-wordings 0, tsc 0; whole `npm test` exit 0: 776 files passed of 776; 11,687 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,749); 1,282.78 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- On aea5208a (after main moved to bced987f at the end of that run): `npm run data:check` OK; `npx vitest run tests/tools tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 57 files passed, 524 tests passed, 1 skipped, 0 failed. The whole run was not made again on it.
+- PICKS: 0 new.
+
+### STATED
+
+- T36 landed, main 36e6bd11 (the lead's mail of 9:56 PM MT; MEASURED here only that origin/main reads so by fetch). That 12802402 is the sha the sound agent hands in for SOUND 20 is not told to me by its mail yet; it was the tip of agent/sound at 9:57 PM MT (MEASURED by fetch).
+
+### NOT DONE
+
+- DV31 (thirty settings of the plan's words and the view `cardOverrides`) is made and green on a tree before the landing (never-pushed edfbd5cc: whole `npm test` exit 0, 749 files, 11,275 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; build 0; hostcheck PASS); it is for t38 and is not in this rev.
+- CORRECTIONS of the block below, both MEASURED since: the Arbiter's row is l.78 of LA8-dawnreach-terrace.md, not l.70; nine pairs of the cells "Overrides" are words for names the settings do not hold, not ten (24 are numbers equal to their setting, 2 stand in place of a setting).
+
+## Dec 3, 2026, 9:19 PM MT: DV30, B145, B632 and B643 keyed at the plan's moment (O818, O819), to be merged after SOUND 20
+
+**MOVES src/data/MANIFEST.json.** Data set `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181` (DV29: `0c23e682...70cf73`). Rev: this report's commit (the sha is in the mail), over the merge 1a18bee29bdb1d79feebdc1adfee45316b15cb65 of origin/main 55509eeefacaa0ca86f3ff6dae4f57fe4351e706 into the work c9573473a930a310beeb56147a943adb1a3c0495, which sits on DV29 6b52e6a0).
+
+**ORDER OF MERGING (MEASURED, both ways):** DV30 alone over main is red in `tests/sound/pairing.test.ts` (2 tests) and `tests/sound/owed.test.ts` (1 test), because the sound's maker on main still makes the three cues at the old keys. It is green over the sound agent's tree that holds eb6a0dcef723304e00725a25eb684657a1f99e8b (the maker's three rows in `src/sound/pairing-ahead.json`, the three lines of `tests/sound/owed.json`). So: SOUND 20 first, then DV30, then J2's B643 sender (agent/boss-2; STATED by the lead: its `beats.test.ts` l.577 is red without my pair).
+
+### What it holds (three lines of `src/data/sound-triggers.json` change their key, none is added: 2,186 lines stay; the counts move by one, attackBeat 618 to 617, bossBeat 136 to 137, loose 124 to 125, B643 joins the loose list; no shape, no export changes)
+
+The three were faults of the view by the lead's ruling of Dec 3, 2026, 7:56 PM MT (the view keyed each at the tell of the kit attack named beside the signature, not at the signature's own moment):
+
+| cue | plan's line | DV29 | DV30 |
+|---|---|---|---|
+| B145 | game-plan/sound/cues.tsv l.457 "tell of the signature Empty-Bank Clapper, after W2" | attackBeat `enemy_la3_drowned_bell_captain\|Rallying Roar\|tell` | attackBeat `enemy_la3_drowned_bell_captain\|Empty-Bank Clapper\|tell` |
+| B632 | cues.tsv l.934 "tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery)" | attackBeat `enemy_la2_hollow_sentinel\|Quake Stomp\|tell` | attackBeat `enemy_la2_hollow_sentinel\|Crossed Graft\|tell` |
+| B643 | cues.tsv l.945 "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" | attackBeat `enemy_la2_reliquary_hart\|Caltrop Spill\|tell` | bossBeat `enemy_la2_reliquary_hart\|B643` |
+
+- **The pair `enemy_la2_reliquary_hart|B643` as a bossBeat is in**, with B145 (`Empty-Bank Clapper|tell`) and B632 (`Crossed Graft|tell`). B643's moment by the lead's ruling: the tick the last key of the tell is reached (`tell_last_key_share` times the tell's ticks, rounded up); its sender is J2's, in runner-la2.ts; B632's sender is the SIGNS A agent's (O851), in breaker-la2.ts. The view names the moment; it sends nothing.
+- Two rules of the reader `pipeline/lib/soundtriggers.mjs`: boss words that open "tell of (the) signature <name>" key the signature (a kit card after the name says when it comes, it is not the key); a row whose words say "last beat of (the) ... tell" names a later moment than the tell's start and is keyed by the cue itself as a `bossBeat <body>|<cue id>`.
+- Tests: `pipeline/tests/soundtriggers.test.mjs` +1 (165 pipeline tests), `tests/data/sound-triggers.test.ts` +1 block.
+- O819 (Empty-Bank Clapper) closes with the same line as B145.
+
+### MEASURED
+
+- On 1a18bee2 (this rev's tree less the report): `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 165 pipeline tests pass, 0 fail; data set as above; working tree clean after it. `npm run data:check`: OK. `node tools/plan-values.mjs --check`: exit 0. `node src/app/doorways/touch-wordings.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- On the never-pushed tree 9df905cb7363572814f594093a3a811bdaaa53ca = 1a18bee2 merged with agent/sound 9b23c2630d5ea6c5b26f184da0e247ace0761553 (it holds eb6a0dce; over main 55509eee), whole run niced, started 9:00 PM MT: data:check 0 (OK), plan-values 0, touch 0, tsc 0; whole `npm test` exit 0: 748 files passed of 748; 11,273 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,334); 1,125.26 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- Before it, on the never-pushed tree bf388347c1263a06a65a104cc92ef3ec8f235d6e = the work c9573473 merged with agent/sound 422e78b9 (over main 7a5b39ce), whole run niced, started 8:37 PM MT: data:check 0, plan-values 0, touch 0, tsc 0; whole `npm test` exit 0: 748 files passed of 748; 11,273 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,334); 1,129.54 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- PICKS: 0 new.
+
+### STATED
+
+- SOUND 20's hand-in sha is the sound agent's to mail (its mail of 8:02 PM MT: "a later one that holds this"); agent/sound stood at 9b23c263 at 8:59 PM MT (MEASURED by fetch).
+
+### NOT DONE, and what comes next (DV31, for t38, no sooner than an hour after this push)
+
+- Made, not pushed (local 188573ef): 24 settings of the plan's words, each a row of `pipeline/settings.prose.tsv` marked as a pick of a name: the painted bodies' twelve (O173; LEAD-RULINGS.md l.232, l.259, GAME-PLAN-settings.md l.121) and the SIGNS A agent's twelve card numbers (LA4-scorched-wastes.md l.70, l.99, l.100; LA5-frostpeak-pass.md l.54, l.55, l.80), by the lead's order of 8:42 PM MT.
+- Ordered at 9:02 PM MT, names agreed with the scaffold agent (its mail of 9:06 PM MT), not made: courtier.arch_mouth_L, courtier.arch_pass_s, courtier.arch_exit_behind_L, courtier.arch_wilt_s (LA7-gloaming-glade.md l.82, l.84), arbiter.bearing_step_deg (LA8-dawnreach-terrace.md l.70), duchess.wilt_buds_min (LA7 l.110, its ask), and the Arbiter's Fan of 180 by the view below.
+- **How the data carries a card's override of a kit number today (MEASURED on this tree):** only as the cell's raw words: `boss-cards.json` holds each card's attack table, and the row's `Overrides.raw` is the cell (192 attack rows; 171 say "none"; 21 cells hold 35 pairs of a name in code marks and a value). The card's `settings` list names `marksman.fan.angle_deg`, whose one value is the kit's 40 (ENEMIES-bosses.md l.315). No view reads a pair. Two pairs override a kit number that has a value of its own: the Arbiter's `marksman.fan.angle_deg` = 180 (40) and the Death's-Head Moth's `skylord.block_life_s` = 0 (6.0); the other numbers are the cards' own names with the same value as their setting, and ten pairs are words for names with no setting. My pick: a view of its own, `cardOverrides`, one line a pair (body, attack, kit card, the plan's name, the value, file and line), not a second setting under a made-up name.
+- B171 ("start of the tell of Sun-Mirror Flank (third shot of M2)") is still keyed `Tracking Burst|tell`: noted, not ordered, not mended.
+
 ## Dec 3, 2026, 8:21 PM MT: DV29, E087 and L078 as the sound's maker makes them (O738); the three key moves of O818 wait for the maker
 
 **MOVES src/data/MANIFEST.json.** Data set `0c23e682495918b6c709d9c3db6564651f5bd190a0dc00b0bd5038bc3870cf73` (DV28: `6bdb4e7a...627d63`). Rev 074512ff0e8711748e80740300f2a03afba0fa40 (the work), over my 5c59e0ea, which holds main 7a5b39ce; this report is the commit after it and changes this file only.

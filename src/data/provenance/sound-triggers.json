@@ -4531,7 +4531,7 @@
     "B643": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the tell of the attacks named",
+      "how": "a later moment of a tell than its start (\"last beat of ...\"), which no attack's beat carries: keyed by the cue",
       "line": 945
     },
     "B644": {
