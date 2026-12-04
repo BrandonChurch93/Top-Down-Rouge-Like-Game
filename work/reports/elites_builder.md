@@ -41,8 +41,8 @@ WHAT IT HOLDS
    lock (play.ts `clamped`) each ring, in the card's order, is moved back along the rider's bearing to the
    first place that is clear ground with a way out sideways; the distances ride the lock (`Lock.at`), so the
    tell, the hurt and the land's place count all read the clamped place. With no such place the card does
-   not begin (l.217). The veteran's third ring (l.224) is clamped as the two. The three `waits` of the card
-   are gone (its list is empty).
+   not begin (l.217). The veteran's third ring (l.224) is clamped as the two. The card's one `waits` line
+   (the rings moved to clear ground) is gone: its list is empty.
    - tests/sim/enemies/elites/mire-rings.test.ts, 7 tests. Red first, MEASURED: 5 red, 2 green before the
      build (the two green are the ones that ask for no move: open floor; one side open).
    - Red controls after the build, MEASURED, each rule taken off alone and put back: the ground's test off,
