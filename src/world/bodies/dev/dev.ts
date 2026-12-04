@@ -34,6 +34,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/worl
 import { paintFloors } from '../../floors/index';
 import type { FrameBook } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
+import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
@@ -42,7 +43,7 @@ import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
-import { edgeAndShadow, eliteRim, iceBlock, lineNumber, veteranRing } from '../plan';
+import { cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, veteranRing } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
 import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, iceVeil, icedBox, layIce } from '../ice';
@@ -77,7 +78,7 @@ function pageBody(b: (typeof PAINTED)[number]) {
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
   /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
-  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
+  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownS(hook.times.card));
   /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
   const hookMoment = (id: number, now: number): Partial<Moment> => {
     const t = (((now + id * APART * cycle) % cycle) + cycle) % cycle;
@@ -259,7 +260,7 @@ function inputs(state: State, hz: number): InputBody[] {
       // 1.60 L range, assigned half`); the range is read by its name from the data. MEASURED on main 470a8a74,
       // seed 20261202, wide: ridden at to the last, the elite Gargoyle Hounds of ticks 24558 and 33558 stand on
       // him (0.05 L) and begin no card before they fall; with this, the second begins its pair at tick 33655.
-      if (st !== 'strike' && d <= enemyAttackNumber(b.hook.times.card, 'range_L')) return [{ type: 'steer', x: 0, y: 0 }];
+      if (st !== 'strike' && d <= enemyAttackNumber(b.hook.times.card as EnemyAttackCard, 'range_L')) return [{ type: 'steer', x: 0, y: 0 }];
       // through the strike: off along the line from it to him (its own bearing when it stands on him)
       const near = d > CROSS_NEAR_L;
       const ux = st === 'strike' ? (near ? dx / d : hd.act!.dir.x) : -dx / (d || 1);

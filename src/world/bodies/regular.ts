@@ -10,7 +10,7 @@ import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
 import { iceVeil, layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -62,8 +62,10 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
   // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
+  // A regular of the Heavy row's Size plays the Heavy column of the clip table and is drawn at the Heavy
+  // row's length, whatever its health class (game-plan/BALANCE-feel.md l.244, LR200; plan.ts, bodyOfPlan).
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, body.heavy ? heavyClipTable() : regularClipTable());
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */

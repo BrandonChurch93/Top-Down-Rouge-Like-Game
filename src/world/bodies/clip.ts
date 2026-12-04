@@ -10,7 +10,7 @@
 //   section 4, l.63, l.64    recovery keys evenly spaced, and none moves back toward the last tell pose;
 //   section 5, l.70 to l.72  no picture stands still longer than the hold; in the last tell hold the small
 //                            motion builds and never settles.
-import type { BodyOfPlan, CardTicks, CodeMotion, RegularClips } from './plan';
+import type { BodyOfPlan, CardTicks, ClipTable, CodeMotion } from './plan';
 import { cardTicks, codeMotionOfRegular, regularClipTable, stepHz } from './plan';
 import { ticksOf } from '../../sim/contract/ticks';
 
@@ -62,8 +62,10 @@ export function tellKeys(tellS: number, tellTicks: number, cardKeys: number, m: 
 }
 
 /** The clips of a regular body, timed by the plan's clip table and by the cards of its role. */
-export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable(), m: CodeMotion = codeMotionOfRegular(), rimGoesDark = false, layered = false): BodyClips {
+export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(), m: CodeMotion = codeMotionOfRegular(), rimGoesDark = false, layered = false): BodyClips {
   const hz = stepHz();
+  const poseRate = table.movePoseRate[body.gait];
+  if (poseRate === undefined || !(poseRate > 0)) throw new Error(`The plan's clip table gives no pose rate of the walk at the gait ${body.gait} (${body.name})`);
   const attacks = new Map<string, AttackClips>();
   for (const card of body.cards) {
     const times = cardTicks(card);
@@ -77,7 +79,7 @@ export function clipsOf(body: BodyOfPlan, table: RegularClips = regularClipTable
   return {
     id: body.id,
     // a pose a second by the body's gait; not rounded to whole ticks, so the rate is the plan's at any step rate
-    move: even('move', table.moveKeys, (table.moveKeys * hz) / table.movePoseRate[body.gait], true),
+    move: even('move', table.moveKeys, (table.moveKeys * hz) / poseRate, true),
     idle: even('idle', table.idleKeys, (table.idleKeys * hz) / table.idlePoseRate, true),
     arrival: even('arrival', table.arrivalKeys, ticksOf(table.arrivalS)),
     hit: even('hit', table.hitKeys, ticksOf(table.hitS)),

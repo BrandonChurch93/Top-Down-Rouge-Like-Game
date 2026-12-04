@@ -1,7 +1,7 @@
 // What the painted bodies read of the plan, every number by its name in src/data/ (or, for the few that
 // src/data/ does not name, in plan-lines.json, made from game-plan/ by plan-lines.mjs). Nothing is typed.
 import {
-  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
+  attackCardsOf, catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
 } from '../../data/index';
 import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -156,6 +156,46 @@ export function eliteClipTable(): RegularClips {
     hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
   };
   return eliteClips;
+}
+
+/** The size table's row and the clip table's column of a heavy body (BALANCE-feel.md l.238; ENEMIES-behaviours.md l.622). */
+export const HEAVY_CLASS = 'Heavy';
+
+/**
+ * A clip table as a painter plays it: a regular's, an elite's or a heavy body's. The Heavy column writes a
+ * pose rate for two gaits only, so a rate may be absent; `clipsOf` (clip.ts) refuses a body whose gait has none.
+ */
+export interface ClipTable extends Omit<RegularClips, 'movePoseRate'> { movePoseRate: Partial<Record<Gait, number>> }
+
+/**
+ * The clip table of a heavy regular (game-plan/ENEMIES-behaviours.md l.622 to l.629, the column `Heavy (1.4x
+ * moves use planted weight)`), read from the table whole: `6 frames, 8 frames/s at Slow, 10 at Walk` of the
+ * walk, `2 at 2 frames/s` of the idle, `3 over arrival_grace_s`, `3 / 3 / 3 from its own card` of wind-up,
+ * strike and recovery, `3 over 0.16 s` of the hit and `4 over 0.40 s` of the death.
+ * The column writes no rate for Run or Sprint: none is given here, and none is made up.
+ */
+let heavyClips: ClipTable | null = null;
+export function heavyClipTable(): ClipTable {
+  if (heavyClips) return heavyClips;
+  const t = table('ENEMIES-behaviours', ['Clip', 'Regular', 'Elite', 'Flier']);
+  const column = t.header.filter((h) => h.startsWith(HEAVY_CLASS));
+  if (column.length !== 1) throw new Error(`The plan's clip table holds ${column.length} columns that begin with ${HEAVY_CLASS}; one is read`);
+  const of = (row: string) => cell(t, row, column[0]!);
+  const [moveKeys, slow, walk] = numbers(of('Move'), /^(\d+) frames, (\d+) frames\/s at Slow, (\d+) at Walk\./, 'the walk keys of a heavy body and the pose rates of its gaits');
+  const [idleKeys, idlePoseRate] = numbers(of('Idle'), /^(\d+) at (\d+) frames\/s/, 'the idle poses of a heavy body and their rate');
+  const [arrivalKeys] = numbers(of('Arrival'), /^(\d+) over `arrival_grace_s`/, 'the count of arrival keys of a heavy body');
+  const [tellKeys, strikeKeys, recoveryKeys] = numbers(of('Wind-up'), /^(\d+) \/ (\d+) \/ (\d+) from its own card/, 'the keys of wind-up, strike and recovery of a heavy body');
+  const [hitKeys, hitS] = numbers(of('Hit'), /^(\d+) over ([\d.]+) s/, 'the hit keys of a heavy body and their time');
+  const [deathKeys, deathS] = numbers(of('Death'), /^(\d+) over ([\d.]+) s/, 'the death keys of a heavy body and their time');
+  heavyClips = {
+    moveKeys: moveKeys!,
+    movePoseRate: { Slow: slow!, Walk: walk! },
+    idleKeys: idleKeys!, idlePoseRate: idlePoseRate!,
+    arrivalKeys: arrivalKeys!, arrivalS: settingNumber('arrival_grace_s'),
+    tellKeys: tellKeys!, strikeKeys: strikeKeys!, recoveryKeys: recoveryKeys!,
+    hitKeys: hitKeys!, hitS: hitS!, deathKeys: deathKeys!, deathS: deathS!,
+  };
+  return heavyClips;
 }
 
 /** What code drives on a regular (ENEMIES-animation.md, section 3, the row Regular; sections 4 and 5; BALANCE-feel.md). */
@@ -332,7 +372,30 @@ export function drawnLengthL(className: string): number {
  * PICK (game-plan/ENEMIES-behaviours.md l.88, l.137): the elite's card stands first, so it is the one a body
  * plays where the rules name no card; the regular's stay, found by their names.
  */
-export interface BodyOfPlan { id: string; name: string; role: string; className: string; gait: Gait; cards: EnemyAttackCard[] }
+export interface BodyOfPlan {
+  id: string; name: string; role: string;
+  /** Its health class (ENEMIES-rosters.md, Stats). */
+  className: string;
+  gait: Gait;
+  /** The headings of its role's cards as the plan writes them (ENEMIES-behaviours.md). */
+  cards: string[];
+  /** Its roster Size as the plan writes it (`1x`, `1.4x`). */
+  size: string;
+  /** Its Size is the Heavy row's size tier: it plays the Heavy column of the clip table. */
+  heavy: boolean;
+  /**
+   * Its row of the size table (BALANCE-feel.md l.233 to l.242) as a regular: `a regular's row is chosen by its
+   * roster Size, not by its health class: a Size: 1.4x regular uses the Heavy row whatever its health class;
+   * among Size: 1x regulars the health class picks Fodder, Light or Medium` (l.244, LR200).
+   */
+  drawnClass: string;
+}
+
+/** The size tier of the Heavy row (BALANCE-feel.md l.238), as the roster writes a body's Size. */
+function heavyTier(): string {
+  return cell(table('BALANCE-feel', ['Enemy class', 'Size tier', 'Drawn length (L)']), HEAVY_CLASS, 'Size tier');
+}
+
 export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
   for (const group of Object.values(catalogue)) {
     const item = group.items[id];
@@ -342,20 +405,53 @@ export function bodyOfPlan(id: string, elite = false): BodyOfPlan {
     const role = body?.fields['Behaviour']?.raw;
     const classes = body?.fields['Stats']?.classes;
     const className = classes?.['health']?.class;
-    const gait = GAITS.find((g) => g === classes?.['speed']?.class);
-    if (!body || !role || !className || !gait) break;
-    const own = views.enemyAttacks.order.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
-    const cards = elite ? [...views.enemyAttacks.order.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
-    return { id, name: body.name, role, className, gait, cards };
+    // the roster writes a body's pace under `speed`, and under `gait` where a card moves it by its own
+    // distance and time (the Battering Rammer: `Walk gait (Ram uses card travel distance and time)`): O1143
+    const pace = classes?.['speed']?.class ?? classes?.['gait']?.class;
+    const gait = GAITS.find((g) => g === pace);
+    const size = body?.fields['Size']?.raw;
+    if (!body || !role || !className || !gait || !size) break;
+    // the roster's Size may carry a note after the tier (`1x per flock unit`): its first word is the tier
+    const heavy = size.split(' ')[0] === heavyTier();
+    // every behaviour's cards are the data's attack cards of the set `behaviours` (DV15), in the plan's order;
+    // the view enemyAttacks names six of them measure by measure, and the rules read the others here too
+    const all = attackCardsOf(BEHAVIOURS).map((c) => c.card);
+    const own = all.filter((h) => h.endsWith(`, ${role}`) && !h.endsWith(`, elite ${role}`));
+    const cards = elite ? [...all.filter((h) => h.endsWith(`, elite ${role}`)), ...own] : own;
+    return { id, name: body.name, role, className, gait, cards, size, heavy, drawnClass: heavy ? HEAVY_CLASS : className };
   }
   throw new Error(`The data holds no roster body with a role, a class and a gait for the id "${id}"`);
 }
 
-/** The three times of a card in whole ticks, as the rules count them (LR86: ticksOf). */
-export interface CardTicks { card: EnemyAttackCard; tellS: number; strikeS: number; recoveryS: number; tell: number; strike: number; recovery: number }
-export function cardTicks(card: EnemyAttackCard): CardTicks {
-  const tellS = enemyAttackNumber(card, 'tell_s'), strikeS = enemyAttackNumber(card, 'strike_s'), recoveryS = enemyAttackNumber(card, 'recovery_s');
+/** The set of the data's attack cards that holds the behaviours' cards (src/sim/enemies/bodies.ts reads the same). */
+const BEHAVIOURS = 'behaviours';
+
+/**
+ * The three times of a card in whole ticks, as the rules count them (LR86: ticksOf). A card the view
+ * enemyAttacks names is read there by the measure's name; every other card of a behaviour from the data's
+ * attack cards (DV15: `tell_s`, `strike_s`, `recovery_s`). A card that does not give all three throws: its
+ * body's clips cannot be timed by it (a shot's strike, a rally's tell), and no time is made up.
+ */
+export interface CardTicks { card: string; tellS: number; strikeS: number; recoveryS: number; tell: number; strike: number; recovery: number }
+export function cardTicks(card: string): CardTicks {
+  let tellS: number | undefined, strikeS: number | undefined, recoveryS: number | undefined;
+  if (Object.hasOwn(views.enemyAttacks.cards, card)) {
+    const named = card as EnemyAttackCard;
+    tellS = enemyAttackNumber(named, 'tell_s'); strikeS = enemyAttackNumber(named, 'strike_s'); recoveryS = enemyAttackNumber(named, 'recovery_s');
+  } else {
+    const c = attackCardsOf(BEHAVIOURS).find((x) => x.card === card);
+    if (!c) throw new Error(`The data holds no attack card "${card}" of the behaviours`);
+    tellS = c.tell_s; strikeS = c.strike_s; recoveryS = c.recovery_s;
+  }
+  if (tellS === undefined || strikeS === undefined || recoveryS === undefined) throw new Error(`The card "${card}" does not give a tell, a strike and a recovery in seconds`);
   return { card, tellS, strikeS, recoveryS, tell: ticksOf(tellS), strike: ticksOf(strikeS), recovery: ticksOf(recoveryS) };
+}
+
+/** A card's cooldown in seconds, from where its times are read (`cardTicks`): the dev page spaces its attacks by it. */
+export function cardCooldownS(card: string): number {
+  const v = Object.hasOwn(views.enemyAttacks.cards, card) ? enemyAttackNumber(card as EnemyAttackCard, 'cooldown_s') : attackCardsOf(BEHAVIOURS).find((x) => x.card === card)?.cooldown_s;
+  if (v === undefined) throw new Error(`The card "${card}" gives no cooldown in seconds`);
+  return v;
 }
 
 /** The step rate of the rules, ticks a second. */
