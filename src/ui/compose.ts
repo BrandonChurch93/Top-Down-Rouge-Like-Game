@@ -870,15 +870,23 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
-      } else if (el.picture !== undefined && !top) {
-        // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
-        // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
-        fill = { ...FACE.dark, alpha: 0.5 };
-        radius = Math.min(rect.width, rect.height) / 8;
+      } else if (el.picture !== undefined) {
         // NOT BUILT: a `crop` of an item's picture (two places of the committed layouts) is counted in the
         // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
         const id = el.fit === FIT_WHOLE && el.crop === undefined ? itemOf(el.picture) : null;
         if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
+        if (!top) {
+          // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
+          // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
+          fill = { ...FACE.dark, alpha: 0.5 };
+          radius = Math.min(rect.width, rect.height) / 8;
+        } else if (art !== null) {
+          // An item's picture that is an element of its own, in no panel (the Store's medallion, the thing of
+          // the Buy prompt): the picture alone, with no stand-in plate under it (G's yes of Dec 4, 2026, 3:29
+          // PM MT, to G2's mend): a clear face holds its place until the kit has the file. Every other picture
+          // at a file's top level is not drawn, as before.
+          fill = { ...FACE.dark, alpha: 0 };
+        }
       }
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
