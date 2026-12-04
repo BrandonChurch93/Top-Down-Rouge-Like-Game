@@ -2098,9 +2098,10 @@
       "drop_salt": "walls-la1 run_low",
       "wear_salt": "low",
       "gate": {
+        "sill_as_walk": true,
         "sill_light": 1.0,
         "step_px": 9,
-        "step_depth": 0.5
+        "step_depth": 0.0
       }
     },
     "joins": [
@@ -2821,6 +2822,18 @@
         0,
         60
       ],
+      "sill": {
+        "rows_src_px": [
+          5,
+          28
+        ],
+        "moss_px_share": 0.0,
+        "walk_beside_moss_px_share": [
+          0.0,
+          0.0
+        ],
+        "line_columns_px": 0
+      },
       "setting": "escape_gate_width_L",
       "cols_px": [
         2790,
@@ -2855,14 +2868,14 @@
     },
     "is": {
       "stone": {
-        "hue": 29.3,
-        "sat": 0.271,
-        "light": 0.612
+        "hue": 29.33,
+        "sat": 0.27,
+        "light": 0.616
       },
       "moss": {
-        "hue": 69.33,
+        "hue": 69.31,
         "sat": 0.685,
-        "share": 0.077
+        "share": 0.076
       }
     },
     "weeds": 45,
@@ -3106,10 +3119,10 @@
     "run_left_1.png": "51d68e0c292c74dc2efa047648210198ca503144e3dedfa3e22b37c0a7e98a41",
     "run_left_2.png": "af49f218c32072218fa8d3aefe1a01a9d47dae29e2c3cc3a4330b04601559b5f",
     "run_left_3.png": "7203bcf82ac54cf61e723da0158f5c95258c7a83288ca245f9f12268a33e4171",
-    "run_low.png": "c9792db13691ac91e3880c151925077f703abfe1112b7d0d851bc6b5e803a8e3",
+    "run_low.png": "39b04691096abd3d7581d8d29dc388f087e55f1a1af11f15efcbbe871a3891d5",
     "run_low_0.png": "fd4739fcc66f467ddb617fc3b2be7c9c01f739e03b9e0517506de58d8bcc898f",
-    "run_low_1.png": "bc5192cd3ae580163852f072bdce8cfc3a22fa29cd54df1d17c6c257071ccd9b",
-    "run_low_2.png": "0c16a1fc6cf97f87cc91ffb2cf6a5344b84483d82c038878197d92a2baaf1c86",
+    "run_low_1.png": "d6485a63c693189bb30a034c79ccdcaf1d158a6ef477b3caf3b4aee0338ef263",
+    "run_low_2.png": "d132dbd051183ed4f570354d383a07dfe939fc19359ed7a11c29ac8a097cec5b",
     "run_low_3.png": "37e4ebc9ba1dbc50762099b0d109f740caa3d79829d5b6288ee3863fbce5821a",
     "run_right.png": "f4d451ceaecb8175f5b1077eeecf8408baaf0007a780dc28330a782f10737dc2",
     "run_right_0.png": "048a10b8bacd2dc03f6de7fc4230587369b9eeb46bc4094ef7ec36dd92efffd2",

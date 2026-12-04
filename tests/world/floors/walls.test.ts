@@ -369,6 +369,17 @@ describe('the map wall is IN the game: the switch', () => {
     expect(low.gate.sill_rows_px).toEqual([0, low.rows_src_px.walk]);
   });
 
+  it('the lower gate\'s sill is no mossier than the walk beside it, and no dark line stands across the walk at an end of the bay', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 9:13 AM MT: "Two of your own faults I see at 100 percent and want in your next
+    // pass by script ...: the sill mossier than the walk beside it, and the dark upright line across the walk at each
+    // end of the bay." Read back by make.py from the made run (sill_facts), over the walk's clear rows.
+    type Sill = { moss_px_share: number; walk_beside_moss_px_share: [number, number]; line_columns_px: number };
+    const sill = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { sill?: Sill } } }).run_low.gate.sill;
+    expect(sill, 'make.json reads the sill back').toBeDefined();
+    expect(sill?.moss_px_share ?? Infinity).toBeLessThanOrEqual(Math.max(...(sill?.walk_beside_moss_px_share ?? [0])));
+    expect(sill?.line_columns_px).toBe(0);
+  });
+
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
     const files = (dir: string, out: string[] = []): string[] => {
       for (const n of readdirSync(dir)) {
