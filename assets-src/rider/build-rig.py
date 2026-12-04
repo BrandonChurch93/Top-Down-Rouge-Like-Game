@@ -130,6 +130,15 @@ def scaled(im, factor):
 
 GAPS = {}   # by the edge's file: how many pixels of narrow gap were left open
 
+# A LOOK'S LEVER (assets-src/rider/edgelook.py; the lead's order of Dec 4, 2026, 4:19 PM MT: a sheet, nothing built).
+# Unset, the edge is the ruled one and this file bakes what it always baked. Set, it names a cure of the dark edge,
+# and this script refuses to run in the clone itself: a cure is baked in a thrown-away copy of the tree alone.
+LOOK = os.environ.get('RIDER_EDGE_LOOK', '')
+if LOOK:
+    if os.path.isdir(os.path.join(ROOT, '.git')):
+        raise SystemExit('RIDER_EDGE_LOOK is set in the clone itself: a look is baked in a thrown-away copy alone (assets-src/rider/legs-look.sh)')
+    import edgelook  # noqa: E402
+
 
 def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
@@ -157,6 +166,8 @@ def edge_of(im, px_per_l, hide=None):
     fine = np.clip(ndimage.uniform_filter(fine, size=wide) * 2 - 0.5, 0, 1)   # one soft change along the edge, no speckle
     cd = cd * (1 - fine) + band(s, 0, inside) * fine
     ci = ci * (1 - fine) + band(s, -outside, 0) * fine
+    if LOOK:                                                              # a look's cure, in a thrown-away copy alone (edgelook.py)
+        cd, dark = edgelook.cure(LOOK, im, m, s, near, fine, band, inside, outside, dark)
     # a narrow gap stays open (game-plan/BALANCE-feel.md l.214: background bracketed by foreground within two
     # pixels of clearance at the reference scale is not filled). Two pixels there are the dark edge's own nominal
     # width by the same line, so the clearance is read from edge_dark_L and no number is typed. Bracketed = what
