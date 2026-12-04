@@ -132,6 +132,8 @@ let held: number[] = [];
  * alone and was gone again at its draw, so a still of `censer1` or `censerEvolved` showed the ride's own circle.
  */
 let stood: { tick: number; shapes: unknown[] } | null = null;
+/** The bodies the last `pulseHere` laid a capsule by (dev alone). */
+let pulsedBodies: { id: number; x: number; y: number; r: number }[] = [];
 
 /** A hazard of the state as this page copies one: the keys it reads and moves; every other key goes with it untouched. */
 type MarkCopy = { id: number; phase: string; liveAt: number; endAt: number; tellAt?: number; clip?: string; mark?: { kind: string; from: number }; attack: string; class: string; shape: Record<string, number | string> };
@@ -604,10 +606,24 @@ const effectsDev = {
     const st = need().state;
     const r = settingNumbers('mutation_steel_ironclad')[1] ?? 0;
     const now = st.clock.tick;
-    const pulse = { id: Number.MAX_SAFE_INTEGER, slot: -1, weapon: 'mutation_steel', form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: st.rider.pos.x, y: st.rider.pos.y, r } };
-    scene.tick({ ...st, shapes: [...(st.shapes ?? []), pulse] } as unknown as State, []);
+    const at = st.rider.pos;
+    const pulse = { id: Number.MAX_SAFE_INTEGER, slot: -1, weapon: 'mutation_steel', form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: at.x, y: at.y, r } };
+    // THE PICK UNTIL R114 RIDES (the lead, Dec 4, 2026, 1:14 PM MT: "a bundle by every body inside the radius"): one capsule of the look a living body inside the radius, from the
+    // knight's place to the body's, as wide as the body: what the painter lays the streaks on (mutations.ts, pushStreak). The bodies are NOT moved: the page pushes nobody.
+    const inside = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0 && Math.hypot(e.pos.x - at.x, e.pos.y - at.y) <= r);
+    const pushes = inside.map((e, i) => ({ id: Number.MAX_SAFE_INTEGER - 100 - i, slot: -1, weapon: 'mutation_steel', form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'capsule', x0: at.x, y0: at.y, x1: e.pos.x, y1: e.pos.y, r: e.radius } }));
+    scene.tick({ ...st, shapes: [...(st.shapes ?? []), pulse, ...pushes] } as unknown as State, []);
+    pulsedBodies = inside.map((e) => ({ id: e.id, x: e.pos.x, y: e.pos.y, r: e.radius }));
     return r;
   },
+  /** The knight now, for a sheet's measure on the drawn still: his place in L and in the window's pixels, the way he faces (1 right, -1 left), and the pixels of one L. */
+  riderNow(): { x: number; y: number; px: number; py: number; facing: number; pxPerL: number } {
+    const st = need().state, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    return { x: st.rider.pos.x, y: st.rider.pos.y, px: width / 2 + (st.rider.pos.x - v.x) * k, py: height / 2 + (st.rider.pos.y - v.y) * k, facing: st.rider.facing, pxPerL: k };
+  },
+  /** The bodies the last `pulseHere` laid a capsule by: id, place and radius in L (for a sheet's measure on the drawn still). */
+  pulsed(): { id: number; x: number; y: number; r: number }[] { return pulsedBodies; },
   /**
    * For a still of a shape no ride of the page lays (the storm line's sparks, the holy line's wings, the
    * blight line's puff and spread, the Blight Curse's thread and its return): the scene is shown the shapes
@@ -637,12 +653,9 @@ const effectsDev = {
       if (stage) {
         const [, length = 0, deg = 0] = settingNumbers(stage);
         const half = (deg * Math.PI) / 360;
-        let dir = 0, most = -1;
-        for (let i = 0; i < 72; i++) {
-          const d = (i * Math.PI) / 36;
-          const n = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0 && Math.hypot(e.pos.x - at.x, e.pos.y - at.y) <= length && Math.abs(Math.atan2(Math.sin(Math.atan2(e.pos.y - at.y, e.pos.x - at.x) - d), Math.cos(Math.atan2(e.pos.y - at.y, e.pos.x - at.x) - d))) <= half).length;
-          if (most < 0 || (clear ? n < most : n > most)) { most = n; dir = d; }
-        }
+        // BUILD-57 ("THE BREATH FOLLOWS THE PICTURE, RIGHT OR LEFT; no up and down"): aimed as the rules aim it (src/sim/weapons/frame.ts, facingAngle): right or left, as the knight faces
+        const dir = st.rider.facing === 1 ? 0 : Math.PI;
+        void clear;
         lay(what, 'mutation_frost', { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length, dir, halfAngle: half });
       }
       if (what === 'blight') lay(what, 'mutation_blight', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_blight_plague_hide')[1] ?? 0 });

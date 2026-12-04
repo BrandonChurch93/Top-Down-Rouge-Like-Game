@@ -25,6 +25,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { shareOf } from './steel';
+import { listed } from './weapons';
 import frostPlaces from './frost.json';
 import type { FrameBook, SettingsOf } from './steel';
 
@@ -602,8 +603,21 @@ export interface MutationFacts {
   riderBodyL?: number;
 }
 
-/** The share of a one-tick shape's shown life at this picture, or -1 where it is over or cannot be told. */
+/**
+ * The share of a one-tick shape's shown life at this picture, or -1 where it is over or cannot be told.
+ * WHICH SIDE MOVES (the lead, Dec 4, 2026, 11:09 AM MT: "say by a line which side moves"): the painters read the
+ * item, here; the scene only names `keptUntil` on the shapes it keeps. Until it names it, the life is counted as before.
+ */
 function flashT(item: WorldItem, sink: Pick<WorldSink, 'now'>, facts: MutationFacts): number {
+  // A kept shape that names the end of its kept time (kit/REQUESTS.md R94; src/contracts/world.ts, keptUntil): its life is read
+  // from the ITEM, whatever length the scene keeps it for; the last tick it is listed is the whole. A kept time of no length is spent whole.
+  if (item.keptUntil !== undefined && item.endAt !== undefined) {
+    const now = sink.now ?? item.endAt;
+    if (now > item.keptUntil) return -1;
+    const long = item.keptUntil - item.endAt;
+    if (!(long > 0)) return 1;
+    return now > item.endAt ? (now - item.endAt) / long : 0;
+  }
   if (!(facts.flashLifeTicks > 0)) return -1;
   const laid = item.stateSince ?? item.endAt;
   if (laid === undefined) return -1;
@@ -698,7 +712,6 @@ export function pushStreak(book: FrameBook, settings: SettingsOf, pushL: number)
     const f = book(name);
     if (!f || !(f.wL > 0) || !(item.size > 0) || !(pushL > 0)) return;
     const t = clamp01(item.t);
-    if (t >= 1) return;
     const dx = item.x2 - item.x, dy = item.y2 - item.y;
     const far = Math.hypot(dx, dy);
     if (!(far > 0)) return;
@@ -851,7 +864,9 @@ export function flashOf(painter: WorldPainter, facts: MutationFacts): WorldPaint
 export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, facts: MutationFacts): { look: string; painter: WorldPainter }[] {
   const trail = of.trail(settings);
   const pulse = pulseOf(of.wave(settings), facts), streak = of.streak ? pushOf(of.streak(settings), facts) : null;
-  return [
+  // every line is LISTED (WorldPainter.dimInMark; the manager's BUILD-56: "Inside a danger mark and round a drawn enemy shot the field effects of a mutation
+  // line draw at effect_in_mark_alpha 0.40, and the mark itself is never dimmed"): the scene's sink holds their pictures down there, nothing here does
+  const lines: { look: string; painter: WorldPainter }[] = [
     { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') trail(item, sink); } },
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
     { look: MUTATION_STEEL, painter: streak ? (item, sink): void => { if (item.shape === 'capsule') streak(item, sink); else pulse(item, sink); } : pulse },
@@ -859,4 +874,5 @@ export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, f
     { look: MUTATION_HOLY, painter: wingsOf(of.wing(settings), facts) },
     { look: MUTATION_BLIGHT, painter: flashOf(of.puff(settings), facts) },
   ];
+  return lines.map((l) => ({ look: l.look, painter: listed(l.painter) }));
 }

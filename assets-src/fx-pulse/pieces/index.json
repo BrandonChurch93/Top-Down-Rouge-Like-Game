@@ -6,11 +6,12 @@
     "haze": 8,
     "piece": 0.8,
     "wedgeDeg": 27.0,
-    "endDeg": 10.0
+    "endDeg": 10.0,
+    "taperDeg": 16.0
   },
   "crescents": 4,
-  "firstMiddleDeg": 45.0,
-  "keptOfThePaint": 0.7824,
+  "firstMiddleDeg": 47.0,
+  "keptOfThePaint": 0.7328,
   "canvas": 884,
   "anchor": [
     442,
@@ -28,15 +29,15 @@
         442
       ],
       "box": [
-        516,
-        522,
-        850,
-        821
+        523,
+        544,
+        818,
+        819
       ],
-      "painted": 43533,
-      "farthestPx": 437.03,
-      "nearestPx": 282.86,
-      "sha256": "622e398505d0ae8fe74ee40cdee8983e817d9f2748a92065c64e76aa1d1c3e70"
+      "painted": 39723,
+      "farthestPx": 436.61,
+      "nearestPx": 283.6,
+      "sha256": "3406839c4d8865634c8ebf2a8c3a3275f30a81d1fe79c56d905b317d947128ef"
     },
     "crescent-2": {
       "file": "pieces/crescent-2.png",
@@ -45,15 +46,15 @@
         442
       ],
       "box": [
-        36,
-        514,
-        370,
-        838
+        53,
+        518,
+        342,
+        816
       ],
-      "painted": 49026,
+      "painted": 44641,
       "farthestPx": 439.8,
-      "nearestPx": 262.05,
-      "sha256": "0f95a7d6e6a8dee01f80266ad5a053cd57e9111441c6f6ee945342f90d772291"
+      "nearestPx": 265.01,
+      "sha256": "7a3d43e29bb7f344ecdba00b9ac173a394a34dc708c18b0eb3728154acac7d5b"
     },
     "crescent-3": {
       "file": "pieces/crescent-3.png",
@@ -62,15 +63,15 @@
         442
       ],
       "box": [
-        44,
-        63,
-        370,
-        359
+        67,
+        64,
+        361,
+        341
       ],
-      "painted": 39376,
-      "farthestPx": 436.84,
-      "nearestPx": 288.62,
-      "sha256": "3670eec7948f62e7c1e8bfd7fa679ce23ac5d224d53efa3ad314b6321e286959"
+      "painted": 36039,
+      "farthestPx": 434.84,
+      "nearestPx": 288.96,
+      "sha256": "e95c2626f8413125445e9996595de232cff2d3c2410f4127f0723321038cec4a"
     },
     "crescent-4": {
       "file": "pieces/crescent-4.png",
@@ -79,15 +80,15 @@
         442
       ],
       "box": [
-        519,
-        58,
-        825,
-        374
+        541,
+        71,
+        824,
+        366
       ],
-      "painted": 41384,
+      "painted": 38676,
       "farthestPx": 427.18,
-      "nearestPx": 277.26,
-      "sha256": "32de43320f0ef61da9062a54f8759516224d684530c35128727f618aee6c9156"
+      "nearestPx": 282.44,
+      "sha256": "7c3f8efd03b009262808c598c39661500c71e3d187989f45529a18ad748155f2"
     },
     "streak": {
       "file": "pieces/streak.png",
@@ -106,24 +107,24 @@
   },
   "wedgesDeg": [
     [
-      76.25,
-      27.5
+      77.0,
+      30.0
     ],
     [
-      166.25,
-      27.5
+      167.5,
+      29.25
     ],
     [
-      256.25,
-      27.5
+      256.75,
+      29.75
     ],
     [
-      346.25,
-      27.5
+      347.5,
+      29.25
     ]
   ],
-  "leastWedgeDeg": 27.5,
-  "nearestPaintOfRadius": 0.5957,
+  "leastWedgeDeg": 29.25,
+  "nearestPaintOfRadius": 0.6024,
   "blueOverRed": {
     "take": 44.39,
     "pieces": 22.21

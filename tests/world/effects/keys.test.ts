@@ -446,7 +446,7 @@ describe('the steel line\'s streaks by a pushed body, from take 2\'s bundle', ()
     const painter = pushStreak(book, bright, push);
     const f = book(`${PULSE_PART}/streak`)!;
     for (const [bx, by, r] of [[2.2, 2.9, 0.3], [-0.5, 2, 0.25], [1, -1, 0.9], [0.2, 2.6, 0.12]] as const) {
-      for (const t of SHARES.filter((x) => x < 1)) {
+      for (const t of SHARES) {
         const laid = run(painter, pushed(t, { x2: bx, y2: by, size: r }));
         expect(laid.length).toBe(1);
         const p = laid[0]!;
@@ -467,11 +467,11 @@ describe('the steel line\'s streaks by a pushed body, from take 2\'s bundle', ()
     expect(0 < PULSE.streakNear && PULSE.streakNear <= 1).toBe(true);
     expect(0 < PULSE.streakTall && PULSE.streakTall <= 1).toBe(true);
   });
-  it('obeys the slider; nothing at the end of its life, without a body\'s radius, where the body stands on the knight\'s place, without a push, or until the pack carries the key', () => {
+  it('obeys the slider; nothing without a body\'s radius, where the body stands on the knight\'s place, without a push, or until the pack carries the key', () => {
     const full = run(pushStreak(book, bright, push), pushed(0.5)), half = run(pushStreak(book, dim, push), pushed(0.5)), more = run(pushStreak(book, over, push), pushed(0.5));
     expect(half[0]!.alpha).toBeCloseTo(full[0]!.alpha / 2, 12);
     expect(more).toEqual(full);
-    expect(run(pushStreak(book, bright, push), pushed(1))).toEqual([]);
+    expect(run(pushStreak(book, bright, push), pushed(1))[0]!.alpha).toBeCloseTo(1 - PULSE.fade, 12);   // it ends seen, as the crescents do
     expect(run(pushStreak(book, bright, push), pushed(0.5, { size: 0 }))).toEqual([]);
     expect(run(pushStreak(book, bright, push), pushed(0.5, { x2: 1, y2: 2 }))).toEqual([]);
     expect(run(pushStreak(book, bright, 0), pushed(0.5))).toEqual([]);

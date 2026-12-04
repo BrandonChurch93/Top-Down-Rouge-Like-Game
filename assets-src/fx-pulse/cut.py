@@ -12,7 +12,8 @@ Take 2 holds two pieces: four crescents about a middle (left) and a bundle of st
 carries a haze of HAZE of 255 and under all over: it is no paint and is left out.
   crescent-1..4  the left piece made round (each way by its own measure), its colour brought STEEL of the way to
                  white, PARTED: each crescent keeps only its own part of the round, a whole turn over the number
-                 of crescents less WEDGE degrees, its two ends soft over END degrees inside that; where the parts
+                 of crescents less WEDGE degrees, its two ends soft over END degrees inside that and TAPER degrees
+                 shorter on the band's rims than on its middle round (a blade's point, no cut by a ruler); where the parts
                  begin is the turn at which the most paint is kept (found here, said in pieces/index.json). So
                  between every two crescents a wedge of WEDGE degrees holds not one painted pixel: MEASURED below
                  on the pieces as written, all four as one, and asserted. The painter turns all four together
@@ -42,6 +43,7 @@ SIDE = 1024           # px: the side of the square the crescents are made round 
 PIECE = 0.8           # the files are written at this share of that size
 WEDGE = 360.0 / P.CRESCENTS * P.GAP   # degrees: the empty wedge between two crescents (the share of take 1's keys: GAP of each crescent's part of the round)
 END = 10.0            # degrees: a crescent's two ends are soft over this much, inside its part
+TAPER = 16.0          # degrees: a crescent's part is this much shorter at each end on the band's inner and outer rim than on its middle round, so its ends come to a point as a blade's and are not cut along a ruler
 BIN = 0.25            # degrees: the round is told in bins of this for the wedges' measure
 STEP = 1.0            # degrees: the step at which the turn that keeps the most paint is sought
 
@@ -88,11 +90,14 @@ def turn_of(h):
     return np.degrees(np.arctan2(yy - (h - 0.5), xx - (h - 0.5))) % 360, np.hypot(xx - (h - 0.5), yy - (h - 0.5))
 
 
-def window(deg, middle):
-    """How much of a pixel at `deg` a crescent whose part of the round has its middle at `middle` keeps: whole inside, soft over END at its two ends, nothing in the wedges."""
+def window(deg, middle, across=None):
+    """How much of a pixel at `deg` a crescent whose part of the round has its middle at `middle` keeps: whole inside, soft over END at its two ends (a smooth step), nothing in the wedges.
+    `across`: of every pixel, where it stands across the band of paint, 0 on its middle round and 1 on its inner and outer rim: there the part ends TAPER degrees sooner (by the square)."""
     part = 360.0 / P.CRESCENTS
     off = np.abs((deg - middle + 180) % 360 - 180)
-    return np.clip(((part - WEDGE) / 2 - off) / END, 0, 1)
+    less = 0 if across is None else TAPER * np.clip(across, 0, 1) ** 2
+    u = np.clip(((part - WEDGE) / 2 - less - off) / END, 0, 1)
+    return u * u * (3 - 2 * u)
 
 
 def wedges(on, deg):
@@ -119,22 +124,25 @@ def main():
     deg, r = turn_of(half)
     alpha = np.asarray(offer.split()[3]).astype(float)
     part = 360.0 / P.CRESCENTS
+    # the band of paint: from the nearest paint to the farthest, of the round as a whole
+    near = float(r[alpha > SEEN].min())
+    across = np.abs(r - (near + far) / 2) / ((far - near) / 2)
     # where the parts begin: the turn at which the four windows keep the most paint
-    kept = lambda first: sum(float((alpha * window(deg, first + q * part)).sum()) for q in range(P.CRESCENTS))
+    kept = lambda first: sum(float((alpha * window(deg, first + q * part, across)).sum()) for q in range(P.CRESCENTS))
     first = max(np.arange(0, part, STEP), key=kept)
     os.makedirs(os.path.join(HERE, 'pieces'), exist_ok=True)
     for old in os.listdir(os.path.join(HERE, 'pieces')):
         if old.endswith('.png'):
             os.remove(os.path.join(HERE, 'pieces', old))
     index = {'take': TAKE, 'sha256': hashlib.sha256(open(take, 'rb').read()).hexdigest(),
-             'shares': {'steel': P.STEEL, 'haze': HAZE, 'piece': PIECE, 'wedgeDeg': WEDGE, 'endDeg': END}, 'crescents': P.CRESCENTS,
+             'shares': {'steel': P.STEEL, 'haze': HAZE, 'piece': PIECE, 'wedgeDeg': WEDGE, 'endDeg': END, 'taperDeg': TAPER}, 'crescents': P.CRESCENTS,
              'firstMiddleDeg': float(first), 'keptOfThePaint': round(kept(first) / float(alpha.sum()), 4),
              'canvas': 2 * half, 'anchor': [half, half], 'radiusPx': round(far, 2), 'radiusSetting': RADIUS[0], 'radiusAt': RADIUS[1],
              'radiusL': P.setting(RADIUS[0])[RADIUS[1]], 'pieces': {}}
     made = []
     for q in range(P.CRESCENTS):
         a = np.asarray(offer).copy()
-        a[..., 3] = np.floor(a[..., 3] * window(deg, first + q * part))
+        a[..., 3] = np.floor(a[..., 3] * window(deg, first + q * part, across))
         a[a[..., 3] == 0] = 0
         on = a[..., 3] > SEEN
         assert on.any(), q

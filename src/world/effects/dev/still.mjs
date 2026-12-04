@@ -584,6 +584,40 @@ try {
       await w.context.close();
     }
   }
+  // --keys 2250:frost1,2400:frost2,2550:pulse --after 2,5: THE BUILT KEYS IN THE BUILT GAME, one ride a window: at each tick named the page shows the scene
+  // the shape named (dev.ts: pulseHere for `pulse`, flashHere for every other word) and the picture is drawn at each of --after ticks later, as
+  // <out>/keys-<window>-t<tick>-<what>-a<after>.png. --bare: the same ride and the same pictures with NOTHING laid (<...>-bare.png): the still a
+  // sheet's script sets beside the first to prove that they differ and to measure where the paint lies on the DRAWN picture. <out>/keys-<window>[-bare].json says each.
+  if (typeof a.keys === 'string') {
+    const lays = a.keys.split(',').map((x) => { const [t, what] = x.split(':'); return { tick: Number(t), what }; }).sort((x, y) => x.tick - y.tick);
+    const after = (typeof a.after === 'string' ? a.after : '2,5').split(',').map(Number).sort((x, y) => x - y);
+    const bare = a.bare === true || a.bare === 'true';
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const said = [];
+      for (const l of lays) {
+        const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick]);
+        if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${l.tick} was not reached (${got.end})`); break; }
+        const at0 = await w.page.evaluate(() => window.effectsDev.riderNow());
+        let laid = null;
+        if (!bare) laid = l.what === 'pulse'
+          ? { radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), pushed: await w.page.evaluate(() => window.effectsDev.pulsed()) }
+          : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
+        for (const k of after) {
+          await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick + k]);
+          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies() }; });
+          const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}.png`;
+          const bytes = pngBytes(shot.url);
+          writeFileSync(at(file), bytes);
+          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_')), bodies: shot.bodies });
+          console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${l.tick + k}`);
+        }
+      }
+      writeFileSync(at(`${OUT}/keys-${name}${bare ? '-bare' : ''}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, by: bare ? 'nothing laid' : 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen', stills: said }, null, 1) + '\n');
+      await w.context.close();
+    }
+  }
   if (tick > 0) {
     for (const name of names) {
       const w = await open(name);
@@ -676,7 +710,7 @@ try {
           // --flash storm,holy,blight,spread,curse,return: the shapes the page shows the scene at the tick of --pulse in place of the steel line's pulse (dev.ts, flashHere)
           pulsed = flash.length
             ? { tick: pulseAt, laid: await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [flash]), by: 'the dev page, into a copy of the list of shapes: not of a ride' }
-            : { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
+            : { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), pushed: await w.page.evaluate(() => window.effectsDev.pulsed()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage; a capsule of the look by every living body inside the radius (the pick until R114 rides), the bodies not moved' };
         }
         // --rot ground|whole: the rot at every death of the ride, stood in by the page (dev.ts, RotMode): said in the still's facts (`rot`)
         if (typeof a.rot === 'string') await w.page.evaluate(([m]) => window.effectsDev.rot(m), [a.rot]);
