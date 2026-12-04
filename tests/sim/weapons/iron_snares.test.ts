@@ -168,6 +168,30 @@ describe('the Iron Snares: the drop, the arming, the snap', () => {
     expect(slow.until).toBe(armAt(fx) + fx.ctx.ticks(rootS(r) * settingNumber('elite_push_root_share')));
   });
 
+  // The manager's BUILD-53 point 7 (b): under ground nothing new roots a body (game-plan/BALANCE-weapons.md
+  // l.618, "a foe whose hurt circle touches this circle springs the snare"; ENEMIES-behaviours.md l.462,
+  // "Underground, body has no contact and ordinary hits miss"). A body under ground is one not targetable.
+  it('a body that is not targetable springs no snare, though it lies on it for the whole cooldown', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const under = still(fx, behind(fx, 0), 0);
+    under.targetable = false;
+    run(fx, fx.ctx.ticks(cooldown(r)));
+    expect(fx.hits.length).toBe(0);
+    expect(snares(fx).length).toBe(count(r));
+    expect(under.status).toEqual({});
+  });
+
+  it('a snare another foe springs hits, roots and bleeds no body in its snap that is not targetable', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const on = still(fx, behind(fx, 0), 0);
+    const under = still(fx, behind(fx, 0), (trigger + snapL(r)) / 2);
+    under.targetable = false;
+    run(fx, armAt(fx) + fx.ctx.ticks(settingNumber('w_snares_hit_s')) + 1);
+    expect(blows(fx).map((h) => h.enemyId)).toEqual([on.id]);
+    expect(on.status['rootUntil']).toBe(armAt(fx) + fx.ctx.ticks(rootS(r)));
+    expect(under.status).toEqual({});
+  });
+
   it('a snare that nothing springs vanishes when its armed life is over; Duration lengthens it', () => {
     const life = (mult: number): number => {
       const fx = weaponFixture(ID, r.rank, r.form);
@@ -349,6 +373,27 @@ describe('the Iron Snares: the Maw of the Pit', () => {
     expect(near.pos.y).toBeCloseTo(jawAt.y);
     expect(out.pos).toEqual(from[2]);
     expect(boss.pos).toEqual(from[3]);
+  });
+
+  // BUILD-53 point 7 (b), the Maw: its jaws spring on no body under ground, and bite, root and pull none.
+  it('a body that is not targetable springs no jaw; a jaw another foe springs bites, roots and pulls no body that is not targetable', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const lone = jaw(fx, 1);
+    const alone = still(fx, lone.x, lone.y);
+    alone.targetable = false;
+    const at = jaw(fx, 0);
+    const on = still(fx, at.x, at.y);
+    const dir = { x: at.x / planWord('w_snares_ring_L_evolved'), y: at.y / planWord('w_snares_ring_L_evolved') };
+    // Inside the snap of the sprung jaw, and inside its pull farther out: both under ground.
+    const inSnap = still(fx, at.x + dir.x * ((trigger + snapL(r)) / 2), at.y + dir.y * ((trigger + snapL(r)) / 2));
+    const inPull = still(fx, at.x + dir.x * settingNumber('w_snares_pull_L_evolved'), at.y + dir.y * settingNumber('w_snares_pull_L_evolved'));
+    for (const e of [inSnap, inPull]) e.targetable = false;
+    run(fx, armAt(fx) + bites * gapTicks(fx) + pullTicks(fx));
+    expect(blows(fx).length).toBe(bites);
+    expect(blows(fx).every((h) => h.enemyId === on.id)).toBe(true);
+    // The jaw the body under ground lies on waits still: the sprung one alone is gone from the ring.
+    expect(snares(fx).filter((j) => j.sprungAt < 0).length).toBe(count(r) - 1);
+    for (const e of [alone, inSnap, inPull]) expect(e.status).toEqual({});
   });
 
   it('a body pulled into the jaws is bitten by the bites still to come when it is there', () => {
