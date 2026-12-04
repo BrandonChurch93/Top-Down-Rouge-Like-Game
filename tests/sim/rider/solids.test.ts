@@ -3,7 +3,7 @@
 // snagging"; l.251: the hit grace "skips enemy bodies only, never terrain walls, solid props, or Sand
 // Ridges"; l.326: the solids stay when a ring forms). Every expected number is read from the data or
 // computed from it; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, solidGap, solidNormal, solidTouch, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, RiderHit, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
@@ -12,6 +12,10 @@ import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { SHOVE_GOES_ROUND, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const FULL = settingNumber('knight_ride_speed_L_s');

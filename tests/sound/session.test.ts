@@ -1,12 +1,15 @@
 // The count of a sitting of the app (src/sound/session.ts), and that the app's core counts with it: the one
 // edit of src/app/core.ts (SOUND 3). The core is made as tests/app/core.test.ts makes it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { BED_SEEDS } from './ride';
 import { firstRideStart, stepHz } from '../../src/sim/index';
 import { CUES_OF_TODAY, CUE_IDS, SoundCounter, SoundSession, cuesOf, isLoop, linesFrom } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import { referenceSize, referenceWindow } from '../../src/ui/window-rule';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const ref = referenceSize('computer');
 const wide = referenceWindow('wide', { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt });

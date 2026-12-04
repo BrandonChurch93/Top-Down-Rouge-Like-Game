@@ -641,6 +641,8 @@
           "range_L": 3,
           "recovery_s": 0.55,
           "refreshAfter_s": 1.5,
+          "riderCircle_L": 1.25,
+          "seekWithin_L": 3.5,
           "strike_s": 0.18,
           "targets": 6,
           "tell_s": 0.92
@@ -684,6 +686,8 @@
           "linkDuration_s": 3,
           "range_L": 2.4,
           "recovery_s": 0.55,
+          "riderCircle_L": 1.25,
+          "seekWithin_L": 3.5,
           "strike_s": 0.18,
           "targets": 4,
           "tell_s": 0.7,
@@ -857,6 +861,7 @@
       "returnLength_L",
       "returnStrike_s",
       "returnTell_s",
+      "riderCircle_L",
       "ringRadius_L",
       "rise_s",
       "seamBack_L",
@@ -868,6 +873,7 @@
       "secondStripWidth_L",
       "secondTell_s",
       "secondTravel_s",
+      "seekWithin_L",
       "shotDiameter_L",
       "shotReach_L",
       "shotTravel_s",
@@ -4182,6 +4188,642 @@
       }
     ],
     "setting": "boss_times_s"
+  },
+  "cardOverrides": {
+    "byBody": {
+      "enemy_la2_hollowmoon_owl": [
+        "enemy_la2_hollowmoon_owl|S2|owl.drop.obstacle_length_L"
+      ],
+      "enemy_la3_fen_hydra_spawn": [
+        "enemy_la3_fen_hydra_spawn|M3|hydra.fallback.retreat_L",
+        "enemy_la3_fen_hydra_spawn|M4|hydra.wall.first_globs",
+        "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_globs",
+        "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_volley_s"
+      ],
+      "enemy_la4_giant_dune_scorpion": [
+        "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_tell_s",
+        "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_open_s"
+      ],
+      "enemy_la4_great_roc": [
+        "enemy_la4_great_roc|S2|greatroc.roll_len_L",
+        "enemy_la4_great_roc|S2|greatroc.roll_width_L",
+        "enemy_la4_great_roc|S2|greatroc.roll_s",
+        "enemy_la4_great_roc|S3|greatroc.gust_s",
+        "enemy_la4_great_roc|S3|greatroc.gust_len_L",
+        "enemy_la4_great_roc|S3|greatroc.gust_close_L",
+        "enemy_la4_great_roc|S3|greatroc.stall_open_s"
+      ],
+      "enemy_la4_jackal_sun_archer": [
+        "enemy_la4_jackal_sun_archer|M2|sunarcher.flank_range_L",
+        "enemy_la4_jackal_sun_archer|M2|sunarcher.mirror_open_s"
+      ],
+      "enemy_la4_sand_khan_of_the_jackals": [
+        "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_trail_s",
+        "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_window_s",
+        "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_open_s"
+      ],
+      "enemy_la5_crag_wyvern_matriarch": [
+        "enemy_la5_crag_wyvern_matriarch|S3|matriarch.s3_tell_s"
+      ],
+      "enemy_la6_ashen_tithe_rider": [
+        "enemy_la6_ashen_tithe_rider|R1|tithe_rider.r1_patch_life_s"
+      ],
+      "enemy_la7_deaths_head_moth": [
+        "enemy_la7_deaths_head_moth|S2|skylord.block_life_s",
+        "enemy_la7_deaths_head_moth|S2|deathshead.cloud_life_s"
+      ],
+      "enemy_la7_lantern_courtier": [
+        "enemy_la7_lantern_courtier|M2|marksman.burst.line_shape",
+        "enemy_la7_lantern_courtier|M3|marksman.fallback.travel"
+      ],
+      "enemy_la8_arbiter_of_rays": [
+        "enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg",
+        "enemy_la8_arbiter_of_rays|M2|marksman.burst.aim"
+      ],
+      "enemy_la8_gold_seam_titan": [
+        "enemy_la8_gold_seam_titan|B3|breaker.quake.gaps"
+      ],
+      "enemy_la8_seraph_of_the_long_watch": [
+        "enemy_la8_seraph_of_the_long_watch|S1|skylord.swoop.aim",
+        "enemy_la8_seraph_of_the_long_watch|S1|seraph.dive_step_deg",
+        "enemy_la8_seraph_of_the_long_watch|S4|skylord.cross.aim"
+      ],
+      "enemy_la8_smoke_chain_bearer": [
+        "enemy_la8_smoke_chain_bearer|Bo2|bombardier.fuse_roll.return_leg",
+        "enemy_la8_smoke_chain_bearer|Bo2|chainbearer.haul_tell_s",
+        "enemy_la8_smoke_chain_bearer|Bo3|bombardier.powder_ring.orientation"
+      ],
+      "enemy_la8_treasury_chariot": [
+        "enemy_la8_treasury_chariot|R4|runner.fishtail.source"
+      ]
+    },
+    "cell": "Overrides",
+    "noneWord": "none",
+    "order": [
+      "enemy_la2_hollowmoon_owl|S2|owl.drop.obstacle_length_L",
+      "enemy_la3_fen_hydra_spawn|M3|hydra.fallback.retreat_L",
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.first_globs",
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_globs",
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_volley_s",
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_tell_s",
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_open_s",
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.flank_range_L",
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.mirror_open_s",
+      "enemy_la4_great_roc|S2|greatroc.roll_len_L",
+      "enemy_la4_great_roc|S2|greatroc.roll_width_L",
+      "enemy_la4_great_roc|S2|greatroc.roll_s",
+      "enemy_la4_great_roc|S3|greatroc.gust_s",
+      "enemy_la4_great_roc|S3|greatroc.gust_len_L",
+      "enemy_la4_great_roc|S3|greatroc.gust_close_L",
+      "enemy_la4_great_roc|S3|greatroc.stall_open_s",
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_trail_s",
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_window_s",
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_open_s",
+      "enemy_la5_crag_wyvern_matriarch|S3|matriarch.s3_tell_s",
+      "enemy_la6_ashen_tithe_rider|R1|tithe_rider.r1_patch_life_s",
+      "enemy_la7_lantern_courtier|M2|marksman.burst.line_shape",
+      "enemy_la7_lantern_courtier|M3|marksman.fallback.travel",
+      "enemy_la7_deaths_head_moth|S2|skylord.block_life_s",
+      "enemy_la7_deaths_head_moth|S2|deathshead.cloud_life_s",
+      "enemy_la8_gold_seam_titan|B3|breaker.quake.gaps",
+      "enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg",
+      "enemy_la8_arbiter_of_rays|M2|marksman.burst.aim",
+      "enemy_la8_smoke_chain_bearer|Bo2|bombardier.fuse_roll.return_leg",
+      "enemy_la8_smoke_chain_bearer|Bo2|chainbearer.haul_tell_s",
+      "enemy_la8_smoke_chain_bearer|Bo3|bombardier.powder_ring.orientation",
+      "enemy_la8_seraph_of_the_long_watch|S1|skylord.swoop.aim",
+      "enemy_la8_seraph_of_the_long_watch|S1|seraph.dive_step_deg",
+      "enemy_la8_seraph_of_the_long_watch|S4|skylord.cross.aim",
+      "enemy_la8_treasury_chariot|R4|runner.fishtail.source"
+    ],
+    "pairs": {
+      "enemy_la2_hollowmoon_owl|S2|owl.drop.obstacle_length_L": {
+        "attack": "Deadfall Drop",
+        "body": "enemy_la2_hollowmoon_owl",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S2",
+        "land": "LA2",
+        "name": "owl.drop.obstacle_length_L",
+        "shown": "Hollowmoon Owl",
+        "value": {
+          "kind": "number",
+          "raw": "2.0",
+          "value": 2
+        }
+      },
+      "enemy_la3_fen_hydra_spawn|M3|hydra.fallback.retreat_L": {
+        "attack": "Backwater Submerge",
+        "body": "enemy_la3_fen_hydra_spawn",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "M3",
+        "land": "LA3",
+        "name": "hydra.fallback.retreat_L",
+        "shown": "Fen Hydra-Spawn",
+        "value": {
+          "kind": "number",
+          "raw": "4.0",
+          "value": 4
+        }
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.first_globs": {
+        "attack": "Ten-Glob Wall",
+        "body": "enemy_la3_fen_hydra_spawn",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "M4",
+        "land": "LA3",
+        "name": "hydra.wall.first_globs",
+        "shown": "Fen Hydra-Spawn",
+        "value": {
+          "kind": "number",
+          "raw": "4",
+          "value": 4
+        }
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_globs": {
+        "attack": "Ten-Glob Wall",
+        "body": "enemy_la3_fen_hydra_spawn",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "M4",
+        "land": "LA3",
+        "name": "hydra.wall.second_globs",
+        "shown": "Fen Hydra-Spawn",
+        "value": {
+          "kind": "number",
+          "raw": "6",
+          "value": 6
+        }
+      },
+      "enemy_la3_fen_hydra_spawn|M4|hydra.wall.second_volley_s": {
+        "attack": "Ten-Glob Wall",
+        "body": "enemy_la3_fen_hydra_spawn",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "M4",
+        "land": "LA3",
+        "name": "hydra.wall.second_volley_s",
+        "shown": "Fen Hydra-Spawn",
+        "value": {
+          "kind": "number",
+          "raw": "0.2",
+          "value": 0.2
+        }
+      },
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_open_s": {
+        "attack": "Stinger Drop",
+        "body": "enemy_la4_giant_dune_scorpion",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "B2",
+        "land": "LA4",
+        "name": "scorpion.spray_open_s",
+        "shown": "Giant Dune Scorpion",
+        "value": {
+          "kind": "number",
+          "raw": "2.0",
+          "value": 2
+        }
+      },
+      "enemy_la4_giant_dune_scorpion|B2|scorpion.spray_tell_s": {
+        "attack": "Stinger Drop",
+        "body": "enemy_la4_giant_dune_scorpion",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "B2",
+        "land": "LA4",
+        "name": "scorpion.spray_tell_s",
+        "shown": "Giant Dune Scorpion",
+        "value": {
+          "kind": "number",
+          "raw": "0.9",
+          "value": 0.9
+        }
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_len_L": {
+        "attack": "Column Drum Drop",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S2",
+        "land": "LA4",
+        "name": "greatroc.roll_len_L",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "3.0",
+          "value": 3
+        }
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_s": {
+        "attack": "Column Drum Drop",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S2",
+        "land": "LA4",
+        "name": "greatroc.roll_s",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "0.6",
+          "value": 0.6
+        }
+      },
+      "enemy_la4_great_roc|S2|greatroc.roll_width_L": {
+        "attack": "Column Drum Drop",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S2",
+        "land": "LA4",
+        "name": "greatroc.roll_width_L",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "1.0",
+          "value": 1
+        }
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_close_L": {
+        "attack": "Desert Eyrie Cry",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S3",
+        "land": "LA4",
+        "name": "greatroc.gust_close_L",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "1.8",
+          "value": 1.8
+        }
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_len_L": {
+        "attack": "Desert Eyrie Cry",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S3",
+        "land": "LA4",
+        "name": "greatroc.gust_len_L",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "4.0",
+          "value": 4
+        }
+      },
+      "enemy_la4_great_roc|S3|greatroc.gust_s": {
+        "attack": "Desert Eyrie Cry",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S3",
+        "land": "LA4",
+        "name": "greatroc.gust_s",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "1.2",
+          "value": 1.2
+        }
+      },
+      "enemy_la4_great_roc|S3|greatroc.stall_open_s": {
+        "attack": "Desert Eyrie Cry",
+        "body": "enemy_la4_great_roc",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S3",
+        "land": "LA4",
+        "name": "greatroc.stall_open_s",
+        "shown": "Great Roc",
+        "value": {
+          "kind": "number",
+          "raw": "2.0",
+          "value": 2
+        }
+      },
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.flank_range_L": {
+        "attack": "Reflected Pursuit",
+        "body": "enemy_la4_jackal_sun_archer",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "M2",
+        "land": "LA4",
+        "name": "sunarcher.flank_range_L",
+        "shown": "Jackal Sun-Archer",
+        "value": {
+          "kind": "number",
+          "raw": "2.5",
+          "value": 2.5
+        }
+      },
+      "enemy_la4_jackal_sun_archer|M2|sunarcher.mirror_open_s": {
+        "attack": "Reflected Pursuit",
+        "body": "enemy_la4_jackal_sun_archer",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "M2",
+        "land": "LA4",
+        "name": "sunarcher.mirror_open_s",
+        "shown": "Jackal Sun-Archer",
+        "value": {
+          "kind": "number",
+          "raw": "2.0",
+          "value": 2
+        }
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_open_s": {
+        "attack": "Outrider Summons",
+        "body": "enemy_la4_sand_khan_of_the_jackals",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "W1",
+        "land": "LA4",
+        "name": "sandkhan.fork_open_s",
+        "shown": "Sand-Khan of the Jackals",
+        "value": {
+          "kind": "number",
+          "raw": "2.0",
+          "value": 2
+        }
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_trail_s": {
+        "attack": "Outrider Summons",
+        "body": "enemy_la4_sand_khan_of_the_jackals",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "W1",
+        "land": "LA4",
+        "name": "sandkhan.fork_trail_s",
+        "shown": "Sand-Khan of the Jackals",
+        "value": {
+          "kind": "number",
+          "raw": "1.6",
+          "value": 1.6
+        }
+      },
+      "enemy_la4_sand_khan_of_the_jackals|W1|sandkhan.fork_window_s": {
+        "attack": "Outrider Summons",
+        "body": "enemy_la4_sand_khan_of_the_jackals",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "W1",
+        "land": "LA4",
+        "name": "sandkhan.fork_window_s",
+        "shown": "Sand-Khan of the Jackals",
+        "value": {
+          "kind": "number",
+          "raw": "4.0",
+          "value": 4
+        }
+      },
+      "enemy_la5_crag_wyvern_matriarch|S3|matriarch.s3_tell_s": {
+        "attack": "Glacial Breath and Call",
+        "body": "enemy_la5_crag_wyvern_matriarch",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S3",
+        "land": "LA5",
+        "name": "matriarch.s3_tell_s",
+        "shown": "Crag Wyvern Matriarch",
+        "value": {
+          "kind": "number",
+          "raw": "1.0",
+          "value": 1
+        }
+      },
+      "enemy_la6_ashen_tithe_rider|R1|tithe_rider.r1_patch_life_s": {
+        "attack": "Molten Tithe Spill",
+        "body": "enemy_la6_ashen_tithe_rider",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "R1",
+        "land": "LA6",
+        "name": "tithe_rider.r1_patch_life_s",
+        "shown": "Ashen Tithe-Rider",
+        "value": {
+          "kind": "number",
+          "raw": "3.0",
+          "value": 3
+        }
+      },
+      "enemy_la7_deaths_head_moth|S2|deathshead.cloud_life_s": {
+        "attack": "Dust Ball (Block Drop)",
+        "body": "enemy_la7_deaths_head_moth",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S2",
+        "land": "LA7",
+        "name": "deathshead.cloud_life_s",
+        "shown": "Death's-Head Moth",
+        "value": {
+          "kind": "number",
+          "raw": "3.0",
+          "value": 3
+        }
+      },
+      "enemy_la7_deaths_head_moth|S2|skylord.block_life_s": {
+        "attack": "Dust Ball (Block Drop)",
+        "body": "enemy_la7_deaths_head_moth",
+        "inPlaceOfSetting": true,
+        "isSetting": true,
+        "kitCard": "S2",
+        "land": "LA7",
+        "name": "skylord.block_life_s",
+        "shown": "Death's-Head Moth",
+        "value": {
+          "kind": "number",
+          "raw": "0",
+          "value": 0
+        }
+      },
+      "enemy_la7_lantern_courtier|M2|marksman.burst.line_shape": {
+        "attack": "Lure Bolts (Tracking Burst)",
+        "body": "enemy_la7_lantern_courtier",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "M2",
+        "land": "LA7",
+        "name": "marksman.burst.line_shape",
+        "shown": "Lantern Courtier",
+        "value": {
+          "kind": "word",
+          "raw": "arc",
+          "value": "arc"
+        }
+      },
+      "enemy_la7_lantern_courtier|M3|marksman.fallback.travel": {
+        "attack": "Fall Back (through the vine arch)",
+        "body": "enemy_la7_lantern_courtier",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "M3",
+        "land": "LA7",
+        "name": "marksman.fallback.travel",
+        "shown": "Lantern Courtier",
+        "value": {
+          "kind": "word",
+          "raw": "through the arches",
+          "value": "through the arches"
+        }
+      },
+      "enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg": {
+        "attack": "Fan of Bearings (Fan Volley)",
+        "body": "enemy_la8_arbiter_of_rays",
+        "inPlaceOfSetting": true,
+        "isSetting": true,
+        "kitCard": "M1",
+        "land": "LA8",
+        "name": "marksman.fan.angle_deg",
+        "shown": "Arbiter of Rays",
+        "value": {
+          "kind": "number",
+          "raw": "180",
+          "value": 180
+        }
+      },
+      "enemy_la8_arbiter_of_rays|M2|marksman.burst.aim": {
+        "attack": "Bearing Shots (Tracking Burst)",
+        "body": "enemy_la8_arbiter_of_rays",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "M2",
+        "land": "LA8",
+        "name": "marksman.burst.aim",
+        "shown": "Arbiter of Rays",
+        "value": {
+          "kind": "word",
+          "raw": "nearest compass bearing",
+          "value": "nearest compass bearing"
+        }
+      },
+      "enemy_la8_gold_seam_titan|B3|breaker.quake.gaps": {
+        "attack": "Quake Stomp (Four Gaps)",
+        "body": "enemy_la8_gold_seam_titan",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "B3",
+        "land": "LA8",
+        "name": "breaker.quake.gaps",
+        "shown": "Gold-Seam Titan",
+        "value": {
+          "kind": "word",
+          "raw": "four",
+          "value": "four"
+        }
+      },
+      "enemy_la8_seraph_of_the_long_watch|S1|seraph.dive_step_deg": {
+        "attack": "Clockwise Dive (Swoop)",
+        "body": "enemy_la8_seraph_of_the_long_watch",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "S1",
+        "land": "LA8",
+        "name": "seraph.dive_step_deg",
+        "shown": "Seraph of the Long Watch",
+        "value": {
+          "kind": "number",
+          "raw": "45",
+          "value": 45
+        }
+      },
+      "enemy_la8_seraph_of_the_long_watch|S1|skylord.swoop.aim": {
+        "attack": "Clockwise Dive (Swoop)",
+        "body": "enemy_la8_seraph_of_the_long_watch",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "S1",
+        "land": "LA8",
+        "name": "skylord.swoop.aim",
+        "shown": "Seraph of the Long Watch",
+        "value": {
+          "kind": "word",
+          "raw": "the next clockwise diameter",
+          "value": "the next clockwise diameter"
+        }
+      },
+      "enemy_la8_seraph_of_the_long_watch|S4|skylord.cross.aim": {
+        "attack": "Cross Dive (stronger form)",
+        "body": "enemy_la8_seraph_of_the_long_watch",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "S4",
+        "land": "LA8",
+        "name": "skylord.cross.aim",
+        "shown": "Seraph of the Long Watch",
+        "value": {
+          "kind": "word",
+          "raw": "the next clockwise diameter and the one 90 degrees on",
+          "value": "the next clockwise diameter and the one 90 degrees on"
+        }
+      },
+      "enemy_la8_smoke_chain_bearer|Bo2|bombardier.fuse_roll.return_leg": {
+        "attack": "Censer Bowl (Fuse Roll)",
+        "body": "enemy_la8_smoke_chain_bearer",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "Bo2",
+        "land": "LA8",
+        "name": "bombardier.fuse_roll.return_leg",
+        "shown": "Smoke-Chain Bearer",
+        "value": {
+          "kind": "word",
+          "raw": "haul-back",
+          "value": "haul-back"
+        }
+      },
+      "enemy_la8_smoke_chain_bearer|Bo2|chainbearer.haul_tell_s": {
+        "attack": "Censer Bowl (Fuse Roll)",
+        "body": "enemy_la8_smoke_chain_bearer",
+        "inPlaceOfSetting": false,
+        "isSetting": true,
+        "kitCard": "Bo2",
+        "land": "LA8",
+        "name": "chainbearer.haul_tell_s",
+        "shown": "Smoke-Chain Bearer",
+        "value": {
+          "kind": "number",
+          "raw": "0.9 s",
+          "unitInValue": "s",
+          "value": 0.9
+        }
+      },
+      "enemy_la8_smoke_chain_bearer|Bo3|bombardier.powder_ring.orientation": {
+        "attack": "Lattice (Powder Ring)",
+        "body": "enemy_la8_smoke_chain_bearer",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "Bo3",
+        "land": "LA8",
+        "name": "bombardier.powder_ring.orientation",
+        "shown": "Smoke-Chain Bearer",
+        "value": {
+          "kind": "word",
+          "raw": "compass",
+          "value": "compass"
+        }
+      },
+      "enemy_la8_treasury_chariot|R4|runner.fishtail.source": {
+        "attack": "Coffer Flare (stronger form)",
+        "body": "enemy_la8_treasury_chariot",
+        "inPlaceOfSetting": false,
+        "isSetting": false,
+        "kitCard": "R4",
+        "land": "LA8",
+        "name": "runner.fishtail.source",
+        "shown": "Treasury Chariot",
+        "value": {
+          "kind": "word",
+          "raw": "chest light",
+          "value": "chest light"
+        }
+      }
+    }
   },
   "cardWeights": {
     "inBrackets": {
@@ -11136,6 +11778,24 @@
       }
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
+  },
+  "roleCaps": {
+    "capstoneBlockRoles": 4,
+    "capstoneLevels": {
+      "from": 8,
+      "to": 10
+    },
+    "eventKinds": [
+      "event-only flock",
+      "fleeing loot target"
+    ],
+    "eventRolePlaces": 1,
+    "lessonRegularRoles": 2,
+    "ordinaryBlockRoles": 3,
+    "words": {
+      "caps": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10.",
+      "event": "An event-only flock or fleeing loot target takes one role place while active."
+    }
   },
   "rosterChildren": {
     "bodies": {
