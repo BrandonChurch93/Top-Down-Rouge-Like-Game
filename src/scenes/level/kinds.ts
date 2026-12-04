@@ -824,6 +824,12 @@ export const RING_REVIVE = 'revive';
 export const RING_REVIVE_FLOOR = 'reviveFloor';
 export type RingLook = (typeof RING_LOOK_WORDS)[number];
 /**
+ * The rings of a take: a gem's and a pickup's (the event `pickupCollected`). They are listed under the knight
+ * and over every enemy and its marks; every other ring stays among the scene's marks, over him (the lead's
+ * ruling of Dec 4, 2026, 2:15 AM MT, model.ts, list).
+ */
+export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
+/**
  * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
  * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
  * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
