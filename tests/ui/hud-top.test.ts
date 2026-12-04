@@ -72,7 +72,9 @@ describe('the top HUD strip', () => {
       const laid = layoutWindow(win);
       expect(want.hudTop).toBe((stripBottomPx(bossBarFile(laid, BASE), laid, ['row', 'boss']) / laid.heightPx) * want.h);
       expect(want.hudTop).toBeGreaterThan((hudRowShare(laid, BASE)) * want.h);
-      expect(core.state()!.view.base).toEqual({ w: want.w, h: want.h, hudTop: want.hudTop });
+      // The strip stands in the base as sent; the HUD's parts over the field stand beside it (tests/ui/hud-over.test.ts).
+      const { hudOver: _over, ...base } = core.state()!.view.base;
+      expect(base).toEqual({ w: want.w, h: want.h, hudTop: want.hudTop });
       // Another window: the input view carries its strip, in thousandths of L.
       const other = windowOf(WINDOWS.find((n) => n !== name)!);
       core.setWindow(other);
