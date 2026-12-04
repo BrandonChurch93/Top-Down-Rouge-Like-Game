@@ -60,6 +60,8 @@ base	assets/items/thunder_bell.webp	317	383	485644	0
 base	assets/items/unbroken_charge.webp	432	432	746496	0
 LA1	assets/la1/la1-0.webp	4096	4056	66453504	0
 LA1	assets/la1/la1-1.webp	1094	1094	4787344	0
+base	assets/ui/kit/art.defeat.knight.png	410	141	231240	0
+base	assets/ui/kit/art.defeat.knight.sword.png	410	194	318160	0
 base	assets/ui/kit/badge.gold.png	652	72	187776	0
 menus	assets/ui/kit/badge.iron.png	583	72	167904	37818
 base	assets/ui/kit/banner.danger.png	715	153	437580	0
@@ -234,7 +236,7 @@ base	assets/ui/kit/tooltip.webp	759	314	953304	0
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	175 files	139.1 MB
+# sum	base	177 files	139.6 MB
 # sum	menus	54 files	27.1 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
@@ -245,4 +247,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	54 files	7.1 MB
-# peak	the base, the kept bytes of the menus' files and LA1	217.4 MB	of 300 MB
+# peak	the base, the kept bytes of the menus' files and LA1	217.9 MB	of 300 MB
