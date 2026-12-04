@@ -154,8 +154,12 @@ export interface BombardierSeams extends BeatSeams {
    * a tick with no answer. It is laid by for good by the frame alone, at the fight's end. The loop stays the
    * first body's: which of the two throws is the signature's to say (`from`, `rings`). A blast that catches
    * it: `blasted`, with its id.
+   * `run`: on that tick it goes at Run in the place of Walk (l.77 "both wardens break into a heavy clanking
+   * jog outward at Run speed"). `open`: on that tick it stands open (the frame's word `ai.open`) and stands
+   * still, as in a blast's stand, with no seconds of its own (l.76, l.77 "2.0 s open for both wardens": the
+   * kit's opening is the first body's, and the signature says it of the second tick for tick).
    */
-  twin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { name: string; at: Vec; radiusL: number } | null;
+  twin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { name: string; at: Vec; radiusL: number; run?: true; open?: true } | null;
   /**
    * Asked on every tick but those of the walk in, an opening and a beat. An answer breaks off what it does:
    * rings not yet burst and a keg not yet rolling are cleared, what strikes finishes (l.160), it stands open
@@ -570,7 +574,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const kept = bombardierOwn(fight).twin!;
     const tick = state.clock.tick;
     if (!shared) share(fight, body, kit);
-    if (tick < kept.openUntil) return;
+    // Open already: by a blast's stand, or by the signature's word as the last tick wrote it.
+    if (tick < kept.openUntil || part.ai[OPEN_WORD] === true) return;
     const openS = seamsFor(state)?.blasted?.(state, ctx, fight, body, { ...blast, caught: part.id })?.openS ?? kit.stunS;
     if (openS === null) return;
     kept.openUntil = tick + ctx.ticks(openS);
@@ -579,7 +584,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
 
   /**
    * One tick of the second body: laid with the first answer of `twin`, then walked to the place of each
-   * answer at Walk (its own slow on its stride, as the first body's), standing while it stands open.
+   * answer at Walk, or at Run where the answer says so (its own slow on its stride, as the first body's),
+   * standing while it stands open: by a blast's stand, or on a tick the answer says `open`.
    * A Freeze on it holds its walk, and its opening is longer by the hold (LR67; ENEMIES-bosses.md l.161: the
    * rule of role.ts `held`, on the second body, which neither tells nor strikes by the role's hand).
    */
@@ -599,7 +605,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const kept = own.twin!;
     const frozen = tick < part.stunUntil;
     if (frozen && tick < kept.openUntil) kept.openUntil += 1;
-    const open = tick < kept.openUntil;
+    const open = tick < kept.openUntil || spec?.open === true;
     part.ai[OPEN_WORD] = open;
     const second = part;
     stepBody(ctx, second, () => {
@@ -609,7 +615,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       if (open || frozen) return;
       const ring = fight.ring!;
       const footing = footingOf(state);
-      const stride = ((own.pace ?? kitFor(state, ctx).walkLs) * second.slowMult) / ctx.data.stepHz;
+      const kit = kitFor(state, ctx);
+      const stride = ((own.pace ?? (spec.run === true ? kit.runLs : kit.walkLs)) * second.slowMult) / ctx.data.stepHz;
       rideToward(footing, ring, second, spec.at, Math.min(stride, dist(second.pos, spec.at)), kept.round);
       holdOnGround(footing, ring, second);
     });
