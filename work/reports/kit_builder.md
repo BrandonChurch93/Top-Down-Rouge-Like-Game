@@ -20,7 +20,21 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
   - the sideways phone, `judged/la1-1-none-seed-20261202-phone-sideways.json`, step 21344: NOT SEEN. 0 of 7,607 px. The figure 1233.
 - WHAT THIS IS NOT: one step a window is no search of the whole fight. That a figure is not under the interface at these four steps does not say it never is.
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
-- NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word.
+- NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
+
+## KIT 17: plate.row names no band; the seal's path is the row seal; the three old sheets out (10:09 to 10:11 PM MT, Dec 3, 2026)
+
+The lead's ruling of 6:48 PM MT (plate.row) and his word of 10:10 PM MT (the three old sheets out in this same rev; no remake now).
+
+- RED first (the rev before this one): `tests/world/kit/ui_kit.bands.test.ts` (plate.row's row carries no band; `frameIn` on it gives null) and `tests/world/kit/ui_kit.test.ts` (every icon a layout names is held; a path into the record's part pictures is read as its part). MEASURED: 4 failed, 80 passed of 84 in tests/world/kit; tsc 1 error (no `iconName`).
+- THE CURE: `assets-src/ui-kit/bands/make.py` `RULED_NONE` (names and words, no number) and `bands.json`; `pipeline/art/ui_kit.mjs` `iconName`, read in the asking (both walks) and in the hold. MEASURED: the bands 16 frames, 7 read, 9 not read, 8 of them name no band; the kit 188 parts, 6 by code, 0 lacking (was 1: `references/kit/parts/redraw/seal.seal.png` of main_menu), `--check` whole; the register's plate.row holds no `band_pt`; quick list 14 files, 160 passed; tsc 0.
+- NOT TOUCHED: the record's own row of plate.row; panel.frame's band (as drawn); src/ui (the screens').
+- THE THREE OLD SHEETS of `replays/la1-1-all-seed-0`, a computer's ride, whose iPad and phone panels claimed a window they were not made in, are out of `assets-src/ui-kit/proof/` in this rev. They have NO rows in ASSETS.md (a proof sheet made by code has none there; a row of a file that is not in the tree is a fault of `npm run marks`), so each is said here, with the commit that held it:
+  - `Dusk Knight - kit field in a run, an elite Boar Raider at step 12116, painted beside the stand-in in the four windows - 2846x2580.webp`: added in 0751a5a2, last held at 5678debf.
+  - `Dusk Knight - kit field in a run, an elite Gargoyle Hound at step 24350, painted beside the stand-in in the four windows - 2884x2580.webp`: added in 0751a5a2, last held at 5678debf.
+  - `Dusk Knight - kit field in a run, the Siege-Breaker Ogre at step 38794, painted beside the stand-in in the four windows - 2340x2580.webp`: added in 0751a5a2, last held at 5678debf.
+  - (The Giant's at step 19264: added in 0751a5a2, last held at 2c040cc4.) The sheet of step 34882 stays: it is the wide window in the wide window's own judged ride.
+- NO REMAKE of the three (the lead: only if the judged list's rows ask for the other bodies).
 
 ## The Defeat working sheet as a JPEG under 3 MB (10:07 PM MT, Dec 3, 2026)
 

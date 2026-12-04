@@ -334,12 +334,35 @@ export function faceOf(bytes) {
 }
 
 /**
+ * The kit's name of an icon. A layout names an icon by "a part id `icon.<name>` or a picture path" (research/
+ * round7/compose/SCHEMA.md l.121). Nothing of references/ ships, and the kit is asked by a part's name: a path
+ * into the record's part pictures (KIT_FILES) is read as the part whose name leads the file's name
+ * (`.../redraw/seal.seal.png`: the piece `seal` of the part `seal`), the longest such name of the plan's part
+ * list (BUILT_LIST, `parts[].id`). Any other word, and a path that leads with no part of the list, is the name
+ * as it stands (the lead's ruling of Dec 3, 2026, 6:48 PM MT: "the kit's own list reads the path of the seal's
+ * file as the row seal"; before it the path stood under LACKING while the part it names was laid).
+ * @param {string} icon @param {Set<string>} ids the ids of the plan's part list
+ */
+export function iconName(icon, ids) {
+  if (!icon.startsWith(KIT_FILES)) return icon;
+  const words = icon.slice(icon.lastIndexOf('/') + 1).split('.').slice(0, -1);
+  for (let n = words.length; n > 0; n--) {
+    const id = words.slice(0, n).join('.');
+    if (ids.has(id)) return id;
+  }
+  return icon;
+}
+
+/**
  * What the kit's screens name: every `part` with the states it is asked in, and every `icon`, with the
  * screens that ask it. Every family and Text size of every moment is read.
  * @returns {Map<string, { name: string, what: 'part' | 'icon', states: string[], screens: string[] }>}
  */
 export function asksOf(root = ROOT) {
   const asks = new Map();
+  const ids = new Set((readJson(join(root, BUILT_LIST)).parts ?? []).map((one) => one.id));
+  /** An icon as the kit names it: a part's own picture named by its path is that part, asked as a part. */
+  const icon = (e, screen) => { const name = iconName(e.icon, ids); add(name, name === e.icon ? 'icon' : 'part', undefined, screen); };
   const add = (name, what, state, screen) => {
     const a = asks.get(name) ?? { name, what, states: [], screens: [] };
     if (state !== undefined && !a.states.includes(state)) a.states.push(state);
@@ -352,7 +375,7 @@ export function asksOf(root = ROOT) {
       const walk = (e) => {
         if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
-        if (typeof e.icon === 'string') add(e.icon, 'icon', undefined, screen);
+        if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
       };
       for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
@@ -381,7 +404,7 @@ export function asksOf(root = ROOT) {
       const walk = (e) => {
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
-        if (typeof e.icon === 'string') add(e.icon, 'icon', undefined, screen);
+        if (typeof e.icon === 'string') icon(e, screen);
         for (const c of e.children ?? []) walk(c);
       };
       for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
@@ -564,6 +587,8 @@ export function holdsOf(root, parts) {
   }
   const askedBy = new Map();
   const inRun = new Set();
+  /** The names an icon's path may lead with here: the laid parts (a part not laid holds no picture). */
+  const ids = new Set(Object.keys(parts));
   const folders = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   for (const screen of folders) {
     if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`the layouts' folder ${screen} is a screen of neither half of the data`); continue; }
@@ -578,7 +603,8 @@ export function holdsOf(root, parts) {
       const walk = (e) => {
         // A placeholder that stands for a part (STOOD_FOR) holds that part's picture where it stands, as the part will.
         const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name) ? STOOD_FOR[e.name] : e.part;
-        for (const [name, state] of [[stood, e.state], [e.icon, undefined]]) {
+        // An icon named by a path into the record's part pictures holds that part's picture (iconName), as asksOf reads it.
+        for (const [name, state] of [[stood, e.state], [typeof e.icon === 'string' ? iconName(e.icon, ids) : undefined, undefined]]) {
           if (typeof name !== 'string' || !parts[name]) continue;
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
