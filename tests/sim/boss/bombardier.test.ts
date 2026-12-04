@@ -1676,6 +1676,34 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(asked).toEqual(['lob', 'roll', 'ring']);
   });
 
+  it('ended (DOOR A7): the signature is told of a Rise again and of the fight\'s end, each once and apart, with the role\'s own body, after the role has cleared what is its own; nothing is told while the fight goes on', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    const heard: { why: string; on: number; body: number; phase: string; live: number }[] = [];
+    seams.ended = (state, _c, fight, body, why) => {
+      heard.push({ why, on: state.clock.tick, body: body.id, phase: own(f).phase, live: state.hazards.filter((h) => h.ownerId === fight.enemyId && h.phase !== 'spent').length });
+    };
+    untilPhase(f, 'tell', 'lob');
+    ticks(f, 2);
+    expect(heard).toEqual([]);
+    expect(f.state.hazards.filter((h) => h.ownerId === f.body.id && h.phase !== 'spent').length).toBeGreaterThan(0);
+    // A Rise again: told once, on that tick, the role's marks spent and its rest begun.
+    f.role.rest(f.state, f.ctx, f.fight, f.body, T.life);
+    expect(heard).toEqual([{ why: 'rose', on: f.state.clock.tick, body: f.body.id, phase: 'rest', live: 0 }]);
+    ticks(f, 2);
+    expect(heard).toHaveLength(1);
+    // The fight's end: told once, apart.
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    expect(heard.map((h) => h.why)).toEqual(['rose', 'died']);
+    expect(heard[1]).toMatchObject({ on: f.state.clock.tick, body: f.body.id });
+    // With no such seam a death is nothing to the role.
+    const plain = fixture(false, {});
+    untilPhase(plain, 'tell', 'lob');
+    const before = JSON.stringify(plain.fight.own);
+    plain.role.died?.(plain.state, plain.ctx, plain.fight, plain.body);
+    expect(JSON.stringify(plain.fight.own)).toBe(before);
+  });
+
   it('a beat that calls helpers gets none past its cap: the Bombardier\'s cap is the data\'s', () => {
     const seams: BombardierSeams = {};
     const f = fixture(false, seams);
