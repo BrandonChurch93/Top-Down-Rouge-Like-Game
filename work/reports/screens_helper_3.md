@@ -2,6 +2,21 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## MAIN fc03d98d (T34 LANDED) AND THE SCREENS' REV B 0d2ba88c MERGED; O769 ANSWERED (Dec 3, 2026, 5:24 PM MT)
+
+No file of mine changed, so no rev is mailed (the lead, 7:30 AM MT). Merges 216486871 (origin/main fc03d98d, no
+conflict) and 2b93beae4 (origin/agent/screens 0d2ba88c, no conflict; it held my 72a60d68e already).
+
+- MEASURED quick list on 2b93beae4, 5:20:15 to 5:23:14 PM MT, niced: tsc --noEmit no output; 147 files passed, 0
+  failed; 1,659 tests: 1,657 passed, 0 failed, 2 skipped; build 0 (3,338 files, 93,666,185 bytes); hostcheck PASS.
+  NOT RUN on this sha: a whole `npm test` (the last whole run is on t34 5e001e6fa + 72a60d68e, the section below).
+- O769 (the mapper, 4:39 PM MT: tests/ui/paint-clip.test.ts names no time limit). MEASURED by `git show`: the file
+  on main fc03d98d names none; on agent/screens 0d2ba88c its long test ends `patience('paintClipMask')` (my
+  2d517482a, 2:33 PM MT; the row 3,862 ms, the limit 8 times it). It reaches main with the screens' rev B in t35.
+- LAID NOTHING for the manager's reading of E (the lead, 4:24 PM MT: nothing until the manager answers).
+- WAITING: DV27 34cbaffb on main (in t35) for the swap of src/ui/line-break.ts and tests/ui/line-break.test.ts to
+  `views.lineBreakRules`; the kit's `band_pt` on main; the screens agent's MOUNT WON rev.
+
 ## THE KEPT BYTES OF THE KIT'S LOADER (O732); THE PANEL GROWS; THE BAND AS DRAWN; G'S fe2f4d80 MERGED (Dec 3, 2026, 4:20 PM MT)
 
 Heads: `agent/screens-3` code on 72a60d68e (the look tool) <- 74d5133fe (merge of origin/agent/screens fe2f4d80,
