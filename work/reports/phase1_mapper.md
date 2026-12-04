@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 24: the fetch of 5:03 PM MT, 10 reports (Dec 3, 2026, 5:08 PM MT, read from the clock)
+
+OWED rev 24 is `3f6e9a51` on `agent/phase2-map` (`work/OWED.md` alone, pushed 5:08 PM MT; MEASURED by `git ls-remote`). Main f7c9f80a and `trial/t34` 5e001e6f still at the fetch of 5:03 PM MT: no merge owed, `src/data/MANIFEST.json` not moved.
+
+- Counts (MEASURED by the script): 527 open rows of 776 ids; 3 new (O774 to O776), 0 closed, 7 moves of a wait (O447, O631, O725, O762, O763, O764, O766, each to the lead), 17 open rows changed. By wait: nothing 195, the lead 166, another owner 107, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0.
+- Whole runs on a scratch of `trial/t34` 5e001e6f plus the owner's rev, each STATED by its owner's report (none run by me): J ENDS + J RAW + J DRUM 4f9e8fda (O764, handed in by J's word): 709 files, 10,855 passed, 0 failed; replay PASS 7 of 7. LORD 22 535c3317 (O763, the elites at a lord's warning; a RULE MOVER): 711 files, 10,881 passed, 0 failed. B PRESSED bd908ca6 (O447): 712 files, 10,866 passed, 0 failed; on bd908ca6 alone 663 files, 10,169 passed. ENEMIES 24 7355d12f (O631, O450): 714 files, 10,899 passed, 0 failed. The screens' Rev B 4026d6f2 (O766; "It replaces 478ac8d2 (code fe2f4d80) for the trial after t34"): 713 files, 10,904 passed, 0 failed. PLAYPROOF 3 6373e77a (O739): 708 files, 10,839 passed, 0 failed. The prepared SIGNS B (O705), scratch a3c27e1a: 707 files, 10,891 passed, 0 failed.
+- Read by a commit's subject alone, above the report (STATED by the subject): LORD 23 ad20e074 (O773, the reader of the props); `agent/enemies` 4c8a80e1 (O750 the two crowd factors, O771 LandRule.spent); WORLD 13 rev 2 on `agent/world-sheets` 06ba4ccb (O718, O716; MEASURED by me: FX 18 8bb40996, FLOOR 9 52410f3d and MARKS 17 b6a8fa6a are ancestors of it; no report line, no whole run read).
+- D's answer on `minutePlan` (O762, STATED by D): the plan has the rows (ENEMIES-behaviours.md l.643 to l.664), the build does not read them; the Cantor is named in 0 of 10 and 1 of 15 minutes, the Lancer in none. Moved to wait on the lead: no text I see orders the build of that reading.
+- LA4.9's 20 seeds on t34's data (O725, STATED by H): 20 of 20 clear with and without the rev; the 20 seeds again on main after t34 lands (the lead's order of 4:42 PM MT, H's word).
+- The scene's measure for BUILD-32B 6 (b) laid on O442 (the same strip; BUILD-32B not read by me). F's report at 295f46dc still holds no whole run of SCENE 29 rev 12 (MEASURED by reading).
+- New rows: O774 (L1, nothing: `tests/sim/boss/lords/archon-cards.test.ts` within about a second of its 5000 ms limit, J's measure 3,933 ms alone); O775 (T1, the lead: the gate's row PLAY does not quote `pairs[].faults`; asked of the lead by I); O776 (Q7, the lead: FX 19, the fire trail's weak half, no whole run yet, lands through WORLD 14).
+
+MEASURED for this rev: the store's script and its asserts by `git` (heads, ancestry, the three commits' subjects), the quotes' check (77 pieces, 0 not found), the generator's asserts. No `npm test`, `tsc` or build: `work/OWED.md` alone.
+
+NOT DONE: the BUILD-32B blocks of J, D and B are not read line by line and are on no row; J DRUM's two tests, Q7's block of 4:47 PM MT and the scene's cuts likewise; three heads read by subject alone (above). The BUILD files: not on main (MEASURED at 5:03 PM MT). No fault of mine found in rev 23 since its push.
+
 ## OWED rev 23: the lead's mail of 4:40 PM MT; the fetch of 4:44 PM MT, 6 reports (Dec 3, 2026, 4:49 PM MT, read from the clock)
 
 OWED rev 23 is `a3c8f775` on `agent/phase2-map` (`work/OWED.md` alone, pushed 4:48 PM MT; MEASURED by `git ls-remote`). Main f7c9f80a and `trial/t34` 5e001e6f still at the fetch of 4:44 PM MT: no merge owed, `src/data/MANIFEST.json` not moved. The lead, 4:40 PM MT: "the newest pushed OWED at the close (5:30 PM MT), the file alone; today that is OWED 22 in OWED 21's place".
