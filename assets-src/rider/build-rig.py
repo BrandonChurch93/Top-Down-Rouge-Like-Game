@@ -13,10 +13,10 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
                                          it where it is the rig's outer shape (the plan's pass number), not
                                          where the horse lies under it (l.212: no outline of the cape's own)
         <part>/flash/<key>.png           the key's own shape in white, for the hit
-        <part>/rim/<key>.png             the key's own shape in white, whole at its contour and falling to nothing
-                                         `look.auraFallL` inside it: the gold light of the safety after a rise
-                                         (the manager's BUILD-43, 5, part (a): a light that falls inward, never a
-                                         line); derived from the key's alpha, no painting and no take
+        <part>/rim/<key>.png             the gold a key carries after a rise, in white: a light with a side, from
+                                         above and behind him, on what faces up and none on what faces down
+                                         (work/manager/BUILD-48.md; the even band of BUILD-43 5 (a) is gone);
+                                         derived from the key's alpha, no painting and no take
         assets-src/mount-destrier/original/t1_rings.png   a byte copy of the effects' untouched sheet (the pack
                                          lets a frame name a `from` inside its own part's folder only,
                                          pipeline/art/pack.mjs l.109); its sha256 is checked against theirs
@@ -174,18 +174,85 @@ def flash_of(im):
     return fl
 
 
-def rim_of(im, px_per_l):
-    """The light inside a key's outline: white, its alpha the key's alpha times one less the way inward as a share
-    of `look.auraFallL`, raised to `look.auraCurve`: whole at the contour, nothing the fall inside it, falling fast
-    at first and slowly after (a light that falls inward, not a line of one width). The way inward
-    is measured (a distance transform) from the nearest pixel under half alpha, so a part thinner than twice the
-    fall keeps its own paint along its middle and is not lit through."""
-    full = 255
-    a = im[..., 3].astype(float) / full
-    far = ndimage.distance_transform_edt(np.pad(im[..., 3], 1) >= full // 2 + 1)[1:-1, 1:-1]
+HORSE_KEYS = 'horse-'
+HAIR_KEYS = ('mane-', 'tail-')
+
+
+def rim_of(im, px_per_l, anchor, key):
+    """The gold a key carries after a rise, A LIGHT WITH A SIDE (work/manager/BUILD-48.md: `The even band goes
+    from his body. His body may keep gold only as a light with a side ... from above and behind him ... Gold on
+    what faces up ... broad and soft where it is strong. None on what faces down: the belly, the legs, the
+    underside of the tail`). White; its alpha is the key's alpha times
+      how far the contour there faces the light (the light stands `look.auraFromDeg` behind straight above; every
+        key faces right; nothing under `look.auraLeast`, so no upright edge and nothing that faces down; the
+        contour's way is the fall of the distance to it, smoothed over `look.auraSmoothL`),
+      the fall inward (nothing `look.auraFallL` inside the contour where it faces the light wholly, at
+        `look.auraNarrow` of that where it faces it least; power `look.auraCurve`),
+      one less his own shade (the way toward the light, a `look.auraShadeStepL` at a time within `look.auraShadeL`, leaves him and enters him again
+        deeper than `look.auraShadeDeepL`: the belly under the cape, the neck under the arm),
+      and, on a key of the horse's body, nothing lower than `look.auraLegsFromL` over the frame's ground point
+        and whole from `look.auraLegsWholeL` (the legs).
+    Every number is a lever of rig-marks.json `look`; the picture is derived from the key's alpha, no painting
+    and no take."""
+    look, full = MARKS['look'], 255
+    alpha = im[..., 3]
+    a = alpha.astype(float) / full
+    inside = np.pad(alpha, 1) >= full // 2 + 1
+    far = ndimage.distance_transform_edt(inside)[1:-1, 1:-1]
+    inside = inside[1:-1, 1:-1]
+    smooth = look['auraSmoothL'] * px_per_l
+    gy, gx = np.gradient(ndimage.gaussian_filter(far, smooth))
+    turn = np.radians(look['auraFromDeg'])
+    to = (-np.sin(turn), -np.cos(turn))
+    facing = -(gx * to[0] + gy * to[1]) / np.maximum(np.hypot(gx, gy), np.finfo(float).eps)
+    facing = np.clip((facing - look['auraLeast']) / (1 - look['auraLeast']), 0, 1)
+    deep = far > look['auraShadeDeepL'] * px_per_l
+    left, shade = np.zeros_like(inside), np.zeros_like(inside)
+    h, w = inside.shape
+    step = max(1, round(look['auraShadeStepL'] * px_per_l))
+    for n in range(step, round(look['auraShadeL'] * px_per_l) + 1, step):
+        dx, dy = round(to[0] * n), round(to[1] * n)
+        if abs(dx) >= w or abs(dy) >= h:
+            break
+        ins, dp = np.zeros_like(inside), np.zeros_like(inside)
+        ys, yd = slice(max(dy, 0), h + min(dy, 0)), slice(max(-dy, 0), h + min(-dy, 0))
+        xs, xd = slice(max(dx, 0), w + min(dx, 0)), slice(max(-dx, 0), w + min(-dx, 0))
+        ins[yd, xd], dp[yd, xd] = inside[ys, xs], deep[ys, xs]
+        left |= ~ins            # beyond the picture is outside him
+        shade |= left & dp
+    lit = 1 - ndimage.gaussian_filter(shade.astype(float), smooth)
+    reach = look['auraFallL'] * px_per_l * (look['auraNarrow'] + (1 - look['auraNarrow']) * facing)
+    if key.startswith(HAIR_KEYS):
+        # the mane and the tail are lit no deeper than `look.auraHairDeep` of how thick they are there (the same eye:
+        # `the mane and tail lit no deeper than a third`); how thick: twice the greatest way inward nearby
+        near = 2 * int(np.ceil(far.max())) + 1
+        reach = np.minimum(reach, look['auraHairDeep'] * 2 * ndimage.maximum_filter(far, size=near))
+    v = a * np.clip(1 - (far - 1) / np.maximum(reach, 1), 0, 1) ** look['auraCurve'] * facing * lit
+    if key.startswith(HORSE_KEYS):
+        high = (anchor[1] - np.arange(h)[:, None]) / px_per_l
+        g = np.clip((high - look['auraLegsFromL']) / (look['auraLegsWholeL'] - look['auraLegsFromL']), 0, 1)
+        v = v * g * g * (3 - 2 * g)
+    # A LIGHT LIGHTENS WHAT IT FALLS ON AND DOES NOT REPAINT IT (the lead's eye at the sheet, Dec 4, 2026, 6:26 AM MT:
+    # `the cape's upper fold reads at 300 percent as a flat yellow patch where the approved picture has red ... hold
+    # the cape and the plume to their own colour, lit (the fold's lines and the red still read under the gold)`).
+    # The frame is laid in the plan's gold (`elite_rim_gold_rgb`), so its colour is what that gold is to become
+    # there, as a share of the gold: white (the gold itself) on paint that has no colour of its own (the steel),
+    # and on coloured paint (the cloth, the hide, the hair) the paint's own colour made lighter by
+    # `look.auraOwnLift`, with `look.auraOwnGold` of the gold left in it. How coloured a place is: the spread of its
+    # channels as a share of its greatest, nothing under `look.auraOwnFrom`, whole from `look.auraOwnWhole`; and a
+    # dark place (his own drawn lines) keeps its own colour too, wholly at black, not at all from `look.auraOwnDark`.
+    own = im[..., :3].astype(float) / full
+    most = own.max(axis=-1)
+    spread = (most - own.min(axis=-1)) / np.maximum(most, 1 / full)
+    w = np.clip((spread - look['auraOwnFrom']) / (look['auraOwnWhole'] - look['auraOwnFrom']), 0, 1)
+    w = np.maximum(w, np.clip(1 - most / look['auraOwnDark'], 0, 1))
+    w = (w * w * (3 - 2 * w) * (1 - look['auraOwnGold']))[..., None]
+    gold = np.array(rgb('elite_rim_gold_rgb'), float) / full
+    lit = np.clip(np.clip(own * look['auraOwnLift'], 0, 1) / gold, 0, 1)
     out = np.zeros_like(im)
-    out[..., 3] = np.round(a * np.clip(1 - (far - 1) / (MARKS['look']['auraFallL'] * px_per_l), 0, 1) ** MARKS['look']['auraCurve'] * full)
-    out[..., :3][out[..., 3] > 0] = full
+    out[..., 3] = np.round(np.clip(v, 0, 1) * full)
+    out[..., :3] = np.round((1 - w + w * lit) * full)
+    out[out[..., 3] == 0] = 0
     return out
 
 
@@ -635,7 +702,7 @@ def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
         index[name]['sheetSha256'] = digest
         if name in with_edge:
             index[name]['openGapPx'] = GAPS[f'{name}.png']
-        save(rim_of(np.array(Image.open(os.path.join(folder, 'keys', f'{name}.png')).convert('RGBA')), px), folder, 'rim', f'{name}.png')
+        save(rim_of(np.array(Image.open(os.path.join(folder, 'keys', f'{name}.png')).convert('RGBA')), px, anchor, name), folder, 'rim', f'{name}.png')
         for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-'), ('rim', 'rim-')):
             if sub == 'edge' and name not in with_edge:
                 continue

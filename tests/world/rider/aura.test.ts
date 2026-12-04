@@ -388,3 +388,149 @@ describe('the gold after a rise: what the pack is asked to hold', () => {
     expect(Math.abs(img.width * HALF - seg.anchor[0])).toBeLessThanOrEqual(HALF);
   });
 });
+
+// THE EVEN BAND GOES FROM HIS BODY (work/manager/BUILD-48.md, in the lead's mail of Dec 4, 2026, 6:12 AM MT: `His
+// body may keep gold only as a light with a side ... from above and behind him ... Gold on what faces up ... None
+// on what faces down: the belly, the legs, the underside of the tail`; THE TEST: `at 300 percent there is no band
+// of even width`). THE MEASURE, named, on the frames the pack is asked to hold (each rim frame against its key):
+//   a place of the CONTOUR is a pixel of the key at half alpha or more beside one under it (or the picture's end);
+//   it CARRIES LIGHT where the rim frame's alpha there is over `look.auraSeen` of full;
+//   it FACES DOWN where nothing of the key lies below it within `look.auraShadeL`, and FACES UP likewise above.
+// A band round him carries light on the whole contour; so no key may carry it on more than `look.auraRoundMost`.
+describe('the gold after a rise: no band round his contour', () => {
+  type Pic = { width: number; height: number; data: Uint8Array };
+  type Part = { size: { px: number; L: number }; frames: { name: string; file: string; anchor: [number, number] }[] };
+  const FULL = 255;
+  const read = (part: string, file: string): Pic => decodePng(readFileSync(`assets-src/${part}/${file}`)) as Pic;
+  const alpha = (p: Pic, x: number, y: number): number => (x < 0 || y < 0 || x >= p.width || y >= p.height ? 0 : p.data[(y * p.width + x) * 4 + 3]!);
+  interface Count { name: string; contour: number; lit: number; down: number; downLit: number; up: number; upLit: number; legsLit: number; horse: boolean }
+  let counted: Count[] | undefined;
+  const counts = (): Count[] => {
+    if (counted) return counted;
+    counted = [];
+    for (const name of ['rider', 'mount-destrier']) {
+      const part = JSON.parse(readFileSync(`assets-src/${name}/part.json`, 'utf8')) as Part;
+      const px = part.size.px / part.size.L;
+      const reach = Math.max(1, Math.round(look.auraShadeL * px));
+      for (const f of part.frames.filter((o) => o.name.startsWith('rim-'))) {
+        const rim = read(name, f.file), key = read(name, f.file.replace('rim/', 'keys/'));
+        expect([rim.width, rim.height], f.name).toEqual([key.width, key.height]);
+        const inside = (x: number, y: number): boolean => alpha(key, x, y) >= FULL * HALF;
+        const horse = f.name.startsWith('rim-horse-');
+        const legsFrom = f.anchor[1] - look.auraLegsFromL * px;
+        const c: Count = { name: `${name}/${f.name}`, contour: 0, lit: 0, down: 0, downLit: 0, up: 0, upLit: 0, legsLit: 0, horse };
+        for (let y = 0; y < key.height; y++) {
+          for (let x = 0; x < key.width; x++) {
+            const carries = alpha(rim, x, y) > look.auraSeen * FULL;
+            if (horse && carries && y > legsFrom) c.legsLit++;
+            if (!inside(x, y) || (inside(x - 1, y) && inside(x + 1, y) && inside(x, y - 1) && inside(x, y + 1))) continue;
+            c.contour++;
+            if (carries) c.lit++;
+            let below = false, above = false;
+            for (let d = 1; d <= reach && !(below && above); d++) { below ||= inside(x, y + d); above ||= inside(x, y - d); }
+            if (!below) { c.down++; if (carries) c.downLit++; }
+            if (!above) { c.up++; if (carries) c.upLit++; }
+          }
+        }
+        counted.push(c);
+      }
+    }
+    return counted;
+  };
+
+  it('carries light on no more than `look.auraRoundMost` of any key\'s contour', () => {
+    expect(counts().length).toBeGreaterThan(0);
+    for (const c of counts()) expect(c.lit / c.contour, c.name).toBeLessThanOrEqual(look.auraRoundMost);
+  });
+
+  it('carries light on at most `look.auraDownMost` of what faces down', () => {
+    for (const c of counts()) {
+      expect(c.down, c.name).toBeGreaterThan(0);
+      expect(c.downLit / c.down, c.name).toBeLessThanOrEqual(look.auraDownMost);
+    }
+  });
+
+  it('carries none on the horse\'s legs: on a key of the horse\'s body no light lower than `look.auraLegsFromL` over its ground point', () => {
+    const horses = counts().filter((c) => c.horse);
+    expect(horses.length).toBeGreaterThan(0);
+    for (const c of horses) expect(c.legsLit, c.name).toBe(0);
+  });
+
+  // A LIGHT LIGHTENS WHAT IT FALLS ON AND DOES NOT REPAINT IT (the lead's eye at the sheet, Dec 4, 2026, 6:26 AM MT:
+  // `the cape's upper fold reads at 300 percent as a flat yellow patch where the approved picture has red ... hold
+  // the cape and the plume to their own colour, lit`). THE MEASURE: a place of a key is COLOURED where the spread of
+  // its channels is `look.auraOwnWhole` of its greatest or more; laid in the plan's gold, the rim frame there is
+  // at most the paint's own colour made lighter by `look.auraOwnLift` with `look.auraOwnGold` of the gold left in it.
+  it('holds coloured paint to its own colour, lit: on a coloured place the frame laid in the gold is no yellower than that paint made lighter with the named share of gold', () => {
+    const gold = riderPlan().aura.gold;
+    const BYTE = 8, CHANNELS = [2, 1, 0].map((n) => (gold >> (n * BYTE)) & FULL);
+    let coloured = 0;
+    for (const name of ['rider', 'mount-destrier']) {
+      const part = JSON.parse(readFileSync(`assets-src/${name}/part.json`, 'utf8')) as Part;
+      for (const f of part.frames.filter((o) => o.name.startsWith('rim-'))) {
+        const rim = read(name, f.file), key = read(name, f.file.replace('rim/', 'keys/'));
+        for (let i = 0; i < rim.data.length; i += CHANNELS.length + 1) {
+          if (rim.data[i + CHANNELS.length]! <= look.auraSeen * FULL) continue;
+          const own = CHANNELS.map((_, c) => key.data[i + c]!);
+          const most = Math.max(...own);
+          if (most === 0 || (most - Math.min(...own)) / most < look.auraOwnWhole) continue;
+          coloured++;
+          CHANNELS.forEach((g, c) => {
+            const laid = (rim.data[i + c]! * g) / FULL;
+            const lit = Math.min(own[c]! * look.auraOwnLift, g);
+            if (laid > look.auraOwnGold * g + (1 - look.auraOwnGold) * lit + 1) expect.fail(`${name}/${f.name} at ${i}: channel ${c} laid ${laid}, own ${own[c]}`);
+          });
+        }
+      }
+    }
+    expect(coloured).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  // THE MEASURE (the same eye: `the mane and tail lit no deeper than a third`): the way inward of a place is its
+  // distance to the nearest place outside the key; no place of a key of the mane or the tail carries light deeper
+  // than `look.auraHairDeep` of twice that key's greatest way inward (how thick it is at its thickest), and a pixel.
+  it('lights the mane and the tail no deeper than `look.auraHairDeep` of how thick they are', () => {
+    const part = JSON.parse(readFileSync('assets-src/mount-destrier/part.json', 'utf8')) as Part;
+    const hair = part.frames.filter((o) => o.name.startsWith('rim-mane-') || o.name.startsWith('rim-tail-'));
+    expect(hair.length).toBeGreaterThan(0);
+    for (const f of hair) {
+      const rim = read('mount-destrier', f.file), key = read('mount-destrier', f.file.replace('rim/', 'keys/'));
+      const inside = (x: number, y: number): boolean => alpha(key, x, y) >= FULL * HALF;
+      // the way inward, by rings: the least distance to a place outside, looked for no farther than the picture
+      const inward = (x: number, y: number, most: number): number => {
+        let least = most;
+        for (let dy = -Math.ceil(most); dy <= Math.ceil(most); dy++) {
+          for (let dx = -Math.ceil(most); dx <= Math.ceil(most); dx++) {
+            if (!inside(x + dx, y + dy)) least = Math.min(least, Math.hypot(dx, dy));
+          }
+        }
+        return least;
+      };
+      const far = Math.max(key.width, key.height);
+      let thick = 0, deepest = 0;
+      for (let y = 0; y < key.height; y++) {
+        for (let x = 0; x < key.width; x++) {
+          if (!inside(x, y)) continue;
+          // no place is deeper than the thickest found so far unless every place within that is inside
+          const d = inward(x, y, thick + 2) > thick ? inward(x, y, far) : 0;
+          thick = Math.max(thick, d);
+        }
+      }
+      for (let y = 0; y < key.height; y++) {
+        for (let x = 0; x < key.width; x++) {
+          if (inside(x, y) && alpha(rim, x, y) > look.auraSeen * FULL) deepest = Math.max(deepest, inward(x, y, thick + 1));
+        }
+      }
+      expect(thick, f.name).toBeGreaterThan(0);
+      expect(deepest, f.name).toBeLessThanOrEqual(look.auraHairDeep * 2 * thick + 1);
+    }
+  }, LIMIT_MS);
+
+  // NOT red first, said plainly: the band lit what faces up too; this holds the light that is left
+  it('carries light on at least `look.auraUpLeast` of what faces up', () => {
+    for (const c of counts()) {
+      expect(c.up, c.name).toBeGreaterThan(0);
+      expect(c.upLit / c.up, c.name).toBeGreaterThanOrEqual(look.auraUpLeast);
+    }
+  });
+});
