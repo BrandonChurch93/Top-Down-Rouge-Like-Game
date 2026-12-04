@@ -1065,6 +1065,18 @@ export function shield(c: CardCtx, on: boolean): void {
   if (c.own.step !== 'break' && c.own.step !== 'dying') c.body.targetable = !on;
 }
 
+/**
+ * For a card: while it is on, the knight's health does not mend by time (the contract's R110,
+ * `BossFight.regenHeld`, a presence: `true` or absent; the rider reads it in rider.regen through
+ * isRegenHeld). The card that asks says on and off itself, tick by tick; the frame takes the key away
+ * with the card at a gate and at the death (cancel) and at a Rise again (restLord), so that it never
+ * outlives the wait that wrote it. Nothing of the knight is touched here.
+ */
+export function holdMend(c: CardCtx, on: boolean): void {
+  if (on) c.fight.regenHeld = true;
+  else delete c.fight.regenHeld;
+}
+
 /** "Take a harmless plain recovery" (l.30): the plain fallback's own recovery, with no tell and no strike before it. */
 function plainRecovery(c: CardCtx, card: LordCard): void {
   const tick = c.state.clock.tick;
@@ -1431,6 +1443,9 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   own.mem = {};
   own.card = '';
   own.fallback = false;
+  // A card's hold on the knight's mending goes with its card ("at every end of the fight", the lead's mail
+  // of Dec 4, 2026, 12:24 PM MT; holdMend).
+  holdMend(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
   body.vel.x = 0;
   body.vel.y = 0;
@@ -1448,6 +1463,15 @@ function gate(c: CardCtx): void {
   own.breakFrom = { x: body.pos.x, y: body.pos.y };
   // "During lord_phase_break_s = 2.0 s the lord is unhittable and harmless" (l.38).
   body.targetable = false;
+  // "cancel every ... old-phase damage over time on the lord" (l.38; BUILD-57, question 4, in Brandon's
+  // place: "Bleed and Burn end on the lord at each gate"). The two stand in the weapons' own status bag, so
+  // the weapons end them (the contract's R111, WeaponsModule.endDots; absent = nothing ends). Called here,
+  // inside the hit that reached the gate and after he is no target, so that what the weapons lay on a body
+  // that is no target (nothing, by their own rule) is not of the old phase either.
+  // PICK (l.38 names the gate; l.43's lines of the death and of a Rise again name no damage over time; said
+  // to the weapons' builder on Dec 4, 2026, 12:24 PM MT): called at a gate alone. To undo: the same line in
+  // `die` and in `restLord`.
+  ctx.modules.weapons.endDots?.(state, ctx, body.id);
   owe(state, ctx, own, { type: 'lordPhase', tick, fight: c.fight.fight, card: c.fight.card, phase: own.phase });
   moment(ctx, body, 'gateReached');
 }
@@ -1745,6 +1769,9 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   own.mem = {};
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
   if (own.shielded) shield(c, false);
+  // And a card's hold on the knight's mending (holdMend): "taken away ... at a Rise again" (the lead's mail
+  // of Dec 4, 2026, 12:24 PM MT), by this call and not a tick later.
+  holdMend(c, false);
   if (fight.open) setOpen(state, ctx, fight, false, tick);
   own.step = 'rest';
   own.from = tick;
