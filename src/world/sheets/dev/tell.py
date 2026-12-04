@@ -26,7 +26,10 @@ def cut(b):
 
 
 def words(b, role):
-    frame = next((f for f in b['frames'] if not re.search(r'shadow|/(edge|flash|head|nohead)-', f)), 'no frame')
+    frame = next((f for f in b['frames'] if not re.search(r'shadow|/(edge|flash|head|nohead)-', f)), None)
+    if frame is None:
+        # an elite has no whole frame: its body without the head, under its crest's head frame
+        frame = next((f for f in b['frames'] if re.search(r'/nohead-', f) and '/flash-' not in f), 'no frame')
     if b['state'] is None:
         said = ['the item says no state (the rules write none', 'while a body moves)']
     elif b['card']:
