@@ -1,5 +1,41 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE GIANT BATTERING RAMMER'S ONE RAM (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 10:19 AM MT of Dec 4 (1,907 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The manager's one fault (BUILD-55, the lead's mail of 9:56 AM MT): "the ram in his hands is not one thing across the keys (a studded pale head in the two ram-tell keys, plain ends in the breaker's keys, squared timbers on his back in the approved painting). The outcome: one ram in every key, the approved painting's." Ordered: the keys mended so, with one sheet of every key that shows the ram at 300 percent beside the approved painting.
+
+### What was made
+
+- `src/world/bodies/big/dev/prepare.py`: a giant may name a `detail`, a box of its approved crop enlarged by script and passed in beside it; `tests/world/bodies/big/prepared.test.ts` holds its bytes and its size.
+- `assets-src/body-la1-giant-battering-rammer/`: `passed-in/EN3-5-ram-detail.png` (the painting's ram, a cut, no made picture); `make-prompts.py` holds the words every sheet with the ram off its back is told (`ONE_RAM`, `BARE_BACK`); 10 takes of the 8 pieces that show the ram off its back (opening, ram-tell, ram-strike, ram-recovery, breaker-tell, breaker-strike, breaker-recovery, death), 8 KEPT, 2 not; the 8 sheets they replace are booked NOT IN USE; the 35 keys, `edge/`, `flash/`, `part.json`, `marks.json` built again by `dev/build.py`; `ram-proof.py` and its sheet; the standing sheet of every key written again.
+- `src/world/bodies/big/tops.json`: read again by `tops.mjs` from the new keys.
+- `ASSETS.md`: 8 rows at the end of table Pictures; the 8 rows of the sheets no longer in use say so.
+
+### MEASURED
+
+- 35 keys of 35 cut from 12 kept sheets; 36 different pictures with the painting on the proof sheet.
+- `tops.json`, the Giant Rammer: the top 584 px to 604 px (the ram held over its helm in the breaker's first tell key stands higher than before; this is a reading of the new keys, not a tightening); the side 426 px to 310 px.
+- `npx tsc --noEmit`: no line. `npx vitest run tests/world/bodies/big`: 11 files, 203 passed, 15 skipped. `node tools/marks.mjs`: PASS. No whole run of this tree yet.
+- The whole run of 5389a9005ec2f653f1e84ab37eed92d9f39d90ff (`npm test`, begun 9:45 AM MT; beside it ran picture calls, python proof scripts, `node tools/marks.mjs`, git, tsc and small vitest runs): exit 1; 886 files, 884 passed, 2 failed; 13,308 tests passed, 2 failed; 1,634.54 s. The two: `tests/world/sheets/held.test.ts` (known, not this branch's) and `tests/ui/binders/resume_panel.test.ts`, one test over its limit of 5,000 ms; run again alone it passed, that test in 1,297 ms.
+
+### For a fresh eye (kinds of `kit/FAULTS.md`)
+
+- one key against the next: the ram's iron bands are two in some keys (the ram's tell, its strike, the breaker's strike) and three in others (the opening, the breaker's tell and recovery); the bundle is thicker in the breaker's tell than under the arm.
+- beside the approved painting: the knob of the harness's top bracket still stands behind the helm in keys where the ram is in the hands.
+- the death's last key: one end only of the ram shows from under the body.
+
+### Takes (12 a piece is a tripwire, not a cap)
+
+- The Giant Battering Rammer: 26 made, 12 in use (move 1, entry 1, rest 1, opening 2, flinch 1, ram-tell 2, ram-strike 4, ram-recovery 3, breaker-tell 3, breaker-strike 3, breaker-recovery 2, death 3).
+
+### NOT DONE
+
+- The mended keys in a pack (Q1's; the keys of 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b ride meanwhile); the Houndmaster's sheets; land 3's sheets; land 2's game-drawn still; `ring: true` on the Captain's line of TOPS; O392.
+
 ## Dec 4, 2026, THE RAMMER'S IDLE AT THE WALK'S HEIGHT, THE HOUNDMASTER'S COLLARS, LAND 3'S THREE LOOKS (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 10:05 AM MT of Dec 4 (1,893 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

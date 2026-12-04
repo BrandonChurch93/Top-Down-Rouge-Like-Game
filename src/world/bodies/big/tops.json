@@ -53,13 +53,13 @@
    "look": "enemy_la1_giant_battering_rammer",
    "form": "giant",
    "frames": 105,
-   "topPx": 584,
+   "topPx": 604,
    "topFrame": "edge-breaker-tell-1",
-   "sidePx": 426,
-   "sideFrame": "edge-breaker-strike-1",
-   "topL": 2.250833,
-   "sideL": 1.641875,
-   "framesSha256": "f16eab18eca9f71f6a86155e25f808c9ee654a542b4f00f15612bce1efac4f1b"
+   "sidePx": 310,
+   "sideFrame": "edge-ram-strike-1",
+   "topL": 2.327917,
+   "sideL": 1.194792,
+   "framesSha256": "25ff228e2911b38f4fd0564735e4cdac28e791ea741cffabfda042045289cd8a"
   },
   "body-la2-giant-briar-thrall": {
    "look": "enemy_la2_giant_briar_thrall",
