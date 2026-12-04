@@ -4,6 +4,7 @@ import type { State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
 import { redrawDim, summaryForm } from './binders/chest';
+import { momentOf as evolutionReveal } from './binders/evolution';
 import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
@@ -19,6 +20,20 @@ export interface RunUi {
   pauseTab: 'build' | 'stats';
   /** The controller that steered is gone (SETTINGS l.311): the app's own layer over whatever is open. */
   controllerLost: boolean;
+  /**
+   * The death moment (kit/addenda/012 rule 4: "counted from the tick of the lethal hit with no revive left, or
+   * from the press of Fall. The defeat screen opens when it ends"): the steps of the page's loop still to pass
+   * before the defeat screen opens. The app's alone: the rules settle the run in the lethal step and take no
+   * step after it (the pick of the rider's and the field's builder; tests/sim/rider/death-moment.test.ts), so
+   * the app counts the steps the gate would. Absent or 0: no moment stands, a run that ended in a death shows Defeat.
+   */
+  deathMomentLeft?: number;
+  /**
+   * The steps of the page's loop still to pass before the reveal of a change goes a moment on (kit/addenda/012
+   * rule 9: "Moments 1, 2 and 3 play by themselves, one after the other, each for its setting's length"). The
+   * app's alone, beside RunFacts.reveal (src/ui/run-moments.ts); nothing on the card at rest, which stands until CONTINUE.
+   */
+  revealLeft?: number;
 }
 
 export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', controllerLost: false });
@@ -36,6 +51,10 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
   if (run.end !== null) {
     if (run.end.route === 'clear') return at('victory', state.gold.chestGoldAtEnd > 0 ? 'victory_unopened_chests' : 'victory_first_clear');
+    // The death moment: the defeat screen is not open yet. PICK (kit/addenda/012 rule 4: "What is drawn in it is
+    // not this addendum's"; game-plan/GAME-PLAN-systems.md l.115 names the knight's fall and no screen): the HUD
+    // stands as it stood, with the boss's bar where a boss stands.
+    if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', 'bar_giant') : at('hud', 'hud_wave');
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : 'defeat_standard');
   }
@@ -75,9 +94,12 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
       const first = overlay.choices[0];
       return at('evolve_fuse_choice', first !== undefined && first in fusions ? 'choice_one_fusion' : 'choice_one_evolution');
     }
-    // The reveal of a fusion the chest made stands over its summary while the app holds one (RunFacts.reveal; src/ui/binders/fusion.ts).
-    const reveal = fusionReveal(state, ui);
-    if (reveal !== null) return at('fusion', reveal);
+    // The reveal of the change the chest made stands over its summary while the app holds one (RunFacts.reveal;
+    // src/ui/binders/fusion.ts, evolution.ts): a fusion's on its screen, an evolution's on its own.
+    const fused = fusionReveal(state, ui);
+    if (fused !== null) return at('fusion', fused);
+    const evolved = evolutionReveal(state, ui);
+    if (evolved !== null) return at('evolution', evolved);
     // A chest of the most places, and one that pays gold for a rank it cannot give, have their own composed files.
     const form = summaryForm(state, overlay);
     if (form === 'five') return at('chest', 'chest_war_chest');
