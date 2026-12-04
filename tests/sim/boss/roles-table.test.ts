@@ -51,6 +51,25 @@ const ROLE_OF: Record<string, RoleName> = { skylord: 'Skylord', warlord: 'Warlor
  */
 const NOT_BUILT: Record<string, string> = {};
 
+/**
+ * THE CARDS HELD by the Marksman and the Bombardier, file by file, by the name on the land card (the
+ * lead's limit of Dec 3, 2026, 11:02 PM MT: the hook hands what is proven, card by card, and this table
+ * names which cards each role holds). A card is put here with its hand in roles.ts, when its own test is
+ * green on the hook's tree; one that waits is in NOT_BUILT with its owner.
+ */
+const HELD: Record<string, string> = {
+  'marksman-la1.ts': 'Crank Wind',
+  'marksman-la2.ts': 'Thorn Stakes',
+  'marksman-la3.ts': 'Acid Backwash',
+  'marksman-la6.ts': 'Slag-Fused Groove',
+  'marksman-la8.ts': 'Fixed Angles',
+  'bombardier-la1.ts': 'Hold Still',
+  'bombardier-la2.ts': 'Backdraft Bloom',
+  'bombardier-la3.ts': 'False Moorings',
+  'bombardier-la7.ts': 'Trample the Buds',
+  'bombardier-la8.ts': 'Snag the Chain',
+};
+
 const folder = join(__dirname, '../../../src/sim/boss');
 const SIGN_FILE = /^([a-z]+)-la([0-9]+)\.ts$/;
 /** The signature files of the folder: its role's word, its land and the file's name. */
@@ -108,6 +127,13 @@ describe('the table of roles hands every signature file of the folder to its rol
       expect(await keysOf(f.file)).toContain(ofLand[0]!.key);
     });
   }
+
+  it('the Marksman and the Bombardier hold the cards named here, each by its name on the land card, and no other', () => {
+    const held: Record<string, string> = {};
+    for (const word of ['marksman', 'bombardier']) for (const sign of handedTo(ROLE_OF[word]!)) held[`${word}-la${sign.land}.ts`] = sign.name;
+    expect(held).toEqual(HELD);
+    for (const file of Object.keys(HELD)) expect(NOT_BUILT[file], file).toBeUndefined();
+  });
 
   it('a role is handed nothing that is no file of the folder: every signature in the table has its file', () => {
     for (const word of Object.keys(ROLE_OF)) {
