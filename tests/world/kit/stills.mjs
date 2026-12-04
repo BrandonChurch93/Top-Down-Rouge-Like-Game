@@ -29,12 +29,20 @@ const WORDLESS = process.argv.includes('--wordless');
 const WHOLE_AT = process.argv.indexOf('--whole');
 const WHOLE = WHOLE_AT < 0 ? null : process.argv[WHOLE_AT + 1];
 const SHARE_WHOLE = 1;
-const asked = process.argv.slice(2).filter((a, i) => a !== '--wordless' && a !== '--whole' && !(WHOLE !== null && i === WHOLE_AT - 1));
+// `--without <word>[,<word>...]` draws the same moments with some elements left out, into out/work/stills/kit-without/:
+// an element whose `part` is one of the words, or whose `name` holds one, is not drawn, nor what it holds. Served
+// from the source as `--whole` is. It is the ground a look sheet lays an offered picture on (proof_looks.py), so
+// that the sheet need not rub out what the game draws there today: the tool's trial, NOT a moment of the game.
+const WITHOUT_AT = process.argv.indexOf('--without');
+const WITHOUT = WITHOUT_AT < 0 ? null : process.argv[WITHOUT_AT + 1].split(',');
+const FLAGS = ['--wordless', '--whole', '--without'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
 const windows = windowsOf(config());
-const OUT = WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
+const OUT = WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
+const FROM_SOURCE = WHOLE !== null || WITHOUT !== null;
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
@@ -58,6 +66,22 @@ function wholeOf(text) {
   walk(layout);
   return { text: JSON.stringify(layout), changed };
 }
+/** The layout's file without the elements `--without` names; the count of the elements left out. */
+function withoutOf(text) {
+  const layout = JSON.parse(text);
+  let left = 0;
+  const out = (el) => el !== null && typeof el === 'object' && (WITHOUT.includes(el.part) || (typeof el.name === 'string' && WITHOUT.some((w) => el.name.includes(w))));
+  const walk = (o) => {
+    if (Array.isArray(o)) {
+      for (let i = o.length - 1; i >= 0; i -= 1) { if (out(o[i])) { o.splice(i, 1); left += 1; } else walk(o[i]); }
+      return;
+    }
+    if (o === null || typeof o !== 'object') return;
+    Object.values(o).forEach(walk);
+  };
+  walk(layout);
+  return { text: JSON.stringify(layout), changed: left };
+}
 let wholeChanged = 0;
 /** The game's page from the source, a layout's file answered through `wholeOf`. */
 async function serveWhole() {
@@ -71,7 +95,7 @@ async function serveWhole() {
       transform(code, id) {
         const file = id.split('?')[0];
         if (!file.endsWith('.json') || !file.includes('/src/ui/layouts/')) return null;
-        const whole = wholeOf(code);
+        const whole = WITHOUT !== null ? withoutOf(code) : wholeOf(code);
         wholeChanged += whole.changed;
         return { code: whole.text, map: null };
       },
@@ -81,8 +105,8 @@ async function serveWhole() {
   return { url: `http://127.0.0.1:${server.httpServer.address().port}/`, close: () => server.close() };
 }
 
-if (WHOLE === null) ensureBuilt();
-const site = WHOLE === null ? await serveDist() : await serveWhole();
+if (!FROM_SOURCE) ensureBuilt();
+const site = !FROM_SOURCE ? await serveDist() : await serveWhole();
 const { browser } = await launch();
 let made = 0;
 const missed = [];
@@ -157,5 +181,6 @@ try {
   await site.close?.();
 }
 console.log(`stills: ${made} made in ${OUT}/`);
-if (WHOLE !== null) console.log(`stills: ${wholeChanged} pieces of ${WHOLE} answered at their whole amount (${wholeChanged === 0 ? 'NONE: these are not stills of a whole fill' : 'the tool\'s trial, not a moment of the game'})`);
+if (WITHOUT !== null) console.log(`stills: ${wholeChanged} elements of ${WITHOUT.join(', ')} left out (${wholeChanged === 0 ? 'NONE: these stills leave nothing out' : 'the tool\'s trial, not a moment of the game'})`);
+else if (WHOLE !== null) console.log(`stills: ${wholeChanged} pieces of ${WHOLE} answered at their whole amount (${wholeChanged === 0 ? 'NONE: these are not stills of a whole fill' : 'the tool\'s trial, not a moment of the game'})`);
 for (const m of missed) console.log(`stills: ${m}`);
