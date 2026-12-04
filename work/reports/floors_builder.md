@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## 3:37 PM MT, Dec 4: HAND-IN for the round after: agent/world-floors 9afb20b048f4f1142b63452fef45085e91e57fce (mailed to the lead 3:36 PM MT, with the fifteenth sheet). This block is a commit of the report alone, after the handed sha.
+## 3:36 PM MT, Dec 4: HAND-IN for the round after: agent/world-floors 9afb20b048f4f1142b63452fef45085e91e57fce (mailed to the lead 3:36 PM MT, with the fifteenth sheet). This block is a commit of the report alone, after the handed sha.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 

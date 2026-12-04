@@ -32,6 +32,8 @@ import type { WorldDoor } from '../../../../src/world/index';
 import { hudRowShare, hudTopShareOf } from '../../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../../src/ui/window-rule';
 import { MAP_WALL_FOOT, groundOf, wallPainter } from '../../../../src/world/floors/walls';
+import { DECK } from '../../../../src/world/floors/look';
+import { PART as FLOOR_PART } from '../../../../src/world/floors/layout';
 import type { Hazard } from '../../../../src/sim/contract/types';
 import type { WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import type { WallSide } from '../../../../src/world/floors/walls';
@@ -98,9 +100,46 @@ const seen = { walls: 0, carried: 0 };
  *             mark), the wall after the last mark.
  * "After the last mark" is told by a count: the picture is listed once to count its marks (the kinds `hazard` and
  * `warning`, the marks' painter's two rows of the ground), then drawn. A picture with no mark has no such place.
+ *   'under'   R116 on a tree that holds R99 (the scene lists a map's wall after the marks, and its foot not yet):
+ *             the feet right after the ground's own painter, under everything listed after the ground, and the
+ *             wall's painter at the wall's place in the list. The walls are those of the counting pass.
  */
-type WallOrder = 'tree' | 'none' | 'wall' | 'before' | 'after';
-const order = { mode: 'tree' as WallOrder, counting: false, marks: 0, at: 0, walls: [] as WorldItem[], hidden: new Set<number>(), laidAfter: 0 };
+type WallOrder = 'tree' | 'none' | 'wall' | 'before' | 'after' | 'under';
+const order = { mode: 'tree' as WallOrder, counting: false, marks: 0, at: 0, walls: [] as WorldItem[], feet: [] as WorldItem[], hidden: new Set<number>(), laidAfter: 0 };
+
+/**
+ * A MEND OF THE DECK'S LOOK ON TRIAL, A STAND-IN OF THIS PAGE (the lead's ruling of Dec 4, 2026, 1:01 PM MT: "B as
+ * it is beside your two mends by script ... the deck's earth darker under the slabs"): the colour the worn earth
+ * UNDER a group of paving is multiplied by, or null (the game's own look). Nothing of it is in look.ts: the page
+ * tells such a patch in what the game's painter of the ground lays (layout.ts, lay: the patch, then its slabs at
+ * the same place) and hands it on with this colour. What came of it is read from the DRAWN picture.
+ */
+const trial = { earth: null as number | null, darkened: 0 };
+const FLOOR_UNDER = new Set((DECK.paving?.under ?? []).map((n) => `${FLOOR_PART}/${n}`));
+const FLOOR_SLABS = new Set((DECK.paving?.frames ?? []).map((n) => `${FLOOR_PART}/${n}`));
+type PictureWords = Parameters<WorldSink['picture']>;
+function darkerEarth(sink: WorldSink, colour: number): { sink: WorldSink; end: () => void } {
+  let held: PictureWords | null = null;
+  const flush = (next: PictureWords | null): void => {
+    if (held === null) return;
+    if (next !== null && FLOOR_SLABS.has(next[0]) && next[1] === held[1] && next[2] === held[2]) { held[6] = colour; trial.darkened++; }
+    sink.picture(...held);
+    held = null;
+  };
+  const picture = (...words: PictureWords): void => {
+    flush(words);
+    if (FLOOR_UNDER.has(words[0])) held = words; else sink.picture(...words);
+  };
+  const wrapped = new Proxy(sink, {
+    get(target, name) {
+      if (name === 'picture') return picture;
+      const value: unknown = Reflect.get(target, name);
+      if (typeof value !== 'function') return value;
+      return (...words: unknown[]): unknown => { flush(null); return (value as (...w: unknown[]) => unknown).apply(target, words); };
+    },
+  });
+  return { sink: wrapped, end: () => flush(null) };
+}
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call wallsDev.startRun first');
@@ -238,10 +277,10 @@ const wallsDev = {
     const game = lookFor('solid', sceneWalls().MAP_WALL, '');
     const foot = lookFor('solid', sceneWalls().MAP_WALL, MAP_WALL_FOOT);
     if (game !== null) paint(packOf(level), 'solid', sceneWalls().MAP_WALL, ANY, (item, sink) => {
-      if (order.counting) return;
+      if (order.counting) { order.feet.push({ ...item }); return; }
       seen.walls++;
       if (groundOf(item) !== null) seen.carried++;
-      if (order.mode === 'tree' || order.mode === 'wall') { game(item, sink); return; }
+      if (order.mode === 'tree' || order.mode === 'wall' || order.mode === 'under') { game(item, sink); return; }
       if (order.mode === 'none') return;
       // The scene's items are its own and are written again for the next thing listed: a copy is kept.
       order.walls.push({ ...item });
@@ -265,6 +304,14 @@ const wallsDev = {
       const inner = lookFor(kind, '', '');
       if (inner !== null) register(kind, ANY, ANY, after(inner));
     }
+    // The game's own painter of the ground, with the page's two stand-ins about it (see `order`, 'under', and `trial`).
+    const land = level.split('.')[0] ?? '';
+    const floorOf = lookFor('ground', land, '');
+    if (floorOf !== null) paint(packOf(level), 'ground', land, ANY, (item, sink) => {
+      if (trial.earth === null) floorOf(item, sink);
+      else { const dark = darkerEarth(sink, trial.earth); floorOf(item, dark.sink); dark.end(); }
+      if (!order.counting && order.mode === 'under' && foot !== null) for (const w of order.feet) foot({ ...w, form: MAP_WALL_FOOT } as WorldItem, sink);
+    });
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null, wall: lookFor('solid', sceneWalls().MAP_WALL, '') !== null };
   },
   /**
@@ -376,6 +423,15 @@ const wallsDev = {
     order.hidden = new Set(hidden);
     return order.mode;
   },
+  /** The colour the worn earth under a group of paving is multiplied by on trial (see `trial`), or null: the game's own. */
+  deckEarth(colour: number | null): number | null {
+    trial.earth = colour;
+    return trial.earth;
+  },
+  /** The patches of worn earth under paving the page darkened at the last picture. Read only. */
+  earthNow(): number {
+    return trial.darkened;
+  },
   /** The marks counted at the last picture and the walls laid after the last of them. Read only. */
   orderNow(): { mode: WallOrder; marks: number; wallsLaidAfterTheMarks: number } {
     return { mode: order.mode, marks: order.marks, wallsLaidAfterTheMarks: order.laidAfter };
@@ -397,9 +453,9 @@ const wallsDev = {
   show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[]; walls: number; carried: number } {
     scene.setDiagnostic('none');
     // The picture is listed once to count its marks (see `order`), then drawn.
-    order.counting = true; order.marks = 0;
+    order.counting = true; order.marks = 0; order.feet.length = 0;
     scene.draw(shown ?? need().state, alpha);
-    order.counting = false; order.at = 0; order.walls.length = 0; order.laidAfter = 0;
+    order.counting = false; order.at = 0; order.walls.length = 0; order.laidAfter = 0; trial.darkened = 0;
     seen.walls = 0; seen.carried = 0;
     scene.draw(shown ?? need().state, alpha);
     stage.renderer.render(top);
