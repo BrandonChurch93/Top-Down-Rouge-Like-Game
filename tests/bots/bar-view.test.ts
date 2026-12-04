@@ -4,9 +4,11 @@
 // same view inputs, at the same steps, as the page's own record of that ride ..., in the four windows").
 // By the manager's reading (BUILD-43, 3; the lead's mail of Dec 4, 2026, 3:35 AM MT) a fight's number is the
 // deepest block it shows while its boss lives: a level whose bars are all of one kind is told no view, the
-// finish too, so the rides of the four windows are of the first level whose bars are of two kinds (a lord's),
-// and the first level is ridden in the window of M5's table to hold none; each by the table's own function
-// (bots/levels-ride.ts, levelRide) with the window rule as the commands hand it in.
+// finish too, so the rides of the four windows are of the first lord's level whose bars are of two kinds; the
+// first level of all whose bars are of two kinds (where it is no lord's: a Runner's or a stronger form's bar
+// among plain ones, the screens' revs M and O) is ridden in the window of M5's table, as the first level is
+// to hold none; each by the table's own function (bots/levels-ride.ts, levelRide) with the window rule as the
+// commands hand it in.
 // A view is made by the app's one call (src/ui/hud-top.ts, windowView: the ground, the strip of the kind of
 // bar, the HUD's parts over the field, R82), at the start and in every input `view`.
 // The page's record is made here, on this tree: the app's own core (src/app/core.ts, the object the page
@@ -151,6 +153,31 @@ const everyKind = [...new Set(everyLevel(data).flatMap((id) => data.level(id).fi
 const kindsOf = (id: LevelId): Set<BarKind> => new Set(data.level(id).fights.map((f) => hudTop.barKindOf(f)));
 /** The first level whose bars are of two kinds: a view is told on its way. */
 const TOLD_LEVEL = everyLevel(data).find((id) => kindsOf(id).size > 1)!;
+/** The first lord's level whose bars are of two kinds. */
+const LORD_LEVEL = everyLevel(data).find((id) => levelFactsOf(id, data).lord && kindsOf(id).size > 1)!;
+/**
+ * The kinds of bar a ride of a level is told on its way, in order: each fight's whose bar is of another kind
+ * than the fight's before it (the first fight's is the start's own view, told by no input; nothing is told at
+ * the finish).
+ */
+const toldKindsOf = (id: LevelId): BarKind[] => {
+  const kinds = data.level(id).fights.map((f) => hudTop.barKindOf(f));
+  return kinds.filter((kind, i) => i > 0 && kind !== kinds[i - 1]);
+};
+/** What a ride of a level in a window must hold, and the app's own play of it. */
+function toldAlike(id: LevelId, window: RideWindow): void {
+  const { node, page, nodeHash, pageHash } = bothRides(id, window);
+  const fights = data.level(id).fights;
+  expect(node.start.view).toEqual(appView(window.name, window.box, hudTop.barMemoAtStart(fights).told));
+  // A view is told for each change of the bar's kind, in the fights' order: the app's whole view of that kind as the app writes an input.
+  const told = views(node);
+  expect(told.length).toBeGreaterThan(0);
+  expect(told.map(({ tick: _tick, ...body }) => body)).toEqual(toldKindsOf(id).map((kind) => hudTop.viewInputOf(appView(window.name, window.box, kind))));
+  expect(views(page)).toEqual(told);
+  expect(page.inputs).toEqual(node.inputs);
+  expect(page.end).toEqual(node.end);
+  expect(pageHash).toBe(nodeHash);
+}
 
 /**
  * A Node ride of a level in a window by the table's own function (bots/levels-ride.ts, levelRide: the test rider,
@@ -198,21 +225,23 @@ describe('a Node ride of the first level and the app\'s own play of it', () => {
 
 describe('a Node ride of a lord\'s level and the app\'s own play of it', () => {
   it('the level told is a lord\'s: its last bar is of another kind than its first', () => {
-    const fights = data.level(TOLD_LEVEL).fights;
-    expect(levelFactsOf(TOLD_LEVEL, data).lord).toBe(true);
+    const fights = data.level(LORD_LEVEL).fights;
+    expect(levelFactsOf(LORD_LEVEL, data).lord).toBe(true);
     expect(hudTop.barKindOf(fights[fights.length - 1]!)).not.toBe(hudTop.barMemoAtStart(fights).told);
+    expect(toldKindsOf(LORD_LEVEL)).toContain(hudTop.barKindOf(fights[fights.length - 1]!));
   }, PACK_MS);
 
   it.each(windows.map((w) => [w.name, w] as const))('%s: the app tells the rules the same views at the same ticks as the ride held, and adds no input of its own', (_name, window) => {
-    const { node, page, nodeHash, pageHash } = bothRides(TOLD_LEVEL, window);
-    const fights = data.level(TOLD_LEVEL).fights;
-    expect(node.start.view).toEqual(appView(window.name, window.box, hudTop.barMemoAtStart(fights).told));
-    // One view is told, the lord's bar's: the app's whole view of that kind as the app writes an input.
-    const told = views(node);
-    expect(told.map(({ tick: _tick, ...body }) => body)).toEqual([hudTop.viewInputOf(appView(window.name, window.box, hudTop.barKindOf(fights[fights.length - 1]!)))]);
-    expect(views(page)).toEqual(told);
-    expect(page.inputs).toEqual(node.inputs);
-    expect(page.end).toEqual(node.end);
-    expect(pageHash).toBe(nodeHash);
+    toldAlike(LORD_LEVEL, window);
+  }, TWO_LORD_RIDES_MS);
+});
+
+describe('a Node ride of the first level whose bars are of two kinds and the app\'s own play of it', () => {
+  it('in the window of M5\'s table the app tells the rules the same views at the same ticks as the ride held, one for each change of the bar\'s kind, and adds no input of its own', () => {
+    expect(toldKindsOf(TOLD_LEVEL).length).toBeGreaterThan(0);
+    // Where the first such level is the lord's own, the four rides above are its proof and it is not ridden again.
+    if (TOLD_LEVEL === LORD_LEVEL) return;
+    const window = windows.find((w) => w.view.w === startWindow(simIndex, { read }, data, rule).view.w)!;
+    toldAlike(TOLD_LEVEL, window);
   }, TWO_LORD_RIDES_MS);
 });
