@@ -1,0 +1,81 @@
+{
+  "takes": {
+    "original/t2_rot.png": "24efe20b3490b09ce32f7165fbd3ef5058ee5726a40e400dcf08635731cbe035",
+    "original/t1_rot.png": "3f2230492da7efbc11b1c2127664fb521bb5b9af164ace63d30c8b2133355780"
+  },
+  "shares": {
+    "ropes": 0.62,
+    "low": 0.35,
+    "sag": 0.6,
+    "piece": 0.5
+  },
+  "wholePx": [
+    582,
+    622
+  ],
+  "sizeSetting": "enemy_lord_body_radius_L",
+  "stainSetting": "rider_body_radius_L",
+  "stainPx": 311,
+  "pieces": {
+    "burst-low": {
+      "file": "pieces/burst-low.png",
+      "px": [
+        582,
+        372
+      ],
+      "anchor": [
+        291.0,
+        372
+      ],
+      "painted": 137276
+    },
+    "burst": {
+      "file": "pieces/burst.png",
+      "px": [
+        582,
+        622
+      ],
+      "anchor": [
+        291.0,
+        622
+      ],
+      "painted": 200658
+    },
+    "burst-sag": {
+      "file": "pieces/burst-sag.png",
+      "px": [
+        582,
+        468
+      ],
+      "anchor": [
+        291.0,
+        468
+      ],
+      "painted": 165135
+    },
+    "splash": {
+      "file": "pieces/splash.png",
+      "px": [
+        582,
+        236
+      ],
+      "anchor": [
+        291.0,
+        236
+      ],
+      "painted": 101942
+    },
+    "stain": {
+      "file": "pieces/stain.png",
+      "px": [
+        311,
+        267
+      ],
+      "anchor": [
+        155.5,
+        133.5
+      ],
+      "painted": 50033
+    }
+  }
+}

@@ -77,11 +77,14 @@ import redraw_proof as R  # noqa: E402
 from redraw_proof import about, big, row, font  # noqa: E402
 from sheet_file import write_sheet  # noqa: E402
 
-ROT, CALM_W, CALM_U, CALM_TICK, TREE = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
-REF = sys.argv[6] if len(sys.argv) > 6 else '/tmp/ref'
-ASKED = sys.argv[7].split(',') if len(sys.argv) > 7 else ['rot', 'frost', 'pulse']
-ICE = os.path.abspath(sys.argv[8]) if len(sys.argv) > 8 else None
-ICE_TREE = sys.argv[9] if len(sys.argv) > 9 else ''
+# As a library (the parts' cut.py scripts read the keys' makers from here): no argument is asked.
+_A = sys.argv[1:] if __name__ == '__main__' else []
+ROT, CALM_W, CALM_U = (os.path.abspath(_A[i]) if len(_A) > i else '' for i in range(3))
+CALM_TICK, TREE = (int(_A[3]) if len(_A) > 3 else 0), (_A[4] if len(_A) > 4 else '')
+REF = _A[5] if len(_A) > 5 else '/tmp/ref'
+ASKED = _A[6].split(',') if len(_A) > 6 else ['rot', 'frost', 'pulse']
+ICE = os.path.abspath(_A[7]) if len(_A) > 7 else None
+ICE_TREE = _A[8] if len(_A) > 8 else ''
 EDGE = 1
 LEGEND = 30
 SETTINGS = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
@@ -563,35 +566,47 @@ def frost():
     print(json.dumps(numbers))
 
 
-def frost_keys():
-    from scipy import ndimage
-    raw = Image.open(os.path.join(HERE, '..', 'fx-frost', 'original', 't1_frost.png'))
-    piece = by_light(raw)
+def frost_fan():
+    """Take 1 of the frost as paint by its light, cut to its fan: its point at the middle of the left side. With the fan's own whole angle, in degrees."""
+    piece = by_light(Image.open(os.path.join(HERE, '..', 'fx-frost', 'original', 't1_frost.png')))
     x0, x1, ya, deg, top, bottom = fan_of(piece)
     half = max(ya - top, bottom - ya)
-    fan = piece.crop((x0, round(ya - half), x1 + 1, round(ya + half)))
+    return piece.crop((x0, round(ya - half), x1 + 1, round(ya + half))), deg
+
+
+def frost_polar(w, h, unit):
+    """Of every pixel of a key w x h whose point is the middle of its left side: its way from the point in L, and its angle off the middle line in degrees."""
+    yy, xx = np.mgrid[0:h, 0:w]
+    dx, dy = xx + 0.5, yy + 0.5 - h / 2
+    return np.hypot(dx, dy) / unit, np.degrees(np.abs(np.arctan2(dy, dx)))
+
+
+def frost_stage_key(fan, deg, length, angle, span, body):
+    """The key of a stage, its point at the middle of its left side, and the take's px a L in it. `span`: the
+    length in L the WHOLE fan stands for (the longest cone: the take at its painted size); `deg`: the fan's own
+    whole angle; `body`: the rider's body's round, inside which nothing is laid."""
+    unit = fan.width / span
+    sq = fan.resize((fan.width, max(2, round(fan.height * math.tan(math.radians(angle) / 2) / math.tan(math.radians(deg) / 2)))), Image.LANCZOS)
+    sq = sq.crop((0, 0, min(sq.width, int(math.ceil(length * unit)) + 1), sq.height))
+    a = np.asarray(sq).astype(float)
+    r, th = frost_polar(sq.width, sq.height, unit)
+    mask = np.clip((length - r) / (F_SOFT * length), 0, 1) * np.clip((angle / 2 - th) / F_SIDE, 0, 1) * np.clip((r - body) / (body / 2), 0, 1)
+    a[..., 3] = np.round(255 * (a[..., 3] / 255) ** F_MIST * mask)
+    return Image.fromarray(a.astype(np.uint8), 'RGBA'), unit
+
+
+def frost_keys():
+    from scipy import ndimage
+    fan, deg = frost_fan()
     stages = (('FROST BREATH (stage 1)', setting('mutation_frost_frost_breath')), ('RIME HORNS (stage 2)', setting('mutation_frost_rime_horns')), ('WINTER CROWN (stage 3)', setting('mutation_frost_winter_crown')))
     longest = max(st[1][1] for st in stages)
     body = setting('rider_body_radius_L')
     life = (round(setting('w_lance_hit_s') * 1000) * SETTINGS['sim_step_hz']['value'] + 999) // 1000   # index.ts, sunderLifeTicks: ticksOf(w_lance_hit_s), LR86
     ref = Image.open(os.path.join(REF, 'FX4-6.png')).convert('RGB')
-
-    def polar(w, h, unit):
-        yy, xx = np.mgrid[0:h, 0:w]
-        dx, dy = xx + 0.5, yy + 0.5 - h / 2
-        return np.hypot(dx, dy) / unit, np.degrees(np.abs(np.arctan2(dy, dx)))
+    polar = frost_polar
 
     def stage_key(length, angle, span=longest):
-        """The key of a stage, its point at the middle of its left side, and the take's px a L in it. `span`: the
-        length in L the WHOLE fan stands for (the longest cone: the take at its painted size)."""
-        unit = fan.width / span
-        sq = fan.resize((fan.width, max(2, round(fan.height * math.tan(math.radians(angle) / 2) / math.tan(math.radians(deg) / 2)))), Image.LANCZOS)
-        sq = sq.crop((0, 0, min(sq.width, int(math.ceil(length * unit)) + 1), sq.height))
-        a = np.asarray(sq).astype(float)
-        r, th = polar(sq.width, sq.height, unit)
-        mask = np.clip((length - r) / (F_SOFT * length), 0, 1) * np.clip((angle / 2 - th) / F_SIDE, 0, 1) * np.clip((r - body) / (body / 2), 0, 1)
-        a[..., 3] = np.round(255 * (a[..., 3] / 255) ** F_MIST * mask)
-        return Image.fromarray(a.astype(np.uint8), 'RGBA'), unit
+        return frost_stage_key(fan, deg, length, angle, span, body)
 
     def gust(tk):
         """The breath tk ticks after it was laid: its t, its front and its tail as shares of the cone's length, its opacity."""
@@ -1026,7 +1041,9 @@ def pulse2():
     print(json.dumps(numbers))
 
 
-def pulse_keys():
+def pulse_master():
+    """Take 1 of the pulse as paint by its light, mended at no turn, made round (each way by its own measure), its
+    middle in the middle of a square. With half the square's side and the brightest round's radius in it, in px."""
     raw = Image.open(os.path.join(HERE, '..', 'fx-pulse', 'original', 't1_pulse.png'))
     piece = by_light(raw)
     a = np.asarray(piece.split()[3]).astype(float)
@@ -1034,20 +1051,21 @@ def pulse_keys():
     cx, cy = (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
     big_r = max(raw.size) / 2
     rx, ry = round_of(a, cx, cy, 40, big_r, (160, 20)), round_of(a, cx, cy, 40, big_r, (70, 110))
-    radius = setting('mutation_steel_ironclad')[1]
-    life = (round(setting('w_lance_hit_s') * 1000) * SETTINGS['sim_step_hz']['value'] + 999) // 1000   # index.ts, sunderLifeTicks: ticksOf(w_lance_hit_s), LR86
-    start = share('export const FLASH', 'pulseFrom')
-    # THE MASTER: take 1 mended at no turn, made round (each way by its own measure), its middle in the middle of a square
     big = max(rx, ry)
     m = mended(piece, cx, cy, rx, ry, 0).resize((round(raw.width * big / rx), round(raw.height * big / ry)), Image.LANCZOS)
     half = int(np.ceil(big * (1 + FEATHER))) + 4
     master = Image.new('RGBA', (2 * half, 2 * half), (0, 0, 0, 0))
     master.alpha_composite(m, (round(half - cx * big / rx), round(half - cy * big / ry)))
+    return master, half, big
+
+
+def pulse_crescents(master, half):
+    """The master's crescents, each as (the piece cut to what is painted, its box in the master), from its own part of the round."""
     ma = np.asarray(master.split()[3])
     my, mx = np.nonzero(ma > 8)
     part = 360.0 / CRESCENTS
     which = ((np.degrees(np.arctan2(my - half, mx - half)) % 360) // part).astype(int)
-    keys = []
+    out = []
     for q in range(CRESCENTS):
         sel = which == q
         assert sel.any(), q
@@ -1055,15 +1073,26 @@ def pulse_keys():
         only = np.asarray(master).copy()
         yy, xx = np.mgrid[0:2 * half, 0:2 * half]
         only[((np.degrees(np.arctan2(yy - half, xx - half)) % 360) // part).astype(int) != q] = 0
-        keys.append(Image.fromarray(only, 'RGBA').crop(box))
+        out.append((Image.fromarray(only, 'RGBA').crop(box), box))
+    return out
+
+
+def steel(im):
+    """The offer, RULED (the lead, Dec 4, 2026, 9:21 AM MT): the paint's colour brought STEEL of the way to white."""
+    c = np.asarray(im).astype(float)
+    c[..., :3] += (255 - c[..., :3]) * STEEL
+    return Image.fromarray(np.round(c).astype(np.uint8), 'RGBA')
+
+
+def pulse_keys():
+    master, half, big = pulse_master()
+    radius = setting('mutation_steel_ironclad')[1]
+    life = (round(setting('w_lance_hit_s') * 1000) * SETTINGS['sim_step_hz']['value'] + 999) // 1000   # index.ts, sunderLifeTicks: ticksOf(w_lance_hit_s), LR86
+    start = share('export const FLASH', 'pulseFrom')
+    keys = [k for k, _ in pulse_crescents(master, half)]
     for i in range(CRESCENTS):
         for j in range(i + 1, CRESCENTS):
             assert keys[i].size != keys[j].size or change(keys[i], keys[j]).sum() > 0, ('two keys are one picture', i, j)
-
-    def steel(im):
-        c = np.asarray(im).astype(float)
-        c[..., :3] += (255 - c[..., :3]) * STEEL
-        return Image.fromarray(np.round(c).astype(np.uint8), 'RGBA')
 
     def blue_over_red(im):
         c = np.asarray(im).astype(float)

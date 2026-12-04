@@ -573,6 +573,22 @@ const effectsDev = {
         const long = settingNumber('rider_body_radius_L') + (reach ?? 0);
         for (const side of [1, -1]) lay(what, 'mutation_holy', { kind: 'box', x: at.x, y: at.y + (side * long) / 2, hx: 0, hy: (side * long) / 2, w: (wide ?? 0) / 2 });
       }
+      // the frost line's breath at a stage of the data (frost1, frost2, frost3): the rules' sector at the knight (src/sim/weapons/mutation.ts l.439), its length and its
+      // whole angle the data's with no growth of the mount's power; no ride of the page reaches the line, so it is AIMED BY THE PAGE where the most living bodies stand in the cone
+      // `frost3clear` (and 1, 2): the same stage aimed where the FEWEST living bodies stand in the cone (the first such of the round), for a still of the breath on the bare floor
+      const clear = what.endsWith('clear');
+      const stage = ({ frost1: 'mutation_frost_frost_breath', frost2: 'mutation_frost_rime_horns', frost3: 'mutation_frost_winter_crown' } as const)[what.replace(/clear$/, '') as 'frost1'];
+      if (stage) {
+        const [, length = 0, deg = 0] = settingNumbers(stage);
+        const half = (deg * Math.PI) / 360;
+        let dir = 0, most = -1;
+        for (let i = 0; i < 72; i++) {
+          const d = (i * Math.PI) / 36;
+          const n = st.enemies.filter((e) => (e as unknown as { hp: number }).hp > 0 && Math.hypot(e.pos.x - at.x, e.pos.y - at.y) <= length && Math.abs(Math.atan2(Math.sin(Math.atan2(e.pos.y - at.y, e.pos.x - at.x) - d), Math.cos(Math.atan2(e.pos.y - at.y, e.pos.x - at.x) - d))) <= half).length;
+          if (most < 0 || (clear ? n < most : n > most)) { most = n; dir = d; }
+        }
+        lay(what, 'mutation_frost', { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length, dir, halfAngle: half });
+      }
       if (what === 'blight') lay(what, 'mutation_blight', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_blight_plague_hide')[1] ?? 0 });
       if (what === 'spread') lay(what, 'mutation_blight', { kind: 'circle', x: near.x, y: near.y, r: settingNumbers('mutation_blight_blightborn')[1] ?? 0 });
       // the Censer's circle at the radius of its first rank and of its evolved row, before what widens it (BUILD-37 4): the item the rules list while the weapon is carried

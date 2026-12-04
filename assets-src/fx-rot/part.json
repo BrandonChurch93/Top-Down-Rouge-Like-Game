@@ -1,0 +1,17 @@
+{
+  "part": "fx-rot",
+  "pack": "common",
+  "size": {
+    "px": 622,
+    "setting": "enemy_lord_body_radius_L",
+    "times": 2
+  },
+  "alpha": "asis",
+  "frames": [
+    { "name": "burst-low", "anchor": [291, 372], "file": "pieces/burst-low.png", "from": "original/t2_rot.png" },
+    { "name": "burst", "anchor": [291, 622], "file": "pieces/burst.png", "from": "original/t2_rot.png" },
+    { "name": "burst-sag", "anchor": [291, 468], "file": "pieces/burst-sag.png", "from": "original/t2_rot.png" },
+    { "name": "splash", "anchor": [291, 236], "file": "pieces/splash.png", "from": "original/t2_rot.png" },
+    { "name": "stain", "anchor": [155.5, 133.5], "file": "pieces/stain.png", "from": "original/t1_rot.png" }
+  ]
+}
