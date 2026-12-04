@@ -1,5 +1,146 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 47: the knight who stands still (BUILD-55, point 3): a boss that rests in an attack's place gives ground, A RULE MOVER with one PICK; the keeper of giant_hp_share above 0 (Dec 4, 2026, 11:33 AM MT)
+
+agent/boss-39, over J 46 (b514597f). THE MEASURED CODE IS a64741c923eabddbfb4567d0d5dc796e61fa5cd1 (= the
+three commits below + main c4e49921, a merge with the trailer, no conflict); this report alone lies above
+it. src/data/MANIFEST.json not moved. ONE FILE OF src/ moves: src/sim/boss/index.ts.
+
+What it holds, a commit a thing:
+
+- 75699db3, RED FIRST: tests/sim/boss/still-knight.test.ts, the manager's measure (point 3 c): the knight
+  who stands still on a lattice of 1 L over the walled fields of land 1 (the Breaker of LA1.3, Walled
+  Courtyard; the stronger Breaker of LA1.5 and LA1.8, Bridge) and, for point 3 d, the three giants of land
+  1 on their Open Field; at every place, an attack told in each of 3 whole loops and each tell with its
+  counted way out, the place that counted clear of every solid, the boss's body, the map's walls and the
+  ring's wall by half of way_out_clear_L. RED before the mend (MEASURED twice: on
+  ec6a244a at 10:30 AM, and on this main at 11:30 AM with the mend switched off in a scratch copy of
+  a64741c9, `gives` never set): the four corners test fails ("an attack is told in loop 1: expected 0"),
+  and the lattice of LA1.3 has 9 places with a loop in which nothing was told, the longest time between
+  two attacks 18.00 s, which is the three loops whole: never. The Bridge was green before it; the giants
+  of land 1 were green on ec6a244a.
+- f5181c33, THE MEND (src/sim/boss/index.ts, `giveGround`; BossOwn `gives`, in the bag only while it
+  gives): from a rest laid in an attack's place (`restInstead`) to the tick the loop's next place begins,
+  the boss walks toward the ring's middle instead of at the knight: at the pace of its rest (Walk; a
+  giant never faster than its gait), times its slow, a stride a tick, slid by the solids as its walk is
+  and round the knight's body as round a solid. At the middle it stands. A boss that lies over him
+  (addendum 008) takes no step that brings it nearer; held between two solids it stands where it stood.
+  Then the loop's next place is tried as written: ENEMIES-bosses.md l.144 is untouched, every tell is
+  checked as before, and l.145's rest stands in the failed attack's place. No step in one frame, no
+  knight moved, no attack that is not on the card.
+  A Charge or a Twin Charge with NO RUN: at a solid of the class 'wall' (a map's wall has no way round)
+  it gives ground; at a prop it rests and walks on round the prop, as built (`leansOnWall`, `runMeets`:
+  runLane's own first hit, lifted out with its LA8 PICK comment; no change to a lane).
+  WHY toward the middle and not straight back from him: a boss that backs along the wall he leans on
+  still leans on it, and its Charge has no run there.
+  The measure's knight became THE GAME'S OWN RIDER in this commit (src/sim/rider: his step, his shove,
+  his hits; the test keeps him alive): the first version's knight was moved by nothing, which hid the
+  game's shove. How far the game moved him is in each READING.
+  The tests of how it is kept, a thing a test (7): the corner story tick by tick (READING: 95 ticks, 3.76
+  L given, 2 of them on the ring's middle, then the Charge told, the word gone from the bag); the knight
+  on the ring's middle, in its way (it comes to his body and stands, never into him); over him, no step
+  toward him; wedged between a prop and him, it stands in no solid; slowed, its share of the stride, and
+  rooted, none; the Twin Charge with no run at a wall gives and at a prop does not; the Charge with no
+  run at a prop does not. tests/sim/boss/solids.test.ts: the wedge test's Ogre now stands on the ring's
+  middle through its rests (one line more, its comment mended).
+- 6350efb6, THE KEEPER of point 8 b (tests/sim/boss/share-zero.test.ts, 1 test to 2): giant_hp_share is
+  above 0 in the carried data, and no boss or giant of it enters with a health under 1. READING: the least
+  health is 1,760 (LA1.1 fight 0); 24 fights of giants. The refusal itself is the data's check's (DV39,
+  f48fd2e1 on agent/data-views, NOT on main, STATED by its builder's mails of 10:39 and 11:07 AM MT:
+  pipeline/LAWFUL.tsv l.2, `giant_hp_share` above 0; NO bound on hp_boss, boss_slot_mult,
+  strong_boss_mult or boss_scaling_share, so a line of the overrides could still lay one of those at 0
+  today).
+
+THE PICK (1, src/sim/boss/index.ts, giveGround): ENEMIES-bosses.md l.145 names the rest and not where the
+boss goes in it; the manager's "How is its builder's"; the lead's word of 10:30 AM MT ("YOUR PICK IS
+MINE"). To undo: drop `gives` in restInstead.
+
+MEASURED
+
+- THE WHOLE RUN, ALONE (nothing beside it on my machine; I wrote this report's draft and polled the log),
+  on a64741c9, 11:01:40 to 11:28:56 AM (/tmp/g61.log): `npm test` exit 0: 893 of 893 test files passed, 0
+  failed; 13,323 tests passed, 0 failed, 6 expected fail, 52 skipped, 13 todo. `npx tsc --noEmit -p .` 0.
+  `npm run build` 0 (dist 3,493 files, 3 replays).
+- Before it, `nice -n 15 npx vitest run tests/sim/boss` alone on a64741c9, 10:48:36 to 10:52:25 AM: 176 of
+  176 files; 3,122 passed, 0 failed, 10 skipped, 7 todo.
+- tests/sim/boss/still-knight.test.ts: 16 tests (9 of the measure, 7 of how it is kept), green in both
+  runs; its limit is its own, LATTICE_TEST_MS = 240,000; the longest test, LA1.3's lattice, took about 55
+  s on a free core.
+
+READINGS, land 1, on a64741c9 (the boss folder's run, 10:48 to 10:52 AM): places; with a loop in which
+nothing was told; tells without their counted way out; the longest time between two attacks; places where
+the game's shove or a hit moved him, and how far at the most.
+  LA1.3 Courtyard, the Breaker: 1,345; 0; 0; 5.20 s; 439, 3.31 L.
+  LA1.5 Bridge, the stronger Breaker: 295; 0; 0; 6.80 s; 68, 2.70 L.
+  LA1.8 Bridge, the stronger Breaker: 296; 0; 0; 6.80 s; 65, 3.86 L.
+  LA1.1 the giant of Swarmer: 169; 0; 0; 2.30 s; 0.
+  LA1.2 the giant of Pack Flanker: 169; 0; 0; 2.00 s; 169, 0.86 L.
+  LA1.4 the giant of Charger, Heavy: 169; 0; 0; 2.00 s; 169, 0.66 L.
+  The same measure BEFORE the mend on this main (a64741c9 with `gives` never set, a scratch copy, 11:30
+  to 11:32 AM): LA1.3: 9 places with a loop in which nothing was told, 18.00 s; LA1.5 and LA1.8: 0
+  places, 6.80 s each. So on the Bridge the longest time is the same before and after, and on the
+  Courtyard it goes from never to 5.20 s. On the tree before main c4e49921 was merged the mend read 4.80
+  s (LA1.3), 3.60 s (LA1.5) and 5.20 s (LA1.8): the merge moved the readings (the field's solids.ts moved
+  in it); WHY is NOT READ.
+
+THE MUTANTS (python3 /tmp/mut47.py on a64741c9, 11:29 AM, each against the tests of still-knight and solids
+that the rests reach): 17 of 17 RED. `gives` never set; leansOnWall always false; always true; the knight no solid;
+`gives` never dropped; a stride four times as long; straight back from him in place of the middle; the
+rest always walks; over him a step toward him; no check of the place it steps to; no slow; the Charge
+always gives; the Twin always gives; the Charge never gives; the Twin never gives; a failed way-out check
+never gives; it stands a length off the middle. Five were ALIVE at first (over him, the place's check,
+the slow, the Twin's two): each got its test above.
+
+THE STORED RIDES: NOT MOVED, MEASURED plain: `node tools/replay.mjs` on a64741c9, 10:52:33 to 10:58:32
+AM: 9 of 9 PASS, every checkpoint and the end equal. --twice and --all-rates NOT RUN.
+
+POINT 3 d, WHETHER A GIANT SHOWS THE SAME ANYWHERE: YES, ONE PLACE IN 4,056, AND IT IS ANOTHER FAULT.
+MEASURED by a scratch copy of the measure over every land (not committed; on the mend's code BEFORE main
+c4e49921 was merged, 10:35 to 10:58 AM): the 24 giants' fights, 169 places each on their Open Field: 23
+fights with 0 places, the longest time between two attacks 2.00 to 2.80 s. LA2.1, the giant of Pack
+Flanker, the knight at (-6, 2): after its second Cut-in it tells nothing more (19.33 s in the measure; 40
+s traced on the code before the mend too: it is not the mend's). THE CAUSE, READ from that trace: its
+lunge was cut short by a long prop, so its body stands where its radius less the arithmetic's width
+(EDGE, 2^-30) meets the prop: in the prop by 9.313235738e-10, which is more than EDGE (9.313225746e-10) by
+about 1e-15, a rounding. The knight, whom the first lunge had shoved, stands against its other side, so it does not
+walk (its body meets his); every next lunge asks firstHit with the same radius less EDGE, starts inside
+the prop by that 1e-15, gets a run of 0, and rests. It needs a lunge stopped by a solid, a knight against
+the body, and the rounding to fall the wrong way. THE MEND IS NOT IN THIS REV: J 48, red first (a run
+that a solid stops ends on the solid's rim); a Breaker's Charge stopped by a prop ends the same way and
+is read with it.
+
+LAND 8, A FINDING, NOT MENDED (scratch, the same copy, on the mend's code before the merge): the Breaker
+on the Walled Courtyard: LA8.3 and LA8.6: 74 of 1,345 places with a loop in which nothing was told, the
+longest time between two attacks 7.85 s; LA8.9 (stronger): 2 places, 10.05 s; LA8.8 (Bridge): 0 places,
+7.50 s. BEFORE the mend, the same tree: 68 places and 13.70 s (LA8.3, LA8.6); 9 places and 17.00 s
+(LA8.9); 0 and 5.30 s (LA8.8). So the mend shortens the longest time on the Courtyard there, lengthens it on the Bridge, and does not
+empty the loops (74 places against 68 on LA8.3).
+THE CAUSE, READ from one place's trace (the knight at (-17.64, -10.64), LA8.3) and not from the other
+places, nor for LA8.9:
+the Titan's Overhead Smash knocks its drum to the far edge of the Smash (LA8-dawnreach-terrace.md l.56),
+which is where a knight at the wall stands: the drum (solid to bodies) lies on him for
+titan.drum_life_s, and while it does every attack's way-out check fails, so the Titan rests through one
+loop (it gives ground to the ring's middle meanwhile) and tells again when the drum is gone. He is not
+"never attacked" there: the time is bounded by the drum's life. It is not the boss's body that shuts the
+way, so it is not this mend's. Every Breaker on a walled level of lands 2 to 7 (16 fights): 0 places,
+3.27 to 6.40 s.
+
+PICKS: 1 new (src/sim/boss/index.ts, giveGround). `node tools/picks.mjs --check` NOT RUN.
+
+NOT DONE: J 48 (the run stopped by a solid, above); land 8's drum on a still knight (a question below);
+the all-lands scan on the merged tree (the scratch readings above are from before the merge); bots/levels
+before and after on the walled levels NOT RUN; the five roles and the lords are their builders'; the
+locks of rides by case, the Courtyard's second Twin run, O376, openIds and clearAt, the rest of O1061,
+12 (c), B613, O1072 as before.
+
+QUESTIONS, each with my pick:
+1. LAND 8: a drum that comes to lie on a knight who stands at a wall shuts every attack's way out for its
+   life (8.0 s by the plan), so one loop there tells nothing. Is that the plan's? MY PICK: it stands as
+   built until ruled (the time is bounded, the knight is attacked again), and the measure's test stays on
+   land 1 as the manager named it.
+2. The test holds "an attack told in every whole loop", which is stricter than "never attacked" and is my
+   reading of "does not stand there for a whole loop". MY PICK: keep it.
+
 ## J 46: O106's rest: a Twin Charge at a map's wall and at the Bridge's rail; the Runner's ring on the lattice; no giant on a walled field (Dec 4, 2026, 10:02 AM MT)
 
 agent/boss-39, over J 45 (d3634c6e). THE MEASURED CODE IS ec6a244a87fdd2d0e7984d9ab01931aa074da843; this
