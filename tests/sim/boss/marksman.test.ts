@@ -1183,6 +1183,45 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(asked).toEqual(['fan', 'burst', 'fan', 'fan']);
   });
 
+  it('before with `waitS`: it comes to the place, stands there shut for the wait, then open for the seconds, and the attack begins with its full tell; a wait with no opening is never open', () => {
+    for (const openS of [T.open, 0]) {
+      let answered = 0;
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = () => at(middle(f), 2, 1);
+      seams.before = (_s, _c, _f, _b, attack) => {
+        if (attack !== 'burst' || answered > 0) return null;
+        answered += 1;
+        return { at: place(), openS, waitS: T.tell };
+      };
+      until(f, () => {
+        park(f);
+        return own(f).inter?.part === 'stand';
+      }, 'the stand before the attack');
+      // Its own condition: it has come to the place and nothing of the attack has begun.
+      expect(f.body.pos).toEqual(place());
+      expect(standing(f)).toHaveLength(0);
+      // The wait: every tick of it shut.
+      const wait = f.ctx.ticks(T.tell);
+      for (let k = 0; k < wait; k += 1) {
+        expect(f.fight.open, `tick ${k} of the wait`).toBe(false);
+        expect(own(f).phase).toBe('beat');
+        tick(f);
+      }
+      // Then the opening, if it has one, its whole time.
+      const open = f.ctx.ticks(openS);
+      for (let k = 0; k < open; k += 1) {
+        expect(f.fight.open, `tick ${k} of the opening`).toBe(true);
+        expect(own(f).phase).toBe('beat');
+        tick(f);
+      }
+      expect(f.fight.open).toBe(false);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'burst', step: 1 });
+      expect(own(f).until - own(f).from).toBe(f.ctx.ticks(n(f, 'marksman.burst.tell_s') + extra(f)));
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    }
+  });
+
   it('lines and locked: the answer\'s lines stand in the place of the kit\'s and are checked with its other marks; a neutral mark is no hazard; each line flies its delay after the tell\'s end; `locked` is told what locked', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
