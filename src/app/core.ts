@@ -120,6 +120,14 @@ export interface Core {
   flashing(): string;
   /** `buildCommit` (contract 3, P2): the commit this run's state carries; where not given, the app's own. */
   startRun(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void;
+  /**
+   * A ride begun at a level as the Ride screen's own deed begins it (the same function, the same seed, view,
+   * loan and options), with the first ride's starter and mount: for a check that rides a level the profile has
+   * not opened (tests/app/page-check.mjs, only=fights). `keptAlive` is the rules' own test switch
+   * (RunStart.keptAlive: the knight's health never falls under 1), so that a fight is ridden to its end by a
+   * knight no one steers; the run says so in its start. No screen calls it.
+   */
+  rideAt(level: string, keptAlive?: boolean): void;
   seedNextRun(seed: number): void;
   queueInputs(inputs: readonly InputEvent[]): void;
   /** A replay is playing: the queued inputs are the only ones the rules get; the devices, the window and a stalled frame give none. */
@@ -500,7 +508,7 @@ export function createCore(options: CoreOptions): Core {
   }
 
   /** A run started from a screen: the seed is the page's, moved on by the count of runs (src/core/rng.ts), or the one given once. */
-  function ride(first: boolean, asked?: Deed): void {
+  function ride(first: boolean, asked?: Deed, keptAlive = false): void {
     const seed = oneSeed ?? (begun() === 0 ? options.seed : mix32(options.seed + begun()));
     oneSeed = null;
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
@@ -523,6 +531,8 @@ export function createCore(options: CoreOptions): Core {
     start.firstRun = first;
     // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.
     start.options = optionsNow();
+    // The rules' test switch, by `rideAt` alone: absent in every run a screen starts (RunStart.keptAlive).
+    if (keptAlive) start.keptAlive = true;
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
     begin(start, seed, capRowOfWindow());
@@ -1359,6 +1369,7 @@ export function createCore(options: CoreOptions): Core {
     setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
     flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
+    rideAt(level, keptAlive = false) { ride(false, { type: DEED.ride, level, ...firstRideStart(data).loadout }, keptAlive); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) {
