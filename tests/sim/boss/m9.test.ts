@@ -29,10 +29,16 @@ const GRAIN_L = 1 / 16;
  * took, how many of those places no piece of the group's tell had shown, and how many pieces were too thin
  * for the grid to hold a place of.
  */
-interface Floor { groups: number; pieces: number; places: number; untold: number; thin: number }
+interface Floor { groups: number; pieces: number; places: number; untold: number; late: number; thin: number }
 
 /** A control of the test: the shape it lays in the place of a piece that hurts, or null to leave this piece as the module laid it. */
 type Spoil = (piece: Hazard) => AnyShape | null;
+
+/**
+ * A control of the test: whether a piece of a tell is left unseen on a tick, as if the module had laid it
+ * late. `nth` counts the ticks of its cast's tell before this one: none on the tell's first tick.
+ */
+type Hide = (piece: Hazard, nth: number) => boolean;
 
 /** The level and the fight of a land that hold a card of the land's boss list; the Breaker's stronger form where asked. */
 function fightOf(land: number, card: number, strong: boolean): { level: LevelId; fight: number } {
@@ -73,14 +79,25 @@ function awayOf(f: BossFixture): number {
 /**
  * Play the fight to the end of its first loop; every mark of the boss's that was seen, and the floor's proof
  * of those that are a group. With `spoil`, one piece of a group that hurts, the first the control takes, is
- * held as the control lays it, on that one tick.
+ * held as the control lays it, on that one tick. With `hide`, the pieces of a tell the control names are left
+ * unseen on the ticks it names.
+ *
+ * THE FLOOR'S TWO READINGS of a group. `untold`: a place a piece hurts that no tick of its cast's tell
+ * showed. `late`: a place a piece hurts that some tick of its cast's tell did not show, the tell's ticks
+ * being those before the piece hurt on which a piece of its cast stood in its tell. The second holds the
+ * first and more: a mark laid under the knight in the tell's last tick is told by the first reading and is
+ * late by the second (GAME-PLAN-enemies.md, the tell is the time to read the mark and ride off it).
  */
-function play(f: BossFixture, spoil?: Spoil): { seen: Seen[]; floor: Floor } {
+function play(f: BossFixture, spoil?: Spoil, hide?: Hide): { seen: Seen[]; floor: Floor } {
   const seen = new Map<number, Seen>();
   /** What the tell of a group showed: the shape of every piece of it on every tick of its tell. */
   const shown = new Map<number, Map<string, AnyShape>>();
-  const floor: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, thin: 0 };
-  const sampled = new Map<string, { places: number; untold: number }>();
+  /** What each tick of a group's tell showed, a tick an entry; ticks that showed the same shapes are one entry. */
+  const ticksShown = new Map<number, Map<string, AnyShape[]>>();
+  /** The ticks of a group's tell seen so far. */
+  const toldTicks = new Map<number, number>();
+  const floor: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, late: 0, thin: 0 };
+  const sampled = new Map<string, { places: number; untold: number; late: number }>();
   const hurting = new Set<number>();
   let spoiled = false;
   const limit = f.ctx.ticks(f.data.number('level_length_s'));
@@ -90,6 +107,8 @@ function play(f: BossFixture, spoil?: Spoil): { seen: Seen[]; floor: Floor } {
     tick(f);
     // The next loop's first tell is the next loop's.
     if (own(f).loop !== 0) break;
+    /** What this tick's tells show, by group: held against the pieces that hurt from the next tick on. */
+    const now = new Map<number, AnyShape[]>();
     for (const h of f.state.hazards as Hazard[]) {
       if (h.owner !== 'boss') continue;
       // The hazards of one cast are one mark (the contract's H2, Hazard.group): a Quake whose band is left
@@ -103,23 +122,35 @@ function play(f: BossFixture, spoil?: Spoil): { seen: Seen[]; floor: Floor } {
         if (!shown.has(mark)) shown.set(mark, new Map());
         const tells = shown.get(mark)!;
         if (h.phase === 'tell') {
-          // What a tell shows: the printed footprint where the hazard carries one (Hazard.mark), else its shape.
-          const shape = h.mark?.shape ?? h.shape;
-          tells.set(JSON.stringify(shape), { ...shape });
+          if (!now.has(mark)) now.set(mark, []);
+          if (hide === undefined || !hide(h, toldTicks.get(mark) ?? 0)) {
+            // What a tell shows: the printed footprint where the hazard carries one (Hazard.mark), else its shape.
+            const shape = h.mark?.shape ?? h.shape;
+            tells.set(JSON.stringify(shape), { ...shape });
+            now.get(mark)!.push({ ...shape });
+          }
         }
         if (h.phase === 'live') {
           const laidElse = spoil !== undefined && !spoiled ? spoil(h) : null;
           if (laidElse !== null) spoiled = true;
           const piece = laidElse ?? h.shape;
+          const ticks = ticksShown.get(mark) ?? new Map<string, AnyShape[]>();
           // A piece that stands as it stood, with its group's tell as it was, is not sampled again.
-          const key = `${mark} ${tells.size} ${JSON.stringify(piece)}`;
-          const was = sampled.get(key) ?? { places: groundOf(piece, GRAIN_L).length, untold: untold([...tells.values()], piece, GRAIN_L).length };
+          const key = `${mark} ${tells.size} ${ticks.size} ${JSON.stringify(piece)}`;
+          let was = sampled.get(key);
+          if (was === undefined) {
+            // A place is late where any one tick of the tell did not show it; a cast with no tick of a tell told nothing.
+            const late = new Set<string>();
+            for (const tickShapes of ticks.size > 0 ? ticks.values() : [[]]) for (const p of untold(tickShapes, piece, GRAIN_L)) late.add(`${p.x} ${p.y}`);
+            was = { places: groundOf(piece, GRAIN_L).length, untold: untold([...tells.values()], piece, GRAIN_L).length, late: late.size };
+          }
           sampled.set(key, was);
           if (!hurting.has(mark)) floor.groups += 1;
           hurting.add(mark);
           floor.pieces += 1;
           floor.places += was.places;
           floor.untold += was.untold;
+          floor.late += was.late;
           if (was.places === 0) floor.thin += 1;
         }
       }
@@ -131,6 +162,11 @@ function play(f: BossFixture, spoil?: Spoil): { seen: Seen[]; floor: Floor } {
       }
       if (h.phase === 'live') s.hurt = true;
       seen.set(mark, s);
+    }
+    for (const [mark, shapes] of now) {
+      if (!ticksShown.has(mark)) ticksShown.set(mark, new Map());
+      ticksShown.get(mark)!.set(JSON.stringify(shapes), shapes);
+      toldTicks.set(mark, (toldTicks.get(mark) ?? 0) + 1);
     }
   }
   expect(own(f).loop, 'the loop comes round').toBe(1);
@@ -160,7 +196,7 @@ const INHERITED = [...new Set(GIANTS.flatMap((b) => b.attacks.filter((a) => a.ki
 const laid = new Set<string>();
 let bossesWithMark = 0;
 /** The floor's proof over every boss played, and the bosses that laid a mark in pieces. */
-const proved: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, thin: 0 };
+const proved: Floor = { groups: 0, pieces: 0, places: 0, untold: 0, late: 0, thin: 0 };
 const inPieces: string[] = [];
 
 describe('M9: a boss of this folder lays the ground mark of every attack of its table before the hit', () => {
@@ -170,6 +206,8 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
       const { seen, floor } = play(f);
       // A mark that is a group: no piece of it hurts a place its group's tell did not show.
       expect(floor.untold, `${b.name}: places a piece hurts that its cast's tell did not show`).toBe(0);
+      // And none hurts a place that some tick of its cast's tell did not show: no piece of a tell is laid late.
+      expect(floor.late, `${b.name}: places a piece hurts that a tick of its cast's tell did not show`).toBe(0);
       if (floor.groups > 0) inPieces.push(`${b.land} ${b.name}`);
       for (const k of Object.keys(proved) as (keyof Floor)[]) proved[k] += floor[k];
       for (const a of b.attacks) {
@@ -216,11 +254,26 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     }).floor;
     expect(inStrip.pieces).toBe(whole.pieces);
     expect(inStrip.untold).toBeGreaterThan(0);
+    // Control 4, the late-laid tell: one piece of a tell is left unseen on the first tick of its cast's tell
+    // and seen on every tick after. Read over the whole tell at once every place was shown on some tick, so
+    // the first reading holds nothing against it; read tick by tick the places of that piece are late.
+    expect(whole.late).toBe(0);
+    let lateLaid = -1;
+    const laidLate = play(fixtureOf(b), undefined, (h, nth) => {
+      if (nth !== 0) return false;
+      if (lateLaid < 0) lateLaid = h.id;
+      return h.id === lateLaid;
+    }).floor;
+    expect(lateLaid).toBeGreaterThanOrEqual(0);
+    expect(laidLate.pieces).toBe(whole.pieces);
+    expect(laidLate.untold).toBe(0);
+    expect(laidLate.late).toBeGreaterThan(0);
+    expect(laidLate.late).toBeLessThan(laidLate.places);
     // Control 3: a piece whose cast told nothing: every place of it is untold.
     const some: AnyShape = { kind: 'circle', x: 0, y: 0, r: GRAIN_L * 4 };
     expect(untold([], some, GRAIN_L).length).toBe(groundOf(some, GRAIN_L).length);
     expect(untold([some], some, GRAIN_L)).toHaveLength(0);
-    console.log(`M9 control (${b.land} ${b.name}): as laid ${whole.groups} casts in pieces, ${whole.pieces} pieces that hurt, ${whole.places} places, ${whole.untold} untold; one piece turned across the gap: ${turned.untold} untold; one piece laid in the strip: ${inStrip.untold} untold`);
+    console.log(`M9 control (${b.land} ${b.name}): as laid ${whole.groups} casts in pieces, ${whole.pieces} pieces that hurt, ${whole.places} places, ${whole.untold} untold; one piece turned across the gap: ${turned.untold} untold; one piece laid in the strip: ${inStrip.untold} untold; one piece of a tell laid a tick late: ${laidLate.untold} untold, ${laidLate.late} late`);
   });
 
   it('M9: the count of the cards of this folder with a ground mark and without, each beside the list\'s', () => {
@@ -238,7 +291,8 @@ describe('M9: a boss of this folder lays the ground mark of every attack of its 
     expect(proved.groups).toBeGreaterThan(0);
     expect(proved.places).toBeGreaterThan(0);
     expect(proved.untold).toBe(0);
-    console.log(`M9: marks laid in pieces (${inPieces.join('; ')}): ${proved.groups} casts, ${proved.pieces} pieces that hurt (a piece on a tick), ${proved.places} places of the floor held against their cast's tell, ${proved.untold} untold; ${proved.thin} pieces too thin for the grid of ${GRAIN_L} L`);
+    expect(proved.late).toBe(0);
+    console.log(`M9: marks laid in pieces (${inPieces.join('; ')}): ${proved.groups} casts, ${proved.pieces} pieces that hurt (a piece on a tick), ${proved.places} places of the floor held against their cast's tell, ${proved.untold} untold (shown on no tick of the tell), ${proved.late} late (not shown on some tick of it); ${proved.thin} pieces too thin for the grid of ${GRAIN_L} L`);
     const withMark = bossesWithMark + cards.filter((c) => laid.has(c)).length;
     const without = 0;
     console.log(`M9: the bosses' loop (${GIANTS.length} giants, ${BREAKERS.length} Breakers, the kit's ${KIT.join(' ')}, the ${INHERITED.length} inherited giant moves): with a ground mark ${withMark}, without ${without}; ${withMark + without} rows played`);
