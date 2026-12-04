@@ -44,27 +44,27 @@
     {
       "name": "idle-1",
       "file": "keys/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "idle-2",
       "file": "keys/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "hit-1",
       "file": "keys/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "hit-2",
       "file": "keys/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "hit-3",
       "file": "keys/hit-3.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "arrival-1",
@@ -179,27 +179,27 @@
     {
       "name": "edge-idle-1",
       "file": "edge/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "edge-idle-2",
       "file": "edge/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "edge-hit-1",
       "file": "edge/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "edge-hit-2",
       "file": "edge/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "edge-hit-3",
       "file": "edge/hit-3.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "edge-arrival-1",
@@ -314,27 +314,27 @@
     {
       "name": "flash-idle-1",
       "file": "flash/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "flash-idle-2",
       "file": "flash/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "flash-hit-1",
       "file": "flash/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "flash-hit-2",
       "file": "flash/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "flash-hit-3",
       "file": "flash/hit-3.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/t3_idlehit.png"
     },
     {
       "name": "flash-arrival-1",

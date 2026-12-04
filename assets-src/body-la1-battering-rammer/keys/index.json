@@ -109,88 +109,88 @@
    ]
   },
   "idle-1": {
-   "sheet": "original/t1_idlehit.png",
-   "sheetSha256": "11f2d8f2f517a06afcb38c3591d03fae7d1737b60714025ff74ccd1bec5edf38",
+   "sheet": "original/t3_idlehit.png",
+   "sheetSha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc",
    "sheetBox": [
-    456,
-    212,
-    745,
-    534
+    512,
+    203,
+    772,
+    576
    ],
-   "factor": 1.24468,
+   "factor": 1.31092,
    "box": [
-    281,
-    199,
-    360,
-    401
+    315,
+    111,
+    341,
+    489
    ]
   },
   "idle-2": {
-   "sheet": "original/t1_idlehit.png",
-   "sheetSha256": "11f2d8f2f517a06afcb38c3591d03fae7d1737b60714025ff74ccd1bec5edf38",
+   "sheet": "original/t3_idlehit.png",
+   "sheetSha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc",
    "sheetBox": [
-    823,
-    194,
-    1077,
-    536
+    847,
+    195,
+    1093,
+    577
    ],
-   "factor": 1.24468,
+   "factor": 1.31092,
    "box": [
-    317,
-    174,
-    316,
-    426
+    321,
+    99,
+    322,
+    501
    ]
   },
   "hit-1": {
-   "sheet": "original/t1_idlehit.png",
-   "sheetSha256": "11f2d8f2f517a06afcb38c3591d03fae7d1737b60714025ff74ccd1bec5edf38",
+   "sheet": "original/t3_idlehit.png",
+   "sheetSha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc",
    "sheetBox": [
-    1150,
-    210,
-    1408,
-    537
+    1175,
+    209,
+    1424,
+    577
    ],
-   "factor": 1.24468,
+   "factor": 1.31092,
    "box": [
-    321,
-    193,
-    321,
-    407
+    318,
+    118,
+    326,
+    482
    ]
   },
   "hit-2": {
-   "sheet": "original/t1_idlehit.png",
-   "sheetSha256": "11f2d8f2f517a06afcb38c3591d03fae7d1737b60714025ff74ccd1bec5edf38",
+   "sheet": "original/t3_idlehit.png",
+   "sheetSha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc",
    "sheetBox": [
-    1482,
-    235,
-    1739,
-    533
+    1496,
+    191,
+    1800,
+    577
    ],
-   "factor": 1.24468,
+   "factor": 1.31092,
    "box": [
-    314,
-    229,
-    320,
-    371
+    285,
+    94,
+    399,
+    506
    ]
   },
   "hit-3": {
-   "sheet": "original/t1_idlehit.png",
-   "sheetSha256": "11f2d8f2f517a06afcb38c3591d03fae7d1737b60714025ff74ccd1bec5edf38",
+   "sheet": "original/t3_idlehit.png",
+   "sheetSha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc",
    "sheetBox": [
-    1795,
-    211,
-    2090,
-    538
+    1865,
+    207,
+    2124,
+    577
    ],
-   "factor": 1.24468,
+   "factor": 1.31092,
    "box": [
-    288,
-    193,
-    367,
-    407
+    312,
+    115,
+    340,
+    485
    ]
   },
   "arrival-1": {

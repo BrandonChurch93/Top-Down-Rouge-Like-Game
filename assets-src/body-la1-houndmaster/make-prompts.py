@@ -59,6 +59,36 @@ LOOK = ("Figure 1 is image 1 itself, copied unchanged: the same pose, blowing th
         "cloak streaming back behind him, the three collars swung back a little on their chains beside his hip, the rod "
         "carried low and level in the right hand.")
 
+LOOK_2 = ("Figure 1 is image 1 itself, copied unchanged: the same pose, blowing the brass whistle held at his mouth, the "
+          "studded rod held low across his body in his right hand, his left fist raised high in front of him with the "
+          "three chains hanging from it and the three spiked collars swinging below; the same proportions and the same "
+          "size on the sheet as the other figures. He has only ONE whistle: in figure 1 it is at his mouth, and nothing "
+          "hangs on his chest.\n"
+          "Figures 2 and 3 show how he carries himself between his attacks, when he is not blowing the whistle. In both, "
+          "the brass whistle is NOT at his mouth: the very same short flared brass horn of figure 1 hangs on a thin "
+          "leather cord round his neck, mouthpiece up and flared end down, against his chest below the red scarf; it is "
+          "a horn-shaped whistle, not a bell and not a pendant. In both, his face stays lost in the dark shadow under "
+          "the wolf's upper jaw: no eyes, no nose and no mouth of the man are drawn. In both, the right hand holds the "
+          "studded rod low on the FAR side of his body, pointing back and down behind him, so that it does not cross "
+          "in front of the collars.\n\n"
+          "THE THREE COLLARS ARE ALWAYS SEEN, ALL THREE, WHOLE. In figures 2 and 3 his left arm is lowered: the left "
+          "fist is held at the height of his belt, pushed forward a little in front of his belly, on the right side of "
+          "the figure. From that fist the three chains hang straight down in the OPEN EMPTY SPACE IN FRONT OF HIM, to "
+          "the right of his body and of his front leg, and at the end of each chain hangs one big spiked iron collar, "
+          "exactly as big as the collars of figure 1. The three collars hang side by side like a bunch of three rings, "
+          "each one seen whole against the empty background, none of them hidden behind his body, his cloak, his apron, "
+          "his rod or his legs, and none of them overlapping his outline. Count them in each figure: three chains, "
+          "three spiked rings.\n"
+          "2. Ready stance: he stands still in a hunter's crouch, feet apart, knees bent, weight on the balls of his feet, "
+          "shoulders hunched forward under the pelt, the wolf-head hood thrust forward and watching to the right. The "
+          "cloak hangs straight down his back. He stands as tall as figure 1 does to the top of the wolf's ears. The "
+          "three collars hang still from the fist in front of his thighs, clear of them.\n"
+          "3. Running stride: he lopes to the right in a long low running stride, the front leg reaching forward and the "
+          "rear leg pushed off behind with its boot just leaving the ground line, the body leaning forward, the wolf-pelt "
+          "cloak streaming back behind him. The left fist is thrust forward at belt height ahead of his chest and the "
+          "three collars swing from it on their chains out in front of him, above and ahead of the front knee, in empty "
+          "space, all three seen whole.")
+
 ALWAYS = ("The wolf-head hood, in every figure: exactly the hood of image 1 and exactly its size, the same pale wolf's "
           "head with pricked ears and amber eye on top of his head, never thrown back, never lost, never turned into a "
           "living wolf's face or a helmet.\n\n"
@@ -69,8 +99,12 @@ ALWAYS = ("The wolf-head hood, in every figure: exactly the hood of image 1 and 
           "Everything else, in every figure: the same man, the same height and build, the same pelt, leather and colours "
           "as image 1; nothing added and nothing left out.")
 
+ALWAYS_2 = ALWAYS.replace("each on its own chain from his left fist; never two, never four, never round his own neck or arm, never on the ground.",
+                          "each on its own chain from his left fist, each seen whole and clear of his body; never two, never four, never round his own neck or arm, never on the ground.")
+
 PROMPTS = {
     't1_look.png': '\n\n'.join([WHO, sheet(3), LOOK, ALWAYS]),
+    't2_look.png': '\n\n'.join([WHO, sheet(3), LOOK_2, ALWAYS_2]),
 }
 
 if __name__ == '__main__':

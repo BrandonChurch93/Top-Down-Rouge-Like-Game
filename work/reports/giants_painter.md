@@ -1,5 +1,36 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE RAMMER'S IDLE AT THE WALK'S HEIGHT, THE HOUNDMASTER'S COLLARS, LAND 3'S THREE LOOKS (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 10:05 AM MT of Dec 4 (1,893 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 9:56 AM MT (the manager's BUILD-55): ONE retake of the regular Rammer's idle and hit sheet asked at the walk's height; the walk stands as a tread; the Houndmaster as the cards say with THE THREE COLLARS HUNG CLEAR OF HIS OUTLINE IN EVERY KEY, one more take of the look to prove they read at 100 percent, and on to his sheets if they do by my own measure and eye; the Giant Rammer's ONE RAM (not begun in this block); land 3's looks fill the waits.
+
+### What was made
+
+- `assets-src/body-la1-battering-rammer/`: `original/t3_idlehit.png` (take 3 of the idle and hit, KEPT, in use); `keys.json` cuts `idle-1`, `idle-2`, `hit-1` to `hit-3` from it; keys, `edge/`, `flash/`, `marks.json`, `part.json` and the all-keys proof sheet written again by the folder's scripts. Take 2 (9:53 AM MT) was NOT kept: my own prompt had kept "boots wide apart" and it stood as low as take 1.
+- `tests/world/bodies/big/regular.test.ts`: the idle's keys stand within a tenth of the walk's tallest key.
+- `assets-src/body-la1-houndmaster/`: `original/t2_look.png` (take 2 of the look, KEPT, the working look), its proof sheet and measures; the recipe holds the measure of the collars.
+- `assets-src/body-la3-giant-bog-drowned/`, `-marsh-leech/`, `-mire-troll/`: `original/t1_look.png` each (take 1 of the look), `takes.json`, the look's crop under `passed-in/`, `prepared.json` and `RECIPE.md` written again by `make-prompts.py`; `body-la3-giant-bog-drowned/looks-proof.py` and its sheet of the three looks under their regulars.
+- `ASSETS.md`: 5 rows at the end of table Pictures (the Rammer's take 3, the Houndmaster's take 2, land 3's three looks); the row of the Rammer's take 1 says it is not in use.
+
+### MEASURED
+
+- The Rammer at the tool's size, by `keys/index.json`: the walk 479 to 487 px tall; the idle 489 and 501 (take 1: 401 and 426); the hit 482, 506, 485. At the game's size: the walk 71 to 72 px, the idle 73 and 74, the hit 71, 75, 72; the tallest key of all 75.
+- The Houndmaster's collars at the game's size, holes wholly ringed by paint: the approved EN3-2 three of 49, 43, 34 px; take 1's stance ONE of 20 px; take 2's stance three of 29, 24, 19 px and its stride three of 38, 29, 24 px.
+- Land 3's looks: 1254x1254, 1651x953, 1254x1254. FAULT: the Marsh Leech's mouth rim touches the right edge of its canvas (25 px over alpha 24).
+- `npx tsc --noEmit`: no line. `npx vitest run tests/world/bodies/big`: 11 files, 203 passed, 15 skipped. `node tools/marks.mjs`: PASS. No whole run of this tree yet.
+
+### Takes (12 a piece is a tripwire, not a cap)
+
+- The regular Battering Rammer: 12 made, 7 sheets in use (move 2, idle and hit 3, arrival 1, wind-up 1, strike 1, recovery 2, death 2). The Houndmaster: the look 2. Land 3's giants: the look 1 each.
+
+### NOT DONE
+
+- The Giant Rammer's one ram; the Houndmaster's sheets; land 3's sheets (not before the lead's eye on the looks); land 2's game-drawn still; the regular Rammer in a pack (the lead names it); `ring: true` on the Captain's line of TOPS; O392.
+
 ## Dec 4, 2026, THE REGULAR BATTERING RAMMER IN KEYS, LAND 2'S GIANTS IN CODE, THE HOUNDMASTER'S LOOK (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 9:51 AM MT of Dec 4 (1,879 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

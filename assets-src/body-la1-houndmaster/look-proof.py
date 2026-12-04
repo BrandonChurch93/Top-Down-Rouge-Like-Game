@@ -115,6 +115,8 @@ def row_of(cells):
 
 def main():
     facts_path, take = sys.argv[1], sys.argv[2]
+    nth = int(os.path.basename(take)[1:].split('_')[0])   # original/t<n>_look.png: which take of the look
+    said_take = 'ONE take' if nth == 1 else f'take {nth}'
     facts = json.load(open(facts_path))
     st = next(s for s in facts['stills'] if s.get('window') == 'wide' and s.get('painter') == 'item')
     still_file = os.path.join(os.path.dirname(os.path.abspath(facts_path)), os.path.basename(st['file']))
@@ -163,7 +165,7 @@ def main():
         sheet.paste(r, (0, y))
         y += r.height
     side_word = 'height' if upright else 'width'
-    out = S.legend(sheet, f'{NAME}: THE LOOK between his attacks, take `{take}`, ONE take, at the game\'s size on land 1\'s painted floor beside the approved {REF}. A WORKING PICTURE, not approved.', [
+    out = S.legend(sheet, f'{NAME}: THE LOOK between his attacks, take `{take}`, {said_take}, at the game\'s size on land 1\'s painted floor beside the approved {REF}. A WORKING PICTURE, not approved.', [
         f'ROWS 1 and 2: at 100 percent of the wide window as the game drew it in the committed replay {st["replay"]} at tick {st["tick"]} ({game:.2f} px a L, the window pulled back for the giant\'s fight), on the palest and on the darkest clean cut of that still\'s floor.',
         f'ROWS 3 and 4: the same at the pack\'s {pack:.2f} px a L, the size the keys are packed at; the floor\'s two cuts enlarged by this script by the ratio of the two sizes, so the floor there is NOT the game\'s pixels.',
         f'ROWS 5 and 6: rows 1 and 2 again at {ZOOM}00 percent, nearest pixel.',
@@ -173,7 +175,7 @@ def main():
         f'MEASURED before this sheet was written: the approved figure\'s painted {side_word} is the plan\'s length within 1 px at both sizes; the take holds {ASKED} figures of {ASKED} asked, {len(kinds)} different pictures; {cuts} clean cuts searched, the palest and the darkest are two places.',
         'Generated pictures are in the game by Partner\'s ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon\'s word in writing.',
     ])
-    stem = f'Dusk Knight - Work In Progress - {NAME} look between his attacks, one take, at the game size on land 1\'s painted floor beside {REF}, 100 percent and 300'
+    stem = f'Dusk Knight - Work In Progress - {NAME} look between his attacks, {"one take" if nth == 1 else f"take {nth}"}, at the game size on land 1\'s painted floor beside {REF}, 100 percent and 300'
     folder = os.path.join(HERE, 'proof')
     os.makedirs(folder, exist_ok=True)
     for old in os.listdir(folder):
@@ -185,7 +187,7 @@ def main():
                'still': {'file': st['file'], 'sha256': st['sha256'], 'replay': st['replay'], 'tick': st['tick']},
                'floor': {k: {'atPx': [x, y], 'luminance': lum} for k, (lum, x, y) in found.items()}, 'cutsSearched': cuts,
                'sizes': sizes, 'sheet': name, 'bytes': size},
-              open(os.path.join(folder, 'look-measures.json'), 'w'), indent=1)
+              open(os.path.join(folder, 'look-measures.json' if nth == 1 else f'look-measures-take-{nth}.json'), 'w'), indent=1)
     print(f'{name}  {size} bytes')
 
 

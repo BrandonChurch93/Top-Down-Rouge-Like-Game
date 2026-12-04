@@ -1,5 +1,5 @@
 {
- "tree": "TREE: accc81f1ab2da8e4af65ece3e62542d00c5359f0, with 12 uncommitted file(s) of src/ or assets-src/",
+ "tree": "TREE: d2eee4e2e89a24305d944c8b353d498665420c48, with 11 uncommitted file(s) of src/ or assets-src/",
  "drawnL": 1.05,
  "planPx": 68.1640625,
  "approvedPx": 68,
@@ -44,24 +44,24 @@
    71
   ],
   "idle-1": [
-   54,
-   60
+   51,
+   73
   ],
   "idle-2": [
-   47,
-   63
+   48,
+   74
   ],
   "hit-1": [
-   48,
-   60
+   49,
+   71
   ],
   "hit-2": [
-   48,
-   55
+   59,
+   75
   ],
   "hit-3": [
-   55,
-   60
+   51,
+   72
   ],
   "arrival-1": [
    63,
@@ -129,5 +129,5 @@
   ]
  },
  "sheet": "Dusk Knight - Work In Progress - Battering Rammer all cut keys at the game size on land 1's painted floor beside EN2-2, 100 percent and 300 - 2982x3229.jpg",
- "bytes": 1986555
+ "bytes": 1993723
 }

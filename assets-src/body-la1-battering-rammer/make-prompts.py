@@ -194,6 +194,34 @@ IDLE_HIT_2 = (IDLE_HIT + "\n\n"
               "figures 4, 5 and 6 the blow bends him but his boots stay planted and his legs do not fold: the top of his "
               "horns never sinks below the height of figure 1's, and in figure 6 it is back at the height of figure 2.")
 
+IDLE_HIT_3 = ("Figure 1 is image 1 itself, copied unchanged: the same long low lunge with the head down, the same wide stride, "
+              "the same proportions (he is a little longer than he is tall). Figures 2 and 3 are his two waiting poses, "
+              "standing still on the spot; figures 4, 5 and 6 are the three keys of his flinch when he is struck from the "
+              "right, on the same spot. " + SAME + "\n\n"
+              "HIS HEIGHT. Figure 1 is a low lunge. Standing, he is clearly TALLER than figure 1, exactly as tall as when "
+              "he walks: in figures 2, 3 and 6 the top of his horns stands about a quarter higher above the ground line "
+              "than the top of the horns in figure 1, and the heads of the five standing figures line up along one nearly "
+              "straight horizontal line, well above the head of figure 1. He is a hunched brute, the back rounded and the "
+              "heavy iron helmet carried low and forward on a bull neck, but he stands on nearly straight legs with the "
+              "boots under his body. He never squats, never crouches, never spreads his boots wide apart, never sits back "
+              "on his heels and never kneels.\n"
+              "2. Standing: he stands still just as he stands in the middle of a walking step: both iron-shod boots flat "
+              "on the ground a short step apart, under his body; both legs nearly straight, the knees only a little bent; "
+              "the back rounded, the helmet low and forward, both fists clenched and hanging beside the thighs. Heavy, "
+              "waiting.\n"
+              "3. Shift: the same stance on the same spot at the same height, but his weight has rolled onto the rear leg, "
+              "the near shoulder and its studded pauldron rolled up and forward, the helmet tipped a little to one side, "
+              "the fists a little higher. A small shift of a heavy weight, not a step and not a crouch.\n"
+              "4. Hit, the dip: the blow lands; the helmet is knocked down and back, the near shoulder driven back, the "
+              "chest caved, both boots still where they were, the legs still nearly straight. The top of the horns is "
+              "only a little lower than in figure 2.\n"
+              "5. Hit, the weight follows: his whole trunk leans back over the rear leg, the front boot's toe lifting off "
+              "the ground, both fists thrown forward and up for balance, the helmet's point tipped up toward the right. "
+              "Plainly a different outline from figure 4: the trunk leans LEFT and the fists are in front of the chest.\n"
+              "6. Hit, the recovery: he rocks forward again, the front boot stamped flat, the helmet swinging back low and "
+              "forward, the shoulders bunching, almost the standing pose of figure 2 again, at its height, but the "
+              "shoulders still a little twisted.")
+
 RECOVERY_2 = ("Figure 1 is image 1 itself, copied unchanged: the same long low lunge with the head down, the same wide stride, "
             "the same proportions. Figures 2, 3 and 4 are the three keys of his recovery after the charge, spent and open. "
             + SAME + "\n"
@@ -245,6 +273,7 @@ PROMPTS = {
     't2_move.png': '\n\n'.join([WHO, sheet(7), MOVE_2, ALWAYS]),
     't2_recovery.png': '\n\n'.join([WHO, sheet(4), RECOVERY_2, ALWAYS]),
     't2_idlehit.png': '\n\n'.join([WHO, sheet(6), IDLE_HIT_2, ALWAYS]),
+    't3_idlehit.png': '\n\n'.join([WHO, sheet(6), IDLE_HIT_3, ALWAYS]),
     't2_death.png': '\n\n'.join([WHO, sheet(5), DEATH, ALWAYS, DEATH_AGAIN]),
 }
 

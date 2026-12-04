@@ -1,5 +1,5 @@
 {
- "state": "PREPARED UP TO THE TAKE: no picture is generated, no take is made",
+ "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la3_giant_marsh_leech",
  "name": "Giant Marsh Leech",
  "land": 3,
@@ -49,6 +49,28 @@
   }
  },
  "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-marsh-leech-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "a2fe6b40347dfb4e08f4b5a5c6060289d19c9565ef9089c57686ee54ae56f384",
+  "box": [
+   21,
+   23,
+   1651,
+   918
+  ],
+  "w": 1678,
+  "h": 943,
+  "bytes": 1234870,
+  "sha256": "b9696a51ceb54278d2e22de397cb528a07b29155a467afed6b74a54c13a8ef26",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 25,
+   "top": 0,
+   "bottom": 0
+  }
+ },
  "gait": {
   "card": "Run",
   "rest": "Walk",
@@ -174,7 +196,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the run, the card's gait",
@@ -202,7 +224,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the creep it rests at",
@@ -230,7 +252,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the entry",
@@ -257,7 +279,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the rest between attacks",
@@ -288,7 +310,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the opening pose, winded",
@@ -315,7 +337,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the flinch",
@@ -341,7 +363,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Cut-in, its first two keys",
@@ -366,7 +388,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Cut-in, its last two keys",
@@ -392,7 +414,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the strike of the inherited Giant Cut-in",
@@ -429,7 +451,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of the inherited Giant Cut-in",
@@ -454,7 +476,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Pounce Chain, its first two keys",
@@ -479,7 +501,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Pounce Chain, its last two keys",
@@ -505,7 +527,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the three impacts of Pounce Chain",
@@ -531,7 +553,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the travel of a lunge of Pounce Chain and the crouch between two",
@@ -563,7 +585,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of Pounce Chain",
@@ -590,7 +612,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-marsh-leech-crop.png",
     "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the death",
@@ -607,7 +629,32 @@
    "background": "transparent"
   }
  ],
- "made": [],
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 9:56 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN14-2-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1651,
+   "h": 953,
+   "bytes": 1444604,
+   "sha256": "a2fe6b40347dfb4e08f4b5a5c6060289d19c9565ef9089c57686ee54ae56f384",
+   "kept": true,
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no red. FAULT, MEASURED: 1651x953 where 1:1 was asked, and the outline of the mouth's rim touches the right edge of the canvas (25 px of the column hold paint over alpha 24): the mouth's rim is cut by the canvas. The lead's eye says whether it is taken again before its sheets."
+  }
+ ],
  "keys": [
   "cutin-recovery-1",
   "cutin-recovery-2",
@@ -653,5 +700,5 @@
   "rest-3"
  ],
  "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
- "sentence": "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan."
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
 }

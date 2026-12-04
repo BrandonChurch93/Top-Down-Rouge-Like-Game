@@ -127,7 +127,7 @@ describe('the regular Battering Rammer\'s keys', () => {
     expect(part.size.pick).toContain('tests/world/bodies/big/regular.test.ts');
   });
 
-  it('keeps ONE scale: every key of a sheet by that sheet\'s one factor; the walk stands level and the recovery comes up no higher than the walk', () => {
+  it('keeps ONE scale: every key of a sheet by that sheet\'s one factor; the walk stands level, the idle stands at the walk\'s height and the recovery comes up no higher than the walk', () => {
     const bySheet = new Map<string, Set<number>>();
     for (const key of Object.values(index.keys)) bySheet.set(key.sheet, (bySheet.get(key.sheet) ?? new Set()).add(key.factor));
     for (const [sheet, factors] of bySheet) expect(factors.size, sheet).toBe(1);
@@ -136,6 +136,11 @@ describe('the regular Battering Rammer\'s keys', () => {
     const TENTH = 1 / 10;
     const walk = part.looks[0]!.sets['move']!.map((n) => index.keys[n]!.box[3]);
     expect((Math.max(...walk) - Math.min(...walk)) / Math.max(...walk)).toBeLessThan(TENTH);
+    // a walk that stops does not sink or jump: the idle's keys stand within that tenth of the walk's (the lead's word of
+    // Dec 4, 2026, 9:56 AM MT: "a walk that stops and sinks 12 to 17 percent in one frame is a step a player sees")
+    for (const n of part.looks[0]!.sets['idle']!) {
+      expect(Math.abs(index.keys[n]!.box[3] - Math.max(...walk)) / Math.max(...walk), n).toBeLessThan(TENTH);
+    }
     // and the recovery's last key comes up to the walk's height and not over it by that tenth
     const last = part.looks[0]!.sets['recovery']!.at(-1)!;
     expect(index.keys[last]!.box[3]).toBeLessThan(Math.max(...walk) * (1 + TENTH));

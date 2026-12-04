@@ -1,8 +1,8 @@
-# Recipe: the Giant Bog Drowned (`enemy_la3_giant_bog_drowned`, the giant of EN14-1, Blighted Mire), prepared up to the take
+# Recipe: the Giant Bog Drowned (`enemy_la3_giant_bog_drowned`, the giant of EN14-1, Blighted Mire), in takes
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+**STATE: IN TAKES. 1 of the 13 planned takes made (look); 1 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ## What is here
 
@@ -10,6 +10,14 @@ Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder throug
 - `passed-in/EN14-1-bog-drowned-crop.png` (486x481, 201,173 bytes, sha256 `847a862647e90bf3f888e8112fa0406033381c79e9f83b386d3a3bbc83f46cae`): the same cut laid on white with a margin of 24 px, the first picture passed in on the take of the look.
 - `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make (13 prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.
 - Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.
+
+## The takes made
+
+From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.
+
+| File | Piece, take | When | Model | Asked, got | Bytes | sha256 | Passed in | Kept | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| `original/t1_look.png` | look, take 1 | Dec 4, 2026, 9:56 AM MT | `gpt_image_2_6_flare` | 1:1, 1254x1254 | 1,642,222 | `427778a63ac77a10e3a4f8553635eb9de29a38091a5dc30566840619ae016326` | `passed-in/EN14-1-bog-drowned-crop.png`; `references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png`; `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`; the prompt `t1_look` of `original/prompts.json`, whole below | KEPT, a working picture | KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the boathook in both hands, the shackle and its broken chain, no red. MEASURED: 1254x1254; no solid pixel on a canvas edge. |
 
 ## The card
 
@@ -27,7 +35,7 @@ Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder throug
 - The idea, on the Keep's body: `game-plan/ENEMIES-bosses.md` l.618, "leans on its cleaver, snout down, sides heaving, shield dragging".
 - On this body, by its card: `game-plan/boss-cards/LA3-blighted-mire.md` l.189, "Opening, leans on heel of pole, shoulders shake, eyes down". Keys: opening-1, opening-2.
 
-## The takes, in their order (none made)
+## The takes, in their order (1 made)
 
 | Take | Piece | Figures | Keys asked | The card |
 |---|---|---|---|---|
@@ -54,7 +62,7 @@ Counts the card gives by a number, and the keys that answer them: hook-tell 4 (l
 - Tool: `generate_image` of the workspace, `background: "transparent"`; `aspect_ratio: "1:1"` on the look, `"16:9"` on the sheets.
 - Model: `model: "gpt_image_2_6_flare"` named in every call (the model of all the takes of the Keep's giant). Never the tool's default choice, never `seedream_5`.
 - The look is passed, in this order: (1) `body-la3-giant-bog-drowned/passed-in/EN14-1-bog-drowned-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png`, whole; (3) `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`, the approved giant of EN3 cut off its sheet, as the one approved picture of a giant of a regular.
-- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, as `passed-in/` of this folder will hold it; (2) the approved sheet. No rejected direction is passed, and no other working picture.
+- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, `body-la3-giant-bog-drowned/passed-in/look-giant-bog-drowned-crop.png` (1225x1237, sha256 `4db11358b11de86e9d9f53dfc6553d616ec4528d71c1ec9f2b87e3cf7475585c`, cut of `original/t1_look.png`; paint on the tool's canvas edges, in px: left 0, right 0, top 0, bottom 0); (2) the approved sheet. No rejected direction is passed, and no other working picture.
 
 ## PICKS
 
@@ -74,9 +82,8 @@ Counts the card gives by a number, and the keys that answer them: hook-tell 4 (l
 
 ## NOT DONE
 
-- Every take; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
+- The 12 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
 - The layers the card names as painted apart (above).
-- UNKNOWN until the look exists: its size on its sheet, so the scale of the keys.
 
 ## The prompts, whole
 
