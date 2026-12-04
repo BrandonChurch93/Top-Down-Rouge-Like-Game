@@ -31,7 +31,7 @@ Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 2:10 AM, Dec 4, MT, 1418 
 - MEASURED in the clone on 9a05634a: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files passed; 85 passed, 0 failed, 0 skipped. `npx tsc --noEmit`: the two errors of the bodies' `src/world/bodies/plan.ts` alone (as on 54a2b72e; cured by a8312ce7, which is not in this branch), none of mine.
 - MEASURED, the red control of the five new tests: on the painter of before 3 failed (the rim's lay, the breath, the going out) and the two guards passed; under a painter that lays the light unasked the two guards failed too (with 8 more of `gilt.test.ts` and `painter.test.ts`).
 - MEASURED: the proof pack touched no tracked file (`git status` after it: nothing under `public/`, no `part.json`, no `rig.json`); the pack's script took the linked source folders.
-- THE WHOLE RUN on this code: see the line under NOT DONE.
+- MEASURED, THE WHOLE RUN on this code (added at 2:38 AM MT): scratch 16b04e61c06420ad4e2b4a07a9cd63c2e21d0597 (dff94817 + a8312ce7 + 431b041f, never pushed), a thrown-away worktree, after `npm run art`, niced (`nice -n 15`), ALONE (nothing ran beside it on my machine; two mails were written meanwhile), 2:11:27 to 2:36:53 AM MT: 816 files passed, 0 failed; 12,151 passed, 0 failed, 1 expected fail, 51 skipped, 10 todo (12,213); `plan-values --check` 0; tsc 0; build 0; nothing of `public/assets/` committed. Not on trial/t38: it rides no trial before the look is ruled.
 
 ### What I see in the sheet, and what a fresh eye would fault (kinds of `kit/FAULTS.md`)
 
@@ -45,7 +45,7 @@ Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 2:10 AM, Dec 4, MT, 1418 
 ### NOT DONE
 
 - Nothing of any look is built into the game (ordered so); the rim frames are in no committed pack. If (d) is taken: the frames go into the two `part.json` by `build-rig.py` and so into Q1's pack (25 frames more: to be told to Q1 and to the picture memory's owner), the strengths, the breath and the going out go into `rig-marks.json`, and the built aura's lays and their tests are mine to move.
-- THE WHOLE RUN on this code is not measured when this is written: it begins alone after the push, on a scratch of this tip with a8312ce7 and 431b041f; its count is added here. The rev rides no trial before the look is ruled.
+- The rev rides no trial before the look is ruled (the lead, 2:15 AM MT: the look is Brandon's eye and the manager's in his place; it went to the manager with my pick (d), nothing built; the inner contours are left; the outer outline alone is not ordered; Reduce Motion, the iPad and the sideways phone are pictured after the word on the look).
 - His outer outline alone: not built (STATED: the sink holds no buffer today; about 200 lines over three owners, an estimate: the contract's sink, the scene's drawing of a figure into a buffer with the rim taken from it, the painter, the tests).
 - Reduce Motion is not pictured (held by a test: the light stands at the middle of the two strengths). No clip. Not judged on a paler land: none is built. iPad and the sideways phone are not on this sheet (not ordered).
 - Still Brandon's: the cape pair, the stop's strip and clip, MO1-1, the pale lance. The offer (cape and tail following): NOT BUILT.
