@@ -22,6 +22,17 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
 - NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
+## KIT 17's whole run in the wait, on a scratch union with trial/t37: GREEN (11:30 to 11:55 PM MT, Dec 3, 2026)
+
+The lead's rule of 11:29 PM MT: the whole run on a scratch merge of `trial/t37` 8bfbdb14d115e61cd6af693e800b2eae98264f90 with my candidate, never pushed and never handed in. The scratch: 619319b9 = my tip 7d30beaacacb5769731b11bbaf88586aed3b523b with trial/t37 merged in (no conflict; ASSETS.md merged by git), in a thrown-away worktree, removed after.
+
+- MEASURED, after `npm run art`, `npm run kit` and the picture ledger, niced 15, 11:30:35 to 11:54:47 PM MT: `npm test` EXIT 0; Test Files 808 passed of 808, 0 failed; Tests 12,115 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo, of 12,176; 1347.11 s; tsc 0 (in npm test); `npm run build` exit 0; the kit 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes; picture-ledger PASS.
+- The paths my branch moves against main, beside the kit's three folders: ASSETS.md, work/reports/kit_builder.md, and under references/working/ the Defeat sheet and its RECIPE.md. None is a file the landing makes anew (the owed lists, the picture memory's ledger, the stored rides, the tables by path, the record).
+- AT THE LANDING MAIL: merge the landed main, the quick list and tsc on that merge, and hand in the full sha with both counts.
+- The sheets' painter joined 98dc70b1 in agent/world-sheets cbd6ce91 for WORLD 17 (its mail of 10:59 PM MT); the same bytes of icon-any and icon-maskable in pairs are meant (the lead's word on KIT 16's pick 3), said to it at 11:31 PM MT.
+- BUILD-37 part 5 (the lead, 10:48 PM MT): a body the large bar shows bears no small bar; the mark's place is the scene's and the marks' painter's, not the kit's (said at 11:31 PM MT); no code of the kit moves. The next sheet (the mark over an elite, the figure over a giant by the body's number) waits on the tree that places them so.
+- The lead's rule of 11:34 PM MT for sheets of two states: `proof_field_run.py` finds the places where the painted still and the stand-in differ on the stills themselves (`places`) and frames them; the O864 sheet sets no two states side by side (one still a panel).
+
 ## KIT 17's whole run on 98dc70b1: EXIT 1 by one worker ended, no test failed; that file alone passes (10:12 to 10:39 PM MT, Dec 3, 2026)
 
 In a thrown-away worktree of 98dc70b15a04083a0190088139a6e1e639813ed9 (it holds main 36e6bd11), after `npm run art`, `npm run kit` and the picture ledger, niced 15, 10:12:57 to 10:36:24 PM MT, beside the lead's trial t37 (running since 10:26:04 PM MT) and four pairs of stills of mine (10:13 to 10:16 PM MT, niced 19).
