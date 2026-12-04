@@ -142,6 +142,10 @@ export const WALK_TOOK_MS = {
   backIdEveryFile: 1_391,
   /** compose-dead: the dead plate of a live plate, read off every carried file (the same run). */
   deadPlateOfLive: 1_193,
+  /** rules: every piece of one linear gradient in every carried file is read as a line (inside a quick list on four cores, Dec 4, 2026, 1:10 to 1:14 AM MT; alone 1,138; not yet taken inside a whole test). */
+  rulesEveryPiece: 1_167,
+  /** rules: every carried file is composed and its rules counted (the same quick list; alone 2,758). */
+  rulesEveryFile: 3_223,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;

@@ -269,41 +269,56 @@ export function radialOf(css: string, box: Rect, units: { width: number; height:
   return stops === null ? null : { centre, radii, stops };
 }
 
-/** The colours of a gradient with their places; null where one cannot be read. `placed`: every colour must say its place. */
-function stopsOf(colours: readonly string[], placed: boolean): Radial['stops'] | null {
+/**
+ * The colours of a gradient with their places; null where one cannot be read or a place goes back. A first colour
+ * with no place is at the start, a last at the end. `spread`: a colour between them with no place stands evenly
+ * between its placed neighbours, as a page lays it; without it such a colour is not read.
+ */
+function stopsOf(colours: readonly string[], spread: boolean): Radial['stops'] | null {
   if (colours.length < 2) return null;
-  const stops: Radial['stops'] = [];
+  const read: { at: number | null; paint: Paint }[] = [];
   for (let i = 0; i < colours.length; i += 1) {
     const told = COLOUR.exec(colours[i]!);
     const paint = told === null ? null : parsePaint(told[1]!);
     if (told === null || paint === null) return null;
-    if (placed && told[2] === undefined) return null;
-    const at = told[2] !== undefined ? Number(told[2]) / PER_CENT : i === 0 ? 0 : i === colours.length - 1 ? 1 : null;
-    if (at === null || (stops.length > 0 && at < stops[stops.length - 1]!.at)) return null;
-    stops.push({ at, paint });
+    read.push({ paint, at: told[2] !== undefined ? Number(told[2]) / PER_CENT : i === 0 ? 0 : i === colours.length - 1 ? 1 : null });
+  }
+  const stops: Radial['stops'] = [];
+  for (let i = 0; i < read.length; i += 1) {
+    let at = read[i]!.at;
+    if (at === null) {
+      if (!spread) return null;
+      // The next colour that says its place (the last always does), and the one before, which has its place by now.
+      let next = i + 1;
+      while (read[next]!.at === null) next += 1;
+      const before = stops[i - 1]!.at;
+      at = before + (read[next]!.at! - before) / (next - i + 1);
+    }
+    if (stops.length > 0 && at < stops[stops.length - 1]!.at) return null;
+    stops.push({ at, paint: read[i]!.paint });
   }
   return stops;
 }
 
 /** A half turn in degrees, as a layout writes an angle: the page's unit, not a number of the game. */
 const HALF_TURN = 180;
-const SWEEP = /^linear-gradient\(\s*(-?[\d.]+)deg\s*,(.*)\)$/;
+const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
 const PLAIN = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})$/;
 
 /**
  * A fill of one "linear-gradient(Ndeg, ...)" as the line a painter draws along, by the page's own rule: the
- * line goes through the box's middle at the angle (nothing is up, a quarter turn is to the right) and is as
- * long as the box is deep that way. Null where a colour does not say its place.
- * PICK (the manager's BUILD-40, point 4, as the lead mailed it on Dec 4, 2026, 12:13 AM MT: "the fog's drawer
- * comes before the hairline rules"): only a gradient whose every colour says its place is drawn, which is the
- * fog's form and no rule's or ribbon's (those end in a colour with no place); to undo, pass `false` to stopsOf.
+ * line goes through the box's middle at the angle (nothing is up, a quarter turn is to the right; with no angle
+ * said, a half turn, from the top to the foot) and is as long as the box is deep that way. A colour with no
+ * place is laid as stopsOf says. Null for every other fill (a side in words, a colour that cannot be read).
+ * The fog's lines say every place; a hairline rule's do not ("#0000,#b58a2e 40%,#b58a2e"): both are read
+ * (the order the lead mailed on Dec 4, 2026, 12:13 AM MT: the radial drawer, the fog, then the rules).
  */
 export function sweepOf(css: string, box: Rect): Sweep | null {
   const whole = SWEEP.exec(css.trim());
   if (whole === null || whole[2]!.includes('gradient(')) return null;
   const stops = stopsOf(whole[2]!.split(/,(?![^(]*\))/).map((part) => part.trim()), true);
   if (stops === null) return null;
-  const turn = (Number(whole[1]) / HALF_TURN) * Math.PI;
+  const turn = ((whole[1] !== undefined ? Number(whole[1]) : HALF_TURN) / HALF_TURN) * Math.PI;
   const dx = Math.sin(turn);
   const dy = -Math.cos(turn);
   const half = (Math.abs(box.width * dx) + Math.abs(box.height * dy)) / 2;
@@ -844,8 +859,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // and nothing else; the fog's forms are `washOf`'s below, by the later word.
       const glow = shape === 'rect' && el.fill !== undefined && el.part === undefined && el.picture === undefined ? radialOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }) : null;
       // The fog of the maps (the manager's BUILD-40, point 4): a fill of several fading layers over a colour, one
-      // that fades along a line, and an ellipse that is clear at its rim, each as the picture the file says.
-      const wash = glow === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
+      // that fades along a line, and an ellipse that is clear at its rim, each as the picture the file says. A
+      // hairline rule is one line too and fades at its ends so.
+      // PICK (the same order: the rules before "the other linear ones"): a piece with a stroke of its own (the
+      // chest's ribbons) stays its first solid colour until its own rev, since the painter lays a wash with no
+      // stroke over it. To undo: drop the `stroke === null` and draw the stroke over the wash.
+      const wash = glow === null && stroke === null && (shape === 'rect' || shape === 'ellipse') && el.fill !== undefined && el.fill.includes('gradient(') && el.part === undefined && el.picture === undefined && edges === null ? washOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }, shape === 'ellipse') : null;
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
