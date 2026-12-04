@@ -974,3 +974,65 @@ STATED (read, not run):
 - What `siteFree` is held for is a box against ONE point: two long shapes that meet sliver on sliver are the land rules' own pick (`src/sim/enemies/landrule.ts`, the comment of `disksOf`), not read by this table.
 
 NOT DONE: nothing writes `BossFight.stronger` or `WorldItem.picture` yet (the boss's rev, the scene's rev) and no painter reads the picture. Rows 3 and 5 stay measured until the marks' painter's rev and the boss roles' rev are on main. The flip of `Hazard.shape` to `HazardShape` and the rest of CONTRACT 4 wait for the lead's order.
+
+## The walls' seam: the bed's row (Dec 3, 2026, 10:57 PM MT)
+
+The lead's order of 10:42 PM MT and his word (c) of 10:49 PM MT. `tests/sim/integration/walls.ts` reads a level's walls against `state.field.bounds`: at 97 places along each edge that is there, the nearest solid that stops a flier is at no distance from the place on the edge; one body's radius inside, it is as far as the nearest face of the bounds; down the middle of an open way, no wall is nearer than the faces. It knows nothing of how the field shapes a wall.
+
+MEASURED on `agent/integration` before the field lays a wall (`npx vitest run tests/sim/integration/walls.test.ts`: 6 passed, 1 todo):
+
+- open, no bounds, no wall: LA1.1, LA1.2, LA1.4, LA1.7, LA1.10;
+- walled, bounds written: LA1.3, LA1.5, LA1.6, LA1.8, LA1.9; walls laid: NONE (owed, the field's rev);
+- walls made by hand on the real state's own bounds have no fault on each of the five; one wall the less is a fault;
+- controls: a face inside its line, a face behind it, a wall short of its edge, an edge with no wall, a wall across the Bridge's open way and a pillar for a wall are each a fault.
+
+OWED: until the field's rev lands the row holds only that the five are owed all together. Then its `todo` is closed: a walled level with no wall is a fault.
+
+## Rows 3 and 5 of the box readers' table held; the hand-in over the landed t37 (`agent/integration`, on main `43ae4af6`; Dec 4, 2026, 1:24 AM MT)
+
+Rows 3 and 5 of the box readers' table are HELD (`tests/sim/integration/box-readers.test.ts`, two tests in place of the measured part): the boss roles' `ownShape` hands a box on and what it hands on reads as the box (row 5); the marks' painter lays one rectangle of the model's own row of a box, through `cardOf` and `fill`, that reads as the box (row 3). Both were red here on the landed t36 (80 boxes of 80 with no shape; 868 of 33,596 and 8,220 of 87,092 differ) and are mended by their owners' revs of t37. With them every row of the table is held: no row is only measured.
+
+By the lead's wait rule of Dec 3, 2026, 11:29 PM MT the two counts below are each of its own tree.
+
+MEASURED on the SCRATCH UNION, never pushed (this branch's `431b041f` merged with trial/t37 `8bfbdb14`, with the held table):
+- `nice -n 15 npm test`, 11:43:29 PM to 12:05:32 AM MT: exit 0; 810 files passed; 12,190 tests: 12,128 passed, 0 failed, 1 expected fail, 51 skipped, 10 todo.
+- The table (`BOX_READERS_OUT`): 23 rows, differ 0, missed 0, over 0 in every row. `npx tsc --noEmit -p .` exit 0.
+- `npm run build` exit 0: dist of 3,485 files, 99,157,478 bytes; no path that is not relative, no outside address.
+- `node tools/replay.mjs` there: REFUSED, 0 of 7 (the stored rides are of the data set before the trial's; the landing makes them anew). On this branch's `431b041f` alone: 7 of 7.
+
+MEASURED on THE LANDED MERGE (this commit's tree):
+- `npx tsc --noEmit -p .`: exit 0.
+- The quick list (`tests/sim/contract`, `tests/sim/integration`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`, `tests/bots/replays.test.ts`, `tests/sim/rider/walls-clip.test.ts`), niced, 1:20 to 1:23 AM MT: exit 0; 50 files passed; 646 tests: 616 passed, 0 failed, 29 skipped, 1 todo.
+- The table there (`BOX_READERS_OUT`): 23 rows, differ 0, missed 0, over 0 in every row.
+- This rev touches no file the landing made anew (`replays/`, `judged/`, `config/showcase.json`, `bots/out/`, `tests/sound/owed.json`, `tests/engine-math-owed.json`, `pipeline/PICTURE-MEMORY.tsv`, `src/data/`), so by the wait rule no whole run was made on this tree.
+
+NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with its table); `eventNotHeld`, the gate's words and the scene's two optional words (each a rev of its own after this hand-in).
+
+## For t39: the legal ground's edges on a wall's item (`agent/contract-t39`; Dec 4, 2026, 3:00 AM MT)
+
+`WorldItem.bounds` (`src/contracts/world.ts`, lent by the lead by name for this one field and its words; kit/REQUESTS.md R80, the floors' painter's request, the lead's working ruling of 2:56 AM MT): on an item of the kind solid with the look `wall`, the state's own `field.bounds` (x0, y0, x1, y1 in L, null where the way is open), read and not kept; absent on every other item and on a wall of a state with no bounds. Why: a painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the two depths, so its ends are not the corners.
+
+- Red first by tsc: `tests/sim/contract/world-bounds.test.ts` (4 tests) gave 8 lines (TS2339, TS2344, TS2741, TS2578) before the field, 0 after.
+- The three revs ride ONE trial: this word; the scene's fill (`agent/scene-32`, `a12e5224` by the scene's mail of 2:58 AM MT, STATED); the floors' painter's reading (its sha by its own mail).
+- The same branch holds, for t39: `BossFight.openIds`, `BossFight.clearAt`, `settleCamera`'s words, `clipCentre(of: HazardShape)` (the elites' finding in the flip's probe: a holed shape is shadowed from its whole's point), and the gate's words by merge.
+
+`WorldItem.hole` (the same file, lent by name for this one field and its words; R81, the scene's need, the lead's ruling of 3:17 AM MT; the mapper's row O1002): on an item of the kind hazard or warning that the scene makes from a hazard whose `Hazard.shape` is a `HoledShape`, the hole's box in the item's own frame, said as `mark` says a hazard's box (`x`, `y`, `x2`, `y2` the two ends of the capsule in it, `size` half its width, `size2` half its length, `angle`). Absent: the mark is whole. With `cut`: in the shape, in a piece of `cut` where given, and not in the hole.
+
+- Which kinds, by the rules: the hole rides `Hazard.shape` alone; a hazard that hurts is listed as `hazard`, one with an effect as `warning`, so the word stands on both. `HazardMark.shape` is an `AnyShape` and has no hole of its own.
+- Red first by tsc: `tests/sim/contract/world-hole.test.ts` (5 tests) gave 7 lines (TS2339, TS2344, TS2741) before the field, 0 after. The test reads the word back as a rectangle and holds it against the rules' `bodyInBox` on 25 places of each of 5 boxes.
+- It rides ONE trial with the scene's fill (model.ts hazard(), and its stand-in's read) and the marks' painter's read.
+
+`Game.playback?(on: boolean): void` (`src/contracts/game.ts`, lent by the lead by name for this one rev; R83, the capture's ask, the lead's ruling of 3:35 AM MT): the call the app already has (`src/app/game.ts`, `AppGame.playback`), named by the contract so that the capture asks it by the contract and by no cast. Red first by tsc: `tests/sim/contract/game-playback.test.ts` (2 tests) gave 11 lines before the word, 0 after. The capture's cast stands until its own rev.
+
+`ViewSize.hudOver?: HudRect[]` and `hudOverGround(state)` (R82, the manager's BUILD-44, 2; the lead's rulings of 3:35 and 3:41 AM MT; the enemies' Q1 on ENEMIES-behaviours.md l.37, "obscured by UI"): the HUD's parts that lie over the field, one rectangle a part a window, on `hudTop`'s own road (RunStart.view in L at 1.00x, the input `view` in thousandths of L, `state.view.base.hudOver`), hashed only where given; the one reader gives them on the ground now. The words are in `src/sim/contract/README.md`, its last section. The place was my pick, said to the screens and the enemies before it was written (their lines of 3:40 and 3:41 AM MT: one rectangle a part; `weapons` and `relics`; on the ground now; the strip no member). Red first by tsc: 13 lines (`tests/sim/contract/hud-over.test.ts`, 10 tests; one test more in `tests/sim/loop/gate.test.ts`).
+
+NOT DONE: nothing here fills or reads either field of the world's item (the scene's revs, the painters' revs); the capture's rev that drops its cast; the screens' fill of `hudOver` and the enemies' guard that reads it.
+
+## For the knight's trial: the form of the safety's ring (`agent/contract-knight`, on `155b71f2`; Dec 4, 2026, 03:52 AM MT)
+
+`RiderItemForm = '' | 'safetyRing'` (`src/contracts/world.ts`, lent by the lead by name for this one word; R86, the knight's painter's ask and its pick of the word; the lead's order of 3:48 AM MT): the forms of an item of kind rider. '' is the knight's own item; `safetyRing` is the one item more that R85 orders of the scene, among the floor paint, while the knight's own item says the state `risen`. A reader that wants the knight's own item asks kind rider and not this form. `WorldItem.form` stays a string, as every kind's form is.
+
+- Red first by tsc: `tests/sim/contract/world-rider-form.test.ts` (2 tests) gave 1 line (TS2305) before the word, 0 after.
+- A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
+
+NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.

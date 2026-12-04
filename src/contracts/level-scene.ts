@@ -59,6 +59,29 @@ export interface LevelScene {
    * Dec 3, 2026, 12:10 PM MT; cut by the scene agent on that word).
    */
   setFlashing?(word: string | null): void;
+  /**
+   * The player's Guide arrows, on or off (game-plan/GAME-PLAN-settings.md l.39, `offscreen_arrows`: the edge
+   * arrows for off-screen chests and elites; game-plan/GAME-PLAN-exact-rules.md l.236, J30; the manager's
+   * BUILD-37, point 3 (f): the scene's own gold cues of an elite going off and coming on are the plan's elite
+   * edge arrows and go with Guide arrows off). On until it is called; off, the scene lists no such cue and
+   * `cuedBodies()` names nobody. It is the player's word and stands through `reset()`. Its reader is the
+   * screens' app (src/app/), which calls it with the stored setting before the first picture and again at
+   * each change. Absent on a scene that shows no such cue (the scene's ask, the lead's yes of Dec 4, 2026,
+   * 12:30 AM MT).
+   */
+  setGuideArrows?(on: boolean): void;
+  /**
+   * The ids (`Enemy.id` of the rules' state) of the bodies the scene itself cues at the edge in the pictures
+   * of the last `tick()`: every body whose edge cue of the scene's own those pictures list (an elite coming
+   * on; one soon going off where the scene lists its cue at the edge), and no other; none before a first
+   * tick, after a `reset()` and with the Guide arrows off. Said at the tick, so the same run gives the same.
+   * Its reader is the screens' app (src/app/), which lays its own edge markers before the scene's picture of
+   * the same frame and lays none on a body named here: one edge cue on a body at a time (the manager's
+   * BUILD-37, point 3). The list is the scene's own and may be used again by its next tick: the reader
+   * writes nothing in it and copies what it keeps. Absent on a scene that cues none: the app's markers stand
+   * as before (the scene's ask, the lead's yes of Dec 4, 2026, 12:30 AM MT).
+   */
+  cuedBodies?(): readonly number[];
   setDiagnostic(name: SceneDiagnostic): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];

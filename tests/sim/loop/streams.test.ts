@@ -10,6 +10,9 @@ import { resumeSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { TEST_SEED, TestRider, data, idle, level, ride, testModules, testScript, testSim } from './doubles';
 import type { Counter } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 type Drawn = Record<RuleStream, number[]>;
 
