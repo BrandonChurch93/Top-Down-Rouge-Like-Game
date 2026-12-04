@@ -18,12 +18,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NEAR, bossBody, bossFixture, events, until, warn } from './helpers';
 import type { BossFixture } from './helpers';
-import { levels } from '../../../src/data/index';
+import { levels, proseNumber } from '../../../src/data/index';
 import { ringGates, ringSpot } from '../../../src/sim/boss/index';
+import type { RingGround } from '../../../src/sim/boss/index';
 import { footingOf } from '../../../src/sim/boss/role';
 import { runnerGatePoints, runnerLeaves } from '../../../src/sim/boss/runner';
 import { solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { LevelId, Solid, Vec } from '../../../src/sim/contract/index';
+import type { Bounds, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -110,8 +111,7 @@ function shut(f: BossFixture, solids: readonly Solid[], c: Vec): number {
 }
 
 /** The places of a lattice over the slide's reach round the knight: the test's own, a width far under any the game tells apart. */
-function lattice(knight: Vec): Vec[] {
-  const reach = W.r - W.keep;
+function lattice(knight: Vec, reach = W.r - W.keep): Vec[] {
   const step = reach / 40;
   const out: Vec[] = [];
   for (let x = -reach; x <= reach; x += step) for (let y = -reach; y <= reach; y += step) if (Math.hypot(x, y) <= reach) out.push({ x: knight.x + x, y: knight.y + y });
@@ -188,6 +188,34 @@ describe('BUILD-57 1 (c): a Runner\'s ring is not locked where a solid makes the
       until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
       expect({ x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y }, gate).toEqual(knight);
     }
+  });
+
+  it.each(CASES.filter(([, , cls]) => cls === 'small'))('rule 4\'s own count comes first, %s a map\'s wall that lets the ring no nearer that gate and a reach too short to slide the prop out of the ring: the one spot where the prop makes no pocket is the knight\'s, the gate is shut there, and the ring stays; it takes no pocket to open a gate', (_name, gate, cls) => {
+    const f = warned();
+    const knight = { ...f.state.rider.pos };
+    const solids = [onAxis(knight, gate, W[cls], cls)];
+    // The map's wall beyond that gate, where the ring round the knight lies whole inside it with its band and no nearer.
+    const band = proseNumber('boss_arena_band_L');
+    const bounds: Bounds = { x0: null, x1: null, y0: gate === 'top' ? knight.y - W.r - band : null, y1: gate === 'bottom' ? knight.y + W.r + band : null };
+    const ground: RingGround = { bounds, bandL: band, bodyR: f.data.number('rider_body_radius_L') };
+    const g = ringGates(f.state, W.bodyR);
+    const gates = { ...g, footing: { ...g.footing, bounds } };
+    const inside = (p: Vec): boolean => (gate === 'top' ? p.y >= knight.y : p.y <= knight.y);
+    // The test's own reach, by the law's own word for it (keep): the prop's width, so that no slide puts the
+    // prop outside the ring (that takes its width and way_out_clear_L more).
+    const reach = 2 * W[cls];
+    const keep = W.r - reach;
+    const places = lattice(knight, reach).filter(inside);
+    const shutOf = (p: Vec): number => GATES.filter((way) => {
+      const whole = { x: p.x, y: p.y, r: W.r };
+      const leaves = runnerLeaves({ ...gates.footing, solids }, whole, W.bodyR, runnerGatePoints(whole)[way]);
+      return away(leaves, standOf(p, way)) > gates.halfGapL - gates.bodyR + NEAR;
+    }).length;
+    // The test's own teeth: no place inside the wall is free; some open both gates and take a pocket for it.
+    expect(places.filter((p) => pockets(solids, p) === 0 && shutOf(p) === 0)).toEqual([]);
+    expect(places.filter((p) => pockets(solids, p) > 0 && shutOf(p) === 0).length).toBeGreaterThan(0);
+    expect([pockets(solids, knight), shutOf(knight)]).toEqual([0, 1]);
+    expect(ringSpot(solids, knight, W.r, W.clear, keep, ground, gates)).toEqual(knight);
   });
 
   it('rule 4\'s way where no spot in the slide\'s reach is free: the ring takes a spot with the fewest props that make a pocket, of those one with the fewest shut gates, and holds the knight; nothing is moved', () => {
