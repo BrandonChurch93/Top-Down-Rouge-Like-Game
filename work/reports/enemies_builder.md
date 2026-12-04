@@ -1,5 +1,35 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 10:43 AM MT. THE ENEMIES' FINAL for the larger trial (agent/enemies-final): O1041, D ENTRY and D FLANK 1 joined on the gates' landed main
+
+MANIFEST NOT MOVED. The lead's order of 10:30 AM MT: "one rev that joins O1041 6f6a1498, D ENTRY 6758fd6e and D
+FLANK 1 e7d73251 on this main". Made from D FLANK 1 e7d73251 (which holds the gates' rev c3ccd9b0 and BURROWER 2
+9d41543a) by three merges, each with the trailer, none rebased:
+- a054b5f6: main c4e49921 (the gates landed). No conflict.
+- ebd877a1: D ENTRY 6758fd6e. Two conflicts, mine: the one import line of src/sim/enemies/index.ts (both
+  sides' names kept) and this file (both sides' sections kept, by their times).
+- da0261f2: O1041 6f6a1498. One conflict: this file (both kept).
+No line of code written in the join beyond that import line.
+
+MEASURED, alone on this machine (nothing beside it), on da0261f2:
+- tsc 0.
+- the quick list, 10:32 to 10:38 AM MT: 149 files, 147 passed, 2 failed; 2,235 passed, 2 failed, 3 skipped
+  (the elites'), 2 todo. The two reds are the two D ENTRY had on its own tree (the section of 8:37 AM below):
+  1. tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-none-seed-3.json: it MOVES at
+     checkpoint 24 (tick 7224; 23 checkpoints equal before it). MEASURED which part moves it: D FLANK 1 with
+     this main alone (a054b5f6) plays it equal, 47 of 47 checkpoints and the end (that file alone, 10:38 to
+     10:42 AM MT, 5 of 5 tests). So the move is of the t39 part that D ENTRY and O1041 stand on (the
+     director's stampede lane carries the stampede's mark), not of the flanker's mend. The other eight
+     stored rides: NOT PLAYED by me, UNKNOWN; STATED: a ride that holds a stampede moves.
+  2. tests/sim/enemies/land-rules-ride.test.ts (the lords' file), O771: 120 crest ticks "of nobody". RED ONLY
+     WITHOUT ITS PAIR, as before. MEASURED on a never-pushed scratch union of this final with ELITES 24
+     5ac13a93, LORD 29 80baa427 and contract-t39 028c227a (three merges, no conflict, tsc 0): that test
+     passes (10:43 AM MT).
+So this final rides only with ELITES 24 and LORD 29, as the list has it.
+
+THE WHOLE RUN: on that scratch union (the final with ELITES 24, LORD 29 and contract-t39), alone; its line is
+added here when it ends. PICKS: 159 in 22 files (counted on da0261f2).
+
 ## Dec 4, 2026, 9:51 AM MT. THE FLANKER AT A GATE'S JOINT (agent/enemies-flank, over BURROWER 2 9d41543a; the lead's ruling of 9:39 AM MT)
 
 MANIFEST NOT MOVED. The branch is BURROWER 2 9d41543a (which holds the gates' rev c3ccd9b0 and main
