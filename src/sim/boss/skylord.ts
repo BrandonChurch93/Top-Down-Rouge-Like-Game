@@ -1065,6 +1065,13 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       // A block a weapon may hit: its target is a part of the Skylord on the block's middle, the circle
       // the signature names. Its bar is the Skylord's whole one and never falls: the count of the hits is
       // the signature's (`struck`).
+      // PICK (LA6-ashen-citadel.md l.106, l.107 "the slab breaks after 3 hits from the rider's weapons";
+      // BALANCE-feel.md l.373 "1.00 x 1.00 solid slab": the manager's BUILD-41B 1 (e), what is hit is that
+      // square): the contract's body a weapon reaches is a circle (Enemy.radius, hurtRadius) and it has no
+      // box today (the contract's word of Dec 4, 2026, 1:52 AM MT), so the target stays the circle of half
+      // the slab's side, wholly inside the square: every hit on it is a hit on the square, and the square's
+      // four corners beyond the circle are not reached. To undo: read the contract's box of a body the day
+      // it is on main (a test marked todo names the corners).
       if (landed?.target) {
         const part = addPart(state, ctx, body, BLOCK_PART, { x: block.x, y: block.y }, landed.target.radiusL, body.maxHp);
         part.targetable = true;
