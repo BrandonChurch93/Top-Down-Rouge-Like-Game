@@ -6,6 +6,20 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The larger trial landed: revs 20 (keep) and 22 are in main; the grace order rides the enemies' hand-in for the round after (Dec 4, 2026, 2:40 PM MT)
+
+- STATED (the lead's landing mail, 2:39 PM MT): main is a54155291fac91162d53f0ffaf8e611070722d58 since
+  2:35 PM; this round is trial/t41 aff077ff5f5a473d03c4adea86be2084a12bbd67, its list closed; taken for the
+  round after so far: "the enemies' 6fed38f9" among others.
+- MEASURED by git (merge-base --is-ancestor), 2:39 PM MT: origin/main and origin/trial/t41 hold the keep
+  side a19d0655 (rev 20 keep with rev 22); the enemies' 6fed38f9 holds this branch's 2a5076cc (the eight
+  cases and the Formation's mend); main and trial/t41 do not hold 2a5076cc yet.
+- NOT MEASURED by me: any test on main a5415529 or on trial/t41 (the lead's whole run on the trial's tree
+  is STATED in its mail: 985 files, 14,688 passed).
+- Held by me for this mail: nothing. Open and not mine to begin: the Wisp's walk-on on 'wait' (the enemies'
+  builder, after O1041); the giant's inherited attack (the contract's word is not laid); the Huntsman's
+  whole-walk test (the elites' builder).
+
 ## The grace stands in a Freeze: eight cases of the Glamour's tests turned, the Formation's bracket asks the frame's one reading (Dec 4, 2026, 1:54 PM MT)
 
 Branch agent/land-rules-grace, over the enemies' origin/agent/enemies-grace (88acbfb8, then 7394e40b merged).
