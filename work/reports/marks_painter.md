@@ -3,6 +3,20 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## MARKS 20 ON THE LANDED MAIN (Dec 4, 2026, 4:10 to 4:13 AM MT): the hand-in
+
+The lead's landing mail (4:10 AM MT): main 20f1bbd537436b05142e0382ac900c2ad0f3337e (t38). Fetched, merged by
+`git merge --no-ff origin/main` into agent/world-marks-stampede (b628154a, the trailer at its end; no conflict).
+MEASURED on b628154a, 4:11 to 4:12 AM MT (the lead's wait rule of 1:53 AM MT: "at the landing mail ... you
+merge the landed main, run your quick list and tsc, and hand in the full sha with both counts named by tree"):
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/world/marks`: 11 files, 386 passed, 0 failed, 0 skipped; 38.42 s.
+THE WHOLE RUN of this code is the one of the scratch union 4dd818b3 (c9997d9a and origin/trial/t38 aeaaa6a4),
+alone, 2:14 to 2:40 AM MT: npm test exit 0, 867 files; 12,890 passed, 0 failed, 6 expected fail, 51 skipped,
+9 todo; build exit 0. NOT MEASURED: a whole run on a union with the landed main itself (it holds the capture's
+012b908d over the trial's head, which my scratch did not). The rev touches none of the files the landing makes
+anew. Its successor MARKS 21 (R81, below when written) holds it whole and makes its whole run on this main.
+
 ## A FAULT OF THE LANDED MAIN, found by the marks' proof (Dec 4, 2026, 1:58 to 2:07 AM MT): the page does not meet the stored rides past the first boss
 
 Mailed to the lead (high, a blocker of every proof past the first boss) and to the capture's agent (low) at 2:06 AM MT.
