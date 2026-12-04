@@ -7,7 +7,7 @@ import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { TWO_HEAD_QUARREL_KEY, blindMid, fromGap, inBlindSide, quarrelOwn, twoHeadQuarrel } from '../../../src/sim/boss/breaker-la5';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = twoHeadQuarrel();
@@ -241,6 +241,24 @@ describe('Two-Head Quarrel: the hold and the quarrel (l.29, l.30)', () => {
     until(f, () => own(f).phase === 'earned', 'the next loop\'s quarrel');
     expect(own(f).loop).toBe(loop + 1);
     expect(own(f).sign).toBe(SIGN.name);
+  });
+
+  it('what it says (beats.ts, sayMoment): the quarrel on the tick it starts, once; a hold that is whole says nothing before it, and a fight with no hold says none', () => {
+    const f = ettin();
+    const starts = momentOf(f, /signature Two-Head Quarrel, the moment it starts/);
+    flanked(f);
+    until(f, () => q(f).ready, 'the hold is whole');
+    until(f, () => {
+      if (own(f).phase !== 'earned') expect(moments(f, starts)).toEqual([]);
+      return own(f).phase === 'earned';
+    }, 'the quarrel');
+    const at0 = f.state.clock.tick;
+    expect(moments(f, starts)).toEqual([{ moment: starts, tick: at0 }]);
+    nextLoop(f);
+    expect(moments(f, starts)).toEqual([{ moment: starts, tick: at0 }]);
+    const g = ettin();
+    until(g, () => own(g).loop === 1, 'the second loop');
+    expect(moments(g, starts)).toEqual([]);
   });
 
   it('a Rise again forgets a hold and a quarrel that waits', () => {

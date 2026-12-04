@@ -615,7 +615,7 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
     ]);
   });
 
-  it('a boss\'s part on screen is never killed by a keg: it takes the boss\'s one hit, and a part of a lord the lord\'s (src/sim/contract/types.ts l.449 to l.453, "hit like the boss"; BALANCE-build.md l.124)', () => {
+  it('a part on screen is never killed by a keg: a boss\'s takes the boss\'s one hit, a lord\'s the lord\'s, and a part of the enemies\' the elite\'s (src/sim/contract/types.ts, EnemyForm \'part\': "hit like the boss", and 3A3 "hit like the elite that holds it"; BALANCE-build.md l.124; the manager\'s BUILD-33, point 5)', () => {
     const hits: object[] = [];
     const killed: number[] = [];
     const f = fieldFixture({}, {
@@ -634,6 +634,18 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
     const part = body(f, cx + edge, cy, { form: 'part', hpClass: 'Boss', owner: 'boss', contact: false, maxHp: pairs[5]! });
     const lords = body(f, cx - edge, cy, { form: 'part', hpClass: 'Lord', owner: 'boss', contact: false, maxHp: pairs[7]! / pairs[6]! });
     const regular = body(f, cx, cy - edge);
+    // Contract 3A3: a thing an elite planted (the Chime Caller's Chime-Staff), owner 'enemies', its holder in
+    // `parent`. One whose share is under the elite's cap, one whose share is over it. The first has the very
+    // max health of the boss's part above: the same body but for its owner takes the other pair.
+    const holder = body(f, farPlace(f, 0).x, farPlace(f, 0).y, { form: 'elite', hpClass: 'Elite' });
+    const staff = body(f, cx, cy + edge, { form: 'part', hpClass: 'Elite', owner: 'enemies', contact: false, parent: holder.id, maxHp: pairs[5]! });
+    const stout = body(f, cx + edge, cy + edge, { form: 'part', hpClass: 'Elite', owner: 'enemies', contact: false, parent: holder.id, maxHp: (pairs[1]! / pairs[0]!) * 2 });
+    // A named elite's part takes the elite's pair too (the contract owner's word of Dec 3, 2026, 2:04 PM MT).
+    const named = body(f, farPlace(f, 1).x, farPlace(f, 1).y, { form: 'namedElite', hpClass: 'Elite' });
+    const namedStaff = body(f, cx - edge, cy + edge, { form: 'part', hpClass: 'Elite', owner: 'enemies', contact: false, parent: named.id, maxHp: pairs[5]! });
+    expect(staff.maxHp).toBe(part.maxHp);
+    expect(staff.maxHp * pairs[0]!).toBeLessThan(pairs[1]!);
+    expect(pairs[0]).not.toBe(pairs[4]);
     field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.keg, amount: 0 });
     const keg = { ...f.state.field.pickups.find((p) => p.kind === PICKUP.keg)!.pos };
     tick(f);
@@ -641,6 +653,9 @@ describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)',
     expect(hits).toEqual([
       { enemyId: part.id, amount: pairs[5]! * pairs[4]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
       { enemyId: lords.id, amount: pairs[7]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: staff.id, amount: pairs[5]! * pairs[0]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: stout.id, amount: pairs[1]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
+      { enemyId: namedStaff.id, amount: pairs[5]! * pairs[0]!, weapon: PICKUP.keg, crit: false, kind: 'area', from: keg },
     ]);
   });
 });

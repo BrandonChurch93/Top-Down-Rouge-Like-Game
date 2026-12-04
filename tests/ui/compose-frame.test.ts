@@ -11,6 +11,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 function composed(file: LayoutFile): Item[] {
   const family = file.shape as Family;
@@ -60,5 +61,5 @@ describe('a picture behind a window that cuts', () => {
     }
     expect(windows).toBeGreaterThan(0);
     console.log(`compose-frame: ${windows} windows of the page frame in ${files} files of ${screens.size} screens (${[...screens].join(', ')}): each picture at its own size, cut to its window`);
-  });
+  }, patience('frameWindows'));
 });
