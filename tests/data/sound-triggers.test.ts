@@ -7,6 +7,10 @@ import views from '../../src/data/views.json';
 
 const prov = provenance as unknown as { where: string; map: string; triggers: Record<string, { file: string; line: number }>; cues: Record<string, { file: string; line: number; field: string; how: string; whereLines?: number[]; mapLines?: number[] }> };
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the sound triggers', () => {
   it('gives every cue of the sound list at least one line of a listed trigger, with its plan file and line', () => {
     const ids = Object.keys(soundCues);
@@ -24,7 +28,7 @@ describe('the sound triggers', () => {
     }
     expect(soundTriggers.counts.lines).toBe(lines);
     for (const t of soundTriggers.triggers) expect(prov.triggers[t.name]!.file).toBe(prov.where);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws on a cue or a trigger the data does not hold, and says which cues are keyed by their own words', () => {
     expect(() => soundTriggerLines('no such cue of the plan')).toThrow(/hold no cue/);
@@ -35,7 +39,7 @@ describe('the sound triggers', () => {
     expect(SOUND_KEY_ANY).toBe(soundTriggers.any);
     expect(SOUND_KEY_JOIN).toBe(soundTriggers.join);
     expect(SOUND_KEY_ANY).not.toBe(SOUND_KEY_JOIN);
-  });
+  }, READS_MADE_DATA_MS);
   it('keys the tell of a signature by the signature, and the last beat of a tell by the cue (O818)', () => {
     // "tell of the signature <name>, after W2": the attack is the signature; the kit card says when.
     const cue = soundCues as unknown as Record<string, { group: string; plays_when: string }>;
@@ -61,7 +65,7 @@ describe('the sound triggers', () => {
       expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
       expect(lines[0]!.key.split(SOUND_KEY_JOIN)[1], id).toBe(id);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('fires a named elite\'s own moment at the same beat of each body the map lays as a member of the cue', () => {
     // L078 (the copy's step): the Huntsman first, then the three regulars of his land that carry Fae Glamour, by the
@@ -78,7 +82,7 @@ describe('the sound triggers', () => {
       expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
       expect(prov.cues[id]!.mapLines!.length, id).toBe(lines.length - 1);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('fires a cue of a fall whose links may be cut while the caster lives at the fall and, after it, at the beat of the same bodies', () => {
     // A cue with a line of a fall and a line of a beat of a body (E087, mapper's row O738): the beats stand after
@@ -98,5 +102,5 @@ describe('the sound triggers', () => {
       expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
       expect(prov.cues[id]!.mapLines!.length, id).toBe(falls.length);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });
