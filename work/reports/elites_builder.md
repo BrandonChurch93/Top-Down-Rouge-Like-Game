@@ -2,6 +2,80 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 18, the lanes' STAND-IN named and their rectangle carried as a box for the paint; Mire Grasp's rings clamped (l.218); l.192 at rest (Dec 3, 2026, 5:58 PM MT), branch agent/elites, code rev 8dcf20b5
+
+Holds main fc03d98d (merge df01b1f8). Three code commits since ELITES 17 (d2383799): 9900ac72, 9a861e88, 8dcf20b5.
+
+MEASURED on 8dcf20b5 itself (tree untouched for the run, niced, alone, started 5:38 PM MT):
+- `npm test` exit 0: 709 files passed, 0 failed; 10866 tests passed, 1 expected fail, 46 skipped, 13 todo
+  (10926); 1122.77 s. `tsc --noEmit` clean inside it. `npm run build` exit 0.
+- Quick list before the run (tests/sim/enemies, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts,
+  tests/no-clock.test.ts): 88 files, 1465 tests passed.
+
+WHAT IT HOLDS
+
+1. THE STAND-IN (the lead's order of 5:27 PM MT, point 1; BUILD-36), 9a861e88.
+   - What hurts, what is told and what the way out asks of a rush, a lash or a strip of mine is a capsule as
+     wide as the card's lane, drawn in by half that width at both ends: it reaches past neither end of the
+     card, and its four corners fall short of the card's rectangle (0.114 L to 0.238 L, the measure of 5:21 PM
+     below). It is named STAND-IN in the comment of cards.ts `lane` and here. No hazard of mine that hurts is
+     a box.
+   - The card's rectangle rides the hazard's mark as the contract's box (`shapeBox`): cards.ts `rect(line)`;
+     `Hazard.mark = { kind: 'lane' | 'fissure', shape: <box> }`. A lane cut at a wall carries the box of the
+     cut length. A shot keeps its flight's capsule in its mark (kind 'boltLine'): a shot is no lane.
+   - Tests: lanes.test.ts (the mark is the box from the card's origin, the card's length by the card's width;
+     the stand-in stands out of that rectangle nowhere), walls.test.ts (the mark's length is the lane's, cut
+     where the lane is cut). Red first, MEASURED: 11 red (9 lanes, 2 strips at a wall), then green.
+   - For the scene (row 3 of the box readers' table, STATED by the table): a lane cut by a wall to a length
+     shorter than its width is a box not longer than wide; `laneOf` does not read that one rightly today. That
+     row is the scene's.
+
+2. MY THREE LINES OF THE 22 (point 2 of the same order), 9a861e88. The three tests `kind === 'capsule'` of
+   play.ts (two in `shaped`, one in `lay`) are now `long(shape)`: true for a capsule and for a box. On the day
+   the boxes replace the stand-ins, `lane` gives `rect`'s box and these three lines take it with no further
+   change. `placeOf` reads a shape's middle only: right for a box as it is (its comment says so).
+
+3. MIRE GRASP'S RINGS CLAMPED (l.217, l.218, l.224), 8dcf20b5. A card may bear `clear` (cards.ts): the rings'
+   distances ahead of the rider, the width to another damage shape (`EscapeGap`), the width to a solid
+   (`way_out_solid_L`), the step (`ClearancePad`), each read by its name from src/data. On the tick of the
+   lock (play.ts `clamped`) each ring, in the card's order, is moved back along the rider's bearing to the
+   first place that is clear ground with a way out sideways; the distances ride the lock (`Lock.at`), so the
+   tell, the hurt and the land's place count all read the clamped place. With no such place the card does
+   not begin (l.217). The veteran's third ring (l.224) is clamped as the two. The three `waits` of the card
+   are gone (its list is empty).
+   - tests/sim/enemies/elites/mire-rings.test.ts, 7 tests. Red first, MEASURED: 5 red, 2 green before the
+     build (the two green are the ones that ask for no move: open floor; one side open).
+   - Red controls after the build, MEASURED, each rule taken off alone and put back: the ground's test off,
+     3 red; the solid beside off, 3 red; the other damage shape beside off, 1 red.
+
+4. FLANK BILE SPILL AT A SITE AT REST (l.192), 9900ac72: its own test in trims-marks.test.ts (the rule was
+   built in ELITES 17). Red control MEASURED: the rest's test taken off, 1 red.
+
+PICKS: 68 in src/sim/enemies/elites (`rg -c PICK`: play.ts 42, cards.ts 25, reads.ts 1). Four are new:
+- play.ts `clamped`, `floor` (l.218 "clamped ... ahead along the rider's current velocity bearing"; no line
+  says which way a ring moves): back along the bearing toward the rider, never sideways, never farther than
+  the card locks it; the first ring no nearer than the rider's place, each later ring no nearer than the one
+  before it.
+- play.ts `clamped`, `ground` (l.218 "valid clear ground"; no test named): the ring's centre is a place the
+  field's `freePlace` leaves as it is for a thing of no size. The disk may lie over a pillar (l.20).
+- play.ts `clamped`, `side` (l.218 "ensuring `EscapeGap` sideways"): on one side at least, a circle as wide
+  as the width to a solid, set against the ring's rim, is free of every solid, and no other damage shape
+  comes within the width between two damage shapes of the rim's point on that side. The card's own rings
+  are not "other" to each other.
+- cards.ts Mire Grasp, `step` (l.218 names no step): `ClearancePad` (ENEMIES-behaviours.md l.39).
+
+NOT DONE
+- The walls' clips (l.188 Belly Belch, l.390 Ashen Finality, l.479 Closing Rim Echo): the key
+  `Hazard.clip: 'walls'` is on agent/integration e7256452 (STATED by the contract's agent, 5:56 PM MT), not on
+  main. The three cards write it in my first rev after it is on main, each with its red control and
+  `clipStrays` asked of each hazard. No second form is built.
+- Two more cards wait on a clip at walls by LR71: Mourning Cry's ring (l.448) and the arc of l.538. The
+  contract's `clipCentre` gives a ring a centre and a sector none (STATED, same mail): the ring can bear the
+  key, the arc cannot. QUESTION in the mail.
+- The boxes in place of the stand-ins: on the lead's mail that the table reads right for every reader.
+- The lead's (c): an elite's own thing's rest seen by another body or a rule.
+- Fae Glamour's copy and its step (l.439 to l.441): a copy of a body, CONTRACT 3.
+
 ## BUILD-36 ASK, the lanes of the second hand measured (Dec 3, 2026, 5:21 PM MT), on agent/elites df01b1f8 (= ELITES 17 d2383799 + main fc03d98d)
 
 MEASURED by me, by a test file made for the measure and taken off again (not in the branch): every card of the
