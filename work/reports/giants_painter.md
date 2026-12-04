@@ -1,5 +1,53 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS RUN (the map's row O393 whole: the Ogre's Charge run painted again as four poses, the Smash's club measured; the proof within 3 MB a file; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 9:45 PM MT (1153 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 8b4757b6 (it holds main 55509eee); this report is the commit after it and changes no other file. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's word of 8:41 PM MT: my rows of the map's OWED that wait on nothing. I took O393 whole (my line of 8:42 PM MT). It changes a body, so by the same word the Giant's kept keys PNG of 11,114,823 bytes leaves the tree and the proof is made again.
+
+### O393, piece by piece
+
+- (A) the boot on the ground key to key, and (B) the two long steps alike. Found first (8:45 PM MT, looking at take 4's four keys side by side): the run was two poses shown twice, a near step and a drop, so the boots could not be set by time. Painted again, 7 takes (5 to 11) of the piece `Breaker Charge, strike`. Take 5 (`gpt_image_2_6_flare`, the legs named near and far) painted the same two poses. Asked another way from take 6 (kit/03-METHOD.md l.73, never a third try the same way): `gpt_image_2_6_sunburst`, one asked figure a sheet, the legs named his own right and left, a kept key passed in "as this key, on the other leg". Takes 7 and 9 held as poses but their standing boot was painted behind the body (MEASURED 0.91 and 0.75 L); takes 10 and 11 ask the standing leg "as a pillar under the hips". Kept: take 8 the near step, 10 the rise, 6 the far step, 11 the drop (`game-plan/ENEMIES-behaviours.md` l.624, the run's order). MEASURED by `run-steps.py`: the boot on the ground asks 0.609, 0.589, 0.631 and 0.493 L where the rules give 0.571 L a pose (before: 0.768, 0.242, 0.65, 0.603); the largest miss 0.078 L (before 0.33 L), under the 0.133 L the body covers in one tick; a cycle 2.322 L painted against 2.286 L, 101.6 percent (before 99.0). The near step has the lit leg leading, the far step the dark leg leading from behind the red flap: they no longer read alike. No time of `ogre.ts` and no line of a painter changed; `tops.json` has the Ogre's new frames' hash alone (his top and side are the same figures).
+- (C) no smear into and out of the run: not a fault by the plan. `game-plan/ENEMIES-animation.md` l.55: the change from the last tell key to the first strike key "is a cut on the frame the tell ends: `steps(1, start)`, no in-between"; l.50: a body with no moving layer changes key to key "by a cut on the key's time ...; the code squash and tilt carry the motion between". `big.ts` does that. UNKNOWN whether the eye asks for more at the game's size.
+- (D) the Smash's club, MEASURED key by key against EN4-1 (`club-measure.py` on the marks of `club-marks.json`, laid by eye on a 10 px grid at 300 percent, a mark good to about 6 px; pixels of the keys). Length, pommel's end to head's end: EN4-1 309.5; `smash-tell-2` 334.1; `smash-recovery-2` 368.4; `smash-recovery-3` 279.9; hidden pommel in `smash-tell-3` and `smash-recovery-1` (286.6 and 280.4 show); end on in `smash-tell-1` and `smash-strike-1`. Head across its inner band: EN4-1 81.4; the Smash 79.7 to 91.8. Pommel cap: 28.6; the Smash 28.0 to 34.1. So the recipe's line was wrong in two places and is corrected: the Smash's club is thinner in no key, and it is not shorter where it stands on its head in `smash-recovery-2` (it is the Smash's longest there). What stands: the length changes key to key (0.90 to 1.19 of EN4-1's), most from `smash-recovery-2` to `smash-recovery-3`. The run's levelled club, measured the same way: 393.1 to 407.1 long (1.27 to 1.32), head 78.1 to 88.1. UNKNOWN whether the eye faults it: a club turned away is drawn shorter and no key shows EN4-1's club side on. Not repainted.
+
+### What the rev holds
+
+- The Ogre's part: `original/t5_chargestrike.png` to `t11_chargestrike.png` (the tool's files, untouched), 5 crops of `passed-in/`, `keys/charge-strike-1` to `-4` and their `edge/` and `flash/`, `keys.json`, `marks.json`, `part.json`, `make-prompts.py` and `original/prompts.json` (30 prompts, the 23 before unchanged), `crop-run.py`, `club-marks.json`, `club-measure.py`, `club-measure.json`, `run-proof.py`, `keys-proof.py` and `level-proof.py` (sheets of whole rows within 3 MB), RECIPE.md, proof pictures. `original/t4_chargestrike.png` stays, NOT IN USE.
+- `src/world/bodies/big/tops.json`: the Ogre's `framesSha256`.
+- The Giant's part: `keys-proof.py` writes a JPEG at quality 92 in whole rows within 3 MB (one sheet, 2,988,410 bytes); the PNG of 11,114,823 bytes is out of the tree; RECIPE.md says so. No key of the Giant or the Captain changed.
+- ASSETS.md: 7 rows at the end of table Pictures (takes 5 to 11), each with its model as named in the call.
+
+### MEASURED
+
+- Every take is 1672x941 RGBA, 16:9, transparent, and names its model in the call. The files' own `caBX` blocks: take 5 says version `gpt-image-2.6-flare`; takes 6 to 11, each called with `model: "gpt_image_2_6_sunburst"`, say version `gpt-image` (6 files of 6). That answers the UNKNOWN of ASSETS.md, Terms ("which of the tool's two default models ... writes the version `gpt-image`"): by these six files, sunburst. That section is not mine to edit.
+- The tone (mean lightness of the paint, 0 to 255): EN4-1 71.6; the run now 76.3, 74.9, 70.9, 73.6 (take 4's: 61.1 to 63.0); the Charge's tell 66.0 to 66.6, its impact 65.5. The run is now lighter than the tell and the impact by 4 to 11, where it was darker by 3 to 5.
+- The keys' scale: the run's four keys are brought down (0.582 to 0.604), where take 4's were enlarged 1.26.
+- `nice -n 15 node src/world/bodies/big/dev/proof.mjs --only ogre --pack made` on 97548289 with this rev's proof scripts in the tree (the keys and the code are the same in 8b4757b6): 9:11 to 9:18 PM MT, exit 0, 0 lines TO SEE; the same moments as GIANTS STATE 3 (the Charge's tell at step 38984; the strike from frame 137 of its clip). The packs are MADE OF `assets-src/` here: the committed pack of la1 holds take 4's run until a WORLD rev packs these keys. I looked at the strip's sheets 2 and 3, the close look and the before and now picture. The Smash's, the entry's, the frozen and the hit pictures are NOT made again (no key of theirs changed): they are of main 7a5b39ce with the committed packs.
+- No file over 3,000,000 bytes in my three parts (`find ... -size +3000000c`: 0); the largest this rev adds or changes is 2,988,410 bytes. Against f7801f0d in my folders and ASSETS.md: 60 files (23 added, 34 changed, 3 removed).
+- The Charge's film of this run (5 seconds, 1920x1080, 7,083,201 bytes, sha256 2a9e7c93…f72d31) is under out/ and with this rev's mail, not in the tree.
+- `npx tsc --noEmit -p .`: exit 0. `nice -n 15 npx vitest run tests/world/bodies/big`: 6 files, 103 passed.
+- The whole test, `nice -n 15 npm test`, alone, on 8b4757b6: 9:21 to 9:40 PM MT, EXIT 1, 19.4 minutes: 745 files passed of 746; 11,262 tests passed, 1 failed, 1 expected fail, 50 skipped, 9 todo. THE ONE RED: `tests/world/sheets/held.test.ts` (`is named by the packer with its reason, and its frames are in no pack of the game`), 18 lines, each `public/assets/la1: the source ... has changed since the pack; run npm run art` or the same of an original: the committed pack of la1 is older than the run's keys. The pack is the sheets' painter's alone to commit, so this rev cannot be green alone; it is green once packed, as far as I ran: in my tree, NOTHING OF IT COMMITTED, `npm run art` (exit 0, 59 seconds; `la1-0.webp` 4096x4060 where it was 4096x4056, and `pack.json`; `la1-1.webp` and the common pack the same bytes), then `nice -n 15 npx vitest run tests/world`: 55 files, 909 passed, 1 expected fail, 8 skipped; then the 5 other test files that read the packs: 4 green, and `tests/doorways/picture-memory.test.ts` red until `node src/app/doorways/picture-memory.mjs` writes `pipeline/PICTURE-MEMORY.tsv` again (la1-0 from 66,453,504 to 66,519,040 bytes once loaded, the level's sum from 71.2 to 71.3 MB), then green with `tests/world/sheets` (6 files, 54 passed). The three files put back by `git checkout`. The whole test was NOT run again on the packed tree. Before the whole test: posix_fadvise DONTNEED on the tree, .git and node_modules and one read of them. A first start of it at 9:20 PM MT ran twice at once by my fault of the shell; both were stopped and one was started alone at 9:21.
+
+### Takes
+
+- Giant Boar Raider 24, Siege-Breaker Ogre 30, Ironclad Captain 15. The piece `Breaker Charge, strike` stands at 11 of the tripwire's 12: one more take and it trips.
+- FALLBACK: open until Brandon names the account's plan; nothing is built on it.
+
+### NOT DONE, open
+
+- The run's head and body are a little larger than in the tell's last key and the impact (by eye, RECIPE.md); the run is lighter than both (MEASURED above). No take was spent on either: one take is left before the tripwire.
+- The club's length from key to key (above); the keys not measured are named in RECIPE.md.
+- As before and not this rev's: the club, the chains and the head as layers; the rim at the widths of LR175; R12; the death's spray; the Captain's ring; O845; the top strip.
+
+### QUESTIONS, each with my pick
+
+1. The run is lighter than the tell and the impact by 4 to 11 of 255. Level the sheets by a tint in code, or leave? My pick: leave; code tints by the plan's named tints alone (`kit/03-METHOD.md` l.31), and a levelling tint is a new rule.
+2. The club's length key to key in the Smash (0.90 to 1.19 of EN4-1's). Repaint `smash-recovery-3` (1 take made of 12 on that piece), or leave to Brandon's eye? My pick: leave until he sees the strip; no fault is named by measure alone.
+
 ## Dec 3, 2026, GIANTS STATE 3 (the proof within 3 MB a file and made again on the landed main; the films out of the tree; what stays of older rides; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 8:38 PM MT (1086 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 27b98a4c (it holds main 7a5b39ce, T35 landed); this report is the commit after it and changes no other file. It holds GIANTS STATE 2 (3b7f2dd9, pushed at 7:37 PM MT over main fc03d98d and not handed in: T35 landed while its whole test ran, and I stopped that run).

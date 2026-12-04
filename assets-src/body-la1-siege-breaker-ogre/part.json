@@ -109,22 +109,22 @@
     {
       "name": "charge-strike-1",
       "file": "keys/charge-strike-1.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t8_chargestrike.png"
     },
     {
       "name": "charge-strike-2",
       "file": "keys/charge-strike-2.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t10_chargestrike.png"
     },
     {
       "name": "charge-strike-3",
       "file": "keys/charge-strike-3.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t6_chargestrike.png"
     },
     {
       "name": "charge-strike-4",
       "file": "keys/charge-strike-4.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t11_chargestrike.png"
     },
     {
       "name": "charge-strike-5",
@@ -374,22 +374,22 @@
     {
       "name": "edge-charge-strike-1",
       "file": "edge/charge-strike-1.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t8_chargestrike.png"
     },
     {
       "name": "edge-charge-strike-2",
       "file": "edge/charge-strike-2.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t10_chargestrike.png"
     },
     {
       "name": "edge-charge-strike-3",
       "file": "edge/charge-strike-3.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t6_chargestrike.png"
     },
     {
       "name": "edge-charge-strike-4",
       "file": "edge/charge-strike-4.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t11_chargestrike.png"
     },
     {
       "name": "edge-charge-strike-5",
@@ -639,22 +639,22 @@
     {
       "name": "flash-charge-strike-1",
       "file": "flash/charge-strike-1.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t8_chargestrike.png"
     },
     {
       "name": "flash-charge-strike-2",
       "file": "flash/charge-strike-2.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t10_chargestrike.png"
     },
     {
       "name": "flash-charge-strike-3",
       "file": "flash/charge-strike-3.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t6_chargestrike.png"
     },
     {
       "name": "flash-charge-strike-4",
       "file": "flash/charge-strike-4.png",
-      "from": "original/t4_chargestrike.png"
+      "from": "original/t11_chargestrike.png"
     },
     {
       "name": "flash-charge-strike-5",
