@@ -2,6 +2,42 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## R118: the boss's edge marker goes by the body's picture box, and a layout's turn of an icon is drawn. On trial/t41 19c2c122. Dec 4, 2026, 4:44 PM MT
+
+Ordered by the lead (2:47 PM MT, R118: "the marker is laid only while NO part of the body's picture box lies inside that same HUD-safe rectangle; where it is pinned stays as today. Red first, with a giant coming in at the upright phone's left side"; "SECOND, measure and say: in those stills the arrow stands left of the skull and points UP; by edge-marker.ts l.98 it should point left"). The branch is agent/screens-marker, cut from FACE's hand-in 22728558 (which holds trial/t41 19c2c122 by a merge). src/data/MANIFEST.json does not move (MEASURED: `git diff --name-only 19c2c122 HEAD | rg -c MANIFEST` gives nothing).
+
+### 1. What the rev holds
+
+- THE RULE. `src/ui/edge-marker.ts`: `pictureBox(body)` is the scene's box (the scene's word of 2:58 PM MT: `drawnHeightL(radius)` of src/scenes/level/bodies.ts, feet at the body's place, as wide as high: `[x - h/2, y - h, h, h]`), `overlap(a, b)` says whether two rectangles share ground, and `bossMarker` gives no marker while the box overlaps the HUD-safe rectangle (`bossSafe`). Where the marker is pinned is unchanged: by the ground point, as before.
+- THE ARROW (the lead's SECOND). READ: the cause is that a layout's `rotate` was read by no file: the composer dropped it and the painter drew every icon unturned, so the guide arrow, drawn pointing up in its own picture, pointed up at every side. Now `src/ui/compose.ts` puts `turn` (degrees) on the item of an icon that stands alone, and `src/ui/paint.ts` `turned(rect, degrees, drawn)` turns it in a holder labelled `turn:<deg>` (the painter's YES of 3:18 PM MT for these lines alone; an item with both is mirrored first and the mirrored holder turned). It reaches the boss's marker, the attack-entry chevrons and guide arrows of boss_warning, and the guide arrow of teach_captions.
+- RED FIRST: 74384a1d5 (tests/ui/boss-marker-box.test.ts 5 of 5 red; tests/ui/icon-turn.test.ts 3 of 3 red and tsc 4 lines). Green: d9698f3dc.
+
+### 2. The stills (MEASURED; scratch scripts out/work/marker-stills.mjs and marker-sheet.mjs, not committed; the built page, capture mode, the upright phone 393 x 852 at 3x; the giant of LA1.1's first fight moved by hand to the left side)
+
+- The script proves the stills differ, before (22728558) against after (d9698f3dc), of 3,013,524 px each: feet 0.2 L inside the view's left edge 9,419 px differ (the marker is gone); feet 0.5 L outside 582 px (the marker stays, the arrow turned); feet 1.5 L outside 582 px.
+- SEEN: before, the arrow points UP left of the skull, over the giant's lower half: the lead's still, made again. After, the arrow points LEFT, and with any part of the box inside the rectangle there is no marker.
+- SEEN and said, not mended: the giant's painted picture reaches about 1.28 L right of his feet, and the box's half width is 0.925 L (drawnHeightL 1.85 for radius 0.6). With his feet 0.5 L outside the view a strip of him shows beside the marker. The box's width is the scene's pick, and the 0.50 L margin lies outside the HUD-safe rectangle by the ruling.
+
+### 3. A FINDING, with my pick
+
+Other `rotate`s of the carried layouts are still drawn unturned, because they are not icons that stand alone: the chest's `card.frame.dark` tilts (-5.5 to 5.5), `tooltip.pointer` 180 on main_menu and the Resume panel, land_view's `path.dash` angles, evolution's and fusion's parts (8, 5), land_rules, revive_prompt 45, the field's tiles 180. My pick: a rev of its own after the lead's word, each with its sheet, because every one of them changes a screen Brandon has seen.
+
+### 4. MEASURED
+
+- The whole run, ALONE (nothing beside it on this machine but file reads and mails), on d9698f3dcfaa2c6bd334a3bebaa1dc153d57ec93, 3:57:46 PM to 4:43:31 PM MT: `npm test` exit 0: 1,051 files passed, 0 failed; 16,599 tests passed, 6 expected fail, 76 skipped, 15 todo; 2,046.87 s. `npm run build` exit 0. `npm run hostcheck -- --no-build`: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<name>`: live 40, fresh 3, bar 7, menus 4, map 32, teach 33, fights 140, landrule 180, mouse 50, face 50 PASS; 0 FAIL in all ten.
+- `npx tsc --noEmit` exit 0 (before the run, on the same tree).
+
+### 5. PICKS (2 new, marked in the code)
+
+- src/ui/compose.ts: only an icon that stands alone is turned (the reading easiest to undo; the rest is the finding above).
+- src/ui/edge-marker.ts `overlap`: two rectangles that share only a border do not overlap.
+
+### 6. NOT DONE
+
+- R119 (no ride on stand-ins of a pack that exists): next, red first.
+- The four rows: O463 waits on Resume's road; O77, O285, O75 not built; after R119 in that order.
+- Resume and the fault's plate; the app's calls of the kit's loader (the painter's mail of 4:10 PM MT), after R119.
+
 ## FACE and the HUD's TRAY: the page tells the facing side (R101) and hands the foot of the weapons' tray to the rules (R96). On trial/t41 19c2c122 (main a5415529 in it). Dec 4, 2026, 3:45 PM MT
 
 Ordered by the lead (1:52 PM MT: "NEXT as you list it: FACE and hudTray on 1a85d219, red first"; 2:39 PM and 2:56 PM: one sha that holds trial/t41 19c2c122 by a merge, a whole run alone on that union). Branch `agent/screens-face`. Rev: the commit that adds this section, on the merge f0d7d28b978630c0474a36866a14f6f15669e874 (the tree the whole run below rode; this section is the one file after it, no code). src/data/MANIFEST.json does NOT move by this rev (MEASURED: `git diff --name-only 19c2c122 HEAD | rg -c MANIFEST` gives 0).

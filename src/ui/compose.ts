@@ -106,7 +106,7 @@ export interface Wash { layers: (Radial | Sweep)[]; ground: Paint | null }
 export interface Highlit { words: readonly string[]; color: Paint }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; well?: { piece: Piece; rect: Rect }; fade?: Fade }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade; hl?: Highlit };
 
 /**
@@ -932,7 +932,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const iconAlpha = off || labelled ? a / 2 : a;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on });
+        // THE ICON'S TURN (src/ui/layouts.ts `rotate`: "in degrees clockwise from its own drawing"; R118, the
+        // lead, Dec 4, 2026, 2:47 PM MT: the boss's marker's arrow pointed up on every side, no file read the
+        // turn): told on the icon's own item, and the painter draws that item turned about its box's middle.
+        // PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; the carried files turn parts
+        // and pictures too: the chest's cards, a tooltip's pointer, the map's dashes): only an icon that stands
+        // alone is turned here, the least that R118 asks; the others are named to the lead and stay as they were.
+        const turn = alone && el.rotate !== undefined && el.rotate !== 0 ? { turn: el.rotate } : {};
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: iconAlpha, piece: { part: icon, pt, unit: scale }, ink: on, ...turn });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
