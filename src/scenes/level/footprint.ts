@@ -1,10 +1,19 @@
 // The printed footprint of a hazard as the scene lays it (src/sim/contract/types.ts, Hazard.mark, H7): which
 // hazards are ground, which are missiles, and the lane of a run with the part behind the body cleared.
 // Pure: the state's hazard and the tick, nothing kept, no clock.
+import { atan2, cos, sin } from '../../core/math';
 import type { AnyShape, Hazard, HazardMark } from '../../sim/contract/index';
 
-/** A lane as an item carries it: two ends on its middle line and its half width (a capsule's three). */
-export interface Lane { x0: number; y0: number; x1: number; y1: number; r: number }
+/**
+ * A lane as an item carries it: two ends on its middle line and its half width (a capsule's three), and for
+ * a lane with square ends (a box) the two that say its rectangle: `half`, half its length from flat end to
+ * flat end, and `way`, the direction of its length in radians (as atan2 of src/core/math.ts measures it).
+ * The rectangle's middle is the place half way between the two ends, its half width is `r`.
+ * `half` is 0, and `way` with it, for a lane with round ends (a capsule) and for a point (a box with no
+ * length, or a lane of which nothing is left): there is no rectangle then. A lane written with neither (as
+ * one was before the two were laid) is read the same way: round ends.
+ */
+export interface Lane { x0: number; y0: number; x1: number; y1: number; r: number; half?: number; way?: number }
 
 /**
  * The kinds of a printed footprint whose hazard is ground AND a missile: the ground from `Hazard.mark.shape`
@@ -67,10 +76,14 @@ export function isGround(h: Hazard, now: number): boolean {
  * A capsule or a box as a lane. A box (a lane with square ends, types.ts l.619 to l.638) is given as the
  * capsule that lies in it end to end: its ends drawn in by its half width, so that the rectangle that holds
  * the capsule is the box itself (the marks' painter squares a lane by that rectangle,
- * src/world/marks/shapes.ts l.72 to l.76). Null for every other shape.
- * PICK (the contract gives a box no row of the scene, and a box shorter than it is wide has no such
- * capsule): its two ends are then one place, the box's middle, and the rectangle drawn is a square as wide
- * as the box, longer than it. To undo: a look of its own for a box.
+ * src/world/marks/shapes.ts l.72 to l.76), and with it the box's own half length and way (Lane, `half` and
+ * `way`), so that a reader of the lane has the rectangle whole. Null for every other shape.
+ * A box not longer than it is wide holds no such capsule (the box readers' table, the lead's mail of Dec 3,
+ * 2026, 5:27 PM MT: "laneOf for a box not longer than wide loses the turn"; his request of 5:05 PM MT for
+ * the marks' painter: "a lane shorter than it is wide: the two ends are one place, `size2` the half length
+ * and `angle` its way"): its two ends are one place, the box's middle, and `half` and `way` say its
+ * rectangle. A reader that takes the two ends alone reads a square as wide as the box, not turned: no less
+ * than the box across it, more than it along it.
  * A box with no length (hx = hy = 0) is its own middle only, and nothing as wide as the box is given for it
  * (the manager's word in the lead's order of Dec 3, 2026, 4:12 PM MT: "V1's box with no length: yes, if
  * every reader of the box reads it so"; the rider reads it so, src/sim/rider/geometry.ts l.63, "it is its
@@ -82,14 +95,14 @@ export function isGround(h: Hazard, now: number): boolean {
  * about every mark, and the stand-in lays nothing. To undo: skip it in model.ts.
  */
 export function laneOf(s: AnyShape): Lane | null {
-  if (s.kind === 'capsule') return { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r };
+  if (s.kind === 'capsule') return { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r, half: 0, way: 0 };
   if (s.kind !== 'box') return null;
   const half = Math.hypot(s.hx, s.hy);
-  if (half === 0) return { x0: s.x, y0: s.y, x1: s.x, y1: s.y, r: 0 };
+  if (half === 0) return { x0: s.x, y0: s.y, x1: s.x, y1: s.y, r: 0, half: 0, way: 0 };
   const inner = Math.max(0, half - s.w);
-  const ux = half > 0 ? s.hx / half : 0;
-  const uy = half > 0 ? s.hy / half : 0;
-  return { x0: s.x - ux * inner, y0: s.y - uy * inner, x1: s.x + ux * inner, y1: s.y + uy * inner, r: s.w };
+  const ux = s.hx / half;
+  const uy = s.hy / half;
+  return { x0: s.x - ux * inner, y0: s.y - uy * inner, x1: s.x + ux * inner, y1: s.y + uy * inner, r: s.w, half, way: atan2(s.hy, s.hx) };
 }
 
 /** The circle of a body in the picture: its drawn middle and its radius. */
@@ -109,8 +122,14 @@ export interface BodyCircle { x: number; y: number; r: number }
  * (laneOf, above), so nothing of its half width is taken. A shape that is none of the three (a sector, a
  * ring) clears nothing.
  * To undo: this function gives the lane back whole.
- * Where less of the lane is left than it is wide the two ends are one place, the far end (the same square
- * as laneOf's).
+ * A lane with round ends (a capsule): where less of it is left than it is wide the two ends are one place,
+ * the far end.
+ * A lane with square ends (a box; Lane, `half`): what is kept is the rectangle from the cut to its far flat
+ * end, said as laneOf says a box: the capsule that lies in it with its half length and its way, and where
+ * less is left than the lane is wide the two ends are one place, the middle of what is left (the request of
+ * the marks' painter, the lead's mail of Dec 3, 2026, 5:05 PM MT). A lane not longer than wide is cut along
+ * its own way, which its two ends do not say. Where nothing is left (the cut at the far flat end or past
+ * it) it is that end's middle only, with no width, as a box with no length is.
  * `body` (the lead's ruling of Dec 3, 2026, 8:41 AM MT: "the lane's cut lies at the back of the body's
  * circle where that is farther back than the hurt shape's back, so it never crosses the painted body"): the
  * circle of the body that owns the hazard, or null where it has none. The cut is the farther back of the two.
@@ -122,26 +141,55 @@ export function keptLane(lane: Lane, hurt: AnyShape, body: BodyCircle | null = n
   const dx = lane.x1 - lane.x0;
   const dy = lane.y1 - lane.y0;
   const len = Math.hypot(dx, dy);
-  if (len === 0) return lane;
-  const ux = dx / len;
-  const uy = dy / len;
+  const half0 = lane.half ?? 0;
+  const way = lane.way ?? 0;
+  const square = half0 > 0;
+  if (len === 0 && !square) return lane;
+  // The way along the lane: a box's own way (its two ends may be one place, or a rounding apart, and say
+  // none), a capsule's by its two ends.
+  const ux = square ? cos(way) : dx / len;
+  const uy = square ? sin(way) : dy / len;
   const along = (x: number, y: number): number => (x - lane.x0) * ux + (y - lane.y0) * uy;
+  // The lane's back edge and its far edge along it, from its first end: a capsule's lie its half width past
+  // its two ends, a box's its half length either way from its middle.
+  const reach = square ? half0 : len / 2 + lane.r;
+  const edge0 = len / 2 - reach;
+  const edge1 = len / 2 + reach;
   let back: number;
   if (hurt.kind === 'capsule') back = Math.min(along(hurt.x0, hurt.y0), along(hurt.x1, hurt.y1)) - hurt.r;
   else if (hurt.kind === 'circle') back = along(hurt.x, hurt.y) - hurt.r;
   else if (hurt.kind === 'box') {
     const half = Math.hypot(hurt.hx, hurt.hy);
-    const reach = Math.abs(hurt.hx * ux + hurt.hy * uy);
+    const far = Math.abs(hurt.hx * ux + hurt.hy * uy);
     const side = half > 0 ? Math.abs((-hurt.hy * ux + hurt.hx * uy) / half) : 0;
-    back = along(hurt.x, hurt.y) - reach - hurt.w * side;
+    back = along(hurt.x, hurt.y) - far - hurt.w * side;
   } else return lane;
   if (body) {
     const at = along(body.x, body.y);
     const off = Math.abs((body.x - lane.x0) * -uy + (body.y - lane.y0) * ux);
-    const onLane = off < lane.r + body.r && at + body.r > -lane.r && at - body.r < len + lane.r;
+    const onLane = off < lane.r + body.r && at + body.r > edge0 && at - body.r < edge1;
     if (onLane) back = Math.min(back, at - body.r);
   }
-  // The lane's own back edge lies its half width behind its first end.
-  const start = Math.max(0, Math.min(len, back + lane.r));
-  return { x0: lane.x0 + ux * start, y0: lane.y0 + uy * start, x1: lane.x1, y1: lane.y1, r: lane.r };
+  if (!square) {
+    // The lane's own back edge lies its half width behind its first end.
+    const start = Math.max(0, Math.min(len, back + lane.r));
+    return { x0: lane.x0 + ux * start, y0: lane.y0 + uy * start, x1: lane.x1, y1: lane.y1, r: lane.r, half: 0, way: 0 };
+  }
+  if (back <= edge0) return lane;
+  if (back >= edge1) {
+    // Nothing is left: the middle of the far flat end, with no width.
+    const fx = lane.x0 + ux * edge1;
+    const fy = lane.y0 + uy * edge1;
+    return { x0: fx, y0: fy, x1: fx, y1: fy, r: 0, half: 0, way: 0 };
+  }
+  const half = (edge1 - back) / 2;
+  if (half >= lane.r) {
+    // Longer than wide still: the capsule that lies in what is left, its far end where it was.
+    const start = back + lane.r;
+    return { x0: lane.x0 + ux * start, y0: lane.y0 + uy * start, x1: lane.x1, y1: lane.y1, r: lane.r, half, way };
+  }
+  const mid = (edge1 + back) / 2;
+  const mx = lane.x0 + ux * mid;
+  const my = lane.y0 + uy * mid;
+  return { x0: mx, y0: my, x1: mx, y1: my, r: lane.r, half, way };
 }

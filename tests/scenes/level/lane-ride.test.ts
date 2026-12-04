@@ -9,27 +9,15 @@
 // game is typed: every place is the state's, every range a card's of the data.
 import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, levels } from '../../../src/data/index';
-import type { Hazard, LevelId } from '../../../src/sim/contract/index';
+import type { LevelId } from '../../../src/sim/contract/index';
 import { laneOf } from '../../../src/scenes/level/footprint';
-import type { Lane } from '../../../src/scenes/level/footprint';
 import { hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { NEAR, at, bossBody, bossFixture, enter, own, rideTo, until } from '../../sim/boss/helpers';
 import type { BossFixture } from '../../sim/boss/helpers';
+import { across, along, backOf, edgesOf, expectKept } from './lane-read';
 import { copy } from './run';
-
-/** How far along a lane's way a place lies, from the lane's first end. */
-function along(lane: Lane, x: number, y: number): number {
-  const len = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
-  return ((x - lane.x0) * (lane.x1 - lane.x0) + (y - lane.y0) * (lane.y1 - lane.y0)) / len;
-}
-/** The back of what hurts along the lane's way: its hindmost middle less its radius. */
-function backOf(lane: Lane, h: Hazard): number {
-  const s = h.shape;
-  if (s.kind !== 'capsule') throw new Error(`hazard ${h.id}: what hurts is a ${s.kind}; a capsule was read`);
-  return Math.min(along(lane, s.x0, s.y0), along(lane, s.x1, s.y1)) - s.r;
-}
 
 interface Seen { attack: string; once: boolean; box: boolean; tell: number; live: number; cut: number; start: number; len: number }
 
@@ -57,10 +45,13 @@ function walk(f: BossFixture, each: () => void): Seen[] {
       const got = list.filter((it) => it.id === h.id && (it.kind === 'hazard' || it.kind === 'shot' || it.kind === 'warning'));
       expect(got.map((it) => it.kind), where).toEqual(['hazard']);
       const it = got[0]!;
-      expect(it, where).toMatchObject({ mark: 'lane', look: hazardLook('capsule', h.class), form: h.phase, x2: lane.x1, y2: lane.y1, size: lane.r });
+      expect(it, where).toMatchObject({ mark: 'lane', look: hazardLook('capsule', h.class), form: h.phase });
+      // The lane's back edge and its far edge along its way (lane-read.ts): a square lane says its rectangle.
+      const edge = edgesOf(lane);
       if (h.phase === 'tell') {
         // The tell: the whole lane, its share counted from the tick its maker wrote.
-        expect([it.x, it.y], where).toEqual([lane.x0, lane.y0]);
+        expect([it.x, it.y, it.x2, it.y2, it.size], where).toEqual([lane.x0, lane.y0, lane.x1, lane.y1, lane.r]);
+        expect([it.size2, it.angle], where).toEqual([lane.half ?? 0, lane.way ?? 0]);
         expect(it.t, where).toBeCloseTo((f.state.clock.tick - h.tellAt!) / (h.liveAt - h.tellAt!));
         s.tell++;
       } else {
@@ -68,19 +59,27 @@ function walk(f: BossFixture, each: () => void): Seen[] {
         // where that lies farther back (the lead's ruling of Dec 3, 2026, 8:41 AM MT), on the lane's own
         // line, never growing back. The body is where this picture draws it: at its place of the tick before.
         const bodyAt = along(lane, body.prev.x, body.prev.y);
-        const bodyOff = Math.abs((body.prev.x - lane.x0) * (lane.y1 - lane.y0) - (body.prev.y - lane.y0) * (lane.x1 - lane.x0)) / len;
-        // He runs his own lane: his circle lies on its band and between its ends.
+        const bodyOff = Math.abs(across(lane, body.prev.x, body.prev.y));
+        // He runs his own lane: he lies on its band, and what of him hurts reaches its back edge (a card's
+        // lane starts at his front by his hurt radius, game-plan/ENEMIES-bosses.md l.153, so his drawn circle
+        // may still stand behind it on the strike's first picture: the boss's builder's mail of Dec 3, 2026,
+        // 5:54 PM MT).
         expect(bodyOff, where).toBeLessThan(lane.r + body.radius);
-        expect(bodyAt + body.radius, where).toBeGreaterThan(-lane.r);
-        expect(bodyAt - body.radius, where).toBeLessThan(len + lane.r);
-        const start = Math.max(0, Math.min(len, Math.min(backOf(lane, h), bodyAt - body.radius) + lane.r));
-        expect(along(lane, it.x, it.y), where).toBeCloseTo(start);
-        expect((it.x - lane.x0) * (lane.y1 - lane.y0) - (it.y - lane.y0) * (lane.x1 - lane.x0), where).toBeCloseTo(0);
+        expect(bodyAt + body.hurtRadius, where).toBeGreaterThan(edge.back - NEAR);
+        expect(bodyAt - body.radius, where).toBeLessThan(edge.far);
+        // The cut: the back of what hurts, or the back of his drawn circle where that circle lies on the lane.
+        const bodyOn = bodyAt + body.radius > edge.back && bodyAt - body.radius < edge.far;
+        const cut = Math.min(backOf(lane, h), bodyOn ? bodyAt - body.radius : Infinity);
+        // What is kept: a round lane's or a square one's, as lane-read.ts holds it.
+        const start = expectKept(it, lane, cut, where);
         expect(start, where).toBeGreaterThanOrEqual(s.start - NEAR);
-        // The cut edge never crosses the body: where anything is cut, it lies at the back of his circle or behind it.
-        if (start > 0) expect(start - lane.r, where).toBeLessThanOrEqual(bodyAt - body.radius + NEAR);
+        // The cut edge never crosses the body: where anything is cut, it lies at the back of his circle or
+        // behind it, wherever his circle lies on the lane.
+        // (Something is cut where the kept part starts past the lane's own start by more than the rounding.)
+        const some = start > NEAR;
+        if (some && bodyOn) expect(start - lane.r, where).toBeLessThanOrEqual(bodyAt - body.radius + NEAR);
         s.start = start;
-        if (start > 0) s.cut++;
+        if (some) s.cut++;
         s.live++;
       }
     }

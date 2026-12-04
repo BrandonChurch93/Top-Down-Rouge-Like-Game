@@ -1551,7 +1551,7 @@ export class SceneModel {
       it.y2 = s.y0;
       shape = s.kind;
     } else if (s.kind === 'capsule' || s.kind === 'box') {
-      // A lane: a capsule as it is, a box as the capsule that lies in it (footprint.ts, laneOf).
+      // A lane: a capsule as it is, a box as the capsule that lies in it with its rectangle said (footprint.ts, laneOf).
       let lane = laneOf(s)!;
       if (printed && h.phase === 'live' && printed.preview !== true && CUT_BEHIND.includes(printed.kind)) {
         // The body that runs it, where it is drawn in this picture: the cut never crosses it (keptLane).
@@ -1564,6 +1564,10 @@ export class SceneModel {
       it = this.item('hazard', h.id, lane.x0, lane.y0, lane.r);
       it.x2 = lane.x1;
       it.y2 = lane.y1;
+      // A lane with square ends (a box): its half length and its way, the rectangle whole (footprint.ts,
+      // Lane; the marks' painter's ask by the lead's mail of Dec 3, 2026, 5:05 PM MT). 0 and 0 on a capsule.
+      it.size2 = lane.half ?? 0;
+      it.angle = lane.way ?? 0;
       shape = 'capsule';
     } else if (s.kind === 'sector') {
       it = this.item('hazard', h.id, s.x, s.y, s.rOuter);
@@ -1773,6 +1777,10 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
       break;
     case 'box':
       it.x = s.x; it.y = s.y; it.x2 = s.x + s.hx; it.y2 = s.y + s.hy; it.size = s.w; it.angle = Math.atan2(s.hy, s.hx);
+      // A box with no length is its own middle only (the manager's word in the lead's order of Dec 3, 2026,
+      // 4:12 PM MT: "V1's box with no length: yes, if every reader of the box reads it so"; footprint.ts,
+      // laneOf, reads a hazard's so): nothing as wide as the box is given for it.
+      if (s.hx === 0 && s.hy === 0) it.size = 0;
       break;
     default:
       throw new Error(`The scene has no row for the weapon's shape "${(s as { kind: string }).kind}" (shape ${sh.id} of ${sh.weapon})`);
