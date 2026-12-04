@@ -6,6 +6,18 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MAIN fc03d98d merged (Dec 3, 2026, 5:23 PM MT): no file of mine changed, no new rev
+
+`c5a419006` (merge of main fc03d98d, T34 landed), `560a286f9` (merge of G's 0d2ba88c, his rev B). The tree
+differs from the merge of those two in my own files alone (`git merge-tree`: the 87 composed files, 2 moment
+modules, the README, 2 binders, 2 tests, this report). MEASURED on `560a286f9`: `npx tsc --noEmit -p .` printed
+nothing; `tests/ui tests/app tests/tools tests/packs tests/world/kit tests/engine-math.test.ts
+tests/no-clock.test.ts` (began 5:19 PM, ended 5:23 PM MT): 170 files, 168 passed, 2 failed; 2,060 tests: 2,056
+passed, 2 failed, 2 skipped. The 2 are the carry's two as before (the 87 laid, not carried; G's). The kit's
+test is green here. A whole `npm test` on this head: NOT RUN (no rev is handed on it).
+
+---
+
 ### FINDING, the tabs' equal widths (Dec 3, 2026, 4:29 PM MT): the line the lead asked for (his mail stamped 4:28 PM MT)
 
 MEASURED now with a copy of the composer whose `compose.py` and `dk/` equal main f7c9f80a's (`cmp`, `diff -rq`),
