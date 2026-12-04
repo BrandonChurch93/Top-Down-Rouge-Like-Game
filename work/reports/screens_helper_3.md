@@ -2,6 +2,28 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## KIT 14'S REGISTER: GREEN ON THE SCREENS' REV D2; D2 MERGED (Dec 3, 2026, 6:21 PM MT)
+
+No file of mine changed; no rev. The lead's ask of 6:12 PM MT (one measure by 6:35 PM), answered at 6:14 PM MT to
+the lead and the sheets' painter.
+
+- MEASURED on a scratch never pushed: the screens' rev D2 3b2b07e3 (holds my cure 3a7403536) with
+  public/assets/ui/kit of the sheets' painter's 97f43fcb9 laid over it (WORLD 14's kit). Its register, read: 9
+  rows name a band (card.frame.dark, .default, .evolved, .gold, panel.frame, panel.parchment.frame, tooltip, and
+  the record's plaque.land and plate.row), each with KIT 13's numbers; box.block, button.iconbox,
+  button.iconbox.pause, field.text, panel.gold, plate.lesson and plate.notice name none; no other row differs from
+  WORLD 13 rev 2's register.
+  - 6:12 to 6:13 PM MT, `npx vitest run tests/ui/own-words.test.ts tests/ui/binders tests/ui/paint-kit.test.ts`,
+    niced: 55 files passed, 0 failed; 673 tests passed. own-words 47 of 47; codex_bestiary.test.ts 33 of 33 (THE
+    PANEL GROWS on the kit's own row: panel 326 to 331, padding left 16.5, ink 2.35 clear, gap 14 to 9).
+  - 6:13:50 to 6:16:50 PM MT, the whole quick list there: 148 files passed, 0 failed; 1,690 tests: 1,688 passed,
+    2 skipped.
+- D2 merged into agent/screens-3 (9bb97512c, no conflict). MEASURED on it with main's register, 6:17:05 to 6:20:06
+  PM MT, niced: tsc --noEmit no output; 148 files passed, 0 failed; 1,688 passed, 2 skipped; build 0 (3,425
+  files, 94,833,133 bytes); hostcheck PASS. NOT RUN: a whole `npm test`.
+- MY RULE from 5:52 PM MT (now every screens helper's, the lead): a rev that reads the register is run on the
+  newest kit's register too, by the kit's folder of the sheets' painter's newest sha laid over a scratch.
+
 ## A RED OF MINE CURED: THE PANE THAT GROWS WITH ITS PANEL, IN own-words (Dec 3, 2026, 5:52 PM MT)
 
 Commit 3a7403536 on df0182a0f: tests/ui/own-words.test.ts alone, no line of the binder (the lead, 5:46 PM MT).
