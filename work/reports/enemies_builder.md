@@ -1,5 +1,106 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 1:33 AM MT. ENEMIES 27b and ENEMIES 28 (for t38): the stored rides keep their hash; O875; the warning's clearing drops what outlives its body; O481's swap
+
+MANIFEST NOT MOVED. On ENEMIES 27 (3a2a585d). The revs, in order: 1bb5c62b7d372484cdcd8009aba9f63f7ebd7f4e
+(27b), 894e008c (O875), 74fdc5a9 and its revert 7051303e (the stampede's mark, built and held back, below),
+c1fba921, f9674353, 46a86df4 and 6de518a5 (the clearing), 186c3be5 (O481's swap), the merge 1c7f540f9d90c88f2760c47e3186c1e322520f98 of origin/main
+43ae4af65b8599bed82c3db995d1442215cdc460 (the landed t37); the commit over it holds this file only. Files of mine that changed:
+`src/sim/director/index.ts` (27b), `src/sim/enemies/charger.ts`, `frame.ts` (a comment), `index.ts`,
+`landrule.ts`, `plan.ts`, `sapper.ts`, `skirmisher.ts`, `splitter.ts`; tests `tests/sim/director/minute-live.test.ts` (2 more,
+36), `tests/sim/enemies/land-calls.test.ts` (one test replaced by 6), `tests/sim/enemies/clearing.test.ts`
+(new, 12), `tests/sim/enemies/wayout.test.ts` (1 more). No box that hurts is laid.
+
+### What it holds, a thing a line
+
+1. ENEMIES 27b: the director's bag holds the mix's word (`own.mix`) only while a slot is at nought, so a ride
+   no clause of ENEMIES 27 touches keeps its state's hash. MEASURED: without the hunk `la1-1-all-seed-0` FAILS
+   at checkpoint 2 of 129 (step 419); with it PASS 129 of 129; 2 mutations of the hunk, 2 red.
+2. O875 (the lead's ruling of 10:09 PM MT; ENEMIES-behaviours.md l.215 to l.216): the elite Charger's return
+   leg asks `host.aim(e, heading, toRider())` as the first leg does; the way and the room are tested on the
+   answer; null skips the return. MEASURED: 6 tests titled `O875:`, 4 red without the hunk; 7 mutations, 7 red.
+3. THE CLEARING (the lead's ruling of 10:43 PM MT; ENEMIES-bosses.md l.60, l.69, l.72; ENEMIES-behaviours.md
+   l.269, l.697): from the tick a middle boss's field clears to its warning's end, at the end of the enemies'
+   move (so nothing of it hurts on the clearing's own tick), these are spent, on the screen and off it:
+   every shot of the Skirmisher's hand (a Toad's glob in flight among them), a Toad's reservation and its pool
+   (l.269, "A boss boundary cancels both"), a Lingering Bile ring and a claim of one, a Cinder Fall pulse, and
+   a Splitter's brood that has not risen (its circles and an elite's second group's wait), a Sapper's live
+   blast and a dead Sapper's pop. A cleared shot says no `hazardEnded`. MEASURED: 12 tests, each red without
+   its clause (19 mutations, 19 red); one of them rides
+   the REAL boss's warning (src/sim/boss/index.ts) and holds my tick to the tick of its `fieldCleared`.
+   FOUND ON THE WAY (MEASURED by a scratch ride with the real boss, not kept): a Splitter of each of lands 2 to
+   8 killed two ticks before the clearing left 2 or 3 children on the field AFTER it, alive into the fight. That
+   is why the brood is in this rev though the ruling named three.
+4. O481, a part: `routeProbeStepS()` reads `settingNumber('route_probe_step_s')` (one PICK less); a test holds
+   the card's own words to the setting. It moves no number, so that test was green before too (STATED).
+
+### What changes in the game (say so to the riders' table)
+
+- LA3 (a Toad's glob or pool, a bile ring) and LA6 (a cinder pulse) before a middle boss: no such mark hurts
+  after 1.0 s of the warning. Lands 2 to 8: no child of a Splitter killed just before the clearing rises.
+- A lord's warning is not touched (his frame spends every hazard itself; told by `BossFight.enemyId >= 0`).
+- LA1.1: nothing. MEASURED on the landed merge: `node tools/replay.mjs` PASS, 7 of 7 replays equal at every checkpoint and at
+  the end. `npm run replay` (the same with --twice --all-rates) was RUNNING at the hand-in: NOT MEASURED in this
+  file; its count goes by mail.
+
+### MEASURED, each count named for its tree
+
+- THE WHOLE RUN, on the scratch union 4d16b5f8c9de3e7d7381d225a01431b7a526e2d5 (6de518a5 merged with trial/t37
+  8bfbdb14, never pushed), niced: `npm test` 810 files passed, 12,164 tests passed, 0 failed, 1 expected fail,
+  52 skipped, 9 todo, 1,921.37 s; tsc 0; `npm run build` EXIT 0. The replay on that union was REFUSED by its
+  data set (ReplayDataSetError: the trial's union held the old stored rides), so it judged nothing there.
+- THE QUICK LIST, on the landed merge 1c7f540f (6de518a5 + origin/main 43ae4af6): `npx vitest run
+  tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/land-rule-targets.test.ts tests/sound/pairing.test.ts`: 121 files passed, 1,954 tests passed,
+  0 failed, 1 todo, 168.30 s; `npx tsc --noEmit` 0. No whole run on the landed merge: my rev touches none of
+  the files the landing made anew (it changes src/sim/enemies/, src/sim/director/, their tests and this file).
+
+### Built and held back: the stampede's mark (74fdc5a9, reverted by 7051303e)
+
+The director's Stampede lane gets `mark = { kind: 'stampede', shape: the lane's box, from }` as crow.ts l.107
+lays it; its test is in 74fdc5a9. MEASURED: it moves a stored ride's CHECKPOINT hash and nothing of the play:
+`replays/la1-1-none-seed-3.json` checkpoint 25 of 47 (step 7384, world tick 7224) differs, the end hash is
+equal (a968307301a482f4); on 894e008c the same ride is PASS. A field more on a hazard that stands at a
+checkpoint is in the state's hash. So it can land only in a trial whose stored rides are stored anew by their
+owner. QUESTION to the lead; my pick: it waits for that word; the screens' reader keeps reading `own.event`.
+
+### PICKS: 129 lines in 20 files of mine (3 new, 1 gone)
+
+New, all in `src/sim/enemies/index.ts` at `fieldClears`: (1) off the screen too (the lead's reading of l.69
+and l.72); (2) the clearing's tick is counted back from `warningUntil` by `boss_warning_s` and
+`boss_warning_field_clears_at_s`, as the boss counts its own, the contract naming no tick of the clearing
+(held by the real-boss test; to undo: a key of the contract's); (3) not asked in a lord's warning.
+Gone: plan.ts, the probe step read from the card's raw words.
+
+### NOT DONE
+
+- SAFE (l.645, l.661, l.667) by the rider's `wayOut`: not begun; ENEMIES 29.
+- l.649 as an invariant over `roleCaps()` and "the event takes one role place while active": waits for the
+  data's view on main; ENEMIES 29.
+- The walls' two rules (steering and fliers held at a wall, spawns strictly inside): on B's laying, in one
+  trial with it (the lead's ruling of 10:49 PM MT).
+- The rest of a site (a Sapper's or a snag carrier's, harmless) is left where it lies at the clearing.
+- The marks of other owners (the land rules of lands 4, 5, 7, 8, the elites) are not touched by my clearing.
+- An elite's cleared shot whose elite still stands would still be told to the land rules as ended: UNKNOWN
+  in play (the elites withdraw at the warning's first tick).
+
+### The gate's rows, a line each (the mapper closes rows, not I)
+
+- O30: my rules are built; what is left is O575's NOT DONE below. STATED.
+- O39: done: `tests/sim/enemies/m9.test.ts` reads `attackCardLaysMark`. MEASURED by reading the file.
+- O559: left: l.593, the behaviour's own cap does not count a stepping body. STATED.
+- O575: left: "No contact double-count with the leech" (landrule.ts, NOT BUILT); the Toad's pool takes no
+  place through `Host.follow`. STATED.
+- O590: built in ENEMIES 16: `tests/sim/enemies/shot-stops.test.ts` (20 tests), `solids.test.ts`. STATED.
+- O661: `Host.rest` (`host-rest.test.ts`, 4 tests) and the solid half (`site-solid.test.ts`, 2 tests). STATED.
+- O34: left: the Charger's blind corner (charger.ts l.3, NOT BUILT: no sight line in the state), the
+  Summoner's "inner screen edge" (summoner.ts l.4). STATED.
+- O481: the swap is in this rev; left: a held start at a run's end told no end; death cards ask nothing.
+- O651: as in the row (the ring clipped, l.266; "when the safe gap remains", l.242; and the rest). STATED.
+- O252: done: `tests/sim/director/first-minute.test.ts` rides every level, LA1.6 among them. STATED.
+- O33, a part: "A boss boundary cancels both" is built in this rev (the clearing).
+- O875: built in this rev.
+
 ## Dec 3, 2026, 10:20 PM MT. ENEMIES 27 (O827): the minute's plan on a tick, the clauses of ENEMIES-behaviours.md l.647, l.648, l.658, l.661, l.666 and l.668, each with its own test, red without it
 
 MANIFEST NOT MOVED. On ENEMIES 26 (566e8cc0). Code revs: 11d32af01837213b3b3c7a3593e586e90585ac67 (the live
