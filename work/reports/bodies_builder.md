@@ -8,6 +8,30 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 4, 2026, 10:08 AM MT, THE OGRE-KNIGHT REGISTERED AND PLAYED; THE HEAVY COLUMN; THE WALK'S TAKE 3 (the lead's orders of 9:28 and 9:36 AM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+**What is made (agent/world-bodies; each line names its commit):**
+
+- THE WALK, TAKE 3 (the ninth take of him; `original/t3_move.png`, `gpt_image_2_6_flare`, 9:37 AM MT): played key by key BEFORE the cut by `walk-proof.py` (33a87312): 84, 84, 83, 84, 84, 84 px at the wide window, 101, 101, 100, 101, 101, 101 at the upright phone: no hop by the lead's measure (more than 4 px of 84). Then cut (733b7c83) and the keys' sheets made again (e4cff2e3).
+- THE HEAVY COLUMN (acfadbd6; O1143): `src/world/bodies/plan.ts` reads the clip table's column `Heavy (1.4x moves use planted weight)` beside Regular and Elite; `regularBody` picks it by the plan's class; `bodyOfPlan` no longer throws for a Heavy; `bodyTopOf` adds a veteran's ring line where the TOPS line says `ring: true` (the giants' painter's two faults, red first).
+- HIS REGISTRATION (bf5302d8): `assets-src/body-la1-ogre-knight/part.json` (81 frames), `derive.py` (edge and flash), `marks.json`, `top.json`; the line in `src/world/bodies/index.ts` (regular only; PICK: the `helper` form stays the stand-in's); `tests/world/bodies/heavy.test.ts` (19 tests), and the Ogre-Knight in `keys.test.ts`, `pinholes.test.ts`, `timeline.test.ts`.
+- PLANTED WEIGHT (bf5302d8; PICK, `game-plan/ENEMIES-behaviours.md` l.622, `game-plan/ENEMIES-animation.md` l.30): the regular's code bob made his level walk play 79 to 87 px at the wide window, a hop; a Heavy's walk is its keys alone now (`BodyClips.planted`, `PLANTED_BOB_SHARE`), red first. The Regular column is unchanged.
+- THE PLAY PROOF (94e29121 the script and the dev page's `--play`, `--cell`; 53f53fd8 the five sheets and `play-measures.json`): his painter's own stills every 3 ticks on land 1's painted floor, wide and upright phone at 100 percent, wide at 300.
+
+**MEASURED (the script, before a sheet was written; and the bodies' tests on the bf5302d8 tree with `npm run art` done):** tsc 0; `heavy.test.ts` 19 passed; top, timeline and pinholes 49 passed, 5 skipped; the approved figure's painted height is the plan's length within 1 px (84 of 84.0; 101 of 101.3); the painter laid every key of every clip; no two neighbouring stills that lay two keys are one picture. The whole `npm test` and the build on the handed sha: in the mail of that sha and in the entry over this one.
+
+**His height in the four windows beside the plan's 1.05 L:** 84.0, 103.5, 101.3, 101.3 px (wide, iPad, upright phone, sideways phone). The approved HUD picture draws its boar 0.66 x 0.76 L (`game-plan/BALANCE-feel.md` l.237) in a view 2.73 times larger (l.74); the plan's size holds.
+
+**What I see, moving (STATED; the whole list is in the body's `RECIPE.md`):** the walk is level and a shuffle (three poses twice; only the boot under the shield lifts); the death's first key is a recoil that stands him up, not a scaled-up body, but it stands 11 px over his standing height for 6 ticks and a fresh eye sees a pop; the wind-up's third key is a deep crouch (71 to 73 px) and strike-1 snaps to 90; the shove swings the shield out to his shield side rather than ahead of him; the outline pair makes him read as cut out beside the approved figure.
+
+**The pack:** with him in, `npm run art` gives la1 1102 frames on 3 sheets, 14,604,316 B of files, 75,091,088 B of picture memory (71.2 MB before), the ledger's peak 222.9 MB of 300 MB. Neither `public/assets/` nor `packs.json` nor `pipeline/PICTURE-MEMORY.tsv` is committed here: they are the packs' owner's. Until the pack is made again with him a painted line without its frames is drawn as nothing and `top.test.ts` is red.
+
+**Takes:** Ogre-Knight 9 made (move 3; idle and hit, arrival, wind-up, strike, recovery, death 1 each), working, none approved; the tripwire (12) bitten nowhere. Boar 15 made, 8 kept; Hound 14, 7; Boar elite 7, 6; Hound elite 17, 8; the ice piece 1, working, not shown.
+
+**NOT DONE:** the painted ice's sheet (next); the manager's two others; the frame time at the caps; the death into glints on a dead item's `FLAG.stunned`; the stand-ins' table (Siege Sapper, Rookery Gargoyle, Carrion Crow-Swarm, Camp Looter have no look).
+
 ## Dec 4, 2026, 9:34 AM MT, THE OGRE-KNIGHT'S KEYS CUT, THE WALK KEY BY KEY, THE SHEETS AS ONE (the lead's order of 8:19 AM MT)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
