@@ -891,7 +891,7 @@ export interface Hazard {
   /** `tell` cannot hurt yet; `live` hurts on a touch; `spent` is taken out at the clean-up. */
   phase: 'tell' | 'live' | 'spent';
   /** Contract 3B: any shape, the box among them (AnyShape). */
-  shape: AnyShape;
+  shape: HazardShape;
   /** The tick the tell ends and the strike is live; the tick the hazard ends. */
   liveAt: Tick;
   endAt: Tick;

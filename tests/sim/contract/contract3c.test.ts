@@ -30,11 +30,11 @@ const riderTouches = (x: number, y: number) => (whole: AnyShape): boolean => sha
 const hit = (shape: HoledShape, x: number, y: number): boolean => touchesHoled(shape, x, y, HURT, riderTouches(x, y));
 
 describe('contract 3C: the type makes a reader look', () => {
-  it('a holed shape is no AnyShape, every AnyShape is a HazardShape, and Hazard.shape is not flipped yet', () => {
+  it('a holed shape is no AnyShape, every AnyShape is a HazardShape, and Hazard.shape is flipped: it takes a holed shape', () => {
     const notAny: [HoledShape] extends [AnyShape] ? true : false = false;
     const wider: [AnyShape] extends [HazardShape] ? true : false = true;
-    const notYet: [HazardShape] extends [Hazard['shape']] ? true : false = false;
-    expect([notAny, wider, notYet]).toEqual([false, true, false]);
+    const flipped: [HazardShape] extends [Hazard['shape']] ? true : false = true;
+    expect([notAny, wider, flipped]).toEqual([false, true, true]);
   });
 
   it('a reader written for an AnyShape is not handed a HazardShape: tsc refuses the line', () => {

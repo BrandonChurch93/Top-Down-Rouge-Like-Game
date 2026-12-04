@@ -5,7 +5,7 @@
 // that is drawn and stops nobody, and a rider that reads solidsOf(state) alone rides through it. Held at
 // every tick of every ride: a live hazard of effect solid has a barrier of the field under it. Printed in
 // every ride. Nothing here mends a module, and no number of the game is typed here.
-import { solidGap } from '../../../src/sim/index';
+import { solidGap, wholeOf } from '../../../src/sim/index';
 import type { Barrier, Hazard, State, Vec } from '../../../src/sim/index';
 
 export interface SolidWatch {
@@ -33,7 +33,7 @@ export function newSolidFacts(): SolidFacts {
 
 /** The middle of the hazard's shape: of a circle, a box, a sector and a ring its own (x, y); of a capsule the middle of its two ends. */
 function middle(hazard: Hazard): Vec {
-  const s = hazard.shape;
+  const s = wholeOf(hazard.shape);
   return s.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 } : { x: s.x, y: s.y };
 }
 

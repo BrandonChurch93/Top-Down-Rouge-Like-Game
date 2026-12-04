@@ -4,7 +4,7 @@
 // nothing is red by that fault. No number is typed: each is read from the data, the state or what was laid.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { HAZARD_EFFECTS, addHazard, makeFixture, solidCircle, solidsOf, stubModules } from '../../../src/sim/index';
+import { HAZARD_EFFECTS, addHazard, makeFixture, solidCircle, solidsOf, stubModules, wholeOf } from '../../../src/sim/index';
 import type { AnyShape, Ctx, Hazard, HazardEffect, Modules, State } from '../../../src/sim/index';
 import { BED_SEEDS, bedRun, factLines, realModules } from './bed';
 import { isWallOf, newSolidFacts, newSolidWatch, solidFaults, solidLine } from './solid-to-be';
@@ -38,7 +38,7 @@ function lay(state: State, shape: AnyShape, ticks: number, effect?: HazardEffect
 
 /** The barrier a maker owes the hazard: a circle about the shape's own (x, y) or a capsule's middle, until the hazard's end. */
 function raise(state: State, ctx: Ctx, modules: Modules, h: Hazard, until = h.endAt): number {
-  const s = h.shape;
+  const s = wholeOf(h.shape);
   const at = s.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 } : { x: s.x, y: s.y };
   return modules.field.raise!(state, ctx, { shape: solidCircle(at.x, at.y, BODY), until, owner: 'enemies' });
 }
