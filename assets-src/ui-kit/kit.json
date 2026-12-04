@@ -2853,6 +2853,34 @@
       ],
       "sha256": "1cb2871f80dc1801ce3cafd06f1b0db2045b2b1d9c1bd9ca19988a8aa2d073a5"
     },
+    "art.defeat.knight.sword": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "original": "pieces/art.defeat.knight.sword.png",
+      "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "take_sha256": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
+      "size": [
+        410,
+        194
+      ],
+      "sha256": "ce2ebc15c5e2a71f80f0b52bf2204d31317d720ae3624f95275fbe4760ca0a71"
+    },
+    "art.defeat.knight": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 559, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "original": "pieces/art.defeat.knight.png",
+      "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "take_sha256": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
+      "size": [
+        410,
+        141
+      ],
+      "sha256": "997a3c0b0b0cb8022d04f22de35583f988ba606a4c6673f0dd0075ceae725b00"
+    },
     "icon.arrow": {
       "kind": "glyph",
       "by_code": true,

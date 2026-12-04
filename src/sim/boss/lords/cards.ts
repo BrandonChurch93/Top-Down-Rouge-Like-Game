@@ -4,7 +4,7 @@
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
 import { attackCard } from '../../../data/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
-import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, spend } from './frame';
+import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { PLACE, hasField, measure, measureCount, named, words } from './numbers';
@@ -205,13 +205,23 @@ export function runCard(code: string, heading: string): LordCard {
   // "at a fixed attack pace of 5 L per 0.50 s": the Strike's second length over its second time (THE SEAM OF
   // THE DATA: neither has a name; its first length is the lane's width and its first time the longest strike).
   const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.SECOND);
+  // "Set endpoint to 5 L or the first rim stop, whichever is nearer": his body stops inside the wall.
+  const travelOf = (c: CardCtx): number => {
+    const ring = c.fight.ring!;
+    return Math.min(far, toWall({ x: ring.x, y: ring.y, r: ring.r - c.body.radius }, c.body.pos, c.own.aim));
+  };
   return {
     ...base(code, heading),
     ready: () => true,
+    // A run the wall cuts to no tick of its time (frame.ts, runs; O824) is no lane and no run: the card has
+    // no placement at this lock and the phase's plain fallback takes the slot (l.30).
+    // PICK (l.99 "A rim-shortened lane takes proportionally less time and the warning ends at that stop"
+    // names no card for a lane of no time; l.30 "If no path fits, use that phase's named plain fallback"):
+    // the plain fallback, at once, as for a card with no path. To undo: `fits` off, and the card plays its
+    // wind-up with no mark.
+    fits: (c) => runs(c, travelOf(c), pace),
     tell(c, strikeAt) {
-      const ring = c.fight.ring!;
-      // "Set endpoint to 5 L or the first rim stop, whichever is nearer": his body stops inside the wall.
-      const travel = Math.min(far, toWall({ x: ring.x, y: ring.y, r: ring.r - c.body.radius }, c.body.pos, c.own.aim));
+      const travel = travelOf(c);
       const at = frontFoot(c, c.own.aim);
       keep(c, at);
       c.own.mem['travel'] = travel;
@@ -258,8 +268,9 @@ export function legalEntry(c: CardCtx, ref: Vec, r: number, taken: Vec[]): Vec |
 }
 
 /**
- * A call of helpers (V6, W4): neutral entry marks through the tell, the helpers stepping out in the strike, no
- * damage. `refs` gives the card's entry points in their order, at the lock.
+ * A call of helpers (V6, W4, G4): neutral entry marks through the tell, the helpers stepping out in the strike,
+ * no damage. `refs` gives the card's entry points in their order, at the lock. Each mark is a hazard that hurts
+ * nobody (frame.ts, neutralMark; O126).
  */
 export function callCard(code: string, heading: string, refs: (c: CardCtx, r: number) => Vec[]): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
@@ -282,7 +293,7 @@ export function callCard(code: string, heading: string, refs: (c: CardCtx, r: nu
         const at = legalEntry(c, ref, r, taken);
         if (!at) continue;
         taken.push(at);
-        c.own.marks.push({ card: code, kind: 'entry', x: at.x, y: at.y, r, from: c.state.clock.tick, until: strikeAt + of });
+        neutralMark(c, this, at, r, strikeAt, of);
       }
       return of;
     },
@@ -291,10 +302,11 @@ export function callCard(code: string, heading: string, refs: (c: CardCtx, r: nu
       // hit during it"): the bodies stand at the strike's first tick, so that the whole step out is the
       // entry; a helper's life is counted from that tick.
       if (t !== 0) return;
+      liveNeutral(c, code);
       callHelpers(c, c.own.marks.filter((m) => m.card === code).map((m) => ({ x: m.x, y: m.y })));
     },
     after(c) {
-      c.own.marks = c.own.marks.filter((m) => m.card !== code);
+      endNeutral(c, code);
     },
   };
 }

@@ -462,7 +462,7 @@ try {
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       // --ringas level:revive: the scene's ring of the first look is painted by the painter of the second (dev.ts, ringAs): said in the still's facts
       const ringAs = typeof a.ringas === 'string' ? a.ringas.split(':') : null;
-      // --smites event|all: the Smite's rays where main's scene lists a plain spark (dev.ts, smites): said in the still's facts
+      // --smites event|big|all: the Smite's rays where the scene lists a plain spark (dev.ts, smites): said in the still's facts
       const smites = typeof a.smites === 'string' ? a.smites : null;
       if (smites) await w.page.evaluate(([m]) => window.effectsDev.smites(m), [smites]);
       if (ringAs) await w.page.evaluate(([l, o]) => window.effectsDev.ringAs(l, o), ringAs);
@@ -472,6 +472,13 @@ try {
       // --reduce: every ring painted as under Reduce Motion (dev.ts, reduceRings): said in the still's facts
       const reduce = a.reduce === true || a.reduce === 'true';
       if (reduce) await w.page.evaluate(() => window.effectsDev.reduceRings(true));
+      // --scenereduce: the scene's own Reduce Motion on; --flashing reduced|off: the word of the player's flashing handed to the scene (dev.ts, sceneMotion); --stillrays: the Smite's spark painted with the bit of Reduce Motion on its item (dev.ts, stillRays): each said in the still's facts
+      const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
+      const flashing = typeof a.flashing === 'string' ? a.flashing : null;
+      const stillRays = a.stillrays === true || a.stillrays === 'true';
+      if (sceneReduce || flashing) await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, flashing]);
+      if (stillRays) await w.page.evaluate(() => window.effectsDev.stillRays(true));
+      const motion = { ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite; the scene sets it on the rider alone' } : {}) };
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
@@ -482,7 +489,7 @@ try {
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider') }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, want, ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
@@ -506,7 +513,7 @@ try {
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider') }; });
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, want, ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       if (clipS > 0 && name === 'wide') {

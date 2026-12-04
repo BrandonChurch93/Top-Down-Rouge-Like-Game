@@ -4,7 +4,9 @@
 # the plan: a row that no longer matches fails its line). due: the phase that owns the proof, when it is
 # later than the gate's (empty: this phase). how: file (proof is a path that must exist), command (a command
 # the gate runs on the fresh dist/: hostcheck, or the words `node <file> ...`, which must exit 0; while the
-# file is not in the tree the seam reads NOT BUILT), line (another line of the gate, whose state it takes)
+# file is not in the tree the seam reads NOT BUILT), line (another line of the gate, whose state it takes),
+# picture (proof is the path of a PNG the gate reads: of the size the plan's line asks, "<n> px square", with
+# no alpha channel, every pixel opaque and sRGB named; while it is not in the tree the seam reads NOT BUILT)
 # or none. A seam whose proof is a test needs no row here: title the test "M12.<n>: ..." and the gate finds
 # it in npm test. A seam with several proofs has a row for each (and its tests): it holds when each holds.
 # PICK (kit/07-QUALITY-BAR.md l.44; game-plan/STORES.md l.164): the plan names no place for this list; rows 1, 2
@@ -26,7 +28,7 @@ n	opens	due	how	proof	owner	note
 11	Input		none	none	the screens in the app (G, /root/screens_app_builder)	STORES.md l.178: proved by the input test on touch and on a controller; no test is titled M12.11 yet
 12	When the page is hidden the game pauses and saves		command	node tests/app/save/hidden-page-check.mjs	the saves and the export code (V1), by the scaffold's command	the browser's own visibilitychange in a real browser on its own storage, started with no playwright in between (a page playwright holds is never hidden): it builds the small page of tests/app/save/page/ itself and exits 0 only when every line passes (the scaffold's mail of Dec 3, 2026, 6:34 AM MT); the tests titled M12.12 of npm test stand beside it
 13	Rights		none	none	the store seams and the packs (K1)	the owner's test titled `M12.13: ...` in tests/doorways/rights.test.ts, which the gate finds in npm test; it reads ASSETS.md through the one reader, rightsOf of tools/marks.mjs
-14	The icon exists at 1024 px square with no transparency		none	none	the lead (a picture: Phase 4)	
+14	The icon exists at 1024 px square with no transparency		picture	assets-src/ui-kit/icon/store/app-icon-1024.png	the kit's painter (Q8) for the file; the lead for the picture's judgment	the icon's file as the kit's painter named it (Dec 3, 2026, 9:37 PM MT, agent/world-kit 79ab798a): the gate reads the plan's size from this seam's own line, square, no alpha channel, no pixel that is not opaque, sRGB named; a working picture until it is approved
 15	When the film is recorded, captures of real play are also taken at the stores' sizes	6	none	none	the film	the lead ruled this line Phase 6 (Dec 3, 2026, 12:27 AM MT)
 16	Words		command	node src/app/doorways/touch-wordings.mjs	the store seams and the packs (K1), with the screens (G)	the owner's search of the text file for strings that name keys, the mouse, a tab or the browser with no touch and app wording; it exits 0 when every such string has its store build's holding read from the plan and none is open
 17	The run save carries `extra_try_used` from day one, false when the Ride starts		none	none	the rider (B1) for the field and the one routine that raises the knight; the saves (V1) for the save's half	

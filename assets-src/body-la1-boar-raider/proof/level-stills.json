@@ -10,6 +10,7 @@
       "window": "wide",
       "width": 1920,
       "height": 1080,
+      "capRow": "computer",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -52,13 +53,14 @@
       },
       "elitesInView": [],
       "laid": null,
-      "sha256": "c3a1e4bdb1bfd9e9c977d2fa86e9bd2120905b3dfc3c91a1986c2ab89bd4629d"
+      "sha256": "3f3b204514c6b9d7b1c416e590012ac65125fd4ac5e737eb459f97e88bb4044a"
     },
     {
       "file": "out/work/bodies/level-wide-on.png",
       "window": "wide",
       "width": 1920,
       "height": 1080,
+      "capRow": "computer",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -111,13 +113,14 @@
         "orderBreaks": 2,
         "elites": 0
       },
-      "sha256": "7a8713b90431aac073d3fcd945f0609d6af90ac9aef2e8ce6f18d09b2baf313d"
+      "sha256": "f975cee4c52f1537d0da221f88c49d9066d76786be215bb60b1d3adcd556133d"
     },
     {
       "file": "out/work/bodies/level-wide-hook.png",
       "window": "wide",
       "width": 1920,
       "height": 1080,
+      "capRow": "computer",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -170,13 +173,14 @@
         "orderBreaks": 2,
         "elites": 0
       },
-      "sha256": "771fb80dc3200876a2296571ddbd410622e48e86ff21d90e4226799caba0bb6d"
+      "sha256": "9f160465b877a837ab713b62f6d505eeec75b6a91fc953abd9fb12faa554959a"
     },
     {
       "file": "out/work/bodies/level-wide-bare.png",
       "window": "wide",
       "width": 1920,
       "height": 1080,
+      "capRow": "computer",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -229,7 +233,7 @@
         "orderBreaks": 2,
         "elites": 0
       },
-      "sha256": "611713ddecc6cb8f2e5b78cfe4cc506f51934443d0abe664502e76d11861462c"
+      "sha256": "7f35946946f975e9d69fcf10cf2bb339c0a5e437070d9fe41cef0311811cc28a"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-hook-1x.png",
@@ -282,7 +286,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "b8b1be862b1aca33472754419f990d1554253b738474edccbe705755dc66e677"
+      "sha256": "fef8ad7e8bcdcc94a352eecf56349bbd5c526b1dda79456aaa64671ef0156ea5"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-hook-4x.png",
@@ -335,7 +339,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "b3facb328e5052a0b25e019b116ab5e847d08baf6faff8c5ad47026d0f8931a2"
+      "sha256": "905b1b53eea020eaaaa916a240059a587383d40d6553f12e1dcaab60f668a35d"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-snap-1x.png",
@@ -368,7 +372,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "4ba833c18662aed060e10a6dc2fc68eb6984cd0aa5e1dabc2bbd73f797acf6dd"
+      "sha256": "671dd3e41a51fc0b993dfd8a0e00326f32ba30d763c4f6606d4913acea14bbad"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-snap-4x.png",
@@ -401,7 +405,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "f212e8ee780663002f4fa8207044d3bb4818a2fa00973d1c788007e69368b740"
+      "sha256": "35451399ebc1c36f339f54e7fa81102e6879b6bb20c1e8c00a9f561c5459ec68"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-walk-1x.png",
@@ -434,7 +438,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "f11dd818918eeb05f60ff963ad2b8a8fba7d415a0e3fea92177727152df2a284"
+      "sha256": "7bcb698227a39a7c0a4f0b5312b80f82150c53208f734041d492d70ca9b4dab7"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-walk-4x.png",
@@ -467,7 +471,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "899d2acaaed1855ea14410ea43953bb039b9d572b09122c847816cf1cc59f4e3"
+      "sha256": "20d39c6c57bfbb8bd3362e19e98323eadf9b0948021c2e7f46a5e065f0bad69b"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-death-1x.png",
@@ -496,7 +500,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "d963f129a24ad1c013911450cc9e651d4524c0794c28587985a1e601bdd4a384"
+      "sha256": "85a0016a384fb5420c13ad5ddead6e609a7cec90cbd853fa29c4b244b6f4ff83"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-death-4x.png",
@@ -525,7 +529,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "6d25545f53f0e84c5246c32fcdf10d57c094304d131a05aa4ff7dc8ba7a5d653"
+      "sha256": "70e9606d2c5b0ddadc7ac5782cf1a2a57f25879d844fabde7f96e7a5f6ca7129"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-rest-1x.png",
@@ -582,7 +586,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "d684e09a87a48727e5750cd8b28fb7f6b5dd935353900551dfb00219d2756b1d"
+      "sha256": "8dc6c494e85659ce0e30c281f00989a847e930e9b81c36093bbc3c7ac70acc05"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-rest-4x.png",
@@ -639,7 +643,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "8500e27137729de6d5125f8c0954d5497026f3a585508eee37d8c4aa067463d9"
+      "sha256": "dba189951c0e588f694741d1b4c4ea959ea7f15c745542e8dfc0d81e3544f9e6"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-hook-1x.png",
@@ -692,7 +696,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "f15408f38208977d6dce0f60b6a3f2d254ea075dece1117c0debb1d65fd27cb3"
+      "sha256": "0ffd608bd98c841dfebff7456c5188cc291e489243d7dacbe2c3cd32141393f8"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-hook-4x.png",
@@ -745,7 +749,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "ecd641128952cd9cf808691c1a169eb26118320fb622bbc81a8ae1f701a74357"
+      "sha256": "2c2ac13c20e4808cbb9cc22d5de302d574e7338456bff33b20a00eb9b7ea2343"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-snap-1x.png",
@@ -778,7 +782,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "b511952ed1a922d731e762264aeb14c2d86d55c591ff4bfc9a7b587ec43c2812"
+      "sha256": "4acd8fe6ba71a49c058b9b953eefecd8b5577835327ebaa1a43bfe362108d23a"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-snap-4x.png",
@@ -811,7 +815,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "80c7708b3017a30a169826b32ed6317bc4725b3906b773235d9537fc4c279f7c"
+      "sha256": "0144709ce8ea2f6f19a2df245d3a9a0306057f9f4656d44fa83959d2b713e2f2"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-walk-1x.png",
@@ -844,7 +848,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "cae6e7f100de171f3978164706d0a3c2b4d423b1207de9bfbdd48a3b35da1d25"
+      "sha256": "655474c7041a7f523b36ed748c44bf92613b2794063d0a3bebaecf383a55d90a"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-walk-4x.png",
@@ -877,7 +881,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "b5b7c35996fd5ebf9989cde5c90beb8b64e08ecef4e8425215cd8c17685ed227"
+      "sha256": "ba8be5b45b9dec831af5c2d319168e3e0ef07a37eb71c7e0c94f0d4d9539f4e1"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-death-1x.png",
@@ -906,7 +910,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "2385e46491c6ef127e8e8c3be4847bf8d8284213620542b5872e9fc15031ef59"
+      "sha256": "fd4aa7136444ab6dbf74c7ed7f09c6b0fad3bd23372b5186ea622910f0069fb0"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-death-4x.png",
@@ -935,7 +939,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "2cdfe730c5d4dc4caac04d3f7d429d30d429c7e30d0bdfb713e85158f657f0ba"
+      "sha256": "5482fe91a76e4786bdf87e2149b7c840cd8204b080e73684657d088de4ec0b12"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-rest-1x.png",
@@ -992,7 +996,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "c415b2b7b311adff12ee613adab41bf52da25babe532ca62ad8a56497206d346"
+      "sha256": "f78dceb6c7fd1b6e46e8ca07fde3de556ec35c3b61b8fd4bc44ddea754a2e07a"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-rest-4x.png",
@@ -1049,7 +1053,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "f91cd4875a8c5644dae2cc29e88d971a5d952ee88c1f4285c9fb1d24a5b1f869"
+      "sha256": "bd9ddcbc83484d4379512ab27c3d3155d70dc8b25dc44505092d1833fdeb3cf2"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-hook-1x.png",
@@ -1119,7 +1123,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "eef207e1021394f5c720d1033487d3fdaf799b08a4fb6f2b086c361dd703162b"
+      "sha256": "19a76effd0e12a9d63045ae18606265e3a7a9923a531259a6802e94cb1dd06f5"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-hook-3x.png",
@@ -1189,7 +1193,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "d99318d1cdf1bdfcca189e42f03e7d0f4484aaece5f1e8fe6b6133d90904c059"
+      "sha256": "8b6e6c3b7f6f7c6b072a2c7b894f9ca7fbf1ad1ae3a5edcdd87e96af2b0c07c7"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-snap-1x.png",
@@ -1223,7 +1227,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "b0ff79d1d8c1a9851166cbecf619d7a5b6271f66bc93c44931bc922e0a85c14b"
+      "sha256": "35ba4dbac84092d617152ac2df5ac1d97603dfb765388fb1d199864ca81f29d3"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-snap-3x.png",
@@ -1257,7 +1261,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "d7f10aee12b8cb8cfe72dd3b002ff69235d49c16b3ff42af71e4712a92e196de"
+      "sha256": "ea0a9bb4279d8df0641427959cdb7d5281c9d093d997b5d7610fe4cefc9aab90"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-walk-1x.png",
@@ -1304,7 +1308,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "149c21c3efc311e70a1b51a994947f69100a3fc5c1583ba7badf1d1f95ff71ad"
+      "sha256": "a259af056bf14b92005529c37d79f133bad2dc88117200b5e4f858676e6f1d84"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-walk-3x.png",
@@ -1351,7 +1355,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "5b683c640bf1a9f407db27c1079edfc94327c2686b4e971c3b7366a7d6df08a5"
+      "sha256": "22e1574d44a6780ab6bc3df2e70c8391df62cbb26d5c5b89f9248f2182b34fcc"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-death-1x.png",
@@ -1403,7 +1407,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "5cca93c5b6ea292fa9cd68b2af21bf612196b5a9ab05b558a74282b4e800b130"
+      "sha256": "3cbd63961d968197d2f790263fcb1745b753507647ab0ac5802d43223d79e83c"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-death-3x.png",
@@ -1455,7 +1459,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "818d1c282df22fa3678c3306687be0ca504c5c5ac73c0f360fc88ddd0e803bce"
+      "sha256": "1b88260bddbb52789082c57b89c75de77f547f54ce6e0622c2415089743491d8"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-rest-1x.png",
@@ -1533,7 +1537,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "e4ef454f8b948aebd344daba4bc685e49337af7b8c75981fc4e44976f90bf130"
+      "sha256": "a6ed33925a7d2e08c55357e908fda8067442f56b4dd181d74e426f98e2b6e009"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-rest-3x.png",
@@ -1611,7 +1615,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "ebfac531af107909e706385f5c0fb9a45b603178b5d85482b5290b1f29e77bf2"
+      "sha256": "ef42f359d8c5d3ee0f2864a27de3cd749b87cd0f1d4bc45e75c1f4ea5718926d"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-crest-1x.png",
@@ -1713,7 +1717,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "74885f0c7e75e5d5ac0410d3c93da9c268efb2c9e8199b6ba74dcd74902ffa8b"
+      "sha256": "2730543fc77c9081fa4b0f2eafb4531f08233b3db72ee2fd6c2ef15349c6a2a7"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-crest-3x.png",
@@ -1815,7 +1819,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "173d888b47961a5c01246a670fa7a11c0623befc6d5e74828d335771fe576ab8"
+      "sha256": "f3cd4b3bdb01d05fdf95d439347b8a446122b037d7171668daf95a9d14d1331e"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-hook-1x.png",
@@ -1885,7 +1889,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "5c01d8d85cb4ee74ae8ae9651cef4c9696c71eacc8c36a6807c6679567b57479"
+      "sha256": "8c8c7aa3247083fb086722be5ddbf61102fc3b095953db7301ff4540e9f81a96"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-hook-3x.png",
@@ -1955,7 +1959,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "a8b17ac80a97201eac2ee1e3d336602b34f29f3f65b9edb292c793beae699f5b"
+      "sha256": "a34be94d23f685c1b42cb2419f3af5c9c7af8c4e45d9f364d074fe86a158b96a"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-snap-1x.png",
@@ -1989,7 +1993,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "ae0e42a0fa084bafb9f28ff9a18b16fbd8542060fa6af47c1e8acea733f1f556"
+      "sha256": "570d6d949f48e47ee4615a490b400fbabaf434c10c96285f4367a4f50cef1718"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-snap-3x.png",
@@ -2023,7 +2027,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "b2fb79e8d5eef733e4b0530452fa7a3479122619cc9b280957f70add0cdf9168"
+      "sha256": "bc5b7311dc46fa5b84b1bd2fb61cfecc143f1d1a2c4008aba1bfda939c9e0f82"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-walk-1x.png",
@@ -2070,7 +2074,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "2d7d3cbb5d101502066a4acecbeff4d663ec86713ae39cc159676cc4127242dc"
+      "sha256": "a8c44bc8ae3bcb257e279ae710edea9c22d4060147b425f1d6042ffff2508b29"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-walk-3x.png",
@@ -2117,7 +2121,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "44ef55990f56c1f6b8816f603d8b57c293d4ca9031fbdfa731876da432c99ec6"
+      "sha256": "72ef22341a9d8c34db7bf39d248781aaa0a7724546ee358ec93d9cd175508086"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-death-1x.png",
@@ -2169,7 +2173,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "9710f7ad8363f8cae3f20f0d71e83f84da1023239fee7bb7af75ea27d7c19fb8"
+      "sha256": "f46d249e9e87ad4dfd5e2b3108c11ae87ebd975d026afa7ae6d0a94571c9d87f"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-death-3x.png",
@@ -2221,7 +2225,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "f054a867d3578400c19707999f66a37bf03e5dc1f7f0190ccbd7d37436759b07"
+      "sha256": "48fe5f9eb7224e97dbfbfdaf5d75bedd46494a459fddff3355909327005902be"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-rest-1x.png",
@@ -2299,7 +2303,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "ac85b3e6338163c20d30f1f6ce9f05c47cf6e79550284289b4d4ca7bac1475b2"
+      "sha256": "3bb7002ed8d11092d1ee5f75ef05271b8e8ce3ac6e17bbb9a28ec6827577cb00"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-rest-3x.png",
@@ -2377,7 +2381,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "389cd6c7e816dff302d71a19921d650904658d280b9bd37439815ecd71cc0ec0"
+      "sha256": "712d231da8aec92d35eaeadd2eb6cb486d2ea802b8b4bc733c52d692a615cb84"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-crest-1x.png",
@@ -2479,7 +2483,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "97fb3d1e2f3d51052620b49791b62c838267cbf019c96b1a8a6042ff5ed2df84"
+      "sha256": "87aaad4ab7668f968687c008af87a257e204dd9514898effc4b29369f496c937"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-crest-3x.png",
@@ -2581,7 +2585,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "f641847706588b143062b4841aa9227884a6f1df82649b9e95fdd95ef48d5c0a"
+      "sha256": "6f0d690456e1e8c7a5694bf2470df273564eede067254a1703f8ba845edf6fb9"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-veteran-1x.png",
@@ -2610,7 +2614,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "19698cfc365abfc28fd6dc02f6c910059a14b5853a609c206d2fbcffacfbb8d8"
+      "sha256": "0d4183e1da9eb7f22f53e4b102642533c6da0a3b8b3a2e68296174de6898afa6"
     },
     {
       "file": "out/work/bodies/strip-wide-boar-raider-elite-veteran-3x.png",
@@ -2639,7 +2643,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "fef5b35cffdf967f5a4b9eec1d1ca398b2cee7a47521e5bc1173380827d23a3e"
+      "sha256": "7cce1bd9db4fb7b859ce1f479f4b4d2975b834beb8c5dd944c4155ac3a496d80"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-veteran-1x.png",
@@ -2668,7 +2672,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "f624b9beae4c1b8dabfdebd4344bdfaf1c64f593d8008ce03dd4e3633a67ab73"
+      "sha256": "1ce78c108460e0a17081e2c6bd9aa21e7279381f541daf462472687261b4f439"
     },
     {
       "file": "out/work/bodies/strip-wide-gargoyle-hound-elite-veteran-3x.png",
@@ -2697,7 +2701,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "deaf3a8253c0387145a43dfbd1e0a4b66d241a8b9e46af330ce25d38cf39f352"
+      "sha256": "9194239127e117204d4184588d5db09253b834e0818a2c2ceede8089f4b7a7ab"
     },
     {
       "clip": "out/work/bodies/clip",
@@ -2714,6 +2718,7 @@
       "window": "ipad",
       "width": 2048,
       "height": 1536,
+      "capRow": "ipad",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -2756,13 +2761,14 @@
       },
       "elitesInView": [],
       "laid": null,
-      "sha256": "b51f9289f1578cbd9fe83667914f74700a51bb8a1788c5a0ea56766603ee5bca"
+      "sha256": "c2d3970d493d2f854cb510de9895d33ba66c161a5fd21c1db705b6cd5e60d128"
     },
     {
       "file": "out/work/bodies/level-ipad-on.png",
       "window": "ipad",
       "width": 2048,
       "height": 1536,
+      "capRow": "ipad",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -2815,13 +2821,14 @@
         "orderBreaks": 0,
         "elites": 0
       },
-      "sha256": "cf0b065b37a933bdfe78b934fb247ea69fa21606a47c693b5eae42966c59bd88"
+      "sha256": "9d92dc3a4726929deb435c093f6eaaccbd53032094c0e5c326da30c7ac1b67ea"
     },
     {
       "file": "out/work/bodies/level-ipad-hook.png",
       "window": "ipad",
       "width": 2048,
       "height": 1536,
+      "capRow": "ipad",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -2874,13 +2881,14 @@
         "orderBreaks": 0,
         "elites": 0
       },
-      "sha256": "992ec3013d53f88a6b22029985353d0c8b14df76968d588404e870ad48135bd9"
+      "sha256": "73f5bbf5121c9f6a61625adb5d0b08ef4f279f13bdec9f69818c676ea2542183"
     },
     {
       "file": "out/work/bodies/level-ipad-bare.png",
       "window": "ipad",
       "width": 2048,
       "height": 1536,
+      "capRow": "ipad",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -2933,7 +2941,7 @@
         "orderBreaks": 0,
         "elites": 0
       },
-      "sha256": "1bb4cc8af41af45f6214af6b5d3c54672ffe39a7f02ed1f0b9a2df433b19720f"
+      "sha256": "8746a84c07eb99f14183daebf8189b30d90c49401ddc894b768f93454c494fb5"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-hook-1x.png",
@@ -2986,7 +2994,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "df8f84f9682590d5b824e5d029a28296b11101763866ba499057d1d9addc1c2a"
+      "sha256": "3bd5c815a86443cf740a671f74d2fc836ed545ca02f0857f5af1a649fc653367"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-hook-4x.png",
@@ -3039,7 +3047,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "561eac8d8a024cd9b512abbfaf6acaae071e3923de11a9720c49d90cd9a421f9"
+      "sha256": "3baa41b33951b0a5e8433fec8163b1c62c8779eb490bdcfd123fbca3189c4403"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-snap-1x.png",
@@ -3072,7 +3080,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "17ff4402d8cb7ded120922a8251ec7503e2e6850e70a244da927107da9c1a1d1"
+      "sha256": "a5d0a2ad1d7c0b3e869d35e3058540b92807d5001ff467d2f35d79a1326347e9"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-snap-4x.png",
@@ -3105,7 +3113,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "648cd946fd37b4ef3c260ea27c5ee45419fe16c1fe77ffc64ecb9bbd850c44e9"
+      "sha256": "df22b539d57116dbf683c56d2940728dc069ccf5c36bce064b8a4b8f18b5a22e"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-walk-1x.png",
@@ -3138,7 +3146,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "45f1c95110d6cd6a3973744d45381a3695c7e52cc6812d6ea49f2049b439c44f"
+      "sha256": "a5ff1feb3386ee4c517e971d65337921183f89abd3a9d9a68ff57d9027f3fd8e"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-walk-4x.png",
@@ -3171,7 +3179,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "a0ea8d28e464d3fcbd1446c52440074f474ff6b71016e6b1d032ddaef27319aa"
+      "sha256": "cf1d100d0633f05cdad5691ceb904c09bb7c808cc7bd429fc547c37151b50789"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-death-1x.png",
@@ -3200,7 +3208,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "8f4d8e5fbb7d28e026c5ab6f7dbdb671b57004a97e8f5d7b55906b722cf02620"
+      "sha256": "5abf18739a27fb69e535f3255a47ca9158d811bd042b475de57bffe3f052343c"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-death-4x.png",
@@ -3229,7 +3237,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "03fe1f9ab24d33e50a51b19dca8b132ec4fec0babe5b8b8eb55686fe07f099d7"
+      "sha256": "1f8d89dddb7e44bb12391b3c1943506964a00727ed7b8dbf66f1ee0072a6756f"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-rest-1x.png",
@@ -3286,7 +3294,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "9e71158bb831055b45b6c8ed890cd9d8f0d73e05ce866e84fc8014ff6d6dc216"
+      "sha256": "c00d9c4952eb829a69eef3c23ec8cfdf40fefdb1d50e68ef3dc9cec9e5340788"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-rest-4x.png",
@@ -3343,7 +3351,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "29187333297c90cfb00edf44be8070f6d9fd2af5d0093d026be331b1d61e4533"
+      "sha256": "d855f1d6b84bc5a0a583e5116e4370678ec08baf15480977d4ec0668dad5cdc1"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-hook-1x.png",
@@ -3396,7 +3404,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "06e67d1757d154838e5bff478c519f65c231525c5d2486c44f7d257bb0f3ea92"
+      "sha256": "61f6e62091b32ff506463743bd1d6e713b63c5c78348a1b2d32d3872e897a562"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-hook-4x.png",
@@ -3449,7 +3457,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "b6ba7f9122c3e6b200774ce3024f684dcd3bcd365a2c590bab519695843cec12"
+      "sha256": "bd3fac233d253c6208aef121dfd13b0efac0ab84ff24423dad1eb799d24424f9"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-snap-1x.png",
@@ -3482,7 +3490,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "45fac67ae09c6a04e447d0b2abeaf1fdfda2bbeb5761ce32017d0dc7917b5a79"
+      "sha256": "49a3b214aa4e6a84195bcf1ecb69270c27630bbe5b6a139b82a5d8ff90ba6f22"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-snap-4x.png",
@@ -3515,7 +3523,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "4a745774dbdb71085861cae84d30c52eb845e3be8a803ddb781bbb8ef22e16f2"
+      "sha256": "c5b42d752f883a470d8a19c3eca49f4e84873c82a46a2cc046b5aab98c897e3d"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-walk-1x.png",
@@ -3548,7 +3556,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "57244dac2284aafae913e27b35be1b3318c196fac8e1964515359cf146ba06ff"
+      "sha256": "89708c2eb70f1e0fad726c3ba94aeabed5865d4692e18a044a4a00e496e27ca7"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-walk-4x.png",
@@ -3581,7 +3589,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "c5f3d8243bdec57555a576dde1cfd9fc79d63add04ec721d6a0ebd0104cebe0c"
+      "sha256": "13a89d91f43dca3533037686f9b6a32711e6e1179fb3979d561c3ab1d13f5949"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-death-1x.png",
@@ -3610,7 +3618,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "61de30486625da48aab19827b2b4f23ff4e01056567c1f47858c65f1f990e732"
+      "sha256": "3d5992e24963db2690bf2c2fec8d99efec746da8d88e4008308cf5d85c696ae1"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-death-4x.png",
@@ -3639,7 +3647,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "047c6ab6a216ed58070ee6529727fe1cce144b81f9d41842b42ca2fdcd1c29ed"
+      "sha256": "8ffd69011259ef2cf9e29d565e6f5860f0cfc42a9205b1d6199e806011e25e6d"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-rest-1x.png",
@@ -3696,7 +3704,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "2bfe429d6420d46c1f251ea6feabd836d4449a8ddccd39c3bf87b06a8adb44ca"
+      "sha256": "94886da6b50231b0ade131ed80cd3346d2bcc591d584afd9149d5f6e515d623c"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-rest-4x.png",
@@ -3753,7 +3761,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "40d64af15512da6da180b7a4eb7d4c67d3ae9a2b1f2a70ea1486663f252c862b"
+      "sha256": "c2128a1194efd93e69d30fce53113a710a5aeea4084f913403fe350819aa5810"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-hook-1x.png",
@@ -3823,7 +3831,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "105a33977c6d05188b2413cda6ada2f03dcc22f6160923bdd087c6afabd026cc"
+      "sha256": "6b1508c4b55ca0c67895ff3fb39e42f39311bcaca598118e44c62a31b4998d58"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-hook-3x.png",
@@ -3893,7 +3901,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "db65e440225e99518829df02dad2b323ff43c0fc655bbda80b0c2619c6ced412"
+      "sha256": "30b4da04735b8520e7232770e52c0885da26452ef97b6fe5880f203f1ef57dee"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-snap-1x.png",
@@ -3927,7 +3935,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "47333bdb3f39a3f15e8af756688b96352a31de4256904421a2ce1bf336e9d7b7"
+      "sha256": "43424a001327f8e7f7718f86c7d74cb686d55bd61376f61c674babd44f8d9c47"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-snap-3x.png",
@@ -3961,7 +3969,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "5e87ec35128167c7bcbb444bc1980793fe4aef5abb5298e9b45e6b53dad488e7"
+      "sha256": "35ec683c00c415ec66b87e23dc4e7f41543f03fbb2e276142697c2401473c582"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-walk-1x.png",
@@ -4008,7 +4016,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "37238eeb22c6658c8652ea5af7e69df12c7d463241d4604b8040c7f28d9817aa"
+      "sha256": "3e627a593e61f43661545b941be79c95eaf06f7263c5dbc005549604ed97df87"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-walk-3x.png",
@@ -4055,7 +4063,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "1d790888c0015cd65bd5eb9b42b68a9935b389cf35e6e7a1f772145c8d994f76"
+      "sha256": "3ae4a513e7ab69c73224ad415541e367ebf0e6a94501918e2b3a3a87df81cd9b"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-death-1x.png",
@@ -4107,7 +4115,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "125220009ab2f134a6a1a85a8911e141451f7cf050e579a933f2da551703d5d3"
+      "sha256": "5b891f9f29ed120538e2547a54a336d96a128706feed68c100ba87ac191d373d"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-death-3x.png",
@@ -4159,7 +4167,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "c6d8185301a35434e8b22e1e569385206b22f5d3ca8cb6ea9464faff6f7d2a2b"
+      "sha256": "bfd37e4cc05eb065a58f5a77d538a082a519d36a21bd3842c7773683efd58a93"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-rest-1x.png",
@@ -4237,7 +4245,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "17277196dadb3e9165148033387280b915d9ebdbf4ca725291946412a8d117d1"
+      "sha256": "c7af575544a724245a3176323048f5532a730b288608f7723caabf379b38222a"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-rest-3x.png",
@@ -4315,7 +4323,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "650a387cf4706f3965ad0a82f2e00db287c8d46bf1637cb83ed0cb6e5cb75d39"
+      "sha256": "bbbcab732a3f545f80e6087ffa0716c2b99923524fe8c4ad4a6bc9aeaf8ae1e8"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-crest-1x.png",
@@ -4417,7 +4425,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "078f7b2ac9bef1f7f83256b1ed40451d5ad5853cfa179c62cc3449db3e9f722b"
+      "sha256": "a26277b2e714fd283ac4724ce8c62ec97881a68720033a76c0349504b0bf9336"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-crest-3x.png",
@@ -4519,7 +4527,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "1f7b5272bf1a7af48e05bffca438a8b7c739caa9048950ecef0e24de5732f1fe"
+      "sha256": "92aefa38f11e6d4ea9675a089a99e0969b182c5fe20fabfc3b7415473da5f73c"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-hook-1x.png",
@@ -4589,7 +4597,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "61e667f68c2841dd2c07d7ac9cdabede133b9686fec35843cfc8c3fdafb81669"
+      "sha256": "b3cb876bbf73cf126c9ba01117b16ae1315d2c9ebc246a9154f4ab2676dfc1e1"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-hook-3x.png",
@@ -4659,7 +4667,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "772208f0d911f4766b42a3f9fed6c759604722a2cbd9707f089aa1225ed0548e"
+      "sha256": "b5bf2b610aabe4c56da84e9eea38ea2b99673c0d98154b200d8b368114067b99"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-snap-1x.png",
@@ -4693,7 +4701,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "383f04bdfc03deb456dac196b00515ed9882a617c909c9ba28df1c36ce5c4607"
+      "sha256": "8114ed318d667ccf1ee99815640f72a5d2434acf5c84009cabf0424950b5b0ef"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-snap-3x.png",
@@ -4727,7 +4735,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "29365d67ae2de08bc0ff5e1761dc2655eb73809414edc722cdb86f3cfac21b99"
+      "sha256": "b3356427cd319a647ac5bebc955d44cf44afe49b06e4218516ff8acdb7897c7e"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-walk-1x.png",
@@ -4774,7 +4782,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "ee030901b5df6609d4c11021c495b173e27a4b56cc7d5db69c56c934af928683"
+      "sha256": "747a2cb141d561ac0ec58e76379de5a34c1d09b59819ef45aaf18928e57c00ef"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-walk-3x.png",
@@ -4821,7 +4829,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "eb424f7413d80ae3f9b925edd39fc033a8a81145edfca20985da3651ee6aec3e"
+      "sha256": "c76b39071699520b54f30514a101b3515b10331134fabe24b668ab661f16e8e1"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-death-1x.png",
@@ -4873,7 +4881,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "8b8ebd18458c8524453c1725720afb02edece2d1ff7156affb00d22453db145d"
+      "sha256": "7ea3286dc830bc919598cdc481145d04ee24f11c4ef7194567e5f1a163074b18"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-death-3x.png",
@@ -4925,7 +4933,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "c2abe113bf47164c47114e4ecb83472b7b6e9c880f02ecca8749fca8ad27a401"
+      "sha256": "8fd2f64c3075e9c28e74bb6b38e293a39da0c713df3b67090f3a2247ce2e36e6"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-rest-1x.png",
@@ -5003,7 +5011,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "8e649680a9c1bfbd5110444dbd393e18316045dc4395aef479af92c93b557a52"
+      "sha256": "02cc456fe22384255fd8eb2ab48f9eb184a589acef174accf2ac2130385bc332"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-rest-3x.png",
@@ -5081,7 +5089,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "d778947ed4e29e439b6ea8bbe7dbcf641a7a2973019d1865f8218a90e714fe99"
+      "sha256": "923bb39431896b60722fed0f31e9e2d64b51c87697447db96ac0b748bf2a30b2"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-crest-1x.png",
@@ -5183,7 +5191,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "88118f1480a71c4829985c73dd31d04576285730f40c0255cdc07684246372b3"
+      "sha256": "240239dacb0f4f451172696e1b95f44f94cb19ad8f38b74d7cf25749c9c8c5da"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-crest-3x.png",
@@ -5285,7 +5293,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "6710aa30715f20ee34006baa349d3beea828e43b5560750a3a3a7becb1abee55"
+      "sha256": "41b0e84748ac71d6b62c21d4d2e95542469c46cc76e540eaa9ec92bf7bd6acc3"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-veteran-1x.png",
@@ -5314,7 +5322,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "b51fbf19de68f78ebe2d4546102a908c95e3f4396590e6b508b333c8df97d8cd"
+      "sha256": "2233df2f17a54800d4494a12ceebf8c6081e8c24e9cf1cb51574612cdd058fcc"
     },
     {
       "file": "out/work/bodies/strip-ipad-boar-raider-elite-veteran-3x.png",
@@ -5343,7 +5351,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "0903a5e7e3da9bc8095e1da0dd96499f45fa257159b4b1c0fc7ae1286492f052"
+      "sha256": "97952d2cc9a4054f4436b7822f5ebd056b330ec67d868a6228efb44b695d2518"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-veteran-1x.png",
@@ -5372,7 +5380,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "32c5a958e4ce785d9509dbadeb44aedb3d66d4e337cac2215c5986ae030be77d"
+      "sha256": "8b304d29985298c4c53192a12e89352925389c5a92d2841c2370849a826edd70"
     },
     {
       "file": "out/work/bodies/strip-ipad-gargoyle-hound-elite-veteran-3x.png",
@@ -5401,13 +5409,14 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "924d5d26d30952b2ac2b1a6586daf48832bab4b183d23099d68a2041d6ae8e33"
+      "sha256": "ad2857d338d5677e7519ea1118c5b8aa332d967f3f23da19e253d8eda6d638b0"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-off.png",
       "window": "phoneUpright",
       "width": 1179,
       "height": 2556,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -5450,13 +5459,14 @@
       },
       "elitesInView": [],
       "laid": null,
-      "sha256": "aed89ba0b3e892f225489a789ad1d3a8d1a8594f7e0375c12ec441fb57ae224d"
+      "sha256": "99f420097726c4f70256271b69790f06483058b6e84f7d1282b5033d1850dc86"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-on.png",
       "window": "phoneUpright",
       "width": 1179,
       "height": 2556,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -5509,13 +5519,14 @@
         "orderBreaks": 1,
         "elites": 0
       },
-      "sha256": "3138ded88b317eaafab40108b908e9397b0434e3a86d89be93cf0f6fac3ab0e2"
+      "sha256": "465f68d92b6d147a456c1a492bf5d0047ffef14642a6ccc8e562ae8e49b9ee7d"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-hook.png",
       "window": "phoneUpright",
       "width": 1179,
       "height": 2556,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -5568,13 +5579,14 @@
         "orderBreaks": 1,
         "elites": 0
       },
-      "sha256": "278679a064e1a5357a81e8c710503f01c0c9797ac5e3f826d04b7d1818ebe16b"
+      "sha256": "638c6aa07084a364a6ff72b599990bec62fe979d601378f2c26c2c36b9d3d794"
     },
     {
       "file": "out/work/bodies/level-phoneUpright-bare.png",
       "window": "phoneUpright",
       "width": 1179,
       "height": 2556,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -5627,7 +5639,7 @@
         "orderBreaks": 1,
         "elites": 0
       },
-      "sha256": "c7ce9e0de087a8110c93deca5c6b621bd5ef0a39f77af079ba05535079b0d13c"
+      "sha256": "b1b1fe2cfd7c21a024d9f8538d8ed7c6e56c19dab25615cf0ae3e51c28ac3569"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-hook-1x.png",
@@ -5680,7 +5692,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "eb8e5e5bf49179675a4c0ac3e5c3c4e1e846779ca232b5ec32b33ae4f3dfc506"
+      "sha256": "88e65b2f631fa661a0462541e9390a2cf28b6669cbaac962e5be0e9e20adb184"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-hook-4x.png",
@@ -5733,7 +5745,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "caef486866c3a36e2288ef80ea921d72669c86443e595d77365a80563e67d0aa"
+      "sha256": "c730f328721f960b46756b8555f137db468ef5ca3cd6997d6a0c7b3ae7c07946"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-snap-1x.png",
@@ -5766,7 +5778,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "c18c35e9b7b690f6d870d4ce9025c4431d7669b8a4097ab5385a01616391cb78"
+      "sha256": "9a4f977928f06a089a156bf9e9bfe8d937eb2dd27f6fb6ac4cd1afdbe346f265"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-snap-4x.png",
@@ -5799,7 +5811,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "db4c89dacec21ce70730d0ead2fb73039aaf5c06bf700e6c445ec1d6b0c0ee0c"
+      "sha256": "fd7538af14569ac2eaca3f99b4b77b24a25532f21f0dd57bfcac1755ddd62116"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-walk-1x.png",
@@ -5832,7 +5844,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "bd322efb242f53528405e0160437211558dbca1fa07c9172b695c6b53b06b9a4"
+      "sha256": "7477360367e956a991fe09c350170df6efae6c10cf8f8705b4a1f8177612ac34"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-walk-4x.png",
@@ -5865,7 +5877,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "33abc24a4f60ad66edaed783855c71a4c0d643efabcbc12fc5657b96d51cbc33"
+      "sha256": "17458385cc53787f2eb31936f8b1da73a74136ad11ccdac15461d64092906fd1"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-death-1x.png",
@@ -5894,7 +5906,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "9870cb480fd8042192c475314abea0bdcbf5c2107ff99b021f871fa14b35b474"
+      "sha256": "2e7b04d1b52b5a5607833e9202d523c6ef069e6af921dcd8cc9531f8b2fa7fb0"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-death-4x.png",
@@ -5923,7 +5935,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "cb5afb46cc977f44e6b4cf4f8eca5cdd10c99fa9a2ac2be4b7dbe624491f7578"
+      "sha256": "c395287e88a8bb6527091d90e02c07b0170666b19f8f6dec58169bec31446589"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-rest-1x.png",
@@ -5980,7 +5992,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "4246f61b4a5101050d13d8a6b6a4ff7edf787b973fe43db419544f34314ea247"
+      "sha256": "355ae41a86070f5c2e1ebbde40bfb0a85c59db785b3c5dcaba498a3e1364dbf0"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-rest-4x.png",
@@ -6037,7 +6049,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "8b4d0d44f24ceff32177c9048e569f703ece9607ecfc29b8c3844ecb1bb70363"
+      "sha256": "35894af6dc009d1b62044a8b20990dcdb10e13aac5ea73bfba7aae0e02dc61c6"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-hook-1x.png",
@@ -6090,7 +6102,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "3ae112f4d2ccd20ac752d1ecf61cf3bfd9e1739c5c34c321dd89d3a630be031f"
+      "sha256": "3d56905315dc7e289f2dfc1d26209589da1e749bee0570e11ae105ce4097cd2a"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-hook-4x.png",
@@ -6143,7 +6155,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "df7c8e1d2c4496b3345f4e7c6b474d96782c167863f376c80459dbb28c2af6a4"
+      "sha256": "615b37c56a7d6551d0d881e69acf9f4ff9acf8265784cfeee83886e2627565c1"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-snap-1x.png",
@@ -6176,7 +6188,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "784de02a4c4680670b395362e9a0e9abc855b6e7513ce922e08877065e492d3e"
+      "sha256": "7a790457ce1cce32a263b1c742024468cc114a2d2b0cd545aacd9f77cf9baae1"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-snap-4x.png",
@@ -6209,7 +6221,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "38d1e0ef5f013b6f6c48ece6075c995d418413bfd0a94d40d359e7b75139d367"
+      "sha256": "2af4c6a0b40995be76045405aad60598249ad44a06cbc2456d6477804d70e133"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-walk-1x.png",
@@ -6242,7 +6254,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "20672cbaf1b6b11b25aca4b4b5c28886031b7287f3b17bbc00755000d9649e56"
+      "sha256": "6d818bfa6d2491255ce312320e23f0ff7b706fa39a5adb40f1363fd6734b3480"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-walk-4x.png",
@@ -6275,7 +6287,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "56e2a6fc072d47325f7035a52cbe1a1f807a72f2c8a490532b879b715dab4609"
+      "sha256": "081bd943f606a6019d257f27451d067aaa527be5a5366d975df4fa8b9f3e8fcc"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-death-1x.png",
@@ -6304,7 +6316,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "c97ae97ad53ae9d62f1783498cb040898724535d62f6fd40fcf931fc7f7d3810"
+      "sha256": "70a1c10e5142f767d80332b5572a0ac945b6fd44703e83c067a25368965eb6a3"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-death-4x.png",
@@ -6333,7 +6345,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "dced288bb6ccc286140cf5681e0957b2782a81ad87a12d676d15a3256414f000"
+      "sha256": "f1f5a78568ed4d0e2be0060ee150b283314e6ddb5600ebc78b356bf9d76e3edb"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-rest-1x.png",
@@ -6390,7 +6402,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "ff77e5108a67236ead59d07438b9bf558bcfbc96698fac129b19896c6e2c96df"
+      "sha256": "8159677b76cf6fd574af6b1af778e7012e692239918825b02fe548e21c8484f2"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-rest-4x.png",
@@ -6447,7 +6459,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "367f66d714ebe4835cd8d193a1d87923edd74dabcad6397182aeeadbdd357f67"
+      "sha256": "8ba3f76c3d0c519e865103a3de6f6187b39acfb58e0cbf29e9295397df601dec"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-hook-1x.png",
@@ -6517,7 +6529,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "224e7960433f368266c377e72c3df5a445142bf07479965d66a6db8a7fa83e27"
+      "sha256": "3a824c13bd06bceabb902e98372e17deb5a5bafec59ffe2f5f9520a66595935b"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-hook-3x.png",
@@ -6587,7 +6599,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "a021b02b474b99d35c7952bcde81494c629bd6cb614a2a4defecd1aa9f5f621e"
+      "sha256": "069b5b3b5c5ffa18428e1fbf1c5d5c2079888d5065245175ed88e2d52b75cd59"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-snap-1x.png",
@@ -6621,7 +6633,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "78ebcd772957243238797205dbd7ef2143c0328d5f3b14733022616eee5a52ed"
+      "sha256": "de43e7fd7c2c0e52fa2fa1f333392c848ac4722b1a4f50bd046ca252ed6f9381"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-snap-3x.png",
@@ -6655,7 +6667,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "61076fbaaf45d69dd818b17212c4b1d7ad063c6586e50f29e0a583b6e5568733"
+      "sha256": "eea86f7af5d7ce1a50798bd261d6dbd094d08c13b72945846582ac3c75cc2c07"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-walk-1x.png",
@@ -6702,7 +6714,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "73660ad7353c307b3b1dcd1c413d57bdf41c8aee70b7b34c5ca3fd9e1bafa1ac"
+      "sha256": "121b9aa5bd0e70ddf4d9ccd828b5f697a7ae9bde957360e1eaadf60b84f94448"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-walk-3x.png",
@@ -6749,7 +6761,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "b8e6c3187bb4d8d81eda023e6c4eca3fd5cb37a9de798f2346c11c1583b7ed0a"
+      "sha256": "ff72038e98c76ec170eec14f0093ec139e703b31685f6d5c5e734da82e0ee36e"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-death-1x.png",
@@ -6801,7 +6813,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "bd3fb41192a38c6cba87a05fb06325a6184f5a06fd5bd040f64bb4eb0ba6bc4a"
+      "sha256": "fa9a7ad83852d295906f3b8372e8937cde573946bd358322cfff029211ea742a"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-death-3x.png",
@@ -6853,7 +6865,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "5b502bf700222cb69134ffc487b4d54693894643fbd13750ba2dde20c6653be2"
+      "sha256": "c62bf69c94c8b18cbb02c2878d54702ba6a09da4eaa13f283bd910f89214a1c3"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-rest-1x.png",
@@ -6931,7 +6943,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "4a5156eb6967f7b5f82c4edceb210f80c0c0b18370216b8a83a1cf144116e30f"
+      "sha256": "b9de19ab733657ca15b3b4b0d805f11fe5c7963167e96eb4355933bc74c82c5d"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-rest-3x.png",
@@ -7009,7 +7021,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "77be1691173ae919975e3d2da80ec4a55c2251ffade30ed40614cb5f579dfbdf"
+      "sha256": "9a0006b0c37d760fe4c3ee182eed5b2c62cd5fb6b8c4a88828a5a9127ec96479"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-crest-1x.png",
@@ -7111,7 +7123,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "74bda97aae47123b1430c2c38e7b861c5d6780b7ac780ec37c152a5925de6b7e"
+      "sha256": "6825a3805c3d7f489c16490c1e7a27a512c51e6852e4fb85ce38d6abe1c3d8c1"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-crest-3x.png",
@@ -7213,7 +7225,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "3df58998debe29251f3a557c9a3d1b4c196106b2ded922cef6d0d531a270c154"
+      "sha256": "d9296186735d13eee2777d735f9401cbd8a50dcc2dcfb03ec237068dcd98bce6"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-hook-1x.png",
@@ -7283,7 +7295,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "7f03ed93aa0b031d24c928bb3961cb84991755f99f3693952a4e9013e82da0e0"
+      "sha256": "1d43280deccdb8f8dcede0dce84d3ec3402e25e17fabd141b627cf220ab99915"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-hook-3x.png",
@@ -7353,7 +7365,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "a510376ec04b0b40919ae4f09c48362c21ff86f1b1b6f4f97094923f521778d1"
+      "sha256": "4fd18f25bb6181eeffd185e01f15086517b6b0102ffc20cf432b6ff45f3423b4"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-snap-1x.png",
@@ -7387,7 +7399,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "f8c9f7feabc70d6ae4f38344c91b970c312cffdb358cd650d5bdfdc26ab8e88f"
+      "sha256": "5a24c8d7ee6d409a7286a436e45d482a331715e34de3b5b6b4554fa60f1276c7"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-snap-3x.png",
@@ -7421,7 +7433,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "731dd343ae8d91482968db0d829d46230382efc54aa681a53c6e9669db520474"
+      "sha256": "e319dc2c6d49dde7fb8e2cad24d2566fe5bba02826fabc62b46e41e0c370bb4d"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-walk-1x.png",
@@ -7468,7 +7480,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "ef10a2ea01b7e513189b518a8c381d028a5a4c216bccc4146f01f976645d039c"
+      "sha256": "b19a201e7d9504c58ced9f19e703a0d1b61160975034eccf7c391503e22b166a"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-walk-3x.png",
@@ -7515,7 +7527,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "9dc59a8d4a886dd5d50e98801a401e72c6f73b74bb6d1744304933f04739b0c2"
+      "sha256": "6219006ae54ed6d9e2a598a575fcb8cd426f30ea816b56b00377d48823c02add"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-death-1x.png",
@@ -7567,7 +7579,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "5df147fcd0095c3f7461d0654e4c6fbf5652a9c9cbe2ec0555af173150e4e6d6"
+      "sha256": "aa5526a3c6ce690985693ea31f3e3a568536791d752099b1e585744b5f0b4bdd"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-death-3x.png",
@@ -7619,7 +7631,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "700c502b8ccff05378c77b6bbd7aeeda682e7e7ac789544a3267aa3566314983"
+      "sha256": "0f4a0ce5d4aec8742a88c16de8de39b5f0329fd92c605aba3a6f19bf606f1a3d"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-rest-1x.png",
@@ -7697,7 +7709,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "0d3fe6e5e85521c2d2c429bd2ab79cf3c14c3336be16abd1ea5a0982cc56519d"
+      "sha256": "f31f5cd54dd38977c1a1f8752a381399c45101c7a9ee24fe125b9e70ea9d4c6e"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-rest-3x.png",
@@ -7775,7 +7787,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "a42999bbabf3654dbe6fad77adfa2f0b3d8a9d962450b692e4b887498eb6c854"
+      "sha256": "4d684a23ef7dce186c74c913c103115e7ab470adc749f993ca48a0b9bbc338ea"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-crest-1x.png",
@@ -7877,7 +7889,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "835f3ad36ab7d2f410a40266888450159a12eefac7546d16f3b0abdb46340eb2"
+      "sha256": "5d4221fc9e307ab75171931562ef2bff506299ede0566c1f502d2e1666ac9a5f"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-crest-3x.png",
@@ -7979,7 +7991,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "9ba37dbcf05451a2ffe16559218a9426f9aec5a7a3f5adf0e7ad73b5dc1d6f14"
+      "sha256": "4ed5d42a1f03c213f2a58e9eafe3ddb3bf0897e02ba45618d650379a454edbc4"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-veteran-1x.png",
@@ -8008,7 +8020,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "1ec4ab084527d89b3295cc46b8b1f93b36f30a9d5a756c2eabd3950a7b5aee32"
+      "sha256": "c1b6625cfbaf8493c48e59f73d89ce24eb6ef809dedc875f52f3332359db8bcd"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-boar-raider-elite-veteran-3x.png",
@@ -8037,7 +8049,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "d3a579ea1f5e4a4485f32b79faa7ea38741155cbb357a824312b8429d0a9b881"
+      "sha256": "876fae112fdc3edd9f974b635e0efd10ee4a7cd6a795f07d364387aa1421b3ea"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-veteran-1x.png",
@@ -8066,7 +8078,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "0ae264ddf2d68028f5808477f746287d1ca38682248b0243e58548816a144984"
+      "sha256": "75e169ea82364bf57aa33da66324705d81faecd374da676bb8477e8b7b71f9e9"
     },
     {
       "file": "out/work/bodies/strip-phoneUpright-gargoyle-hound-elite-veteran-3x.png",
@@ -8095,13 +8107,14 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "53c06a18224916c6441b9e310ca9d5d300c639bdfd05bbb230f224a151abc056"
+      "sha256": "5c5b21f60fa525ce462189de38732046a54f29bd1f816d61e8cbefad6aee2e91"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-off.png",
       "window": "phoneSideways",
       "width": 2556,
       "height": 1179,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -8144,13 +8157,14 @@
       },
       "elitesInView": [],
       "laid": null,
-      "sha256": "2c1d6bd9823d605020556bdf090a9374d7892f809ad693e990fb8522489c974f"
+      "sha256": "f2bd426c20ebb69e0fb36dc5a16b6f68029a472186ba75450e69699319e7844a"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-on.png",
       "window": "phoneSideways",
       "width": 2556,
       "height": 1179,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -8203,13 +8217,14 @@
         "orderBreaks": 1,
         "elites": 0
       },
-      "sha256": "e2a54e1c17ab82dc9e9cd1546e4852c66d93ba67ebc88a2a894d8a59d8886511"
+      "sha256": "2ba69434696730289390a0e166632456a26c4a5da457f640b9a5c1e67b719b8d"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-hook.png",
       "window": "phoneSideways",
       "width": 2556,
       "height": 1179,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -8262,13 +8277,14 @@
         "orderBreaks": 1,
         "elites": 0
       },
-      "sha256": "b1ce13e2a9fb5dc7ffabe15b4636d3320510523bffcdd7008a498c3b094cd012"
+      "sha256": "7292718569d4fe74bb95a515d35e7b6f12c5cd9476bf54223cdbf597e205701a"
     },
     {
       "file": "out/work/bodies/level-phoneSideways-bare.png",
       "window": "phoneSideways",
       "width": 2556,
       "height": 1179,
+      "capRow": "phone",
       "seed": 20261202,
       "clockS": 150,
       "tick": 9000,
@@ -8321,7 +8337,7 @@
         "orderBreaks": 1,
         "elites": 0
       },
-      "sha256": "d0a2af421845bd17eb9ca1dff1b2a37713a1538f5dac2cf2a29bb3e648413709"
+      "sha256": "970c05c866af50c746555a1a644f0f9f12f19c83c8915c3bbbff8fb385eb83d1"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-hook-1x.png",
@@ -8374,7 +8390,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "eb8e5e5bf49179675a4c0ac3e5c3c4e1e846779ca232b5ec32b33ae4f3dfc506"
+      "sha256": "88e65b2f631fa661a0462541e9390a2cf28b6669cbaac962e5be0e9e20adb184"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-hook-4x.png",
@@ -8427,7 +8443,7 @@
         "body-la1-boar-raider/recovery-2",
         "body-la1-boar-raider/recovery-3"
       ],
-      "sha256": "caef486866c3a36e2288ef80ea921d72669c86443e595d77365a80563e67d0aa"
+      "sha256": "c730f328721f960b46756b8555f137db468ef5ca3cd6997d6a0c7b3ae7c07946"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-snap-1x.png",
@@ -8460,7 +8476,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "c18c35e9b7b690f6d870d4ce9025c4431d7669b8a4097ab5385a01616391cb78"
+      "sha256": "9a4f977928f06a089a156bf9e9bfe8d937eb2dd27f6fb6ac4cd1afdbe346f265"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-snap-4x.png",
@@ -8493,7 +8509,7 @@
         "body-la1-boar-raider/strike-1",
         "body-la1-boar-raider/strike-1"
       ],
-      "sha256": "db4c89dacec21ce70730d0ead2fb73039aaf5c06bf700e6c445ec1d6b0c0ee0c"
+      "sha256": "fd7538af14569ac2eaca3f99b4b77b24a25532f21f0dd57bfcac1755ddd62116"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-walk-1x.png",
@@ -8526,7 +8542,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "bd322efb242f53528405e0160437211558dbca1fa07c9172b695c6b53b06b9a4"
+      "sha256": "7477360367e956a991fe09c350170df6efae6c10cf8f8705b4a1f8177612ac34"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-walk-4x.png",
@@ -8559,7 +8575,7 @@
         "body-la1-boar-raider/move-3",
         "body-la1-boar-raider/move-4"
       ],
-      "sha256": "33abc24a4f60ad66edaed783855c71a4c0d643efabcbc12fc5657b96d51cbc33"
+      "sha256": "17458385cc53787f2eb31936f8b1da73a74136ad11ccdac15461d64092906fd1"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-death-1x.png",
@@ -8588,7 +8604,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "9870cb480fd8042192c475314abea0bdcbf5c2107ff99b021f871fa14b35b474"
+      "sha256": "2e7b04d1b52b5a5607833e9202d523c6ef069e6af921dcd8cc9531f8b2fa7fb0"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-death-4x.png",
@@ -8617,7 +8633,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "cb5afb46cc977f44e6b4cf4f8eca5cdd10c99fa9a2ac2be4b7dbe624491f7578"
+      "sha256": "c395287e88a8bb6527091d90e02c07b0170666b19f8f6dec58169bec31446589"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-rest-1x.png",
@@ -8674,7 +8690,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "4246f61b4a5101050d13d8a6b6a4ff7edf787b973fe43db419544f34314ea247"
+      "sha256": "355ae41a86070f5c2e1ebbde40bfb0a85c59db785b3c5dcaba498a3e1364dbf0"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-rest-4x.png",
@@ -8731,7 +8747,7 @@
         "body-la1-boar-raider/death-2",
         "body-la1-boar-raider/death-3"
       ],
-      "sha256": "8b4d0d44f24ceff32177c9048e569f703ece9607ecfc29b8c3844ecb1bb70363"
+      "sha256": "35894af6dc009d1b62044a8b20990dcdb10e13aac5ea73bfba7aae0e02dc61c6"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-hook-1x.png",
@@ -8784,7 +8800,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "3ae112f4d2ccd20ac752d1ecf61cf3bfd9e1739c5c34c321dd89d3a630be031f"
+      "sha256": "3d56905315dc7e289f2dfc1d26209589da1e749bee0570e11ae105ce4097cd2a"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-hook-4x.png",
@@ -8837,7 +8853,7 @@
         "body-la1-gargoyle-hound/recovery-2",
         "body-la1-gargoyle-hound/recovery-3"
       ],
-      "sha256": "df7c8e1d2c4496b3345f4e7c6b474d96782c167863f376c80459dbb28c2af6a4"
+      "sha256": "615b37c56a7d6551d0d881e69acf9f4ff9acf8265784cfeee83886e2627565c1"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-snap-1x.png",
@@ -8870,7 +8886,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "784de02a4c4680670b395362e9a0e9abc855b6e7513ce922e08877065e492d3e"
+      "sha256": "7a790457ce1cce32a263b1c742024468cc114a2d2b0cd545aacd9f77cf9baae1"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-snap-4x.png",
@@ -8903,7 +8919,7 @@
         "body-la1-gargoyle-hound/strike-1",
         "body-la1-gargoyle-hound/strike-1"
       ],
-      "sha256": "38d1e0ef5f013b6f6c48ece6075c995d418413bfd0a94d40d359e7b75139d367"
+      "sha256": "2af4c6a0b40995be76045405aad60598249ad44a06cbc2456d6477804d70e133"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-walk-1x.png",
@@ -8936,7 +8952,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "20672cbaf1b6b11b25aca4b4b5c28886031b7287f3b17bbc00755000d9649e56"
+      "sha256": "6d818bfa6d2491255ce312320e23f0ff7b706fa39a5adb40f1363fd6734b3480"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-walk-4x.png",
@@ -8969,7 +8985,7 @@
         "body-la1-gargoyle-hound/move-3",
         "body-la1-gargoyle-hound/move-4"
       ],
-      "sha256": "56e2a6fc072d47325f7035a52cbe1a1f807a72f2c8a490532b879b715dab4609"
+      "sha256": "081bd943f606a6019d257f27451d067aaa527be5a5366d975df4fa8b9f3e8fcc"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-death-1x.png",
@@ -8998,7 +9014,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "c97ae97ad53ae9d62f1783498cb040898724535d62f6fd40fcf931fc7f7d3810"
+      "sha256": "70a1c10e5142f767d80332b5572a0ac945b6fd44703e83c067a25368965eb6a3"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-death-4x.png",
@@ -9027,7 +9043,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "dced288bb6ccc286140cf5681e0957b2782a81ad87a12d676d15a3256414f000"
+      "sha256": "f1f5a78568ed4d0e2be0060ee150b283314e6ddb5600ebc78b356bf9d76e3edb"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-rest-1x.png",
@@ -9084,7 +9100,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "ff77e5108a67236ead59d07438b9bf558bcfbc96698fac129b19896c6e2c96df"
+      "sha256": "8159677b76cf6fd574af6b1af778e7012e692239918825b02fe548e21c8484f2"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-rest-4x.png",
@@ -9141,7 +9157,7 @@
         "body-la1-gargoyle-hound/death-2",
         "body-la1-gargoyle-hound/death-3"
       ],
-      "sha256": "367f66d714ebe4835cd8d193a1d87923edd74dabcad6397182aeeadbdd357f67"
+      "sha256": "8ba3f76c3d0c519e865103a3de6f6187b39acfb58e0cbf29e9295397df601dec"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-hook-1x.png",
@@ -9211,7 +9227,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "224e7960433f368266c377e72c3df5a445142bf07479965d66a6db8a7fa83e27"
+      "sha256": "3a824c13bd06bceabb902e98372e17deb5a5bafec59ffe2f5f9520a66595935b"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-hook-3x.png",
@@ -9281,7 +9297,7 @@
         "body-la1-boar-raider-elite/nohead-recovery-3",
         "body-la1-boar-raider-elite/head-recovery-3"
       ],
-      "sha256": "a021b02b474b99d35c7952bcde81494c629bd6cb614a2a4defecd1aa9f5f621e"
+      "sha256": "069b5b3b5c5ffa18428e1fbf1c5d5c2079888d5065245175ed88e2d52b75cd59"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-snap-1x.png",
@@ -9315,7 +9331,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "78ebcd772957243238797205dbd7ef2143c0328d5f3b14733022616eee5a52ed"
+      "sha256": "de43e7fd7c2c0e52fa2fa1f333392c848ac4722b1a4f50bd046ca252ed6f9381"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-snap-3x.png",
@@ -9349,7 +9365,7 @@
         "body-la1-boar-raider-elite/nohead-strike-1",
         "body-la1-boar-raider-elite/head-strike-1"
       ],
-      "sha256": "61076fbaaf45d69dd818b17212c4b1d7ad063c6586e50f29e0a583b6e5568733"
+      "sha256": "eea86f7af5d7ce1a50798bd261d6dbd094d08c13b72945846582ac3c75cc2c07"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-walk-1x.png",
@@ -9396,7 +9412,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "73660ad7353c307b3b1dcd1c413d57bdf41c8aee70b7b34c5ca3fd9e1bafa1ac"
+      "sha256": "121b9aa5bd0e70ddf4d9ccd828b5f697a7ae9bde957360e1eaadf60b84f94448"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-walk-3x.png",
@@ -9443,7 +9459,7 @@
         "body-la1-boar-raider-elite/nohead-move-6",
         "body-la1-boar-raider-elite/head-move-6"
       ],
-      "sha256": "b8e6c3187bb4d8d81eda023e6c4eca3fd5cb37a9de798f2346c11c1583b7ed0a"
+      "sha256": "ff72038e98c76ec170eec14f0093ec139e703b31685f6d5c5e734da82e0ee36e"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-death-1x.png",
@@ -9495,7 +9511,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "bd3fb41192a38c6cba87a05fb06325a6184f5a06fd5bd040f64bb4eb0ba6bc4a"
+      "sha256": "fa9a7ad83852d295906f3b8372e8937cde573946bd358322cfff029211ea742a"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-death-3x.png",
@@ -9547,7 +9563,7 @@
         "body-la1-boar-raider-elite/death-4",
         "body-la1-boar-raider-elite/death-4"
       ],
-      "sha256": "5b502bf700222cb69134ffc487b4d54693894643fbd13750ba2dde20c6653be2"
+      "sha256": "c62bf69c94c8b18cbb02c2878d54702ba6a09da4eaa13f283bd910f89214a1c3"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-rest-1x.png",
@@ -9625,7 +9641,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "4a5156eb6967f7b5f82c4edceb210f80c0c0b18370216b8a83a1cf144116e30f"
+      "sha256": "b9de19ab733657ca15b3b4b0d805f11fe5c7963167e96eb4355933bc74c82c5d"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-rest-3x.png",
@@ -9703,7 +9719,7 @@
         "body-la1-boar-raider-elite/nohead-death-3",
         "body-la1-boar-raider-elite/head-death-3"
       ],
-      "sha256": "77be1691173ae919975e3d2da80ec4a55c2251ffade30ed40614cb5f579dfbdf"
+      "sha256": "9a0006b0c37d760fe4c3ee182eed5b2c62cd5fb6b8c4a88828a5a9127ec96479"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-crest-1x.png",
@@ -9805,7 +9821,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "74bda97aae47123b1430c2c38e7b861c5d6780b7ac780ec37c152a5925de6b7e"
+      "sha256": "6825a3805c3d7f489c16490c1e7a27a512c51e6852e4fb85ce38d6abe1c3d8c1"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-crest-3x.png",
@@ -9907,7 +9923,7 @@
         "body-la1-boar-raider-elite/head-strike-1",
         "body-la1-boar-raider-elite/strike-2"
       ],
-      "sha256": "3df58998debe29251f3a557c9a3d1b4c196106b2ded922cef6d0d531a270c154"
+      "sha256": "d9296186735d13eee2777d735f9401cbd8a50dcc2dcfb03ec237068dcd98bce6"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-hook-1x.png",
@@ -9977,7 +9993,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "7f03ed93aa0b031d24c928bb3961cb84991755f99f3693952a4e9013e82da0e0"
+      "sha256": "1d43280deccdb8f8dcede0dce84d3ec3402e25e17fabd141b627cf220ab99915"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-hook-3x.png",
@@ -10047,7 +10063,7 @@
         "body-la1-gargoyle-hound-elite/nohead-recovery-3",
         "body-la1-gargoyle-hound-elite/head-recovery-3"
       ],
-      "sha256": "a510376ec04b0b40919ae4f09c48362c21ff86f1b1b6f4f97094923f521778d1"
+      "sha256": "4fd18f25bb6181eeffd185e01f15086517b6b0102ffc20cf432b6ff45f3423b4"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-snap-1x.png",
@@ -10081,7 +10097,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "f8c9f7feabc70d6ae4f38344c91b970c312cffdb358cd650d5bdfdc26ab8e88f"
+      "sha256": "5a24c8d7ee6d409a7286a436e45d482a331715e34de3b5b6b4554fa60f1276c7"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-snap-3x.png",
@@ -10115,7 +10131,7 @@
         "body-la1-gargoyle-hound-elite/nohead-strike-1",
         "body-la1-gargoyle-hound-elite/head-strike-1"
       ],
-      "sha256": "731dd343ae8d91482968db0d829d46230382efc54aa681a53c6e9669db520474"
+      "sha256": "e319dc2c6d49dde7fb8e2cad24d2566fe5bba02826fabc62b46e41e0c370bb4d"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-walk-1x.png",
@@ -10162,7 +10178,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "ef10a2ea01b7e513189b518a8c381d028a5a4c216bccc4146f01f976645d039c"
+      "sha256": "b19a201e7d9504c58ced9f19e703a0d1b61160975034eccf7c391503e22b166a"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-walk-3x.png",
@@ -10209,7 +10225,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-6",
         "body-la1-gargoyle-hound-elite/head-move-6"
       ],
-      "sha256": "9dc59a8d4a886dd5d50e98801a401e72c6f73b74bb6d1744304933f04739b0c2"
+      "sha256": "6219006ae54ed6d9e2a598a575fcb8cd426f30ea816b56b00377d48823c02add"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-death-1x.png",
@@ -10261,7 +10277,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "5df147fcd0095c3f7461d0654e4c6fbf5652a9c9cbe2ec0555af173150e4e6d6"
+      "sha256": "aa5526a3c6ce690985693ea31f3e3a568536791d752099b1e585744b5f0b4bdd"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-death-3x.png",
@@ -10313,7 +10329,7 @@
         "body-la1-gargoyle-hound-elite/death-4",
         "body-la1-gargoyle-hound-elite/death-4"
       ],
-      "sha256": "700c502b8ccff05378c77b6bbd7aeeda682e7e7ac789544a3267aa3566314983"
+      "sha256": "0f4a0ce5d4aec8742a88c16de8de39b5f0329fd92c605aba3a6f19bf606f1a3d"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-rest-1x.png",
@@ -10391,7 +10407,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "0d3fe6e5e85521c2d2c429bd2ab79cf3c14c3336be16abd1ea5a0982cc56519d"
+      "sha256": "f31f5cd54dd38977c1a1f8752a381399c45101c7a9ee24fe125b9e70ea9d4c6e"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-rest-3x.png",
@@ -10469,7 +10485,7 @@
         "body-la1-gargoyle-hound-elite/nohead-death-3",
         "body-la1-gargoyle-hound-elite/head-death-3"
       ],
-      "sha256": "a42999bbabf3654dbe6fad77adfa2f0b3d8a9d962450b692e4b887498eb6c854"
+      "sha256": "4d684a23ef7dce186c74c913c103115e7ab470adc749f993ca48a0b9bbc338ea"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-crest-1x.png",
@@ -10571,7 +10587,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "835f3ad36ab7d2f410a40266888450159a12eefac7546d16f3b0abdb46340eb2"
+      "sha256": "5d4221fc9e307ab75171931562ef2bff506299ede0566c1f502d2e1666ac9a5f"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-crest-3x.png",
@@ -10673,7 +10689,7 @@
         "body-la1-gargoyle-hound-elite/head-strike-1",
         "body-la1-gargoyle-hound-elite/strike-2"
       ],
-      "sha256": "9ba37dbcf05451a2ffe16559218a9426f9aec5a7a3f5adf0e7ad73b5dc1d6f14"
+      "sha256": "4ed5d42a1f03c213f2a58e9eafe3ddb3bf0897e02ba45618d650379a454edbc4"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-veteran-1x.png",
@@ -10702,7 +10718,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "6a73bb67e0fa26266bd131bfabf26712f5c3b04d6bede91e0f23fac94bf9b5cf"
+      "sha256": "40e63218740dd50e6e7e9174ef6acb513e003f8caaad13e3dc0a0ce43261eacb"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-boar-raider-elite-veteran-3x.png",
@@ -10731,7 +10747,7 @@
         "body-la1-boar-raider-elite/nohead-move-2",
         "body-la1-boar-raider-elite/head-move-2"
       ],
-      "sha256": "a639d2bed641994f8438bb2f54b3bde79b8d0ed5f877e04bb106831ca5c99c2a"
+      "sha256": "e5be4c8718ac33d155e53933a9e7d7d4e089326214aec46e5667ff1c43b4e9d2"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-veteran-1x.png",
@@ -10760,7 +10776,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "7c18a2800f38f474e58a743bf3711b0225c233b8866df2a6e3e9b64aa40a4768"
+      "sha256": "7684a2197e5705f20c79d6853ec0c9cc8f3a15f7faade1e98509a71259c84170"
     },
     {
       "file": "out/work/bodies/strip-phoneSideways-gargoyle-hound-elite-veteran-3x.png",
@@ -10789,7 +10805,7 @@
         "body-la1-gargoyle-hound-elite/nohead-move-2",
         "body-la1-gargoyle-hound-elite/head-move-2"
       ],
-      "sha256": "c8c5c8f1026307f2b1e6748bd6822852e6dcd547d801a21296e1326cb20d4984"
+      "sha256": "b2b0e419bdfad9f11ec95c27001002163512250d1f037936a770546b11d25c77"
     }
   ]
 }
