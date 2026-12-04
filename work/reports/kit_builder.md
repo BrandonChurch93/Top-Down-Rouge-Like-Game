@@ -3,6 +3,14 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 26 HANDED IN: c3d54c58f309dad99fab7396e467beef9e363f0f (the whole run 1:21:55 to 1:56:55 PM MT, Dec 4, 2026; written 1:58 PM MT)
+
+- WHAT IT HOLDS: the hold's third word `over` (HOLDS run, over, menus; RIDE_OVER victory, defeat; the save notices `in_a_ride`, of a run); `asksOver(screen)` and the register's `over_screens` (nine screens); the packs' ledger 236a9d36 merged by its builder's word (handed in by it at 1:50 PM MT, its own whole run 985 files, 984 passed); over trial/t39 0592589f with KIT 25. No take, no picture, no bind, no size changed.
+- THE WHOLE RUN, ALONE, MEASURED (clean worktree /tmp/wt-26 of c3d54c58, node_modules a real copy, niced; nothing beside it on my machine but the waiting; announced to the lead at 1:20 PM MT): `npm run art`, `npm run kit`, `node src/app/doorways/picture-memory.mjs` each exit 0; `npm test` exit 1: 985 files, 984 passed, 1 failed; 14,689 tests passed, 5 failed, 56 skipped, 6 expected fail, 13 todo (1,976.26 s); the one red file is tests/bots/bar-view.test.ts, 5 of 17, the lead's known one of 12:31 PM MT, not mine; tsc inside npm test, and 0 by itself on the tree at 1:17 PM MT; `npm run build` exit 0, dist 3,649 files, 112,759,705 bytes.
+- MEASURED in that run: kit 203 parts on 197 pictures, 7 by code, 0 lacking, 202 files, 28,031,023 bytes; the ledger PASS, peak 274.4 MB of 300 (the base 123.8 MB, the kept bytes of the let-go files 12.1 MB, the pictures marked over 27.7 MB, LA1 110.8 MB; the menus 55 pictures, 28.2 MB). Decoded: run 101 files 72,542,788 B, over 35 files 27,691,176 B, menus 55 files 28,179,928 B.
+- STATED by the others, not measured by me: the loader lets `over` go and awaits it back in its own rev (the third screens' agent); the ride's asked list and the reading of `over_screens` are the screens' builder's; `asked` on the items' 54 rows is the sheets' builder's.
+- NOT DONE: nothing of the order. The pack under public/assets/ is the sheets' builder's to commit.
+
 ## KIT 26: the screens that ask `over`, and the ledger merged (1:13 to 1:19 PM MT, Dec 4, 2026; written 1:19 PM MT). NOT HANDED IN YET
 
 - THE FOUR YES: the loader's agent 1:14 PM MT (its side: heldIn by address, the bytes of what is let go kept, the word read from the row's `hold` alone); the packs' builder 1:16 PM MT, "THE WORD STANDS, four YES in"; the sheets' builder 1:17 PM MT (it does not pack before the hand-in mail).
