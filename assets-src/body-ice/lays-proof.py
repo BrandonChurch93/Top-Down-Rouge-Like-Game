@@ -329,7 +329,8 @@ def main():
         for group, these in laid.items():
             colw = colws[group]
             heads = P.beside([P.label(LAYS[lay], colour=S.TITLE, width=colw).crop((0, 0, colw, P.label(LAYS[lay], colour=S.TITLE, width=colw).height)) for lay in LAYS])
-            blocks[(window, group)] = P.under([heads, *these], gap=P.GAP // 2)
+            # the columns' heads stand right over the rows of four lays: in a block of test (a) after its first row (the mark alone, the free pack)
+            blocks[(window, group)] = P.under([heads, *these] if group == 'lays' else [these[0], heads, *these[1:]], gap=P.GAP // 2)
     M['pairs'], M['pairsLeastPx'], M['same'] = pairs, least, same
     print(f'MEASURED {pairs} pairs of stills set side by side (every two columns of a row): each two differ, the least by {least} px; {len(same)} pairs of columns are one picture and are NOT set side by side (their cell says so)')
     if any('Gargoyle Hounds' not in x['row'] for x in same):
