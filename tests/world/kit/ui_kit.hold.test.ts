@@ -15,11 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import * as KIT from '../../../pipeline/art/ui_kit.mjs';
-import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
-
-/** RED FIRST: the list the script does not hold yet (read by name, so that the red is the tests' and not the compiler's). */
-const RIDE_OVER = (KIT as unknown as { RIDE_OVER?: string[] }).RIDE_OVER ?? [];
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -130,9 +126,12 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
     // Every cross reference of the data is stood by, and the list names none the data does not hold.
     expect([...new Set(OVER_ROWS.flatMap((o) => (o.by !== undefined ? [o.by] : [])))].sort()).toEqual(run.cross_references.map((x) => x.id).sort());
     const held = holdsOf(ROOT, parts) as { holds: Map<string, string>; askedBy: Map<string, string[]>; faults: string[] };
-    /** What keeps a picture of a run: a going or standing ride's screen names it, or a row that says `in_a_ride`, or a control is built from it, or such a screen waits for it. */
+    /** What keeps a picture of a run: a going or standing ride's screen names it, or a row that says `in_a_ride` does in the moments it names, or a control is built from it, or such a screen waits for it. */
     const rides = new Set([...going, ...OVER_ROWS.filter((o) => o.in_a_ride !== undefined).map((o) => o.screen)]);
     const kept = new Set<string>();
+    for (const screen of going) for (const f of filesAsked(screen)) kept.add(f);
+    // (Of a row that says `in_a_ride`, only its named moments: its other moments stand before a ride, at the launch.)
+    for (const { screen, moments } of OVER_ROWS.filter((o) => o.in_a_ride !== undefined)) for (const f of filesAsked(screen, moments)) kept.add(f);
     for (const row of Object.values(parts)) if ((row.built_into ?? []).length > 0 || (row.awaited_by ?? []).some((s) => rides.has(s))) for (const f of [row.file, row.well_mask]) if (f) kept.add(f);
     const overScreens: [string, string[] | undefined][] = [...[...ENDED].map((s): [string, undefined] => [s, undefined]), ...OVER_ROWS.filter((o) => o.in_a_ride === undefined).map((o): [string, string[] | undefined] => [o.screen, o.moments])];
     expect(overScreens.length).toBeGreaterThan(ENDED.size);
@@ -144,7 +143,7 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
         const word = holdOfFile.get(f);
         // Never of the menus: the screen stands over a loaded land.
         expect([RUN, OVER], `${screen}: ${f}`).toContain(word);
-        const inARide = kept.has(f) || (held.askedBy.get(f) ?? []).some((s) => rides.has(s));
+        const inARide = kept.has(f);
         expect(word, `${screen}: ${f} (${inARide ? 'a ride that goes or stands still shows it' : 'no ride that goes or stands still shows it'})`).toBe(inARide ? RUN : OVER);
         if (word === OVER) over += 1;
       }
