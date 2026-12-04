@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 41 in work, third note: the landing's pass made ready; t36 not landed (Dec 3, 2026, 9:09 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 40 `9f12556b`; rev 41 is held for t36's landing by the lead's word of 8:26 PM MT.
+
+- MEASURED at 9:09 PM MT by `git ls-remote`: main is 55509eee still; none of t36's 18 revs is on it. No mail came to me since the lead's of 8:30 PM MT.
+- The store is as the second note left it (MEASURED by the script): 580 open rows of 871 ids, 19 new (O853 to O871), 6 closed.
+- Made ready and applied to nothing: the script that writes sections 2.2 and 2.4 anew at a landing (the table of the 18 merges in main's own order, the revs listed for t37, the branches against T36's main). Tried once with `trial/t36`'s tip standing in for main, into a scratch file outside the repo: it ran to its end (exit 0) and its 18 rows are the 18 revs of the list in the list's order. That proves the script, not the landing: the trial's tip is no ancestor of main and will not be.
+- NOT DONE: all of the landing (the fetch, the merges of main into both branches, the rows of the rides by path, the lead's count of the trial's whole run); the heads that moved after 8:30 PM MT are not fetched. No npm test: nothing but words is in work.
+
 ## OWED rev 41 in work, second note: BUILD-36B read, the owners' lines back laid; t36 not landed (Dec 3, 2026, 8:45 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 40 `9f12556b`. Rev 41 is held for t36's landing by the lead's word of 8:26 PM MT.
