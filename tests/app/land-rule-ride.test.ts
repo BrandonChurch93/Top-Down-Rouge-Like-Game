@@ -132,9 +132,13 @@ describe('the land\'s rule is told on a real ride, once (Screen 19, l.1026)', ()
     await one.saves.retry();
     expect(one.saves.account().first_ride.filter((key) => key === ruleKey(land))).toEqual([ruleKey(land)]);
     const later = await page(map);
-    expect(later.core.ui().lessonsSeen ?? []).toContain(ruleKey(land));
+    expect(later.saves.account().first_ride).toContain(ruleKey(land));
     const again = ride(later.core, land, level);
+    expect(later.core.ui().lessonsSeen ?? []).toContain(ruleKey(land));
     expect(again.met).not.toBeNull();
     expect(again.shown).toEqual([]);
+    // A page of a new store: the same ride is told the rule.
+    const other = await page(new Map<string, string>());
+    expect(ride(other.core, land, level).shown.length).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 });

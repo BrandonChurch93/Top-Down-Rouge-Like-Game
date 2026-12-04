@@ -11,12 +11,13 @@ import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunS
 import { redrawDim } from '../ui/binders/chest';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
+import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
-import { gotAwayOf } from '../ui/run-moments';
+import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
@@ -270,6 +271,8 @@ const GROUP = 'group_', FROM_PAUSE = '_from_pause';
 /** The screen of the lessons (src/ui/binders/teach_captions.ts) and the setting of the marks' palette (game-plan/GAME-PLAN-settings.md; SCREENS-run.md l.900). */
 const LESSONS = lessonScreens[0];
 const MARK_PALETTE = 'danger_mark_palette';
+/** The screen of the land's rule, told once (src/ui/binders/land_rules.ts). */
+const RULE_NOTICE = ruleScreens[0];
 /** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
 const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
 /** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
@@ -417,6 +420,33 @@ export function createCore(options: CoreOptions): Core {
     lessonBefore = lessonShown(state) ?? (due === null || over.length > 0 ? null : lessonBefore);
   }
 
+  /** Whether the notice of the land's rule has stood on this run: the flow answered its screen after a step. */
+  let ruleStood = false;
+  /**
+   * After a step: the land's rule, told once (game-plan/SCREENS-run.md, Screen 19, l.1026: "Shown once on the
+   * player's first meeting with that land's rule"). The meeting is the contract's event `landRuleMet`, gone after
+   * its step: its tick is kept for the notice (RunFacts.landRuleMetAt). A notice that stood and whose stay has
+   * run out was shown out, and its key goes where the lessons shown out go (keepLessons).
+   * PICK (l.1026 says once and names no place in the save, and nothing of a notice the run ended under or that
+   * another screen covered for its whole stay): the key is kept with the lessons' keys (the account's flags of
+   * the First Ride; src/ui/binders/land_rules.ts reads it there, ruleKey), and a notice never drawn, or cut
+   * short by the ride's end, is not marked and is told at the next ride's meeting, as a lesson is (lessonStep).
+   * A ride played back keeps no tick: its notice was told when it was ridden (setPlayback). To undo: this
+   * function and its one call.
+   */
+  function ruleStep(state: State, events: readonly SimEvent[]): void {
+    if (playback) return;
+    const met = ruleMetAt(events, state.meta.level.land, ui.landRuleMetAt ?? null);
+    ui.landRuleMetAt = met;
+    if (met === null) return;
+    if (runScreen(state, ui).id === RULE_NOTICE) ruleStood = true;
+    else if (ruleStood && state.run.end === null && ruleStayOver(state.clock.tick, met)) {
+      ruleStood = false;
+      keepLessons([ruleKey(state.meta.level.land)]);
+      ui.lessonsSeen = lessonsSeen();
+    }
+  }
+
   /** LR515 (i) and the cap rows of the data: no touch, computer; else by the family the window got. */
   function capRowOfWindow(): CapRowName {
     if (lay.family === 'computer') return 'computer';
@@ -491,6 +521,7 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
+    ruleStood = false;
     lessonBefore = lessonShown(sim.state);
     fixed = null;
     aside = false;
@@ -1213,6 +1244,7 @@ export function createCore(options: CoreOptions): Core {
     if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
+    if (sim !== null) ruleStep(state, report.events);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
