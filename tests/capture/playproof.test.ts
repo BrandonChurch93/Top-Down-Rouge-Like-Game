@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, ROUTES_ASKED, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, routesOf, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
@@ -78,6 +78,34 @@ describe('the windows, the inputs and the seam', () => {
     expect(firstLaunchInput(ipad!, ['controller'])).toBe('controller');
   });
 
+  it('rides ruling O2: the returning route in every pair, the first launch once a window by its own input', () => {
+    // kit/PROGRESS.md l.828: the return route's proofs "in the three windows with the three inputs are owed
+    // there"; the first launch "in each window at least". The gate rides the same (routesOf with nothing asked).
+    const specs = windowSpecs();
+    const rides = specs.flatMap((w) => INPUTS.map((input) => ({ window: w, input, routes: routesOf(input, [firstLaunchInput(w, INPUTS)]) })));
+    expect(rides.length).toBe(WINDOWS.length * INPUTS.length);
+    for (const r of rides) {
+      expect(r.routes[0], `${r.window.name}-${r.input}`).toBe('returning');
+      expect(r.routes.includes('first'), `${r.window.name}-${r.input}`).toBe(r.input === (r.window.touch ? 'touch' : 'keyboard'));
+      for (const route of r.routes) expect(Object.keys(SEAM.routes)).toContain(route);
+    }
+    for (const w of specs) expect(rides.filter((r) => r.window === w && r.routes.includes('first')).length, w.name).toBe(1);
+    expect(rides.flatMap((r) => r.routes).length).toBe(WINDOWS.length * INPUTS.length + WINDOWS.length);
+    // With every input named for the first launch (--first-launch all), both routes in every pair.
+    for (const input of INPUTS) expect(routesOf(input, INPUTS)).toEqual(ROUTES_ASKED.both);
+  });
+
+  it('rides otherwise only where --routes asks, by a name it knows', () => {
+    expect(Object.keys(ROUTES_ASKED).sort()).toEqual(['both', 'first', 'returning']);
+    for (const [asked, routes] of Object.entries(ROUTES_ASKED)) {
+      for (const input of INPUTS) expect(routesOf(input, [], asked)).toEqual(routes);
+      for (const route of routes) expect(Object.keys(SEAM.routes)).toContain(route);
+    }
+    expect(ROUTES_ASKED.both.slice().sort()).toEqual(Object.keys(SEAM.routes).sort());
+    expect(routesOf(INPUTS[0]!, [], null)).toEqual(['returning']);
+    expect(() => routesOf(INPUTS[0]!, [], 'neither')).toThrow(/--routes takes/);
+  });
+
   it('opens both routes of ruling O2 at a moment of Title and leads on to the Loadout', () => {
     expect(Object.keys(SEAM.routes).sort()).toEqual(['first', 'returning']);
     expect(SEAM.lead({ id: 'title', moment: SEAM.routes.first.moment })).not.toBe(SEAM.lead({ id: 'title', moment: SEAM.routes.returning.moment }));
@@ -119,11 +147,23 @@ describe('the focus of the keys and the controller, followed', () => {
   const box = (id: string, enabled = true) => ({ id, enabled });
   const cards = [box(SEAM.controls.card(0)), box(SEAM.controls.card(1)), box(SEAM.controls.card(2))];
 
+  /** The app's rule for a new moment of the same screen, asked of the app's own Focus: kept, or the first anew. */
+  const appKeepsThroughMoments = (): boolean => {
+    const app = new Focus();
+    const before = { id: hand, moment: null };
+    app.on(before, cards);
+    app.move(before, cards, 1);
+    expect(app.on(before, cards)).toBe(cards[1]!.id);
+    const after = app.on({ id: hand, moment: 'again' }, cards);
+    expect([cards[0]!.id, cards[1]!.id]).toContain(after);
+    return after === cards[1]!.id;
+  };
+
   it('stands where the app\'s own focus stands, move by move, while screens and controls change', () => {
     // The app's Focus and the proof's follower side by side over a walk drawn from the build's own random
     // stream: screens that come and go, controls that stop taking a press, moves both ways.
     const app = new Focus();
-    const proof = focusFollower();
+    const proof = focusFollower(undefined, { throughMoments: appKeepsThroughMoments() });
     const draw = new Stream(hashString('capture/focus'), 'capture/focus');
     const kinds = ['screen', 'controls', 'next', 'back'] as const;
     const ids = [...cards.map((c) => c.id), SEAM.controls.pause, 'a', 'b'];
@@ -157,6 +197,29 @@ describe('the focus of the keys and the controller, followed', () => {
     expect(proof.on(first, [box(SEAM.controls.pause)])).toBe(null);
   });
 
+  it('holds both rules for a new moment of the same screen: the first control anew, or the control kept', () => {
+    const before = { id: hand, moment: null };
+    const after = { id: hand, moment: 'again' };
+    const anew = focusFollower();
+    const kept = focusFollower(undefined, { throughMoments: true });
+    for (const proof of [anew, kept]) {
+      proof.move(before, cards);
+      expect(proof.on(before, cards)).toBe(cards[1]!.id);
+    }
+    expect(anew.on(after, cards)).toBe(cards[0]!.id);
+    expect(kept.on(after, cards)).toBe(cards[1]!.id);
+    // Kept only while it takes a press, and never across a new screen.
+    expect(kept.on({ id: hand, moment: 'third' }, [cards[0]!, box(cards[1]!.id, false), cards[2]!])).toBe(cards[0]!.id);
+    kept.move(after, cards);
+    expect(kept.on(after, cards)).toBe(cards[1]!.id);
+    expect(kept.on({ id: SEAM.screens.chest, moment: 'again' }, cards)).toBe(cards[0]!.id);
+    // The page's word brings either to it, and the rule goes on from there.
+    expect(kept.set(before, cards, cards[2]!.id)).toBe(true);
+    expect(kept.on(after, cards)).toBe(cards[2]!.id);
+    expect(anew.set(before, cards, cards[2]!.id)).toBe(true);
+    expect(anew.on(after, cards)).toBe(cards[0]!.id);
+  });
+
   it('is brought to the focus the page gave, where that is a control that takes a press', () => {
     const proof = focusFollower();
     const screen = { id: hand, moment: null };
@@ -164,6 +227,33 @@ describe('the focus of the keys and the controller, followed', () => {
     expect(proof.on(screen, cards)).toBe(cards[2]!.id);
     expect(proof.set(screen, cards, SEAM.controls.pause)).toBe(false);
     expect(proof.on(screen, cards)).toBe(cards[2]!.id);
+  });
+});
+
+describe('the proof\'s own press on a chest', () => {
+  const control = (id: string, enabled = true) => ({ id, x: 0, y: 0, width: 1, height: 1, enabled });
+  const { collect, chestSkip, revealContinue, notNow } = SEAM.controls;
+
+  it('is the Skip of a reveal that plays, before the Continue of a change at rest, and nothing else', () => {
+    expect(chestOwnPress([control(collect), control(chestSkip)])?.id).toBe(chestSkip);
+    expect(chestOwnPress([control(revealContinue)])?.id).toBe(revealContinue);
+    expect(chestOwnPress([control(revealContinue), control(chestSkip)])?.id).toBe(chestSkip);
+    // Neither to press: the rider waits a step.
+    expect(chestOwnPress([])).toBeNull();
+    expect(chestOwnPress([control(collect), control(notNow), control(SEAM.controls.card(0))])).toBeNull();
+  });
+
+  it('never presses a control that takes no press', () => {
+    expect(chestOwnPress([control(chestSkip, false)])).toBeNull();
+    expect(chestOwnPress([control(chestSkip, false), control(revealContinue)])?.id).toBe(revealContinue);
+    expect(chestOwnPress([control(chestSkip, false), control(revealContinue, false)])).toBeNull();
+  });
+
+  it('names the screens of a reveal apart from the chest, the run and the results', () => {
+    expect(SEAM.screens.reveals.length).toBeGreaterThan(0);
+    const others = [...SEAM.screens.run, SEAM.screens.hand, SEAM.screens.chest, SEAM.screens.pause, ...SEAM.screens.results];
+    for (const id of SEAM.screens.reveals) expect(others, id).not.toContain(id);
+    expect(new Set([chestSkip, revealContinue, collect, notNow]).size).toBe(4);
   });
 });
 
