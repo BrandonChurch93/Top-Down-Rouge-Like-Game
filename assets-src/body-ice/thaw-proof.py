@@ -62,7 +62,8 @@ ROWS = (
     ('five', 'code', 'move', "FIVE SIDE BY SIDE, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack)", False),
 )
 # proved and measured like every row, and not set on a sheet (a sheet is 3,000,000 bytes at the most): the five of the ice of code under Reduce Motion
-BIG = (('regular', 'built', 'move'), ('regular', 'built', 'calm'), ('regular', 'code', 'move'), ('elite', 'built', 'move'))
+# the rows set larger: the regular's alone (the elite is large enough at 100 percent, and a sheet is 3,000,000 bytes at the most)
+BIG = (('regular', 'built', 'move'), ('regular', 'built', 'calm'), ('regular', 'code', 'move'))
 
 
 def main():
@@ -157,8 +158,7 @@ def main():
             if fl != floor:
                 continue
             what = next((x[3] for x in ROWS if x[:3] == (body, mode, way)), "A REGULAR, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack): the foot's shards sink")
-            # every second still of the strip (a sheet is 3,000,000 bytes at the most); every still is on the sheets at 100 percent
-            cells = [P.captioned(P.big(p[t]), word(t)) for n, t in enumerate(ticks) if n < 2 or n % 2 == 1 or t == ticks[-1]]
+            cells = [P.captioned(P.big(p[t]), word(t)) for t in ticks]
             rows3.append(P.under([P.label(f"WIDE at {ZOOM}00 percent, nearest pixel, on the {floor} place of land 1's painted floor: {what}", size=18, colour=S.TITLE), P.beside(cells)], gap=4))
 
     cost = said['cost']
