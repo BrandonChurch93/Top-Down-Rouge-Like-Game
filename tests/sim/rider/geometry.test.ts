@@ -1,11 +1,15 @@
 // The touch tests of step 10 for the shapes that are no shot: a circle, a ring and a sector against the
 // rider's hurt circle. A sector's dir and halfAngle are radians, dir as Math.atan2(y, x) (the lead's ruling
 // of Dec 2, 2026, 6:34 PM MT). The sizes are the test's, made of rider_hurt_radius_L; none is a number of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { shapeBox } from '../../../src/sim/contract/index';
 import type { AnyShape, Shape } from '../../../src/sim/contract/index';
 import { boxTouchesRider, capsuleTouchesRider, distSqPointSegment, shapeTouchesRider } from '../../../src/sim/rider/geometry';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const R = settingNumber('rider_hurt_radius_L');
 const touches = (shape: AnyShape, x: number, y: number) => shapeTouchesRider(shape, { x, y }, { x, y }, R);

@@ -1,0 +1,126 @@
+// The outline pair and a pinhole of a painted key (assets-src/<part>/derive.py; LR323; game-plan/BALANCE-feel.md
+// l.214, the dark edge: "do not fill background bracketed by foreground within two pixels of clearance at the
+// reference scale"). A closed hole of the key's contour that lies wholly within that clearance is no gap an eye
+// sees at the game's size; the pair's two inner strips laid round it stood as a pale ring larger than the hole
+// (in the Gargoyle Hound's mouth in most of its keys, behind the elite's horns in `hit-1` and `death-1`: O421 of
+// work/OWED.md). No pair is laid round such a hole.
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { readPng } from './png';
+
+const ROOT = join(__dirname, '..', '..', '..');
+const BODIES = ['body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite'] as const;
+const lines = (JSON.parse(readFileSync(join(ROOT, 'src/world/bodies/plan-lines.json'), 'utf8')) as { values: Record<string, { value: number }> }).values;
+/** The four ways derive.py looks for a narrow gap: along the row, the column and both diagonals, with the length of a step. */
+const WAYS: [number, number, number][] = [[1, 0, 1], [0, 1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2]];
+
+interface Hole { pixels: number[] }
+
+/** The closed holes of the contour (ground that no way of ground joins to the canvas's rim, by its four neighbours), each with its pixels. */
+function closedHoles(paint: Uint8Array, width: number, height: number): Hole[] {
+  const seen = new Uint8Array(paint.length);
+  const flood = (start: number): { pixels: number[]; open: boolean } => {
+    const pixels: number[] = [start];
+    let open = false;
+    seen[start] = 1;
+    for (let i = 0; i < pixels.length; i++) {
+      const p = pixels[i]!;
+      const x = p % width;
+      const y = (p - x) / width;
+      if (x === 0 || y === 0 || x === width - 1 || y === height - 1) open = true;
+      for (const q of [x > 0 ? p - 1 : -1, x < width - 1 ? p + 1 : -1, y > 0 ? p - width : -1, y < height - 1 ? p + width : -1]) {
+        if (q >= 0 && !paint[q] && !seen[q]) { seen[q] = 1; pixels.push(q); }
+      }
+    }
+    return { pixels, open };
+  };
+  const holes: Hole[] = [];
+  for (let p = 0; p < paint.length; p++) {
+    if (paint[p] || seen[p]) continue;
+    const piece = flood(p);
+    if (!piece.open) holes.push({ pixels: piece.pixels });
+  }
+  return holes;
+}
+
+/** Whether the pixel of ground lies in a stretch of ground closed by paint at both ends and no longer than the clearance, some way. */
+function bracketed(paint: Uint8Array, width: number, height: number, p: number, clearance: number): boolean {
+  const x = p % width;
+  const y = (p - x) / width;
+  for (const [dx, dy, step] of WAYS) {
+    let run = 1;
+    let closed = true;
+    for (const side of [1, -1]) {
+      let xx = x + side * dx;
+      let yy = y + side * dy;
+      while (xx >= 0 && yy >= 0 && xx < width && yy < height && !paint[yy * width + xx]) { run++; xx += side * dx; yy += side * dy; }
+      if (!(xx >= 0 && yy >= 0 && xx < width && yy < height)) closed = false;
+    }
+    if (closed && run * step <= clearance + 1e-9) return true;
+  }
+  return false;
+}
+
+describe.each(BODIES)('%s: the outline pair and the pinholes of its keys', (partName) => {
+  const dir = join(ROOT, 'assets-src', partName);
+  const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; L: number } };
+  const pxPerL = part.size.px / part.size.L;
+  const level = (lines['edge_contour_alpha_pct']!.value / 100) * 255;
+  const clearance = lines['edge_dark_L']!.value * pxPerL;
+  // how far into the paint the pair reaches from a contour: the dark edge's inner strip and the ivory, and a pixel of softness
+  const reach = (lines['edge_dark_inside_L']!.value + lines['edge_ivory_L']!.value) * pxPerL + 1;
+
+  it('lays no pair round a closed hole that lies wholly within the clearance (BALANCE-feel.md l.214)', () => {
+    const keys = readdirSync(join(dir, 'keys')).filter((n) => n.endsWith('.png')).sort();
+    let pinholes = 0;
+    let looked = 0;
+    const ringed: string[] = [];
+    for (const file of keys) {
+      const key = readPng(join(dir, 'keys', file));
+      const { width, height } = key;
+      const paint = new Uint8Array(width * height);
+      for (let p = 0; p < paint.length; p++) paint[p] = key.rgba[p * 4 + 3]! >= level ? 1 : 0;
+      const pins = closedHoles(paint, width, height).filter((h) => h.pixels.every((p) => bracketed(paint, width, height, p, clearance)));
+      if (pins.length === 0) continue;
+      pinholes += pins.length;
+      const edge = readPng(join(dir, 'edge', file));
+      const isPin = new Uint8Array(paint.length);
+      for (const h of pins) for (const p of h.pixels) isPin[p] = 1;
+      const r = Math.ceil(reach);
+      let ring = 0;
+      for (const h of pins) {
+        const near = new Set<number>();
+        for (const p of h.pixels) {
+          // the hole itself is never filled
+          if (edge.rgba[p * 4 + 3]! > 0) ring++;
+          const x = p % width;
+          const y = (p - x) / width;
+          for (let yy = Math.max(0, y - r); yy <= Math.min(height - 1, y + r); yy++) {
+            for (let xx = Math.max(0, x - r); xx <= Math.min(width - 1, x + r); xx++) {
+              if (paint[yy * width + xx] && Math.hypot(xx - x, yy - y) <= reach) near.add(yy * width + xx);
+            }
+          }
+        }
+        for (const p of near) {
+          // paint within the pair's reach of the pinhole, and out of its reach from every other ground: no pair there
+          const x = p % width;
+          const y = (p - x) / width;
+          let other = false;
+          for (let yy = Math.max(0, y - r); yy <= Math.min(height - 1, y + r) && !other; yy++) {
+            for (let xx = Math.max(0, x - r); xx <= Math.min(width - 1, x + r); xx++) {
+              const q = yy * width + xx;
+              if (!paint[q] && !isPin[q] && Math.hypot(xx - x, yy - y) <= reach) { other = true; break; }
+            }
+          }
+          if (other) continue;
+          looked++;
+          if (edge.rgba[p * 4 + 3]! > 0) ring++;
+        }
+      }
+      if (ring > 0) ringed.push(`${file.slice(0, -4)}: ${ring} px`);
+    }
+    // the measure is told when it fails: which keys wear a ring, and how many pixels of it
+    expect(ringed, `${pinholes} pinholes, ${looked} pixels of paint round them looked at`).toEqual([]);
+  }, 120_000);
+});

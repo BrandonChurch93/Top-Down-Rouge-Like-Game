@@ -16,6 +16,14 @@ import { createFakeGame } from './fake/game';
 import type { FakeGame, FakeWindow } from './fake/game';
 import { buildChestModules } from './fake/modules';
 
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests ride the real loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for such a test, none on the
+ * runner's own limit).
+ */
+const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
+
 const ROOT = join(import.meta.dirname, '..', '..');
 const data = buildData();
 /** The seed of the rides here: any whole number, no number of the game. */

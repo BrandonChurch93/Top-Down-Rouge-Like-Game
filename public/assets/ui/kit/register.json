@@ -33,6 +33,7 @@
     "assets-src/ui-kit/original/node.open.webp": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+    "assets-src/ui-kit/original/picked/Rouge lite Game - Round 3 UI9-4 - Clean - 1254x1254.png": "eef13a28b15d9b16f5beec65d7c7a641b27af3ab3d2a24e25f9341f37c19cc34",
     "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
     "assets-src/ui-kit/original/pips.square_empty.webp": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
     "assets-src/ui-kit/original/pips.square_filled.webp": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
@@ -176,6 +177,7 @@
     "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
     "assets-src/ui-kit/original/stepper.plate.plate.webp": "aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93",
+    "assets-src/ui-kit/original/takes/app_icon_t1.png": "60b53da08592fa4e320a5dedd572aedb34b0aefc27feea8f98234ad9c6234cf2",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
     "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
     "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
@@ -200,6 +202,25 @@
     }
   },
   "parts": {
+    "app.icon": {
+      "file": "icon/icon-any-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 512
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "the app's icon, game-plan/LEAD-RULINGS.md l.216 (LR159); the list: game-plan/SCREENS-menus.md l.428: the master made by assets-src/ui-kit/icon/make.py, cut to this size",
+      "take": "original/takes/app_icon_t1.png",
+      "from": "assets-src/ui-kit/original/takes/app_icon_t1.png",
+      "hold": "menus"
+    },
     "art.defeat.knight": {
       "file": "kit/art.defeat.knight.png",
       "size": [
@@ -4388,13 +4409,6 @@
       ],
       "middle": "own",
       "status": "fault",
-      "band_pt": [
-        1.44,
-        1.44,
-        1.44,
-        1.44
-      ],
-      "band_from": "record",
       "from": "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp",
       "asked_by": [
         "victory",
@@ -5357,14 +5371,5 @@
       "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
     }
   },
-  "lacking": [
-    {
-      "name": "references/kit/parts/redraw/seal.seal.png",
-      "what": "icon",
-      "screens": [
-        "main_menu"
-      ],
-      "why": "the slicing record holds no row of this name"
-    }
-  ]
+  "lacking": []
 }

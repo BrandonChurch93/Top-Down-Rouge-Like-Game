@@ -1,13 +1,17 @@
 // S2 of work/PHASE-1-MAP.md: healing and regeneration, ruling O11 (death is decided by the hit; a rider at
 // zero health or under takes no healing and no regeneration), the death moment and the revive prompt
 // (exact-rules G1, G2). No expected number is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, Fixture, InputEvent, Modules, RunStart } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { body, hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 /** A field that only notes how the run was ended. */
 function spyField(): { module: ReturnType<typeof stubModules>['field']; routes: EndRoute[] } {

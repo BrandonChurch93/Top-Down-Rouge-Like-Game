@@ -139,19 +139,21 @@ describe('the blight line\'s puff and its spread', () => {
   const puffR = settingNumbers('mutation_blight_plague_hide')[1]!, spreadR = settingNumbers('mutation_blight_blightborn')[1]!;
   const puff = item({ look: MUTATION_BLIGHT, shape: 'circle', id: 4, x: 1, y: 1, x2: 1, y2: 1, size: puffR, stateSince: 300, until: 300, t: 1 });
   const spread = item({ look: MUTATION_BLIGHT, shape: 'circle', id: 5, x: 4, y: 2, x2: 1, y2: 1, size: spreadR, stateSince: 300, until: 300, t: 1 });
-  it('throw the Censer\'s smoke out to the rules\' radius in the blight\'s green, never past it, thinning to nothing', () => {
-    const smoke = book(`${CENSER_PART}/smoke`)!;
+  it('throw the Censer\'s curls out to the rules\' radius in the blight\'s green, never past it, thinning to nothing: one picture, paint, no closed rim and no added light (BUILD-37 4, the lead, Dec 3, 2026, 11:13 PM MT)', () => {
+    const smoke = book(`${CENSER_PART}/curls`)!;
+    expect(book(`${CENSER_PART}/smoke`)).toBeNull();
     let before = 0, lit = Infinity;
     for (let now = 300; now < 300 + LIFE; now++) {
       const laid = run(by(MUTATION_BLIGHT), { ...puff, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now);
-      expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/smoke`, `${CENSER_PART}/smoke`]);
-      expect(laid.map((p) => p.add)).toEqual([false, true]);
+      expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/curls`]);
+      expect(laid.map((p) => p.add)).toEqual([false]);
       for (const p of laid) { expect(p.tint).toBe(PUFF.tint); expect([p.x, p.y]).toEqual([1, 1]); }
-      // the smoke's rim lies at the part's radius from its anchor: laid, at this radius of the game
+      // the farthest curl ends at the part's radius from its anchor: laid, at this radius of the game
       const rim = R * (laid[0]!.sx / smoke.wL);
       expect(rim).toBeGreaterThan(before);
       expect(rim).toBeLessThanOrEqual(puffR + 1e-9);
       expect(laid[0]!.alpha).toBeLessThan(lit);
+      expect(laid[0]!.alpha).toBeLessThanOrEqual(1);
       before = rim; lit = laid[0]!.alpha;
     }
     expect(run(by(MUTATION_BLIGHT), puff, 300)[0]!.sx / smoke.wL).toBeCloseTo((puffR / R) * PUFF.from, 12);
@@ -159,13 +161,13 @@ describe('the blight line\'s puff and its spread', () => {
   });
   it('at a death, not at the knight, lay the Blight Curse\'s strike in the middle too, no larger than the pack holds it', () => {
     const laid = run(by(MUTATION_BLIGHT), spread, 302);
-    expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/smoke`, `${CENSER_PART}/smoke`, `${CURSE_PART}/strike`, `${CURSE_PART}/strike`]);
+    expect(laid.map((p) => p.frame)).toEqual([`${CENSER_PART}/curls`, `${CURSE_PART}/strike`, `${CURSE_PART}/strike`]);
     const strike = book(`${CURSE_PART}/strike`)!;
-    for (const p of laid.slice(2)) { expect([p.x, p.y]).toEqual([4, 2]); expect(p.sx).toBeLessThanOrEqual(strike.wL * PUFF.most + 1e-12); expect(p.sx).toBeLessThanOrEqual(2 * spreadR); }
-    expect(run(by(MUTATION_BLIGHT), puff, 302)).toHaveLength(2);
+    for (const p of laid.slice(1)) { expect([p.x, p.y]).toEqual([4, 2]); expect(p.sx).toBeLessThanOrEqual(strike.wL * PUFF.most + 1e-12); expect(p.sx).toBeLessThanOrEqual(2 * spreadR); }
+    expect(run(by(MUTATION_BLIGHT), puff, 302)).toHaveLength(1);
     // the knight rides on while his puff is listed on where it lay: it is still his own
-    expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 0.9 } as WorldItem, 302)).toHaveLength(2);
-    expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 1.1 } as WorldItem, 302)).toHaveLength(4);
+    expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 0.9 } as WorldItem, 302)).toHaveLength(1);
+    expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 1.1 } as WorldItem, 302)).toHaveLength(3);
   });
   it('answer a circle alone and are dimmed by the brightness', () => {
     expect(run(by(MUTATION_BLIGHT), { ...puff, shape: 'box' } as WorldItem, 300)).toEqual([]);
