@@ -1,5 +1,57 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS LAND 2 (BUILD-48: the three giants of Blackwood Weald prepared up to the take; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:15 AM MT of Dec 4 (1,723 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 1fb8e6738d48850e30cefc91837827d099248794; this report is the commit after it and changes no other file. NO PICTURE MODEL IS CALLED and no take is made: land 2 is outside the look sample. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's order of 6:12 AM MT (the manager's BUILD-48, STATED: I hold the lead's quote of it, not its file): the giants of lands 2 to 8, each prepared up to the take, its recipe, its prompts and its input cuts written and checked; with each the gait its card names and the opening pose the plan still owes (`game-plan/ENEMIES-bosses.md` l.616, "to be drawn"); land 2 first, one land whole before the next, a short table after each land.
+
+### What this rev holds
+
+- `src/world/bodies/big/dev/prepare.py`: the one script of all the prepared giants. It cuts the parent regular off its approved sheet (read as a git blob, checked against HEAD; the one island of paint at a seed point, by the sheet's own alpha, no colour changed), lays the cut on white as the picture a take is passed, and writes the prompts, the plan of the takes and the recipe. It refuses a quote that does not stand on the plan's line it is cited from, a count that is not the card's, a key named twice, a model that is not one of the four. It calls no picture model.
+- Three folders, each with `make-prompts.py` (what is the giant's own), `passed-in/` (the cut and the crop), `original/prompts.json` (every prompt whole), `prepared.json` (the plan), `RECIPE.md`: `assets-src/body-la2-giant-briar-thrall/`, `-dire-wolf/`, `-barkskin-treant/`.
+- `tests/world/bodies/big/prepared.test.ts` (6 tests, limit a named 60,000 ms each): every folder with a `prepared.json` is a giant of `parts/PARTS.json` still a stand-in, in the folder of its id; every quote stands on its cited line; the cuts are the bytes, the sha256 and the size the plan names and no made picture stands in the folder; each sheet's prompt asks for exactly its keys and the reference pose, numbered once each, with the bans of every sheet, and each take names one of the four models; the gait is the card's, the rest's pace is Walk or the card's gait if that is slower, with a sheet of keys for each pace; the opening pose is named by the card's own line; the recipe holds every prompt whole.
+
+### The table (the lead's order)
+
+| Giant (id) | Parent, cut | Card | The card's gait | In a rest | The opening pose | Takes prepared | Keys |
+|---|---|---|---|---|---|---|---|
+| Giant Briar Thrall (`enemy_la2_giant_briar_thrall`) | EN12-1, 438x408 | `LA2-blackwood-weald.md` l.184 to l.192 | Walk (l.186 "jerky Walk, narrow hips and elbows bigger than knees") | Walk | l.188 "Opening, both wrists hang below belt, sockets down; ribs pull inward and leaf apron stirs": opening-1, opening-2 | 13 (the look and 12 sheets) | 37 |
+| Giant Dire Wolf (`enemy_la2_giant_dire_wolf`) | EN12-2, 513x303 | l.194 to l.201 | Run (l.196 "wide Run arcs with head held low") | Walk: three keys of a walk of its own, `pace-` | l.198 "Opening, hindquarters sit and forepaws spread, ears splay and eyes lower; pale ribs pump": opening-1, opening-2 | 17 (the look and 16 sheets, four figures a sheet at most) | 42 |
+| Giant Barkskin Treant (`enemy_la2_giant_barkskin_treant`) | EN12-3, 536x459 | l.203 to l.210 | Slow (l.205 "Slow shuffling square steps") | Slow (never faster than its card's gait) | l.207 "Opening, leans over planted slab, eyes low; warm sap breathes in the seams": opening-1, opening-2 | 13 (the look and 12 sheets) | 37 |
+
+- The approved sheet of all three: `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png`, git blob 8a322b0fde5655a6f93283589fc8b47ffbbf6eb4. The Keep's idea each opening dresses: `game-plan/ENEMIES-bosses.md` l.618 (the Thrall), l.619 (the Wolf), l.621 (the Treant).
+- The order of the takes of each: the look first (one figure, 1:1, passed the parent's crop, the approved sheet and the approved giant of EN3's crop), which goes to Brandon before a sheet is asked for; then one 16:9 sheet a clip, passed the kept look and the approved sheet, the look asked again as figure 1 so that a script brings every sheet to one scale. Model named in every call: `gpt_image_2_6_flare`.
+
+### MEASURED
+
+- The three scripts run twice: 18 files, the same bytes both times.
+- The three cuts looked at on grey: each is its one figure whole, no neighbour's paint in it.
+- `tests/world/bodies/big` with `tests/no-clock.test.ts` on the tree of 1fb8e673: 9 files, 115 passed; tsc exit 0. `tools/marks.mjs`: PASS, 391 pictures read, all named by a row (the cuts are no made pictures and stand under `passed-in/`, which it does not read; no row of ASSETS.md is added: the table Pictures is of generated pictures kept).
+- RED CONTROLS of `prepared.test.ts`, each by a hand's edit then restored (the folders the same bytes after): a quote cited one line off; the Wolf resting at Run; a cut one byte longer; a sheet asking for a figure more; a pose dropped from a sheet's list; a take naming `seedream_5`; a picture standing made under `original/`: red each, 7 of 7 (my first try of the fourth changed no byte and stayed green; made again, red). Whole again: 6 of 6 green.
+- The whole `npm test` on 1fb8e673, ALONE in the main clone (beside it on my machine: reading and writing of text files, two mails, and at 6:52 AM MT one run of the three land-2 scripts, a second in all, which cut one approved picture): 6:50 to 7:14 AM MT, exit 0, 867 files passed of 867, 12,877 tests passed, 6 expected fail, 51 skipped, 9 todo; `tests/world/kit/ui_kit.icon.test.ts` green in it (4,083 ms); `prepared.test.ts` 6 tests, 47 ms. 1fb8e673 stands on aac5fa62 (main 94be93b7 merged in; main has not moved since).
+
+### PICKS (each in the recipes with its line)
+
+- Whole painted keys, moved by squash and tilt by code, as the Keep's three stand today; the parts each card names as "Painted apart" (l.187, l.197, l.206) are NOT prepared as layers: that is the fallback's question and waits on the same answer.
+- The opening as two keys (the breath in, the breath out) where the Keep's giant has one and breathes by code: the card's l.5 asks that no hold stand frozen.
+- The strike of each inherited move on three keys, by `game-plan/ENEMIES-behaviours.md` l.106 and l.108, l.155 and l.157, l.193 and l.195.
+- The Wolf: a walk of three keys beside its run (the lead's rule gives it Walk in a rest; its card names no walk); four figures a sheet at most, since it is long.
+
+### Takes
+
+- None in this rev and none for land 2. Giant 24, Ogre 30 (his Charge strike 11 of 12), Captain 15; none outside the sample. Prepared, not made: 43 takes for land 2 if each holds at the first try.
+- FALLBACK: open, nothing built on it.
+
+### NOT DONE
+
+- Every take of land 2; the keys; `part.json`; the looks' approval by Brandon. Nothing of these three is in a pack or in the game.
+- The layers the cards name as painted apart. UNKNOWN until a look exists: its size on its sheet, so the scale of its keys.
+- Lands 3 to 8: land 3 is written (three scripts), not run and in no rev.
+- The Captain's veteran ring; the stills on a landed main (the block below).
+
 ## Dec 4, 2026, GIANTS MARK (the kept test of the health mark over the three bodies; the seam of the bodies' tint rev; the table of each tell and strike key against the one top; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 6:46 AM MT of Dec 4 (1694 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 9cb6bb06 (the merge of main 94be93b7 into 8c6d2dac, which stands on the seam 24f5b708 over 59e1a66d); this report is the commit after it and changes no other file. No take: nothing here calls a picture model. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
