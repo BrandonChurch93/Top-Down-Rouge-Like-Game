@@ -9,3 +9,8 @@ export const LOOP_MS = 240_000;
 export const PACK_MS = 60_000;
 /** A test that rides a whole level through the real loop twice: the rider's ride, and the app's own play of it. */
 export const TWO_RIDES_MS = 480_000;
+/**
+ * A test that rides a lord's level through the real loop twice, by the rider kept alive to the lord's fight and
+ * by the app's own play of it: three fights, the longest ride a test of the riders holds.
+ */
+export const TWO_LORD_RIDES_MS = 1_200_000;
