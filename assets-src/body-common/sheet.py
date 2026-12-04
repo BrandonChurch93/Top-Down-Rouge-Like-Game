@@ -72,8 +72,8 @@ def tree():
     def git(*a):
         return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     sha = git('rev-parse', 'HEAD')
-    # a picture of proof/ is what these scripts write: it is no edit of the code that draws
-    dirty = [l for l in git('status', '--porcelain', '--', 'src', 'assets-src').splitlines() if not l.rstrip('"').endswith(('.jpg', '.png'))]
+    # what lies in a proof/ folder is what these scripts write (sheets, stills, the run's facts): it is no edit of the code that draws
+    dirty = [l for l in git('status', '--porcelain', '--', 'src', 'assets-src').splitlines() if '/proof/' not in l]
     words = f'TREE: {sha}' + (f', with {len(dirty)} uncommitted file(s) of src/ or assets-src/' if dirty else ', no uncommitted file of src/ or assets-src/')
     note = os.environ.get('DUSK_PROOF_TREE')
     return words + (f' ({note})' if note else '')

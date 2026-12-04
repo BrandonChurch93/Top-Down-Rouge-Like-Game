@@ -45,6 +45,8 @@ FX_BOX = (640, 400, 1000, 660)
 # The crop about the dying body, in L: wide enough for the burst at its last moment.
 CROP_L = 3.0
 ORDER = [(1, 'off'), (1, 'on'), (2, 'on'), (3, 'on')]
+# The proof's own measure, no number of the game: an island under a twentieth of the body's square is a speck.
+SPECK = 20
 
 
 def module(folder):
@@ -80,19 +82,35 @@ def block(tiles):
 
 
 def drawn_place(off, on, half, reach, what):
-    """The body's paint read back from the drawn picture: the box of what differs between the painter off and on at
-    one tick. The place the dev page said lies at (half, half + half/3) of the tile; the script stops when nothing
-    differs within `reach` px of it. Returns the words of the measure."""
+    """The body's place read back from the drawn picture: of what differs between the painter off and on at one
+    tick (every painted body in the tile differs), the island that lies at the place the dev page said. That
+    place lies at (half, half + half/3) of the tile; the script stops when no island reaches within `reach` px of
+    it (the body's drawn length). Returns the words of the measure."""
+    from scipy import ndimage
     d = np.abs(np.asarray(off, dtype=np.int16) - np.asarray(on, dtype=np.int16)).max(axis=2) > differ.SEEN
-    ys, xs = np.where(d)
+    lab, n = ndimage.label(ndimage.binary_dilation(d, iterations=2))   # a gap of a few px does not part one body's paint
     px, py = half, half + half / 3
-    if len(xs) == 0 or (np.hypot(xs - px, ys - py) <= reach).sum() == 0:
-        sys.exit(f'STOPPED, no sheet written: {what}: nothing drawn differs between the painter off and on within {reach:.0f} px of the place the page said')
-    near = np.hypot(xs - px, ys - py) <= 2 * reach   # the body and its shadow, not a far body that moved between two pictures
-    bx, by = xs[near], ys[near]
+    ys, xs = np.where(d)
+    if len(xs) == 0:
+        sys.exit(f'STOPPED, no sheet written: {what}: nothing drawn differs between the painter off and on')
+    far = np.hypot(xs - px, ys - py)
+    if far.min() > reach:
+        sys.exit(f'STOPPED, no sheet written: {what}: nothing drawn differs between the painter off and on within {reach:.0f} px of the place the page said (the nearest is {far.min():.0f} px off)')
+    ids = lab[ys, xs]
+    # a dash of a ring is an island too, and a neighbour may reach near: of the islands within reach that are no speck
+    # (a twentieth of the body's square or more), the one whose middle of mass lies nearest the body's middle
+    cx, cy = px, py - reach / 2
+    near = [i for i in np.unique(ids[far <= reach]) if (ids == i).sum() >= reach * reach / SPECK]
+    if not near:
+        sys.exit(f'STOPPED, no sheet written: {what}: only specks differ between the painter off and on within {reach:.0f} px of the place the page said')
+    best = min(near, key=lambda i: float(np.hypot(xs[ids == i].mean() - cx, ys[ids == i].mean() - cy)))
+    own = ids == best
+    begins = far[own].min()
+    bx, by = xs[own], ys[own]
     w, h = int(bx.max() - bx.min() + 1), int(by.max() - by.min() + 1)
     mx, my = (bx.max() + bx.min()) / 2 - px, (by.max() + by.min()) / 2 - py
-    said = f"a box of {w}x{h} px whose middle lies {mx:+.0f}, {my:+.0f} px from the place the dev page said the body's feet were handed"
+    said = (f"in {n} islands; the island nearest the body's middle, within the body's drawn length of the place the dev page said the body's feet were handed, begins {begins:.0f} px from that place and is a box of {w}x{h} px "
+            f"whose middle lies {mx:+.0f}, {my:+.0f} px from that place (the body's drawn length here is {reach:.0f} px)")
     print(f'MEASURED {what}: what differs between the painter off and on at one tick (more than {differ.SEEN} of 255): {said}')
     return said
 
@@ -151,7 +169,7 @@ def main():
             f"ROWS of columns 1 to 5, top to bottom: at 100 percent of the {shown} window ({S.scale(stills)}); the same pixels at {ZOOM * 100} percent (nearest pixel).",
             f"THE APPROVED FIGURE is cut to its paint and scaled so that its painted {side}, from its outermost painted pixel to its outermost, is the plan's {size_l} L in this window "
             f"({size_l * k:.1f} px): MEASURED on the figure as it lies here {fig_px} px.",
-            f"THE PLACE, read back from the drawn picture: what differs between columns 1 and 2 (more than {differ.SEEN} of 255 on a channel) is {said}.",
+            f"THE PLACE, read back from the drawn picture: what differs between columns 1 and 2 (more than {differ.SEEN} of 255 on a channel; every painted body in the tile differs) lies {said}.",
         ])
         fname = f'Dusk Knight - {title} - {out.width}x{out.height}.jpg'
         size = S.write(out, os.path.join(PROOF, fname))

@@ -71,7 +71,7 @@ def sheet_of(rows):
 
 
 def cut(still, zoom=1):
-    at, px = still['at'], still['pxPerL']
+    at, px = still['at'], lp.S.camera(still)['pxPerL']
     w, t = round(FRAME_W * px), round(FRAME_H * px)
     x, y = round(at['px'] - w / 2), round(at['py'] - LIFT * px - t / 2)
     im = Image.open(os.path.join(ROOT, still['file'])).convert('RGB')

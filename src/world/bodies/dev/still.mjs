@@ -152,7 +152,7 @@ try {
         for (const mode of ['on', 'off']) {
           const shot = await page.evaluate(([m, id]) => { window.bodiesDev.paint('on'); window.bodiesDev.show(0); const at = window.bodiesDev.where(id); window.bodiesDev.paint(m); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); return { url, laid, at }; }, [mode, found.id]);
           const file = `${OUT}/frozen-${name}-${mode}.${STILL_KIND}`;
-          frozen.push({ file, window: name, width, height, capRow, seed, starter, rider: MEET ? 'meet' : 'round', keptAlive: true, tick: found.tick, clockS: found.clockS, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, frozenUntilTick: found.until, frozenInView: found.frozenInView, at: shot.at, pxPerL: found.pxPerL, laid: shot.laid, sha256: save(file, shot.url) });
+          frozen.push({ file, window: name, width, height, capRow, seed, starter, rider: MEET ? 'meet' : 'round', keptAlive: true, tick: found.tick, clockS: found.clockS, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, frozenUntilTick: found.until, frozenInView: found.frozenInView, at: shot.at, pxPerL: shot.at ? shot.at.pxPerL : null, basePxPerL: shot.at ? shot.at.basePxPerL : null, zoom: shot.at ? shot.at.zoom : null, laid: shot.laid, sha256: save(file, shot.url) });
         }
         console.log(`bodies still: ${name}: the rules hold ${found.part} (${found.form}, id ${found.id}) frozen at tick ${found.tick} (to tick ${found.until}); ${found.frozenInView} frozen in the view; ${found.pxPerL.toFixed(2)} px a L`);
       }
@@ -203,7 +203,7 @@ try {
         for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
           const shot = await page.evaluate(([t, h, m, id]) => { window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(m); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, laid, at: window.bodiesDev.where(id) }; }, [tick, hz, mode, first.id]);
           const file = `${OUT}/death-${name}-${k + 1}-${mode}.${STILL_KIND}`;
-          deaths.push({ file, window: name, width, height, capRow: row, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: first.pxPerL, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
+          deaths.push({ file, window: name, width, height, capRow: row, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: shot.at ? shot.at.pxPerL : null, basePxPerL: shot.at ? shot.at.basePxPerL : null, zoom: shot.at ? shot.at.zoom : null, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
         }
       }
       console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${Array.from({ length: keys }, (_, k) => k).map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
@@ -235,10 +235,11 @@ try {
           const shot = await page.evaluate(([t, h, mo, id]) => { const rode = window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(mo); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, tick: rode.tick, at: window.bodiesDev.where(id) }; }, [m.tick, hz, mode, found.id]);
           const file = `${OUT}/act-${name}-${String(k + 1).padStart(2, '0')}-cut${m.cut + 1}-${m.state}-${m.at}-${mode}.${STILL_KIND}`;
           if (shot.tick !== m.tick || !shot.at) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick} was not shown (the run stood at ${shot.tick}; the body ${shot.at ? 'was' : 'was not'} handed to its painter)`); }
+          // the scale is the view's at THIS still's tick (where), never the ride's start: the rules' camera zooms in a ring
           // the painter must be handed the state the rules were in, and lay a key of that state's clip
           const clip = { tell: 'windup', strike: 'strike', recover: 'recovery' }[m.state];
           if (mode === 'on' && shot.at && (shot.at.state !== m.state || !shot.at.key.startsWith(`${clip}-`))) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick}: the rules say ${m.state}, the scene handed "${shot.at.state}", the painter laid "${shot.at.key}"`); }
-          acts.push({ file, window: name, width, height, capRow: row, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: start.pxPerL, sha256: save(file, shot.url) });
+          acts.push({ file, window: name, width, height, capRow: row, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: shot.at ? shot.at.pxPerL : null, basePxPerL: shot.at ? shot.at.basePxPerL : null, zoom: shot.at ? shot.at.zoom : null, sha256: save(file, shot.url) });
         }
       }
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
