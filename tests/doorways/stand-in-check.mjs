@@ -36,6 +36,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
+import { liveScreens } from './live-screens.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
 // latency of each request, in ms (about a poor phone line; the stand-ins of O732 were measured on it).
@@ -47,7 +48,10 @@ const REST_MS = 250;
 // for the Main menu; the second is begun through the menus (so their pictures are made and let go a second
 // time) and left for the Main menu again. (The Upgrades, the Defeat screen's other way out, holds no picture
 // of a size the count can tell, MEASURED Dec 3, 2026: the check could prove nothing on it.)
-const END = [['hud', 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
+// Pause is pressed on whichever screen of live play is laid (the game's own list, read by name: a first ride
+// stands on the ride's lesson before the HUD, a ride may stand on a banner over it; Pause is theirs all).
+const LIVE = liveScreens();
+const END = [[LIVE, 'pause'], ['pause', 'run.pause.leave'], ['leave_prompt', 'run.pause.leave_end_btn'], ['end_run_confirm', 'run.pause.leave_end_btn']];
 const ROADS = [
   { in: [['title', 'menu.title.ride']], out: [...END, ['defeat', 'run.result.main_menu']], menu: 'main_menu' },
   { in: [['main_menu', 'level_select'], ['world_map', 'menu.map.enter'], ['land_view', 'menu.land.start'], ['loadout', 'menu.loadout.ride_out']], out: [...END, ['defeat', 'run.result.main_menu']], menu: 'main_menu' },
@@ -149,24 +153,26 @@ try {
     const walk = async (road) => {
       const start = Date.now();
       for (let i = 0; i < road.length; i++) {
-        const [screen, id] = road[i];
-        const later = road.slice(i + 1).map(([on]) => on);
+        // A step's screen is one name, or the names of several screens of which any one will do.
+        const screen = [road[i][0]].flat();
+        const id = road[i][1];
+        const later = road.slice(i + 1).flatMap(([on]) => on);
         for (;;) {
           const there = await until(([on, c, further]) => {
             const g = window.game;
             const laid = String(g.laid ? g.laid() : `${g.screen().id}/`);
             if (further.some((f) => laid.startsWith(`${f}/`))) return 0;
-            if (!laid.startsWith(`${on}/`)) return 2;
+            if (!on.some((o) => laid.startsWith(`${o}/`))) return 2;
             try { return g.controls().some((b) => b.id === c) ? 0 : 1; } catch { return 1; }
           }, [screen, id, later]);
           const laid = await page.evaluate(() => { const g = window.game; return String(g.laid ? g.laid() : `${g.screen().id}/`); });
-          if (!there) { lost.push(`${id} was never to be pressed on ${screen}: ${laid} is laid`); return false; }
+          if (!there) { lost.push(`${id} was never to be pressed on ${screen.join(' or ')}: ${laid} is laid`); return false; }
           if (later.some((f) => laid.startsWith(`${f}/`))) { trace(`${name}: ${laid} is laid already, ${id} is not pressed`); break; }
           await mark(`press ${id}`);
           trace(`${name}: ${laid} is laid, press ${id}`);
           // A press that did nothing (the screen changed under it) is made again on the screen that is laid then.
           if (await page.evaluate((c) => { try { return window.game.pressControl(c); } catch { return false; } }, id)) break;
-          if (Date.now() - start > patienceLeft) { patienceLeft = 0; lost.push(`the press of ${id} on ${screen} did nothing`); return false; }
+          if (Date.now() - start > patienceLeft) { patienceLeft = 0; lost.push(`the press of ${id} on ${screen.join(' or ')} did nothing`); return false; }
           await new Promise((done) => setTimeout(done, REST_MS));
         }
       }
