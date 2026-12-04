@@ -24,6 +24,8 @@ const firstMount = catalogue['Stable']!.order[0]!;
 const settlement = (gold: number): Settlement => ({ level: firstLevel, route: 'cleared', gold, mountUsedId: firstMount, end: { route: 'cleared', bankedGold: gold } });
 /** A setting the account keeps (the plan's table: one that goes with the export). */
 const kept = settingRules().find((r) => r.portable && typeof r.initial === 'boolean')!;
+/** A setting the device keeps (one that does not go with the export). */
+const local = settingRules().find((r) => !r.portable && typeof r.initial === 'boolean')!;
 const whole = (store: Map<string, string>): string[] => [...store.entries()].map(([k, v]) => `${k}=${v}`).sort();
 /** A wallet of the test, and another: counts of a test, no number of the game. */
 const WALLET = 2;
@@ -94,6 +96,18 @@ describe('halt(): a page whose loop has thrown changes no record of the ride and
     expect((await at.a.saves.retry()).saved).toBe(false);
     expect(at.a.saves.account().gold).toBe(WALLET);
     expect(at.a.saves.setting(kept.name)).toBe(flag);
+    expect(at.door.changes()).toBe(wrote);
+    expect(whole(at.store.kept)).toEqual(before);
+  });
+
+  it('a setting the device keeps is not written either from the call on (the lead, 9:56 AM MT: "NOTHING IS WRITTEN AFTER THE FAULT"): saved false, memory as it stood, the storage letter for letter', async () => {
+    const at = await ridden();
+    const before = whole(at.store.kept);
+    const wrote = at.door.changes();
+    const flag = at.a.saves.setting(local.name);
+    at.a.saves.halt();
+    expect((await at.a.saves.setSetting(local.name, !flag)).saved).toBe(false);
+    expect(at.a.saves.setting(local.name)).toBe(flag);
     expect(at.door.changes()).toBe(wrote);
     expect(whole(at.store.kept)).toEqual(before);
   });
