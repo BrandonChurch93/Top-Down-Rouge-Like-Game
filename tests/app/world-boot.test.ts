@@ -177,4 +177,60 @@ describe('WORLD BOOT: the screens\' kit is told the time of its pictures', () =>
     expect(unhandled).toEqual([]);
     expect(world.report().held).toBe('menus');
   });
+
+  it('the menus\' pictures are waited for: holding stands from the telling of `menus` until the kit has answered, well or not, and never for the ride', async () => {
+    // The lead's ruling of Dec 3, 2026, 3:30 PM MT (O732): a menu's first frame waits until the menus' pictures
+    // have come (src/app/game.ts lays no menu while `holding` stands).
+    const answers: { word: string; ok: () => void; no: (why: Error) => void }[] = [];
+    const kit = { hold: (word: 'run' | 'menus'): Promise<void> => new Promise<void>((ok, no) => { answers.push({ word, ok, no }); }) };
+    const world = new WorldBoot(noWorld);
+    expect(world.holding()).toBe(false);
+    // Nothing new is told at boot: nothing is waited for.
+    expect(world.holds(kit, 'menus')).toBeNull();
+    expect(world.holding()).toBe(false);
+    // The ride is told and not waited for.
+    expect(world.holds(kit, 'run')).toBeNull();
+    expect(world.holding()).toBe(false);
+    expect(world.report().holding).toBe(false);
+    answers[0]!.ok();
+    // The ride is left: the answer is handed out to be waited for, and holding stands until it has come.
+    const coming = world.holds(kit, 'menus');
+    expect(coming).not.toBeNull();
+    expect(world.holding()).toBe(true);
+    expect(world.report().holding).toBe(true);
+    // Said again while it stands (every drawing says it): nothing new, and it stands.
+    expect(world.holds(kit, 'menus')).toBeNull();
+    expect(world.holding()).toBe(true);
+    expect(answers.map((one) => one.word)).toEqual(['run', 'menus']);
+    answers[1]!.ok();
+    await coming;
+    expect(world.holding()).toBe(false);
+    expect(world.report().holding).toBe(false);
+    // A kit that fails to make them: the wait ends all the same (its stand-ins are its own), and what is handed out never fails.
+    world.holds(kit, 'run');
+    const failing = world.holds(kit, 'menus');
+    expect(world.holding()).toBe(true);
+    answers[3]!.no(new Error('the loader threw'));
+    await expect(failing).resolves.toBeUndefined();
+    expect(world.holding()).toBe(false);
+    // A ride begun before the answer: the wait is over at once, and the late answer of the menus changes nothing.
+    world.holds(kit, 'run');
+    const late = world.holds(kit, 'menus');
+    expect(world.holding()).toBe(true);
+    world.holds(kit, 'run');
+    expect(world.holding()).toBe(false);
+    const again = world.holds(kit, 'menus');
+    expect(world.holding()).toBe(true);
+    answers[5]!.ok();
+    await late;
+    expect(world.holding()).toBe(true);
+    answers[7]!.ok();
+    await again;
+    expect(world.holding()).toBe(false);
+    // A kit with no such part is never waited for.
+    const bare = new WorldBoot(noWorld);
+    bare.holds({}, 'run');
+    expect(bare.holds({}, 'menus')).toBeNull();
+    expect(bare.holding()).toBe(false);
+  });
 });

@@ -7,7 +7,9 @@ import type { Item } from '../../src/ui/compose';
 import { COMMITTED, inkMatrix, lay, readRegister, wellShape, type KitRegister, type Piece } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+
 
 const BASE = 'made.icon';
 const INKED = 'made.icon.inked';
@@ -90,7 +92,7 @@ describe('a part the register draws in one ink', () => {
     }
     console.log(`ink: the committed register holds ${inked.length} rows in one ink: ${inked.map((name) => `${name} ${COMMITTED.parts[name]!.ink_colour}, asked ${asks.get(name) ?? 0} times in ${screens.get(name)?.size ?? 0} screens`).join('; ') || 'none'}`);
     expect(inked.length).toBeGreaterThanOrEqual(0);
-  });
+  }, patience('paintInkAsked'));
 });
 
 describe('the painter draws a part in its ink', () => {

@@ -7,7 +7,7 @@ import rules from '../../../src/data/ui/rules.json';
 import type { SettingName } from '../../../src/data/index';
 import { each, find, kids } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, viewOf } from '../../../src/ui/binders/settings';
+import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, shakePairs, viewOf } from '../../../src/ui/binders/settings';
 import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -16,11 +16,18 @@ import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingR
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, pressable, said, unanswered, uncontrolled } from './g2-kit';
+import { carried, laid as built, pressable, said, unanswered, uncontrolled } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolean; at_end?: boolean };
-const FILES = carried('settings');
+/** The end of a moment the build composed itself (pipeline/compose/README.md): not approved. */
+const BUILT = '_not_approved';
+/** The planning's files as carried, and the build's own where they are laid (the same set whether they are carried or not). */
+const OURS = built('settings');
+const FILES = [...carried('settings').filter((c) => !c.moment.endsWith(BUILT)), ...OURS];
+/** The pairs of moments that hold the Screen shake row's two forms: the planning's, then the build's of the two controller moments. */
+const PAIRS = shakePairs();
+const FORCED_MOMENTS = new Set(PAIRS.map(([, forced]) => forced));
 const ROWS = settingRows();
 const [ON, OFF] = flagWords();
 const DISABLED = 'disabled';
@@ -132,6 +139,8 @@ describe('the rows of the Settings, read from the plan', () => {
 const NOT_DEFAULT: Record<string, string[]> = {
   stepper_choice: ['damage_numbers', 'frame_cap'],
   slider_forced_zero: ['screen_shake_pct', 'flashing', 'reduce_motion'],
+  // The build's forced lists of the two controller moments say what the planning's forced moment says.
+  ...Object.fromEntries(SHAKE.under.map((m) => [`${m}${SHAKE.built}`, ['screen_shake_pct', 'flashing', 'reduce_motion']])),
   text_size_125: ['text_size_pct'],
   text_size_150: ['text_size_pct'],
 };
@@ -177,7 +186,7 @@ describe('the binder of the Settings\' rows', () => {
       for (const setting of named) (differing[c.moment] ??= new Set()).add(setting);
       for (const r of mine) { const plan = settingRow(r.setting)!; if (plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(plan.default); }
       // Nothing but those rows is changed. (The forced moment takes the plain moment's whole list: see Reduce Motion below.)
-      if (c.moment !== SHAKE.forced) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(structuredClone(c.file.elements), named));
+      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(structuredClone(c.file.elements), named));
     }
     expect(Object.fromEntries(Object.entries(differing).map(([m, s]) => [m, [...s].sort()]))).toEqual(Object.fromEntries(Object.entries(NOT_DEFAULT).map(([m, s]) => [m, [...s].sort()])));
   });
@@ -200,11 +209,20 @@ describe('the binder of the Settings\' rows', () => {
 
 /** The names and boxes of a list and all it holds, and the height of its rows. */
 const shape = (list: LayoutElement): unknown => [(list as LayoutElement & { content_h?: number }).content_h, [...each([list])].map((el) => [el.name, el.box])];
-/** OWED: the lists with no composed forced row of Screen shake: the list beside a touch device's key legend. */
-const NO_FORCED_ROW: Record<string, string[]> = {
-  focus_group_tab: ['ipad', 'sideways_phone', 'upright_phone'],
-  focus_rail_and_row: ['ipad', 'sideways_phone', 'upright_phone'],
-};
+/** The lists with no composed forced row of Screen shake: none, since the build composed the forced list beside a touch device's key legend (`SHAKE.under`). */
+const NO_FORCED_ROW: Record<string, string[]> = {};
+/** The pair of moments whose list of a file's own kind (forced or plain) is the file's list, box for box: the first of the binder's order; null where none is. */
+function pairOf(c: Carried): { plain: Carried; forced: Carried } | null {
+  const row = rowOf(c.file.elements, SHAKE.setting)!;
+  for (const [p, f] of PAIRS) {
+    const at = (moment: string): Carried | undefined => FILES.find((x) => x.moment === moment && x.family === c.family && x.size === c.size);
+    const plain = at(p), forced = at(f);
+    if (plain === undefined || forced === undefined) continue;
+    const kind = row.state === DISABLED ? forced : plain;
+    if (JSON.stringify(shape(listOn(c.file.elements))) === JSON.stringify(shape(listOn(kind.file.elements)))) return { plain, forced };
+  }
+  return null;
+}
 
 /** Whether a row says the forced row's words. */
 const saysForced = (row: LayoutElement): boolean => kids(row).some((k) => k.text_key === SHAKE.words);
@@ -226,9 +244,12 @@ describe('Reduce Motion and the dim row', () => {
     expect(LARGER.length).toBeGreaterThan([value].length);
     for (const scale of LARGER) {
       let taller = [].length;
-      for (const family of families) {
-        const at = (moment: string): Carried => FILES.find((c) => c.moment === moment && c.family === family && c.file.text_scale === scale)!;
-        const plain = at(SHAKE.plain), forced = at(SHAKE.forced), who = `${family} at ${scale}`;
+      for (const family of families) for (const [plainMoment, forcedMoment] of PAIRS) {
+        const at = (moment: string): Carried | undefined => FILES.find((c) => c.moment === moment && c.family === family && c.file.text_scale === scale);
+        const plain = at(plainMoment), forced = at(forcedMoment), who = `${family} ${plainMoment} at ${scale}`;
+        // The planning's pair stands in every family; the build's, where the list is another list (the touch shapes).
+        if (plainMoment === SHAKE.plain) expect(plain !== undefined && forced !== undefined, who).toBe(true);
+        if (plain === undefined || forced === undefined) continue;
         const rowsOf = (elements: LayoutElement[]): LayoutElement[] => kids(listOn(elements));
         const under = (rows: LayoutElement[]): LayoutElement => rows[rows.findIndex((r) => kids(r).some((k) => k.text_key === `menu.settings.${SHAKE.setting}.label`)) + [scale].length]!;
         const made = shown(plain, calm), back = shown(forced, plainView);
@@ -277,11 +298,11 @@ describe('Reduce Motion and the dim row', () => {
     let seen = [].length, taller = [].length, misfit = [].length;
     const fitting: string[] = [];
     const own: Record<string, Set<string>> = {};
+    const under = new Set<string>();
     for (const c of FILES) {
       const row = rowOf(c.file.elements, SHAKE.setting);
       if (row === null) continue;
-      const forced = FILES.find((f) => f.moment === SHAKE.forced && f.family === c.family && f.size === c.size)!;
-      const plain = FILES.find((f) => f.moment === SHAKE.plain && f.family === c.family && f.size === c.size)!;
+      const pair = pairOf(c);
       const made = shown(c, calm), back = shown(c, plainView);
       const shake = rowOf(made, SHAKE.setting)!;
       // Reduce Motion active: the row is dim, at none, says the forced words, and takes no press.
@@ -298,21 +319,24 @@ describe('Reduce Motion and the dim row', () => {
         expect((listOn(elements) as LayoutElement & { scroll?: number }).scroll, c.name).toBe((listOn(c.file.elements) as LayoutElement & { scroll?: number }).scroll);
         expect(uncontrolled(elements).filter((el) => el.name !== listOn(elements).name), c.name).toEqual(c.file.elements.filter((el) => el.name !== listOn(elements).name));
       }
-      const kind = row.state === DISABLED ? forced : plain;
-      if (JSON.stringify(shape(listOn(c.file.elements))) === JSON.stringify(shape(listOn(kind.file.elements)))) {
+      if (pair !== null) {
+        const { plain, forced } = pair;
         // A list of the shape of its own kind's moment is the other moment's whole list, bound with the same view.
         expect(listed(made), c.name).toEqual(listed(shown(forced, calm)));
         expect(listed(back), c.name).toEqual(listed(shown(plain, plainView)));
         expect(uncontrolled(kids(shake)), c.name).toEqual(kids(rowOf(forced.file.elements, SHAKE.setting)!));
         expect(saysForced(shake), c.name).toBe(true);
+        // Why the forced list was composed: the forced row's words do not fit the plain row's value box.
+        if (!judge({ ...valueWord(rowOf(plain.file.elements, SHAKE.setting)!), text_key: SHAKE.words }, plain.file, words(SHAKE.words)).fits) misfit += [c].length; else fitting.push(c.name);
+        // Why the whole list and not the one row: at a larger Text size the forced row is taller than the plain one.
+        if (JSON.stringify(rowOf(forced.file.elements, SHAKE.setting)!.box) !== JSON.stringify(rowOf(plain.file.elements, SHAKE.setting)!.box)) taller += [c].length;
+        if (plain.moment !== SHAKE.plain) under.add(`${plain.moment} ${c.family}`);
       } else {
         // A list of its own shape has no composed forced row: the plain row is dimmed where it stands, at none, in its own form.
         (own[c.moment] ??= new Set()).add(c.family);
         expect(shape(listOn(made)), c.name).toEqual(shape(listOn(c.file.elements)));
         expect(saysForced(shake), c.name).toBe(false);
         expect(numberIn(said(valueWord(shake))), c.name).toBe(value.least);
-        // OWED, and why: the forced row's words do not fit the plain row's value box.
-        if (!judge({ ...valueWord(row), text_key: SHAKE.words }, c.file, words(SHAKE.words)).fits) misfit += [c].length; else fitting.push(c.name);
       }
       // With no sibling at hand no list is taken: the plain row is dimmed where it stands, the forced row stays the file's.
       const alone = shown(c, row.state === DISABLED ? plainView : calm, true);
@@ -321,15 +345,16 @@ describe('Reduce Motion and the dim row', () => {
       expect(saysForced(rowOf(alone, SHAKE.setting)!), c.name).toBe(row.state === DISABLED);
       // Every word of the row as it is shown fits its room, at the file's own Text size.
       for (const elements of [made, back, alone]) expect(misfits(rowOf(elements, SHAKE.setting)!, c.file), c.name).toEqual([]);
-      // Why the whole list and not the one row: at a larger Text size the forced row is taller than the plain one.
-      if (JSON.stringify(rowOf(forced.file.elements, SHAKE.setting)!.box) !== JSON.stringify(rowOf(plain.file.elements, SHAKE.setting)!.box)) taller += [c].length;
       seen += [c].length;
     }
     expect(seen).toBeGreaterThan([].length);
     expect(taller).toBeGreaterThan([].length);
-    // OWED: the moments whose list has no composed forced row, with the families it lacks it in.
+    // No list of the row is left without a composed forced row.
     expect(Object.fromEntries(Object.entries(own).map(([m, f]) => [m, [...f].sort()]))).toEqual(NO_FORCED_ROW);
-    // MEASURED: on none of those lists, at no Text size, do the forced row's words fit the plain row's value box.
+    // The lists the build composed the forced row for: the list of a controller moment, in each family that has touch.
+    expect(under.size).toBeGreaterThan([].length);
+    for (const c of OURS.filter((o) => FORCED_MOMENTS.has(o.moment))) expect([...under].some((u) => u.endsWith(` ${c.family}`)), c.name).toBe(true);
+    // MEASURED: on no list, at no Text size, do the forced row's words fit the plain row's value box.
     expect(misfit).toBeGreaterThan([].length);
     expect(fitting).toEqual([]);
     for (const control of [settingControl, lessControl, moreControl]) expect(press(calm, control(SHAKE.setting), HALF)).toBeNull();
@@ -493,5 +518,41 @@ describe('the road of the Settings\' rows', () => {
     }
     // No control of another screen is this reducer's.
     for (const id of Object.keys(DEAD)) expect(press(viewOf({}), id), id).toBeNull();
+  });
+});
+
+describe('the Controls group the build composed for the row that opens the key view (not approved)', () => {
+  /** The row's key, as the DEAD list names it: the one row of the Controls group that is no setting's control. */
+  const OPENS = Object.keys(DEAD).find((id) => id.endsWith('.label'))!;
+  const holds = (c: Carried): boolean => find(c.file.elements, (el) => el.text_key === OPENS) !== null;
+  const controls = (c: Carried): boolean => rowsOn(c.file.elements).some((r) => settingRow(r.setting)!.group === settingRow(NEEDS.setting)!.group);
+  const PHONES = [...new Set(FILES.filter((c) => controls(c) && !c.moment.endsWith(BUILT)).map((c) => c.family))].filter((family) => !FILES.some((c) => c.family === family && !c.moment.endsWith(BUILT) && holds(c)));
+
+  it('no file of the planning shows the row on a phone; a built Controls group shows it on each, at every Text size, beside the rows of what is attached', () => {
+    expect(OPENS in strings).toBe(true);
+    expect(PHONES.length).toBeGreaterThan([].length);
+    const ours = OURS.filter((c) => controls(c));
+    expect(ours.length).toBeGreaterThan([].length);
+    for (const c of ours) expect(holds(c), c.name).toBe(true);
+    for (const family of PHONES) for (const size of new Set(FILES.map((c) => c.size))) {
+      const here = ours.filter((c) => c.family === family && c.size === size);
+      // Two lists: one with the rows a keyboard adds to touch, one with the controller's rows too.
+      expect(new Set(here.map((c) => rowsOn(c.file.elements).length)).size, `${family} ${size}`).toBe([family, size].length);
+      for (const c of here) {
+        // Every row the planning's touch list of this family holds stands in the built one, in its order, before the row.
+        const touch = FILES.filter((o) => !o.moment.endsWith(BUILT) && controls(o) && o.family === family && o.size === size);
+        const mine = rowsOn(c.file.elements).map((r) => r.setting);
+        const set = mine.filter((setting) => settingRow(setting)!.kind !== 'other');
+        expect(touch.some((o) => JSON.stringify(rowsOn(o.file.elements).map((r) => r.setting)) === JSON.stringify(set)), c.name).toBe(true);
+        // The row that opens the key view is the last, after them.
+        expect(mine.slice(set.length).length, c.name).toBe([c].length);
+      }
+    }
+  });
+
+  it('the row takes a press where it stands in sight, and the press is not this reducer\'s', () => {
+    const live = OURS.filter((c) => controls(c) && c.size === '' && pressable(c.file, shown(c)).includes(OPENS));
+    expect(live.length).toBeGreaterThan([].length);
+    expect(press(viewOf({}), OPENS)).toBeNull();
   });
 });
