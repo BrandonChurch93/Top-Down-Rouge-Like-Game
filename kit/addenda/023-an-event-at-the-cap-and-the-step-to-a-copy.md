@@ -1,0 +1,53 @@
+# Addendum 023: an event at the cap, and the step to a copy
+
+Dec 4, 2026, 7:29 AM MT. Written by the manager (the chat the kit calls Project Planner: addendum 001, The name).
+
+Two topics, each ruled in the manager's mail BUILD-47 and written here as its rules. The first: what an event does that falls due while the cap leaves its bodies no room (item 32, 4 (b); `work/manager/BUILD-47.md`, line 19). The second: of which point a carrier of Fae Glamour asks its card's range while its copy stands (item 32, 9 (c); the same file, lines 27 and 28). The first adds a rule where the manager found no line of the plan, and it replaces a pick of the Builder's enemies' agent. The second reads `game-plan/ENEMIES-behaviours.md`, line 595, with line 159, with `game-plan/LEAD-RULINGS.md`, line 81, and with `game-plan/ENEMIES-elites.md`, lines 439, 440 and 445, and it replaces a pick of the Builder's land rules' agent that kept the letter of one sentence. No setting is made, no setting of the plan changes and nothing under `game-plan/` changes. Addendum 017 stands whole. This addendum brings nothing that the mail does not have. The lines quoted here were read on main 71c4f5cf.
+
+## An event at the cap: the fact
+
+- The caps. `game-plan/BALANCE.md`, lines 299 to 301, gives each device two: 150, 220 and 300 ordinary, and 220, 300 and 450 during an event. Addendum 017, rule 1 (`kit/addenda/017-the-bodies-a-cap-counts.md`, line 19): `A device's cap, ordinary or during an event, is of the bodies the director lays.`
+- The plan ties a ring to its landing. `game-plan/BALANCE.md`, line 340: `Nothing spawns inside the screen except event landings, which always show their 1.0 s landing ring first.` Line 327 gives the ambush its warning, `1.0 s landing rings`, and its size, `6 to 10 Light or Medium`.
+- The plan speaks of the cap and the director, and not of an event at the cap. Line 309: `When a device's cap stops the director, the budget it could not spawn is turned into toughness`. The manager found no line of the plan that says what an event does when the cap during an event leaves it no room. The enemies' agent's report says of its pick that no line of the plan speaks of it.
+- As built and picked. STATED in the Builder's thirty-second mail (received Dec 4, 2026, 5:05 AM MT), of its enemies' agent's pick, the map's row O1041: `an event is told though the cap of live bodies leaves it no room (on its bed: 450 alive at 542 s, nothing dying)`. MEASURED by that agent's probe and STATED in its report, read by the manager on the branch trial/tw: with a rider who stands and nothing dying, the bodies alive reach the cap of 450 at wave second 542. The third ring then had room for 45 of its bodies. The third ambush, told at 560 s with a size of 6, had room for none: it was told and bore no body.
+- The plan's answer in the like cases is to wait. `game-plan/ENEMIES-behaviours.md`, line 114, of the Crow Sweep: `when its wave calls for a sweep and a safe crossing is available`. Line 648, of an event's lesson: `If the start is obstructed, wait for the next safe tick in that event window.` And the manager's ruling for an event at a map wall, in the mail BUILD-40 of Dec 4, 2026, 12:10 AM MT (`work/manager/BUILD-40.md`, line 7): `An event with no place inside waits unsaid in its window, as the sweep does, and is counted not held if the window closes.`
+- Why a warning must have its body. A warning with nothing behind it teaches the player to ride through warnings, and the next ring he rides through has its landing.
+- What the genre's leader does, STATED by its wiki and not measured: `When 300 or more enemies are alive the game will not spawn more enemies periodically, and only bosses and enemies from map events can spawn up until 500 enemies are alive, at which point no enemies will spawn.` ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)). So at its hard cap an event of that game bears nothing. That game draws no warning for an event (the manager's own knowledge, not looked up), so it has none to keep true. This game has one, the ring.
+
+## An event at the cap: the rules
+
+1. No warning is shown for a body that is not born.
+2. An event that falls due while the cap leaves room for none of its bodies waits unsaid in its window, as an event with no place does. If the window closes, it is counted not held, under a name of its own.
+3. An event with room for a part of its bodies is told by the part that is born, and its mark is that part's alone. Whether a part too small to read as its event waits instead is the enemies' agent's marked pick.
+4. The cap stands as addendum 017 has it. Nothing here lets a body be born past it.
+5. It is built red first on the probe's own case, the third ambush with room for none.
+6. Asked, holding no work: on the riders' played rides, by window, how often the bodies alive stood at the cap during an event when an event fell due. If that count is above zero in any window, whether line 309 holds for an event's bodies comes to the manager before anything is built on it.
+7. Brandon. These rules are the manager's, made in his place, and his word replaces them. In play they change this: a warning ring is never shown where nothing then lands. On a field so full that the cap leaves an event no room, that event comes later in its window or not at all. The probe reached such a field only with a rider who stands and kills nothing. How often it happens on played rides is asked.
+
+## The step to a copy: the fact
+
+- The ruling the card is built on. `game-plan/LEAD-RULINGS.md`, line 81 (LR55): `Fae Glamour must cost a rider who ignores it`. It says how: `when a carrier's marked attack comes due while its copy stands, the carrier steps through to the copy's place and gives its full tell from there`. And what the player gets: `A rider who ignores copies is struck from the side he was not watching`.
+- The card's letter. `game-plan/ENEMIES-behaviours.md`, line 595: `When the current card is ready to make an attempt, test the fully formed copy's position first, rather than requiring the original feet to be in range.` Then: `Check that point against parent range, aim, terrain, visibility and escape, and verify a clear swept approach for the body.` Then the sentence the pick kept: where a slot or the start gap `is the only thing missing, keep approaching with the copy and try again normally`. And after it: `If its position fails against the rest of the tests or the copy is not fully formed, end the copy and try the plain parent attack independently.`
+- The pick. STATED in the Builder's thirty-second mail, the map's row O1029: `the land rules' agent's pick KEPT, by the letter of ENEMIES-behaviours.md l.595: the copy's point must pass the parent's range, and only a missing slot or StartGap keeps the approach`. What it costs, in the same mail: `a Huntsman who walks straight at a rider who stands never steps to his copy`. And: `If you read l.595 otherwise, the other reading is built on your word`.
+- Why he never steps, by the manager's sums on the Huntsman's card. `game-plan/ENEMIES-elites.md`, line 439: `Rider within 1.50 to 4.20 L with clear straight lane and safe route.` The same line puts his copy `= 0.96 L` aside, across his recent movement. On a straight walk at a rider who stands, his boots reach 4.20 L while the copy's point is 4.31 L from the rider. By the pick the point then fails the range, the copy ends, and he vaults from his boots. The point is at 4.20 L when his boots are at 4.09 L, about 0.11 L further on.
+- So by the pick the land's rule does nothing in the plainest case. That rider ignores the copy at no cost, and line 81 forbids it. The card's own lines read the other way. Line 595 moves the range from the boots to the point: `rather than requiring the original feet to be in range`. Line 440 of the Huntsman's card has the vault tried from the copy's spot `when Glamour Spear-Vault comes due while his copy is fully formed`. Line 445 tells the player: `Never ignore his pale copy across your route or he will step through into that spot and launch his spear vault from the flank you left open`.
+- A giant inherits the rule. `game-plan/ENEMIES-behaviours.md`, line 159: `If this body carries a land rule, apply it to this attack as on its regular (LR74), including Fae Glamour for the Giant Gloam Hound (LR55).` The Builder's ruling R89 lays the seam for it and is not built yet. STATED in the same mail: `NOT for t39: the trial after it`.
+
+## The step to a copy: the rules
+
+1. While a fully formed copy stands, the card's range is asked of the copy's point and not of the boots.
+2. A carrier whose point is still too far goes on approaching with its copy, though its boots are in range. Then it steps, and it gives its whole tell from there.
+3. The copy ends and the plain attack is tried from the boots in three cases. The point fails by aim, terrain, view, the way out or the swept path. The point lies nearer than the card's least range. Or approaching does not bring the point into range: a carrier that can come no nearer never holds its card for the copy. How that last case is told is the land rules' agent's marked pick, with a test of a carrier pressed to the knight and one of a carrier at a solid.
+4. It holds for every carrier of line 595, and for the giant of line 159 when R89 is built.
+5. It is built red first on the straight walk. Which stored rides move is its owner's to say.
+6. Where this addendum and the letter of line 595 part, the addendum is the rule. The plan's line is not amended.
+7. Brandon. These rules are the manager's, made in his place, and his word replaces them. In play they change this: the Huntsman, and every other carrier of a copy, that walks straight at a knight who stands now steps to its copy and strikes from the side, as the land's rule promises. By the build's reading before, it struck from its own feet on that walk and the copy did nothing.
+
+## What is UNKNOWN
+
+- How often, on played rides, the bodies alive stand at the cap during an event when an event falls due. The count of rule 6 of the first part is asked.
+- Whether line 309 of `game-plan/BALANCE.md` holds for an event's bodies that the cap kept out. It comes to the manager if that count is above zero.
+- Whether a part of an event that is too small reads as its event. It is the enemies' agent's marked pick.
+- How a carrier that can come no nearer is told from one that is still approaching. It is the land rules' agent's marked pick, with its two tests.
+- How much later a carrier strikes that approaches further for its copy, on walks other than the straight one. The manager's sum is of the straight walk alone.
+- Which stored rides move by either part. Their owners say.
