@@ -2479,10 +2479,11 @@
   },
   "facing_flip_s": {
     "kind": "number",
+    "overridden": true,
     "parsed": true,
-    "raw": "0.10",
+    "raw": "0",
     "unit": "s",
-    "value": 0.1
+    "value": 0
   },
   "ferryman.pocket_beat_s": {
     "kind": "number",

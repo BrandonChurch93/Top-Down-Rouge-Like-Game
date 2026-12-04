@@ -2,6 +2,55 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 3, 2026, 11:16 PM MT: DV31 with the view roleCaps (8a1c5e60) and DV32, facing_flip_s 0.10 to 0 by one row of the overrides (049df596); pushed, not yet handed in
+
+**MOVES src/data/MANIFEST.json**, twice. Data set with roleCaps (8a1c5e60): `13210521022ecb7b71f23ee100500623da65bf40241c61855c6983842c11104d`. Data set with the row (049df596, DV32): `6185081055de1250536076c8aabc0ae6bf92870e62f3e86591440f30bfe7b7d7`. Pushed before the hour of the last move was over (10:45 PM MT), on the lead's word of 10:57 PM MT ("YOURS, NOW", "the minute it is pushed").
+
+### DV32: the row (the lead's mail of 10:57 PM MT; the manager's BUILD-38 of 10:55 PM MT on Brandon's words of 10:45 PM MT)
+
+- `pipeline/OVERRIDES.tsv` l.6: setting `facing_flip_s`; plan_file game-plan/BALANCE-feel.md; plan_line 520; plan_value 0.10; new_value 0; the reason: Brandon's two sentences and the manager's ruling, word for word; date 2026-12-03; who_asked: the Rougelite manager, mail BUILD-38 of Dec 3, 2026, 10:55 PM MT. No plan file is touched.
+- MEASURED, red first: with the row written and src/data not yet made, `npm run data:check` exit 1 ("src/data/ is not what the plan and the overrides make. 3 file(s) differ: MANIFEST.json, provenance/settings.json, settings.json") and `node --test pipeline/tests/data.test.mjs` 12 pass, 3 fail (the committed data equals a fresh build; two tests of an override). After `npm run data`: settings.json `facing_flip_s` raw "0", value 0, unit s, overridden true; its record in provenance/settings.json keeps plan_value "0.10", the line 520, the reason and who asked; 0 settings differ from the plan plus the overrides; 5 rows of the overrides; 170 pipeline tests pass, 0 fail.
+- The view `reduce_motion_facing_flip_s` stays 0 (MEASURED: views.json; its line GAME-PLAN-settings.md l.102 is not touched).
+- It is the first row over a setting of a plan TABLE (the four before it are numbers of prose and of cards). Three tests of mine held "every setting is the plan's own text" and now read the plan's text of such a setting from the row's record: `pipeline/tests/data.test.mjs` (two tests of an override, a helper `planOf`), `pipeline/tests/m3.test.mjs` (the fixture of check_feel.py: the plan's 0.10 is the record's). `tests/data/views4.test.ts` l.317 held the still form SHORTER than the setting; it now holds it shorter than the plan's number of the record and no longer than the setting.
+
+**Every file under src that reads the value** (MEASURED on 049df596, `rg facing_flip_s src` outside src/data):
+
+| file | line | what it does with it |
+|---|---|---|
+| src/world/rider/index.ts | l.122 | `flipTicks: settingNumber('facing_flip_s') * hz`: the painter's squash flip (words at l.6, l.61, l.349). NOT in the lead's list. |
+| src/scenes/level/bodies.ts | l.79 | `facingHoldS()`; l.186 `hold = ticksOf(facingHoldS())`: the seconds between two turns of an ENEMY body, a pick of the scene's (l.69 to l.74) |
+| src/scenes/level/model.ts | l.429 | `flip = facingHoldS() * stepHz()`: where a turn inside a turn takes up (the words at l.427) |
+| src/scenes/level/dev/dev.ts | l.270, l.305, l.333 | `span = ticksOf(settingNumber('facing_flip_s')) * 8`: the span of three dev pages, 0 ticks with the row |
+| src/contracts/world.ts | l.158 | words only |
+
+No file of src/sim reads it (MEASURED: `rg facing_flip_s src/sim` gives nothing; src/sim/rider/index.ts reads `facing_flip_deadzone` alone, l.866 and l.1489).
+
+**What goes red with the row, in folders that are not mine** (MEASURED on 049df596: `npx vitest run tests/world/rider tests/scenes/level/seam-rider.test.ts tests/scenes/level/seam-bodies.test.ts`: 8 files, 5 failed; 77 tests, 70 passed, 7 failed):
+
+- tests/world/rider/painter.test.ts, 3: "turns by a squash flip over facing_flip_s ...", "takes a turn begun inside an unfinished turn up where that one stood ...", "never lays a rider of no width between two ticks either ..."
+- tests/world/rider/reduce-motion.test.ts, 1: "and with the setting off the same turn of the same scene is the squash ..."
+- tests/world/rider/double-turn.test.ts, 1: "the scene names the turn before, and the second turn starts where the first stood ..."
+- tests/scenes/level/seam-rider.test.ts, 1: "says where a whole flip to his facing would have begun (turnFrom) ..."
+- tests/scenes/level/seam-bodies.test.ts, 1: "turns a body by a dead zone and a hold, counted in ticks"
+- The last is not the rider: with the row an enemy body's hold between two turns is 0 ticks too (the scene's pick reads the mount's setting for it). Whether an enemy keeps a hold is the scene agent's pick or the lead's ruling; the row's record keeps the plan's 0.10 for a reader that wants it (`provenance/settings.json`, `facing_flip_s.overridden.plan_value`).
+- UNKNOWN until the whole run: any other red (a whole run of 049df596 is not made yet).
+
+**A stored ride's sums**: STATED by the code, not measured by a ride: no rule reads the value (above), so a state's sum cannot move by it. A stored ride is refused all the same until made anew, as after every move of the data set: src/sim/loop/replay.ts refuses a file of another data set by name.
+
+### DV31, the view roleCaps (8a1c5e60)
+
+`views.roleCaps`, accessor `roleCaps()`, type `RoleCaps`; asked by the enemies agent (the lead's mail of 10:33 PM MT; its yes of 10:41 PM MT). Read from the two sentences of the rule "Escalation", game-plan/ENEMIES-behaviours.md l.649, by `pipeline/role-caps.where.tsv` (`<w>` a number word, `<n>` figures) and `pipeline/lib/rolecaps.mjs`. MEASURED in views.json: lessonRegularRoles 2 ("two"), ordinaryBlockRoles 3 ("three"), capstoneBlockRoles 4 ("four"), capstoneLevels from 8 to 10, eventRolePlaces 1 ("one"), eventKinds "event-only flock" and "fleeing loot target", words.caps and words.event the sentences as written. It stops by name when a sentence stands 0 or 2 times, a word is no number word, a kind no longer stands in its sentence, the levels run the wrong way, or the where table holds a figure, a name too few or a name twice. The names are a pick of the name, agreed with the enemies agent, written in the where table. Which starts are "late capstone blocks" is not held: the plan does not say (that agent's pick or the lead's ruling). 48 to 49 views; nothing else changed. Tests: `pipeline/tests/rolecaps.test.mjs` (2), `tests/data/role-caps.test.ts` (2); README, one paragraph.
+
+- MEASURED on the never-pushed tree ba93db79512e55d4006f81b08904f461b1f2652f (8a1c5e60 merged with SOUND 20 6def551c), whole run niced, started 10:50 PM MT: data:check, plan-values, touch-wordings, tsc each exit 0; whole `npm test` exit 0: 778 files passed of 778, 11,691 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,753); 1,263.15 s; build exit 0; hostcheck PASS.
+
+**Answered, no code** (the scaffold agent's mail of 10:41 PM MT, O885: a word of the data for the knight's pass through the Courtier's arches): no new name. `bossSignature('enemy_la7_lantern_courtier').name` = "Follow Her Through" is on main (`views.bossSignatures`; the card says the same, LA7-gloaming-glade.md l.80). `marksman.fallback.travel` = "through the arches" is HER travel; a setting for his pass would be a word no line of the plan gives.
+
+### NOT DONE
+
+- The whole run of DV32 and the hand-in for t38 (after the landing mail of t37, over the landed main).
+- The seven red tests above: the painter's and the scene's, not mine to touch.
+- Older, unchanged: as in the block below.
+
 ## Dec 3, 2026, 10:45 PM MT: DV31, thirty values of the plan's words as settings (O173 and two orders of the lead) and the view cardOverrides
 
 **MOVES src/data/MANIFEST.json.** Data set `52abcb1ae6bfd30c55f5649a43638bd41c11510c07344e64d0481ac4168705a9` (DV30: `882170ab...31b181`). It holds DV30 (cfeba6d6), so it is merged after SOUND 20 and DV30, in that order.
