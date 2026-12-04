@@ -252,6 +252,11 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     expect(first.laid).toBe(THAW.shapes);
     expect(THAW.shapes).toBeLessThan(ICE.parts);
     expect(first.shapes.every((p) => p.shape === 'tri')).toBe(true);
+    // WEAKER THAN THEY STOOD (the sheet's gate, Dec 4, 2026, 2:46 PM MT: a solid shard changed its few pixels MORE than the hold changed its many): no shard is laid solid, each as see-through as the painted thaw's heap at the most
+    first.shapes.forEach((p) => {
+      expect(p.alpha).toBeLessThanOrEqual(THAW.seeHeap);
+      expect(p.alpha).toBeGreaterThan(0);
+    });
     const half = thaw(0.5, 0, false, noIce);
     half.shapes.forEach((p, k) => {
       // each point is shorter than it was and thinner, and stands where it stood: none flies

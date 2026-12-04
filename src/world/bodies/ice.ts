@@ -447,7 +447,8 @@ export function layThaw(sink: WorldSink, book: IceBook | null, cx: number, cy: n
   if (!(spent < 1)) return 0;
   const thin = spent <= THAW.holds ? 1 : (1 - spent) / (1 - THAW.holds);
   if (!thawStands(book)) {
-    const { bw, bh, tones, shard } = iceGround(sink, cx, cy, w, h, id, alpha * thin);
+    // as see-through as the painted thaw's heap: a solid shard changed its few pixels more than the hold had changed its many (the thaw's sheet stopped on it, Dec 4, 2026, 2:46 PM MT)
+    const { bw, bh, tones, shard } = iceGround(sink, cx, cy, w, h, id, alpha * thin * THAW.seeHeap);
     for (const [at, w0, long, lean, tone] of ICE.shards) shard(at * bw, bh * HALF, long * bh * THAW.low * (1 - spent), w0 * bw, UP + lean * TURN, tones[tone]!, null);
     return THAW.shapes;
   }
