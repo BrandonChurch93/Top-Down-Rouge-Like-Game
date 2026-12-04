@@ -7,7 +7,7 @@
 // No number of the game is typed: the unit is the rider's hurt radius of the data; the sizes are counts of it.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf } from '../../../src/sim/contract/index';
+import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf, wholeOf } from '../../../src/sim/contract/index';
 import type { Hazard, Shape, Solid, SolidClass, SolidShape, State } from '../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -202,7 +202,7 @@ function rowOfHazard(b: Bed, h: Hazard): DrawItem {
 /** Whether a place lies in the hazard's own shape, the walls not asked: the rider's own reading of a shape, for a point. */
 function inShape(h: Hazard, x: number, y: number): boolean {
   const p = { x, y };
-  return shapeTouchesRider(h.shape, p, p, 0);
+  return shapeTouchesRider(wholeOf(h.shape), p, p, 0);
 }
 /** Whether a place is within a hair of one of a sector's two straight sides, or of its hole's rim. */
 function onSide(h: Hazard, x: number, y: number): boolean {

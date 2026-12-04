@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
@@ -1712,10 +1712,16 @@ export class SceneModel {
    * item then says the footprint's kind in `mark`. A lane of a run that is live (footprint.ts, CUT_BEHIND) is
    * kept from the back of what hurts, or of the body that runs it where that is farther back, to its far end
    * (keptLane); a preview is drawn whole. As a shot it is drawn from the shape that hurts, the place it was and the place it is.
+   * PICK (src/sim/contract/types.ts, HazardShape: a reader "tests the hole ... or it says that it fills it
+   * (wholeOf)"; game-plan/boss-cards/LA7-gloaming-glade.md l.53 "left unfilled behind it, in a strip"): a
+   * shape with a hole is listed as its whole, the hole FILLED. The picture's item (src/contracts/world.ts,
+   * DrawItem) has no word for a hole, so no painter could cut one; whole is more than hurts and never less
+   * (wholeOf: "wrong toward danger only"). It is a NEED of the picture's contract, said in the report: with
+   * the word on the item this line hands the hole on. To undo: this line, and tests/scenes/level/holed.test.ts.
    */
   private hazard(h: Hazard, now: number, alpha: number, shot: boolean, enemies: readonly Enemy[]): void {
     const printed = shot ? null : printedOf(h);
-    const s: AnyShape = printed ? printed.shape : h.shape;
+    const s: AnyShape = printed ? printed.shape : wholeOf(h.shape);
     let it: DrawItem;
     let shape: Shape['kind'];
     if (s.kind === 'circle') {
@@ -1827,7 +1833,8 @@ export class SceneModel {
    */
   private clipOf(h: Hazard, x: number, y: number, r: number, dir: number, half: number): CutPiece[] | undefined {
     if (this.clipWallsNow.length === 0) return undefined;
-    const centre = clipCentre(h.shape);
+    // A shape with a hole: the cut's middle is the whole's (wholeOf: a centre fills the hole).
+    const centre = clipCentre(wholeOf(h.shape));
     if (centre === null || centre.x !== x || centre.y !== y) return undefined;
     let kept = this.clips.get(h.id);
     if (!kept || kept.x !== x || kept.y !== y || kept.r !== r || kept.dir !== dir || kept.half !== half) {
