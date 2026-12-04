@@ -422,6 +422,36 @@ export interface WorldItem {
     readonly wedges?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   } | undefined;
   /**
+   * kind hazard: THE LINE (R123; the lead's rulings of Dec 4, 2026, 4:36 and 4:57 PM MT and its order of
+   * 4:56 PM MT: "the item is listed a second time by the scene, after the last body's things and before the
+   * first health mark, to be painted as the pale edge alone"; the pale edge is the plan's, game-plan/
+   * GAME-PLAN-settings.md l.137, the last of the order of painting). On that SECOND item, and on it alone,
+   * `line` is true: a painter paints of it the mark's pale edge and nothing else of the mark. The second
+   * item is the first with this word: every field of the mark stands on it as on the first, the same
+   * numbers of the same picture (its places and sizes, `look`, `form`, `t`, `liveAt`, `endAt`, `mark`,
+   * `cut`, `hole`, `paintCut`, `maker`), so a painter keeps no memory of the first to paint the second.
+   * Absent: on a hazard's first listing, which is painted as it always was, and on every other kind; there
+   * is no false. Which hazards are listed a second time, and in which pictures, is the scene's to say by
+   * the ruling. A painter of the kind hazard reads the word from the rev that lists a second item: one that
+   * does not would paint the whole mark again, over the bodies. Where the edge is laid and where it is left
+   * out is the marks' painter's (see `maker`, and `laidBox` of the sink).
+   * PICK (GAME-PLAN-settings.md l.137 names the pale edge and no way to say it of an item; the order: "Flag
+   * or field: your pick"): a field of the item and not a bit of `WorldFlags`. A bit's value lives twice, in
+   * the scene and in `FLAG` of src/world/index.ts, and would ask a second file; this field stands alone. To
+   * undo: take the field out and give `WorldFlags` a bit.
+   */
+  readonly line?: true | undefined;
+  /**
+   * kind hazard (R123, as `line`: "the maker's id, optional (a boss's mark or a field's has none)"): the id
+   * of the body that laid the mark, the `id` of its own item of the kind enemy: the rules' `Hazard.ownerId`
+   * (src/sim/contract/types.ts) where `Hazard.owner` is 'enemies' and a body made it. On both listings of
+   * the hazard, the same number. Absent: on a boss's mark and on one of the field (no body of the row enemy
+   * made it), and on every other kind; a reader never takes an absent maker for the id 0. It is the id the
+   * sink's `laidBox` is asked with. The body may be gone from the picture while its mark still stands: the
+   * id is given all the same, and `laidBox` then answers null.
+   */
+  readonly maker?: number | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
