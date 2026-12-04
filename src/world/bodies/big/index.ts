@@ -89,7 +89,7 @@ export function installBig(): number {
 export { giantBody, GIANT_BOAR_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
-export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf } from './elite';
+export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';
 export type { BigBody } from './painter';

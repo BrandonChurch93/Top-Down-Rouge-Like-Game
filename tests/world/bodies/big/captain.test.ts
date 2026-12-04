@@ -11,11 +11,11 @@ import { bodyDef } from '../../../../src/sim/enemies/bodies';
 import { cardsOfElite } from '../../../../src/sim/enemies/elites/index';
 import { FLAG } from '../../../../src/world/index';
 import { ICE, frozenMark } from '../../../../src/world/bodies/ice';
-import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, reducedHitTint, stepHz } from '../../../../src/world/bodies/plan';
-import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
+import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim, reducedHitTint, ringPxAt, stepHz, veteranRing } from '../../../../src/world/bodies/plan';
+import { SHADOW_FRAME, veteranBit } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt } from '../../../../src/world/bodies/big/index';
-import { bigLineColour, eliteClipTable, eliteShadowShare } from '../../../../src/world/bodies/big/plan';
+import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt, eliteRingSteps } from '../../../../src/world/bodies/big/index';
+import { bigLineColour, bigLineNumber, eliteClipTable, eliteShadowShare } from '../../../../src/world/bodies/big/plan';
 
 /**
  * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
@@ -305,4 +305,151 @@ describe('the Captain\'s painter', () => {
     const never = new Set(C.arrival.starts.slice(0, n - 2).map((_, k) => `rim-arrival-${k + 1}`));
     for (const f of part.frames) expect(asked.has(`${P}/${f.name}`), f.name).toBe(!never.has(f.name));
   }, FILE_MS);
+});
+
+describe('the Captain\'s veteran ring (LR202), by code outside his painted rim', () => {
+  const VET = veteranBit();
+  const look = edgeAndShadow(), ring = veteranRing();
+  const N = eliteRingSteps;
+  const item = (over: Partial<WorldItem> & Record<string, unknown> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'namedElite', t: 0, value: 1, flags: VET, ...over } as WorldItem);
+  type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number };
+  const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
+  /** What the painter lays for an item at a tick, through a sink that carries `more` (a length of a device pixel, a window). */
+  function laid(it: WorldItem, now: number, more: Partial<WorldSink> = {}): Laid[] {
+    const out: Laid[] = [];
+    const sink = { now, add: () => { throw new Error('a painted body lays no stand-in shape'); }, picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number) => { out.push({ frame, x, y, sx, sy, rot, tint, alpha }); }, ...more } as WorldSink;
+    elitePainter(body, every)(it, sink);
+    return out;
+  }
+  /** The ring's shapes of what was laid: every picture of his white shape laid before the key of the moment. */
+  function ringOf(l: Laid[]): Laid[] {
+    const key = l.findIndex((p) => !p.frame.startsWith(`${P}/flash-`) && p.frame !== SHADOW_FRAME);
+    return l.slice(0, key < 0 ? l.length : key).filter((p) => p.frame.startsWith(`${P}/flash-`));
+  }
+  const reach = (p: Laid, it: WorldItem): number => Math.hypot(p.x - it.x, p.y - it.y);
+  /** How far his painted rim's outer side stands from the body's own shape, in L, at the size the keys were painted for. */
+  const rimOuterL = look.darkOutsideL + body.rimL;
+
+  it('is asked by the scene\'s own bit, and his painted rim is the plan\'s two lines at the upright phone\'s px a L', () => {
+    expect(VET).toBeGreaterThan(0);
+    expect(VET).toBe((FLAG as { veteran?: number }).veteran);
+    const rim = eliteRim();
+    expect(body.rimL).toBeCloseTo((rim.goldPx + rim.darkPx) / bigLineNumber('phone_px_per_L'), 12);
+    expect(body.rimL).toBeGreaterThan(0);
+  });
+
+  it('lays nothing more on a Captain who is no veteran', () => {
+    expect(laid(item({ flags: 0 }), 0).map((p) => p.frame)).toEqual([SHADOW_FRAME, `${P}/move-1`, `${P}/edge-move-1`, `${P}/rim-move-1`]);
+  });
+
+  it('lays the dark line\'s turn, then the light line\'s inside it, under the body: his white shape in the line\'s colour, whole, round his place', () => {
+    const it0 = item(), l = laid(it0, 0);
+    expect(l.map((p) => p.frame)).toEqual([SHADOW_FRAME, ...Array.from({ length: 2 * N }, () => `${P}/flash-move-1`), `${P}/move-1`, `${P}/edge-move-1`, `${P}/rim-move-1`]);
+    const r = ringOf(l), dark = r.slice(0, N), light = r.slice(N);
+    for (const p of dark) expect(p).toMatchObject({ tint: ring.darkRgb, alpha: 1 });
+    for (const p of light) expect(p).toMatchObject({ tint: ring.lightRgb, alpha: 1 });
+    // with no length of a device pixel from the sink, each line's length in L past the rim's outer side
+    for (const p of light) expect(reach(p, it0)).toBeCloseTo(rimOuterL + ring.lightL, 9);
+    for (const p of dark) expect(reach(p, it0)).toBeCloseTo(rimOuterL + ring.lightL + ring.darkL, 9);
+    // the turn is whole and even: the shapes' places sum to his own
+    for (const turn of [dark, light]) {
+      expect(turn.reduce((s, p) => s + p.x - it0.x, 0)).toBeCloseTo(0, 9);
+      expect(turn.reduce((s, p) => s + p.y - it0.y, 0)).toBeCloseTo(0, 9);
+      expect(new Set(turn.map((p) => `${p.x.toFixed(6)} ${p.y.toFixed(6)}`)).size).toBe(N);
+    }
+    // each shape is his body's own, as the key is laid: the same size, lean and foot point
+    const key = l.find((p) => p.frame === `${P}/move-1`)!;
+    for (const p of r) expect([p.sx, p.sy, p.rot]).toEqual([key.sx, key.sy, key.rot]);
+  });
+
+  it('grows with a Captain the rules made larger: the rim\'s share and the ring\'s lengths by his size', () => {
+    const big = item({ size: 2 * body.radiusL }), r = ringOf(laid(big, 0));
+    expect(reach(r[N]!, big)).toBeCloseTo(2 * (rimOuterL + ring.lightL), 9);
+    expect(reach(r[0]!, big)).toBeCloseTo(2 * (rimOuterL + ring.lightL + ring.darkL), 9);
+  });
+
+  it('is whole device px past the rim where the sink gives a pixel\'s length, more in a wider window, and the upright phone\'s on a phone held sideways', () => {
+    const pixelL = 1 / bigLineNumber('phone_px_per_L'), it0 = item();
+    const at = (more: Partial<WorldSink>) => { const r = ringOf(laid(it0, 0, { pixelL, ...more })); return [reach(r[N]!, it0) - rimOuterL, reach(r[0]!, it0) - rimOuterL].map((v) => v / pixelL); };
+    const phone = at({ widthPx: ring.phoneWidthPx });
+    expect(phone[0]).toBeCloseTo(ring.lightPx, 9);
+    expect(phone[1]).toBeCloseTo(ring.lightPx + ring.darkPx, 9);
+    expect(at({})).toEqual(phone);
+    const wide = at({ widthPx: 2 * ring.phoneWidthPx });
+    expect(wide[0]).toBeCloseTo(ringPxAt(ring.lightPx, 2 * ring.phoneWidthPx, ring.phoneWidthPx), 9);
+    expect(wide[1]).toBeCloseTo(ringPxAt(ring.lightPx, 2 * ring.phoneWidthPx, ring.phoneWidthPx) + ringPxAt(ring.darkPx, 2 * ring.phoneWidthPx, ring.phoneWidthPx), 9);
+    expect(wide[0]!).toBeGreaterThan(phone[0]!);
+    const turned = at({ widthPx: 2 * ring.phoneWidthPx, heightPx: ring.phoneWidthPx, capRow: 'phone' });
+    for (const k of [0, 1]) expect(turned[k]).toBeCloseTo(phone[k]!, 9);
+  });
+
+  it('shows all the way round: between two shapes of the turn the light line still stands past the rim, and the dark line past the light', () => {
+    const least = Math.cos(Math.PI / N), pixelL = 1 / bigLineNumber('phone_px_per_L'), it0 = item();
+    for (const more of [{}, { pixelL, widthPx: ring.phoneWidthPx }, { pixelL, widthPx: 2 * ring.phoneWidthPx }] as Partial<WorldSink>[]) {
+      const r = ringOf(laid(it0, 0, more)), light = reach(r[N]!, it0), dark = reach(r[0]!, it0);
+      // at least half of each line's own width is left at its thinnest
+      expect(light * least - rimOuterL).toBeGreaterThan((light - rimOuterL) / 2);
+      expect(dark * least - light).toBeGreaterThan((dark - light) / 2);
+    }
+  });
+
+  it('comes in with the rim as he arrives: none while the rim is not there, then at the rim\'s own share', () => {
+    const c = C.arrival;
+    let none = 0, rising = 0, whole = 0;
+    for (let t = 0; t < c.ticks + 2; t += 0.25) {
+      const it0 = item({ since: 50 }), l = laid(it0, 50 + t), r = ringOf(l);
+      const rim = elitePoseAt(C, { id: 0, since: 50 } as never, 50 + t).rim;
+      if (rim <= 0) { expect(r.length).toBe(0); none += 1; continue; }
+      expect(r.length).toBe(2 * N);
+      for (const p of r) expect(p.alpha).toBeCloseTo(rim, 12);
+      expect(reach(r[0]!, it0)).toBeCloseTo(rimOuterL + ring.lightL + ring.darkL, 9);
+      if (rim < 1) rising += 1; else whole += 1;
+    }
+    expect(none).toBeGreaterThan(0);
+    expect(rising).toBeGreaterThan(0);
+    expect(whole).toBeGreaterThan(0);
+  });
+
+  it('draws in to the rim and goes dark through the key before his death\'s last, and is gone before the body starts to fade', () => {
+    const c = C.death, n = c.starts.length, from = c.starts[n - 2]!, to = c.starts[n - 1]!;
+    expect(n).toBeGreaterThanOrEqual(3);
+    let before = Infinity, drawing = 0;
+    for (let t = 0; t <= c.ticks; t += 0.25) {
+      const it0 = item({ deadAt: 10 }), l = laid(it0, 10 + t), r = ringOf(l);
+      const bodyAlpha = l.find((p) => p.frame.startsWith(`${P}/death-`))?.alpha ?? 0;
+      if (bodyAlpha < 1) { expect(r.length, `tick ${t}`).toBe(0); continue; }
+      if (t >= to) { expect(r.length, `tick ${t}`).toBe(0); continue; }
+      expect(r.length, `tick ${t}`).toBe(2 * N);
+      for (const p of r) expect(p.alpha).toBe(1);
+      const past = reach(r[0]!, it0) - rimOuterL;
+      if (t <= from) {
+        expect(past).toBeCloseTo(ring.lightL + ring.darkL, 9);
+        expect(r[N]!.tint).toBe(ring.lightRgb);
+      } else {
+        // it never grows again, it stays outside the rim's outer side, and the light line goes toward the dark
+        expect(past).toBeLessThanOrEqual(before + 1e-12);
+        expect(past).toBeGreaterThan(0);
+        expect(past).toBeLessThan(ring.lightL + ring.darkL);
+        expect(r[N]!.tint).not.toBe(ring.lightRgb);
+        drawing += 1;
+      }
+      before = past;
+    }
+    expect(drawing).toBeGreaterThan(0);
+    // the whole of the last key, where the body fades and the painted rim goes dark, wears none
+    expect(ringOf(laid(item({ deadAt: 10 }), 10 + to)).length).toBe(0);
+    expect(ringOf(laid(item({ deadAt: 10 }), 10 + (to + c.ticks) / 2)).length).toBe(0);
+  });
+
+  it('is not worn by a body that is not whole, and a hit\'s flash still lies over all', () => {
+    expect(ringOf(laid(item({ flags: VET | FLAG.untargetable }), 0)).length).toBe(0);
+    const l = laid(item({ flags: VET | FLAG.flash, hitAt: 0 }), 0, { flashing: 'on' } as Partial<WorldSink>);
+    expect(ringOf(l).length).toBe(2 * N);
+    expect(l[l.length - 1]!.frame.startsWith(`${P}/flash-`)).toBe(true);
+    expect(l[l.length - 1]).toMatchObject({ x: 3, y: 4, tint: 0xffffff });
+  });
+
+  it('is the same asked twice', () => {
+    for (const now of [0, 3.5, 40]) expect(laid(item({ deadAt: 1 }), now, { pixelL: 0.01, widthPx: 2000 })).toEqual(laid(item({ deadAt: 1 }), now, { pixelL: 0.01, widthPx: 2000 }));
+  });
 });

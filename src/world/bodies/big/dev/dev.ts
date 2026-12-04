@@ -198,7 +198,13 @@ const row = new Container();
  * One figure of a strip: the moment handed to the painter, the tick it is drawn at, whether the flash is on, and
  * the word of the player's `flashing` its sink carries (none: the sink carries no word, as before).
  */
-export interface StripMoment { at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string }
+export interface StripMoment {
+  at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string;
+  /** The item carries the bit of a veteran (the contract's FLAG.veteran, R46): a named elite then wears the veteran ring. */
+  veteran?: boolean;
+  /** The sink says a window this many device px wide and the length of one device pixel of the strip (R11, R47), as the scene's sink does; none: the sink says neither, as before. */
+  widthPx?: number;
+}
 
 /** Every key of a named elite at the middle of its time, clip by clip. */
 function eliteMoments(body: EliteBody): StripMoment[] {
@@ -278,6 +284,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
     const sink: WorldSink = {
       now: m.now,
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
+      ...(m.widthPx === undefined ? {} : { pixelL: 1 / px, widthPx: m.widthPx }),
       add: () => { /* a painted body lays no shape */ },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
         const t = frame(name);
@@ -293,7 +300,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
     };
-    const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: m.flash ? FLAG.flash : 0 } as WorldItem;
+    const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
     if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
     else bigPainter(GIANT, frameInfo, () => ({ id: 0, open: false, ...m.at }))(item, sink);
   });
