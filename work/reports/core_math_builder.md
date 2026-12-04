@@ -31,7 +31,11 @@ tests/sound/gen/pairing-gen.ts is mended and src/sound/pairing-ahead.json remade
   mended maker: B145's new line is asked for (SIGNS A's sender, warlord-la3.ts); B632 and B643 are silent and
   unlisted (1 failed, 14 passed of owed.test + pairing.test).
 - NOT DONE, not mine: no sender of B632 (breaker-la2.ts says B633 only: STATED) nor of B643 (runner-la2.ts says
-  B644 only: STATED) on any tree I hold. Both are SIGNS A's files; asked of it in one line.
+  B644 only: STATED) on any tree I hold. B632 is named to SIGNS A in one line (8:02 PM MT, low). B643: "J2 is
+  ordered by the lead to send B643 for t37" (the data agent's mail of 8:02 PM MT; the lead's order is not read
+  by me). Until then both stand on the owed list.
+- The data agent's DV30 holds the same three keys and is handed in over this rev's line (its mail of 8:02 PM MT;
+  my answer of 8:02 PM MT names eb6a0dce). When DV30 is on main the three leave pairing-ahead.json by a remake.
 
 ### What it holds
 
