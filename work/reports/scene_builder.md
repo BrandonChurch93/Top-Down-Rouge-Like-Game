@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 45c, the hand-in on the union with trial/t41 (written Dec 4, 4:34 PM MT by my clock)
+## SCENE 45c, the hand-in on the union with trial/t41 (written Dec 4, 4:31 PM MT by my clock)
 
 THE SHA: agent/scene-45c `f78aca0a5ba3dd6bc803235fba44cf86514c6cd9` = 45c `a7bd0f99d8d145ced3a70e32692e22ed2f536040`
 merged with trial/t41 `19c2c122991fa47588853dd9fd7093ef282a8f51` (a merge commit, the trailer its last line). No
@@ -29,7 +29,7 @@ THE LEAD'S RULINGS OF 3:53 PM, as this sha stands under them:
   head shows over a small stone) are NAMED FAULTS of this rev, cured when the top by column is had. The ramps'
   steps (3; 2) stay unmarked.
 
-FAULT 5, THE 404, NAMED (MEASURED 4:32 PM, `node out/work/scene/s45c/icon-probe.mjs`): the resource is
+FAULT 5, THE 404, NAMED (MEASURED 4:30 PM, `node out/work/scene/s45c/icon-probe.mjs`): the resource is
 `/favicon.ico` of the dev server. My dev page (src/scenes/level/dev/index.html) names no icon, so the browser asks
 the server's root for one; the dev server answers 404 (`GET /favicon.ico 404`). The browser asks once and keeps the
 answer, so it shows at the first window's load alone (load 0: the one error, at /favicon.ico; load 1: none). The
