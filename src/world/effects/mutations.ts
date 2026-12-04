@@ -25,6 +25,8 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { shareOf } from './steel';
+import { listed } from './weapons';
+import frostPlaces from './frost.json';
 import type { FrameBook, SettingsOf } from './steel';
 
 /** The part of assets-src/ and of the pack (assets-src/fx-trail/part.json). */
@@ -601,8 +603,21 @@ export interface MutationFacts {
   riderBodyL?: number;
 }
 
-/** The share of a one-tick shape's shown life at this picture, or -1 where it is over or cannot be told. */
+/**
+ * The share of a one-tick shape's shown life at this picture, or -1 where it is over or cannot be told.
+ * WHICH SIDE MOVES (the lead, Dec 4, 2026, 11:09 AM MT: "say by a line which side moves"): the painters read the
+ * item, here; the scene only names `keptUntil` on the shapes it keeps. Until it names it, the life is counted as before.
+ */
 function flashT(item: WorldItem, sink: Pick<WorldSink, 'now'>, facts: MutationFacts): number {
+  // A kept shape that names the end of its kept time (kit/REQUESTS.md R94; src/contracts/world.ts, keptUntil): its life is read
+  // from the ITEM, whatever length the scene keeps it for; the last tick it is listed is the whole. A kept time of no length is spent whole.
+  if (item.keptUntil !== undefined && item.endAt !== undefined) {
+    const now = sink.now ?? item.endAt;
+    if (now > item.keptUntil) return -1;
+    const long = item.keptUntil - item.endAt;
+    if (!(long > 0)) return 1;
+    return now > item.endAt ? (now - item.endAt) / long : 0;
+  }
   if (!(facts.flashLifeTicks > 0)) return -1;
   const laid = item.stateSince ?? item.endAt;
   if (laid === undefined) return -1;
@@ -644,15 +659,21 @@ export const PULSE = {
   leftOut: 0.1,
   /** The wave's opacity is 1 less this share of the cube of its share of life: it ends seen, at its whole reach. */
   fade: 0.6,
+  /** The streaks' bright end lies this share of a pushed body's radius short of the body's middle, on the knight's side (the look the lead saw, assets-src/fx-pulse/take2_proof.py, NEAR). */
+  streakNear: 0.6,
+  /** The streaks' bundle is at the least this share of the body across (the same file, TALL); as painted it is about a fifth of its length. */
+  streakTall: 0.5,
 } as const;
 
 /**
  * The steel line's pulse from its crescents (the part fx-pulse). It reads: x, y = the wave's middle (the
  * knight); size = the radius of its front NOW (`pulseOf` runs it out); t = the share of the wave's shown life.
- * `radiusL`: the radius the crescents' brightest round was laid for (part.json's size: the pulse's radius of the
- * plan). Every crescent is laid about the knight's place with its brightest round on the front, all turned
- * together by `PULSE.turn` of a turn over the life: a broken ring that turns, never a closed loop (a closed
- * loop on the floor is danger's alone, game-plan/LEAD-RULINGS.md l.377). Paint, once; no light is added, and
+ * `radiusL`: the radius the crescents' FARTHEST PAINT was laid for (part.json's size: the pulse's radius of the
+ * plan), so no paint of the pulse lies beyond the front. Every crescent is laid about the knight's place, all
+ * turned together by `PULSE.turn` of a turn over the life: four blades with four empty wedges between them
+ * on every tick (assets-src/fx-pulse/cut.py MEASURES the wedges on the keys; RULED by the lead, Dec 4, 2026,
+ * 1:14 PM MT), a broken ring that turns, never a closed loop (a closed loop on the floor is danger's alone,
+ * game-plan/LEAD-RULINGS.md l.377). Paint, once; no light is added, and
  * no spark: the pulse deals no damage (game-plan/BALANCE-build.md l.148). In the pieces' own colour, which is
  * the take's brought half way to steel white (RULED, the same mail). `wave`: what is laid where the book does
  * not hold the part (the Iron Bulwark's wave, as before).
@@ -670,6 +691,35 @@ export function steelPulse(book: FrameBook, settings: SettingsOf, radiusL: numbe
     const k = item.size / radiusL;
     const rot = PULSE.turn * TURN * t;
     frames.forEach((f, i) => { if (f) sink.picture(names[i] as string, item.x, item.y, f.wL * k, f.hL * k, rot, WHITE, alpha, f.ax, f.ay, false); });
+  };
+}
+
+/**
+ * The streaks by a body the steel line's pulse pushed (the part fx-pulse, the key `streak`: take 2's bundle;
+ * the manager's BUILD-55: "every body the pulse pushes is seen to be pushed"; the lead, Dec 4, 2026, 1:14 PM
+ * MT: "one bundle under every pushed body for the ticks of its push"). It reads an item of the look on the
+ * shape `capsule`: x, y = the knight's place on the pulse's tick; x2, y2 = the body's place; size = the body's
+ * radius; t = the share of the pulse's shown life. ONE bundle a body, along the line from the knight through
+ * the body, its bright end toward the body and `PULSE.streakNear` of the body's radius short of its middle, as
+ * long as `pushL` (the plan's requested push, `mutation_steel_ironclad`, the third number), as tall as painted
+ * and never under `PULSE.streakTall` of the body. Paint, once; no light, no spark; as strong as the crescents
+ * at the same share of life. Nothing where the book does not hold the key.
+ * WHO LISTS THE ITEM: nobody yet (asked: kit/REQUESTS.md, R114); a painter sees no body of its own accord.
+ */
+export function pushStreak(book: FrameBook, settings: SettingsOf, pushL: number): WorldPainter {
+  const name = `${PULSE_PART}/streak`;
+  return (item: WorldItem, sink: WorldSink): void => {
+    const f = book(name);
+    if (!f || !(f.wL > 0) || !(item.size > 0) || !(pushL > 0)) return;
+    const t = clamp01(item.t);
+    const dx = item.x2 - item.x, dy = item.y2 - item.y;
+    const far = Math.hypot(dx, dy);
+    if (!(far > 0)) return;
+    const alpha = (1 - PULSE.fade * t * t * t) * clamp01(settings(sink).brightness);
+    if (!(alpha > 0)) return;
+    const ux = dx / far, uy = dy / far;
+    const tall = Math.max((pushL * f.hL) / f.wL, 2 * item.size * PULSE.streakTall);
+    sink.picture(name, item.x2 - ux * item.size * PULSE.streakNear, item.y2 - uy * item.size * PULSE.streakNear, pushL, tall, Math.atan2(uy, ux), WHITE, alpha, f.ax, f.ay, false);
   };
 }
 
@@ -693,35 +743,62 @@ export const FROST = {
 export interface FrostStage { readonly deg: number; readonly lengthL: number }
 
 /**
+ * The place the breath's keys were baked with, written by the cut script and never by hand (assets-src/fx-frost/cut.py;
+ * tests/world/effects/keys.test.ts holds it to the script's own record). `muzzleL`: the horse's muzzle in the PICTURE,
+ * [L ahead of the knight's place, L down the screen; above the ground line is under 0], the mean of the gallop keys
+ * as the knight's painter measured them.
+ */
+export const FROST_PLACES: { readonly madeBy: string; readonly muzzleL: readonly number[] } = frostPlaces;
+
+/**
  * The frost line's breath from its keys (the part fx-frost). It reads: x, y = the cone's point (the knight);
- * size = its length; angle = its direction; arc = its HALF angle, in radians; t = the share of its shown life.
- * `stages`: the stages of the data, for each of which cut.py made three keys named by the stage's angle: the
- * whole key, its front (the near part) and its tail (the far part). The keys of the stage whose angle is
+ * size = its length; angle = its direction; arc = its HALF angle, in radians; t = the share of its shown life;
+ * x2, y2 = THE MUZZLE'S POINT in the picture where the scene names one (another place than x, y), else the
+ * knight's place (the scene of today), and then the muzzle of the keys is taken (`FROST_PLACES`).
+ * `stages`: the stages of the data, for each of which cut.py made four keys named by the stage's angle: the
+ * whole key, its front (the near part), its tail (the far part), and the fall.
+ * THE CONE (the hit shape, which stays the rules': BUILD-57, point 8): the keys of the stage whose angle is
  * nearest are laid from the knight's place along the cone, at the size of the rules' length and made wider or
  * narrower by what is left of the angle, so the frost fills the cone of the rules and no more; nothing of a key
- * lies inside the rider's body's round (the paint begins at his body until the lance's point is given).
+ * lies inside the rider's body's round.
+ * RIGHT OR LEFT (BUILD-57: "the breath follows the picture, right or left; no up and down"): a cone that points
+ * to the left half of the screen is the right one's true mirror (a negative width), never the picture turned
+ * upside down: the fall stays above the cone.
+ * THE FALL (the paint begins at the muzzle; "the slant from the muzzle down to the ground line stands: cold air
+ * falls", the lead, Dec 4, 2026, 1:14 PM MT): the key `fall` is the plumes' beginning above the cone, its anchor
+ * the muzzle, its lower edge cut on the cone's upper side. It is laid with its anchor ON the muzzle, unturned
+ * against the cone, as much larger or smaller as that muzzle stands higher or lower over the cone's upper side
+ * than the keys' own, so its lower edge lies on that side whatever the horse's key; the cone's sides are the
+ * same two lines at every reach of the rules, so the fall is not sized by the reach. A muzzle under that side
+ * has no fall. It is as strong as the cone's near part.
  * THE SINK LAYS WHOLE PICTURES AND CUTS NONE, so the breath runs out and goes by two pictures crossed: until
  * `FROST.outBy` the whole key comes in under the front; from `FROST.tailFrom` the whole key thins under the
  * tail. The second picture's opacity is what is wanting for the two AS ONE to be the opacity meant, so at no
- * moment and in no place is the breath over `FROST.most`. Paint, once; no light is added: a body in the breath
- * is read through it. `gust`: what is laid where the book does not hold the part (the Frost Horn's gust, as before).
+ * moment and in no place is the cone over `FROST.most`; the fall has paint where the cone's keys have none
+ * (measure.py). Paint, once; no light is added: a body in the breath is read through it. `gust`: what is laid
+ * where the book does not hold the part (the Frost Horn's gust, as before).
  */
-export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], gust: WorldPainter): WorldPainter {
+export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], gust: WorldPainter, places: { readonly muzzleL: readonly number[] } = FROST_PLACES): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (stages.length === 0) return;
     const asked = (item.arc * 2) / DEG;
     let stage = stages[0] as FrostStage;
     for (const s of stages) if (Math.abs(s.deg - asked) < Math.abs(stage.deg - asked)) stage = s;
-    const names = { whole: `${FROST_PART}/breath-${stage.deg}`, front: `${FROST_PART}/front-${stage.deg}`, tail: `${FROST_PART}/tail-${stage.deg}` };
-    const whole = book(names.whole), front = book(names.front), tail = book(names.tail);
-    if (!whole || !front || !tail) { gust(item, sink); return; }
+    const names = { whole: `${FROST_PART}/breath-${stage.deg}`, front: `${FROST_PART}/front-${stage.deg}`, tail: `${FROST_PART}/tail-${stage.deg}`, fall: `${FROST_PART}/fall-${stage.deg}` };
+    const whole = book(names.whole), front = book(names.front), tail = book(names.tail), fall = book(names.fall);
+    if (!whole || !front || !tail || !fall) { gust(item, sink); return; }
     if (!(item.size > 0) || !(item.arc > 0) || !(stage.lengthL > 0)) return;
     const t = item.t < 0 ? 0 : item.t;
-    if (t >= 1) return;
+    // the whole of its life is a picture too: the last tick a scene that names `keptUntil` lists it (R94), the far part alone; past it nothing
+    if (t > 1) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     const k = item.size / stage.lengthL;
-    const wide = Math.tan(item.arc) / Math.tan((stage.deg * DEG) / 2);
+    const half = (stage.deg * DEG) / 2;
+    const wide = Math.tan(item.arc) / Math.tan(half);
+    // right or left: a cone to the left is the right one's mirror, turned by what its direction lacks of straight left
+    const side = Math.cos(item.angle) < 0 ? -1 : 1;
+    const rot = side > 0 ? item.angle : item.angle - Math.PI;
     const late = clamp01((t - FROST.tailFrom) / (1 - FROST.tailFrom));
     // the opacity meant where the breath is whole, and the whole key's share of it
     const most = FROST.most * bright * (1 - FROST.fade * late);
@@ -730,11 +807,27 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     // the picture over it: what is wanting for the two as one to be `most`
     const second = under < most ? (most - under) / (1 - under) : 0;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {
-      if (alpha > 0) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k * wide, item.angle, WHITE, alpha, f.ax, f.ay, false);
+      if (alpha > 0) sink.picture(name, item.x, item.y, side * f.wL * k, f.hL * k * wide, rot, WHITE, alpha, f.ax, f.ay, false);
     };
     lay(names.whole, whole, under);
     if (t < FROST.outBy) lay(names.front, front, second);
     else lay(names.tail, tail, second);
+    // the fall, from the muzzle: as strong as the cone's near part (the most while the breath runs out and stands; then what the whole key is left)
+    const near = t < FROST.outBy ? most : under;
+    const own = places.muzzleL;
+    const ox = own[0] ?? 0, oy = own[1] ?? 0;
+    if (!(near > 0)) return;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    const named = item.x2 !== item.x || item.y2 !== item.y;
+    // the muzzle on the ground plane of the screen, and the same in the key's own frame (ahead, down)
+    const mx = named ? item.x2 : item.x + c * side * ox - s * oy, my = named ? item.y2 : item.y + s * side * ox + c * oy;
+    const ahead = side * (c * (mx - item.x) + s * (my - item.y)), down = -s * (mx - item.x) + c * (my - item.y);
+    // how far over the cone's upper side a place stands; the cone as laid is `wide` times the key across
+    const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
+    const ownOver = over(ox, oy), nowOver = over(ahead, down / wide);
+    if (!(ownOver > 0) || !(nowOver > 0)) return;
+    const scale = nowOver / ownOver;
+    sink.picture(names.fall, mx, my, side * fall.wL * scale, fall.hL * scale * wide, rot, WHITE, near, fall.ax, fall.ay, false);
   };
 }
 
@@ -746,6 +839,17 @@ export interface MutationPainters {
   sparks(settings: SettingsOf): WorldPainter;
   wing(settings: SettingsOf): WorldPainter;
   puff(settings: SettingsOf): WorldPainter;
+  /** The streaks by a body the steel line's pulse pushed (pushStreak), on the look's capsule; a fit without it lays nothing there. */
+  streak?(settings: SettingsOf): WorldPainter;
+}
+
+/** A capsule of ONE tick under a painter that reads its two ends, its size and `t`: its `t` counted as `flashT` says. */
+export function pushOf(painter: WorldPainter, facts: MutationFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'capsule') return;
+    const t = flashT(item, sink, facts);
+    if (t >= 0) painter({ ...item, t }, sink);
+  };
 }
 
 /** A circle of ONE tick under a painter that reads x, y, size and `t`: its `t` counted as `flashT` says. */
@@ -760,12 +864,16 @@ export function flashOf(painter: WorldPainter, facts: MutationFacts): WorldPaint
 /** The lines of the register: the six mutations' shapes (the lines of mutation.ts that lay one), in every form. */
 export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, facts: MutationFacts): { look: string; painter: WorldPainter }[] {
   const trail = of.trail(settings);
-  return [
+  const pulse = pulseOf(of.wave(settings), facts), streak = of.streak ? pushOf(of.streak(settings), facts) : null;
+  // every line is LISTED (WorldPainter.dimInMark; the manager's BUILD-56: "Inside a danger mark and round a drawn enemy shot the field effects of a mutation
+  // line draw at effect_in_mark_alpha 0.40, and the mark itself is never dimmed"): the scene's sink holds their pictures down there, nothing here does
+  const lines: { look: string; painter: WorldPainter }[] = [
     { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') trail(item, sink); } },
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
-    { look: MUTATION_STEEL, painter: pulseOf(of.wave(settings), facts) },
+    { look: MUTATION_STEEL, painter: streak ? (item, sink): void => { if (item.shape === 'capsule') streak(item, sink); else pulse(item, sink); } : pulse },
     { look: MUTATION_STORM, painter: flashOf(of.sparks(settings), facts) },
     { look: MUTATION_HOLY, painter: wingsOf(of.wing(settings), facts) },
     { look: MUTATION_BLIGHT, painter: flashOf(of.puff(settings), facts) },
   ];
+  return lines.map((l) => ({ look: l.look, painter: listed(l.painter) }));
 }
