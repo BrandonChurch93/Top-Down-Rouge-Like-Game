@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 59, PUSHED, NOT HANDED IN: the lead's mail headed 5:52 AM MT, four owners' mails, the fetches of 5:50 and 5:54 AM MT (Dec 4, 2026, 6:00 AM MT)
+
+- THE PUSH: `agent/phase2-map` 2e9c99685dab4f6876b2b2fe884c6b30dbcd12b4 (OWED rev 59, written 5:57 AM MT on main 94be93b7, one commit over rev 58's bd1fcd82; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 and 58: its mails 32 and 33 to the manager are not on main. The lead wrote its lines "for rev 57"; revs 57 and 58 were on origin by then, so they stand in rev 59. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 688 open rows of 1,084 ids; 6 new (O1079 to O1084); 4 closed (O549, O229, O231, O1023); 12 rows under another wait than in rev 58, none of them under nothing now.
+- BY WAIT (MEASURED, the same script): the lead 226, nothing 208, another owner 145, not owed 48, Brandon 48, CONTRACT 4 8, the data 3, UNKNOWN 2 (O732, O1078), CONTRACT 3 0.
+- CLOSED ON THE OWNER'S AND THE LEAD'S WORD PLUS MY ANCESTRY CHECK (PICK, by the lead's "lay them and check by ancestry"; the code not read, no test run by me): O549 (G2: seven commits, each an ancestor of main 94be93b7, MEASURED), O229 and O231 (Q2: the commits the lead names, on main, MEASURED). O229's rest, a phone's own frame time, is the new row O1079 under Brandon ("not its row", the lead).
+- CLOSED ON THE LEAD'S WORD ALONE: O1023. Its mend fbb7aaa5 is in `agent/rider-field-gates` c0737387 (MEASURED by ancestry) and on no main; B's own report says the row closes when the gates land.
+- TAKEN FOR T39, STILL OPEN UNDER THE LEAD UNTIL IT LANDS: the sound's O880, O821, O751, O605 (SOUND 22, `agent/sound` 9608a39b); B093's sender `agent/signs-a-b093` 3b34da89 in d06bf39c's place (O881, O1053). The sound still holds O868 and O881.
+- THE GATES' TRIAL (the lead, STATED): the contract's ec907f99, B's c0737387, the enemies' e5b47251 (O968, O980, O35). B's whole run alone is green on a never-pushed union of the three older tips (B, MEASURED by B).
+- NEW ROWS: O1083 (F, nothing: the scene's clip file asks for a wall by hand, so the picture of a clipped mark is not cut at a gate; ordered red first in its t39 rev), O1084 (D2, nothing: an elite's shot is not ended at a gate, two files; the plan's line first; who owns the shards file is UNKNOWN to me), O1081 (D, nothing: three reds on `agent/enemies-t39` 0ca0f86d, found by L2), O1082 (F, the lead to order: the Plunderer's departure through the gate), O1080 (Q3, the lead: the reduced hit's tint), O1079 (above).
+- NOT LAID AS A ROW: the lead names the effects' two sheets a new row; they are rows O811 (the Smite's, partly answered: wide, other windows left, back under Q7) and O1036 (the Censer's) already.
+- MOVED: to the lead O173, O605, O751, O821, O880, O881, O913, O947 (MARKS 21 built, `agent/world-marks-hole` 012b4f47, its hand-in mail not a line I hold), O1021, O1047; to Brandon O421; to another owner O1050 (G's half of the `hl` word).
+- READ: seven reports whole (the effects', the floors', the bodies', the cards', the land rules', G2's, B's); three in part and said so (the enemies' gate report, G3's, the marks' MARKS 21). 17 heads moved since the fetch of 5:41 AM MT, two of them mine; each of the 15 others is named in a row (MEASURED by script).
+- NOT A LINE I HOLD: the lead's order of 5:48 AM MT to the owners (its wake mails of 5:49 AM MT); what it ordered of the scene and the elites' agent at 5:53 AM MT past its mail to me; the two code lines it names are not read by me.
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 6:00 AM MT). No fetch since 5:54 AM MT.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 58, PUSHED, NOT HANDED IN: the lead's nine facts of 5:41 and 5:45 AM MT, the data's mail, the fetch of 5:41 AM MT (Dec 4, 2026, 5:49 AM MT)
 
 - THE PUSH: `agent/phase2-map` bd1fcd820075089134a9b8cec60410a0e16683c7 (OWED rev 58, written 5:46 AM MT on main 94be93b7, one commit over rev 57's f475e06a; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for rev 57: its mails 32 and 33 to the manager are not on main. The lead wrote its nine facts "for rev 57"; rev 57 was on origin by then, so they stand in rev 58. `src/data/MANIFEST.json` is not moved by me.
