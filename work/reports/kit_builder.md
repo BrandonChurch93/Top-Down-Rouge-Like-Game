@@ -4,6 +4,24 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## The plate.row rev, PREPARED and measured on a scratch; nothing of it committed (7:07 PM MT, Dec 3, 2026)
+
+The lead, 6:48 PM MT: "PLATE.ROW: YES, your pick: plate.row names no band, as a KIT rev of its own after KIT 14 is on main ... Red test first: the register's row of plate.row carries no band_pt, and frameIn on a plate.row gives null (a head word on it is held as composed). In the same rev: the kit's own list reads the path of the seal's file as the row seal". "O500, THE 25: build nothing in the kit."
+
+It is cut when main holds KIT 14 (and `frameIn`, which main fc03d98d does not hold: `rg frameIn src/ui/kit-register.ts` gives nothing there; it is on `agent/screens`). Until then the work stands as three patches outside the tree (`out/work/kit15/`, not tracked): the tests, the tests' `frameIn` half, the cure. The order on the branch will be: merge main; the tests, red; the cure, green; the whole run.
+
+- THE TESTS (tests/world/kit/ui_kit.bands.test.ts, ui_kit.test.ts): plate.row is the one frame the index lists under `ruled_none`, its row `from` "none" with the ruling's words, the record's own row untouched; the register's row carries no band_pt, band_px, band_from, and no floor_inset_pt; `frameIn(register, 'plate.row')` is null and a frame whose band is read still gives the widest of its four; an icon named by a path into the record's part pictures is asked as the part whose name leads the file's name, the path is no name of the kit's list, and nothing of such a path is under LACKING.
+- THE CURE: `assets-src/ui-kit/bands/make.py` holds `RULED_NONE` (names and the words of each ruling, no number; a frame is put there by a ruling alone) and writes `ruled_none` and the row's `ruled`; `pipeline/art/ui_kit.mjs` holds `iconName(icon, ids)` (the longest id of the plan's part list, src/data/ui/kit_parts.json `parts[].id`, that leads the file's name; the same rule as the screens' `iconPart` on `agent/screens`, src/ui/compose.ts) and `asksOf` asks by it.
+- MEASURED, the register against KIT 14's (f4f49551), every key compared: `lacking` from one row to none; `parts/plate.row/band_pt` and `band_from` gone; nothing else. `ui kit: 185 parts on 174 pictures, 6 by code, 0 lacking, 178 files, 23,021,391 bytes` (KIT 14: 1 lacking, 23,021,707 bytes).
+- MEASURED on a scratch never pushed and removed (368b45ce: `agent/screens` 45b4e7a3, which holds main fc03d98d, with `agent/world-kit` 00a236d6), 6:59 to 7:04 PM MT:
+  - RED, the tests on KIT 14's code: `npx vitest run tests/world/kit/ui_kit.bands.test.ts tests/world/kit/ui_kit.test.ts`: 2 files failed; 4 tests failed, 27 passed. The four: "expected [] to deeply equal [ 'plate.row' ]"; "expected { corner: 11, band: 1.44 } to be null" (`frameIn`); "iconName is not a function", twice. `npx tsc --noEmit`: 1 error (no exported member `iconName`).
+  - GREEN, with the cure: `npx vitest run tests/world/kit`: 9 files, 76 passed, 0 failed; tsc 0; the register there the same bytes as the one built in my clone on main.
+  - The screens' own tests, `npx vitest run tests/ui`, before the cure (KIT 14's register) and after: 103 files passed both; 1,163 passed, 0 failed, 2 skipped both.
+- MEASURED in my clone (main fc03d98d with the cure, no `frameIn` test): tests/world/kit + engine-math + no-clock + doorways/rights: 12 files, 96 passed, 0 failed; tsc 0. The clone is back on KIT 14's code and register since.
+- NOT RUN: a whole `npm test`, a build; a still before and after with this cure (the measure of 6:35 PM MT with no band, 15 of 15 stills the same bytes, was made on D2 3b2b07e3).
+
+
+
 ## O402: the twelve painted stills drawn again on KIT 14 (6:52 PM MT, Dec 3, 2026). Proof pictures only, no kit rev.
 
 The row of work/OWED.md: "The twelve painted stills were not drawn again on KIT 3 or KIT 4 (they stand as of KIT 2, on PAINT 2)". The lead, 6:48 PM MT: "O402 as you say (proof pictures only; JPEG or WebP for any proof over 2 MB)".
