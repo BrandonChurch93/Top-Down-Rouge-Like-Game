@@ -8,6 +8,54 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 4, 2026, 2:38 PM MT, THE OUTLINE: THREE WAYS TO LOOK AT IT (the lead's order of 2:25 PM MT, on Brandon's question of 2:20 PM MT). A DEV LEVER ALONE: NOTHING OF THE GAME CHANGED, no take, no new painting
+
+Brandon's words (the build chat, Dec 4, 2026, 2:20 PM MT, as the lead's mail gives them): "I wonder if the characters would look better with a black outline instead of a white one? What's your call on that to me? The white outline kind of feels like it's lowering the sharpness or the quality of the actual characters."
+
+WHAT WAS MADE (tree 4795a566cdea6dfe827d419d8c26432b40070f8e, no uncommitted file of src/ or assets-src/):
+- The lever: `src/world/bodies/dev/dev.ts`, `outlineStill`, `OutlineHow` (`pair` as built, `dark` the dark edge alone, `third` the pale line at a third, `none` no outline). The pair is baked into one packed frame (`assets-src/<part>/derive.py`: each pixel is the two colours mixed by their coverages, its alpha their sum), so the page takes a frame apart again: a pixel's share of the pale colour is its place between `edge_dark_rgb` and `edge_ivory_rgb` (both read by name), the pale coverage is laid at the lever's share and the dark as it is.
+- The stills: `node src/world/bodies/dev/outline-still.mjs --seed 20261202 --floors out/work/bodies/icep` (48 stills of the sheet, 520 of the measure; exit 0; SwiftShader).
+- The sheet and the measure: `python3 assets-src/body-common/outline-proof.py`; two parts (the palest place, the darkest place) under `assets-src/body-common/proof/`, each 2741x3114, 2,424,808 and 2,374,003 bytes; `assets-src/body-common/proof/outline-measures.json`.
+- Column heads and the sheet's head are the knight's painter's words (its mail of 2:25 PM MT, my yes of 2:27 PM MT), so the two sheets read as one.
+
+MEASURED (the script's own print, `/tmp/w/outline-proof.log`):
+- The 48 pairs of stills set side by side each differ, the least by 1,547 px.
+- The measure's own laying of a body over a floor against the game's own still of the middle patch, as built: at most 4 of 255 apart on a channel (26 stills).
+- THE PLAN'S MEASURE (game-plan/BALANCE-feel.md l.217, as the script's head reads it; no gate; the line is 3.0 to 1), the worst of nine patches, on the palest and on the darkest place:
+
+| body, window | no outline | (1) as built | (2) the dark edge alone | (3) the pale line at a third |
+|---|---|---|---|---|
+| Boar Raider, upright phone (96.44 px a L) | 2.20, 2.16 | 3.17, 3.24 | 2.38, 2.50 | 2.32, 2.45 |
+| Boar Raider, wide (80.00 px a L) | 2.20, 2.16 | 3.29, 3.32 | 2.20, 2.65 | 2.26, 2.57 |
+| Gargoyle Hound, upright phone | 2.08, 2.16 | 3.11, 3.21 | 2.31, 2.42 | 2.34, 2.40 |
+| Gargoyle Hound, wide | 2.27, 2.32 | 3.16, 3.26 | 2.56, 2.49 | 2.52, 2.56 |
+| Ironclad Captain (the darkest painted body, luminance 0.078), upright phone | 2.68, 2.64 | 2.80, 2.73 | 2.81, 2.76 | 2.80, 2.74 |
+| Ironclad Captain, wide | 2.69, 2.63 | 2.91, 2.89 | 2.87, 2.86 | 2.87, 2.85 |
+| Giant Battering Rammer (the darkest with no rim, 0.080), upright phone | 2.70, 2.46 | 3.33, 3.25 | 2.89, 2.70 | 2.82, 2.63 |
+| Giant Battering Rammer, wide | 2.67, 2.53 | 3.37, 3.29 | 2.88, 2.94 | 2.78, 2.87 |
+
+  The other painted bodies of land 1 are in the measures file (the Ogre-Knight, the Giant Boar Raider, the Giant Gargoyle Hound, the Siege-Breaker Ogre: 3.17 to 3.43 as built, 2.41 to 2.77 with the dark edge alone; the two elites 2.36 to 2.60 in every column, their contour being their rim's).
+- READ OF THE NUMBERS (STATED, mine): as built every unrimmed body stands over the plan's line; with the dark edge alone and with the pale line at a third none does. The rimmed bodies (the Captain, the elites) stand under the line in every column and move by 0.05 at most: their contour is the gold rim's, laid by code outside the outline. The low tenth is the feet: there the floor is under the contact shadow and a dark line parts little from it.
+- THE PAINTING COVERED on one Boar Raider at the wide window's size (its own painting 922 px): (1) 363 px covered by half or more (352 px summed), 39 in 100 of the painting; (2) 176 px (171 summed), 19 in 100; (3) 241 px (231 summed). On the upright phone, of 1,342 px: 533, 255, 338.
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; no number given, the comparison sets do not exist):
+- (1) as built: the pale ring reads as a sticker's rim, the same on every body; at 44 px it takes four pixels in ten of a Boar Raider's painting, and the painted edge under it is gone. The crowd is a net of pale rings.
+- (2) the dark edge alone: the painting is whole and reads sharper, and the Captain's gold rim reads cleaner against his dark edge. In the crowd of twelve dark bodies part less from one another (dark meets dark); on the darkest grass a dark body's feet sink into its shadow.
+- (3) at a third: the ring is still there at 300 percent as a grey haze on the first pixel; it gives back little of the sharpness and little of the contrast (its numbers are the dark edge's).
+
+EVERYTHING THAT READS THE PALE LINE, ITS WIDTH OR ITS COLOUR TODAY (MEASURED by search of src/, assets-src/, tests/, tools/, pipeline/ for `edge_ivory_rgb`, `edge_ivory_L` and what is made of them; whether it changes is STATED, mine):
+1. The baked outline frames `edge/<key>.png` of every body, made by script: `assets-src/body-la1-boar-raider/derive.py` l.95 to l.123 and the same script of the Gargoyle Hound and the Ogre-Knight; the elites' share by `crest.py` and `make.py`; the giants' and the Captain's `derive.py` and `src/world/bodies/big/dev/build.py` l.249 to l.251 (LA1, LA2, LA3 giants); the Siege-Breaker Ogre's `derive.py` l.49 to l.51; the knight's and the mount's `assets-src/rider/build-rig.py`. CHANGES: each is made anew by its script with the pale coverage not laid (no painting, no take), and the packs are made anew by Q1.
+2. The painters (`src/world/bodies/regular.ts` l.251, the giants' `big/` painters, the rider's): they lay the frame `edge-` as it is. NO CHANGE of code.
+3. The elite's rim and where its gold begins (`regular.ts` l.133 to l.176, `plan.ts` eliteRim): its reach is counted from the pair's DARK edge outward. NO CHANGE; the gold then lies beside the dark edge with no pale line behind it (the sheet's Captain row shows it).
+4. The veteran's ring (`plan.ts` l.350, veteranRing): its own two colours (`veteran_ring_light_rgb`, `veteran_ring_dark_rgb`) and its own widths, outside the rim. NO CHANGE.
+5. The ice of code (`plan.ts` l.502, l.503, iceBlock; `ice.ts` l.229, l.230, l.307 to l.309; `dev/ice-offers.ts`): its lit tone is the plan's ice mixed toward `edge_ivory_rgb`, its light line is `edge_ivory_L` wide. Reads the COLOUR and the WIDTH as numbers of the data. NO CHANGE while both stay in the data. The painted ice (GLASS) reads neither.
+6. The marks' hole strip (`src/world/marks/numbers.ts` l.293 to l.316, STRIP.line; `dev/hole-sheet.py` l.158): the colour alone. NO CHANGE.
+7. The knight's hurt outline (`src/world/rider/index.ts` l.171 to l.180): a pale line in `edge_ivory_rgb`, `edge_ivory_L` wide, laid once more outside his dark edge at a hit, and its peak `edge_dark_L + edge_dark_L + edge_ivory_L`. Reads the colour and the width. NO CHANGE by itself; whether a hit should still flare a pale line round a knight that wears none is the knight's painter's question to the lead.
+8. Tests that name it: `tests/world/bodies/pinholes.test.ts` l.75 (the pair's reach into the paint: the dark edge's inner strip and the ivory: CHANGES, the reach is then the dark strip's alone), `tests/world/bodies/painter.test.ts`, `tests/world/bodies/big/captain.test.ts`, `tests/world/bodies/frozen.test.ts` and `ice-offers.test.ts` (the ice's tones: no change), `tests/world/marks/hole.test.ts`, `tests/world/rider/painter.test.ts` l.420 (the hurt outline's tint: no change).
+9. `src/world/bodies/plan.ts` l.21, l.240, l.249 and `plan-lines.mjs` l.40, l.41: the two values read from the plan. STAY, as the lead says: the colour is read as a colour by others.
+
+NOT DONE: nothing rides; the knight's sheet is the knight's painter's. THE PROBE of the ice (the lead's 2:20 PM order) is run and parked behind this: its numbers go out next.
+
 ## Dec 4, 2026, 2:17 PM MT, THE FOUR LAYS OF THE CUT (the lead's order of 1:35 PM MT): AS CUT, THE TALL CLUSTER, THE WASH AT HALF, BOTH; TEST (a) ON THE CUT
 
 The lead took the cut (3fd18c11) at 1:35 PM MT for the round after, upheld the fresh eye's fault (five held Boar Raiders read as five grey statues with a little ice at one foot) and ordered one sheet, "by the lay and by script alone, no take and no new painting": four columns at 100 percent, rows of five held Boar Raiders, five with a Gargoyle Hound among them, the pack of 12 over the ring and the lane, wide and upright phone, the palest and the darkest place, tests (a), (b), (c) and the loudness for each column. RULED with it: sideways no piece leaves its body's box; upward the tall cluster may rise over the head to the take's own height; the wash at half its strength is the second lever. Nothing of it goes into 3fd18c11.
