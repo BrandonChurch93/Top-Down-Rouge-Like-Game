@@ -16,7 +16,7 @@
 // tests are green with it on and with it off.
 // Every expected number is read from the data or computed from it; none of the game is typed. The steers,
 // the depths and the tolerances are the tests' own shapes.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, hashState, makeFixture, solidGap, stepSeconds } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, Fixture, RiderHit, Solid, SolidShape } from '../../../src/sim/contract/index';
@@ -25,6 +25,10 @@ import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { SHOVE_GOES_ROUND, SOLID_INSIDE, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const SOFT = settingNumber('enemy_sep_push_L_s');
