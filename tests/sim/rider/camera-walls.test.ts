@@ -7,7 +7,7 @@
 // whose HUD-clear rectangle is taller than the map and its overscan (the manager's rule BUILD-39 1 (c), the
 // lead's mail of Dec 3, 2026, 11:30 PM MT; ./camera-clear-hold.test.ts holds the rule clause by clause).
 // Side to side nothing of these tests moved with it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
@@ -17,6 +17,10 @@ import { OPEN_FIELD } from '../../../src/sim/field/solids';
 import { ringFit, rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const OVER = settingNumber('camera_wall_overscan_L');
 const COURT_HALF = settingNumber('courtyard_size_L') / (1 + 1);

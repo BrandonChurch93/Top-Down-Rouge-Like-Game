@@ -9,7 +9,7 @@
 //  (e) the strip is base.hudTop times the zoom, in a fight and out of one: no jump when a fight begins or ends;
 //  (g) a ring that lies inside the bounds and fits the clear rectangle is cut by this hold on no side.
 // The windows and their top HUD shares are read from the plan's own table (l.55); no number is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
@@ -18,6 +18,10 @@ import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { ringFit, rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const OVER = settingNumber('camera_wall_overscan_L');
 const TWO = 1 + 1;

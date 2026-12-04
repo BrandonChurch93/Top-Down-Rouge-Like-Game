@@ -13,7 +13,7 @@
 // outer ring alone at no more than the window's cap; at the cap the lock stands with the outer ring whole,
 // its lower edge on the lower edge of the HUD-clear rectangle, and what room there is above the ring. The
 // limit, (v): "after a hit, under the aura and in the fall his picture stands higher; no zoom is spent on it".
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
@@ -27,6 +27,10 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
 import { knightReach } from './knight-reach';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const OVER = settingNumber('camera_wall_overscan_L');
 const TWO = 1 + 1;

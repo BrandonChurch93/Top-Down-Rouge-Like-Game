@@ -3,7 +3,7 @@
 // these tests are made of settings of the plan, so that no number of the game is typed; they need not be
 // about the start. The one reading before the field's init, the view's hold at tick 0, is asked by
 // camera-walls.test.ts ("held across the Bridge, free along it").
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, stepSeconds } from '../../../src/sim/contract/index';
 import type { Bounds, Fixture } from '../../../src/sim/contract/index';
@@ -11,6 +11,10 @@ import { field } from '../../../src/sim/field/index';
 import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { rider } from '../../../src/sim/rider/index';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const OVER = settingNumber('camera_wall_overscan_L');
