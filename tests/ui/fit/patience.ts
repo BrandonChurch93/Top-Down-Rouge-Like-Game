@@ -74,6 +74,8 @@ export const WALK_TOOK_MS = {
   paintBesideGroup: 2_406,
   /** paint-fill-rows: a fill in the well of a track asks a part the register draws by code. */
   paintFillRows: 1_733,
+  /** paint-fill-rows: one track, one fill part, read off every carried file. Sized as the walk above, which reads the same files (alone 664 ms, the greatest of three, Dec 3, 2026, 9:33 PM MT); it stood on vitest's own limit (the lead's order of 8:51 PM MT). */
+  paintFillOneTrack: 1_733,
   /** paint-states: how many elements carry each owed pair. */
   paintStatesOwed: 794,
   /** paint-icons: how many elements name each icon drawn by strokes. */
