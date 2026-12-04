@@ -3,6 +3,51 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 31, THE HAND-IN FOR THE ROUND AFTER T39: LORD 30 (O547) AND clearAt (O1043) WITH THE enemyHit SOURCE AND THE ROOTED LORD (O1118), ON THE TRIAL'S HEAD 0592589fb65cbc9928d859da74709862bbc6639e, branch agent/lords (this section is the commit above 7bd8fe39922ef82c60e912d72867937d00afd788), Dec 4, 2026, 12:38 PM MT
+
+THE ORDER (the lead, 11:58 AM MT): "The base of the next round is the trial's head: origin/trial/t39 0592589f
+... Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that
+union, and hand in ONE sha with the run's numbers by 2:15 PM." And of 12:31 PM: "On a whole run over a union
+with 0592589f that one file reads red (5 of 17): it is not yours; name it in your hand-in and count the rest."
+
+HOW IT WAS LAID (three steps, no rebase, no force; every merge ends with the trailer once):
+- agent/lords c975f4ff (LORD 29's final, itself in the trial's head) went forward to 0592589f with no commit.
+- f1d75fff, the merge of agent/lords-o547 41389e743a2352b8346b0051fb4c57b159260c16 (LORD 30): the one file it adds
+  to the head is tests/sim/enemies/land-rules-ride.test.ts (the elites' bf1d654d is in the head).
+- 7bd8fe39, the merge of agent/lords-clear-at 867137fd7ab41c3bb54cd78ad4c3a21e167de0f3: efb89f4b (clearAt on
+  a lord's hazards, frame.ts, and tests/sim/boss/lords/clear-at.test.ts), 8d2361fa (a hit on a lord copies
+  the request's `source` to enemyHit; hit-flags.test.ts), 1af12245 (tests/sim/boss/lords/rooted.test.ts). A's
+  3e02cd6c and cce2da43 (the contract's key) are in the head.
+- the report's two conflicts were laid by hand, newest on top; nothing else met.
+AGAINST THE HEAD 0592589f the branch differs by: src/sim/boss/lords/frame.ts (8 lines), three test files of
+tests/sim/boss/lords (clear-at, hit-flags, rooted), tests/sim/enemies/land-rules-ride.test.ts, this report.
+
+MEASURED on 7bd8fe39:
+- tsc --noEmit: exit 0 (alone, before the run, and again as the second step of npm test).
+- the quick list alone (lords, enemies, engine-math, no-clock): 185 files, 2,803 passed, 0 failed, 1 skipped;
+  151.94 s.
+- THE WHOLE `npm test`, niced, 12:02:35 to 12:37:38 PM MT: plan-values --check passed; tsc passed; vitest
+  987 files: 986 passed, 1 failed; 14,726 tests passed, 5 failed, 6 expected fail, 56 skipped, 13 todo;
+  2,095.28 s. THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 failed (the riders'; the lead's mail
+  of 12:31 PM: red on the head itself, mended in eeb09f67, not merged here: this rev touches nothing of
+  tests/bots). Every other file passed, among them tests/bots/replays.test.ts and
+  tests/sim/boss/warlord-stored-rides.test.ts.
+  WHAT STOOD BESIDE THE RUN, said as it was: no test, no tsc, no build and no git work of mine; I read text
+  (git show of two files of the plan, rg and sed over src, the run's own output) and wrote three mails (two to
+  the weapons' builder, one to the lead, on BUILD-57). If that is beside it by the rule, the run is to be thrown
+  away: both times are above.
+- `npm run build` after the run, alone: exit 0 (0 paths not relative, 0 outside addresses that could load).
+
+THE STORED RIDES: this rev moves none. STATED: clearAt is a key on a lord's hazards and the `source` is a
+word on a lord's enemyHit; the nine stored rides are of LA1.1 (start.level read from the nine files this
+morning), where no lord stands. MEASURED only so far as the two test files above passed in the whole run;
+the nine were not played by tools/replay.mjs on this head (the head's rides are of the main before it and
+the capture's builder makes them anew).
+
+NOT DONE: the bar-view mend is not merged (ordered so). The levels with no carrier in their first fifth
+(Rev 30) stand as they stood. BUILD-57's two orders (the key of F3's wait, R110; endDots at a gate, R111)
+wait on the contract's rows and are revs of their own.
+
 ## Rev 29, THE FINAL ON THE GATES-LANDED MAIN c4e49921194f085fe13acf34129f40f56903ac34, branch agent/lords (this section is the commit above the merge ca13f0ec662e594a8a9869353c571c9429e616cf), Dec 4, 2026, 10:40 AM MT
 
 THE ORDER (the lead, 10:30 AM MT): "merge this main into it, tsc, your quick list alone, and mail me the FINAL
