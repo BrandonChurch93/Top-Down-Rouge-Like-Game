@@ -1,5 +1,17 @@
 # Report of core_math_builder (newest on top)
 
+## After SOUND 21's hand-in, Dec 4, 2026, Mountain Time (written 1:56 AM MT)
+
+- T38 started on main f7132890 with SOUND 21 fcdc73a1 as its rev 27 (the lead's mail of 1:53 AM MT). STATED from that
+  mail: tests/sound/owed.json conflicts at SOUND 21 in the trial's rehearsal; the trial's side stands and the file is
+  made anew by the sound's own write after the merges.
+- tests/sound/events.ts is LENT to the contract for eventNotHeld (the lead, 1:41 AM MT): commit b1749360 on
+  agent/contract-gate, two lines (the name in EVERY_EVENT, one made event in theRest()). Nothing of mine follows: no
+  cue of the plan, no pairing, no row of owed.json. MEASURED on a never-pushed scratch (bcc6c976 merged with
+  b1749360, clean), 1:55 AM MT: tsc exit 0; the quick list 13 files, 106 passed, 0 failed. It rides the walls' trial.
+- Owed to SOUND 22, none begun: B302's stop by B303 (O880); acted rides for the signature cards t38 lands (SIGNS A
+  da7d88f9, SIGNS B d8d38ab8, J2's hook 3 b3cc67e5), each after its sender is on main; the senders of B093 and B171.
+
 ## SOUND 21, HANDED IN for t38: fcdc73a115761a005b7b0d887283d84a0a26a3ae (mailed 1:24 AM MT, Dec 4, 2026; this section written 1:47 AM MT)
 
 ### The hand-in, over the landed main (43ae4af6, merged at 3586e722)
