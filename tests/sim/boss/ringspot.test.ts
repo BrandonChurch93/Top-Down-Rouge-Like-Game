@@ -12,13 +12,21 @@
  * Every width is read by name from the data. The one place typed here is no number of the game: it is the
  * place of a ride that was measured (seed 20261202, the kiter, the giant's fight), named by the lead.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, at, bossBody, bossFixture, enter, events, hookMeasure, own, rideTo, tick, until, warn } from './helpers';
 import { RING_SLIDES_OFF_PROPS, ringSpot } from '../../../src/sim/boss/index';
 import { levels, proseNumber } from '../../../src/data/index';
 import { solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
 import type { LevelId, Solid, Vec } from '../../../src/sim/contract/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The data, read by name. */
 const DATA = bossFixture().data;

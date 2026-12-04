@@ -4,10 +4,18 @@
 // helpers that judge "does this place hurt" test the hole; none fills it.
 //
 // No number of the game is typed here: the shapes are the test's own, in lengths of the test.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { shapeBox, wholeOf } from '../../../src/sim/contract/index';
 import type { AnyShape, HazardShape, HoledShape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, groundOf, held, inside, untold } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The lengths of the test's own shapes: not numbers of the game. */
 const INNER = 2;

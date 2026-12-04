@@ -2,12 +2,20 @@
 // card "Giant Shield Shove" of ENEMIES-behaviours.md l.188 to l.197; the manager's addendum 005): its loop in
 // ticks, the fan of its Shove, and the Bulwark Slam's band with the gap behind the giant and the recovery that
 // is open from behind only. Every expected number is read from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { EnemyHit, Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, events, hazard, inside, own, radians, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const SHOVE = 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
 const shove = (field: string, name: string): number => enemyCardNumber(SHOVE, field, name);

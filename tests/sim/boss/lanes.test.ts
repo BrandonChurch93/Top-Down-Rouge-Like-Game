@@ -7,7 +7,7 @@
 // l.133 (the hit tests the card's shape).
 // Every expected place is worked here from the body, its aim and the lane's length, and from no arithmetic of
 // the module; no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { platesOwn, underRing } from '../../../src/sim/boss/breaker-la6';
 import { FRAME } from '../../../src/sim/boss/index';
@@ -17,6 +17,14 @@ import { wholeOf } from '../../../src/sim/contract/index';
 import type { Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, inside, laneOf, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** What two workings of one place may differ by: the arithmetic's, no number of the game. */
 const TINY = 1e-9;

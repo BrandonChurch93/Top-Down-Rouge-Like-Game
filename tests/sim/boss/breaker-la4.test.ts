@@ -3,13 +3,21 @@
 // the Smash's strike is over, their fill and their fire, the wedges between them, and the longer open
 // recovery a rider earns who stands close by in a wedge. Every expected number is read from the settings or
 // off the kit's cards.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { VENOM_SPRAY_KEY, sprayLines, sprayOwn, threatens, venomSpray } from '../../../src/sim/boss/breaker-la4';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hit, inside, momentOf, moments, own, phaseLog, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const SIGN = venomSpray();
 const LAND = SIGN.land;

@@ -3,12 +3,20 @@
 // read, own.ringShown, glides to it by the rules' ticks and never steps, at a prop or at the lock.
 //
 // Every number is read from the data by its name. A place of a prop or of the knight is a place of the test.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, bossFixture, events, own, rideTo, tick, warn } from './helpers';
 import { RING_SLIDES_OFF_PROPS, ringSpot } from '../../../src/sim/boss/index';
 import { solidCircle } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
 import type { Solid, Vec } from '../../../src/sim/contract/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 const less = (a: Vec, b: Vec): Vec => ({ x: a.x - b.x, y: a.y - b.y });
