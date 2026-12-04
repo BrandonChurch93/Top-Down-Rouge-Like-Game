@@ -1,10 +1,15 @@
 // The Bombardier's word at a burst for a signature that raises a solid there (SIGNS A's A1, asked Dec 4,
-// 2026, 6:16 AM MT; game-plan/boss-cards/LA5-frozen-reach.md l.83 "never raises a cluster where it would
+// 2026, 6:16 AM MT; game-plan/boss-cards/LA5-frostpeak-pass.md l.83 "never raises a cluster where it would
 // leave the knight no counted way out (LR29); that blast then leaves none"). The role's half: the seam
 // `raises`, asked of a ring whose strike is over, just before `burst` is told of it, for the solids its
 // burst would raise; the role asks the frame's way-out check (role.ts, Frame.wayOut, `raised`) of every
-// mark of the boss's that stands in its tell, as one mark, with those solids counted as raised; where the
-// check finds no way out `burst` is told `shut`. The role raises nothing: the signature does, or does not.
+// mark of the boss's that stands in its tell, as one mark: first of the marks alone, then with those solids
+// counted as raised. Where the marks alone leave a way out and the solids leave none, `burst` is told
+// `shut`: it is the solids that would take the way. Where the marks alone leave none (SIGNS A's measure of
+// 8:14 AM MT on the real frame: at a Lob ring's burst the soonest later ring is 15 ticks off and the
+// frame's reach is nothing, so the check failed with the cluster and without it, 79 clusters shut in 72
+// Lobs and no box-in), the solids take no way that was there, and nothing is shut. The role raises
+// nothing: the signature does, or does not.
 // A signature here is the test's own (no land's card): its solid and its marks are stand-ins.
 import { describe, expect, it, vi } from 'vitest';
 // THE TIME LIMIT of every test of this file, in milliseconds: a named number of the file's own (the lead's
@@ -47,11 +52,17 @@ interface Asked {
   checks: F['calls']['wayOut'];
 }
 
+/** The test frame's answers at a burst: to the check of the marks alone, and to the check with the solids counted as raised. */
+interface Way {
+  alone: boolean;
+  raised: boolean;
+}
+
 /**
  * A signature that answers `raises` (by `what`), with what it was asked and told at every ring; `way` is the
- * test frame's answer to a check that names solids to be raised (left undefined: the frame's own).
+ * test frame's answers to the checks asked between the two (left undefined: the frame's own).
  */
-function sign(what: (blast: Burst) => readonly SolidShape[] | null, way?: boolean, more: BombardierSeams = {}) {
+function sign(what: (blast: Burst) => readonly SolidShape[] | null, way?: Way, more: BombardierSeams = {}) {
   const asked: Asked[] = [];
   const order: string[] = [];
   const hold: { f: F | null; neutral: AnyShape[] } = { f: null, neutral: [] };
@@ -69,7 +80,7 @@ function sign(what: (blast: Burst) => readonly SolidShape[] | null, way?: boolea
         checks: [],
       });
       f.calls.wayOut.length = 0;
-      if (way !== undefined) f.answer = () => way;
+      if (way !== undefined) f.answer = (_marks, raised) => ((raised?.length ?? 0) > 0 ? way.raised : way.alone);
       return what(blast);
     },
     burst: (_s, _c, _f, _b, blast) => {
@@ -142,8 +153,8 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
     expect([...new Set(s.asked.map((a) => a.raises.attack))].sort()).toEqual(['lob', 'ring', 'roll']);
   });
 
-  it('where marks of the boss\'s stand in their tell: the frame\'s check is asked once, of all of them as one mark, with the seconds to the soonest, from the rider\'s place, the solids counted as raised; a way out: no `shut`', () => {
-    const s = sign((blast) => [cluster(blast)], true);
+  it('where marks of the boss\'s stand in their tell: the frame\'s check is asked twice, of all of them as one mark, with the seconds to the soonest, from the rider\'s place: first of the marks alone, then with the solids counted as raised; a way out both times: no `shut`', () => {
+    const s = sign((blast) => [cluster(blast)], { alone: true, raised: true });
     const f = fixture(s.seams);
     s.hold.f = f;
     loop(f);
@@ -152,19 +163,21 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
     expect(first.stand.length).toBeGreaterThan(0);
     const told = s.asked.filter((a) => a.stand.length > 0);
     for (const a of told) {
-      expect(a.checks, `${a.raises.attack} ${a.raises.nth}`).toHaveLength(1);
-      const check = a.checks[0]!;
-      expect(check.marks).toEqual(a.stand);
-      expect(check.tellS).toBeCloseTo((a.soonest - a.tick) / f.data.stepHz, 9);
-      expect(check.rider).toEqual(middle(f));
-      expect(check.raised).toEqual([cluster(a.raises)]);
-      expect(check.answer).toBe(true);
+      expect(a.checks, `${a.raises.attack} ${a.raises.nth}`).toHaveLength(2);
+      for (const check of a.checks) {
+        expect(check.marks).toEqual(a.stand);
+        expect(check.tellS).toBeCloseTo((a.soonest - a.tick) / f.data.stepHz, 9);
+        expect(check.rider).toEqual(middle(f));
+        expect(check.answer).toBe(true);
+      }
+      expect(a.checks[0]!.raised).toEqual([]);
+      expect(a.checks[1]!.raised).toEqual([cluster(a.raises)]);
       expect('shut' in a.burst!).toBe(false);
     }
   });
 
-  it('no way out with the solids raised: `burst` is told `shut`; the role raises nothing and lays nothing for it', () => {
-    const s = sign((blast) => [cluster(blast)], false);
+  it('a way out of the marks alone and none with the solids raised: `burst` is told `shut`; the role raises nothing and lays nothing for it', () => {
+    const s = sign((blast) => [cluster(blast)], { alone: true, raised: false });
     const f = fixture(s.seams);
     s.hold.f = f;
     const solids = structuredClone(f.state.field.solids);
@@ -172,8 +185,9 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
     const told = s.asked.filter((a) => a.stand.length > 0);
     expect(told.length).toBeGreaterThan(0);
     for (const a of told) {
-      expect(a.checks).toHaveLength(1);
-      expect(a.checks[0]!.answer).toBe(false);
+      expect(a.checks).toHaveLength(2);
+      expect(a.checks.map((c) => c.answer)).toEqual([true, false]);
+      expect(a.checks.map((c) => c.raised)).toEqual([[], [cluster(a.raises)]]);
       expect(a.burst).toEqual({ ...a.raises, shut: true });
     }
     expect(f.state.field.solids).toEqual(solids);
@@ -182,8 +196,26 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
     expect(s.asked.filter((a) => a.raises.attack === 'lob')).toHaveLength(f.kit.lob.count);
   });
 
+  it('no way out of the marks alone (the time left is too short to count one): the solids take no way that was there; the frame is asked once, of the marks alone, and no `shut`', () => {
+    // The frame would count no way with the solids either: it is not asked.
+    const s = sign((blast) => [cluster(blast)], { alone: false, raised: false });
+    const f = fixture(s.seams);
+    s.hold.f = f;
+    loop(f);
+    const told = s.asked.filter((a) => a.stand.length > 0);
+    expect(told.length).toBeGreaterThan(0);
+    for (const a of told) {
+      expect(a.checks, `${a.raises.attack} ${a.raises.nth}`).toHaveLength(1);
+      expect(a.checks[0]!.raised).toEqual([]);
+      expect(a.checks[0]!.marks).toEqual(a.stand);
+      expect(a.checks[0]!.answer).toBe(false);
+      expect('shut' in a.burst!).toBe(false);
+    }
+    expect(own(f).phase).toBe('opening');
+  });
+
   it('where no mark of the boss\'s stands in its tell there is nothing to find a way out of: the frame is not asked, and no `shut`', () => {
-    const s = sign((blast) => [cluster(blast)], false);
+    const s = sign((blast) => [cluster(blast)], { alone: true, raised: false });
     const f = fixture(s.seams);
     s.hold.f = f;
     loop(f);
@@ -199,7 +231,7 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
 
   it('no answer, or an answer of no solid: the frame is not asked, and no `shut`', () => {
     for (const none of [null, []] as const) {
-      const s = sign(() => none, false);
+      const s = sign(() => none, { alone: true, raised: false });
       const f = fixture(s.seams);
       s.hold.f = f;
       loop(f);
@@ -215,7 +247,7 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
     // The test's mark: a round one a ring's reach to the rider's left of each ring of the lob.
     const beside = (r: { x: number; y: number; r: number }): AnyShape => ({ kind: 'circle', ...at(r, Math.PI, r.r * [r, r, r].length), r: r.r });
     const marks: { nth: number; shape: AnyShape }[] = [];
-    const s = sign((blast) => [cluster(blast)], true, {
+    const s = sign((blast) => [cluster(blast)], { alone: true, raised: true }, {
       rings: (_s, _c, _f, _b, attack, nth, rings) => {
         if (attack !== 'lob') return null;
         const shape = beside(rings[0]!);
@@ -238,8 +270,8 @@ describe('the Bombardier: a signature that raises a solid at a burst (`raises`, 
         expect(a.checks).toHaveLength(0);
         return;
       }
-      expect(a.checks).toHaveLength(1);
-      expect(a.checks[0]!.marks).toEqual([...a.stand, ...later]);
+      expect(a.checks).toHaveLength(2);
+      for (const check of a.checks) expect(check.marks).toEqual([...a.stand, ...later]);
     });
     expect(lob[0]!.checks[0]!.marks.length).toBeGreaterThan(lob[0]!.stand.length);
   });

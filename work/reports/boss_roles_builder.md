@@ -14,10 +14,11 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` (may answer `{ unseen: true }`, DOOR B5), `lays` (DOOR A1, below: asked every tick, answers `Ground[]`), `ended` (A7), `drops` (Q2) |
-| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught) |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers`, `lays` (DOOR A1, below), `ended` (A7), `keeps` (B4), `from` (B2), `staggersInStand` (SIGNS A, Chain Blast), `twin` (B1: the second body, CROSSFIRE'S DOOR below; its answer holds `run?` and `open?` since 2802558e, HOOK 5 below), `blasted`'s blast is a `Caught` (B3: `caught`, the id of the body caught), `raises` (SIGNS A's A1, AFTER THE WALLS below: the solids a ring's blast is about to raise; `burst`'s blast then holds `shut?: true` where they would leave no way out) |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
-solids that stand, the map's walls of `state.field.bounds`, the plan's feelers); `fleeStep(ring, r, rider,
+solids that stand less the map's own walls and gates, AFTER THE WALLS below; the map's walls of
+`state.field.bounds`; the plan's feelers); `fleeStep(ring, r, rider,
 from, stride, footing?)` takes it as its last word (left out: the bare ring, as before) and its `Flight`
 carries `round?` (the turn kept round a prop); `roundSolids`, `rideToward`, `freeSpot`, `toSolid`,
 `inBounds`, `holdOnGround`. A signature that reckons a way by `fleeStep` hands it `footingOf(state)` and
@@ -31,7 +32,8 @@ Words of a `Beat` beside its marks and times: `helpers { behaviour, count, at?, 
 what is laid there stands in the same place). `skip` (2e6d4144: a beat at a joint's own asking, in the place of
 what was about to begin, lays and plays nothing, and the loop goes on after what was left out on that
 tick). A stand's place (`before`, `staggers`, a BeatEnd's place) is brought to the nearest place inside the
-ring's wall (`standAt`, d5cc10ae). Of a `BeatMark`: `afterS` (the mark locks that long after the
+ring's wall (`standAt`, d5cc10ae); the Skylord's (`before`, `staggers`) inside the map's walls too (`inWalls`,
+AFTER THE WALLS below). Of a `BeatMark`: `afterS` (the mark locks that long after the
 beat's first tick and fills to the tell's end); `lands` (a neutral `also` mark of `lines` or `rings` that
 tells ground to come: the lock counts it in its one way-out check). Of a `Ground`: `told` (laid live on
 the tick it is answered, only on a place told: HOOK 2, below); `mark` (the footprint's family, one word for
@@ -52,6 +54,116 @@ check by the boss agent's frame); the test frame records it as `RoleCalls.wayOut
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## AFTER THE WALLS: a ground role held twice (mended), the Skylord inside the walls aloft (BUILD-37 9 (b)), SIGNS A's A1 (Dec 4, 2026, 8:16 AM MT)
+
+Main `878347f4bb55fb5a94ddf38b8c92cb2437a6e703` (the walls landed) was merged at `9d7fcc58`, and main
+`5a9039bf100bd8ffb7dadcd70078bfbf69cc238c` (the manager's BUILD-47 to BUILD-52, the addenda 022 and 023) at
+`7c0d3a09098cbd6ac01d182c829f8b2c18218a22`, which is the measured tree. `a8811c1b` (HOOK 5, below) is the
+sha the lead TOOK for t39 at 6:12 AM MT; everything in this section is newer than it.
+
+The lead's answers to HOOK 5's two questions (6:12 AM MT): both left as picked (the Hammer's share for each
+blast that catches him; BUILD-49 puts the up-to-0.18 of the bar from one Lob on Brandon's list).
+
+### 1. A FAULT THE WALLS' LANDING MADE IN MY FILES, mended: a ground role was held by the map's walls twice
+
+- The contract's walls' seam (README, Dec 3, 10:57 PM MT): the field lays each edge of `state.field.bounds`
+  as a solid of class `wall` too, and "A reader holds a body by the solid or by the bounds, never by both."
+  `footingOf(state)` in `role.ts` read `state.field.bounds` AND `solidsOf(state)`, so from main `878347f4` on
+  every ground role's footing held the walls twice: once as its bounds, once as props to go round, to be put
+  clear of and to end a lane on.
+- MEASURED, red first (`729b7dda`, `tests/sim/boss/role-map-walls.test.ts`, new): 5 failed of 5. With the
+  walls laid as the field lays them, each ground role's ride parted from its ride on the bounds alone: the
+  Bombardier at tick 1183, the Marksman at 468, the Runner at 122, the Warlord at 108. A scratch reading of
+  the same rides (not committed), over 3,000 ticks with the walls half the ring's radius inside its wall:
+  the Marksman rode 25.6 L on the bounds alone and 1.2 L with the walls as solids; the Bombardier 10.2 L and
+  1.2 L; the Runner 86.5 L and 54.9 L. A body that stands with its edge at a wall barely rides.
+- The mend (`d82a119f`): `footingOf` hands `solidsOf(state)` less the classes `wall` and `gate`
+  (`standing`); the bounds hold the body as before. The list itself comes back where it holds no edge.
+  The test's Warchief rides by the Keep's signature (9 runs to a toppled standard from the walls' corner):
+  the kit alone stands where it entered, so the control "the body rode" would have been red for it.
+- NOT TOUCHED, said so the owners know: the card files that read `solidsOf(state)` themselves
+  (`skylord-la4.ts`, `runner-la2.ts`, `warlord-la8.ts`, the Breaker's) now get the walls in that list. Each
+  asks a line (`firstHit`) or a place (`placeFree`) of it, where a wall that ends the line is the plan's
+  sense; none holds a body by it. UNKNOWN: whether any of them counts a wall where it meant a prop.
+
+### 2. BUILD-37 9 (b): the Skylord off the ground is inside a map's walls
+
+- The plan: BALANCE-feel.md l.332 ("Flyers (Crows, Bats, Skylord)", "blocked only by outer map walls on
+  Walled Courtyard and Bridge and by active arena rings"); the manager's BUILD-37 9 (b), "he does not hang
+  beyond a map's wall", which overturned the lead's word of Dec 3, 2:49 PM MT for the air.
+- MEASURED before (a scratch reading over the test's own plays, 64 plays of the kit and 64 of the Great
+  Roc): its middle beyond a wall of the map on 6,960 of 27,648 ticks of the flight to the ring's wall, on
+  11,020 of 82,624 ticks of a dive, on 3,704 of 24,704 of a Block Drop's tell, on 27,564 of 87,552 ticks out
+  of the view before a dive; the farthest 2.40 L. On the ground: none (the perch's cure of Dec 3).
+- Red first (`5b867d2e`): 3 failed, 2 passed of 5. The mend (`623a9235`), all in `skylord.ts`:
+  - `inWalls(state, at)`: its middle inside the walls, by the bounds; the net at the end of `act`, after the
+    ring's hold, so where the two cross the map's wall holds.
+  - `startAlong`: a dive begins the kit's length inside the nearer wall at its lane's near end, as it ends
+    (`perchAlong`); `insidePart` is the lane's part inside the walls, read by both. The lane's mark and
+    what hurts still run from ring wall to ring wall.
+  - The flight to the ring's wall, the landing for the opening and a stand a signature asks (`before`,
+    `staggers`) go to the place inside the walls nearest theirs, so each is come to (unheld, the net would
+    have kept the body from a place beyond a wall for ever: the two mutants hang).
+- Two PICKs, each at its function with its line: `startAlong` (ENEMIES-bosses.md l.433; BALANCE-feel.md
+  l.332) and `inWalls` (l.332).
+- THE PICK THAT WANTS A WORD: `inWalls` holds his MIDDLE, the measure his perch has had since Dec 3, so that
+  he lands where he flew and nothing steps. His body's edge can lie over a wall's line by his radius (0.6 L
+  by the data) or less. The contract says a boss aloft is held "with the same sums as a ground body", which
+  is the whole circle. The whole circle moves two expects of the perch's own test (a perch on a lane that
+  meets a wall at a shallow angle stands farther in than the kit's length along it; MEASURED today: his edge
+  over a wall's line on 1,800 of 86,400 perch ticks of the scratch's plays) and makes the test's narrowest
+  walls a place he cannot be in whole. My pick: the middle now, the whole circle as a rev of its own if the
+  lead wants it.
+- The test (`tests/sim/boss/skylord-map-wall.test.ts`, 8 tests, 4 of them new): off the ground its middle
+  inside the walls on every tick (135,952 ticks; 576 dives, 349 of them on a lane that begins beyond a wall
+  of the map) and each dive's first place; its flight to the ring's wall straight; a ring whose middle lies
+  beyond a wall (it lands at the place inside nearest the middle, the play goes on); a stand asked beyond a
+  wall by each of the two doors. Seven scratch mutants (no net, no start, no start in the dive, the three
+  goals and the two stands unheld), each red.
+- THE 80 COUNTED AGAIN (the manager's ask): NOT DONE. The count of 14 of 80, then 0 of 77, was of
+  downdrafts, which are blown from the ground; the perch's cure answered it and this rev does not move a
+  place on the ground where no card hands one beyond a wall. A count of his ticks aloft on the wide ride is
+  not run.
+
+### 3. SIGNS A's A1: `raises` and `Burst.shut` of the Bombardier (asked 6:16 AM MT, answered 7:27 AM MT)
+
+- The ask: Ice-Spike Box-In raises its cluster in the Bombardier's `burst` (LA5-frozen-reach.md l.83), and
+  no role handed the frame's `raised`. The seam: `raises?(state, ctx, fight, body, blast)` answers the solids
+  a ring's blast is about to raise, or null; it is asked of a ring whose strike is over, just before `burst`
+  of the same ring. `Burst.shut?: true` says the marks that stand have no way out with those solids counted
+  (`clearWith`): every boss's hazard still in its tell and every counted told mark whose tell runs, as ONE
+  mark, over the time to the soonest of them. No mark standing: nothing is asked. The role raises nothing;
+  the card reads `shut` and leaves its cluster down.
+- Red first `c4c9ab6e` (6 failed, 1 passed; tsc 9 lines, all the missing seam), mend `b1c21999`: tsc 0,
+  `bombardier-raises.test.ts` 7 of 7, the twelve Bombardier test files 263 of 263, four scratch mutants each
+  red. Two PICKs at `clearWith` (LA5-frozen-reach.md l.83; ENEMIES-bosses.md l.144).
+- KNOWN SINCE 8:14 AM MT (SIGNS A's measure on the real frame, on `agent/signs-a-a1` `c8bb86f3`, not mine):
+  this form shuts too much. At a Lob ring's burst the soonest later ring is 15 ticks off, the frame's reach
+  is then nothing, and the check fails with or without the cluster: 79 clusters shut in 72 Lobs, no box-in,
+  and B569 `bossBeat` silent in the sound's rides (`tests/sound/owed.test.ts` red on SIGNS A's tree). No card
+  on THIS sha answers `raises`, so here the form is at rest and the whole run is green. The other reading
+  (shut only where the frame finds a way out without the solids and none with them) is my next rev, red
+  first; it is not in this sha.
+
+### MEASURED on `7c0d3a09098cbd6ac01d182c829f8b2c18218a22`
+
+- The whole run, ALONE (nothing beside it on this machine), niced, 7:48:15 to 8:15:20 AM MT: `npm test`
+  exit 0; 891 of 891 files; 13,382 passed, 0 failed, 6 expected fail, 51 skipped, 12 todo; 1,618.29 s.
+  `npm run build` exit 0 (8:15:35 AM MT).
+- The quick list on `623a9235` (the same code; `7c0d3a09` adds the manager's nine files of words), alone,
+  7:42:50 to 7:46:28 AM MT: 192 of 192 files, 3,335 passed, 10 skipped, 7 todo; 216.16 s. tsc 0 on
+  `7c0d3a09`.
+- The probe (the flip of `Hazard.shape` and `LaidShape.shape`, never committed): 525 errors overall; under
+  `sim/boss` (not `lords/`) 117, all the boss agent's; mine, SIGNS A's and SIGNS B's 0.
+- The sound's tool (`SOUND_OWED_WRITE=1`): 4 of 4, wrote nothing.
+
+### NOT DONE
+
+- O895 (`warlord.ts` `marksOf`'s `neutral` and `trails.shapes` opened to any shape): SIGNS A's `010adfbf`
+  is not on main (`5a9039bf`).
+- SIGNS A's WAITS A2 and A3 (O857).
+- The whole circle for the Skylord at a map's wall (above); the count of his ticks aloft on the wide ride.
 
 ## HOOK 5: CROSSFIRE IS ON (SIGNS B's card 6), the two words of `twin`, a stun's cut mended, for t39 (Dec 4, 2026, 6:05 AM MT)
 
