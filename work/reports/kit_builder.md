@@ -4,13 +4,13 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
-## O238 in a run: the numbers and an enemy's health mark, painted beside the stand-in, on main 5c18b0b9 (7:44 to 8:02 PM MT, Dec 3, 2026)
+## O238 in a run: the numbers and an enemy's health mark, painted beside the stand-in, on main 5c18b0b9 (7:44 to 8:01 PM MT, Dec 3, 2026)
 
 The lead, 7:43 PM MT: t35 is on main at 5c18b0b9, O238 can go on; merge origin/main before the next rev.
 
 - THE MERGE: eaa2fa8a, origin/main 5c18b0b9 into agent/world-kit (`--no-ff`, the trailer; no conflict). MEASURED after it, the kit built anew (185 parts on 174 pictures, 6 by code, 1 lacking; the register byte for byte KIT 14's): tests/world/kit, engine-math, no-clock, the rights and the marks' tool's test 13 files, 149 passed; tsc 0; `npm run marks` PASS, 349 pictures.
 - WHERE O238 STANDS ON MAIN, MEASURED by reading: the shared pack as committed (`public/assets/common/pack.json`) holds the kit's 13 frames (`ui-kit/digit_0` to `digit_9`, `health_track`, `health_fill`, `health_rim`); the door names the two painters once that pack stands (`src/world/index.ts` l.232, `installField`; `src/world/marks/index.ts` l.93: the rows `number` and `health`, the marks' painter's `field.ts`). The pictures are the kit's, the painter is the marks' painter's, the place of a mark is the scene's.
-- WHAT THIS REV ADDS (no take, nothing generated, no code of the game):
+- WHAT THIS REV ADDS (0751a5a2; no take, nothing generated, no code of the game):
   - `tests/world/kit/field_stills.mjs`: the game's own page stilled twice at a step of a committed replay, once as it stands and once with the shared pack answered without the kit's 13 frames, so that `installField` names nothing and the scene's stand-in digits and bar show. The pattern is the marks' painter's still tool; what is held back is this tool's own. Not a test.
   - `assets-src/ui-kit/proof_field_run.py`: a sheet a step, a row a window: the painted still whole (brought down), a line round every place where the two stills differ, and each such place cut from both, every pixel 3 times over. The places are found from the two stills, none typed.
   - Four sheets in `assets-src/ui-kit/proof/`, each `Dusk Knight - kit field in a run, <what>, painted beside the stand-in in the four windows - WxH.webp` (each PNG was over 2 MB): an elite Boar Raider at step 12116 (2846x2580), the Giant Boar Raider at step 19264 (2340x2580), an elite Gargoyle Hound at step 24350 (2884x2580), the Siege-Breaker Ogre at step 38794 (2340x2580).
