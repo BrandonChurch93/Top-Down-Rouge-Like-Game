@@ -9,7 +9,8 @@
 // Nothing is typed of the game: the windows are the config's, the moments are the files of src/ui/layouts/.
 // Not a test: the proof sheets of assets-src/ui-kit/proof/ are composed from these (proof_screens.py).
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { at, config } from '../../../tools/lib.mjs';
+import { createServer } from 'vite';
+import { at, config, ROOT } from '../../../tools/lib.mjs';
 import { ensureBuilt, launch, openPage, pngBytes, serveDist } from '../../../tools/browser.mjs';
 import { windowsOf } from '../../../src/core/config.mjs';
 import { SCREENS } from '../../../pipeline/art/ui_kit.mjs';
@@ -19,12 +20,21 @@ import { SCREENS } from '../../../pipeline/art/ui_kit.mjs';
 // canvases are told to draw no text (fillText and strokeText of the 2D context answer nothing), so the plates
 // stand bare and a proof finds the words as what differs between the two stills (proof_dead_live.py).
 const WORDLESS = process.argv.includes('--wordless');
-const asked = process.argv.slice(2).filter((a) => a !== '--wordless');
+// `--whole <part>` draws the same moments with every piece of that part at its whole amount (a fill's `amount`
+// is its share of its well: SHARE_WHOLE), into out/work/stills/kit-whole/. No layout of the screens holds a
+// bar at its whole, and a ride's bar is whole for no step (the level is given at once), so the end of a
+// whole fill against its well can be seen this way alone. The page is then the game's served from the source
+// by the pinned Vite, and the layout's file is answered with that one field changed as it is read: it is the
+// tool's trial of the painter, NOT a moment of the game, and its stills are named so.
+const WHOLE_AT = process.argv.indexOf('--whole');
+const WHOLE = WHOLE_AT < 0 ? null : process.argv[WHOLE_AT + 1];
+const SHARE_WHOLE = 1;
+const asked = process.argv.slice(2).filter((a, i) => a !== '--wordless' && a !== '--whole' && !(WHOLE !== null && i === WHOLE_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
 const windows = windowsOf(config());
-const OUT = WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
+const OUT = WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
@@ -35,8 +45,44 @@ const kitFiles = new Set([...Object.values(register.parts), ...Object.values(reg
 const WAIT_MS = 20000;
 const STEP_MS = 100;
 
-ensureBuilt();
-const site = await serveDist();
+/** The layout's file with every piece of the part at its whole amount; the count of the pieces changed. */
+function wholeOf(text) {
+  const layout = JSON.parse(text);
+  let changed = 0;
+  const walk = (o) => {
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (o === null || typeof o !== 'object') return;
+    if (o.part === WHOLE && typeof o.amount === 'number') { o.amount = SHARE_WHOLE; changed += 1; }
+    Object.values(o).forEach(walk);
+  };
+  walk(layout);
+  return { text: JSON.stringify(layout), changed };
+}
+let wholeChanged = 0;
+/** The game's page from the source, a layout's file answered through `wholeOf`. */
+async function serveWhole() {
+  const server = await createServer({
+    configFile: at('vite.config.ts'), root: ROOT, logLevel: 'error',
+    server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+    cacheDir: at(`${OUT}/.vite`),
+    plugins: [{
+      name: 'kit-whole-amount',
+      enforce: 'pre',
+      transform(code, id) {
+        const file = id.split('?')[0];
+        if (!file.endsWith('.json') || !file.includes('/src/ui/layouts/')) return null;
+        const whole = wholeOf(code);
+        wholeChanged += whole.changed;
+        return { code: whole.text, map: null };
+      },
+    }],
+  });
+  await server.listen();
+  return { url: `http://127.0.0.1:${server.httpServer.address().port}/`, close: () => server.close() };
+}
+
+if (WHOLE === null) ensureBuilt();
+const site = WHOLE === null ? await serveDist() : await serveWhole();
 const { browser } = await launch();
 let made = 0;
 const missed = [];
@@ -111,4 +157,5 @@ try {
   await site.close?.();
 }
 console.log(`stills: ${made} made in ${OUT}/`);
+if (WHOLE !== null) console.log(`stills: ${wholeChanged} pieces of ${WHOLE} answered at their whole amount (${wholeChanged === 0 ? 'NONE: these are not stills of a whole fill' : 'the tool\'s trial, not a moment of the game'})`);
 for (const m of missed) console.log(`stills: ${m}`);

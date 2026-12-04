@@ -7,12 +7,12 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, asksOf, build, check, faceOf, holdsOf, iconName, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
-type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[]; turned?: boolean; not_a_part?: string };
+type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[]; awaited_by?: string[]; status?: string; hold?: string; turned?: boolean; not_a_part?: string };
 type Lack = { name: string; what: string; states?: string[]; screens: string[]; why: string };
 type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; features?: string; licence: string; licence_file: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
 
@@ -22,6 +22,16 @@ const MIRRORED = ['icon.step_right'];
 /** The pieces that are a box of the picture Brandon picked for Defeat (pieces/make.py, `cut`), by the name they are bound to. */
 const CUT = ['art.defeat.knight', 'art.defeat.knight.sword'];
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
+/**
+ * The two icons of the lesson of the ride with a mouse, by the name the record's layouts give them, each with
+ * its picture of the record under references/kit/parts/ (research/round7/compose/parts/parts.json, the rows
+ * `icon.lesson.mouse` and `icon.lesson.mouse_hold`: the mouse plain, and the mouse with its left button lit).
+ * The screens' agent holds the two moments back until a kit holds them (its mail of Dec 4, 2026, 3:22 AM MT);
+ * the lead's yes of 3:48 AM MT: "carried by script from the record's two pictures ..., red first, no take".
+ */
+const MOUSE: Record<string, string> = { 'icon.lesson.mouse': 'redraw/icon.lesson.mouse.unlit.png', 'icon.lesson.mouse_hold': 'redraw/icon.lesson.mouse.lit.png' };
+/** The screen whose layouts of the record name the two (research/round7/compose/layouts/teach_captions/). */
+const MOUSE_SCREEN = 'teach_captions';
 const made = build(ROOT);
 const register = made.register as Register;
 const files = made.files as Map<string, Uint8Array>;
@@ -127,6 +137,58 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(unsaid).toEqual([]);
     // No name of the record's kind (`icon.` and a name) is lacking: what is listed is a layout that names a file's path.
     expect(register.lacking.filter((l) => l.what === 'icon' && !l.name.includes('/')).map((l) => l.name)).toEqual([]);
+  });
+
+  it('holds the two mouse icons of the lesson of the ride before a carried layout names them: each the record\'s own picture byte for byte, two pictures and not one, held through a run, awaited by their screen', () => {
+    const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { source?: string; original?: string; sha256?: string; size?: [number, number]; status?: string } | undefined> };
+    const sums = new Set<string>();
+    for (const [name, file] of Object.entries(MOUSE)) {
+      const taken = kit.rows[name];
+      expect(taken, `${name}: kit.json holds no row of it`).toBeDefined();
+      expect(taken!.source, name).toBe(`${KIT_FILES}${file}`);
+      expect(taken!.original, name).toBe(`original/${file}`);
+      const original = readFileSync(join(ROOT, SRC, taken!.original!));
+      expect(sha(original), name).toBe(taken!.sha256);
+      const row = register.parts[name];
+      expect(row, `${name}: the register holds no part of it`).toBeDefined();
+      expect(row.kind, name).toBe('piece');
+      expect(row.from, name).toBe(`${SRC}/original/${file}`);
+      expect(row.status, name).toBe(taken!.status);
+      const shipped = files.get(row.file);
+      expect(shipped, `${name}: ${row.file} does not ship`).toBeDefined();
+      expect(Buffer.from(shipped!).equals(original), `${name}: the shipped file is not its original byte for byte`).toBe(true);
+      const png = decodePng(Buffer.from(shipped!), row.file) as { width: number; height: number };
+      expect([png.width, png.height], name).toEqual(taken!.size);
+      expect(row.size, name).toEqual(taken!.size);
+      // The lesson stands over a ride: the picture stays loaded while a land is (the hold of a run's screen).
+      expect(row.hold, name).toBe(HOLDS[0]);
+      // Named by a carried layout of its screen, the row says so as every other; until then it says who waits for it.
+      let named = false;
+      for (const f of carried.includes(MOUSE_SCREEN) ? readdirSync(join(ROOT, LAYOUTS, MOUSE_SCREEN)).filter((n) => n.endsWith('.json')) : []) {
+        const walk = (e: { icon?: unknown; children?: unknown[] }) => { if (e.icon === name) named = true; for (const c of (e.children ?? []) as { icon?: unknown; children?: unknown[] }[]) walk(c); };
+        for (const e of JSON.parse(readFileSync(join(ROOT, LAYOUTS, MOUSE_SCREEN, f), 'utf8')).elements ?? []) walk(e);
+      }
+      if (named) { expect(row.asked_by ?? [], name).toContain(MOUSE_SCREEN); expect(row.awaited_by, name).toBeUndefined(); }
+      else { expect(row.asked_by ?? [], name).toEqual([]); expect(row.awaited_by, name).toEqual([MOUSE_SCREEN]); }
+      expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
+      expect(register.by_code[name], name).toBeUndefined();
+      sums.add(taken!.sha256!);
+    }
+    // Two states of one mouse: the plain one never stands in for the lit one.
+    expect(sums.size).toBe(Object.keys(MOUSE).length);
+  });
+
+  it('leaves the app icon\'s own originals where they lie at a take: the folders of original/ that the icon\'s record names are kept, beside the tool\'s takes', () => {
+    // Found at KIT 21's take (Dec 4, 2026, 4:55 AM MT): the take cleared original/ but for the takes' folder, and
+    // with it the picked picture the icon is made from (icon/icon.json, `original`); the build then named the fault.
+    const kept = keptByTake(ROOT) as string[];
+    expect(kept).toContain(TAKES);
+    const icon = JSON.parse(readFileSync(join(ROOT, SRC, ICON), 'utf8')) as { take: { file: string }; original: { file: string } };
+    for (const f of [icon.take.file, icon.original.file]) {
+      expect(f.startsWith('original/'), f).toBe(true);
+      expect(existsSync(join(ROOT, SRC, f)), f).toBe(true);
+      expect(kept, f).toContain(f.split('/')[1]);
+    }
   });
 
   it('reads an icon named by a path into the record\'s part pictures as the part whose name leads the file\'s name', () => {
@@ -541,6 +603,20 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(all.length).toBeGreaterThan(OWN_LIMIT.size);
     expect(all).toEqual(all.map(([name]) => [name, OWN_LIMIT.get(name as string) ?? READS_MS]));
     expect(all.filter(([name]) => OWN_LIMIT.has(name as string)).length).toBe(OWN_LIMIT.size);
+  });
+
+  it('every suite of the kit\'s other test files names the same limit, and no test of them one of its own', () => {
+    const files = readdirSync(join(ROOT, 'tests/world/kit')).filter((n) => n.endsWith('.test.ts')).sort();
+    expect(files.length).toBeGreaterThan(1);
+    for (const name of files) {
+      const text = readFileSync(join(ROOT, 'tests/world/kit', name), 'utf8');
+      expect(text.match(/^const READS_MS = (\d[\d_]*);$/m)?.[1]?.replace(/_/g, ''), name).toBe(String(READS_MS));
+      const suites = text.split('\n').filter((l) => /^\s*describe(\.\w+)?\(/.test(l));
+      expect(suites.length, name).toBeGreaterThan(0);
+      for (const l of suites) expect(l.endsWith(', { timeout: READS_MS }, () => {'), `${name}: ${l}`).toBe(true);
+      // a test outside every suite would stand on the runner's limit
+      expect(text.split('\n').filter((l) => /^(it|test)(\.\w+)?\(/.test(l)), name).toEqual([]);
+    }
   });
 
   it.fails([...OWN_LIMIT.keys()][0]!, () => {

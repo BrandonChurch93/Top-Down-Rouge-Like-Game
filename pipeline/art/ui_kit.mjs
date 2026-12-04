@@ -15,6 +15,8 @@
 // victory and defeat, the run's two ends, since KIT 5; pause since KIT 6).
 // And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
 // And the names the plan's part list builds a thing from that no carried layout names (BUILT): the knob.
+// And the names taken ahead of the carried layouts that will name them (AWAITED, KIT 21): the two mouse icons
+// of the lesson of the ride, which the screens hold two moments back for.
 // Since KIT 12 the stepper's plate and its two arrows too, the right arrow a piece of its own: the left one's
 // picture mirrored (binds.json; assets-src/ui-kit/pieces/make.py).
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
@@ -107,6 +109,26 @@ export const STOOD_FOR = {
   'PLACEHOLDER Defeat art': 'art.defeat.knight.sword',
   'PLACEHOLDER Defeat background: the knight here': 'art.defeat.knight',
 };
+/**
+ * Names taken ahead of the carried layouts that will name them (KIT 21): a picture the screens' agent holds a
+ * moment back for until a kit holds it, so the layout cannot come first. Each name with the layout of the
+ * planning record that names it as an icon; the take reads that layout from git and stops where it does not
+ * name the icon, and kit.json keeps the layout and its blob (`awaited`). The screen is the layout's folder.
+ * Until a carried layout names it, the row of the register says `awaited_by` with that screen, and holds its
+ * picture as that screen will (see HOLDS); from then on it is asked like every other and says `asked_by`.
+ * The two mouse icons of the lesson of the ride (asked by the screens' agent, G, by mail of Dec 4, 2026, 3:22 AM
+ * MT: the moments teach_ride_mouse_point and teach_ride_mouse_hold of teach_captions are held back for them;
+ * the lead's yes of 3:48 and 4:46 AM MT, row O1020: "carried from the record, red first, nothing generated").
+ * The record's rows of the two names are its own pictures of the mouse plain and of the mouse with its left
+ * button lit (research/round7/compose/parts/parts.json; references/kit/parts/redraw/icon.lesson.mouse.unlit.png
+ * and icon.lesson.mouse.lit.png), status "not judged".
+ */
+export const AWAITED = {
+  'icon.lesson.mouse': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_point_computer.json',
+  'icon.lesson.mouse_hold': 'research/round7/compose/layouts/teach_captions/teach_ride_mouse_hold_computer.json',
+};
+/** The screen of an awaited name: the folder of the record's layout that names it. */
+export const awaitedScreen = (layout) => layout.split('/').at(-2);
 export const LAYOUTS = 'src/ui/layouts';
 /**
  * THE HOLD OF A PICTURE (the lead's ruling of Dec 3, 2026, 12:03 PM MT; the shape agreed by mail with the
@@ -116,7 +138,8 @@ export const LAYOUTS = 'src/ui/layouts';
  * every row of the register that has that `file` and on the file's row of pack.json's `sheets` (the ledger
  * reads it there). A track's well mask has its track's word.
  * How a picture gets its word, worked out and not typed: `run` when a carried layout of a screen that can
- * stand while a land is loaded names it, or it is built into a control (`built_into`); else `menus`.
+ * stand while a land is loaded names it, or it is built into a control (`built_into`), or such a screen
+ * waits for it (`awaited_by`, AWAITED: a whole screen of the run half or of OVER_A_RUN); else `menus`.
  * The screens that can stand while a land is loaded: every screen of the run half (HALVES.run, its `screens`),
  * and the screens of the menus half listed in OVER_A_RUN, each with what lets it stand there: `by`, a cross
  * reference of the run half's own list, or `app`, the app's road as the screens' agent stated it. The build
@@ -421,11 +444,32 @@ export function asksOf(root = ROOT) {
     a.built_into = into;
     asks.set(name, a);
   }
+  // The names taken ahead of their carried layouts (AWAITED): asked as an icon, by no screen yet where none names it.
+  for (const [name, layout] of Object.entries(AWAITED)) {
+    const a = asks.get(name) ?? { name, what: 'icon', states: [], screens: [] };
+    a.awaited = [awaitedScreen(layout)];
+    asks.set(name, a);
+  }
   for (const a of asks.values()) a.states.sort();
   return new Map([...asks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
 
-/** A file of the planning record: from the tree where it is checked out, else from git, one blob. */
+/**
+ * What a take leaves of original/ where it lies: the tool's files of the takes (TAKES), and the folders the app
+ * icon's record names its own originals in (icon/icon.json, `take` and `original`: the picked picture the icon
+ * is made from is no file of the slicing record, so a take does not write it and must not clear it).
+ * @returns {string[]} names directly under original/
+ */
+export function keptByTake(root = ROOT) {
+  const kept = new Set([TAKES]);
+  const at = join(root, SRC, ICON);
+  if (existsSync(at)) {
+    const icon = readJson(at);
+    for (const f of [icon.take?.file, icon.original?.file]) if (typeof f === 'string' && f.startsWith('original/')) kept.add(f.split('/')[1]);
+  }
+  return [...kept].sort();
+}
+
 function recordFile(root, rev, path) {
   const here = join(root, path);
   if (existsSync(here)) return readFileSync(here);
@@ -466,6 +510,16 @@ export function take(root = ROOT, rev = 'origin/main') {
   for (const name of bindsAll.also ?? []) {
     if (!record[name]) throw new Error(`${BINDS}: also names ${name}, no row of the slicing record`);
     lean(name);
+  }
+  // The names taken ahead of their carried layouts (AWAITED): the record's layout is read and must name the icon.
+  const awaited = {};
+  for (const [name, layout] of Object.entries(AWAITED)) {
+    if (!record[name]) throw new Error(`AWAITED names ${name}, no row of the slicing record`);
+    let names = false;
+    const walk = (e) => { if (e.icon === name) names = true; for (const c of e.children ?? []) walk(c); };
+    for (const e of JSON.parse(recordFile(root, rev, layout).toString('utf8')).elements ?? []) walk(e);
+    if (!names) throw new Error(`AWAITED: ${layout} does not name the icon ${name}`);
+    awaited[name] = { layout, blob: execFileSync('git', ['rev-parse', `${rev}:${layout}`], { cwd: root }).toString().trim(), screen: awaitedScreen(layout) };
   }
   const rows = {};
   const files = new Map();
@@ -552,11 +606,13 @@ export function take(root = ROOT, rev = 'origin/main') {
     record: { path: RECORD, sha256: sha256(recordBytes) },
     screens: SCREENS,
     fonts: { [FACE.role]: { source: FACE.from, file: `fonts/${name(FACE.from)}`, sha256: sha256(face), licence_source: FACE.licence, licence: `fonts/${name(FACE.licence)}`, licence_sha256: sha256(licence) } },
+    ...(Object.keys(awaited).length ? { awaited } : {}),
     rows,
   };
   const dir = join(root, SRC);
   // What the take renews is the kit's files; the tool's files of a take (original/takes/) are no part of the record and stay.
-  for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
+  const kept = keptByTake(root);
+  for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (!kept.includes(e)) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
   return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, glyphs: Object.values(rows).filter((r) => r.kind === 'glyph').length, files: files.size };
@@ -619,6 +675,13 @@ export function holdsOf(root, parts) {
         for (const c of e.children ?? []) walk(c);
       };
       for (const e of layout.elements ?? []) walk(e);
+    }
+  }
+  // A picture awaited by a screen whose carried layouts do not name it yet (AWAITED) is held as that screen will hold it.
+  for (const [name, row] of Object.entries(parts)) {
+    for (const screen of row.awaited_by ?? []) {
+      if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`${name} is awaited by ${screen}, a screen of neither half of the data`); continue; }
+      if (row.file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) inRun.add(row.file);
     }
   }
   const holds = new Map();
@@ -831,6 +894,12 @@ export function build(root = ROOT) {
 
   const asked = (name) => asks.get(name)?.screens;
   for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; const into = asks.get(name)?.built_into; if (into) row.built_into = into; }
+  // A name taken ahead of its carried layouts (AWAITED) says who waits for it, until a carried layout names it.
+  for (const name of Object.keys(AWAITED)) {
+    const held = kit.awaited?.[name];
+    if (!held || held.layout !== AWAITED[name] || !parts[name]) { faults.push(`${name}: taken ahead of its layouts (AWAITED), and kit.json holds no picture of it or another layout than ${AWAITED[name]} (run --take)`); continue; }
+    if (asks.get(name).screens.length === 0) parts[name].awaited_by = asks.get(name).awaited;
+  }
   // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).
   for (const row of Object.values(parts)) if (typeof row.copy_of === 'string' && !parts[row.copy_of]) delete row.copy_of;
   // The app's icon: the exports that ship, each held to the bytes its record names, and the register's part.
