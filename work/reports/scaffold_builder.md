@@ -1,5 +1,21 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 2:58 AM MT, Dec 4: the time limits of my tests that ride the real loop; G's ask answered; three more revs for t39
+
+All for t39, none handed in before t38's landing mail.
+
+| branch | sha | what |
+|---|---|---|
+| agent/signs-b | aea56260db9e8ad5d21e1aba5b960d8d039282c4 | the save's tests: `LONG` is 240,000 ms (web.ts had 30,000, saves.test.ts 120,000); saves.test.ts and tabs.test.ts set it for the whole file (`vi.setConfig`), since their tests without a limit of their own stood on vitest's 5,000; hiding.test.ts names it on each of its 19 tests. No expect moved. |
+| agent/signs-b | 239732c31468dafb2bf3c445fa48f2f758c2221c | two tests of `account.first_ride` through the save (G's ask). No file of src/. |
+| agent/signs-b-cards | ca2d7557d63523eb3e154ee2a51892408eb33f99 | warlord-la7-ride.test.ts: `LONG` 240,000 (was 120,000). On 175ed94c. |
+
+- The lead's rule 1 of 1:22 AM MT, read for my files: the tests that ride the real loop are tests/app/save/saves.test.ts, tabs.test.ts, hiding.test.ts and tests/sim/boss/warlord-la7-ride.test.ts. My cards' other tests ride a fixture (the roles' `roleFixture`), read no pack and decode no picture; they keep vitest's own limit (the slowest file of them, warlord-la8.test.ts, 121 tests in 3.1 s in the quick list). PICK, mine: rule 1 names two kinds of test and these are neither; to undo, one `vi.setConfig` line a file.
+- NOT MINE, seen: tests/app/save-wiring.test.ts rides the save and names no limit (the app's file).
+- MEASURED on 239732c3: tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 259 passed; tsc 0. One mutant by hand, taken back (the check of `first_ride` off in account.ts): the second new test red. MEASURED on ca2d7557: the file alone 8 passed; tsc 0.
+- G'S ASK (2:31 AM MT), ANSWERED at 2:58 AM MT: the field is on main since the account was built (`first_ride: string[]`, exact-rules I2 l.143): read `saves.account().first_ride`, write through `changeAccount` with an `includes` before the push (a name twice, or no name, throws). The save checks the names for form only; a check against the data's text is not built and not asked.
+- Section 8's one failure of page-check: one more run (`--takings=1`) passed; it was made beside a short vitest run of mine, so it is not counted. I stopped hunting it: the lead's word of 2:56 AM MT is to keep what it prints when it falls again.
+
 ## 2:53 AM MT, Dec 4: O669's measure in the real browser (agent/signs-b 80d35540); the flip's four lines (agent/signs-b-cards 175ed94c)
 
 THE LIMIT, before any count: this is Chromium 159.0.8154.6, headless, on one machine of two cores, on the check's own page (tests/app/save/page/entry.ts), not the game's. Two kinds of old tab are BOUNDED here: one that runs its tasks and writes its wallet back to back (9a), and one whose thread is held busy for 1.5 x take_over_reply_s with a wallet change under way (9b). A tab the browser itself truly freezes (discarded, put to sleep by the system) is NOT made here and NOT counted; no other browser is run (O511 stands). The old tab's loop is the worst case of a writer, a change of the account every fraction of a millisecond; how often the game itself writes the account is NOT MEASURED here.
