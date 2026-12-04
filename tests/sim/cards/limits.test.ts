@@ -1,7 +1,9 @@
 // The time limits of the tests of the cards and of the chests (the lead's rule of Dec 4, 2026, 1:22 AM MT:
 // "A TEST'S TIME LIMIT IS A NAMED NUMBER OF MILLISECONDS OF ITS OWN ... none stands on vitest's own"): every
 // test file of the two folders says one of the two named limits of helpers.ts at its head, a file that rides
-// the real rules the ride's; and a test is in fact given the limit its file says.
+// the real rules the ride's; and a test is in fact given the limit its file says. The signatures' tests of
+// tests/sim/boss ride the role's fixture: each says one named limit of its own, no shorter than a carried
+// file's (the lead's word of 3:17 AM MT, by J2's mail of 4:35 AM MT: "no test file stands on vitest's own 5,000").
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -14,6 +16,14 @@ const FOLDERS = ['tests/sim/cards', 'tests/sim/chests'];
 const files = FOLDERS.flatMap((folder) => readdirSync(join(import.meta.dirname, '..', '..', '..', folder)).filter((name) => name.endsWith('.test.ts')).map((name) => `${folder}/${name}`));
 /** The limit a file says: the name in its one call of vi.setConfig. */
 const said = (text: string) => [...text.matchAll(/^vi\.setConfig\(\{ testTimeout: (\w+) \}\);$/gm)].map((m) => m[1]);
+/**
+ * The signatures' tests of SIGNS A that are on main: lands 2 to 5 of the Skylord, the Warlord and the Runner,
+ * lands 2 and 3 of the Marksman and the Bombardier (their lands 4 and 5 come with the four cards of DV31 and
+ * carry their own limits there; this list widens when they are on main).
+ */
+const SIGNS = readdirSync(join(import.meta.dirname, '..', 'boss')).filter((name) => /^(?:(?:skylord|warlord|runner)-la[2-5]|(?:marksman|bombardier)-la[23])\.test\.ts$/.test(name)).map((name) => `tests/sim/boss/${name}`);
+/** The number a file gives a name at its head, in ms. */
+const numberOf = (text: string, name: string) => [...text.matchAll(new RegExp(`^const ${name} = ([\\d_]+);$`, 'gm'))].map((m) => Number(m[1]!.replace(/_/g, '')));
 /** A file rides the real rules when it makes a sim of them, itself or through the chests' fixtures. */
 const rides = (text: string) => /\bcreateSim\b/.test(text) || /from '\.\/fixtures'/.test(text);
 
@@ -30,6 +40,20 @@ describe('the time limits of the tests of the cards and of the chests', () => {
   it.each(files)('%s says one named limit at its head, the ride\'s where it rides the real rules', (file) => {
     const text = readText(file);
     expect(said(text)).toEqual([rides(text) ? 'REAL_RIDE_MS' : 'CARRIED_FILE_MS']);
+  });
+
+  it('there are signatures\' tests of every role of the five', () => {
+    for (const role of ['skylord', 'warlord', 'runner', 'marksman', 'bombardier']) expect(SIGNS.filter((file) => file.includes(`/${role}-la`)).length, role).toBeGreaterThan(0);
+  });
+
+  it.each(SIGNS)('%s says one named limit of its own at its head, no shorter than a carried file\'s', (file) => {
+    const text = readText(file);
+    const names = said(text);
+    expect(names).toHaveLength(1);
+    const ms = numberOf(text, names[0]!);
+    expect(ms).toHaveLength(1);
+    expect(Number.isInteger(ms[0])).toBe(true);
+    expect(ms[0]).toBeGreaterThanOrEqual(CARRIED_FILE_MS);
   });
 
   it('a test is given the limit its file says', (ctx) => {
