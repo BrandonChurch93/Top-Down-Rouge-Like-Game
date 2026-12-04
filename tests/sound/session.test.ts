@@ -29,7 +29,7 @@ const RUN_BEGINS = cueOf({ trigger: 'runBegins', key: '' });
 describe('the count of a sitting of the app', () => {
   it('a run\'s beginning fires what the riders\' counter fires, and an event before the first run fires nothing', () => {
     const session = new SoundSession();
-    expect(session.event({ type: 'freezeEnded' } as never)).toEqual({ end: [], fire: [] });
+    expect(session.event({ type: 'freezeEnded' } as never)).toEqual({ end: [], cut: [], fire: [] });
     expect(session.counts()).toEqual({});
     const counter = new SoundCounter(start);
     expect(session.runBegins(start).fire).toEqual(counter.begin());
@@ -82,7 +82,7 @@ describe('the scene\'s signals reach the count', () => {
     const session = new SoundSession();
     session.runBegins(start);
     const before = session.loops();
-    expect(session.scene([])).toEqual({ end: [], fire: [] });
+    expect(session.scene([])).toEqual({ end: [], cut: [], fire: [] });
     expect(session.scene([{ trigger: once.trigger, key: once.key }]).fire).toEqual(once.fires);
     expect(session.loops()).toEqual(before);
     const cue = loop.fires.find(isLoop)!;

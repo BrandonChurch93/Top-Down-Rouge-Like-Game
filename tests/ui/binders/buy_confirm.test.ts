@@ -1,6 +1,6 @@
 // The binder of Buy confirm: the prompt over the Store, the Loadout and the forge. Every expectation is read
 // from the data or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BUILT, CANCEL, CONFIRM, bind, capsOf, momentOf, newSaveView, overOn, ownOf, priceOf, screens, show, showPrompt, split, thingOf } from '../../../src/ui/binders/buy_confirm';
 import type { BuyView } from '../../../src/ui/binders/buy_confirm';
 import { shownOn, tilesOf as loadoutTiles } from '../../../src/ui/binders/loadout';
@@ -11,13 +11,16 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/buy_confirm';
 import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/binders/store';
 import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED, INTO } from '../../../src/ui/binders/g2/deeds';
 import { pressable, unanswered } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
 const FILES = carried('buy_confirm').filter((f) => !f.moment.endsWith(BUILT));

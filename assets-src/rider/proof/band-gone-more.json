@@ -1,0 +1,23 @@
+{
+ "sheet": "Dusk Knight - Gold after a rise, RIDER 23 in the iPad and on both phones, and in the wide window with Flashing on, reduced and off and with Reduce Motion - 1908x3994.jpg",
+ "bytes": 2942557,
+ "tree": "this branch at the code's rev 8aa6b0cef4c468af65eadb5ebe857c7193db00c2 (RIDER 23), own ride of la1-1-none-seed-0, the rise and the ring by the page's hand",
+ "ticks": [
+  30,
+  60
+ ],
+ "eye": "MY EYE AT THE SHEET: in the iPad and on both phones the same picture as in the wide window: gold on helm, shoulder, lance, lightly on crest and croup, the cape and the caparison red, lit; no band, nothing on the legs. With Flashing on the body's gold is plainly fuller at the breath's most; reduced and off it stands between the two and does not move; under Reduce Motion the ring and the still light alone carry the safety, and they read at once.",
+ "faults": "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md). Empty or unfinished area, in small: under Reduce Motion nothing rises, so the gold is the ring and a quiet light on the steel; at 100 percent on the darkest floor the body's share of it is slight. One thing reads as another, in small: where the ring's segment behind him stands over his helm, the flecks of that segment and those of his helm stack into one tall flame over his head on some ticks.",
+ "measured": [
+  "upright phone (phoneUpright), palest floor: the still is 1179x2556, the window's own size by config/showcase.json; the look differs from none in 21,310 pixels; the body's light on the still: 2,224 pixels in 11 separate pieces, 0 on the legs (the lowest 0.3 L); he stands at 96.4 pixels the L",
+  "upright phone (phoneUpright), darkest floor: the still is 1179x2556, the window's own size by config/showcase.json; the look differs from none in 21,255 pixels; the body's light on the still: 2,211 pixels in 10 separate pieces, 0 on the legs (the lowest 0.3 L); he stands at 96.4 pixels the L",
+  "iPad (ipad), palest floor: the still is 2048x1536, the window's own size by config/showcase.json; the look differs from none in 22,253 pixels; the body's light on the still: 2,296 pixels in 10 separate pieces, 0 on the legs (the lowest 0.3 L); he stands at 98.5 pixels the L",
+  "iPad (ipad), darkest floor: the still is 2048x1536, the window's own size by config/showcase.json; the look differs from none in 22,257 pixels; the body's light on the still: 2,279 pixels in 10 separate pieces, 0 on the legs (the lowest 0.3 L); he stands at 98.5 pixels the L",
+  "sideways phone (phoneSideways), palest floor: the still is 2556x1179, the window's own size by config/showcase.json; the look differs from none in 21,329 pixels; the body's light on the still: 2,215 pixels in 10 separate pieces, 0 on the legs (the lowest 0.3 L); he stands at 96.4 pixels the L",
+  "sideways phone (phoneSideways), darkest floor: the still is 2556x1179, the window's own size by config/showcase.json; the look differs from none in 21,243 pixels; the body's light on the still: 2,219 pixels in 10 separate pieces, 0 on the legs (the lowest 0.3 L); he stands at 96.4 pixels the L",
+  "Flashing reduced and Flashing off, wide window, ticks 30 and 60: equal pixel for pixel in all eight stills (none, the look, the body alone, the look without flecks), so the sheet shows them once; with no gold all four settings are one picture",
+  "the strength of the body's light on the still (the mean of the 50 greatest differences of green from the still with none, of 255), tick 30 and tick 60: Flashing on 62.5 and 81.5; reduced and off 72.2 and 72.1; Reduce Motion 72.2 and 72.1 (he breathes in his idle between the two ticks, so the two stills are not one picture; the light on him holds one strength)",
+  "the flecks on the still (where the look differs from the look laid with no fleck), tick 30 and tick 60: Flashing on 5,216 and 7,820 pixels; reduced and off 5,216 and 7,820; Reduce Motion 0 and 0: equal pixel for pixel, no fleck is laid; the body's light alone under Reduce Motion is that of Flashing reduced pixel for pixel",
+  "the sheet is a JPEG of quality 92 with no colour subsampling"
+ ]
+}

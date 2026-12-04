@@ -5,6 +5,7 @@
 // at the box's right edge, inside it; the track as high as the box; the thumb as long as the box is of the rows,
 // never under styles.json `scrollbar.min_thumb`, and as far down its track as the list has been moved. The
 // widths are rules.json shapes.<family>.scrollbar_w; the colours styles.json `scrollbar`. No number is typed here.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { barDrag, barTo, compose, onBar, parsePaint } from '../../src/ui/compose';
 import type { Composed, Item, Scroll } from '../../src/ui/compose';

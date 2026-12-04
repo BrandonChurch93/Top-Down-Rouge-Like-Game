@@ -23,6 +23,12 @@ afterEach(() => {
   installed = false;
 });
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the entry marks of a boss\'s call, painted', () => {
   it('draws every picture of the Giant Boar Raider\'s War Cry through the marks\' painter, from its tell to its end, with no throw', () => {
     installMarks();
@@ -72,7 +78,7 @@ describe('the entry marks of a boss\'s call, painted', () => {
       expect(entryMarks).toBe((call.endAt - from + 1) * 2 * n);
       expect(painted).toBe(entryMarks);
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it('lays an entry mark with a look the row of warnings holds', () => {
     expect(WARNING_LOOKS.includes(ENTRY_MARK_LOOK)).toBe(true);

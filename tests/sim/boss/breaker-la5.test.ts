@@ -2,13 +2,21 @@
 // game-plan/boss-cards/LA5-frostpeak-pass.md l.27 to l.33. The blind side and the rider's hold in it, the
 // quarrel the hold earns and when it begins, once a loop, and the three Landing rings of the ice-chunks after
 // the Quake Stomp. Every expected number is read from the settings or off the kit's cards.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { TWO_HEAD_QUARREL_KEY, blindMid, fromGap, inBlindSide, quarrelOwn, twoHeadQuarrel } from '../../../src/sim/boss/breaker-la5';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const SIGN = twoHeadQuarrel();
 const LAND = SIGN.land;

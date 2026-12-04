@@ -101,7 +101,11 @@ function watch(first: State, ctx: Ctx): { got: Ride; after(state: State, events:
         got.born += 1;
         got.kinds.add(`${e.owner}/${e.form}`);
         const what = `tick ${state.clock.tick}, ${e.owner} ${e.form} ${e.body} at (${ev.pos.x.toFixed(2)}, ${ev.pos.y.toFixed(2)}) r ${e.radius}`;
-        if (!insideBounds(b, ev.pos.x, ev.pos.y, e.radius)) got.bornOut.push(what);
+        // Past a wall: the body's circle over the wall's line. A body born pressed to a wall, its circle
+        // touching the line (a fight's boss the boss's own rule holds to the wall: on the union of the entry
+        // with the gates, LA1.6's Fox Plunder Rider at tick 12780, x -17.40, r 0.6, the wall at -18), is not
+        // past it: the rounding of the solids' line below.
+        if (!insideBounds(b, ev.pos.x, ev.pos.y, e.radius - ROUND)) got.bornOut.push(what);
         if (solidsOf(state).some((s) => (s.class === 'wall' || s.class === 'gate') && solidGap(s.shape, ev.pos.x, ev.pos.y, e.radius) < -ROUND)) got.bornInSolid.push(what);
       }
       outNow.clear();

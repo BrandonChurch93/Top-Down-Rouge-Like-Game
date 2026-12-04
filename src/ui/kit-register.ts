@@ -73,7 +73,26 @@ export interface KitPart {
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
+  /**
+   * A plate whose painted run is one unit of that many px over and over, a stud in each, the stud from `stud[0]`
+   * to `stud[1]` px of the unit (SCHEMA.md l.632; compose.py `unit_run`: "the two caps are laid whole and the run
+   * in whole units, each stud at its painted shape and evenly apart, the plain rail between cut or run on,
+   * nothing stretched"). The stronger form's band (bar.boss.dread) is the one row that holds it.
+   */
+  unit?: number;
+  stud?: [number, number];
+  /**
+   * The slicing record's own kind where it is none of the register's three. "stretch" (SCHEMA.md l.634): "the
+   * whole picture is resampled once to the element's box and never cut, mirrored or tiled" (the band's floor,
+   * bar.boss.dread.floor). Any other word is not read.
+   */
+  kit_kind?: string;
 }
+
+/** The record's kind of a picture laid whole on its box, whatever the box's shape. */
+export const STRETCH = 'stretch';
+/** One piece of a run laid in units, in the picture's own px: `width` px read from column `from`, laid `at` px right of the left cap. */
+export interface UnitPiece { at: number; from: number; width: number }
 
 /** `features` is the face's OpenType features as the styles word them (src/data/ui/styles.json `features`): the lining, tabular figures the screens were composed with. */
 export interface KitFace { family: string; file: string; weights: string; features?: string }
@@ -248,7 +267,7 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true; ink?: string; /** A plate with `unit`: its run between the caps, piece by piece, in place of the one stretched run. */ units?: UnitPiece[] }
   | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true; ink?: string }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
@@ -300,6 +319,11 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   if (row.kind === 'piece') {
     // A floor used as a part of its own is cropped to the box at its own scale (a field has no top: never turned).
     if (isPlain(row.px_per_pt) && row.px_per_pt > 0) return { kind: 'tiles', part: name, address, tiles: floorTiles(row.size, piece.pt / row.px_per_pt, rect) };
+    // The record's `stretch`: the whole picture on the box, resampled once (its bleed outside the box, as any picture's).
+    if (row.kit_kind === STRETCH) {
+      const [sx, sy] = [rect.width / innerW, rect.height / innerH];
+      return { kind: 'whole', part: name, address, x: rect.x - bleed.left * sx, y: rect.y - bleed.top * sy, width: w * sx, height: h * sy, ...how };
+    }
     // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
     const s = Math.min(rect.width / innerW, rect.height / innerH);
     return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...how };
@@ -314,13 +338,54 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   if (acrossX > 0) scale = Math.min(scale, rect.width / acrossX);
   if (acrossY > 0) scale = Math.min(scale, rect.height / acrossY);
   if (!(scale > 0)) return STAND_IN;
+  // A plate painted as one unit over and over: its run in whole units (never a turned one: no row is both).
+  const units = !frame && row.turned !== true ? unitRun(row, rect.width / scale - acrossX) : null;
   return {
     kind: 'slices', part: name, address, scale,
     cut: { left: cut.left + bleed.left, top: cut.top + bleed.top, right: cut.right + bleed.right, bottom: cut.bottom + bleed.bottom },
     x: rect.x - bleed.left * scale, y: rect.y - bleed.top * scale,
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
     ...how,
+    ...(units !== null ? { units } : {}),
   };
+}
+
+/**
+ * The run of a plate with `unit`, `need` px of the picture long between its caps, as the pieces that lay it
+ * (compose.py `unit_run`, the same count and the same places: "A middle of mw px at this height is laid as n
+ * whole units, n the asked length over the unit's, rounded: each stud whole and at its painted size, the studs
+ * evenly apart, the plain rail between two of them cut shorter or let run on (it repeats by the unit, so it
+ * runs on as painted) [...] A middle shorter than half a unit holds no stud"). Each piece is read from the
+ * painted run about the stud of the run's middle unit, so the rail runs on either side as painted; a run with
+ * no stud is the rail between two studs. Null where the row names no unit, the run holds no room for a piece
+ * or the length is none: the plate is laid as any other.
+ * PICK (the tool fades two pieces of rail into each other "over at most 16 px"; SCHEMA.md l.632 names no fade):
+ * the pieces meet with no fade, each cut at the middle between two studs, where the rail is plain.
+ */
+export function unitRun(row: KitPart, need: number): UnitPiece[] | null {
+  const unit = row.unit;
+  const caps = row.caps;
+  if (!isSize(unit) || !(unit > 0) || caps === undefined || !(need > 0)) return null;
+  const bleed = row.bleed ?? NO_BLEED;
+  const first = bleed.left + caps[0];
+  const run = row.size[0] - bleed.left - bleed.right - caps[0] - caps[1];
+  const painted = Math.floor(run / unit);
+  const n = Math.floor(need / unit + HALF);
+  // The longest piece: a share of a length that rounds to n units, or a run of rail shorter than half a unit.
+  const most = n > 0 ? need / n : need;
+  // The stud read (a rail: the seam read) is the one nearest the run's middle with room for the piece on both sides.
+  const middle = n > 0 ? (Math.floor((painted - 1) / 2) + HALF) * unit : Math.floor(painted / 2) * unit;
+  if (painted < 1 || middle - most / 2 < 0 || middle + most / 2 > run) return null;
+  const edge = (i: number): number => Math.round((i * need) / Math.max(1, n));
+  const out: UnitPiece[] = [];
+  for (let i = 0; i < Math.max(1, n); i++) {
+    const at = i === 0 ? 0 : edge(i);
+    const end = i === Math.max(1, n) - 1 ? need : edge(i + 1);
+    // The piece's own middle on the stud's (the rail's) middle, to a px of the picture.
+    const centre = n > 0 ? ((i + HALF) * need) / n : need / 2;
+    out.push({ at, from: first + Math.max(0, Math.min(run - (end - at), Math.round(middle - (centre - at)))), width: end - at });
+  }
+  return out;
 }
 
 /**

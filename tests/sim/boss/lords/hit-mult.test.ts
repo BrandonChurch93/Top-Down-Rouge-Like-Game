@@ -2,12 +2,19 @@
 // land 1's own note with it (BALANCE.md l.254 "Lands 1 to 3 are 1 in every row", l.263 the row of lands 4 to 8
 // and "(land 1: 1.08, LR58)"). The lords read it from the data's view by all eight lands (landMult); these
 // tests read it again off the plan's lines (plan-balance.ts). No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { landMult, levels } from '../../../../src/data/index';
 import { lordKit } from '../../../../src/sim/boss/lords/index';
 import { lordRaw } from '../../../../src/sim/boss/lords/numbers';
 import { enter, hazards, lordFixture, tick } from './helpers';
 import { LORD_HIT_MULT, planLandMult, planLordHitMult } from './plan-balance';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const data = lordFixture().data;
 /** The lands that end in a lord's level, by the data's levels. */

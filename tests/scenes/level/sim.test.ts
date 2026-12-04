@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import type { SimEvent } from '../../../src/sim/index';
+import { isKnight } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
@@ -44,7 +45,7 @@ describe('the scene on a run of the real rules', () => {
         const rec = recorder();
         const list = model.list(state, 0.5);
         expect(list[0]!.kind).toBe('ground');
-        expect(list.filter((it) => it.kind === 'rider').length).toBe(1);
+        expect(list.filter(isKnight).length).toBe(1);
         for (const it of list) rowOf(it.kind).parts(it, rec.sink);
         expect(rec.parts.length).toBeGreaterThan(list.length - 1);
         for (const p of rec.parts) expect(Number.isFinite(p.x + p.y + p.sx + p.sy + p.rot + p.alpha)).toBe(true);

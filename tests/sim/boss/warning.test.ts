@@ -1,9 +1,17 @@
 // S6 of work/PHASE-1-MAP.md, 3.8: the warning, the field clearing (no kill added, no on-kill effect, gems and
 // coins left by on-screen bodies only; the elites withdraw through the director), the ring and the entry.
 // Every expected number is read from the data or from the plan's own line (plan-kit.ts).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { boss } from '../../../src/sim/boss/index';
 import { body, bossBody, bossFixture, catalogueId, events, planNumber, rideTo, tick, ticks, until, warn } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
   it('step 14 clears due.bossWarning, parks the clock and starts the count of boss_warning_s', () => {
