@@ -5,7 +5,7 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Archer's loop
 // run through the role's maker itself (`marksman(frame, [sunMirrorFlank()])`: roles.ts does not hand it
 // yet), to prove the third shot is bent, flies, and is broken by a rider on his shaded side.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { solidsOf } from '../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
@@ -17,6 +17,15 @@ import { NEAR, at, events, hazardById, phaseLog, rideTo, roleFixture, tick, unti
 import type { RoleFixture } from './role-helpers';
 import { momentOf, moments, radians } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<MarksmanKit>;
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);

@@ -25,20 +25,27 @@
 // Its state: the clusters that stand (each with whether it lit), the lob they belong to, whether he is boxed
 // in, the loop the stagger was last given in and the tick of the glint. The painter reads it (`boxInOwn`).
 //
-// WAITS (asked of the frame's owner, SIGNS A's list of Dec 3, 2026, A1: a way-out check that counts a solid
-// not yet raised): "never raises a cluster where it would leave the knight no counted way out". Until that
-// door a cluster rises with the field's own word that the knight passes it until he is clear of it
-// (`passUntilClear`), so none holds him where it rises.
+// "never raises a cluster where it would leave the knight no counted way out (LR29); that blast then leaves
+// none" (l.83): the role's two words (bombardier.ts, `raises` and `Burst.shut`, the roles' owner's door of
+// Dec 4, 2026). Before a ring's burst is told, the signature names the solid the burst would raise
+// (`raises`); the role asks the frame's way-out check of the marks that stand in their tell, alone and then
+// with that solid counted as raised, and tells the burst `shut` where there is a way out of the marks alone
+// and none with the solid: that blast leaves no cluster. THE LEAD'S RULING (mail of Dec 4, 2026, 8:19 AM
+// MT, on l.80 and l.83): "A cluster is withheld only where it is the cluster that takes his way out, that
+// is where there is a counted way without the solids and none with them. Where the marks alone leave the
+// count none in the time that is left, the blast leaves its cluster, as l.80 says of every blast."
+// A cluster that does rise rises with the field's own word that the knight passes it until he is clear of
+// it (`passUntilClear`), so none holds him where it rises.
 // The fight's end and a Rise again (the roles' owner's door `ended`, bombardier.ts): the clusters that stand
 // are lowered on that tick and he is boxed in no more.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
 import { solidCircle } from '../contract/index';
-import type { BossFight, Ctx, Enemy, Json, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Json, SolidShape, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import { bombardierKit, bombardierOwn } from './bombardier';
-import type { BombardierAttack, BombardierSeams } from './bombardier';
+import type { Blast, BombardierAttack, BombardierSeams } from './bombardier';
 import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 
@@ -77,6 +84,8 @@ export type BoxInOwn = {
   spikes: Spike[];
   /** The lobs whose first shell has burst, counted. */
   lobs: number;
+  /** The blasts that left no cluster because one would have left the knight no counted way out (l.83), counted. */
+  shut: number;
   /** True from the tick he is hemmed in until the stagger is given or a cluster of the three melts. */
   boxed: boolean;
   /** The loop the stagger was last given in; -1 before the first. */
@@ -105,6 +114,11 @@ function hemmed(ctx: Ctx, own: BoxInOwn, tick: Tick, at: Vec): boolean {
   return three.length === bombardierKit(ctx.data, LAND).lob.count && three.every((s) => hypot(s.x - at.x, s.y - at.y) <= box);
 }
 
+/** The cluster a blast leaves, as a solid (l.80 "a solid cluster 1.0 L across ... at its ring centre"). */
+function clusterOf(ctx: Ctx, blast: Blast): SolidShape {
+  return solidCircle(blast.x, blast.y, ctx.data.number('mortarman.spike_across_L') / 2);
+}
+
 /** Ice-Spike Box-In, for the Bombardier's role: `bombardier(frame, [iceSpikeBoxIn()])`. */
 export function iceSpikeBoxIn(): Signature<BombardierSeams> {
   return {
@@ -114,8 +128,17 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
     key: ICE_SPIKE_BOX_IN_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: BoxInOwn & Record<string, Json> = { spikes: [], lobs: 0, boxed: false, gave: -1, glint: -1 };
+        const own: BoxInOwn & Record<string, Json> = { spikes: [], lobs: 0, shut: 0, boxed: false, gave: -1, glint: -1 };
         laySignOwn(fight, ICE_SPIKE_BOX_IN_KEY, own);
+      },
+
+      /**
+       * Never (l.83 "never raises a cluster where it would leave the knight no counted way out (LR29)"):
+       * asked just before `burst` is told of the same ring, the cluster that burst would raise, for the
+       * role's way-out check (bombardier.ts, `raises`). The barrel's blast leaves none and names none.
+       */
+      raises(_state, ctx, _fight, _body, blast) {
+        return LEAVES.includes(blast.attack) ? [clusterOf(ctx, blast)] : null;
       },
 
       /**
@@ -132,6 +155,10 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
        * PICK (l.80 "all three Bo1 spike clusters ... at once", l.81 "all three fresh"): the three of one
        * lob, judged on the tick its last rises; a lob cut short (ENEMIES-bosses.md l.158) has fewer and
        * boxes nothing.
+       * Never (l.83 "that blast then leaves none"): told `shut` (the role's check found the knight a
+       * counted way out of the marks and none with this cluster raised), nothing rises and nothing is said; it is counted. The
+       * lob is counted all the same, so its clusters are never taken for another lob's; with one of the
+       * three left out the lob has fewer and boxes nothing.
        */
       burst(state, ctx, fight, body, blast) {
         if (!LEAVES.includes(blast.attack)) return null;
@@ -139,9 +166,13 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
         const tick = state.clock.tick;
         const lob = blast.attack === 'lob';
         if (lob && blast.nth === 0) own.lobs += 1;
+        if (blast.shut) {
+          own.shut += 1;
+          return null;
+        }
         const until = tick + ctx.ticks(ctx.data.number('mortarman.spike_life_s'));
         const solid = ctx.modules.field.raise?.(state, ctx, {
-          shape: solidCircle(blast.x, blast.y, ctx.data.number('mortarman.spike_across_L') / 2), until, owner: 'boss', ownerId: body.id, passUntilClear: true,
+          shape: clusterOf(ctx, blast), until, owner: 'boss', ownerId: body.id, passUntilClear: true,
         }) ?? -1;
         const lit = hypot(blast.x - body.pos.x, blast.y - body.pos.y) <= ctx.data.number('mortarman.box_radius_L');
         own.spikes.push({ x: blast.x, y: blast.y, attack: blast.attack, nth: blast.nth, lob: lob ? own.lobs : NO_LOB, solid, until, lit });
