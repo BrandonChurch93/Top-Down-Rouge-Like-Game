@@ -14,7 +14,8 @@
 //   --phase 2   the same lines as phase 1 (the play proof's record is phase-2.json, and a call never answered
 //               fails it), and the lines of kit/08-BUILD-ORDER.md l.120 as the lead ruled them on Dec 3, 2026,
 //               12:27 AM MT: M2, M7 to M13, the blockout proof (LEVELS, WALK, PLAY, LANDS) and the judged list
-//               (JUDGED). What each reads, and from whom, is tools/GATE-2.md; the readers are tools/lib/gate2.mjs.
+//               (JUDGED); and HELD, the riders' second table, beside LEVELS (the riders' mails of Dec 4, 2026,
+//               8:59 AM and 1:38 PM MT). What each reads, and from whom, is tools/GATE-2.md; the readers are tools/lib/gate2.mjs.
 //               A line whose proof does not exist yet reads NOT BUILT: red, never skipped.
 //   --frames 120   the frames looked at in each window for M6      --gpu      --no-remote
 //   --play-record FILE   PLAY reads this record of the play proof in place of the clone's own: a record played
@@ -41,7 +42,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
-  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
+  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands,
   readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
@@ -66,6 +67,10 @@ export const PHASE2 = {
   // has a name of its own, since `probe` is the measurement page of kit/05-ARCHITECTURE.md l.136; the riders' mail of 1:46 AM MT). Its table is
   // committed at `table`; the gate has the run write its own to `out`, so that no tracked file is written here (kit/05-ARCHITECTURE.md l.139).
   ride: { script: 'levels', own: 'bots/levels.mjs', record: `${BOTS_OUT}/levels.json`, table: 'bots/out/levels.md', out: `${BOTS_OUT}/levels.md` },
+  // The riders' second table, a rider who holds a weapon that lays a status (bots/README.md, "The second table";
+  // the riders' mails of Dec 4, 2026, 8:59 AM and 1:38 PM MT): the same file with the words `--holds status`,
+  // built where `maker` stands in the tree. Its table too goes to `out`, never onto the committed one.
+  held: { script: 'levels', own: 'bots/levels.mjs', maker: 'bots/held.ts', words: ['--holds', 'status'], record: `${BOTS_OUT}/held.json`, table: 'bots/out/held.md', out: `${BOTS_OUT}/held.md` },
   // The list of ground marks, card by card, laid by the data (the manager's answer of the same hour, E).
   groundMarks: 'pipeline/GROUND-MARKS.tsv',
   walk: { tool: 'tools/walk.mjs', command: 'node tools/walk.mjs', record: 'out/work/walk/walk.json', screens: 'src/ui/layouts', list: 'tools/walk-not-owed.tsv' },
@@ -119,11 +124,25 @@ export function commandFor(scripts, name, ruled, extra = []) {
  * @param {{ scripts: Record<string, string> | null, own: boolean }} m
  */
 export function levelsCommand(m) {
-  const R = PHASE2.ride;
+  return rideCommand(PHASE2.ride, [], m);
+}
+
+/**
+ * The words that ride the riders' second table, or null while the riders have built none: the levels' own
+ * command with the second table's words. The table goes to out/work/, never to its committed place.
+ * @param {{ scripts: Record<string, string> | null, own: boolean }} m `own`: the riders' file and the second table's maker are both in the tree
+ */
+export function heldCommand(m) {
+  return rideCommand(PHASE2.held, PHASE2.held.words, m);
+}
+
+/** The words of a ride of the riders' file `R.own`: by the script where the script is that file, else the file by node. */
+function rideCommand(R, words, m) {
   if (!m.own) return null;
   const script = m.scripts?.[R.script];
-  if (typeof script === 'string' && script.includes(R.own)) return { argv: ['npm', 'run', R.script, '--', '--out', R.out], shown: `npm run ${R.script} -- --out ${R.out}`, script: true };
-  return { argv: ['node', R.own, '--out', R.out], shown: `node ${R.own} --out ${R.out}`, script: false };
+  const tail = [...words, '--out', R.out];
+  if (typeof script === 'string' && script.includes(R.own)) return { argv: ['npm', 'run', R.script, '--', ...tail], shown: `npm run ${R.script} -- ${tail.join(' ')}`, script: true };
+  return { argv: ['node', R.own, ...tail], shown: `node ${R.own} ${tail.join(' ')}`, script: false };
 }
 
 /**
@@ -662,7 +681,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS) and the danger marks against their floors (FLOOR)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, HELD, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS) and the danger marks against their floors (FLOOR)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -853,6 +872,19 @@ if (riding) {
     const rec = built ? readRecord(R.record) : null;
     p2.ride = { built, command, record: rec };
     if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
+  }
+
+  // ---- The riders' second table (phase 2) is ridden here, beside the ride of the levels; its line stands with the blockout proof.
+  if (two) {
+    const H = PHASE2.held;
+    const c = heldCommand({ scripts, own: existsSync(at(H.own)) && existsSync(at(H.maker)) });
+    let command = null;
+    if (c) {
+      for (const f of [H.record, H.out]) rmSync(at(f), { force: true });
+      const r = runWords(c.shown, c.argv);
+      command = { shown: c.shown, code: r.code };
+    }
+    p2.held = { built: c !== null, command, record: c ? readRecord(H.record) : null };
   }
 
   // ---- M5: the riders rode what the phase names to an end, the table equals the committed one, each replay plays again.
@@ -1091,6 +1123,14 @@ if (two) {
     const read = readLevels({ built: p2.ride?.built === true, command: p2.ride?.command ?? null, path: R.record, record: p2.ride?.record ?? null, levels: data.levels, head, tablePath: R.table, table: shown.status === 0 ? shown.stdout : null });
     log.push(`===== LEVELS, ${mt()}`, JSON.stringify(p2.ride?.record ?? null, null, 1));
     say('LEVELS', read.state, read.text);
+  }
+  // (a2) The riders' second table: every ride of a held weapon well, by the record of this run.
+  {
+    const H = P.held;
+    const shown = git('cat-file', '-e', `HEAD:${H.table}`);
+    const read = readHeld({ built: p2.held?.built === true, command: p2.held?.command ?? null, path: H.record, record: p2.held?.record ?? null, head, tablePath: H.table, table: shown.status === 0 ? H.table : null });
+    log.push(`===== HELD, ${mt()}`, JSON.stringify(p2.held?.record ? { ...p2.held.record, states: undefined, rides: (p2.held.record.rides ?? []).map((r) => ({ ...r, held: undefined })) } : null, null, 1));
+    say('HELD', read.state, read.text);
   }
   // (b) In the headless browser, on the built site: the walk, the nine pairs, a ride a land. Read, never run here.
   {

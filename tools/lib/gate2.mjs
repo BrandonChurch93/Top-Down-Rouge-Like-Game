@@ -878,6 +878,56 @@ export function readLevels(m) {
 }
 
 /**
+ * The blockout proof, (a2): the riders' second table, a rider who holds a weapon that lays a status, each
+ * such weapon on the levels where each state of an enemy is met.
+ * PICKS (kit/08-BUILD-ORDER.md l.120, "the blockout plays"; the lead's ruling passed on by the riders' mails
+ * of Dec 4, 2026, 8:59 AM and 1:38 PM MT: "the gate reads it as it reads levels.* (every ride reaches an
+ * end, none throws)"; bots/README.md, "The second table", for the shapes): the ride is the riders'
+ * `node bots/levels.mjs --holds status`, which writes out/work/bots/held.json with `rides`, one a weapon, a
+ * level, a window and a seed, each with `well` (it held its weapon and reached the level's own end), and
+ * `notWell`, the rides that are not, each with its `why`. Red: no such command (NOT BUILT); no record; a
+ * record of another commit; no ride; a ride that is not well, named with the record's why; a weapon, a level
+ * and a window of the record's own lists with no ride; a count that is not the rides'; a record that does not
+ * say pass and names no ride; a command that exits other than 0 while the record shows nothing red.
+ * The committed table (bots/out/held.md, made by path by the capture) is said as there or not committed and
+ * is not red either way, and is not held against this run: no ruling asks it, and the table's shape is the
+ * riders' to change. To undo: a fault where `m.table` is null, as readLevels has it.
+ * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, record: any, head: string, tablePath: string, table: string | null }} m
+ */
+export function readHeld(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: the riders have no second table yet (node bots/levels.mjs --holds status, which writes ${m.path} and the table ${m.tablePath}). Owner: the riders (H)` };
+  const ran = m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : '';
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${ran}there is no record ${m.path}: no ride was ridden` };
+  if (m.record.fault) return { state: 'FAIL', text: `${ran}${m.path} cannot be read (${m.record.fault})` };
+  const faults = [];
+  if (typeof m.record.commit === 'string' && m.head && m.record.commit !== m.head && !m.head.startsWith(m.record.commit) && !m.record.commit.startsWith(m.head)) faults.push(`the record is of commit ${m.record.commit}, not of ${m.head}`);
+  const rides = Array.isArray(m.record.rides) ? m.record.rides : [];
+  const names = (key) => (Array.isArray(m.record[key]) ? m.record[key].map(String) : []);
+  const weapons = names('weapons');
+  const levels = names('levels');
+  const windows = names('windows');
+  const place = (r) => `${r.weapon} on ${r.level} in ${r.window}`;
+  const same = (a, b) => a.weapon === b.weapon && a.level === b.level && a.window === b.window && a.seed === b.seed;
+  const listed = Array.isArray(m.record.notWell) ? m.record.notWell : [];
+  // Why a ride is not well: the record's own word where its list names the ride, else read of the ride itself.
+  const why = (r) => listed.find((n) => same(n, r))?.why ?? (r.thrown ? 'throws' : r.noEnd || r.end === null || r.end === undefined ? 'no end' : `its end: ${r.end}; the record's list does not name the ride`);
+  const notWell = rides.filter((r) => r.well !== true).map((r) => `${place(r)}, seed ${r.seed} (${String(why(r)).split('\n')[0].slice(0, 80)})`);
+  const ridden = new Set(rides.map(place));
+  const lacking = weapons.flatMap((weapon) => levels.flatMap((level) => windows.map((window) => place({ weapon, level, window })))).filter((p) => !ridden.has(p));
+  if (rides.length === 0) faults.push('the record holds no ride');
+  if (notWell.length) faults.push(`${plural(notWell.length, 'ride')} not well: ${list(notWell, 4)}`);
+  if (lacking.length) faults.push(`${lacking.length} ${lacking.length === 1 ? 'weapon and level' : 'weapons and levels'} of the record with no ride: ${list(lacking, 4)}`);
+  if (isCount(m.record.ridesCount) && m.record.ridesCount !== rides.length) faults.push(`the record counts ${plural(m.record.ridesCount, 'ride')} and holds ${rides.length}`);
+  if (m.record.pass !== true && rides.length > 0 && notWell.length === 0) faults.push('the record does not say pass and names no ride');
+  if (m.command && m.command.code !== 0 && faults.length === 0) faults.push(`${m.command.shown} exit code ${m.command.code ?? 'none'} and the record names no cause`);
+  const text = `${ran}${rides.length - notWell.length} of the ${rides.length} rides held their weapon and reached the level's own end` +
+    ` (${plural(weapons.length, 'weapon')}, ${plural(levels.length, 'level')}, the ${windows.length === 1 ? 'window' : 'windows'} ${windows.join(', ') || 'none'})` +
+    `; record ${m.path}; ${m.table === null ? `the table ${m.tablePath} is not committed (said, not red)` : `the committed table ${m.tablePath} is there (not held against this run)`}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', text };
+}
+
+/**
  * Whether a record of the headless browser is of this build: null when it is, else the words why not.
  * The same holding as the play proof's: the sum of dist/ of the fresh build (tools/lib/dist-sum.mjs).
  * @param {any} record @param {{ files: number, bytes: number, sha256: string } | null} fresh @param {string} [freshNote]

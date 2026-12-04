@@ -731,6 +731,68 @@ describe('the blockout proof', () => {
     });
   });
 
+  describe('the riders\' second table, a rider who holds a weapon', () => {
+    const H = gate.PHASE2.held;
+    it('is ridden by the riders\' own file with the words of the second table, its table sent to out/work/', () => {
+      expect(gate.heldCommand({ scripts: {}, own: false })).toBeNull();
+      expect(gate.heldCommand({ scripts: {}, own: true })?.argv).toEqual(['node', H.own, ...H.words, '--out', H.out]);
+      expect(gate.heldCommand({ scripts: { [H.script]: `node ${H.own}` }, own: true })?.argv).toEqual(['npm', 'run', H.script, '--', ...H.words, '--out', H.out]);
+      expect(gate.heldCommand({ scripts: { [H.script]: 'node tools/other.mjs' }, own: true })?.argv).toEqual(['node', H.own, ...H.words, '--out', H.out]);
+      expect(H.out).not.toBe(H.table);
+      expect(H.out.startsWith('out/work/')).toBe(true);
+      expect(H.record).not.toBe(gate.PHASE2.ride.record);
+    });
+    const weapons = ['snare', 'bow'];
+    const levels = ['A.1', 'B.1'];
+    const ride = (weapon: string, level: string, over = {}) => ({ weapon, level, window: 'wide', seed: 0, end: 'clear', noEnd: false, thrown: null, well: true, ...over });
+    const rides = weapons.flatMap((w) => levels.map((l) => ride(w, l)));
+    const record = { commit: 'h1', pass: true, ridesCount: rides.length, weapons, levels, windows: ['wide'], notWell: [], rides };
+    const base = { built: true, command: { shown: 'npm run levels -- --holds status', code: 0 }, path: 'held.json', record, head: 'h1', tablePath: 'bots/out/held.md', table: '# The second table' };
+    const withRide = (r: object, notWell: object[] = []) => ({ ...record, pass: false, notWell, rides: [r, ...rides.slice(1)] });
+    it('is not built without the riders\' second ride, passes when every ride held its weapon to the level\'s own end', () => {
+      expect(g.readHeld({ ...base, built: false }).state).toBe('NOT BUILT');
+      const r = g.readHeld(base);
+      expect(r.state).toBe('PASS');
+      expect(r.text).toContain('4 of the 4 rides held their weapon and reached the level\'s own end (2 weapons, 2 levels, the window wide)');
+      expect(r.text).toContain('the committed table bots/out/held.md is there');
+    });
+    it('says a table not committed yet and is not red for it', () => {
+      const r = g.readHeld({ ...base, table: null });
+      expect(r.state).toBe('PASS');
+      expect(r.text).toContain('the table bots/out/held.md is not committed');
+    });
+    it('is red on a ride that is not well, named with the record\'s own why', () => {
+      const thrown = g.readHeld({ ...base, command: { shown: 'x', code: 1 }, record: withRide(ride('snare', 'A.1', { end: null, thrown: { message: 'x' }, well: false }), [{ weapon: 'snare', level: 'A.1', window: 'wide', seed: 0, why: 'throws' }]) });
+      expect(thrown.state).toBe('FAIL');
+      expect(thrown.text).toContain('3 of the 4 rides');
+      expect(thrown.text).toContain('1 ride not well: snare on A.1 in wide, seed 0 (throws)');
+      const died = g.readHeld({ ...base, record: withRide(ride('snare', 'A.1', { end: 'death', well: false }), [{ weapon: 'snare', level: 'A.1', window: 'wide', seed: 0, why: 'another end: death' }]) });
+      expect(died.text).toContain('1 ride not well: snare on A.1 in wide, seed 0 (another end: death)');
+      // A ride the list of the record does not name is read of the ride itself.
+      const noEnd = g.readHeld({ ...base, record: withRide(ride('snare', 'A.1', { end: null, noEnd: true, well: false })) });
+      expect(noEnd.text).toContain('snare on A.1 in wide, seed 0 (no end)');
+      const notHeld = g.readHeld({ ...base, record: withRide(ride('snare', 'A.1', { well: false })) });
+      expect(notHeld.state).toBe('FAIL');
+      expect(notHeld.text).toContain('snare on A.1 in wide, seed 0 (its end: clear; the record\'s list does not name the ride)');
+    });
+    it('is red on a weapon and a level of the record with no ride, on no ride at all, on a count that is not the rides\'', () => {
+      const less = g.readHeld({ ...base, record: { ...record, ridesCount: 3, rides: rides.slice(1) } });
+      expect(less.state).toBe('FAIL');
+      expect(less.text).toContain('1 weapon and level of the record with no ride: snare on A.1 in wide');
+      expect(g.readHeld({ ...base, record: { ...record, ridesCount: 0, rides: [] } }).text).toContain('the record holds no ride');
+      expect(g.readHeld({ ...base, record: { ...record, ridesCount: 5 } }).text).toContain('the record counts 5 rides and holds 4');
+    });
+    it('is red on another commit, a record that says no pass and names no ride, a failed command the record does not explain, no record', () => {
+      expect(g.readHeld({ ...base, head: 'h2' }).text).toContain('the record is of commit h1');
+      expect(g.readHeld({ ...base, record: { ...record, pass: false } }).text).toContain('the record does not say pass and names no ride');
+      const failed = g.readHeld({ ...base, command: { shown: 'x', code: 1 } });
+      expect(failed.state).toBe('FAIL');
+      expect(failed.text).toContain('x exit code 1 and the record names no cause');
+      expect(g.readHeld({ ...base, record: null }).state).toBe('FAIL');
+      expect(g.readHeld({ ...base, record: { fault: 'no JSON' } }).state).toBe('FAIL');
+    });
+  });
+
   describe('the walk', () => {
     const screens = ['pause', 'title'];
     const windows = ['wide', 'phone'];
