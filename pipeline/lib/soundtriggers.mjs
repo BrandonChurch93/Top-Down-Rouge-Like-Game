@@ -25,6 +25,8 @@ const STRIKE = /\b(strike|strikes|landing|lands|release|released|blast|bursts?|c
 const RECOVERY = /\brecovery\b/i;
 const beatOf = (words) => (TELL.test(words) ? 'tell' : RECOVERY.test(words) ? 'recovery' : STRIKE.test(words) ? 'strike' : 'other');
 const BEAT_OF = /\b(tell|warning|strike|landing or hit|landing|release or travel|release and travel|release|travel|recovery|bursts?) of (?:the )?(?:inherited )?(.+)$/i;
+// A boss row that opens with "tell of <attack>" and then names a later moment of that tell: "last beat of the linked R1 tell".
+const LATER_IN_TELL = /\blast beat of (?:the )?[^:]*\btell\b/i;
 const CLAUSE = /\b(tell|strike|landing|release|travel|bursts?) of (.+?)(?= and (?:the )?(?:tell|strike|landing|release) of |$)/gi;
 const LAND_PREFIX = /^LA(\d+)\b/;
 const BOSS_NAME = /^(.+?) \(LA(\d+)\): (.*)$/;
@@ -178,6 +180,10 @@ export function readSoundTriggers(made, coverage, where) {
   // giant inherits, else a signature by its name, else the words themselves.
   const attacksIn = (tail) => {
     const head = tail.split(':')[0];
+    // "the signature Empty-Bank Clapper, after W2": words that open with the signature name the signature; a kit
+    // card after its name says when it comes and is not the attack (game-plan/sound/cues.tsv l.457, B145; O818).
+    const opens = /^(?:the\s+)?signature\s+([^,(]+)/i.exec(head);
+    if (opens && bossAttackNames.has(behaviourAttack(opens[1].trim()))) return [behaviourAttack(opens[1].trim())];
     const codes = [...head.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
     // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
     // "inherited" anywhere in the row but in a PROPOSAL ("PROPOSAL: also the tell of the inherited Cut-in").
@@ -243,9 +249,9 @@ export function readSoundTriggers(made, coverage, where) {
     const land = LAND_PREFIX.exec(name);
     const used = new Set();
     const mine = () => { const list = members.get(id) ?? []; for (const m of list) used.add(m.line); return list; };
-    const memberBodies = () => {
+    const memberBodies = (rows = mine()) => {
       const got = [];
-      for (const m of mine()) {
+      for (const m of rows) {
         const inLand = /\(LA(\d+)/.exec(m.thing);
         const inBrackets = /\(([^()]+)\)$/.exec(m.thing);
         const shown = m.thing.replace(/\s*\(LA\d+.*$/, '').replace(/\s+with .*$/, '');
@@ -330,7 +336,15 @@ export function readSoundTriggers(made, coverage, where) {
       } else if (/^A shot stops /.test(name)) say('a shot that missed ends: one line for each body the plan\'s map names', 'name', each('hazardEnded', memberBodies()));
       else if (/^A blow is turned/.test(name)) say('a blow turned by a guard: the bodies the plan\'s map names', 'name', each('enemyHit.guarded', memberBodies()));
       else if (/travels under the ground/.test(name)) say('a burrower under the ground', 'name', each('enemyBeat', orAny(memberBodies()), ['under']));
-      else if (/^(Split on a fall|A banner bearer falls)/.test(name)) say('a moment at the fall of the bodies the plan\'s map names', 'name', each('enemyKilled.body', memberBodies()));
+      else if (/^(Split on a fall|A banner bearer falls)/.test(name)) {
+        // A beat row of the where file for such a cue: the members the map lays in another group than the cue's own
+        // (E087: the four moves written with their elite in brackets, group L, whose ground in the map is a link cut
+        // while its caster lives and no death) fire at that beat of their body as well, after the lines of the fall.
+        const beat = beatRow('enemyBeat');
+        const others = beat === undefined ? [] : memberBodies(mine().filter((m) => m.group !== group));
+        if (beat !== undefined && others.length === 0) throw new SoundTriggerError(`${id}: the where file's beat row names "${beat}" and the plan's map lays no member of the cue in another group than ${group}`);
+        say(beat === undefined ? 'a moment at the fall of the bodies the plan\'s map names' : 'a moment at the fall of the bodies the plan\'s map names; and, by the beat row of the where file, that beat of the bodies the map lays in another group than the cue\'s own', 'name', [...each('enemyKilled.body', memberBodies()), ...each('enemyBeat', others, [beat])]);
+      }
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) say('a sound of the body from its entry on', 'plays_when', each('enemySpawned.body', memberBodies()));
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
@@ -355,7 +369,10 @@ export function readSoundTriggers(made, coverage, where) {
         // A named elite's own moment that is no tell and no strike.
         const beat = beatRow('enemyBeat');
         if (beat === undefined) throw new SoundTriggerError(`${id}: "${name}" is a moment of a named elite that no beat row of the where file names`);
-        say('a named elite\'s own moment, a beat of the body named by its owner', 'name', [pair('enemyBeat', key(body.id, beat))]);
+        // The bodies the plan's map lays as members of the cue (L078: the three regulars of the Gloaming Glade that
+        // carry Fae Glamour, game-plan/SOUND.md's table of members and coverage.tsv) take the same beat, after the elite.
+        const others = memberBodies().filter((b) => b !== body.id);
+        say(others.length === 0 ? 'a named elite\'s own moment, a beat of the body named by its owner' : 'a named elite\'s own moment, a beat of the body named by its owner; and the same beat of each body the plan\'s map lays as a member of the cue, in the map\'s order', 'name', [pair('enemyBeat', key(body.id, beat)), ...each('enemyBeat', others, [beat])]);
       } else {
         // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
         say('the move of an elite form, shown by its mark', 'name', [pair('attackBeat', key(ANY, name.split(',')[0].trim(), 'tell'))]);
@@ -376,6 +393,13 @@ export function readSoundTriggers(made, coverage, where) {
         else if (runner) say('a Runner\'s moment, named in brackets', 'plays_when', runner[1] === 'escape' ? [pair('bossEscaped', card)] : [pair('bossBeat', key(body.id, runner[1]))]);
         else if (/^(?:at 3\.0 s, )?(?:the )?entry\b/i.test(when)) say('the entry of the card', 'plays_when', [pair('ringLocked', card)]);
         else if (/\bflinch\b/i.test(when)) say('a flinch of the body', 'plays_when', [pair('enemyHit.body', body.id)]);
+        else if (tell && LATER_IN_TELL.test(when)) {
+          // "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" (game-plan/sound/cues.tsv l.945, B643; O818):
+          // the row names a later moment of the tell than its start, so no attack's beat carries it. It is a moment
+          // of the card's own, keyed by the cue as the rows that name their moment in words only (the PICK below).
+          isLoose();
+          say('a later moment of a tell than its start ("last beat of ..."), which no attack\'s beat carries: keyed by the cue', 'plays_when', [pair('bossBeat', key(body.id, id))]);
+        }
         else if (tell) say('the tell of the attacks named', 'plays_when', each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), ['tell']));
         else if (strike) say('the strike of the attacks named', 'plays_when', each('attackBeat', attacksIn(strike[2]).map((a) => key(body.id, a)), ['strike']));
         else if (recovery) say('the recovery of the attacks named', 'plays_when', each('attackBeat', attacksIn(recovery[1]).map((a) => key(body.id, a)), ['recovery']));

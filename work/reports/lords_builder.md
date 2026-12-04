@@ -3,6 +3,151 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 24, O824 A LANE OF NO TICK, O126 THE ENTRY MARKS ARE HAZARDS, SAND RIDGES 5 (LandRule.spent), branch agent/lords ee479c2fe96da9b12fa396736428167e30e47a2d (the code; this section is the commit above it), Dec 3, 2026, 10:21 PM MT
+
+TWO RULE MOVERS, both narrow. (a) O824: a run of Vane's V4 or of the Warden's W1 that the wall cuts to no
+tick of its time is no longer played: the phase's plain fallback has the slot (V4 to V2), and where the
+card is the plain fallback itself (W1) the harmless plain recovery of l.30. Every run of one tick or more
+is played as before. MEASURED in a real ride: on LA2.10's ride (ride-la2-10.test.ts, its own seed) the
+first W1 of Phase III is such a recovery. (b) O126: a call's entry marks are hazards in the state, so the
+state's hash of a fight with a call (lands 1, 2, 7) is another than before; no stored ride holds a lord.
+They hurt nobody, as before. Sand Ridges 5 moves no rule on a tick the rule's own step saw; it lowers a
+crest the step never saw.
+
+THE ORDERS: the lead's mails of 7:56 PM (O824, QUESTION 1: YES, "a stretch whose proportional strike time
+comes to no tick lays no hazard and plays no tell for it; no number typed; W1's fork tips first. Red
+first ... keep it in its own commit") and 8:26 PM MT (START NOW: O824, Sand Ridges 5, O126); the mapper's
+OWED 40 (O824, O126 "waiting on nothing"); D's note on `LandRule.spent?` (ENEMIES 26, in t36).
+
+WHAT IT HOLDS (above LORD 23's report a418fdb0: 46b4d3a3, ead1f0a5, 873dd5e3 on agent/landrule-ridges; the merges 4ae325cb of origin/main 36e6bd11, T36 landed, and ee479c2f of agent/landrule-ridges):
+1. O824, in its own commit 46b4d3a3 (one `git revert 46b4d3a3` turns it back).
+   frame.ts `runs(c, length, pace)`: true when a stretch gets a tick of its strike, `ctx.ticks(length /
+   pace) > 0`, the time counted as every time of the game is (LR86); no number is typed. `plainRecovery`:
+   the harmless plain recovery of l.30 (step 'recovery', `fallback` true, the card's own recovery time, no
+   tell, no strike, no mark), which the frame took before only where the plain fallback had no way out,
+   and takes now too where the plain fallback itself has no placement (`fits` false).
+   cards.ts `runCard` (V4): `fits` = his run gets a tick (PICK 1). warden.ts W1: `fits` the same way
+   (PICK 2); the strip before the fork is laid only when its own time gets a tick (was `strip > 0`): with
+   a run a hair longer than the fork the two tips are the whole lane, as l.142 words it ("In the last
+   1.8 L the strip flares"; the lead: "W1's fork tips first").
+   THE FAULT BEFORE, MEASURED (the red runs on a418fdb0's src): Vane against the wall with the rider at the
+   wall beside him played V4's whole tell and its wind-up for a run of float dust; the Warden there played
+   W1's tell (78 ticks) with a lane of dust or none and one strike tick.
+   W5, W6 AND B4 ARE LEFT AS THEY ARE, on these grounds: their lines start at the front foot (his centre
+   plus his hurt radius, which is more than his body's radius), not at his body's stop. MEASURED by trace
+   with the foot at or beyond the wall (the rider straight beyond him, and the rider in the corner between
+   his hurt edge and the wall): the room-to-answer check takes each off and the plain fallback has the
+   slot (W5 to W1, W6 to W1, B4 to B3, then the harmless recovery); no hazard of dust stood a tick. STATED
+   by geometry, not run: a reach of dust there needs the aim within about 39 degrees of the radial and
+   the rider in that corner. One test holds the W5 case (it then meets W1's own rule).
+   tests/sim/boss/lords/no-tick.test.ts (4 tests, each red on a418fdb0's src, green here): V4 at the wall
+   (the lord a hair off his stop so that the run is more than float dust and still no tick); W1 at the
+   wall; W5's slot at the wall; W1 a hair longer than its fork. ride-suite.ts: "he goes through his
+   phases in order, each begun with its first card" reads the cards that BEGAN (by their tell or by the
+   harmless plain recovery, a new list `begun`) where it read the cards that struck: my own test, its
+   meaning kept (the phase's first slot holds its first card or the plain fallback).
+   CONTROLS, by hand (/tmp/faults_o824.py), 6 of 6 red: V4's `fits` off; W1's `fits` off; the strip laid
+   at `strip > 0`; no plain recovery in the `fits` branch; `runs` = `length > 0`; the recovery not named a
+   fallback.
+2. O126, commit ead1f0a5: the neutral entry marks of the three calling cards (V6, W4, G4; l.41
+   "non-damaging", l.32 FX6 "V6/W4/G4 are broken neutral entry cues") are hazards that hurt nobody.
+   frame.ts `neutralMark(c, card, at, r, strikeAt, strikeTicks)`: owner 'boss', ownerId his body, `attack`
+   the card's name, `card` its code, phase 'tell', a circle of the card's radius, `effect: 'none'` (H4),
+   `raw: 0`, `once: false`, `tellAt` the tell's first tick (H6), `liveAt` the strike's first tick, `endAt`
+   its last, `mark: { kind: 'spot', shape: the same circle, from: the tell's first tick }` (R71, "a
+   neutral broken circle where a body will stand"); `class` is the least word of the type and says
+   nothing (types.ts, Hazard.effect); `own.effect: 'none'` stands beside it, as the enemies' cues carry
+   it, for a reader of the older stand-in (m9-early and L2's m9-late read it). `liveNeutral`: the marks
+   are 'live' from the strike's first tick, while the helpers step out in them (V6 l.121 "The rammers step
+   out within their marks"). `endNeutral`: spent at the strike's end, at a gate, at a Rise again, at the
+   death (the three places that emptied the bag's list).
+   A neutral mark is never in `LordOwn.hazards`: the way-out check, the one-hit cap and the beats do not
+   read it. `LordOwn.marks` and `lordView(...).marks` stay and name the same marks, each now with its
+   hazard's `id` (LordMark.id); seam.ts's head note says so and warns a reader that draws not to take both.
+   NOTHING OF THE EVENTS MOVES: a call says its tell and its strike once, off his body (`hazard: -1`,
+   class 'none'), as on main; no `attackBeat` and no `hazardEnded` names an entry mark (QUESTION 1).
+   WHO READS A HAZARD WITH AN EFFECT, read in the code of main, not run: the rider's step and way out
+   (src/sim/rider/words.ts l.37: no hurt; way-out.ts: 'none' is nothing), the scene (kinds.ts
+   isNeutralHazard: drawn in the neutral family; model.ts l.543: no slam shake), the enemies' placing
+   (landrule.ts l.149, elites/play.ts l.1049: a tell with an effect is no danger). Before this rev the
+   scene drew nothing for an entry mark (it reads `lordView` for the props alone).
+   tests/sim/boss/lords/neutral-marks.test.ts (18 tests, 6 a calling card; 15 red before the code, the 3
+   on the events green before and after, as guards): the hazard's fields at the tell; live through the
+   strike and spent at its end, the helpers at the marks' middles; a rider standing in a mark through the
+   tell and the strike takes no hit (the real rider's step); the events; a gate; a Rise again.
+   helpers.ts: `hazards(f)` is his danger marks (effect absent) and `neutrals(f)` the others, so that no
+   expect of L2's tests moves (queen-cards.test.ts l.419 to l.444 reads `view(f).marks` and
+   `hazards(f)` at G4's tell: untouched, green). beats.test.ts (mine): the whole-fight look reads the
+   danger marks.
+   CONTROLS, by hand (/tmp/faults_o126.py), 12 of 12 red: no effect; a danger family on the mark; never
+   live; endNeutral leaves the hazard; counted among the danger marks; a raw on it; the gate keeps the
+   list; the Rise again keeps the list; the strike's end keeps the marks; liveAt a tick late; no tellAt;
+   no card code.
+   LEFT OF THE ROW: O397 waits for names in the data, as before.
+3. Sand Ridges 5 (O771), commit 873dd5e3 on agent/landrule-ridges, merged here: a ridge that another hand
+   spends AFTER the enemies' step of a tick is lowered with it. src/sim/enemies/ridges.ts alone (mine by
+   the land-rule order) and one new test file; no line of D's.
+   `spent(state, ctx, host, h)` (LandRule.spent, D's key of ENEMIES 26): the module's clean-up names each
+   spent hazard of the rule before it leaves the list; a ridge's crest is lowered there. Before, the
+   rule's own tick lowered a spent ridge, and a ridge spent after that tick (a boss's step) left the list
+   in the same tick's clean-up with its crest standing to its `until`.
+   `lowerCrest`: the one place that lowers, once, and only before the ridge's own end (at its end the
+   field takes the barrier off itself, l.565 "At solid expiry collision drops immediately"). The rule's
+   tick still lowers a ridge it sees spent, so a crumble's crest is off the ground when the enemies' step
+   ends, as before: nothing moves on a tick the rule's own step saw.
+   `isRidge`: a ridge is the rule's hazard under the ridge's hand that is no rest and no claim (D's note:
+   "a rest and a claim of the rule are named too (own.rest, own.claim), so test for them").
+   tests/sim/enemies/ridge-orphan.test.ts (5 tests; on the old ridges.ts 2 of the then 4 red: "spent
+   after the enemies' step" with one barrier standing on, and the rest/claim guard): spent before the
+   step; spent before the step, the crest off when the step ends; spent after the step, lowered on that
+   very tick; a ridge at its own end lowers nothing; a rest, a claim and another hand lower nothing.
+   CONTROLS, by hand (/tmp/faults_sr5.py), 6 of 6 red: `spent` does nothing; the tick lowers no spent
+   ridge; lowered without the `tick < endAt` guard; the rest guard off; the claim guard off; the hand
+   guard off.
+   MEASURED before the landing, on a scratch merge of origin/trial/t36 3e2a662d, agent/lords ead1f0a5 and
+   this change (never pushed): tsc 0; tests/sim/enemies whole 94 files, 1,528 passed, 0 failed;
+   tests/sim/boss, tests/scenes, box-readers, sound/pairing and the quick list: 200 files, 3,033 passed,
+   0 failed, 11 skipped, 9 todo.
+
+MEASURED on ee479c2f (the whole run started 9:57 PM MT, read 10:21 PM MT):
+- npm test (plan-values --check, tsc --noEmit, vitest), niced, alone on the machine: exit 0; Test Files 778 passed (778);
+  Tests 11709 passed | 1 expected fail | 51 skipped | 9 todo (11770); 1379.16s.
+- tsc --noEmit 0 (alone, before the run). npm run build: exit 0.
+- `git merge-tree --write-tree HEAD origin/main` (36e6bd11): clean. src/data/MANIFEST.json: as on main.
+- src/sim/boss/lords and tests/sim/boss/lords are byte-equal to ead1f0a5 (`git diff --stat`: nothing), so
+  the red-first runs and the controls of items 1 and 2 stand as measured there; item 3's as measured on
+  the scratch merge named in it. The three control scripts were not run again on this tree.
+- TWO RUNS BEFORE THE LANDING, each with one TIME-OUT of another owner's file, named with both times:
+  (a) agent/lords ead1f0a5 (not yet on the landed main): 716 files, 715 passed; 10,920 passed, 1 failed,
+  1 expected fail, 46 skipped, 13 todo; 1,262.30 s. The failure: tests/world/kit/ui_kit.test.ts "holds
+  what lies in public/assets/ui/ ..." timed out at 5,000 ms; the file alone on the same tree: 20 of 20
+  passed, that test 2,285 ms.
+  (b) the scratch merge of origin/trial/t36 3e2a662d, ead1f0a5 and Sand Ridges 5 (never pushed): 778
+  files, 777 passed; 11,708 passed, 1 failed, 1 expected fail, 51 skipped, 9 todo; 1,350.39 s. The
+  failure: tests/world/sheets/held.test.ts "is named by the packer with its reason ..." timed out at
+  30,000 ms (it ran 38,165 ms under the whole run); not run alone on that scratch; on ee479c2f, the same code over the landed main, it passed inside the whole run.
+  Neither file reads a line of mine.
+
+PICKS (2, both of O824, in src/sim/boss/lords/):
+1. cards.ts `runCard` (V4), l.99 "A rim-shortened lane takes proportionally less time and the warning ends
+   at that stop" names no card for a lane of no time; l.30 "If no path fits, use that phase's named plain
+   fallback": the plain fallback has the slot at once, as for a card with no path. To undo: `fits` off.
+2. warden.ts W1, l.144 "A clipped lane ends on arrival" names no card for a lane of no time; l.30 "If even
+   the plain fallback cannot be read safely, take a harmless plain recovery": W1 is his plain fallback,
+   so the harmless plain recovery. To undo: `fits` off.
+
+NOT DONE:
+- O397 (the row after O126): waits for names in the data.
+- The stand-in corners of LORD 23 (the lead's YES of 6:17 PM: they stay until a box may hurt).
+- W5, W6, B4 carry no `fits` of their own (grounds above).
+
+QUESTIONS:
+1. O126, the events: the contract words a beat as "one event a hazard" with the class 'none' "for a mark
+   that hurts nothing" (events.ts). A call's entry marks are hazards now, and the lords still say the
+   call once off his body with `hazard: -1`. MY PICK: leave it so in this rev (no event moves under the
+   sound's and the scene's pairings, no test of L2's moves); to say each mark by its id is a small rev
+   on your word, with a note to scene and sound first.
+
 ## Rev 23, LORD LANES IN THEIR CARD, THEIR RECTANGLE IN THE MARK, THE FRAME TAKES A BOX, lordProps, branch agent/lords 13c6c830 (the code; this section is the commit above it), Dec 3, 2026, 6:14 PM MT
 
 A RULE MOVER, narrowly (item 3): a lane or a wake that the wall cuts shorter than it is wide, and a lane of
