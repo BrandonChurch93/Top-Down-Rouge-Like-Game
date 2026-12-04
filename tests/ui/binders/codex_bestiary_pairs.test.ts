@@ -5,6 +5,7 @@
 // where a page stands beside the grid, at the three Text sizes. To lay them into a folder:
 //   LAY_PAIRS=pipeline/compose/layouts/codex_bestiary npx vitest run tests/ui/binders/codex_bestiary_pairs.test.ts
 // Every expectation is read from the data, the fixture or the layouts as carried.
+import '../fit/limit-files';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

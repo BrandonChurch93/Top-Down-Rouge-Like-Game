@@ -5,6 +5,7 @@
 // the box and keeps its shape (SCHEMA.md l.95, `contain`), darkened as the layout says (l.97), once the kit has
 // it, and asks the kit for it until then (the plain plate stands meanwhile); the kit loads a picture asked for
 // once and keeps it through a ride. The boxes and the pictures' sizes here are made up; no number of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';

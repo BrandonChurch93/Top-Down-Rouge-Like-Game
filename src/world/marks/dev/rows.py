@@ -1,7 +1,11 @@
 # The hand-made proof sheets: rows(grid of (picture, caption), out, head) lays pictures in rows on a dark
-# ground, each caption wrapped under its picture (never clipped), a head line over all.
+# ground, each caption wrapped under its picture (never clipped), a head line over all. No sheet is written
+# where two of its pictures are one and the same, pixel for pixel (the lead's rule of Dec 3, 2026, 11:33 PM
+# MT: a sheet that sets two states side by side proves its stills differ): differ.py's refuse_equal ends it.
 import sys, textwrap
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from differ import refuse_equal
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22)
 def cell(im, caption, w):
     lines = textwrap.wrap(caption, max(10, int(w / 12.6)))
@@ -13,6 +17,8 @@ def cell(im, caption, w):
         d.text((8, im.height + 10 + 28 * i), l, font=F, fill=(235, 235, 235))
     return c
 def rows(grid, out, head=None):
+    for line in refuse_equal([(f'row {i + 1} picture {j + 1}', np.array(im.convert('RGB'))) for i, r in enumerate(grid) for j, (im, _) in enumerate(r)], 'rows'):
+        print(line)
     built = []
     for r in grid:
         cs = [cell(im, cap, im.width) for im, cap in r]

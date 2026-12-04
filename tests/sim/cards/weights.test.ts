@@ -1,12 +1,16 @@
 // The two UNKNOWNs of the first report: the loan of a level (exact-rules A3, B2, C2, E2; worked example J15) and
 // the shares the hidden weights give (card_weights, BALANCE.md l.999), measured over seeds against the data's
 // typed view cardWeights. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { cardWeights, catalogue, settingNumber } from '../../../src/data/index';
 import type { DataId, HandCard } from '../../../src/sim/contract/index';
 import { legalPicks, poolOf } from '../../../src/sim/cards/hand';
 import { ALWAYS_OPEN, RELIC_IDS, WEAPON_IDS, partnerRelic } from '../../../src/sim/cards/pool';
 import { answer, cap, carry, firstRank, handOf, openQueued, rig, slots, worked } from './helpers';
+import { CARRIED_FILE_MS } from './helpers';
+
+/** Every test of this file reads the plan's carried tables or kept outputs: its time limit is that kind's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 const HAND = settingNumber('hand_size');
 const EARLY = settingNumber('early_new_weapon_hands');

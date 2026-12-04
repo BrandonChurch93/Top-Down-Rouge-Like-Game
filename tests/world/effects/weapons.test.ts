@@ -1,7 +1,7 @@
 // The fit between the scene's kind `shape` (kit/REQUESTS.md R24) and the weapons' painters: each weapon's
 // line is named by its id of the data, answers the geometry its rules lay and no other, and turns the scene's
 // item into the item its painter reads.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
@@ -9,6 +9,10 @@ import { curseLifeTicks, shapeFacts, weaponLines } from '../../../src/world/effe
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, TELL, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
 type Seen = { who: string; item: WorldItem; brightness: number };

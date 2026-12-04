@@ -1,0 +1,993 @@
+{
+ "state": "BUILT: 14 takes made, 37 keys cut of 37 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la1_giant_gargoyle_hound",
+ "name": "Giant Gargoyle Hound",
+ "land": 1,
+ "landName": "Borderland Keep",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "from": 198,
+  "to": 209,
+  "head": {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 198,
+   "quote": "## Giant Gargoyle Hound (giant of the Pack Flanker)"
+  }
+ },
+ "parent": {
+  "key": "EN3-4",
+  "name": "Giant Gargoyle Hound",
+  "where": "bottom left",
+  "sheet": "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png",
+  "blob": "b9d5c63e6f706eab3ac0eb7da9473aa999f1e016",
+  "seed": [
+   466,
+   688
+  ],
+  "box": [
+   107,
+   501,
+   772,
+   901
+  ],
+  "paintPx": 126204,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN3-4-giant-gargoyle-hound-cut.png",
+   "w": 665,
+   "h": 400,
+   "bytes": 366782,
+   "sha256": "012372fd450bb86e65f0ef464e902488ad89a9dc0cbbb2fe34bf6bcd11f57ed1"
+  },
+  "crop": {
+   "file": "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+   "w": 713,
+   "h": 448,
+   "bytes": 309072,
+   "sha256": "7df1a1a0faae59244eab0566daf4ca20a6338d93338600454f84abdefe8b2528"
+  }
+ },
+ "drawn": true,
+ "drawnBy": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "line": 200,
+  "quote": "Picture: EN3, drawn (bottom left of the sheet)"
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 201,
+   "quote": "runs at the rider in a crouched lope"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+   "line": 204,
+   "quote": "Opening pose: sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+  "line": 201,
+  "quote": "Painted apart: the wings (twitch), the chain (drags and swings), the head"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 207,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "cutin-strike",
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 207,
+    "quote": "Strike 3"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 207,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 208,
+    "quote": "Tell 3"
+   }
+  },
+  {
+   "clip": "pounce-strike",
+   "keys": [
+    "pounce-strike-1",
+    "pounce-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 208,
+    "quote": "Strike 2"
+   }
+  },
+  {
+   "clip": "pounce-recovery",
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+    "line": 208,
+    "quote": "Recovery 3"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the lope, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 201,
+     "quote": "runs at the rider in a crouched lope"
+    }
+   ],
+   "calKey": "move-3",
+   "gait": "Run",
+   "pick": "three painted keys of the lope and the reference pose as its third (the approved painting is the hound at full stretch, \"low and stretched forward\" by the card's own line l.200): four keys of the gait, as the Keep's first giant has, on a sheet of four figures. Figure 1 of this sheet, the tool's own copy of the approved pose, is cut as move-3, so the four keys of the loop are of one sheet and one hand.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the walk it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 201,
+     "quote": "runs at the rider in a crouched lope"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a walk of three keys beside the lope, since the card's gait is a run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT), and the rules walk every giant at the rider at Walk (`src/sim/boss/index.ts`, walk: \"Walk at the rider (Walk)\"); the card names no walk, so these keys stand on the rule and not on a line of the card. The fourth key of the walk's loop is pace-2 again (pace-1, pace-2, pace-3, pace-2).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 202,
+     "quote": "Entry: 1, it leaps the stakes; 2, lands low, chain clattering; 3, it snarls with its wings up"
+    }
+   ],
+   "pick": "three keys, one for each of the card's three; the stakes are no part of the body and are not painted.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 203,
+     "quote": "Rest: 1, crouched; 2, panting; 3, the wings shiver"
+    }
+   ],
+   "pick": "three keys, the card's three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 2,
+   "keys": [
+    "opening-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 204,
+     "quote": "Opening pose: sits back on its haunches, wings drooped, tongue out, chain collar slack"
+    },
+    {
+     "file": "game-plan/ENEMIES-bosses.md",
+     "line": 619,
+     "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+    }
+   ],
+   "pick": "one key, held and breathing by code, as the Keep's first giant has one (the card: \"Held and breathing\").",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 205,
+     "quote": "Flinch: 1, it yelps and flattens; 2, it shakes its head; 3, it rises"
+    }
+   ],
+   "pick": "three keys, the card's three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "figures": 4,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 207,
+     "quote": "Tell 3: drops low; hind legs bunch; eyes locked on the lane's end (held)"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 4,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 207,
+     "quote": "S1, the launch off the hind legs; S2, the travel pose, the lunge with the forelegs reaching; S3, the arrival at the lane's end as movement ends"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 155,
+     "quote": "S1 drives at launch, S2 extends in travel, S3 lands at the endpoint or earlier blocked stop"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 157,
+     "quote": "3 / 3 / 3, repainted at 2.5x"
+    }
+   ],
+   "pick": "three keys, the card's S1, S2 and S3. The third is also the land crouch held between two lunges of Pounce Chain (the card, l.208: \"the 0.15 s land crouch is the third pose of each Cut-in strike, held\").",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 207,
+     "quote": "Recovery 3: skid; turn; crouch"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "figures": 4,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 208,
+     "quote": "Tell 3 for the first lane: drops low; hind legs bunched; chain collar swinging (held)"
+    }
+   ],
+   "pick": "three keys, the card's three; the raised wings are the painter's, so that the tell of the chain does not read as the tell of the single lunge; no line of the plan dresses the two tells apart.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "figures": 3,
+   "keys": [
+    "pounce-strike-1",
+    "pounce-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "a lunge of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 208,
+     "quote": "Strike 2 per lunge: travel; impact"
+    }
+   ],
+   "pick": "two keys for all three lunges (the card gives each lunge the same two).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 208,
+     "quote": "Recovery 3: skids; flanks heaving; tongue out, open"
+    }
+   ],
+   "pick": "three keys, the card's three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA1-borderland-keep.md",
+     "line": 206,
+     "quote": "Death: 1, legs buckle; 2, rolls on its side; 3, cracks into stones; 4, dust and moss, fading"
+    }
+   ],
+   "pick": "three keys, as the Keep's first giant dies on three; the card's fourth, \"dust and moss, fading\", is laid by code (the last key fades) and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the last figure's snout was cut off by the right edge of the picture. Draw the four figures a little smaller and leave a wide band of clear empty space at the left end and at the right end of the sheet, so that every figure stands whole inside the picture, nose, claws, tail and chain, and nothing touches an edge."
+  }
+ ],
+ "built": {
+  "keys": 37,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-strike-3",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "open-1",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-strike-1",
+   "pounce-strike-2",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cutinrecovery.png",
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncestrike.png",
+   "original/t1_pouncetell.png",
+   "original/t1_rest.png",
+   "original/t2_flinch.png"
+  ],
+  "clips": {
+   "move": 4,
+   "pace": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 1,
+   "cutin-tell": 3,
+   "cutin-strike": 3,
+   "cutin-recovery": 3,
+   "pounce-tell": 3,
+   "pounce-strike": 2,
+   "pounce-recovery": 3,
+   "death": 3,
+   "flinch": 3
+  },
+  "reference": {
+   "file": "passed-in/EN3-4-giant-gargoyle-hound-cut.png",
+   "measure": "width",
+   "px": 665
+  },
+  "anchor": "mass"
+ },
+ "made": [
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:50 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 977945,
+   "sha256": "f29bc3375c783659d2a6365dd821dab0cefca5ed1e3ba59acefc24cc9dad2f5d",
+   "kept": true,
+   "why": "KEPT whole: figure 1 is the approved pose again (cut as move-3), figure 2 gathered, figure 3 the launch, figure 4 the landing; the stone, the moss, the two wings, the collar and the chain of about seven links are the approved painting's in all four. The approved sheet was passed as a copy of the same pixels (every pixel compared), not the blob's own bytes. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2134,
+   "h": 737,
+   "bytes": 1017292,
+   "sha256": "46610f98f8422da8188d2146b626607fd025627ea2cd016fc0d82818a845b1dc",
+   "kept": true,
+   "why": "KEPT whole: three steps of a low prowl, the legs changing under a level back, the wings folded. MEASURED: the tool gave 2134x737 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1208344,
+   "sha256": "dcf89fa3bffce9810032933719a3d49a40a49ca91d3dd1252f421dc8f9f8fbaf",
+   "kept": true,
+   "why": "KEPT whole: the leap stretched level, the landing low on the forelegs, the snarl with both wings raised and the tail up. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1062793,
+   "sha256": "a719704e275383f17eb49412c535c37410109ab6796983f6d4359e3a33b720f8",
+   "kept": true,
+   "why": "KEPT whole: crouched, the tongue out panting, the wings lifted; the three differ little, as a rest should. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1774,
+   "h": 887,
+   "bytes": 1471738,
+   "sha256": "4784d3873a81b3d3575bd30b862c8ccc9b0a55fa0c290fc2cea5811421177337",
+   "kept": true,
+   "why": "KEPT whole: sat back on its haunches, the wings drooped to the ground, the tongue out, the chain hanging slack, as the card's line says. MEASURED: the tool gave 1774x887 where 16:9 was asked; 2 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1051845,
+   "sha256": "c87dba23614edd02c598f4d86e04981396f6836dd5bcbe28e36d25d1f96cf76f",
+   "kept": false,
+   "why": "NOT KEPT: the snout of the last figure (flinch-3) is cut by the right edge of the picture, 23 solid pixels on it; a key stands whole inside the canvas. The poses themselves held: flattened, the head turned aside with the chain flung out, risen again. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 23 solid pixels on a canvas edge."
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutintell",
+   "w": 2135,
+   "h": 737,
+   "bytes": 989196,
+   "sha256": "096951ee3052cb56c8fdb84ba8eeac25f6901dbd328aa66297034d5a8e83db92",
+   "kept": true,
+   "why": "KEPT whole: three steps down into the coil, each lower than the last, the head level. MEASURED: the tool gave 2135x737 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1126234,
+   "sha256": "43ffe6d20bbdf0f4ec9f08c0f57c3380dbfd1c45d1ee356c0d12bc9675410ec3",
+   "kept": true,
+   "why": "KEPT whole: the launch off the hind legs, the travel at full stretch with the forelegs reaching, the arrival on the forepaws. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2056,
+   "h": 765,
+   "bytes": 1119606,
+   "sha256": "111a450c26ba5c50b226d64ab973019bfc9bd44e04ca23c6b4a7b0e29f1a607e",
+   "kept": true,
+   "why": "KEPT whole: the skid, the turn with the tail curled and the head swung round, the crouch. MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1450392,
+   "sha256": "d20858d4cab2d35afe49ae234e4366221774196189b682c7831322b366b0fd3d",
+   "kept": true,
+   "why": "KEPT whole: the wings raised in all three, so the chain's tell is not the single lunge's; the last with the chain swung out. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncestrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1359984,
+   "sha256": "e2cfc4c7d3659f0ee0e80645c35bf8436cdcff074bd5a5d2555dda7664412fb0",
+   "kept": true,
+   "why": "KEPT whole: the travel with the wings spread and the muzzle level, the impact with the jaws wide and the claws down. MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1110262,
+   "sha256": "f59bf10b87893e8ffcbfd8354b1240f390e86928fd85ae71011861619237872d",
+   "kept": true,
+   "why": "KEPT whole: the skid, the stand with the head low, the tongue out. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:53 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1503431,
+   "sha256": "9bc6a8c3f6410e2aa76b92e058013b4d04c23781de492af3b0f781f23ca596c4",
+   "kept": true,
+   "why": "KEPT whole: the forelegs buckling, down on the ground with the eyes dark, a heap of mossy stones in the hound's outline with the collar among them. MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t2_flinch",
+   "piece": "flinch",
+   "take": 2,
+   "at": "Dec 4, 2026, 8:01 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN3-4-giant-gargoyle-hound-crop.png",
+    "references/approved/Dusk Knight - Approved - EN3 - Borderland Keep elites and giants - 1672x941.png"
+   ],
+   "prompt": "t2_flinch",
+   "w": 2172,
+   "h": 724,
+   "bytes": 943194,
+   "sha256": "d18d318ba049988599479abf175dcd72f8c6161dd209d76e675e9a0cd733fc53",
+   "kept": true,
+   "why": "KEPT whole: flattened with the eyes shut, the head turned aside with the chain flung out, risen again; every figure whole inside the picture. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-strike-3",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "move-4",
+  "opening-1",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-strike-1",
+  "pounce-strike-2",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan."
+}

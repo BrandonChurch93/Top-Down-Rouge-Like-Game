@@ -16,6 +16,7 @@
 // that state taken off (2). The reader may call drawn only what the painter is seen to draw. The pixels
 // themselves no test in node can read (it has no canvas): tests/ui/stills/drawn3.mjs counts them in a browser.
 //   PRINT_LACKING=1 npx vitest run tests/ui/kit_lacking.test.ts
+import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, type Composed, type Item } from '../../src/ui/compose';

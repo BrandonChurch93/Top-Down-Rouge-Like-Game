@@ -8,6 +8,7 @@ export * from './manager';
 export * from './policy';
 export * from './solids';
 export * from './riders';
+export * from './bar-view';
 export * from './play';
 export * from './table';
 export * from './command';

@@ -40,11 +40,31 @@ export interface BigAttack {
 export interface BigOwnClip {
   readonly prefix: string;
   readonly clip: Clip;
+  /**
+   * The key shown from each start of the clip, where the state shows keys of a clip that holds more (a Pounce
+   * Chain's crouch is "the third pose of each Cut-in strike, held"; a Wall Breaker's slam is its strike's
+   * impact pose). Without it the clip's starts are the keys in order.
+   */
+  readonly keys?: readonly number[] | undefined;
+}
+
+/**
+ * The keys a body walks on where the rules move it no faster than `maxLs` (L a second), in place of `move`'s:
+ * frames `<prefix>-<n>`. A body whose card gives it a gait faster than the Walk the rules walk a giant at.
+ */
+export interface BigPace {
+  readonly prefix: string;
+  readonly clip: Clip;
+  /** The key shown from each start, where the walk plays a key more than once in a stride. */
+  readonly keys?: readonly number[] | undefined;
+  readonly maxLs: number;
 }
 
 export interface BigClips {
   readonly entry: Clip;
   readonly move: Clip;
+  /** The walk at the rules' Walk, where the body's own gait is faster and both are painted. Absent: `move` at every speed. */
+  readonly pace?: BigPace | undefined;
   readonly rest: Clip;
   readonly flinch: Clip;
   /** The painted keys of the death: each stands `times.deathKey`; the last then fades to the fall's end. */
@@ -254,7 +274,7 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
     // a state of its own, key by key to the tick it ends; a key that stands long breathes hard, as the opening does
-    const c = own.clip, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), breath = HOLDS_A_BREATH * times.hold;
+    const c = own.clip, t = clamp(c.ticks - left, 0, c.ticks), shown = keyAt(c, t), key = own.keys?.[shown] ?? shown, breath = HOLDS_A_BREATH * times.hold;
     return recoiled(clips, { frame: `${own.prefix}-${key + 1}`, clip: own.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
@@ -285,6 +305,11 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
     return { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 };
   }
   // the walk: two bobs to a stride of two steps, leaning where it goes
+  const pace = clips.pace;
+  if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
+    const c = pace.clip, t = phased(now, at.id, c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;
+    return { frame: `${pace.prefix}-${key + 1}`, clip: pace.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  }
   const c = clips.move, t = phased(now, at.id, c.ticks);
   return { frame: `move-${keyAt(c, t) + 1}`, clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
 }

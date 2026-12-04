@@ -1,6 +1,7 @@
 // The way back and the gear (game-plan/SCREENS-menus.md l.569, "Parent and Back": "Escape, controller B, the
 // visible Back arrow ... take the same route"; l.575 "Gear opens Settings"; l.576 "Back returns to Title";
 // l.577 "Back returns to its exact opener"). Every press here is a press of a control the composed screen holds.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { BACK, PAUSE_SETTINGS } from '../../src/app/core';
 import { NOT_IN_RUN } from '../../src/app/roads';

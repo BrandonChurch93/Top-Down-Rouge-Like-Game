@@ -141,6 +141,17 @@ async function stateProof(page, path, replay, step, headless) {
 const secondsSince = (from) => Number(process.hrtime.bigint() - from) / 1e9;
 
 /**
+ * The word of Flashing the scene was last told, read from the page after the picture was drawn (the app tells it
+ * at a drawing): null where the page has no call for it or the app does not report it. A picture asked under
+ * one word and drawn under another is a fault by name, not a picture.
+ */
+async function toldFlashing(page, asked) {
+  const told = await page.evaluate(() => (typeof window.showcase.flashing === 'function' ? window.showcase.flashing().told : null));
+  if (asked !== undefined && told !== null && told !== asked) throw new Error(`the scene was told the Flashing "${told}", not "${asked}" (the app composes the word: Reduce Motion, where it is active, turns the first choice into the second)`);
+  return told;
+}
+
+/**
  * The views of one window, written: the one engine of the judged list's views and of the level's stills and
  * clips (tools/view.mjs). `jobs`, of this window: [{ entry: { name, kind, view }, replay: { path, replay } | null,
  * file?, anyWindow?, diagnostic?, interface? }]. A view names its place in the replay by `second`, or by `tick`
@@ -166,6 +177,7 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
     const order = [...jobs].sort((a, b) => (a.replay === null ? 1 : 0) - (b.replay === null ? 1 : 0) || (a.replay?.path ?? '').localeCompare(b.replay?.path ?? '') || place(a) - place(b));
     let loaded = null;
     let diagnostic = 'none';
+    let flashing = null;
     for (const job of order) {
       const { entry } = job;
       const { name, kind, view } = entry;
@@ -182,6 +194,15 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
           if (!has) throw new Error(`the game's page has no call for the diagnostic view "${asked}" (window.showcase.setDiagnostic): the app's Game does not fill Game.setDiagnostic of the contract yet (src/contracts/game.ts)`);
           await call(opened.page, 'setDiagnostic', asked);
           diagnostic = asked;
+        }
+        // The setting Flashing, where the view asks a word (tools/view.mjs --flashing): set as a player sets it,
+        // and the app tells the scene at the next drawing. A word that is not the setting's start needs the call.
+        if (job.flashing !== undefined && job.flashing !== flashing) {
+          const has = await opened.page.evaluate(() => typeof window.showcase.setFlashing === 'function');
+          if (has) {
+            await call(opened.page, 'setFlashing', job.flashing);
+            flashing = job.flashing;
+          } else if (job.flashingMust === true) throw new Error(`the game's page has no call for the setting Flashing (window.showcase.setFlashing): the app's Game has no setFlashing and flashings, so "${job.flashing}" can not be told to the scene`);
         }
         if (job.replay === null) {
           await call(opened.page, 'openScreen', view.screen, ...(typeof view.moment === 'string' ? [view.moment] : []));
@@ -205,12 +226,13 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         else step = stepOfSecond(view.second, hz);
         if (step > replay.steps) throw new Error(`second ${view.second} is step ${step}; ${path} has ${replay.steps} steps (${secondOfStep(replay.steps, hz).toFixed(2)} s)`);
         const second = view.second ?? secondOfStep(step, hz);
-        const from = { replay: path, replaySha256: fileHash(path), seed: replay.seed, level: replay.start.level, second, step, ownWindow, diagnostic, interface: job.interface !== false };
+        const from = { replay: path, replaySha256: fileHash(path), seed: replay.seed, level: replay.start.level, second, step, ownWindow, diagnostic, flashing: job.flashing ?? null, interface: job.interface !== false };
         if (kind === 'still') {
           const now = await call(opened.page, 'toTick', step);
           const still = await keepStill(opened.page, file, picture);
           const proof = await stateProof(opened.page, path, replay, step, headless);
-          done.push({ ...base, ...from, run: now, screen: await call(opened.page, 'screen'), ...proof, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
+          const flashingTold = await toldFlashing(opened.page, job.flashing);
+          done.push({ ...base, ...from, flashingTold, run: now, screen: await call(opened.page, 'screen'), ...proof, bytes: still.bytes, sha256: still.sha256, width: still.width, height: still.height, seconds: secondsSince(startedAt) });
           continue;
         }
         // The clip: its pictures one after another, then the encoder.
@@ -232,10 +254,11 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         }
         const picturesSeconds = secondsSince(startedAt);
         const proof = await stateProof(opened.page, path, replay, last.step, headless);
+        const flashingTold = await toldFlashing(opened.page, job.flashing);
         encode(framesDir, fps, file);
         if (!keepFrames) rmSync(at(framesDir), { recursive: true, force: true });
         done.push({
-          ...base, ...from, lengthSeconds: view.lengthSeconds, fps, pictures: pictures.length, firstStep: pictures[0].step, lastStep: last.step,
+          ...base, ...from, flashingTold, lengthSeconds: view.lengthSeconds, fps, pictures: pictures.length, firstStep: pictures[0].step, lastStep: last.step,
           firstTick: first.tick, lastTick: end.tick, ...proof, ...size, bytes: statSync(at(file)).size, sha256: fileHash(file),
           frames: keepFrames ? framesDir : null, seconds: secondsSince(startedAt), picturesSeconds,
         });
