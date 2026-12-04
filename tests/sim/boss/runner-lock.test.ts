@@ -144,18 +144,22 @@ describe('BUILD-57 1 (c): a Runner\'s ring is not locked where a solid makes the
   });
 
   it.each(CASES)('in the fight, %s: the ring locks at that spot, the knight and the prop stay where they are, and the Runner passes the wall at each gate\'s own place', (_name, gate, cls) => {
-    const f = warned();
+    const f = bossFixture({ level: RUNNER.level });
     const knight = { ...f.state.rider.pos };
     const solids = [onAxis(knight, gate, W[cls], cls)];
     f.state.field.solids = solids;
     const before = JSON.stringify(solids);
+    const spot = ringSpot(solids, knight, W.r, W.clear, W.keep, null, ringGates(f.state, W.bodyR));
+    // From the warning's first tick the would-be ring is where it will lock.
+    warn(f, RUNNER.fight);
+    expect({ x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y }).toEqual(spot);
     until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
     const ring = f.state.boss!.ring!;
     expect(f.state.rider.pos).toEqual(knight);
     expect(JSON.stringify(f.state.field.solids)).toBe(before);
     expect(ring.locked).toBe(true);
     expect(events(f, 'ringLocked').length).toBe(1);
-    expect({ x: ring.x, y: ring.y }).toEqual(ringSpot(solids, knight, W.r, W.clear, W.keep, null, ringGates(f.state, W.bodyR)));
+    expect({ x: ring.x, y: ring.y }).toEqual(spot);
     expect(away(ring, knight)).toBeGreaterThan(0);
     expect(away(ring, knight)).toBeLessThanOrEqual(W.r - W.keep + NEAR);
     expect(bossBody(f).radius).toBe(W.bodyR);
