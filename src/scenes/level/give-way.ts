@@ -35,6 +35,8 @@ export const END_RAMP_STEPS = 2;
  * way whole across; for a long one (a capsule) as many as its picture is wide in its own radius.
  * PICK (the ruling says "drawn in parts along its length" and no width of a part): a part as wide as the
  * solid's radius, half its depth, a length the state holds. To undo: columnsOf.
+ * The columns run across the solid's picture as its painter lays it: where the picture is turned, they are
+ * turned with it (the frame of `rot`), so the pieces are pieces of the painted picture, edge to edge.
  */
 export interface GiveWay {
   /** The solid's id, and the tick it was last decided at. */
@@ -42,7 +44,13 @@ export interface GiveWay {
   tick: number;
   /** Whether a painter lays a picture for it: a stand-in is its foot alone and never gives way. */
   painted: boolean;
-  /** The box of its picture (measure.ts, boxOf), or of its foot where no painter lays one, in L. */
+  /**
+   * The frame everything below is measured in: the ground turned by `rot` about the solid's place (px, py),
+   * as its painter turns its picture (a wall is painted in a few ways and turned by what is left; a round
+   * solid's picture is not turned, and the frame is then the ground itself). `cos` and `sin` are of `rot`.
+   */
+  px: number; py: number; rot: number; cos: number; sin: number;
+  /** The box of its picture in that frame (measure.ts, turnedBoxOf), or of its foot where no painter lays one, in L. */
   x0: number; y0: number; x1: number; y1: number;
   left: number;
   width: number;
@@ -79,27 +87,80 @@ export interface GiveWay {
 export type GivePart = 'under' | 'over';
 
 export function blankGive(id: number): GiveWay {
-  return { id, tick: -1, painted: false, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
+  return { id, tick: -1, painted: false, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
+}
+
+/** Sets the frame of `g`: the ground turned by `rot` about (px, py). */
+export function frameOf(g: GiveWay, px: number, py: number, rot: number): void {
+  g.px = px;
+  g.py = py;
+  if (rot !== g.rot) {
+    g.rot = rot;
+    g.cos = Math.cos(rot);
+    g.sin = Math.sin(rot);
+  }
+}
+
+/** The place (x, y) of the ground in the frame of `g`: its x, and its y. */
+export function frameX(g: GiveWay, x: number, y: number): number {
+  return g.rot === 0 ? x : g.px + (x - g.px) * g.cos + (y - g.py) * g.sin;
+}
+export function frameY(g: GiveWay, x: number, y: number): number {
+  return g.rot === 0 ? y : g.py - (x - g.px) * g.sin + (y - g.py) * g.cos;
+}
+/** The place (x, y) of the frame of `g` on the ground: its x, and its y. */
+export function groundX(g: GiveWay, x: number, y: number): number {
+  return g.rot === 0 ? x : g.px + (x - g.px) * g.cos - (y - g.py) * g.sin;
+}
+export function groundY(g: GiveWay, x: number, y: number): number {
+  return g.rot === 0 ? y : g.py + (x - g.px) * g.sin + (y - g.py) * g.cos;
 }
 
 /**
  * The y of the top of a solid's foot at `x`: the upper rim of its ground shape, the rules' own (the lead's
- * ruling: "the line is yours, from the solid's ground shape"). A round solid: its middle less its radius. A
- * long one: its spine at `x` (held to the spine's two ends) less its radius.
- * PICK (a spine that runs askew has its upper rim a little higher than this, by the radius over the
- * spine's lean): the spine's own height less the radius, exact on a wall that runs level or straight up. To
- * undo: this function.
+ * ruling: "the line is yours, from the solid's ground shape"). A round solid: its middle less its radius,
+ * wherever `x` is (its picture gives way whole across, so its foot is taken whole across). A long one (a
+ * capsule: every place no farther than its radius from its spine): the highest of the rim's three parts at
+ * `x`, the straight side over the spine and the round of each end; past its ends, as at its end.
  */
 export function footTop(shape: SolidShape, x: number): number {
   if (shape.kind !== 'capsule') return shape.y - shape.r;
-  if (shape.hx === 0) return shape.y - Math.abs(shape.hy) - shape.r;
-  const t = (x - shape.x) / shape.hx;
-  return shape.y + shape.hy * (t < -1 ? -1 : t > 1 ? 1 : t) - shape.r;
+  const r = shape.r;
+  // The spine from its left end to its right.
+  const flip = shape.hx < 0 ? -1 : 1;
+  const hx = shape.hx * flip;
+  const hy = shape.hy * flip;
+  const lx = shape.x - hx;
+  const rx = shape.x + hx;
+  const at = x < lx - r ? lx - r : x > rx + r ? rx + r : x;
+  let top = Infinity;
+  for (const [ex, ey] of [[lx, shape.y - hy], [rx, shape.y + hy]] as const) {
+    const d = at - ex;
+    if (d >= -r && d <= r) top = Math.min(top, ey - Math.sqrt(Math.max(0, r * r - d * d)));
+  }
+  const len = Math.hypot(hx, hy);
+  if (hx > 0 && len > 0) {
+    // The straight side: the spine moved by the radius across itself, upward.
+    const ux = hx / len;
+    const uy = hy / len;
+    const sx = at - r * uy;
+    if (sx >= lx && sx <= rx) top = Math.min(top, shape.y + (sx - shape.x) * (hy / hx) - r * ux);
+  }
+  return top;
+}
+
+/** The highest the top of a solid's foot stands from `xa` to `xb`: no part of the foot stands over it there. */
+export function footTopAcross(shape: SolidShape, xa: number, xb: number): number {
+  let top = Math.min(footTop(shape, xa), footTop(shape, xb));
+  if (shape.kind !== 'capsule') return top;
+  // The rim's straight side is highest at one of the two bounds; the round of an end, over the end itself.
+  for (const ex of [shape.x - shape.hx, shape.x + shape.hx]) if (ex > xa && ex < xb) top = Math.min(top, footTop(shape, ex));
+  return top;
 }
 
 /**
- * Sets the columns of `g` for a solid of the shape `shape` whose picture's box `g` holds; true where their
- * count or their place changed (what the solid kept is then of other columns, and is forgotten).
+ * Sets the columns of `g` for a solid of the shape `shape` (in the frame of `g`) whose picture's box `g`
+ * holds; true where their count or their place changed (what the solid kept is then of other columns, and is forgotten).
  */
 export function columnsOf(g: GiveWay, shape: SolidShape): boolean {
   const wide = g.x1 - g.x0;
@@ -115,7 +176,7 @@ export function columnsOf(g: GiveWay, shape: SolidShape): boolean {
     while (list.length < n) list.push(0);
     list.length = n;
   }
-  for (let c = 0; c < n; c++) g.line[c] = footTop(shape, g.left + (c + 0.5) * width);
+  for (let c = 0; c < n; c++) g.line[c] = footTopAcross(shape, g.left + c * width, g.left + (c + 1) * width);
   return changed;
 }
 

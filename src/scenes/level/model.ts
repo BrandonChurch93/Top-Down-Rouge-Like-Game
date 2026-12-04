@@ -8,7 +8,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
@@ -17,7 +17,7 @@ import {
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import type { DeadBody } from './bodies';
 import { BodyMoments, POSE_ALOFT, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
-import { boxOf, topOver } from './measure';
+import { topOver, turnedBoxOf } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
@@ -26,7 +26,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
-import { blankGive, columnsAcross, columnsOf, rampEnds, stepGive, strengthsAt } from './give-way';
+import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
@@ -156,40 +156,71 @@ interface Standing { so: Solid; anchor: number; g: GiveWay; laid: boolean }
 /** A box on the ground, in L, y down the screen. */
 interface Box { x0: number; y0: number; x1: number; y1: number }
 
+/** A box in hand: where bodyBox and knightBox answer (the model's own, used again at the next call). */
+const boxInFrame: Box = { x0: 0, y0: 0, x1: 0, y1: 0 };
+
+/** The box that holds, in the frame of `g` (give-way.ts: the ground turned as the solid's picture is), the box of the ground from (x0, y0) to (x1, y1); into boxInFrame. */
+function inFrame(g: GiveWay, x0: number, y0: number, x1: number, y1: number): Box {
+  const b = boxInFrame;
+  if (g.rot === 0) {
+    b.x0 = x0; b.y0 = y0; b.x1 = x1; b.y1 = y1;
+    return b;
+  }
+  b.x0 = Infinity; b.y0 = Infinity; b.x1 = -Infinity; b.y1 = -Infinity;
+  for (let i = 0; i < 4; i++) {
+    const x = i & 1 ? x1 : x0;
+    const y = i & 2 ? y1 : y0;
+    const fx = frameX(g, x, y);
+    const fy = frameY(g, x, y);
+    if (fx < b.x0) b.x0 = fx;
+    if (fx > b.x1) b.x1 = fx;
+    if (fy < b.y0) b.y0 = fy;
+    if (fy > b.y1) b.y1 = fy;
+  }
+  return b;
+}
+
 /**
- * Whether the picture of a body of the radius `r` whose feet stand at (x, y) reaches into the box of a
- * standing solid. The body's picture is taken as high over its feet as its class is drawn (bodies.ts,
+ * The box of the picture of a body of the radius `r` whose feet stand at (x, y), in the frame of the
+ * standing solid `g`. The body's picture is taken as high over its feet as its class is drawn (bodies.ts,
  * drawnHeightL: game-plan/BALANCE-feel.md l.233 to l.242).
  * PICK (those rows give a drawn length a class and no width of a picture): as wide as it is high, about the
- * feet. To undo: the half width here and in bodyHidden.
+ * feet. To undo: the half width here.
  */
-function bodyReaches(b: Box, x: number, y: number, r: number): boolean {
+function bodyBox(g: GiveWay, x: number, y: number, r: number): Box {
   const high = drawnHeightL(r);
-  return x + high / 2 > b.x0 && x - high / 2 < b.x1 && y > b.y0 && y - high < b.y1;
+  return inFrame(g, x - high / 2, y - high, x + high / 2, y);
+}
+
+/** Whether the picture of a body of the radius `r` whose feet stand at (x, y) reaches into the box of a standing solid's picture. */
+function bodyReaches(g: GiveWay, x: number, y: number, r: number): boolean {
+  const b = bodyBox(g, x, y, r);
+  return b.x1 > g.x0 && b.x0 < g.x1 && b.y1 > g.y0 && b.y0 < g.y1;
 }
 
 /**
  * Whether NO part of the picture of a body of the radius `r` whose feet stand at (x, y) shows beside the box
  * of a standing solid or over its top (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 3: "a living body
  * gives the solid way only when NO part of its picture shows beside the solid. ... A body half behind a
- * pillar reads as behind a pillar, which is what the pillar is for"): the body's picture, as bodyReaches
- * takes it, lies in the box whole.
+ * pillar reads as behind a pillar, which is what the pillar is for"): every corner of the body's picture,
+ * as bodyBox takes it, lies in the solid's box. On return boxInFrame holds the body's box in the frame.
  * PICK (the scene knows a picture's box and not its outline): on the two boxes, so a solid may give way to a
  * body of which a strip shows past the solid's own outline inside its box.
  */
-function bodyHidden(b: Box, x: number, y: number, r: number): boolean {
-  const high = drawnHeightL(r);
-  return x - high / 2 >= b.x0 && x + high / 2 <= b.x1 && y - high >= b.y0 && y <= b.y1;
+function bodyHidden(g: GiveWay, x: number, y: number, r: number): boolean {
+  const b = bodyBox(g, x, y, r);
+  return b.x0 >= g.x0 && b.x1 <= g.x1 && b.y0 >= g.y0 && b.y1 <= g.y1;
 }
 
 /**
  * Whether the danger mark `it` (an item of the kind `hazard`), AS PAINTED (in-mark.ts, inPaintedMark: its
- * card's shape grown by `outset`), reaches into a box. The box is covered by rounds
+ * card's shape grown by `outset`), reaches into a box of the frame of `g` (the ground itself where the
+ * solid's picture is not turned). The box is covered by rounds
  * along its longer side, each as wide as the square that fills its shorter side from corner to corner, and
  * the mark is asked for each: never a mark missed that lies under the box, and one that passes a corner
  * nearer than that round's rim is counted too (a solid seen through with no need hides nothing).
  */
-function markUnder(it: DrawItem, x0: number, y0: number, x1: number, y1: number, outset: number): boolean {
+function markUnder(it: DrawItem, g: GiveWay, x0: number, y0: number, x1: number, y1: number, outset: number): boolean {
   const w = x1 - x0;
   const h = y1 - y0;
   if (!(w > 0) || !(h > 0)) return false;
@@ -200,7 +231,7 @@ function markUnder(it: DrawItem, x0: number, y0: number, x1: number, y1: number,
     const t = n > 1 ? i / (n - 1) : 0.5;
     const x = w >= h ? lerp(x0 + half, x1 - half, t) : (x0 + x1) / 2;
     const y = w >= h ? (y0 + y1) / 2 : lerp(y0 + half, y1 - half, t);
-    if (inPaintedMark(it, x, y, outset + r)) return true;
+    if (inPaintedMark(it, groundX(g, x, y), groundY(g, x, y), outset + r)) return true;
   }
   return false;
 }
@@ -367,14 +398,14 @@ export class SceneModel {
   private readonly standing: Standing[] = [];
   /** The records `standing` is filled from, kept from picture to picture: none is made anew. */
   private readonly standPool: Standing[] = [];
-  /** The item a standing solid's painter is asked with, to measure its picture (measure.ts, boxOf): never listed. */
+  /** The item a standing solid's painter is asked with, to measure its picture (measure.ts, turnedBoxOf): never listed. */
   private readonly probe: DrawItem = blankItem();
   /** The dead and the goings that lie before a standing solid, each as its place in its own list and the solid's place in `standing`: laid right after that solid. */
   private readonly beforeSolid: { dead: boolean; at: number; solid: number }[] = [];
   private readonly markOutset = markOutsetL();
   /** The share a standing solid's part over its foot is seen through at: behind it a mark or a body, and the knight. */
   private readonly seenThrough = solidSeenThroughShare();
-  private overKnight = solidOverKnightShare();
+  private readonly overKnight = solidOverKnightShare();
   /** The ticks a standing solid takes to give way whole, and to come back (kinds.ts, solidGivesS): never under one. */
   private readonly givesTicks = Math.max(1, ticksOf(solidGivesS()));
   /** What each standing solid of the field keeps to give way by (give-way.ts), by its id; and the tick and the solids they were last decided for. */
@@ -388,6 +419,8 @@ export class SceneModel {
   private readonly wantOver: number[] = [];
   private readonly wantSpare: number[] = [];
   private readonly across = { from: 0, to: -1 };
+  /** The solid in hand in the frame of its picture (give-way.ts, GiveWay.rot), for decideGives alone. */
+  private readonly turnedShape: { kind: 'capsule'; x: number; y: number; hx: number; hy: number; r: number } = { kind: 'capsule', x: 0, y: 0, hx: 0, hy: 0, r: 0 };
   /** The items of the bodies that wind up or strike in the picture being listed (their striking parts are laid over the rider). */
   private readonly winders: DrawItem[] = [];
   /** The danger marks of a picture, in the order they are laid. */
@@ -1182,8 +1215,9 @@ export class SceneModel {
    * is wanted of it at once, no fade). Everything is read as the tick has it (a body's `pos`, the knight's,
    * the marks as painted at the tick), never between two ticks, so a picture rate changes nothing of it.
    * Of each solid is read:
-   *  - its picture's box: what its painter lays for it, measured (measure.ts, boxOf), so no size of a picture
-   *    is known to the scene; where no painter answers, or it lays no picture, the box of its foot, which is
+   *  - its picture's box: what its painter lays for it, measured (measure.ts, turnedBoxOf), so no size of a
+   *    picture is known to the scene; a picture that is turned (a wall's) is measured along its own sides,
+   *    and everything below is asked in that frame (give-way.ts, GiveWay.rot); where no painter answers, or it lays no picture, the box of its foot, which is
    *    all the stand-in draws: such a solid never gives way (ruling (1): the foot is never thinned);
    *  - its columns (give-way.ts, columnsOf: one for a round solid, many along a long one) and at each the
    *    top of its foot (footTop). What follows is asked of each column's part OVER THE FOOT alone;
@@ -1236,7 +1270,7 @@ export class SceneModel {
     const wantOver = this.wantOver;
     const across = this.across;
     const loss = 1 - this.seenThrough;
-    const lossStep = (1 - Math.min(this.seenThrough, this.overKnight)) / this.givesTicks;
+    const lossStep = loss / this.givesTicks;
     const overStep = 1 / this.givesTicks;
     for (const so of solids) {
       if (!this.stands(so, bounds)) continue;
@@ -1244,6 +1278,7 @@ export class SceneModel {
       const sh = so.shape;
       const hx = sh.kind === 'capsule' ? Math.abs(sh.hx) : 0;
       const hy = sh.kind === 'capsule' ? Math.abs(sh.hy) : 0;
+      frameOf(g, sh.x, sh.y, 0);
       g.x0 = sh.x - hx - sh.r; g.x1 = sh.x + hx + sh.r; g.y0 = sh.y - hy - sh.r; g.y1 = sh.y + hy + sh.r;
       g.painted = false;
       const painter = lookFor('solid', so.class, '');
@@ -1251,36 +1286,48 @@ export class SceneModel {
         probe.kind = 'solid'; probe.id = so.id; probe.x = sh.x; probe.y = sh.y; probe.size = sh.r; probe.look = so.class;
         probe.x2 = sh.kind === 'capsule' ? sh.hx : 0;
         probe.y2 = sh.kind === 'capsule' ? sh.hy : 0;
-        const box = boxOf(painter, probe);
-        if (box) { g.x0 = box.x0; g.y0 = box.y0; g.x1 = box.x1; g.y1 = box.y1; g.painted = true; }
+        const box = turnedBoxOf(painter, probe);
+        if (box) {
+          frameOf(g, sh.x, sh.y, box.rot);
+          g.x0 = box.x0; g.y0 = box.y0; g.x1 = box.x1; g.y1 = box.y1; g.painted = true;
+        }
       }
-      const fresh = columnsOf(g, sh) || asItStands;
+      // The solid's ground shape in the frame of its picture: a wall's spine is turned back as its picture is turned.
+      let local: SolidShape = sh;
+      if (sh.kind === 'capsule' && g.rot !== 0) {
+        const t = this.turnedShape;
+        t.x = sh.x; t.y = sh.y; t.r = sh.r;
+        t.hx = sh.hx * g.cos + sh.hy * g.sin;
+        t.hy = -sh.hx * g.sin + sh.hy * g.cos;
+        local = t;
+      }
+      const fresh = columnsOf(g, local) || asItStands;
       const n = g.n;
       for (let c = 0; c < n; c++) { wantLoss[c] = 0; wantOver[c] = 0; }
       if (g.painted) {
         const anchor = solidAnchorY(sh);
         // (a) A danger mark under a column's part over the foot.
         for (const it of marks) {
-          if (it.kind !== 'hazard' || !markUnder(it, g.x0, g.y0, g.x1, g.y1, this.markOutset)) continue;
+          if (it.kind !== 'hazard' || !markUnder(it, g, g.x0, g.y0, g.x1, g.y1, this.markOutset)) continue;
           for (let c = 0; c < n; c++) {
-            if (wantLoss[c] === 0 && markUnder(it, g.left + c * g.width, g.y0, g.left + (c + 1) * g.width, g.line[c]!, this.markOutset)) wantLoss[c] = loss;
+            if (wantLoss[c] === 0 && markUnder(it, g, g.left + c * g.width, g.y0, g.left + (c + 1) * g.width, g.line[c]!, this.markOutset)) wantLoss[c] = loss;
           }
         }
-        // (b) A living body of which nothing shows beside the solid.
+        // (b) A living body of which nothing shows beside the solid: the columns its picture lies behind.
         for (const e of state.enemies) {
           if (e.gone || over(e) !== 0) continue;
           const y = e.pos.y;
-          if (y >= anchor || y < g.y0) continue;
-          const x = e.pos.x;
-          if (x < g.x0 || x > g.x1 || !bodyHidden(g, x, y, e.radius)) continue;
-          const half = drawnHeightL(e.radius) / 2;
-          columnsAcross(g, x - half, x + half, across);
+          if (y >= anchor || !bodyHidden(g, e.pos.x, y, e.radius)) continue;
+          columnsAcross(g, boxInFrame.x0, boxInFrame.x1, across);
           for (let c = across.from; c <= across.to; c++) wantLoss[c] = loss;
         }
-        // (c) The knight behind it.
-        if (ry < anchor && ry + this.riderR > g.y0 && rx + MOUNT_HALF_LENGTH_L > g.x0 && rx - MOUNT_HALF_LENGTH_L < g.x1) {
-          columnsAcross(g, rx - MOUNT_HALF_LENGTH_L, rx + MOUNT_HALF_LENGTH_L, across);
-          for (let c = across.from; c <= across.to; c++) wantOver[c] = 1;
+        // (c) The knight behind it: the columns his picture lies behind.
+        if (ry < anchor) {
+          const b = inFrame(g, rx - MOUNT_HALF_LENGTH_L, ry - this.riderR, rx + MOUNT_HALF_LENGTH_L, ry + this.riderR);
+          if (b.y1 > g.y0 && b.y0 < g.y1 && b.x1 > g.x0 && b.x0 < g.x1) {
+            columnsAcross(g, b.x0, b.x1, across);
+            for (let c = across.from; c <= across.to; c++) wantOver[c] = 1;
+          }
         }
         rampEnds(wantLoss, n, this.wantSpare);
         rampEnds(wantOver, n, this.wantSpare);

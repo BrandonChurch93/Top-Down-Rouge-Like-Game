@@ -104,3 +104,71 @@ export function boxOf(painter: WorldPainter, it: DrawItem): PictureBox | null {
   painter(asWorldItem(it), pictures);
   return pictures.any ? pictures.box : null;
 }
+
+/** A box of pictures in the ground turned by `rot` about a place (give-way.ts, GiveWay). */
+export interface TurnedBox extends PictureBox { rot: number }
+
+class Turned implements WorldSink {
+  any = false;
+  px = 0;
+  py = 0;
+  cos = 1;
+  sin = 0;
+  readonly box: TurnedBox = { x0: 0, y0: 0, x1: 0, y1: 0, rot: 0 };
+
+  add(): void {
+    // A shape is no picture.
+  }
+
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+    if (!this.any) {
+      this.box.rot = rot;
+      this.cos = Math.cos(rot);
+      this.sin = Math.sin(rot);
+    }
+    const shareX = ax ?? 0.5;
+    const shareY = ay ?? 0.5;
+    const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
+    const top = -Math.abs(sy) * (sy < 0 ? 1 - shareY : shareY);
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    for (const cx of [left, left + Math.abs(sx)]) {
+      for (const cy of [top, top + Math.abs(sy)]) {
+        // The corner on the ground, then in the frame of the first picture's turn about the item's place.
+        const gx = x + cx * c - cy * s - this.px;
+        const gy = y + cx * s + cy * c - this.py;
+        this.corner(this.px + gx * this.cos + gy * this.sin, this.py - gx * this.sin + gy * this.cos);
+      }
+    }
+  }
+
+  private corner(x: number, y: number): void {
+    const b = this.box;
+    if (!this.any) {
+      b.x0 = x; b.x1 = x; b.y0 = y; b.y1 = y;
+      this.any = true;
+      return;
+    }
+    if (x < b.x0) b.x0 = x;
+    if (x > b.x1) b.x1 = x;
+    if (y < b.y0) b.y0 = y;
+    if (y > b.y1) b.y1 = y;
+  }
+}
+
+const turned = new Turned();
+
+/**
+ * As boxOf, in the frame of the picture itself: the ground turned about the item's place by the turn of the
+ * first picture the painter lays (`rot`), so the box of a picture that is turned is the picture's own, not
+ * the larger box that holds it on the ground. For a standing solid that gives way (give-way.ts): its
+ * picture is cut along its own sides. A picture that is not turned: boxOf's box, `rot` 0. The box is the
+ * measure's own, used again at the next call.
+ */
+export function turnedBoxOf(painter: WorldPainter, it: DrawItem): TurnedBox | null {
+  turned.any = false;
+  turned.px = it.x;
+  turned.py = it.y;
+  painter(asWorldItem(it), turned);
+  return turned.any ? turned.box : null;
+}

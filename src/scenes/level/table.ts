@@ -78,13 +78,14 @@ export interface PictureSink extends PartSink {
   readonly markPalette?: string;
   inMark?: WorldSink['inMark'];
   /**
-   * A piece of a picture: what of the frame, laid as `picture` lays it with no turn, lies inside the box from
-   * (x0, y0) to (x1, y1) on the ground, in L; a bound may be without end (Infinity). The scene's own, for a
-   * standing solid that gives way (layItem; give-way.ts): no word of src/contracts/world.ts, and no painter
-   * is handed it. Absent: a sink that cannot cut a picture; the whole picture is then laid at the least
-   * strength of its pieces.
+   * A piece of a picture: what of the frame, laid as `picture` lays it, lies inside the box from (x0, y0) to
+   * (x1, y1), in L; a bound may be without end (Infinity). The box is of the picture's own frame: the ground
+   * turned by `rot` about the picture's place (x, y), so the box's sides run along the picture's (with no
+   * turn, a box of the ground). The scene's own, for a standing solid that gives way (layItem; give-way.ts):
+   * no word of src/contracts/world.ts, and no painter is handed it. Absent: a sink that cannot cut a
+   * picture; the whole picture is then laid at the least strength of its pieces.
    */
-  part?(frame: string, x: number, y: number, sx: number, sy: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void;
+  part?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void;
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
@@ -1252,46 +1253,60 @@ function strengthOf(g: GiveWay, part: GivePart, c: number): number {
 /**
  * Lays one picture of a standing solid that gives way (give-way.ts; the lead's ruling of Dec 4, 2026, 2:18 PM
  * MT, points 1 and 2), cut in pieces by the sink's `part`:
- *  - across, in the solid's columns; neighbours of one strength and one foot's top are laid as one piece;
+ *  - across, in the solid's columns; neighbours of one strength and one foot's top are laid as one piece,
+ *    and neighbours that are whole as one piece whatever their foot's top;
  *  - down, at the top of the foot: the foot whole (in the solid's own place alone: the part laid after the
  *    knight has no foot), over it the ramp's steps (FOOT_RAMP_STEPS, each FOOT_RAMP_STEP_OF_RADIUS of the
  *    solid's radius high), and over those the rest at the column's strength.
- * A piece of no strength is not laid. A sink that cannot cut, or a picture that is turned, takes the whole
- * picture at the least strength of the columns (in the solid's own place) or the greatest (the part laid
- * after the knight): never more of a solid over what lies behind it than its columns say.
+ * The columns and the foot's top are of the frame of `g` (the ground turned as the solid's picture is,
+ * GiveWay.rot), so a picture turned as `g` says is cut along its own sides. A piece of no strength is not
+ * laid. A sink that cannot cut, or a picture turned otherwise than `g` says (none of a solid's is), takes
+ * the whole picture at the least strength of the columns (in the solid's own place) or the greatest (the
+ * part laid after the knight): never more of a solid over what lies behind it than its columns say.
  */
 function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean | undefined): void {
   const over = part === 'over';
-  if (!s.part || rot !== 0) {
+  if (!s.part || rot !== g.rot) {
     let k = strengthOf(g, part, 0);
     for (let c = 1; c < g.n; c++) k = over ? Math.max(k, strengthOf(g, part, c)) : Math.min(k, strengthOf(g, part, c));
     if (k > 0) s.picture(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, add);
     return;
   }
+  // From the frame of `g` (turned about the solid's place) to the picture's own (turned about its place):
+  // the same turn, so a move alone; none where the picture is laid on the solid's place, as a solid's is.
+  let dx = 0;
+  let dy = 0;
+  if (rot !== 0 && (x !== g.px || y !== g.py)) {
+    const ox = x - g.px;
+    const oy = y - g.py;
+    dx = ox - (ox * g.cos + oy * g.sin);
+    dy = oy - (-ox * g.sin + oy * g.cos);
+  }
   const step = g.r * FOOT_RAMP_STEP_OF_RADIUS;
   const lay = add === true;
   for (let c = 0; c < g.n;) {
     const k = strengthOf(g, part, c);
-    const line = g.line[c]!;
+    const whole = !over && k === 1;
+    const line = g.line[c]! + dy;
     let to = c + 1;
-    while (to < g.n && strengthOf(g, part, to) === k && g.line[to] === line) to++;
-    const x0 = c === 0 ? -Infinity : g.left + c * g.width;
-    const x1 = to === g.n ? Infinity : g.left + to * g.width;
+    while (to < g.n && strengthOf(g, part, to) === k && (whole || g.line[to] === g.line[c])) to++;
+    const x0 = c === 0 ? -Infinity : g.left + c * g.width + dx;
+    const x1 = to === g.n ? Infinity : g.left + to * g.width + dx;
     c = to;
-    if (!over && k === 1) {
+    if (whole) {
       // Whole from top to bottom: one piece.
-      s.part(frame, x, y, sx, sy, tint, alpha, ax, ay, lay, x0, -Infinity, x1, Infinity);
+      s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, -Infinity, x1, Infinity);
       continue;
     }
     // The foot, whole, in the solid's own place.
-    if (!over) s.part(frame, x, y, sx, sy, tint, alpha, ax, ay, lay, x0, line, x1, Infinity);
+    if (!over) s.part(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, lay, x0, line, x1, Infinity);
     // The ramp over it, from the foot up.
     for (let i = 1; i <= FOOT_RAMP_STEPS; i++) {
       const strength = over ? rampOver(k, i) : rampUnder(k, i);
-      if (strength > 0 && step > 0) s.part(frame, x, y, sx, sy, tint, alpha * strength, ax, ay, lay, x0, line - i * step, x1, line - (i - 1) * step);
+      if (strength > 0 && step > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * strength, ax, ay, lay, x0, line - i * step, x1, line - (i - 1) * step);
     }
     // The rest, at the column's strength.
-    if (k > 0) s.part(frame, x, y, sx, sy, tint, alpha * k, ax, ay, lay, x0, -Infinity, x1, line - FOOT_RAMP_STEPS * step);
+    if (k > 0) s.part(frame, x, y, sx, sy, rot, tint, alpha * k, ax, ay, lay, x0, -Infinity, x1, line - FOOT_RAMP_STEPS * step);
   }
 }
 

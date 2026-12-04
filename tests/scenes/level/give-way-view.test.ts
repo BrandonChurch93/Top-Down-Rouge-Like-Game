@@ -42,12 +42,15 @@ const IN_SHEET = { x: 32, y: 48, w: 120, h: 160 };
 const WIDE = 6;
 const HIGH = 8;
 const LONG = 24;
+/** The test's turned wall: its spine and its picture stand this far off the level, in radians. No number of the game. */
+const TURN = Math.PI / 16;
 /** Pixels of the sheet two sums are held equal to. No number of the game. */
 const CLOSE = 6;
 
 const painter: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
-  const wide = item.x2 !== 0 ? 2 * (Math.abs(item.x2) + item.size) : WIDE * item.size;
-  sink.picture(FRAME, item.x, item.y, wide, HIGH * item.size, 0, WHITE, 1, 0.5, 1);
+  const wide = item.x2 !== 0 ? 2 * (Math.hypot(item.x2, item.y2) + item.size) : WIDE * item.size;
+  // A wall's picture is turned as its spine runs (as the floors' walls are: src/world/floors/solids.ts).
+  sink.picture(FRAME, item.x, item.y, wide, HIGH * item.size, Math.atan2(item.y2, item.x2), WHITE, 1, 0.5, 1);
 };
 
 let frameTexture: Texture;
@@ -58,7 +61,7 @@ afterEach(() => {
 
 interface Bed { state: State; scene: InstanceType<ViewModule['LevelView']>; solid: Solid }
 
-function bed(long: boolean): Bed {
+function bed(long: boolean, turn = 0): Bed {
   register('solid', long ? 'long' : 'small', ANY, painter);
   const source = new pixi.TextureSource({ width: SHEET.w, height: SHEET.h });
   frameTexture = new pixi.Texture({ source, frame: new pixi.Rectangle(IN_SHEET.x, IN_SHEET.y, IN_SHEET.w, IN_SHEET.h) });
@@ -73,6 +76,10 @@ function bed(long: boolean): Bed {
   const solid: Solid = long
     ? { id: 1, class: 'long', shape: solidCapsule(v.x, v.y + v.h / 4, LONG * r, 2 * r, 0) }
     : { id: 1, class: 'small', shape: solidCircle(v.x + v.w / 4, v.y + v.h / 8, r) };
+  if (turn !== 0 && solid.shape.kind === 'capsule') {
+    const half = Math.hypot(solid.shape.hx, solid.shape.hy);
+    solid.shape = { ...solid.shape, hx: half * Math.cos(turn), hy: half * Math.sin(turn) };
+  }
   state.field.solids = [solid];
   // The knight before the solid and clear of it.
   state.rider.pos = { x: solid.shape.x, y: solid.shape.y + solid.shape.r + riderRadius() * 2 };
@@ -197,6 +204,56 @@ describe('the view cuts a solid\'s picture where it gives way', () => {
     // Most of the part over the foot stands whole.
     const whole = over.filter((c) => c.alpha === 1).reduce((sum, c) => sum + (c.u1 - c.u0), 0);
     expect(whole).toBeGreaterThan(IN_SHEET.w / 2);
+    b.scene.destroy();
+  }, TEST_MS);
+
+  it('(2) a wall whose picture is turned: every piece is turned as the picture and lies where the whole picture has those pixels; the pieces are the picture, each pixel once, and the stretch before the body alone is thinned', () => {
+    const b = bed(true, TURN);
+    const s = b.solid.shape;
+    if (s.kind !== 'capsule') throw new Error('the test\'s wall is long');
+    const turn = Math.atan2(s.hy, s.hx);
+    const cos = Math.cos(turn);
+    const sin = Math.sin(turn);
+    const long = 2 * (Math.hypot(s.hx, s.hy) + s.r);
+    // The knight before the wall and clear of it, across its spine.
+    b.state.rider.pos = { x: s.x - sin * (s.r + riderRadius() * 2), y: s.y + cos * (s.r + riderRadius() * 2) };
+    b.state.rider.prev = { ...b.state.rider.pos };
+    // A body behind the wall, a quarter of its length from its left end, close over the foot.
+    const along = -long / 4;
+    const across = -s.r * 2;
+    placeBody(b.state, PHASE_1_BODIES[0]!, s.x + along * cos - across * sin, s.y + along * sin + across * cos);
+    settle(b);
+    const shown = pieces(b);
+    expect(shown.length).toBeGreaterThan(1);
+    for (const p of shown) expect(p.rotation).toBe(turn);
+    const kx = long / IN_SHEET.w;
+    const ky = HIGH * s.r / IN_SHEET.h;
+    for (const p of shown) {
+      // The piece's own corner in the frame's pixels, from the frame's top left ...
+      const u0 = p.texture.frame.x - IN_SHEET.x;
+      const v0 = p.texture.frame.y - IN_SHEET.y;
+      // ... lies where the whole picture, turned about its anchor (0.5, 1) on the wall's place, has it.
+      const ox = (u0 - IN_SHEET.w / 2) * kx;
+      const oy = (v0 - IN_SHEET.h) * ky;
+      expect(p.position.x).toBeCloseTo(s.x + ox * cos - oy * sin, CLOSE);
+      expect(p.position.y).toBeCloseTo(s.y + ox * sin + oy * cos, CLOSE);
+      expect(p.scale.x).toBeCloseTo(kx, CLOSE);
+      expect(p.scale.y).toBeCloseTo(ky, CLOSE);
+    }
+    const cuts = shown.map(cutOf);
+    const { area, overlap } = covered(cuts);
+    expect(area).toBeCloseTo(IN_SHEET.w * IN_SHEET.h, CLOSE);
+    expect(overlap).toBe(0);
+    // The foot whole from end to end; over it, thinned before the body and whole at both ends.
+    const feet = cuts.filter((c) => Math.abs(c.v1 - IN_SHEET.h) < 1 / 2);
+    expect(feet.every((c) => c.alpha === 1)).toBe(true);
+    expect(feet.reduce((sum, c) => sum + (c.u1 - c.u0), 0)).toBeCloseTo(IN_SHEET.w, CLOSE);
+    const over = cuts.filter((c) => Math.abs(c.v0) < 1 / 2);
+    const u = IN_SHEET.w / 2 + along / kx;
+    const before = over.find((c) => c.u0 <= u && c.u1 >= u)!;
+    expect(before.alpha).toBeCloseTo(solidSeenThroughShare(), CLOSE);
+    for (const end of [over.find((c) => Math.abs(c.u0) < 1 / 2)!, over.find((c) => Math.abs(c.u1 - IN_SHEET.w) < 1 / 2)!]) expect(end.alpha).toBe(1);
+    expect(over.filter((c) => c.alpha === 1).reduce((sum, c) => sum + (c.u1 - c.u0), 0)).toBeGreaterThan(IN_SHEET.w / 2);
     b.scene.destroy();
   }, TEST_MS);
 

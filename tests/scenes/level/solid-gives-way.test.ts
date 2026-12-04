@@ -21,7 +21,7 @@ import type { Enemy, SimEvent, Solid, SolidShape, State } from '../../../src/sim
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { PHASE_1_BODIES, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
 import { drawnHeightL } from '../../../src/scenes/level/bodies';
-import { END_RAMP_STEPS, FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, blankGive, columnsOf, footTop, strengthsAt } from '../../../src/scenes/level/give-way';
+import { END_RAMP_STEPS, FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, blankGive, columnsOf, footTop, footTopAcross, strengthsAt } from '../../../src/scenes/level/give-way';
 import { MOUNT_HALF_LENGTH_L, blankItem, riderRadius, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { boxOf } from '../../../src/scenes/level/measure';
@@ -43,11 +43,15 @@ const WIDE_LONG = LONG;
 const FAR_TICKS = 100_000;
 /** The decimals two sums of the same steps are held equal to. No number of the game. */
 const CLOSE = 9;
+/** The steps a rim is walked in, along and round. No number of the game. */
+const WALK = 24;
 /** A hair's breadth of the test's own, in L. No number of the game. */
 const HAIR_L = 1 / 1024;
 /** The strength the test's painter lays its picture at, and its shadow: named so that the thinning is read against them. */
 const LAID = { picture: 0.75, shadow: 0.5 } as const;
 const WHITE = 0xffffff;
+/** The test's turned wall: its spine and its picture stand this far off the level, in radians. No number of the game. */
+const TURN = Math.PI / 16;
 
 const lines: [ItemKind, string, string][] = [];
 function paint(kind: ItemKind, painter: WorldPainter): void {
@@ -63,6 +67,12 @@ const tallSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   sink.add('disc', item.x, item.y, item.size, item.size, 0, 0, LAID.shadow);
   const wide = item.x2 !== 0 ? 2 * (Math.abs(item.x2) + item.size) : WIDE * item.size;
   sink.picture('a test', item.x, item.y, wide, HIGH * item.size, 0, WHITE, LAID.picture, 0.5, 1);
+};
+
+/** The test's painter of a wall whose picture is turned as its spine runs (as the floors' walls are: src/world/floors/solids.ts): as long as the wall along its spine, its foot on the spine. */
+const turnedSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  const wide = 2 * (Math.hypot(item.x2, item.y2) + item.size);
+  sink.picture('a test', item.x, item.y, wide, HIGH * item.size, Math.atan2(item.y2, item.x2), WHITE, LAID.picture, 0.5, 1);
 };
 
 interface Bed { state: State; model: SceneModel; solid: Solid; top: number }
@@ -128,21 +138,47 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
     expect(boxOf((item, sink) => sink.add('disc', item.x, item.y, 1, 1, 0, 0, 1), it0)).toBeNull();
   }, TEST_MS);
 
-  it('(1) takes the top of the foot from the solid\'s ground shape: a round one\'s upper rim, a long one\'s spine less its radius', () => {
+  it('(1) takes the top of the foot from the solid\'s ground shape: a round one\'s upper rim; a long one\'s upper rim, its straight side and the round of each end', () => {
     const round = solidCircle(3, -2, 0.5);
     expect(footTop(round, 3)).toBe(-2 - 0.5);
     expect(footTop(round, 30)).toBe(-2 - 0.5);
+    // A wall that runs level: its spine less its radius along the spine, the round of its ends past it, its tip beyond.
     const level = solidCapsule(1, 2, 6, 1, 0);
+    const half = (6 - 1) / 2;
     expect(footTop(level, 1)).toBe(2 - 0.5);
-    expect(footTop(level, -40)).toBe(2 - 0.5);
-    // A spine that runs askew: by its own height at the place, held to its two ends.
+    expect(footTop(level, 1 + half)).toBe(2 - 0.5);
+    expect(footTop(level, 1 + half + 0.5)).toBe(2);
+    expect(footTop(level, -40)).toBe(2);
+    expect(footTop(level, 1 + half + 0.25)).toBeCloseTo(2 - Math.sqrt(0.5 * 0.5 - 0.25 * 0.25), CLOSE);
+    // A spine that runs askew: the rim over it stands the radius ACROSS the spine over it, so higher than the radius straight up.
     const askew: SolidShape = { kind: 'capsule', x: 0, y: 0, hx: 2, hy: 1, r: 0.5 };
-    expect(footTop(askew, 0)).toBe(-0.5);
-    expect(footTop(askew, 2)).toBe(1 - 0.5);
-    expect(footTop(askew, 9)).toBe(1 - 0.5);
+    const lean = Math.hypot(2, 1) / 2;
+    expect(footTop(askew, 0)).toBeCloseTo(-0.5 * lean, CLOSE);
+    expect(footTop(askew, 1)).toBeCloseTo(0.5 - 0.5 * lean, CLOSE);
+    // Over its higher end (the left one here) the round of the end: the end's own height less the radius.
     expect(footTop(askew, -2)).toBe(-1 - 0.5);
+    // The same wall named from its other end is the same wall.
+    const other: SolidShape = { kind: 'capsule', x: 0, y: 0, hx: -2, hy: -1, r: 0.5 };
+    for (const x of [-3, -2, -1, 0, 1, 2, 3]) expect(footTop(other, x)).toBe(footTop(askew, x));
+    // No place of the foot stands over its top: every place of the rim, walked round, lies at or under it.
+    for (const shape of [level, askew, { kind: 'capsule', x: 0, y: 0, hx: 0, hy: 2, r: 0.5 } as SolidShape]) {
+      if (shape.kind !== 'capsule') continue;
+      for (let i = 0; i <= WALK; i++) {
+        const t = -1 + 2 * i / WALK;
+        for (let j = 0; j < WALK; j++) {
+          const turn = 2 * Math.PI * j / WALK;
+          const x = shape.x + shape.hx * t + shape.r * Math.cos(turn);
+          const y = shape.y + shape.hy * t + shape.r * Math.sin(turn);
+          expect(y).toBeGreaterThanOrEqual(footTop(shape, x) - 1 / 10 ** CLOSE);
+          expect(y).toBeGreaterThanOrEqual(footTopAcross(shape, x - shape.r, x + shape.r) - 1 / 10 ** CLOSE);
+        }
+      }
+    }
     const upright: SolidShape = { kind: 'capsule', x: 0, y: 0, hx: 0, hy: 2, r: 0.5 };
     expect(footTop(upright, 0)).toBe(-2 - 0.5);
+    // Across a stretch: the highest the top stands in it.
+    expect(footTopAcross(askew, -3, 3)).toBe(-1 - 0.5);
+    expect(footTopAcross(askew, 0, 1)).toBeCloseTo(-0.5 * lean, CLOSE);
   }, TEST_MS);
 
   it('(a) a solid with a danger mark under the part over its foot gives way, and one whose picture a mark stays clear of does not, in each window of Phase 1', () => {
@@ -305,6 +341,83 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
     expect(k.over.filter((v) => v === 0).length).toBeGreaterThan(k.n / 2);
   }, TEST_MS);
 
+  it('(2) a wall whose picture is turned is cut along its picture: the columns run along its spine, a body hidden behind one stretch thins that stretch alone, and a mark at one end that end alone', () => {
+    paint('solid', turnedSolid);
+    const b = bed(PHASE_1_WINDOWS[0], false, true);
+    const level = b.solid.shape;
+    if (level.kind !== 'capsule') throw new Error('the test\'s wall is long');
+    const r = level.r;
+    const half = Math.hypot(level.hx, level.hy);
+    const cos = Math.cos(TURN);
+    const sin = Math.sin(TURN);
+    const s: SolidShape = { kind: 'capsule', x: level.x, y: level.y, hx: half * cos, hy: half * sin, r };
+    b.solid.shape = s;
+    b.state.field.solids = [b.solid];
+    /** A place of the wall's own frame (along its spine from its middle, across it) on the ground. */
+    const at = (along: number, across: number): { x: number; y: number } => ({ x: s.x + along * cos - across * sin, y: s.y + along * sin + across * cos });
+    // The knight before the wall, clear of it.
+    b.state.rider.pos = at(0, r + riderRadius() + r);
+    b.state.rider.prev = { ...b.state.rider.pos };
+    // A body behind the wall, a quarter of its length from its left end, close over the foot.
+    const spec = PHASE_1_BODIES[0]!;
+    const feet = at(-(half + r) / 2, -r * 2);
+    const e = placeBody(b.state, spec, feet.x, feet.y);
+    settle(b);
+    const g = solidOf(listOf(b)).gives!;
+    // The turn its painter lays the picture at, as the painter reads it from the spine.
+    const turn = Math.atan2(s.hy, s.hx);
+    expect(g.rot).toBe(turn);
+    expect(turn).toBeCloseTo(TURN, CLOSE);
+    expect(g.n).toBe(Math.ceil(2 * (half + r) / r - 1 / 10 ** CLOSE));
+    expect(g.width).toBe(r);
+    // The foot's top in the wall's own frame: its spine less its radius, from end to end.
+    for (let c = 1; c < g.n - 1; c++) expect(g.line[c]).toBeCloseTo(s.y - r, CLOSE);
+    // The body's picture, as the scene takes it (as wide as high about the feet), in the wall's frame: the columns under its corners.
+    const high = drawnHeightL(e.radius);
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const [dx, dy] of [[-high / 2, 0], [high / 2, 0], [-high / 2, -high], [high / 2, -high]] as const) {
+      const along = (e.pos.x + dx - s.x) * cos + (e.pos.y + dy - s.y) * sin;
+      lo = Math.min(lo, along);
+      hi = Math.max(hi, along);
+    }
+    const left = -(half + r);
+    const from = Math.floor((lo - left) / r);
+    const to = Math.ceil((hi - left) / r) - 1;
+    expect(from).toBeGreaterThan(END_RAMP_STEPS);
+    expect(to).toBeLessThan(g.n - 1 - END_RAMP_STEPS);
+    const loss = 1 - SHARE;
+    for (let c = 0; c < g.n; c++) {
+      const away = c < from ? from - c : c > to ? c - to : 0;
+      const want = away === 0 ? SHARE : away <= END_RAMP_STEPS ? 1 - loss * (1 - away / (END_RAMP_STEPS + 1)) : 1;
+      expect(g.under[c]).toBeCloseTo(want, CLOSE);
+    }
+    expect(g.under.filter((k) => k === 1).length).toBeGreaterThan(g.n / 2);
+    // A mark whose corner alone reaches under the picture's right end: that end gives way, the far end does not.
+    b.state.enemies = [];
+    const corner = at(half + r + r, -r * 3);
+    mark(b.state, corner.x, corner.y, r);
+    settle(b);
+    const marked = solidOf(listOf(b)).gives!;
+    expect(marked.under[marked.n - 1]).toBe(SHARE);
+    expect(marked.under[0]).toBe(1);
+    expect(marked.under.filter((k) => k === 1).length).toBeGreaterThan(marked.n / 2);
+    // Laid: every piece is cut in the picture's own frame, turned as the picture; no piece is laid whole and thin.
+    const laid: { rot: number; alpha: number; x0: number; x1: number }[] = [];
+    const sink = {
+      add: () => undefined, wash: () => undefined, text: () => undefined,
+      picture: () => { throw new Error('a turned picture that gives way is laid in pieces'); },
+      part: (_f: string, _x: number, _y: number, _sx: number, _sy: number, rot: number, _t: number, alpha: number, _ax: number | undefined, _ay: number | undefined, _add: boolean, x0: number, _y0: number, x1: number) => { laid.push({ rot, alpha, x0, x1 }); },
+    } as unknown as PictureSink;
+    layItem(solidOf(listOf(b)), sink);
+    expect(laid.length).toBeGreaterThan(1);
+    for (const p of laid) expect(p.rot).toBe(turn);
+    // The piece that runs to the left end without end is whole.
+    const first = laid.find((p) => p.x0 === -Infinity)!;
+    expect(first.alpha).toBe(LAID.picture);
+    expect(laid.some((p) => p.x1 === Infinity && p.alpha < LAID.picture)).toBe(true);
+  }, TEST_MS);
+
   it('(4) fades in and out by ticks: a step a tick, whole after ticksOf(solidGivesS()) ticks, between two ticks in between; and twice the same tick is as once', () => {
     const b = bed(PHASE_1_WINDOWS[0]);
     const s = b.solid.shape;
@@ -457,7 +570,7 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
     const sink = {
       add: (_s: unknown, _x: number, _y: number, _sx: number, _sy: number, _rot: number, _c: number, alpha: number) => { laid.push({ part: 'add', alpha }); },
       picture: (_f: string, _x: number, _y: number, _sx: number, _sy: number, _rot: number, _t: number, alpha: number) => { laid.push({ part: 'picture', alpha }); },
-      part: (_f: string, _x: number, _y: number, _sx: number, _sy: number, _t: number, alpha: number, _ax: number, _ay: number, _add: boolean, x0: number, y0: number, x1: number, y1: number) => { laid.push({ part: 'piece', alpha, x0, y0, x1, y1 }); },
+      part: (_f: string, _x: number, _y: number, _sx: number, _sy: number, _rot: number, _t: number, alpha: number, _ax: number, _ay: number, _add: boolean, x0: number, y0: number, x1: number, y1: number) => { laid.push({ part: 'piece', alpha, x0, y0, x1, y1 }); },
     } as unknown as PictureSink;
     const r = settingNumber('prop_small_radius_L');
     const it0 = blankItem();

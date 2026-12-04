@@ -170,7 +170,7 @@ export class LevelView implements LevelScene {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
-    part: (frame, x, y, sx, sy, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, tint, alpha, ax, ay, add, x0, y0, x1, y1),
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1) => this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1),
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     pointL: 0,
@@ -723,20 +723,21 @@ export class LevelView implements LevelScene {
   }
 
   /**
-   * A piece of a picture (table.ts, PictureSink.part): what of the frame, laid as `picture` lays it with no
-   * turn, lies in the box from (x0, y0) to (x1, y1), in L. A Sprite of this place of the order that wears
+   * A piece of a picture (table.ts, PictureSink.part): what of the frame, laid as `picture` lays it, lies in
+   * the box from (x0, y0) to (x1, y1), in L, of the picture's own frame (the ground turned by `rot` about
+   * (x, y): the box's sides run along the picture's). A Sprite of this place of the order that wears
    * the place's own texture: the frame's own source, and of it the stretch the box leaves. No picture is
    * made and none is kept: the texture is a window on the sheet the frame lies in.
    * Two pieces that meet at a bound meet in the picture too: each is drawn from the same pixels of the
    * sheet, with its edge at the same place of the ground.
    * A frame that lies turned in its sheet is laid whole (no pack of the game turns one today).
    */
-  private piece(name: string, x: number, y: number, sx: number, sy: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void {
+  private piece(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const texture = frameOf(name);
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
     if (texture.rotate !== 0) {
-      this.picture(name, x, y, sx, sy, 0, tint, alpha, ax, ay, add);
+      this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
       return;
     }
     const anchor = texture.defaultAnchor;
@@ -776,9 +777,17 @@ export class LevelView implements LevelScene {
     cut.orig.height = v1 - v0;
     cut.update();
     pic.anchor.set(0, 0);
-    pic.position.set(x + (u0 - px) * kx, y + (v0 - py) * ky);
+    // The piece's own corner about the picture's place, turned with the picture.
+    const ox = (u0 - px) * kx;
+    const oy = (v0 - py) * ky;
+    if (rot === 0) pic.position.set(x + ox, y + oy);
+    else {
+      const c = Math.cos(rot);
+      const sn = Math.sin(rot);
+      pic.position.set(x + ox * c - oy * sn, y + ox * sn + oy * c);
+    }
     pic.scale.set(kx, ky);
-    pic.rotation = 0;
+    pic.rotation = rot;
     pic.tint = tint;
   }
 
