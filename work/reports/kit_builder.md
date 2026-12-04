@@ -4,6 +4,16 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 23 on main 878347f4, for t39 (7:18 to 7:25 AM MT, Dec 4, 2026; written 7:25 AM MT)
+
+The lead's mail of 7:17 AM MT (point 10) held KIT 23's six carried pictures as outside the look sample and asked a new branch from KIT 22 and stand-ins by code; his mail of 7:23 AM MT ended point 10 on Partner's ruling (BUILD-52): KIT 23 78b3b5b8 is listed again for t39 as handed in, the stand-ins are not owed and are stopped.
+
+- THE TREE: the merge of origin/main 878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (the walls landed) into agent/world-kit at f89e5122 (KIT 23 78b3b5b8 with its report): 9a6eba79c78274dd7119818025ebc867a38304bb, no conflict, the kit's code and pictures as at 78b3b5b8.
+- MEASURED on 9a6eba79, alone, nothing beside it: `node pipeline/art/ui_kit.mjs` and `--check`: 196 parts on 193 pictures, 7 by code, 0 lacking, 198 files, 24,647,101 bytes, whole (as at 78b3b5b8); `npx tsc --noEmit` exit 0; the quick list (tests/world/kit, engine-math, no-clock, doorways/rights, tools/marks, and tests/ui paint-well, paint-fill-rows, compose-well, bar-amount): 18 of 18 files, 202 passed, 1 expected fail, 0 failed, 24.30 s; `node tools/marks.mjs`: PASS, 399 pictures, 0 faults. No second whole run, by the lead's word of 6:12 AM MT; the whole run of KIT 23 is the one on 78b3b5b8 below (865 files, on main 94be93b7).
+- THE BRANCH agent/world-kit-main (cut from KIT 22's tip c009d2a7, the three commits of this report picked onto it, main 878347f4 merged: 5ea52c21d9c11fbe73b9e5fd8cb39bbdd1105c89, pushed 7:20 AM MT) is NOT NEEDED by the lead's mail of 7:23 AM MT and is left as it stands: no code and no picture was written on it. MEASURED on it before the turn: tsc exit 0; the same quick list 18 of 18 files, 201 passed, 1 expected fail; the kit 190 parts on 185 pictures, as KIT 22.
+- KIT 24 (the stand-ins by code): NOT BUILT. What was done before the stop was reading only (the layouts of G's rev M 28dd82c2, the tool's binds, the boss track's picture); no file was written, no take made.
+- The one-line answer of point 10 was mailed at 7:21 AM MT (KIT 23 at 78b3b5b8 outside; KIT 21's two mouse icons at 415b07ee inside as I read work/SAMPLE-MAP.md l.84); no answer is owed any more.
+
 ## KIT 23: the seven parts of the boss's bar's kinds, carried from the record, not judged (6:08 to 6:48 AM MT, Dec 4, 2026; written 6:49 AM MT)
 
 The screens' agent's ask of 5:48 AM MT; the lead, 6:12 AM MT: "KIT 23 as you pick it: the seven parts of the boss bar's kinds carried from the record as the mouse icons were, red first, no take, each registered as not judged". BUILD-49 (6:23 AM MT): among the marked picks taken as marked. No take, NOTHING GENERATED.
