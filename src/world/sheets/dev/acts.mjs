@@ -20,7 +20,7 @@ try {
   const table = [];
   for (const path of rides) {
     const file = JSON.parse(readFileSync(at(path), 'utf8'));
-    const sim = createSim(file.start, file.seed, file.capRow, buildModules());
+    const sim = createSim(file.start, file.seed, file.capRow, buildModules(), { buildCommit: file.buildCommit ?? '' });
     const inputs = new Map();
     for (const { tick, ...body } of file.inputs) inputs.set(tick, [...(inputs.get(tick) ?? []), body]);
     const told = new Set(), rows = new Map(), bodies = new Map();
