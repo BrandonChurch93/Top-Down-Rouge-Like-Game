@@ -2,15 +2,16 @@
 // Its cards: Rally (the regular) and Marching Rally (the elite). What a link does to a body (its gait a
 // class up, its next Graze strike a Hit: `rally_speed_classes_up`, `rally_strike_class`) is the module's,
 // behind Host.link; the hand rules who is linked, when and for how long.
-// NOT BUILT: "seeks the middle of the nearest group of eligible regulars within 3.50 L" and "the rider's
-// 1.25 L circle" (l.410: the data holds neither measure; the module's pursuit at the body's own gait is
-// "follows the rider at Slow"); the octagon of a formation skin and the refresh's pulse (l.415, l.428:
-// pictures with no rule in them).
+// Its way between two casts is the seeking of l.410 (`seek`, below): the middle of the group of regulars
+// round it, the rider's circle kept clear. The two measures of that line are read by name from the Rally's
+// card; where the data names neither, the Banner is the module's to move as before.
+// NOT BUILT: the octagon of a formation skin and the refresh's pulse (l.415, l.428: pictures with no rule
+// in them).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
-import type { Hand, Host } from './frame';
-import { bagOf, dist, enter, inProgress, keysOf, linked, over, spendOwn, takePlace, tierOf } from './hand';
-import { NEUTRAL_CLASS, num, tierNum } from './reads';
+import type { Hand, HandSays, Host } from './frame';
+import { bagOf, bearing, dist, enter, faceRider, inProgress, keysOf, linked, over, spendOwn, takePlace, tierOf } from './hand';
+import { NEUTRAL_CLASS, has, num, tierNum } from './reads';
 
 const ROLE = 'War Banner';
 const RALLY = 'Rally, War Banner';
@@ -22,6 +23,13 @@ const MARCH = 'Marching Rally, elite War Banner';
  * bodies of the behaviours Flier and Burrower, whatever they do at the snapshot.
  */
 const NEVER = [ROLE, 'Sapper', 'Plunderer', 'Flier', 'Burrower'] as const;
+
+/** The Banner's gait (l.410: "Medium, Slow"; "follows the rider at Slow"). */
+const GAIT = 'Slow';
+/** "within 3.50 L" (l.410): the name of the measure on the Rally's card. */
+const SEEK = 'seekWithin_L';
+/** "the rider's 1.25 L circle" (l.410): the name of the measure on the Rally's card. */
+const CIRCLE = 'riderCircle_L';
 
 /** The word a rally's outline carries in Hazard.own.hand. */
 const OUTLINE = 'banner.outline';
@@ -48,10 +56,14 @@ export function linkedTo(state: State, o: Enemy): number {
  * elites, other Banners, Sappers, Plunderers, air or underground units, pets or children."
  */
 export function eligible(state: State, o: Enemy): boolean {
-  if (o.owner !== 'enemies' || o.gone || o.form !== 'regular') return false;
-  if (NEVER.some((r) => r === o.role) || typeof o.ai['parent'] === 'number' || o.ai['summon'] !== undefined) return false;
   // No stacking with a rally of another hand either (a named elite's, through the module's own record).
-  return !linked(state, o);
+  return regular(o) && !linked(state, o);
+}
+
+/** A body of the kind a rally links (l.414), linked or not: a living regular on the ground, none of the list. */
+function regular(o: Enemy): boolean {
+  if (o.owner !== 'enemies' || o.gone || o.form !== 'regular') return false;
+  return !NEVER.some((r) => r === o.role) && typeof o.ai['parent'] !== 'number' && o.ai['summon'] === undefined;
 }
 
 /** The bodies a rally would link from where the Banner stands: the nearest first, ties by arrival, to its count. */
@@ -100,6 +112,82 @@ function snap(state: State, e: Enemy): void {
   play.refreshAt = -1;
 }
 
+/** The Banner stands this tick, its face to the rider. */
+function stand(state: State, e: Enemy): HandSays {
+  e.vel = { x: 0, y: 0 };
+  faceRider(state, e);
+  return 'busy';
+}
+
+/** One tick's step of a length along a bearing, under the solids' rule. */
+function go(state: State, ctx: Ctx, e: Enemy, host: Host, dir: { x: number; y: number }, len: number): HandSays {
+  const went = host.step(e, dir.x * len, dir.y * len);
+  const dt = 1 / ctx.data.stepHz;
+  e.vel = { x: dir.x * len * went / dt, y: dir.y * len * went / dt };
+  faceRider(state, e);
+  return 'busy';
+}
+
+/** True when a step to a place ends in the body of an ally it goes toward ("if allies block retreat", l.410). */
+function allyAt(state: State, e: Enemy, to: { x: number; y: number }): boolean {
+  return state.enemies.some((o) => o.owner === 'enemies' && !o.gone && o.id !== e.id
+    && dist(o.pos, to) < e.radius + o.radius && dist(o.pos, to) < dist(o.pos, e.pos));
+}
+
+/**
+ * The Banner's way between two casts (l.410): "seeks the middle of the nearest group of eligible regulars
+ * within 3.50 L, or follows the rider at Slow until a group forms. Stop outside the rider's 1.25 L circle if
+ * allies block retreat; inside that circle move directly away in a free direction."
+ * 'free' is "follows the rider": the module's pursuit at the body's own gait.
+ */
+function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
+  // Where the data names neither measure of the line the Banner is the module's to move.
+  if (!has(RALLY, SEEK) || !has(RALLY, CIRCLE)) return 'free';
+  const k = keysOf(e);
+  const rider = state.rider.pos;
+  const circle = num(RALLY, CIRCLE);
+  const stride = host.stride(e, GAIT);
+  if (dist(e.pos, rider) < circle) {
+    // "inside that circle move directly away in a free direction."
+    // PICK (ENEMIES-behaviours.md l.410, "a free direction": the line names no other bearing and no rule
+    // for a blocked one): directly away first; where a solid or an ally's body stands in that step, sideways
+    // by the body's own side, then by the other; with none of the three free it stands. A way is free when
+    // the whole step is open (Host.way) and ends in no ally's body.
+    const away = bearing(rider, e.pos, { x: -k.fx, y: -k.fy });
+    const ways = [away, { x: -away.y * k.side, y: away.x * k.side }, { x: away.y * k.side, y: -away.x * k.side }];
+    const dir = ways.find((w) => host.way(e, w.x * stride, w.y * stride) >= 1
+      && !allyAt(state, e, { x: e.pos.x + w.x * stride, y: e.pos.y + w.y * stride }));
+    return dir ? go(state, ctx, e, host, dir, stride) : stand(state, e);
+  }
+  // PICK (ENEMIES-behaviours.md l.410, "the nearest group of eligible regulars within 3.50 L": the line
+  // gives a group no count and no shape): the group is every regular of the kind a rally links within that
+  // length of the Banner, one or more; its middle is the mean of their places.
+  // PICK (ENEMIES-behaviours.md l.410 "eligible regulars" against l.414 "An eligible unbuffed ally": two
+  // words there): a regular a rally has linked is still of the group, so the Banner stays with its pack.
+  const pack = state.enemies.filter((o) => o.id !== e.id && regular(o) && dist(o.pos, e.pos) <= num(RALLY, SEEK));
+  if (pack.length === 0) {
+    // "or follows the rider at Slow until a group forms. Stop outside the rider's 1.25 L circle".
+    if (dist(e.pos, rider) - stride >= circle) return 'free';
+    return stand(state, e);
+  }
+  let x = 0;
+  let y = 0;
+  for (const o of pack) {
+    x += o.pos.x;
+    y += o.pos.y;
+  }
+  const middle = { x: x / pack.length, y: y / pack.length };
+  const gap = dist(e.pos, middle);
+  if (gap <= 0) return stand(state, e);
+  const len = Math.min(stride, gap);
+  const dir = bearing(e.pos, middle, { x: 0, y: 0 });
+  // PICK (ENEMIES-behaviours.md l.410, "Stop outside the rider's 1.25 L circle if allies block retreat":
+  // the line does not say what the Banner does there when no ally blocks): it takes no step that ends
+  // inside the circle, blocked or not, and stands where the next would.
+  if (dist({ x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len }, rider) < circle) return stand(state, e);
+  return go(state, ctx, e, host, dir, len);
+}
+
 export const banner: Hand = {
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
@@ -140,10 +228,11 @@ export const banner: Hand = {
       k.st = 'move';
       return 'free';
     }
-    // "An eligible unbuffed ally is inside radius" (l.414, l.425).
-    if (tick < (k.cds[0] ?? 0) || rallyTargets(state, ctx, e).length === 0 || !underCap(state, e) || !host.mayStart(e)) return 'free';
+    // "An eligible unbuffed ally is inside radius" (l.414, l.425). A cast that may begin begins before any
+    // step of the seeking; one that may not leaves the Banner to its way (l.410).
+    if (tick < (k.cds[0] ?? 0) || rallyTargets(state, ctx, e).length === 0 || !underCap(state, e) || !host.mayStart(e)) return seek(state, ctx, e, host);
     // The land's place, asked last: "Non-damaging buffs count while announced" (l.38).
-    if (!takePlace(host, e)) return 'free';
+    if (!takePlace(host, e)) return seek(state, ctx, e, host);
     e.vel = { x: 0, y: 0 };
     enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
     // "No danger mark" (l.415): the broken outline of the aura at the bearer's feet, which hurts nothing.
