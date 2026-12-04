@@ -16,14 +16,20 @@
 // Main menu. A second ride is begun through the menus (Level select, Enter, Start, Ride out: the kept bytes
 // must serve a second release as the first) and left the same way. At every frame the page
 // paints a row is kept: the screen's name, the composition on the canvas (laid), whether the hold is waited
-// for, the count of controls, the count of the menus' own textures.
+// for, the count of controls, the count of the menus' own textures, the count of the lands' own textures.
 // The proof holds when, in every window and after each ride:
 //   1. the menus' pictures were let go in the ride (else the check proves nothing, and says so in red);
 //   2. no file of the menus is asked of the server from the ride's beginning on;
 //   3. no painted frame whose composition is the menu's holds fewer of the menus' own textures than that menu
 //      holds when it stands (a stand-in a person can see);
 //   4. while the hold is waited for, the composition is the screen before's and no control can be pressed;
-//   5. the hold answers and the menu stands, holding pictures of the menus.
+//   5. the hold answers and the menu stands, holding pictures of the menus;
+//   6. no painted frame, from the ride's first press to the menu that stands after it, holds pictures of the
+//      menus and of a land together, and the land's were seen held (row O619, "a land loaded under" a menu:
+//      the ledger's peak is the base and the HEAVIER of the menus and a land, never both; a page that held
+//      both would hold more than the ledger says). The lands' pictures are told as the menus' are, by the
+//      sizes no other picture has; the judging is tests/doorways/held-together.mjs, held by its own test.
+//      NOT PLAYED here: Mount won over a lord's Victory (no ride of a lord's level is played by this check).
 // That a showing holds after a ride what the same showing held before any ride is the picture check's line
 // (tests/doorways/picture-memory-check.mjs), not asked again here.
 // Each wait is a condition under a far limit of the clock (PATIENCE_MS), never a count of rests, as in
@@ -35,7 +41,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
+import { heldTogether, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
@@ -78,6 +85,11 @@ try {
   const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
   const menusOwn = [...new Set(menus.map((r) => r.size))].filter((size) => !others.has(size));
   say(menus.length > 0 && menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
+  // The lands' pictures: every group of the ledger that is neither the base nor the menus (a land's code).
+  const ofLand = (group) => group !== MENUS && group !== BASE;
+  const lands = rows.filter((r) => ofLand(r.group));
+  const landOwn = ownSizes(rows, ofLand);
+  say(lands.length > 0 && landOwn.length > 0, `the ledger holds ${lands.length} pictures of the lands (${[...new Set(lands.map((r) => r.group))].join(', ') || 'none'}); ${landOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const ofMenus = (address) => { const path = decodeURIComponent(new URL(address).pathname); return menus.some((r) => path.endsWith(`/${r.file}`)); };
 
   for (const [name, win] of menus.length > 0 && menusOwn.length > 0 ? windows.filter(([n]) => only === null || n === only) : []) {
@@ -100,7 +112,7 @@ try {
     page.on('requestfailed', answered);
     trace(`${name}: the page is asked`);
     await page.goto(site.url);
-    const begun = await page.evaluate(async (own) => {
+    const begun = await page.evaluate(async ({ own, landOwn: ofLands }) => {
       try { await window.showcase.ready; } catch (e) { return String(e.message ?? e); }
       const g = window.game;
       const P = (window.__standIn = { rows: [], marks: [], faults: [] });
@@ -119,6 +131,7 @@ try {
             holding: world.holding === true,
             controls: (() => { try { return g.controls().length; } catch { return 0; } })(),
             menus: own.reduce((n, s) => n + (held[s] ?? 0), 0),
+            land: ofLands.reduce((n, s) => n + (held[s] ?? 0), 0),
             ride: g.state() !== null,
           });
         } catch (e) {
@@ -128,7 +141,7 @@ try {
 
       requestAnimationFrame(frame);
       return null;
-    }, menusOwn);
+    }, { own: menusOwn, landOwn });
     if (begun !== null) { say(false, `${name}: the page did not come up: ${begun}`); await context.close(); continue; }
 
     // A wait: the asking (it answers how far the condition is, 0 when it holds) is made again after a rest. It
@@ -243,7 +256,11 @@ try {
       say(wrong.length === 0, `${name}, ride ${ride}: while the hold is waited for the frame before stays and nothing can be pressed (${waited.length} frames waited${waited.length ? `, ${waited.at(-1).t - waited[0].t} ms, laid ${waited[0].laid}` : ''}; ${wrong.length} of them laid as ${MENU} or with a control)`);
       const firstMs = menuFrames.length && lastPress ? menuFrames[0].t - lastPress.t : null;
       say(back && full > 0 && !last.holding, `${name}, ride ${ride}: the hold answers and the menu stands (${last.laid}) with ${full} textures of the menus' own sizes; its first frame ${firstMs ?? '-'} ms after the press${waited.length ? `, ${waited.at(-1).t - waited[0].t} ms of them waited for the hold` : ''}, on a network of ${SLOW.bytesASecond * 8 / 1e6} Mbit/s and ${SLOW.latencyMs} ms`);
-      record.push({ window: name, ride, full, frames: seen.rows.length, afterPress: after.length, menuFrames: menuFrames.length, short: short.length, waited: waited.length, waitedMs: waited.length ? waited.at(-1).t - waited[0].t : 0, firstMenuFrameMs: firstMs, menu: last.laid, askedAgain: again.length, rows: after });
+      // Line 6: the menus' pictures and a land's are never held together, and the land's were seen held.
+      const withLand = seen.rows.filter((r) => r.land > 0);
+      const together = heldTogether(seen.rows);
+      say(landed && withLand.length > 0 && together.length === 0, `${name}, ride ${ride}: no painted frame holds the menus' pictures and a land's together (${together.length} of ${seen.rows.length} frames from the ride's first press to the menu${together.length ? `, for ${together.at(-1).t - together[0].t} ms, laid ${[...new Set(together.map((r) => r.laid))].join(', ')}` : ''}; ${withLand.length} frames held the land's, ${seen.rows.filter((r) => r.menus > 0).length} the menus')`);
+      record.push({ window: name, ride, full, together: together.length, withLand: withLand.length, frames: seen.rows.length, afterPress: after.length, menuFrames: menuFrames.length, short: short.length, waited: waited.length, waitedMs: waited.length ? waited.at(-1).t - waited[0].t : 0, firstMenuFrameMs: firstMs, menu: last.laid, askedAgain: again.length, rows: after });
       if (!back) break;
     }
     trace(`${name}: judged`);
