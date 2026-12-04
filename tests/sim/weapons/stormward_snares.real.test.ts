@@ -15,7 +15,7 @@ import type { Ride } from './real_ride';
 
 const ID = 'stormward_snares';
 /** A ride and its replay take seconds of the machine, not of the game: the test's own time limit, in milliseconds. */
-const LIMIT = (level.lengthS + level.lengthS) * data.stepHz;
+const LIMIT = 240_000;
 
 describe('Stormward Snares in the real loop: the first level to the first fight and into it', () => {
   describe('owned as a fusion from the start', () => {
