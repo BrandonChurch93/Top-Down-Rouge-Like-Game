@@ -62,8 +62,13 @@ export interface Kit {
    * nothing of its own (a test's).
    * `asked`, with `run`: the single pictures this ride can show (`ask`), by their addresses. They have come
    * when the call settles (NO WAIT INSIDE A RIDE, the lead's order of Dec 4, 2026, 12:57 PM MT: nothing a ride
-   * can show is loaded at its first showing), and every other single picture held is let go. With no list the
-   * single pictures stay as they are.
+   * can show is loaded at its first showing), and every other single picture held is let go.
+   * PICK (game-plan/STORES.md l.175, the line of picture memory; the lead's order of Dec 4, 2026, 12:57 PM MT,
+   * "awaits them back before their screen shows"): a ride told with NO list is told by an app that does not
+   * speak the third word yet. It never tells `over`, so a picture of that word let go would leave Defeat,
+   * Victory and the screens behind a pause bare. Such a ride lets go what it let go before the word (the rows
+   * of hold "menus") and the single pictures stay as they are; the list (an empty one is a list) is the app's
+   * yes to the whole of it.
    */
   hold?(word: Hold, asked?: readonly string[]): Promise<void>;
   /** How many times the holding has turned: a word told that was not the word before. A painter lets its idle words go by it. */
@@ -97,6 +102,8 @@ export interface Kit {
 
 /** The word of a ride: the time its list of single pictures is told with. */
 const RIDE: Hold = 'run';
+/** The word of the time over a ride: what a ride told with no list still holds (the pick at `Kit.hold`). */
+const OVER_RIDE: Hold = 'over';
 
 /** A colour's channel at its whole (the white a tint leaves a picture as it is). */
 const WHITE_LEVEL = 0xff;
@@ -296,7 +303,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       at = word;
       if (turned) turns += 1;
       if (io === null) { if (turned) spillAll(); return; }
-      const held = new Set(heldIn(register, word));
+      // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
