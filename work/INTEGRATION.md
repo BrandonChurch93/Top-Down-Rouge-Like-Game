@@ -1213,3 +1213,29 @@ No PICK made in this rev. R89's one stands (over `landRuleAim`).
 STATED, not measured: that R117 is built as the enemies handing a tick on to `boss.damage` (the lead's words "the enemies' one clause, the boss's guard"); the comment says the enemies turn such a tick away until it stands, which is what `src/sim/enemies/index.ts` does on this tree (read, l.2277).
 
 NOT MEASURED: the nine stored rides by `tools/replay.mjs` on this tree. NOT DONE, the rev after: `markOver?` on `WorldSink` (the lead's 3:33 PM MT); the reader of a frame's `top` and `lies` (the lead's 3:53 PM MT; the form is the scene's and the floors' builder's); BUILD-58 is not on this tree.
+
+## Two words of the world's seam over the letters' rev: `markOver?` and `FrameStand` (`agent/contract-mark-over`; Dec 4, 2026, 4:42 PM MT)
+
+The lead's orders of 3:33 PM MT (`markOver?`) and 3:53 PM MT (the two frame words); the mapper's rows O1258 and O1259. The branch is the letters' hand-in `241746c9` (it holds the trial's head `19c2c122`, which is the tested tree of main `46ced7fb`), then four commits, each word red first. Over `241746c9` it moves five paths: `src/contracts/world.ts` (lent by the lead for both words), `src/sim/contract/README.md`, `tests/sim/contract/world-mark-over.test.ts`, `tests/sim/contract/world-frame-stand.test.ts`, this file. `src/data/MANIFEST.json` does not move: it is `19c2c122`'s own.
+
+| What | Where | The letter |
+|---|---|---|
+| `WorldSink.markOver?(x0, y0, x1, y1): boolean`: whether a box of the ground, in L, touches an enemy danger mark of this picture AS PAINTED. Optional; absent, the caller cannot say and falls back | `src/contracts/world.ts`, after `inMark?` | the lead's 3:33 PM MT; R87's shape; BALANCE-feel.md l.189 (`mark_paint_outset_L`) |
+| `FrameStand { lies: 'flat' or 'stands'; top?: readonly number[] }`: a picture that lies flat told from one that stands, and the top of what stands, by column, as shares of the frame AS PACKED (0 the top row, 1 none) | `src/contracts/world.ts`, before `WorldRegister` | the lead's 3:53 PM MT; the form as the floors' builder mailed it at 3:59 and 4:04 PM MT, which the lead says stands |
+
+No new reader is made: the standing `frameInfo(name)` of `src/world/sheets/pack.ts` is the one reader by a frame's name; its `FrameInfo` gains `lies?` and `top?` at the sheets' builder's hand. No module of the rules fills or calls either word in this rev: no ride can move by it.
+
+MEASURED on `8e3f8ba7` (the code of this hand-in; it holds `19c2c122`, so the tree is the union):
+- Red first: before `markOver?` stood, `npx tsc --noEmit -p .` gave 9 lines, all of `world-mark-over.test.ts`; before `FrameStand` stood, 3 lines, all of `world-frame-stand.test.ts`. After each word: exit 0.
+- `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`, `tests/tools/picks.test.ts`: 52 files, 468 passed, 0 failed.
+- The whole run, ALONE, niced, 4:07:40 to 4:41:58 PM MT: `npm test` exit 0; 1,050 files: 1,050 passed; 16,677 tests: 16,578 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo (2,049.16 s). Beside it: nothing of mine (no clock read, no mail sent; one mail of the lead's came in and was read).
+- `npm run build`, alone, 4:42:06 to 4:42:18 PM MT: exit 0; 3,655 files, 115,455,734 bytes; paths not relative in `index.html` 0; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's).
+
+PICK, one, marked in `world.ts` over `markOver?` (BALANCE-feel.md l.189 names the outset, not what a hole or a cut of the paint does to the answer): the answer is never false where paint lies in the box, and may be true where the grown shape is cut away.
+
+STATED, not measured:
+- That the scene builds the sink's side of `markOver?` (O1257) and the bodies call it (O1242): neither is on this tree.
+- That the floors' bake on `agent/world-floors` `6e221ffe` fits `FrameStand`: read from the floors' mail of 4:24 PM MT, not run here.
+- A FAULT OF MINE in a comment, for the next rev: `FrameStand.top` says a strip's share "is the LOWEST of their tops"; the floors bake "the top of the longest run of rows that hide in every column of the strip, 1 where none", which lies at or below the lowest top. The type is right; the sentence and the README are to be brought in line.
+
+NOT MEASURED: the nine stored rides by `tools/replay.mjs` on this tree. NOT DONE: the flip of `Hazard.shape` and `LaidShape.shape` to `HazardShape`; BUILD-58's lines in the docs of R97, R110, R111 (BUILD-58 is on main `46ced7fb` since 4:39 PM MT, not on this tree).
