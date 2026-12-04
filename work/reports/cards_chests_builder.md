@@ -3,7 +3,7 @@
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
 ## SIGNS A for T38, on the landed main: the quick list on the merge, and BUILD-41B 3. Dec 4, 2026, 1:24 AM MT
-- THE MERGE: agent/signs-a 69144c21c1e5e0e1ec6af04f0e5a2f27d6a72b90 = 8792dbd9 merged with the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37; e1805048) and with the takeoff's move 0b7eac86 and the report (never rebased). Over main it changes five files: src/sim/boss/skylord-la4.ts, src/sim/boss/warlord-la5.ts, their two tests and this report; none that the landing made anew (STATED: git diff --name-only origin/main).
+- THE MERGE: agent/signs-a 69144c21b02669e51a121ea3c703996e2adfd402 = 8792dbd9 merged with the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37; e1805048) and with the takeoff's move 0b7eac86 and the report (never rebased). Over main it changes five files: src/sim/boss/skylord-la4.ts, src/sim/boss/warlord-la5.ts, their two tests and this report; none that the landing made anew (STATED: git diff --name-only origin/main).
 - QUICK LIST ON THE LANDED MERGE 69144c21 (MEASURED 1:21 to 1:24 AM MT Dec 4, niced, nothing beside it): tsc clean; tests/sim/boss + tests/sound exit 0, 163 files of 163; 2,804 tests passed, 0 failed, 10 skipped, 8 todo.
 - THE WHOLE RUN is the one on the scratch union with trial/t37 (WHOLE RUN 2 of the section below, 5c8af135: 807 files of 807; 12,107 passed, 1 expected fail, 52 skipped, 9 todo; build 0; mathcheck 0), by the lead's rule of 11:29 PM MT. NOT MEASURED: a whole run on the landed merge itself.
 - The sha handed in holds this section over 69144c21: a commit of this file alone.
