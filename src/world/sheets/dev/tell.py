@@ -1,7 +1,9 @@
 # The look at 400 percent of a still of tell.mjs: the body in its tell left, the one walking right, each cut
 # from the one still about its own DRAWN place, both cuts of one size, with what the scene said of each and
 # the frame its painter laid written under it. A proof sheet: JPEG of quality 92.
-#   python3 src/world/sheets/dev/tell.py <still.png> <out dir> <what> <facts.json> <still without the teller.png> <still without the walker.png>
+#   python3 src/world/sheets/dev/tell.py <still.png> <out dir> <what> <facts.json> <still without the teller.png> <still without the walker.png> [<the walker's still.png>]
+# With the seventh word the walker is cut from a still of its own (tell.mjs --self: the teller itself at an
+# earlier tick of the same ride); the legend then names each side's tick.
 # WHICH body is meant is MARKED and MEASURED: tell.mjs draws the same tick again with that one body left out,
 # and the pixels of the two stills that differ are where the body is drawn. A hairline box is laid about them
 # (the legend says so). Nothing of the mark is read from the item the painter was handed.
@@ -13,6 +15,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 still, out, what, facts_path, no_teller, no_walker = sys.argv[1:7]
 facts = json.load(open(facts_path))
 img = Image.open(still).convert('RGB')
+# the still each side is cut from: one still for both, or the walker's own (the same body at another tick)
+own_still = len(sys.argv) > 7
+imgs = [img, Image.open(sys.argv[7]).convert('RGB') if own_still else img]
+ticks = [facts['tick'], facts['walk']['tick'] if own_still else facts['tick']]
 TIMES = 4
 # the cut: a square about the body, this many radii of the LARGER of the two a side (a framing of this sheet, no number of the game)
 RADII = 9
@@ -22,7 +28,7 @@ GAP, STRIP, PAD, LINE = 8, 142, 12, 26
 MARK = (255, 232, 96)
 
 
-def drawn(without, role):
+def drawn(without, role, img):
     """The box of the pixels that differ between the still and the still with this body left out, and their count."""
     other = Image.open(without).convert('RGB')
     if other.size != img.size:
@@ -37,7 +43,7 @@ def drawn(without, role):
 
 
 def words(b, role, box, count):
-    frame = next((f for f in b['frames'] if not re.search(r'shadow|/(edge|flash|head|nohead)-', f)), None)
+    frame = next((f for f in b['frames'] if not re.search(r'shadow|/(edge|rim|flash|head|nohead)-', f)), None)
     if frame is None:
         # an elite has no whole frame: its body without the head, under its crest's head frame
         frame = next((f for f in b['frames'] if re.search(r'/nohead-', f) and '/flash-' not in f), 'no frame')
@@ -52,7 +58,7 @@ def words(b, role, box, count):
 
 
 bodies = [facts['teller'], facts['walker']]
-marks = [drawn(no_teller, 'teller'), drawn(no_walker, 'walker')]
+marks = [drawn(no_teller, 'teller', imgs[0]), drawn(no_walker, 'walker', imgs[1])]
 # both cuts of ONE size, each about the middle of its body's drawn pixels
 side = int(round(max(b['rPx'] for b in bodies) * RADII))
 side = max(side, max(max(m[0][2] - m[0][0], m[0][3] - m[0][1]) + 2 * (OFF + 2) for m in marks))
@@ -70,7 +76,7 @@ cuts = [cut(m[0]) for m in marks]
 # The two sides are two bodies of one still: proved to differ before the sheet is written (the lead's rule of
 # Dec 3, 2026, 11:34 PM MT). The cuts are of one size, so they are compared whole, before a mark is laid;
 # a sheet of two equal sides is no proof and is not written.
-a, b2 = img.crop(cuts[0]), img.crop(cuts[1])
+a, b2 = imgs[0].crop(cuts[0]), imgs[1].crop(cuts[1])
 unlike = side * side - Image.merge('RGB', [c.point(lambda v: 255 if v else 0) for c in ImageChops.difference(a, b2).split()]).convert('L').point(lambda v: 255 if v else 0).histogram()[0]
 if unlike == 0:
     sys.stderr.write(f"tell: the two sides are the same pixels ({side} x {side} about each body): no sheet is written\n")
@@ -85,9 +91,10 @@ big = side * TIMES
 sheet = Image.new('RGB', (big * 2 + GAP, big + STRIP), (0, 0, 0))
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.load_default(size=20)
-for i, (c, b, (box, count), role) in enumerate(zip(cuts, bodies, marks, ['in its tell', 'walking'])):
+roles = [f"in its tell, tick {ticks[0]}", f"walking, tick {ticks[1]}"] if own_still else ['in its tell', 'walking']
+for i, (c, b, (box, count), role) in enumerate(zip(cuts, bodies, marks, roles)):
     ox = i * (big + GAP)
-    sheet.paste(img.crop(c).resize((big, big), Image.NEAREST), (ox, 0))
+    sheet.paste(imgs[i].crop(c).resize((big, big), Image.NEAREST), (ox, 0))
     # the hairline box, OFF pixels of the still outside the body's drawn pixels, held inside the cut
     x0 = max((box[0] - OFF - c[0]) * TIMES, 0)
     y0 = max((box[1] - OFF - c[1]) * TIMES, 0)
@@ -102,7 +109,10 @@ facts['drawn'] = {
     'walker': {'box': list(marks[1][0]), 'pixels': marks[1][1]},
     'cuts': [list(c) for c in cuts], 'side': side, 'unlike': unlike,
 }
-name = f"{out}/Dusk Knight - {what} in its tell beside one walking at 400 percent, seed {facts['seed']} tick {facts['tick']} - {sheet.width}x{sheet.height}.jpg"
+if own_still:
+    name = f"{out}/Dusk Knight - {what} in its tell beside itself walking at 400 percent, seed {facts['seed']} ticks {ticks[1]} and {ticks[0]} - {sheet.width}x{sheet.height}.jpg"
+else:
+    name = f"{out}/Dusk Knight - {what} in its tell beside one walking at 400 percent, seed {facts['seed']} tick {facts['tick']} - {sheet.width}x{sheet.height}.jpg"
 sheet.save(name, 'JPEG', quality=92)
 facts['sheet'] = name[name.index('pipeline/'):] if 'pipeline/' in name else name
 json.dump(facts, open(facts_path, 'w'), indent=2)
