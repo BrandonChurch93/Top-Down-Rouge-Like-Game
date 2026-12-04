@@ -57,6 +57,25 @@ function smashed(f: BossFixture): Vec {
   return tip;
 }
 
+/**
+ * The Smash ridden to the first tick of its recovery, the knight stepped off the tip for the tick the lines
+ * lock, where the card sends him (l.43 "ride inward into one of the eight safe wedges, at least 3.1 L from
+ * the stinger tip"): on the middle line of a wedge square to the line from the tip to the body,
+ * scorpion.spray_clear_from_L out. On the tip itself a later loop's fill leaves him no wedge in reach, and no
+ * line is told (the way-out check, below). Gives the tip.
+ */
+function sprayedAt(f: BossFixture): Vec {
+  const tip = smashed(f);
+  untilPhase(f, 'strike', 'smash');
+  until(f, () => own(f).until - f.state.clock.tick <= 1, 'the last tick of the Smash\'s strike');
+  const b = bossBody(f);
+  rideTo(f, at(tip, Math.atan2(b.pos.y - tip.y, b.pos.x - tip.x) + Math.PI / 2, f.data.number('scorpion.spray_clear_from_L')));
+  tick(f);
+  expect(own(f).phase).toBe('recovery');
+  expect(own(f).attack).toBe('smash');
+  return tip;
+}
+
 /** The lines on the field: the hazards this signature laid, spent or not. */
 function lines(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.attack === SIGN.name);
@@ -175,8 +194,7 @@ describe('Venom Spray: the eight lines (LA4-scorched-wastes.md l.41, l.42)', () 
     const f = scorpion();
     const n = f.data.number;
     const sprayed = (extra: number): void => {
-      smashed(f);
-      untilPhase(f, 'recovery', 'smash');
+      sprayedAt(f);
       const laid = lines(f).filter((h) => h.phase === 'tell');
       expect(laid.length).toBe(n('scorpion.spray_lines'));
       const shapes = laid.map((h) => ({ ...h.shape }));
@@ -217,8 +235,7 @@ describe('Venom Spray: the eight lines (LA4-scorched-wastes.md l.41, l.42)', () 
     const g = scorpion();
     for (const x of [f, g]) {
       if (x === f) nextLoop(x);
-      smashed(x);
-      untilPhase(x, 'recovery', 'smash');
+      sprayedAt(x);
       expect(lines(x).some((h) => h.phase === 'tell')).toBe(true);
     }
     boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
@@ -325,8 +342,7 @@ describe('Venom Spray: the Stinger-Wrench opening (l.43)', () => {
     expect(moments(f, spit, wrench)).toEqual([{ moment: wrench, tick: earned }, { moment: spit, tick: fires }]);
     // The second loop's spray, the rider far from the flank: its spit on its own tick, and no wrench.
     nextLoop(f);
-    const again = smashed(f);
-    untilPhase(f, 'recovery', 'smash');
+    const again = sprayedAt(f);
     const b = bossBody(f);
     rideTo(f, at(b.pos, Math.atan2(b.pos.y - again.y, b.pos.x - again.x), b.radius + f.data.number('scorpion.spray_flank_within_L') + NEAR));
     const next = lines(f).filter((h) => h.phase === 'tell')[0]!.liveAt;
@@ -340,10 +356,10 @@ describe('Venom Spray: the Stinger-Wrench opening (l.43)', () => {
     const f = scorpion();
     // The second loop: the plain fill and the fire end inside card B2's recovery.
     nextLoop(f);
-    const tip = smashed(f);
-    untilPhase(f, 'recovery', 'smash');
+    const tip = sprayedAt(f);
     const from = f.state.clock.tick;
     const laid = lines(f).filter((h) => h.phase === 'tell');
+    expect(laid).toHaveLength(f.data.number('scorpion.spray_lines'));
     until(f, () => laid.every((h) => h.phase === 'live'), 'the lines fire');
     expect(own(f).phase).toBe('recovery');
     rideTo(f, closeBy(f, tip));
@@ -353,10 +369,10 @@ describe('Venom Spray: the Stinger-Wrench opening (l.43)', () => {
 
     const g = scorpion();
     nextLoop(g);
-    const tipG = smashed(g);
-    untilPhase(g, 'recovery', 'smash');
+    const tipG = sprayedAt(g);
     const plain = g.state.clock.tick + g.ctx.ticks(planNumber('breaker.smash.recovery_s'));
     const laidG = lines(g).filter((h) => h.phase === 'tell');
+    expect(laidG).toHaveLength(g.data.number('scorpion.spray_lines'));
     until(g, () => laidG.every((h) => h.phase === 'spent'), 'the lines are spent');
     if (own(g).phase === 'recovery') {
       rideTo(g, closeBy(g, tipG));

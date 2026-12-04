@@ -1967,7 +1967,7 @@ function leeOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Kit, 
   const solids: readonly Solid[] = [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }];
   const reaches = (to: Vec, near: number): boolean =>
     ridesTo(solids, ring, rider, to, body, near, stride, Math.floor(reachOf(kit, tellS) / stride));
-  const got = shelter(state, ctx, fight, boss, nowOf(state, ctx, own), reaches);
+  const got = shelter(state, ctx, fight, boss, nowOf(state, ctx, fight, own), reaches);
   return got === null ? null : { dir: got.dir, halfL: got.halfL, fromL: got.fromL };
 }
 
@@ -1995,7 +1995,7 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
   own.phase = 'tell';
   own.until = liveAt;
   own.longer = 0;
-  if (own.kind === 'breaker') signOf(state)?.seams.locked?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
+  if (own.kind === 'breaker') signOf(state)?.seams.locked?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), hazard);
 }
 
 /**
@@ -2466,12 +2466,14 @@ function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature
 }
 
 /** What the frame tells a signature of the moment it asks at (breaker.ts, BreakerNow). */
-function nowOf(state: State, ctx: Ctx, own: BossOwn): BreakerNow {
+function nowOf(state: State, ctx: Ctx, fight: BossFight, own: BossOwn): BreakerNow {
   return {
     attack: own.attack,
     place: own.step,
     extraTellS: own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0,
     raw: (cls) => rawOf(state, ctx, cls),
+    // The check alone: what the kit's own last check found (own.way) is left as it stands.
+    wayOut: (rider, tellS, marks) => wayOutOf(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks)) !== null,
   };
 }
 
@@ -2483,7 +2485,7 @@ function nowOf(state: State, ctx: Ctx, own: BossOwn): BreakerNow {
 function recovers(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const own = bossOwn(fight);
   if (own.attack === '') return;
-  const got = signOf(state)?.seams.recovering?.(state, ctx, fight, boss, nowOf(state, ctx, own)) ?? null;
+  const got = signOf(state)?.seams.recovering?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own)) ?? null;
   if (got === null) return;
   const more = ctx.ticks(got.totalS) - ctx.ticks(attackOf(kitFor(state, ctx), own.attack).recoveryS) - own.longer;
   if (more <= 0) return;
@@ -2499,7 +2501,7 @@ function recovers(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 function signBeat(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
   const sign = signOf(state);
-  const got = sign?.seams.after?.(state, ctx, fight, boss, nowOf(state, ctx, own)) ?? null;
+  const got = sign?.seams.after?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own)) ?? null;
   if (sign === null || got === null) return false;
   own.sign = sign.name;
   own.phase = 'sign';
@@ -2533,7 +2535,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // "the Quake Stomp band travels" (game-plan/sound/cues.tsv, B440, the family ground_rumble): the tick
       // the band goes live and starts outward. Said for the bodies whose cue is keyed to it (beats.ts).
       if (own.attack === 'quake') sayMoment(ctx, boss, 'B440');
-      if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, own), hazard);
+      if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), hazard);
       return;
     }
     case 'strike': {
@@ -2554,7 +2556,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         // the Sentinel's hedge creak, B553 the Colossus's bell on the pilings, B454 the family wall_crack):
         // the Wall Stun's first tick. Each is said for the body whose cue is keyed to it (beats.ts).
         sayMoment(ctx, boss, 'B507', 'B083', 'B553', 'B454');
-        if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'wallStun');
+        if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), 'wallStun');
         return;
       }
       // The first run of a Twin Charge stopped short of the wall: the second lane appears at once (l.292).
@@ -2601,7 +2603,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.phase = 'recovery';
       own.until = tick + ctx.ticks(card.recoveryS);
       if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
-      if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'recovery');
+      if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), 'recovery');
       return;
     }
     case 'slam': {
