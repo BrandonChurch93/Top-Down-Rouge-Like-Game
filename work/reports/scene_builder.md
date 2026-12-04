@@ -3,6 +3,181 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 45c: the solid gives way over its foot, the sheet (written Dec 4, 3:31 PM MT by my clock)
+
+ORDERED: the lead, 2:18 PM ("SCENE 45b, a1ef8d8d ... does NOT ride as it stands ... ONE SHEET AGAIN before it
+rides"), outcomes (1) to (6); 2:47 PM, "45c: go on". "No whole run before the sheet; the whole run with the
+hand-in after my word."
+
+THE BRANCH: agent/scene-45c, a7bd0f99d8d145ced3a70e32692e22ed2f536040 (`git rev-parse HEAD`, read back with `git ls-remote`). Five commits on
+a1ef8d8d (45b): 4a9d991b (the ruling), 65c8f431 (a turned picture), 92efb736 (a painted shadow), 09b566e6 (what
+stands of a solid), a7bd0f99 (a column that is all foot). Files: src/scenes/level/ and
+tests/scenes/level/ alone. MANIFEST not moved. NOT A HAND-IN: no whole run, and trial/t41 is not merged into it.
+
+### What is built, by the ruling's numbers
+- (1) THE FOOT IS NEVER THINNED. The foot is the part of a solid's picture under the top of its own ground shape,
+  column by column (give-way.ts, `footTop`: exact for a circle and for a capsule). What gives way is the part of
+  the picture over that line. Where the two meet: a ramp of 3 steps, each a quarter of the radius high (PICK).
+  No painter was asked and no word of the contract.
+- (2) A LONG SOLID IN PARTS: its picture is cut in columns as wide as its radius (PICK), in the picture's own
+  frame (a wall's picture is turned as its spine runs, so the frame is turned with it). Each column gives way by
+  what lies behind that column, with 2 columns of ramp at each end of a stretch (PICK). STATED: the lead's "the
+  sink draws a part of a picture already" was not so; the scene's own sink got one word, `PictureSink.part` (a
+  window of a picture), in table.ts and view.ts. It is no word of src/contracts and no painter changes.
+- (3) (b) BY ITS LETTER: a living body gives the solid way only when its picture's box lies between the solid's
+  two sides and under its top in every column it reaches into. A body half behind a pillar leaves it whole.
+- (4) THE FADE: 0.15 s (`mark_preview_close_s`, PICK of the setting) = 9 ticks in and 9 out, counted in ticks
+  and laid between two ticks by the picture's share, so every picture rate and a replay draw the same. The same
+  under Reduce Motion.
+- (5) THE SHARE over the foot: 0.40 (`effect_in_mark_alpha`) for (a) and (b). For (c) the knight lies over the
+  foot and under the part over the foot, which is laid right after him; its share is 0.40 in the code until the
+  lead picks (PICK, kinds.ts `solidOverKnightShare`); the sheet shows 0.40 and 0.25 side by side.
+- (e) stands as built in 45b.
+- Two things the real pictures asked for: (i) the floors' solids lay a PAINTED SHADOW as a picture first; it is
+  never cut and never thinned (PICK: the last picture a solid's painter lays is the solid, the ones before it lie
+  flat). (ii) A solid, or a column of one, whose picture stands no higher than its foot gives way to nothing.
+- NOT IN IT: the map's edge walls and gates (classes `wall`, `gate`: R116, the round after).
+
+### The sheets (four, a window each; attached to the mail from out/work/scene/s45c/, copies under work/reports/scene_builder/s45c/)
+MEASURED, `node out/work/scene/s45c/measure.mjs` (the dev page, level LA1.1's painted solids, software drawing) then
+`python3 sheet.py FACTS.json FACTS.json RIDES.json`: the script reads every still by its sha256, counts the pixels
+that differ in each pair of cells and stops where a pair shown as two states does not differ by more than 16 of
+255 in any pixel, or where a frame of the strip is the same as the frame before it. It did not stop.
+
+| window | sheet (sha256 of the file in its place) | bytes |
+|---|---|---|
+| wide 1920x1080 | `575c098b9cb7898b02d1e5258b9c6eb265f3f4fd14c12c5a8766a4b727e626d0` | 2,662,522 |
+| ipad 2048x1536 | `392d7adfa6522ff410b877ce08a2873c775d18fceff0db0543fd4454771636c3` | 2,763,303 |
+| phoneUpright 1179x2556 | `128a14a3425122874ff615e747f2d2bd143233d6db56ad2b74b4512d4021727f` | 2,702,661 |
+| phoneSideways 2556x1179 | `c951f2eff722e78448b51656229d2ea79579ab282a6015000c2f18447c0d4c42` | 2,631,624 |
+
+The pairs, R93 against 45c, pixels of the cell that differ / of them by more than 16 of 255:
+
+| cell | wide | ipad | phoneUpright | phoneSideways |
+|---|---|---|---|---|
+| (a) a danger mark behind the pillar | 5,062 / 1,315 | 6,026 / 1,991 | 7,528 / 1,912 | 3,648 / 1,956 |
+| (b) a body behind the stone, inside its width | 7,913 / 2,202 | 9,164 / 3,175 | 9,745 / 3,209 | 9,362 / 3,248 |
+| (b) a body half behind the pillar | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| (c) the knight behind the stone, 0.40 | 7,914 / 2,418 | 9,167 / 3,481 | 9,738 / 3,553 | 9,367 / 3,683 |
+| (c) the knight behind the stone, 0.25 | 7,904 / 2,402 | 9,164 / 3,490 | 9,737 / 3,517 | 9,365 / 3,662 |
+| (e) a body that died before the stone | 4,062 / 3,549 | 6,185 / 5,392 | 5,878 / 5,200 | 5,908 / 5,151 |
+| (2) the long wall, level, a mark behind its right end | 9,392 / 103 | 14,431 / 172 | 15,033 / 251 | 14,707 / 322 |
+| (2) a long wall askew, a mark behind its right half | 13,401 / 471 | 20,165 / 751 | 18,180 / 598 | 24,157 / 563 |
+| the knight at 0.40 against 0.25 (at the sheet's size) | 12,964 | 19,096 | 18,720 | 18,916 |
+| the strip: frames, the fewest pixels a frame differs from the one before | 27, 900 | 27, 1,353 | 27, 1,325 | 27, 1,305 |
+
+### (6) The cost of a picture at each window's cap (MEASURED, the same run; software drawing, a shared machine,
+two niced rides beside it: the times are for comparing R93 with 45c in one run, not for a frame budget)
+
+| window, bodies | solids | R93: draw calls, parts, draw() ms | 45c: giving way (columns), draw calls, parts, draw() ms | 45b (its file written 1:37 PM): seen through, draw calls, parts, draw() ms |
+|---|---|---|---|---|
+| wide, 450 | 0 | 49, 3548, 1.816 | 0 (0), 49, 3548, 1.7706 | 0, 49, 3548, 2.0305 |
+| wide, 450 | 3 | 49, 3554, 1.7712 | 1 (1), 49, 3558, 1.7914 | 3, 49, 3554, 1.8826 |
+| wide, 450 | 8 | 49, 3564, 1.7901 | 3 (7), 49, 3592, 1.7939 | 8, 49, 3564, 1.9981 |
+| ipad, 300 | 0 | 49, 2638, 1.42 | 0 (0), 49, 2638, 1.2764 | 0, 49, 2638, 1.3724 |
+| ipad, 300 | 3 | 49, 2644, 1.3367 | 1 (1), 49, 2648, 1.4258 | 3, 49, 2644, 1.5152 |
+| ipad, 300 | 8 | 49, 2654, 1.3774 | 5 (9), 49, 2688, 1.4303 | 8, 49, 2654, 1.4433 |
+| phoneUpright, 220 | 0 | 49, 2187, 1.2299 | 0 (0), 49, 2187, 1.0389 | 0, 49, 2187, 1.1331 |
+| phoneUpright, 220 | 3 | 49, 2193, 1.0737 | 0 (0), 49, 2193, 1.2192 | 2, 49, 2193, 1.2427 |
+| phoneUpright, 220 | 8 | 49, 2203, 1.1597 | 3 (7), 49, 2229, 1.43 | 7, 49, 2203, 1.1863 |
+| phoneSideways, 220 | 0 | 49, 2194, 1.1835 | 0 (0), 49, 2194, 1.0683 | 0, 49, 2194, 1.1067 |
+| phoneSideways, 220 | 3 | 49, 2200, 1.1901 | 1 (1), 49, 2204, 1.0222 | 3, 49, 2200, 1.1486 |
+| phoneSideways, 220 | 8 | 49, 2210, 1.0228 | 3 (7), 49, 2238, 0.9897 | 8, 49, 2210, 1.2486 |
+
+The solids of a cap row: 0, then the open field's share in view rounded up (3), then `courtyard_pillar_count` (8),
+laid by the page among the bodies of the cap. Draw calls: the same with and without (the cut parts batch with the
+rest). Parts: a column that gives way adds its pieces (the most here: 34 parts more, of thousands).
+
+### (6) The rides (MEASURED: `out/work/scene/s45c/rides/run.sh LEVEL WINDOW`, a scratch vitest file, node)
+The real loop (bots/levels-ride.ts, `levelRide`, the kept-alive test rider, the app's window rule, seed 0), the real
+solids' painters (the packs of public/assets/common and la1 held, `registerSolids`). At every tick of the rules the
+same state is shown to 45c's model and to a copy of a1ef8d8d's (45b); counted: the solids not laid whole at that tick.
+
+| level | window (cap row) | ticks | solids of the rules at the first tick | 45b: mean, most, share of ticks with any | 45c: mean, most, share of ticks with any | by class, 45b / 45c (solid-ticks) |
+|---|---|---|---|---|---|---|
+| Walled Courtyard LA1.3 | ipad (ipad) | 39,932 | gate 4, pillar 8, wall 8 | 0.138, 2, 13.3% | 0.050, 1, 5.0% | pillar 5527 / pillar 2008 |
+| Walled Courtyard LA1.3 | phoneSideways (phone) | 40,295 | gate 3, pillar 8, wall 6 | 0.149, 2, 14.2% | 0.075, 2, 7.4% | pillar 5987 / pillar 3041 |
+| Walled Courtyard LA1.3 | phoneUpright (phone) | 41,077 | gate 4, pillar 8, wall 8 | 0.101, 2, 10.0% | 0.035, 1, 3.5% | pillar 4169 / pillar 1446 |
+| Walled Courtyard LA1.3 | wide (computer) | 40,417 | gate 4, pillar 8, wall 8 | 0.142, 2, 13.9% | 0.069, 1, 6.9% | pillar 5728 / pillar 2777 |
+| Bridge LA1.5 | ipad (ipad) | 40,717 | gate 5, long 1, medium 2, small 2, wall 5 | 0.070, 2, 6.9% | 0.029, 1, 2.9% | medium 325, small 2506 / small 1193 |
+| Bridge LA1.5 | phoneSideways (phone) | 40,702 | gate 5, long 1, medium 2, small 2, wall 7 | 0.052, 2, 4.8% | 0.021, 1, 2.1% | long 448, medium 829, small 823 / long 234, small 604 |
+| Bridge LA1.5 | phoneUpright (phone) | 40,708 | gate 3, long 1, medium 2, small 2, wall 5 | 0.032, 1, 3.2% | 0.007, 1, 0.7% | medium 582, small 734 / small 277 |
+| Bridge LA1.5 | wide (computer) | 40,841 | gate 5, long 1, medium 2, small 2, wall 5 | 0.078, 2, 7.8% | 0.022, 1, 2.2% | long 1078, medium 238, small 1885 / long 86, small 799 |
+
+Every ride ended `clear`, none threw. The most bodies alive in a ride: 124, 126, 128, 130, 131, 138 (the rider kills fast; the cap itself is the page's measure above).
+
+### What I see in the four sheets (SEEN, each sheet opened and read in crops; the faults first)
+- FAULT, the walls hardly give way at all. The real long wall's picture stands 0.17 L over the top of its ground
+  shape (radius 0.5 L), level or askew: it is nearly all foot. By ruling (1) only its topmost stones thin; a
+  mark's edge behind it stays hidden under the foot. The lead's test ("the corner of the mark shows through, the
+  rest of the wall stands whole") holds only in that thin top line; to the eye the wall stands whole in every
+  window. The Medium stone is all foot (its picture's top is under its ground shape's top): it never gives way.
+- FAULT, (b) is judged on boxes. The body's picture is taken as a box as wide as it is high, the solid as its
+  ground shape raised by its picture's height. The pillar's shaft is narrower than its block foot, so in the
+  strip the body is called hidden (ticks 3, 4, 13, 14) while a strip of it still shows beside the shaft. The
+  scene has no outline of a picture to judge by (NEED below).
+- FAULT, (b) behind the real stone and pillar is rare by the rules: straight behind a Small stone or a pillar
+  the nearest lawful place leaves a Fodder body's head over the top, so the solid stands whole (the cell "(b)
+  a body half behind the pillar": THE SAME, 0 pixels). The cell that gives way has the body 0.18 L aside of
+  the stone's middle, where its box clears the top by a hair.
+- FAULT, a cut picture is not the whole picture to the last bit: where a solid gives way, most of the pixels that
+  differ over its FOOT differ by 1 to 16 of 255 (the table's first number against its second). I see no seam and
+  no change at 2 times the size; the cause is UNKNOWN (not run down).
+- (a) the pillar: the part over the block foot is thinned, the mark's ring reads through it; the foot stands
+  whole; the three steps read as a soft edge, no hard line.
+- (b) the stone: R93 hides the body whole (nothing of it is seen); 45c thins the stone's upper part and the body
+  reads through it, the stone's lower half and its flowers whole.
+- (c) the knight: R93 lays him over the stone, he reads as standing on it. 45c: the stone's foot is whole under
+  his horse's legs and the stone's upper part lies over the legs, faint at 0.40 and fainter at 0.25. At 0.25 the
+  stone's top is hard to make out against the horse; at 0.40 it reads as a stone he is behind.
+- (e) the Elite that died before the stone: R93 laid the stone's foot and rubble over its head and shoulders;
+  45c lays the body over the stone, whole.
+- The strip: the pillar's upper part goes in 9 even steps from tick 3 to tick 11 (thinnest from 11 to 14) and
+  comes back in 9 from tick 15 to tick 23 (whole again at 23). MEASURED on the wide strip's stills: the mean
+  difference of a patch of the pillar's top from the last frame falls 15.82, 14.06, 12.31, 10.55, 8.79, 7.06,
+  5.38, 3.62, 1.90, 0 over ticks 14 to 23. I see no jump between two frames; the block foot never changes.
+- One page error in the log, at the first window's load only: "Failed to load resource: 404". Playwright's
+  response and requestfailed hooks on the context did not name it; which resource is UNKNOWN (a browser's own
+  favicon request behaves so; STATED, not proved). 45b's log was not kept to compare.
+
+### NEEDS (no word of the contract gives the scene these; nothing was guessed from the bag)
+- A picture's OUTLINE (or the top of what stands, column by column): the scene measures a picture's box alone.
+  With it (b) could be judged on what is seen, and the foot of a wall could be the wall's painted foot rather
+  than the ground shape. For the walls the floors' builder cuts wall from foot (R116); the same cut for the
+  open field's `long` would answer the first fault.
+- A word that tells a picture that LIES FLAT (a painted shadow) from one that STANDS. PICK meanwhile: the last
+  picture a solid's painter lays is the solid.
+
+### PICKS
+MEASURED: `node tools/picks.mjs`, then `rg -c '^- \`(src|tests)/scenes/level' work/PICKS.md`: 126 lines (121 at 45b);
+work/PICKS.md checked out again after the count, not in any commit.
+New readings with 45c. Marked `PICK` in the code, each with its reason and how to undo it: the columns' width
+(the solid's radius); the fade's length (`mark_preview_close_s`, 0.15 s); the knight's share (0.40 until the lead
+picks); a body's picture box (as wide as high); (b) on boxes; (a) on a column's box; the knight's box (the mount's
+half length, the rider's radius); the last picture is the solid; the solid is its ground shape raised by its
+picture's height. NOT marked `PICK`, written in give-way.ts as the scene's own drawing fineness from the ruling's
+own words ("two or three steps", "a step or two"): the ramp over the foot (3 steps, a quarter radius each) and
+the ramp at a stretch's ends (2 columns). Say so if they are to be marked.
+
+### NOT DONE
+- No whole run (by the order). MEASURED on a7bd0f99 with the dev door out (`git status --short` empty): `npx tsc --noEmit`
+  exit 0; `nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts`: 78 files passed of 78, 469 tests
+  passed, 0 failed, 0 skipped (run beside the sheet's script, light work). No `npm test`, no `npm run build`.
+- trial/t41 (19c2c122) is not merged into the branch; the hand-in sha will hold it by a merge, with its whole run.
+- The map's edge walls and gates do not give way (R116, the round after).
+- The cause of the cut picture's faint difference, and the name of the 404.
+- The held work stands held: R116, the flash at the draw, the status item, `mutation_steel` under the knight and
+  R114's capsule, `hitFlashMostPerS`, R113, R95, R98, R100, R88.
+
+### QUESTIONS, each with my pick
+- Q1 the knight's share over him, 0.40 or 0.25 (the sheet's two cells). MY PICK: 0.40; at 0.25 the stone's top
+  is lost against the horse and he reads again as standing on it.
+- Q2 the walls: by ruling (1) as built they stand whole but for a line of stones. MY PICK: leave them so this
+  round (a low wall hides 0.17 L of ground behind it, less than a Fodder body's height), and take the wall's
+  foot from the floors' cut when R116 gives it.
+- Q3 (b) on boxes: MY PICK: keep it as built until a picture's outline can be had; it errs toward giving way
+  a few ticks early beside a narrow shaft, never toward hiding a body.
+
 ## SCENE 45b: the solid gives way (BUILD-57, point 9), the sheet first (written Dec 4, 1:40 PM MT by my clock)
 
 ORDERED: the lead, 12:17 PM (BUILD-57, point 9 (a) to (e), (g)) and 12:20 PM: SCENE 45 and R93 come back "ON ONE
