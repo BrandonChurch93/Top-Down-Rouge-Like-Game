@@ -2,6 +2,49 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## A RED OF MINE CURED: THE PANE THAT GROWS WITH ITS PANEL, IN own-words (Dec 3, 2026, 5:52 PM MT)
+
+Commit 3a7403536 on df0182a0f: tests/ui/own-words.test.ts alone, no line of the binder (the lead, 5:46 PM MT).
+
+- THE RED (found by the sheets' painter, measured by the lead in t35's own tree and by the kit's painter): on a
+  register whose row names the band as drawn (KIT 13, in WORLD 13 rev 2 06ba4ccb), tests/ui/own-words.test.ts
+  1 failed, 46 passed: "the Bestiary's entry in ipad ... the pane keeps its box", enemy_la1_brigand_quarrelmaster
+  ipad 1, the pane [653, 282, 347, 446] where the file has [658, 282, 342, 446].
+- THE CAUSE: THE PANEL GROWS (the lead's ruling of 3:44 PM MT (b), built at 92ae85d98) meeting my own test's older
+  line that every pane keeps its composed box. I mended codex_bestiary.test.ts for both states then and missed
+  this walk. MY FAULT, and why my whole run did not show it: it ran on main's register, which names no band; I
+  held the grown state only by a fixture in the Bestiary's own test. NOT box.block: MEASURED on a scratch with the
+  7 rows whose band is not read off a picture stripped of `band_pt` (what KIT 14 was to be), the same red; the
+  entry's panel wears panel.frame, band 13.92 13.92 14.21 13.63.
+- THE CURE: in a place of codex_owed.json `codex_bestiary_reached` (the three iPad places of BRIGAND QUARRELMASTER)
+  a pane keeps its far edge, its top and its height and is no narrower; everywhere else it keeps its box.
+- 1. WHERE THE EXACT BOX IS HELD (the lead: 'no narrower' alone would pass any growth):
+  tests/ui/binders/codex_bestiary.test.ts, "THE PANEL GROWS: on a register whose row names the band as drawn...":
+  l.378 the panel is wider by exactly twice what a side lacks (the lack from the register's band by `frameIn`, the
+  file's pad and the word's measure; nothing typed); l.381 the pane's far edge is the file's; l.382 its near edge
+  moved by exactly as much; l.404 the whole page equals the committed lay (so the pane's top and height). It runs
+  on the committed register with the fixture's row laid over it, and where the committed register names the band
+  (l.345 to l.348) the two must agree to a tenth.
+- 2. RED CONTROLS, MEASURED on a scratch never pushed (3a7403536's tests, WORLD 13 rev 2's kit laid over):
+  - the panel does not grow (the binder's call of `reachHead` without `towardGrid`): codex_bestiary.test.ts 2
+    failed: "OWED..." (the list of places that reached: [] where the list names 3) and "THE PANEL GROWS..."
+    (the head 286 wide, not wider than the 286 composed).
+  - the panel grows by a half unit more a side (own-words.ts l.338): codex_bestiary.test.ts "THE PANEL GROWS..."
+    l.378 "expected 6 to be 5", and own-words.test.ts "where the padding left would pass the bound the panel
+    grows by what lacks on both sides...".
+- 3. THE TWO REGISTERS AFTER THE COMMIT, MEASURED:
+  - main's register (no band), my clone on 3a7403536, the quick list 5:48:06 to 5:50:54 PM MT, niced: tsc
+    --noEmit no output; 147 files passed, 0 failed; 1,659 tests: 1,657 passed, 0 failed, 2 skipped (in it
+    own-words 47 of 47, codex_bestiary 33 of 33); build 0 (3,338 files, 93,666,185 bytes); hostcheck PASS.
+  - WORLD 13 rev 2's kit (public/assets/ui/kit of 06ba4ccb laid over 3a7403536 on a scratch never pushed), 5:51
+    PM MT: own-words 47 of 47, codex_bestiary 33 of 33, 0 failed. PRINTED there, on the kit's own row: panel 326
+    to 331, the padding left 16.5, the ink 2.35 clear of the band, the gap to the grid 14 to 9.
+  - Before the commit, the same scratch with the mended test on df0182a0f, the whole quick list, 5:37:29 to
+    5:40:17 PM MT: 147 files passed, 0 failed; 1,657 passed, 2 skipped.
+  - NOT RUN: a whole `npm test` on 3a7403536 (one test file over df0182a0f, whose code is 72a60d68e's and main's).
+- STILL TRUE AND NOT CURED HERE: the gap between the grown pane and the grid's panel on the iPad is 9 where the
+  file has 14 (the PICK of 92ae85d98: `S.pad_s` or more); Brandon has not seen the grown panel.
+
 ## MAIN fc03d98d (T34 LANDED) AND THE SCREENS' REV B 0d2ba88c MERGED; O769 ANSWERED (Dec 3, 2026, 5:24 PM MT)
 
 No file of mine changed, so no rev is mailed (the lead, 7:30 AM MT). Merges 216486871 (origin/main fc03d98d, no
