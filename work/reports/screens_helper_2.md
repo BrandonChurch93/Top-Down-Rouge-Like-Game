@@ -6,6 +6,31 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### The look goes on (Dec 4, 2026, 4:23 PM MT): Text 150%, the Loadout and the Outfitter live; no new rev, a379c83e stands as handed
+
+No file of the game or of a test changed after a379c83e; this section alone is added. All of it MEASURED by
+looking at stills of the build of 01b6161c with the packs, bound live from a fresh save, made by a scratch walk
+outside the repo (presses of the controls by id; nothing committed), after the whole run had ended.
+
+- **The UNKNOWN of MEDALLION 1 is read: no fault.** Composing the 24 carried Loadout files: in each of the 13
+  that tell fewer than four starter tiles' pictures, the pickers are a list that scrolls and the starter tiles
+  lie below its window (`unseen`, cut by it); they are reached by moving the list. The 11 others hold them in
+  sight.
+- **Text 150%, the four windows:** Main with each lock tip, the World Map, the Land view, the Loadout, the Buy
+  prompt over it, Upgrades (a rank and Revive), the Store (weapons with the medallion filled, armour, dyes),
+  Settings (sound, display, controls). No word cut, no control under another, nothing of mine a player would
+  call broken. Lists that do not fit scroll with their thumb shown (Upgrades' rows, Revive's words on the
+  sideways phone, Settings' rows).
+- **Upgrades, computer 150%:** the row MIGHT lies on one line (name, price, squares above the price) and the
+  rows under it on two. STATED by the planning's own file `refund_none_computer_t150.json` (the same row, the
+  same boxes): the composer keeps a row on one line where its name and its value fit. As composed; not mine to
+  change.
+- **Loadout and Outfitter, 100%, the four windows:** as composed; the rider, the mounts and the looks are
+  stand-ins (art owed), the four starter weapons show their pictures, a starter not owned opens the Buy prompt
+  with the weapon's picture in it.
+- **Not looked at:** Text 125% live; a save with gold, bought things, a found weapon or an earned door (the
+  walk is a fresh save's).
+
 ### MEDALLION 1 (Dec 4, 2026, 4:16 PM MT): the Store's medallion and the Buy prompt's thing were empty; O469's condition held by a test
 
 For the round after t41 (the lead's mails of 2:39, 2:56, 3:20 and 3:27 PM MT). The code is
