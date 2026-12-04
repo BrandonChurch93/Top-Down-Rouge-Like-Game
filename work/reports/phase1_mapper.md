@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 94, PUSHED, not handed in: a fetch at 2:04 PM, read for the heads alone; the second pass's branch trial/t40 (Dec 4, 2026, 2:13 PM MT)
+
+- `agent/phase2-map` 64c4966b93960b5e49e54ff23ebce66e7d2b97e2 (OWED rev 94, written 2:09 PM MT, one commit over rev 93 6589f4cd502e53510c923cc1f51398d3eb33c5ec). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:13 PM MT).
+- COUNTS (MEASURED by the script that writes the file): 815 open rows of 1,233 ids; 0 new; 0 closed; 31 rows of rev 93 changed; 0 rows under another wait than in rev 93.
+- BY WAIT (MEASURED, the same script): the lead 333, nothing 222, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- THE FETCH (2:04 PM MT, MEASURED): main 204ce03a still; 44 agent heads moved since the fetch of 12:42 PM, two mine, 16 new branches; each of the other 42 is named in a row by its subject and two measures of ancestry. 25 reports of other owners moved and none is read yet.
+- `trial/t40` fe8a4e1b is on origin (O1201): main 204ce03a, then the merge of the mended bar-view test eeb09f67, then the merge of the nine rides made anew 870ecae1 (MEASURED by its parents and by ancestry); it holds `trial/t39` 0592589f. Whether the second pass is ended is in no line I hold.
+- THE DISK (MEASURED by `df`): 4.6G free before the fetch and after it. No new clone, no archive, no new worktree.
+- NOT DONE: the 25 reports of this fetch (the hand-ins' hour, 2:15 PM, is after it); the lead's mails 32 to 42 line by line; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone).
+
 ## OWED rev 93, PUSHED, not handed in: Q2's hand-in read whole; the lead's mails 32 to 43 to the manager read by their revs (Dec 4, 2026, 2:03 PM MT)
 
 - `agent/phase2-map` 6589f4cd502e53510c923cc1f51398d3eb33c5ec (OWED rev 93, written 1:59 PM MT, one commit over rev 92 ba9d9aec02bad6a9222c56723cfb7f4d5331cbc9). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:03 PM MT). No fetch since rev 84's.
