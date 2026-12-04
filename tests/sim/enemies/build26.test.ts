@@ -277,12 +277,15 @@ describe('BUILD-26 point 3: a body that is no elite is planted in its tell, and 
     expect(travelled).toBeGreaterThan(1);
   });
 
-  it('a cone\'s strike of a body that is no elite stands and still takes its push (the PICK of index.ts, planted)', () => {
+  // The pick that stood here (a cone's strike took its push) was refused by the manager's BUILD-31, item 7 (f),
+  // Dec 3, 2026, 12:23 PM MT: the strike is planted as well. Played whole in build31.test.ts.
+  it('a cone\'s strike of a body that is no elite stands and takes no push (BUILD-31 item 7 (f))', () => {
     const bed = makeBed();
     const { state } = bed;
     const e = stand(bed, BOAR, 'regular', { x: state.rider.pos.x + nearOf(cardOf('Hook')), y: state.rider.pos.y });
-    expect(until(bed, e, 'strike')).toBe(true);
     expect(shareOf(bed, e)).toBe(1);
+    expect(until(bed, e, 'strike')).toBe(true);
+    expect(shareOf(bed, e)).toBe(0);
   });
 
   it('a hand\'s card: the Ram in its tell and its travel, a Skirmisher\'s shot, the Shell Snap and the Back Kick in the tell', () => {
