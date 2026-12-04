@@ -3,7 +3,7 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
-## KIT 25 HANDED IN (266cc8a1); KIT 24's final for the larger trial (ee8300c5) (10:04 to 11:12 AM MT, Dec 4, 2026; written 11:13 AM MT)
+## KIT 25 HANDED IN (266cc8a1); KIT 24's final for the larger trial (ee8300c5) (10:04 to 11:12 AM MT, Dec 4, 2026; written 11:12 AM MT)
 
 - THE GATES LANDED (the lead's mail of 10:30 AM MT): main = c4e49921. MEASURED: the landing moved 0 files under assets-src/ui-kit, pipeline/art, tests/world/kit, public/assets/ui, src/ui, src/data/ui, tools, ASSETS.md and package.json (git diff 5a9039bf..c4e49921 on those paths).
 - KIT 24's FINAL for the larger trial: ee8300c5c67a29ec9e1d2873546889205a3e1751 = 6c74ca18 merged with main c4e49921 in a clean worktree (no conflict; KIT 25 not in it). MEASURED on it, node_modules a real copy, alone (10:37 to 10:39 AM MT): npm run art 0; kit 203 parts on 197 pictures, 202 files, 28,030,910 bytes; quick list 19 of 19 files, 211 passed, 0 failed, 1 expected fail (27.50 s); tsc 0; marks PASS 402 of 402. NOT RUN on it: whole npm test, build (not asked of the kit by that mail). It moves no stored ride (61 paths differ from main, none under src/, bots/ or replays/). Mailed to the lead as the final at 10:40 AM MT. Q1's word of 10:39 AM MT: KIT 24 is packed in WORLD 22 (821aa678), 28,030,756 bytes on its tree (154 under mine: asked_by on its layouts).
