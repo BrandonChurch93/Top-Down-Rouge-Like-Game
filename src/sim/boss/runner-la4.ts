@@ -220,16 +220,18 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        * counted inside; a rider already there when it brakes collapses it at once (l.188 "the instant it
        * brakes").
        */
+      /**
+       * "the Strider gets under: the 1.5 s dive with its moving sand ridge, up to the breach"
+       * (game-plan/sound/cues.tsv l.958, B656): said on the tick the dive is laid, which is the tick it goes
+       * under (beat.ts, BeatSeams.beatLaid: a dive the role refuses for want of a way out is not laid and
+       * says nothing).
+       */
+      beatLaid(_state, ctx, _fight, body, now) {
+        if (now.name === SAND_PLUNGE_BREACH) sayMoment(ctx, body, 'B656');
+      },
+
       beatTick(state, ctx, fight, body, now) {
         if (now.name === SAND_PLUNGE_BREACH) {
-          // "the Strider gets under: the 1.5 s dive with its moving sand ridge, up to the breach"
-          // (game-plan/sound/cues.tsv l.958, B656).
-          // PICK (cues.tsv l.958 names the going under; the role may refuse a dive that has no way out,
-          // beat.ts `fits`, and tells no signature that a beat was laid; it steps a beat from the tick
-          // after): said on the dive's first stepped
-          // tick, one sim tick after it went under. To undo: a word of the role's on the tick a beat is
-          // laid (asked of the roles' owner), and this line said there.
-          if (state.clock.tick === now.began + 1) sayMoment(ctx, body, 'B656');
           // "the breach strike ... at the end of the ... fill" (cues.tsv, B199): the strike's first tick.
           if (now.phase === 'strike' && state.clock.tick === now.from) sayMoment(ctx, body, 'B199');
           return null;

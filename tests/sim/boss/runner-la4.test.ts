@@ -613,7 +613,7 @@ describe('Sand-Plunge Collapse, its beat and its moments said (src/sim/boss/beat
     expect(saidAt(t, cue(t, BREACH))).toEqual([]);
   });
 
-  it('undisturbed: it gets under, said once on the dive\'s first stepped tick (PICK: one tick after it went under), and the breach is said once on the tick the ring goes live and it comes up; no collapse is said', () => {
+  it('undisturbed: it gets under, said once on the tick the dive is laid (the role\'s beatLaid), and the breach is said once on the tick the ring goes live and it comes up; no collapse is said', () => {
     const t = atDig();
     const under = cue(t, UNDER);
     const breach = cue(t, BREACH);
@@ -621,8 +621,7 @@ describe('Sand-Plunge Collapse, its beat and its moments said (src/sim/boss/beat
     expect(diving(t)).toBe(true);
     const went = t.f.state.clock.tick;
     expect(t.f.body.targetable).toBe(false);
-    tick(t.f);
-    expect(saidAt(t, under)).toEqual([went + 1]);
+    expect(saidAt(t, under)).toEqual([went]);
     until(t.f, () => {
       chase(t);
       if (t.f.body.targetable) return true;
@@ -636,7 +635,7 @@ describe('Sand-Plunge Collapse, its beat and its moments said (src/sim/boss/beat
       chase(t);
       return bag(t).attack === 'gore';
     }, 'R3');
-    expect(saidAt(t, under)).toEqual([went + 1]);
+    expect(saidAt(t, under)).toEqual([went]);
     expect(saidAt(t, breach)).toEqual([up]);
     expect(saidAt(t, cue(t, COLLAPSE))).toEqual([]);
   });
