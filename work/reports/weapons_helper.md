@@ -2,6 +2,120 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE MANAGER'S ASK, BUILD-46 item 13: the fights where the evolved Snares deal nothing (Dec 4, 2026, 5:30 AM MT)
+
+Asked by the lead's mail of 4:46 AM MT; the mapper's row O1048. No src moved, nothing of tests/ committed:
+this section is the whole of the commit. The 11 fights are the weapons' builder's (its mail of 4:47 AM MT,
+row O742 of agent/weapons 90d773ba: rider `all`, the evolved Snares at rank_cap from tick 0, seeds 0 to 3).
+
+THE ANSWER IN FOUR LINES
+1. The seven are three bodies, each a Runner by its card, each the Dread form at 7:00 of a seventh level.
+   By the card a Runner runs "always away from the rider" round a 9 L ring and leaves at 30 s. READ.
+2. In all seven the Runner never touched a jaw: its hurt circle came no nearer than 0.07 to 2.35 L to any
+   waiting jaw's trigger circle, 0 jaws sprang on it, it was targetable on every tick, and the fight ended
+   in bossEscaped at 31.8 to 35.8 s. MEASURED, tick by tick.
+3. But the body's flight is half the cause. In all seven the KNIGHT DID NOT CHASE: for the whole fight the
+   rider's mind (bots/policy.ts) held one goal, a chest it never opened (5 fights) or a pickup it never took
+   (2), and rode to and fro 0.9 to 3.4 L from it, or stood; the jaws lay round that spot and the Runner
+   never came nearer to him than 4.57 to 10.00 L. Where the knight closed in (other seeds of the same
+   levels, and four of the seven themselves on today's main) the same bodies sprang jaws and took 433 to
+   1,294 of Snare damage. MEASURED.
+4. The other four are bosses that stand (0.10 to 0.20 L/s), killed by the other weapons; no jaw landed
+   within trigger reach of them, and the jaws other bodies sprang bit out of reach. MEASURED; a matter of
+   where four jaws on the knight's diagonals fall, not of a rule.
+
+READ (STATED), by `git show origin/main:<path>`:
+- game-plan/boss-cards/LA4-scorched-wastes.md l.167 "Gold-Thief on a Sand Strider (Runner)", l.193 (escape);
+  LA5-frostpeak-pass.md l.140 "Draugr Sled-Robber (Runner)", l.164 "always hittable", l.165 (escape);
+  LA6-ashen-citadel.md l.139 "Ashen Tithe-Rider (Runner)", l.163 "always hittable", l.164 (escape).
+  game-plan/ENEMIES-bosses.md l.1016, l.1051, l.1086: level 7, 7:00, the Dread form, "Runner, stronger form".
+- The role, game-plan/ENEMIES-bosses.md: l.82 `boss_arena_radius_runner_L` = 9 L; l.541 "it runs at Run,
+  always away from the rider, curving along the inside of the ring wall so it never corners itself ... The
+  knight at full speed is faster than its Run, so a straight chase gains on it"; l.542 `runner.escape_s` =
+  30 s; l.543 "it rides through the gate and is gone".
+- Its code: src/sim/boss/runner.ts (the flight by `fleeStep` of role.ts, straight away from the rider and
+  along the wall where the stride would meet it; `leaving` at the escape time; the event bossEscaped) and
+  the lands' own runner-la4.ts, runner-la5.ts, runner-la6.ts. It does what the card says.
+- The Snares, game-plan/BALANCE-weapons.md: l.134 "Evolved: four snares at 2.2 L round the knight at 45,
+  135, 225 and 315 deg from the facing"; l.618 trigger 0.4 L, "a foe whose hurt circle touches this circle
+  springs the snare"; l.619 6.0 s armed; l.620 12 alive; l.635 "jaws 0.6 L ... drop cooldown 3.0 s"; l.637
+  "A foe following the knight's track walks over every snare of a drop", Area scales the ring. Code:
+  src/sim/weapons/iron_snares.ts (`spring`: a waiting jaw springs on a targetable body inside its trigger).
+  So a body that keeps more than the ring (2.75 to 3.28 L at these rides' Area of 1.25 to 1.49) and its own
+  0.80 L and the 0.4 L off the knight touches a jaw only where the knight has gone from.
+- The rider's mind, bots/policy.ts: `goalOf` (l.409) puts an unopened chest first, then what lies loose,
+  and "Round the boss" (l.492) last; `steerOf` (l.546) sums for each of 16 headings the goal's pull against
+  the pull of gems within his pickup radius of the place a look ahead on (`gatherPull`) and of the pile
+  round him (`pilePull`); its own comment (l.446 to l.451) names a horn near the wall that "held him ... for
+  the whole fight" and mends that for pickups (`takeable`), not for chests (`reachable`).
+
+MEASURED. The tool is a scratch test, not committed (tests/sim/weapons/zz_trace.test.ts, md5 fc11d480...;
+C's zz_maw ride with the boss, the knight and every jaw written each tick). On C's tree c015b474 (before
+t38), where my rides give C's own lines again (LA4.7 seed 0: from 463 s, 0 of 971). The run was made
+twice there (4:52:04 to 5:04:46 AM and, with the goal and the places added, 5:07:11 to 5:20:12 AM MT; 16
+fights each, the same fight lines both times); neither was a whole run and other rides ran beside them (the
+numbers are counts of a seeded ride, no times). One level of it: `TRACE_DIR=/tmp/x TRACE_LEVEL=LA4.7 TRACE_SEEDS=0,1,2,3
+TRACE_BOSS=enemy_la4_gold_thief_on_a_sand_strider npx vitest run tests/sim/weapons/zz_trace.test.ts`.
+
+| Fight | end | boss to knight, least / median (L) | nearest its hurt circle came to a waiting jaw's trigger (L) | jaws sprung by it | the knight's goal, ticks held of the fight's | knight to that goal from 5 s of the fight on, least to most (L) |
+|---|---|---|---|---|---|---|
+| LA4.7 s0 gold_thief | bossEscaped 32.1 s | 8.16 / 13.76 | 1.68 | 0 | a phial, 1835 of 1929 | 1.21 to 1.45 |
+| LA4.7 s1 gold_thief | bossEscaped 31.8 s | 8.46 / 13.76 | 1.96 | 0 | a keg, 1841 of 1908 | 1.98 to 2.30 |
+| LA4.7 s3 gold_thief | bossEscaped 35.8 s | 6.32 / 12.78 | 1.26 | 0 | a chest, 2145 of 2145 | 1.51 to 2.15 |
+| LA5.7 s0 sled_robber | bossEscaped 35.6 s | 4.57 / 8.11 | 1.17 | 0 | a chest, 2138 of 2138 | 0.96 to 1.42 |
+| LA5.7 s1 sled_robber | bossEscaped 33.4 s | 6.68 / 11.58 | 2.35 | 0 (2 sprang, the boss 11.37 and 12.02 L off) | a chest, 2004 of 2004 | 1.61 to 3.35 |
+| LA5.7 s3 sled_robber | bossEscaped 34.8 s | 10.00 / 14.32 | 0.64 | 0 | a chest, 2089 of 2089 | 0.90 to 1.14 |
+| LA6.7 s0 tithe_rider | bossEscaped 31.9 s | 6.96 / 14.77 | 0.07 | 0 | a chest, 1916 of 1916 | 0.98 to 0.98 (he stood: one place on 1747 ticks) |
+
+In all seven: ticks not targetable 0; the Runner's path 3.24 to 3.33 L/s. The chest or pickup had lain
+since 376 to 460 s of the level and the fights began at 452 to 468 s; in LA6.7 s0 the chest had been his
+goal without a break for 78 s before the fight, in LA4.7 s3 for 27 s (a second scratch, zz_probe.test.ts,
+md5 5a59f0cd..., 5:21:57 to 5:27:09 AM MT).
+
+Why he does not reach it (the same probe, the sums of `steerOf` printed at 10 s of each fight by a copy of
+bots/policy.ts that adds nine lines of printing, in the scratch alone): no danger mark, no body, no solid
+within 3 L of the goal in 5 of 7 (the nearest in the other two 1.59 and 2.56 L off; `wayRound` gives the
+goal itself in all seven). In six the sum's winner turns between two opposite headings every few ticks
+(every third in LA5.7 s0; 20 thoughts a second): e.g. LA5.7 s0, the heading away from the chest -38.33
+(gems in reach of the place a look ahead on -18.00, the pile -31.47, the goal +11.14) against -37.55 toward
+it, and three ticks on the other way round; 151 to 325 loose things lay within the pile's reach of him.
+He takes neither the chest nor the gems. In LA6.7 s0 the chest lies 8.41 L from the middle of the
+9 L ring; standing wins (-23.69) over every heading: READ, the place a look ahead on toward it lies past the
+wall (the case the comment at l.446 mends for pickups alone).
+
+The controls, same tree, same tool: LA4.7 s2 (knight to 0.04 L; bossKilled; Snares 468 of 7177; 4 jaws
+sprung, the boss's edge inside the trigger each time), LA5.7 s2 (0.71 L; 1294 of 6550), LA6.7 s1 (0.80 L;
+433 of 7208); LA6.7 s2 and s3 (117 and 259: the knight held by a chest and a keg as above; 1 and 2 jaws
+sprung by the Runner riding over ground he had left, 8.38 to 11.15 L from him).
+
+On today's main (my tree f9fa1bd9 = 20f1bbd5, t38 landed, and comments of mine; 4:52:04 to 5:04:53 AM MT,
+the first tool, beside the run above), the same 11: Snare damage 0 in LA5.7 s0, LA5.7 s3, LA6.7 s0 and
+LA4.4 s1 alone, each ride number for number the ride of c015b474. Moved by t38: LA4.7 s0 547 of 5980, s1
+713 of 6519, s3 712 of 6311 (the knight came to 0.11, 0.84, 1.05 L); LA5.7 s1 688 of 7748, bossKilled;
+LA3.4 s2 373; LA5.2 s1 838; LA6.4 s1 847. `git diff c015b474 f9fa1bd9 -- bots` is empty (0 bytes): what moved
+those rides is not the riders' code. UNKNOWN which part of t38.
+
+The other four (c015b474):
+
+| Fight | role | fight | boss's path | nearest its hurt circle came to an ARMED jaw's trigger (L) | jaws sprung, and the boss's edge from each at that tick's end (L) |
+|---|---|---|---|---|---|
+| LA3.4 s2 drowned_bell_captain | Warlord | 26.7 s, killed | 0.20 L/s | 0.46 | 7; 1.24 to 4.91 |
+| LA4.4 s1 sand_khan_of_the_jackals | Warlord | 18.2 s, killed | 0.13 L/s | 0.52 | 5; 1.43 to 1.80 |
+| LA5.2 s1 mammoth_bull | Warlord | 22.8 s, killed | 0.10 L/s | 0.45 | 2 (by huskarls); 0.87 and 1.04 |
+| LA6.4 s1 twin_forge_wardens | Bombardier | 24.1 s, killed | 0.13 L/s | 0.77 | 1; 6.99 |
+
+The knight's median distance from them 2.89 to 3.25 L (he rides "round the boss", l.492). The cause as the
+ride tells it: a boss that stands springs a jaw only when one LANDS within 0.4 L and its own 0.80 L of it,
+and the four jaws land on the knight's four diagonals at 2.2 L times Area; in these four fights none did,
+and a jaw another body sprang bites 0.6 L times Area round itself, short of the boss. No rule keeps a
+standing boss out. UNKNOWN: LA6.4 s1's damage by all weapons, 7528, against the body's 8009 at the start
+(`enemyIds` names no second body there).
+
+NOT DONE, not asked of me: BUILD-46 item 13's other line (the four rides of level 7 of land 7 that ended in
+death). FOR THE RIDERS' OWNER, beyond the ask: a rider held beside an unopened chest for a whole fight, and
+up to 78 s before it, is a fault of bots/policy.ts that reaches past the Snares' row (every Runner it lets
+go, every chest it leaves). How far: UNKNOWN, not measured.
+
 ## HELPER ROWS rev 4, for t39: the Banner's comments cite the manager's ruling (Dec 4, 2026, 4:40 AM MT)
 
 It takes the place of rev 3 (30ef5d70) for t39 and holds all of it. Branch agent/helper-enemies; code
