@@ -238,7 +238,7 @@ const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.
  * Null where the item carries none or no string of it is a letter.
  */
 const litOf = (item: Item & { kind: 'text' }): Lit | null => {
-  const lit = (item as { hl?: Lit }).hl;
+  const lit: Lit | undefined = item.hl;
   return lit !== undefined && lit.words.some((word) => word !== '') ? lit : null;
 };
 /**
