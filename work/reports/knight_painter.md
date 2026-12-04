@@ -1,5 +1,32 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, AFTER RIDER 23: THE KNIGHT RISEN AT THE TOP WALL, THE INTERFACE ON (the lead's mails of 8:19 AM MT, `a still of it at the top wall ... how a ring cut by the wall looks`, of 8:47 AM, `with the interface ON`, and of 9:21 AM, NEXT (1)). No code of the game and no source picture changed: a dev tool, two scripts and five pictures over the taken sha b1e358217272b5ea557d4ab0fa36b19c11731aa0.
+
+Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 9:35 AM, Dec 4, MT, 1,863 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes: none (as before: 10 made, 10 kept; the mount 6 and the rider 4, `gpt_image_2_6_flare`; the tripwire of 12 with none kept was never met).
+
+### What it holds
+- `src/world/rider/dev/wall-ride.mjs`: my own ride to a rise at a wall, by the rules alone, kept as a replay the game's own page draws. No stored ride rises at a wall, and `LA1.1` is an open field (MEASURED: the stick held up took him to y = -294 L and nothing stopped him); `LA1.3` is the Walled Courtyard. The start of `replays/la1-1-all-seed-0.json` (the Revive bought), its level changed, the window's own view and cap row; the stick held up from the first step until he has stood in one place a whole second of the world's ticks, then let go; hands answered by the first card, chests collected, the revive prompt answered Rise again. MEASURED in all four windows: he stands at the wall on step 293 at (0, -17.64 L), falls there and rises there (wide: step 11786, world tick 11483; iPad 11594; upright phone 11570; sideways phone 11304).
+- `assets-src/rider/wall-still.sh`, `wall-still.py`: the stills by `npm run view` with the interface and without, the proof on the stills, the four whole stills and the sheet of close looks; `proof/wall-still.json` holds every measure.
+- THE TREE OF THE STILLS: a never-pushed union 406f9fb46c5a28cab5190f8a24cd8443df735a76 (RIDER 23's code 0b0ca6e98a8b5e330e63f1ae10db51a73d7cd722, the rider and field agent's e71ad1fc92eae76ee0a11b7b3cd8ccbf39fc5757, the data's 1053bcfa3ce9ea33b25c8dcd969e5af35483c3ed, the contract's e35df71d750f75783b8652f154b4c5764e1f419f, the scene's 6ea7523e2243c78e4008d4cd04db649aae3a7fad) on a real `node_modules`; `tsc` 0 there. On this branch alone the scene lays no ring (R85 is not on main), so the ring cannot be shown at a wall here.
+
+### The pictures (`assets-src/rider/proof/`, JPEG of quality 92, each under 3,000,000 B)
+- `Dusk Knight - The knight risen at the top wall of a walled map, the interface on, wide window - 1920x1080.jpg` (945,818 B), `... iPad - 2048x1536.jpg` (1,275,578 B), `... upright phone - 1179x2556.jpg` (1,224,279 B), `... sideways phone - 2556x1179.jpg` (1,185,426 B): the whole stills, step 60 after the rise.
+- `Dusk Knight - The knight risen at the top wall, the interface on, close looks in the four windows, the ring not cut by the wall - 2100x2666.jpg` (1,600,185 B): each window cut at 200 percent round him, its measures over it.
+- MEASURED on the stills (the script stops with `NOT PROVEN` where one does not hold): each still is its window's size; the still with the interface differs from the still without (wide 168,425 pixels, iPad 265,178, upright phone 173,113, sideways phone 241,431); in his columns (1.5 L either side of the middle column) the interface's lowest pixel and his plume's top are, by rows: wide 96 and 253 (clear by 157 px), iPad 167 and 371 (204), upright phone 503 and 628 (125; there the weapons' tray ends over his columns), sideways phone 131 and 337 (206). The highest gold (a fleck) in his columns: rows 183, 286, 544, 254: below the interface's lowest pixel there in every window.
+- THE RING AT THE WALL, MEASURED: the wall's dark band lies on rows 301 to 327 (wide), 427 to 463 (iPad), 667 to 718 (upright phone), 394 to 427 (sideways phone); the ring's highest segment on rows 234, 348, 606, 315: 93, 115, 112 and 112 px above the band's lower edge and 67, 79, 61 and 79 px above its top. THE RING IS NOT CUT BY THE WALL: it is painted whole, over the wall's band and over the ground beyond it.
+
+### What a fresh eye would fault (kit/FAULTS.md)
+- Parts pass through each other: the ring's upper segments lie over the wall and over the ground beyond it, so the ring floats where no floor is. The painter lays the whole ring round his ground point and is told nothing of the field's edge. My pick: the cut is the scene's (the wall and what lies beyond it laid over the floor's paint, or the ring's item cut at the field's edge); asked of the lead in one line for `kit/REQUESTS.md`.
+- One thing reads as another, in small: the flecks rise over the wall into the grey.
+- Empty or unfinished area, not the knight's: the flat grey bands beyond the wall and the grey pill behind him (in the still without the interface too, so they are the level's; whose piece: UNKNOWN).
+
+### MEASURED on this rev
+- `tsc` 0; the quick list (`tests/engine-math.test.ts`, `tests/no-clock.test.ts`) with `tests/world/rider/`, alone: 12 files, 12 passed, 0 failed; 124 tests passed. No whole run: no code of the game and no test changed.
+
+### NOT DONE
+- One tick a window (60 steps after the rise); no corner of the field (the camera keeps him in the middle column in all four stills; a corner was not ridden).
+- The lance's point for each facing (after the larger trial lands); the two regular bodies (the lead's mail of 9:28 AM); O366, O907.
+
 ## Dec 4, 2026, RIDER 23: THE FLECKS BORN OF HIM LEAVE HIS BODY TO BE READ; THE OTHER THREE WINDOWS AND THE TWO SETTINGS; THE OLD SECOND SHEET A JPEG (the lead's mail of 7:17 AM MT: `FEWER over him ... he reads as a rider on fire, and the capes sun is hidden`; rows O1075 and O1106)
 
 Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 9:18 AM, Dec 4, MT, 1,846 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes: none in this rev and none planned (as before: 10 made, 10 kept; the mount 6 and the rider 4, each under the tripwire of 12, which is a tripwire and no cap; `gpt_image_2_6_flare`); no frame changes in this rev; the flecks are placed by code. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
