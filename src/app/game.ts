@@ -33,6 +33,7 @@ import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { frameClock, onePicture } from './frame-clock';
+import { capOf, framePace } from './frame-pace';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
@@ -188,6 +189,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   let keysThere = false;
   let dead = false;
   const clock = frameClock();
+  /** The picture's pace under the player's `frame_cap` (src/app/frame-pace.ts). The driven drive has no loop and is paced by its caller alone. */
+  const pace = framePace();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
@@ -571,7 +574,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // The picture's order is the clock's file's (onePicture): the frame stepped, the picture painted, and the
     // land's first picture waited for until the card has drawn it: what the first drawing costs (the pictures
     // laid on the card, the programs made) lies in that picture, before the ride's clock begins.
-    onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
+    // The player's frame cap (game-plan/GAME-PLAN-settings.md l.42): a frame of the display the pace leaves out
+    // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
+    if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       step: (frameS) => { pollPad(); steerFromKeys(); steerFromTouch(); return core.frame(frameS); },
       idle: pollPad,
