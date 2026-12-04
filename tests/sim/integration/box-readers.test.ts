@@ -16,18 +16,20 @@ import { writeFileSync } from 'node:fs';
 import { boxDistance, shapeDistance } from '../../../bots/policy';
 import { settingNumber } from '../../../src/data/index';
 import { inHazardItem } from '../../../src/scenes/level/in-mark';
-import { keptLane, laneOf } from '../../../src/scenes/level/footprint';
-import { hazardLook } from '../../../src/scenes/level/kinds';
+import { keptLane } from '../../../src/scenes/level/footprint';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { placeOf } from '../../../src/sim/boss/lords/beats';
 import { inShape, ownShape as lordsOwnShape } from '../../../src/sim/boss/lords/geometry';
 import { ownShape as roleOwnShape } from '../../../src/sim/boss/role';
-import { bodyInBox, shapeBox } from '../../../src/sim/contract/index';
+import { addHazard, bodyInBox, makeFixture, shapeBox } from '../../../src/sim/contract/index';
 import type { AnyShape, BoxShape, State } from '../../../src/sim/contract/index';
 import { shapeTouches } from '../../../src/sim/enemies/hand';
 import { siteFree } from '../../../src/sim/enemies/landrule';
 import { boxTouchesRider, shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { fill } from '../../../src/world/marks/shapes';
+import { cardOf } from '../../../src/world/marks/index';
+import type { WorldItem } from '../../../src/contracts/world';
 
 /** The lattice's unit: the rider's hurt circle (the body the hit rule tests). */
 const U = settingNumber('rider_hurt_radius_L');
@@ -135,26 +137,48 @@ const still = (p: { x: number; y: number }) => ({ x: p.x, y: p.y });
 // holds the place.
 const point = (p: { x: number; y: number }): State => ({ hazards: [{ owner: 'enemies', phase: 'tell', own: {}, shape: { kind: 'circle', x: p.x, y: p.y, r: 0 } }] }) as unknown as State;
 
-// The scene: laneOf gives the capsule that lies in the box; the marks' painter squares a lane by the
-// rectangle that holds the capsule (src/world/marks/shapes.ts, fill, card.square), at no outset.
+// The marks' painter, through its own door (the painter's ask of Dec 3, 2026, 8:19 PM MT): the card it makes of
+// the scene's model's own row of the box (cardOf), filled at no outset (src/world/marks/shapes.ts, fill). The
+// rectangle it lays is what is read; a card made here from two ends alone could not see a painter that reads
+// the row's `size2` and `angle`.
 function painted(b: BoxShape): BoxShape | null {
-  const lane = laneOf(b)!;
+  // The marks' own door: the card of the scene's model's row of the box (src/world/marks/index.ts, cardOf).
+  const row = rows(b).find((it) => it.kind === 'hazard');
+  if (!row) return null;
   let got: BoxShape | null = null;
+  let laid = 0;
   fill((shape, x, y, sx, sy, rot) => {
     if (shape !== 'box') return;
+    laid++;
     const hx = (Math.cos(rot) * sx) / 2;
     const hy = (Math.sin(rot) * sx) / 2;
     got = { kind: 'box', x, y, hx, hy, w: sy / 2 };
-  }, { kind: 'lane', x: lane.x0, y: lane.y0, x2: lane.x1, y2: lane.y1, r: lane.r, square: true }, 0);
+  }, cardOf(row as unknown as WorldItem), 0);
+  if (laid > 1) throw new Error('the fill at no outset is more than one rectangle');
   return got;
 }
 const paint = (b: BoxShape, p: { x: number; y: number }): boolean => { const q = painted(b); return q !== null && ref(q, p, 0); };
 
-/** The scene's item of a box is a capsule (model.ts l.1432), and in-mark.ts reads the item so. */
-function item(b: BoxShape): DrawItem {
-  const lane = laneOf(b)!;
-  return { kind: 'hazard', look: hazardLook('capsule', 'Hit'), x: lane.x0, y: lane.y0, x2: lane.x1, y2: lane.y1, size: lane.r } as unknown as DrawItem;
+/**
+ * The scene's own rows of a hazard whose shape is the box, taken from the scene's model whole (OWED O803: the
+ * item is the model's, not made here, so a field the model adds to it is read): a hazard in its tell on a
+ * state of the bed, one tick and one list. in-mark.ts reads the rows.
+ */
+const ROWS = new Map<BoxShape, DrawItem[]>();
+function rows(b: BoxShape): DrawItem[] {
+  const kept = ROWS.get(b);
+  if (kept) return kept;
+  const f = makeFixture();
+  const tick = f.state.clock.tick;
+  const span = f.ctx.ticks(1);
+  const h = addHazard(f.state, { ownerId: -1, owner: 'boss', attack: 'a test', class: 'Hit', phase: 'tell', shape: b, liveAt: tick + span, endAt: tick + span + span, once: false, own: {} });
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const made = model.list(f.state, 0).filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && it.id === h.id).map((it) => ({ ...it }));
+  ROWS.set(b, made);
+  return made;
 }
+const inRows = (b: BoxShape, p: { x: number; y: number }): boolean => rows(b).some((it) => inHazardItem(it, p.x, p.y));
 
 /** Where the table is written, when a run asks for it. */
 const OUT = process.env['BOX_READERS_OUT'];
@@ -186,11 +210,11 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
   });
 
   it('the rider: shapeTouchesRider, shapeAway, shapeGap, shapeDepth, shapeDeepest', () => {
-    expect(hold('rider shapeTouchesRider (geometry.ts l.120)', (b, p, r) => shapeTouchesRider(b, still(p), still(p), r)).differ).toBe(0);
+    expect(hold('rider shapeTouchesRider (geometry.ts l.138)', (b, p, r) => shapeTouchesRider(b, still(p), still(p), r)).differ).toBe(0);
     // The distance is a sum of rounded lengths: inside a turned box it reads a last bit over zero, so it is
     // asked with a hair, as the way-out probe asks it (way-out.ts, HAIR); the most it reads inside is noted.
-    expect(hold('rider shapeAway.d <= r + a hair (geometry.ts l.172)', (b, p, r) => shapeAway(b, p.x, p.y).d <= r + HAIR).differ).toBe(0);
-    expect(hold('rider shapeGap <= r + a hair (geometry.ts l.240)', (b, p, r) => shapeGap(b, p.x, p.y) <= r + HAIR).differ).toBe(0);
+    expect(hold('rider shapeAway.d <= r + a hair (geometry.ts l.220)', (b, p, r) => shapeAway(b, p.x, p.y).d <= r + HAIR).differ).toBe(0);
+    expect(hold('rider shapeGap <= r + a hair (geometry.ts l.285)', (b, p, r) => shapeGap(b, p.x, p.y) <= r + HAIR).differ).toBe(0);
     let inside = 0;
     let notZero = 0;
     let most = 0;
@@ -204,7 +228,7 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
     TABLE.push({ reader: 'rider shapeAway.d inside the box, 0 to the bit', asked: inside, same: inside - notZero, differ: notZero, rim: 0, rimDiffer: 0, missed: 0, over: 0, note: `the most it reads inside: ${most.toExponential(2)} L` });
     // Depth: over zero exactly where a point is inside; and the depth is the most the box may be drawn in
     // on every side and still hold the place.
-    expect(hold('rider shapeDepth > 0 (geometry.ts l.256)', (b, p) => shapeDepth(b, p.x, p.y) > 0, { radii: [0] }).differ).toBe(0);
+    expect(hold('rider shapeDepth > 0 (geometry.ts l.311)', (b, p) => shapeDepth(b, p.x, p.y) > 0, { radii: [0] }).differ).toBe(0);
     let deepWrong = 0;
     let deepAsked = 0;
     for (const a of boxes()) {
@@ -227,7 +251,7 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
 
   it('the contract: bodyInBox, a body wholly inside (the hole of a holed shape)', () => {
     // Wholly inside the box = its middle inside the box drawn in by its radius on every side.
-    const c = hold('contract bodyInBox (shapes.ts l.34)', (b, p, r) => bodyInBox(b, p.x, p.y, r), {
+    const c = hold('contract bodyInBox (shapes.ts l.33)', (b, p, r) => bodyInBox(b, p.x, p.y, r), {
       want: (b, p, r) => {
         const less = grown(b, 0 - r);
         return less === null ? false : ref(less, p, 0);
@@ -243,37 +267,52 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
   });
 
   it('the enemies: shapeTouches', () => {
-    expect(hold('enemies shapeTouches (hand.ts l.193)', (b, p, r) => shapeTouches(b, p, r)).differ).toBe(0);
+    expect(hold('enemies shapeTouches (hand.ts l.238)', (b, p, r) => shapeTouches(b, p, r)).differ).toBe(0);
   });
 
   it('the lords: inShape and placeOf', () => {
-    expect(hold('lords inShape, grow r (lords/geometry.ts l.125)', (b, p, r) => inShape(b, p, r)).differ).toBe(0);
+    expect(hold('lords inShape, grow r (lords/geometry.ts l.181)', (b, p, r) => inShape(b, p, r)).differ).toBe(0);
     for (const a of boxes()) expect(placeOf(a.box)).toEqual({ x: a.box.x, y: a.box.y });
+  });
+
+  // Held since the landed t36 (the table of Dec 3, 2026, 8:15 PM MT on trial/t36: rows 1, 2 and 4 mended by
+  // their owners; red first here on the tree before it, where each differed).
+  it('the lords: ownShape hands a box on, and what it hands on reads as the box', () => {
+    // Row 4. The reader threw on every box; now the shape handed on is read by the lords' own inShape.
+    for (const a of boxes()) expect(() => lordsOwnShape(a.box)).not.toThrow();
+    expect(hold('lords ownShape handed on, read by inShape (lords/geometry.ts l.171)', (b, p, r) => inShape(lordsOwnShape(b), p, r)).differ).toBe(0);
+  });
+
+  it('the enemies: siteFree of a box against a point, boxes long and shorter than wide', () => {
+    // Row 1. disksOf is no door of the module; siteFree is. What is held is a box against ONE point of no
+    // radius (a disk or a point is its own chain, so the box is read whole, landrule.ts l.135): two long
+    // shapes that meet sliver on sliver stay the module's own pick (landrule.ts, disksOf's comment).
+    expect(hold('enemies disksOf through siteFree, long boxes (landrule.ts l.97, l.135)', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => a.long }).differ).toBe(0);
+    expect(hold('enemies disksOf through siteFree, boxes shorter than wide', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => !a.long }).differ).toBe(0);
+  });
+
+  it('the scene: inHazardItem of the model\'s own rows of a box', () => {
+    // Row 2. The rows are the scene's model's, whole (OWED O803); in-mark.ts reads them.
+    for (const a of boxes()) expect(rows(a.box).length).toBeGreaterThan(0);
+    expect(hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.43)', inRows, { radii: [0], only: (a) => a.half > a.box.w }).differ).toBe(0);
+    expect(hold('scene inHazardItem of the model\'s rows of the box, boxes not longer than wide', inRows, { radii: [0], only: (a) => a.half <= a.box.w }).differ).toBe(0);
   });
 
   // What follows is measured and written out, not held: these readers do not read a box as the reference
   // does (work/INTEGRATION.md, "The readers of a box with a length"), each is its owner's to mend, and a mend
-  // must not be stopped by this file: the scene's lane of a box is put together here from the scene's laneOf
-  // and the marks' fill, which is no door of either. It runs only where BOX_READERS_OUT names a file.
-  it.runIf(OUT !== undefined)('MEASURED, not held: the two ownShapes, the land rules\' disksOf (through siteFree), the scene\'s lane of a box', () => {
-    let thrown = 0;
+  // must not be stopped by this file: row 5, the boss's ownShape (role.ts), and row 3, the marks' painter,
+  // read through its own door (cardOf of the model's row, then fill). It runs only where BOX_READERS_OUT
+  // names a file.
+  it.runIf(OUT !== undefined)('MEASURED, not held: the boss\'s ownShape, the marks\' painted lane of a box', () => {
     let none = 0;
-    for (const a of boxes()) {
-      try { lordsOwnShape(a.box); } catch { thrown++; }
-      if (roleOwnShape(a.box) === null) none++;
-    }
+    for (const a of boxes()) if (roleOwnShape(a.box) === null) none++;
     const n = boxes().length;
-    TABLE.push({ reader: 'lords ownShape (lords/geometry.ts l.114): the boxes it throws on', asked: n, same: n - thrown, differ: thrown, rim: 0, rimDiffer: 0, missed: thrown, over: 0 });
-    TABLE.push({ reader: 'boss ownShape (role.ts l.366): the boxes it gives no shape for', asked: n, same: n - none, differ: none, rim: 0, rimDiffer: 0, missed: none, over: 0 });
+    TABLE.push({ reader: 'boss ownShape (role.ts l.376): the boxes it gives no shape for', asked: n, same: n - none, differ: none, rim: 0, rimDiffer: 0, missed: none, over: 0 });
 
-    hold('enemies disksOf through siteFree, long boxes (landrule.ts l.95)', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => a.long });
-    hold('enemies disksOf through siteFree, boxes shorter than wide', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => !a.long });
-    hold('scene laneOf + marks fill squared, boxes longer than wide (footprint.ts l.75)', paint, { radii: [0], only: (a) => a.half > a.box.w });
-    hold('scene laneOf + marks fill squared, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
-    hold('scene laneOf + marks fill squared, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
-    hold('scene laneOf + marks fill squared, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
-    hold('scene inHazardItem of the box\'s item, boxes longer than wide (in-mark.ts l.44)', (b, p) => inHazardItem(item(b), p.x, p.y), { radii: [0], only: (a) => a.half > a.box.w });
-    hold('scene inHazardItem of the box\'s item, boxes not longer than wide', (b, p) => inHazardItem(item(b), p.x, p.y), { radii: [0], only: (a) => a.half <= a.box.w });
+    hold('marks cardOf of the model\'s row + fill, boxes longer than wide (marks/index.ts cardOf)', paint, { radii: [0], only: (a) => a.half > a.box.w });
+    hold('marks cardOf of the model\'s row + fill, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
+    hold('marks cardOf of the model\'s row + fill, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
+    hold('marks cardOf of the model\'s row + fill, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
   });
 
   it('the scene: keptLane cuts a lane at the box\'s hindmost corner', () => {
@@ -299,7 +338,7 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
       if (off < 0 - HAIR || off > STEP || Math.abs(corner - back) > HAIR) keptWrong++;
       worst = Math.max(worst, Math.abs(corner - back));
     }
-    TABLE.push({ reader: 'scene keptLane, the cut at the box\'s hindmost corner (footprint.ts l.121)', asked: kept, same: kept - keptWrong, differ: keptWrong, rim: 0, rimDiffer: 0, missed: 0, over: 0, note: `farthest from the hindmost corner ${worst.toExponential(2)} L` });
+    TABLE.push({ reader: 'scene keptLane, the cut at the box\'s hindmost corner (footprint.ts l.140)', asked: kept, same: kept - keptWrong, differ: keptWrong, rim: 0, rimDiffer: 0, missed: 0, over: 0, note: `farthest from the hindmost corner ${worst.toExponential(2)} L` });
 
     expect(keptWrong).toBe(0);
   });

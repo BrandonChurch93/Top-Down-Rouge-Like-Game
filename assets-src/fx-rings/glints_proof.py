@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import redraw_proof as R  # noqa: E402
 from redraw_proof import about, big, row  # noqa: E402
+from sheet_file import write_sheet  # noqa: E402
 
 BEFORE, NOW, TREES = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3]
 RIDE = 'the stored ride replays/la1-1-none-seed-3.json on the real rules, the wide window 1920x1080, 80 px a L'
@@ -125,12 +126,7 @@ def main():
         sheet.paste(r, (0, y))
         y += r.height
     proof = os.path.join(HERE, 'proof')
-    name = f'Dusk Knight - A gem and a pickup taken and a chest dropped redrawn inside LR290 before and now wide 100 and 400 percent not in a rev - {sheet.width}x{sheet.height}.png'
-    for old in os.listdir(proof):
-        if old.startswith('Dusk Knight - A gem and a pickup taken and a chest dropped redrawn inside LR290') and old != name:
-            os.remove(os.path.join(proof, old))
-    sheet.save(os.path.join(proof, name))
-    print(f'wrote {name}  {os.path.getsize(os.path.join(proof, name))} bytes')
+    write_sheet(sheet, proof, 'Dusk Knight - A gem and a pickup taken and a chest dropped redrawn inside LR290 before and now wide 100 and 400 percent not in a rev')   # JPEG of quality 92, at most 3 MB a file: parted between its rows if larger
 
 
 if __name__ == '__main__':

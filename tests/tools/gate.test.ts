@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as gate from '../../tools/gate.mjs';
+import * as playproof from '../../tools/playproof.mjs';
 import { distSum, sameDist, sumLines, sumOfLines } from '../../tools/lib/dist-sum.mjs';
 
 // Every record below is made up in the test: made-up hashes, made-up names of levels, riders and ends.
@@ -373,6 +374,8 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     const notPassed = good();
     notPassed.record!.pairs[0].pass = false;
     expect(gate.readPlay(notPassed).state).toBe('FAIL');
+    // With no fault in the record the line says that the cause is not there, and names no fault of its own making.
+    expect(gate.readPlay(notPassed).text).toContain(`the pair ${expected[0]} did not pass: the record names no fault of it`);
 
     const unequal = good();
     unequal.record!.pairs[1].routes.push({ route: 'second', seed: 2, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: false, stills: [] });
@@ -402,6 +405,216 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     const noRoute = good();
     noRoute.record!.pairs[4].routes = [];
     expect(gate.readPlay(noRoute).state).toBe('FAIL');
+  });
+
+  it('says a pair that did not pass with the faults the record holds of it, word for word, and cuts them to their room', () => {
+    // Made-up words of made-up faults; no value of the game.
+    const first = 'the page stands on a made-up screen, not on Results';
+    const second = 'a made-up error of the page:\n  at a line';
+    const m = good();
+    m.record!.pairs[0].pass = false;
+    m.record!.pairs[0].faults = [first, second];
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('FAIL');
+    // Each fault as the record has it, in the record's order; white space of a fault is laid flat, no word moves.
+    expect(read.text).toContain(`the pair ${expected[0]} did not pass: "${first}"; "${second.replace(/\s+/g, ' ')}"`);
+    expect(read.text).toContain(`${expected.length - 1} of ${expected.length} pairs passed`);
+    expect(read.text).toContain('; 1 fault: ');
+
+    // Every pair that fell stands in the line with its own cause, however many other faults there are.
+    const every = good();
+    every.record!.pairs.forEach((p: any, i: number) => { p.pass = false; p.faults = [`made-up cause ${i}`]; p.routes[0].equal = false; });
+    const all = gate.readPlay(every).text;
+    expected.forEach((pair, i) => expect(all, pair).toContain(`the pair ${pair} did not pass: "made-up cause ${i}"`));
+    expect(all).toContain(`; ${expected.length + expected.length} faults: `);
+
+    // The room: the faults that fit stand whole and the rest are counted; one fault longer than the room is cut and marked.
+    const word = 'x'.repeat(gate.PLAY_FAULTS_ROOM / 2);
+    expect(gate.pairFaults([word, word, word, word])).toBe(`"${word}"; "${word}" and 2 more faults of the pair in the record`);
+    expect(gate.pairFaults([word, word, `${word}y`])).toBe(`"${word}"; "${word}" and 1 more fault of the pair in the record`);
+    const long = 'y'.repeat(gate.PLAY_FAULTS_ROOM + 1);
+    expect(gate.pairFaults([long, word])).toBe(`"${'y'.repeat(gate.PLAY_FAULTS_ROOM)}..." and 1 more fault of the pair in the record`);
+    expect(gate.pairFaults([])).toBe(gate.pairFaults(undefined));
+    expect(gate.pairFaults(['  ', ''])).toBe(gate.pairFaults([]));
+    expect(gate.pairFaults([first], gate.PLAY_FAULTS_ROOM)).toBe(`"${first}"`);
+  });
+
+  it('reads a record that lacks a route the gate is owed as NOT GREEN, never PASS, and says the rides of each route', () => {
+    // What the gate is owed, by the play proof's own rule and no list of this test: the returning route in every
+    // pair, the first launch once a window.
+    const owed: Record<string, string[]> = (gate as any).owedRoutes();
+    expect(Object.keys(owed)).toEqual(expected);
+    for (const windowName of playproof.WINDOWS) {
+      const window = playproof.windowSpecs([windowName])[0];
+      for (const input of playproof.INPUTS) expect(owed[`${windowName}-${input}`]).toEqual(playproof.routesOf(input, [playproof.firstLaunchInput(window, playproof.INPUTS)]));
+    }
+    const [returning, first] = playproof.ROUTES_ASKED.both;
+    expect(expected.every((pair) => owed[pair].includes(returning))).toBe(true);
+    expect(expected.filter((pair) => owed[pair].includes(first)).length).toBe(playproof.WINDOWS.length);
+
+    const ride = (route: string, pair: string) => ({ route, seed: 1, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: true, stills: [stillOf(pair)] });
+    const withRoutes = (routesOfPair: (pair: string) => string[]) => {
+      const m = good();
+      m.record!.pairs = expected.map((pair) => ({ pair, pass: true, routes: routesOfPair(pair).map((r) => ride(r, pair)) }));
+      return { ...m, owed };
+    };
+    // The count of rides by route, as the line says it: in the order the routes are first met.
+    const word = (routes: string[]) => {
+      const names = [...new Set(routes)];
+      return `${names.map((n) => `${n} ${routes.filter((r) => r === n).length}`).join(', ')} (${routes.length} ride${routes.length === 1 ? '' : 's'})`;
+    };
+    const allOwed = expected.flatMap((pair) => owed[pair]);
+
+    // Every route owed is in the record: PASS, and the line counts the rides of each route beside the rides owed.
+    const whole = gate.readPlay(withRoutes((pair) => owed[pair]));
+    expect(whole.state).toBe('PASS');
+    expect(whole.text).toContain(`${expected.length} of ${expected.length} pairs passed`);
+    expect(whole.text).toContain(`; the rides of the record by route: ${word(allOwed)}; owed to the gate: ${word(allOwed)};`);
+
+    // The record of the first launch alone, a pair a ride, every pair passed (the gate of Dec 3, 2026, on main
+    // fc03d98d read PASS on it): NOT GREEN, with the command, no pair passed and nothing called a fault.
+    const firstAlone = gate.readPlay(withRoutes(() => [first]));
+    expect(firstAlone.state).toBe('NOT GREEN');
+    expect(firstAlone.state).not.toBe('PASS');
+    expect(firstAlone.text).toContain(`0 of ${expected.length} pairs passed`);
+    expect(firstAlone.text).toContain(`; the rides of the record by route: ${word(expected.map(() => first))}; owed to the gate: ${word(allOwed)};`);
+    expect(firstAlone.text).toContain(`${expected.length} pairs with a route owed and not ridden: ${expected[0]} lacks the ${returning} route (it holds ${first})`);
+    for (const pair of expected) expect(firstAlone.text).toContain(`${pair} lacks the ${returning} route`);
+    expect(firstAlone.text.endsWith(`. Run: ${gate.PLAY_COMMAND}`)).toBe(true);
+    expect(firstAlone.text).not.toContain(' fault: ');
+    expect(firstAlone.text).not.toContain(' faults: ');
+
+    // One pair lacks its first launch and nothing else is wrong: NOT GREEN, the other pairs passed.
+    const owesFirst = expected.find((pair) => owed[pair].includes(first))!;
+    const oneShort = gate.readPlay(withRoutes((pair) => (pair === owesFirst ? [returning] : owed[pair])));
+    expect(oneShort.state).toBe('NOT GREEN');
+    expect(oneShort.text).toContain(`${expected.length - 1} of ${expected.length} pairs passed`);
+    expect(oneShort.text).toContain(`1 pair with a route owed and not ridden: ${owesFirst} lacks the ${first} route (it holds ${returning})`);
+
+    // A pair with no ride at all lacks its routes: it is owed, and is not said twice as a pair with no route.
+    const none = gate.readPlay(withRoutes((pair) => (pair === expected[1] ? [] : owed[pair])));
+    expect(none.state).toBe('NOT GREEN');
+    expect(none.text).toContain(`${expected[1]} lacks the ${owed[expected[1]].join(' and the ')} route (it holds none)`);
+    expect(none.text).not.toContain('has no route');
+
+    // The play proof fails a pair for a route it did not ride (--routes under --gate): the pair stands among the
+    // owed with the record's own fault of it, and the line is NOT GREEN, not FAIL.
+    const said = 'a made-up word of the play proof: not ridden, and owed';
+    const notRidden = withRoutes(() => [first]);
+    for (const p of notRidden.record!.pairs) Object.assign(p, { pass: false, faults: [said] });
+    const readNotRidden = gate.readPlay(notRidden);
+    expect(readNotRidden.state).toBe('NOT GREEN');
+    expect(readNotRidden.text).toContain(`${expected[0]} lacks the ${returning} route (it holds ${first}), and did not pass: "${said}"`);
+
+    // A fault the gate reads by itself stands beside it and reads FAIL, with the owed route named all the same.
+    const unequal = withRoutes((pair) => (pair === owesFirst ? [returning] : owed[pair]));
+    unequal.record!.pairs.find((p: any) => p.pair !== owesFirst).routes[0].equal = false;
+    const readUnequal = gate.readPlay(unequal);
+    expect(readUnequal.state).toBe('FAIL');
+    expect(readUnequal.text).toContain(`${owesFirst} lacks the ${first} route`);
+    expect(readUnequal.text).toContain('the headless replay is not equal');
+    // A pair that holds its routes and did not pass is a fault as ever.
+    const fell = withRoutes((pair) => owed[pair]);
+    Object.assign(fell.record!.pairs[0], { pass: false, faults: ['a made-up fall'] });
+    expect(gate.readPlay(fell).state).toBe('FAIL');
+    expect(gate.readPlay(fell).text).toContain(`the pair ${expected[0]} did not pass: "a made-up fall"`);
+
+    // A record past its time is NOT GREEN by that word first, with the record's command.
+    const late = withRoutes(() => [first]);
+    Object.assign(late.record!, { notGreen: true, pastTime: ['a made-up ride stopped at its time'], command: 'a made-up command' });
+    expect(gate.readPlay(late).state).toBe('NOT GREEN');
+    expect(gate.readPlay(late).text.endsWith('. Run: a made-up command')).toBe(true);
+
+    // Each call of readPlay in the gate hands it the owed routes: no line PLAY is read without them.
+    const source = readFileSync(new URL('../../tools/gate.mjs', import.meta.url), 'utf8');
+    const calls = source.split('\n').filter((l) => /= readPlay\(\{/.test(l));
+    expect(calls.length).toBeGreaterThan(0);
+    for (const call of calls) expect(call).toContain('owed: owedRoutes()');
+  });
+
+  it('reads a record that ran past its time as NOT GREEN with the record\'s own command, never FAIL', () => {
+    // Made-up words, as the play proof would write them; no value of the game.
+    const again = `a made-up command --pairs ${expected[0]},${expected[1]}`;
+    const word = 'a made-up ride stopped at its time';
+    const cause = 'stopped past its time (a made-up limit)';
+    // A ride stopped in its time's end: the pair holds no route and no still, and the pair after it was never begun.
+    const m = good();
+    m.record!.pairs[0] = { pair: expected[0], pass: false, pastTime: true, faults: [cause], routes: [] };
+    m.record!.pairs.splice(1, 1);
+    Object.assign(m.record!, { notGreen: true, pastTime: [word], command: again });
+    const read = gate.readPlay(m);
+    expect(read.state).toBe('NOT GREEN');
+    expect(read.text).toContain(`${expected.length - 2} of ${expected.length} pairs passed`);
+    expect(read.text).toContain(`the record says notGreen): ${word}`);
+    expect(read.text).toContain(`stopped in its ride and owed again: ${expected[0]} ("${cause}")`);
+    expect(read.text).toContain(`never begun and owed: ${expected[1]}`);
+    expect(read.text.endsWith(`. Run: ${again}`)).toBe(true);
+    // Nothing of it is called a fault: no route, no still and no missing pair is held against a ride that was stopped.
+    expect(read.text).not.toContain(' fault: ');
+    expect(read.text).not.toContain(' faults: ');
+    expect(read.text).not.toContain('is not in the record');
+    expect(read.text).not.toContain('has no route');
+
+    // The whole past its time with every pair played and passed: still NOT GREEN, by the record's word alone.
+    const whole = good();
+    Object.assign(whole.record!, { notGreen: true, pastTime: [word] });
+    const read2 = gate.readPlay(whole);
+    expect(read2.state).toBe('NOT GREEN');
+    // A record that names no command is answered with the gate's own.
+    expect(read2.text.endsWith(`. Run: ${gate.PLAY_COMMAND}`)).toBe(true);
+
+    // A pair that says pastTime in a record that does not say notGreen reads the same, and says which it was.
+    const pairOnly = good();
+    pairOnly.record!.pairs[2] = { pair: expected[2], pass: false, pastTime: true, faults: [cause], routes: [] };
+    const read3 = gate.readPlay(pairOnly);
+    expect(read3.state).toBe('NOT GREEN');
+    expect(read3.text).toContain('a pair of the record says pastTime');
+    expect(read3.text).toContain('the record gives no word of it');
+
+    // A pair that fell for a cause of its own beside a late one: NOT GREEN still, and the pair stands with its faults.
+    const both = good();
+    both.record!.pairs[0] = { pair: expected[0], pass: false, pastTime: true, faults: [cause], routes: [] };
+    both.record!.pairs[1].pass = false;
+    both.record!.pairs[1].faults = ['a made-up cause of its own'];
+    Object.assign(both.record!, { notGreen: true, pastTime: [word], command: again });
+    const read4 = gate.readPlay(both);
+    expect(read4.state).toBe('NOT GREEN');
+    expect(read4.text).toContain(`the pair ${expected[1]} did not pass: "a made-up cause of its own"`);
+    expect(read4.text).toContain('the faults above stand beside it');
+
+    // The red controls. notGreen false and no late pair: a missing pair is a fault and the line is FAIL, as ever.
+    const plain = good();
+    plain.record!.pairs.splice(1, 1);
+    Object.assign(plain.record!, { notGreen: false, pastTime: [] });
+    expect(gate.readPlay(plain).state).toBe('FAIL');
+    // A pair that passed is not made late by the mark, and a clean record with notGreen false passes.
+    const fine = good();
+    fine.record!.pairs[0].pastTime = true;
+    Object.assign(fine.record!, { notGreen: false, pastTime: [] });
+    expect(gate.readPlay(fine).state).toBe('PASS');
+    // A record of another build is of another build first: its notGreen is not this build's.
+    const other = good();
+    Object.assign(other.record!, { notGreen: true, pastTime: [word], command: again, dist: { ...fresh, sha256: H2 } });
+    const read5 = gate.readPlay(other);
+    expect(read5.state).toBe('NOT GREEN');
+    expect(read5.text).toContain('is of another build');
+  });
+
+  it('says the play proof\'s own time as the record has it, in whole seconds, and fails nothing by it', () => {
+    // A made-up time: so many whole seconds, written in the record's unit, and a part of a second over.
+    const seconds = expected.length * expected.length;
+    const ms = Number(`${seconds}000`);
+    const timed = good();
+    timed.record!.wallMs = ms + 1;
+    const read = gate.readPlay(timed);
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`the play proof's own time: ${seconds} s (the record's wallMs)`);
+    expect(gate.playTime(ms)).toBe(`${seconds} s (the record's wallMs)`);
+    // A record of the tool before the field: said, not failed, and no time made up.
+    const untimed = gate.readPlay(good());
+    expect(untimed.state).toBe('PASS');
+    expect(untimed.text).toContain('the play proof\'s own time: not said in the record (no wallMs)');
+    for (const bad of [undefined, null, 'long', -1, Number.NaN]) expect(gate.playTime(bad)).toBe(gate.playTime(undefined));
   });
 
   it('a pair with a second route passes when both are equal and one kept a still; a pair not asked is only named', () => {

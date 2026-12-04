@@ -10,7 +10,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import { shapeBox } from '../../contract/index';
-import type { AnyShape, BoxShape, DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, Enemy, HazardClip, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 
@@ -91,6 +91,14 @@ export interface Mark {
    * without splinters", l.309); the card's first asking leaves it out.
    */
   asks?: boolean;
+  /**
+   * The mark is cut at the walls: its hazard bears the contract's key `Hazard.clip` (the lead's ruling of
+   * Dec 3, 2026, 5:27 and 5:31 PM MT; l.20 "danger marks ... clip strictly at solid boundary walls ...,
+   * never at field pillars"). On a mark with a point to be shadowed from: a disk's or a ring's centre, a
+   * wedge's own origin; the contract's one reading names none for a lane. The key and nothing else: no
+   * second shape.
+   */
+  clip?: HazardClip;
   make(l: Lock): Laid;
 }
 
@@ -236,6 +244,8 @@ export interface Death {
   r: number;
   tell: number;
   live: number;
+  /** "1 impact key pulsing Hit once over 0.14 s clipped at walls" (l.390): the ring bears the walls' clip. */
+  clip: HazardClip;
 }
 
 /** The pools a veteran's card spills on its flanks as its strike begins (l.192). */
@@ -472,12 +482,15 @@ interface MarkInit {
   unless?: number;
   ends?: number;
   asks?: boolean;
+  clip?: HazardClip;
   make(l: Lock): Laid;
 }
+/** The one word of the walls' clip (the contract's HAZARD_CLIPS). */
+const WALLS: HazardClip = 'walls';
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, ...(m.asks ? { asks: true } : {}), ...(m.clip ? { clip: m.clip } : {}), make: m.make };
 }
 
 /**
@@ -826,13 +839,14 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     } : null;
     add({
       heading: b, line: 183, form: 'disk', forms: t ? 'disk at the feet + pools on the flanks' : 'disk at the feet', ...(t ? { trim: t.name } : {}), ...(spill ? { spill } : {}),
-      waits: ['the disk clipped at walls (l.188)'],
+      waits: [],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // PICK (l.188 "S1 bursts ... on exact impact frame", "No damage after S1 beat"; the plan names no length
         // of a beat): the S1 beat is the strike's first step, so the disk hurts on that step and on none after.
         // To undo: `live: ticks(n('strike_s'))`.
-        marks: [mark({ form: 'disk', cls: cls(b), tell: ticks(n('tell_s')), live: IMPACT, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+        // "Fixed 2.00 L radius disk clipped at walls" (l.188): the key, shadowed from the Troll's feet.
+        marks: [mark({ form: 'disk', cls: cls(b), clip: WALLS, tell: ticks(n('tell_s')), live: IMPACT, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       // l.185: within range_L as the Stampede's Recovery ends, or inside near_L while the Stampede cools.
       when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || (look.cool(0) && look.d <= n('near_L')) ? look.lock() : null),
@@ -1085,10 +1099,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // 0.14 s clipped at walls, and 3 ash-fade keys over 0.40 s with zero fire pool; skipped cleanly on arena
     // clear, withdrawal or blocked exit, leaving ordinary death art harmless)" (l.390). The fade is the art's.
     const t = trimOf(x);
-    const death: Death | null = t ? { cls: trimCls(x, t), r: t.n('finalityRadius_L'), tell: ticks(t.n('finalityTell_s')), live: ticks(t.n('finalityStrike_s')) } : null;
+    const death: Death | null = t ? { cls: trimCls(x, t), r: t.n('finalityRadius_L'), tell: ticks(t.n('finalityTell_s')), live: ticks(t.n('finalityStrike_s')), clip: WALLS } : null;
     add({
       heading: x, line: 381, form: 'cone', forms: t ? 'cone x2, one to each side; a ring where he is killed' : 'cone x2, one to each side', ...(t ? { trim: t.name } : {}), ...(death ? { death } : {}),
-      waits: t ? ['the ring\'s own warning place once its body is gone and its skip on an arena clear (l.390): the module\'s count holds a body\'s place', 'the ring clipped at walls (l.390)'] : [],
+      waits: t ? ['the ring\'s skip on an arena clear (l.390)'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });
@@ -1155,10 +1169,12 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       marks: [mark({ form: 'disk', cls: trimCls(o, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: disk(l.ox, l.oy, t.n('trimRadius_L')), motion: STAND }) })],
     }] : [];
     add({
-      heading: o, line: 448, form: 'donut', forms: 'donut (a ring, the inside safe)', waits: ['the ring clipped at a boundary wall only (LR71)'], ...(t ? { trim: t.name } : {}),
+      heading: o, line: 448, form: 'donut', forms: 'donut (a ring, the inside safe)', waits: [], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'donut', cls: cls(o), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: { kind: 'ring', x: l.ox, y: l.oy, rInner: n('inner_L'), rOuter: n('reach_L') }, motion: STAND }) })],
+        // "Clipped at solid boundary walls only (never at field pillars per LR71)" (l.452): the key, shadowed
+        // from his boots. The Inward Chain Snap's line (l.457) says no clip, and bears none.
+        marks: [mark({ form: 'donut', cls: cls(o), clip: WALLS, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: { kind: 'ring', x: l.ox, y: l.oy, rInner: n('inner_L'), rOuter: n('reach_L') }, motion: STAND }) })],
       }, ...inward],
       when: (look) => (look.d <= n('range_L') && look.cool(0) ? look.lock() : null),
     });
@@ -1188,11 +1204,12 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     // pulses"): S1 is the pulse, the strike's first tick, and the echo is laid that long after it. To undo: `lay`.
     const t = trimOf(h);
     const echo: Mark[] = t ? [mark({
-      form: 'donut', cls: trimCls(h, t), from: 'strike', lay: ticks(t.n('trimAfter_s')), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
+      // "0.14 s active Graze pulse clipped at walls" (l.479): the key, shadowed from the ring's own middle.
+      form: 'donut', cls: trimCls(h, t), clip: WALLS, from: 'strike', lay: ticks(t.n('trimAfter_s')), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
       make: (l) => ({ shape: { kind: 'ring', x: l.ox + l.ux * n('ahead_L'), y: l.oy + l.uy * n('ahead_L'), rInner: t.n('trimInner_L'), rOuter: t.n('trimOuter_L') }, motion: STAND }),
     })] : [];
     add({
-      heading: h, line: 470, form: 'disk', forms: t ? 'disk + summon, then a ring round it' : 'disk + summon', waits: [...CHILD_WAITS, ...(t ? ['the echo clipped at walls (l.479)'] : [])], ...(t ? { trim: t.name } : {}),
+      heading: h, line: 470, form: 'disk', forms: t ? 'disk + summon, then a ring round it' : 'disk + summon', waits: [...CHILD_WAITS], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) }), ...echo],
@@ -1283,11 +1300,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const echo: Act[] = t ? [{
       tell: ticks(t.n('trimTell_s')), strike: ticks(t.n('trimStrike_s')), rush: 0, rest: 0, recovery: ticks(n('recovery_s')),
       gate: (_look, was) => was,
-      marks: [mark({ form: 'cone', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), l.ux, l.uy, t.n('trimRadius_L'), t.n('trimCone_deg')), motion: STAND }) })],
+      // The manager's BUILD-36A, (c) (Dec 3, 2026, 6:07 PM MT): "the veteran's second pulse (l.536 ... 120-degree
+      // wedge pulse) is cut from the same staff, by l.20": the key, shadowed from the staff's place.
+      marks: [mark({ form: 'cone', cls: trimCls(h, t), clip: WALLS, tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), l.ux, l.uy, t.n('trimRadius_L'), t.n('trimCone_deg')), motion: STAND }) })],
     }] : [];
     add({
       heading: h, line: 538, form: 'arc', forms: t ? 'arc from a planted prop, then the wedge it left' : 'arc from a planted prop', ...(t ? { trim: t.name } : {}),
-      waits: ['the arc clipped at a boundary wall only (LR71)'],
+      waits: [],
       // "anchors its tall golden twin-ringed Chime-Staff upright onto the marble floor 1.80 L ahead of its shadow
       // as a stationary, targetable, non-solid breakable support prop (`Light` health class per `BALANCE.md`,
       // zero contact damage, never blocks riding ...)" (l.540); "a silent 1.10 s staff-reform Recovery" (l.542).
@@ -1299,7 +1318,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // The arc is the whole turn less the notch that opens on the rider (l.541): it is centred on the staff and faces away from him.
-        marks: [mark({ form: 'arc', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), -l.ux, -l.uy, n('reach_L'), n('arc_deg')), motion: STAND }) })],
+        // "2.60 L radius, clipped at solid boundary walls only, never at field pillars per LR71" (l.543), "centred on
+        // the planted Chime-Staff" (l.541): the key, shadowed from the staff's place, the wedge's own origin (the
+        // manager's BUILD-36A, Dec 3, 2026, 6:07 PM MT: "the Bell-Arc takes the key as the disk and the ring do").
+        // "The notch stays as the card has it."
+        marks: [mark({ form: 'arc', cls: cls(h), clip: WALLS, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), -l.ux, -l.uy, n('reach_L'), n('arc_deg')), motion: STAND }) })],
       }, ...echo],
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
