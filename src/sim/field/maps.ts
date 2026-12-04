@@ -29,11 +29,26 @@ const MAP_SHAPE: ReadonlyMap<number, string> = (() => {
   return new Map(table.rows.map((row) => [Number(row[level]), row[shape] as string]));
 })();
 
+/** The map shape of a level by its number in its land, in the plan's words: the same in every land. */
+export function shapeOfLevel(level: number): string {
+  const shape = MAP_SHAPE.get(level);
+  if (shape === undefined) throw new Error(`the plan gives level ${level} no map shape`);
+  return shape;
+}
+
 /** The map shape of the run's level, in the plan's words. */
 export function mapShape(state: State): string {
-  const shape = MAP_SHAPE.get(state.meta.level.level);
-  if (shape === undefined) throw new Error(`the plan gives level ${state.meta.level.level} no map shape`);
-  return shape;
+  return shapeOfLevel(state.meta.level.level);
+}
+
+/**
+ * True where a level's map has a wall, by the level's number in its land alone: every shape but the Open
+ * Field. For a reader that builds no field (the lead's word of Dec 4, 2026, 12:18 AM MT: the enemies' own
+ * read of the walled levels is held equal to this). The same answer as `boundsOf(state, ctx) !== null`
+ * (tests/sim/field/map-walls.test.ts holds the two equal on every level of every land).
+ */
+export function walledLevel(level: number): boolean {
+  return shapeOfLevel(level) !== OPEN_FIELD;
 }
 
 /** The plan's words for the two walled shapes (GAME-PLAN-systems.md l.437 to l.449; BALANCE-feel.md l.303). */
@@ -194,6 +209,15 @@ const COURTYARD_GATES: readonly { id: string; x: -1 | 0 | 1; y: -1 | 0 | 1 }[] =
 const GATE_COUNT: SettingName = 'courtyard_escape_gate_count';
 
 /**
+ * Where the middle of the Bridge's gate `k` stands along x: the north wall's at `k` whole spacings from the
+ * start's x, the south wall's half a spacing on (the PICK of gatesOf, below). The one reading of it: the
+ * gates and the joints of the parapets' stretches (solids.ts) both come from here.
+ */
+export function bridgeGateX(spacing: number, k: number, south: boolean): number {
+  return south ? k * spacing + spacing / 2 : k * spacing;
+}
+
+/**
  * The gates of the run's level whose middle lies within x0 to x1 along x, in a fixed order: the
  * Courtyard's by their IDs; the Bridge's by their place along it, the north wall's before the south wall's at
  * one place. None on an Open Field.
@@ -224,8 +248,8 @@ export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): 
   const spacing = ctx.data.number('bridge_escape_gate_spacing_L');
   const out: Gate[] = [];
   for (let k = Math.ceil(x0 / spacing - 1); k <= Math.floor(x1 / spacing); k++) {
-    const north = k * spacing;
-    const south = north + spacing / 2;
+    const north = bridgeGateX(spacing, k, false);
+    const south = bridgeGateX(spacing, k, true);
     if (north >= x0 && north <= x1) out.push({ id: `N${k}`, ...planPoint(north, half), along: 'x', width });
     if (south >= x0 && south <= x1) out.push({ id: `S${k}`, ...planPoint(south, -half), along: 'x', width });
   }

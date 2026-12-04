@@ -8,6 +8,9 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { hashState, makeFixture } from '../../../src/sim/contract/index';
 import type { Rider, RiderCarry, RiderModule, State, Ctx } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** The card's own grace after he comes out (LA7 card l.82), and a length of the plan for a place. */
 const GRACE_S = settingNumber('courtier.arch_arrival_grace_s');

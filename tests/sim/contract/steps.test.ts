@@ -5,6 +5,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MODULE_NAMES, STEPS, stepNumber, stubModules } from '../../../src/sim/contract/index';
 import type { StepName, StepRow } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const MAP = readFileSync(join(import.meta.dirname, '..', '..', '..', 'work', 'PHASE-1-MAP.md'), 'utf8');
 const section = MAP.slice(MAP.indexOf('## 2. The order of a tick'), MAP.indexOf('## 3. A split'));
