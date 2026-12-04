@@ -26,8 +26,8 @@
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
-import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
-import type { CapRowName, EnemyForm, InputBody, Sim, State } from '../../../sim/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
+import type { CapRowName, EnemyForm, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -317,6 +317,49 @@ function startRun(row: string, seed: number, keptAlive = false, starter: string 
   scene.reset();
   chains.clear();
   return { w: run.state.view.w, h: run.state.view.h };
+}
+
+/** A stored ride's inputs by the gate's tick they were taken at, and how many of its steps are played (startReplay). */
+let replayInputs: Map<number, InputBody[]> | null = null;
+let replayed = 0;
+/** How far a window's shape may lie from a ride's own view and still be the window it was made in. The page's own, no number of the game. */
+const ASPECT_SLACK = 1e-6;
+
+/**
+ * A stored ride from its start: its own start (its view, its HUD strip), its seed, its cap row, its inputs at
+ * their gate ticks. The rules refuse by name a file of another data set or format before a step is made; and
+ * this page refuses a window of another shape than the ride's own view: the field of view is a rule, so the
+ * ride in another window is not the ride as stored.
+ */
+function startReplay(file: ReplayFile): { w: number; h: number; steps: number; seed: number } {
+  refuseReplay(file, buildData());
+  const own = file.start.view;
+  if (Math.abs(own.w / own.h - width / height) > ASPECT_SLACK) throw new Error(`This ride was made in a view of ${own.w} by ${own.h} L: this window is another shape, and the ride in it is not the stored ride`);
+  const byTick = new Map<number, InputBody[]>();
+  for (const input of file.inputs) {
+    const list = byTick.get(input.tick);
+    if (list) list.push(input);
+    else byTick.set(input.tick, [input]);
+  }
+  run = createSim(file.start, file.seed, file.capRow, buildModules(), { buildCommit: file.buildCommit });
+  replayInputs = byTick;
+  replayed = 0;
+  scene.reset();
+  chains.clear();
+  return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed };
+}
+
+/** Play the stored ride on until `steps` of its steps are made (the gate's ticks); the scene is ticked with every step's events. */
+function replayTo(steps: number): { steps: number; tick: number; held: number; hash: string } {
+  const sim = need();
+  if (replayInputs === null) throw new Error('No stored ride is started: call bodiesDev.startReplay first');
+  while (replayed < steps) {
+    const report = sim.step(replayInputs.get(replayed) ?? []);
+    replayed += 1;
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+  }
+  return { steps: replayed, tick: sim.state.clock.tick, held: sim.state.enemies.filter((e) => e.shown !== undefined && e.shown.includes('frozen')).length, hash: sim.hash() };
 }
 
 /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
@@ -1250,7 +1293,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, outlineStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, startReplay, replayTo, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
