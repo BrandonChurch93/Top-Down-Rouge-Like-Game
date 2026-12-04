@@ -2,6 +2,64 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O192: THE ELITE'S DEEP FUSE ON A REAL BOSS, AND A SAPPER THE FIGHT ITSELF BRINGS (the lead's 9:25 AM; Dec 4, 2026, 10:06 AM MT)
+
+CODE 7d89f907d55baf1561cc709afb7ff72c43acdde4 on agent/helper-rows2: test files only (one grown, one new).
+No file the game loads moves; src/data/MANIFEST.json does not move; no pick added.
+
+1. The elite's Deep Fuse (tests/sim/enemies/sapper-boss-ride.test.ts, 10 more tests, 18 in all; made cases
+   as before: the test puts the elite Siege Sapper, the module does the rest).
+   - LA1.1 (giant), LA1.3 (Breaker), LA1.7 (Skylord), each twice: the boss's body in the core, and in the
+     outer area, on both sides of the strike's tick: one `enemyHit` of the boss's id, `weapon: null`, its
+     amount the raw damage of that zone's own hazard, "never both" (ENEMIES-behaviours.md l.294); the two
+     hazards' reaches are the card's coreRadius_L and radius_L; the core's raw is the greater.
+   - LA1.1, LA1.3, LA1.7, LA1.10: an elite killed against the body pops in the card's eliteRadius_L and
+     takes the pop's raw damage off the boss at once.
+   - LA1.10 (Warlord) is no case of the Deep Fuse: MEASURED, 7 and 8 blasts of two whole fights, its body
+     outside both zones each time (2.79 to 4.96 L from the Sapper); said in the file (`deep: false`).
+2. No made case (tests/sim/enemies/sapper-boss-wave.test.ts, 1 test, its own limit WAVE_LIMIT_MS =
+   RIDE_LIMIT_MS for each ride of its list).
+   - Which fight brings Sappers of itself: READ, src/sim/boss: helpers are the land's body of a behaviour
+     (helperOn); no giant is the giant of a Sapper (levels.json, giantOf); the one caller that names the
+     Sapper is bombardier-la7.ts (the Spore Duchess: "A bud left alone grows into a Cap-Blight Toadstool (the
+     land's Sapper ...)", boss-cards/LA7-gloaming-glade.md l.110). Her first fight: LA7.3's first.
+   - MEASURED by a scratch probe (never committed), whole rides with the riders' own mind: LA1.1, LA1.3
+     (rider all), LA1.3, LA1.5, LA1.7 (none), LA1.4, LA1.6, LA1.8 (expected), seed 0: 0 Sappers alive in
+     any tick of a fight (the fights' arrivals were Swarmers, Fliers, Pack Flankers, Heavy Shieldbearers).
+     LA7.3, rider all, seeds 0 to 12: Sappers of form `helper` in the fight on 12 of 13; a Dead Fuse that
+     hit the Duchess on seeds 1, 4, 7, 9, 10, 11; a live blast (a Lit Fuse's strike) on 4 seeds, the
+     Duchess outside the disk each time (2.16 to 2.63 L).
+   - The test: LA7.3 from tick 0, `riderStart('all')`, `decide(state, makeMind(...))`, buildModules();
+     nothing put, killed or set. It watches every tick of the first fight: for each Sapper that goes off
+     (its strike, or the Dead Fuse of one the knight's weapons killed) the zone the Duchess's body is in
+     before and after the step; a tick with a rim crossed, a chain's waiting pop or an untargetable boss is
+     not judged; outside: no hit of no weapon; inside: one for each blast, the hazard's own raw (not less
+     on an open boss), her health down by the tick's hits. Seeds 4, 11, 1 in that order; the first case
+     ends the test; none in the list is a red that says the rides moved.
+   - The case it finds (MEASURED, printed once by a line since removed): seed 4, tick 13,122, Sapper 1235
+     of form `helper`, killed by the knight's weapon (a Dead Fuse, radius 1.35 L, raw 36.1248): one
+     enemyHit on the Duchess, weapon null, 36.1248.
+
+MEASURED
+- Red first, sapper.ts of main 878347f4 put in place (then restored, compared byte for byte):
+  sapper-boss-ride 18 failed of 18; sapper-boss-wave 1 failed of 1 ("seed 4, tick 13122: ... expected +0
+  to be 1"). With my mend: 18 of 18 and 1 of 1 passed.
+- Whole run ALONE, `nice -n 15 npm test` on 7d89f907, 9:40:00 to 10:06:05 AM MT: exit 0 (npm's own),
+  887 of 887 files passed, 13,245 passed, 0 failed, 6 expected fail, 52 skipped, 12 todo; 0 lines of FAIL
+  or × (/tmp/rows2c-whole.raw). Beside it once, at 10:04:58: one `date; tail; ps` of the log, under a
+  second; nothing else. In that run: sapper-boss-wave 14,492 ms, sapper-boss-ride 6,302 ms.
+- `npx tsc --noEmit`: 0. Quick list alone, 9:38 to 9:39 AM: 111 files, 1,719 passed, 1 todo.
+  `npm run build`, 10:06 AM, alone: exit 0. `npm run replay`: NOT RUN (no file the game loads moves).
+
+NOT DONE
+- A LIVE blast (a Lit Fuse's strike) of a Sapper the fight brought, with the boss in its disk: none on 13
+  seeds of LA7.3; the test would judge one if a ride brought it. The found case is a Dead Fuse.
+- LA7.8 (the Dread Spore Duchess): one ride only (rider expected, seed 0: 2 strikes, she outside both).
+- A Sapper of the director's own waves alive in a fight: 0 on the 8 rides above; not searched further.
+
+KNOWN OF THE WAVE TEST: it stands on a ride. A rev of any module that moves LA7.3's rides may move the
+case off all three seeds; the red then says so, and the mend is a new list of seeds, not a change of code.
+
 ## O192 ON A REAL BOSS IN THE REAL LOOP (the lead's 8:21 AM; Dec 4, 2026, 9:25 AM MT)
 
 CODE 5e6cde59bd0f45b390dd974d266914986259069b on agent/helper-rows2: one new test file,
