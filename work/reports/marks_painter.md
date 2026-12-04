@@ -3,6 +3,158 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:54 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
+
+The landing mail came 2:39 PM MT (main a5415529); the lead's mail of 2:56 PM MT named this round's head,
+trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51, and "a hand-in for it is ONE sha that holds 19c2c122 by
+a merge (so it holds main), with a whole run alone on that union". Merged: main a5415529 (10f46c4b), then
+trial/t41 19c2c122 (6afd1c7b), both with the trailer. src/data/MANIFEST.json DOES NOT MOVE by my commits
+(none of them touches src/data).
+
+### What is new since ICE 2 (a8e0bf9a, in trial/t41)
+- ICE 3 (2e9fe824): the densest pack over the land's smallest mark, the page, the stills, three sheets.
+- ICE 4 (e85c4596): the judge of test (a), held against free.
+- ICE 5 (bcf2b2ef, 287277e5): the tool of the rides' measure.
+- ICE 6 (this): both merges; the three dense sheets made anew on the union (b2cc36cf); the rides' numbers.
+
+### The rides' measure (the lead's order of 1:19 PM MT). BY GEOMETRY OF THE FRAMES' OPAQUE PIXELS, the drawn boxes beside it
+MEASURED 2:57 to 3:15 PM MT on 6afd1c7b (my branch with trial/t41 19c2c122), by
+`node src/world/marks/dev/rides-cover.mjs --rides <list> --out <json>` in four runs side by side (the nine
+rides in two lists, each at the masks of alpha 128 and of alpha 250; niced; no whole run beside them). THE
+NINE STORED RIDES ARE THE TRIAL'S (the capture's 56127fd8, data set e4a6165a4453), read only and NOT
+REFUSED; none was mended. They are not main's rides: main's nine (data 716636919da3) I began at 2:40 PM and
+stopped at 2:56 PM when the base moved; no number of main's rides is said here.
+A place of the mark (a lattice of 0.04 L) is covered where a body's frame, laid as its painter lays it, has
+a pixel of alpha 128 or more over it. Not counted: the knight, shots, effects, the HUD, contact shadows, ice.
+13 painters of bodies named; no body with no painter on any judged tick; the most bodies on a judged tick
+149 (the iPad's ride), 53 to 126 in the others: the cap is reached on no tick with a mark.
+
+ALL NINE RIDES, alpha 128:
+- THE STRIKE: 6,485 ticks with a hurting mark live in the view. Median 11.9% of the mark under bodies; the
+  worst tick 94.3% (judged 20261202 wide, tick 37845); more than half on 457 of 6,485 (7.0%); more than nine
+  tenths on 16 of 6,485 (0.2%). Inside the drawn boxes: median 20.1%, over half 1,013, over nine tenths 118.
+- THE TELL: 22,241 ticks. Median 6.2%; the worst 65.9% (the same ride, tick 37844); more than half on 242 of
+  22,241 (1.1%); more than nine tenths on none.
+- At alpha 250 (the soft rims not counted): strike median 11.2%, worst 90.8%, over half 352, over nine
+  tenths 1; tell median 5.9%, worst 61.9%, over half 148, over nine tenths 0.
+- WHICH MARKS (mark by mark, alpha 128): every tick over half is one of two attacks of the enemies. The
+  Crossing Pair's lane in its strike: over half on 368 of 608, over nine tenths on 16 of 608 (all 16 of the
+  nine rides); in its tell over half on 139 of 2,015. The Heavy Cleave: strike over half on 89 of 1,317,
+  tell on 103 of 7,695. No mark of the boss is over 31% covered on any tick. The Raking Pair's cone (the
+  land's smallest mark, the one on the dense sheet) is in the view on 8 ticks of one ride, 22.7% at most.
+- UNKNOWN: how much of the Crossing Pair's cover is the pair's own two bodies running down their own lane
+  (the strike's mark is small, about 820 to 1,000 places); the tool does not tell a mark's owner from the
+  other bodies. One more column would say it; not built.
+
+PER RIDE AND WINDOW, alpha 128 (boxes beside):
+- judged/la1-1-none-seed-20261202-ipad.json (ipad, cap row ipad, 46521 steps)
+  - strike: 1112 ticks, median 10.3%, worst 81.6% (tick 30833, 993 places, 102 bodies), over half 58, over nine tenths 0; boxes: median 17.4%, worst 95.5%, over half 181, over nine tenths 18
+  - tell: 3471 ticks, median 5.8%, worst 52.5% (tick 14160, 7062 places, 51 bodies), over half 5, over nine tenths 0; boxes: median 9.0%, worst 65.6%, over half 119, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-sideways.json (phoneSideways, cap row phone, 47043 steps)
+  - strike: 1241 ticks, median 13.0%, worst 90.1% (tick 40189, 827 places, 89 bodies), over half 72, over nine tenths 1; boxes: median 21.9%, worst 97.9%, over half 201, over nine tenths 6
+  - tell: 4048 ticks, median 6.0%, worst 62.3% (tick 36088, 2106 places, 57 bodies), over half 45, over nine tenths 0; boxes: median 10.8%, worst 78.3%, over half 276, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-upright.json (phoneUpright, cap row phone, 45299 steps)
+  - strike: 1087 ticks, median 11.5%, worst 91.4% (tick 38122, 824 places, 106 bodies), over half 76, over nine tenths 1; boxes: median 19.7%, worst 100.0%, over half 161, over nine tenths 14
+  - tell: 3540 ticks, median 6.0%, worst 61.8% (tick 31270, 2105 places, 85 bodies), over half 39, over nine tenths 0; boxes: median 10.8%, worst 71.1%, over half 139, over nine tenths 0
+- judged/la1-1-none-seed-20261203-phone-upright.json (phoneUpright, cap row phone, 39063 steps)
+  - strike: 430 ticks, median 11.8%, worst 68.0% (tick 32559, 819 places, 62 bodies), over half 6, over nine tenths 0; boxes: median 19.9%, worst 87.5%, over half 16, over nine tenths 0
+  - tell: 1500 ticks, median 9.1%, worst 33.3% (tick 32555, 2106 places, 59 bodies), over half 0, over nine tenths 0; boxes: median 14.3%, worst 44.9%, over half 0, over nine tenths 0
+- judged/la1-1-none-seed-20261202-wide.json (wide, cap row computer, 44355 steps)
+  - strike: 1048 ticks, median 16.0%, worst 94.3% (tick 37845, 825 places, 85 bodies), over half 153, over nine tenths 10; boxes: median 27.4%, worst 100.0%, over half 263, over nine tenths 54
+  - tell: 3585 ticks, median 6.1%, worst 65.9% (tick 37844, 2113 places, 85 bodies), over half 120, over nine tenths 0; boxes: median 11.0%, worst 79.8%, over half 325, over nine tenths 0
+- judged/la1-1-none-seed-20261203-wide.json (wide, cap row computer, 39069 steps)
+  - strike: 446 ticks, median 12.7%, worst 52.2% (tick 32916, 993 places, 68 bodies), over half 3, over nine tenths 0; boxes: median 20.5%, worst 67.5%, over half 20, over nine tenths 0
+  - tell: 1943 ticks, median 11.1%, worst 27.1% (tick 14472, 7065 places, 43 bodies), over half 0, over nine tenths 0; boxes: median 17.0%, worst 40.1%, over half 0, over nine tenths 0
+- replays/la1-1-all-seed-0.json (wide, cap row computer, 39146 steps)
+  - strike: 257 ticks, median 7.0%, worst 30.0% (tick 18628, 1017 places, 7 bodies), over half 0, over nine tenths 0; boxes: median 11.3%, worst 51.4%, over half 4, over nine tenths 0
+  - tell: 959 ticks, median 5.9%, worst 19.0% (tick 24427, 2127 places, 64 bodies), over half 0, over nine tenths 0; boxes: median 9.7%, worst 29.4%, over half 0, over nine tenths 0
+- replays/la1-1-none-seed-0.json (wide, cap row computer, 42154 steps)
+  - strike: 804 ticks, median 13.9%, worst 92.8% (tick 28522, 824 places, 95 bodies), over half 89, over nine tenths 4; boxes: median 22.9%, worst 100.0%, over half 167, over nine tenths 26
+  - tell: 2796 ticks, median 9.5%, worst 65.2% (tick 36815, 2108 places, 122 bodies), over half 33, over nine tenths 0; boxes: median 14.0%, worst 82.4%, over half 113, over nine tenths 0
+- replays/la1-1-none-seed-3.json (wide, cap row computer, 13961 steps)
+  - strike: 60 ticks, median 12.6%, worst 15.8% (tick 5720, 7062 places, 24 bodies), over half 0, over nine tenths 0; boxes: median 21.7%, worst 27.4%, over half 0, over nine tenths 0
+  - tell: 399 ticks, median 10.9%, worst 16.2% (tick 7735, 7057 places, 21 bodies), over half 0, over nine tenths 0; boxes: median 17.4%, worst 26.6%, over half 0, over nine tenths 0
+- ALL NINE, strike: 6485 ticks, median 11.9%, worst 94.3% (tick 37845, 825 places, 85 bodies), over half 457, over nine tenths 16; boxes: median 20.1%, worst 100.0%, over half 1013, over nine tenths 118
+- ALL NINE, tell: 22241 ticks, median 6.2%, worst 65.9% (tick 37844, 2113 places, 85 bodies), over half 242, over nine tenths 0; boxes: median 10.9%, worst 82.4%, over half 972, over nine tenths 0
+
+PER RIDE AND WINDOW, alpha 250:
+- judged/la1-1-none-seed-20261202-ipad.json (ipad, cap row ipad, 46521 steps)
+  - strike: 1112 ticks, median 9.9%, worst 77.1% (tick 30833, 993 places, 102 bodies), over half 48, over nine tenths 0
+  - tell: 3471 ticks, median 5.6%, worst 48.5% (tick 14162, 7062 places, 51 bodies), over half 0, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-sideways.json (phoneSideways, cap row phone, 47043 steps)
+  - strike: 1241 ticks, median 12.4%, worst 85.2% (tick 40189, 827 places, 89 bodies), over half 45, over nine tenths 0
+  - tell: 4048 ticks, median 5.8%, worst 60.3% (tick 36091, 2106 places, 58 bodies), over half 30, over nine tenths 0
+- judged/la1-1-none-seed-20261202-phone-upright.json (phoneUpright, cap row phone, 45299 steps)
+  - strike: 1087 ticks, median 10.9%, worst 87.4% (tick 38122, 824 places, 106 bodies), over half 59, over nine tenths 0
+  - tell: 3540 ticks, median 5.7%, worst 58.0% (tick 31270, 2105 places, 85 bodies), over half 20, over nine tenths 0
+- judged/la1-1-none-seed-20261203-phone-upright.json (phoneUpright, cap row phone, 39063 steps)
+  - strike: 430 ticks, median 10.6%, worst 61.8% (tick 32559, 819 places, 62 bodies), over half 4, over nine tenths 0
+  - tell: 1500 ticks, median 8.2%, worst 30.7% (tick 32556, 2106 places, 59 bodies), over half 0, over nine tenths 0
+- judged/la1-1-none-seed-20261202-wide.json (wide, cap row computer, 44355 steps)
+  - strike: 1048 ticks, median 15.3%, worst 90.8% (tick 37845, 825 places, 85 bodies), over half 115, over nine tenths 1
+  - tell: 3585 ticks, median 5.8%, worst 61.9% (tick 37844, 2113 places, 85 bodies), over half 72, over nine tenths 0
+- judged/la1-1-none-seed-20261203-wide.json (wide, cap row computer, 39069 steps)
+  - strike: 446 ticks, median 11.3%, worst 50.3% (tick 32915, 910 places, 68 bodies), over half 1, over nine tenths 0
+  - tell: 1943 ticks, median 9.8%, worst 25.7% (tick 23975, 2109 places, 50 bodies), over half 0, over nine tenths 0
+- replays/la1-1-all-seed-0.json (wide, cap row computer, 39146 steps)
+  - strike: 257 ticks, median 6.1%, worst 28.6% (tick 18628, 1017 places, 7 bodies), over half 0, over nine tenths 0
+  - tell: 959 ticks, median 5.7%, worst 18.6% (tick 24427, 2127 places, 64 bodies), over half 0, over nine tenths 0
+- replays/la1-1-none-seed-0.json (wide, cap row computer, 42154 steps)
+  - strike: 804 ticks, median 12.8%, worst 88.8% (tick 28522, 824 places, 95 bodies), over half 80, over nine tenths 0
+  - tell: 2796 ticks, median 8.5%, worst 59.4% (tick 36814, 2108 places, 122 bodies), over half 26, over nine tenths 0
+- replays/la1-1-none-seed-3.json (wide, cap row computer, 13961 steps)
+  - strike: 60 ticks, median 11.2%, worst 13.7% (tick 5720, 7062 places, 24 bodies), over half 0, over nine tenths 0
+  - tell: 399 ticks, median 9.6%, worst 14.4% (tick 7739, 7057 places, 21 bodies), over half 0, over nine tenths 0
+- ALL NINE, strike: 6485 ticks, median 11.2%, worst 90.8% (tick 37845, 825 places, 85 bodies), over half 352, over nine tenths 1
+- ALL NINE, tell: 22241 ticks, median 5.9%, worst 61.9% (tick 37844, 2113 places, 85 bodies), over half 148, over nine tenths 0
+
+### The dense sheet on the union: the held pack's ice is the bodies' glass (3fd18c11 is in trial/t41)
+MEASURED 2:57 PM MT: 36 dense stills remade on the union; the three sheets made anew by the script that
+proves its stills differ each from each (differ.py, `refuse_equal`) and measures the mark's box on the still
+(131 x 136 px wide, 157 x 163 px upright phone); they are committed under assets-src/marks/proof/ in the
+names they had (1,530,910 B, 1,531,315 B, 2,137,063 B). On main alone (before the trial's merge) 36 of 36
+stills had the sha256 they had at 1:14 PM.
+THE JUDGE, HELD AGAINST FREE, ON THE UNION: FAILS 8 of 8, and far nearer than on the ice of code: held, 22
+to 31 of 29 to 49 patches still show some of the mark and 3 to 19 are hidden whole (on the ice of code 27 to
+47 of them were hidden whole).
+- LA5 wide tell: the free pack leaves 31 patches of the mark of 4 px or more (36 crumbs of fewer than 4 px left out), 667 px in all; held, 23 of 31 patches still show some of the mark and 8 of 31 are hidden whole; 177 of the 667 px seen free are seen held too, and 24 px only held: FAILS
+- LA2 wide tell: the free pack leaves 29 patches of the mark of 4 px or more (37 crumbs of fewer than 4 px left out), 689 px in all; held, 22 of 29 patches still show some of the mark and 7 of 29 are hidden whole; 180 of the 689 px seen free are seen held too, and 14 px only held: FAILS
+- LA5 wide live: the free pack leaves 34 patches of the mark of 4 px or more (32 crumbs of fewer than 4 px left out), 697 px in all; held, 23 of 34 patches still show some of the mark and 11 of 34 are hidden whole; 206 of the 697 px seen free are seen held too, and 23 px only held: FAILS
+- LA2 wide live: the free pack leaves 31 patches of the mark of 4 px or more (35 crumbs of fewer than 4 px left out), 725 px in all; held, 28 of 31 patches still show some of the mark and 3 of 31 are hidden whole; 216 of the 725 px seen free are seen held too, and 20 px only held: FAILS
+- LA5 phoneUpright tell: the free pack leaves 32 patches of the mark of 4 px or more (38 crumbs of fewer than 4 px left out), 987 px in all; held, 24 of 32 patches still show some of the mark and 8 of 32 are hidden whole; 287 of the 987 px seen free are seen held too, and 28 px only held: FAILS
+- LA2 phoneUpright tell: the free pack leaves 43 patches of the mark of 4 px or more (22 crumbs of fewer than 4 px left out), 1008 px in all; held, 24 of 43 patches still show some of the mark and 19 of 43 are hidden whole; 264 of the 1008 px seen free are seen held too, and 34 px only held: FAILS
+- LA5 phoneUpright live: the free pack leaves 34 patches of the mark of 4 px or more (34 crumbs of fewer than 4 px left out), 1029 px in all; held, 25 of 34 patches still show some of the mark and 9 of 34 are hidden whole; 318 of the 1029 px seen free are seen held too, and 28 px only held: FAILS
+- LA2 phoneUpright live: the free pack leaves 49 patches of the mark of 4 px or more (17 crumbs of fewer than 4 px left out), 1055 px in all; held, 31 of 49 patches still show some of the mark and 18 of 49 are hidden whole; 299 of the 1055 px seen free are seen held too, and 41 px only held: FAILS
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds, no number): under the free pack the mark is a few pink
+specks and no shape; under the held pack a few paler specks and no shape; the mark's edge is told nowhere
+as a line under either.
+
+### The cure, named in one line (no sheet before the lead's word)
+The mark's own rim stroked a second time ABOVE the bodies as a thin line, the fill staying under them (so
+addendum 025 rule 1 stands for the fill). COST: one more stroke per live mark of an outline the painter
+already builds (shapes.ts, `stroke`); one more place in the scene's order above the bodies (a line for
+kit/REQUESTS.md, the scene's); a line across every body that stands on a mark in thin packs too, so it wants
+its own sheet at both densities before it is kept. In the rides it would matter for two attacks only (the
+Crossing Pair's lane, the Heavy Cleave).
+
+### MEASURED on the union b2cc36cf (my branch with trial/t41 19c2c122), ALONE and niced
+- `npm test` (plan-values --check, tsc --noEmit, vitest), 3:15:19 to 3:50:07 PM MT, exit 0: 1,051 files,
+  1,051 passed, 0 failed; 16,610 passed, 0 failed, 6 expected fail, 77 skipped, 15 todo; 2,080 s. tsc inside
+  it: no line. No red file to name (the bar-view red of the last round is gone with the riders' mend).
+- `npm run build`, 3:50:07 to 3:50:22 PM MT, exit 0 (built in 6.57 s); the tree was clean after it.
+- ALONE: nothing ran beside it on my machine but my reads of its log and, in its first minute, the draft of
+  this text under /tmp. Nothing was written into the tree during it. The commit of this report over b2cc36cf
+  holds this file and no line of code.
+- Marks' own tests with the scene's stand-ins test, on the union before the whole run, 3:00 PM MT: 18 files,
+  785 passed.
+- TAKES: 0 made, 0 kept (a part of code). Start 2:32 AM MT, Dec 3; about 2,180 working minutes at 3:54 PM MT, Dec 4.
+
+### NOT DONE
+- R115, the gate gaps in the arena's band: red first when the scene hands the ring's gates.
+- MARKS 22 (paint stops at walls by `paintCut`), the holed fill as one part, test (c) on a real strip.
+- The owner's own bodies told apart in the rides' measure (above).
+- tests/world/marks/tick-cover.test.ts was written after its code (ICE 5): not red first.
+
 ## MARKS ICE 5: the tool for the rides' measure, built ahead of the landing (Dec 4, 2026, 1:24 to 1:37 PM MT). NOT HANDED IN, NO NUMBER OF THE RIDES YET
 
 The lead, 1:19 PM MT: "after the landing mail, from the stored rides (read only), for every tick on which a
