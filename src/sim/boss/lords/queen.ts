@@ -17,10 +17,10 @@ import { cos } from '../../../core/math';
 import { attackCard, proseNumber } from '../../../data/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { callCard, classOf, nameOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, sinkProps, spend, wayOut } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
-import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall } from './geometry';
+import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall } from './geometry';
 import { QUARTER, base, curveOf, say, tellSeconds } from './late';
 import { PLACE, countWord, lordHelpers, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -197,7 +197,8 @@ function mirrorCourt(code: string, heading: string): LordCard {
       const at = frontFoot(c, c.own.aim);
       const length = Math.max(0, toWall(ring, at, c.own.aim));
       const of = Math.max(1, c.ctx.ticks((length * paceS) / paceL));
-      const h = lay(c, this, lane(at, c.own.aim, length, wide), strikeAt, of);
+      // "Tell: True 0.9 L wide Bolt line from the queen to the rim" (l.576): its rectangle is its mark (frame.ts, layLane).
+      const h = layLane(c, this, 'boltLine', at, c.own.aim, length, wide, strikeAt, of);
       h.own['x'] = at.x;
       h.own['y'] = at.y;
       h.own['length'] = length;
@@ -327,7 +328,8 @@ function thornThroughGlass(code: string, heading: string): LordCard {
       const at = frontFoot(c, c.own.aim);
       const length = Math.max(0, Math.min(far, toWall(c.fight.ring!, at, c.own.aim)));
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, lane(at, c.own.aim, length, wide), strikeAt, of);
+      // "Tell: One true Bolt line" (l.620): its rectangle is its mark (frame.ts, layLane).
+      layLane(c, this, 'boltLine', at, c.own.aim, length, wide, strikeAt, of);
       // PICK (l.619 "at a legal 2.2 L offset across the line" names no point of the line and no side): 2.2 L
       // from her own body, square to the line, on the side of the state's growing angle; the other side when
       // that is no legal floor.

@@ -946,6 +946,126 @@ describe('Loose Drum: the Titan it strikes (l.57; ENEMIES-bosses.md l.161)', () 
     expect(f.state.clock.tick).toBeGreaterThanOrEqual(dr.until);
   });
 
+  it('a second drum on a Titan already staggered: one stagger, open to the later end, the times not added, and the next attack is told as it ends', () => {
+    const f = titan();
+    smashed(f);
+    untilPhase(f, 'rest', 'smash');
+    const opens = events(f, 'bossOpen').length;
+    const first = strikes(f);
+    staggered(f);
+    expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
+    // The second drum is the test's own, rolling west at the Titan from a few ticks east of it.
+    const b = bossBody(f);
+    const ticksAway = [f, b, d(f)].length;
+    d(f).drums.push({ solid: -1, x: b.pos.x + b.radius + half(f) + stride(f) * (ticksAway + 0.5), y: b.pos.y, rollsX: true, until: f.state.clock.tick + staggerTicks(f), shown: true, way: -1 });
+    until(f, () => d(f).drums.length === 0, 'the second drum breaks');
+    const second = f.state.clock.tick;
+    expect(d(f).brokeOn).toBe('titan');
+    expect(second).toBeGreaterThan(first);
+    expect(second).toBeLessThan(first + staggerTicks(f));
+    // Taken on its own tick, and no second stagger laid beside the first: the one is open to the later end.
+    expect(d(f).hit).toBe(false);
+    expect(own(f).phase).toBe('earned');
+    expect(own(f).sign).toBe('Loose Drum');
+    expect(own(f).under).toBeNull();
+    const later = second + staggerTicks(f);
+    expect(own(f).until).toBe(later);
+    expect(f.state.boss!.openUntil).toBe(later);
+    expect(later).toBeLessThan(first + staggerTicks(f) + staggerTicks(f));
+    expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
+    until(f, () => f.state.clock.tick === later - 1, 'the last tick it is open');
+    expect(f.state.boss!.open).toBe(true);
+    expect(own(f).phase).toBe('earned');
+    tick(f);
+    // The rest was used up by the stagger: the Quake Stomp is told as it ends.
+    expect(f.state.boss!.open).toBe(false);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('quake');
+  });
+
+  it('a drum that strikes the Titan in the Smash\'s own strike: the Smash is played out and leaves its drum, and the stagger begins on the tick after its last, over the open recovery', () => {
+    const f = titan();
+    const ring = f.state.boss!.ring!;
+    lock(f, 'charge', 'smash', { x: ring.x, y: ring.y }, { x: ring.x + reach(f), y: ring.y });
+    untilPhase(f, 'strike', 'smash');
+    const mark = hazard(f);
+    expect(mark.phase).toBe('live');
+    expect(d(f).drums).toHaveLength(0);
+    // The drum is the test's own (a Smash's own drum lies only from its end), rolling west at the Titan.
+    const b = bossBody(f);
+    d(f).drums.push({ solid: -1, x: b.pos.x + b.radius + half(f) + stride(f) / 2, y: b.pos.y, rollsX: true, until: mark.endAt, shown: true, way: -1 });
+    tick(f);
+    expect(d(f).brokeOn).toBe('titan');
+    expect(d(f).hit).toBe(true);
+    expect(own(f).phase).toBe('strike');
+    expect(mark.phase).toBe('live');
+    const opens = events(f, 'bossOpen').length;
+    until(f, () => own(f).phase !== 'strike', 'the strike ends');
+    expect(f.state.clock.tick).toBe(mark.endAt);
+    expect(mark.phase).toBe('spent');
+    // The Smash's own drum lies, as after any Smash.
+    expect(drum(f).solid).toBeGreaterThanOrEqual(0);
+    expect(drum(f).way).toBe(0);
+    // The stagger, on the tick after the strike's last, over the Smash's open recovery.
+    staggered(f);
+    expect(own(f).under?.phase).toBe('recovery');
+    const end = own(f).under!.until;
+    const later = Math.max(end, f.state.clock.tick + staggerTicks(f));
+    expect(f.state.boss!.openUntil).toBe(later);
+    expect(later).toBeLessThan(end + staggerTicks(f));
+    expect(events(f, 'bossOpen')).toHaveLength(opens + 1);
+    until(f, () => !f.state.boss!.open, 'the Titan is open no more');
+    expect(f.state.clock.tick).toBe(later);
+    // The rest after the Smash, and the Quake Stomp after it.
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).attack).toBe('smash');
+    untilPhase(f, 'tell', 'quake');
+  });
+
+  it('in the Wall Stun of the plain Titan\'s Charge, a drum of the loop before still lying: open to the later end, the times not added, and the Overhead Smash is told as it ends', () => {
+    const f = titan();
+    const ring = f.state.boss!.ring!;
+    smashed(f);
+    const lying = drum(f);
+    // The next loop's Charge, told at a knight who leans on the ring's east side, the Titan's front against
+    // him: the shortest run the knight's body leaves, into the wall, while the drum of the Smash before lies.
+    until(f, () => own(f).phase === 'opening' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the loop\'s opening');
+    const b = bossBody(f);
+    b.pos = { x: ring.x + ring.r - knight(f) - knight(f) - b.radius, y: ring.y };
+    b.prev = { ...b.pos };
+    rideTo(f, { x: ring.x + ring.r - knight(f), y: ring.y });
+    tick(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('charge');
+    expect(own(f).toWall).toBe(true);
+    untilPhase(f, 'strike', 'charge');
+    const liveAt = f.state.clock.tick;
+    untilPhase(f, 'wallStun');
+    // The premise, of the data: the drum outlasts that run by more than the two ticks of the push.
+    console.log(`READING LA8 plain, a Charge of ${f.state.clock.tick - liveAt} ticks into the wall: the Wall Stun begins ${lying.until - f.state.clock.tick} ticks before the drum of the Smash before is gone`);
+    expect(d(f).drums).toEqual([lying]);
+    expect(lying.until - f.state.clock.tick).toBeGreaterThan([f, b].length);
+    expect(f.state.boss!.open).toBe(true);
+    const end = own(f).until;
+    expect(end).toBe(f.state.clock.tick + f.ctx.ticks(f.data.number('breaker.wall_stun_s')));
+    const opens = events(f, 'bossOpen').length;
+    const at = strikes(f);
+    expect(at).toBeLessThan(end);
+    const later = Math.max(end, at + staggerTicks(f));
+    staggered(f);
+    expect(own(f).under?.phase).toBe('wallStun');
+    expect(f.state.boss!.openUntil).toBe(later);
+    expect(later).toBeLessThan(end + staggerTicks(f));
+    until(f, () => f.state.clock.tick === later - 1, 'the last tick it is open by the two');
+    expect(f.state.boss!.open).toBe(true);
+    expect(events(f, 'bossOpen')).toHaveLength(opens);
+    tick(f);
+    // What follows a plain Charge's Wall Stun follows: the Overhead Smash is told as it ends, with no rest.
+    expect(f.state.boss!.open).toBe(false);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('smash');
+  });
+
   it('READING: how long after a Smash ends the next Charge is told, against the drum\'s time on the floor', () => {
     for (const strong of [false, true]) {
       const f = titan(strong);

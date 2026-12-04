@@ -326,11 +326,17 @@ export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
 
 // PICKS of the blight line's puff: shares and a colour.
 export const PUFF = {
-  /** The smoke's ring is this share of the rules' radius on the tick it is laid and whole at the end; it never passes the rules' radius. */
+  /** The curls end at this share of the rules' radius on the tick they are laid and at the whole of it at the end; never past it. */
   from: 0.4,
-  /** The blight's green over the smoke's gold (the Blight Curse's vine and strike are of this green). A colour, not a number of the game. */
+  /** The blight's green over the curls' chalk (the Blight Curse's vine and strike are of this green). A colour, not a number of the game. */
   tint: 0x9dff4a,
-  body: 0.5,
+  /**
+   * The curls' opacity on the tick they are laid. ONE picture of paint and no added light (BUILD-37 4, the
+   * lead, Dec 3, 2026, 11:13 PM MT: the puff laid the Censer's first take with its closed rim, twice, once as
+   * light; a closed loop and glow on the floor are danger's alone, game-plan/LEAD-RULINGS.md l.377).
+   */
+  body: 0.9,
+  /** At a death: the strike's second lay, as light on the body that bursts (LR328 (3): light sits on a thing or a body). */
   glow: 0.45,
   /** At a death: the strike in the middle is laid at the most as large as the pack holds it, from this share of that. */
   most: 1,
@@ -343,12 +349,15 @@ export const PUFF = {
   own: 0.3,
 } as const;
 
+/** The puff's frame: the Censer's curls (open.ts, CENSER_FRAME), separate inked shapes with no rim. */
+export const PUFF_FRAME = `${CENSER_PART}/curls`;
+
 /**
  * The blight line's puff and its spread (Plague Hide: a puff of spores when the knight is hurt, mutation.ts
  * l.464 to l.470; Blightborn: the rot spreads from a rotted body's death, l.474 to l.481). It reads: x, y =
  * the circle's middle; size = its radius; x2, y2 = the knight's shown place (kit/REQUESTS.md R48); t = the
- * share of the shown life. `radiusL`: the radius the smoke's rim was painted for (the Censer's part.json).
- * The smoke's ring is thrown out to the rules' radius in the blight's green and thins to nothing. Where the
+ * share of the shown life. `radiusL`: the radius the curls end at as painted (the Censer's part.json).
+ * The curls are thrown out to the rules' radius in the blight's green and thin to nothing: paint, once. Where the
  * circle is not the knight's own (a death's; `PUFF.own`), the Blight Curse's strike is laid in its middle: the rot
  * bursts from the body. A puff is a flash of a few ticks and no ground effect that stays: the cap of
  * game-plan/BALANCE-weapons.md l.1211 is not read here (a PICK, said in work/reports).
@@ -356,7 +365,7 @@ export const PUFF = {
 export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
-    const smoke = book(`${CENSER_PART}/smoke`);
+    const smoke = book(PUFF_FRAME);
     if (!smoke) return;
     const t = clamp01(item.t);
     const alpha = (1 - t) * Math.min(1, settings(sink).brightness);
@@ -365,8 +374,7 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     const out = 1 - u * u * u;
     const k = (item.size / radiusL) * (PUFF.from + (1 - PUFF.from) * out);
     const rot = shareOf(Number(item.id) || 0, 0) * TURN;
-    sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * PUFF.body, smoke.ax, smoke.ay, false);
-    sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, -smoke.wL * k, smoke.hL * k, -rot, PUFF.tint, alpha * PUFF.glow, smoke.ax, smoke.ay, true);
+    sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * PUFF.body, smoke.ax, smoke.ay, false);
     if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
     const strike = book(`${CURSE_PART}/strike`);
     if (!strike || !(strike.wL > 0)) return;

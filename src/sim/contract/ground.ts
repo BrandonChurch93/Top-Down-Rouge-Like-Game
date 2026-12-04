@@ -9,7 +9,7 @@
 // The two map by the sign of y alone: planPoint.
 // The plan's `clockwise`, `left` and `right` are as the player sees them on the screen.
 import { PI } from '../../core/math';
-import type { Vec } from './types';
+import type { Bounds, Vec } from './types';
 
 /** A point the plan gives (y north) as a point of the state (y down the screen). Its own inverse. */
 export function planPoint(x: number, y: number): Vec {
@@ -38,4 +38,25 @@ export function leftOf(facing: number): number {
 /** The direction to the right of a facing as the player sees it from above: a quarter turn with the clock. */
 export function rightOf(facing: number): number {
   return facing + CLOCKWISE * QUARTER;
+}
+
+/**
+ * THE WALLS' SEAM (the lead's order of Dec 3, 2026, 10:42 PM MT; his yes of 10:52 PM MT, (ii)): the one
+ * reading of the faces of the legal ground. True when a circle of `r` at (x, y) lies STRICTLY inside the
+ * bounds: clear of every face that is there, a circle that touches one is not inside
+ * (game-plan/BALANCE-feel.md l.398, "ordinary spawns remain strictly inside the map walls"). A way with no
+ * wall is open (a null edge: the Bridge along its length, ENEMIES-behaviours.md l.25) and holds nobody; no
+ * bounds at all (an Open Field: state.field.bounds is absent) and every place is inside.
+ * For the director's spawn point: an arc's point is legal only when its body's circle is inside by this AND
+ * field.freePlace gives the point back unmoved; a denied arc is tried on the next open arc, else the body
+ * stays owed and is asked again next tick. Never a place moved inward: the nearest free place may lie on
+ * the screen (ENEMIES-behaviours.md l.29, "never pop in on screen").
+ */
+export function insideBounds(bounds: Bounds | null | undefined, x: number, y: number, r = 0): boolean {
+  if (bounds === null || bounds === undefined) return true;
+  if (bounds.x0 !== null && !(x - r > bounds.x0)) return false;
+  if (bounds.x1 !== null && !(x + r < bounds.x1)) return false;
+  if (bounds.y0 !== null && !(y - r > bounds.y0)) return false;
+  if (bounds.y1 !== null && !(y + r < bounds.y1)) return false;
+  return true;
 }
