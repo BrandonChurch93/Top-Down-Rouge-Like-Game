@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 45 pushed: the reports to my fetch of 2:25 AM MT; a wrong row number in one mail of mine (Dec 4, 2026, 2:35 AM MT, read from the clock)
+
+OWED 45 is `agent/phase2-map` 919450974eaf5c9cdbaa1244eb4ec39d7879858d, over rev 44's 07b86299; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. No landing since rev 43: main is f7132890; `trial/t38` aeaaa6a4 is on origin since my fetch of 2:25 AM MT and is merged into no branch of mine (MEASURED).
+
+- COUNTS (MEASURED by the script that writes the file): 649 open rows of 995 ids; none closed in this rev; 4 new (O992 to O995); 2 rows under another wait than in rev 44 (O941 to the lead, O930 to nothing).
+- BY WAIT (MEASURED, the same script): nothing 224, the lead 208, another owner 133, Brandon 38, not owed 35, CONTRACT 4 8, the data 3, CONTRACT 3 0, UNKNOWN 0. Rev 44 held 645 open rows.
+- NEW (MEASURED in the file of 91945097): O992 the tools' `--lands` alone on the main that holds the capture's mend (waits on the capture); O993 the contract's, the bed's two wide runs red with DV34 and B ROOM (nothing); O994 the rider's table of zooms under addendum 018 (Brandon); O995 the floors' WALLS 1, the map wall's first sheet (the lead).
+- MAILS SENT AFTER THE PUSH: the lead (OWED 45, the full sha); the rider's builder its row O930; the contract's builder its new row.
+- FAULT OF MINE: by my own note of the 2:31 AM MT mail to the contract's builder I named its row "O994"; the file holds it as O993 (MEASURED). Corrected by one mail to that builder at 2:35 AM MT. Whether my mail OWED 45 to the lead named the four new rows by the right numbers is UNKNOWN to me (I hold no copy of it); the file is the measure, and my next mail to the lead says so in one line.
+- NOT DONE: the heads that moved with no new text of their report are read by their subjects alone; the owners' mails to the lead and the lead's rulings to the owners are not held by me; nothing of any row is measured by me beyond ancestry, file lists and searches of files, each said where it stands.
+- NEXT: rev 46 with the fetch of 2:31 AM MT and later; at t38's landing mail the landed main merged into both branches, the rows of the 33 revs turned by ancestry, tsc and the parts' tests on the merge, and both full shas in one mail.
+
 ## OWED rev 44 pushed: the lead's two rows, the mails of 2:11 to 2:20 AM MT, the reports to my fetch of 2:13 AM MT (Dec 4, 2026, 2:24 AM MT, read from the clock)
 
 OWED 44 is `agent/phase2-map` 07b8629906f98c5b4fc07569203d891a9f4c37d4, over rev 43's 7625e896; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. No landing since rev 43: main is f7132890, and no `trial/t38` was on origin at my fetch of 2:13 AM MT (MEASURED).
