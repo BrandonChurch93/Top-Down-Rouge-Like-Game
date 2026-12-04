@@ -5,6 +5,7 @@ import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { AnyShape, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
+import type { CutPiece } from './wall-clip';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
@@ -130,6 +131,16 @@ export interface DrawItem {
   windX: number;
   windY: number;
   windPart: boolean;
+  /**
+   * kind hazard, a round mark or a ring whose hazard carries the walls' clip (src/sim/contract/types.ts,
+   * Hazard.clip; the lead's mail of Dec 3, 2026, 5:31 PM MT: "The scene cuts the mark's picture at the same
+   * walls"): what is left of it, as pieces round its middle (wall-clip.ts, CutPiece: each a wedge from the
+   * way `from` to the way `to` that reaches `r` from the item's place). The mark is `x`, `y`, `size` and
+   * `size2` as ever; it is seen only inside the pieces. Undefined: the mark is whole (no key, or no wall
+   * within its reach). The scene's own until the seam has a word for it (no field of src/contracts/world.ts:
+   * a need); a painter that does not read it paints the mark whole, more than hurts and never less.
+   */
+  cut: readonly CutPiece[] | undefined;
 }
 
 export function blankItem(): DrawItem {
@@ -137,7 +148,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
   };
 }
 

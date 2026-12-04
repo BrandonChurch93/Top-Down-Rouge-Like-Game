@@ -540,6 +540,10 @@ function hazard(it: DrawItem, s: PartSink): void {
   const r = it.size;
   switch (row.shape) {
     case 'circle':
+      if (it.cut) {
+        cutMark(it, s, washed, colour, whole, tell);
+        break;
+      }
       lay(s, washed, 'discBig', it.x, it.y, r, r, 0, colour, whole);
       if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
@@ -565,6 +569,10 @@ function hazard(it: DrawItem, s: PartSink): void {
       break;
     }
     case 'ring': {
+      if (it.cut) {
+        cutMark(it, s, washed, colour, whole, tell);
+        break;
+      }
       const inner = r > 0 ? it.size2 / r : 0;
       lay(s, washed, 'annulus', it.x, it.y, r, r, 0, colour, whole, inner);
       if (tell) {
@@ -573,6 +581,26 @@ function hazard(it: DrawItem, s: PartSink): void {
       }
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
+    }
+  }
+}
+
+/**
+ * A round mark or a ring cut at the walls (kinds.ts, DrawItem.cut; wall-clip.ts): each piece that is left as
+ * a wedge of the mark, from its hole (a ring's `size2`, else its middle) to the piece's reach, and in the
+ * tell the fill that grows inside it. No edge line: the stand-in has no part for an edge in pieces, and a
+ * whole one would show the mark behind the wall.
+ */
+function cutMark(it: DrawItem, s: PartSink, washed: boolean, colour: number, whole: number, tell: boolean): void {
+  for (const p of it.cut!) {
+    const r = Math.min(it.size, p.r);
+    if (!(r > it.size2)) continue;
+    const dir = (p.from + p.to) / 2;
+    const half = (p.to - p.from) / 2;
+    lay(s, washed, 'sector', it.x, it.y, r, r, dir, colour, whole, half, it.size2 / r);
+    if (tell) {
+      const reach = Math.min(r, it.size2 + (it.size - it.size2) * it.t);
+      if (reach > it.size2) s.add('sector', it.x, it.y, reach, reach, dir, colour, ALPHA.tellGrow, half, it.size2 / reach);
     }
   }
 }
