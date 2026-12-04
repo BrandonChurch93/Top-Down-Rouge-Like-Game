@@ -16,6 +16,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { settingNumber } from '../../data/index';
 import { hazardLookParts } from './kinds';
 import type { DrawItem } from './kinds';
+import { inCut } from './wall-clip';
 
 /** Round a drawn enemy missile the listed weapons give way, in L. */
 export function shotClearL(): number {
@@ -42,6 +43,8 @@ function toStretch(px: number, py: number, ax: number, ay: number, bx: number, b
 /** Whether (x, y) lies in the shape of the hazard item `it` as the scene lists it (model.ts, hazard): its rim counts. */
 export function inHazardItem(it: DrawItem, x: number, y: number): boolean {
   const shape = hazardLookParts(it.look).shape;
+  // A round mark, a ring or a sector cut at the walls (kinds.ts, DrawItem.cut): nothing of it lies outside its pieces.
+  if (it.cut && (shape === 'circle' || shape === 'ring' || shape === 'sector') && !inCut(it.cut, it.x, it.y, x, y)) return false;
   if (shape === 'circle') return hypot(x - it.x, y - it.y) <= it.size;
   if (shape === 'capsule') {
     if (it.size2 > 0) {

@@ -189,7 +189,10 @@ def build():
     tile_l = base.width / px_per_l
     mean = np.asarray(base).reshape(-1, 3).mean(0)
     under = '#%02x%02x%02x' % tuple(int(round(v)) for v in mean)
-    frames = [{'name': 'base', 'file': 'base.png', 'alone': True, 'opaque': True}]
+    # "repeat": the base joins itself (ground.py), so its sheet is read as ONE repeating picture: a pixel at a
+    # tile's edge is mixed with the far edge's, as every pixel inside the tile is with its neighbour (FLOOR 11,
+    # the mend of the join's step; the packer carries the word to the sheet, the loader to how it is read).
+    frames = [{'name': 'base', 'file': 'base.png', 'alone': True, 'opaque': True, 'repeat': True}]
     sizes = {'base': [base.width, base.height]}
     # Each made file's original: its path and sha256, so that each file of the game is traced to the tool's file.
     came = {'base': 'original/floor_base_t9.png'}

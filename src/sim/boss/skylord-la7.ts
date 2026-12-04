@@ -90,6 +90,7 @@ export function lostInTheDust(): Signature<SkylordSeams> {
       tick(state, ctx, fight, body) {
         const own = dustOwn(fight);
         const tick = state.clock.tick;
+        const hung = own.clouds.length > 0;
         const lost = own.lost;
         if (lost && skylordOwn(fight).phase !== 'beat') {
           own.clouds = own.clouds.filter((c) => c.id !== lost.cloud);
@@ -105,6 +106,11 @@ export function lostInTheDust(): Signature<SkylordSeams> {
         }
         const kept = own.lost ? own.lost.cloud : -1;
         if (own.clouds.some((c) => c.id !== kept && tick >= c.until)) own.clouds = own.clouds.filter((c) => c.id === kept || tick < c.until);
+        // The hush of the hanging dust (the cue B314, a loop: `landed`) ends on the tick the last cloud is
+        // gone, by a life run out or by the fan; the fan stays its own cue beside it (B317). RULED (the
+        // lead's THE MOTH'S CLOUD, on the sound's word: one hush for all the clouds that hang, ended by the
+        // moment `cloudGone`, which starts nothing).
+        if (hung && own.clouds.length === 0) sayMoment(ctx, body, 'cloudGone');
       },
 
       /**
@@ -114,8 +120,12 @@ export function lostInTheDust(): Signature<SkylordSeams> {
        * data holds once, for every land): the block's life here is the cloud's solid time, which the card
        * says is none ("not solid"): the answer is "no block lies", in the seam's own word.
        */
-      landed(state, ctx, fight, _body, block) {
+      landed(state, ctx, fight, body, block) {
         const own = dustOwn(fight);
+        // "dust_cloud_hush; ground effect that stays (Lost in the Dust): a cloud of wing dust hangs in air
+        // ... made to loop" (the cue B314): said on the tick the clouds that hang go from none to one. A
+        // second cloud that bursts while one hangs starts no second hush (RULED, as at `tick`).
+        if (own.clouds.length === 0) sayMoment(ctx, body, 'B314');
         own.clouds.push({
           id: block.id, x: block.x + 0, y: block.y + 0, r: kitCardNumber('S2', 'Tell', 'radius_L'),
           until: state.clock.tick + ctx.ticks(ctx.data.number('deathshead.cloud_life_s')),

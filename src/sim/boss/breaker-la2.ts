@@ -34,7 +34,7 @@
 import { hypot } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, State, Tick, Vec } from '../contract/index';
-import { sayMoment } from './beats';
+import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -141,13 +141,16 @@ function seamFor(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, fillS: n
   return null;
 }
 
+/** The signature's name, as its card heads it and as its beats are said (LA2-blackwood-weald.md l.31). */
+const NAME = 'Crossed Graft';
+
 /** Crossed Graft, for the frame of the Breaker. */
 export function crossedGraft(): BreakerSignature {
   const none = (): GraftOwn => ({ shown: false, seam: { x0: 0, y0: 0, x1: 0, y1: 0 }, from: 0, until: 0, crossings: 0, side: 0, left: 0, last: { x: 0, y: 0 } });
   return {
     land: 2,
     role: 'Breaker',
-    name: 'Crossed Graft',
+    name: NAME,
     key: CROSSED_GRAFT_KEY,
     seams: {
       poses: { earned: 'graftSplit', beat: 'graft' },
@@ -171,6 +174,11 @@ export function crossedGraft(): BreakerSignature {
           shown: true, seam, from: tick, until: tick + ctx.ticks(fillS), crossings: 0,
           side: sideOf(seam, rider), left: 0, last: { x: rider.x, y: rider.y },
         });
+        // What it says (game-plan/sound/cues.tsv l.934, "tell of the signature Crossed Graft ... once a loop
+        // after B3 recovery: a root shoot creeps over the floor from each hand"): the fill lays no hazard, so
+        // its tell is said here, at the Sentinel whose hands the roots leave, going live as the fill ends.
+        // Nothing is said where no seam is offered.
+        sayBeat(ctx, boss, NAME, 'none', 'tell', boss.pos, tick + ctx.ticks(fillS));
         return { forS: fillS };
       },
       beat(state, _ctx, fight) {

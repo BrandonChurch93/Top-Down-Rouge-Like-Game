@@ -63,9 +63,21 @@ export function clipWalls(state: State): readonly Solid[] {
  * with no key (as before), and for one whose key strays (clipStrays).
  */
 export function clipCuts(walls: readonly Solid[], hazard: Hazard, x: number, y: number): boolean {
-  if (hazard.clip !== 'walls' || walls.length === 0) return false;
+  if (hazard.clip !== 'walls') return false;
   const centre = clipCentre(hazard.shape);
-  return centre !== null && firstHit(walls, centre.x, centre.y, x, y) !== null;
+  return centre !== null && cutFrom(walls, centre.x, centre.y, x, y);
+}
+
+/**
+ * The one reading of a cut, from a place to a place: true when the line of no width from (x0, y0) to (x, y)
+ * meets one of the solids handed (firstHit of solids.ts with radius 0; an origin that stands inside a solid
+ * is cut from every place, and a place inside a solid's body is cut). clipCuts asks it from the centre of a
+ * hazard with the key; an area that is no hazard (a weapon's: the weapons' ask of Dec 3, 2026, 8:30 PM MT)
+ * asks it from its own origin. Which solids are handed is the caller's rule: clipWalls(state) gives the
+ * walls alone. No solid handed: nothing is cut.
+ */
+export function cutFrom(walls: readonly Solid[], x0: number, y0: number, x: number, y: number): boolean {
+  return walls.length !== 0 && firstHit(walls, x0, y0, x, y) !== null;
 }
 
 /** clipCuts against the walls of the state: the one question of a reader that asks one place. */
