@@ -1152,8 +1152,10 @@ export function createCore(options: CoreOptions): Core {
     if (playback || loan === null || open === null || open.kind !== 'hand' || !open.cards.some((card) => card.item === loan)) return;
     const id = String(loan);
     if ((account().revealed ?? []).includes(id)) return;
-    if (saves === null) { kept = { ...kept, revealed: [...(kept.revealed ?? []), id], fresh: [...new Set([...(kept.fresh ?? []), id])] }; return; }
+    if (saves === null) { kept = { ...kept, revealed: [...(kept.revealed ?? []), id], fresh: [...new Set([...(kept.fresh ?? []), id])] }; ui.revealedNow = id; return; }
     if (!ours || readsOnly()) return;
+    // The first revealing run's results list the weapon (E3): the ride keeps which one (src/ui/flow.ts, RunUi.revealedNow).
+    ui.revealedNow = id;
     void saves.changeAccount((draft) => {
       if (draft.revealed.includes(id)) return;
       draft.revealed.push(id);

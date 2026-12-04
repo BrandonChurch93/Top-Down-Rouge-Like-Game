@@ -15,8 +15,12 @@ import type { Saves } from '../../src/app/save/index';
 import { REVEAL_SCHEDULE } from '../../src/sim/cards/index';
 import { LANDS_KEPT, emptyKept, levelName } from '../../src/ui/binders/g2/account';
 import type { Kept } from '../../src/ui/binders/g2/account';
+import { FOUND } from '../../src/ui/binders/level_up';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { ITEMS } from '../../src/ui/binders/store';
 import type { StoreView } from '../../src/ui/binders/store';
+import { count } from '../../src/ui/bind';
+import { nameOf, words } from '../../src/ui/words';
 import { composed, makeCore, SEED, stepTo, windowOf } from './helpers';
 
 const LAND = LANDS_KEPT[0]!.code;
@@ -49,6 +53,25 @@ function rideNext(core: Core): void {
   press(core, RIDE_OUT);
   expect(String(core.state()!.meta.start.level)).toBe(String(LENT.level));
 }
+/** Take the hand's first card when the hand takes presses, then end the run by Pause's own prompts (Leave, End the run, its confirm). */
+function endAfterHand(core: Core): void {
+  const hand = core.state()!.run.overlay!;
+  while (core.state()!.run.gateTick < hand.inputFrom) core.step();
+  expect(core.act('card:0')).toBe('input');
+  stepTo(core, 'hud');
+  expect(core.act('pause')).toBe('input');
+  core.step();
+  for (const id of ['run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) {
+    expect(core.act(id), id).toBe('input');
+    core.step();
+  }
+  expect(core.state()!.run.end?.route).toBe('endRun');
+  stepTo(core, 'defeat');
+}
+const says = (core: Core, text: string): boolean => composed(core).items.some((item) => item.kind === 'text' && item.text === text);
+/** The two lines of the results of a first reveal (game-plan/GAME-PLAN-text.md l.313, l.314), with the weapon's shown name and the Store's own price of it. */
+const REVEALED_LINE = words('run.result.weapon_revealed', { weapon: nameOf(String(LENT.weapon)) });
+const PRICE_LINE = words('run.result.weapon_price', { price: count(ITEMS.find((i) => i.id === String(LENT.weapon))!.price!) });
 const loanShown = (core: Core): boolean => {
   const open = core.state()!.run.overlay;
   return open !== null && open.kind === 'hand' && open.cards.some((card) => card.item === LENT.weapon);
@@ -102,6 +125,45 @@ describe('the reveal flag of a found weapon (exact-rules E3)', () => {
     const store = read(core);
     expect(store.revealed).toEqual([LENT.weapon]);
     expect(store.fresh).toContain(LENT.weapon);
+  });
+
+  it('the loan\'s card reads Found where a new item reads New, on the first reveal and on a later ride alike (E2: "with FOUND"; E3: "use FOUND to mark the trial")', async () => {
+    const NEW = 'run.card.badge_new';
+    for (const before of [false, true]) {
+      const { core } = await page((draft) => { if (before) draft.revealed.push(String(LENT.weapon)); });
+      rideNext(core);
+      stepTo(core, 'level_up');
+      const hand = core.state()!.run.overlay!;
+      if (hand.kind !== 'hand') throw new Error('no hand is open');
+      const page_ = composed(core);
+      hand.cards.forEach((card, i) => {
+        const tags = page_.controls.find((c) => c.id === `card:${i}`)!.over.filter((item) => item.kind === 'text').map((item) => (item.kind === 'text' ? item.text : ''));
+        const loan = card.item === LENT.weapon;
+        expect(tags.includes(words(FOUND)), `card ${i} (${String(card.item)}), revealed before: ${before}: Found`).toBe(loan);
+        // Found stands in the place of New: a card new to the build that is no loan keeps New.
+        expect(tags.includes(words(NEW)), `card ${i} (${String(card.item)}): New`).toBe(card.isNew && !loan && card.item !== null);
+      });
+      expect(hand.cards.some((card) => card.item === LENT.weapon)).toBe(true);
+    }
+  });
+
+  it('the results of the first revealing run list the weapon and its price (E3: "The first revealing run\'s results list `Weapon revealed: {weapon}`")', async () => {
+    const { core } = await page();
+    rideNext(core);
+    stepTo(core, 'level_up');
+    endAfterHand(core);
+    expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_weapon_revealed' });
+    expect(says(core, REVEALED_LINE), REVEALED_LINE).toBe(true);
+    expect(says(core, PRICE_LINE), PRICE_LINE).toBe(true);
+  });
+
+  it('the results of a later ride of the lending level list no reveal (E3: "do not award the reveal again")', async () => {
+    const { core } = await page((draft) => { draft.revealed.push(String(LENT.weapon)); });
+    rideNext(core);
+    stepTo(core, 'level_up');
+    endAfterHand(core);
+    expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
+    expect(says(core, REVEALED_LINE)).toBe(false);
   });
 
   it('a ride that lends nothing reveals nothing at its first hand', async () => {
