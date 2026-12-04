@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## O500 RULED; ONE CORRECTION OF THE WORDS FOR THE MANAGER (Dec 3, 2026, 7:14 PM MT)
+## O500 RULED; ONE CORRECTION OF THE WORDS FOR THE MANAGER (Dec 3, 2026, 7:13 PM MT)
 
 No file of mine changed; no rev. The lead, 7:12 PM MT: both picks taken (a row's `painted_as` does not count as
 the state's picture; `slot | filled` stays counted); the five names stay counted; cap.trigger stays the screens'
@@ -17,7 +17,7 @@ agent's; nothing more is built on O500; the screens' rev F carries the whole run
 - "A filled slot is drawn as an empty one" holds of the slot's plate only. MEASURED on the carried layouts: all
   901 `slot | filled` elements have children (the first: a card's art and its rank pips); 701 of the 755 slots
   with no state have none.
-- Asked of the screens' agent for rev F's whole run (7:14 PM MT): kit_lacking 3 of 3 inside it (its three
+- Asked of the screens' agent for rev F's whole run (7:13 PM MT): kit_lacking 3 of 3 inside it (its three
   patience rows were taken alone, not inside a whole test), its two printed lines, and drawn3 if it has 15 s.
 
 ## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:10 PM MT)
