@@ -8,6 +8,9 @@ import {
   neutralMarkStrays,
 } from '../../../src/sim/contract/index';
 import type { Hazard, HazardEffect, HazardMark, HazardMarkKind } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** His body's radius: the size of a mark that is only a mark here. */
 const BODY = settingNumber('rider_body_radius_L');

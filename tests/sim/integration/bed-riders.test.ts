@@ -6,6 +6,9 @@ import { hypot } from '../../../src/core/math';
 import { buildModules, createSim, solidCircle, solidGap, solidsOf } from '../../../src/sim/index';
 import type { Solid, State } from '../../../src/sim/index';
 import { BED_SEEDS, BODY_L, EveryTickRider, clearSteer, data, rideOn, start } from './bed';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** A fresh state with these solids in its list and, when asked, a locked ring whose wall the knight stands on, at its east. */
 function among(solids: Solid[], ringed = false): State {

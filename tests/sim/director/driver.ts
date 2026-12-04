@@ -1,5 +1,6 @@
 // The bed of the director's tests: the loop of the rules (src/sim/loop/) with the two real modules of this
 // part and a stub for every other.
+import { vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { firstRideStart, stubBoss, stubModules } from '../../../src/sim/contract/index';
@@ -25,8 +26,15 @@ export const SEED = 1;
  * of the game. The runner's own default (5,000 ms) was passed on a loaded machine by a ride that takes under
  * 4,000 ms alone; each test that carries this limit says beside it, or in work/reports/enemies_builder.md,
  * what it took alone and inside a whole run. The longer rides of the folder name longer limits of their own.
+ * The lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...;
+ * none stands on vitest's own 5,000": every test file that imports this bed takes this limit, and a test
+ * that names a longer one of its own keeps that.
  */
-export const RIDE_LIMIT_MS = 60_000;
+export const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
+
+/** The limit of a test that rides a whole level or more, in ms: its own, no number of the game (the same rule). */
+export const LEVEL_RIDE_LIMIT_MS = 600_000;
 
 export interface BedOptions {
   capRow?: CapRowName;
