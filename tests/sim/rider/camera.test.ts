@@ -373,7 +373,12 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
               expect(off).toEqual({ x: 0, y: 0 });
               expect(slack(f)).toBeGreaterThanOrEqual(-lost(f) - ROUNDING(f));
             }
-            if (i > closes) expect(moved).toBe(0);
+            // The glide over, the rectangle moves no more; at a ring held at the cap it goes with his way
+            // up and down by the hold's part of it and no more (kit/addenda/019, rule 2): he rides on here.
+            if (i > closes) {
+              if (heldRing(f)) expect(moved).toBeLessThanOrEqual(f.state.build.derived.mountSpeed * stepSeconds() * drift(f) + ROUNDING(f));
+              else expect(moved).toBe(0);
+            }
             glide(f);
           }
         });
@@ -613,7 +618,14 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             tick(f);
             glide(f);
           }
-          expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(stood);
+          // At a ring held at the cap the view goes with his way up and down by the hold's part of it
+          // (kit/addenda/019, rule 2: "Under Reduce motion it moves the same way"): he rides on here.
+          if (heldRing(f)) {
+            expect(f.state.view.x).toBe(stood.x);
+            expect(Math.abs(f.state.view.y - stood.y)).toBeLessThanOrEqual(EASE * f.state.build.derived.mountSpeed * stepSeconds() * drift(f) + ROUNDING(f));
+          } else {
+            expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(stood);
+          }
         });
 
         const ENDS: { name: string; end: (f: Fixture) => void; step: (f: Fixture) => void }[] = [
