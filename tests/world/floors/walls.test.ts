@@ -16,7 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
@@ -329,6 +329,13 @@ describe('the map wall is IN the game: the switch', () => {
       expect(count, `${run}: its pieces`).toBeGreaterThan(0);
       for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
     }
+    // The Bridge's rail (the lead's mail of Dec 4, 2026, 10:00 AM MT): its two runs' pieces and the river's tile.
+    for (const run of [RAIL_FRAMES.run.y0, RAIL_FRAMES.run.y1]) {
+      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      expect(count, `${run}: its pieces`).toBeGreaterThan(0);
+      for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
+    }
+    named.push(RAIL_FRAMES.river);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
@@ -367,6 +374,30 @@ describe('the map wall is IN the game: the switch', () => {
     expect(low.gate.iron_first_row_px ?? -1).toBeGreaterThanOrEqual(merlonTop);
     expect(Math.min(...low.gate.top_rows_px), 'the top rail').toBeGreaterThan(merlonTop);
     expect(low.gate.sill_rows_px).toEqual([0, low.rows_src_px.walk]);
+  });
+
+  it('the lower gate\'s sill is no mossier than the walk beside it, and no dark line stands across the walk at an end of the bay', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 9:13 AM MT: "Two of your own faults I see at 100 percent and want in your next
+    // pass by script ...: the sill mossier than the walk beside it, and the dark upright line across the walk at each
+    // end of the bay." Read back by make.py from the made run (sill_facts), over the walk's clear rows.
+    type Sill = { moss_px_share: number; walk_beside_moss_px_share: [number, number]; line_columns_px: number };
+    const sill = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { sill?: Sill } } }).run_low.gate.sill;
+    expect(sill, 'make.json reads the sill back').toBeDefined();
+    expect(sill?.moss_px_share ?? Infinity).toBeLessThanOrEqual(Math.max(...(sill?.walk_beside_moss_px_share ?? [0])));
+    expect(sill?.line_columns_px).toBe(0);
+  });
+
+  it('no dark upright joint stands on the lower wall under a pier\'s outer side: the run\'s own stones pass under the piers', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 10:30 AM MT, (b): "the joint under the piers by script in the same hand-in, if
+    // no new piece is made" (my own fault 4 on the tenth sheet). Read back by make.py from the made run (joint_facts).
+    type Joint = { columns_px: number; columns_as_the_run_px: number; of_px: number };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { joint?: Joint }; pieces: { count: number } } };
+    const joint = made.run_low.gate.joint;
+    expect(joint, 'make.json reads the joint back').toBeDefined();
+    expect(joint?.columns_px).toBe(0);
+    expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
+    // no new piece: the lower run is cut into as many pieces as GATES 1 had
+    expect(made.run_low.pieces.count).toBe(4);
   });
 
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {

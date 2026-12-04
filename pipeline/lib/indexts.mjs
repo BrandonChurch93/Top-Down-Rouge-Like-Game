@@ -160,6 +160,10 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[]; overridden?: boolean }
 export type ProseValueName =${union(Object.keys(views.prose))};
 export type TouchStickSizeWord =${union([...views.touchStickSize.order])};
+/** The words of the setting views.hitFlashMostPerS.ofSetting, as its own row of the plan gives them in code marks. */
+export type FlashingWord =${union([...views.hitFlashMostPerS.order])};
+/** The most times one body begins a flash in a second, by the word of the player's flashing (file, line and how each was read stand in provenance/views.json under hitFlashMostPerS). perS: a number of the plan's words, or 0 where the plan's own words say the word removes every flash. */
+export interface HitFlashMostPerS { ofSetting: SettingName; order: FlashingWord[]; perS: Record<FlashingWord, number> }
 /** Where across the design box the fixed touch stick stands, in the words of the where table for the places of the ruling's sentence (pipeline/touch-stick-place.where.tsv). */
 export type TouchStickAcross =${union([...new Set(Object.values(views.touchStickPlace.across).map((a) => a.at))])};
 /** The window families the ruling's sentence names for the fixed touch stick (a family with no touch stick is not among them). */
@@ -340,6 +344,7 @@ export interface Views {
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   roleCaps: RoleCaps;
   touchStickPlace: TouchStickPlace;
+  hitFlashMostPerS: HitFlashMostPerS;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -432,6 +437,12 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   const s = views.touchStickSize.sizes[size];
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
+}
+/** The most times one body begins a flash in a second under a word of the setting views.hitFlashMostPerS.ofSetting (the player's flashing): 0 under a word that removes every flash. Throws on a word the setting does not have. */
+export function hitFlashMostPerS(word: FlashingWord): number {
+  const n = views.hitFlashMostPerS.perS[word];
+  if (n === undefined) throw new Error('the plan names no word ' + word + ' of the setting ' + views.hitFlashMostPerS.ofSetting);
+  return n;
 }
 /** Where the centre of the touch stick stands for a window family when its place is fixed (the word views.touchStickPlace.mode of the setting views.touchStickPlace.ofSetting): pt inside the design box's bottom edge, and where across. null for a family the ruling's sentence does not name (no touch stick there). The place is the same at every size of the stick. */
 export function touchStickPlace(family: FieldNumberFamily): TouchStickPlaceOf | null {

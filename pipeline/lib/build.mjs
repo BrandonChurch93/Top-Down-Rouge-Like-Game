@@ -39,6 +39,8 @@ import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs'
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
+import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
+import { readLawful, checkLawful } from './lawful.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -127,6 +129,11 @@ export function buildData(root, opt = {}) {
   Object.assign(settings, addendaSettings.values);
   Object.assign(settingsProv, addendaSettings.provenance);
   for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
+
+  // The values a setting may not take, by a ruling (pipeline/LAWFUL.tsv): the settings as they stand after the
+  // overrides are held to its lines, and the build stops by name on a value a line refuses.
+  const lawfulName = 'pipeline/LAWFUL.tsv';
+  const lawfulRows = checkLawful(settings, settingsProv, readLawful(fs.readFileSync(path.join(root, lawfulName), 'utf8'), lawfulName), lawfulName, overridesName);
 
   const notParsed = [];
   for (const name of Object.keys(settings).sort(cmp)) {
@@ -414,6 +421,22 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof TouchStickPlaceError) throw new BuildError(`view touchStickPlace: ${e.message}`); throw e; }
     views.values.touchStickPlace = r.value;
     views.provenance.touchStickPlace = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The most times one body begins a flash in a second, by the word of the player's flashing
+  // (views.hitFlashMostPerS), by the rows of pipeline/hit-flash-most.where.tsv: numbers the data already holds
+  // by name from the plan's words (after the overrides), or none by the plan's own words for the setting's word.
+  const hitFlashMost = (() => {
+    const flashWhere = 'pipeline/hit-flash-most.where.tsv';
+    const linesOf = (file) => firstRun.byPath.get(file)?.lines ?? [];
+    let r;
+    try {
+      r = readHitFlashMost({ path: flashWhere, text: fs.readFileSync(path.join(root, flashWhere), 'utf8') }, settings, settingsProv, views.values.prose, views.provenance.prose.values, linesOf);
+    } catch (e) { if (e instanceof HitFlashMostError) throw new BuildError(`view hitFlashMostPerS: ${e.message}`); throw e; }
+    views.values.hitFlashMostPerS = r.value;
+    views.provenance.hitFlashMostPerS = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -853,5 +876,6 @@ export function buildData(root, opt = {}) {
   counts.cardOverrides = cardOverrides.counts;
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
+  counts.hitFlashMost = hitFlashMost.counts;
+  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

@@ -1,0 +1,148 @@
+{
+ "take": "original/t3_move.png",
+ "takeSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+ "factor": 1.51757,
+ "tree": "TREE: 33a87312579951292450b7dc6dd81b2b203c6347, no uncommitted file of src/ or assets-src/",
+ "drawnL": 1.05,
+ "walk": {
+  "keys": 6,
+  "keysPerSecondAtSlow": 8,
+  "stepHz": 60,
+  "cellsAtTicks": [
+   0,
+   8,
+   15,
+   23,
+   30,
+   38,
+   45,
+   53,
+   60,
+   68,
+   75,
+   83
+  ]
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 84.0,
+   "approvedPx": 84,
+   "takePx": [
+    84,
+    84,
+    83,
+    84,
+    84,
+    84
+   ],
+   "risePx": 1,
+   "hopOverPx": 4.0,
+   "hop": false,
+   "asCutPx": [
+    87,
+    80,
+    94,
+    88,
+    82,
+    97
+   ],
+   "asCutRisePx": 17,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1755,
+      864
+     ],
+     "luminance": 0.27614865091050506
+    },
+    "darkest": {
+     "atPx": [
+      1809,
+      513
+     ],
+     "luminance": 0.18973075366183306
+    }
+   },
+   "apart": {
+    "take": [
+     3382,
+     4697,
+     4674,
+     4071,
+     4464,
+     5031
+    ],
+    "asCut": [
+     5031,
+     5330,
+     4933,
+     4823,
+     5639,
+     5131
+    ],
+    "takeHalves": [
+     3486,
+     4020,
+     3283
+    ],
+    "asCutHalves": [
+     3930,
+     4339,
+     3721
+    ],
+    "cellPx": [
+     100,
+     107
+    ],
+    "seen": 15
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 101.3,
+   "approvedPx": 101,
+   "takePx": [
+    101,
+    101,
+    100,
+    101,
+    101,
+    101
+   ],
+   "risePx": 1,
+   "hopOverPx": 4.82,
+   "hop": false,
+   "asCutPx": [
+    105,
+    96,
+    113,
+    106,
+    99,
+    117
+   ],
+   "asCutRisePx": 21,
+   "floor": {
+    "palest": {
+     "atPx": [
+      224,
+      2368
+     ],
+     "luminance": 0.28095537067828114
+    },
+    "darkest": {
+     "atPx": [
+      832,
+      2336
+     ],
+     "luminance": 0.18041922727220053
+    }
+   }
+  }
+ },
+ "hop": false,
+ "sheet": "Dusk Knight - Ogre-Knight walk before the cut, take 3, key by key on land 1's painted floor beside EN1-3, wide and upright phone at 100 percent and wide at 300 - 2180x1730.jpg",
+ "bytes": 1397503
+}

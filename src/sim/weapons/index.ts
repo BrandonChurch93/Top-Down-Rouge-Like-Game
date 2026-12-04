@@ -1,7 +1,7 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
-import { freezeFrom, openBooks, openShapes, openSmites, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
+import { endDots, freezeFrom, openBooks, openShapes, openSmites, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
@@ -74,6 +74,13 @@ export const weapons: WeaponsModule = {
   freeze(state, ctx, enemyId, freezeS, hardSlow, hardSlowS, source) {
     const e = state.enemies.find((b) => b.id === enemyId);
     if (e) freezeFrom({ now: state.clock.tick, ctx, state, id: source }, e, freezeS, hardSlow, hardSlowS);
+  },
+
+  /** A lord's gate ends the Bleed and the Burn on the lord (frame.ts, endDots): the status bag is the weapons'. */
+  endDots(state, _ctx, enemyId) {
+    const e = state.enemies.find((b) => b.id === enemyId);
+    // A body that is gone or unknown is passed by (the row's words).
+    if (e && !e.gone) endDots(e);
   },
 
   readyRecipes,
