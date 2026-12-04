@@ -198,6 +198,19 @@ export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec {
   return freeOutward(state, ctx, edgePoint(state, angle, ctx.data.number('spawn_ring_margin_L') + radius), radius, cos(angle), sin(angle));
 }
 
+/**
+ * A spawn place for a body of the waves, or null when the place drawn is no legal one (ENEMIES-behaviours.md
+ * l.647, "When a role's next placement has no legal spawn point"; l.29, "Skip blocked or unsafe points").
+ * PICK (l.647 names no test of "legal"): the place spawnPlace draws, which lies past the screen's edge by the
+ * ring's law, is legal when no solid blocks it there (freeAt); spawnPlace has gone outward on its bearing
+ * as far as the solids' window reaches, so a place still blocked has no free one on that bearing. One draw
+ * a role and a tick. To undo: give spawnPlace's place whatever the field says of it.
+ */
+function legalPlace(state: State, ctx: Ctx, radius: number): Vec | null {
+  const at = spawnPlace(state, ctx, radius);
+  return freeAt(state, ctx, at, radius) ? at : null;
+}
+
 /** True when the field says a body of this radius is free of every solid at this place (no field's word: free). */
 function freeAt(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
   const got = ctx.modules.field.freePlace?.(state, ctx, place, radius);
@@ -782,8 +795,27 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
       count += born;
       continue;
     }
-    request(state, ctx, slot.body, 'regular', spawnPlace(state, ctx, bodyRadius(data, slot.hpClass, 'regular')), at);
-    own.arrivals[at] = (own.arrivals[at] ?? 0) + 1;
+    // l.647, "When a role's next placement has no legal spawn point, try the next owed legal slot and carry
+    // the deficit; if none works, wait": the slots that send, by their owed counts (ties by slot order), each
+    // with one place drawn; the arrival is counted on the slot that took it, so the slot passed over is owed
+    // the more. With no slot placed the arrival is kept and asked again on the next tick.
+    const owed = owedCounts(shares, own.arrivals);
+    const order = shares.map((_, i) => i).filter((i) => shares[i]! > 0 && i !== at).sort((a, b) => owed[b]! - owed[a]! || a - b);
+    let to = -1;
+    let place: Vec | null = null;
+    for (const i of [at, ...order]) {
+      place = legalPlace(state, ctx, bodyRadius(data, plan.slots[i]!.hpClass, 'regular'));
+      if (place !== null) {
+        to = i;
+        break;
+      }
+    }
+    if (place === null) {
+      own.acc += 1;
+      break;
+    }
+    request(state, ctx, plan.slots[to]!.body, 'regular', place, to);
+    own.arrivals[to] = (own.arrivals[to] ?? 0) + 1;
     state.director.alive += 1;
     count += 1;
   }
