@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 3, 2026, 5:55 PM MT: SIGHT 1 probed: the Pause with no press is the stall rule taking the ride's own first frames
+## Dec 3, 2026, 5:54 PM MT: SIGHT 1 probed: the Pause with no press is the stall rule taking the ride's own first frames
 
 THE PROBE: tests/doorways/self-pause-probe.mjs (`node tests/doorways/self-pause-probe.mjs [--window=<name>]
 [--rides=<n>] [--seconds=<n>]`; in no list of the gate; exit 0 either way; rows in out/work/self-pause/probe.json).
@@ -17,7 +17,7 @@ step 7.)
 WHAT THE PAGE WAS SENT BEFORE IT: nothing. From the ride's beginning on: 0 events of any kind above (no blur,
 no resize, no visibility change, no pointer, no key, no message of the claim); document.hasFocus() true and
 document.hidden false at every frame; the window's size unchanged.
-WHAT THE RULES TOOK: `focusLost`, and nothing else, at tick 6 or 7 (and a second at tick 13 or 14 in 10 of 12).
+WHAT THE RULES TOOK: `focusLost`, and nothing else, at tick 6 or 7 (and a second at tick 13 or 14 in 11 of 12).
 THE FRAMES: the land enters (the HUD laid, 0 steps, gaps of 17 ms); then one frame with a gap of 167 to 300 ms
 that runs 6 steps; then ONE FRAME WITH A GAP OF 667 TO 1033 MS; the next frame shows Pause. By window the long
 gap: wide 667 to 767 ms, iPad 950 to 1033 ms, phone upright 867 ms, phone sideways 883 to 933 ms.
