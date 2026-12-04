@@ -241,6 +241,11 @@ const wallsDev = {
     const stood = await enter(pack, base);
     return { stood, wall: lookFor('solid', names.MAP_WALL, '') !== null };
   },
+  /** The view the next picture is drawn in (the held one, else the run's own): its middle and its size in L. Read only. */
+  viewNow(): { x: number; y: number; w: number; h: number } {
+    const v = (shown ?? need().state).view;
+    return { x: v.x, y: v.y, w: v.w, h: v.h };
+  },
   /** One picture on the canvas; what the scene's view counted for it. */
   show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[]; walls: number; carried: number } {
     seen.walls = 0; seen.carried = 0;
