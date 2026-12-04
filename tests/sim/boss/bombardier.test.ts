@@ -818,6 +818,26 @@ describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
     expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
   });
 
+  it.each<[string, (share: number) => number]>([
+    ['under 0', (share) => -share],
+    ['no number (NaN)', () => Number.NaN],
+  ])('bombardier.self_blast_share of %s (the lead\'s order of Dec 4, 2026, 2:02 PM MT): a blast of its own adds no health, and its health stays a number', (_name, of) => {
+    const f = fixture(true);
+    const real = f.ctx.data;
+    const share = of(n(f, 'bombardier.self_blast_share'));
+    (f.ctx as { data: typeof real }).data = { ...real, number: (asked) => (asked === 'bombardier.self_blast_share' ? share : real.number(asked)) };
+    before(f, 3);
+    const spot = at(middle(f), 7 / 3, 1);
+    stage(f, spot, at(spot, 1 / 2, kitCardNumber('Bo4', 'Tell', 'radius_L') + 1));
+    tick(f);
+    f.body.slowMult = 1 / 4;
+    const barrel = ringsOf(f, 'barrel')[0]!;
+    toBurst(f, barrel.hazard);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBe(HEALTH);
+    expect(f.body.hp).toBeLessThanOrEqual(f.body.maxHp);
+  });
+
   it('"Any of its other kegs ... inside the ring go off with it" (l.411): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
     const seams: BombardierSeams = {};
     const f = fixture(true, seams);
