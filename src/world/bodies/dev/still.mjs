@@ -127,7 +127,7 @@ try {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
         const p = await page.evaluate(([x]) => window.bodiesDev.rideTo(x), [sec]);
-        console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}`);
+        console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}; ${p.pxPerL.toFixed(2)} px a L, zoom ${p.zoom.toFixed(3)}`);
       }
       await context.close();
       continue;
@@ -136,7 +136,7 @@ try {
       // The elite rim as built beside a rim of other widths (--thin gold,dark in device px), each elite alone at
       // this window's px a L, by the page's hand: the game's painter draws, the page's sink moves its lines
       // (dev.ts, Relay). On the page's flat ground and without the shadow for the measures (the built rim, the body bare, the gold
-      // alone; the veteran's ring as the window hands itself and by the width alone, each with its dark line
+      // alone; the veteran's ring as built and by the letter's widths laid by the page, each with its dark line
       // hidden), and on the floors named by --rim <folder>/floors.json for the sheet.
       const floors = JSON.parse(readFileSync(at(`${a.rim}/floors.json`), 'utf8'));
       const [thinGold, thinDark] = String(a.thin ?? '').split(',').map(Number);
@@ -144,11 +144,14 @@ try {
       const win = { widthPx: width, heightPx: height, capRow: row };
       const cam = await page.evaluate(() => window.bodiesDev.rideTo(0));
       const all = (await page.evaluate(() => window.bodiesDev.bodies)).filter((b) => b.elite);
+      // the veteran's ring by the letter of LR202 (width over the phone's, rounded up), built nowhere since
+      // BUILD-46, 12 (b): the page lays the ring's lines out to the letter's widths (dev.ts, letterRing)
+      const letter = await page.evaluate((w) => window.bodiesDev.letterRing(w), width);
       const KINDS = [
         ['built', false, win, null], ['bare', false, win, ['off', 'off']], ['gold', false, win, ['in', 'own']],
         ['thin', false, win, [thinGold + thinDark, thinGold]], ['thin-gold', false, win, [thinGold, thinGold]],
         ['veteran', true, win, null], ['veteran-light', true, win, ['in', 'own', 'own', 'own']],
-        ['veteran-letter', true, width, null], ['veteran-letter-light', true, width, ['in', 'own', 'own', 'own']],
+        ['veteran-letter', true, win, letter.relay], ['veteran-letter-light', true, win, letter.lightAlone],
       ];
       for (const { id, part } of all) {
         const short = part.replace(/^body-[a-z0-9]+-/, '');
@@ -209,14 +212,15 @@ try {
           frozen.push({ file, window: name, body: id, part, elite, width: st.width, height: st.height, pxPerL, zoom, strip: 'ice', moments, frames: st.frames, shapes: st.shapes, sha256: save(file, st.url) });
         }
         if (!elite) continue;
-        // the veteran ring: as the window hands itself after the ruling (width, height, row), and by the width
-        // alone as before it (the letter of LR202)
+        // the veteran ring: as built (the rim's own widths in every window: BUILD-46, 12 (b)), and by the
+        // letter of LR202 (the width over the phone's, rounded up), which is built nowhere: laid by the page
         const vet = [{ walk }, { walk: walk + clips.move / 2 }];
-        for (const [label, w] of [['ruled', win], ['letter', width]]) {
+        const letter = await page.evaluate((w) => window.bodiesDev.letterRing(w), width);
+        for (const [label, relay] of [['ruled', null], ['letter', letter.relay]]) {
           for (const zoom of [1, 4]) {
-            const st = await page.evaluate(([m, px, z, g, b, ww]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, ww), [vet, pxPerL, zoom, GROUND, part, w]);
+            const st = await page.evaluate(([m, px, z, g, b, ww, more]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, ww, more), [vet, pxPerL, zoom, GROUND, part, win, relay ? { relay } : {}]);
             const file = `${OUT}/strip-${name}-${short}-ring-${label}-${zoom}x.${STILL_KIND}`;
-            frozen.push({ file, window: name, body: id, part, elite, veteran: true, hands: w, width: st.width, height: st.height, pxPerL, zoom, strip: `ring-${label}`, moments: vet, frames: st.frames, sha256: save(file, st.url) });
+            frozen.push({ file, window: name, body: id, part, elite, veteran: true, hands: win, relay, letterPx: { light: letter.lightPx, dark: letter.darkPx }, moved: st.moved, width: st.width, height: st.height, pxPerL, zoom, strip: `ring-${label}`, moments: vet, frames: st.frames, sha256: save(file, st.url) });
           }
         }
       }
@@ -339,7 +343,7 @@ try {
         }
       }
     }
-    // the veteran ring (LR202) round each elite: the walk again, as a veteran, the ring's lines at this window's width
+    // the veteran ring (LR202; BUILD-46, 12 (b)) round each elite: the walk again, as a veteran, the ring's lines the rim's own widths in every window
     for (const { id, part, elite, clips } of bodies) {
       if (!elite) continue;
       const short = part.replace(/^body-[a-z0-9]+-/, '');

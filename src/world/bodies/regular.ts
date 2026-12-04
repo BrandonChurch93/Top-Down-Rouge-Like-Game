@@ -9,7 +9,7 @@ import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, ringPxAt, ringScreenWidthPx, veteranRing } from './plan';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -138,24 +138,22 @@ export interface Line { readonly rgb: number; readonly dark: number; readonly l:
 
 /**
  * The lines by code of an elite, each list from the outermost in: `rim`, the elite rim's two (LR175); `ring`,
- * a veteran's four in a window `widthPx` device px wide (0: none given): the ring's px grow with the window's
- * width (LR202, ringPxAt); the rim's do not (LR175 gives the same two counts on both its proofs).
+ * a veteran's four: the ring's two outside the rim's. Both are the plan's own px in every window (the rim:
+ * LR175 gives the same two counts on both its proofs; the ring: work/manager/BUILD-46.md, 12 (b), `the rim's
+ * own widths, band for band ... in all four windows`).
  * Read by the painter below and by top.ts (how far the lines stand over the body's own top).
  */
-export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: (widthPx: number) => readonly Line[] } {
+export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: readonly Line[] } {
   const rim = eliteRim(), ring = veteranRing();
   const rimL = rim.goldL + rim.darkL, rimPx = rim.goldPx + rim.darkPx;
   const rimLines: readonly Line[] = [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }];
   return {
     rim: rimLines,
-    ring: (widthPx) => {
-      const lightPx = ringPxAt(ring.lightPx, widthPx, ring.phoneWidthPx), darkPx = ringPxAt(ring.darkPx, widthPx, ring.phoneWidthPx);
-      return [
-        { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + lightPx + darkPx },
-        { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + lightPx },
-        ...rimLines,
-      ];
-    },
+    ring: [
+      { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + ring.lightPx + ring.darkPx },
+      { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + ring.lightPx },
+      ...rimLines,
+    ],
   };
 }
 
@@ -222,11 +220,9 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // since a line laid under a body shows through it once the body is clear.
     if (alpha >= 1) {
       const worn = lines !== null && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
-      // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count.
-      // The window's height and its cap row are read where the sink gives them (kit/REQUESTS.md R77, the
-      // contract's `heightPx` and `capRow` since T34's main): a phone held sideways is the upright phone's screen
-      // (plan.ts, ringScreenWidthPx); a sink that gives neither scales by the width, as before.
-      const rings = worn ? lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow)) : rimLines;
+      // The ring's lines are the plan's own px in every window (BUILD-46, 12 (b)): nothing of the window's
+      // width, height or cap row is read for them.
+      const rings = worn ? lines.ring : rimLines;
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;

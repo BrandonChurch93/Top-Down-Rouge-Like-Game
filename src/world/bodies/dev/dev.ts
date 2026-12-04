@@ -36,7 +36,7 @@ import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
-import { edgeAndShadow, ringScreenWidthPx } from '../plan';
+import { edgeAndShadow, eliteRim, lineNumber, veteranRing } from '../plan';
 import { FLAG } from '../../index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -487,6 +487,21 @@ interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['
 type Relay = readonly ('own' | 'in' | 'off' | number)[];
 /** What a strip may be given beside its window: the lines laid elsewhere, a picture of a floor under the bodies (a PNG's data address, laid pixel for pixel about the strip's middle), and the shadow left out (for a measure of the figure's own reach: the shadow reaches past a body's side). */
 interface StripMore { relay?: Relay; floor?: string; noShadow?: boolean }
+/**
+ * The veteran's ring by the LETTER of game-plan/LEAD-RULINGS.md l.259 (`on other screens multiply by screen
+ * width over 1179 and round up`), which is BUILT NOWHERE since the manager's ruling of Dec 4, 2026
+ * (work/manager/BUILD-46.md, 12 (b): the ring takes the rim's own widths in every window): the page lays the
+ * built ring's two lines out to the letter's widths for a proof that sets the two side by side, every number
+ * from the plan's values by name. `relay`: the whole ring; `lightAlone`: its dark line hidden under the light,
+ * for the measure of the light's width.
+ */
+function letterRing(widthPx: number): { lightPx: number; darkPx: number; relay: Relay; lightAlone: Relay } {
+  const rim = eliteRim(), ring = veteranRing();
+  const over = widthPx / lineNumber('veteran_ring_phone_width_px');
+  const up = (px: number): number => Math.max(px, Math.ceil(px * over));
+  const rimPx = rim.goldPx + rim.darkPx, lightPx = up(ring.lightPx), darkPx = up(ring.darkPx);
+  return { lightPx, darkPx, relay: [rimPx + lightPx + darkPx, rimPx + lightPx, 'own', 'own'], lightAlone: ['in', rimPx + lightPx, 'own', 'own'] };
+}
 /** The page's own: how near a line's built reach must lie to its stated px to be known for that line, in px. */
 const RELAY_NEAR = 0.01;
 
@@ -512,7 +527,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
   // the lines laid elsewhere: each line's new reach in device px, from the innermost out (`in` reads the line inside)
   const relay = more.relay;
-  const lines = relay ? (veteran ? eliteLines().ring(ringScreenWidthPx(widthPx, heightPx ?? 0, capRow)) : eliteLines().rim) : [];
+  const lines = relay ? (veteran ? eliteLines().ring : eliteLines().rim) : [];
   if (relay && (!b.elite || relay.length !== lines.length)) throw new Error(`"${id}" lays ${b.elite ? lines.length : 0} lines by code, the strip was given ${relay.length} reaches`);
   const reach: number[] = [];
   for (let i = lines.length - 1; i >= 0; i--) {
@@ -617,7 +632,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, paint, laid, strip, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
+  load, paint, laid, strip, letterRing, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

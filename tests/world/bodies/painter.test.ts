@@ -382,8 +382,8 @@ describe('the painter of a regular painted body', () => {
     expect((read() as { values: unknown }).values).toEqual(kept.values);
   });
 
-  it('reads from src/data the lines the data names (DV16), and the scripts\' copy of them says the same', () => {
-    expect(LINES_IN_DATA).toHaveLength(18);
+  it('reads from src/data every line the plan gives in prose (DV16, DV31; O173), and the scripts\' copy of them says the same', () => {
+    expect([...LINES_IN_DATA].sort()).toEqual(Object.keys(kept.values).sort());
     for (const name of LINES_IN_DATA) {
       const line = kept.values[name].value;
       if (typeof line === 'string') {
