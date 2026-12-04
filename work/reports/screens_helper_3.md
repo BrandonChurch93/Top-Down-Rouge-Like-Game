@@ -2,6 +2,24 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O500 RULED; ONE CORRECTION OF THE WORDS FOR THE MANAGER (Dec 3, 2026, 7:14 PM MT)
+
+No file of mine changed; no rev. The lead, 7:12 PM MT: both picks taken (a row's `painted_as` does not count as
+the state's picture; `slot | filled` stays counted); the five names stay counted; cap.trigger stays the screens'
+agent's; nothing more is built on O500; the screens' rev F carries the whole run.
+
+- CORRECTION sent to the lead at 7:13 PM MT. Its words for the manager were "a button that cannot be pressed is
+  drawn as one that can". My count does not show that: the 0 px is against the part's own plain state, and the
+  part is the dead plate itself (button.disabled and button.disabled.run970 are their own pictures, `painted_as:
+  disabled` in the register; button.tool.spent is the dashed plate by code, `painted_as: disabled`). MEASURED by
+  drawn3: each paints (25,375, 85,012 and 33,363 px) and the state adds 0. STATED by the register and the kit's
+  painter's table, NOT MEASURED by me: that the dead plate reads as dead beside a live one.
+- "A filled slot is drawn as an empty one" holds of the slot's plate only. MEASURED on the carried layouts: all
+  901 `slot | filled` elements have children (the first: a card's art and its rank pips); 701 of the 755 slots
+  with no state have none.
+- Asked of the screens' agent for rev F's whole run (7:14 PM MT): kit_lacking 3 of 3 inside it (its three
+  patience rows were taken alone, not inside a whole test), its two printed lines, and drawn3 if it has 15 s.
+
 ## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:10 PM MT)
 
 The lead's order of 6:48 PM MT and its yes of 6:50 PM MT. Test and reader only: no layout, no register, no
