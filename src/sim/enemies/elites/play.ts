@@ -1316,11 +1316,15 @@ function seedPatch(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, 
   // (`own.place`, the owner's note of Dec 3, 2026, 10:09 AM MT). An elite's own glyph is no rule of the land:
   // it lies on its Witch's place, which she holds while her bolts fly. A host with no `follow` (a bed of one
   // hand) has the hand lay the snag itself, as the frame words it.
+  // A land's rule laid as one hazard names its rule and no cast (row O1092; D's word of Dec 4, 2026, 6:14 AM
+  // MT): the frame's count of a rule in play (../landrule.ts ruleInPlay; ENEMIES-behaviours.md l.523) reads a
+  // number under own.cast as the one name of a cast of several hazards, and a hand's cast number is one
+  // body's own count, alike on two bodies. The Witch's own glyph is no rule and keeps her cast's number.
   const follow = patch.rule ? host.follow : undefined;
   const init: Omit<Hazard, 'id'> = {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: patch.r },
     liveAt, endAt, once: false, raw: 0, effect: 'slow', share: ctx.data.number(patch.share), tellAt: tick,
-    own: { elite: true, form: 'patch', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : {}), ...(follow ? { place: true } : {}) },
+    own: { elite: true, form: 'patch', harm: false, g: 0, flock: 0, m: { k: 'stand' }, patch: patch.of, stays: true, body: e.body, ...(patch.rule ? { rule: patch.of } : { cast: bag.cast }), ...(follow ? { place: true } : {}) },
   };
   const h = follow ? follow(e, init) : addHazard(state, init);
   if (h === null) return;
