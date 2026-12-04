@@ -30,6 +30,13 @@ export interface BigAttack {
    * the steps of its run, again and again, then the impact). Without it the strike's starts are its keys in order.
    */
   readonly strikeKeys?: readonly number[] | undefined;
+  /**
+   * The frames shown from each start of the strike, by the run of the attack the moment names (`BigMoment.run`: the
+   * lane of a Pounce Chain it lunges along), where the runs of one attack are painted apart (the Giant Dire Wolf:
+   * "Three impacts ... One travel key each"). A moment that names no run shows the first run's; one past the last,
+   * the last's. Without it the strike's frames are `<prefix>-strike-<n>`.
+   */
+  readonly strikeFrames?: readonly (readonly string[])[] | undefined;
   readonly recovery: Clip;
 }
 
@@ -67,6 +74,11 @@ export interface BigClips {
   readonly pace?: BigPace | undefined;
   readonly rest: Clip;
   readonly flinch: Clip;
+  /**
+   * The painted keys of the opening, where a body holds more than one: `open-1` the breath in and `open-2` the
+   * breath out, each through its half of the code's breath. Absent or one: the one key `open-1`, breathing by code.
+   */
+  readonly openKeys?: number | undefined;
   /** The painted keys of the death: each stands `times.deathKey`; the last then fades to the fall's end. */
   readonly deathKeys: number;
   readonly attacks: readonly BigAttack[];
@@ -128,6 +140,12 @@ export interface BigMoment {
    * tell)" (src/contracts/world.ts). A tell that runs longer than its card's own carries the extra hold.
    */
   readonly stateSince?: number | undefined;
+  /**
+   * The run of the attack it plays, from 0: the lane of a Pounce Chain it tells or lunges along (the boss module's
+   * `run`, src/sim/boss/index.ts). The scene's item says none today (asked of the lead for kit/REQUESTS.md): a
+   * caller that knows it (the dev page, a test) says it; without it every run shows the first run's keys.
+   */
+  readonly run?: number | undefined;
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly speed?: number | undefined;
@@ -137,7 +155,7 @@ export interface BigMoment {
 }
 
 export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
-  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown };
+  const more = item as WorldItem & { state?: unknown; stateSince?: unknown; until?: unknown; card?: unknown; first?: unknown; run?: unknown };
   return {
     id: item.id,
     state: typeof more.state === 'string' ? more.state : undefined,
@@ -145,6 +163,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number): BigMoment {
     card: typeof more.card === 'string' ? more.card : undefined,
     first: more.first === true,
     stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
+    run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt,
     open: (item.flags & openFlag) !== 0,
   };
@@ -206,7 +225,7 @@ export function attackOf(clips: BigClips, card: string | undefined): BigAttack |
   return (card !== undefined ? clips.attacks.find((a) => a.names.includes(card)) : undefined) ?? clips.attacks[0];
 }
 
-function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number): BigPose {
+function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'recovery', left: number, extra: number, run: number | undefined): BigPose {
   const m = clips.motion, sq = m.squashShare, tilt = m.tiltRad, hold = clips.times.hold;
   if (state === 'tell') {
     // the first loop's extra tell is spent in the last key: the keys run on the card's own tell (LR79)
@@ -227,7 +246,9 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
     // the snap: full back on the tell's last tick, full forward on the strike's first; a strike of one long
     // key (a bellow) shakes on, so that it never stands still
     const shake = c.ticks / c.starts.length > hold ? TREMBLE_SHARE * Math.sin((TURN * t * TREMBLES_A_HOLD) / hold) : 0;
-    return { frame: `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
+    const runs = a.strikeFrames;
+    const named = runs && runs.length > 0 ? runs[clamp(Math.floor(run ?? 0), 0, runs.length - 1)]![at] : undefined;
+    return { frame: named ?? `${a.prefix}-strike-${key + 1}`, clip: `${a.prefix}-strike`, key, t, squash: sq * ((1 - TREMBLE_SHARE) * (1 - easeOut(t / c.ticks)) + shake), tilt, alpha: 1 };
   }
   const c = a.recovery, t = clamp(c.ticks - left, 0, c.ticks), key = keyAt(c, t), share = t / c.ticks;
   // forward and down, easing to upright: never back past upright, never toward the tell (ENEMIES-animation.md l.64)
@@ -269,7 +290,7 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
   const left = at.until !== undefined ? at.until - now : undefined;
   if ((state === 'tell' || state === 'strike' || state === 'recovery') && left !== undefined) {
     const a = attackOf(clips, at.card);
-    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0), at, now);
+    if (a) return recoiled(clips, attackPose(clips, a, state, left, state === 'tell' ? extraTellOf(clips, a, at) : 0, at.run), at, now);
   }
   const own = at.state !== undefined ? clips.own?.[at.state] : undefined;
   if (own && left !== undefined) {
@@ -278,9 +299,12 @@ function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
     return recoiled(clips, { frame: `${own.prefix}-${key + 1}`, clip: own.prefix, key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   if (state === 'open' || (state === undefined && at.open)) {
-    // one held key, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229)
+    // one held pose, breathing hard: the pose the rider reads as his opening (ENEMIES-bosses.md l.229). A body
+    // painted breathing in and breathing out shows each key through its half of the code's breath: the breath in
+    // while the code draws it taller, the breath out while it sinks.
     const breath = HOLDS_A_BREATH * times.hold, t = phased(now, at.id, breath);
-    return recoiled(clips, { frame: 'open-1', clip: 'open', key: 0, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
+    const key = (clips.openKeys ?? 1) > 1 && t >= breath / 2 ? 1 : 0;
+    return recoiled(clips, { frame: `open-${key + 1}`, clip: 'open', key, t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / breath), tilt: 0, alpha: 1 }, at, now);
   }
   // the entry: by the fight's own clock where the item says it, else from the tick the body came on screen
   const entered = state === 'entry' && left !== undefined ? clips.entry.ticks - left : state === undefined && at.since !== undefined ? now - at.since : -1;

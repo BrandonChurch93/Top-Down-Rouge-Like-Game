@@ -32,6 +32,8 @@
 //   --beside id:dx:dy,id:dx:dy      further big bodies drawn beside the fight's body in its stills, each by its own
 //                                      painter through the scene's sink, `dx`, `dy` L from the fight's body, standing in
 //                                      their rest (`--beside-state` another state): bodies the rules do not place there
+//                                      a named elite beside takes `id:dx:dy:state:card:share`: `rest`, `move`, or `tell`,
+//                                      `strike`, `recover` of the card at that place among his cards, held at that share
 //   --out out/work/x                another folder under out/ for what it writes
 //   --pack committed                no pack is made of assets-src/: the page enters the packs the tree holds
 //                                      (public/assets/, the sheets' painter's, as the game itself enters them)
@@ -97,7 +99,7 @@ const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
 const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
 const ELITE = typeof a.elite === 'string' ? a.elite : '';
 /** `--beside`: the bodies drawn beside the fight's body, with where and in which state. */
-const BESIDE = typeof a.beside === 'string' ? a.beside.split(',').map((b) => { const [look, dx, dy] = b.split(':'); return { look, dx: Number(dx), dy: Number(dy ?? 0), state: typeof a['beside-state'] === 'string' ? a['beside-state'] : 'rest' }; }) : [];
+const BESIDE = typeof a.beside === 'string' ? a.beside.split(',').map((b) => { const [look, dx, dy, state, card, share] = b.split(':'); return { look, dx: Number(dx), dy: Number(dy ?? 0), state: state || (typeof a['beside-state'] === 'string' ? a['beside-state'] : 'rest'), card: Number(card ?? 0), share: Number(share ?? 0) }; }) : [];
 /** The page's call that says the body's moment: the fight's, or the picked elite's in the same words. */
 const SAYS = ELITE ? 'elite' : 'fight';
 /** The name of what this run writes: the fight's number, or the elite's moment. */

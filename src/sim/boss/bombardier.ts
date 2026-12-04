@@ -1358,10 +1358,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     },
 
     /** A hit on the Bombardier's own body goes to its signature's `hit` (beat.ts). */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = bombardierOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { lob: 'Bo1', roll: 'Bo2', ring: 'Bo3', barrel: 'Bo4' });
 }
