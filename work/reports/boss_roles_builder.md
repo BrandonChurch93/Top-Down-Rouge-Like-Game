@@ -45,7 +45,7 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
-## THE SIGNS' ONE MAIL on the Marksman's and the Bombardier's hook: my answers (Dec 3, 2026, 9:02 PM MT)
+## THE SIGNS' ONE MAIL on the Marksman's and the Bombardier's hook: my answers (Dec 3, 2026, 8:58 PM MT)
 
 Asked by SIGNS B for the three hands (the weapons' helper LA1, SIGNS A LA2 to LA5, SIGNS B LA6 to LA8), mail
 of 8:55 PM MT. All of this section is STATED: read by me in `marksman.ts`, `bombardier.ts`, `beat.ts`,
