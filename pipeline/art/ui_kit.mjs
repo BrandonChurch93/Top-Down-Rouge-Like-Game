@@ -34,6 +34,7 @@
 // the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
 // picture, see WELLS below; and of a frame `band_pt`, how far its painted band reaches in from each edge as drawn, see BANDS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
+// And `over_screens[]`, the screens that ask the pictures of the hold `over` before their first frame (asksOver below).
 // And on every row with a `file`, `hold`: `run`, `over` or `menus`, when the picture is held (see HOLDS below); the same
 // word stands on the picture's row of pack.json's `sheets`, where the ledger of picture memory reads it. Two rows
 // the record gives one original ship as one file; the second row says whose it is (`copy_of`).
@@ -249,6 +250,15 @@ export const OVER_A_RUN = [
   { screen: 'refund_confirm', app: APP_ROAD },
   { screen: 'buy_confirm', moments: ['upgrade_rank', 'single_purchase', 'focus_trap'], app: APP_ROAD },
 ];
+/**
+ * THE SCREENS THAT ASK THE STATE `over` (KIT 26; the packs' builder's line to the four owners, Dec 4, 2026,
+ * 1:16 PM MT: "ONE exported function beside OVER_A_RUN (a screen's id in, true or false out); the screens'
+ * builder reads it and types no list"): Victory, Defeat (RIDE_OVER) and the rows of OVER_A_RUN that are not of
+ * a ride (no `in_a_ride`). Before the first frame of such a screen the pictures of the word `over` are loaded
+ * and awaited. The game cannot read this script (it reads files); the same list rides the register as
+ * `over_screens`, sorted, written from this function.
+ */
+export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.some((o) => o.screen === screen && o.in_a_ride === undefined);
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
 export const KIT_FILES = 'references/kit/parts/';
@@ -1074,6 +1084,8 @@ export function build(root = ROOT) {
     parts: sorted(parts),
     by_code: sorted(byCode),
     lacking,
+    // The screens that ask the state `over` (asksOver), for the game, which cannot read this script.
+    over_screens: [...RIDE_OVER, ...OVER_A_RUN.map((o) => o.screen)].filter((id, i, a) => a.indexOf(id) === i && asksOver(id)).sort(),
   };
   files.set('kit/register.json', Buffer.from(json(register)));
   // No shipped text names an outside address but a face's licence: the build would fail on it (tools/build.mjs).

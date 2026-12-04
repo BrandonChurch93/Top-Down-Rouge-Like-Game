@@ -15,11 +15,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import * as KIT from '../../../pipeline/art/ui_kit.mjs';
-import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
-
-/** RED FIRST: the function the script does not hold yet, read by name so that the red is the test's and not the compiler's. */
-const asksOver = (KIT as unknown as { asksOver?: (screen: string) => boolean }).asksOver ?? (() => { throw new Error('pipeline/art/ui_kit.mjs exports no asksOver'); });
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, SRC, asksOver, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
