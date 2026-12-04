@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
@@ -292,6 +292,8 @@ export class SceneModel {
   private used = 0;
   private readonly out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The solids that stand in the picture being listed (kinds.ts, STANDING_SOLIDS): laid among the bodies, by their anchors. */
+  private readonly standing: Solid[] = [];
   /** The items of the bodies that wind up or strike in the picture being listed (their striking parts are laid over the rider). */
   private readonly winders: DrawItem[] = [];
   /** The danger marks of a picture, in the order they are laid. */
@@ -1004,6 +1006,18 @@ export class SceneModel {
     return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
+  /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
+  private solidItem(so: Solid): DrawItem {
+    const sh = so.shape;
+    const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
+    it.look = so.class;
+    if (sh.kind === 'capsule') {
+      it.x2 = sh.hx;
+      it.y2 = sh.hy;
+    }
+    return it;
+  }
+
   /**
    * The walls of a walled map (kinds.ts, MAP_WALL): one item a bound the picture reaches past, a Long
    * solid's (a middle, a half spine, a radius), its inner side on the bound's line and all of it outside.
@@ -1195,16 +1209,17 @@ export class SceneModel {
       ground.lordRing = ring;
     }
 
-    // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids"):
-    // on the ground, under every mark of a danger, which they never hide (game-plan/BALANCE-feel.md l.326:
-    // they "never block shots, danger marks, player weapons, or flyers"). They do not move: no place between two ticks.
-    // PICK, game-plan/BALANCE-feel.md l.316-326: a solid is drawn flat, under every ground body too, and no body
-    // is ever hidden behind one; the plan says what a solid stops, not what it covers, and a flat foot is the
-    // reading that hides nothing until the painted props come with their own height.
+    // The solid props near the view (the window the field keeps: src/sim/contract/README.md, "The solids").
+    // They do not move: no place between two ticks.
+    // A solid that stands (kinds.ts, STANDING_SOLIDS) is not listed here: it is kept for the bodies' order
+    // below and laid among them by its ground anchor (R93, the lead's ruling of Dec 4, 2026, 8:47 AM MT;
+    // kit/02-SUBJECT.md l.82, "everything that stands is sorted by its ground anchor"). Until R93 every solid
+    // lay here, flat under every mark and every body, by a PICK that stood "until the painted props come
+    // with their own height"; they have come (the floors' sheet O343).
     // A solid a lord's ring cleared (kit/addenda/009-a-lords-ring.md, rules 2 and 3) leaves in a short show:
-    // listed here, where every solid is, beneath every danger mark, for the show's length from the tick it
-    // was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state): the
-    // reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
+    // listed here, on the ground beneath every danger mark and every body, for the show's length from the
+    // tick it was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state):
+    // the reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
     //
     // The walls of a walled map first, from the legal ground the state holds (kinds.ts, MAP_WALL): under the
     // props and under a gate, which stands in a wall's line. With the solids, under every mark and every
@@ -1212,6 +1227,8 @@ export class SceneModel {
     // wall as the rules hold it, not as it is drawn: it is not listed a second time.
     const bounds = state.field.bounds;
     if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
+    const standing = this.standing;
+    standing.length = 0;
     for (const so of state.field.solids ?? NO_SOLIDS) {
       const sh = so.shape;
       if (bounds !== undefined && so.class === MAP_WALL) continue;
@@ -1219,15 +1236,14 @@ export class SceneModel {
       const cleared = clearedAtOf(so);
       if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
       if (!seen(sh.x, sh.y, half + sh.r)) continue;
-      const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
-      it.look = so.class;
+      if (cleared === undefined && STANDING_SOLIDS.includes(so.class)) {
+        standing.push(so);
+        continue;
+      }
+      const it = this.solidItem(so);
       if (cleared !== undefined) {
         it.clearedAt = cleared;
         it.t = clamp01((now + a - cleared) / CLEARED_SHOW_TICKS);
-      }
-      if (sh.kind === 'capsule') {
-        it.x2 = sh.hx;
-        it.y2 = sh.hy;
       }
     }
 
@@ -1384,9 +1400,24 @@ export class SceneModel {
     winders.length = 0;
     for (const e of state.enemies) if (!e.gone) bodies.push(e);
     bodies.sort((p, q) => winds(p) - winds(q) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    // The solids that stand (R93), among the bodies by their ground anchors (kinds.ts, solidAnchorY): each is
+    // laid right before the first body that stands as low as its anchor or lower, so every body higher up
+    // lies under it and every other over it; two solids by their anchors, then by their ids.
+    // PICKS (kit/02-SUBJECT.md l.82 orders what stands by its anchor and says no more):
+    //  - at one height with a body the solid lies under it: a tie hides nothing of a body;
+    //  - a solid lies under every body that winds up or strikes, wherever the body stands: such a body is laid
+    //    over the pack so that its warning is seen (the PICK above), and a warning behind a pillar warns nobody;
+    //  - the dead and the elites going off stay where they lay, under every living body and so under every
+    //    standing solid, and the knight, the health marks and all that is laid after them stay over it: R93
+    //    names the bodies' order, and each of those has an order of its own that it does not name.
+    standing.sort((p, q) => solidAnchorY(p.shape) - solidAnchorY(q.shape) || p.id - q.id);
+    let stood = 0;
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
+      // Before a body that winds up, every solid left: the bodies that wind are the last of the order.
+      const windsUp = winds(e) !== 0;
+      while (stood < standing.length && (windsUp || solidAnchorY(standing[stood]!.shape) <= y)) this.solidItem(standing[stood++]!);
       if (!seen(x, y, e.radius)) continue;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
@@ -1464,6 +1495,8 @@ export class SceneModel {
         sw.t = act.until > act.since ? clamp01((now + a - act.since) / (act.until - act.since)) : 0;
       }
     }
+    // The solids lower down than every body.
+    while (stood < standing.length) this.solidItem(standing[stood++]!);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
     // every body and under the rider. Its place is the bar's middle: clear of the body as drawn where a

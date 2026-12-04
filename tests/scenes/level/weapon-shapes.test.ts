@@ -106,8 +106,9 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
   it('lists a shape that lies on the ground under the bodies, a body on a trail over it; every other shape over them (R60)', () => {
     // The looks are the rules' own ids: the fire line and the holy line of the mutations, and the Censer.
     expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), censer.id].sort());
-    const UNDER = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard'];
-    const OVER = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider', 'shot'];
+    // A solid that stands lies among the bodies (R93; solid-anchor.test.ts): over a shape of the ground.
+    const UNDER = ['ground', 'prop', 'arena', 'warning', 'hazard'];
+    const OVER = ['gem', 'coin', 'pickup', 'chest', 'solid', 'enemy', 'health', 'rider', 'shot'];
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));
       const state = dev.state;

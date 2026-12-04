@@ -108,7 +108,11 @@ describe('a solid prop a lord\'s ring cleared', () => {
     const { model, state, solids } = begin();
     step(model, state);
     const kindsBefore = copy(model.list(state, 0)).map((item) => item.kind);
-    const notStatus = (kind: string): boolean => kind !== 'status';
+    // A body's status marks lie right after it (R62) and a solid that stands lies among the bodies by its
+    // anchor (R93; solid-anchor.test.ts), on the ground only while it leaves: both move in the order of the
+    // kinds and are counted; the others are held to their order.
+    const others = (kind: string): boolean => kind !== 'status' && kind !== 'solid';
+    const solidsIn = (list: string[]): number => list.filter((kind) => kind === 'solid').length;
     expect(kindsBefore.some((kind) => DANGER_KINDS.includes(kind))).toBe(true);
     for (const so of solids) clear(so, state.clock.tick);
     for (let k = 0; k < CLEARED_SHOW_TICKS; k++) {
@@ -119,9 +123,8 @@ describe('a solid prop a lord\'s ring cleared', () => {
         expect(lastSolid).toBeGreaterThanOrEqual(0);
         expect(firstDanger).toBeGreaterThan(lastSolid);
         // No flash, no ring, no burst, no spark, no number: the list holds the kinds it held, each as often.
-        // A body's status marks lie right after it (R62), so they move among the bodies as the bodies' own
-        // order by y does between two ticks: they are counted, and the others are held to their order.
-        expect(kinds.filter(notStatus)).toEqual(kindsBefore.filter(notStatus));
+        expect(kinds.filter(others)).toEqual(kindsBefore.filter(others));
+        expect(solidsIn(kinds)).toBe(solidsIn(kindsBefore));
         expect(kinds.length).toBe(kindsBefore.length);
       }
       step(model, state);

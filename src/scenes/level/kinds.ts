@@ -507,6 +507,30 @@ export function barAtTopShows(state: State, id: number): boolean {
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
 /**
+ * The classes of a solid that STANDS: one listed among the bodies by its ground anchor, so that a body higher
+ * up the screen than the anchor is drawn before it and one lower down after it (R93, the lead's ruling of
+ * Dec 4, 2026, 8:47 AM MT, from the floors' sheet O343: "a standing solid is listed among the bodies by its
+ * ground anchor (kit/02-SUBJECT.md l.82) in place of under every body"; the kit's line: "everything that
+ * stands is sorted by its ground anchor, so a body lower on the screen is drawn over one higher up").
+ * PICK (the ruling says "a standing solid" and names no class; game-plan/BALANCE-feel.md l.314 to l.318 draws
+ * every interior class as a thing with a height: pillars, stones, towers, walls): every class of a solid
+ * prop stands. The two classes of a walled map's edge (MAP_WALL, MAP_GATE) are not in the list: they lie
+ * where they lay, under every mark and every body. To undo for a class: drop it from this list.
+ */
+export const STANDING_SOLIDS: readonly SolidClass[] = SOLID_CLASSES;
+
+/**
+ * The ground anchor of a standing solid, in L down the screen: the y its item is sorted among the bodies by.
+ * PICK (kit/02-SUBJECT.md l.82 names the anchor and not where a solid's lies; the floors' painter lays a
+ * solid's picture "with its ground pivot on the place the rules hold", src/world/floors/solids.ts l.4): the
+ * middle of the shape as the rules hold it, as a body's anchor is its place. One number a solid, so a long
+ * wall that runs askew is sorted by its middle, not by where a body stands along it. To undo: this function.
+ */
+export function solidAnchorY(shape: { readonly y: number }): number {
+  return shape.y;
+}
+
+/**
  * The walls of a walled map as the scene draws them from the legal ground the state holds
  * (state.field.bounds; the lead's order of Dec 3, 2026, 10:42 PM MT, point 4: "the walls drawn from
  * state.field.bounds as a stand-in (a Long solid along each bound, drawn outside the inner face) ... no
