@@ -93,7 +93,6 @@ function tick(f: Fire): void {
       // WEAPON_BEATS): the beat `land`, once an attack, on the tick its first hit lands and the wave is called.
       beat(f, 'land', r.pos);
       f.own['waveAt'] = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
-      f.own['waveCalled'] = f.now;
       f.own['waveIds'] = [];
     }
   }
@@ -103,7 +102,8 @@ function tick(f: Fire): void {
     // 0.10 s): the wind-up of this wave, from the tick it was called to the tick before it hits, as the
     // Bulwark tells it (iron_bulwark.ts, its PICK at `tell@`): the whole circle the wave will reach, round the
     // knight on this tick, a shape of its own beside the wave.
-    const called = ownNumber(f.own, 'waveCalled', f.now);
+    // Nothing more is kept in the slot for it: the tick of the call is the wave's tick less that wind-up.
+    const called = waveAt - f.ctx.ticks(num('w_bulwark_windup_s'));
     show(f, `waveTell@${called}`, { kind: 'circle', x: r.pos.x, y: r.pos.y, r: radial(f, row(f, 'wave_radius_L')) }, { from: called, until: waveAt - 1, phase: 'tell' });
   }
   if (waveAt >= 0 && f.now >= waveAt && f.now < waveAt + f.ctx.ticks(num('w_bulwark_hit_s'))) {
