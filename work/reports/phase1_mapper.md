@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 89, PUSHED, not handed in: the rest of update 25 laid from the file of main; S1's mail laid; one row closed (Dec 4, 2026, 1:37 PM MT)
+
+- `agent/phase2-map` 777eb104ee540131b2ecb275dd1ed896b44c642c (OWED rev 89, written 1:33 PM MT, one commit over rev 88 397afdbb83a42016ee2d4d290f63ce9a30ccd0c7). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:37 PM MT). No fetch since rev 84's. One mail came while the file was being written, L1's of 1:35 PM MT, low (LORD 32 63c7516b handed to the lead; R110's and R111's lords' half; nothing closed): not laid in this rev, it is rev 90's.
+- COUNTS (MEASURED by the script that writes the file): 814 open rows of 1,232 ids; 0 new; 1 closed (O146); 21 rows of rev 88 changed; 2 rows under another wait than in rev 88.
+- BY WAIT (MEASURED, the same script): the lead 326, nothing 228, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- S1'S MAIL OF 1:27 PM MT LAID in six rows (O868, O881, O217, O361, O362, O146). SOUND 25 301144ea is for the round after the larger trial; its head is MEASURED by `git ls-remote` alone, with no fetch. Three lines S1 names are READ by me on `trial/t39` 0592589f and say what S1 says.
+- CLOSED: O146 (the count of cues over the riders' rides): S1's word, the riders' table on main read by me at the two lines S1 names, and the lead's word of the gates' landing (update 25, Decision 257 (c)). The count is the riders', not run by me.
+- MOVED: O868 (another owner to the lead: to take SOUND 25), O217 (nothing to the lead: the same; the row is S1's from this rev, S1 built it).
+- UPDATE 25 LAID TO ITS END (`kit/PROGRESS.md` Decisions 251 to 257 and 259 to 262 on main 204ce03a, each read whole, STATED by the lead): 15 rows carry its words; most of it is of things landed or is the lead's short form of the manager's files that revs 85 to 87 laid, and no row is turned by a short form. O1190 lists each decision with its row.
+- NOT DONE: the lead's ledger and its mails 32 to 45 to the manager on main, not read; L1's mail; the 16 reports of other owners that moved in the fetch of 12:42 PM MT (six read after this rev was begun, not laid); no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 88, PUSHED, not handed in: the lead's update 25 laid in part from the files of main (Dec 4, 2026, 1:30 PM MT)
 
 - `agent/phase2-map` 397afdbb83a42016ee2d4d290f63ce9a30ccd0c7 (OWED rev 88, written 1:26 PM MT, one commit over rev 87 2b8cf8eff475d7a8d2ec00151dd494926493533f). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:30 PM MT). No fetch since rev 84's. One mail came while the file was being written, S1's of 1:27 PM MT, low, no answer owed (rows O868, O881, O217, O146, O362, O361): not laid in this rev, it is rev 89's.
