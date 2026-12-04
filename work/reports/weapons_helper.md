@@ -2,6 +2,36 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS rev 3, for t39: the skip of the Banner's clauses comes out (Dec 4, 2026, 4:37 AM MT)
+
+Owed by the lead's ruling of 1:11 AM MT, Dec 4 (the mapper's O950). Branch agent/helper-enemies; code
+f0c8dbf1d2e9291590edbd5e542425f01cb80da0 = the landed main 20f1bbd5 (T38; it holds HELPER ROWS rev 2 and
+DV33) merged in (cfd50adf, no conflict, the same tree as main) and one commit over it; the rev is the commit
+that adds this section. Over main it differs in two files (MEASURED `git diff --name-only origin/main
+f0c8dbf1`): src/sim/enemies/banner.ts, tests/sim/enemies/banner-seek.test.ts.
+
+- banner-seek.test.ts: `describe.skipIf(!NAMED)` is a plain `describe`; the 17 clauses of l.410 always
+  run. The one test that ran in a tree without the names (and its branch on the data) is gone: 17 tests.
+- banner.ts, `seek`: the `has` before the two reads is gone; the hand reads both measures by `num`, which
+  throws for a name the data does not hold, as every other measure of a card does. No other line moved.
+
+RED CONTROL, MEASURED (the two names taken out of both cards in a copy of src/data/views.json, not
+committed, restored by `git checkout`): `npx vitest run tests/sim/enemies/banner-seek.test.ts
+tests/sim/enemies/banner.test.ts`: 2 files failed; 27 tests, 21 failed (all 17 of banner-seek, 4 of
+banner.test.ts, whose Banner now throws in its move), 6 passed. With the data whole: green (below).
+
+MEASURED on f0c8dbf1:
+- `npx tsc --noEmit` exit 0. `npm run build`: "dist/ holds 3493 files, 100185253 bytes".
+- Quick list `npx vitest run tests/sim/enemies tests/engine-math.test.ts tests/no-clock.test.ts`: 104
+  files, 104 passed; 1669 tests, 1668 passed, 0 skipped, 1 todo.
+- Whole, `nice -n 15 npm test`, 4:12 to 4:36 AM MT (1435.52 s), ALONE on this machine (I ran nothing
+  beside it): 865 files, 865 passed, 0 failed; 12932 tests, 12865 passed, 0 failed, 6 expected fail, 52
+  skipped, 9 todo. Against the lead's count on main (12,867 passed, 51 skipped, 12,933 tests): one test
+  fewer (the one taken out), and one skipped more in my sparse clone, as in every run of mine.
+
+PICKS: none new (the four of rev 1 stand at banner.ts l.151, l.161, l.164, l.183 now, MEASURED by `rg -n
+PICK`: lines went out above them). NOT DONE: nothing of this line.
+
 ## HELPER ROWS rev 2: rev 1 merged with the landed main 43ae4af6 (T37) (Dec 4, 2026, 1:24 AM MT)
 
 Code 05ced64b0984b5aecb2758e3e872f1c8024922e1 = rev 1 (47b8f49d) merged with origin/main 43ae4af6, no
