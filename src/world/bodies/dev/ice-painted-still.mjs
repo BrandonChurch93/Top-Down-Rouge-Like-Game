@@ -24,7 +24,9 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const WINDOWS = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'];
 if (typeof a.floors !== 'string') { console.error('bodies painted ice: --floors <folder of floors.json> is asked'); process.exit(1); }
 const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
-const MODES = ['built', 'painted', 'bare'];
+// `glass`: the same pieces laid more see-through, the row no wider than the ice's box
+// `held`: the second take's lay (./ice-painted.ts, HELD_ICE); `norim`: the bare elite without its rim, for the sheet's own measure of the rim alone
+const MODES = ['built', 'painted', 'held', 'glass', 'bare'];
 /** The page's own: how many held bodies stand side by side (the lead's five), and how far apart as a share of the body's still alone (a pack stands shoulder to shoulder). */
 const FIVE = 5, APART = 0.62;
 const BODIES = [
@@ -44,7 +46,7 @@ const server = await createServer({
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 const stills = [];
 let failed = false;
-let cost = null, take = null;
+let cost = null, take = null, take2 = null;
 try {
   mkdirSync(at(OUT), { recursive: true });
   await server.listen();
@@ -65,15 +67,16 @@ try {
     await page.evaluate(() => window.bodiesDev.load());
     const cam = await page.evaluate(([s, row]) => { window.bodiesDev.ride('round'); window.bodiesDev.startRun(row, s, false); return window.bodiesDev.rideTo(0); }, [seed, pageRowOf(name)]);
     cost = await page.evaluate(() => window.bodiesDev.iceCost());
-    take = await page.evaluate(() => window.bodiesDev.loadPaintedIce());
+    take = await page.evaluate(() => window.bodiesDev.loadPaintedIce(1));
+    take2 = await page.evaluate(() => window.bodiesDev.loadPaintedIce(2));
     const win = { widthPx: width, heightPx: height, capRow: pageRowOf(name) };
     for (const [floor, f] of Object.entries(FLOORS[name])) {
       const under = `data:image/png;base64,${readFileSync(at(f.file)).toString('base64')}`;
       // the gap of the five: a share of the regular's own still alone, in L
       let gapL = 0;
       for (const b of BODIES) {
-        for (const mode of MODES) {
-          const s = await page.evaluate(([look, form, m, px, fl, w, more]) => window.bodiesDev.iceStill(look, form, m, px, fl, w, 1, more), [b.look, b.form, mode, cam.pxPerL, under, win, { count: b.count, gapL, painted: true }]);
+        for (const mode of b.name === 'elite' ? [...MODES, 'norim'] : MODES) {
+          const s = await page.evaluate(([look, form, m, px, fl, w, more]) => window.bodiesDev.iceStill(look, form, m === 'norim' ? 'bare' : m, px, fl, w, 1, more), [b.look, b.form, mode, cam.pxPerL, under, win, { count: b.count, gapL, painted: true, norim: mode === 'norim' }]);
           if (b.name === 'regular' && mode === 'built') gapL = (s.width / cam.pxPerL) * APART;
           const file = `${OUT}/icep-${b.name}-${mode}-${name}-${floor}.png`;
           const bytes = pngBytes(s.url);
@@ -86,7 +89,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies painted ice: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/ICE-PAINTED.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, modes: MODES, bodies: BODIES, five: FIVE, floors: `${a.floors}/floors.json`, cost, take, stills }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/ICE-PAINTED.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, modes: MODES, bodies: BODIES, five: FIVE, floors: `${a.floors}/floors.json`, cost, take, take2, stills }, null, 2) + '\n');
   console.log(`bodies painted ice: ${version}, ${drawing}`);
 } finally {
   await browser.close();
