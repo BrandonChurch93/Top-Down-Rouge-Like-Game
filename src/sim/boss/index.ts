@@ -18,8 +18,8 @@ import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
 import type { Lane } from './lane';
-import { isPart } from './role';
-import type { Frame, LoopOwn, Role, RoleName } from './role';
+import { footingOf, isPart } from './role';
+import type { Footing, Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerLee, BreakerNow, BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
@@ -363,7 +363,7 @@ function pocketProps(solids: readonly Solid[], c: Vec, r: number, clear: number)
  * ring with its band is wide, the middle is held to the line midway between them, as the field holds a thing
  * wider than its ground (src/sim/field/maps.ts, "put on the middle line").
  */
-export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null): Vec {
+export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear: number, keep: number, ground: RingGround | null = null, _gates: RingGates | null = null): Vec {
   // Where the middle may lie along each way for the ring to be whole inside the walls.
   const room = ground === null ? null : { x: wallRoom(ground.bounds.x0, ground.bounds.x1, r + ground.bandL), y: wallRoom(ground.bounds.y0, ground.bounds.y1, r + ground.bandL) };
   const inWalls = (p: Vec): boolean => room === null || (p.x >= room.x.lo - EDGE && p.x <= room.x.hi + EDGE && p.y >= room.y.lo - EDGE && p.y <= room.y.hi + EDGE);
@@ -408,6 +408,25 @@ export function ringSpot(solids: readonly Solid[], knight: Vec, r: number, clear
     nearest = d;
   }
   return best;
+}
+
+/**
+ * The two gates of a Runner's ring as its lock reads them (the manager's BUILD-57, point 1 (c),
+ * work/manager/BUILD-57.md l.10): the Runner's body, half the width of a gate's drawn gap, and the footing the
+ * roles' own word of the Runner's way through a gate is asked on (runner.ts, runnerLeaves).
+ */
+export interface RingGates { bodyR: number; halfGapL: number; footing: Footing }
+
+/**
+ * The gates of a Runner's ring for a body of radius `bodyR`, on this tick's ground.
+ * PICK (work/manager/BUILD-57.md l.9, point 1 (b): "THE WIDTH is its painter's to state with the sheet, a
+ * marked pick under one name. The plan gives a ring's gate none"; no name of the data holds it yet): half the
+ * drawn gap is the Runner's own body radius, the narrowest gap that holds its body whole, so that a gate is
+ * open only where the Runner passes the wall at the gate's own point. To undo: this one line, once the data
+ * names the width.
+ */
+export function ringGates(state: State, bodyR: number): RingGates {
+  return { bodyR, halfGapL: bodyR, footing: footingOf(state) };
 }
 
 /**
