@@ -2,12 +2,12 @@
 // wings, the blight line's puff and spread; and the Blight Curse's thread and its return. Each is laid from
 // pieces the pack already holds: the book here is made by the pack's own script.
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { arcsOfTheData, cursePainter, mutationLines, sunderLifeTicks, swingPaintedForL, weaponLines, wingArcDeg } from '../../../src/world/effects/index';
 import { MUTATION_BLIGHT, MUTATION_HOLY, MUTATION_STORM, PUFF, SPARKS, WINGS, sporePuff, stormSparks, wingsOf } from '../../../src/world/effects/mutations';
-import { BELL_PART, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART } from '../../../src/world/effects/open';
+import { BELL_PART, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 
@@ -23,6 +23,10 @@ function run(painter: WorldPainter, it: WorldItem, now = 0): Laid[] {
   return laid;
 }
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: -1, flags: 0, ...over } as WorldItem);
+// This file reads four parts' pictures to make its book: a time limit of its own, named (the lead's rule of Dec 4, 2026, 1:22 AM MT).
+const PACK_READ_MS = 60_000;
+vi.setConfig({ testTimeout: PACK_READ_MS });
+
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
 const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
 
@@ -158,6 +162,20 @@ describe('the blight line\'s puff and its spread', () => {
     }
     expect(run(by(MUTATION_BLIGHT), puff, 300)[0]!.sx / smoke.wL).toBeCloseTo((puffR / R) * PUFF.from, 12);
     expect(run(by(MUTATION_BLIGHT), { ...puff, endAt: 300 } as WorldItem, 300 + LIFE)).toEqual([]);
+  });
+  it('lay the curls under the plan\'s most opacity of a ground effect: at the Censer\'s share of it on the tick they are laid, less on every tick after, at the knight and at a death (BUILD-41A (b), the lead, Dec 4, 2026, 12:44 AM MT; game-plan/BALANCE-weapons.md l.1211)', () => {
+    const most = settingNumber('weapon_ground_alpha_max') * CENSER.under;
+    expect(most).toBeGreaterThan(0);
+    for (const one of [puff, spread]) {
+      for (let now = 300; now < 300 + LIFE; now++) {
+        const curls = run(by(MUTATION_BLIGHT), { ...one, ...(now > 300 ? { endAt: 300 } : {}) } as WorldItem, now)[0]!;
+        expect(curls.frame).toBe(`${CENSER_PART}/curls`);
+        expect(curls.add).toBe(false);
+        expect(curls.alpha).toBeLessThanOrEqual(most + 1e-12);
+      }
+      // as strong as the Censer's smoke on the tick it is laid, and no weaker: the cap is the cure, not a fainter puff
+      expect(run(by(MUTATION_BLIGHT), one, 300)[0]!.alpha).toBeCloseTo(most, 12);
+    }
   });
   it('at a death, not at the knight, lay the Blight Curse\'s strike in the middle too, no larger than the pack holds it', () => {
     const laid = run(by(MUTATION_BLIGHT), spread, 302);
