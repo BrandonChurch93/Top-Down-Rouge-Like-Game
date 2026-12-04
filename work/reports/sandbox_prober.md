@@ -2,6 +2,46 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 5:07 PM MT: the stand-in check of O732, green with the cure, red without it
+
+THE FILE: tests/doorways/stand-in-check.mjs (`node tests/doorways/stand-in-check.mjs`; `trace` tells each step's
+time; `--window=<name>` rides one window). In no list the gate runs (tools/store-seams.tsv is not touched): on
+this branch alone, which holds the release and not the cure, it is RED, and a red check is not wired.
+WHAT IT DOES: the built page as a person opens it (the clock's drive), the four judged windows, the browser's
+cache off. A ride from the Title; when the land stands the network is slowed (1.6 Mbit/s, 150 ms, Chrome's own
+emulation); the presses of a person, each on the screen that is laid: Pause, Leave, End the run, End the run,
+Main menu. A second ride through the menus (Level select, Enter, Start, Ride out), left the same way. Every
+painted frame is read: screen, laid(), world().holding, the count of controls, the count of the menus' own
+textures. Five lines for each ride: the pictures were let go; no file of the menus asked of the server from the
+ride's beginning; no frame laid as the menu with fewer of the menus' textures than it holds when it stands;
+while the hold is waited for, the frame before stays and no control; the hold answers and the menu stands with
+pictures. A menu is not taken as standing while a file of the menus is on its way. Each wait is a condition
+under the far limit of the clock (900 s), as in the picture check.
+GREEN, MEASURED 5:04 to 5:06 PM MT, scratch cf9918df never pushed (trial/t34 5e001e6f + PACKS b0e53427 +
+agent/screens-3 74d5133f, merged with no conflict; `npm run build` exit 0): 45 PASS, 0 FAIL, 73 s (and 45 PASS
+twice at 5:00 PM MT, on the draft before its last change). In the four windows and both rides: 0 files asked again (54 at the first load); 0 of 10 or
+11 frames of the Main menu with a stand-in; holding seen in 1 frame, laid defeat/defeat_standard, 0 controls;
+the Main menu's first frame after the press, ms: wide 1276 and 989, iPad 1977 and 1321, phone upright 1581 and
+1101, phone sideways 2033 and 1295 (the second ride asks no layout of the server; the Defeat screen is kept
+meanwhile and nothing can be pressed). The time is not the hold's (one frame): it is the composing and the
+frames of a software card at these sizes. UNKNOWN on a real card and a phone.
+RED CONTROL, MEASURED 5:02 to 5:04 PM MT on this branch's own build (the release without the cure), the wide
+window: 54 files asked again in each ride; 362 of 377 frames laid as the Main menu hold fewer than its 5
+textures, for 34.6 s (the 3:27 PM measure, to the tenth); last line `stand-in: FAIL`, exit 1.
+THREE THINGS FOUND ON THE WAY (each cost a hung first draft, none is in the file now):
+1. `window.game.openScreen('main_menu')` with no moment throws "has no layout": the check walks the played road
+   only.
+2. The Upgrades (the Defeat screen's other way out) holds no picture of a size the count can tell: the check
+   could prove nothing there, so both rides end on the Main menu. Screens the count is blind on: UNKNOWN which
+   others; the picture check's list of the menus' own sizes (36 of them) is the limit of this method.
+3. THE RIDE PAUSES ITSELF, MEASURED: on the played page the Pause screen is laid with no press. A probe of three
+   rides at 1179 by 2556 with no press and no slowing: Pause laid 6.5 s into the ride, 11.5 s into it, and not
+   within 15 s. In the check's runs: iPad and phone upright, some runs, within 2 s of the ride's beginning; never
+   seen in the wide window. CAUSE UNKNOWN; my reading, not proved: the page takes far-apart frames (a software card at
+   these sizes) for a page gone to the background. The check takes a screen further down its road as reached.
+   Told to the lead as a sight, not a fault: on a real card the frames are not far apart.
+SEAM 8's words name the check and both measures.
+
 ## Dec 3, 2026, 3:45 PM MT: main and WORLD 11 rev 2 merged, the ledger made anew, the kept bytes counted
 
 MERGES (the lead's 3:07 and 3:30 PM MT orders): 17c35727 = origin/main f7c9f80a (T33d) into agent/packs;

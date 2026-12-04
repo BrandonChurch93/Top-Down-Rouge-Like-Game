@@ -10,7 +10,7 @@ import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../sr
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { AnyShape, Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = standingStone();
@@ -256,8 +256,7 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     const west = ring.x - ring.r + bossBody(f).radius;
     lock(f, 'charge', 'charge', { x: west, y: ring.y }, { x: west + away, y: ring.y });
     expect(own(f).step).toBe(1);
-    const mark = hazard(f).shape;
-    if (mark.kind !== 'capsule') throw new Error('the Charge has no lane');
+    const mark = laneOf(hazard(f));
     return { x1: mark.x1, y1: mark.y1 };
   }
 
@@ -383,8 +382,7 @@ describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
     expect(own(f).phase).toBe('tell');
     const stop = { ...body.pos };
     expect(solidGap(st, stop.x, stop.y, body.radius)).toBeCloseTo(0, NEAR);
-    const mark = hazard(f).shape;
-    if (mark.kind !== 'capsule') throw new Error('the second run has no lane');
+    const mark = laneOf(hazard(f));
     // From the Boggart's front where it stopped, along its aim at him.
     const aim = Math.atan2(f.state.rider.pos.y - stop.y, f.state.rider.pos.x - stop.x);
     expect(mark.x0).toBeCloseTo(stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'), NEAR);

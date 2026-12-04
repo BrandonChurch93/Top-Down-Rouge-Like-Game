@@ -37,8 +37,11 @@ const same = (a: { x: number; y: number; width: number; height: number }, b: { x
 /** The pills of a colour that lie where a box lies. */
 const pillsAt = (items: readonly Item[], rect: Scroll['rect'], color: number): Item[] =>
   items.filter((item) => item.kind === 'rect' && item.fill !== null && item.fill.color === color && item.piece === undefined && same(item.rect, rect));
-/** The lists of a file, by name: the elements cut top and foot. */
-const listsOf = (file: LayoutFile): Map<string, LayoutElement> => new Map(everyElement(file).filter(({ el }) => el.clip === 'y').map(({ el }) => [el.name, el]));
+/**
+ * The lists of a file, by name: the elements cut top and foot, and the windows cut on all four sides that the file
+ * gives a height of their own (`content_h`: the World Map of the upright phone; src/ui/compose.ts, `told`).
+ */
+const listsOf = (file: LayoutFile): Map<string, LayoutElement> => new Map(everyElement(file).filter(({ el }) => el.clip === 'y' || (el.clip === true && el.content_h !== undefined)).map(({ el }) => [el.name, el]));
 
 describe('the scroll bar of a list that scrolls', () => {
   it('the colours and the widths are the data\'s: a dark track, a gold thumb, a width a family', () => {
@@ -52,7 +55,7 @@ describe('the scroll bar of a list that scrolls', () => {
   it('in every carried file: each list that scrolls carries one bar by the record\'s rule, at its top and moved to its last row; a list that says no bar has none', () => {
     const lists: Record<string, number> = {};
     const screens = new Set<string>();
-    let files = 0, bars = 0, none = 0, least = 0;
+    let files = 0, bars = 0, none = 0, least = 0, sideways = 0;
     let agreed = 0, fits = 0, recordAlone = 0;
     const wrong: string[] = [];
     for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
@@ -73,9 +76,12 @@ describe('the scroll bar of a list that scrolls', () => {
       files += 1;
       const shape = SHAPES[file.shape]!;
       // Every list at its last row at once: a list is moved by its own name.
-      const foot = composed(file, Object.fromEntries(top.out.scrolls.map((sc) => [sc.name, sc.over])));
+      // (a window that moves with another is moved by that one's name: Scroll.lead)
+      const foot = composed(file, Object.fromEntries(top.out.scrolls.filter((sc) => sc.lead === undefined).map((sc) => [sc.name, sc.over])));
       for (const [stand, at] of [[top, 'top'], [foot, 'foot']] as const) for (const sc of stand.out.scrolls) {
         const who = `${screen}/${name} ${sc.name} (${at})`;
+        // A window that pans sideways carries no bar by rule (research/round7/compose/SCHEMA.md l.156, "no bar is drawn sideways").
+        if (sc.axis === 'x') { expect(sc.bar, who).toBeUndefined(); expect(sc.thumb, who).toBeUndefined(); if (at === 'top') sideways += 1; continue; }
         const el = els.get(sc.name);
         expect(el, who).toBeDefined();
         if (el!.scrollbar === false) {
@@ -119,7 +125,7 @@ describe('the scroll bar of a list that scrolls', () => {
     expect(bars).toBeGreaterThan(0);
     expect(wrong).toEqual([]);
     console.log(`compose-scroll-bar: against the record's own rule (a bar where the file's content_h is more than its box): ${agreed} lists carry a bar in both, ${fits} in neither, 0 here alone; ${recordAlone} in the record alone (their rows as drawn end inside the box: only the foot's room of content_h reaches below it)`);
-    console.log(`compose-scroll-bar: ${files} carried files with a list that scrolls; ${bars} lists carry the bar (at their top and at their last row), ${none} say no bar; ${least} thumbs at the least length; by screen: ${tally(lists)}`);
+    console.log(`compose-scroll-bar: ${files} carried files with a list that scrolls; ${bars} lists carry the bar (at their top and at their last row), ${none} say no bar; ${sideways} windows pan sideways and carry none; ${least} thumbs at the least length; by screen: ${tally(lists)}`);
   }, patience('scrollBarEveryList'));
 
   it('the bar under a mouse: the thumb dragged its whole way moves the list its whole way; a press on the track brings the thumb there, never past an end', () => {
@@ -142,7 +148,8 @@ describe('the scroll bar of a list that scrolls', () => {
       const mid = barTo(sc, bar.y + bar.height / 2);
       expect(Math.abs(mid - sc.over / 2)).toBeLessThan(NEAR);
       // And the list composed there holds its thumb's middle on the track's middle.
-      const moved = composed(held.file, { [sc.name]: mid }).out.scrolls.find((s) => s.name === sc.name)!;
+      // (a window that moves with another is moved by that one's name, and at this window, the family's own, in the same pixels)
+      const moved = composed(held.file, { [sc.lead ?? sc.name]: mid }).out.scrolls.find((s) => s.name === sc.name)!;
       expect(Math.abs(moved.thumb!.y + moved.thumb!.height / 2 - (bar.y + bar.height / 2))).toBeLessThan(NEAR);
       // A list with no bar is not dragged by one.
       const bare: Scroll = { name: sc.name, rect: sc.rect, over: sc.over, at: sc.at };

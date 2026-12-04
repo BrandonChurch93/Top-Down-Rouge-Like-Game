@@ -1,5 +1,32 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 15 (the lead's mail of 5:19 PM MT: main fc03d98d merged; the last cast out)
+
+Start: 2:32 AM MT (the lead's mail). Written at 5:41 PM MT, 909 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture, no new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds
+
+- Main fc03d98d (trial t34 landed) merged in (2a15f66f; a merge, no rebase, no force; no conflict).
+- THE LAST CAST OUT (bcca9811): `sinceEnd` is read as `sink.sinceEnd`, `WorldSink`'s own name on this main (`src/contracts/world.ts` l.302). No cast of the scene's or the sheets' words is left in `src/world/rider/index.ts`. The stopgap PICK of RIDER 12 for it is ended.
+- RECIPE: the two lines that named the casts say now what stands. The fallback where an item carries no `endAt` stays, as a PICK and no longer a stopgap: the contract does not owe `endAt` (`src/world/rider/index.ts` l.202).
+- The fade of the aura's end is NOT built (the lead's word of 4:24 PM MT: the one-tick end stays and goes to Brandon's eye).
+
+### MEASURED
+
+- MEASURED, the whole run, niced (`nice -n 15`), alone, in a thrown-away worktree of bcca9811 (main fc03d98d merged; its `assets-src` this clone's by a link): `npm run art` exit 0, no file under `public/` or `src/` changed by it; `npm test`: 707 files, 707 passed, 0 failed, 0 skipped; tests 10,834 passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10,894); exit 0; 5:21 to 5:40 PM MT. `npm run build` exit 0. Nothing of `public/assets/` nor of `src/world/sheets/packs.json` differs from main fc03d98d on this branch. The commit after bcca9811 holds the RECIPE's two lines and this report alone.
+- MEASURED in the clone on bcca9811: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 8 passed, 0 failed, 0 skipped; tests 69 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0.
+- MEASURED, one red control, put back after: `sink.sinceEnd` not read: `npx vitest run tests/world/rider/painter.test.ts`: 2 failed, 34 passed.
+- Not measured: no picture made on this main; the sheets of RIDER 14 are of trial/t34 5e001e6f, which main now holds.
+
+### PICKS (none new; lines in `index.ts` now: l.152, l.202, l.255, l.272, l.295, l.373, l.387, l.431, l.464, l.471, l.477, as named under RIDER 14)
+
+### NOT DONE
+
+- The three other windows of the rise and of the fall; a clip of the rise at play speed.
+- (d), the fatter flash: left as in RIDER 12.
+
+### QUESTIONS: none.
+
 ## Dec 3, 2026, RIDER 14 (the lead's mails of 3:30 and 3:40 PM MT: main f7c9f80a merged; the casts on this main; a sheet whose last ticks show the aura ended; the whole run on trial/t34 with this rev)
 
 Start: 2:32 AM MT (the lead's mail). Written at 4:11 PM MT, 819 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new key for the pack, no change of `rig.json`. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

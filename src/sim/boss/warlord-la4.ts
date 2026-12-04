@@ -42,6 +42,7 @@
 //   two bodies.
 import { cos, sin, hypot, PI } from '../../core/math';
 import type { BossFight, Json, Shape, State, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -64,6 +65,8 @@ export type ForkOwn = {
   broken: number[];
   /** The Outriders of the fork that stands: the ids of their bodies. */
   riders: number[];
+  /** Those of them whose ribbon has parted: each fell, and its chime is said. */
+  parted: number[];
   /** The tick the fork's Outriders arrived; -1 before the first. */
   from: number;
   /** True once the fork's window is shut: its time ran out, W2 fired, or the tether snapped. */
@@ -104,7 +107,7 @@ export function outriderFork(): Signature<WarlordSeams> {
     key: OUTRIDER_FORK_KEY,
     seams: {
       begin(_state, _ctx, fight) {
-        const own: ForkOwn & Record<string, Json> = { seen: [], fork: [], flank: [], broken: [], riders: [], from: -1, shut: true, snapped: false };
+        const own: ForkOwn & Record<string, Json> = { seen: [], fork: [], flank: [], broken: [], riders: [], parted: [], from: -1, shut: true, snapped: false };
         laySignOwn(fight, OUTRIDER_FORK_KEY, own);
       },
 
@@ -173,7 +176,7 @@ export function outriderFork(): Signature<WarlordSeams> {
        * PICK (l.158 "that opposite flank's guards" names no body): every guard that came by the other arm,
        * its Outrider with them.
        */
-      tick(state, ctx, fight) {
+      tick(state, ctx, fight, body) {
         const own = forkOwn(fight);
         const bag = warlordOwn(fight);
         const tick = state.clock.tick;
@@ -209,6 +212,20 @@ export function outriderFork(): Signature<WarlordSeams> {
           own.shut = false;
           own.snapped = false;
           own.broken = [];
+          own.parted = [];
+        }
+        // "a resonant snapped bronze chime when an Outrider falls" (l.157; game-plan/sound/cues.tsv l.502, B190 "a
+        // linked Jackal Outrider falls and its ribbon parts"): each Outrider of the fork that stands, once,
+        // in the window or after it: the ribbon is its own, the window is the opening's (l.158). Said on the
+        // first tick the role is moved with the Outrider fallen: its fall is another module's step.
+        // PICK (boss-cards/LA4-scorched-wastes.md l.157 names no end of a ribbon; "A new call's fork takes
+        // the last one's place", above): an
+        // Outrider of a fork a later call replaced says nothing when it falls. To undo: keep the old
+        // fork's Outriders in a list of their own and look at them here.
+        for (const id of own.riders) {
+          if (own.parted.includes(id) || lives(state, id)) continue;
+          own.parted.push(id);
+          sayMoment(ctx, body, 'B190');
         }
         if (own.shut) return;
         if ((bag.attack === 'roar' && bag.phase === 'strike') || tick > own.from + ctx.ticks(ctx.data.number('sandkhan.fork_window_s'))) {
