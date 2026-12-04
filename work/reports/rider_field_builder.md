@@ -2,6 +2,36 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 10:57 PM MT: B CARRY, the rider's side of the door that moves the knight (O885); not yet on the landed main
+
+The order: the lead's mail of 10:33 PM MT (the door, rulings (a) (b) (c)), the contract's words at agent/integration 18918e446757b0da6e67b0f3b441e98b1f28222b, the lead's rulings of 10:48 PM MT ("the door's free place is YOUR freeAt"; "wayOut while a carry stands: NULL ... a PICK of the lead") and of 10:51 PM MT ("hand it in for t38 as a rev that holds 18918e44... by a merge, listed after the CONTRACT's rev, with its own whole run on the landed main after my landing mail").
+
+- The history: bbccd2d8 (the merge of the contract's 18918e44 onto f8f326bb, the trailer on it), 1e25354b (tests/sim/rider/carry.test.ts, 30 tests), ec054303 (src/sim/rider/index.ts, src/sim/rider/way-out.ts). No other path touched.
+- What it holds, a line a thing:
+  - `carryFree(state, ctx, ask)`: false at zero health or under, while a carry stands, for a place that is no number, and where `freeAt` is false at `to` (a solid of the field, a wall of the map, outside a locked ring; his body with no pad). It reads no mark and no body. Pure.
+  - `carry(state, ctx, ask)`: asks carryFree itself; on true writes `rider.carry` (the ask, each point a copy, and `from`, a copy of his place) and raises `rider.safetyUntil` to `ask.safeUntil`, never cutting a longer one. No event.
+  - Step 5 while the key stands (`carriedStep`): he stays where he stood; nothing of steering runs (heading, riding speed, velocity, facing and own.bumped stand; no riderMoved, riderTurned, riderBumped, no stats.firstSteerTick); the camera runs as in every step 5. On the first tick at or past `carry.at`: his place and his last place are `to`, the rear hoof point is laid behind it, the key is taken off. From the next tick step 5 is whole.
+  - `init` and a death drop the key. `wayOut` answers null while it stands (the lead's pick, named so in the comment and in the contract's words at 6d5af8da).
+- MEASURED, red first: the 30 tests on the contract's words without my code: 30 of 30 failed (10:47 PM MT, `npx vitest run tests/sim/rider/carry.test.ts`). With the code: 30 passed, and tests/sim/contract/carry.test.ts 4 passed.
+- MEASURED, 19 red controls (`python3 /tmp/o-box/controls-carry.py`, one line of the code changed at a time, the test file run, the file put back and compared equal), each red: (1) health not asked: 1 failed; (2) a standing carry not asked: 1; (3) no place asked: 4; (4) a place that is no number let through: 1; (5) carry does not ask carryFree: 1; (6) the key holds the asker's own point: 1; (7) the key holds his own point: 1; (8) safety not raised: 2; (9) safety set and not raised: 1; (10) step 5 whole in the wait: 3; (11) out on the tick `at` alone: 1; (12) out a tick late: 7; (13) his last place not moved: 2; (14) the key stays on: 4; (15) the hoof point not laid: 1; (16) no camera in the carry's step: 1; (17) init keeps the key: 1; (18) a death keeps the key: 1; (19) the way out answered in a carry: 1.
+- MEASURED on ec054303's tree, 10:50 to 10:54 PM MT: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/data/addenda-settings.test.ts`: 89 files passed; 1,334 passed, 0 failed, 30 skipped; 229 s.
+- NOT MEASURED yet: the whole `npm test` and `npm run build` on this rev. They are run on the landed t37 main after the lead's landing mail, and the hand-in names that sha.
+- PICKS, new, 1 (src/sim/rider/index.ts, at `carriedStep`): no body is asked at the place (LA7-gloaming-glade.md l.84 names marks alone; l.82 puts the place 1.0 L behind her): the asker keeps the place clear of its own body. To undo: a body's circle asked in carryFree.
+- Readings said in the comment and not marked (the contract's words settle them): what he touched at the end of his last whole step (own.bumped) stands through the wait; phasing (graceUntil) is not set by a carry.
+- STATED, the camera on a leap: in a fitted ring the view does not move; on a blended axis the follow eases by camera_catchup_rate, but the keeping of BALANCE-feel.md l.176 and the map-edge hold are hard, so the view may step in one tick where the leap is longer than the keeping allows. The test asks only that it starts toward the place and does not cut to it on a free axis.
+
+### The walls' seam (the lead's rulings of 10:49 and 10:51 PM MT): what is mine, nothing built yet
+
+- The field lays, on a walled map, a solid of class 'wall' for each non-null bound (A's part 2 (iii): whole through each gate's place in this cut; no 'gate' yet), a capsule whose flat inner face lies on the bound's line; the Bridge's two parapets by stretches of bridge_escape_gate_spacing_L along x (A's (iv)); an Open Field lays none.
+- PICK, taken by the lead: the wall's depth = camera_wall_overscan_L (BALANCE-feel.md l.175).
+- PICK, taken by the lead: the knight stays held by the bounds alone: step 5, freeAt and the way out leave the classes 'wall' and 'gate' out of his solids, so no bump is told twice and no stored ride of his moves.
+- Two needs of the others, mine to meet: the field's window and `solidsNear` hold every wall the view or a body near it can reach, a long one by its nearest part and not by its middle.
+- The order: A's words, then my laying on A's commit, then D's rules; my rev and D's are listed in one trial or neither.
+
+### The faint knight (the manager's BUILD-37, 10 (b)), STATED
+
+Not the rules': the state under the prompt holds hp 0 and the overlay alone. It is a PICK of the rider's painter, src/world/rider/index.ts l.129 to l.131 and l.464 to l.466 (`downAlpha` = edge_contour_alpha_pct). The lead: the painter mends it.
+
 ## Dec 3, 2026, 10:40 PM MT: B CLIP WHOLE on the landed main (merge e02f07c8 of main 36e6bd11): the whole run, for t38; three lines owed to the lead
 
 The order (the lead's mail of 10:15 PM MT): "(1) merge the landed main 36e6bd111462ccba22b83b48fbf73dcf288da059 into agent/rider-field (a merge, never a rebase); (2) your whole npm test and build on that tip, niced; (3) hand it in to me by mail with the FULL sha and the counts: it rides t38". MY FAULT, named: B CLIP WHOLE a01dd675 and its report 371429fd were pushed at 8:59 PM MT with no hand-in mail; the lead found them on origin.
