@@ -202,7 +202,7 @@ describe('the Captain\'s painter', () => {
     expect(gone.laid).toEqual([]);
   });
 
-  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' dark tint under reduced, nothing under off', () => {
+  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' tint under reduced, nothing under off', () => {
     const look = edgeAndShadow(), tint = reducedHitTint();
     const hitOf = (flashing: string | undefined, flags: number, more: Record<string, unknown> = {}, now = 0) => {
       const s = sink(now);
@@ -211,10 +211,10 @@ describe('the Captain\'s painter', () => {
     };
     expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
     expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
-    // the tint is the bodies' own (src/world/bodies/plan.ts): the dark edge colour at the contact shadow's opacity
+    // the tint is the bodies' own (src/world/bodies/plan.ts, reducedHitTint): its colour and its strength are held
+    // there and by the bodies' own tests, and this painter lays whatever it gives (the lead's ruling of Dec 4, 2026,
+    // 6:12 AM MT changes them; the bodies' painter's mail of 6:22 AM MT)
     expect(hitOf('reduced', FLAG.flash)).toMatchObject({ tint: tint.rgb, alpha: tint.alpha });
-    expect([tint.rgb, tint.alpha]).toEqual([look.darkRgb, look.shadowAlpha]);
-    expect(tint.rgb).not.toBe(0xffffff);
     expect(tint.alpha).toBeGreaterThan(0);
     expect(tint.alpha).toBeLessThan(1);
     // a body that cannot be aimed at: the tint takes the body's own opacity with it

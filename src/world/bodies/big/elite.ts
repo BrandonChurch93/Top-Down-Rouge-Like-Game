@@ -259,7 +259,7 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     lay(`${body.part}/edge-${pose.frame}`, WHITE, alpha);
     if (pose.rim > 0) lay(`${body.part}/rim-${pose.frame}`, towards(body.rimDarkRgb, pose.rimDark), alpha * pose.rim);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under `flashing` reduced the gentle dark tint in its place, for the tint's own time from the hit
+    // shape; under `flashing` reduced the bodies' tint in its place, for the tint's own time from the hit
     // where the moment gives the hit's tick, else for the flag's length; under off nothing.
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
