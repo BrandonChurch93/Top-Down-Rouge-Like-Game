@@ -42,28 +42,31 @@ export function bossBarFile(lay: WindowLayout, textPct: number, kind: BarKind = 
 }
 
 /** What the kind of a fight's bar is read from: the level's row of the fight (src/sim/contract/data.ts, LevelFight). */
-export interface BarFight { last: boolean; row: { lord?: boolean } }
+export interface BarFight { row: { lord?: boolean } }
 
 /**
- * The kind of a fight's bar. Captioned: a lord's (his phase notches and `Phase {phase} of {phases}` or
- * `Guarded` under the bar, game-plan/SCREENS-run.md l.989, l.997) and the level's last fight's (`Level clear`
- * stands under it "when the level's last boss or lord falls, before Victory", game-plan/GAME-PLAN-text.md
- * l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there). The rest: the plain bar.
- * PICK (the ruling's title is "hudTop and the lord's caption"; GAME-PLAN-text.md l.199 lays the caption under
- * the last boss's bar as well): the level's last fight has the captioned bar's number from its beginning,
- * lord or not, so that the view stands still when `Level clear` comes under it.
- * PICK (the ruling says "per kind of bar" and names the lord's caption; SCREENS-run.md l.997 names a Runner's
- * escape bar under the health bar too, for which no layout is composed): two kinds, by the two composed
- * layouts; a Runner's bar is the plain one until its layout stands.
+ * The kind of a fight's bar: the deepest block that fight shows WHILE ITS BOSS LIVES (the manager's reading,
+ * BUILD-43, 3, by the lead's mail of Dec 4, 2026, 3:35 AM MT). Captioned: a lord's (his phase notches and
+ * `Phase {phase} of {phases}` or `Guarded` under the bar, game-plan/SCREENS-run.md l.974, l.989, l.997), from
+ * the fight's beginning. The rest: the plain bar, the level's last fight too where it is no lord's.
+ * `Level clear` (game-plan/GAME-PLAN-text.md l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there) comes
+ * when the boss is dead, in its composed place, over the frame as it stands: no strip input at the finish and
+ * no move of the camera for it. So under a plain boss its row ends below the strip the camera was fitted to;
+ * game-plan/SCREENS-run.md l.993 ("never covers ... arena floor") is not kept to its letter at the finish,
+ * and that is on Brandon's list, not the build's to mend.
+ * (Struck by BUILD-43, 3: this file's former PICK that every level's last fight carries the captioned number.)
+ * PICK (the ruling says "per kind of bar" and names the lord's caption; SCREENS-run.md l.975 and l.997 name a
+ * Runner's escape bar under the health bar too, for which no layout is composed): two kinds, by the two
+ * composed layouts; a Runner's bar is the plain one until its layout stands.
  */
 export function barKindOf(fight: BarFight): BarKind {
-  return fight.last || fight.row.lord === true ? 'captioned' : 'bar';
+  return fight.row.lord === true ? 'captioned' : 'bar';
 }
 
 /**
  * The kind of the bar that shows or shows next in a level: the fight on hand's (its index in the level's
- * list); with none on hand, the first fight not over; with all over, the last's (its bar stands through the
- * level's clear). A level with no fight has the plain bar's number.
+ * list); with none on hand, the first fight not over; with all over, the last's (its number stands through
+ * the level's clear: nothing is told at the finish). A level with no fight has the plain bar's number.
  */
 export function barKindAhead(fights: readonly BarFight[], onHand: number | null, done: readonly number[]): BarKind {
   const index = onHand ?? fights.findIndex((_, i) => !done.includes(i));

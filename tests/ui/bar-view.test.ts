@@ -6,8 +6,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import { buildData, firstRideStart, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../../src/sim/contract/index';
-import type { State } from '../../src/sim/contract/index';
+import { buildData, firstRideStart, levelId, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../../src/sim/contract/index';
+import type { LevelId, State } from '../../src/sim/contract/index';
 import { barKindAhead, barKindOf, barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../../src/ui/hud-top';
 import type { BarMemo } from '../../src/ui/hud-top';
 import { layoutWindow, textScales } from '../../src/ui/window-rule';
@@ -19,8 +19,17 @@ const RIDES_LOOP_MS = 240_000;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const BASE = textScales()[0]! * PCT;
 const data = buildData();
-const level = firstRideStart(data).level;
+/** The first level of the data whose fights hold a lord's (the made table of the levels, in its own order): the one level where the bar ahead changes its kind. */
+const level = ((): LevelId => {
+  for (const land of data.tables.levels) for (const row of land.levels) {
+    const id = levelId({ land: land.number, level: row.level });
+    if (data.level(id).fights.some((f) => f.row.lord === true)) return id;
+  }
+  throw new Error('No level of the data holds a lord\'s fight.');
+})();
 const fights = data.level(level).fights;
+/** The first ride's level: no fight of it is a lord's. */
+const plainLevel = firstRideStart(data).level;
 const ease = ticksOf(data.number('boss_camera_ease_s'));
 /** What the rule reads of a state, and no more. */
 const at = (tick: number, onHand: number | null, done: number[]): State =>
@@ -35,9 +44,10 @@ describe('the bar\'s view rule, handed out', () => {
   }, RIDES_LOOP_MS);
 
   it('tells nothing while the bar ahead is the kind told, and nothing with a fight on hand', () => {
-    // The first ride's level: more than one fight, the first plain, the last captioned.
+    // A lord's level: more than one fight, the first plain, the last the lord's and captioned.
     expect(fights.length).toBeGreaterThan(1);
     expect(barKindOf(fights[0]!)).toBe('bar');
+    expect(fights[fights.length - 1]!.row.lord).toBe(true);
     expect(barKindOf(fights[fights.length - 1]!)).toBe('captioned');
     const memo = barMemoAtStart(fights);
     expect(barOwedNow(memo, at(0, null, []), data)).toBeNull();
@@ -64,6 +74,20 @@ describe('the bar\'s view rule, handed out', () => {
     expect(memo).toEqual({ told: 'captioned', owedSince: null });
   }, RIDES_LOOP_MS);
 
+  it('tells nothing on a level whose last fight is no lord\'s, at its last fight and at its clear (BUILD-43, 3: no strip input at the finish)', () => {
+    const plain = data.level(plainLevel).fights;
+    expect(plain.some((f) => f.row.lord === true)).toBe(false);
+    expect(plain[plain.length - 1]!.last).toBe(true);
+    const on = (tick: number, onHand: number | null, done: number[]): State => ({ ...at(tick, onHand, done), meta: { start: { level: plainLevel } } }) as unknown as State;
+    const memo = barMemoAtStart(plain);
+    expect(memo).toEqual({ told: 'bar', owedSince: null });
+    const every = plain.map((_, i) => i);
+    const steps: [number | null, number[]][] = [[null, []], [0, []], [null, every.slice(0, plain.length - 1)], [plain.length - 1, every.slice(0, plain.length - 1)], [null, every]];
+    let tick = 0;
+    for (const [onHand, done] of steps) for (let i = 0; i <= ease + 1; i++) expect(barOwedNow(memo, on(tick++, onHand, done), data)).toBeNull();
+    expect(memo).toEqual({ told: 'bar', owedSince: null });
+  }, RIDES_LOOP_MS);
+
   it('makes the input of a view in whole thousandths of L, a view with no strip as 0', () => {
     for (const name of WINDOWS) {
       const win = windowOf(name);
@@ -78,33 +102,39 @@ describe('the bar\'s view rule, handed out', () => {
   }, RIDES_LOOP_MS);
 
   for (const name of WINDOWS) {
-    it(`${name}: the app's ride sends a view at the step the rule tells one, with the body the function makes, and at no other step`, () => {
-      const core = makeCore(name, SEED, quietField);
-      core.act('menu.title.ride');
-      core.step();
-      const win = windowOf(name);
-      const lay = layoutWindow(win);
-      const mirror = barMemoAtStart(core.data.level(core.state()!.meta.start.level).fights);
-      const views = () => core.replay()!.inputs.flatMap((e) => (e.type === 'view' ? [e] : []));
-      let told = 0;
-      // Through the level's fights and a second of the clear after them.
-      const more = core.data.stepHz;
-      for (let after = 0; after < more; ) {
-        const state = core.state()!;
-        if (state.run.end !== null) break;
-        if (state.fightsDone.length === fights.length) after++;
-        const kind = barOwedNow(mirror, state, core.data);
-        const before = views().length;
-        if (!core.step()) break;
-        if (kind === null) { expect(views().length).toBe(before); continue; }
-        told++;
-        expect(views().length).toBe(before + 1);
-        const { tick: _tick, ...body } = views().at(-1)!;
-        expect(body).toEqual(viewInputOf(viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, kind))));
-      }
-      expect(told).toBe(1);
-      expect(mirror.told).toBe('captioned');
-    }, RIDES_LOOP_MS);
+    for (const [what, id, tells, kindTold] of [['a lord\'s level', level, 1, 'captioned'], ['a level whose last fight is no lord\'s', plainLevel, 0, 'bar']] as const) {
+      it(`${name}: ${what}: the app's ride sends a view at the step the rule tells one (${tells} of them), with the body the function makes, and at no other step`, () => {
+        const core = makeCore(name, SEED, quietField);
+        const win = windowOf(name);
+        const lay = layoutWindow(win);
+        const own = core.data.level(id).fights;
+        // The level is begun as the screens begin one: its start carries the strip of its first bar.
+        const first = barMemoAtStart(own).told;
+        core.startRun({ ...firstRideStart(core.data), level: id, view: viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, first)) }, SEED, core.capRow());
+        core.step();
+        const mirror = barMemoAtStart(own);
+        const views = () => core.replay()!.inputs.flatMap((e) => (e.type === 'view' ? [e] : []));
+        let told = 0;
+        // Through the level's fights and a second of the clear after them.
+        const more = core.data.stepHz;
+        for (let after = 0; after < more; ) {
+          const state = core.state()!;
+          if (state.run.end !== null) break;
+          if (state.fightsDone.length === own.length) after++;
+          const kind = barOwedNow(mirror, state, core.data);
+          const before = views().length;
+          if (!core.step()) break;
+          if (kind === null) { expect(views().length).toBe(before); continue; }
+          told++;
+          expect(views().length).toBe(before + 1);
+          const { tick: _tick, ...body } = views().at(-1)!;
+          expect(body).toEqual(viewInputOf(viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, kind))));
+        }
+        expect(core.state()!.fightsDone.length).toBe(own.length);
+        expect(told).toBe(tells);
+        expect(mirror.told).toBe(kindTold);
+      }, RIDES_LOOP_MS);
+    }
   }
 
   it('is in one place: the app holds no copy of it', () => {
