@@ -305,9 +305,14 @@ export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner
 // the wash, is laid out over its neighbours at every side. The scene draws each part with hard edges, and
 // where a corner of one piece lies on the side of another (a triangle here is laid as triangles with two
 // equal sides: hole.ts, `triangle`) a pixel between them stays unpainted now and then. An eighth of a pixel
-// closed them on the sheet's stills; no pixel's middle is reached that the piece did not already own or
-// that its neighbour does not paint in the same colour. `lapMost`: no corner of a thin piece moves further
-// than so many laps (half a device pixel).
+// closed them in the lines and in the wash of the sheet's stills (MEASURED by eye at 600 percent on the
+// upright phone's still, Dec 4, 2026); no pixel's middle is reached that the piece did not already own or
+// that its neighbour does not paint in the same colour. NOT MENDED BY IT: the fill, which the floor shows
+// through, is laid side by side as before (a lap of it would be painted twice and stand darker), and keeps
+// single pixels a shade off in the slices the hole meets (dev/hole-specks.py counts them). `lapMost`: no
+// corner of a thin piece moves further than so many laps (half a device pixel); where a piece is lapped,
+// a triangle with a corner under 30 degrees is first cut into pieces with their point at that corner
+// (hole.ts, `sharp`), so that long thin pieces meet side to side and not corner to side.
 export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
 
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral

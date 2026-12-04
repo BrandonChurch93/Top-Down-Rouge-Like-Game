@@ -20,8 +20,9 @@ The proof (the lead's rule of Dec 3, 2026, 11:33 PM MT), every line read from th
     through the outer corners of its patch, whose radius is `--outer` and the paint's outset
     (`mark_paint_outset_L`, by its name of src/data/settings.json) together;
   - the width in L is held against `boggart.lee_width_L` (by its name; LA7-gloaming-glade.md l.53);
-  - inside the hole, further than INSIDE px from its outline, the holed still is held against the bare one:
-    the pixels that differ are counted (a mark that painted there would make them differ);
+  - inside the hole (every pixel of the patch's own rectangle further than INSIDE px from its four sides) the
+    holed still is held against the bare one: the pixels that differ are counted (a mark that painted there
+    would make them differ);
   - the line: in the patch's outer band the pixels of the ivory (`edge_ivory_rgb`, by its name) are counted in
     the holed still and in the whole one, and how far across the hole's long way they lie.
 It ends with a fault, and writes no sheet, where the hole is not as wide as the plan's strip within a pixel
@@ -139,11 +140,16 @@ def main(argv):
         raise SystemExit(f"{who}: REFUSED: the hole is {wide:.1f} px wide and the plan's strip {want * px:.1f} px")
 
     # Inside the hole: nothing of the mark.
-    inner = cv2.erode(hole.astype(np.uint8), np.ones((2 * INSIDE + 1, 2 * INSIDE + 1), np.uint8)).astype(bool)
+    # The hole's own rectangle less INSIDE px at every side, every pixel of it: the patch itself is no ruler
+    # here, for it runs out a few px into a rim line where the holed mark's rim is laid in straight pieces
+    # and the whole mark's as a true arc. Beyond the mark's rim both stills are the bare floor.
+    grid = np.stack(np.meshgrid(np.arange(cut.width), np.arange(cut.height)), -1).astype(np.float64) - hmid
+    gu, gv = grid @ vt[0], grid @ vt[1]
+    inner = (gu >= u0 + INSIDE) & (gu <= u1 - INSIDE) & (gv >= v0 + INSIDE) & (gv <= v1 - INSIDE)
     a, b, c = (np.array(k).astype(np.int16) for k in (cut, bare, whole))
     differs = np.any(a != b, axis=-1) & inner
     painted = np.any(c != b, axis=-1) & inner
-    print(f"{who}: inside the hole, {INSIDE} px and more from its outline: {int(inner.sum())} px; the holed still differs there from the bare one in "
+    print(f"{who}: inside the hole's own rectangle, {INSIDE} px and more from its four sides: {int(inner.sum())} px; the holed still differs there from the bare one in "
           f"{int(differs.sum())} px, the whole one in {int(painted.sum())} px")
     if differs.any():
         raise SystemExit(f"{who}: REFUSED: {int(differs.sum())} px inside the hole differ from the still with no mark")
