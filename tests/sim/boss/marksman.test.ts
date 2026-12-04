@@ -496,11 +496,14 @@ describe('card M2, Tracking Burst (l.323 to l.330)', () => {
     const flown: number[] = [];
     let drop = -1;
     seams.drops = (state, _c, _f, _b, shot) => {
+      // The fan before the burst is asked of its own lines.
+      if (shot.attack !== 'burst') return false;
       asked.push({ attack: shot.attack, nth: shot.nth, on: state.clock.tick, liveAt: shot.liveAt });
       return shot.nth === drop;
     };
     seams.flown = (_s, _c, _f, _b, bolt) => {
-      flown.push(bolt.nth);
+      // The fan before the burst tells its own.
+      if (bolt.attack === 'burst') flown.push(bolt.nth);
       return null;
     };
     toBurst(f);
@@ -527,7 +530,6 @@ describe('card M2, Tracking Burst (l.323 to l.330)', () => {
     expect(flown).toEqual(lines.slice(0, drop).map((_, k) => k));
     // Asked of each line by its own name and clock, on every tick before it is live and on none after;
     // of the dropped line never again.
-    expect(asked.every((a) => a.attack === 'burst')).toBe(true);
     lines.forEach((l, k) => {
       const mine = asked.filter((a) => a.nth === k);
       expect(mine.every((a) => a.liveAt === l.shot.liveAt && a.on < l.shot.liveAt)).toBe(true);

@@ -128,6 +128,12 @@ export interface MarksmanSeams extends BeatSeams {
    * to lower then (LA4-scorched-wastes.md l.70; LA3-blighted-mire.md l.85 "vent once per fight").
    */
   ended?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, why: 'rose' | 'died'): void;
+  /**
+   * Asked on every tick of each line not yet live, never of one in flight: true clears that line alone (its
+   * mark spent, no `flown` told of it), the others fly, and the strike is over when the lines that are left
+   * have flown (LA4-scorched-wastes.md l.72 "cancels the reflected shot").
+   */
+  drops?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, shot: { attack: MarksmanVolley; nth: number; x0: number; y0: number; x1: number; y1: number; liveAt: Tick }): boolean;
   /** The length of the Fall Back's leap in the place of the card's, in L. */
   retreatL?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number | null;
   /**
@@ -426,9 +432,16 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const seams = seamsFor(state);
     if (own.shots.length > 0) {
       const over: Shot[] = [];
+      const dropped: Shot[] = [];
       for (const s of own.shots) {
         const hazard = state.hazards.find((h) => h.id === s.id);
-        if (tick >= s.endAt) {
+        if (tick < s.liveAt) {
+          // A line still in its tell is the signature's to drop (drops): it alone is cleared.
+          if (seams?.drops?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, liveAt: s.liveAt }) === true) {
+            if (hazard) hazard.phase = 'spent';
+            dropped.push(s);
+          }
+        } else if (tick >= s.endAt) {
           over.push(s);
           // A shot that landed is spent by the rider's hand before its strike ends.
           const hit = !hazard || hazard.phase === 'spent';
@@ -451,6 +464,15 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         }
       }
       if (over.length > 0) own.shots = own.shots.filter((s) => !over.includes(s));
+      if (dropped.length > 0) {
+        own.shots = own.shots.filter((s) => !dropped.includes(s));
+        // The strike is over when the lines that are left have flown; a burst's lines yet to show keep
+        // their own ticks (burstOn).
+        if (dropped.some((s) => s.attack === 'burst')) own.burst.ends = lastEnd(own, 'burst');
+        const volley = own.attack === 'fan' || own.attack === 'burst' || own.attack === 'wall' ? own.attack : null;
+        const toShow = volley === 'burst' && !own.burst.cancelled && own.burst.shown < kitFor(state, ctx).burst.count;
+        if (volley !== null && own.phase === 'strike' && !toShow && dropped.some((s) => s.attack === volley)) own.until = Math.max(tick, lastEnd(own, volley));
+      }
     }
     for (const list of [own.also, own.patches]) {
       for (const p of list) {
