@@ -9,7 +9,7 @@ import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../s
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { AnyShape, Barrier, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import type { Barrier, Hazard, HazardShape, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, events, hazard, held, hit, laneOf, momentOf, moments, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -464,7 +464,7 @@ function byStrip(lee: { x: number; y: number; dir: number }, p: Vec): { along: n
  * How far a place lies from a shape of a tell, nothing inside it: a circle, a ring, or a piece of a ring
  * between two straight sides (the sector of the contract), each by its own lines and arcs, with no sampling.
  */
-function fromShape(shape: AnyShape, p: Vec): number {
+function fromShape(shape: HazardShape, p: Vec): number {
   if (shape.kind === 'circle') return Math.max(0, Math.hypot(p.x - shape.x, p.y - shape.y) - shape.r);
   if (shape.kind !== 'sector' && shape.kind !== 'ring') throw new Error(`a tell piece of the Quake is no ${shape.kind}`);
   const d = Math.hypot(p.x - shape.x, p.y - shape.y);

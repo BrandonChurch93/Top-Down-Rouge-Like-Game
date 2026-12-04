@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
-import type { AnyShape, EnemyHit, Hazard, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
+import type { EnemyHit, Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, events, hazard, inside, own, radians, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -110,7 +110,8 @@ function unspent(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.phase !== 'spent');
 }
 
-function sector(s: AnyShape): Shape & { kind: 'sector' } {
+/** The hazard's shape as the sector it is asked to be: any other shape, one with a hole among them, is refused, never filled. */
+function sector(s: HazardShape): Shape & { kind: 'sector' } {
   if (s.kind !== 'sector') throw new Error(`a ${s.kind} where a sector is asked`);
   return s;
 }

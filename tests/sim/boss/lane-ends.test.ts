@@ -10,7 +10,8 @@
  * shape's middle line lies on, on the tick the hazard is first seen.
  */
 import { describe, expect, it } from 'vitest';
-import type { AnyShape, Vec } from '../../../src/sim/contract/index';
+import { wholeOf } from '../../../src/sim/contract/index';
+import type { HazardShape, Vec } from '../../../src/sim/contract/index';
 import { bombardier } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import { marksman } from '../../../src/sim/boss/marksman';
@@ -41,7 +42,9 @@ function linesOf(bag: unknown, out: Line[] = []): Line[] {
 const lengthOf = (l: Line): number => Math.sqrt((l.x1 - l.x0) * (l.x1 - l.x0) + (l.y1 - l.y0) * (l.y1 - l.y0));
 
 /** The outermost points of a lane's shape: a capsule's two ends with its radius, a box's four corners. */
-function rim(shape: AnyShape): { points: Vec[]; r: number } | null {
+function rim(told: HazardShape): { points: Vec[]; r: number } | null {
+  // What the shape is (its ends), not whether a place hurts: the whole shape, by name.
+  const shape = wholeOf(told);
   if (shape.kind === 'capsule') return { points: [{ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 }], r: shape.r };
   if (shape.kind === 'box') {
     const half = Math.sqrt(shape.hx * shape.hx + shape.hy * shape.hy);
@@ -55,7 +58,8 @@ function rim(shape: AnyShape): { points: Vec[]; r: number } | null {
 }
 
 /** The shortest line of the bag that the told shape's middle line lies on: the card's own line. */
-function lineUnder(f: RoleFixture, shape: AnyShape): Line | null {
+function lineUnder(f: RoleFixture, told: HazardShape): Line | null {
+  const shape = wholeOf(told);
   const ends = shape.kind === 'capsule' ? [{ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 }]
     : shape.kind === 'box' ? [{ x: shape.x - shape.hx, y: shape.y - shape.hy }, { x: shape.x + shape.hx, y: shape.y + shape.hy }] : null;
   if (!ends) return null;
