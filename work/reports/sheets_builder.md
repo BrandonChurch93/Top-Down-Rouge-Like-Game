@@ -12,6 +12,36 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## WORLD 18 (the lead's yes of 12:51 AM MT, Dec 4: WORLD 17 + the effects' Censer + the pack + KIT 18; it stands in WORLD 17's place for t38)
+
+Code and pictures: 24666f7ae03e7ba157a562bcda3d138e5320a14a over WORLD 17's 74fc9f47 (the report there, below, stands whole for what WORLD 17 holds). The hand-in's sha, with the landed main merged, is named in the lines AT THE LANDING at the end of this section.
+
+WHAT IT HOLDS over WORLD 17
+- THE EFFECTS' 0f7ac7ea (agent/world-effects; its code whole at 38d4781a; FX 21 rev 1 06db15c1 is an ancestor, MEASURED by `git merge-base --is-ancestor`): `assets-src/fx-censer/part.json` names ONE frame, `fx-censer/curls` (pieces/curls.png, 1024x1024, a WORKING picture, generated, NOT APPROVED, registered so by its painter); `smoke` and `wisps` are in the pack no more. Painters `src/world/effects/open.ts` and `mutations.ts`; four test files; proofs (JPEG, the largest 2,938,824 B; no PNG proof over 2 MB, no film).
+- The pack made anew by `npm run art`: common 136 frames (was 137), one sheet, `common-0.webp` 2048x1684 (was 2048x1780), 2,695,930 B (was 2,860,716), 13,795,328 B once loaded; la1 the same bytes as WORLD 17's. The whole: 27 parts, 2 packs, 3 sheets, 1,157 frames, 16,505,892 B.
+- THE FIRST LOAD FALLS: 2,915,755 B to 2,750,615 B (common/pack.json 55,039 to 54,685; common-0.webp 2,860,716 to 2,695,930).
+- The ledger made anew: 240 pictures, peak 219.1 MB of the plan's 300 MB (the base 140.3 MB, the menus' kept bytes 7.5 MB, LA1 71.2 MB; the menus 55 pictures, 28.2 MB) (WORLD 17: 219.9 MB).
+- KIT 18 ce4b1471 (agent/world-kit; it rides t38 by itself too, the lead's yes of 12:51 AM MT): `tests/world/kit/ui_kit.test.ts` with a named limit on every test and a control (1 expected fail more), a proof sheet with its script, the report. MEASURED: `npm run kit` moves no byte (188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 B; `--check` whole).
+
+WHAT MOVED UNDER public/ over WORLD 17 (MEASURED by `git diff --stat 74fc9f47 24666f7a -- public`): two files, `common/common-0.webp` and `common/pack.json`. Over WORLD 16: fourteen (these two and WORLD 17's twelve). The largest file under public/: `la1/la1-0.webp`, 12,137,918 B. No file of 3,000,000 B or more is added; no film.
+
+MEASURED, each count named for its tree
+- THE WHOLE RUN, on the scratch union 842d5e74 (never pushed: 24666f7a with origin/trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90), 12:50 to 1:16 AM MT, Dec 4, niced, nothing beside it: `npm test` exit 0: 812 files passed of 812; 12,200 tests: 12,137 passed, 2 expected fail, 52 skipped, 9 todo; 1,332 s. tsc 0 (inside npm test). `npm run build` exit 0: dist 3,493 files, 100,121,669 B. `tests/doorways/picture-memory-check.mjs` PASS (wide 208.7, iPad 216.4, upright phone 186.2, sideways phone 208.1 MB, each under 300 MB). held.test.ts green on the committed files (inside the run). The union moved no file under public/ and no pack, register or ledger file beside mine (MEASURED by the merge's paths).
+- Before the run, on 24666f7a: tests/doorways/rights.test.ts 5 passed; tsc 0; `npm run art -- --check` whole; `node pipeline/art/ui_kit.mjs --check` whole; `node src/app/doorways/picture-memory.mjs --check` PASS; `npm run marks` PASS 391 pictures.
+- Script of src/world in the minified build: 131,489 B (WORLD 17: 131,192).
+
+A CORRECTION OF MINE: the hand-in of WORLD 16 (10:22 PM MT) and my mail of 12:31 AM MT named "208.9 MB" as the picture-memory check's peak. That is the sideways phone's line, the last the tool prints; the highest of the four windows is the iPad's (WORLD 16: 217.3 MB; WORLD 17: 217.2 MB; WORLD 18: 216.4 MB). Each is under 300 MB; the lines below are corrected.
+
+NOT TAKEN INTO THIS REV, each rides t38 by itself (no file under public/, no pack, register or ledger file; RIDER 18 MEASURED by me on its sha against bced987f, 60 paths; the others STATED by their painters): RIDER 18 5ad62eb0 (with DV32 and the scene's 95c055dd; the lead's yes of 12:51 AM MT), RIDER 19 8f4d6c04, the bodies' fa534503 (proof scripts and 36 proofs over 3736fff7; no frame, no key).
+
+ASKED FOR THE PACK AFTER THIS REV (the lead, 1:06 AM MT): repeat by axis for the map walls' runs. NOT BEGUN; one line goes back when this rev is out.
+
+TAKES: none. PICKS: none new.
+
+NOT DONE: as WORLD 17's list below, but for the landed merge.
+
+AT THE LANDING: (to be written at the landing mail)
+
 ## WORLD 17 (the lead's words of 9:40, 10:33, 11:20 and 11:29 PM MT, Dec 3: for t38; the whole run in the wait, on a scratch union with trial/t37)
 
 Code and pictures as of 12:30 AM MT, Dec 4: 71b5e39e9631f2750ea75257e8db5114cc5f8f9e (it holds main bced987f; t37 has not landed). The hand-in's sha, with the landed main merged, is named at the landing mail in the lines AT THE LANDING below.
@@ -28,7 +58,7 @@ WHAT MOVED UNDER public/ over WORLD 16 (MEASURED by `git diff --stat 39007fc5 HE
 The largest file under public/, and the largest this rev adds or changes anywhere: `la1/la1-0.webp`, 12,137,918 B. The next: the kit's Defeat sheet as a JPEG, 2,817,668 B. No file of 3,000,000 B or more is added; no film (the bodies' film of 9,847,331 B is deleted by its painter's rev).
 
 MEASURED, each count named for its tree
-- THE WHOLE RUN, on the scratch union 70a5646c (never pushed: agent/world-sheets 71b5e39e with origin/trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90), 12:02 to 12:29 AM MT, Dec 4, niced, nothing beside it: `npm test` exit 0: 811 files passed of 811; 12,187 tests: 12,125 passed, 1 expected fail, 52 skipped, 9 todo; 1,350 s. tsc 0 (inside npm test). `npm run build` exit 0: dist 3,493 files, 100,286,570 B. `tests/doorways/picture-memory-check.mjs` PASS (the sideways phone peaks at 208.9 MB under 300 MB). held.test.ts green on the committed files (inside the run). The union moved no file under public/ and no pack file beside mine (MEASURED by the merge's paths).
+- THE WHOLE RUN, on the scratch union 70a5646c (never pushed: agent/world-sheets 71b5e39e with origin/trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90), 12:02 to 12:29 AM MT, Dec 4, niced, nothing beside it: `npm test` exit 0: 811 files passed of 811; 12,187 tests: 12,125 passed, 1 expected fail, 52 skipped, 9 todo; 1,350 s. tsc 0 (inside npm test). `npm run build` exit 0: dist 3,493 files, 100,286,570 B. `tests/doorways/picture-memory-check.mjs` PASS (the four windows: wide 209.5, iPad 217.2, upright phone 187.0, sideways phone 208.9 MB, each under 300 MB). held.test.ts green on the committed files (inside the run). The union moved no file under public/ and no pack file beside mine (MEASURED by the merge's paths).
 - On the pushed tree cbd6ce91, 11:00 to 11:04 PM MT, Dec 3 (before the tell tool, the bodies' mend and this report): tests/world, tests/doorways, tests/tools, tests/ui, tests/packs, tests/engine-math.test.ts, tests/no-clock.test.ts: 202 files passed of 202; 2,699 tests passed, 1 expected fail, 11 skipped; tsc 0.
 - On the pushed tree before the run: `npm run art -- --check` whole (27 parts, 2 packs, 3 sheets, 1,158 frames, 16,670,678 B; items 54 files, 3,386,868 B); `node pipeline/art/ui_kit.mjs --check` whole; `node src/app/doorways/picture-memory.mjs --check` PASS; `npm run marks` PASS 390 pictures.
 - FIRST LOAD, unchanged: 2,915,755 B (common/pack.json 55,039; common-0.webp 2,860,716).
@@ -50,7 +80,7 @@ TAKES: none. PICKS: none new.
 
 NOT DONE: the landed main's merge with its quick list and tsc (at the landing mail); RIDER 18 (not in hand); the elite Boar Raider's tell (none on the four judged rides); the Captain's tell; la1-0.webp is 40 px under the 4,096 limit.
 
-AT THE LANDING: (to be written at the landing mail)
+AT THE LANDING: WORLD 17 is not handed in by itself: WORLD 18 above holds it and stands in its place (the lead's yes of 12:51 AM MT, Dec 4).
 
 ## WORLD 16 (cut 9:38 PM MT without MARKS 19, the lead's yes of 9:40 PM MT: the floor's mend a trial sooner; over the landed t36)
 
@@ -69,7 +99,7 @@ The largest file under public/, and the largest this rev adds or changes anywher
 
 MEASURED on 39007fc5 (9:55 to 10:22 PM MT, niced, nothing beside it)
 - `npm test` exit 0: 780 files passed of 780; 11,808 tests: 11,747 passed, 1 expected fail, 51 skipped, 9 todo; 1,322 s. tsc 0 (inside npm test).
-- `npm run build` exit 0: dist 3,485 files, 99,149,099 B. `tests/doorways/picture-memory-check.mjs` PASS (the sideways phone peaks at 208.9 MB under 300 MB).
+- `npm run build` exit 0: dist 3,485 files, 99,149,099 B. `tests/doorways/picture-memory-check.mjs` PASS (the four windows: wide 209.5, iPad 217.3, upright phone 187.1, sideways phone 208.9 MB, each under 300 MB; CORRECTED Dec 4, 1:18 AM MT: my mail of 10:22 PM named the sideways phone's 208.9 MB as the peak; the highest is the iPad's).
 - Before the run, on the same files: `npm run art -- --check` whole; `node pipeline/art/ui_kit.mjs --check` whole; `node src/app/doorways/picture-memory.mjs --check` PASS; tests/doorways/rights.test.ts and tests/tools/marks.test.ts 60 passed.
 - The pack: 27 parts, 2 packs, 3 sheets, 1,158 frames, 16,672,610 B (WORLD 15: 16,648,668; la1 1,021 frames, 13,811,894 B, 71,306,384 B once loaded); items 54 files, 3,386,868 B.
 - FIRST LOAD, unchanged: 2,915,755 B (common/pack.json 55,039; common-0.webp 2,860,716).
