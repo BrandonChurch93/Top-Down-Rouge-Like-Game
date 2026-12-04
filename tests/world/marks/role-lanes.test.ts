@@ -16,7 +16,7 @@
 // The card's rectangle is read where the role keeps the card's line: the line of the role's bag that the told
 // shape's middle line lies on (as tests/sim/boss/lane-ends.test.ts of the roles' agent reads it), as wide as
 // the card's `wideL`. Every length here but the card's is the test's own and reaches no picture of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { AnyShape, Hazard } from '../../../src/sim/contract/index';
 import { bombardier } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
@@ -33,6 +33,10 @@ import { rideTo, roleFixture, tick } from '../../sim/boss/role-helpers';
 import type { RoleFixture } from '../../sim/boss/role-helpers';
 import { count, recorder } from './raster';
 import type { Part } from './raster';
+import { RIDE_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const o = paintNumbers().outsetL;
 // The test's own: how near the grown outline a place is left unasked, the lattice's step, how far past the
