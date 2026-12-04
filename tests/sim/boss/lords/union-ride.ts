@@ -1,11 +1,11 @@
-// The ground of the lords' union tests (union-gate-dots.test.ts, union-regen-held.test.ts): a lord's fight in
+// The ground of the lords' union tests (union-gate-dots.test.ts, union-regen-held.test.ts, tick-state9.test.ts): a lord's fight in
 // the REAL loop, `createSim` with `buildModules()`, so that the lords' frame, the weapons' status bag and the
 // rider's own regen are the built ones and none a stand-in (the lead's mails of Dec 4, 2026, 1:36 and 2:25 PM
 // MT: "the union's test kept in the tree, both probes"). The lords' other tests ride a fixture with stand-ins
 // (helpers.ts); what they keep is the lords' half alone.
 // No number of the game is typed here: every one is read from the data by its name.
 import { buildData, buildModules, createSim, firstRideStart } from '../../../../src/sim/index';
-import type { LevelId } from '../../../../src/sim/index';
+import type { LevelId, SimEvent } from '../../../../src/sim/index';
 import { STEER_GRID } from '../../../../src/sim/contract/index';
 import type { Enemy, InputBody, Slot } from '../../../../src/sim/contract/index';
 import { hasLord, isLordFight, lordKit, lordOwn, lordSection } from '../../../../src/sim/boss/lords/index';
@@ -45,6 +45,8 @@ export interface LordRide {
   phases: number;
   /** The knight's first weapon's slot, kept for a status laid by the weapons' own word; his weapons are taken away. */
   slot: Slot;
+  /** Every event the loop has said on this ride, in order. */
+  events: SimEvent[];
   /** The health the knight is set to before every tick. */
   held(): number;
   /** One tick of the real loop. The knight's health is set to `held()` before it; his health after it is said. */
@@ -64,8 +66,9 @@ export interface LordRide {
  * wave's clock stands one tick before his, and the loop is stepped until he can be aimed at.
  * `share` is the share of his whole health the knight is set to before every tick (1: he never falls; less:
  * what mends by time shows as a health above it after the tick). `ranks` are permanent upgrades of the start.
+ * `upTo` 'entrance' stops the ride on the first tick his body is on the field, in his entrance, no target yet.
  */
-export function lordRide(land: number, share: number, ranks: Record<string, number> = {}): LordRide {
+export function lordRide(land: number, share: number, ranks: Record<string, number> = {}, upTo: 'lock' | 'entrance' = 'lock'): LordRide {
   const id = `LA${land}.10` as LevelId;
   const level = data.level(id);
   const lordAt = level.fights.findIndex((x) => x.row.lord === true);
@@ -75,6 +78,7 @@ export function lordRide(land: number, share: number, ranks: Record<string, numb
   state.fightsDone = level.fights.map((_, i) => i).filter((i) => i < lordAt);
   state.clock.wave = ctx.ticks(level.fights[lordAt]!.atS) - 1;
   const hands = new AwayRider(SEED, 'far');
+  const events: SimEvent[] = [];
   const held = (): number => state.rider.maxHp * share;
   const find = (): Enemy | undefined => {
     const fight = state.boss;
@@ -94,7 +98,7 @@ export function lordRide(land: number, share: number, ranks: Record<string, numb
       if (d === 0) { dx = 1; dy = 0; d = 1; }
       inputs = [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
     }
-    sim.step(inputs);
+    events.push(...sim.step(inputs).events);
     return state.rider.hp;
   };
   const until = (holds: () => boolean, what: string, way: Way = 'still'): number => {
@@ -106,8 +110,10 @@ export function lordRide(land: number, share: number, ranks: Record<string, numb
   };
   until(() => {
     const b = find();
-    return state.boss !== null && isLordFight(state.boss) && state.boss.stage === 'fight' && b !== undefined && b.targetable;
-  }, 'the lord at his lock, a target');
+    if (state.boss === null || !isLordFight(state.boss) || b === undefined) return false;
+    if (upTo === 'entrance') return true;
+    return state.boss.stage === 'fight' && b.targetable;
+  }, upTo === 'entrance' ? 'the lord\'s body on the field' : 'the lord at his lock, a target');
   // Nothing but the test hits him from here on: the knight's own weapons are taken away, the first one's slot kept.
   const slot = state.build.weapons[0]!;
   state.build.weapons = [];
@@ -117,7 +123,7 @@ export function lordRide(land: number, share: number, ranks: Record<string, numb
     return b;
   };
   return {
-    sim, state, ctx, land, slot, held, step, body, until,
+    sim, state, ctx, land, slot, events, held, step, body, until,
     phases: lordKit(data, land).phases,
     own: () => lordOwn(state.boss!),
     strike: () => {
