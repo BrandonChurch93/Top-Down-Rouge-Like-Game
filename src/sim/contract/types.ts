@@ -67,6 +67,17 @@ export interface ViewSize {
    * A window with no such part leaves the key off (the start is hashed as it is handed, state.meta.start).
    */
   hudOver?: HudRect[];
+  /**
+   * R96 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 8:58 AM MT; the name is the screens' pick): the
+   * foot of the HUD's tray (the rows of slots that hang under the top strip), in L at 1.00x, measured from
+   * the window's top as `hudTop` is. It is given only where the tray hangs lower than the strip's foot, so
+   * only where it is greater than `hudTop`; a window with no tray, or one whose tray ends at or above the
+   * strip's foot, leaves the key off (absent is the one way to say none: never 0), and the start is hashed as
+   * it is handed (state.meta.start). A reader asks hudFoot of state.ts. It is a second saying of what
+   * `hudOver` holds for the parts of the tray (the lowest foot of them, the screens' measure of Dec 4, 9:52
+   * AM MT): the screens reckon both from one layout, and a reader of the foot reads this one alone.
+   */
+  hudTray?: number;
 }
 
 /**
@@ -1577,8 +1588,10 @@ export interface State {
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
    * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
    * none; a reader asks hudOverGround of state.ts.
+   * R96: `base.hudTray` is the foot of the HUD's tray at 1.00x (ViewSize.hudTray), the key absent where no
+   * tray hangs lower than the strip's foot; a reader asks hudFoot of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[] } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[]; hudTray?: number } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of

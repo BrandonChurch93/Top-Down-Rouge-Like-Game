@@ -70,8 +70,11 @@ export type InputBody =
    * RunStart.view. `hudTop` is the top HUD strip of that window in the same unit (work/CAMERA.md); absent is 0.
    * R82: `hudOver` is the HUD's parts over the field in that window, in the same unit (types.ts, HudRect);
    * absent is none. The window is told whole: an input without the list takes the list away.
+   * R96: `hudTray` is the foot of the HUD's tray in that window, in the same unit, whole (types.ts,
+   * ViewSize.hudTray): sent only where the tray hangs lower than the strip's foot; absent is the one way to
+   * say none (never 0), and an input without it takes the tray away.
    */
-  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[] }
+  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[]; hudTray?: number }
   /**
    * The player changed an option that reaches the rules (PlayerOptions of types.ts). It holds the keys that
    * changed; a key that is absent stays as it stands. Taken at the gate of the call it comes in, under any
