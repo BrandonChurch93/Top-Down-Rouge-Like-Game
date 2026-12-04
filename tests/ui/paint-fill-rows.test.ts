@@ -81,9 +81,10 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
   }, patience('paintFillRows'));
 
   it('one track, one fill part in a carried file where the kit has the track\'s picture: no bar is asked in two colours at once', () => {
-    // Amended with the kit's rev KIT 23 (Dec 4, 2026): the gate clock's track (bar.escape.track) has its picture now,
+    // PICK (R68 has a fill drawn by the row of its own part; game-plan/SCREENS-run.md l.975 has the clock "visibly pause" and names no
+    // colour). Amended with the kit's rev KIT 23 (Dec 4, 2026): the gate clock's track (bar.escape.track) has its picture now,
     // and the plan's layouts ask it in gold while it runs and in steel while it is paused (game-plan/SCREENS-run.md
-    // l.975: "the escape clock visibly pauses"), each in a file of its own. So the one part is held a carried file,
+    // l.975), each in a file of its own. So the one part is held a carried file,
     // and a track asked with more than one over the files is told with the moments that ask each.
     const asked = new Map<string, Map<string, Set<string>>>();
     for (const screen of screenFolders()) for (const { name, file } of layoutsOf(screen)) {
