@@ -9,9 +9,12 @@ import { tellSeconds } from '../../../src/sim/boss/role';
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
+import type { SimEvent } from '../../../src/sim/contract/index';
 import { CUT_LOOSE, CUT_LOOSE_KEY, cutLoose, cutLooseOwn } from '../../../src/sim/boss/runner-la5';
 import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<RunnerKit>;
 type Circle = { kind: 'circle'; x: number; y: number; r: number };
@@ -387,5 +390,86 @@ describe('Cut Loose, through the role', () => {
       expect(slashing(s)).toBe(false);
     }
     expect(bag(s).pace).toBeNull();
+  });
+});
+
+describe('Cut Loose, its beat and its moment said (src/sim/boss/beats.ts, rules 2 and 3 of the seam)', () => {
+  type Said = Extract<SimEvent, { type: 'attackBeat' }>;
+  const bag = (s: Sled) => runnerOwn(s.f.fight);
+  const slashing = (s: Sled) => bag(s).phase === 'beat' && bag(s).attack === CUT_LOOSE;
+  const chase = (s: Sled) => rideTo(s.f, at(s.f.body.pos, bag(s).head + Math.PI, s.f.kit.gore.withinL / 2));
+  /** The beats said under the slash's name. */
+  const rings = (s: Sled) => s.f.ctx.events.filter((e): e is Said => e.type === 'attackBeat' && e.attack === CUT_LOOSE);
+  /** The moment the data keys to the Sled-Robber whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (s: Sled, words: RegExp) => momentOf(s.f as unknown as BossFixture, words);
+  const saidAt = (s: Sled, moment: string) => moments(s.f as unknown as BossFixture, moment).map((e) => e.tick);
+  const SNAP = /the trace-snap is one shot at the slash/;
+  /** The flight run a little, then the blow that leaves it at the share, then on to the ring's first tick. */
+  function atSlash(): Sled {
+    const s = sled();
+    for (let k = 0; k < s.f.ctx.ticks(s.f.kit.caltrop.tellS); k++) {
+      chase(s);
+      tick(s.f);
+    }
+    s.hurtTo(SHARE);
+    s.f.role.hit!(s.f.state, s.f.ctx, s.f.fight, s.f.body, 1);
+    until(s.f, () => {
+      if (!slashing(s)) chase(s);
+      expect(rings(s)).toEqual([]);
+      return slashing(s);
+    }, 'the release ring');
+    return s;
+  }
+
+  it('the release ring\'s tell is said by the signature, the ring being no hazard: once, on the ring\'s first stepped tick (PICK: one tick after it shows), as a tell that hurts nothing, at the sled, with the tick the ring ends', () => {
+    const s = atSlash();
+    const shown = s.f.state.clock.tick;
+    const ends = shown + s.f.ctx.ticks(tellSeconds(s.f.data, bag(s), TELL));
+    tick(s.f);
+    expect(rings(s)).toHaveLength(1);
+    expect(rings(s)[0]).toMatchObject({ tick: shown + 1, id: s.f.body.id, body: s.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: { ...s.f.body.pos }, liveAt: ends });
+    let hazards = 0;
+    until(s.f, () => {
+      hazards += standing(s.f).filter((h) => h.attack === CUT_LOOSE).length;
+      return cutLooseOwn(s.f.fight).stalled;
+    }, 'the traces part');
+    expect(s.f.state.clock.tick).toBe(ends);
+    expect(hazards).toBe(0);
+    until(s.f, () => !s.f.fight.open, 'the stall ends');
+    expect(rings(s)).toHaveLength(1);
+  });
+
+  it('the trace-snap: said once on the tick the ring ends and the traces part, not in the ring\'s time, and never again to the fight\'s end', () => {
+    const s = atSlash();
+    const snap = cue(s, SNAP);
+    until(s.f, () => {
+      if (cutLooseOwn(s.f.fight).stalled) return true;
+      expect(saidAt(s, snap)).toEqual([]);
+      return false;
+    }, 'the traces part');
+    const parted = s.f.state.clock.tick;
+    expect(saidAt(s, snap)).toEqual([parted]);
+    s.hurtTo(SHARE / 2);
+    s.f.role.hit!(s.f.state, s.f.ctx, s.f.fight, s.f.body, 1);
+    const long = s.f.ctx.ticks(s.f.kit.burstEveryS + s.f.kit.burstS);
+    for (let k = 0; k < long && bag(s).phase !== 'gone'; k++) {
+      chase(s);
+      tick(s.f);
+    }
+    expect(saidAt(s, snap)).toEqual([parted]);
+    expect(rings(s)).toHaveLength(1);
+  });
+
+  it('above the share nothing of it is said through a whole loop', () => {
+    const s = sled();
+    const snap = cue(s, SNAP);
+    s.hurtTo(SHARE + 1 / s.f.body.maxHp);
+    until(s.f, () => {
+      chase(s);
+      s.f.role.hit!(s.f.state, s.f.ctx, s.f.fight, s.f.body, 1);
+      return bag(s).loop > 0;
+    }, 'the second loop');
+    expect(rings(s)).toEqual([]);
+    expect(saidAt(s, snap)).toEqual([]);
   });
 });

@@ -91,7 +91,8 @@ export function ruleInPlay(state: State, rule: string): number {
  * box of no length is its middle point.
  * PICK (l.519, "may not overlap another pending or live rule footprint", names no test of two shapes, and
  * the module holds a test of a shape against a disk alone): the chain leaves thin slivers of a long shape's
- * edge, between two of its disks, unread. To undo: an exact test of two shapes here.
+ * edge, between two of its disks, unread; siteFree asks both ways, so only where two long shapes meet
+ * sliver on sliver is a meeting missed. To undo: an exact test of two shapes here.
  */
 function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
   if (shape.kind === 'circle') return [{ x: shape.x, y: shape.y, r: shape.r }];
@@ -133,7 +134,13 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
  */
 export function siteFree(state: State, shape: AnyShape): boolean {
   const disks = disksOf(shape);
-  const meets = (other: AnyShape): boolean => disks.some((d) => shapeTouches(other, d, d.r));
+  // Both ways (the box readers' table of Dec 3, 2026, work/INTEGRATION.md: a chain of discs leaves a box's
+  // corners and the rim between two discs unread): the footprint's disks against the other shape, and the
+  // other shape's against the footprint, each by the exact test of a shape and a disk. A disk or a point
+  // is its own chain, so a footprint against one is read whole, corners and all.
+  const meets = (other: AnyShape): boolean =>
+    disks.some((d) => shapeTouches(other, d, d.r))
+    || (other.kind === 'circle' || other.kind === 'capsule' || other.kind === 'box') && disksOf(other).some((d) => shapeTouches(shape, d, d.r));
   for (const h of state.hazards) {
     // A solid to be or a standing one, of any owner: no rule's effect is laid where a wall rises.
     if (h.effect === 'solid' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;

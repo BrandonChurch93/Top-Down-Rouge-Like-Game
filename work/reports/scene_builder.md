@@ -3,6 +3,159 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 13, its whole runs, the two lanes' tests and the hair (written Dec 3, 6:30 PM MT by my clock)
+
+THE SHAS, all on agent/scene-29 over main fc03d98d:
+- bac3f60a: rev 13's code and its own tests (the section under this one).
+- 5c1efe1b, d67ef210: tests only. tests/scenes/level/lane-read.ts (new, no test of its own): a live lane's
+  item held against the cut, a round lane as before, a square one by its rectangle (the cut to the far flat
+  end; the two ends the capsule that lies in what is left, or one place where less is left than it is wide;
+  nothing left = the far end's middle, no width). lane-ride.test.ts and stampede.test.ts read it.
+  lane-ride.test.ts l.74 (the boss's builder, 5:54 PM MT): what of the body hurts reaches the lane's back
+  edge; his drawn circle may still stand behind a lane that starts at his front.
+- 45e74f5dde083b97c193da6fe4e2c05979fb0f72: the hair, its own commit, tests/scenes/level/stampede.test.ts
+  alone (the lead's ruling of 6:12 PM MT): "never grows back" and "something is cut" take a rounding of the
+  sum, ROUNDING_L = 1e-9 L, with its reason in the test. It sits on rev 13, not on rev 12 53a3a8da: rev 13
+  holds the file (a box's kept lane is no longer "the far end where it was", so the two live branches of
+  that test read lane-read.ts), and a hair cut on rev 12 would not merge with it.
+WHY THE TESTS MOVED WITH REV 13: with the boss's and the roles' lanes carried as boxes (agent/boss-lanes
+0393820e, agent/boss-2 c889fb69, neither on main) a lane cut to less than it is wide is now the rectangle
+that is left, its two ends one place. MEASURED before the tests moved: the boss's own line laid over
+0393820e + rev 13 went red at tick 377 (the item's x2, y2 no longer the lane's far end).
+
+WHOLE RUN 1, MEASURED: `nice -n 15 npm test`, alone, 5:45 to 6:04 PM MT, scratch 626a4ef9 (never pushed) =
+main fc03d98d + bac3f60a + WORLD 13 rev 2 06ba4ccb (the effects' pair, which rev 12's `reviveFloor` needs)
++ WEAPONS 13 b015c8b6, merged in that order, no conflict.
+    exit 0; vitest's own 1141.36s
+    Test Files  722 passed (722)
+    Tests       10996 passed | 1 expected fail | 51 skipped | 12 todo (11060)
+WHOLE RUN 2, MEASURED: the same command, alone, 6:08 to 6:27 PM MT, scratch 6fa2fe68 (never pushed) =
+agent/boss-2 507abdd3 (code c889fb69) + agent/boss-lanes 0393820e + d67ef210 + 06ba4ccb + b015c8b6, merged
+in that order, no conflict.
+    exit 1; vitest's own 1130.36s
+    Test Files  9 failed | 719 passed (728)
+    Tests       10915 passed | 1 expected fail | 51 skipped | 12 todo (10979); no test failed
+    the 9: tests/bots/{bands,elites,levels,plan,policy,record,riders,run,solids}.test.ts, each at its
+    import: "ENOENT ... research/round8/model/balance_model_corrected_output.txt". A FAULT OF MY SCRATCH,
+    not of a rev: the new worktree was laid without the three research files the sparse set names.
+    After that file was checked out, on the same scratch: `nice -n 15 npx vitest run tests/bots`: 12 files,
+    165 passed, 0 failed (68 s). So every file of the run passed, 9 of them in a second step. NOT one
+    unbroken green run: said as it is.
+tsc --noEmit: the second step of both runs, passed in both (each reached vitest).
+THE HAIR'S FILE, MEASURED after both runs, 45e74f5d: `npx vitest run tests/scenes/level/stampede.test.ts`
+on my tree (fc03d98d, c889fb69 absent): 2 of 2 passed. 45e74f5d + c889fb69 (scratch 586ff9f6):
+stampede and lane-ride, 2 files, 4 passed. 6fa2fe68 + 45e74f5d: stampede, lane-ride, box-square, 3 files,
+15 passed. No whole run holds 45e74f5d (the lead: "by a path check, no whole run of its own").
+`npm run build` on 45e74f5d's tree: MEASURED exit 0 (paths not relative 0, outside addresses that could be
+loaded 0). PICKS of the scene: 90.
+
+THE ORDER OF LANDING: rev 13 (45e74f5d) with or before the boss's 0393820e and the roles' c889fb69, never
+after: without rev 13 their one line each is red; rev 13 without them is green (run 1; the two tests on my
+tree). The marks' painter (6:08 PM MT, STATED by him): his rev on agent/world-marks-stampede eecce9f6 reads
+the row's size2 and angle; without it the drum, the Wheel and the Gore are painted 0.161 L and 0.217 L
+outside the card (more than hurts, never less).
+
+OWED, closed by these shas: O809 (the hair) 45e74f5d. NOT in rev 13: O817, the lead's order of 6:12 PM MT
+(FLAG.reduceMotion on every spark and ring): rev 13's whole run had begun; it is the next rev's, red
+first. BUILD-24's wind-still on fc03d98d: after this mail.
+FROM THE LORDS (LORD 23 13c6c830, not on main; 6:16 PM MT, STATED): a lord's live boltLine is `once` with
+the line or its front as Hazard.shape, no swept shot; the scene's GROUND_AND_SHOT would list it as a shot
+too. Not looked at yet: for the rev that takes `lordProps`.
+
+## SCENE 29 rev 13 (written Dec 3, 5:44 PM MT by my clock): the box readers' table's two rows of the scene
+
+The order: the lead's mails of Dec 3, 5:27 PM MT (the table, rows (2) and (3) of the scene, and the 22
+lines) and 5:31 PM MT ("a box's item with square ends in inHazardItem; laneOf for a box not longer than
+wide, with size2 and angle as the marks' painter asks, red first"). Base: main fc03d98d (merge fdc65fa9).
+
+WHAT IT HOLDS
+- `src/scenes/level/footprint.ts`, `Lane`: two more, `half` (half the length of a box's rectangle, flat end
+  to flat end) and `way` (the direction of its length, radians, atan2 of src/core/math.ts). 0 or absent =
+  round ends or a point. Optional, because a reader outside the scene writes a Lane with five fields
+  (tests/sim/integration/box-readers.test.ts on agent/integration e16c82c2, STATED).
+- `laneOf`: a box says its rectangle whole. Longer than wide: the capsule that lies in it, as before, with
+  half and way. Not longer than wide: the two ends are one place, the box's middle, r its half width, half
+  and way its length and turn (the marks' painter's ask, the lead's mail of 5:05 PM MT). The PICK that read
+  such a box as a square is gone with its doc.
+- `keptLane`: a square lane is cut along its own way (its ends may be one place); what is kept is the
+  rectangle from the cut to the far flat end, said as laneOf says a box, also where less is left than the
+  lane is wide. Nothing left = the far end's middle, r 0 (as a box with no length). A capsule: unchanged.
+- `model.ts`: a lane's row carries `size2` = half and `angle` = way (0 and 0 on a capsule; the look stays
+  'capsule'). A weapon's box with no length has size 0 (the hazard's reading, now the weapon's too).
+- `in-mark.ts`, `inHazardItem`: a lane's item with `size2 > 0` is its rectangle, square ends and corners;
+  else the round stretch as before.
+- `table.ts` (the stand-in): a square lane, its warning and a weapon's box are drawn as the rectangle.
+- tests: `tests/scenes/level/box-square.test.ts` (new, 11), `box-no-length.test.ts` (one changed, one new).
+
+RED FIRST, MEASURED: `npx vitest run tests/scenes/level/box-square.test.ts` before any code of the rev:
+8 failed, 3 passed (11). The weapon's box with no length: 1 failed before its line. After: box-square,
+box-no-length and hazard-mark 24 passed; box-no-length and weapon-shapes 12 passed.
+
+THE COUNTS, MEASURED (the test's own lattice: unit settingNumber('rider_hurt_radius_L'), 8 ways, sizes
+[8,1] [6,2] [3,3] [2,3] [1,4] in units, the reference src/sim/rider/geometry.ts boxTouchesRider with
+radius 0, the rim within a hair left out; one run with the counts printed, the print not committed):
+- laneOf's rectangle against the box: 153,202 places asked, 9,523 inside, 0 missed, 0 over. The same boxes
+  read by the two ends alone, boxes not longer than wide: 70,286 asked, 181 missed, 4,359 over.
+- the model's item read by inHazardItem: 462,102 asked, 28,569 inside, 0 missed, 0 over. Round ends on the
+  long boxes: 251,244 asked, 618 missed, 0 over. Not longer than wide read as before: 210,858 asked, 1,647
+  missed, 7,488 over.
+- keptLane's kept rectangle: 847,320 asked, 57,206 inside, 0 missed, 0 over; 56 remainders shorter than
+  wide. Those read by the two ends alone: 101,040 asked, 107 missed, 3,699 over.
+
+THE TABLE'S TEST AS THE PROOF, MEASURED: origin/agent/integration e16c82c2's
+tests/sim/integration/box-readers.test.ts copied into the tree for the run and taken out again (never
+committed), BOX_READERS_OUT read. 9 passed both times.
+- as it is: inHazardItem, boxes longer than wide 165,832 asked, 412 differ (412 missed, 0 over); not longer
+  than wide 140,572 asked, 6,100 differ (1,098 missed, 5,002 over). The same numbers as before rev 13,
+  because that test makes its item itself (its l.154 to l.157: x, y, x2, y2, size) and says no size2.
+- with that one line saying `size2: lane.half, angle: lane.way` (what the model's row carries): 0 differ,
+  0 missed, 0 over on both rows. NEED of the integration's: that line, or the item taken from the model.
+- its rows "laneOf + marks fill squared" put the marks' fill together from the two ends (its l.138 to
+  l.153): a square box turned 33,596 asked, 868 differ (370 missed, 498 over); shorter than wide 87,092
+  asked, 8,220 differ (60 missed, 8,160 over); both unchanged by rev 13 and both the reading by ends. They
+  read 0 when the fill is taken from size2 and angle, which is the marks' painter's next rev (his ask), not
+  the scene's. keptLane's row: 80 asked, 0 differ, as before.
+
+THE 22 LINES, the scene's two (STATED from the code, pinned by tests):
+- footprint.ts `isShot` (`s.kind === 'capsule'`): a missile is a disk swept over the tick, which is a
+  capsule by its making; a box stands where it is laid. A live `once` box is ground and is drawn as a lane
+  (box-square.test.ts, "a live once box is ground, never a shot": MEASURED green). A box never reaches the
+  shot's row.
+- model.ts, the shot's row (`s.kind === 'capsule'` after isShot): reached only where isShot said yes, so a
+  box never reaches it. `boltLine` with a box as the flying shape lists the ground alone (same test).
+If the rules ever fly a box as a missile, isShot is the one line to open; nothing does on main (STATED).
+
+THE BOSS'S CRACK (boss_builder's mail of 5:18 PM MT, agent/boss-lanes, read not merged): a live hazard with
+mark `lane` whose shape is the stand-in capsule, along or across the rectangle, keeps its printed lane
+whole: keptLane takes nothing where the hurt shape's back lies at or behind the lane's back edge
+(box-square.test.ts, two cases, MEASURED green). No look of the scene breaks. NOT MEASURED on a ride: the
+branch is not on main.
+
+WHAT A READER OF A LANE'S ROW MUST KNOW
+- Every box's row says `size2` (half length) and `angle` (way) now, on boxes longer than wide too. The key
+  is `size2 > 0`, never "the two ends are one place": a square box turned has its two ends a rounding apart
+  (MEASURED: the table's 3.55e-15 L is that kind of distance).
+- A reader of the two ends alone (the marks' painter today, src/world/marks/paint.ts CARD_OF.capsule:
+  STATED) paints as before rev 13 on boxes longer than wide and on a square not turned, and on the rest a
+  square 2w by 2w not turned: over along the lane, short at the corners where turned. That is not less
+  than before rev 13 on any box (the ends and r of laneOf are the same as before; only the cut's remainder
+  shorter than wide moved, from the far end's square to the middle of what is left).
+- A cut that lands exactly on the far flat end leaves a point, r 0.
+
+MEASURED on the rev's tree: tsc --noEmit exit 0. The scene's subset (tests/scenes/level, no-clock,
+engine-math, world/marks, world/effects, the door's sheet, capture, app, world/rider, the boss's way out):
+118 files, 1,444 passed, 1 expected fail, 1 failed in 119 s: tests/world/effects/rings.test.ts l.60, the
+effects' list without `reviveFloor`. It is rev 12's, not rev 13's: rev 12 put `reviveFloor` into the
+scene's list and the effects' pair that answers it is on agent/world-sheets, not on main (the same file
+on fc03d98d alone: MEASURED 19 passed). The whole run is therefore on a scratch with that pair, as rev
+12's was (the section above this one, when it is run). PICKS of the scene: 90 (91 less laneOf's).
+
+NOT DONE: the contract's `mark` doc in src/contracts/world.ts (l.232 to l.240) does not say size2 and angle
+on a lane's row (not mine: asked of the lead). The holed shape (HazardShape 'holed') is not read by the
+scene. Hazard.clip: not begun, the key is on no branch yet (MEASURED 5:44 PM MT: `git grep clip` over
+origin/agent/contract, contract-3, contract-3a2 src/sim/contract finds no key). The page ride: waits for
+the main that holds t35.
+
 ## SCENE 29 rev 12, its whole run (written Dec 3, 5:25 PM MT by my clock)
 
 MEASURED: `nice -n 15 npm test` (the plan-values check, tsc --noEmit, vitest run), alone on the machine, in

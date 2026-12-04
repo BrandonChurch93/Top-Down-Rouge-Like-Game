@@ -33,6 +33,7 @@
 //   the enemies' reads it.
 import { kitCardNumber } from '../../data/index';
 import type { BossFight, Json, Tick } from '../contract/index';
+import { sayMoment } from './beats';
 import { dist, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { skylordOwn } from './skylord';
@@ -86,13 +87,21 @@ export function lostInTheDust(): Signature<SkylordSeams> {
        * PICK (l.137 gives the cloud 3.0 s and l.138 has the Moth fan it away after a search that may end
        * later): the cloud the Moth is lost at hangs until the Moth fans it away.
        */
-      tick(state, _ctx, fight) {
+      tick(state, ctx, fight, body) {
         const own = dustOwn(fight);
         const tick = state.clock.tick;
         const lost = own.lost;
         if (lost && skylordOwn(fight).phase !== 'beat') {
           own.clouds = own.clouds.filter((c) => c.id !== lost.cloud);
           own.lost = null;
+          // "moth_wings_fan ... the end of the Lost in the Dust window (key 4), just before the Swoop starts
+          // its full tell" (the cue B317); the card, l.141: "4, it beats its wings hard and the cloud blows
+          // apart (the opening ends)".
+          // PICK (the role's stand ends inside the role's own tick, after this seam was asked): the fan is
+          // said where the cloud is taken away, on the first tick the search is seen to be over: the tick
+          // after the stand's last. A search broken off (a Rise again) ends the same way: the cloud goes
+          // and the fan is said. To undo: the call.
+          sayMoment(ctx, body, 'B317');
         }
         const kept = own.lost ? own.lost.cloud : -1;
         if (own.clouds.some((c) => c.id !== kept && tick >= c.until)) own.clouds = own.clouds.filter((c) => c.id === kept || tick < c.until);
@@ -141,6 +150,12 @@ export function lostInTheDust(): Signature<SkylordSeams> {
         if (!cloud) return null;
         own.lost = { cloud: cloud.id };
         own.searched = role.loop;
+        // "moth_search_click; signature or counter moment: Lost in the Dust" (the cue B316).
+        // PICK (the cue names the signature's moment and no key pose; l.138 "the Moth cannot find him. It
+        // drops to land at the cloud's edge nearest it, antennae sweeping the air, and searches"): it is
+        // said on the tick the Moth has lost him, when it turns from the Swoop to come down to the cloud;
+        // its stand opens when it has come there. To undo: say it on the first tick the fight stands open.
+        sayMoment(ctx, body, 'B316');
         const away = dist(body.pos, cloud);
         const u = away > 0 ? { x: (body.pos.x - cloud.x) / away, y: (body.pos.y - cloud.y) / away } : { x: 0, y: 0 };
         let reach = cloud.r;

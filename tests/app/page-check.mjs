@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -698,6 +698,160 @@ try {
     }
     say(faults.length === 0, `bar: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+  }
+
+  // After a ride no menu is laid until the menus' pictures have come (the lead's ruling of Dec 3, 2026, 3:30 PM
+  // MT, O732; src/app/game.ts, refresh; src/app/world.ts, holding): the live page by its own clock, the kit's
+  // files held back on the way from the site. The picture of the screen before stays and nothing can be pressed.
+  if (only === null || only === 'menus') {
+    const name = windows[0][0];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    let asked = 0;
+    let shut = false;
+    const waiting = [];
+    await page.route('**/assets/ui/kit/**', (route) => { asked += 1; if (shut) waiting.push(route); else void route.continue(); });
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    const until = (fn, ms) => page.waitForFunction(fn, null, { timeout: ms }).then(() => true, () => false);
+    /** What the page says of itself on each of some painted frames. */
+    const frames = (count) => run(async (count) => {
+      const g = window.game;
+      const seen = [];
+      for (let n = 0; n < count; n++) {
+        await new Promise((next) => requestAnimationFrame(next));
+        seen.push({ controls: g.controls().length, holding: g.world().holding, laid: g.laid(), screen: g.screen().id });
+      }
+      return seen;
+    }, count);
+    await page.goto(`${site.url}?mode=live&window=${name}`);
+    await run(async () => { await window.showcase.ready; window.game.pressControl('menu.title.ride'); });
+    const riding = await until(() => window.game.screen().id === 'hud' && window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+    const inRide = await run(() => ({ held: window.game.world().held, holding: window.game.world().holding }));
+    await run(() => { const s = window.game.state(); s.rider.reviveLeft = 0; s.rider.hp = 0; });
+    const fell = await until(() => window.game.screen().id === 'defeat' && window.game.laid() !== null && window.game.laid().startsWith('defeat/'), 60000);
+    say(riding && fell && inRide.held === 'run' && inRide.holding === false, `menus: a live ride falls to Defeat; in the ride the kit holds the word run and nothing is waited for: ${JSON.stringify({ riding, fell, inRide })}`);
+    const askedBefore = asked;
+    shut = true;
+    await run(() => { window.game.pressControl('run.result.main_menu'); });
+    const SAMPLED = 30;
+    const held = await frames(SAMPLED);
+    const fetched = waiting.length;
+    // Where the site is asked again and the files are held back the wait stands as long as they are held: a key
+    // and a click then are no press on a menu that is not laid. Where the kit kept the bytes of the menus'
+    // pictures (src/ui/paint.ts, keptIo) nothing is asked again and the wait is the pictures' decoding alone:
+    // the frames from the press on are read as they come, and a frame that holds is never after one that does not.
+    // (A frame may stand between the wait's end and the menu's first picture: it holds nothing, shows the screen
+    // before still and takes no press.)
+    let after = [];
+    if (fetched > 0) {
+      await page.keyboard.press('Enter');
+      await page.mouse.click(640, 360);
+      after = await frames(2);
+    }
+    const all = Array.isArray(held) && Array.isArray(after) ? [...held, ...after] : [];
+    const waited = all.filter((f) => f.holding);
+    const lastHeld = all.map((f) => f.holding).lastIndexOf(true);
+    const inOrder = all.slice(0, lastHeld + 1).every((f) => f.holding);
+    say(all.length === SAMPLED + after.length && all.every((f) => f.screen === 'main_menu') && waited.every((f) => f.laid.startsWith('defeat/') && f.controls === 0) && all.filter((f) => !f.holding).every((f) => (f.laid.startsWith('main_menu/') && f.controls > 0) || (fetched === 0 && f.laid.startsWith('defeat/') && f.controls === 0))
+      && all.length > 0 && all[all.length - 1].laid.startsWith('main_menu/') === (fetched === 0)
+      && inOrder && (fetched === 0 ? asked === askedBefore : waited.length === all.length),
+      `menus: Defeat left for Main (${fetched} of the kit's files asked of the site again and held back; ${askedBefore} asked before the ride ended${fetched === 0 ? '; the kit kept their bytes' : ''}): on ${waited.length} of ${all.length} painted frames the page says holding, the canvas keeps ${JSON.stringify([...new Set(waited.map((f) => f.laid))])} and no control can be pressed${fetched > 0 ? '; a key and a click change nothing' : '; no frame holds after one that does not, and no menu is laid on a frame that holds'}: ${JSON.stringify(all[all.length - 1] ?? held)}`);
+    shut = false;
+    for (const route of waiting) void route.continue();
+    const came = await until(() => window.game.world().holding === false && window.game.laid() !== null && window.game.laid().startsWith('main_menu/'), 60000);
+    const settled = await frames(2);
+    say(came && Array.isArray(settled) && settled.every((f) => !f.holding && f.laid.startsWith('main_menu/') && f.controls > 0 && f.screen === 'main_menu'),
+      `menus: the files let through, the wait ends and Main is laid with its controls: ${JSON.stringify(Array.isArray(settled) ? settled[settled.length - 1] : settled)}`);
+    say(faults.length === 0, `menus: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+  }
+
+  // The World Map by the keyboard, the wheel and a drag on the built page, in each window (the lead's order of
+  // Dec 3, 2026, 3:34 PM MT; tests/app/map-focus.test.ts walks it by the composer): the page's list holds each
+  // control once; each arrow, pressed once for each control, stands on every one of them, and the control in
+  // focus is in sight (on the phones the map is moved to it: game-plan/SCREENS-menus.md l.517); a wheel and a
+  // drag on the map's ground move the map where it is more than its window, and nothing where it is whole.
+  if (only === null || only === 'map') {
+    for (const [name] of windows) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const open = () => page.evaluate(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        g.openScreen('title');
+        g.openLive('world_map', 'realm_save_a');
+        await g.draw();
+        return { at: g.screen().id, all: g.controls().map((c) => ({ ...c })), size: [g.layout().widthPx, g.layout().heightPx] };
+      });
+      const listed = await open();
+      const live = listed.all.filter((c) => c.enabled).map((c) => c.id);
+      const all = listed.all.map((c) => c.id);
+      const lands = [...new Set(all.filter((id) => id.startsWith('menu.map.land.')))];
+      const away = listed.all.filter((c) => !c.enabled && c.id.startsWith('menu.map.land.')).map((c) => c.id.split('.').pop());
+      say(listed.at === 'world_map' && new Set(all).size === all.length && lands.length > 0 && all.includes('menu.map.enter'),
+        `${name}: map: the page's list holds each control once: ${all.length} rows, ${new Set(all).size} ids, ${lands.length} lands, out of sight at first: ${away.length === 0 ? 'none' : away.join(' ')}`);
+      const stops = [...new Set([...live, ...lands])];
+      for (const code of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp']) {
+        const stood = [];
+        let hidden = 0;
+        for (let n = 0; n < stops.length; n++) {
+          await page.keyboard.press(code);
+          const on = await page.evaluate(async () => { const g = window.game; await g.draw(); const id = g.focus(); return { id, seen: g.controls().some((c) => c.id === id && c.enabled) }; });
+          stood.push(on.id);
+          if (!on.seen) hidden += 1;
+        }
+        say([...stood].sort().join() === [...stops].sort().join() && hidden === 0, `${name}: map: ${code} pressed ${stops.length} times stands on every control once, each in sight (${hidden} not): ${stood.map((id) => String(id).split('.').pop()).join(' ')}`);
+      }
+      // The wheel and a drag, each from the map as it opens: where the first land stands after.
+      const first = lands[0];
+      const where = () => page.evaluate(async (id) => { const g = window.game; await g.draw(); const c = g.controls().find((c) => c.id === id); return c === undefined ? null : { x: Math.round(c.x), y: Math.round(c.y), enabled: c.enabled }; }, first);
+      const frame = await page.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; });
+      const toPage = (p) => ({ x: frame.x + p.x / listed.size[0] * frame.width, y: frame.y + p.y / listed.size[1] * frame.height });
+      // A point of the canvas on no control: the map's ground.
+      const STEPS = 12;
+      let ground = null;
+      for (let i = 1; i < STEPS && ground === null; i++) for (let j = 1; j < STEPS && ground === null; j++) {
+        const p = { x: listed.size[0] * i / STEPS, y: listed.size[1] * j / STEPS };
+        if (!listed.all.some((c) => p.x >= c.x - c.width && p.x < c.x + 2 * c.width && p.y >= c.y - c.height && p.y < c.y + 2 * c.height)) ground = p;
+      }
+      const moves = away.length > 0;
+      const reopened = await open();
+      const before = await where();
+      const mid = toPage({ x: listed.size[0] / 2, y: listed.size[1] / 2 });
+      await page.mouse.move(mid.x, mid.y);
+      await page.mouse.wheel(0, frame.height / 2);
+      const wheeled = await where();
+      const movedBy = (a, b) => (a === null || b === null ? null : [a.x - b.x, a.y - b.y]);
+      const byWheel = movedBy(before, wheeled);
+      say(reopened.at === 'world_map' && byWheel !== null && (moves ? byWheel[0] + byWheel[1] > 0 && byWheel[0] * byWheel[1] === 0 : byWheel[0] === 0 && byWheel[1] === 0),
+        `${name}: map: a wheel turned over the map ${moves ? 'moves it one way' : 'moves nothing (the map is whole in its window)'}: the first land by ${JSON.stringify(byWheel)} px`);
+      await open();
+      const start = await where();
+      let byDrag = null;
+      if (ground !== null) {
+        const from = toPage(ground);
+        const pull = Math.min(frame.width, frame.height) / STEPS;
+        await page.mouse.move(from.x, from.y);
+        await page.mouse.down();
+        await page.mouse.move(from.x - pull, from.y - pull, { steps: 4 });
+        await page.mouse.up();
+        byDrag = movedBy(start, await where());
+      }
+      say(ground !== null && byDrag !== null && (moves ? byDrag[0] + byDrag[1] > 0 && byDrag[0] * byDrag[1] === 0 : byDrag[0] === 0 && byDrag[1] === 0),
+        `${name}: map: the ground dragged up and to the left ${moves ? 'drags the map one way' : 'moves nothing'}: the first land by ${JSON.stringify(byDrag)} px`);
+      if (stills) {
+        await open();
+        for (let n = 0; n < lands.length - 1; n++) await page.keyboard.press('ArrowRight');
+        await still(page, `${name}--world_map--focus_last_land--bound`);
+      }
+      say(faults.length === 0, `${name}: map: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
   }
 } finally {
   await browser.close();

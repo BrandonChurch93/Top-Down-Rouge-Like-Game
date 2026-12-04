@@ -280,6 +280,9 @@ export function shapeDistance(shape: AnyShape, px: number, py: number): number {
  * The shape a hazard threatens over the look ahead. A shot (a live capsule spent by its first hit) flies on:
  * PICK (types.ts, Shape: "a shot is a capsule from where it was to where it is"): its path is that capsule
  * drawn on along its own line for the look ahead. Every other hazard threatens where it lies.
+ * A lane laid as a box (the lead's mail of Dec 3, 2026, 5:27 PM MT, the readers that know a lane by
+ * `kind === 'capsule'`): a box is no shot by those words of the contract, so it is given back as it lies, told or
+ * live, and shapeDistance measures it (tests/bots/policy.test.ts, "takes a lane laid as a box").
  */
 export function threatShape(h: Hazard, senses: Senses): AnyShape {
   const s = h.shape;

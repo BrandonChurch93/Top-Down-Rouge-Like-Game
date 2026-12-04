@@ -101,6 +101,9 @@ const ELITES: Record<string, () => Seen[]> = {
   'Elite Shell Snap, elite Splitter': () => playHand('Elite Shell Snap, elite Splitter', wraith('elite')),
 };
 
+/** The elites' cards whose mark is a rectangle, and the family of each. */
+const RECTANGLES: Record<string, string> = { 'Crossing Pair, elite Pack Flanker': 'lane', 'Elite Shell Snap, elite Splitter': 'clamp' };
+
 describe('a regular\'s strike paints no ground mark: mark kind none on its own blows (l.81, l.40)', () => {
   it('the data names the own blows of a regular that lay nothing, and each is played here', () => {
     expect(BLOWS.length).toBeGreaterThan(0);
@@ -148,7 +151,10 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
       expect(seen.length).toBeGreaterThan(0);
       for (const s of seen) {
         expect(s.phase).toBe('tell');
-        expect(s.mark).toBeUndefined();
+        // A fan's mark is its own shape (no mark written); a lane's and a box's is the card's rectangle
+        // (BUILD-36; card-marks.test.ts), of its own family.
+        if (heading in RECTANGLES) expect([s.mark?.kind, s.mark?.shape.kind]).toEqual([RECTANGLES[heading], 'box']);
+        else expect(s.mark).toBeUndefined();
       }
     });
   }
@@ -188,7 +194,9 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
     expect(seen.length).toBeGreaterThan(0);
     for (const s of seen) {
       expect(s.phase).toBe('tell');
-      expect(s.mark).toBeUndefined();
+      // The lane's mark is its card's rectangle (BUILD-36), of the lanes' family, never the kind none.
+      expect(s.mark?.kind).toBe('lane');
+      expect(s.mark?.shape.kind).toBe('box');
     }
   });
 });
