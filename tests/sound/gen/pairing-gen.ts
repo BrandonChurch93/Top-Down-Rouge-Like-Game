@@ -407,6 +407,17 @@ export function makePairing(): Made {
     }
     return [...new Set(out)];
   };
+  /** The bodies of a cue's members that are written as a move with its body in brackets, not as the body itself. */
+  const memberMoveBodies = (cue: string): string[] => {
+    const out: string[] = [];
+    for (const m of members.get(cue) ?? []) {
+      const inBrackets = /\(([^()]+)\)$/.exec(m.thing);
+      if (!inBrackets || /\(LA\d+/.test(m.thing) || bodyOf(m.thing.replace(/\s+with .*$/, ''))) continue;
+      const body = bodyOf(inBrackets[1]!);
+      if (body) out.push(body.id);
+    }
+    return [...new Set(out)];
+  };
   const memberCards = (cue: string): string[] => [...new Set((members.get(cue) ?? []).map((r) => r.thing.replace(/\s*\(LA\d+.*$/, '')))];
   const memberWeapons = (cue: string): string[] => [...new Set((members.get(cue) ?? []).map((m) => m.thing).filter((t) => WEAPON_IDS.has(t)))];
   const each = (trigger: TriggerName, keys: string[], rest: string[] = []): Pair[] => keys.map((k) => pair(trigger, key(k, ...rest)));
@@ -467,7 +478,15 @@ export function makePairing(): Made {
         out = each('enemyKilled.weapon', weaponsOf(word));
       } else if (/^A blow is turned/.test(name)) out = each('enemyHit.guarded', memberBodies(id));
       else if (/travels under the ground/.test(name)) out = each('enemyBeat', orAny(memberBodies(id)), ['under']);
-      else if (/^(Split on a fall|A banner bearer falls)/.test(name)) out = each('enemyKilled.body', memberBodies(id));
+      else if (/^Split on a fall/.test(name)) out = each('enemyKilled.body', memberBodies(id));
+      // PICK (game-plan/SOUND.md l.474, E087: "A banner bearer falls and its links snap | Every link from the bearer
+      // to its pack breaks, then the bearer falls"; l.1906 names ten members, six bearers and four rallies with their
+      // elite in brackets; game-plan/sound/coverage.tsv l.1530 to l.1534, row ELB:9, "rally links break", by
+      // game-plan/ENEMIES-elites.md l.37, "breaks all active rally links immediately and withdraws", and l.57, "active
+      // Shield-Wall Rally links snap immediately"): an elite's links snap while it lives, which no fall tells, so the
+      // four elites of the rallies ask for the cue at the contract's `linksSnap` as well as at their fall. The data's
+      // owner read it so too (his mail of Dec 3, 2026, 3:20 PM MT). To undo: drop the second half of the line.
+      else if (/^A banner bearer falls/.test(name)) out = [...each('enemyKilled.body', memberBodies(id)), ...each('enemyBeat', memberMoveBodies(id), ['linksSnap'])];
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) out = each('enemySpawned.body', memberBodies(id));
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
@@ -490,7 +509,10 @@ export function makePairing(): Made {
         const beat = ELITE_BEAT[id];
         if (beat === undefined) throw new Error(`${id}: "${name}" is a moment of an elite that ELITE_BEAT does not name`);
         if (ELITE_BEAT_ASKED.includes(id)) loose.push(id);
-        out = [pair('enemyBeat', key(body.id, beat))];
+        // The elite, then the bodies the plan's table of members names for the moment (game-plan/SOUND.md l.1934,
+        // L078: "Gloam Hound; Will-o'-Wisp; Glamour Changeling", whose copies step by the same land rule). HIS
+        // RULING (the lead's mail of Dec 3, 2026, 4:05 PM MT, (2)): "Widen the key in your next rev".
+        out = each('enemyBeat', [...new Set([body.id, ...memberBodies(id)])], [beat]);
       } else {
         // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
         out = [pair('attackBeat', key(ANY, name.split(',')[0]!.trim(), 'tell'))];

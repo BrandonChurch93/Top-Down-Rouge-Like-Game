@@ -8,8 +8,9 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, levelId, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
+import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import { landMult } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -19,12 +20,12 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { shotsEnded } from './skirmisher';
+import { shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
-import { rooted, strikeClass } from './hand';
+import { cardBox, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
@@ -195,6 +196,8 @@ function landsAt(h: Hazard): Vec {
  */
 function sendBeat(state: State, ctx: Ctx, e: Enemy, stage: 'tell' | 'strike' | 'recover', heading: string, own: CardDef | undefined, until: number): void {
   const h = hazardOf(state, aiOf(e));
+  // A hazard with an effect never hurts (contract H4, H5), a 'solid' among them (3B: "It never hurts and never
+  // slows"): the beat of an attack that lays one carries the class 'none'.
   const neutral = h !== undefined && (h.effect !== undefined || h.own['effect'] === 'none');
   const cls: DamageClass | 'none' = neutral ? 'none' : h ? h.class : own ? own.class : classOrNone(heading);
   const pos = stage === 'strike' && h ? landsAt(h) : { x: e.pos.x, y: e.pos.y };
@@ -367,8 +370,8 @@ function tellWay(state: State, ctx: Ctx, outcome: 'begun' | 'delayed' | 'cancell
  * Keep a way out for a card's first warning (l.39: "If none exists, delay the later attack, or cancel it
  * before showing any mark or wind-up"; "This rule applies even when a difficulty cap would allow another
  * attack"): true when the card may begin. With none the start is held: told as delayed once, asked again no
- * sooner than one `route_probe_step_s` later, begun when a way out is found, and given up (cleanUp) on the
- * first tick the body asks for its place no more.
+ * sooner than one `route_probe_step_s` later and on no tick another held start asks on, begun when a way
+ * out is found, and given up (cleanUp) on the first tick the body asks for its place no more.
  * PICK (l.39 says "delay ... or cancel" and names no rule between the two): a start is delayed while its
  * body goes on asking, and cancelled when it stops (its "When" no longer holds, it is held or gone). To
  * undo: cancel at the first refusal, here.
@@ -383,7 +386,14 @@ function wayKept(state: State, ctx: Ctx, e: Enemy, laid: readonly Laid[]): boole
   if (says === 'shut') {
     if (ai.way === undefined) tellWay(state, ctx, 'delayed');
     ai.way = tick;
-    ai.wayNext = tick + Math.max(1, ctx.ticks(routeProbeStepS()));
+    // "Waiting bodies continue to reposition, never all queue on the same reset" (l.38): no two held starts
+    // ask again on one tick.
+    // PICK (ENEMIES-behaviours.md l.38 names no gap between two waiting bodies' askings): the later refused
+    // asks one tick after the last tick another held start is to ask on, the least that parts them. To
+    // undo: the loop below.
+    let next = tick + Math.max(1, ctx.ticks(routeProbeStepS()));
+    while (state.enemies.some((o) => o !== e && o.owner === 'enemies' && !o.gone && aiOf(o).way !== undefined && aiOf(o).wayNext === next)) next += 1;
+    ai.wayNext = next;
     return false;
   }
   // A held start whose card now lays nothing asks no more: it is given up, and the card begins unasked.
@@ -585,6 +595,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
   }
   for (const h of state.hazards) {
     if (h.owner !== 'enemies' || h.ownerId !== e.id || (h.phase !== 'tell' && h.phase !== 'live')) continue;
+    // A mark of the body's own that hurts keeps its place of the land's ceiling. One with an effect hurts
+    // nothing and keeps none: 'none', 'slow', and 'solid' as well (3B: a wall to be is no attack on the rider).
     if (h.effect === undefined && h.own['effect'] !== 'none') return;
   }
   freePlace(e);
@@ -677,14 +689,35 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
 }
 
 /**
+ * What the damage of a wave enemy is multiplied by on this level (O737; BALANCE.md l.254: "lands 4 to 8 carry
+ * one extra factor each ... Lands 1 to 3 are 1 in every row"; l.258 `wave_dmg_land_mult`, "Damage of wave
+ * enemies, levels 1 to 9"; l.261 `lord_wave_dmg_land_mult`, "Damage of wave enemies in the lord level"). The
+ * lord level is the level a lord fights on, as its length has it.
+ * STAND-IN (the lead's rulings of Dec 3, 2026, 5:05 PM and 5:12 PM MT): the one function of the wave's
+ * factor is to stand in one shared place, where the rider's classDamage (a body's touch, a hazard with no
+ * raw: src/sim/rider/index.ts, waveDamageMult) and this file read it; a module imports no other module, so
+ * until the contract holds it this is the enemies' own copy, read from the same two rows of the data. To
+ * undo: call the shared one in rawOf.
+ */
+export function waveLandFactor(state: State, ctx: Ctx): number {
+  const ref = state.meta.level;
+  const lord = ctx.data.level(levelId(ref)).fights.some((f) => f.row.lord === true);
+  return landMult(lord ? 'lord_wave_dmg_land_mult' : 'wave_dmg_land_mult', ref.land);
+}
+
+/**
  * The damage of a class on this level before armour (Hazard.raw): the class's number of land 1, level 1
- * (BALANCE.md l.83 to l.86) times the level's and the land's damage steps.
+ * (BALANCE.md l.83 to l.86) times the level's and the land's damage steps, times the land's factor on the
+ * damage of the wave's enemies (waveLandFactor).
  * PICK (BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps level_dmg_step
- * and land_dmg_step only, the reading the rider takes for a hazard that names no raw.
+ * and land_dmg_step and the land's factor of l.258 and l.261.
+ * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every hazard the module lays by this
+ * number, an elite's among them (Host.raw), and another body's strike on a body (Host.hurt), as the rider's
+ * module takes every strike whose owner is the enemies'. To undo: the factor's line below.
  */
 function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
   const { land, level } = state.meta.level;
-  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1));
+  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveLandFactor(state, ctx);
 }
 
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
@@ -702,10 +735,13 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  * has zero movement"; ENEMIES-behaviours.md l.84, "heel planted", "Feet do not lunge"; l.171, "without moving
  * the feet anchor"): the cone lies where it was laid and the body stays under it. The Recovery is no such
  * pose (l.85, "Ordinary knockback and no extra damage").
- * PICK (BUILD-31 item 7 (f) reads the wind-up by l.83, "W1 halts lead foot", as not planted, with the table's
- * push; l.36 says "the body stays planted for the tell", and the manager's BUILD-26 point 3 built it so): the
- * tell stays planted, as l.36 and the code had it; the lead put l.36 against l.83 to the manager (12:37 PM
- * MT). To undo: `ai.st === 'strike'` on the last line.
+ * The tell is planted by ruling (the manager's BUILD-34, point 2, Dec 3, 2026, 2:20 PM MT: "a push moves no
+ * regular through the tell and the strike of the moves l.36 names, the close strikes and the shots whose
+ * wind-up is the warning"; "l.83's `W1 halts lead foot` draws that planting; it is no leave to move"; her
+ * sentence of BUILD-31 7 (f) that the wind-up keeps the table's push is withdrawn). The cards of the module's
+ * own code are of those moves, each of them (Hook, Cut-in, Shield Shove); a hand says its own (Hand.planted),
+ * and a hand that says nothing keeps the class's push in its tell (tests/sim/enemies/tell-planted.test.ts
+ * names every body of the rosters on either side).
  */
 function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
@@ -919,6 +955,15 @@ function laneShape(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: nu
   return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
 }
 
+/**
+ * The card's rectangle of a lane between two distances along it, for the hazard's mark (the manager's
+ * BUILD-36, "a lane ... is painted as its card's rectangle, square at its two ends"; ./hand.ts, cardBox):
+ * what hurts stays laneShape, the capsule that lies in this rectangle, until the lead's word on the boxes.
+ */
+function laneMark(ai: Pick<Ai, 'ox' | 'oy' | 'dx' | 'dy'>, from: number, to: number, width: number): AnyShape {
+  return cardBox(ai.ox + ai.dx * from, ai.oy + ai.dy * from, ai.ox + ai.dx * to, ai.oy + ai.dy * to, width / 2);
+}
+
 /** The shape of a card's strike from a place along a bearing: its fan, or the whole of its lane. */
 function cardShape(card: CardDef, x: number, y: number, dx: number, dy: number): Shape {
   return card.kind === 'cone'
@@ -961,7 +1006,10 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
     shape,
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
     // A card that lays no mark for this body (CardDef.mark, the data's): its blow says so to the picture.
-    ...(card.mark ? {} : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
+    // A lane that lays its mark carries its card's rectangle as the mark (laneMark); a fan's mark is its shape.
+    ...(card.mark
+      ? (card.kind === 'lane' ? { mark: { kind: 'lane' as const, shape: laneMark({ ox: x, oy: y, dx, dy }, 0, card.reachL, card.widthL), from: state.clock.tick } } : {})
+      : { mark: { kind: 'none' as const, shape, from: state.clock.tick } }),
   });
   ai.hz = hazard.id;
 }
@@ -1292,6 +1340,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
         if (h && h.phase !== 'spent' && front > rear) {
           h.shape = laneShape(ai, rear, front, card.widthL);
           if (h.mark?.kind === 'none') h.mark.shape = h.shape;
+          else if (h.mark) h.mark.shape = laneMark(ai, rear, front, card.widthL);
         }
       }
     }
@@ -1725,6 +1774,8 @@ export const enemies: EnemiesModule = {
     book = openBook(state, ctx);
     try {
       const tick = state.clock.tick;
+      // A shot a step that is not this module's spent since the last clean-up, before any of this move's ends.
+      shotsNoted(state, 'other');
       for (const h of state.hazards) {
         if (h.owner !== 'enemies') continue;
         if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
@@ -1776,6 +1827,8 @@ export const enemies: EnemiesModule = {
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
+      // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
+      shotsNoted(state, 'move');
     } finally {
       book = null;
     }
@@ -1829,6 +1882,11 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.own['snag'] === true && h.phase === 'spent')) snagsWhereShotsEnd(state, ctx, hostOf(state, ctx));
     // The land rules of the list: a Skirmisher's shot that ended on this tick, before the spent leave.
     if (anyRuleEnds()) shotsEnded(state, ctx, hostOf(state, ctx));
+    // The word of a shot's end (hazardEnded), before the spent leave.
+    shotsOver(state, ctx);
+    // A land rule hears of each hazard of its own that leaves (LandRule.spent; O771), whoever spent it: the
+    // last word before the spent leave, so that what the lines above spent is named too.
+    rulesSpent(state, ctx, () => hostOf(state, ctx));
     stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');

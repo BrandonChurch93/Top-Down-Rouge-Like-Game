@@ -31,14 +31,14 @@
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
-import { angleTo, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { angleTo, chord, dist, flownPart, held, holdInRing, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { seamsOf } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const SKYLORD_KEY = 'skylord';
@@ -389,18 +389,13 @@ function orderOf(own: SkylordOwn): SkylordAttack[] {
 }
 
 /**
- * The lane as the mark of its tell: as wide as the card says, from wall to wall. A lane cut at a fallen block
- * ends at the block: its round end is drawn back by its own radius, so that the mark reaches the lane's end
- * and no farther.
+ * The lane as it is told and as the way-out check asks it: as wide as the card says, from wall to wall, or
+ * to the fallen block it is cut at. STAND-IN (BUILD-36 1 (e); role.ts, bandOn): a capsule drawn in at both
+ * ends, so that it reaches the lane's two ends and no farther; the card's rectangle rides in the mark
+ * (`laneMark`).
  */
-function laneShape(lane: Lane, wide: number, cut = false): Shape {
-  const half = wide / 2;
-  if (!cut || !(lane.length > 0)) return { kind: 'capsule', x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, r: half };
-  const back = Math.min(half, lane.length) / lane.length;
-  return {
-    kind: 'capsule', x0: lane.x0, y0: lane.y0,
-    x1: lane.x1 - (lane.x1 - lane.x0) * back + 0, y1: lane.y1 - (lane.y1 - lane.y0) * back + 0, r: half,
-  };
+function laneShape(lane: Lane, wide: number): Shape {
+  return laneTold(lane, wide);
 }
 
 /**
@@ -410,8 +405,9 @@ function laneShape(lane: Lane, wide: number, cut = false): Shape {
  * l.113 "the lane behind it is cleared" is the scene's to draw, and it reads the lane and its way here, what
  * hurts in Hazard.shape, and the herd's back as that shape's middle along the way less its radius.
  */
-function laneMark(lane: Shape, from: Tick): HazardMark {
-  return { kind: 'stampede', shape: { ...lane }, from };
+function laneMark(lane: Lane, wide: number, from: Tick): HazardMark {
+  // The card's rectangle, a box for the paint (BUILD-36 1 (e); the lead's word of Dec 3, 2026, 5:27 PM MT).
+  return { kind: 'stampede', shape: laneBox(lane, wide), from };
 }
 
 /**
@@ -428,6 +424,50 @@ function onLane(lane: Lane, inside: number, along: number): Vec {
   const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
   const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
   return { x: lane.x0 + ux * s, y: lane.y0 + uy * s };
+}
+
+/**
+ * How far along a lane its perch stands where the field wrote walls of the map (contract 3, S3:
+ * state.field.bounds): `inside` from the nearer wall at the lane's far end, the ring's wall or the map's.
+ * A ring may reach beyond a map's wall (ENEMIES-bosses.md l.78; addendum 007, rule 5: it gives way where no
+ * spot inside the walls holds the knight), and a lane runs "from ring wall to ring wall" (l.431), so a lane's
+ * far end can lie beyond a wall the knight cannot pass.
+ * PICK (l.435 "standing 1 L inside the wall at the lane's far end, so it can always be reached" names the
+ * ring's wall only): on the ground the Skylord stands inside the map's walls. Its perch is that far inside
+ * the wall its lane meets first on the way to its far end, the ring's or the map's; where the lane's part
+ * inside the map is too short for it, at that part's middle, as on a short lane (onLane). In the air it
+ * flies over a map's wall as before (l.421 "ignoring nothing but the ring wall"). The lane's mark still runs
+ * from ring wall to ring wall, and what hurts runs it whole; the lead's word of Dec 3, 2026, 2:49 PM MT.
+ * With no wall of a map, and on a lane no wall of the map cuts, it is the lane's own far end: onLane's
+ * place, bit for bit.
+ */
+function perchAlong(lane: Lane, inside: number, bounds: Bounds | null): number {
+  if (bounds === null || !(lane.length > 0)) return lane.length;
+  const ux = (lane.x1 - lane.x0) / lane.length;
+  const uy = (lane.y1 - lane.y0) / lane.length;
+  // The part of the lane inside the map's walls, from `from` to `to` along it.
+  let from = 0;
+  let to = lane.length;
+  // `inward` is the way from the wall into the ground.
+  const wall = (edge: number | null, at: number, d: number, inward: number): void => {
+    if (edge === null) return;
+    const deep = (at - edge) * inward;
+    const gain = d * inward;
+    if (gain === 0) {
+      if (deep < 0) to = -1;
+      return;
+    }
+    const meets = -deep / gain;
+    if (gain > 0) from = Math.max(from, meets);
+    else to = Math.min(to, meets);
+  };
+  wall(bounds.x0, lane.x0, ux, 1);
+  wall(bounds.x1, lane.x0, ux, -1);
+  wall(bounds.y0, lane.y0, uy, 1);
+  wall(bounds.y1, lane.y0, uy, -1);
+  // No part of the lane inside the map's walls: the lane's own far end.
+  if (!(to > from)) return lane.length;
+  return Math.max(to - inside, (from + to) / 2);
 }
 
 /**
@@ -486,6 +526,17 @@ function rollPlace(roll: Roll, tick: Tick): Vec {
   return { x: roll.x0 + (roll.x1 - roll.x0) * s + 0, y: roll.y0 + (roll.y1 - roll.y0) * s + 0 };
 }
 
+/** A drum's lane as a line with its length. */
+function rollLine(roll: Roll): LaneLine {
+  return { x0: roll.x0, y0: roll.y0, x1: roll.x1, y1: roll.y1, length: dist({ x: roll.x0, y: roll.y0 }, { x: roll.x1, y: roll.y1 }) };
+}
+
+/** How far along its lane a rolling drum is on a tick. */
+function rollAlong(roll: Roll, tick: Tick): number {
+  const s = Math.min(1, Math.max(0, (tick - roll.from) / Math.max(1, roll.until - roll.from)));
+  return rollLine(roll).length * s;
+}
+
 /** The Skylord, on the frame's hand. */
 export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] = []): Role<SkylordKit> {
   function kitFor(state: State, ctx: Ctx): SkylordKit {
@@ -530,6 +581,25 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
   }
 
+  /**
+   * The Rookery Call's recovery (l.456 "it takes off again"), from the tick its strike ends.
+   * A joint: a land whose card plays its own takeoff there (LA4-scorched-wastes.md l.124 "wingbeat takeoff",
+   * l.128 "the instant the 3 L Shockwave ring finishes") lays its beat on this tick, the Skylord still on the
+   * ground; with no beat the kit's recovery runs.
+   * PICK (l.457 "hit the Skylord before it lifts" and the land cards' "open ... from that hit" name no joint
+   * for a hit's answer that waited through the cry's tell and strike): it is taken at the first joint after
+   * the strike, as at every joint, which is now this one: the stand is on the ground, before the recovery,
+   * where it was after it.
+   */
+  function liftNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = skylordOwn(fight);
+    if (bt.joint(state, ctx, fight, body, 'recovery')) return;
+    own.attack = 'call';
+    own.phase = 'recovery';
+    own.from = state.clock.tick;
+    own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).call.recoveryS);
+  }
+
   /** The lane of a dive: the land's own (SkylordSeams.laneOf), or the kit's line through the rider. */
   function laneFor(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: 'swoop' | 'cross', dive: 1 | 2, aim: number): Lane {
     return seamsFor(state)?.laneOf?.(state, ctx, fight, body, attack, dive) ?? chord(fight.ring!, state.rider.pos, aim);
@@ -565,7 +635,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   /**
    * The Skylord's words of its loop, as a joint names them: an attack by its name (`drop`, `swoop`, `call`,
    * `cross`), `perch` (it has landed at the lane's end), `flight` (to the ring wall after a Block Drop),
-   * `rest`, `opening` (before the flight to the ring's middle).
+   * `rest`, `opening` (before the flight to the ring's middle), `recovery` (the Rookery Call's, as its strike
+   * ends: `liftNow`).
    */
   const bt = beats({
     frame,
@@ -584,6 +655,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         case 'rest':
           if (!instead) return restNow(state, ctx, fight, body);
           return beginStep(state, ctx, fight, body, own.step + 1);
+        case 'recovery':
+          if (!instead) return liftNow(state, ctx, fight, body);
+          // What stood in the recovery's place is over: "it takes off again" (l.456), and the land's rest follows.
+          own.air = 'air';
+          return restNow(state, ctx, fight, body);
         case 'opening':
           if (!instead) return beginStep(state, ctx, fight, body, orderOf(own).length);
           own.loop += 1;
@@ -632,7 +708,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       skylordOwn(fight).air = 'air';
     },
     plain(state, ctx, fight, body, next) {
-      if (next === 'perch' || next === 'flight' || next === 'rest' || next === 'opening') return false;
+      if (next === 'perch' || next === 'flight' || next === 'rest' || next === 'opening' || next === 'recovery') return false;
       startDrop(state, ctx, fight, body);
       return true;
     },
@@ -670,13 +746,15 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     // lands ("rolls 3 L after landing", ENEMIES-bosses.md l.750), to where the drum halts.
     const liveAt = tick + ctx.ticks(tellS);
     const landsAt = liveAt + Math.max(1, ctx.ticks(d.strikeS));
-    let lane: Shape | null = null;
+    let way: LaneLine | null = null;
     if (d.roll) {
       const u = unitOf(aim);
       const lies = own.blocks.filter((b) => b.until > landsAt);
       const far = rollLength(fight.ring!, lies, rider, u, d.roll.lenL, d.blockR);
-      if (far > 0) lane = { kind: 'capsule', x0: rider.x + 0, y0: rider.y + 0, x1: rider.x + u.x * far + 0, y1: rider.y + u.y * far + 0, r: d.roll.wideL / 2 };
+      if (far > 0) way = { x0: rider.x + 0, y0: rider.y + 0, x1: rider.x + u.x * far + 0, y1: rider.y + u.y * far + 0, length: far };
     }
+    // The drum's lane as it is told and checked: the STAND-IN of role.ts (bandOn), inside the card's two ends.
+    const lane: Shape | null = way && d.roll ? laneTold(way, d.roll.wideL) : null;
     // The way-out check on the plain attack itself (l.145): no place clear of the ring, and of the lane with
     // it, in reach, and it rests.
     if (!frame.wayOut(state, ctx, fight, rider, tellS, lane ? [mark, lane] : [mark])) return restNow(state, ctx, fight, body);
@@ -701,16 +779,17 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       liveAt, endAt: landsAt, once: false, raw: frame.raw(state, ctx, d.class), own: footprint ? { footprint } : {},
     });
     own.hazard = hazard.id;
-    if (d.roll && lane && lane.kind === 'capsule') {
+    if (d.roll && lane && way) {
       // PICK (l.123 "along the attached 3.0 L lane over 0.6 s" names the whole lane's time): a drum stopped
       // short rolls at the same pace, for the lesser time; one tick at least.
-      const far = dist({ x: lane.x0, y: lane.y0 }, { x: lane.x1, y: lane.y1 });
-      const rolls = Math.max(1, ctx.ticks((d.roll.s * far) / d.roll.lenL));
+      const rolls = Math.max(1, ctx.ticks((d.roll.s * way.length) / d.roll.lenL));
       const told = addHazard(state, {
         ownerId: body.id, owner: 'boss', attack: d.name, class: d.roll.class, phase: 'tell', shape: lane,
         liveAt: landsAt, endAt: landsAt + rolls, once: false, raw: frame.raw(state, ctx, d.roll.class), own: {},
+        // The card's rectangle for the paint ("the attached 3.0 L lane", LA4-scorched-wastes.md l.123).
+        mark: { kind: 'lane', shape: laneBox(way, d.roll.wideL), from: tick },
       });
-      own.roll = { hazard: told.id, x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, from: -1, until: -1 };
+      own.roll = { hazard: told.id, x0: way.x0, y0: way.y0, x1: way.x1, y1: way.y1, from: -1, until: -1 };
     }
     own.phase = 'tell';
     own.from = tick;
@@ -732,7 +811,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const aim = aimOf(whole, own.aim);
     const { lane, stop } = locked(state, ctx, fight, whole, s.wideL);
     const tellS = tellSeconds(ctx.data, own, s.tellS);
-    const mark = laneShape(lane, s.wideL, stop >= 0);
+    const mark = laneShape(lane, s.wideL);
     // The way-out check (LR29; l.144): no place clear of the lane in reach, and the plain attack is played.
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return startDrop(state, ctx, fight, body);
     own.aim = aim;
@@ -747,7 +826,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: s.name, class: s.class, phase: 'tell', shape: mark,
       liveAt, endAt: liveAt + diveTicks(ctx, kit, lane), once: false, raw: frame.raw(state, ctx, s.class), own: {},
-      mark: laneMark(mark, tick),
+      mark: laneMark(lane, s.wideL, tick),
     });
     own.hazard = hazard.id;
     holdBlock(state, ctx, body, own, stop, hazard.endAt);
@@ -774,7 +853,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const { lane: first, stop } = locked(state, ctx, fight, whole, c.wideL);
     const { lane: second, stop: secondStop } = locked(state, ctx, fight, laneFor(state, ctx, fight, body, 'cross', 2, aim + c.turn), c.wideL);
     const tellS = tellSeconds(ctx.data, own, c.tellS);
-    const mark = laneShape(first, c.wideL, stop >= 0);
+    const mark = laneShape(first, c.wideL);
     // The way-out check of the first lane (LR29; l.144): none in reach, and the plain attack is played.
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return startDrop(state, ctx, fight, body);
     own.aim = aim;
@@ -792,17 +871,17 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const endAt = liveAt + diveTicks(ctx, kit, first);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark, liveAt, endAt, once: false, raw, own: {},
-      mark: laneMark(mark, tick),
+      mark: laneMark(first, c.wideL, tick),
     });
     // The timeline of l.468: "second tell from the end of the first dive for 1.2 s; second dive at most 1.2 s".
     const secondLiveAt = endAt + ctx.ticks(tellS);
     // The second lane is "an outline that cannot hurt yet" (l.465) until its fill starts at the first dive's
     // end: the contract's printed footprint says so (`mark.preview`, H7), and its tell begins then (`tellAt`).
-    const secondShape = laneShape(second, c.wideL, secondStop >= 0);
+    const secondShape = laneShape(second, c.wideL);
     const preview = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: secondShape,
       liveAt: secondLiveAt, endAt: secondLiveAt + diveTicks(ctx, kit, second), once: false, raw, own: { mark_state: 'preview' },
-      tellAt: endAt, mark: { ...laneMark(secondShape, tick), preview: true },
+      tellAt: endAt, mark: { ...laneMark(second, c.wideL, tick), preview: true },
     });
     own.hazard = hazard.id;
     own.preview = preview.id;
@@ -924,7 +1003,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   function perch(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
     const own = skylordOwn(fight);
-    let at = onLane(own.lane, kit.insideL, own.lane.length);
+    let at = onLane(own.lane, kit.insideL, perchAlong(own.lane, kit.insideL, state.field.bounds ?? null));
     let openS = kit.perchS;
     // A lane the land's signature cut at a fallen block: the dive ended against the block, and the signature
     // says what takes the perch's place. The block is off the floor.
@@ -985,10 +1064,10 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const tick = state.clock.tick;
     const hazard = state.hazards.find((h) => h.id === roll.hazard);
     if (tick >= roll.until || !hazard || hazard.phase === 'spent') return haltRoll(state, ctx, fight, body);
-    const was = rollPlace(roll, tick - 1);
-    const is = rollPlace(roll, tick);
     const wide = kitFor(state, ctx).drop.roll?.wideL ?? 0;
-    hazard.shape = { kind: 'capsule', x0: was.x, y0: was.y, x1: is.x, y1: is.y, r: wide / 2 };
+    // What hurts is the drum over the way it rolled in this tick, and nothing of it behind its lane's start
+    // or beyond its end (BUILD-36; the STAND-IN of role.ts, flownPart).
+    hazard.shape = flownPart(rollLine(roll), wide, rollAlong(roll, tick - 1), rollAlong(roll, tick));
   }
 
   /** The drum halts where it is on this tick, the kit's block from here; the lane of a block that has not landed is taken off. */
@@ -1050,19 +1129,14 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             roll.from = tick;
             roll.until = told.endAt;
             told.phase = 'live';
-            told.shape = { kind: 'circle', x: roll.x0, y: roll.y0, r: (kit.drop.roll?.wideL ?? 0) / 2 };
+            told.shape = flownPart(rollLine(roll), kit.drop.roll?.wideL ?? 0, 0, 0);
           } else {
             haltRoll(state, ctx, fight, body);
             lieBlock(state, ctx, fight, body, mark);
           }
           return flightNow(state, ctx, fight, body);
         }
-        if (own.attack === 'call') {
-          own.phase = 'recovery';
-          own.from = tick;
-          own.until = tick + ctx.ticks(kit.call.recoveryS);
-          return;
-        }
+        if (own.attack === 'call') return liftNow(state, ctx, fight, body);
         if (own.attack === 'cross' && own.dive === 1 && own.stop >= 0) {
           // PICK (the land card of the Keep l.126 "A block can stop either dive of the cross" names no fate of
           // the second lane when the first dive ends against a block): the second lane is cancelled, as when
@@ -1085,7 +1159,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             own.hazard = second.id;
             own.dive = 2;
             // It banks out of the view at the end of the first lane; its shadow slides to the second's start.
-            const at = onLane(own.lane, kit.insideL, own.lane.length);
+            // Where the dive left it (the perch's place: no step in one tick).
+            const at = onLane(own.lane, kit.insideL, perchAlong(own.lane, kit.insideL, state.field.bounds ?? null));
             body.pos.x = at.x;
             body.pos.y = at.y;
             own.lane = own.second;
@@ -1159,11 +1234,12 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
         if (own.attack === 'swoop' || own.attack === 'cross') {
           // The dive: the front of what hurts runs the lane from wall to wall at the fixed pace; the body is
-          // the middle of it, and never nearer a wall than its perch.
+          // the middle of it, and never nearer a wall than its perch: the ring's wall, or a wall of the map
+          // (perchAlong), so that it lands where it is and nothing steps.
           const front = own.lane.length * share;
           const wide = own.attack === 'swoop' ? kit.swoop.wideL : kit.cross.wideL;
           if (hazard) hazard.shape = leadingBand(own.lane, wide, kit.swoop.leadingL, front);
-          const at = onLane(own.lane, kit.insideL, front - kit.swoop.leadingL / 2);
+          const at = onLane(own.lane, kit.insideL, Math.min(front - kit.swoop.leadingL / 2, perchAlong(own.lane, kit.insideL, state.field.bounds ?? null)));
           body.pos.x = at.x;
           body.pos.y = at.y;
         } else if (own.attack === 'call') {
@@ -1323,5 +1399,5 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       }
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
     },
-  }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' });
+  }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' }, { recovery: 'call' });
 }

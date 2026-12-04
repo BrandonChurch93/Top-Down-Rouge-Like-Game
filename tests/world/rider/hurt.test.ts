@@ -61,12 +61,12 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
   });
 
   it('holds one steady width for the whole safety and is thrown by reduce_motion_rider_hit_jolt_L only while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
-    const bit = (FLAG as { reduceMotion?: number }).reduceMotion;
+    const bit = FLAG.reduceMotion;
     const { model, state } = begin();
     model.setReduceMotion(true);
     step(model, state);
     let item = step(model, state, true);
-    if (bit === undefined || (item.flags & bit) === 0) ctx.skip();
+    if ((item.flags & bit) === 0) ctx.skip();
     const at = state.clock.tick, end = item.endAt ?? at + safety;
     const widths = new Set<number>();
     for (let now = at; now < end; now++) {

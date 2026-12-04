@@ -97,7 +97,7 @@ async function open(name) {
   await page.goto(base + PAGE);
   await page.waitForFunction(() => Boolean(window.effectsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the effects page did not start: ${errors.join(' | ') || 'no error was given'}`); });
   if (replay) {
-    const refused = await page.evaluate(([f]) => { try { window.effectsDev.startReplay(f); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay]);
+    const refused = await page.evaluate(([f, asp]) => { try { window.effectsDev.startReplay(f, asp ?? undefined); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay, field ? field.width / field.height : null]);
     if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
   } else {
     await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
@@ -413,6 +413,48 @@ try {
       await w.context.close();
     }
   }
+  // --ground 300,11700,30: a MEASURE (BUILD-33 11 (b)): the greatest opacity the knight's ground shapes lay together on
+  // one place of the floor, at every `step` ticks of the ride, by window (dev.ts, groundSum); the four pictures of the
+  // strongest tick and the ride's samples go into <out>/
+  if (typeof a.ground === 'string') {
+    const [from, to, step] = a.ground.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const samples = [];
+      let ended = null;
+      for (let t = from; t <= to; t += step) {
+        const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
+        if (got.end !== 'reached') { ended = { tick: got.tick, end: got.end }; break; }
+        const sum = await w.page.evaluate(() => window.effectsDev.groundSum());
+        if (Object.keys(sum.listed).length) samples.push({ ...sum, bodies: got.enemies });
+      }
+      const best = [...samples].sort((x, y) => y.mean - x.mean || x.tick - y.tick);
+      const shapes = await w.page.evaluate(() => window.effectsDev.shapes());
+      writeFileSync(`${OUT}/ground-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, want, replay: typeof a.replay === 'string' ? a.replay : null, from, to, step, ended, build: shapes.build, mutation: shapes.mutation, sampled: samples.length, best: best.slice(0, 12), samples: samples.map((s) => [s.tick, Math.round(s.mean * 1000) / 1000, Math.round(s.most * 1000) / 1000, s.over, s.listed]) }));
+      const b = best[0];
+      console.log(`effects still: ${name}: ground: ${samples.length} samples with a ground shape listed${ended ? `, the ride ended at tick ${ended.tick} (${ended.end})` : ''}; the greatest: ${b ? `tick ${b.tick}: ${b.mean.toFixed(3)} by the mean of the channels at pixel ${b.meanAt.join(',')} (the strongest channel ${b.most.toFixed(3)} at ${b.mostAt.join(',')}), the cap ${b.cap}, ${b.over} of ${b.floor} floor pixels over the cap, listed ${JSON.stringify(b.listed)}, the knight at ${b.rider.join(',')}, ${b.pxPerL.toFixed(2)} px a L` : 'none'}`);
+      await w.context.close();
+    }
+  }
+  // --four 6420: the four pictures of the measure at that tick (white and black floor, with the ground shapes and
+  // without), the level as it is played, and the measure itself, by window: <out>/four-<window>-t<tick>-<which>.png
+  if (typeof a.four === 'string') {
+    const at = Number(a.four);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [at]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${at} was not reached (${got.end})`); await w.context.close(); continue; }
+      const sum = await w.page.evaluate(() => window.effectsDev.groundSum());
+      const urls = await w.page.evaluate(() => { const four = window.effectsDev.groundFour(); window.effectsDev.show(0); return [...four, window.effectsDev.png(0)]; });
+      const which = ['white-with', 'black-with', 'white-without', 'black-without', 'level'];
+      urls.forEach((u, i) => writeFileSync(`${OUT}/four-${name}-t${at}-${which[i]}.png`, Buffer.from(u.split(',')[1], 'base64')));
+      writeFileSync(`${OUT}/four-${name}-t${at}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, ...sum, bodies: got.enemies }, null, 1));
+      console.log(`effects still: ${name}: four: tick ${sum.tick}: ${sum.mean.toFixed(3)} by the mean of the channels at pixel ${sum.meanAt.join(',')} (the strongest channel ${sum.most.toFixed(3)} at ${sum.mostAt.join(',')}), the cap ${sum.cap}, ${sum.over} of ${sum.floor} floor pixels over the cap, listed ${JSON.stringify(sum.listed)}, the knight at ${sum.rider.join(',')}, ${sum.pxPerL.toFixed(2)} px a L`);
+      await w.context.close();
+    }
+  }
   if (tick > 0) {
     for (const name of names) {
       const w = await open(name);
@@ -424,6 +466,12 @@ try {
       const smites = typeof a.smites === 'string' ? a.smites : null;
       if (smites) await w.page.evaluate(([m]) => window.effectsDev.smites(m), [smites]);
       if (ringAs) await w.page.evaluate(([l, o]) => window.effectsDev.ringAs(l, o), ringAs);
+      // --reviveas level: a stand-in ride: the scene is handed a `revived` event in the place of each `levelEarned` (dev.ts, reviveAtLevel): said in the still's facts
+      const reviveAs = a.reviveas === 'level';
+      if (reviveAs) await w.page.evaluate(() => window.effectsDev.reviveAtLevel(true));
+      // --reduce: every ring painted as under Reduce Motion (dev.ts, reduceRings): said in the still's facts
+      const reduce = a.reduce === true || a.reduce === 'true';
+      if (reduce) await w.page.evaluate(() => window.effectsDev.reduceRings(true));
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
@@ -432,9 +480,9 @@ try {
       const stunned = stun > 0 ? { ids: await w.page.evaluate(([n]) => window.effectsDev.stunHere(n), [stun]), by: 'the dev page, in a copy of the state: not of a ride' } : null;
       const bodies = await w.page.evaluate(() => window.effectsDev.bodies());
       for (const mode of ['painted', 'standin']) {
-        const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
+        const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider') }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
@@ -456,9 +504,9 @@ try {
             : { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
         }
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
-        const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });
+        const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider') }; });
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, want, ...(smites ? { smites: { mode: smites, by: 'the dev page: main\'s scene lists no look smite yet' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       if (clipS > 0 && name === 'wide') {

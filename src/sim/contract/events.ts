@@ -155,6 +155,13 @@ export type SimEventBody =
    * 'helpersCalled', 'helperReleased', 'helpersMoved', 'propsRise', 'propsSink', 'bodySinks', 'bodyRises',
    * 'pivot'; the lords of lands 5 to 8 'rimWarned', 'rimRises', 'figuresAppear', 'figureVanishes',
    * 'figuresFold', 'lordSteps', 'handover'; a lord's march 'step', on each weight transfer (the asks' rev 19).
+   * The Skylord 'cloudGone', of his land 7 signature (src/sim/boss/skylord-la7.ts, not built on Dec 3, 2026;
+   * its owner's name of 2:10 PM MT, the lead's yes of 2:00 PM MT). The Breaker (src/sim/boss/beats.ts,
+   * `sayMoment`; its owner's list of Dec 3, 2026, 2:33 PM MT): the moment is the id of its cue in the plan's
+   * sound list, sent only where the data's sound triggers pair it with that body: 'B016', 'B017', 'B083',
+   * 'B166', 'B241', 'B251', 'B252', 'B285', 'B358', 'B359', 'B440', 'B454', 'B507', 'B553', 'B566', 'B633',
+   * 'B650', 'B666'. The same owner names one attackBeat beside them by the data's key (body, attack, beat):
+   * `enemy_la7_briar_boggart|Standing Stone|tell`.
    * A string, since the list grows with each card (the mapper's pick).
    */
   | { type: 'bossBeat'; id: number; body: DataId; moment: string }

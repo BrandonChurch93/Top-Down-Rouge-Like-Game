@@ -3,8 +3,14 @@
 // the wave clock changes; the cards' double opens it as an overlay of three fallback cards and closes it on a
 // pick given at or after the hand's input guard (card_input_delay_s, read from the data). No rule of the game
 // is built here and nothing ships it: it gives the proofs a hand to press.
-import { stubCards, stubDirector, stubModules } from '../../../src/sim/contract/index';
-import type { CardsModule, DirectorModule, HandCard, Modules } from '../../../src/sim/contract/index';
+//
+// With `chests` asked for (the proofs of a chest's reveal), a third double: the director drops a chest under
+// the camera's centre each time the minute changes and marks it touched, and the chests' double opens it at
+// its summary with one place of no gold and closes it on a Collect given at or after its input guard. A chest
+// opens before the hand of the same minute (the loop's order). Not asked for, the fake's rules open no chest,
+// as before.
+import { stubCards, stubChests, stubDirector, stubModules } from '../../../src/sim/contract/index';
+import type { CardsModule, ChestsModule, DirectorModule, HandCard, Modules } from '../../../src/sim/contract/index';
 
 /** How many cards the double's hand shows: the count of fallback kinds it deals, twice the first. */
 const FALLBACKS: HandCard['kind'][] = ['heal', 'gold', 'heal'];
@@ -40,7 +46,40 @@ const cards: CardsModule = {
   },
 };
 
-/** The registry of the fake game. A new object each call. */
-export function buildModules(): Modules {
-  return { ...stubModules(), director, cards };
+const chests: ChestsModule = {
+  ...stubChests,
+  open(state, ctx, chestId) {
+    stubChests.open(state, ctx, chestId);
+    state.run.overlay = {
+      kind: 'chest', chestId, stage: 'summary', count: 1, choices: [], places: [{ kind: 'gold', item: null, rank: 0, gold: 0 }], redraws: 0,
+      inputFrom: state.run.gateTick + ctx.ticks(ctx.data.number('card_input_delay_s')),
+    };
+  },
+  overlayInput(state, _ctx, input) {
+    const open = state.run.overlay;
+    if (open === null || open.kind !== 'chest' || input.type !== 'prompt' || input.prompt !== 'chestCollect' || input.tick < open.inputFrom) return;
+    state.run.overlay = null;
+  },
+};
+
+/** The director's double of a registry with chests: a hand each minute, and a touched chest with it. */
+const chestDirector: DirectorModule = {
+  ...director,
+  spawn(state, ctx) {
+    director.spawn(state, ctx);
+    if (!state.due.minuteChanged) return;
+    const chest = chests.drop(state, ctx, { x: state.view.x, y: state.view.y }, 'elite');
+    chest.touched = true;
+    state.field.touchedChests.push(chest.id);
+  },
+};
+
+/** The registry of the fake game. A new object each call. `chests`: with the chest of each minute. */
+export function buildModules(options: { chests?: boolean } = {}): Modules {
+  return options.chests ? { ...stubModules(), director: chestDirector, cards, chests } : { ...stubModules(), director, cards };
+}
+
+/** The registry with the chest of each minute, for a caller that takes a function of no argument. */
+export function buildChestModules(): Modules {
+  return buildModules({ chests: true });
 }

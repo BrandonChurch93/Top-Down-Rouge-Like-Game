@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { restSite } from '../../../../src/sim/enemies/landrule';
 import { half, makeEliteBed, NEVER, prove, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
@@ -242,6 +243,36 @@ describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () 
     const laid = second(rest, early());
     expect(laid.length).toBe(n('poolCap'));
     expect(laid[0]!.x).toBeCloseTo(stop().x);
+  });
+
+  // l.177: each pool is laid "obeying `LandRule.SiteRest` 1.50 s, no overlap"; ENEMIES-behaviours.md l.523:
+  // "any intersection of shapes counts as the same site". The rest here is the module's own mark of a land
+  // rule's site (../landrule.ts, restSite), as a regular's or an elite's rule leaves it.
+  it('a rule\'s site at rest that meets the stop\'s footprint beside its centre holds no pool there: the first spot of the wake clear of it takes the pool; the rest over, the stop takes it', () => {
+    const r = half(n('poolDiameter_L'));
+    const rule = makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch?.rule)!.patch!.of;
+    // A site of the pool's own size beside the stop, across the lane: its centre outside the pool's ring, the two footprints meeting.
+    const site: Hazard['shape'] = { kind: 'circle', x: stop().x, y: r + half(r), r };
+    const off = (p: Vec): number => Math.hypot(p.x - site.x, p.y - site.y);
+    expect(off(stop())).toBeGreaterThan(r);
+    expect(off(stop())).toBeLessThan(r + r);
+    const free = trail().find((p) => off(p) > r + r)!;
+    const laid = (over: boolean): Vec[] => {
+      const bed = bedAt(early());
+      const tick = bed.state.clock.tick;
+      const span = bed.ctx.ticks(n('tell_s')) + bed.ctx.ticks(n('strike_s')) + bed.ctx.ticks(n('poolTell_s')) + bed.ctx.ticks(n('poolLive_s'));
+      const mark = restSite(bed.state, bed.ctx, { id: NEVER }, rule, undefined, site, tick + span, NEVER);
+      expect(mark.own['rest']).toBe(true);
+      if (over) { mark.liveAt = tick; mark.endAt = tick; }
+      return play(bed).map((s) => { if (s.shape.kind !== 'circle') throw new Error('a pool is a circle'); return { x: s.shape.x, y: s.shape.y }; });
+    };
+    const resting = laid(false);
+    expect(resting.length).toBe(n('poolCap'));
+    expect(resting[0]!.x).toBeCloseTo(free.x);
+    expect(resting[0]!.x).toBeLessThan(stop().x);
+    const rested = laid(true);
+    expect(rested.length).toBe(n('poolCap'));
+    expect(rested[0]!.x).toBeCloseTo(stop().x);
   });
 
   it('the cap counts the pools that are pending or live: a Stampede that ends while one is live elsewhere leaves none', () => {

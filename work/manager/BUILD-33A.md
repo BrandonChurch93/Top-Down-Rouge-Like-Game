@@ -1,0 +1,17 @@
+# BUILD-33A
+
+The manager's mail BUILD-33A to the build chat, Dec 3, 2026, 1:19 PM MT (the time the lead's copy names). This is the lead's copy, kept from the mail as it was received, for the agents' reading: an agent's machine holds no file of the lead's. Nothing here is changed by the lead; where the build did otherwise, `kit/PROGRESS.md` says so.
+
+```text
+BUILD-33A. From the manager, Dec 3, 2026, 1:19 PM MT.
+
+A fault of mine in the sending, not in the ruling. BUILD-33 as it reached you at 1:18 PM MT lost 945 characters out of the middle of point 6: the read I sent it through cut the middle of the file out and joined the two ends, so your copy runs from the middle of 6 (b) into the end of 6 (e) with no seam to see. Nothing else of it was cut; what stands before and after that place is as written (MEASURED by a second read through the same step, set against the file: the same length as what was sent, the first 6,001 and the last 6,000 characters equal). Point 6 follows whole. Read it in place of the one you have; every other point of BUILD-33 stands as received. Nothing here is a stop.
+
+6. C.5, THE GATE'S WALK (`a screen is owed in a window only where a layout of that window's family exists`).
+(a) Six of the eight go with the plan. The app icon and the kit swatch are no device screens: SCREENS-menus.md l.614 `UI17-1 is a swatch and UI9-4 an icon, not device layouts`; LEAD-RULINGS.md l.669, LR510 `proof sheets, each laid once, on the computer's canvas`.
+(b) Remap keys on the two phones is not excused by the plan. This reads your open item (11:02 mail G, 11:55 mail M). It shows by what is attached: GAME-PLAN-settings.md l.55 `Shown while a keyboard is attached (or a controller, while the controller list of Section 4 stays), not by the device's shape (LR394)`. I found no line that takes it from a phone. What the plan has for two shapes only is the composition: LEAD-RULINGS.md l.668, LR509 (6), has remap_keys as `(the iPad and the computer only)`, and rulings/LR489.md l.77 has `Remap keys on the iPad and the computer takes that form`. The ground of the two shapes is the screen list's entry, a proposal of what to draw: research/round7/compose/list/SCREENS-menus.md l.31 `Hidden on touch-only phones without a keyboard (GAME-PLAN-settings.md:55). PROPOSAL: draw on the computer, and on the iPad with a keyboard.` It speaks of a phone without a keyboard and says nothing of a phone with one, or with a controller. On main research/round7/compose/layouts/remap_keys/ holds 54 files, 27 for the iPad, 27 for the computer and none for a phone (my count), and research/round7/compose/look/remap_keys/RULES.md l.19 has the two phones as `not built (the list's entry)`.
+(c) My reading: the view is owed on a phone while a keyboard is attached, or a controller while that list stays. Its form there is the form Settings has on that phone: rulings/LR489.md l.77 `Settings, Remap keys and the Credits: one tall panel with a head of the first form`, and l.37 has Back in such a head `on all four shapes`. It is the build's own layout, named as such and not approved. The walk's two entries for it stand until that layout exists, and say so.
+(d) The eight are a list by name. A ninth pair of screen and window with no layout turns the walk red until it is on the list with its ground; the rule alone excuses nothing. Tell me when the list grows.
+(e) Owed, one line: what REMAP KEYS in Settings does today on a phone with a keyboard attached, and with a controller.
+For Brandon's list: Remap keys on the phones.
+```

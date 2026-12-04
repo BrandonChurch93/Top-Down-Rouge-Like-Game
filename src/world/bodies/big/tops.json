@@ -1,0 +1,41 @@
+{
+ "note": "MADE BY src/world/bodies/big/tops.mjs from every frame of assets-src/<part>/. Never edit by hand. In L above the ground point and to a side of it, the frames as painted: src/world/bodies/big/top.ts adds the stretch and the lean of the code.",
+ "parts": {
+  "body-la1-giant-boar-raider": {
+   "look": "enemy_la1_giant_boar_raider",
+   "form": "giant",
+   "frames": 99,
+   "topPx": 624,
+   "topFrame": "edge-hook-tell-3",
+   "sidePx": 356,
+   "sideFrame": "edge-entry-1",
+   "topL": 2.385124,
+   "sideL": 1.360744,
+   "framesSha256": "8883678ec1d5561c48079a394bf16957cc30fe5c3ef05ae9cd82ecbaef65c321"
+  },
+  "body-la1-siege-breaker-ogre": {
+   "look": "enemy_la1_siege_breaker_ogre",
+   "form": "boss",
+   "frames": 159,
+   "topPx": 845,
+   "topFrame": "edge-smash-tell-3",
+   "sidePx": 326,
+   "sideFrame": "edge-charge-strike-5",
+   "topL": 3.053223,
+   "sideL": 1.17793,
+   "framesSha256": "93bd1b57a5f7a75cd031208dd3463b5326d484f9c04f553c252744efadf4e74b"
+  },
+  "body-la1-ironclad-captain": {
+   "look": "enemy_la1_ironclad_captain",
+   "form": "namedElite",
+   "frames": 168,
+   "topPx": 514,
+   "topFrame": "rim-rally-strike-3",
+   "sidePx": 233,
+   "sideFrame": "rim-cleave-strike-2",
+   "topL": 1.855348,
+   "sideL": 0.841043,
+   "framesSha256": "ae2e0ee75ec15234bfae4b37c3d7bd1d86099f5c54b884a64b6f13f901cf528c"
+  }
+ }
+}

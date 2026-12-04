@@ -34,6 +34,13 @@ interface Index {
 }
 interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]>; ground?: Record<string, number> }
 
+/**
+ * The time the test of the sheets may take: it reads and hashes every sheet of a part (tens of megabytes), which
+ * on a loaded machine came close to the runner's own limit (the bodies' painter's word, Dec 3, 2026, 2:12 PM MT).
+ * A time of the test runner, no number of the game.
+ */
+const SHEETS_MS = 120_000;
+
 for (const B of BODIES) {
   const PART = `assets-src/${B.part}`;
   const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
@@ -65,7 +72,7 @@ for (const B of BODIES) {
         expect(sha, `${name} of ${key.sheet}`).toBe(key.sheetSha256);
       }
       expect([...seen.keys()].sort()).toEqual(Object.keys(spec.sheets).map((s) => `original/${s}`).sort());
-    });
+    }, SHEETS_MS);
 
     it('names its keys clip by clip from 1, every one a key of the index', () => {
       const set = part.looks[0]!.sets;

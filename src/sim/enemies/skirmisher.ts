@@ -10,7 +10,7 @@
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, firstHit, solidsOf } from '../contract/index';
-import type { AnyShape, Barrier, Ctx, Enemy, Hazard, JsonObject, Solid, State, Vec } from '../contract/index';
+import type { AnyShape, Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Solid, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { BILE_RULE, noteSnagShot, restSite, ruleCap, ruleInPlay, siteFree } from './landrule';
@@ -26,6 +26,8 @@ const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
 const SHOT = 'skirmisher.shot';
 /** The key of a shot that a wall or a standing ridge ended: it hurts on the tick of its last step and flies no more. */
 const STOPPED = 'stopped';
+/** The key of a spent shot for the word of its end (shotsNoted, shotsOver): whose step spent it; 'cast' when it went with its cast's one hit. */
+const END = 'end';
 /** The words a Toad's pool carries in Hazard.own.hand: its reservation until the glob stops, the ring after. */
 const RESERVE = 'skirmisher.reserve';
 const POOL = 'skirmisher.pool';
@@ -234,7 +236,9 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
       // "Shooter death does not cancel a warned released glob" (l.269).
-      own: { hand: SHOT, vx: dir.x * step, vy: dir.y * step, group: -1, rays: dirs.length, stays: toad },
+      // `by` and `rises` are for the word of its end: its shooter's body (a glob may outlive its Toad) and
+      // the rises of the run at its release (a rise clears the shots in flight).
+      own: { hand: SHOT, vx: dir.x * step, vy: dir.y * step, group: -1, rays: dirs.length, stays: toad, by: e.body, rises: state.stats.rises },
     });
     if (group < 0) {
       group = h.id;
@@ -310,6 +314,50 @@ export function shotsEnded(state: State, ctx: Ctx, host: Host): void {
   }
 }
 
+/**
+ * A shot that was cancelled and did not end: one a rise of the rider cleared ("Every enemy shot in flight
+ * and every tell or mark is cleared", the rider's rise), and one that went with its shooter (every shot but
+ * a Toad's glob, l.269: "Shooter death does not cancel a warned released glob").
+ */
+function cancelled(state: State, h: Hazard): boolean {
+  if (h.own['rises'] !== state.stats.rises) return true;
+  return h.own['stays'] !== true && !state.enemies.some((o) => o.id === h.ownerId && !o.gone);
+}
+
+/**
+ * The word of a shot's end (the contract's event `hazardEnded`, V2 and V7: "a hazard is over: a shot ended,
+ * hit or missed"; SOUND.md l.453, E066, "A shot stops on the ground or a wall": "A bolt, javelin, glob or
+ * bolt of light that missed ends at a wall or at its longest reach"). Whose step spent a shot says how it
+ * ended, so the module's move notes it twice (shotsNoted): before anything of the move, a shot found spent
+ * was spent by a step that is not this module's; at the move's end, one spent since was ended by the move:
+ * at a wall or a standing ridge, at its reach, or with its cast.
+ */
+export function shotsNoted(state: State, by: 'other' | 'move'): void {
+  for (const h of state.hazards) if (h.own['hand'] === SHOT && h.phase === 'spent' && h.own[END] === undefined) h.own[END] = by;
+}
+
+/**
+ * The word itself, at the clean-up, before the spent leave the list: each ray says its own end, once, in
+ * its shooter's name (a glob that outlived its Toad in the dead Toad's). A shot the move ended at a wall or
+ * at its reach missed (E066). A shot a step that is not this module's spent, in the tick after the move
+ * (the rider's takeHits) or before it, landed on him: a hit.
+ * PICK (the contract's `hazardEnded` names every hazard of the enemies; src/sound/signals.ts l.288 keys a
+ * miss by the body alone, and SOUND.md l.453 names the shots alone): the shots of this hand say it and no
+ * other hazard does, so that a Toad's pool that ends sounds no shot stopping.
+ * PICK (ENEMIES-behaviours.md l.257, "The fan deals one Hit maximum to the rider, not one per ray", names no
+ * word for the rays that go with the one that landed): each says a hit, the cast's, and none sounds a
+ * shot stopping on the ground.
+ * PICK (ENEMIES-lords.md l.26, "Clear existing hostile shots and damaging ground", names no word for a glob
+ * the lord's entrance cleared after its Toad was gone): it reads as a step that is not this module's, and
+ * so as a hit.
+ */
+export function shotsOver(state: State, ctx: Ctx): void {
+  for (const h of state.hazards) {
+    if (h.own['hand'] !== SHOT || h.phase !== 'spent' || cancelled(state, h)) continue;
+    ctx.emit({ type: 'hazardEnded', attack: h.attack, hit: h.own[END] !== 'move', id: h.ownerId, body: h.own['by'] as DataId });
+  }
+}
+
 export const skirmisher: Hand = {
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
   planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
@@ -347,6 +395,7 @@ export const skirmisher: Hand = {
       // the list, and the rays that flew with it go with it.
       if ((left.get(h.own['group'] as number) ?? 0) < (h.own['rays'] as number)) {
         h.phase = 'spent';
+        h.own[END] = 'cast';
         continue;
       }
       const { x1, y1, r } = h.shape;

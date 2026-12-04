@@ -7,6 +7,10 @@
 // pass 4 (the lead's order of Dec 3, 2026, 5:07 AM MT: "the slabs toward LA1's flat tan squares in loose
 // grids ... the wear's cover toward LA1's 0.34 at its cost") the field is laid toward LA1's own thickness and
 // no longer thinner than it; `graphics_quality` thins it (KEEP below). No row of src/data holds these values.
+// Floor pass 5 (the lead's word of Dec 3, 2026, 1:58 PM MT: "the floor's paving and worn earth beside LA1 by
+// layout and look.ts first, with no new take"): the wear roams and lies thicker, the paving lies loosely and
+// never one group on another; what was MEASURED for it stands at each pick below and in
+// assets-src/floor-la1/RECIPE.md (floor pass 5), read by assets-src/floor-la1/look_measure.py.
 
 /** One kind of decal: the frames it draws from and how it lies. */
 export interface DecalKind {
@@ -39,17 +43,35 @@ export interface DecalKind {
   readonly stretchShare?: number;
   /** What `share` is multiplied by in the other squares. */
   readonly thin?: number;
+  /**
+   * True: its centre lies anywhere in its cell, whatever its size. For a kind that may lie over its neighbours
+   * (the wear, which crosses and joins): without it a picture larger than its cell lies mid cell, and a kind of
+   * such pictures stands on the cells' own even grid.
+   */
+  readonly roam?: boolean;
+  /**
+   * The clear ground, in L, between two of this kind, box to box: of two that would lie nearer, only one lies
+   * (layout.ts). With `roam` it lets a kind of large pictures lie loosely and never one on another.
+   */
+  readonly apartL?: number;
+  /**
+   * With `apartL`: the share of the cells that try for one, at `graphics_quality` high. `share` stays what the
+   * field holds after the ones too near have gone (MEASURED by tests/world/floors/floor.test.ts on a field of
+   * 40 tiles a side).
+   */
+  readonly tries?: number;
 }
 
 /**
- * How solid the wear lies on the grass at its middle. PICK of the floors' builder, by eye beside the approved
- * LA1 at one size and MEASURED on it (assets-src/floor-la1/RECIPE.md, FLOOR 4, the wear): a third of LA1's
- * ground is worn by the pixel, but thinly: grass shows through nearly all of it. The tool's worn ground
- * (floor_earth_t7) is (205, 151, 78) and the base's grass about (133, 125, 42); at 0.52 the base's own blades
- * show through the whole of a path, and the worn pixels of the floor come to (171, 139, 65) where LA1's are
- * (177, 141, 69). Before pass 4: 0.72, which read as bare earth once the wear covered a third of the field.
+ * How solid the wear lies on the grass at its cores. PICK of the floors' builder, by eye beside the approved
+ * LA1 at one size and MEASURED on both by assets-src/floor-la1/look_measure.py at the wide window (floor
+ * pass 5). LA1's meadow is 0.344 earth by the pixel, 0.110 of it dense (bare cores), and its dense earth is
+ * (176, 137, 69). Pass 4 (0.52, a thin wash of the take's yellow tan in broad even sheets) read 0.334 to 0.367
+ * earth, 0.213 to 0.235 dense, its dense earth (168, 138, 60). Now the wear's own alpha breaks it into small
+ * places with grass standing in them (assets-src/floor-la1/make.py, WEAR_LOOK), its colour is browner, and
+ * at 0.7 the floor reads 0.299 to 0.329 earth, 0.127 to 0.145 dense, its dense earth (173, 135, 64).
  */
-const WEAR_ALPHA = 0.52;
+const WEAR_ALPHA = 0.7;
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
@@ -58,10 +80,20 @@ const WEAR_ALPHA = 0.52;
  * seen from the front corner and steeply from above as LA1's, with a thin side face on their two lower
  * edges, and a turn would put that face on an upper edge. A kind's cells are its own (a salt of the hash),
  * so the kinds do not line up.
+ * Floor pass 5. The wear `roam`s: its paths are longer than a cell, so each lay mid cell and the field of
+ * them stood on the cells' even grid (MEASURED in tests/world/floors/layouts.json of pass 4: every path's
+ * middle at a whole cell and a half); its cell is 4 L, from 4.5, and its share 0.9, from 0.8, for LA1's cover.
+ * The paving lies loosely: a group's middle anywhere in its cell (`roam`), of two groups nearer than `apartL`
+ * only one lies, and every cell of a thick stretch tries for one (`tries`); `share` is what then lies
+ * (MEASURED: 0.605 of the cells, which is 0.77 times the stretches' 0.65 + 0.35 x 0.4). Before, a group nearly
+ * filled its cell of 2.3 L and the groups stood in rows and columns. The cell is 2.8 L so that the widest
+ * group (2.46 L) and `apartL` fit in one: then a cell's eight neighbours are all that can lie too near.
+ * The two long strips of slabs (paving_b, paving_c) are each one frame of ten, the four blocks two of ten:
+ * LA1's groups are blocks; a strip seen often reads as one stamp.
  */
 export const DECALS: readonly DecalKind[] = [
-  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.5, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.95, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 6.9, stretchShare: 0.5, thin: 0.3 },
+  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4, share: 0.9, turns: 'any', alpha: WEAR_ALPHA, roam: true },
+  { name: 'paving', frames: ['paving_a', 'paving_d', 'paving_e', 'paving_f', 'paving_b', 'paving_e', 'paving_d', 'paving_f', 'paving_c', 'paving_a'], cellL: 2.8, share: 0.77, tries: 1, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 8.4, stretchShare: 0.65, thin: 0.4, roam: true, apartL: 0.2 },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];

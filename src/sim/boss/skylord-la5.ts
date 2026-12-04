@@ -29,6 +29,7 @@
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { atan2, cos, sin } from '../../core/math';
 import type { BossFight, Json, Shape } from '../contract/index';
+import { sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
@@ -72,7 +73,7 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
 
       /**
        * Sees (l.106), Happens (l.107, undisturbed): the cone in place of S3's ring, the Fliers at its end.
-       * The cone starts at the front edge of her body (ENEMIES-bosses.md l.152, "Origin").
+       * The cone starts at the front edge of her body (ENEMIES-bosses.md l.153, "Origin").
        * PICK (l.106 "forward" names no aim): toward the rider on the beat's first tick, locked, as the
        * kit's S3 turns to him.
        * PICK (l.107 gives the cone no recovery): the kit's own S3 recovery.
@@ -118,6 +119,12 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
         };
       },
 
+      /** "release or travel of Interruptible Frost Breath" (game-plan/sound/cues.tsv, B231): the breath's first tick. */
+      beatTick(state, ctx, _fight, body, now) {
+        if (now.name === FROST_BREATH && now.phase === 'strike' && state.clock.tick === now.from) sayMoment(ctx, body, 'B231');
+        return null;
+      },
+
       /**
        * Happens (l.107), Never (l.109): a blow on her flank or her back in the inhale or the breath cuts it:
        * the role spends the cone, calls no helper, and stands her open `matriarch.breath_interrupt_open_s`.
@@ -135,6 +142,9 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
         const turn = atan2(sin(off), cos(off));
         if ((turn < 0 ? -turn : turn) <= rad(ctx.data.number('matriarch.breath_cone_deg')) / 2) return null;
         own.cut = true;
+        // "the moment the rider's blow on her back or flanks cuts the breath short, at the start of the
+        // 1.8 s stagger" (cues.tsv, B232): the role ends a beat under way on the tick of the answer.
+        sayMoment(ctx, body, 'B232');
         return { openS: ctx.data.number('matriarch.breath_interrupt_open_s'), coins: 0, skip: 0, slowTo: null };
       },
     },

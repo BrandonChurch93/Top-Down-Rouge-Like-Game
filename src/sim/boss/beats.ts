@@ -39,7 +39,7 @@
 // PICK (events.ts l.123 "one event a hazard"; a staying mark that hit and stands on is ended by the boss
 // later): such a mark ends as not hit; `riderHit` names the hazard that landed. To undo: keep the ids of
 // the hazards a `riderHit` named and say `hit` by them.
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, kitCards, soundTriggers } from '../../data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, kitCards, soundEnds, soundTriggers } from '../../data/index';
 import type { AttackBeat, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../contract/index';
 import { placeOf } from './lords/beats';
 
@@ -96,10 +96,15 @@ const BARE: ReadonlySet<string> = /* @__PURE__ */ (() => {
   return out;
 })();
 
-/** The bodies and moments the data's sound triggers pair under `bossBeat`, as the data joins them. */
+/**
+ * The bodies and moments the data pairs under `bossBeat`, as the data joins them: the lines that start a cue
+ * (soundTriggers) and the lines that end a loop (soundEnds: a moment may only end one, as the moth's cloud
+ * that is gone ends its loop, and starts nothing).
+ */
 const MOMENTS: ReadonlySet<string> = /* @__PURE__ */ (() => {
   const out = new Set<string>();
   for (const lines of Object.values(soundTriggers.cues)) for (const l of lines) if (l.trigger === 'bossBeat') out.add(l.key);
+  for (const lines of Object.values(soundEnds.ends)) for (const l of lines) if (l.trigger === 'bossBeat') out.add(l.key);
   return out;
 })();
 

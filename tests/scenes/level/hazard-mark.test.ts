@@ -212,8 +212,8 @@ describe('a hazard\'s printed footprint in the picture', () => {
     expect(keptLane(lane0, box(b.x + R * 10, R * 2 * askew, R * 2 * askew, R)).x0).toBeCloseTo(b.x + R * 10 - R * 2 * askew - R * askew + R);
     // The same box turned end for end is the same box: the same cut.
     expect(keptLane(lane0, box(b.x + R * 10, -R * 2 * askew, -R * 2 * askew, R))).toEqual(keptLane(lane0, box(b.x + R * 10, R * 2 * askew, R * 2 * askew, R)));
-    // A box with no length has no way it lies: its half width is taken whole, as a circle of that radius.
-    expect(keptLane(lane0, box(b.x + R * 10, 0, 0, R))).toEqual(keptLane(lane0, { kind: 'circle', x: b.x + R * 10, y: b.y, r: R }));
+    // A box with no length is its own middle only (box-no-length.test.ts): nothing of its half width is taken.
+    expect(keptLane(lane0, box(b.x + R * 10, 0, 0, R))).toEqual(keptLane(lane0, { kind: 'circle', x: b.x + R * 10, y: b.y, r: 0 }));
     // Past the far end, and behind the start, as a capsule there. The body's circle is read with a box too.
     expect(keptLane(lane0, box(b.x + R * 40, R, 0, R))).toMatchObject({ x0: b.x + R * 21, x1: b.x + R * 21 });
     expect(keptLane(lane0, box(b.x - R * 8, R, 0, R))).toEqual(lane0);
