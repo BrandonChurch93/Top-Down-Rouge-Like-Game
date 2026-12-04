@@ -6,6 +6,9 @@ import { PI, cos, sin } from '../../../src/core/math';
 import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
 import { EVENT_TYPES, hitGuarded, hitOrigin, inGuardArc, makeFixture } from '../../../src/sim/contract/index';
 import type { EnemyHit, HitKind, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** Degrees in a half turn: a unit of angle, not a number of the game. */
 const HALF_TURN_DEG = 180;

@@ -10,6 +10,9 @@ import {
 } from '../../../src/sim/index';
 import type { EnemiesModule, Modules, SimEvent, SimEventBody, State } from '../../../src/sim/index';
 import { BED_SEEDS, BODY_L, bedRun, data, eventFaults, level, start } from './bed';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 type NewName = (typeof CONTRACT_3_EVENTS)[number];
 type BodyOf<K extends NewName> = Extract<SimEventBody, { type: K }>;
