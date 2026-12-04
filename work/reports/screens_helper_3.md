@@ -2,6 +2,57 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE HUD'S 3 PX (O640): THE CAUSE FOUND AND CURED IN THE PAINTER (Dec 3, 2026, 9:10 PM MT)
+
+Code 61e9cb27c (red 7c73467b5 beneath it). FILES: `src/ui/paint.ts` (lent to me), `tests/ui/paint-treatment.test.ts`.
+The section below this one called the cause UNKNOWN; this one replaces that line. G's question 2 of 9:09 PM MT
+(what the proof's tool does in a room taller than the line) is answered here; G2 need not be asked.
+
+THE CAUSE (MEASURED by experiment in the build's own browser, the kit's Vollkorn, the tool's own CSS of a word:
+`.el > .in (flex, align-items) > span`, line-height 1.2; 27 cases of 12 to 34 pt at 1, 2 and 3 px a point, plain
+and layered words; the scratch page is not committed). The compose tool lays its page in POINTS and shows it
+larger (research/round7/compose/compose.py l.1583: the viewport in points, `device_scale_factor` the pixels of
+a point). So the browser lays a line in points, not in pixels, and three things follow that the painter did not do:
+1. the face's rise and fall are WHOLE at the word's size in points (14 pt: 13 and 6; 30 pt: 29 and 13), not the
+   pixel size's (42 px: 40 and 19);
+2. of what the line is taller than rise + fall, half goes over the rise, FLOORED to a whole point;
+3. the baseline is then put on a whole POINT of the layout (so on a row that is a multiple of 3 on a phone).
+   Every one of the 27 cases stands on `round(lineTop + floor((line - (rise + fall)) / 2) + rise) * px a point`.
+And one of the canvas: 4. it draws its own letters on a whole row, a half going DOWN (filled at 60.5 the last
+row of ink is 60, at 60.375 it is 59), where the painter put the canvas by the counted baseline, a row off for
+a word whose own baseline falls on a half (30 px: 27.5).
+A layered word (`.fx`, inline-grid) stands on the same row as a plain one (`.tx`): measured, 5 pairs.
+
+THE CHANGE. `lineBox` takes the face told in points (`FaceLine.unit`, the pixels of a point) and tells the
+baseline by 1 and 2 (`LineBox.base`, `.unit`); `wordPlace` puts the baseline on a whole point (3), then the
+canvas by the row it draws on (4); the painter asks the face at the word's size in points where the item tells
+`unit`, and the pool's label holds the unit. An item with no `unit` is laid as before. Of a word of more lines
+only the first line's baseline is set so; each later line is one canvas pitch on (not a whole point each).
+RED FIRST, one clause one test: 7c73467b5 (1 failed of 24: the box in points); the whole point (expected 216 to
+be 215) and the canvas's row (expected 200 to be 199) were each seen red on the work tree before their line of
+code. `tests/ui/paint-treatment.test.ts` 26 of 26.
+
+MEASURED, stills of a build of the code against the record's proofs (research/round7/compose/gallery):
+- hud wave, the gold `624` (rows of ink, proof / before / after): upright phone 256-284 / 259-287 / 256-284;
+  sideways phone 88-116 / 91-119 / 88-116; iPad 121-151 / 122-152 / 121-151; computer 64-86 / 65-87 / 64-86.
+- words whose letters' stems stand on the proof's rows (best shift 0 of -5..5, by the row sums of the sideways
+  steps of tone, which a plate's rim and a soft shadow do not move), before -> after, same build but for the change:
+  hud wave 2 of 28 -> 28 of 28 (four windows); resume panel computer 15 -> 26 of 26, upright phone 7 -> 30 of
+  32, iPad 8 -> 26 of 29, sideways phone 2 -> 17 of 18. Together 34 of 133 -> 127 of 133.
+- after only (my older stills of these two are of older code, no fair before): level up, hand standard 52 of 53,
+  37 of 42, 35 of 36, 42 of 46; codex bestiary entry 16 of 17, 8 of 9, 8 of 9, 14 of 14.
+LEFT, not looked into (20 of 359 words, each 1 or 2 px but one): the dock doors' words with an icon (-1, -2,
+the same before the change: the measure takes the icon in, likely not the word); `Resume card line 1` 32 pt
+upright phone +1; the menu's `lettering word` iPad -1 (the same before); the bestiary's lore on the two phones
++2 (a word of many lines in a pane); two 12 pt badges, four floating damage numbers and six more by 1 px;
+`LEVEL SELECT helper` iPad +3 (the same before). The clock's
+foot rows by threshold stay 3 to 5 px short of the proof's in all windows (its top agrees; the outline's ramp,
+not the place). A window that is none of the four has no proof: there the rule is kept by arithmetic only.
+STATED, not measured: one more face asked per new word's style (`faceOf` at the size in points), no cost a frame.
+
+QUICK LIST on 61e9cb27c (9:03 to 9:06 PM MT): 151 files, 1,716 passed, 2 skipped, exit 0; tsc clean; build 0
+(3,428 files, 95,382,577 bytes); hostcheck PASS. The whole `npm test` is run after the landed t36 is merged.
+
 ## THE ROWS OF OWED 40 THAT WAIT ON NOTHING: O462, O640, O538, O620 (Dec 3, 2026, 8:43 PM MT)
 
 The lead's order of 8:26 PM MT (OWED 40, agent/phase2-map 9f12556b). O87, O292, O384, O472: one line each, mailed
