@@ -1,5 +1,18 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 11:12 AM MT, Dec 4: HAND-IN for the round after the larger trial: the A7 cure and halt() on main c4e49921, WHOLE RUN green
+
+HAND-IN: agent/signs-b 4414d8c7efbc6aa025c68f62eb802cdc516ae8ea (the measured tree; this report is the commit after it and moves no file of src/ or tests/). It is cd604b83 (the A7 cure 5ac5aebf, the older-build check's line E 51924cc1, halt() cd604b83, each red first) merged with the larger trial's final b5f7fa64, so with main c4e49921194f085fe13acf34129f40f56903ac34, and the report commit of the section below. What each rev is and how it was made red first is in the section below (points 3 and 5).
+
+- WHOLE RUN, MEASURED on 4414d8c7, ALONE on the machine (nothing beside it; no other test, build or browser of mine): 10:38:24 to 11:04:56 AM MT, exit 0, 887 of 887 test files, 13,292 tests passed, 6 expected fail, 52 skipped, 13 todo, 0 failed, 1,584.04 s (log /tmp/whole-S.log, not committed).
+- Beside the lead's own whole run of this main (886 files; 13,259 passed, 6 expected fail, 51 skipped, 13 todo): one file more (tests/app/save/halt.test.ts), 33 tests more passed, ONE MORE SKIPPED. Which test is the one more skipped is UNKNOWN (not looked for); MEASURED by search: no test of tests/app/save or tests/core holds a skip. The 52 stood in each of my whole runs on the old main too.
+- MEASURED on 4414d8c7's tree (as 31279be5, the same src/ and tests/), alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 passed; the 12 controls of halt red (10:35:35 to 10:37:58 AM MT; the counts are in the section below).
+- THE OLDER-BUILD CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:17 to 11:05:31 AM MT: exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN. The older page is main 5a9039bf's save, the build before addendum 021, as before.
+- THE PAGE CHECK, a real browser, MEASURED on 4414d8c7, alone, 11:05:36 to 11:12:12 AM MT: exit 0, ALL PASS, 38 judged lines, 0 FAIL; 9a 0 LATE of 500 takings, 9b 0 LATE of 52; section 10 (halt): the halted page put away wrote nothing and the launch is offered the last good checkpoint; Take over from a halted page 0.01 s.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/ or replays/ differs from main c4e49921; the paths that differ are src/app/save/claim.ts and saves.ts, 10 files of tests/app/save, tests/core/context.test.ts and this report). NOT MEASURED by a replay.
+- NOT RUN on this union: the three controls of the A7 cure and the red revs themselves (measured this morning on their own files, the old main). hidden-page-check NOT RUN. Other browsers than Chromium NOT COVERED (O511).
+- WHAT IT DOES NOT DO, said plainly: no file of src/app/core.ts, game.ts or main.ts is touched, so no page of the game calls halt until the screens' half (the catch, the call, the plate, no step in `away()` and in the `asked` listener) lands on a union with this sha. Until then the fault of the 8:58 AM section stands on the play copy.
+
 ## 10:35 AM MT, Dec 4: THE FINAL FOR THE LARGER TRIAL (b5f7fa64); and, for the round after it, the A7 cure and halt() (BUILD-55), each red first
 
 ### 1. The larger trial's final (the lead's mail of 10:30 AM, point 4)
@@ -16,7 +29,7 @@ FINAL FULL SHA: b5f7fa647b18b561a496043ab2dc8f16ac8cbfdc = a3a4e906 (d769ecfe, t
 
 History above a3a4e906: 2e2ec63e (RED, A7) → 5ac5aebf (A7 cure) → 51924cc1 (older-build check, line E) → 8a0f101f (RED, halt) → 03810b88 (RED, a sixth test) → cd604b83 (halt built) → 31279be5 (cd604b83 merged with b5f7fa64, so with main c4e49921) → this report.
 
-- MEASURED on 31279be5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 tests passed. WHOLE RUN on the union with this main: see the section above this one when it stands; until then NOT RUN, and the rev is not handed in.
+- MEASURED on 31279be5, alone: tsc exit 0; quick list exit 0, 11 of 11 files, 291 tests passed. WHOLE RUN on the union with this main: in the section above this one (green, on 4414d8c7).
 
 ### 3. The A7 cure (ruled YES by the lead, 9:01 AM): a new page that reads beside an older page holding the claim
 
