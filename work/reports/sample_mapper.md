@@ -10,7 +10,7 @@ frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md
 
 On rev 10 (4ceeeeec; origin/main f7c9f80a is in it and had not moved). `src/data/MANIFEST.json` not moved by
 me. One file changed: `tests/sim/enemies/formation.test.ts`. Asked by the enemies' agent at 5:10 PM MT
-(STATED by it: by the manager's BUILD-36 its ENEMIES 25, held and not pushed, lays the Ram's lane as the
+(STATED by it: by the manager's BUILD-36 its ENEMIES 25, held for this mend, lays the Ram's lane as the
 contract's `box`, no longer the capsule inside it, and my test "a Lancer whose axis holds the rider in the
 band and within the sideways bound locks its lane on the axis" goes red there, alone of mine, because its
 reader `laneOf` threw at any shape but a capsule).
@@ -25,7 +25,11 @@ reader `laneOf` threw at any shape but a capsule).
   48 on a throwaway where charger.ts lays the lane by `shapeBox` (my stand-in for ENEMIES 25, not its code);
   1 of 48 red, this test, on the same throwaway with the box's far end bent off the row. The throwaway is
   not on the branch.
-- UNKNOWN: the test on ENEMIES 25 itself (not pushed when I measured); the enemies' agent merges and runs it.
+- MEASURED after the commit of the test (9303c950), 5:13 PM MT, on ENEMIES 25 itself, pushed by then
+  (origin/agent/enemies b18ab5e6): a scratch never pushed, 7bb2f290 (parents 9303c950 and b18ab5e6), merged
+  with no conflict; `npx tsc --noEmit -p .` no line; formation.test.ts, formation.share.test.ts,
+  glamour.test.ts and the enemies' agent's m9.test.ts: 4 files, 135 tests: 135 passed, 0 failed, 0 skipped
+  (formation.test.ts 48 of 48, the lane a box there). Nothing else of that tree was run by me.
 - The whole `npm test`: not run for this rev (a test's reader alone; rev 10's whole run stands for the src).
 - NOT DONE, carried from rev 10 as it stands there. One line of it has an answer coming, STATED by the
   enemies' agent: `LandRule.spent?` in ENEMIES 25 tells a rule of each hazard of its own that leaves; the
