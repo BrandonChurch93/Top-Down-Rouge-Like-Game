@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 66, PUSHED, NOT HANDED IN: Q8's and L1's mails, the fetches of 6:46 to 6:51 AM MT (Dec 4, 2026, 6:56 AM MT)
+
+- THE PUSH: `agent/phase2-map` d2c900c1 (OWED rev 66, written 6:52 AM MT on main 94be93b7, one commit over rev 65's 682e6911; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 65: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 707 open rows of 1,105 ids; 5 new (O1101 to O1105); 0 closed; 5 rows under another wait than in rev 65 (O1041, O1043, O1084, O1087, O1095), none of them under nothing now.
+- BY WAIT (MEASURED, the same script): the lead 263, nothing 197, another owner 139, Brandon 48, not owed 46, CONTRACT 4 8, the data 3, UNKNOWN 3 (O732, O1041, O1078), CONTRACT 3 0.
+- O1041 LEAVES NOT OWED FOR UNKNOWN (an event told though the cap leaves its bodies no room): the lead ruled it not owed at 5:16 AM MT; D2's report now names a point of the lead's of 6:12 AM MT the other way, and `agent/contract-noroom` 8f915d61 builds a word for it by its subject. Neither the lead's mail nor BUILD-47 is a line I hold, so what is owed of D is UNKNOWN to me and the row says so.
+- Q8'S MAIL AND ITS BLOCK KIT 23, read whole (O1089): handed in with the lead's yes as Q8 quotes it, `agent/world-kit` 78b3b5b8, its whole run alone green (MEASURED by Q8). Still owed after it, by Q8: G's carry once the sha is on main (O1095, now on the lead's trial); new O1104, one line for `kit/REQUESTS.md` asked of the lead (MEASURED by me: `git grep stretch` finds no such line there on main); new O1105, the commit of the interface's pack, the sheets' painter's.
+- L1'S MAIL AND ITS REV 29, read whole (O1087): handed in as LORD 29, `agent/lords` 80baa427 (code 9c5424c1), its whole run alone green on a never-pushed union with `trial/tw` (MEASURED by L1). O1043: built, not handed in; its whole run waits on the main the lead names, so the row is on the lead.
+- D2'S BLOCK, read whole (O1084): the elites' play file asks the contract's calls at a gate, red first, on a never-pushed scratch; the pick onto its branch waits on the gates' landing. O681, O683: no stored ride gives the counts, by H as D2 has it. O1092: built red first on `agent/elites` d7343414, by subjects alone.
+- Q3B'S GIANTS MARK, read whole: new O1101 (the kept test of the health mark over the three big bodies; whole run alone green by Q3B; no hand-in named), O1102 (the Captain wears no veteran's ring; Q3B's pick of when), O1103 (the later lands' giants prepared up to the take, by BUILD-48 as Q3B names it).
+- UNKNOWN: what the manager's BUILD-47 to BUILD-49 say (on no branch of origin I read).
+- NOT LINES I HOLD: the lead's orders, words and takings of 6:00, 6:12, 6:17, 6:18, 6:23 and 6:26 AM MT; the owners' hand-in mails.
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 6:56 AM MT). No fetch since 6:51 AM MT.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 65, PUSHED, NOT HANDED IN: D2's mail, the fetches of 6:38 and 6:40 AM MT (Dec 4, 2026, 6:46 AM MT)
 
 - THE PUSH: `agent/phase2-map` 682e6911 (OWED rev 65, written 6:43 AM MT on main 94be93b7, one commit over rev 64's 251c357e; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 64: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
