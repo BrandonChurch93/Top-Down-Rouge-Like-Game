@@ -143,6 +143,15 @@ export interface BombardierSeams extends BeatSeams {
    * blast of its own first (a blast the signature made that the kit's rule is to count for).
    */
   staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; blast?: boolean } | null;
+  /**
+   * Asked on every tick it stands open in a stand (the kit's stun, a signature's stand), where `staggers` is
+   * not asked. An answer with `blast` takes the share of a blast of its own and it stands open to the later
+   * of the stand's own end and the answer's seconds from that tick: a stand is never cut short, and what
+   * followed it follows. An answer without `blast` does nothing there (LA4-scorched-wastes.md l.100: the
+   * husk's burst "takes `bombardier.self_blast_share` and flips [it] ... for `dungroller.overturn_open_s`",
+   * whatever it stood in). A seam of its own, so that a card that answers `staggers` is asked as before.
+   */
+  staggersInStand?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; blast?: boolean } | null;
   /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
   recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { openS: number } | null;
   /**
@@ -1091,6 +1100,18 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
           if (stagger) {
             if (stagger.blast === true) share(fight, body, kitFor(state, ctx));
             bt.stand(state, ctx, fight, body, stagger.openS, null, bt.cut(state, ctx, fight, body), true);
+          }
+        }
+        // In a stand it stands open in, a blast of the signature's may catch it again.
+        if (own.phase === 'beat' && own.inter && own.inter.part === 'stand' && own.inter.shut !== true && fight.open) {
+          const again = seamsFor(state)?.staggersInStand?.(state, ctx, fight, body) ?? null;
+          if (again && again.blast === true) {
+            share(fight, body, kitFor(state, ctx));
+            const until = tick + ctx.ticks(again.openS);
+            if (until > own.until) {
+              own.until = until;
+              setOpen(state, ctx, fight, true, until);
+            }
           }
         }
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
