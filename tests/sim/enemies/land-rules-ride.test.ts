@@ -64,11 +64,14 @@ interface Ride {
   eliteCrestTicks: number;
   orphans: number;
   /**
-   * Ticks an effect of the rule was in play while a ridge that is not the rule's was too (an elite's mark in
-   * its tell or live, or a crest with no mark of the rule). A measure: "caps (`LandRule.<Rule>Cap` counted
-   * across regulars and elites together" (ENEMIES-elites.md l.26); not asserted here (the report, Rev 27).
+   * The ridges in play on a tick, whoever laid them, counted by this file's own eyes and not by the rule's
+   * count: a mark of the rule's hand or an elite's (eliteRidge), told or live, and a crest with no live mark
+   * of its own. `across` is the ticks there were more of them than the cap; `mostAcross` the most on a tick.
+   * "caps (`LandRule.<Rule>Cap` counted across regulars and elites together" (ENEMIES-elites.md l.26); the
+   * lead's ruling of Dec 4, 2026, 6:01 AM MT (the one count is the rule's, and an elite's ridge is in it).
    */
   across: number;
+  mostAcross: number;
   /** Ticks the knight's circle, and a ground body's, lay inside a crest by more than a hair. */
   riderIn: number;
   bodyIn: number;
@@ -86,7 +89,7 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
   const state = sim.state;
   const riderR = data.number('rider_body_radius_L');
   const watch = newSolidWatch();
-  const out: Ride = { ticks: 0, seconds: 0, faults: [], facts: newSolidFacts(), lives: new Map(), crestTicks: 0, ruleCrestTicks: 0, eliteCrestTicks: 0, orphans: 0, across: 0, riderIn: 0, bodyIn: 0, overCap: 0, mostInPlay: 0, cap: 0, hits: new Map(), ruleHits: [] };
+  const out: Ride = { ticks: 0, seconds: 0, faults: [], facts: newSolidFacts(), lives: new Map(), crestTicks: 0, ruleCrestTicks: 0, eliteCrestTicks: 0, orphans: 0, across: 0, mostAcross: 0, riderIn: 0, bodyIn: 0, overCap: 0, mostInPlay: 0, cap: 0, hits: new Map(), ruleHits: [] };
   const most = Math.floor(sim.ctx.ticks(data.level(level).lengthS) / part);
   while (state.run.end === null && out.ticks < most) {
     state.rider.hp = state.rider.maxHp;
@@ -99,16 +102,16 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
       if (e.attack === rule) out.ruleHits.push(e.class);
     }
     out.faults.push(...solidFaults(state, watch, out.facts));
-    let others = state.hazards.filter((h) => eliteRidge(h) && h.phase === 'tell').length;
+    let ridges = state.hazards.filter((h) => (h.own['hand'] === RIDGE || eliteRidge(h)) && h.phase !== 'spent').length;
     for (const b of state.field.barriers ?? []) {
       if (b.owner !== 'enemies') continue;
       out.crestTicks += 1;
       const marks = state.hazards.filter((h) => h.phase === 'live' && isWallOf(b, h));
       if (marks.some((h) => h.own['hand'] === RIDGE)) out.ruleCrestTicks += 1;
+      else if (marks.some(eliteRidge)) out.eliteCrestTicks += 1;
       else {
-        others += 1;
-        if (marks.some(eliteRidge)) out.eliteCrestTicks += 1;
-        else out.orphans += 1;
+        out.orphans += 1;
+        ridges += 1;
       }
       if (solidGap(b.shape, state.rider.pos.x, state.rider.pos.y, riderR) < -HAIR) out.riderIn += 1;
       if (state.enemies.some((o) => !o.gone && (o.pose === undefined || o.pose === 'ground') && solidGap(b.shape, o.pos.x, o.pos.y, o.radius) < -HAIR)) out.bodyIn += 1;
@@ -121,8 +124,9 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
       out.lives.set(h.id, life);
     }
     const inPlay = ruleInPlay(state, rule);
-    if (others > 0 && inPlay > 0) out.across += 1;
     out.cap = ruleCap(state, sim.ctx, cap);
+    out.mostAcross = Math.max(out.mostAcross, ridges);
+    if (ridges > out.cap) out.across += 1;
     out.mostInPlay = Math.max(out.mostInPlay, inPlay);
     if (inPlay > out.cap) out.overCap += 1;
   }
@@ -144,7 +148,7 @@ describe('Sand Ridges on the real loop: the whole of LA4.1 ridden (l.559 to l.56
     const all = lives();
     const stood = all.filter((l) => l.stood);
     const short = stood.filter((l) => l.last < l.endAt - 1).length;
-    console.log(`SAND RIDGES, LA4.1 on the real loop (seed ${SEED}, ${r.seconds} s of the level): ridges told ${all.length}, stood as a crest ${stood.length} (${short} of them dropped before their time), crumbled at the tell's end ${all.length - stood.length}; most in play ${r.mostInPlay} of the cap ${r.cap}; ticks a crest stood ${r.crestTicks}: under a live ridge of the rule ${r.ruleCrestTicks}, of an elite ${r.eliteCrestTicks}, of nobody ${r.orphans}; ticks a ridge of the rule and one that is not the rule's were in play together ${r.across}; ticks the knight's circle lay inside a crest ${r.riderIn}, a ground body's ${r.bodyIn}; the knight's hits: ${hitsLine(r)}\n${solidLine(r.facts)}`);
+    console.log(`SAND RIDGES, LA4.1 on the real loop (seed ${SEED}, ${r.seconds} s of the level): ridges told ${all.length}, stood as a crest ${stood.length} (${short} of them dropped before their time), crumbled at the tell's end ${all.length - stood.length}; most in play ${r.mostInPlay} of the cap ${r.cap}; ticks a crest stood ${r.crestTicks}: under a live ridge of the rule ${r.ruleCrestTicks}, of an elite ${r.eliteCrestTicks}, of nobody ${r.orphans}; most ridges in play, the rule's and the elites' together, ${r.mostAcross}, ticks over the cap ${r.across}; ticks the knight's circle lay inside a crest ${r.riderIn}, a ground body's ${r.bodyIn}; the knight's hits: ${hitsLine(r)}\n${solidLine(r.facts)}`);
     expect(all.length).toBeGreaterThan(0);
     expect(stood.length).toBeGreaterThan(0);
   }, RIDE_MS);
@@ -171,6 +175,11 @@ describe('Sand Ridges on the real loop: the whole of LA4.1 ridden (l.559 to l.56
 
   it('never more ridges, told or standing, than the land rule\'s cap', () => {
     expect([run().overCap, run().mostInPlay <= run().cap]).toEqual([0, true]);
+  }, RIDE_MS);
+
+  it('the cap is one count across regulars and elites (ENEMIES-elites.md l.26): never more ridges than it, whoever laid them', () => {
+    expect([run().across, run().mostAcross <= run().cap]).toEqual([0, true]);
+    expect(run().mostAcross).toBeGreaterThan(0);
   }, RIDE_MS);
 
   it('the crest is solid: on no tick does the knight\'s circle or a ground body\'s lie inside one', () => {
