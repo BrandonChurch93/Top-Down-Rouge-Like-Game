@@ -49,11 +49,14 @@ PAD, GAP, MARGIN = 28, 14, 190
 MAP_DIM = 0.45       # the sheet's map: the after still dimmed to this share
 MAP_OVER, MAP_WHOLLY = (255, 60, 200), (255, 255, 0)
 MODEL = 'gpt_image_2_6_sunburst'
-FAULT = ("(read at the sheet's full size) BEFORE: the wall's cast shade and the small stones and flowers at its foot lie over the mark: its rim line breaks where a stone or a tuft stands on it, and its wash is darker in the shade's band than on the open ground, "
-         "so the mark's edge at the wall reads less sure than a step away (kind: a mark's reading). AFTER: the mark lies over all of them and its rim runs whole to the face line; "
-         "the stones and flowers under it are tinted by the wash, as the floor's own are. STILL TO FAULT AFTER: past the face line the wall covers the mark, by the ruling (a wall stands over a mark; no body stands there), so a mark that laps a wall ends in a straight cut at the face: "
-         "on the upper wall that cut is the wall's own foot and reads; at the LOWER wall and the Bridge's LOWER rail the wall's top begins at the face line, so the cut is hard and straight and the mark seems to slide under the stones. "
-         "The stand-in marks hurt nobody and stand where no rule laid them; the lane crosses the wall at a slant no card may ask for. The Courtyard's upper wall still shows its gate's coded stand-in look where the lane passes near it, if it does. "
+FAULT = ("(read at the sheet's full size) BEFORE: the small stones and flowers at a wall's foot lie over the mark, and at the upper wall the wall's cast shade too: the mark's rim line breaks where a stone or a tuft stands on it, "
+         "and its wash is darker in the shade's band than on the open ground, so the mark's edge at the wall reads less sure than a step away (kind: a mark's reading). AFTER: the mark lies over all of them and its rim runs whole to the face line. "
+         "STILL TO FAULT AFTER: (1) at the upper wall the shade no longer falls on the mark: the wash is as bright at the wall's foot as in the open, and the mark may read as laid over the picture, not on the ground; "
+         "(2) the stones and flowers under a wash lose their own colour (the yellow flower reads orange, the violet pink, the stones rose): they read as stains in the mark; "
+         "(3) past the face line the wall covers the mark, by the ruling (a wall stands over a mark; no body stands there), so a mark that laps a wall ends in a straight cut at the face: at the upper wall that cut is the wall's own foot and reads; "
+         "at the LOWER wall and the Bridge's LOWER rail the wall's top begins at the face line, so the cut is hard and straight and the mark seems to slide under the stones; "
+         "(4) the stand-in marks are not clipped at a wall: at the upper wall they show again past the wall, at the panel's top edge, under the dusk; a mark of the game with the walls' clip ends at the face. "
+         "The stand-in marks hurt nobody and stand where no rule laid them; the lane crosses the wall at a slant no card may ask for; the knight stands between the two marks and is no part of the proof. "
          "Sharpness: the stills are at each window's own px to 1 L, nothing is scaled on this sheet.")
 
 
