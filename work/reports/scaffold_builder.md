@@ -1,5 +1,100 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 2:00 AM MT, Dec 4: the cards after the door rulings: the reading of the hoof-mark, B5, THE HOT SLAB as a target, B9's leading edge; two whole runs on the scratch union with trial/t37
+
+One branch, `origin/agent/signs-b-cards`, HANDED IN FOR T38 at **d8d38ab8aae1e8948a9005ed5ba8347ce234e325** (mail to the lead, 1:29 AM MT) = the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (t37) merged, no rebase, into 6e2911bc3129524b6ae5ecf07eeb251a532f2c9f = J2's hook 3 (agent/boss-2 8ae826ad9f704f3616fd82378396bb88aa18f44f, which holds my b2451e19 and hands Follow Her Through to the Marksman in roles.ts) + one rev of mine, c5449a86 (two files: the B9 test and words). It is not on agent/signs-b: agent/signs-b's code is a9c93e07, unchanged; only reports lie on top of it.
+
+STATED by J2 (12:57 AM MT): hook 3 is handed to the lead for t38 with its own whole run on its own scratch union (818 files all passed; 12,411 passed); the lead lists c5449a86 by my mail, not J2's.
+
+History on top of c7eceaf1 (c7eceaf1 = 9ecf74b5 + one test, a late entry catches her in the attack she has gone on to; the card's code unchanged):
+
+| sha | what |
+|---|---|
+| f36c459d7d23cf5639030675adb86c2fcd6e8dde | card 5, the manager's reading (BUILD-39 4 (b)) and the lead's door rulings of 10:34 and 10:48 PM MT |
+| 70b9818f | merge of agent/boss-2 22e3f950 (hook 2, the slab's part, B5, B10, Ground.mark, B4, B2) |
+| 40862882 | card 5 on door B5: the stand-in of `leaps` falls |
+| b2451e1960ee0bfa6021aa253f094c497a8a4165 | THE HOT SLAB: `landed` answers `target` |
+| 3bee7db6 | merge of agent/boss-2 7db3663db8bb4d802a0d56cbdb5fa901a9f8b2de (B9, Ground.travels) |
+| c5449a86a3078a48169eafabce783a13829341f0 | Snag the Chain: the todo of the leading edge is a test |
+| 6e2911bc3129524b6ae5ecf07eeb251a532f2c9f | merge of agent/boss-2 8ae826ad (hook 3); against 8ae826ad the tree differs by c5449a86's two files alone (MEASURED, `git diff --stat`) |
+| d8d38ab8aae1e8948a9005ed5ba8347ce234e325 | merge of the landed main 43ae4af6. One conflict, tests/sound/owed.json (hook 3's line against the landing's list made anew): the landed main's side, then lowered by the sound's own tool (`SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`), never by hand |
+
+### A. Card 5, Follow Her Through: the place he will in truth come out at (f36c459d)
+
+- The rulings built: the door reads no mark; the role tests the marks itself, at the forming and again at the entry, in one place (`clear`), over the larger of his body's circle and his hurt circle, with the would-go-live-inside-the-grace half of the card's l.84 (lead, 10:34 PM MT). The door's free place is the rider's own `freeAt` (lead, 10:48 PM MT). The hoof-mark is drawn at the free place he will in truth come out at, and the check of l.84 reads that same place (the manager's reading, STATED through J2 at 11:32 PM MT).
+- `placeOf(state, ctx, body, n, own, her)` is the one finder: the hoof-mark (`archesOf`), the forming's check and the entry all call it, so the three are one place.
+- RED FIRST: the reading's tests were written before the finder and run red, then all green. MEASURED at the time: 36 failed (the count is from my notes of that run; its log was not kept).
+- PICK (the reading names "the free place he will in truth come out at" and no rule to find it; LA7 card l.83 "1.0 L behind her"; kit card M3 has her land nearer the wall than that): the point straight behind her where the door takes it; else the nearest place at that same length from her that the door takes, sought by turning round her from straight behind in steps of a 48th of a turn (`HOOF_STEP`, a search step, no number of the game) to either hand, clockwise first, as far as a quarter turn; none found is no place. Wrong toward the plain leap only where the first free place lies between two steps. src/sim/boss/marksman-la7.ts l.207.
+- PICK (l.85 "a live mark" at the forming, "live or showing" at the entry; the lead's one check): the forming's check is the entry's own, over his footprint at the far arch's middle and at his exit. marksman-la7.ts l.315.
+- PICK (l.83 draws his exit "from the moment the arches form"): where the door takes no place of his round the far arch, no arches form (the kit's plain leap). marksman-la7.ts l.319.
+- A rider with no door (O885 not landed on any tree of mine) is asked nothing: the point behind her stands.
+- `own.aside` counts the entries whose place differs from the point straight behind her (a distance test).
+- A CHANGED EXPECT OF MY OWN TEST, by the ruling, not loosened: "her own body is not asked at the forming" read `probes` toEqual [] and now reads one probe (his exit by the far arch, which the reading asks of the door at the forming) and `asks` toEqual [] (no body of hers asked).
+- New tests: the door refusing every place (no arches, the plain leap); a wall askew to each hand; a wall straight behind (the clockwise place); the entry at the found place and `aside` counted; no place while she stands (no hoof-mark); the ring's own wall with a leap bent from half a leap inside the landing line; a fixture ride of 12 loops against a door of the ring's wall.
+- THE COUNT THE MANAGER ASKED ("the count of doors on a whole ride where the two places differ"): MEASURED on the fixture ride only (ring 6 L, a stand-in door that refuses a place outside the ring's wall): 12 formed, 12 followed, 0 differ. Her bent leaps keep the point behind her inside the wall there; by the geometry the point is in the wall only when the leap is bent to the landing line from more than about 0.93 L inside it (R = 6 L, MEASURED by a probe). On a whole ride with the real rider's door: UNKNOWN. The card is handed in no roles.ts yet and the rider's door (O885) is on no tree of mine.
+- MUTANTS, MEASURED: 132 of the card's file. 129 red at once; 2 red by time only ("arches always", "no tick seam"), each shown red alone (1 failed); 1 green ("aside by x and y both"): the line was rewritten to a distance test and "aside always" and "aside never" are both red.
+
+### B. Card 5 on door B5 (40862882)
+
+- J2's door (agent/boss-2 2d76efd8): `leaps` answers `{ unseen: true } | null | void`; she is untargetable through the leap and a target on the first tick of recovery. The stand-in type `Unseen` of my file is gone; `leaps` answers `forming(...)`.
+- One new test rides it: she is unseen from the leap's first tick to its last, in the arches, and seen on the first tick of recovery. Mutant "answer seen": red.
+- `Leap.outAt` was not added by J2 and is not read.
+
+### C. THE HOT SLAB (b2451e19), the lead's ruling of 8:39 PM MT
+
+- J2's part (agent/boss-2 c4a94d6d): `landed` answers `target?: { radiusL }`; the role lays the slab as a part (`BLOCK_PART`) on each fallen cracked block and fades it when the block ends. The three hits stay counted in my signature's state.
+- src/sim/boss/skylord-la6.ts: `landed` answers `target: { radiusL: block.r }` beside `lines`, and alone where the shards' names lack or no line has length.
+- PICK (game-plan/BALANCE-feel.md l.373 "1.00 x 1.00 solid slab"; LA6 card l.106 "its 1 L basalt slab"; a part of a boss is a circle; neither names the target's measure): the fallen block's own radius, the solid the role raised for it (half of kit card S2's `across_L`), so a weapon reaches exactly what stops the knight. skylord-la6.ts l.112.
+- PICK (no line says what a slab is where the data names no `ember_wyrm.slab_break_hits`): a slab that can not break is no target. skylord-la6.ts l.116.
+- A CHANGED EXPECT OF MY OWN TEST, by the ruling, not loosened: "each of the three names is needed" read `landed` toBeNull and now reads toEqual({ target }) (the shards' names lacking, the slab is still a target; the lines are still none).
+- RED FIRST. 4 tests added, one of them the former todo of the weapon's reach; 5 mutants, all red (MEASURED at the time; the mutants' log was not kept).
+- tests/sound/owed.json is not touched: no ride of the tests breaks a slab by a weapon through the role, so B590 and B261 stay owed (owed.test.ts green, MEASURED).
+
+### D. Snag the Chain's leading edge on door B9 (c5449a86)
+
+- J2's door (agent/boss-2 7a32f8aa, tip 7db3663d): `Ground.travels`; the ground's last mark travels and hurts only at the leading band of `boss_leading_edge_L`, from `from` to `to` in the ground's life. My answer already named `travels` (far end to his hand); nothing of the signature's behaviour changed.
+- J2 asked whether the whole lane live was what the card wanted. ANSWERED: no; LA8 card l.113 "its leading edge hurts (Hit)", game-plan/ENEMIES-bosses.md l.155. The door stays in the haul.
+- The `it.todo` at tests/sim/boss/bombardier-la8.test.ts l.256 is a test: on every live tick of the haul a knight on the lane's middle is touched a hair inside the censer's front and not a hair ahead of it, nor a hair behind its leading edge; the reader is the rider's own `shapeTouchesRider`; the front is read as lane length x live tick / life.
+- src/sim/boss/bombardier-la8.ts: words only (WAITS: nothing), and `Haul.travels` typed from J2's `Ground['travels']`.
+- RED FIRST by mutant, MEASURED: the answer without `travels` (the whole lane live, the state before the door) is red at "live tick 1: a hair ahead of its front"; `from` and `to` swapped is red at "a hair inside its front".
+
+### E. Counts, each named for its tree
+
+- MEASURED on c5449a86 (the cards alone, no t37): tsc 0; bombardier-la8.test.ts 34 passed, 0 todo; quick list (tests/sim/boss, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound): 169 files, 166 passed, 3 failed; 3,065 passed, 7 failed, 10 skipped, 9 todo; 184.60 s.
+- MEASURED on b2451e19: tsc 0; marksman-la7.test.ts 44 passed, 1 todo; skylord-la6.test.ts 37 passed; quick list 169 files, 166 passed, 3 failed; 3,060 passed, 7 failed, 10 skipped, 10 todo; 187.75 s.
+- The 7 reds of both quick lists, none a test of mine: tests/sim/boss/beats.test.ts 1 (runner-la2.ts names B643, which the data of that tree does not hold; not red on the union with t37); roles-table.test.ts 3 and roles-wired.test.ts 3 (marksman-la7.ts is handed to no role: the hand in roles.ts and the rows of those two tests are J2's hook, the lead's rule of 8:39 PM MT).
+- THE LANDED MERGE, MEASURED on d8d38ab8: tsc 0; quick list 176 files of 176 passed; 3,124 passed, 10 skipped, 8 todo; 187.76 s.
+- THE WHOLE RUN ON THE LANDED MERGE (owed because the merge touched tests/sound/owed.json), MEASURED, `nice -n 15 npm test` on d8d38ab8, 1:29 to 1:56 AM MT, nothing of mine beside it: exit 1; tsc 0; 818 files, 813 passed, 5 failed; 12,400 passed, 11 failed, 1 expected fail, 52 skipped, 9 todo; 1,562.63 s. RED BY TIME LIMITS ONLY: all 11 are TestTimeoutError (9 at vitest's own 5,000 ms, 1 at 6,328 ms, 1 at 30,000 ms); no assertion failed. The 5 files are not mine and the rev does not touch them. Each with both times (in the whole run / again alone, one file at a time, niced):
+  - tests/world/kit/ui_kit.test.ts: 7 failed, 77,455 ms / 22 passed, 15,191 ms.
+  - tests/ui/compose-icon.test.ts: 1 failed, 97,328 ms / 5 passed, 10,827 ms.
+  - tests/ui/carry.test.ts: 1 failed, 63,323 ms / 8 passed, 2 skipped, 13,151 ms.
+  - tests/world/sheets/held.test.ts: 1 failed (its 30,000 ms), 35,987 ms / 3 passed, 16,206 ms.
+  - tests/ui/own-words.test.ts: 1 failed, 34,383 ms / 47 passed, 15,252 ms.
+  - The five together, alone, lost 2 by time twice (1:57 AM: ui_kit 2; 1:58 AM: carry 1 and held 1). The machine's load read 4.7 over 15 minutes at the whole run's end, on two cores; what loaded it beside my one niced run is UNKNOWN.
+  - Mailed to the lead at 1:59 AM MT as red, not as green; the lead rules whether d8d38ab8 stays in t38.
+- WHOLE RUN 1, MEASURED, `nice -n 15 npm test`, alone on the machine, on the scratch union 25a9fbc1 (trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 + agent/boss-2 cbdd467b + my b2451e19; never pushed, never handed in): exit 1; tsc 0; 818 files, 816 passed, 2 failed; 12,397 passed, 6 failed, 1 expected fail, 52 skipped, 10 todo; 1,351.85 s. The 6 reds are roles-table.test.ts 3 and roles-wired.test.ts 3, as above; nothing else is red. tests/sound/owed.json in that tree: the trial's side, then lowered by the sound's own tool (`SOUND_OWED_WRITE=1`), never by hand.
+- WHOLE RUN 2, THROWN AWAY: started 12:50 AM MT on the scratch union 3564c9a6 (25a9fbc1 + c5449a86), stopped by my own hand at about 1:00 AM MT, unfinished, when J2's hook 3 came (12:57 AM MT): its tree had no hand in roles.ts and would have shown the same 6 reds. No count of it is given.
+- WHOLE RUN 3, MEASURED, `nice -n 15 npm test`, alone (1:01 to 1:24 AM MT; nothing but git and a text editor beside it), on the scratch union a88a7ed6 (trial/t37 8bfbdb14 + 6e2911bc; never pushed, never handed in): exit 0; tsc 0; 818 files of 818 passed; 12,411 passed, 1 expected fail, 52 skipped, 9 todo; 1,337.79 s. It is the same count J2 STATED for hook 3 on its own union (818 files; 12,411 passed), with one skipped more and one todo fewer here (52 and 9 against J2's 51 and 10): the todo of the leading edge is a test; the one skipped more is NOT EXPLAINED by me (not looked into).
+- NOT MEASURED: the cards with the real rider's door (O885 is on no tree of mine).
+
+### F. Not taken, and what waits
+
+- `Ground.mark` (J2, 22e3f950): not asked of the role for the haul-back. The marks' painter reads the haul's capsule as a lane, and my test of the one shape for rider and picture holds it.
+- `groundLaid` (B10, J2 ceb68fe5): not taken; no behaviour of bombardier-la8 would change today.
+- Card 6, Crossfire (LA6 Bombardier): waits on the boss agent's `ai.shared` door and J2's `twin` / `blasted` with `caught`; it will read `keeps` (B4) and `from` (B2), which stand.
+- `raised` on Frame.wayOut: J2's, after the boss agent's frame rev is main.
+- The four names of card 5 (`courtier.arch_mouth_L`, `courtier.arch_pass_s`, `courtier.arch_exit_behind_L`, `courtier.arch_wilt_s`): DV31, not on main; read `namedOrNull`, the whole card off while one lacks. The `named(PASS, ...)` todo of marksman-la7.test.ts becomes a test when DV31 lands.
+- Named to the sound's agent (low): `archesOf` takes `(state, ctx, fight, body)` now; `aside` in the signature's state.
+
+### G. Two stamps I typed instead of reading
+
+- My mail to the lead headed "11:31 PM MT" (Dec 3) was typed; the clock read 11:28 PM MT when it was sent. A mail to J2 carried a typed "11:4x" stamp as well. Every stamp of this section is read from `TZ=America/Boise date`.
+
+### H. O669, the measure owed to the manager (BUILD-41B 8 (d))
+
+- Mailed to the lead at 1:15 AM MT: how often, in the real browser, an account write answered before the taking lands after it is UNKNOWN; NOT MEASURED there. MEASURED in the stand-in store only (tests/app/save/hiding.test.ts l.659), which says what a launch is offered in the three cases (the new tab made no account write since, one, two or more) and not how often.
+- The lead's word (1:26 AM MT): build the measure, red first, for t39: a new section of tests/app/save/page-check.mjs with a red control, two tabs, 500 takings at spread offsets. NOT BUILT yet; it is my next work.
+
 ## 11:28 PM MT, Dec 3: card 5 Follow Her Through (LA7 Marksman) and the mend of Fixed Angles on the hook's tree (door B8)
 
 Two shas, both for t38 through the roles' agent's hooks (the lead's rule of 8:39 PM MT); neither is on agent/signs-b.
