@@ -3,6 +3,131 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## The Moth's lane on a real ride of LA7.7: a measure and a still, no rev (written Dec 4, 7:47 AM MT by my clock)
+
+ASKED: BUILD-47 point 3 and BUILD-49 point 2: "what is drawn of the marked lane while he flies it, tick by tick
+from the warning to the strike's end, on level 7 of land 7"; "on the tick the strike goes live and at the middle
+of the dive, is the lane ahead of him drawn whole, and does what lies behind him fade".
+
+HOW: the scene's dev page on a scratch tree (main 878347f4 with SCENE 43's 4aae5bb7; a dev door `mothRide` laid
+by out/work/scene/moth/apply-moth-door.py, never committed), run by out/work/scene/moth/moth-lane.mjs. The run
+is of the real rules (createSim with the registry's modules) on LA7.7, seed 1, the wide window, ridden by the
+dev rider (dev/ride.ts), with the contract's test switch keptAlive ON (src/sim/contract/types.ts,
+RunStart.keptAlive: a hit lands and is counted, the knight's health never falls under 1): a new save's knight
+would not live to the Moth at 3:30. The scene is ticked with every step's events, as the app ticks it; a second
+SceneModel is ticked beside it and its list read at every tick for the lane's item. The lane is the first
+hazard of the boss with a printed footprint of a kind the scene clears behind its body (footprint.ts,
+CUT_BEHIND), no preview.
+
+WHAT CAME: the Dread Death's-Head Moth (enemy_la7_deaths_head_moth, form boss), attack Swoop, hazard 134, mark
+kind `stampede`, a box 10.5616 L long and 1.8 L wide (ring wall to ring wall), `mark.from` 12993, liveAt 13077,
+endAt 13141 (last tick with the hazard 13140); the hurt shape is a capsule that travels.
+
+MEASURED, the list, all 148 ticks (LOG-LA7.7-seed1-lane0-standin-wide.json; the painted run's rows are the
+same, bit for bit):
+ - the warning, 84 ticks: the lane's item is listed whole (0 to 10.5616 L) in 84 of 84; no tick without an item.
+ - the strike, 64 ticks: the item's far end is the lane's far end in 64 of 64; its near end is the back of the
+   hurt shape (which lies 0.9 L behind the Moth's middle; his radius is 0.6, so the cut never crosses him) in
+   64 of 64, and never moves back. At 13077: 0 to 10.562. At 13109: 3.646 to 10.562 (his middle at 4.546). At
+   13140: 8.762 to 10.562.
+
+MEASURED, the drawn picture (FACTS-*.json; each still is taken twice in one state, with the lane's hazard and
+with it taken off by dev.ts dropHazard, and the two PNGs are compared pixel by pixel; the script fails on a pair
+that does not differ: 6 pairs of 6 differ). The lane's rectangle on the canvas is 80,118 pixels at 64.92 px a L.
+
+    still                    cut at    ahead of the cut, differing   behind the cut, differing
+    stand-in, tell middle    0         79,899 of 80,118              none behind
+    stand-in, live first     0         63,784 of 80,118              none behind
+    stand-in, dive middle    3.646 L   40,218 of 52,462              0 of 27,656
+    painted,  tell middle    0         79,186 of 80,118              none behind
+    painted,  live first     0         68,410 of 80,118              none behind
+    painted,  dive middle    3.646 L   40,599 of 52,462              3,327 of 27,656 (from 3.192 L on)
+
+   The pixels ahead that do not differ are the Moth's own disc over the lane (seen in the difference picture I
+   made of the stand-in pairs: the rectangle whole, a round hole with spikes where he is); in the warning he is
+   not drawn over it. The painted mark's pixels behind the cut all lie within 0.454 L of it: the painter's
+   outset (mark_paint_outset_L, 0.47).
+
+SO: ahead of him the lane is drawn whole on the tick the strike goes live and at the middle of the dive. Behind
+him it does not fade: it is not drawn from the tick he has passed, at once (game-plan/ENEMIES-animation.md
+l.113: "the lane behind it is cleared"; the lead's rulings of Dec 3, 7:21 AM and 8:14 AM MT). Nothing was
+mended. A fade over time behind him would be a new thing: my pick is to leave it cleared.
+
+THE STILLS (out/work/scene/moth/stills/, 12 files; the one mailed: moth-LA7.7-seed1-lane0-painted-wide-
+dive-middle-with.png, sha256 ec181db1254f635f2aabc3c5c119dae914bfa7ba20088e005a5951d695cbc6de, 185,240 B). I
+looked at three: the stand-in mid-dive (an orange rectangle with square ends from the Moth's back to the right
+wall, the ring's band purple, nothing behind him), the painted live-first (a crimson lane with a pale pink edge
+and round corners from the left wall to the right, the Moth at its left end) and the painted mid-dive (the
+same lane with a dark edge, from just behind him to the right wall). FAULTS SEEN: the Moth is the stand-in
+disc with purple spikes and a white pointer (public/assets holds the packs common and la1 only, so
+enterWorld gave land false, no fault); the painted lane's far round end lies over the ring's wall band and a
+little outside it; the paint begins under his body, 0.45 L behind the hurt shape's back; the knight is painted
+and clear of the lane.
+
+NOT DONE: the Cross Swoop's second lane (a preview, filled after the first dive) was not ridden; one seed and
+one window only.
+
+## SCENE 42, a gate's stand-in told from the wall it stands in (written Dec 4, 7:47 AM MT by my clock)
+
+THE REV: agent/scene-gate 7d7206074208e04d3ee73c037eaecd23831205b8: the code at
+332504dbd0890b3b83a545ab2f1919e2a0852c48 over origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b, and
+the merge of main 878347f4bb55fb5a94ddf38b8c92cb2437a6e703 at the tip. TAKEN by the lead for the gates' trial
+(his mail of 7:38 AM). It is NOT on agent/scene-32. It does not move src/data/MANIFEST.json.
+
+ORDERED: the lead, Dec 4, 6:17 AM, 6:26 AM and 6:31 AM MT: "a GATE's stand-in is told from the wall it stands
+in, so that the eye sees where a Plunderer leaves ... the plainest form that reads at 100 percent in the four
+windows, your pick, said as a PICK, red first, one still".
+
+WHAT IT HOLDS:
+ - src/scenes/level/table.ts, gateOpening(), called at the end of solid() for the look `gate`: over the wall's
+   own stand-in parts, which stay first and unchanged (the frame), one dark box on the solid's middle, along
+   the wall min(gateWidthL(), the solid's whole length) and across the solid's own depth, and GATE.bars pale
+   boxes of GATE.barShare of their pitch across that depth. A cleared gate sinks as the wall does, with no
+   opening. A round gate (no spine) takes the x axis as its way.
+ - src/scenes/level/kinds.ts, gateWidthL(): the plan's escape_gate_width_L.
+ - src/scenes/level/standin-style.ts: GATE (bars 5, barShare 0.4: the stand-in's own style, no number of the
+   game) and the colours gateOpening and gateBar. standins.ts and STAND-INS.md: the row's text.
+ - tests/scenes/level/map-gate.test.ts, 6 tests (its own limit 60,000 ms); tests/scenes/level/wall-clip.test.ts:
+   the line that said a gate has the same parts as the wall now says the wall's parts first and more after.
+ - ONE PICK: table.ts, gateOpening (game-plan/BALANCE-feel.md l.307 names no look of a gate). To undo: drop the
+   call in solid().
+ - No word of the gates' contract was needed: the item's look `gate` is the solid's class, as before.
+
+MEASURED:
+ - Red first: `npx vitest run tests/scenes/level/map-gate.test.ts` before the drawing: 5 failed, 1 passed (the
+   one that reads the style's names). After, with map-walls and standins: 3 files, 21 passed.
+ - A FIRST WHOLE RUN, THROWN AWAY, my fault: on 0b0bd747, niced, alone, 6:39:32 to 7:05:26 AM MT: exit 1; 881
+   of 882 files passed; 13,214 passed, 1 failed: tests/scenes/level/wall-clip.test.ts, my own line that still
+   said "a gate is drawn as the wall". I had not run the quick list before it. Mended in 332504db (test only).
+ - Quick list on 332504db: `npx vitest run tests/scenes/level` 58 files, 379 passed; tsc 0 lines.
+ - THE WHOLE RUN on 332504db, niced, alone, 7:07:48 to 7:33:35 AM MT: `nice -n 15 npm test` exit 0; 882 of 882
+   files; 13,215 passed, 0 failed, 6 expected fail, 52 skipped, 12 todo; tsc 0 inside it. `npm run build` exit
+   0 at 7:33:46. Beside it: reading files and git objects, one git fetch, writing two scratch scripts under
+   out/work/ and laying a dev door in the scratch tree's dev.ts; no vitest, no build, no browser.
+ - On 7d720607 (main merged), alone: tsc 0 lines; `npx vitest run tests/scenes/level` 58 files, 379 passed.
+ - PICKS of src|tests/scenes/level by tools/picks.mjs on this tree: 102 (the file put back), 1 of them new.
+STATED: the diff from trial/tw to main 878347f4 touches no file of src/ or tests/ (git diff --stat: records,
+the stored and judged rides, config/showcase.json, kit's text). It moves no stored ride: it draws, and reads
+nothing the rules read. The 73 test files that read main's new rides were NOT run by me on 7d720607.
+
+THE STILLS (out/work/scene/gate/stills/, FACTS-gate.json and FACTS-beside.json; made by
+out/work/scene/gate/gate-still.mjs on a scratch union: trial/tw + A's contract-gate ec907f99 + the t39 rev
+6ea7523e + B's gates c0737387 + this rev's drawing at 0b0bd747, with a dev door `gateRide` laid, never
+committed). Real rules, LA1.6 (a Walled Courtyard), seed 1, the knight steered at the south wall until he
+stands still; the field's twin, no HUD; no shake, no outside request, no page error.
+    gate-wide-LA1.6-south.png             e6460461c1fd05108590bfe6f27c968fb1888b9d851f8a3ae1fa48c93e7adc97  102,783 B  (tick 1091, at the gate)
+    gate-phoneUpright-LA1.6-south.png     5f237f8f7c539590446bf69e20b26e4cd2f0b2e250333757b23d624a1f810211  139,242 B  (tick 1091, at the gate)
+    beside-wide-LA1.6-south.png           e5b50b8611b539068f57ecdc0a3dc8299a527b595a5c97fb54ab3e221a08d430  101,424 B  (tick 1161, 3 L beside it; mailed)
+    beside-phoneUpright-LA1.6-south.png   f749cbf0a3688831ae941a319e09bb6377c97192696e2fb8e1143cadd155d820  144,284 B  (tick 1161, 3 L beside it; mailed)
+WHAT I SAW in all four: along the window's bottom the flat grey-beige wall slab with its dark line at the
+grass; in it a pill with a dark outline and round ends (the gate's solid drawn as the wall's capsule) and in
+the pill's middle a black opening with five pale upright bars. It reads as a barred opening and is unlike the
+slab at 100 percent on wide (80 px a L) and on the upright phone (96.4 px a L). FAULTS: the frame is a pill
+lying on the slab, not masonry; on wide the window's bottom edge cuts the opening (about 1 L of its 1.5 L
+depth shows); with the knight at the gate his body and his swing's pale arc cover part of the bars; the bars
+are stripes, no painted gate. The lead looked at the two mailed and asked no mend (7:38 AM).
+NOT DONE: stills in the other two windows (ipad, phoneSideways).
+
 ## SCENE 41, the enemy's turn hold read from the data (written Dec 4, 6:29 AM MT by my clock)
 
 THE REV: agent/scene-turn-hold 7b4d4479feb3acbd5d0ea83d614e091f210297e0. It is NOT on agent/scene-32 and not
