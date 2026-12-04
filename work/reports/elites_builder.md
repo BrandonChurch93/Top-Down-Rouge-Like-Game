@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 27, the staff's keeper widened: no root and no Freeze is laid on the planted Chime-Staff (Dec 4, 2026, 3:38 PM MT), branch agent/elites, code rev 70db6f90abc7474a1baa342785ccf2b5c12ce7e5
+## ELITES 27, the staff's keeper widened: no root and no Freeze is laid on the planted Chime-Staff (Dec 4, 2026, 3:37 PM MT), branch agent/elites, code rev 70db6f90abc7474a1baa342785ccf2b5c12ce7e5
 
 THE RULING (the lead, Dec 4, 2026, 12:57 PM MT, on BUILD-57 4 (c) and (d)): "On a part of an enemy that is an
 object and no body of its own (the planted Chime-Staff first ...) NO push, NO root and NO Freeze is laid, and
