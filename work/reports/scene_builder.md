@@ -14,8 +14,7 @@ THE BRANCH: agent/scene-45b, a1ef8d8dfcf4f68ea2c106bd6506954ce24b5b8f (`git rev-
 `git ls-remote`). It is SCENE 45 (agent/scene-solid-anchor d17aa2c5) merged over the handed e450684b (merge
 13bb6fd3), then three commits: 92c6ed0b (the solid gives way), 88914b96 (the keeper on the edge's items),
 a1ef8d8d (a flier aloft). Base 0592589f. Files: src/scenes/level/ and tests/scenes/level/ alone. MANIFEST not
-moved. NOT A HAND-IN YET: the whole run on it began at 1:38:38 PM, alone but for this report's writing and one
-git commit of pictures in the scratch tree (light work, said plainly); its numbers come in the hand-in's mail.
+moved. Handed in by mail with its whole run (below).
 
 ### The means, one for all three (kit/03-METHOD.md l.33: the solid gives way, never the mark or the body)
 A standing solid is SEEN THROUGH: its item says `seenThrough`, a share, and the scene lays its picture at that
@@ -112,8 +111,16 @@ So in the thick of a level the props stand pale most of the time, and they chang
    (only where NO part of the body shows beside the solid) gives way far less often and is one line.
 4. No fade.
 
+### THE WHOLE RUN on a1ef8d8d (MEASURED, 1:38:38 PM to 2:13:14 PM MT by my clock, niced, in the main clone)
+- `nice -n 15 npm test`: plan-values check and tsc passed; vitest 996 files, 995 passed, 1 failed; 14,809 tests:
+  14,728 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo; 2,066 s. THE RED: tests/bots/bar-view.test.ts,
+  5 of 17, the one the lead named at 12:31 PM as not mine on a union with 0592589f; no other red.
+- `nice -n 15 npm run build`: exit 0; dist/ 3,649 files, 112,764,615 B; 0 paths not relative; 0 outside
+  addresses that could be loaded.
+- Beside the run: this report's writing and one commit of seven pictures in the scratch tree, then nothing
+  (light work, said plainly; no other run, no build, no browser).
+
 ### NOT DONE
-- The whole run and the build on a1ef8d8d (running; the hand-in's mail carries them).
 - R116 (the walls' feet under the marks): the round after, by the floors' builder's `form` 'foot'.
 - No still of a flier: land 1's pack was not asked for one; the order is kept by the test alone.
 - A boss aloft says no pose today (the contract's builder's mail: src/sim/boss writes none): it is laid by
