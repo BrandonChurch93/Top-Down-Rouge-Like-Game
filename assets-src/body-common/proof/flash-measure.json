@@ -1,0 +1,166 @@
+{
+ "kinds": {
+  "flash": {
+   "bytes": 4455396,
+   "frames": 135,
+   "made": true
+  },
+  "flash-head": {
+   "bytes": 357124,
+   "frames": 52,
+   "made": false
+  },
+  "flash-nohead": {
+   "bytes": 2346936,
+   "frames": 52,
+   "made": false
+  }
+ },
+ "madeBytes": 4455396,
+ "madeFrames": 135,
+ "packs": {
+  "la1": {
+   "pxPerL": 98.534446,
+   "sheets": [
+    {
+     "bytes": 11444246,
+     "file": "la1-0.webp",
+     "height": 3984,
+     "sha256": "52093160a56c2022f2fabd555551c100fe05270707760be623311dd236abf616",
+     "width": 4096
+    },
+    {
+     "bytes": 8435734,
+     "file": "la1-1.webp",
+     "height": 2924,
+     "sha256": "b252b22a648d31608d968e12c4f743d4edef73f74e42f064adf745760543b1d3",
+     "width": 4096
+    },
+    {
+     "bytes": 1672044,
+     "file": "la1-2.webp",
+     "height": 1094,
+     "sha256": "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8",
+     "width": 1094
+    }
+   ]
+  }
+ },
+ "parts": {
+  "body-la1-boar-raider": {
+   "bytes": 640404,
+   "frames": 69,
+   "kinds": {
+    "flash": {
+     "boxOff": 0,
+     "bytes": 208060,
+     "frames": 23,
+     "made": true,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    }
+   },
+   "pack": "la1"
+  },
+  "body-la1-boar-raider-elite": {
+   "bytes": 8561224,
+   "frames": 202,
+   "kinds": {
+    "flash": {
+     "boxOff": 0,
+     "bytes": 1721268,
+     "frames": 31,
+     "made": true,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    },
+    "flash-head": {
+     "boxOff": 0,
+     "bytes": 184500,
+     "frames": 26,
+     "made": false,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    },
+    "flash-nohead": {
+     "boxOff": 0,
+     "bytes": 1437720,
+     "frames": 26,
+     "made": false,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    }
+   },
+   "pack": "la1"
+  },
+  "body-la1-gargoyle-hound": {
+   "bytes": 692080,
+   "frames": 69,
+   "kinds": {
+    "flash": {
+     "boxOff": 0,
+     "bytes": 224084,
+     "frames": 23,
+     "made": true,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    }
+   },
+   "pack": "la1"
+  },
+  "body-la1-gargoyle-hound-elite": {
+   "bytes": 5867332,
+   "frames": 202,
+   "kinds": {
+    "flash": {
+     "boxOff": 0,
+     "bytes": 1169508,
+     "frames": 31,
+     "made": true,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    },
+    "flash-head": {
+     "boxOff": 0,
+     "bytes": 172624,
+     "frames": 26,
+     "made": false,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    },
+    "flash-nohead": {
+     "boxOff": 0,
+     "bytes": 909216,
+     "frames": 26,
+     "made": false,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    }
+   },
+   "pack": "la1"
+  },
+  "body-la1-ogre-knight": {
+   "bytes": 3440692,
+   "frames": 81,
+   "kinds": {
+    "flash": {
+     "boxOff": 0,
+     "bytes": 1132476,
+     "frames": 27,
+     "made": true,
+     "opacityOffMost": 0,
+     "whiteOffMost": 0
+    }
+   },
+   "pack": "la1"
+  }
+ },
+ "storedBytes": 2704060,
+ "storedFrames": 104,
+ "tree": "388239e7607afeb5e81de0ec58668c206dd4f5b0",
+ "worst": {
+  "box": 0,
+  "opacity": 0,
+  "white": 0
+ }
+}
