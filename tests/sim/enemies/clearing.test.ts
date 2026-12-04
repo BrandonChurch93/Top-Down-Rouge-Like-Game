@@ -165,6 +165,31 @@ describe('the warning\'s clearing drops what outlives its body (ENEMIES-bosses.m
     expect(bed.state.hazards.filter((h) => h.own['hand'] === PULSE)).toEqual([]);
   });
 
+  it('a Splitter\'s brood that has not risen goes: no child rises into the warning or the fight (ENEMIES-behaviours.md l.697)', () => {
+    const births = (b: Bed): Hazard[] => b.state.hazards.filter((h) => h.own['hand'] === 'splitter.birth' || h.own['hand'] === 'splitter.seed');
+    for (const [form, cleared] of [['regular', true], ['regular', false], ['elite', true], ['elite', false]] as const) {
+      const bed = makeBed();
+      const clearAt = warned(bed);
+      const e = bed.put(bodyId(bed.data, 'LA2', 'Bramble Pod'), form, near(bed, bileMeasures().radius * 4));
+      kill(bed, e);
+      expect(births(bed).length, 'the brood is laid').toBeGreaterThan(0);
+      // An elite's second group waits at its corpse (the Backlog Brood's wait).
+      expect(births(bed).some((h) => h.own['hand'] === 'splitter.seed'), form).toBe(form === 'elite');
+      // The last of its circles would bear its child after the clearing.
+      const last = Math.max(...births(bed).map((h) => h.endAt));
+      expect(last).toBeGreaterThan(clearAt);
+      // With no boss at all the brood rises: the ride's other half, so that the first proves something.
+      if (!cleared) bed.state.boss = null;
+      bed.events.length = 0;
+      while (bed.state.clock.tick < clearAt) tick(bed);
+      if (cleared) expect(births(bed)).toEqual([]);
+      while (bed.state.clock.tick <= last) tick(bed);
+      const born = bed.events.filter((ev) => ev.type === 'enemySpawned').length;
+      if (cleared) expect(born).toBe(0);
+      else expect(born).toBeGreaterThan(0);
+    }
+  });
+
   it('neither mark hurts on the clearing\'s own tick: each is spent in the enemies\' move, before the boss takes the bodies', () => {
     const bed = makeBed();
     const clearAt = warned(bed);
