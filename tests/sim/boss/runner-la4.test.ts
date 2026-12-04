@@ -138,7 +138,7 @@ describe('Sand-Plunge Collapse: Happens (l.187), Can do (l.188)', () => {
     expect(t.tick(now(t))).not.toBeNull();
   });
 
-  it('after a collapse ONE opening, the collapse\'s (HIS RULING, BUILD-31 item 5 (d); l.187, l.192): at the loop\'s opening it answers a beat played instead, of no mark and no seconds, in a first loop too', () => {
+  it('after a collapse ONE opening, the collapse\'s (HIS RULING, BUILD-31 item 5 (d); l.187, l.192): at the loop\'s opening it answers the role\'s word skip in the opening\'s place (Beat.skip, beat.ts), of no mark and no name, in a first loop too', () => {
     for (const rose of [false, true]) {
       const t = thief();
       // A loop after the first has no longer tell (ENEMIES-bosses.md l.146): the same answer there.
@@ -148,11 +148,13 @@ describe('Sand-Plunge Collapse: Happens (l.187), Can do (l.188)', () => {
       expect(t.tick(now(t))).not.toBeNull();
       const beat = t.beat(t.afterDig(0, 'opening'))!;
       expect(beat, `rose ${rose}`).not.toBeNull();
+      // The opening is left out on the tick it is asked: nothing is laid, no beat's tick is played.
+      expect(beat.skip).toBe(true);
       expect(beat.instead).toBe(true);
       expect(beat.marks).toHaveLength(0);
       expect(beat.name).toBe('');
-      // The seconds the role will play: its own longer tell of a first loop is taken out.
-      expect(tellSeconds(t.f.data, runnerOwn(t.f.fight), beat.tellS)).toBeFalsy();
+      // The role reads no other word of a skipped beat: none holds a second.
+      expect(beat.tellS).toBeFalsy();
       expect(beat.strikeS).toBeFalsy();
       expect(beat.recoveryS).toBeFalsy();
       expect(beat.openS).toBeFalsy();
@@ -355,10 +357,9 @@ describe('Sand-Plunge Collapse, through the role', () => {
       // The red control is what was built before: the loop's opening of runner.opening_s after the collapse's.
       expect(first.log.some((p) => p.phase === 'opening'), `the loop's opening, strong ${strong}`).toBe(false);
       expect(first.open).toBe(t.f.ctx.ticks(n(t.f, 'goldthief.collapse_open_s')));
-      expect(first.took).toBeLessThan(first.open + t.f.ctx.ticks(t.f.kit.openingS));
-      // Nothing closed stands between the opening and the restart but the role's step of a beat: not the
-      // first loop's longer tell (ENEMIES-bosses.md l.146).
-      expect(first.took - first.open).toBeLessThan(t.f.ctx.ticks(n(t.f, 'boss_first_loop_extra_tell_s')));
+      // Nothing stands between the opening and the restart: the loop is taken up on the tick the opening
+      // ends (the red control is the beat of no seconds, laid on one tick and stepped on the next).
+      expect(first.took, `no tick between, strong ${strong}`).toBe(first.open);
       expect(far(t.f.body.pos, t.f.fight.ring!)).toBeLessThanOrEqual(t.f.fight.ring!.r);
       // The loop after it: the same, and the loop that is not collapsed has its own opening.
       until(t.f, () => {
