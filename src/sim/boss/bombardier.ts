@@ -535,10 +535,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
    * PICK (no line names a Bombardier that dies of its own blast, and the death is the frame's, which asks
    * the weapon of a hit, boss.damage): a blast of its own never takes its last health: where the share is
    * all it has left or more, it takes none.
+   * HELD, whatever the data says of the share (the lead's order of Dec 4, 2026, 2:02 PM MT: a share under
+   * nothing added health past the full): a blast of its own never adds health; a share that is no loss
+   * (nothing, less than nothing, no number) takes none.
    */
   function share(fight: BossFight, body: Enemy, kit: BombardierKit): void {
     const loss = kit.selfShare * body.maxHp;
-    if (loss < body.hp) body.hp -= loss;
+    if (loss > 0 && loss < body.hp) body.hp -= loss;
     bombardierOwn(fight).blasted += 1;
   }
 
