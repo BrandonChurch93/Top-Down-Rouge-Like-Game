@@ -1676,6 +1676,101 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(asked).toEqual(['lob', 'roll', 'ring']);
   });
 
+  it('keeps (DOOR B4): asked on every tick of a rest; the band it answers stands in the place of the kit\'s: beyond its far end the Bombardier walks in at the rider at Walk to that end, nearer than its near end it backs off at Walk to that end; with no answer the kit\'s band stands (here none: it stands still)', () => {
+    for (const mode of ['far', 'near', 'none'] as const) {
+      const seams: BombardierSeams = {};
+      const f = fixture(false, seams);
+      // One keep (a band of no width), the test's own length.
+      const band = { fromL: RIDE.keepFromL, toL: RIDE.keepFromL };
+      let asks = 0;
+      seams.keeps = (_s, _c, fight, body) => {
+        expect(body.id).toBe(f.body.id);
+        expect(bombardierOwn(fight).phase).toBe('rest');
+        asks += 1;
+        return mode === 'none' ? null : { ...band };
+      };
+      const stride = walk(f) / f.data.stepHz;
+      lastTickOf(f, 'recovery', 'lob');
+      expect(asks).toBe(0);
+      const spot = at(middle(f), 7 / 3, 1 / 2);
+      const off = (stride * 7) / 2;
+      const rider = at(spot, 7 / 3 + Math.PI, mode === 'near' ? band.fromL - off : band.toL + off);
+      stage(f, spot, rider);
+      let moved = 0;
+      let rests = 0;
+      for (;;) {
+        const was = { ...f.body.pos };
+        const before = far(was, rider);
+        rideTo(f, rider);
+        tick(f);
+        if (own(f).phase !== 'rest') break;
+        rests += 1;
+        const step = far(f.body.pos, was);
+        const want = mode === 'far' ? Math.min(stride, before - band.toL) : mode === 'near' ? Math.min(stride, band.fromL - before) : 0;
+        expect(step).toBeCloseTo(Math.max(0, want), 9);
+        if (step > 0) {
+          moved += 1;
+          near(f.body.pos, at(was, mode === 'far' ? bearing(was, rider) : bearing(rider, was), step));
+        }
+      }
+      expect(rests).toBeGreaterThan(4);
+      expect(asks).toBe(rests);
+      if (mode === 'none') {
+        expect(moved).toBe(0);
+        near(f.body.pos, spot);
+      } else {
+        expect(moved).toBe(4);
+        expect(far(f.body.pos, rider)).toBeCloseTo(band.fromL, 9);
+      }
+    }
+  });
+
+  it('from (DOOR B2): asked when a Fuse Roll would begin; the lane starts at the place it answers and is aimed from there at the rider, its end ring at the lane\'s end, and the keg rolls that lane; the Bombardier stands and faces the rider; with no answer the lane starts at its own front edge', () => {
+    for (const mode of ['place', 'none'] as const) {
+      const seams: BombardierSeams = {};
+      const f = fixture(false, seams);
+      const wide = kitCardNumber('Bo2', 'Tell', 'wide_L');
+      const long = kitCardNumber('Bo2', 'Tell', 'long_L');
+      const asked: string[] = [];
+      const body = at(middle(f), 2 / 3, f.fight.ring!.r / 2);
+      const rider = at(middle(f), 2 / 3 + Math.PI - 1 / 4, 1);
+      // Another thrower's place: beside the Bombardier, off its own line to the rider.
+      const place = at(body, bearing(body, rider) + Math.PI / 2, 2);
+      seams.from = (_s, _c, _f, b, attack) => {
+        expect(b.id).toBe(f.body.id);
+        asked.push(attack);
+        return mode === 'place' ? { ...place } : null;
+      };
+      before(f, 1);
+      expect(asked).toEqual([]);
+      stage(f, body, rider);
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
+      expect(asked).toEqual(['roll']);
+      const start = mode === 'place' ? place : at(body, bearing(body, rider), f.body.hurtRadius);
+      const aim = bearing(start, rider);
+      const end = at(start, aim, long);
+      expect(far(end, middle(f))).toBeLessThan(f.fight.ring!.r);
+      const lane = hazardById(f, own(f).roll.id);
+      const mark = lane.shape as Capsule;
+      near({ x: mark.x0, y: mark.y0 }, at(start, aim, wide / 2));
+      near({ x: mark.x1, y: mark.y1 }, at(end, aim, -wide / 2));
+      near({ x: own(f).roll.x0, y: own(f).roll.y0 }, start);
+      near({ x: own(f).roll.x1, y: own(f).roll.y1 }, end);
+      const rings = ringsOf(f, 'roll');
+      expect(rings).toHaveLength(1);
+      near(rings[0]!.shape, end);
+      // It stands where it stood, facing the rider.
+      near(f.body.pos, body);
+      expect(own(f).aim).toBeCloseTo(bearing(body, rider), 9);
+      // The keg rolls the lane it was given: at its last tick the leading band is at the lane's end.
+      ticks(f, lane.endAt - f.state.clock.tick - 1);
+      expect(lane.phase).toBe('live');
+      expect(inside(lane.shape, at(end, aim, -NEAR))).toBe(true);
+      expect(inside(lane.shape, at(end, aim, NEAR))).toBe(false);
+    }
+  });
+
   it('ended (DOOR A7): the signature is told of a Rise again and of the fight\'s end, each once and apart, with the role\'s own body, after the role has cleared what is its own; nothing is told while the fight goes on', () => {
     const seams: BombardierSeams = {};
     const f = fixture(false, seams);
