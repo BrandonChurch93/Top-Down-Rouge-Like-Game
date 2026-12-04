@@ -3,7 +3,7 @@
 // to the far edge of the view as it stood at the lock; only the front band of the lane hurts. The director
 // decides when and where the flock forms (src/sim/director/sweep.ts) and gives each body its heading; all
 // that follows is here.
-import { addHazard } from '../contract/index';
+import { addHazard, insideBounds } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, cardBox, keysOf, laneStandIn, lock, mayBegin } from './hand';
@@ -15,11 +15,15 @@ const SWEEP = 'Crow Sweep, Carrion Crow-Swarm event only';
 /** The word the hazard of a sweep carries in Hazard.own.hand. */
 const BAND = 'crow.band';
 
-/** The hand's bag on a body: the sweep it flies in (the tick its flock formed) and whether it has left the ground of the tell. */
-interface Play extends JsonObject { sweep: number }
+/**
+ * The hand's bag on a body: the sweep it flies in (the tick its flock formed); how far its crossing takes
+ * it from where it stood at the lock and how far of that it has flown (L); the tick its recovery ends (-1
+ * until its crossing has ended).
+ */
+interface Play extends JsonObject { sweep: number; fly: number; flown: number; rest: number }
 
 function playOf(e: Enemy): Play {
-  return bagOf<Play>(e, 'crow', () => ({ sweep: -1 }));
+  return bagOf<Play>(e, 'crow', () => ({ sweep: -1, fly: 0, flown: 0, rest: -1 }));
 }
 
 /** The flock's speed in L a second: `crow_sweep_travel_rate`, "8.00 L per 1.15 s regardless of viewport" (l.117). */
@@ -62,7 +66,17 @@ function flockOf(state: State, sweep: number): Enemy[] {
  * l.133). STAND-IN (./hand.ts, laneStandIn): what hurts, what is told and what Keep a way out asks with is
  * the capsule that lies in the rectangle; the rectangle itself is the hazard's mark (`mark`).
  */
-interface Lane { from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: Hazard['shape']; mark: Hazard['shape'] }
+interface Lane {
+  from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: Hazard['shape']; mark: Hazard['shape'];
+  /**
+   * How far the crossing takes every body of the flock from where it stands at the lock (L). The crossing's
+   * end is the whole flock's (l.118, "Recovery: 0.40 s after crossing, harmless and outside the screen"; the
+   * manager's reading BUILD-41A 4 (a) of Dec 4, 2026: "the whole group past the far view edge as locked ...
+   * at the crossing's end"): its hindmost body then stands its radius and `spawn_ring_margin_L` past the far
+   * edge of the view as locked, the near end's mirror, and the head row the flock's own depth further out.
+   */
+  fly: number;
+}
 
 /** The lane a flock would lock on this tick: where it lies and the ticks its band is live in. */
 function laneOf(state: State, ctx: Ctx, flock: Enemy[], d: Vec): Lane {
@@ -81,8 +95,10 @@ function laneOf(state: State, ctx: Ctx, flock: Enemy[], d: Vec): Lane {
   const r = num(SWEEP, 'laneWidth_L') / 2;
   const liveAt = state.clock.tick + ctx.ticks(ctx.data.number('ev_stampede_warn_s'));
   const perTick = sweepSpeed() / ctx.data.stepHz;
+  const depth = head - Math.min(...flock.map(along));
+  const out = ctx.data.number('spawn_ring_margin_L') + Math.max(...flock.map((o) => o.radius));
   return {
-    from, len, enter, r, liveAt, endAt: liveAt + Math.ceil(len / perTick),
+    from, len, enter, r, liveAt, endAt: liveAt + Math.ceil(len / perTick), fly: enter + len + out + depth,
     shape: laneStandIn(from.x, from.y, from.x + d.x * len, from.y + d.y * len, r),
     mark: cardBox(from.x, from.y, from.x + d.x * len, from.y + d.y * len, r),
   };
@@ -96,6 +112,17 @@ function laneLaid(lane: Lane): Laid[] {
   return lane.len > 0 ? [{ shape: lane.shape, from: lane.liveAt, to: lane.endAt }] : [];
 }
 
+/**
+ * Both ends of a crossing lie inside the walls (the manager's reading of Dec 4, 2026, BUILD-41A 4 (a): "a
+ * body pressed to a wall in view is neither" harmless nor outside the screen): every body of the flock is
+ * strictly inside them where it stands and where the crossing would leave it. On an Open Field always.
+ */
+function endsInside(state: State, flock: Enemy[], lane: Lane, d: Vec): boolean {
+  const b = state.field.bounds;
+  if (b === undefined || b === null) return true;
+  return flock.every((o) => insideBounds(b, o.pos.x, o.pos.y, o.radius) && insideBounds(b, o.pos.x + d.x * lane.fly, o.pos.y + d.y * lane.fly, o.radius));
+}
+
 function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number, d: Vec): void {
   const cls = classOf(SWEEP);
   const perTick = sweepSpeed() / ctx.data.stepHz;
@@ -106,7 +133,7 @@ function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number
     // The card's rectangle, for the paint (BUILD-36): the whole lane in the tell, the band in the crossing.
     mark: { kind: 'stampede', shape: lane.mark, from: state.clock.tick },
     // The head row is launched early by the time it needs to reach the entry edge as the band does.
-    own: { hand: BAND, sweep, stays: true, x: lane.from.x, y: lane.from.y, dx: d.x, dy: d.y, len: lane.len, launch: lane.liveAt - Math.floor(lane.enter / perTick) },
+    own: { hand: BAND, sweep, stays: true, x: lane.from.x, y: lane.from.y, dx: d.x, dy: d.y, len: lane.len, launch: lane.liveAt - Math.floor(lane.enter / perTick), fly: lane.fly },
   });
 }
 
@@ -170,7 +197,10 @@ export const crowSweep: Hand = {
       if (flock[0] === e) {
         const d = { x: k.dx, y: k.dy };
         const lane = laneOf(state, ctx, flock, d);
-        if (mayBegin(host, e, laneLaid(lane))) lockSweep(state, ctx, host, lane, play.sweep, d);
+        // On a level with walls a lane is locked only where both its ends lie inside them (endsInside): the
+        // director forms the flock at such an edge (its sweep.ts), and a flock whose lock waited is asked
+        // again with the view of the tick it locks on.
+        if (endsInside(state, flock, lane, d) && mayBegin(host, e, laneLaid(lane))) lockSweep(state, ctx, host, lane, play.sweep, d);
       }
       band = bandOf(state, play.sweep);
     }
@@ -183,19 +213,36 @@ export const crowSweep: Hand = {
       if (tick < (band.own['launch'] as number)) return 'busy';
       k.st = 'strike';
       k.until = band.endAt;
+      play.fly = band.own['fly'] as number;
+      play.flown = 0;
     }
-    if (k.st === 'strike' && tick >= k.until) {
-      // "0.40 s after crossing, harmless and outside the screen" (l.118): the flock flies on and is gone.
-      k.st = 'recover';
-      k.until = tick + ctx.ticks(num(SWEEP, 'recovery_s'));
-    }
-    if (k.st === 'recover' && tick >= k.until) {
-      host.escape(e);
+    // The band has reached the far edge: from here the flock is harmless (l.118).
+    if (k.st === 'strike' && tick >= k.until) k.st = 'recover';
+    if (play.rest >= 0) {
+      // "0.40 s after crossing, harmless and outside the screen" (l.118): the recovery, then the flock is gone.
+      // PICK (l.118 names the recovery's poses, "flock opens ... banks up ... disperses", and no way for it):
+      // the body rests where its crossing ended, its whole circle past the screen; the flight does not go on
+      // through the recovery, so that the crossing's far end is one place, which a wall may be asked of. To
+      // undo: step on below while `tick < play.rest`.
+      e.vel = { x: 0, y: 0 };
+      if (tick >= play.rest) host.escape(e);
       return 'busy';
     }
-    const stepLen = sweepSpeed() / ctx.data.stepHz;
-    const went = host.step(e, k.dx * stepLen, k.dy * stepLen);
+    // The crossing: each body flies its heading until the flock's hindmost body is out past the far edge
+    // (Lane.fly), the last step cut to end on that place.
+    const stepLen = Math.min(sweepSpeed() / ctx.data.stepHz, play.fly - play.flown);
+    let went = 0;
+    if (stepLen > 0) {
+      went = host.step(e, k.dx * stepLen, k.dy * stepLen);
+      play.flown += stepLen * went;
+    }
     e.vel = { x: k.dx * sweepSpeed() * went, y: k.dy * sweepSpeed() * went };
+    // A body a wall stops has ended its crossing where it stands: none flies on at a wall.
+    if (stepLen <= 0 || went < 1 || play.flown >= play.fly) {
+      play.flown = play.fly;
+      k.st = 'recover';
+      play.rest = tick + ctx.ticks(num(SWEEP, 'recovery_s'));
+    }
     return 'busy';
   },
 

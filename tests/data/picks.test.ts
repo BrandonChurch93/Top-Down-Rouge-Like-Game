@@ -6,6 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { pickWord, settings, views } from '../../src/data/index';
 import viewsProvenance from '../../src/data/provenance/views.json';
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('picks', () => {
   const prov = (viewsProvenance as unknown as { picks: { file: string; values: Record<string, { file: string; line: number; plan: { file: string; line: number; words: string }[] }> } }).picks;
   it('gives each pick its word, its source marked PICK and the plan\'s lines it completes; a pick is no setting', () => {
@@ -21,5 +25,5 @@ describe('picks', () => {
       for (const s of p.plan) expect(fs.readFileSync(s.file, 'utf8').split('\n')[s.line - 1]!.includes(s.words)).toBe(true);
     }
     expect(() => pickWord(views.picks.order.join('+') + '+')).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 });
