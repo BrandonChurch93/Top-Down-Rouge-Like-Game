@@ -2,6 +2,54 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O753: THE FADE'S RAMP MEASURED PIXEL FOR PIXEL; THE MASK'S COST A FRAME IN SOFTWARE (Dec 4, 2026, 12:21 AM MT)
+
+No code of mine moved: the code stays 57fcd618f. A measure only (the two things the row O753 names as left).
+
+HOW: three stills of the same moment in the build's browser (software drawing, SwiftShader), made by a scratch
+switch in `Faded.close` of `src/ui/paint.ts` read from the page's address, taken back after (`git status`
+clean, never committed; the build made anew after, 3,428 files, 95,437,722 bytes as before): the fade ON (the
+build as it is), the fade OFF (no mask laid), the row GONE (the holder not drawn: the ground under the row).
+The script holds that the three differ. The window's box and the two widths are read from the carried file
+(`box`, `fade`, in points) times the window's px a point, not from the still. The rule tested (SCHEMA.md l.627:
+"clear at the window's edge and whole at that width inward, in a straight ramp"): for every pixel of a ramp
+where the row has ink, ON = GONE + (OFF - GONE) x share, share = (the pixel's middle - the edge) / the width.
+
+MEASURED, the ramp (channel values of 255):
+| still | ramp | px with ink | worst off | within 1 | the share by column: worst off the straight ramp | its own line: width (told), clear at x (told) |
+|---|---|---|---|---|---|---|
+| codex_bestiary elite_entry, computer 1920x1080 | right 38 px | 1,976 | 1.17 | 99.95% | 0.0029 | 37.97 (38), 1871.98 (1872) |
+| codex_bestiary elite_entry, iPad 2048x1536 | right 56 px | 5,824 | 1.21 | 99.86% | 0.0029 | 55.96 (56), 1999.98 (2000) |
+| codex_armoury sections_scrolled t125, upright phone | left 72 px | 8,008 | 1.19 | 99.90% | 0.0075 | 72.03 (72), 104.98 (105) |
+| the same | right 72 px | 4,871 | 1.27 | 99.84% | 0.0048 | 71.98 (72), 1073.99 (1074) |
+| codex_armoury sections_scrolled t125, sideways phone | left 72 px | 8,003 | 1.20 | 99.93% | 0.0082 | 71.99 (72), 234.00 (234) |
+| the same | right 72 px | 4,606 | 1.34 | 99.72% | 0.0036 | 71.95 (72), 1205.99 (1206) |
+| codex_armoury sections_scrolled t150, upright phone | left 72 px | 8,007 | 1.25 | 99.94% | 0.0080 | 72.03 (72), 104.97 (105) |
+| the same | right 72 px | 8,640 | 1.25 | 99.91% | 0.0024 | 71.99 (72), 1073.99 (1074) |
+Every pixel of every ramp is within 2 of 255 (100.00% in all eight); the mean is 0.39. The share by column is
+the median, over the column's pixels where the row stands 64 or more from the ground, of (ON - GONE) / (OFF - GONE).
+- Left and right of the window: 0 px differ between ON and OFF, in all five stills.
+- Between the ramps (where the mask is whole): ON differs from OFF by 1 of 255 at most, on 214 px (computer),
+  3,856 (iPad), 1,400 (upright phone t125), 1,442 (sideways phone t125); 1,211 px differ on the upright phone
+  t150 (their size not read). STATED: the row goes through the mask's own picture and is rounded once more.
+So the ramp is the straight ramp of the schema to the rounding of a byte, its ends on the told columns.
+
+MEASURED, the mask's cost a frame, in the build's browser on this machine, SOFTWARE drawing (SwiftShader), not a
+phone: 60 frames a round, 5 rounds a state, the two states by turns, each frame ended by a read of one pixel
+(so the drawing is done before the clock is read); the median of the rounds, ms a frame:
+| window, moment | fade on | fade off | the mask | of the frame |
+|---|---|---|---|---|
+| upright phone 1179x2556, codex_armoury sections_scrolled t125 (two ramps) | 328.90 | 314.67 | 14.23 | 4.5% |
+| sideways phone 2556x1179, the same | 342.11 | 323.20 | 18.91 | 5.9% |
+| computer 1920x1080, codex_bestiary elite_entry (one ramp) | 245.79 | 232.72 | 13.07 | 5.6% |
+| iPad 2048x1536, the same | 343.58 | 322.23 | 21.35 | 6.6% |
+The rounds of a state lie within 4 ms of one another (the upright phone, on: 326.83 to 332.05), so the
+difference is no noise. What it says: drawn in software the mask adds about a twentieth to a frame of the
+whole page. What it does NOT say: the cost on a phone's graphics card, which stays UNKNOWN (a device in
+Brandon's hand); whether a menu is drawn anew every frame was not looked at.
+NOT DONE: no test of this in the tree (it needs the build's browser and the three states; `tests/ui/paint-fade.test.ts`
+holds the bands by number). The other 133 windows that tell a fade were not stilled.
+
 ## RULED: A CANVAS A LINE IS NOT BUILT NOW (AN OWED ROW); THE WHOLE RUN ON THE UNION WITH trial/t37 (Dec 4, 2026, 12:00 AM MT)
 
 No code of mine moved: the code stays 57fcd618f.
