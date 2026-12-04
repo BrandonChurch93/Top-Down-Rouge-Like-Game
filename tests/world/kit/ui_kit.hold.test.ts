@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -17,7 +17,7 @@ import { HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '.
  * suite of the kit's tests names it. */
 const READS_MS = 60_000;
 
-type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
 type El = { part?: string; state?: string; icon?: string; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
@@ -118,9 +118,20 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
     expect(menus).toBeGreaterThan(0);
     for (const [name, row] of Object.entries(parts)) if ((row.built_into ?? []).length > 0) expect(row.hold, name).toBe(RUN);
     // The lead's ruling of 12:03 PM MT: a picture no layout names and no control is built from is kept, of the menus.
+    // KIT 21: but a picture a screen waits for before its carried layouts name it (`awaited_by`), held as that screen
+    // will hold it: of a run where the screen is of the run half, so the word does not move when the layout lands.
+    let awaited = 0;
     for (const [name, row] of Object.entries(parts)) {
-      if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
+      const waits = row.awaited_by ?? [];
+      if (waits.length > 0) {
+        awaited += 1;
+        expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
+        expect(row.hold, name).toBe(waits.some((s) => run.has(s)) ? RUN : MENUS);
+      } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
+    // Every awaited name of the script has a row that says so, or a carried layout names it by now.
+    for (const name of Object.keys(AWAITED)) expect((parts[name]!.awaited_by ?? []).length > 0 || held.askedBy.has(parts[name]!.file), name).toBe(true);
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length);
   });
 });
 

@@ -22,6 +22,18 @@
       "licence_sha256": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3"
     }
   },
+  "awaited": {
+    "icon.lesson.mouse": {
+      "layout": "research/round7/compose/layouts/teach_captions/teach_ride_mouse_point_computer.json",
+      "blob": "3a7da3793d733c714b9d216751bfc7aaf7ba810d",
+      "screen": "teach_captions"
+    },
+    "icon.lesson.mouse_hold": {
+      "layout": "research/round7/compose/layouts/teach_captions/teach_ride_mouse_hold_computer.json",
+      "blob": "7785b877cc6b1d5fb489c9f5b7550aa9aa95b4fd",
+      "screen": "teach_captions"
+    }
+  },
   "rows": {
     "badge": {
       "states": {
@@ -1365,6 +1377,28 @@
       "source": "references/kit/parts/redraw/icon.laurel_padlock.png",
       "original": "original/redraw/icon.laurel_padlock.png",
       "sha256": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9"
+    },
+    "icon.lesson.mouse": {
+      "kind": "piece",
+      "size": [
+        78,
+        114
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.lesson.mouse.unlit.png",
+      "original": "original/redraw/icon.lesson.mouse.unlit.png",
+      "sha256": "ef7e402a66f07d347063fc9bd73bafaa890fd556eca751e78a524f81c88e2a55"
+    },
+    "icon.lesson.mouse_hold": {
+      "kind": "piece",
+      "size": [
+        78,
+        114
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.lesson.mouse.lit.png",
+      "original": "original/redraw/icon.lesson.mouse.lit.png",
+      "sha256": "f8005884fd9a6f9f0f6bc5874713602f7ab8b6078f1a1fd310f94a7a89091482"
     },
     "icon.padlock": {
       "kind": "piece",

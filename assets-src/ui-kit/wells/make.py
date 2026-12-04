@@ -38,6 +38,17 @@ A hole deeper than a row is a thing of the track (bar.health.track: the stud tha
 out of the mask; and no end of a row is moved: where the measure ends a row, the mask ends it. `closed_px` says
 how many px were closed, 0 where the measure left no such hole.
 
+A THIRD THING IS DONE, to the tracks `SHORT_ROW` names and to no other, and it is a PICK too (the lead's yes of
+Dec 4, 2026, 4:46 AM MT, row O1019 of the list of what is owed, on the finding of KIT 20's sheet of the HUD's
+fills at a whole bar): a short outermost row is cut from the mask. Why: on bar.xp.track the measure's last row
+(as the file lies, its bottommost) ends far short of the row over it at both ends, where every other row of the
+well's corners steps in by a px or two; a whole fill laid in the mask ended in a step along its lower edge, one
+row deep. The row is cut whole, so the mask ends on the row over it, which is the measure's as it stands. The
+script cuts only where the named row is short at both ends against the row next toward the middle AND steps in
+farther there than the row of the other side steps in from its own neighbour; where it is not, the script stops
+and says so, so that a track whose picture changes is not cut by habit. `cut_px` says how many px were cut, 0
+for every track that is not named. What was not asked stays as drawn: no row of another track is cut.
+
 Needs Pillow and numpy. Reads no clock and no random number: the same sources give the same bytes.
 """
 import hashlib, io, json, os, re, subprocess, sys
@@ -49,6 +60,9 @@ SRC = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(SRC))
 MEASURE = 'research/round7/compose/compose.py'
 INDEX = 'wells.json'
+# The tracks a short outermost row is cut from, each with the row: `last`, the bottommost row of the well as the
+# measure reads the picture (lying down); `first`, the topmost. See the head, A THIRD THING.
+SHORT_ROW = {'bar.xp.track': 'last'}
 
 
 def sha256(b):
@@ -75,7 +89,7 @@ def measure_of(text):
 
 
 def read_well(Tool, name, row, picture):
-    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; px of islands dropped; px of holes one row deep closed)"""
+    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; px of islands dropped; px of holes one row deep closed; px of a short outermost row cut)"""
     tool = Tool()
     lying = picture.transpose(Image.ROTATE_90) if row.get('turned') else picture
     tool.P = {name: row}; tool.cache = {}; tool.image = lambda pid: lying
@@ -104,6 +118,26 @@ def read_well(Tool, name, row, picture):
                 whole[y, left + 1:right] = True
     closed = int(whole.sum() - kept.sum())
     kept = whole
+    # A short outermost row is cut (the third thing done to the measure, see the head): only of a named track.
+    cut = 0
+    if name in SHORT_ROW:
+        ys = np.where(kept.any(axis=1))[0]
+        if SHORT_ROW[name] not in ('first', 'last'):
+            raise SystemExit(f'{name}: SHORT_ROW names the row {SHORT_ROW[name]!r}, neither `first` nor `last`')
+        last = SHORT_ROW[name] == 'last'
+        y, inner = (int(ys[-1]), int(ys[-1]) - 1) if last else (int(ys[0]), int(ys[0]) + 1)
+        other, other_inner = (int(ys[0]), int(ys[0]) + 1) if last else (int(ys[-1]), int(ys[-1]) - 1)
+
+        def steps(a, b):
+            xa, xb = np.where(kept[a])[0], np.where(kept[b])[0]
+            return int(xa.min() - xb.min()), int(xb.max() - xa.max())
+
+        (left, right), (o_left, o_right) = steps(y, inner), steps(other, other_inner)
+        if not (left > o_left and right > o_right and left > 0 and right > 0):
+            raise SystemExit(f'{name}: its {SHORT_ROW[name]} row steps in {left} and {right} px, the other side\'s {o_left} and {o_right}: it is not short, nothing is cut; take the name out of SHORT_ROW')
+        cut = int(kept[y].sum())
+        kept = kept.copy()
+        kept[y] = False
 
     def bounds(m):
         ys, xs = np.where(m)
@@ -112,7 +146,7 @@ def read_well(Tool, name, row, picture):
     out = Image.fromarray(kept)
     if row.get('turned'):
         out = out.transpose(Image.ROTATE_270)
-    return np.asarray(out), bounds(well), bounds(kept), dropped, closed
+    return np.asarray(out), bounds(well), bounds(kept), dropped, closed, cut
 
 
 def png_of(mask):
@@ -134,7 +168,7 @@ def make(text, measure):
         original = open(os.path.join(SRC, row['original']), 'rb').read()
         if sha256(original) != row['sha256']:
             raise SystemExit(f'{name}: {row["original"]} is not the file kit.json holds (sha256)')
-        mask, record, own, dropped, closed = read_well(Tool, name, row, Image.open(io.BytesIO(original)).convert('RGBA'))
+        mask, record, own, dropped, closed, cut = read_well(Tool, name, row, Image.open(io.BytesIO(original)).convert('RGBA'))
         if record != row['well']:
             raise SystemExit(f'{name}: the measure gives the well {record}, the record\'s row says {row["well"]}: the measure and the row are not of one record')
         png = png_of(mask)
@@ -142,9 +176,9 @@ def make(text, measure):
         files[file] = png
         rows[name] = {'file': f'wells/{file}', 'sha256': sha256(png), 'size': [int(mask.shape[1]), int(mask.shape[0])],
                       'of': row['original'], 'of_sha256': row['sha256'], 'record_well': record, 'well': own,
-                      **({'turned': True} if row.get('turned') else {}), 'dropped_px': dropped, 'closed_px': closed}
+                      **({'turned': True} if row.get('turned') else {}), 'dropped_px': dropped, 'closed_px': closed, 'cut_px': cut}
     index = {
-        'note': 'Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track\'s well as a picture of the track picture\'s own size, read by the record\'s own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure\'s well that are not reached from the middle and are left out (see make.py).',
+        'note': 'Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track\'s well as a picture of the track picture\'s own size, read by the record\'s own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure\'s well that are not reached from the middle and are left out, `closed_px` the pixels of holes one row deep that are closed, `cut_px` the pixels of a short outermost row cut from the mask of a track make.py names (see make.py).',
         'measure': measure,
         'rows': rows,
     }
@@ -188,7 +222,7 @@ def main(argv):
             if f.endswith('.png') and f not in files: bad.append(f'{f} is a picture this script did not write')
     rows = json.loads(files[INDEX])['rows']
     for name, r in rows.items():
-        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (f', the record\'s {r["record_well"]}, {r["dropped_px"]} px dropped' if r['dropped_px'] else ', as the record\'s') + (f', {r["closed_px"]} px of holes one row deep closed' if r['closed_px'] else ''))
+        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (f', the record\'s {r["record_well"]}, {r["dropped_px"]} px dropped' if r['dropped_px'] else ', as the record\'s') + (f', {r["closed_px"]} px of holes one row deep closed' if r['closed_px'] else '') + (f', {r["cut_px"]} px of a short outermost row cut' if r['cut_px'] else ''))
     for b in bad: print('FAULT', b)
     print(f'wells: {len(rows)} masks, measure {measure["file"]} l.{measure["lines"][0]} to l.{measure["lines"][1]} (blob {measure["blob"][:8]}), lift {measure["lift"]}' + (', whole' if check and not bad else ''))
     return 1 if bad else 0
