@@ -159,6 +159,97 @@ describe('the walls\' clip: the six marks whose line says it carry the contract\
   });
 });
 
+// The rider's own module reads the key (src/sim/rider, its step of the hits; the lead's order of 5:31 PM MT:
+// "a rider behind a wall inside a clipped disk: not hurt ...; behind a pillar: hurt"). Here the mark is the
+// card's own, laid by the hand, and the rider is the rider's module: he stands at a place the mark hurts
+// from the tick it is first seen, with a wall, a pillar or nothing between him and the point it is shadowed
+// from, set down on that tick (after the card's lock, so that no "When" reads it).
+describe('the walls\' clip: the rider takes the mark\'s hit on an open floor and behind a pillar, and none behind a wall', () => {
+  type Between = 'wall' | 'pillar' | null;
+  /** The hits of the mark that landed on him: of its attack and class, on a tick it was live. */
+  function taken(bed: EliteBed, of: (h: Hazard) => boolean, between: Between, run: (each: () => void) => void): { hits: number; seen: boolean } {
+    let mark: Hazard | null = null;
+    let from = 0;
+    let to = 0;
+    const each = (): void => {
+      if (mark) {
+        // A held tick moves a hazard's two ticks: the last the list showed is kept.
+        if (bed.state.hazards.includes(mark)) [from, to] = [mark.liveAt, mark.endAt];
+        return;
+      }
+      mark = bed.hazards().find(of) ?? null;
+      if (!mark) return;
+      [from, to] = [mark.liveAt, mark.endAt];
+      const { centre, to: way } = inside(mark);
+      bed.rider(centre.x + way.x, centre.y + way.y);
+      if (between) bed.state.field.solids = [{ id: 0, class: between, shape: { kind: 'circle', x: centre.x + half(way.x), y: centre.y + half(way.y), r: half(half(Math.hypot(way.x, way.y))) } }];
+    };
+    run(each);
+    const seen = mark !== null;
+    const m = mark as Hazard | null;
+    return { seen, hits: m ? bed.hits.filter((h) => h.attack === m.attack && h.class === m.class && h.tick >= from && h.tick <= to).length : 0 };
+  }
+  /** A card's mark, the card played once. */
+  function card(heading: string, veteran: boolean, form: string, between: Between): { hits: number; seen: boolean } {
+    const p = playOf(heading);
+    const bed = makeEliteBed(eliteOf(heading), true, veteran);
+    bed.state.field.solids = [];
+    delete bed.state.field.barriers;
+    const n = (k: string): number => (eliteHas(heading, k) ? eliteNumber(heading, k) : 0);
+    p.setup?.(bed, n);
+    const at = p.rider(n);
+    bed.rider(at.x, at.y);
+    const name = bed.cards.find((c) => c.heading === heading)!.name;
+    return taken(bed, (h) => h.attack === name && h.own['form'] === form, between, (each) => {
+      const index = start(bed, heading);
+      each();
+      runOut(bed, index, each);
+    });
+  }
+  /** The ring a veteran Dread Champion's death leaves. */
+  function death(between: Between): { hits: number; seen: boolean } {
+    const bed = makeEliteBed('Dread Champion', true, true);
+    bed.state.field.solids = [];
+    delete bed.state.field.barriers;
+    bed.rider(NEVER, NEVER);
+    elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
+    elites.leave(bed.state, bed.ctx, bed.e);
+    bed.e.gone = true;
+    // His body is gone: the ticks are the module's share alone (its hazards turn by the clock) and the rider's.
+    return taken(bed, () => true, between, (each) => {
+      each();
+      while (bed.state.hazards.length > 0) {
+        bed.state.clock.tick += 1;
+        for (const h of bed.state.hazards) {
+          if (h.phase === 'tell' && bed.state.clock.tick >= h.liveAt) h.phase = 'live';
+          if (h.phase !== 'spent' && bed.state.clock.tick >= h.endAt) h.phase = 'spent';
+        }
+        bed.ctx.modules.rider.takeHits(bed.state, bed.ctx);
+        for (const ev of bed.ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: bed.state.clock.tick, class: ev.class, attack: ev.attack });
+        each();
+        bed.state.hazards = bed.state.hazards.filter((h) => h.phase !== 'spent');
+      }
+    });
+  }
+  const MARKS: { name: string; of: (between: Between) => { hits: number; seen: boolean } }[] = [
+    { name: 'Belly Belch\'s disk (l.188)', of: (b) => card('Belly Belch, Bile-Belly Troll', false, 'disk', b) },
+    { name: 'Chain-Snare Orbit\'s ring (l.452)', of: (b) => card('Chain-Snare Orbit, Huntsman of the Glade', false, 'donut', b) },
+    { name: 'Ashen Finality\'s ring (l.390)', of: (b) => death(b) },
+    { name: 'Closing Rim Echo\'s ring (l.479)', of: (b) => card('Fairy Ring Snare, Armillary Countess', true, 'donut', b) },
+    { name: 'the Bell-Arc (l.543)', of: (b) => card('Resonant Chime-Staff, Chime Caller', false, 'arc', b) },
+    { name: 'the veteran\'s wedge of the Chime-Staff (l.536)', of: (b) => card('Resonant Chime-Staff, Chime Caller', true, 'cone', b) },
+  ];
+  for (const m of MARKS) {
+    it(m.name, () => {
+      const [open, pillar, wall] = [m.of(null), m.of('pillar'), m.of('wall')];
+      for (const r of [open, pillar, wall]) expect(r.seen, 'the mark is laid').toBe(true);
+      expect(open.hits, 'an open floor: the hit lands').toBeGreaterThan(0);
+      expect(pillar.hits, 'behind a pillar: as on an open floor (l.20)').toBe(open.hits);
+      expect(wall.hits, 'behind a wall: none').toBe(0);
+    });
+  }
+});
+
 describe('the walls\' clip: no other mark of the 32 cards carries the key, and no key strays', () => {
   const CLIPPED = [
     'Belly Belch, Bile-Belly Troll: disk',
