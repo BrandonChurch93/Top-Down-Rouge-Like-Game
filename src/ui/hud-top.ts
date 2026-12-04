@@ -47,6 +47,9 @@ export interface BarFight { last: boolean; row: { lord?: boolean } }
  * `Guarded` under the bar, game-plan/SCREENS-run.md l.989, l.997) and the level's last fight's (`Level clear`
  * stands under it "when the level's last boss or lord falls, before Victory", game-plan/GAME-PLAN-text.md
  * l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there). The rest: the plain bar.
+ * PICK (the ruling's title is "hudTop and the lord's caption"; GAME-PLAN-text.md l.199 lays the caption under
+ * the last boss's bar as well): the level's last fight has the captioned bar's number from its beginning,
+ * lord or not, so that the view stands still when `Level clear` comes under it.
  * PICK (the ruling says "per kind of bar" and names the lord's caption; SCREENS-run.md l.997 names a Runner's
  * escape bar under the health bar too, for which no layout is composed): two kinds, by the two composed
  * layouts; a Runner's bar is the plain one until its layout stands.
