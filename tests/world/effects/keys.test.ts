@@ -16,6 +16,8 @@ import { FLASH, FROST, FROST_PART, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STE
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { CENSER_PART, CENSER_PART_SETTING, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
+import { LIFE_S } from '../../../src/scenes/level/standin-style';
+import { ticksOf } from '../../../src/sim/contract/ticks';
 import rotPart from '../../../assets-src/fx-rot/part.json';
 import rotPieces from '../../../assets-src/fx-rot/pieces/index.json';
 import pulsePart from '../../../assets-src/fx-pulse/part.json';
@@ -72,6 +74,8 @@ const boxOf = (p: Laid): [number, number, number, number] => {
 /** Two paints laid one over the other: the opacity of the two as one. */
 const together = (a: number, b: number): number => 1 - (1 - a) * (1 - b);
 const SHARES = Array.from({ length: 41 }, (_, i) => i / 40);
+/** The three keys of take 3's splash, in their order over the death. */
+const ROT_NAMES = ['splash-burst', 'splash-whole', 'splash-sink'] as const;
 const LIFE = sunderLifeTicks();
 
 describe('the three parts of the keys', () => {
@@ -80,7 +84,7 @@ describe('the three parts of the keys', () => {
       expect(part.part).toBe(name);
       expect(part.pack).toBe('common');
       expect(part.alpha).toBe('asis');
-      for (const f of part.frames) expect(f.from).toMatch(/^original\/t[12]_[a-z]+\.png$/);
+      for (const f of part.frames) expect(f.from).toMatch(/^original\/t\d+_[a-z]+\.png$/);
     }
     for (const [rel, hash] of Object.entries(rotPieces.takes)) expect(sha(`assets-src/${ROT_PART}/${rel}`)).toBe(hash);
     expect(sha(`assets-src/${PULSE_PART}/${pulsePieces.take}`)).toBe(pulsePieces.sha256);
@@ -121,46 +125,61 @@ describe('the three parts of the keys', () => {
       expect((1 - tail.ax) * tail.wL).toBeCloseTo(far, 1);
     }
   });
-  it('the rot: the whole key\'s height stands for twice the largest body radius of the data, the keys share one width and one foot, and the stain is as wide as the rider\'s body\'s round', () => {
+  it('the rot: the widest key\'s width stands for the splash of the largest body the data names (twice its radius, ROT_KEYS.wide times), each key is low and anchored on the middle of its widest row, and the stain is as wide as the rider\'s body\'s round', () => {
     const SIZED_BY = rotPart.size.setting as Parameters<typeof settingNumber>[0];
     const radii = Object.entries(settings as Record<string, { value: unknown }>).filter(([k]) => /^enemy_[a-z]+_body_radius_L$/.test(k)).map(([, v]) => v.value as number);
     expect(radii.length).toBeGreaterThan(3);
     expect(settingNumber(SIZED_BY)).toBe(Math.max(...radii));
-    expect(rotPart.size.times).toBe(2);
-    expect(rotPart.size.px).toBe(rotPieces.pieces.burst.px[1]);
+    expect(rotPart.size.times).toBe(2 * ROT_KEYS.wide);
+    expect(rotPieces.shares.wide).toBe(ROT_KEYS.wide);
     expect(rotPieces.sizeSetting).toBe(rotPart.size.setting);
-    for (const f of rotPart.frames) expect(f.anchor).toEqual(rotPieces.pieces[f.name as keyof typeof rotPieces.pieces].anchor);
-    const whole = book(`${ROT_PART}/burst`)!, low = book(`${ROT_PART}/burst-low`)!, sag = book(`${ROT_PART}/burst-sag`)!, splash = book(`${ROT_PART}/splash`)!, stain = book(`${ROT_PART}/stain`)!;
-    expect(whole.hL).toBeCloseTo(2 * settingNumber(SIZED_BY), 1);
-    expect(low.hL).toBeLessThan(sag.hL);
-    expect(sag.hL).toBeLessThan(whole.hL);
-    expect(splash.hL).toBeLessThan(low.hL);
-    for (const f of [whole, low, sag, splash]) { expect(f.ay).toBeCloseTo(1, 2); expect(f.ax).toBeCloseTo(0.5, 1); }
-    expect(stain.wL).toBeCloseTo(2 * settingNumber('rider_body_radius_L'), 1);
+    expect(rotPart.frames.map((f) => f.name)).toEqual([...ROT_NAMES, 'stain']);
+    const pieces = rotPieces.pieces as Record<string, { px: number[]; anchor: number[]; widestRowPx?: number }>;
+    expect(rotPart.size.px).toBe(Math.max(...ROT_NAMES.map((n) => pieces[n]!.px[0]!)));
+    expect(rotPart.size.px).toBe(rotPieces.widestPx);
+    for (const f of rotPart.frames) expect(f.anchor).toEqual(pieces[f.name]!.anchor);
+    for (const n of ROT_NAMES) {
+      const piece = pieces[n]!, f = book(`${ROT_PART}/${n}`)!;
+      // low: wider than twice its height; its widest row holds paint from side to side, and the anchor is the middle of that row
+      expect(piece.px[0]!).toBeGreaterThan(2 * piece.px[1]!);
+      expect(piece.widestRowPx!).toBeGreaterThanOrEqual(piece.px[0]! - 2);
+      expect(piece.anchor[0]).toBe(piece.px[0]! / 2);
+      expect(piece.anchor[1]!).toBeGreaterThan(0);
+      expect(piece.anchor[1]!).toBeLessThan(piece.px[1]!);
+      expect(f.ax).toBeCloseTo(0.5, 1);
+      expect(f.ay).toBeCloseTo(piece.anchor[1]! / piece.px[1]!, 1);
+    }
+    const widest = Math.max(...ROT_NAMES.map((n) => book(`${ROT_PART}/${n}`)!.wL));
+    expect(widest).toBeCloseTo(2 * settingNumber(SIZED_BY) * ROT_KEYS.wide, 1);
+    expect(book(`${ROT_PART}/stain`)!.wL).toBeCloseTo(2 * settingNumber('rider_body_radius_L'), 1);
   });
 });
 
-describe('the rot\'s burst at a death, from its keys', () => {
-  const KEYS = [`${ROT_PART}/burst-low`, `${ROT_PART}/burst`, `${ROT_PART}/burst-sag`, `${ROT_PART}/splash`];
+// O1056 from the lead's word of Dec 4, 2026, 11:16 AM MT (the manager's BUILD-55, point 4; take 3): "no wider than 2.13
+// of the dying body's box, its widest row on the box's foot, no longer than the death". The width 2.13 is READ BY EYE on
+// the approved FX5-6 (ROT_KEYS.wide); no program has measured it. No longer than the death: tests/world/effects/flashes.test.ts.
+describe('the rot\'s splash at a death, from take 3\'s keys', () => {
+  const KEYS = ROT_NAMES.map((n) => `${ROT_PART}/${n}`);
   const burst = (o: Partial<WorldItem> = {}): WorldItem => item({ kind: 'burst', look: 'enemy_la1_boar_raider', form: 'regular', id: 9, x: 3, y: -2, size: 0.4, state: MUTATION_BLIGHT, t: 0, value: 0, ...o });
   // boxes of this test, not of the game: lengths about a body's place, in L
   const BOXES: readonly (BodyBox | null)[] = [
     { left: 0.5, right: 0.7, up: 1.1, down: 0.2 },
-    { left: 1.4, right: 1.2, up: 0.5, down: 0.3 },
+    { left: 0.4, right: 0.3, up: 0.5, down: 0.3 },
     { left: 0.05, right: 0.05, up: 0.08, down: 0.02 },
     { left: 4, right: 4, up: 6, down: 1 },               // larger than any picture the pack holds
     null,
   ];
-  it('THE MEASURE: ONE picture a moment, a key of the part, unturned, in its own colours, paint and no light; at every share of the death and under every word of Flashing it lies within the body\'s own picture, its foot on the foot of that picture, and is never larger than the pack holds it', () => {
-    let laidAny = 0;
+  const widest = Math.max(...KEYS.map((k) => book(k)!.wL));
+  it('THE MEASURE: ONE picture a moment, a key of the part, unturned, in its own colours, paint and no light; at every share of the death and under every word of Flashing it is no wider than ROT_KEYS.wide of the dying body\'s box, its middle on the body\'s place, its widest row on the box\'s foot, and never larger than the pack holds it', () => {
+    let laidAny = 0, wholeWide = 0;
     for (const box of BOXES) {
       const painter = rotBurst(book, bright, () => box);
       for (const flashing of [undefined, 'reduced', 'off']) {
         for (const t of SHARES) {
           const it0 = burst({ t });
           const laid = run(painter, it0, 0, flashing);
-          expect(laid.length).toBe(t < 1 ? 1 : 0);
-          const half = box ? Math.min(box.left, box.right) : it0.size, up = box ? box.up : it0.size, down = box ? box.down : it0.size;
+          expect(laid.length).toBe(t < 1 && (flashing === 'off' || t >= ROT_KEYS.from) ? 1 : 0);
+          const across = box ? box.left + box.right : 2 * it0.size, down = box ? box.down : it0.size;
           for (const p of laid) {
             laidAny++;
             expect(KEYS).toContain(p.frame);
@@ -169,13 +188,20 @@ describe('the rot\'s burst at a death, from its keys', () => {
             expect(p.tint).toBe(WHITE);
             expect(p.alpha).toBeGreaterThan(0);
             expect(p.alpha).toBeLessThanOrEqual(1);
-            const [x0, y0, x1, y1] = boxOf(p);
-            expect(x0).toBeGreaterThanOrEqual(it0.x - half - 1e-9);
-            expect(x1).toBeLessThanOrEqual(it0.x + half + 1e-9);
-            expect(y0).toBeGreaterThanOrEqual(it0.y - up - 1e-9);
-            expect(y1).toBeCloseTo(it0.y + down, 9);
             const f = book(p.frame)!;
+            // no wider than the look's width of the box; the widest key of a box the pack can serve is that wide to the hair
             expect(p.sx).toBeGreaterThan(0);
+            expect(p.sx).toBeLessThanOrEqual(ROT_KEYS.wide * across + 1e-9);
+            if (f.wL === widest && ROT_KEYS.wide * across <= widest) { expect(p.sx).toBeCloseTo(ROT_KEYS.wide * across, 9); wholeWide++; }
+            // its widest row (the key's own anchor, measured by the cut script) on the foot of the box, its middle on the body's place
+            expect([p.ax, p.ay]).toEqual([f.ax, f.ay]);
+            expect(p.x).toBe(it0.x);
+            expect(p.y).toBeCloseTo(it0.y + down, 12);
+            const [x0, , x1] = boxOf(p);
+            expect((x0 + x1) / 2).toBeCloseTo(it0.x, 1);
+            // low: wider than twice its height, and more of it over the foot than under
+            expect(p.sx).toBeGreaterThan(2 * p.sy);
+            // never larger than the pack holds it, and not squeezed
             expect(p.sx).toBeLessThanOrEqual(f.wL + 1e-12);
             expect(p.sy).toBeLessThanOrEqual(f.hL + 1e-12);
             expect(p.sx / f.wL).toBeCloseTo(p.sy / f.hL, 12);
@@ -184,21 +210,23 @@ describe('the rot\'s burst at a death, from its keys', () => {
       }
     }
     expect(laidAny).toBeGreaterThan(0);
+    expect(wholeWide).toBeGreaterThan(0);
   });
-  it('bursts low, then whole, then sags and thins to nothing: the three keys in their order over the death, all at one scale, the largest at which the whole key fits the body\'s picture', () => {
+  it('nothing while the death\'s white flash thins, then bursting, whole, sinking and thinning to nothing: the three keys in their order over the death, all at one scale', () => {
     const box = BOXES[0]!;
     const painter = rotBurst(book, bright, () => box);
-    const whole = book(`${ROT_PART}/burst`)!;
-    const fit = Math.min(1, (2 * Math.min(box.left, box.right)) / whole.wL, (box.up + box.down) / whole.hL);
+    const fit = Math.min(1, (ROT_KEYS.wide * (box.left + box.right)) / widest);
     let was = 0;
     const seen: string[] = [];
     for (const t of SHARES.filter((s) => s < 1)) {
-      const [p] = run(painter, burst({ t }));
-      const want = t < ROT_KEYS.lowUntil ? 'burst-low' : t < ROT_KEYS.sagFrom ? 'burst' : 'burst-sag';
+      const laid = run(painter, burst({ t }));
+      if (t < ROT_KEYS.from) { expect(laid).toEqual([]); continue; }
+      const [p] = laid;
+      const want = t < ROT_KEYS.lowUntil ? 'splash-burst' : t < ROT_KEYS.sagFrom ? 'splash-whole' : 'splash-sink';
       expect(p!.frame).toBe(`${ROT_PART}/${want}`);
       if (seen[seen.length - 1] !== want) seen.push(want);
       expect(p!.sx / book(p!.frame)!.wL).toBeCloseTo(fit, 9);
-      if (want !== 'burst-sag') expect(p!.alpha).toBe(1);
+      if (want !== 'splash-sink') expect(p!.alpha).toBe(1);
       else {
         const u = (t - ROT_KEYS.sagFrom) / (1 - ROT_KEYS.sagFrom);
         expect(p!.alpha).toBeCloseTo(1 - u * u, 12);
@@ -206,15 +234,27 @@ describe('the rot\'s burst at a death, from its keys', () => {
         was = p!.alpha;
       }
     }
-    expect(seen).toEqual(['burst-low', 'burst', 'burst-sag']);
-    expect(0 < ROT_KEYS.lowUntil && ROT_KEYS.lowUntil < ROT_KEYS.sagFrom && ROT_KEYS.sagFrom < 1).toBe(true);
-    // the whole key of a body larger than the pack's picture is laid as the pack holds it, and no larger
-    const large = run(rotBurst(book, bright, () => BOXES[3]!), burst({ t: 0.2 }))[0]!;
-    expect(large.sx).toBeCloseTo(whole.wL, 12);
+    expect(seen).toEqual([...ROT_NAMES]);
+    expect(0 < ROT_KEYS.from && ROT_KEYS.from < ROT_KEYS.lowUntil && ROT_KEYS.lowUntil < ROT_KEYS.sagFrom && ROT_KEYS.sagFrom < 1).toBe(true);
+    // the first three ticks of the burst's shown life lay nothing and the fourth does (the lead: "start the burst when the flash has
+    // thinned"; MEASURED on drawn stills: the death's white flash stands whole for two ticks and has thinned by the fourth)
+    const life = ticksOf(LIFE_S.burst);
+    for (const tick of [1, 2, 3]) expect(run(painter, burst({ t: tick / life }))).toEqual([]);
+    expect(run(painter, burst({ t: 4 / life })).length).toBe(1);
+    // the widest key of a body larger than the pack's picture is laid as the pack holds it, and no larger
+    const large = run(rotBurst(book, bright, () => BOXES[3]!), burst({ t: (ROT_KEYS.lowUntil + ROT_KEYS.sagFrom) / 2 }))[0]!;
+    expect(large.sx).toBeCloseTo(book(large.frame)!.wL, 12);
   });
-  it('obeys the player: the slider multiplies every opacity and never raises one over the whole; Flashing reduced holds the burst at or under its cap; Flashing off leaves the splash at the feet alone, which only thins', () => {
+  it('obeys the player: the slider multiplies every opacity and never raises one over the whole; Flashing reduced holds the splash at or under its cap; Flashing off leaves the sinking key alone from the first tick, which only thins', () => {
     const box = BOXES[0]!;
+    let offWas = 2;
     for (const t of SHARES.filter((s) => s < 1)) {
+      const off = run(rotBurst(book, bright, () => box), burst({ t }), 0, 'off')[0]!;
+      expect(off.frame).toBe(`${ROT_PART}/splash-sink`);
+      expect(off.alpha).toBeCloseTo(ROT_BURST.splash * (1 - t * t), 12);
+      expect(off.alpha).toBeLessThanOrEqual(offWas);
+      offWas = off.alpha;
+      if (t < ROT_KEYS.from) continue;
       const full = run(rotBurst(book, bright, () => box), burst({ t }))[0]!;
       const half = run(rotBurst(book, dim, () => box), burst({ t }))[0]!;
       expect(half.frame).toBe(full.frame);
@@ -223,18 +263,16 @@ describe('the rot\'s burst at a death, from its keys', () => {
       const reduced = run(rotBurst(book, bright, () => box), burst({ t }), 0, 'reduced')[0]!;
       expect(reduced.frame).toBe(full.frame);
       expect(reduced.alpha).toBeCloseTo(Math.min(full.alpha, ROT_BURST.reducedCap), 12);
-      const off = run(rotBurst(book, bright, () => box), burst({ t }), 0, 'off')[0]!;
-      expect(off.frame).toBe(`${ROT_PART}/splash`);
-      expect(off.alpha).toBeCloseTo(ROT_BURST.splash * (1 - t * t), 12);
     }
     expect(run(rotBurst(book, () => ({ blood: true, brightness: 0 }), () => box), burst({ t: 0.2 }))).toEqual([]);
   });
   it('is laid only on a burst the scene marks with the blight line\'s id, and nothing without a size', () => {
     const painter = rotBurst(book, bright, () => BOXES[0]!);
-    expect(run(painter, burst({ t: 0.1, state: undefined }))).toEqual([]);
-    expect(run(painter, burst({ t: 0.1, state: 'mutation_fire' }))).toEqual([]);
-    expect(run(rotBurst(book, bright, () => null), burst({ t: 0.1, size: 0 }))).toEqual([]);
-    expect(run(rotBurst(book, bright, () => ({ left: 0, right: 1, up: 1, down: 1 })), burst({ t: 0.1 }))).toEqual([]);
+    expect(run(painter, burst({ t: 0.2 })).length).toBe(1);
+    expect(run(painter, burst({ t: 0.2, state: undefined }))).toEqual([]);
+    expect(run(painter, burst({ t: 0.2, state: 'mutation_fire' }))).toEqual([]);
+    expect(run(rotBurst(book, bright, () => null), burst({ t: 0.2, size: 0 }))).toEqual([]);
+    expect(run(rotBurst(book, bright, () => ({ left: 0, right: 0, up: 1, down: 1 })), burst({ t: 0.2 }))).toEqual([]);
   });
   it('until the pack carries the part: the Blight Curse\'s strike, as it was', () => {
     const laid = run(rotBurst(bookBefore, bright, () => BOXES[0]!), burst({ t: 0.1 }));

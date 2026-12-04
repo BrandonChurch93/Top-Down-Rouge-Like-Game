@@ -1,81 +1,69 @@
 {
   "takes": {
-    "original/t2_rot.png": "24efe20b3490b09ce32f7165fbd3ef5058ee5726a40e400dcf08635731cbe035",
+    "original/t3_rot.png": "fa00001f38a39e15f857a43b1a482eeeb53b4dbc39c03a18d53dad7c54ab18d6",
     "original/t1_rot.png": "3f2230492da7efbc11b1c2127664fb521bb5b9af164ace63d30c8b2133355780"
   },
   "shares": {
-    "ropes": 0.62,
-    "low": 0.35,
-    "sag": 0.6,
-    "piece": 0.5
+    "wide": 2.13,
+    "widest": 0.97,
+    "outline": 0.5
   },
-  "wholePx": [
-    582,
-    622
-  ],
+  "widestPx": 740,
   "sizeSetting": "enemy_lord_body_radius_L",
+  "sizeTimes": 4.26,
   "stainSetting": "rider_body_radius_L",
-  "stainPx": 311,
+  "stainPx": 174,
   "pieces": {
-    "burst-low": {
-      "file": "pieces/burst-low.png",
+    "splash-burst": {
+      "file": "pieces/splash-burst.png",
       "px": [
-        582,
-        372
+        654,
+        259
       ],
       "anchor": [
-        291.0,
-        372
+        327.0,
+        153.5
       ],
-      "painted": 137276
+      "painted": 95137,
+      "widestRowPx": 652
     },
-    "burst": {
-      "file": "pieces/burst.png",
+    "splash-whole": {
+      "file": "pieces/splash-whole.png",
       "px": [
-        582,
-        622
+        740,
+        297
       ],
       "anchor": [
-        291.0,
-        622
+        370.0,
+        210.0
       ],
-      "painted": 200658
+      "painted": 130751,
+      "widestRowPx": 738
     },
-    "burst-sag": {
-      "file": "pieces/burst-sag.png",
+    "splash-sink": {
+      "file": "pieces/splash-sink.png",
       "px": [
-        582,
-        468
+        661,
+        178
       ],
       "anchor": [
-        291.0,
-        468
+        330.5,
+        79.5
       ],
-      "painted": 165135
-    },
-    "splash": {
-      "file": "pieces/splash.png",
-      "px": [
-        582,
-        236
-      ],
-      "anchor": [
-        291.0,
-        236
-      ],
-      "painted": 101942
+      "painted": 81718,
+      "widestRowPx": 661
     },
     "stain": {
       "file": "pieces/stain.png",
       "px": [
-        311,
-        267
+        174,
+        149
       ],
       "anchor": [
-        155.5,
-        133.5
+        87.0,
+        74.5
       ],
-      "painted": 50033
+      "painted": 15863
     }
   }
 }

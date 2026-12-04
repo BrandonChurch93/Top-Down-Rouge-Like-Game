@@ -442,16 +442,31 @@ const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
 
 /** The frame of the rot's burst and of its stain until the pack carries the part fx-rot: the Blight Curse's strike (open.ts, curseVine). */
 const STRIKE_FRAME = `${CURSE_PART}/strike`;
-/** The frames of the part fx-rot (assets-src/fx-rot/cut.py): the burst's three keys, its splash alone, and the stain. */
-const ROT_LOW = `${ROT_PART}/burst-low`, ROT_WHOLE = `${ROT_PART}/burst`, ROT_SAG = `${ROT_PART}/burst-sag`, ROT_SPLASH = `${ROT_PART}/splash`;
+/** The frames of the part fx-rot (assets-src/fx-rot/cut.py): take 3's splash in its three keys (bursting, whole, sinking), and the stain. */
+const ROT_BURSTING = `${ROT_PART}/splash-burst`, ROT_WHOLE = `${ROT_PART}/splash-whole`, ROT_SINKING = `${ROT_PART}/splash-sink`;
 const STAIN_FRAME = `${ROT_PART}/stain`;
 
-// PICKS of the rot's burst from its keys: shares of the burst's shown life (the keys' sheet, RULED by the lead on Dec 4, 2026, 9:21 AM MT).
+// PICKS of the rot's splash from its keys (take 3; the lead's word of Dec 4, 2026, 11:16 AM MT: "take 3 is the working look").
 export const ROT_KEYS = {
-  /** The key bursting low is laid until this share of the life; then the whole key. */
-  lowUntil: 0.15,
-  /** From this share on the sagging key is laid, thinning to nothing at the end of the life. */
-  sagFrom: 0.4,
+  /**
+   * The splash is this many widths of the dying body's box wide (the manager's BUILD-55, point 4: "low and as wide
+   * against its body as FX5-6 shows it"). READ BY EYE on the approved FX5-6, moment 2: 2.04 and 2.22 of its two
+   * bodies, the mean laid (assets-src/fx-rot/take3_proof.py draws both readings); no program has measured it.
+   */
+  wide: 2.13,
+  /**
+   * Nothing is laid before this share of the burst's shown life: the bursting key comes when the death's white
+   * flash on the body has thinned (the lead, 11:16 AM: "start the burst when the flash has thinned (the next tick
+   * or two), do not thin the flash"). MEASURED on drawn stills of four deaths (assets-src/fx-rot/take3_keys_proof.py:
+   * the pixels of the dying body's box brighter than 230 of 255): 720 to 1,053 on the tick after the death, 894 to
+   * 1,080 on the second, 209 to 888 on the third, 192 to 515 on the fourth, 18 to 294 on the seventh. So the flash stands whole for two
+   * ticks and has thinned by the fourth of the eighteen: the splash begins there.
+   */
+  from: 0.2,
+  /** The bursting key is laid until this share of the life; then the whole key. */
+  lowUntil: 0.38,
+  /** From this share on the sinking key is laid, thinning to nothing at the end of the life. */
+  sagFrom: 0.55,
 } as const;
 
 // PICKS of the rot's burst at a death: shares (of the body's box, of the burst's shown life, of an opacity).
@@ -493,13 +508,20 @@ export const ROT_BURST = {
  * The player's settings: every opacity is multiplied by `vfx_brightness_pct` (game-plan/BALANCE-weapons.md
  * l.1209); `flashing` reduced drops the light and caps the flash's paint, off drops the flash whole and leaves
  * the splash, which is paint that only thins. The strike's green is the blight's, never the danger colour (l.1212).
- * FROM ITS KEYS (the part fx-rot; the lead's ruling of Dec 4, 2026, 9:21 AM MT), where the pack holds them, in
- * place of the two pieces above: ONE picture a moment, in its own colours, paint and no light: the key bursting
- * low until `ROT_KEYS.lowUntil` of the burst's shown life, the whole key until `ROT_KEYS.sagFrom`, then the
- * sagging key, thinning to nothing at the end. All at ONE scale: the largest at which every key stands within
- * the body's box with its foot on the box's foot, and never larger than the pack holds it. `flashing` reduced
- * holds the key at or under `ROT_BURST.reducedCap` (GAME-PLAN-settings.md l.36, "caps luminance pulses"); off
- * lays the splash alone (the key's own foot, `fx-rot/splash`), which only thins, as the splash of before.
+ * FROM ITS KEYS (the part fx-rot, take 3; the lead's word of Dec 4, 2026, 11:16 AM MT), where the pack holds
+ * them, in place of the two pieces above. O1056's measure from that word on: "no wider than 2.13 of the dying
+ * body's box, its widest row on the box's foot, no longer than the death". ONE picture a moment, in its own
+ * colours, paint and no light: nothing until `ROT_KEYS.from` of the burst's shown life (the death's white flash
+ * thins first), the bursting key until `ROT_KEYS.lowUntil`, the whole key until `ROT_KEYS.sagFrom`, then the
+ * sinking key, thinning to nothing at the end. All at ONE scale: the widest key `ROT_KEYS.wide` widths of the
+ * body's box (its left and its right side together; null: twice the item's radius), and never larger than the
+ * pack holds it. Each key's anchor is the middle of its widest row (the cut script measures it): it is set on
+ * the body's place across and on the foot of the box. The burst item carries no facing, so the splash's middle
+ * is the body's place, not the middle of its picture. `flashing` reduced holds the key at or under
+ * `ROT_BURST.reducedCap` (GAME-PLAN-settings.md l.36, "caps luminance pulses"); off lays the sinking key alone
+ * from the first tick, which only thins.
+ * UNDER THE LIVING BODIES is the scene's (R108 of kit/REQUESTS.md): this painter lays the splash where the scene
+ * lists the death's burst.
  */
 export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
@@ -513,27 +535,31 @@ export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf
     const half = box ? Math.min(box.left, box.right) : r, up = box ? box.up : r, down = box ? box.down : r;
     const high = up + down;
     if (!(half > 0) || !(high > 0)) return;
-    // THE KEYS (the part fx-rot), where the pack holds them: ONE picture a moment, at one scale for all of them
-    const low = book(ROT_LOW), whole = book(ROT_WHOLE), sag = book(ROT_SAG), foot = book(ROT_SPLASH);
-    if (low && whole && sag && foot) {
-      let fit = 1;
-      for (const k of [low, whole, sag, foot]) {
+    // THE KEYS (the part fx-rot, take 3), where the pack holds them: ONE picture a moment, at one scale for all of them
+    const bursting = book(ROT_BURSTING), whole = book(ROT_WHOLE), sinking = book(ROT_SINKING);
+    if (bursting && whole && sinking) {
+      let widest = 0;
+      for (const k of [bursting, whole, sinking]) {
         if (!(k.wL > 0) || !(k.hL > 0)) return;
-        // the largest at which every key, its foot on the box's foot and its anchor on the body's place, stays in the box
-        fit = Math.min(fit, high / k.hL, half / (Math.max(k.ax, 1 - k.ax) * k.wL));
+        if (k.wL > widest) widest = k.wL;
       }
+      // the widest key ROT_KEYS.wide widths of the body's box, and never larger than the pack holds it
+      const across = box ? box.left + box.right : 2 * r;
+      if (!(across > 0)) return;
+      const fit = Math.min(1, (ROT_KEYS.wide * across) / widest);
       const word = sink.flashing;
-      let name = ROT_SPLASH, key = foot, alpha = ROT_BURST.splash * (1 - t * t);
+      let name = ROT_SINKING, key = sinking, alpha = ROT_BURST.splash * (1 - t * t);
       if (word !== FLASHING_OFF) {
-        if (t < ROT_KEYS.lowUntil) { name = ROT_LOW; key = low; alpha = 1; }
+        if (t < ROT_KEYS.from) return;
+        if (t < ROT_KEYS.lowUntil) { name = ROT_BURSTING; key = bursting; alpha = 1; }
         else if (t < ROT_KEYS.sagFrom) { name = ROT_WHOLE; key = whole; alpha = 1; }
-        else { const u = (t - ROT_KEYS.sagFrom) / (1 - ROT_KEYS.sagFrom); name = ROT_SAG; key = sag; alpha = 1 - u * u; }
+        else { const u = (t - ROT_KEYS.sagFrom) / (1 - ROT_KEYS.sagFrom); alpha = 1 - u * u; }
         if (word === FLASHING_REDUCED) alpha = Math.min(alpha, ROT_BURST.reducedCap);
       }
       alpha *= bright;
       if (!(alpha > 0)) return;
-      const w = key.wL * fit, h = key.hL * fit;
-      sink.picture(name, item.x, item.y + down - (1 - key.ay) * h, w, h, 0, WHITE, alpha > 1 ? 1 : alpha, key.ax, key.ay, false);
+      // the key's anchor (the middle of its widest row) on the body's place across and on the foot of its box
+      sink.picture(name, item.x, item.y + down, key.wL * fit, key.hL * fit, 0, WHITE, alpha > 1 ? 1 : alpha, key.ax, key.ay, false);
       return;
     }
     const f = book(STRIKE_FRAME);
