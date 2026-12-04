@@ -219,6 +219,14 @@ export interface BeatSeams {
    */
   beatLaid?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, now: BeatNow): void;
   /**
+   * The role's word on ground a signature asked for (a Ground it answered at a seam of its role), on the
+   * tick the role answers it. Laid: the ids of its hazards in the order of its marks, the tick they go
+   * live and the tick they end. Not laid (no way out of it, LR29; told ground on a place not told): null.
+   * The signature may spend a hazard of it by its id (role.ts, `spend`): one spent before it is live never
+   * goes live. The signature writes its own key only.
+   */
+  groundLaid?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground, laid: { ids: number[]; liveAt: Tick; endAt: Tick } | null): void;
+  /**
    * Every hit on the role's own body that leaves it alive; `now` is the beat under way, or null. A BeatEnd
    * ends the beat under way; with none under way the role stands open as it says. A Beat is played at once.
    * Either waits for the end of an attack of the kit that is under way (its tell and its strike).
@@ -609,6 +617,34 @@ export function beats(host: BeatHost) {
     return true;
   }
 
+  /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
+  function layGround(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): { ids: number[]; liveAt: Tick; endAt: Tick } | null {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    const told = ground.told === true;
+    const tellS = told ? 0 : tellSeconds(ctx.data, own, ground.tellS);
+    if (ground.marks.length === 0) return null;
+    if (told) {
+      // Ground with no tell of its own is laid only on a place told: each mark the same shape at the
+      // same place as one that locked with the attack, was counted there and has stood its whole tell. It was counted in
+      // that lock's check: no second check.
+      const stands = host.told?.(fight) ?? [];
+      if (!ground.marks.every((shape) => stands.some((m) => m.counted && tick >= m.liveAt && sameShape(m.shape, shape)))) return null;
+    } else if (!host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) {
+      return null;
+    }
+    const liveAt = tick + ctx.ticks(tellS);
+    const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
+    const laid = ground.marks.map((shape) => addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: told ? 'live' : 'tell', shape,
+      liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
+    }));
+    // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
+    if (!ground.once) lingering(ctx, laid);
+    for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
+    return { ids: laid.map((h) => h.id), liveAt, endAt };
+  }
+
   return {
     stand,
     cut: host.cut,
@@ -741,32 +777,14 @@ export function beats(host: BeatHost) {
       dues(state, ctx, fight, body, answer);
     },
 
-    /** The role lays ground beside its loop; false when it has no way out and none is laid. */
+    /**
+     * The role lays ground beside its loop; false when it has no way out and none is laid. The signature
+     * is told either way (BeatSeams.groundLaid).
+     */
     ground(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): boolean {
-      const own = host.bag(fight);
-      const tick = state.clock.tick;
-      const told = ground.told === true;
-      const tellS = told ? 0 : tellSeconds(ctx.data, own, ground.tellS);
-      if (ground.marks.length === 0) return false;
-      if (told) {
-        // Ground with no tell of its own is laid only on a place told: each mark the same shape at the
-        // same place as one that locked with the attack, was counted there and has stood its whole tell. It was counted in
-        // that lock's check: no second check.
-        const stands = host.told?.(fight) ?? [];
-        if (!ground.marks.every((shape) => stands.some((m) => m.counted && tick >= m.liveAt && sameShape(m.shape, shape)))) return false;
-      } else if (!host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) {
-        return false;
-      }
-      const liveAt = tick + ctx.ticks(tellS);
-      const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
-      const laid = ground.marks.map((shape) => addHazard(state, {
-        ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: told ? 'live' : 'tell', shape,
-        liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
-      }));
-      // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
-      if (!ground.once) lingering(ctx, laid);
-      for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
-      return true;
+      const laid = layGround(state, ctx, fight, body, ground);
+      host.seams(state)?.groundLaid?.(state, ctx, fight, body, ground, laid);
+      return laid !== null;
     },
 
     /** An attack of the kit begins: it is the loop's last, played once more. */
