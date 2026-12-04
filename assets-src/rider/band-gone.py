@@ -185,5 +185,240 @@ def sheet(tree_words, union_words, elite_tick, game_tick):
     for line in said: print('MEASURED', line)
 
 
+def breath():
+    """The ticks after a rise at which the breath is at its least and at its most (rig.json, auraBreathS, at the rules' rate)."""
+    s = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))
+    most = round(json.load(open(os.path.join(ROOT, 'src/world/rider/rig.json')))['look']['auraBreathS'] * s['sim_step_hz']['value'])
+    return most // 2, most
+
+
+# THE OTHER WINDOWS AND THE SETTINGS (band-gone.py more)
+MORE_WINDOWS = (('phoneUpright', '-phoneUpright'), ('ipad', '-ipad'), ('phoneSideways', '-phoneSideways'))    # the window's key in config/showcase.json, its stills' folder
+SETTINGS = (('on', 'FLASHING ON (the player\'s word as it ships): the light breathes, the flecks rise'),
+            ('reduced', 'FLASHING REDUCED, AND FLASHING OFF (one picture, see MEASURED): nothing of it breathes, one strength; the flecks rise'),
+            ('calm', 'REDUCE MOTION: nothing of it breathes, one strength; no fleck rises; the ring stands'))
+SAME = ('reduced', 'off')              # the two settings that are one picture here (BUILD-43, 5 (c))
+STRONG = 50                            # the strength of the body's light on a still: the mean of this many greatest differences of green from the still with none
+STEP = 0.1                             # the breath is seen where the strength at its most is over the strength at its least by more than this share of it; one strength where under a tenth of that
+MORE_EYE = ('MY EYE AT THE SHEET: in the iPad and on both phones the same picture as in the wide window: gold on helm, shoulder, lance, lightly on crest and croup, the cape and the caparison red, lit; no band, nothing on the legs. '
+            'With Flashing on the body\'s gold is plainly fuller at the breath\'s most; reduced and off it stands between the two and does not move; under Reduce Motion the ring and the still light alone carry the safety, and they read at once.')
+MORE_FAULTS = ('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md). Empty or unfinished area, in small: under Reduce Motion nothing rises, so the gold is the ring and a quiet light on the steel; at 100 percent on the darkest floor the body\'s share of it is slight. '
+               'One thing reads as another, in small: where the ring\'s segment behind him stands over his helm, the flecks of that segment and those of his helm stack into one tall flame over his head on some ticks.')
+
+
+def strength(edge, none):
+    return float(np.sort((edge - none)[..., 1].ravel())[::-1][:STRONG].mean())
+
+
+def more(tag, tree_words):
+    font, bold = ImageFont.truetype(E.FONT, 15), ImageFont.truetype(E.FONT.replace('Sans', 'Sans-Bold'), 15)
+    named = json.load(open(os.path.join(ROOT, 'config/showcase.json')))['windows']
+    least, most = breath()
+    said, blocks = [], []
+    for key, suffix in MORE_WINDOWS:
+        folder = f'floor{suffix}-{tag}'
+        place = json.load(open(os.path.join(OUT, folder, 'place.json')))
+        want = (named[key]['width'], named[key]['height'])
+        # the still of the breath's most: the first tick of a folder's stills carries no tick in its name
+        if most not in place['afters']: sys.exit(f'NOT PROVEN: {key}: no still at tick {most} (the folder holds {place["afters"]})')
+        at = '' if place['afters'][0] == most else f'-{most}'
+        cells = []
+        for i, floor in enumerate(FLOORS):
+            r = place['aura'][i]
+            none, look, edge = (E.still(folder, f'gold-{n}-{i}{at}') for n in ('none', 'look', 'edge'))
+            if (look.shape[1], look.shape[0]) != want: sys.exit(f'NOT PROVEN: {key}: the still is {look.shape[1]}x{look.shape[0]}, the window {want[0]}x{want[1]}')
+            n = E.differ(look, none, f'{key}, {floor}: the look and none')
+            px, legs, pieces = E.light(edge, none, r)
+            if legs != 0 or not pieces > 1: sys.exit(f'NOT PROVEN: {key}, {floor}: the body\'s light lies in {pieces} pieces, {legs} pixels of it on the legs')
+            said.append(f'{named[key]["name"]} ({key}), {floor} floor: the still is {look.shape[1]}x{look.shape[0]}, the window\'s own size by config/showcase.json; the look differs from none in {n:,} pixels; '
+                        f'the body\'s light on the still: {px:,} pixels in {pieces} separate pieces, {legs} on the legs (the lowest {E.LEGS_L:g} L); he stands at {r["pxPerL"]:.1f} pixels the L')
+            cells.append([E.cut(look, r['x'], r['y'], r['pxPerL'], E.TILE_L), E.cut(edge, r['x'], r['y'], r['pxPerL'], E.NEAR_L, E.BIG)])
+        blocks.append((f'{named[key]["name"].upper()} {want[0]}x{want[1]}, tick {most} after a rise (the breath\'s most), the palest floor and the darkest: each 100 percent, the whole look, and {E.BIG}00 percent, the body\'s light alone', cells))
+
+    # the settings, wide window, the palest floor: the breath's least and its most
+    got = {}
+    for o in dict.fromkeys([o for o, _ in SETTINGS] + list(SAME)):
+        folder = f'floor-{tag}-{o}'
+        r = json.load(open(os.path.join(OUT, folder, 'place.json')))['aura'][0]
+        got[o] = dict(r=r, **{f'{n}{t}': E.still(folder, f'gold-{n}-0{t}') for n in ('none', 'look', 'edge', 'bare') for t in ('', f'-{most}')})
+    for t in ('', f'-{most}'):
+        for n in ('none', 'look', 'edge', 'bare'):
+            if (got[SAME[0]][n + t] != got[SAME[1]][n + t]).any(): sys.exit(f'NOT PROVEN: Flashing {SAME[0]} and {SAME[1]} are not one picture ({n}{t})')
+        if (got['on']['none' + t] != got['calm']['none' + t]).any() or (got['on']['none' + t] != got['reduced']['none' + t]).any(): sys.exit(f'NOT PROVEN: with no gold the settings are not one picture ({t})')
+    said.append(f'Flashing {SAME[0]} and Flashing {SAME[1]}, wide window, ticks {least} and {most}: equal pixel for pixel in all eight stills (none, the look, the body alone, the look without flecks), so the sheet shows them once; with no gold all four settings are one picture')
+    rows = []
+    for o, words in SETTINGS:
+        g = got[o]
+        low, high = strength(g['edge'], g['none']), strength(g['edge' + f'-{most}'], g['none' + f'-{most}'])
+        fl = [int((g['look' + t] != g['bare' + t]).any(axis=2).sum()) for t in ('', f'-{most}')]
+        g['low'], g['high'], g['flecks'] = low, high, fl
+        rows.append((f'{words}. Wide window, the palest floor: 100 percent at tick {least} (the breath\'s least) and tick {most} (its most); {E.BIG}00 percent, the body\'s light alone, at the same two',
+                     [[E.cut(g['look'], g['r']['x'], g['r']['y'], g['r']['pxPerL'], E.TILE_L), E.cut(g['look' + f'-{most}'], g['r']['x'], g['r']['y'], g['r']['pxPerL'], E.TILE_L),
+                       E.cut(g['edge'], g['r']['x'], g['r']['y'], g['r']['pxPerL'], E.NEAR_L, E.BIG), E.cut(g['edge' + f'-{most}'], g['r']['x'], g['r']['y'], g['r']['pxPerL'], E.NEAR_L, E.BIG)]]))
+    on, red_, calm = got['on'], got['reduced'], got['calm']
+    step = on['high'] - on['low']
+    if not step > STEP * on['low']: sys.exit(f'NOT PROVEN: Flashing on: the body\'s light is {on["low"]:.1f} at the least and {on["high"]:.1f} at the most')
+    for o in ('reduced', 'calm'):
+        if not abs(got[o]['high'] - got[o]['low']) < STEP * step: sys.exit(f'NOT PROVEN: {o}: the body\'s light is {got[o]["low"]:.1f} and {got[o]["high"]:.1f}')
+        if not on['low'] < got[o]['low'] < on['high']: sys.exit(f'NOT PROVEN: {o}: its one strength {got[o]["low"]:.1f} is not between {on["low"]:.1f} and {on["high"]:.1f}')
+    if calm['flecks'] != [0, 0]: sys.exit(f'NOT PROVEN: Reduce Motion: the look and the look without flecks differ in {calm["flecks"]} pixels')
+    if not min(on['flecks'] + red_['flecks']) > 0: sys.exit('NOT PROVEN: with full motion no fleck is on the still')
+    for t in ('', f'-{most}'):
+        E.differ(on['look' + t], red_['look' + t], f'Flashing on and reduced, {t}')
+        E.differ(red_['look' + t], calm['look' + t], f'Flashing reduced and Reduce Motion, {t}')
+        if (red_['edge' + t] != calm['edge' + t]).any(): sys.exit('NOT PROVEN: the body\'s light under Reduce Motion is not that of Flashing reduced')
+    said.append(f'the strength of the body\'s light on the still (the mean of the {STRONG} greatest differences of green from the still with none, of 255), tick {least} and tick {most}: '
+                f'Flashing on {on["low"]:.1f} and {on["high"]:.1f}; reduced and off {red_["low"]:.1f} and {red_["high"]:.1f}; Reduce Motion {calm["low"]:.1f} and {calm["high"]:.1f} '
+                f'(he breathes in his idle between the two ticks, so the two stills are not one picture; the light on him holds one strength)')
+    said.append(f'the flecks on the still (where the look differs from the look laid with no fleck), tick {least} and tick {most}: Flashing on {on["flecks"][0]:,} and {on["flecks"][1]:,} pixels; '
+                f'reduced and off {red_["flecks"][0]:,} and {red_["flecks"][1]:,}; Reduce Motion {calm["flecks"][0]} and {calm["flecks"][1]}: equal pixel for pixel, no fleck is laid; '
+                f'the body\'s light alone under Reduce Motion is that of Flashing reduced pixel for pixel')
+    blocks += rows
+
+    notes = [(MORE_EYE, True), (MORE_FAULTS, False), *[(f'MEASURED on the stills: {line}.', False) for line in said],
+             (tree_words, False)]
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+    width = lambda cells: sum(sum(t.width for t in c) + E.GAP * (len(c) - 1) for c in cells) + E.WIDE_GAP * (len(cells) - 1)
+    W = max(width(cells) for _, cells in blocks) + 2 * E.WIDE_GAP
+
+    def wrap(words, f):
+        lines, line = [], ''
+        for w in words.split(' '):
+            if probe.textlength((line + ' ' + w).strip(), font=f) > W - 16: lines.append(line); line = w
+            else: line = (line + ' ' + w).strip()
+        return lines + [line]
+
+    text = [(l, b) for words, b in notes for l in wrap(words, bold if b else font)]
+    LINE = 21
+    H = sum(E.BAR * len(wrap(words, font)) + max(t.height for c in cells for t in c) for words, cells in blocks) + LINE * len(text) + 24
+    im = Image.new('RGB', (W, H), E.GROUND)
+    d = ImageDraw.Draw(im)
+    y = 0
+    for words, cells in blocks:
+        for l in wrap(words, font):
+            d.text((E.WIDE_GAP, y + E.BAR // 2), l, font=font, fill=E.INK, anchor='lm')
+            y += E.BAR
+        tall = max(t.height for c in cells for t in c)
+        x = (W - width(cells)) // 2
+        for c in cells:
+            for t in c:
+                im.paste(t, (x, y + (tall - t.height) // 2))
+                x += t.width + E.GAP
+            x += E.WIDE_GAP - E.GAP
+        y += tall
+    y += 8
+    for l, b in text:
+        d.text((8, y + LINE // 2), l, font=bold if b else font, fill=E.INK, anchor='lm')
+        y += LINE
+    what = 'Gold after a rise, RIDER 23 in the iPad and on both phones, and in the wide window with Flashing on, reduced and off and with Reduce Motion'
+    name = f'Dusk Knight - {what} - {W}x{H}'
+    for q in range(QUALITY, 40, -1):
+        buf = io.BytesIO()
+        im.save(buf, 'JPEG', quality=q, subsampling=0, optimize=True)
+        if buf.tell() <= E.MOST: break
+    else:
+        sys.exit(f'{name}: no JPEG of it under {E.MOST} B')
+    said.append(f'the sheet is a JPEG of quality {q} with no colour subsampling' + (f': at {QUALITY} it is over {E.MOST:,} B' if q != QUALITY else ''))
+    with open(os.path.join(HERE, 'proof', f'{name}.jpg'), 'wb') as f: f.write(buf.getvalue())
+    json.dump({'sheet': f'{name}.jpg', 'bytes': buf.tell(), 'tree': tree_words, 'ticks': [least, most], 'eye': MORE_EYE, 'faults': MORE_FAULTS, 'measured': said},
+              open(os.path.join(HERE, 'proof', 'band-gone-more.json'), 'w'), indent=1)
+    print(f'{name}.jpg  {buf.tell():,} B')
+    for line in said: print('MEASURED', line)
+
+
+# THE FLECKS OVER HIM, ONE STRIP OF TICKS (band-gone.py strip)
+STRIP_L = (3.0, 2.3, 0.9)              # a cut of the strip at 100 percent: L wide, L above his ground point, L below it
+STRIP_EYE = ('MY EYE AT THE STRIP: he is a rider in a ring of rising light and no longer a rider on fire. His body, the caparison and the cape with its sun are read on every tick; '
+             'the flames stand up off helm, shoulder and croup behind him and small ones lick at the hooves.')
+STRIP_FAULTS = ('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md). One thing reads as another, in small: on some ticks the flames over his helm stack with the flecks of the ring\'s segment behind him into one tall flame over his head. '
+                'Flicker or pop: none seen; a fleck under his layers comes up from behind his contour and is not cut on.')
+
+
+def strip(tag, was, ticks, worst, tree_words, measured):
+    """One strip of ticks of a rise by the rules, the worst tick in it, of the tree `tag`; with `was` (a tag, or '-')
+    the same ticks of the same ride as it was built before, above it. `worst`: the tick at which the flecks hide
+    the most of him now, by the test; after it the tick at which they hid the most as it was. Proven on the
+    stills: each is the window's size; each tick differs from the tick before; and each differs from the same
+    tick as it was."""
+    font, bold = ImageFont.truetype(E.FONT, 15), ImageFont.truetype(E.FONT.replace('Sans', 'Sans-Bold'), 15)
+    if any(t not in ticks for t in worst): sys.exit(f'NOT PROVEN: a worst tick of {worst} is not in the strip')
+    tags = ([was] if was != '-' else []) + [tag]
+    said, got = [], {}
+    for o in tags:
+        fact = json.load(open(os.path.join(OUT, f'revive-{o}', 'revive.json')))
+        got[o] = (fact, [E.still(f'revive-{o}', f'rise-{t:05d}') for t in ticks])
+        for t, px in zip(ticks, got[o][1]):
+            if (px.shape[1], px.shape[0]) != (fact['width'], fact['height']): sys.exit(f'NOT PROVEN: {o}, tick {t}: the still is not the window\'s size')
+        least = min(E.differ(a, b, f'{o}: ticks {s} and {t}') for a, b, s, t in zip(got[o][1], got[o][1][1:], ticks, ticks[1:]))
+        said.append(f'{o}: {len(ticks)} stills of {fact["width"]}x{fact["height"]}, the window\'s size; each tick differs from the tick before, the least by {least:,} pixels; the prompt at step {fact["prompt"]["step"]}, risen at tick {fact["rise"]["tick"]}')
+    if len(tags) == 2:
+        a, b = got[tags[0]][0], got[tags[1]][0]
+        if (a['rise']['tick'], a['replay']) != (b['rise']['tick'], b['replay']): sys.exit('NOT PROVEN: the two rows are not one ride')
+        n = [E.differ(x, y, f'tick {t}: as it was and now') for x, y, t in zip(got[tags[0]][1], got[tags[1]][1], ticks)]
+        said.append(f'the same ride, the same ticks, as it was and now: every pair of stills differs, the least by {min(n):,} pixels; ' + '; '.join(f'at tick {t} by {n[ticks.index(t)]:,}' for t in worst))
+    p = json.load(open(os.path.join(OUT, f'floor-{tag}', 'place.json')))['aura'][0]['pxPerL']
+    rows = []
+    for o in tags:
+        r = got[o][0]['riseRider']
+        rows.append((o, [E.cut(px, r['x'], r['y'], p, STRIP_L) for px in got[o][1]], [E.cut(got[o][1][ticks.index(t)], r['x'], r['y'] - MID_L * p, p, E.ELITE_NEAR_L, E.BIG) for t in worst]))
+    cell = rows[0][1][0]
+    near = rows[0][2][0]
+    W = max(len(ticks) * (cell.width + E.GAP) - E.GAP, len(rows) * len(worst) * (near.width + E.WIDE_GAP) - E.WIDE_GAP) + 2 * E.WIDE_GAP
+    notes = [(STRIP_EYE, True), (STRIP_FAULTS, False), *[(f'MEASURED on the stills: {line}.', False) for line in said], (measured, False), (tree_words, False)]
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+
+    def wrap(words, f):
+        lines, line = [], ''
+        for w in words.split(' '):
+            if probe.textlength((line + ' ' + w).strip(), font=f) > W - 16: lines.append(line); line = w
+            else: line = (line + ' ' + w).strip()
+        return lines + [line]
+
+    text = [(l, b) for words, b in notes if words for l in wrap(words, bold if b else font)]
+    title = {tag: 'RIDER 23: THE FLECKS BORN OF HIM RISE FROM HELM, SHOULDERS AND CROUP UNDER HIS LAYERS, AND THIN AND LOW FROM THE GROUND AT THE HOOVES', was: 'AS BUILT TO RIDER 22 (ruled: fewer over him)'}
+    LINE = 21
+    H = len(rows) * (2 * E.BAR + cell.height) + 2 * E.BAR + near.height + LINE * len(text) + 24
+    im = Image.new('RGB', (W, H), E.GROUND)
+    d = ImageDraw.Draw(im)
+    y = 0
+    for o, cuts, _ in rows:
+        d.text((E.WIDE_GAP, y + E.BAR // 2), f'{title[o]}. A rise by the rules, weapons firing, wide window, 100 percent', font=bold if o == tag else font, fill=E.INK, anchor='lm')
+        y += E.BAR
+        for k, (t, c) in enumerate(zip(ticks, cuts)):
+            x = E.WIDE_GAP + k * (cell.width + E.GAP)
+            d.text((x + 4, y + E.BAR // 2), f'tick {t}' + (', THE WORST NOW' if t == worst[0] else ', the worst as it was' if t in worst else ''), font=bold if t == worst[0] else font, fill=E.INK, anchor='lm')
+            im.paste(c, (x, y + E.BAR))
+        y += E.BAR + cell.height
+    d.text((E.WIDE_GAP, y + E.BAR // 2), f'THE WORST TICKS at {E.BIG}00 percent: the tick at which the flecks hide the most of him, by the test\'s measure', font=font, fill=E.INK, anchor='lm')
+    y += E.BAR
+    x = (W - len(rows) * len(worst) * (near.width + E.WIDE_GAP) + E.WIDE_GAP) // 2
+    for t in worst:
+        for o, _, nears in rows:
+            d.text((x + 4, y + E.BAR // 2), f'tick {t}, ' + ('RIDER 23' if o == tag else 'as built to RIDER 22'), font=bold if o == tag else font, fill=E.INK, anchor='lm')
+            im.paste(nears[worst.index(t)], (x, y + E.BAR))
+            x += near.width + E.WIDE_GAP
+    y += E.BAR + near.height + 8
+    for l, b in text:
+        d.text((8, y + LINE // 2), l, font=bold if b else font, fill=E.INK, anchor='lm')
+        y += LINE
+    what = 'Gold after a rise, the flecks over him, one strip of ticks of a rise by the rules with the worst tick in it' + (', RIDER 22 over RIDER 23' if len(rows) == 2 else ', RIDER 23')
+    name = f'Dusk Knight - {what} - {W}x{H}'
+    for q in range(QUALITY, 40, -1):
+        buf = io.BytesIO()
+        im.save(buf, 'JPEG', quality=q, subsampling=0, optimize=True)
+        if buf.tell() <= E.MOST: break
+    else:
+        sys.exit(f'{name}: no JPEG of it under {E.MOST} B')
+    said.append(f'the sheet is a JPEG of quality {q} with no colour subsampling' + (f': at {QUALITY} it is over {E.MOST:,} B' if q != QUALITY else ''))
+    with open(os.path.join(HERE, 'proof', f'{name}.jpg'), 'wb') as f: f.write(buf.getvalue())
+    json.dump({'sheet': f'{name}.jpg', 'bytes': buf.tell(), 'tree': tree_words, 'ticks': ticks, 'worst': worst, 'eye': STRIP_EYE, 'faults': STRIP_FAULTS, 'measured': said, 'byTheTest': measured},
+              open(os.path.join(HERE, 'proof', 'flecks-strip.json'), 'w'), indent=1)
+    print(f'{name}.jpg  {buf.tell():,} B')
+    for line in said: print('MEASURED', line)
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == 'breath': print(','.join(str(t) for t in breath())); sys.exit(0)
+    if sys.argv[1] == 'more': more(sys.argv[2], sys.argv[3]); sys.exit(0)
+    if sys.argv[1] == 'strip': strip(sys.argv[2], sys.argv[3], [int(t) for t in sys.argv[4].split(',')], [int(t) for t in sys.argv[5].split(',')], sys.argv[6], sys.argv[7] if len(sys.argv) > 7 else ''); sys.exit(0)
     sheet(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))

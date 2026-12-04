@@ -1,0 +1,364 @@
+{
+ "takes": [
+  "original/t2_move.png",
+  "original/t1_move.png"
+ ],
+ "tree": "TREE: 67217e0484afff70bc369f74891f4205269ab174, no uncommitted file of src/ or assets-src/",
+ "drawnL": 1.05,
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "planPx": 84.0,
+   "approvedPx": 84,
+   "cellPx": 126,
+   "cutsSearched": 1528,
+   "floor": {
+    "palest": {
+     "atPx": [
+      1760,
+      864
+     ],
+     "luminance": 0.2706103092363522
+    },
+    "darkest": {
+     "atPx": [
+      1344,
+      800
+     ],
+     "luminance": 0.19028722852069585
+    }
+   },
+   "still": "out/work/bodies/floor-painted-wide.png",
+   "stillSha256": "00babd015959668cef952f46413138dca655f6bf29486269496f1f66830d90ca",
+   "takePx": {
+    "original/t2_move.png": [
+     [
+      83,
+      84
+     ],
+     [
+      78,
+      87
+     ],
+     [
+      77,
+      80
+     ],
+     [
+      72,
+      94
+     ],
+     [
+      78,
+      88
+     ],
+     [
+      79,
+      82
+     ],
+     [
+      73,
+      98
+     ]
+    ],
+    "original/t1_move.png": [
+     [
+      70,
+      84
+     ],
+     [
+      72,
+      83
+     ],
+     [
+      69,
+      77
+     ],
+     [
+      66,
+      86
+     ],
+     [
+      71,
+      83
+     ],
+     [
+      69,
+      76
+     ],
+     [
+      65,
+      87
+     ]
+    ]
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "planPx": 103.5,
+   "approvedPx": 103,
+   "cellPx": 155,
+   "cutsSearched": 1568,
+   "floor": {
+    "palest": {
+     "atPx": [
+      507,
+      819
+     ],
+     "luminance": 0.26330880443263943
+    },
+    "darkest": {
+     "atPx": [
+      1482,
+      1092
+     ],
+     "luminance": 0.18955875830661317
+    }
+   },
+   "still": "out/work/bodies/floor-painted-ipad.png",
+   "stillSha256": "685d3664f2a89ed5c72af9c2e1a4ffa7a184b057a72b790508ddef82576d66c6",
+   "takePx": {
+    "original/t2_move.png": [
+     [
+      102,
+      103
+     ],
+     [
+      96,
+      107
+     ],
+     [
+      95,
+      98
+     ],
+     [
+      89,
+      116
+     ],
+     [
+      97,
+      109
+     ],
+     [
+      97,
+      101
+     ],
+     [
+      90,
+      120
+     ]
+    ],
+    "original/t1_move.png": [
+     [
+      86,
+      103
+     ],
+     [
+      89,
+      102
+     ],
+     [
+      85,
+      95
+     ],
+     [
+      82,
+      106
+     ],
+     [
+      88,
+      102
+     ],
+     [
+      84,
+      94
+     ],
+     [
+      80,
+      107
+     ]
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "planPx": 101.3,
+   "approvedPx": 101,
+   "cellPx": 152,
+   "cutsSearched": 1596,
+   "floor": {
+    "palest": {
+     "atPx": [
+      190,
+      2356
+     ],
+     "luminance": 0.28008153005998604
+    },
+    "darkest": {
+     "atPx": [
+      836,
+      2356
+     ],
+     "luminance": 0.18351528565699501
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneUpright.png",
+   "stillSha256": "956a269bebbae17a7873332d952e43d730fad7002557b43cc2ec746d06f14e6e",
+   "takePx": {
+    "original/t2_move.png": [
+     [
+      100,
+      101
+     ],
+     [
+      93,
+      105
+     ],
+     [
+      93,
+      96
+     ],
+     [
+      87,
+      114
+     ],
+     [
+      95,
+      106
+     ],
+     [
+      95,
+      99
+     ],
+     [
+      88,
+      118
+     ]
+    ],
+    "original/t1_move.png": [
+     [
+      84,
+      101
+     ],
+     [
+      87,
+      100
+     ],
+     [
+      83,
+      93
+     ],
+     [
+      80,
+      103
+     ],
+     [
+      86,
+      100
+     ],
+     [
+      83,
+      92
+     ],
+     [
+      78,
+      105
+     ]
+    ]
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "planPx": 101.3,
+   "approvedPx": 101,
+   "cellPx": 152,
+   "cutsSearched": 1596,
+   "floor": {
+    "palest": {
+     "atPx": [
+      2242,
+      988
+     ],
+     "luminance": 0.27042564328810725
+    },
+    "darkest": {
+     "atPx": [
+      1710,
+      874
+     ],
+     "luminance": 0.19032934078637637
+    }
+   },
+   "still": "out/work/bodies/floor-painted-phoneSideways.png",
+   "stillSha256": "a635ed29e2cc38382ea4e48bf2277c003d006b077f8af7fd46ee2130260c3306",
+   "takePx": {
+    "original/t2_move.png": [
+     [
+      100,
+      101
+     ],
+     [
+      93,
+      105
+     ],
+     [
+      93,
+      96
+     ],
+     [
+      87,
+      114
+     ],
+     [
+      95,
+      106
+     ],
+     [
+      95,
+      99
+     ],
+     [
+      88,
+      118
+     ]
+    ],
+    "original/t1_move.png": [
+     [
+      84,
+      101
+     ],
+     [
+      87,
+      100
+     ],
+     [
+      83,
+      93
+     ],
+     [
+      80,
+      103
+     ],
+     [
+      86,
+      100
+     ],
+     [
+      83,
+      92
+     ],
+     [
+      78,
+      105
+     ]
+    ]
+   }
+  }
+ },
+ "sheet": "Dusk Knight - Ogre-Knight look, take 2, at the game size on land 1's painted floor beside EN1-3, four windows at 100 percent and wide at 300 - 3114x3123.jpg",
+ "bytes": 2455012
+}

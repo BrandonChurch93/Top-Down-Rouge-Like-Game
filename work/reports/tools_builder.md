@@ -1,5 +1,103 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE T38 ON THE LANDED MAIN 20f1bbd5, THE LANDS ON 5a9039bf, M15'S FALSE RED, ONE SUM FOR TWO KINDS OF node_modules (Dec 4, 2026, 4:11 to 9:10 AM MT)
+
+### The gate, whole (OWED O941, O1026)
+
+- MEASURED, alone (nothing beside it on the machine but my reads of its output file), on a detached tree of
+  20f1bbd537436b05142e0382ac900c2ad0f3337e with a real node_modules: `npm run build` exit 0 (4:11:23 to 4:11:37
+  AM MT); `node tools/walk.mjs` exit 0 (to 4:22:28 AM; 1,068 stills, 47 of 47 screens, 4 windows);
+  `node tools/playproof.mjs --lands` exit 1 (to 4:33:31 AM); `npm run gate -- --phase 2` 4:33:32 to 8:26:42 AM
+  MT, exit 1. The site of that build: 3,493 files, 100,185,294 bytes, sha256
+  7d7a14328a1f0d1b804e4522c4f61efc328af7a5ca11be8c1b88b8417131c203.
+- THE TABLE, 37 lines: 29 PASS (M1, M2, M3, M4, M7, M8, M9, M10, M11, M12.1 to M12.14, M12.16, M12.17, M13,
+  WALK, MARKS, FLOOR), 6 FAIL (M5, M6, M15, LEVELS, LANDS, JUDGED), 1 NOT GREEN (PLAY), 1 NOT DUE (M12.15),
+  0 NOT BUILT. Against GATE T36 (on 6546cfec): M12.14 went from NOT BUILT to PASS (the icon's file is there);
+  M5 and M15 are new reds.
+- M5 FAIL (the riders, H), by the table alone: `npm run bots -- --check` exit 1; 60 of 60 rides of LA1.1 reach
+  an end with no error (56 clear, 4 death), 60 of 60 replays play again exactly; the committed bots/out/LA1.1.md
+  line 3 names data 882170ab990b, the run 9c91791ba5a8. STATED (read, not run): line 3 on main 5a9039bf still
+  names 882170ab990b, and the data of that main is 95cd29a31726.
+- M6 FAIL by the reader that was landed on 20f1bbd5: phone ordinary 151 of 150 (LA8.7). See foot line 2.
+- M15 FAIL, MINE, a false red: see the next section. The sizes hold: the largest tracked file is 14.150 MiB
+  against repo.maxFileMb 50; 9,532 of 63,358 tracked files are checked out and were sized.
+  NOT MEASURED: the 53,826 files not checked out (the host's listing was refused by the proxy).
+- LEVELS FAIL (the riders, H): 79 of the 80 levels ridden to the level's own end in every ride. LA3.6, seed 0,
+  window phoneUpright, throws at 7:00: "the run reached no end in 288000 calls of step() (wave clock 420 s,
+  phase live)", bots/play.ts l.84. In T36 the one level was LA1.6, which reaches its end now.
+- PLAY NOT GREEN: my clone's record out/work/playproof/phase-2.json is of another build (commit 2a04a57a). The
+  capture's record alone counts; with the reader landed since (2de066ce) this line reads NOT RUN.
+- JUDGED FAIL (the lead's list): kit/PROGRESS.md, Judged list, reads none; 22 of the 70 views of
+  config/showcase.json are set, each with a committed replay that passes M4; 48 are not set.
+- M10 PASS: 1,083 of the 1,356 cues fired at least once across 320 rides; 273 not reached; 0 outside the list.
+- FOOT LINE 1, LANDS: 0 of 8 on 20f1bbd5 (LA1 72 of 126 checkpoints equal, LA2 71 of 124, LA3 67 of 128, LA4 70
+  of 121, LA5 66 of 128, LA6 67 of 125, LA7 64 of 127, LA8 64 of 126), by the known cause (rev 6130aeb1 and the
+  capture's loadReplay, which never turned playback on), no rule of the game.
+- FOOT LINE 2, M6 by the reader of 2de066ce (not on 20f1bbd5, landed with the walls) over the same records
+  (out/work/bots/levels.json and out/work/bots/LA1.1/run.json of this gate), no second ride: PASS. The
+  director's count beside the cap: computer ordinary 202 of 300 (LA8.7), computer event 247 of 450 (LA8.7), ipad
+  ordinary 219 of 220 (LA5.7), ipad event 223 of 300 (LA7.7), phone ordinary 150 of 150 (LA2.10), phone event
+  191 of 220 (LA4.7). All bodies alive, judged by nothing: phone ordinary 151 (LA8.7), 1 over the cap, of them
+  the boss's 0 and parts 1.
+- The whole output is kept on my machine (/tmp/g/gate-T38-20f1bbd5.txt) and went to the lead by mail at 8:28 AM MT.
+
+### The lands on the main that holds the capture's mend (OWED O992)
+
+- MEASURED, alone, on a detached tree of 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (it holds the walls' landing
+  878347f4 and the capture's mend f00e5946, both by `git merge-base --is-ancestor`), a real node_modules:
+  `npm run build` exit 0 and `node tools/playproof.mjs --lands` exit 0, 8:28:34 to 8:39:58 AM MT: LANDS PASS, 8
+  of 8 lands ridden whole on data 95cd29a31726 (rider all, seed 20261202, window wide), each to clear with the
+  page's state equal by checkpoints (LA1 at step 39018, LA2 39315, LA3 39461, LA4 40004, LA5 40076, LA6 41230,
+  LA7 41250, LA8 41291).
+
+### M15's false red, and its mend (the lead's YES of 8:47 AM MT)
+
+- The fault: the search for a key or a password read the boss's constant PASS, set to the data's name
+  courtier.arch_pass_s (src/sim/boss/marksman-la7.ts l.94 and tests/sim/boss/marksman-la7.test.ts l.45), as
+  "a password, secret, token or key set to a value". No secret is there.
+- The mend: the search is moved out of the run into tools/lib/gate2.mjs (`KEY_PATTERNS`, `keysIn`), where a
+  test can read it, and stays as wide as it was. A hit of that one kind is dropped only where the quoted value
+  is a key of src/data/settings.json; the search then goes on to the next. The other way (a bare `pass` no
+  longer read as a secret's name) narrows the search and is not taken. PICK, at `keysIn`.
+- RED FIRST, MEASURED: `npx vitest run tests/tools/gate2.test.ts -t "M15, the search"` with the names not yet
+  read: 2 failed, 3 passed; with the mend: 5 passed.
+- MEASURED over every tracked text of main 5a9039bf that this clone holds (6,873 files, the function called by
+  a script of mine, not the gate's own line): with the names of the data 0 found; without them the same 2.
+- NOT DONE: M15 read again by a gate. It reads with the next gate.
+
+### One sum for a real node_modules and for a linked one (OWED O1014; vite.config.ts lent for the one line)
+
+- The finding (MEASURED on 43ae4af6, 3:38 to 3:44 AM MT): 3,485 files, 99,157,478 bytes either way. With a
+  real node_modules the sum is bf6d156db21540c99517b653d3b97b8edbde0ceb5bb514fbb7d6fc892d1c0d84 (the lead's
+  lines, byte for byte); with node_modules a link to another tree's it is
+  2ac9791bbef05ed6ab8176b8f0afc9ed6ae912321e8e3e75d4afd210982a2136. Five lines differ: the chunk of the
+  picture library has another hash in its name (assets/lib-CkwHH8Mi.js against lib-zymBlSed.js, the bytes
+  equal), and the game's, the window's and the page's scripts and index.html differ only where they name it.
+- The cure: `resolve: { preserveSymlinks: true }` in vite.config.ts, the one line lent by the lead at 3:46 AM MT.
+- The test, tests/tools/build-same.test.ts: it bundles this tree on its real node_modules, then lays a second
+  tree under out/work/build-same/ (a real copy of every file at the top of the tree and of every file of the
+  tree the first bundle read, node_modules as a link to this tree's: what a worktree is, less what no bundle
+  reads) and bundles that. Each bundle is a process of its own that stands in its tree, by this tree's
+  vite.config.ts, writing nothing. The two lists of names and sums are held equal, and the one sum. Its limit
+  is a named number of its own, two times 240,000 ms. The second tree is checked against the free room first
+  (twice its size) and removed at the end.
+- RED FIRST, MEASURED on 5a9039bf, alone: without the line 1 failed, five files differ, the same five kinds
+  as on 43ae4af6 (assets/game, assets/index, assets/lib, assets/window, index.html; 53 s); with the line
+  1 passed (50 s).
+- Two things learned on the way. MEASURED 8:50 AM MT: two trees bundled by one process never agree, with the
+  line or without it, since the bundler names a chunk by where its modules stand as seen from the folder the
+  process stands in; a tree bundled twice by one process agrees with itself. So each tree has its own process.
+  MEASURED 8:56 AM MT: a second tree made of hard links moves the change time of every tracked file, and the
+  next `git status` reads them all again (over a minute in this clone). So the second tree is made of copies.
+- The rule stays (the manager's BUILD-46, 3): what Brandon is handed and what is released is built on a real
+  node_modules of a clean install. The test only holds that a linked folder gives the same sum.
+- The real folder's sum with the line against the same main without it, the whole run, tsc and the build: in
+  the mail of the hand-in, with the counts.
+
+### PICKS of this rev
+
+- tools/lib/gate2.mjs, `keysIn`: what reads as a key or a password (kit/07-QUALITY-BAR.md l.47 does not say).
+
 ## THE LANDS' RED ON 43ae4af6, THE HALVING, NAMED LIMITS (Dec 4, 2026, 1:29 to 2:20 AM MT)
 
 ### The landed t37, main 43ae4af6: build, walk, lands, and a gate stopped by order

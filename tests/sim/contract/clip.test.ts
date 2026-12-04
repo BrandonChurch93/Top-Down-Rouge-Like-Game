@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import {
   HAZARD_CLIPS, SOLID_STOPS, addHazard, clipCentre, clipCuts, clipStrays, clipWalls, clippedAt, hashState, isHazardClip, makeFixture, shapeBox,
-  solidCapsule, solidCircle,
+  shapeHoled, solidCapsule, solidCircle,
 } from '../../../src/sim/contract/index';
 import type { AnyShape, Fixture, Hazard, HazardClip, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
@@ -263,6 +263,16 @@ describe('the guard: clipStrays', () => {
     // Every kind of an AnyShape was asked; tsc holds the list whole.
     const all = Object.keys({ circle: true, ring: true, sector: true, capsule: true, box: true } satisfies Record<AnyShape['kind'], true>);
     expect([...kinds].sort()).toEqual(all.sort());
+  });
+
+  // The flip of Hazard.shape to HazardShape (the elites' finding of Dec 4, 2026, 2:41 AM MT: their test hands
+  // a hazard's shape to clipCentre): the reader takes a holed shape before the field carries one.
+  it('a shape with a hole is shadowed from its whole\'s point: the hole moves no centre and gives none', () => {
+    const c = makeFixture().state.rider.pos;
+    for (const shape of shapes(c)) {
+      const holed = shapeHoled(shape, shapeBox(c.x, c.y, c.x + U, c.y, U / 2));
+      expect(clipCentre(holed), shape.kind).toEqual(clipCentre(shape));
+    }
   });
 
   it('a word that is not of the list strays on any shape, and cuts nothing', () => {

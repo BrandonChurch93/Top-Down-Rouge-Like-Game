@@ -50,26 +50,46 @@ def kept(folder, which, step, w, h, lift=0, left=0):
 MOST = 3_000_000
 
 
-def save(sheet, words):
+# A sheet that sets two states side by side is a JPEG of quality 92 (the rule as Q1 names it; row O1106): `beside`.
+BESIDE = 92
+
+
+def save(sheet, words, beside=False):
     import io
     name = f'Dusk Knight - {words} - {sheet.width}x{sheet.height}'
     buf = io.BytesIO()
-    sheet.save(buf, 'PNG', optimize=True)
-    kind = 'png'
-    if buf.tell() > MOST:
+    kind = 'jpg' if beside else 'png'
+    if not beside: sheet.save(buf, 'PNG', optimize=True)
+    if beside or buf.tell() > MOST:
         kind = 'jpg'
-        for q in range(95, 40, -1):
+        for q in range(BESIDE if beside else 95, 40, -1):
             buf = io.BytesIO()
             sheet.convert('RGB').save(buf, 'JPEG', quality=q, subsampling=0, optimize=True)
             if buf.tell() <= MOST:
                 break
         else:
             raise SystemExit(f'{name}: no JPEG of it under {MOST} B')
+        if beside: print(f'a JPEG of quality {q}, no colour subsampling' + (f': at {BESIDE} it is over {MOST:,} B' if q != BESIDE else ''))
     with open(os.path.join(HERE, 'proof', f'{name}.{kind}'), 'wb') as f:
         f.write(buf.getvalue())
     return f'{name}.{kind}'
-    print(name)
 
+
+if mode == 'again':
+    # A SHEET WRITTEN AS A PNG BEFORE THE RULE, WRITTEN AGAIN AS THE JPEG THE RULE ASKS (row O1106): the committed
+    # sheet's own pixels, where its stills were made on a tree whose look is gone (the second sheet of the golden
+    # aura: RIDER 20's offers) and so cannot be drawn again. `moment-proof.py again 0 "<the PNG's name in proof/>"`.
+    # It says how far the JPEG's pixels stand from the PNG's, and takes the PNG away.
+    import numpy as np
+    was = os.path.join(HERE, 'proof', tree_words)
+    old = Image.open(was).convert('RGB')
+    words = tree_words[len('Dusk Knight - '):tree_words.rindex(' - ')]
+    new = save(old, words, beside=True)
+    d = np.abs(np.asarray(Image.open(os.path.join(HERE, 'proof', new)).convert('RGB')).astype(int) - np.asarray(old).astype(int))
+    if Image.open(os.path.join(HERE, 'proof', new)).size != old.size: raise SystemExit('the JPEG is not the size of the PNG')
+    print(new, os.path.getsize(os.path.join(HERE, 'proof', new)), 'B; against the PNG the greatest difference of a channel is', int(d.max()), 'of 255, the mean', round(float(d.mean()), 3))
+    os.remove(was)
+    sys.exit(0)
 if mode == 'flashing':
     flash = round(prose['flash_hit_pulse_s']['value'] * hz)
     cap = round(rig['look']['flashCap'] * 100)
@@ -644,6 +664,6 @@ elif mode == 'gilt2':
     bar(d, W, y, "His picture alone is laid on the pieces by the proof page; the pieces are found by measure (mean Rec. 709 luma of a piece 1.25 L square). Not judged on a paler land: none is built. Reduce Motion is not pictured.")
     y += BAR
     bar(d, W, y, tree_words)
-    print(save(sheet, "Golden aura after a rise, the second sheet, the knight with no aura beside six looks on the palest and the darkest floor and the light inside his outline through a rise by the rules, a sheet and no look of the game"))
+    print(save(sheet, "Golden aura after a rise, the second sheet, the knight with no aura beside six looks on the palest and the darkest floor and the light inside his outline through a rise by the rules, a sheet and no look of the game", beside=True))
 else:
     sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt|floor-pick|floor|gilt|gilt2 <step> "<words of the tree>"')

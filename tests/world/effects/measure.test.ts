@@ -2,9 +2,13 @@
 // control the lead ordered on Dec 3, 2026, 2:51 PM MT: "a place with another light on it is not counted as
 // floor". The readings of the control are the ones MEASURED at the wide pixel 1046,594 of
 // replays/la1-1-none-seed-3.json, tick 6420 (agent/world-effects e94bc65e on main 470a8a74).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CHANNEL_FULL, laidOnBareFloor } from '../../../src/world/effects/dev/measure';
 import { settingNumber } from '../../../src/data/index';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
 /** The tool's first rule, kept here only as the control: a place counts where the floor shows by half. */
 function firstRule(whiteWith: number, blackWith: number, whiteWithout: number, blackWithout: number): number | null {

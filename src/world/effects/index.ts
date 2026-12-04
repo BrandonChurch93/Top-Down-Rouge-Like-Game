@@ -7,6 +7,7 @@
 // hit, 'guard' for a hit a guard halved and 'smite' for a hit that took the Smite bonus (R76); kind `burst`, the look being the dead body's form; kind `ring`,
 // the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
+import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import type { EnemyAttackCard } from '../../data/index';
@@ -21,7 +22,8 @@ import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
-import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
+import { WINGS, mutationShapeLines, rotBurst, sporePuff, stormSparks, trailFire } from './mutations';
+import type { BodyBox, BodyBoxOf } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
@@ -214,6 +216,27 @@ export function deathFacts(): DeathFacts {
   return { dry: STONE, upToL: packedUpToL() };
 }
 
+/**
+ * The box of a dying body's picture, asked of the bodies' painter where its answer stands (src/world/bodies/index.ts,
+ * `deathBoxL`: the seam of BUILD-47 2, agreed by mail on the morning of Dec 4, 2026; one owner a file, the
+ * function is the bodies'). Read where it stands, so that this file builds on a tree that has it and on one that has
+ * not: null there, and for a body that folder does not paint, and the burst keeps to the disc of the body's radius.
+ */
+export const bodyBoxOf: BodyBoxOf = (look, form) => {
+  const ask = (bodies as { deathBoxL?: (look: string, form: string) => BodyBox | null }).deathBoxL;
+  return ask ? ask(look, form) : null;
+};
+
+/**
+ * What the register is given for a `burst`: the death's own pieces (steel.ts), and over them, on a body the
+ * blight's spread burst from, the rot's flash and its splash inside that body's picture (mutations.ts, rotBurst).
+ */
+export function deathPainter(book: FrameBook, boxOf: BodyBoxOf = bodyBoxOf): WorldPainter {
+  const death = steelDeath(book, effects, paintedForL(), deathFacts());
+  const rot = rotBurst(book, effects, boxOf);
+  return (item, sink): void => { death(item, sink); rot(item, sink); };
+}
+
 /** The numbers of the data the weapons' fit reads (weapons.ts, ShapeFacts), each by its name. */
 export function shapeFacts(): ShapeFacts {
   const lob = settingNumber('w_fireball_lob_s'), windup = settingNumber('w_fireball_windup_s');
@@ -336,7 +359,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL(), deathFacts()));
+  paint(PACK, 'burst', any, any, deathPainter(frameInfo));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
   // The spark of a hit that took the Smite bonus (kit/REQUESTS.md R76; game-plan/GAME-PLAN-systems.md l.177

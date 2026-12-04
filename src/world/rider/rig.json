@@ -354,6 +354,13 @@
   "fleckTall": 1.5,
   "fleckAlpha": 0.9,
   "fleckLight": 0.6,
-  "fleckGold": 0.2
+  "fleckGold": 0.2,
+  "fleckOfGround": 0.35,
+  "fleckHoofRise": 0.3,
+  "fleckThin": 0.5,
+  "fleckSpreadL": 0.1,
+  "fleckCrownRise": 0.6,
+  "fleckHelm": 0.84,
+  "fleckOverMost": 0.05
  }
 }

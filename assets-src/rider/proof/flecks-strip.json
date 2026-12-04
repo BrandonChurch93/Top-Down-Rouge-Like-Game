@@ -1,0 +1,26 @@
+{
+ "sheet": "Dusk Knight - Gold after a rise, the flecks over him, one strip of ticks of a rise by the rules with the worst tick in it, RIDER 22 over RIDER 23 - 2384x1352.jpg",
+ "bytes": 1392197,
+ "tree": "the never-pushed union of this branch's b8240dd7bc106608cb0144d6d8675ca1b8df9194 with the data's f4c4c5751e63c63cf891a5a5be0b9fc615ae33d8, real node_modules, own ride of la1-1-all-seed-0 (the rise by the rules at tick 6303); as built to RIDER 22: the same tree with index.ts and rig.json of bf3a50e64",
+ "ticks": [
+  6,
+  23,
+  34,
+  58,
+  89,
+  113
+ ],
+ "worst": [
+  113,
+  58
+ ],
+ "eye": "MY EYE AT THE STRIP: he is a rider in a ring of rising light and no longer a rider on fire. His body, the caparison and the cape with its sun are read on every tick; the flames stand up off helm, shoulder and croup behind him and small ones lick at the hooves.",
+ "faults": "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md). One thing reads as another, in small: on some ticks the flames over his helm stack with the flecks of the ring's segment behind him into one tall flame over his head. Flicker or pop: none seen; a fleck under his layers comes up from behind his contour and is not cut on.",
+ "measured": [
+  "r22u: 6 stills of 1920x1080, the window's size; each tick differs from the tick before, the least by 170,013 pixels; the prompt at step 9190, risen at tick 6303",
+  "r23: 6 stills of 1920x1080, the window's size; each tick differs from the tick before, the least by 170,117 pixels; the prompt at step 9190, risen at tick 6303",
+  "the same ride, the same ticks, as it was and now: every pair of stills differs, the least by 1,319 pixels; at tick 113 by 4,590; at tick 58 by 5,142",
+  "the sheet is a JPEG of quality 92 with no colour subsampling"
+ ],
+ "byTheTest": "MEASURED by tests/world/rider/aura.test.ts on the pack's frames at 96 px the L: the flecks hid 30.51 percent of his body at the worst tick as built to RIDER 22 (a halt, tick 58) and 47 of the 95 places of the cape's sun (tick 23); RIDER 23 2.56 percent at a halt (tick 113), 4.30 in the gallop (tick 34), none of the sun"
+}

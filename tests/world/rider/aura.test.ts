@@ -317,18 +317,24 @@ describe('the gold after a rise, part (c): the rising flecks', () => {
     for (const f of flecksAt(SINCE, SINCE + lifeOf * 2, undefined, halfL, riseL)) expect(f.y).toBe(0);
   });
 
-  it('are laid in his own item over all his layers, as paint and once more as light, each where the tick puts it', () => {
+  // changed with the lead's ruling of Dec 4, 2026, 7:17 AM MT (the flecks born at his upper contour lie under his
+  // layers; those from the ground are thin): the clause was `over all his layers`, every fleck one width
+  it('are laid in his own item, none between his layers: under all of them or over all of them and their light, as paint and once more as light, each where the tick puts it', () => {
     const now = AT_MOST;
     const laid = paint(risen, now);
     const flecks = laid.filter(isFleck);
     expect(flecks.length).toBeGreaterThan(0);
-    expect(laid.indexOf(flecks[0]!)).toBeGreaterThan(laid.map(isLayer).lastIndexOf(true));
-    expect(laid.indexOf(flecks[0]!)).toBeGreaterThan(laid.map(isRim).lastIndexOf(true));
+    // his layers: not the shadow under him, which the flecks under his layers lie over
+    const first = laid.findIndex((l) => isLayer(l) && !l.frame.endsWith('/shadow')), last = Math.max(laid.map(isLayer).lastIndexOf(true), laid.map(isRim).lastIndexOf(true));
+    const over = flecks.filter((l) => laid.indexOf(l) > last);
+    expect(over.length).toBeGreaterThan(0);
+    for (const l of flecks) expect(laid.indexOf(l) < first || laid.indexOf(l) > last).toBe(true);
     expect(flecks.filter((l) => l.add).length).toBe(flecks.length * HALF);
     const tint = dyeToward(gold, look.fleckGold);
     for (const l of flecks) {
       expect(l.tint).toBe(tint);
-      expect(l.sy / l.sx).toBeCloseTo(2 * look.fleckTall, 9);
+      const tall = l.sy / l.sx / 2;
+      expect(Math.abs(tall - look.fleckTall) < 1e-9 || Math.abs(tall - look.fleckTall / look.fleckThin) < 1e-9).toBe(true);
     }
   });
 
@@ -531,6 +537,198 @@ describe('the gold after a rise: no band round his contour', () => {
     for (const c of counts()) {
       expect(c.up, c.name).toBeGreaterThan(0);
       expect(c.upLit / c.up, c.name).toBeGreaterThanOrEqual(look.auraUpLeast);
+    }
+  });
+});
+
+// THE FLECKS OVER HIM (the lead's ruling of Dec 4, 2026, 7:17 AM MT, on RIDER 22's sheet: `FEWER over him. At 100
+// percent the flecks that rise from him stand as three or four thick flames across the cape and the horses chest
+// ... he reads as a rider on fire, and the capes sun is hidden ... red first on a measure you name (the share of
+// his own body that flecks hide at the worst tick of a rise, and none over the capes sun): the flecks born of him
+// rise from his upper contour (helm, shoulders, croup) and from the ground at the hooves, thin over his body; the
+// ring and the flecks round him stay as built`). THE MEASURE, on the pack's own frames laid as the painter lays
+// them, at RES pixels the L: his body is where a layer of his covers by half or more; a fleck hides a place where
+// the flecks laid over his layers cover it by more than `look.auraSeen`; the cape's sun is the largest piece of
+// gold paint on the cape's key, where no layer over the cape covers it.
+describe('the gold after a rise: the flecks leave his body to be read', () => {
+  type Pic = { width: number; height: number; data: Uint8Array };
+  type Part = { size: { px: number; L: number }; frames: { name: string; file: string; anchor: [number, number] }[] };
+  type Held = { pic: Pic; wL: number; hL: number; ax: number; ay: number };
+  type Put = Laid & { ax: number; ay: number };
+  const FULL = 255;
+  const RES = 96;                      // the measure's raster, pixels the L (the game's windows stand him at 80 to 99)
+  const BOX_L = 2.5;                   // the raster reaches this far from his ground point each way but down, and half of it down
+  const held = new Map<string, Held>();
+  const book = (name: string): Held | null => {
+    if (held.size === 0) {
+      for (const folder of ['rider', 'mount-destrier']) {
+        const part = JSON.parse(readFileSync(`assets-src/${folder}/part.json`, 'utf8')) as Part;
+        const px = part.size.px / part.size.L;
+        for (const f of part.frames) {
+          const pic = decodePng(readFileSync(`assets-src/${folder}/${f.file}`)) as Pic;
+          held.set(`${folder}/${f.name}`, { pic, wL: pic.width / px, hL: pic.height / px, ax: f.anchor[0] / pic.width, ay: f.anchor[1] / pic.height });
+        }
+      }
+    }
+    return held.get(name) ?? null;
+  };
+  const real = { ...riderPlan(), aura: { ...riderPlan().aura, acrossL: ACROSS } };
+  const put = (over: Partial<WorldItem>, now: number): Put[] => {
+    const laid: Put[] = [];
+    const sink: WorldSink = { now, add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, ax: ax ?? HALF, ay: ay ?? HALF, add: add === true }); } };
+    riderPainter(book, CAPE, true, FLASH_LINE, { plan: real })(item(over), sink);
+    return laid;
+  };
+  /** The pixel of a laid picture that stands at a place of the world, as an index into its picture; -1 outside it. */
+  const pixelAt = (l: Put, wx: number, wy: number): number => {
+    const h = book(l.frame)!;
+    const dx = wx - l.x, dy = wy - l.y, c = Math.cos(-l.rot), s = Math.sin(-l.rot);
+    const u = (dx * c - dy * s) / l.sx + l.ax, v = (dx * s + dy * c) / l.sy + l.ay;
+    if (u < 0 || v < 0 || u >= 1 || v >= 1) return -1;
+    return (Math.floor(v * h.pic.height) * h.pic.width + Math.floor(u * h.pic.width)) * 4;
+  };
+  const alphaAt = (l: Put, wx: number, wy: number): number => { const i = pixelAt(l, wx, wy); return i < 0 ? 0 : book(l.frame)!.pic.data[i + 3]! / FULL; };
+  const suns = new Map<string, Uint8Array>();
+  /** The cape's sun on a key: the largest piece of gold paint (red at half or more, green at half of red or more, blue under half of green), pieces joined by side or corner. */
+  const sunOf = (frame: string): Uint8Array => {
+    const done = suns.get(frame);
+    if (done) return done;
+    const { pic } = book(frame)!;
+    const n = pic.width * pic.height;
+    const gold = new Uint8Array(n), piece = new Int32Array(n), sizes: number[] = [0];
+    for (let i = 0; i < n; i++) { const r = pic.data[i * 4]!, g = pic.data[i * 4 + 1]!, b = pic.data[i * 4 + 2]!, a = pic.data[i * 4 + 3]!; gold[i] = a >= FULL * HALF && r >= FULL * HALF && g * 2 >= r && b * 2 < g ? 1 : 0; }
+    for (let i = 0; i < n; i++) {
+      if (!gold[i] || piece[i]) continue;
+      const id = sizes.length, stack = [i];
+      piece[i] = id; sizes.push(0);
+      while (stack.length) {
+        const j = stack.pop()!, x = j % pic.width, y = (j - x) / pic.width;
+        sizes[id]!++;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx, yy = y + dy, k = yy * pic.width + xx;
+          if (xx >= 0 && yy >= 0 && xx < pic.width && yy < pic.height && gold[k] && !piece[k]) { piece[k] = id; stack.push(k); }
+        }
+      }
+    }
+    const big = sizes.indexOf(Math.max(...sizes));
+    const sun = new Uint8Array(n);
+    for (let i = 0; i < n; i++) sun[i] = piece[i] === big ? 1 : 0;
+    suns.set(frame, sun);
+    return sun;
+  };
+  interface Read { body: number; hidden: number; sun: number; sunHidden: number; under: number; over: number }
+  /** One tick of a rise, read on the raster. */
+  const read = (over: Partial<WorldItem>, now: number): Read => {
+    const it = item(over), laid = put(over, now);
+    const layers = laid.filter(isLayer), last = laid.map(isLayer).lastIndexOf(true), first = laid.findIndex(isLayer);
+    const flecks = laid.filter((l, i) => isFleck(l) && i > last);
+    const cape = layers.find((l) => l.frame.startsWith('rider/cape-'));
+    const capeAt = cape ? layers.indexOf(cape) : -1;
+    const out: Read = { body: 0, hidden: 0, sun: 0, sunHidden: 0, under: laid.filter((l, i) => isFleck(l) && i < first).length, over: flecks.length };
+    const w = Math.round(BOX_L * 2 * RES), h = Math.round(BOX_L * 1.5 * RES);
+    for (let py = 0; py < h; py++) {
+      for (let px = 0; px < w; px++) {
+        const wx = it.x - BOX_L + (px + HALF) / RES, wy = it.y - BOX_L + (py + HALF) / RES;
+        let top = -1;
+        for (let i = layers.length - 1; i >= 0 && top < 0; i--) if (alphaAt(layers[i]!, wx, wy) >= HALF) top = i;
+        if (top < 0) continue;
+        out.body++;
+        let clear = 1;
+        for (const f of flecks) clear *= 1 - f.alpha * alphaAt(f, wx, wy);
+        const hid = 1 - clear > look.auraSeen;
+        if (hid) out.hidden++;
+        if (top === capeAt && cape && sunOf(cape.frame)[pixelAt(cape, wx, wy) / 4]) { out.sun++; if (hid) out.sunHidden++; }
+      }
+    }
+    return out;
+  };
+  const rides: [string, Partial<WorldItem>][] = [['at a halt', { speed: 0 }], ['in the gallop', { speed: real.rideSpeed }]];
+  let reads: { name: string; t: number; r: Read }[] | undefined;
+  const all = (): { name: string; t: number; r: Read }[] => {
+    reads ??= rides.flatMap(([name, over]) => Array.from({ length: life }, (_, t) => ({ name, t, r: read({ ...risen, ...over }, SINCE + t) })));
+    return reads;
+  };
+
+  it('hide no more than `look.fleckOverMost` of his body on any tick of a rise, at a halt and in the gallop', () => {
+    const most = (look as unknown as { fleckOverMost: number }).fleckOverMost;
+    let worst = { name: '', t: -1, share: 0 };
+    for (const [ride] of rides) {
+      let of = { name: ride, t: -1, share: 0 };
+      for (const { name, t, r } of all()) {
+        if (name !== ride) continue;
+        expect(r.body, `${name}, tick ${t}`).toBeGreaterThan(0);
+        if (r.hidden / r.body > of.share) of = { name, t, share: r.hidden / r.body };
+      }
+      console.log(`the flecks hide at the most ${(of.share * 100).toFixed(2)} percent of his body ${of.name}: tick ${of.t} of a rise`);
+      if (of.share > worst.share) worst = of;
+    }
+    expect(most).toBeGreaterThan(0);
+    expect(worst.share, `${worst.name}, tick ${worst.t}`).toBeLessThanOrEqual(most);
+  }, LIMIT_MS);
+
+  it('lie nowhere over the cape\'s sun, on any tick of a rise, at a halt and in the gallop', () => {
+    let seen = 0;
+    for (const { name, t, r } of all()) {
+      seen += r.sun;
+      expect(r.sunHidden, `${name}, tick ${t}: of the sun's ${r.sun} places`).toBe(0);
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('rise from his upper contour: the flecks born at his helm, his shoulders and his croup are laid under all his layers, so that each is seen only where it stands out over him', () => {
+    let under = 0;
+    for (const { r } of all()) under += r.under;
+    expect(under).toBeGreaterThan(0);
+  }, LIMIT_MS);
+
+  it('rise over him from the ground alone: every fleck laid over his layers stands on the ring or was born on the ground line through his place', () => {
+    const marks = { crown: [[-0.4, 0.6], [0, 1.1], [0.4, 1.3]], halfL: 0.5 };   // the test's own marks, wider apart than twice the spread
+    const r = ACROSS * HALF, riseL = 1.25;
+    let ground = 0, crown = 0;
+    for (let t = 1; t < life; t++) {
+      for (const f of (flecksAt as unknown as (...a: unknown[]) => (ReturnType<typeof flecksAt>[number] & { under?: boolean; from?: number; thin?: number })[])(SINCE, SINCE + t, r, marks.halfL, riseL, look, marks.crown)) {
+        if (Math.abs(Math.hypot(f.x, f.y) - r) < 1e-9) { expect(f.under).not.toBe(true); continue; }
+        if (f.under) {
+          crown++;
+          // born at one of his marks, within the look's spread either side of it, and never under its mark
+          const mark = marks.crown.find((m) => Math.abs(f.x - m[0]!) <= (look as unknown as { fleckSpreadL: number }).fleckSpreadL + 1e-9 && f.lift >= m[1]! - 1e-9);
+          expect(mark, `tick ${t}: a fleck at ${f.x}, ${f.lift}`).toBeDefined();
+          expect(f.lift).toBeLessThanOrEqual(mark![1]! + riseL * (look as unknown as { fleckCrownRise: number }).fleckCrownRise + 1e-9);
+        } else {
+          ground++;
+          expect(f.y).toBe(0);
+          expect(Math.abs(f.x)).toBeLessThanOrEqual(marks.halfL);
+        }
+      }
+    }
+    expect(crown).toBeGreaterThan(0);
+    expect(ground).toBeGreaterThan(0);
+  });
+
+  it('are thin and low over his body: a fleck from the ground at the hooves is `look.fleckThin` of a fleck\'s width and rises no higher than `look.fleckHoofRise` of the height', () => {
+    const thin = (look as unknown as { fleckThin: number }).fleckThin, low = (look as unknown as { fleckHoofRise: number }).fleckHoofRise;
+    expect(thin).toBeGreaterThan(0); expect(thin).toBeLessThan(1);
+    expect(low).toBeGreaterThan(0); expect(low).toBeLessThan(HALF);
+    const r = ACROSS * HALF, riseL = 1.25;
+    let n = 0;
+    for (let t = 1; t < life; t++) {
+      for (const f of (flecksAt as unknown as (...a: unknown[]) => (ReturnType<typeof flecksAt>[number] & { under?: boolean; thin?: number })[])(SINCE, SINCE + t, r, 0.5, riseL, look, [[0, 1]])) {
+        if (Math.abs(Math.hypot(f.x, f.y) - r) < 1e-9 || f.under) continue;
+        n++;
+        expect(f.thin).toBe(thin);
+        expect(f.lift).toBeLessThanOrEqual(riseL * low + 1e-9);
+      }
+    }
+    expect(n).toBeGreaterThan(0);
+  });
+
+  // NOT red first, said plainly: the ring and its flecks stand as built (the lead's word); this holds them there
+  it('leaves the ring\'s flecks as built: as many of the look\'s count as `look.fleckOfRing` says, whole in width, over his layers', () => {
+    const r = ACROSS * HALF;
+    for (let t = Math.ceil(look.fleckLifeS * hz); t < life; t += 7) {
+      const ring = (flecksAt as unknown as (...a: unknown[]) => (ReturnType<typeof flecksAt>[number] & { under?: boolean; thin?: number })[])(SINCE, SINCE + t, r, 0.5, 1.25, look, [[0, 1]]).filter((f) => Math.abs(Math.hypot(f.x, f.y) - r) < 1e-9);
+      expect(ring.length).toBe(Math.round(look.fleckCount * look.fleckOfRing));
+      for (const f of ring) { expect(f.under ?? false).toBe(false); expect(f.thin ?? 1).toBe(1); }
     }
   });
 });

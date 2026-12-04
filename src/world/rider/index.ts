@@ -34,6 +34,15 @@ export const SAFETY_RING = 'safetyRing';
 /** The ring's segment and the rising fleck of that safety (assets-src/rider/build-rig.py, `aura_pieces`). */
 export const SEGMENT_FRAME = `${MOUNT}/aura-segment`;
 export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
+/**
+ * What this painter lays ABOUT him and not ON him: the shadow under him, the ring's segment on the ground, the
+ * rising fleck (the lead's ruling of Dec 4, 2026, 8:23 AM MT: `The count is of what is laid ON him: his body, his
+ * mount, the outline, the gold light on his body. What the painter lays ABOUT him ... is left out`). Every other
+ * frame it lays is a key of his body or his mount, or that key's flash, dark edge or light. A measure of the
+ * painted knight leaves this list out and types no frame name (tests/sim/rider/knight-reach.ts); a frame the
+ * painter lays about him from now on is named here (held by tests/world/rider/about-him.test.ts).
+ */
+export const ABOUT_HIM_FRAMES: readonly string[] = [SHADOW_FRAME, SEGMENT_FRAME, FLECK_FRAME];
 
 /** Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key. */
 interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number; rise: number; lean: number }
@@ -53,6 +62,7 @@ export interface Look {
   auraFallL: number; auraGlaze: number; auraHigh: number; auraLow: number; auraBreathS: number; auraOutS: number;
   ringSlots: number; ringCover: number; ringAlpha: number; ringGold: number; ringThin: number; ringEdge: number; ringEdgeAlpha: number;
   fleckCount: number; fleckOfRing: number; fleckLifeS: number; fleckLeast: number; fleckAcrossL: number; fleckTall: number; fleckAlpha: number; fleckLight: number; fleckGold: number;
+  fleckOfGround: number; fleckHoofRise: number; fleckThin: number; fleckSpreadL: number; fleckCrownRise: number; fleckHelm: number; fleckOverMost: number;
 }
 
 const WHITE = 0xffffff;
@@ -320,8 +330,12 @@ export function auraOut(item: WorldItem, now: number, look: Look = RIG.look): nu
   return look.auraOutS > 0 ? Math.min(Math.max((item.until - now) / (look.auraOutS * stepHz()), 0), 1) : 1;
 }
 
-/** A fleck of the safety after a rise: where it stands on the ground, in L from his place; how high above that it is; the share of its life that is spent. */
-export interface Fleck { x: number; y: number; lift: number; age: number }
+/**
+ * A fleck of the safety after a rise: where it stands on the ground, in L from his place; how high above that it
+ * is; the share of its life that is spent; `under`: laid under his layers, so that it is seen only where it stands
+ * out over his contour; `thin`: its width as a share of a fleck's.
+ */
+export interface Fleck { x: number; y: number; lift: number; age: number; under: boolean; thin: number }
 
 /**
  * The flecks of the safety after a rise on a tick (work/manager/BUILD-43.md, 5, part (c): `gold flecks or small
@@ -330,11 +344,20 @@ export interface Fleck { x: number; y: number; lift: number; age: number }
  * `look.fleckCount` places lives `look.fleckLifeS` again and again from the tick of the rise (`since`), each at its
  * own share of that life, and none is laid that would have been born before the rise, so they come one after
  * another through the first life. `look.fleckOfRing` of them stand on the ring's line (`ringL` from his place),
- * inside a segment; the others on the ground line through his place, within `halfL` either side of it. Each rises
- * to between `look.fleckLeast` and the whole of `riseL`, quick at first; a fleck from him starts on his body.
- * With no ring (`ringL` not given) all of them rise from him.
+ * inside a segment, and rise to between `look.fleckLeast` and the whole of `riseL`, quick at first. With no ring
+ * (`ringL` not given) all of them rise from him.
+ * THE FLECKS BORN OF HIM (the lead's ruling of Dec 4, 2026, 7:17 AM MT: `FEWER over him ... he reads as a rider on
+ * fire, and the capes sun is hidden ... the flecks born of him rise from his upper contour (helm, shoulders, croup)
+ * and from the ground at the hooves, thin over his body; the ring and the flecks round him stay as built`).
+ * `look.fleckOfGround` of them are born on the ground line through his place, within `halfL` either side of it:
+ * `look.fleckThin` of a fleck wide, and they rise no higher than `look.fleckHoofRise` of `riseL`, the height of the
+ * horse's legs. The others are born at his `crown`, the marks of his upper contour, each as [L along from his
+ * place, L above the ground], within `look.fleckSpreadL` either side of a mark; they rise by up to
+ * `look.fleckCrownRise` of `riseL` over it and are `under`: the painter lays them under his layers, so that they
+ * stand out over his contour and hide nothing of him. With no `crown` all of his own rise from the ground.
+ * To have them as built to RIDER 22: `fleckOfGround` 1, `fleckThin` 1, `fleckHoofRise` 1.
  */
-export function flecksAt(since: number, now: number, ringL: number | undefined, halfL: number, riseL: number, look: Look = RIG.look): Fleck[] {
+export function flecksAt(since: number, now: number, ringL: number | undefined, halfL: number, riseL: number, look: Look = RIG.look, crown: readonly (readonly number[])[] = []): Fleck[] {
   const out: Fleck[] = [];
   const life = look.fleckLifeS * stepHz();
   const n = look.fleckCount;
@@ -353,10 +376,14 @@ export function flecksAt(since: number, now: number, ringL: number | undefined, 
     const risen = 1 - (1 - age) * (1 - age);
     if (i < ofRing && ringL !== undefined) {
       const a = (((i % look.ringSlots) + (h1 - HALF) * look.ringCover) / look.ringSlots) * TURN;
-      out.push({ x: Math.cos(a) * ringL, y: Math.sin(a) * ringL, lift: top * risen, age });
+      out.push({ x: Math.cos(a) * ringL, y: Math.sin(a) * ringL, lift: top * risen, age, under: false, thin: 1 });
+    } else if (crown.length === 0 || h3 < look.fleckOfGround) {
+      out.push({ x: (h1 + h1 - 1) * halfL, y: 0, lift: top * look.fleckHoofRise * risen, age, under: false, thin: look.fleckThin });
     } else {
-      const from = riseL * look.fleckLeast * h3;
-      out.push({ x: (h1 + h1 - 1) * halfL, y: 0, lift: from + (top - from) * risen, age });
+      // which mark, and how far beside it: both of the one share
+      const of = h1 * crown.length, k = Math.min(Math.floor(of), crown.length - 1);
+      const from = crown[k]![1]!;
+      out.push({ x: crown[k]![0]! + (2 * (of - k) - 1) * look.fleckSpreadL, y: 0, lift: from + top * look.fleckCrownRise * risen, age, under: true, thin: 1 });
     }
   }
   return out;
@@ -713,30 +740,45 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // l.212). The look `bare` lays the cape without it (CapeLook, above)
       rig.push([KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged'], [KNIGHT, 'knight', seat, join.lean, true]);
     }
-    for (const l of rig) layer(...l);
-    for (const l of rig) over(...l);
-    // Part (c), THE FLECKS: over all his layers, each as paint and once more as light, so that it is gold on a pale
-    // floor and bright on a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are
-    // small and apart: the edge of a danger mark under them is read between them. The height they rise to is the
-    // data's `rider_picture_reach_up_L`; where the data holds none yet, the top of the knight's own frame at a
-    // halt above the ground. PICK (no line of the plan gives a fleck a shape): a fleck dims as the root of its age
-    // runs out, whole at a quarter of its life, and draws in to half its width.
+    // Part (c), THE FLECKS, each as paint and once more as light, so that it is gold on a pale floor and bright on
+    // a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are small and apart: the
+    // edge of a danger mark under them is read between them. The height they rise to is the data's
+    // `rider_picture_reach_up_L`; where the data holds none yet, the top of the knight's own frame at a halt above
+    // the ground. PICK (no line of the plan gives a fleck a shape): a fleck dims as the root of its age runs out,
+    // whole at a quarter of its life, and draws in to half its width.
+    // THOSE BORN OF HIM (the lead's ruling of Dec 4, 2026, 7:17 AM MT, `flecksAt`): at his helm (`look.fleckHelm`
+    // of the knight's height over his seat), his shoulders (the collar) and his croup (the tail's dock), as the
+    // pose of this tick has them, LAID UNDER ALL HIS LAYERS: each is seen only where it stands out over his
+    // contour, so none of them hides his body or the cape's sun; and from the ground under him, thin and low,
+    // over his layers. The ring's flecks over his layers, as built.
     const fleck = frames(FLECK_FRAME);
+    const flecks: Fleck[] = [];
     if (left > 0 && !calm && fleck && fleck.wL > 0 && item.stateSince !== undefined) {
       const halt = RIG.states[RIG.halt[0]!];
       const knight = frames(`${KNIGHT}/knight`);
       const horse = frames(`${MOUNT}/horse-${pose.state}`);
       const riseL = p.aura.riseL ?? (halt && knight ? knight.ay * knight.hL + halt.rise - halt.seat[1]! : 0);
+      const helm = knight ? knight.ay * knight.hL * look.fleckHelm : 0;
+      const crown = pose.fall || !knight ? [] : [[seat[0]! + helm * sin, seat[1]! - helm * cos], collar, join.dock].map((at) => [(pose.dx + at[0]! * w), -(pose.dy + at[1]!)]);
+      flecks.push(...flecksAt(item.stateSince, sink.now ?? 0, p.aura.acrossL === undefined ? undefined : p.aura.acrossL * HALF, (horse ? horse.wL : 0) * HALF, riseL, look, crown));
+    }
+    const rising = (under: boolean): void => {
+      if (!fleck) return;
       const tint = dyeToward(p.aura.gold, look.fleckGold);
-      for (const f of flecksAt(item.stateSince, sink.now ?? 0, p.aura.acrossL === undefined ? undefined : p.aura.acrossL * HALF, (horse ? horse.wL : 0) * HALF, riseL, look)) {
+      for (const f of flecks) {
+        if (f.under !== under) continue;
         const root = Math.sqrt(f.age);
         const share = ARC_PEAK * root * (1 - root) * left;
         const k = (look.fleckAcrossL * (1 - f.age * HALF)) / fleck.wL;
         const x = item.x + f.x, y = item.y + f.y - f.lift;
-        sink.picture(FLECK_FRAME, x, y, fleck.wL * k, fleck.hL * k * look.fleckTall, 0, tint, look.fleckAlpha * share, fleck.ax, fleck.ay);
-        sink.picture(FLECK_FRAME, x, y, fleck.wL * k, fleck.hL * k * look.fleckTall, 0, tint, look.fleckLight * share, fleck.ax, fleck.ay, true);
+        sink.picture(FLECK_FRAME, x, y, fleck.wL * k * f.thin, fleck.hL * k * look.fleckTall, 0, tint, look.fleckAlpha * share, fleck.ax, fleck.ay);
+        sink.picture(FLECK_FRAME, x, y, fleck.wL * k * f.thin, fleck.hL * k * look.fleckTall, 0, tint, look.fleckLight * share, fleck.ax, fleck.ay, true);
       }
-    }
+    };
+    rising(true);
+    for (const l of rig) layer(...l);
+    for (const l of rig) over(...l);
+    rising(false);
   };
 }
 

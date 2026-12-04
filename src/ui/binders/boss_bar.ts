@@ -103,8 +103,9 @@ export const bind: Binder = (elements, { state, ui }) => {
   followFill(startsWith(elements, 'Guarded hatch'), sample, health);
   // A Runner's: what is left of its escape clock (l.975; BossFight.escapeLeft, the ticks left of
   // runner.escape_s), running or paused, and on the paused clock the hatch to the fill's end.
+  // Before the Runner's role has said a clock (its entry) the clock stands whole (src/ui/flow.ts, standingBar, the PICK).
   const whole = ticksOf(settingNumber('runner.escape_s'));
-  const left = share(state.boss?.escapeLeft ?? 0, whole);
+  const left = share(state.boss?.escapeLeft ?? whole, whole);
   for (const name of ['gate clock fill', 'gate clock (paused) fill']) {
     const clock = named(elements, name);
     if (clock === null) continue;

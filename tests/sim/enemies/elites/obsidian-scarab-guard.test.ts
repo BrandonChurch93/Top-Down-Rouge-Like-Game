@@ -5,9 +5,18 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { BarrierAsk, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
-import { restSite } from '../../../../src/sim/enemies/landrule';
+import { restSite, ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
+import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
+import { RIDGE, RIDGE_RULE } from '../../../../src/sim/enemies/ridges';
 import { half, makeEliteBed, NEVER, prove, runOut, start } from './bed';
 import type { EliteBed } from './bed';
+
+/** A ridge of the rule's, standing, as ../ridges.ts lays it (its `ended`): a disc at `x` on the bed's line. */
+const ruleRidge = (bed: EliteBed, x: number, r: number): Hazard => addHazard(bed.state, {
+  ownerId: NEVER, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: 'live', shape: { kind: 'circle', x, y: 0, r },
+  liveAt: bed.state.clock.tick, endAt: NEVER, once: false, raw: 0, effect: 'solid', tellAt: bed.state.clock.tick,
+  own: { hand: RIDGE, rule: RIDGE_RULE, stays: true },
+});
 
 describe('Obsidian Scarab-Guard (ENEMIES-elites.md l.230)', () => {
   it('Obsidian Lance-Charge: a lane, then the body travels it', () => {
@@ -65,10 +74,14 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
    * `raise: 'none'` takes the field's raise away (a field that has not built it); `raise: 'stub'` leaves the
    * contract's own stub in place, which lays the barrier in state.field.barriers. The fixture's modules are
    * shared by every bed of the file, so what is set on the field is put back.
+   * A ridge that packs lies live under its crest for the solid's time (contract 3B): the ride goes on to its
+   * end, but for `early`, which stops at the tell's end with the mark still on the ground. A mark that lay
+   * before the ride began is not this ride's.
    */
-  const ride = (bed: EliteBed, heading: string, o: { begun?: () => void; each?: () => void; freePlace?: (p: Vec, r: number) => Vec; raise?: 'none' | 'stub' } = {}): Ride => {
+  const ride = (bed: EliteBed, heading: string, o: { begun?: () => void; each?: () => void; freePlace?: (p: Vec, r: number) => Vec; raise?: 'none' | 'stub'; early?: true } = {}): Ride => {
     const n = num(heading);
     const out: Ride = { seen: [], asks: [], strikeEnd: -1 };
+    const before = new Set(brackets(bed).map((h) => h.id));
     const field = bed.ctx.modules.field as Field;
     const was = { freePlace: field.freePlace, raise: field.raise };
     if (o.freePlace) field.freePlace = (_s, _c, p, r) => o.freePlace!(p, r);
@@ -81,12 +94,16 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
       bed.bag().cds = bed.bag().cds.map(() => NEVER);
       const each = (): void => {
         if (bed.keys().st === 'strike') out.strikeEnd = bed.state.clock.tick;
-        for (const h of brackets(bed)) if (!out.seen.some((s) => s.h.id === h.id)) out.seen.push({ h, at: bed.state.clock.tick, shape: { ...h.shape } });
+        for (const h of brackets(bed)) if (!before.has(h.id) && !out.seen.some((s) => s.h.id === h.id)) out.seen.push({ h, at: bed.state.clock.tick, shape: { ...h.shape } });
         o.each?.();
       };
-      runOut(bed, at, each);
-      for (let i = bed.ctx.ticks(n('ridgeTell_s')); i > 0 && brackets(bed).length > 0; i--) bed.step(1, each);
-      expect(brackets(bed).length).toBe(0);
+      if (o.early) {
+        while (bed.bag().card >= 0) bed.step(1, each);
+        for (let i = bed.ctx.ticks(n('ridgeTell_s')); i > 0 && brackets(bed).some((h) => h.phase === 'tell'); i--) bed.step(1, each);
+      } else {
+        runOut(bed, at, each);
+        expect(brackets(bed).length).toBe(0);
+      }
     } finally {
       for (const key of ['freePlace', 'raise'] as const) {
         if (was[key]) Object.assign(field, { [key]: was[key] });
@@ -127,9 +144,10 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
       expect(Math.hypot(b.shape.x1 - b.shape.x0, b.shape.y1 - b.shape.y0) + b.shape.r + b.shape.r).toBeCloseTo(n('ridgeLong_L'));
       expect(b.shape.x0 - b.shape.r - n('reach_L')).toBeCloseTo(n('ridgeAhead_L'));
       // It warns for its tell, never hurts (CONTRACT 3, H4), names the tick its tell began (H6) and stays after its body.
+      // It is the contract's solid to be (3B): live from its tell's end for the solid's time (./ridge-crest.test.ts).
       expect(b.h.liveAt - b.at).toBe(bed.ctx.ticks(n('ridgeTell_s')));
-      expect(b.h.endAt).toBe(b.h.liveAt);
-      expect(b.h.effect).toBe('none');
+      expect(b.h.endAt - b.h.liveAt).toBe(bed.ctx.ticks(n('ridgeSolid_s')));
+      expect(b.h.effect).toBe('solid');
       expect(b.h.raw).toBe(0);
       expect(b.h.tellAt).toBe(b.at);
       expect(b.h.own['harm']).toBe(false);
@@ -172,10 +190,10 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
       expect(laid[0]).toMatchObject({ class: 'barrier', owner: 'enemies', ownerId: bed.e.id, stopsShots: true });
       expect(laid[0]!.until - out.seen[0]!.h.liveAt).toBe(bed.ctx.ticks(n('ridgeSolid_s')));
       expect(laid[0]!.shape).toMatchObject({ kind: 'capsule', r: w.r });
-      // And it is a ridge of the land for the cap: with as many standing as the cap, the next is refused.
-      const cap = bed.data.number('LandRule.SandRidgesCap');
-      const more = (laid[0]!.id + 1);
-      bed.state.field.barriers = [...laid, ...Array.from({ length: cap - 1 }, (_v, i) => ({ ...laid[0]!, id: more + i }))];
+      // And it was a ridge of the land for the cap while it stood (./ridge-crest.test.ts); with as many of the
+      // rule's standing as the level's cap (../landrule ruleCap), the next is refused.
+      expect(out.seen[0]!.h.own['rule']).toBe(RIDGE_RULE);
+      for (let i = 0; i < ruleCap(bed.state, bed.ctx, 'LandRule.SandRidgesCap'); i++) ruleRidge(bed, -n('reach_L') * (i + 1), w.r);
       bed.rider(bed.e.pos.x + half(n('rangeFrom_L') + n('range_L')), 0);
       bed.bag().cds = bed.bag().cds.map(() => 0);
       expect(ride(bed, heading).seen.length).toBe(0);
@@ -218,14 +236,15 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
         shape: { kind: 'circle', x: w.mid.x, y: w.mid.y, r: w.r }, liveAt: NEVER, endAt: NEVER, once: true, own: { harm: false },
       });
       expect(ride(marked, heading).seen.length).toBe(0);
-      // The cap: as many barriers of the enemies as LandRule.SandRidgesCap, standing elsewhere; one less leaves room.
-      const cap = makeEliteBed('Obsidian Scarab-Guard').data.number('LandRule.SandRidgesCap');
-      const barrier = (id: number) => ({ id, class: 'barrier' as const, shape: { kind: 'circle' as const, x: -n('reach_L') * (id + 1), y: 0, r: w.r }, until: NEVER, owner: 'enemies' as const });
+      // The cap (ENEMIES-elites.md l.26, one count with the regulars'; ./ridge-crest.test.ts): as many ridges of
+      // the rule's as the level's cap (../landrule ruleCap), standing elsewhere; one less leaves room.
       const full = bedFor(heading);
-      full.state.field.barriers = Array.from({ length: cap }, (_v, i) => barrier(i));
+      const cap = ruleCap(full.state, full.ctx, 'LandRule.SandRidgesCap');
+      for (let i = 0; i < cap; i++) ruleRidge(full, -n('reach_L') * (i + 1), w.r);
+      expect(ruleInPlay(full.state, RIDGE_RULE)).toBe(cap);
       expect(ride(full, heading).seen.length).toBe(0);
       const room = bedFor(heading);
-      room.state.field.barriers = Array.from({ length: cap - 1 }, (_v, i) => barrier(i));
+      for (let i = 0; i < cap - 1; i++) ruleRidge(room, -n('reach_L') * (i + 1), w.r);
       expect(ride(room, heading).seen.length).toBe(1);
     });
 
@@ -334,7 +353,7 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
     // The Fissure again from the same feet: its ridge would lie where the first lay.
     const second = (after: number): number => {
       const bed = bedFor(toss);
-      const first = ride(bed, toss);
+      const first = ride(bed, toss, { early: true });
       expect(first.asks.length).toBe(1);
       const end = first.asks[0]!.ask.until;
       const begin = end + after - bed.ctx.ticks(n('tell_s')) - bed.ctx.ticks(n('strike_s'));

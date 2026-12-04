@@ -3,7 +3,7 @@
 // of a gate and of a victory with the state's own record of the mount won and the land opened, the end of the
 // ring, the moments of the frame and of the cards (bossBeat), and V3's pikes laid with the field as barriers.
 // Nothing of the game is typed here: the numbers are the kit's, the plan's lines are read by plan-lords.ts.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { placeFree, solidsOf } from '../../../../src/sim/contract/index';
 import type { Barrier, SimEvent } from '../../../../src/sim/contract/index';
 import { lordOf, lordRest } from '../../../../src/sim/boss/lords/frame';
@@ -13,6 +13,13 @@ import type { LordStep } from '../../../../src/sim/boss/lords/frame';
 import { enter, events, hazards, hit, kit, lordBody, lordFight, lordFixture, own, tick, toGate, toPhase, until, untilStep, view, warn } from './helpers';
 import type { LordFixture } from './helpers';
 import { NUM, planCard } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4];
 

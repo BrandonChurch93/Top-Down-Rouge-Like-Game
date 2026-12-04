@@ -33,7 +33,7 @@
 //                                               stepped on with no input (the scene's own `state` 'down' and `sinceEnd`, on a tree whose scene
 //                                               says them), into out/work/rider/fall/. With --film: a picture a step over the moment and a second
 //                                               after, and their clip into --out
-//     --revive <step> --replay replays/la1-1-all-seed-0.json [--prompt 0,1,2,3,30] [--ages 0,3,24,108] [--reduce on] [--last 8,3] [--on yes]
+//     --revive <step> --replay replays/la1-1-all-seed-0.json [--prompt 0,1,2,3,30] [--ages 0,3,24,108] [--reduce on] [--last 8,3] [--more t1,t2] [--on yes]
 //                                               no still: THE RISE BY THE RULES, the wide window, MY OWN RIDE on a replay whose start bought the
 //                                               Revive: the stick let go for good at <step>; pictures under the revive prompt at those steps of
 //                                               the gate, the prompt answered Rise again, pictures over the rise's safety, and with --ages the
@@ -330,6 +330,8 @@ try {
         fact.riseTicks = [...fact.riseTicks.filter((t) => t < life - before), ...fact.lastTicks];
         fact.life = life;
       }
+      // --more t1,t2,...: further ticks after the rise, set in among the others
+      if (a.more !== undefined) fact.riseTicks = [...new Set([...fact.riseTicks, ...list(a.more, '').filter((t) => t >= 0 && t <= life)])].sort((x, y) => x - y);
       for (const t of fact.riseTicks) {
         fact.riseStood = await page.evaluate(([to, n]) => window.riderLevel.toTick(to, n), [fact.rise.tick + t, Number(a.limit ?? 8000)]);
         if (fact.riseStood.tick !== fact.rise.tick + t) throw new Error(`the world did not reach tick ${fact.rise.tick + t}: ${JSON.stringify(fact.riseStood)}`);

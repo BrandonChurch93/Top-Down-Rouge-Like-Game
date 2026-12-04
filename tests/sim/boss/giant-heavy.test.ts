@@ -2,12 +2,20 @@
 // card "Giant Shield Shove" of ENEMIES-behaviours.md l.188 to l.197; the manager's addendum 005): its loop in
 // ticks, the fan of its Shove, and the Bulwark Slam's band with the gap behind the giant and the recovery that
 // is open from behind only. Every expected number is read from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
-import type { AnyShape, EnemyHit, Hazard, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
+import type { EnemyHit, Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, events, hazard, inside, own, radians, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const SHOVE = 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
 const shove = (field: string, name: string): number => enemyCardNumber(SHOVE, field, name);
@@ -110,7 +118,8 @@ function unspent(f: BossFixture): Hazard[] {
   return f.state.hazards.filter((h) => h.phase !== 'spent');
 }
 
-function sector(s: AnyShape): Shape & { kind: 'sector' } {
+/** The hazard's shape as the sector it is asked to be: any other shape, one with a hole among them, is refused, never filled. */
+function sector(s: HazardShape): Shape & { kind: 'sector' } {
   if (s.kind !== 'sector') throw new Error(`a ${s.kind} where a sector is asked`);
   return s;
 }
@@ -387,16 +396,17 @@ describe('the Bulwark Slam (card G4)', () => {
     for (const a of [0, Math.PI]) expect(dealt({ kind: 'direct', from: at(from, a, bothRange()) }), `from ${a}`).toBeCloseTo(amount * (1 + bonus));
   });
 
-  it('a hit from the front in a Shove\'s recovery and in the Slam\'s tell lands at normal damage, as from behind: nothing is open', () => {
+  it('in the Slam\'s tell nothing is open: a hit from behind lands at normal damage, and a direct hit from the front lands on the guard, cut to its share (ENEMIES-behaviours.md l.163; giant-guard.test.ts holds the guard)', () => {
     const f = heavy();
     const ring = f.state.boss!.ring!;
     const from = { x: ring.x, y: ring.y };
     tellSlam(f, from, at(from, 0, bothRange()));
     const b = bossBody(f);
     const amount = b.hp / 100;
-    for (const a of [0, Math.PI]) {
-      expect(boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount, weapon: TEST_WEAPON, crit: false, kind: 'direct', from: at(from, a, bothRange()) }).dealt).toBeCloseTo(amount);
-    }
+    const dealt = (a: number): number => boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount, weapon: TEST_WEAPON, crit: false, kind: 'direct', from: at(from, a, bothRange()) }).dealt;
+    expect(f.state.boss!.open).toBe(false);
+    expect(dealt(Math.PI)).toBeCloseTo(amount);
+    expect(dealt(0)).toBeCloseTo(amount * proseNumber('GuardMultiplier'));
   });
 
   it('the way out the check finds for a rider in front is the ground beyond the band, the safe distance outside its far edge or more', () => {

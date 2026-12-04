@@ -16,13 +16,24 @@
 // moment that waits on another's work.
 //
 // Nothing of the game is typed here: the rows, the keys, the bodies and the names are read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTrigger, soundTriggers } from '../../../../src/data/index';
 import type { SoundTriggerLine } from '../../../../src/data/index';
 import { ATTACK_BEATS } from '../../../../src/sim/contract/index';
 import type { SimEvent } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/frame';
 import { hit, lordBody, lordFixture, own, warn } from './helpers';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 240 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** The lords of this file: lands 5 to 8 (the first agent's file holds lands 1 to 4). */
 const LANDS = [5, 6, 7, 8].filter((land) => hasLord(land));

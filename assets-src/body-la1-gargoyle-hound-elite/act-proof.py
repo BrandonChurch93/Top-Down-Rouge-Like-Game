@@ -42,7 +42,7 @@ DARK = (20, 20, 20)
 
 def cut(still, zoom):
     h = still['handed']
-    size = P.PART['size']['L'] * still['pxPerL']
+    size = P.PART['size']['L'] * P.S.camera(still)['pxPerL']
     w, t = round(FRAME_W * size), round(FRAME_H * size)
     x, y = round(h['px'] - w / 2), round(h['py'] - LIFT * size - t / 2)
     im = Image.open(os.path.join(P.ROOT, still['file'])).convert('RGB').crop((x, y, x + w, y + t))
