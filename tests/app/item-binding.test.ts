@@ -7,13 +7,16 @@
 import { describe, expect, it } from 'vitest';
 import { weapons } from '../../src/data/index';
 import { bound } from '../../src/ui/bound';
-import { each, kids } from '../../src/ui/bind';
+import { each, kids, named } from '../../src/ui/bind';
+import { chosenIn, controlOf, entries, screens as CODEX, tilesOf } from '../../src/ui/binders/codex_armoury';
+import { emptyKept } from '../../src/ui/binders/g2/account';
+import { EARNED } from '../../src/ui/binders/main_menu';
 import { partnerItems } from '../../src/ui/card-lines';
-import { itemOf, shownItem } from '../../src/ui/item-art';
+import { itemAddress, itemOf, shownItem } from '../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import type { Core } from '../../src/app/core';
-import { layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES } from './helpers';
+import { composed, layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES } from './helpers';
 import showcase from '../../config/showcase.json';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -32,6 +35,9 @@ const itemsIn = (el: LayoutElement): string[] => [...each([el])].filter((k) => k
 const shown = (elements: LayoutElement[], test: (el: LayoutElement) => boolean): LayoutElement[] => [...each(elements)].filter((el) => el.hidden !== true && test(el));
 /** The build as its slots show it: the weapons, then the relics. */
 const carried = (core: Core): string[] => { const b = core.state()!.build; return [...b.weapons, ...b.relics].map(shownItem); };
+/** The Armoury's screen and the pane of its chosen entry (src/ui/binders/codex_armoury.ts). */
+const ARMOURY = CODEX[0];
+const DETAIL = 'detail';
 const SLOT = /^(weapon|relic) slot \d+$/;
 /** The strip of the build over a hand's cards: its slots are its children. */
 const STRIP = 'build strip';
@@ -112,4 +118,63 @@ describe('the items\' pictures on the run\'s screens are the run\'s own', () => 
     expect(shownItem({ item: id })).toBe(id);
     expect(shownItem({ item: id, form: 'fusion' })).toBe(id);
   });
+});
+
+/** A core of an account with Main's earned doors open, after the presses of a road from the Title. */
+function atEnd(window: string, presses: readonly string[]): Core {
+  const core = makeCore(window, undefined, undefined, { ...emptyKept(), doors: [...EARNED] });
+  core.openScreen('title', 'returning_main');
+  for (const id of presses) core.act(id);
+  return core;
+}
+/** The presses that first lead from the Title to a screen, breadth first over the live controls; null where none does. */
+function roadTo(window: string, screen: string): string[] | null {
+  const seen = new Set<string>();
+  const queue: string[][] = [[]];
+  while (queue.length > 0) {
+    const path = queue.shift()!;
+    const here = atEnd(window, path);
+    if (here.state() !== null) continue;
+    if (here.screen().id === screen) return path;
+    const place = `${here.screen().id}/${here.screen().moment}`;
+    if (seen.has(place)) continue;
+    seen.add(place);
+    for (const c of composed(here).controls) if (c.enabled) queue.push([...path, c.id]);
+  }
+  return null;
+}
+
+describe('the Codex\'s Armoury: a tile shows the picture of the entry its name is, and the detail the chosen entry\'s', () => {
+  for (const window of WINDOWS) {
+    it(`${window}: every entry has a tile; a tile pressed by its name opens the entry its picture is; the painter is told each one's own file`, () => {
+      const road = roadTo(window, ARMOURY);
+      expect(road, 'the road of the menus reaches the Armoury').not.toBeNull();
+      const core = atEnd(window, road!);
+      const tiles = tilesOf(files(core).laid.elements);
+      expect(new Set(tiles.map((t) => t.id))).toEqual(new Set(entries()));
+      // The painter's side: each picture in sight (a tile scrolled out of the list is not composed) is asked for at
+      // the own address of an item the file shows.
+      const asked = composed(core).items.flatMap((item) => (item.kind !== 'text' && item.art !== undefined ? [item.art.address] : []));
+      const shownHere = new Set(files(core).laid.elements.flatMap(itemsIn).map(itemAddress));
+      expect(asked.length).toBeGreaterThan(0);
+      for (const address of asked) expect(shownHere.has(address), `${address} is a picture of the file`).toBe(true);
+      // A tile is pressed by its NAME (the road finds the entry by it); the entry it opens is the one its PICTURE is.
+      const live = new Set(composed(core).controls.filter((c) => c.enabled).map((c) => c.id));
+      const open = tiles.filter((t) => live.has(controlOf(t.tile.name)));
+      expect(open.length).toBeGreaterThan(1);
+      let opened = 0;
+      for (const { tile, id } of open) {
+        const one = atEnd(window, road!);
+        if (one.act(controlOf(tile.name)) === 'none') continue;
+        expect(one.screen().id).toBe(ARMOURY);
+        const laid = files(one).laid.elements;
+        const detail = named(laid, DETAIL);
+        if (detail === null || detail.hidden === true) continue;
+        opened += 1;
+        expect(chosenIn(laid), `the tile named ${tile.name} is the chosen one`).toBe(id);
+        expect(itemsIn(detail)[0], `the detail opened by ${tile.name} leads with its picture`).toBe(id);
+      }
+      expect(opened).toBeGreaterThan(1);
+    });
+  }
 });
