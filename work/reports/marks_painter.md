@@ -3,7 +3,7 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:54 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
+## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:52 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
 
 The landing mail came 2:39 PM MT (main a5415529); the lead's mail of 2:56 PM MT named this round's head,
 trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51, and "a hand-in for it is ONE sha that holds 19c2c122 by
@@ -147,7 +147,7 @@ Crossing Pair's lane, the Heavy Cleave).
   holds this file and no line of code.
 - Marks' own tests with the scene's stand-ins test, on the union before the whole run, 3:00 PM MT: 18 files,
   785 passed.
-- TAKES: 0 made, 0 kept (a part of code). Start 2:32 AM MT, Dec 3; about 2,180 working minutes at 3:54 PM MT, Dec 4.
+- TAKES: 0 made, 0 kept (a part of code). Start 2:32 AM MT, Dec 3; about 2,178 working minutes at 3:52 PM MT, Dec 4.
 
 ### NOT DONE
 - R115, the gate gaps in the arena's band: red first when the scene hands the ring's gates.
