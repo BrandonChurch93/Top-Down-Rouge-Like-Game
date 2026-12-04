@@ -5,6 +5,7 @@ import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
+import { showItem, shownItem } from '../item-art';
 import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
 import { ITEMS } from './store';
@@ -81,6 +82,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
       if (/^damage name /.test(k.name)) setText(k, nameOf(item));
       else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: count(damage / heldS) }; else k.hidden = true; }
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, count(damage));
+      // The row's picture is its weapon's own, in the form it was held in (the place's is its sample's).
+      else showItem(k, shownItem(slot ?? { item }));
     }
   });
   // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health (exact-rules G7).
