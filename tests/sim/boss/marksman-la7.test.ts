@@ -17,7 +17,7 @@
 // The signature reads them `namedOrNull`; every fixture here names each for the data it rides on where the
 // data names none, by a stand-in taken from another number of the data (it proves the rule, not the value),
 // so these tests stand before DV31 and after it. One test holds the card off while a name is lacking.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, bossSignature, kitCard, kitCardNumber, kitNumber, soundCues } from '../../../src/data/index';
 import { CLOCKWISE, addEnemy, addHazard } from '../../../src/sim/contract/index';
 import type { Hazard, HazardEffect, Vec } from '../../../src/sim/contract/index';
@@ -28,6 +28,13 @@ import { FOLLOW_KEY, HOOF_STEP, archesOf, followHerThrough, followOwn } from '..
 import { NEAR, rideTo, roleFixture, tick, ticks, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { bareTells, cueAsks, named, saidAt } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<MarksmanKit>;
 /** What the rider's door is asked with (Contract 4, types.ts RiderCarry). */
