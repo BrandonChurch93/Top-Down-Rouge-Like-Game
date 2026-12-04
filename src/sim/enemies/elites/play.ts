@@ -9,10 +9,11 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
+import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf, wholeOf } from '../../contract/index';
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
+import { ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
@@ -265,7 +266,10 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
  * attackBeat; no card names a point of its mark): the middle of the mark as it lies on that tick, for a lane
  * its half way, for a cone the point of its axis half way between its two reaches. To undo: this function.
  */
-function placeOf(s: Hazard['shape']): Vec {
+function placeOf(of: Hazard['shape']): Vec {
+  // A holed shape's place is its whole shape's: the hole moves no middle (the contract's wholeOf; the flip of
+  // Hazard.shape to HazardShape, its mail of Dec 4, 2026, 1:55 AM MT: this reader fills).
+  const s = wholeOf(of);
   // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
@@ -1002,7 +1006,8 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
   for (const asked of askedOf(state, act, lock, state.clock.tick)) {
-    const b = boxRound(asked.shape);
+    // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
+    const b = boxRound(wholeOf(asked.shape));
     if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
   }
   return true;
@@ -1109,15 +1114,26 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   }
 }
 
-/** What a ridge's bracket carries to the tick it packs: the solid to raise and the ticks it stands. */
-interface Packed extends JsonObject { x: number; y: number; hx: number; hy: number; r: number; solid: number }
+/** What a ridge's bracket carries to the tick it packs: the solid to raise. Its ticks are the mark's own, `liveAt` to `endAt`. */
+interface Packed extends JsonObject { x: number; y: number; hx: number; hy: number; r: number }
 
-/** The ridges of the land in play: the brackets that are warned and the barriers the enemies raised that stand. */
-function ridgesInPlay(state: State): number {
-  let n = 0;
-  for (const h of state.hazards) if (h.own['ridge'] !== undefined && h.phase !== 'spent') n += 1;
-  for (const b of state.field.barriers ?? []) if (b.owner === 'enemies') n += 1;
-  return n;
+/**
+ * "Drop pending or live land effects on an arena boundary or stage end, not merely because their source gets
+ * hit" (ENEMIES-behaviours.md l.517). True on a tick one of the two falls on.
+ * PICK (l.517 names no tick; ENEMIES-elites.md l.26: the elite uses its land's rule as the regulars do): the
+ * very read of the regulars' Sand Ridges, ../ridges.ts `atBoundary` (its PICK says why each line): the clock
+ * held 'cleared'; a fight's warning from the tick it ends on; a fight that is dying or dead. Written here
+ * and not imported: a hand reads the frame, the contract, the data and ../hand.ts, nothing else of the
+ * module's folder (the owner's rule; its word of Dec 4, 2026, 5:55 AM MT: "keep your own read with its PICK
+ * naming ridges.ts atBoundary"). tests/sim/enemies/elites/ridge-crest.test.ts asks every state of its table
+ * of that function too, so the two cannot part in silence. To undo: the body of this function.
+ */
+function landBoundary(state: State): boolean {
+  if (state.clock.held === 'cleared') return true;
+  const fight = state.boss;
+  if (!fight) return false;
+  if (fight.stage === 'warning') return state.clock.tick >= fight.warningUntil;
+  return fight.stage === 'dying' || fight.stage === 'dead';
 }
 
 /**
@@ -1125,6 +1141,14 @@ function ridgesInPlay(state: State): number {
  * the locked bearing, its near face `ahead` L forward of the stopped feet or of the strip's far tip. It is
  * warned by a neutral bracket for its tell, a hazard that never hurts and stays after its body; at the
  * tell's end `packRidges` raises the solid. Omitted cleanly when the cap or the placement fails.
+ * The bracket is the contract's solid to be (../../contract/types.ts, Hazard.effect 'solid', 3B: "Its shape
+ * is the very footprint of the barrier its maker raises through the field at `liveAt`, and `liveAt` and
+ * `endAt` are the ticks that barrier stands from and until ... its maker keeps the hazard to `endAt` for the
+ * scene"), as the regulars' ridge is (l.26, "the exact mark, sizes, times"): one hazard is the ridge from its
+ * tell's first tick to its solid's last, so the crest is drawn by it, the rider's way out reads it in its
+ * tell as a solid from `liveAt`, and no crest stands with no mark over it (MEASURED red by the owner on the
+ * real loop, Dec 4, 2026, 5:49 AM MT: 120 ticks of an Obsidian Scarab-Guard's crest with no hazard, while
+ * the bracket was a mark of effect 'none' that ended with its tell).
  *  - "If a Ram ended on a solid, do not spawn behind or through it": a rush that was cut leaves none.
  *  - "the whole shape and both tips on visible, open floor, clear of current marks and solids": no solid and
  *    no mark that is pending or live under any part of it; its site has rested (`siteFree`).
@@ -1133,12 +1157,19 @@ function ridgesInPlay(state: State): number {
  * PICK (l.562 words the open floor and names no test of it): the ridge is tested as the circles of its depth
  * along its spine, a depth's half apart, each by the field's `freePlace`; a tip's way out is the field's
  * answer for a body as wide as the gap, set beyond the tip. To undo: `spine` and `wayOut` below.
- * PICK (`LandRule.SandRidgesCap`, "across regulars and elites": the state names no ridge): a barrier the
- * enemies own is a ridge, and so is a bracket of this hand. To undo: `ridgesInPlay`.
+ * ONE COUNT, ONE CAP (ENEMIES-elites.md l.26: the land's rule "with the exact ... caps ... of the carrier
+ * card", "counted across regulars and elites together"; ENEMIES-behaviours.md l.523: "Levels 1 to 3 use a cap
+ * of one across the land, including pending reservations and visible instances"; the lead's ruling of Dec 4,
+ * 2026, 6:00 AM MT on the owner's reading of its frame): the mark names the land's rule in `own.rule`, as
+ * the regulars' ridge does, and the cap is asked of the frame's own count, ../landrule `ruleInPlay` under
+ * `ruleCap`, so the regulars' hand and this one read one number. The mark is one hazard and carries no
+ * `cast`: the frame counts a hazard with none by its own number (`ruleInPlay`; `layRule` writes `cast` on a
+ * cast of several alone), and the body's count of its cards is no hazard's number, so two ridges could
+ * share it and be counted one.
  */
 function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
   if (bag.halt !== 0) return;
-  if (ridgesInPlay(state) >= ctx.data.number('LandRule.SandRidgesCap')) return;
+  if (ruleInPlay(state, RIDGES) >= ruleCap(state, ctx, 'LandRule.SandRidgesCap')) return;
   const tick = state.clock.tick;
   const from = ridge.tip === null ? { x: e.pos.x, y: e.pos.y } : { x: lock.ox + lock.ux * ridge.tip, y: lock.oy + lock.uy * ridge.tip };
   const r = ridge.deep / 2;
@@ -1165,12 +1196,12 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
   };
   if (!wayOut(tips[0]!, -1) && !wayOut(tips[1]!, 1)) return;
   const at = tick + ridge.tell;
-  const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r, solid: ridge.solid };
+  const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r };
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
     shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
-    liveAt: at, endAt: at, once: true, raw: 0, effect: 'none', tellAt: tick,
-    own: { elite: true, form: 'ridge', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body },
+    liveAt: at, endAt: at + ridge.solid, once: false, raw: 0, effect: 'solid', tellAt: tick,
+    own: { elite: true, form: 'ridge', harm: false, g: 0, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body, rule: RIDGES },
   });
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
   // The site rests from the solid's end, whether or not it packs.
@@ -1323,24 +1354,59 @@ function crossing(shots: readonly Hazard[]): Vec | null {
 }
 
 /**
- * The brackets whose tell is over, once a tick: "At tell end recheck no rider or ground body overlaps ... If
+ * The crest of a ridge that is over before its time is lowered, once: before the mark's own end only, for
+ * at that end the field takes the barrier off itself ("At solid expiry collision drops immediately",
+ * ENEMIES-behaviours.md l.565) and nothing is left to lower.
+ */
+function lowerCrest(state: State, ctx: Ctx, h: Hazard): void {
+  const crest = h.own['crest'];
+  if (typeof crest !== 'number') return;
+  if (state.clock.tick < h.endAt) ctx.modules.field.lower?.(state, ctx, crest);
+  delete h.own['crest'];
+}
+
+/**
+ * The ridges of this hand, once a tick, before any body thinks.
+ * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps ... If
  * either fails, go straight to harmless crumble; do not delay or displace anything. Otherwise ... its exact
  * footprint is solid" (ENEMIES-behaviours.md l.564). The solid is the field's (CONTRACT 3, S1, `raise`): it
  * stops the shots at its near edge ("Straight floor-level projectiles from either side ... terminate at the
- * near edge") and is taken off by the field at its `until`. A field that holds no `raise` raises nothing.
+ * near edge") and is taken off by the field at its `until`, the mark's `endAt`: the mark lies live under the
+ * crest to that tick and the module's clock spends it there. A field that holds no `raise` raises nothing.
+ * A ridge that does not rise is spent on that tick ("A solid that does not rise after all ... is spent or
+ * removed on that tick, so no later asking sees a solid that never stood", types.ts, 3B).
+ * A mark that is spent before its end, by whatever hand, has its crest lowered here when the list still holds
+ * it at this step (spent before the enemies' step of a tick); one that left the list in a clean-up between
+ * two steps is not seen by a hand, which the frame calls for no spent hazard (Hand has no `spent`).
+ * On the land's boundary (l.517; `landBoundary`) every ridge of the hand, pending or live, is dropped on that
+ * tick and its crest lowered with it: the lords' clearing leaves a hazard of effect 'solid' to its maker
+ * (../../boss/lords/frame.ts, clearField).
  */
 function packRidges(state: State, ctx: Ctx): void {
   const tick = state.clock.tick;
+  const drop = landBoundary(state);
   for (const h of state.hazards) {
     const packed = h.own['ridge'] as Packed | null | undefined;
-    if (!packed || tick < h.liveAt) continue;
+    if (packed === undefined) continue;
+    if (drop && h.phase !== 'spent') h.phase = 'spent';
+    if (h.phase === 'spent') {
+      lowerCrest(state, ctx, h);
+      continue;
+    }
+    if (packed === null || tick < h.liveAt) continue;
     h.own['ridge'] = null;
     const shape: SolidShape = { kind: 'capsule', x: packed.x, y: packed.y, hx: packed.hx, hy: packed.hy, r: packed.r };
     const rider = state.rider.pos;
-    if (solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0) continue;
-    if (state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)) continue;
-    if (ctx.modules.field.raise === undefined) continue;
-    ctx.modules.field.raise(state, ctx, { shape, until: tick + packed.solid, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+    const crest = solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0
+      || state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)
+      ? undefined
+      : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+    if (crest === undefined) {
+      // The harmless crumble: over on the tick it would have stood from.
+      h.phase = 'spent';
+      continue;
+    }
+    h.own['crest'] = crest;
     // "S1 packs into a continuous low crest" (l.563): the ridge's strike, on the tick it is solid.
     ctx.emit({ type: 'attackBeat', id: h.ownerId, hazard: h.id, body: h.own['body'] as DataId, attack: RIDGES, class: 'none', beat: 'strike', pos: { x: packed.x, y: packed.y } });
   }
@@ -1700,20 +1766,60 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       e.contact = false;
     }
   }
+  // A land rule's step began on this tick (below): the hand does nothing more and says `busy`.
+  let stepped = false;
   if (bag.card < 0 && host.mayStart(e)) {
-    const look = lookAt(state, host, e, bag, fresh);
-    for (let at = 0; at < cards.length; at++) {
-      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
-      const lock = cards[at]!.when(look);
-      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!) || !inFull(state, ctx, cards[at]!, cards[at]!.acts[0]!, lock)) continue;
+    /**
+     * The card's own tests where the body stands when this is asked (its "When", its lane, the view, the
+     * shape whole in view, its clear ground), and the lock it would begin with; null when it may not begin
+     * there. It changes nothing.
+     */
+    const lockFor = (at: number): Lock | null => {
+      const card = cards[at]!;
+      const lock = card.when(lookAt(state, host, e, bag, fresh));
+      if (!lock || !clearLane(e, host, card.acts[0]!, lock) || !inSight(state, e, card) || !inFull(state, ctx, card, card.acts[0]!, lock)) return null;
       // "With valid open ground ahead of rider's heading" (l.217): the rings are clamped on the tick of the
       // lock, and a card none of whose places is clear ground with a way out sideways does not begin.
-      const clear = cards[at]!.clear;
-      if (clear) {
-        const rings = clamped(state, ctx, clear, lock);
-        if (rings === null) continue;
+      if (card.clear) {
+        const rings = clamped(state, ctx, card.clear, lock);
+        if (rings === null) return null;
         lock.at = rings;
       }
+      return lock;
+    };
+    for (let at = 0; at < cards.length; at++) {
+      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
+      // The land's Fae Glamour before the card's own start (ENEMIES-elites.md l.438: "when Glamour Spear-Vault
+      // comes due while his copy is fully formed, Huntsman reserves the attack place, validates a clear swept
+      // body path, visible origin and legal Spear-Vault plus `EscapeGap` ... from the copy's spot ..., and
+      // performs the separate `GlamourStep` ... body shift"; ENEMIES-behaviours.md l.595: "test the fully
+      // formed copy's position first, rather than requiring the original feet to be in range"). The rule is
+      // the land's (../glamour.ts) and is asked through the frame (../frame.ts, Host.ruleStart: "once its card
+      // is ready but for the feet's own "When", the place and the way out"); the hand gives it the card's own
+      // tests and the shapes it would lay, from wherever the rule has set the feet for the asking. The host
+      // lends the call only while a rule of the list has a start.
+      if (cards[at]!.glamour && host.ruleStart) {
+        const said = host.ruleStart(e, () => {
+          const lock = lockFor(at);
+          return lock ? askedOf(state, cards[at]!.acts[0]!, lock, tick) : null;
+        });
+        // 'step': "a rule took the body's place and began a step; the hand does nothing more and says
+        // `busy`". The place is the body's from this tick (the rule asked the frame's count for it): the hand
+        // notes it, so that the card which begins where the step lands asks no second one ("reserve the
+        // ordinary attack place", l.595; "immediately run the full parent Wind-up from that actual origin",
+        // l.596) and a landing where no card may begin gives it back on that tick ("otherwise release the
+        // reserved place and reposition once free", l.597: `givePlace` below).
+        if (said === 'step') {
+          bag.place = true;
+          stepped = true;
+          break;
+        }
+        // 'wait': "a rule took the tick with no place (it waits for one); the hand begins no card on this
+        // tick and moves as ever."
+        if (said === 'wait') break;
+      }
+      const lock = lockFor(at);
+      if (!lock) continue;
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
       if (!takePlace(e, host, bag, () => askedOf(state, cards[at]!.acts[0]!, lock, tick))) break;
@@ -1727,6 +1833,8 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   aimable(state, bag);
   tend(state, ctx, e, host, bag, cards);
   if (bag.halt === 2) bag.halt = 1;
+  // The place a land rule's step took on this tick is kept through the step: nothing of a card holds it yet.
+  if (stepped) return 'busy';
   givePlace(state, e, host, bag, cards);
   return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
 }
