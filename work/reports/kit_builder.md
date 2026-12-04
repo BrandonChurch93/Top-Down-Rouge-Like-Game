@@ -4,6 +4,54 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O796 (a): the working sheet of the Defeat art, no take; and the colour reading at T 24, 32, 40 (6:22 PM MT, Dec 3, 2026)
+
+The lead's three answers of 6:12 PM MT. (1) KIT 14 f4f49551 was said to the sheets' painter with the lead's two conditions. (2) and (3) below. Nothing of the kit's code or pictures changed in this rev: the kit is KIT 14's.
+
+### The sheet (MEASURED: what the script printed and what I saw at full size)
+
+- Files: `references/working/Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.png` (sha256 f557953d...) and `... the wide window whole, cuts as drawn, no take - 1920x1080.png` (sha256 6e8eb3da...), their recipe beside them, a byte copy of both in `assets-src/ui-kit/proof/`, the script `assets-src/ui-kit/proof_defeat_art.py`, a row in `ASSETS.md`. NOTHING GENERATED, NOTHING PAINTED, NO TAKE: every px of art is the picked picture's (clean UI11-4, sha256 9d9f8591...), cut and scaled under stills of the build's own Defeat screen. Run twice: the same bytes both times.
+- Wide: the art box is the picture's own left 439 px where it already lies (scaled 1.148); knight, horse and sword stand left of the game's panel as picked. Not held: a strip above the game's panel (the painted seal stands higher).
+- iPad, A (the box as it is, 162 x 711 pt, cut centred on cloak and helm): the picture's x 203 to 417, scaled 1.511; of the knight (387 px wide) 138 px are cut off on the left and 35 on the right. B (the knight whole with his sword): the box would be 162.0 x 76.5 pt.
+- Sideways phone, A (96.5 x 357 pt): x 183 to 437, scaled 1.138; 118 px cut off on the left, 15 on the right. B: the box would be 96.7 x 45.7 pt.
+- Upright phone, A (the band 361 x 88.5 pt): x 0 to 460, y 432 to 544, scaled 2.354; 7 px of the knight cut off above, 8 below, none at the sides. B (the knight whole): the box would be 257.7 x 88.7 pt.
+- SEEN, and not asked for: on iPad and sideways phone A and B both show the knight twice, once in the box and once in part where the picture under the panel (the layouts' own backdrop row, LR75) already holds him and the horse. So I drew a third way for those two windows, marked "C (not asked)" on the sheet: no cut at all, the art box shows the picture where it lies (iPad: its left 198 px; sideways: its left 190 px), which shows the horse's hind part and no knight in the box, the knight lying half under the panel. It is the lead's to take off the sheet.
+- What the reference does not hold (named, not taken): the field behind its own painted panel (746 x 852 px of 1672 x 941), and a field taller than 16 to 9 for iPad and upright phone. The one take for a clean plate is HELD by the lead.
+- No box was changed; no file under `src/` or `public/` was written.
+
+### The colour reading at T 24, 32 and 40, with plate.row as the second check (MEASURED: `python3 assets-src/ui-kit/bands/colour_read.py 24 32 40`; pt, left top right bottom)
+
+| frame | T 24 | T 32 | T 40 | most a side moves | by the lead's rule (more than 0.5 pt stays unnamed) |
+|---|---|---|---|---|---|
+| box.block | 2.75 3.00 2.62 2.88 | 2.50 2.62 2.50 2.88 | 2.50 2.62 2.50 2.75 | 0.38 | may be written |
+| button.iconbox | 3.33 3.33 3.61 4.17 | 3.33 3.33 3.61 4.17 | 3.06 1.67 3.33 4.17 | 1.66 (top) | stays unnamed |
+| button.iconbox.pause | 7.00 7.33 7.00 7.00 | 6.67 7.00 6.67 7.00 | 6.67 6.67 6.67 7.00 | 0.66 (top) | stays unnamed |
+| field.text | 4.34 4.34 4.10 4.34 | 3.86 4.34 4.10 4.34 | 3.86 4.10 3.62 3.86 | 0.48 | may be written (the floor's inset is 2.8: it differs) |
+| panel.gold | not stable (9 to 57 pt) | | | | stays unnamed |
+| plate.lesson | 3.00 3.00 3.00 3.00 | 2.67 2.67 2.67 2.67 | 2.33 2.67 2.67 2.67 | 0.67 (left) | stays unnamed |
+| plate.notice | 2.33 2.33 2.33 2.33 | 2.33 2.33 2.33 2.33 | 2.33 2.33 2.33 2.33 | 0 | may be written |
+| CHECK plaque.land (record: 4) | 4.00 4.25 4.00 4.25 | 4.00 4.00 4.00 4.25 | 4.00 4.00 4.00 4.25 | 0.25 | agrees with the record within 0.25 |
+| CHECK plate.row (record: 1.44) | 2.61 2.83 2.72 2.83 | 2.61 2.83 2.72 2.83 | 2.07 1.63 2.72 2.83 | 1.20 (top) | DOES NOT AGREE with the record, and moves |
+
+THE SECOND CHECK FAILS. On plate.row the colour reading says about 2.6 to 2.8 pt where the record says 1.44, and its top moves 1.20 pt between T 32 and T 40. One check of two agrees. So the colour reading is not shown to read a band as the record names it; by my own measure it is not good enough to write. My pick for KIT 15: write none of the three stable frames by this reading; the seven stay unnamed until the reading agrees with both records or Brandon's reference chat names their bands. The lead's to rule. UNKNOWN: why plate.row differs (its record's band may be the line alone and the reading may take the bevel too; not measured).
+
+### Not done
+
+- The clean plate (one take): held.
+- KIT 15: waits (the lead's word).
+- Own-words under G3's cure with KIT 14's register: NOT MEASURED by me (asked of G3 by the lead).
+
+## O796, the Defeat art: what the picked picture holds, and how I would make it (6:05 PM MT, Dec 3, 2026). Nothing built, nothing taken.
+
+The lead's ask of 5:51 PM MT; the mapper's row O796 (OWED rev 27). The plan: `game-plan/LEAD-RULINGS.md` l.101 (LR75, "The background stays as Brandon picked it"); `game-plan/SCREENS-run.md` l.856 ("keep it as drawn and do not ask the painter to replace the fallen horse or background scene"); `kit/03-METHOD.md` l.27 (a thing with no picture is drawn first as a reference and shown to Brandon in a status before it is built in).
+- The picked picture: `references/drafts/round-4/Rouge lite Game - Round 4 UI11-4 - 1672x1033.jpg`; its clean copy `references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png` (both read by `git show`, not checked out).
+- MEASURED on the clean copy (brightness along a row and two columns): its painted panel lies at x 474 to 1195, y 56 to 870; its seal from y 20. Laid over the wide window (times 1920 over 1672): x 544 to 1372, y 64 to 998, seal from 23.
+- MEASURED on `src/ui/layouts/defeat/defeat_standard_<shape>.json` (pt): wide, `PLACEHOLDER Defeat art` [0, 0, 503.5, 1080], `Defeat panel` [523.5, 93, 1348.5, 939]; iPad art [10, 32, 162, 711], panel [186, 78, 814, 651]; sideways phone art [59, 12, 96.5, 357], panel [165.5, 29, 627.5, 340]; upright phone `PLACEHOLDER Defeat background: the knight here` [16, 60, 361, 88.5], panel [16, 179.5, 361, 638.5]. Every file has `PLACEHOLDER backdrop owed: Defeat background (LR75): the Round 4 UI11-4 field as a clean plate for this shape` over the whole window.
+- So, wide: the art box is the picture's left 438 px (503.5 times 1672 over 1920), left of its painted panel (474): the knight, the horse and the sword as drawn, no take. The picture laid whole as the backdrop shows its painted panel only in a strip above the game's panel, about 828 by 70 px (x 544 to 1372, y 23 to 93).
+- What the reference does not hold (named to the lead, not taken): the field behind its painted panel; field beyond its 16:9 for the iPad and the upright phone.
+- The knight is about 380 by 130 px on the clean copy (READ by eye on the picture, not measured by a script): the two tall art boxes (iPad, sideways phone) cannot hold him whole as drawn.
+- My pick, mailed 6:05 PM MT: (a) a working sheet of the four windows with the cuts as drawn, no take, under `references/working/` with its recipe, for Brandon's status; (b) one take for a clean plate (model gpt_image_2_6_sunburst, a reference edit of the clean copy) only on the lead's word, after Brandon has seen (a). Waiting on the lead's word.
+
 ## KIT 14: a frame that cannot be read names no band; and the red of own-words under the screens' rev B is panel.frame's band as drawn, which KIT 14 does not cure (5:42 PM MT, Dec 3, 2026)
 
 Commits on 00c4ca4e (the branch holds main fc03d98d by the merge 30e9fa8e): f8128c14 (KIT 14), c3df74b9 (the reading by colour; the handed code), then this report. The lead's ruling of 5:36 PM MT: "a number that is not the band as drawn is not written". The lead, 5:46 PM MT: KIT 14 rides as what it is, not as a cure; t35 runs on with WORLD 13 rev 2's register (STATED by the lead: no file of src/ reads band_pt on that main); panel.frame's band stays as drawn; the screens' third agent cures its own test line.
