@@ -130,16 +130,16 @@ describe('a stall', () => {
     expect(frame(0, stallS * 2, rules(null)).stalled).toBe(false);
   });
 
-  it('given to the sim as the input `background`, pauses the run with its checkpoint and runs no world tick', () => {
+  it('given to the sim as the input `focusLost`, pauses the run with Pause\'s checkpoint and runs no world tick', () => {
     const sim = testSim(stubModules());
     sim.step();
     const tick = sim.state.clock.tick;
     const f = frame(0, STALLS[0]! * 2, rules(STALLS[0]!));
     expect(f.stalled).toBe(true);
-    const report = sim.step([{ type: 'background' }]);
+    const report = sim.step([{ type: 'focusLost' }]);
     expect(report.worldTick).toBe(false);
     expect(sim.state.run.pause).toEqual({ stage: 'menu' });
-    expect(report.checkpoints.map((c) => c.why)).toEqual(['background']);
+    expect(report.checkpoints.map((c) => c.why)).toEqual(['pause']);
     expect(sim.state.clock.tick).toBe(tick);
     // Resume, and the world goes on.
     expect(sim.step([{ type: 'resume' }]).worldTick).toBe(true);
