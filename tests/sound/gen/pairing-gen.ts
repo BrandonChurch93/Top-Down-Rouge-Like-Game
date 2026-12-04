@@ -239,6 +239,10 @@ export function bossAttacks(): Record<string, string[]> {
  */
 function attacksIn(tail: string): string[] {
   const head = tail.split(':')[0]!;
+  // "tell of the signature Empty-Bank Clapper, after W2" (B145): the row names the signature, and the kit card
+  // after it says when in the loop, not whose tell. The signature by its name, where a boss owns that name.
+  const first = /^(?:the\s+)?signature\s+([^,(]+)/i.exec(head);
+  if (first && BOSS_ATTACK_NAMES.has(first[1]!.trim())) return [first[1]!.trim()];
   const codes = [...head.matchAll(KIT_CODE)].map((m) => kitCards[m[1] as keyof typeof kitCards].name);
   // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
   // "inherited" anywhere in the row but in a PROPOSAL (B344: "PROPOSAL: also the tell of the inherited Cut-in").
@@ -533,7 +537,13 @@ export function makePairing(): Made {
         else if (runner) out = runner[1] === 'escape' ? [pair('bossEscaped', card)] : [pair('bossBeat', key(body.id, runner[1]!))];
         else if (/^(?:at 3\.0 s, )?(?:the )?entry\b/i.test(when)) out = [pair('ringLocked', card)];
         else if (/\bflinch\b/i.test(when)) out = [pair('enemyHit.body', body.id)];
-        else if (tell) out = each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['tell']);
+        else if (tell && /\blast beat of\b/i.test(when)) {
+          // "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" (B643): a moment inside a tell, and of
+          // some tells only. A tell's beat is its first tick, of every one: no attack's beat carries this, so it
+          // is the body's own beat, keyed by the cue's id as the other moments of a card are (the PICK below).
+          loose.push(id);
+          out = [pair('bossBeat', key(body.id, id))];
+        } else if (tell) out = each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['tell']);
         else if (strike) out = each('attackBeat', attacksIn(strike[2]!).map((a) => key(body.id, a)), ['strike']);
         else if (recovery) out = each('attackBeat', attacksIn(recovery[1]!).map((a) => key(body.id, a)), ['recovery']);
         else if (/^while the (body|\w+) (walks|runs|flies|stands|moves)/i.test(when)) out = [pair('enemySpawned.body', body.id)];

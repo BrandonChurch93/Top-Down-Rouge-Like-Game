@@ -7,6 +7,32 @@ moment, through tests/sim/boss/helpers and the owners' exported own-state, added
 owed.test.ts); the list falls by your tool where sender and ride meet; an act is handed in only after its sender is
 on main; the list's note reworded to \"no ride asked for it\"". The mapper's row O821 is this (OWED rev 32 7b1136eb).
 
+### The maker's three rows (stamp 8:02 PM MT; the data agent's mail of 7:54 PM MT, the mapper's rows O818, O819)
+
+Three cues were keyed to another attack's tell by my maker and by the data's reader alike. The maker leads, so
+tests/sound/gen/pairing-gen.ts is mended and src/sound/pairing-ahead.json remade by SOUND_PAIRING_WRITE=1:
+
+| Cue | The plan's words (game-plan/sound/cues.tsv) | Was | Is |
+| --- | --- | --- | --- |
+| B145 | l.457 "tell of the signature Empty-Bank Clapper, after W2" | attackBeat enemy_la3_drowned_bell_captain\|Rallying Roar\|tell | attackBeat enemy_la3_drowned_bell_captain\|Empty-Bank Clapper\|tell |
+| B632 | l.934 "tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery)" | attackBeat enemy_la2_hollow_sentinel\|Quake Stomp\|tell | attackBeat enemy_la2_hollow_sentinel\|Crossed Graft\|tell |
+| B643 | l.945 "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" | attackBeat enemy_la2_reliquary_hart\|Caltrop Spill\|tell (B105's line) | bossBeat enemy_la2_reliquary_hart\|B643 |
+
+- Rule 1 (`attacksIn`): a row whose first words are "(the) signature <name>", where a boss owns that name, is that
+  signature's; the kit code after it says when in the loop, not whose tell. B632 was not asked of me: the same
+  rule moves it, and its words are of the same make as B145's.
+- Rule 2: a tell row holding "last beat of" is a moment inside a tell, so the body's own beat keyed by the cue's
+  id, under the PICK that already stands there (game-plan/SOUND.md section 6.6). No new PICK.
+- MEASURED on the main tree (merge of 7a5b39ce): pairing.test 9 passed, "1356 cues by the data's view; 5 ahead of
+  it" (B145, B632, B643, E087, L078; 2 before); owed.test without the raise: 1 failed, 5 passed, the three lines
+  silent and unlisted; after the raise 4 passed (write), then the focused list 12 files, 99 passed, 0 failed;
+  `nice -n 15 npx tsc --noEmit` exit 0.
+- MEASURED on the never-pushed scratch dk-a (SIGNS A 8148904e + SOUND 19 + SIGNS B c9ed4e23 + the acts) with the
+  mended maker: B145's new line is asked for (SIGNS A's sender, warlord-la3.ts); B632 and B643 are silent and
+  unlisted (1 failed, 14 passed of owed.test + pairing.test).
+- NOT DONE, not mine: no sender of B632 (breaker-la2.ts says B633 only: STATED) nor of B643 (runner-la2.ts says
+  B644 only: STATED) on any tree I hold. Both are SIGNS A's files; asked of it in one line.
+
 ### What it holds
 
 - tests/sound/acts.ts (new): eleven acts, each named by its cue, its boss found by the body the pairing keys that
@@ -19,7 +45,8 @@ on main; the list's note reworded to \"no ride asked for it\"". The mapper's row
 - tests/sound/owed.test.ts: the acted rides are added to their boss's rides; the note reworded ("no ride asked for
   it (its sender is not there yet, or no ride reaches its act yet)"). tests/sound/bosses.ts: `BossRide.rider` may be
   `'acting'`, with `act` its cue.
-- tests/sound/owed.json is not touched by this rev (the lead's ruling of 1:52 PM MT): it is main's.
+- tests/sound/owed.json: not touched by the acts. Raised by three lines by the maker's fix below, by the tool
+  (the file removed and written anew; 140 lines to 143 on main 7a5b39ce): to be told to the lead in the hand-in.
 
 ### The eleven acts, and the own state each reads (the first bound of the ruling: named here)
 
