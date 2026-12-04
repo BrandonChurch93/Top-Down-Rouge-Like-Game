@@ -88,12 +88,36 @@ for b, (box, _), role in zip(bodies, marks, ['teller', 'walker']):
         sys.exit(1)
 
 big = side * TIMES
-sheet = Image.new('RGB', (big * 2 + GAP, big + STRIP), (0, 0, 0))
-draw = ImageDraw.Draw(sheet)
 font = ImageFont.load_default(size=20)
+
+
+def wrapped(line, room):
+    # a line of the words under a side is held inside that side: broken at a space where it is wider than the side
+    out_lines, now = [], ''
+    for word in line.split(' '):
+        more = word if now == '' else now + ' ' + word
+        if now != '' and font.getlength(more) > room:
+            out_lines.append(now)
+            now = word
+        else:
+            now = more
+    return out_lines + [now]
+
+
 # the state the item said (tell.mjs --state): a tell by default, a strike where that is looked for
 STATE = facts['teller'].get('state') or 'tell'
 roles = [f"in its {STATE}, tick {ticks[0]}", f"walking, tick {ticks[1]}"] if own_still else [f'in its {STATE}', 'walking']
+# the words under each side, each line with its ink (the mark's line in the mark's ink), no line wider than its side
+texts = []
+for b, (box, count), role in zip(bodies, marks, roles):
+    lines = []
+    for j, line in enumerate(words(b, role, box, count)):
+        lines += [(part, MARK if j == 4 else (235, 235, 235)) for part in wrapped(line, big - 2 * PAD)]
+    texts.append(lines)
+# the strip under the cuts: its height of before, more where a narrow side breaks its lines
+strip = max(STRIP, PAD + max(len(t) for t in texts) * LINE)
+sheet = Image.new('RGB', (big * 2 + GAP, big + strip), (0, 0, 0))
+draw = ImageDraw.Draw(sheet)
 for i, (c, b, (box, count), role) in enumerate(zip(cuts, bodies, marks, roles)):
     ox = i * (big + GAP)
     sheet.paste(imgs[i].crop(c).resize((big, big), Image.NEAREST), (ox, 0))
@@ -103,8 +127,11 @@ for i, (c, b, (box, count), role) in enumerate(zip(cuts, bodies, marks, roles)):
     x1 = min((box[2] + OFF - c[0]) * TIMES, big) - 1
     y1 = min((box[3] + OFF - c[1]) * TIMES, big) - 1
     draw.rectangle((ox + x0, y0, ox + x1, y1), outline=MARK, width=HAIR)
-    for j, line in enumerate(words(b, role, box, count)):
-        draw.text((ox + PAD, big + PAD // 2 + j * LINE), line, font=font, fill=MARK if j == 4 else (235, 235, 235))
+    for j, (line, ink) in enumerate(texts[i]):
+        if font.getlength(line) > big - 2 * PAD:
+            sys.stderr.write(f"tell: a word of the caption is wider than its side ({line!r}): no sheet is written\n")
+            sys.exit(1)
+        draw.text((ox + PAD, big + PAD // 2 + j * LINE), line, font=font, fill=ink)
 facts['drawn'] = {
     'how': 'the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count',
     'teller': {'box': list(marks[0][0]), 'pixels': marks[0][1]},
