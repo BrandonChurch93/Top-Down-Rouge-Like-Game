@@ -81,10 +81,14 @@ export interface WorldItem {
   readonly y2: number;
   /** The radius, or the outer radius. */
   readonly size: number;
-  /** The inner radius of a ring or a sector; the half length of the rider's mount. */
+  /**
+   * The inner radius of a ring or a sector; the half length of the rider's mount; half the length of a
+   * hazard's square lane (see `mark`).
+   */
   readonly size2: number;
   /**
-   * The direction and the half angle of a sector, in radians. spark and burst: `angle` is the direction of
+   * The direction and the half angle of a sector, in radians; `angle` is the way of the length of a hazard's
+   * square lane (see `mark`). spark and burst: `angle` is the direction of
    * the blow, the way it went from the one who dealt it to the place it landed (0 to the right, a quarter
    * turn down the screen), so that what flies off flies on that way.
    */
@@ -246,6 +250,8 @@ export interface WorldItem {
    * way, and where nothing is left it is the far end's middle with `size` 0 and `size2` 0.
    * A hazard with no footprint whose shape that hurts is a box is laid as a lane in the same way: `shape`
    * capsule, `size2` and `angle` as above.
+   * (A hazard's box is said by its two ends; a weapon's box, kind shape, by its middle and the middle of one
+   * short side: see `shape`.)
    */
   readonly mark?: string | undefined;
   /**
