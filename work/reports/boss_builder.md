@@ -1,5 +1,127 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 45: every giant at the speed class of its regular (BUILD-53 item 1); enemyHit carries source; a share of 0 (Dec 4, 2026, 9:29 AM MT)
+
+agent/boss-39, over J 44 (0229f554). THE MEASURED CODE IS de52904d593d30d022c664d873903bd0d945956e; this
+report alone lies above it. origin/main is 5a9039bf, already in it (fetched 8:54 AM MT: not moved). A RULE
+MOVES (four giants' gaits; an event's key). src/data/MANIFEST.json not moved. No PICK. For AFTER the
+larger trial, as the lead's mail of 8:47 AM MT has it.
+
+What it holds, a commit a thing:
+
+- 7102b74b (RED FIRST), 7605e908 (the mend): THE MANAGER'S BUILD-53, item 1, in the lead's words of 8:47 AM
+  MT: "EVERY GIANT GOES AT THE SPEED CLASS OF ITS REGULAR (LR74; game-plan/ENEMIES-bosses.md l.612;
+  game-plan/BALANCE.md l.186 to l.189: Swarmer Walk 2.4, Pack Flanker Run 3.2, Heavy Shieldbearer Slow 1.8,
+  Charger Walk 2.4) ... The test reads the class from the data, not from the card's verb."
+  THE RULE (src/sim/boss/kit.ts, `giantGait(data, giant)`; Kit.giantGait): the first word of the Speed of
+  the giant's regular in the data's copy of BALANCE.md's table of the behaviours (columns Behaviour and
+  Speed), the regular by its whole name (ENEMIES-bosses.md l.604: Swarmer, Pack Flanker, Telegraphed
+  Charger, Heavy Shieldbearer). No word of a gait is typed in the code any more: J 43's table by land of
+  the cards' words (GIANT_GAITS) is gone, and a class the file holds no gait for throws. index.ts `paceOf`
+  reads the kit; the rest rule stands (Walk, never faster than its own gait).
+  THE TEST (tests/sim/boss/giant-gait.test.ts, 3 tests, rewritten): the class from the data's table, and
+  beside it from the land's own roster (the body of that behaviour, its Stats' speed or gait class): the
+  two agree for all 24 giants. The card's line of body and gait judges nothing now and stands in the
+  READING alone. RED AS WRITTEN at 7102b74b: 2 of 3 failed (the Giant Snow Stalker stepped 0.0400 L a tick
+  for Run's 0.0533; the Giant Blackthorn Knight rested at 0.0400 L a tick for Slow's 0.0300).
+  THE FOUR THAT CHANGE against J 43, as the manager names them, held by the test by name: Giant Snow
+  Stalker (LA5) Run, Giant Hellhound (LA6) Run, Giant Brazen Eye-Wheel (LA8) Run, Giant Blackthorn Knight
+  (LA7) Slow. READING: 8 of 24 cards' own lines say another gait or none: LA5 l.173, l.187, l.201 and LA6
+  l.172, l.186, l.200 none; LA7 Giant Blackthorn Knight l.234 Walk, class Slow; LA8 Giant Brazen Eye-Wheel
+  l.226 none, class Run.
+- 279bf119 (RED FIRST), e449edc0 (the mend): the lead's ruling of 8:53 AM MT on BUILD-53's row. index.ts
+  `emitHit` copies `source: 'enemy'` from the request to the event enemyHit (contract 3, H13; modules.ts
+  EnemyHit.weapon: "the event enemyHit then carries `source: 'enemy'` too"), with a data id in weapon as
+  with a null; the key is absent on every other hit. The contract's type already holds the key: no file
+  of the contract moves. The test (tests/sim/boss/solids.test.ts, one test more, 21 in the file): a giant
+  and a Breaker, four hits. Red as written at 279bf119 (the event held no source). All four of the boss's
+  paths of a hit (the boss, a part, a part that shares the bar, a body outside a fight) say the event
+  through this one function (STATED); the test plays the boss's own path.
+- de52904d: tests/sim/boss/share-zero.test.ts, 1 test, A KEEPER (BUILD-53 7 d). With `boss_scaling_share`
+  at 0 each of the 216 fights of bosses and giants has a health that is whole, above 0, never above the
+  data's own, and one health for each of the 10 sorts of fight (slot, stronger form, last of a two-boss
+  level, giant) in every land and level; the control: 214 of 216 are grown by the data's own share.
+
+A SHARE OF 0 (BUILD-53 7 d, read in the lead's words; BUILD-53 is not on main at 8:54 AM MT): the places of
+the boss's own files that scale with a share, each with its test or its line:
+
+1. A body's speed share (Enemy.slowMult) in the walk, index.ts `walk`, the one place of mine that reads
+   it: tests/sim/boss/rooted.test.ts (J 44).
+2. The share of a strike's time a band has grown to (Quake, Bulwark Slam, Warcry: index.ts, the live
+   tick): (tick - from + 1) over the strike's ticks; the live tick is never before `from`, so its top is 1
+   or more: 0 CANNOT REACH IT (STATED).
+3. `boss_scaling_share` in a boss's health: tests/sim/boss/share-zero.test.ts.
+4. `giant_hp_share` in a giant's health (ruling O8): NO TEST, A READING AND A QUESTION. Scratch, MEASURED
+   (the fixture with the setting at 0): the giant enters with 0 health, no hit lowers it (the boss's
+   `damage` gives 0 to a body of no health), the fight stands after 10 s and after a hit: IT NEVER ENDS.
+   The plan says not what a boss of no health is. QUESTION: is 0 lawful for this setting? My pick: no
+   (a health share above 0), nothing built until the manager's word.
+5. A role's and a lord's shares (takenMult on a helper, a slow patch's share) are in J2's and L1's files:
+   not read.
+
+THE READERS OF enemyHit (the lead's ten minutes; MEASURED by a grep of src/, bots/ and tools/ for
+'enemyHit', the contract and the data apart; each STATED by reading):
+
+- src/sound/signals.ts l.132 to l.146 READS `source`: a hit of source 'enemy' gives no enemyHit.weapon.
+- src/scenes/level/model.ts l.648 to l.659 reads `weapon` and not `source`: it draws the trace from the
+  rider by the weapon's slot (slot 0 where the build holds no such weapon) for every enemyHit.
+- src/world/effects/dev/dev.ts l.323: a dev page; it credits nothing.
+- No module of src/sim reads the event; no file of bots/ or tools/ names it.
+- NO SENDER TODAY: no file of src/sim outside the contract writes `source: 'enemy'` on a request (grep),
+  so no hit carries it on this main; the copy is for the day one does.
+- THE SAME GAP IN OTHERS' FILES (not mine, not touched): src/sim/enemies/index.ts l.2033 and l.2071 and
+  src/sim/boss/lords/frame.ts l.1644 say enemyHit and copy no `source`.
+
+MEASURED
+
+- Red first: 7102b74b giant-gait.test.ts 2 failed, 1 passed; 279bf119 solids.test.ts 1 failed (of the one
+  played). After the mends: giant-gait 3 passed, rooted 1 passed, solids 21 passed, share-zero 1 passed;
+  tsc 0.
+- Scratch mutants (/tmp/mut45.py, not in the repo): 8 of 8 red (bossHealth's share as a plain factor;
+  the growth with no share; a giant's Run read as Walk; its Slow read as Walk; no rest rule; a rest at
+  Walk whatever the gait; the source copied only with a data id; the source on every hit).
+- THE WHOLE RUN, ALONE (only reads beside it, and this report drafted in /tmp), at de52904d on the union
+  with main 5a9039bf, 9:02:31 to 9:29:32 AM MT (/tmp/g59.log): npm test 0: 887 files passed; 13,254 passed, 0 failed,
+  6 expected fail, 52 skipped, 12 todo; tsc 0; build 0. Against J 44's run: one file and two tests more
+  (share-zero.test.ts; the source test of solids.test.ts).
+- node tools/picks.mjs --check: NOT RUN.
+
+WHICH RIDES MOVE
+
+- No stored ride (STATED: the three of replays/ are of LA1.1, MEASURED `ls replays`; land 1's giants keep
+  their gaits; the stored-ride tests were in the whole run).
+- The judged rides of tests/sim/boss: NONE MOVES, MEASURED: the READING lines of the whole run before
+  (/tmp/g58.log, J 44, 44 lines) and after (/tmp/g59.log, 45 lines) are the same but for the gaits' own
+  line and the new line of share-zero.test.ts; the judged rides of the giants ride lands 1 to 4.
+- THE ROWS OF bots/out/levels.md, MEASURED: `node bots/levels.mjs --levels LA5.2,LA6.1,LA7.4,LA8.1
+  --windows wide --jobs 2`, seed 0, before at 27c37123 (J 44) and after at de52904d, 8:57 to 9:02 AM MT.
+  These four are every level whose giant changes (src/data/levels.json's giantOf rows: the Pack Flanker
+  of lands 5, 6 and 8, the Heavy of land 7). ALL FOUR ROWS MOVE; each is still the level's own end (clear
+  at 10:00), giants met, all fights won, 0 throws. Ticks, sound events fired, most alive:
+  LA5.2 39142, 131 cues 88074 times, 182 -> 38874, 128 cues 97143 times, 172.
+  LA6.1 38442, 127 cues 78025 times, 132 -> 38553, 126 cues 76390 times, 125.
+  LA7.4 42466, 151 cues 105926 times, 181 -> 42605, 153 cues 100841 times, 195.
+  LA8.1 39185, 120 cues 80651 times, 138 -> 39381, 121 cues 78484 times, 138.
+  With J 43's eight (LA1.2, LA2.1, LA2.4, LA3.2, LA3.4, LA4.1, LA4.4, LA7.2) twelve rows move against
+  main. I write nothing in bots/out.
+
+O1157 (the mapper's row, D's entry: a fight's boss born with its edge ON a map wall's line): IT STANDS AS
+BUILT, by the lead's ruling of 8:49 AM MT ("it stands (touching is inside)"); not asked of the manager by
+me. The entry asks a place whole inside the walls; a body whose edge touches the face is inside.
+
+A NOTE PASSED ON by D at 9:13 AM MT (STATED by the screens' builder on agent/screens-fights 0f78fd95, not
+measured by me): LA6.1's Twin Forge-Wardens (a Bombardier, J2's role) hold their whole health after
+600,000 steps under an unsteered knight; a Runner's record holds no `escapeLeft` through its entry (J2's).
+NOT READ by me beyond this: tests/sim/boss/shared-part.test.ts holds the hit on a part that shares the bar
+(green in the whole run), and its test (d) says no fight of the data lays such a part on this tree. Sent
+on to J2 in one line.
+
+NOT DONE
+
+- `giant_hp_share` at 0 (the question above). The enemies' and the lords' enemyHit (not mine).
+- O106's rest (locks of rides by case; the Runner's radius; a Twin Charge and a lunge at a map's wall;
+  the Bridge's rail in a committed test), as in J 44.
+
 ## J 44: O106, a fight on the field's own walls; a whole slow (slowMult 0) as a keeper (Dec 4, 2026, 8:48 AM MT)
 
 agent/boss-39, over J 43 (c85294e2). THE MEASURED CODE IS 27c37123831ab44ad9a461a429c76e1d2e4427a8; this
