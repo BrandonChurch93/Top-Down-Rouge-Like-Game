@@ -2,12 +2,12 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 1:09 AM MT: B PREV's whole run on the union; the quick list on the walls' tip with B ROOM
+## Dec 4, 2026, 1:08 AM MT: B PREV's whole run on the union; the quick list on the walls' tip with B ROOM
 
 - B PREV (agent/rider-field-prev 3805825009aa01c1f14c90fabe91a67e1cf2cfd9). MEASURED 12:42 to 1:05 AM MT in the clone, on the scratch union 974c01ee92e1a8271185ba3f46c9e36682c626bf (38058250 merged with origin/trial/t37 8bfbdb14; never pushed), `nice -n 15 npm test`: 810 files, 810 passed, 0 failed; tests 12,148 passed, 5 expected fail, 52 skipped, 9 todo; 1,388.5 s; EXIT 0. `npm run build` after it: EXIT 0. Light side runs of single files ran beside it at nice 19 (B ROOM's test and its controls). NOT DONE: the landed main merged into it (the landing mail is not yet come).
 - The walls' tip with B ROOM (361f667e62e85ca9764dfcf9e39e37f1f29aa091). MEASURED 1:06 AM MT, `nice -n 15 npx vitest run tests/sim/rider tests/sim/field`: 53 files, 53 passed; 1,014 passed, 1 todo; 30.1 s. NOT DONE: its whole run (asked on the union with the landed main, DV34 and the walls' words).
 
-## Dec 4, 2026, 12:59 AM MT: B ROOM 1 (BUILD-41A, the knight under the bar): a fitted ring's lock frames the ring and the knight's room
+## Dec 4, 2026, 12:58 AM MT: B ROOM 1 (BUILD-41A, the knight under the bar): a fitted ring's lock frames the ring and the knight's room
 
 Order: the lead's mail of Dec 4, 2026, 12:44 AM MT (the manager's ruling BUILD-41A quoted in it; "a rev of its own on top of your walls' branch (B ROOM), red first, for the WALLS' trial"); the lead's mail of 12:56 AM (both picks yes; it rides the walls' trial with B WALLS, after DV34). Commit 384aa63f2dac52d3d2fbfc610a0188e6368abf0c on agent/rider-field-walls. NOT yet handed in.
 
