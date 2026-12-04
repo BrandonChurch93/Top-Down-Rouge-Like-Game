@@ -12,6 +12,31 @@
     "lift": 30
   },
   "rows": {
+    "bar.boss.dread": {
+      "file": "wells/bar.boss.dread.well.png",
+      "sha256": "cc15102526c51141e5e68caedb20eb2dd1b4eb9c9ef66f76ad399198f9b07068",
+      "size": [
+        1875,
+        152
+      ],
+      "of": "original/redraw/bar.boss.dread.png",
+      "of_sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+      "record_well": [
+        88,
+        42,
+        88,
+        42
+      ],
+      "well": [
+        88,
+        42,
+        88,
+        42
+      ],
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0
+    },
     "bar.boss.track": {
       "file": "wells/bar.boss.track.well.png",
       "sha256": "c5f6b803c04d76412b90c4429c319939ffc7d6504a1b51ce797f00d621439e14",
@@ -36,6 +61,31 @@
       "dropped_px": 0,
       "closed_px": 0,
       "cut_px": 4
+    },
+    "bar.escape.track": {
+      "file": "wells/bar.escape.track.well.png",
+      "sha256": "47ba09588e09bb06de609a51dcccf9c1335728291680e2be9e6b0b84a21c00af",
+      "size": [
+        698,
+        44
+      ],
+      "of": "original/redraw/bar.escape.track.track.png",
+      "of_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+      "record_well": [
+        13,
+        7,
+        13,
+        7
+      ],
+      "well": [
+        13,
+        7,
+        13,
+        7
+      ],
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0
     },
     "bar.groove.track": {
       "file": "wells/bar.groove.track.well.png",

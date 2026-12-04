@@ -32,6 +32,25 @@ const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const MOUSE: Record<string, string> = { 'icon.lesson.mouse': 'redraw/icon.lesson.mouse.unlit.png', 'icon.lesson.mouse_hold': 'redraw/icon.lesson.mouse.lit.png' };
 /** The screen whose layouts of the record name the two (research/round7/compose/layouts/teach_captions/). */
 const MOUSE_SCREEN = 'teach_captions';
+/**
+ * The seven parts the boss's bar's kinds name (asked by the screens' agent, G, by mail of Dec 4, 2026, 5:48 AM MT:
+ * its layouts of boss_bar on agent/screens name them and the register holds no row; the Dread band is not drawn,
+ * `Escaping` is left out of the carry, the gate clock and the Twins' divider are stand-ins). Each is a row of the
+ * record (research/round7/compose/parts/parts.json, "not judged"): five pictures under references/kit/parts/,
+ * one a proof's file of release 6 (the floor under the Dread bar's clear well: the record's own stand-in, no kit
+ * piece of that id), and one a ramp by code the record calls a proposal. `null`: by code, no picture.
+ */
+const BOSS_KINDS: Record<string, string | null> = {
+  'bar.boss.dread': 'redraw/bar.boss.dread.png',
+  'bar.boss.dread.floor': 'drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png',
+  'bar.boss.twin': 'redraw/bar.boss.twin.pin.png',
+  'bar.escape.track': 'redraw/bar.escape.track.track.png',
+  'bar.fill.steel': null,
+  'icon.chevrons': 'redraw/mark.chevron.mark.png',
+  'icon.gate': 'redraw/icon.portcullis.png',
+};
+/** The screen whose layouts of the record name the seven (research/round7/compose/layouts/boss_bar/). */
+const BOSS_SCREEN = 'boss_bar';
 const made = build(ROOT);
 const register = made.register as Register;
 const files = made.files as Map<string, Uint8Array>;
@@ -176,6 +195,59 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     }
     // Two states of one mouse: the plain one never stands in for the lit one.
     expect(sums.size).toBe(Object.keys(MOUSE).length);
+  });
+
+  it('holds the seven parts of the boss\'s bar\'s kinds before a carried layout names them: each the record\'s own row, a picture byte for byte or the ramp by code, held through a run, awaited by their screen', () => {
+    const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')) as { rows: Record<string, { source?: string; original?: string; sha256?: string; size?: [number, number]; status?: string; kind?: string; by_code?: boolean; proposal?: string } | undefined> };
+    for (const [name, file] of Object.entries(BOSS_KINDS)) {
+      const taken = kit.rows[name];
+      expect(taken, `${name}: kit.json holds no row of it`).toBeDefined();
+      expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
+      // Named by a carried layout of its screen (as a part or as an icon), the row says so as every other; until then it says who waits for it.
+      let named = false;
+      for (const f of carried.includes(BOSS_SCREEN) ? readdirSync(join(ROOT, LAYOUTS, BOSS_SCREEN)).filter((n) => n.endsWith('.json')) : []) {
+        const walk = (e: { part?: unknown; icon?: unknown; children?: unknown[] }) => { if (e.part === name || e.icon === name) named = true; for (const c of (e.children ?? []) as { part?: unknown; icon?: unknown; children?: unknown[] }[]) walk(c); };
+        for (const e of JSON.parse(readFileSync(join(ROOT, LAYOUTS, BOSS_SCREEN, f), 'utf8')).elements ?? []) walk(e);
+      }
+      const row = (file === null ? register.by_code[name] : register.parts[name]) as (Row & { proposal?: string }) | undefined;
+      expect(row, `${name}: the register holds no row of it`).toBeDefined();
+      // (A row by code names no asker: it says who waits for it, and nothing once a carried layout names it.)
+      if (named) { if (file !== null) expect(row!.asked_by ?? [], name).toContain(BOSS_SCREEN); expect(row!.awaited_by, name).toBeUndefined(); }
+      else { if (file !== null) expect(row!.asked_by ?? [], name).toEqual([]); expect(row!.awaited_by, name).toEqual([BOSS_SCREEN]); }
+      expect(row!.status, name).toBe(taken!.status);
+      if (file === null) {
+        // The ramp by code: no picture; the record's own words that call it a proposal ride on the row.
+        expect(taken!.by_code, name).toBe(true);
+        expect(taken!.original, name).toBeUndefined();
+        expect(register.parts[name], name).toBeUndefined();
+        expect(row!.kind, name).toBe(taken!.kind);
+        expect(row!.proposal, name).toBe(taken!.proposal);
+        expect(row!.proposal, name).toContain('PROPOSAL');
+        continue;
+      }
+      expect(taken!.original, name).toBe(`original/${file}`);
+      const original = readFileSync(join(ROOT, SRC, taken!.original!));
+      expect(sha(original), name).toBe(taken!.sha256);
+      // The register's kind is the record's; but the record's `stretch` (one picture resampled whole to its box) is
+      // the register's whole picture, a piece, that says the record's kind beside it (as a floor's row does).
+      // (Amended at the green: the red's line held the two kinds equal, which the register's three kinds cannot be.)
+      const stretch = taken!.kind === 'stretch';
+      expect(row!.kind, name).toBe(stretch ? 'piece' : taken!.kind);
+      expect((row as { kit_kind?: string }).kit_kind, name).toBe(stretch ? 'stretch' : undefined);
+      // A file of the record outside the kit's parts says so by the record's own path.
+      expect(row!.not_a_part, name).toBe(file.startsWith('drafts/') ? taken!.source : undefined);
+      // A studded run keeps the record's unit and stud, as they stand.
+      for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect((row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
+      expect(row!.from, name).toBe(`${SRC}/original/${file}`);
+      const shipped = files.get(row!.file);
+      expect(shipped, `${name}: ${row!.file} does not ship`).toBeDefined();
+      expect(Buffer.from(shipped!).equals(original), `${name}: the shipped file is not its original byte for byte`).toBe(true);
+      const png = decodePng(Buffer.from(shipped!), row!.file) as { width: number; height: number };
+      expect([png.width, png.height], name).toEqual(taken!.size);
+      // The boss's bar stands over a ride: the picture stays loaded while a land is (the hold of a run's screen).
+      expect(row!.hold, name).toBe(HOLDS[0]);
+      expect(register.by_code[name], name).toBeUndefined();
+    }
   });
 
   it('leaves the app icon\'s own originals where they lie at a take: the folders of original/ that the icon\'s record names are kept, beside the tool\'s takes', () => {
@@ -331,7 +403,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   it('says of a row whose picture is not a part of the kit (a draft\'s or a proof\'s file) the record\'s own path to it', () => {
     const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { source?: string; original?: string }>;
     const named = Object.entries(register.parts).filter(([, row]) => row.not_a_part !== undefined).map(([name]) => name).sort();
-    expect(named).toEqual(['cap.trigger.wide', 'panel.gold', 'slot.hud.final']);
+    expect(named).toEqual(['bar.boss.dread.floor', 'cap.trigger.wide', 'panel.gold', 'slot.hud.final']);
     for (const [name, row] of Object.entries(register.parts)) {
       const source = rows[name]?.source;
       const outside = typeof source === 'string' && !source.startsWith('references/kit/parts/');

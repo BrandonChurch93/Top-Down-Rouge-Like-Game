@@ -130,7 +130,15 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
     // Every awaited name of the script has a row that says so, or a carried layout names it by now.
-    for (const name of Object.keys(AWAITED)) expect((parts[name]!.awaited_by ?? []).length > 0 || held.askedBy.has(parts[name]!.file), name).toBe(true);
+    // (KIT 23: an awaited name may be a row by code, which has no picture and so no hold: it says who waits for it, or nothing once it is named.)
+    const byCode = (made.register as { by_code: Record<string, { awaited_by?: string[] } | undefined> }).by_code;
+    for (const name of Object.keys(AWAITED)) {
+      const row = parts[name];
+      if (row === undefined) { expect(byCode[name], `${name}: neither a picture nor a row by code`).toBeDefined(); continue; }
+      expect((row.awaited_by ?? []).length > 0 || held.askedBy.has(row.file), name).toBe(true);
+      // A track that is awaited holds the mask of its well as it holds its picture.
+      if (row.well_mask !== undefined) expect(held.holds.get(row.well_mask), `${name}: its well's mask`).toBe(held.holds.get(row.file));
+    }
     expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length);
   });
 });
