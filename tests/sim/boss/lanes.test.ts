@@ -10,9 +10,10 @@
 import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { platesOwn, underRing } from '../../../src/sim/boss/breaker-la6';
+import { FRAME } from '../../../src/sim/boss/index';
 import { laneAway, laneBox, laneKept, laneTold } from '../../../src/sim/boss/lane';
 import type { Lane } from '../../../src/sim/boss/lane';
-import type { AnyShape, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, inside, laneOf, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
@@ -332,7 +333,121 @@ describe('the lane as the way-out check reads it: the rectangle grown as a true 
   });
 });
 
-describe('a Charge is still told and run as before (the leading edge is not touched: ENEMIES-bosses.md l.155)', () => {
+// The lead's word of Dec 3, 2026, 5:27 PM MT, on the contract's table of the readers of a box: "the places
+// typed Shape and not AnyShape (... shapeMark boss/index.ts ... layTell ...) are opened so a box can be laid
+// and checked". The frame's way-out check takes a box and reads it as the rectangle it is.
+describe('the frame\'s way-out check reads a box of the contract as its rectangle, flat ends and all (role.ts, Frame.wayOut)', () => {
+  it('a box across the whole ring with one end before the rider: the way out is past that flat end, and in reach by the plan\'s own sum', () => {
+    const f = breaker(1, false);
+    const fight = f.state.boss!;
+    const ring = fight.ring!;
+    const n = f.data.number;
+    const rider: Vec = { x: ring.x, y: ring.y };
+    // The box runs from beyond the wall behind the boss, through the rider, to an end half the ring's radius
+    // past him; it is wider than the ring, so no side of it is on the floor.
+    const b = bossBody(f);
+    const aim = Math.atan2(ring.y - b.pos.y, ring.x - b.pos.x);
+    const past = ring.r / 2;
+    const from = at(rider, aim, -ring.r * 2);
+    const to = at(rider, aim, past);
+    const box = laneBox({ x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: ring.r * 2 });
+    // The nearest centre of a clear disk is boss_safe_gap_L / 2 past the flat end; his pivot need only get to
+    // the disk's near edge (LR471 (1) point 2).
+    const need = past + n('boss_safe_gap_L') / 2 - n('way_out_clear_L') / 2;
+    expect(past + n('boss_safe_gap_L') / 2).toBeLessThan(ring.r - n('way_out_clear_L') / 2);
+    const tellFor = (ride: number): number => n('boss_reach_margin_s') + ride / n('knight_ride_speed_L_s');
+    const marks = [box] as unknown as Shape[];
+    expect(FRAME.wayOut(f.state, f.ctx, fight, rider, tellFor(need + NEAR), marks)).toBe(true);
+    expect(FRAME.wayOut(f.state, f.ctx, fight, rider, tellFor(need - NEAR), marks)).toBe(false);
+    // A box that holds the whole ring leaves no way out; one that is nowhere near leaves the rider's own place.
+    const all = laneBox({ x0: from.x, y0: from.y, x1: at(rider, aim, ring.r * 2).x, y1: at(rider, aim, ring.r * 2).y, r: ring.r * 2 });
+    expect(FRAME.wayOut(f.state, f.ctx, fight, rider, tellFor(ring.r), [all] as unknown as Shape[])).toBe(false);
+    const off = at(rider, aim + Math.PI / 2, ring.r * 4);
+    const none = laneBox({ x0: off.x, y0: off.y, x1: off.x + 1, y1: off.y, r: 1 });
+    expect(FRAME.wayOut(f.state, f.ctx, fight, rider, tellFor(0), [none] as unknown as Shape[])).toBe(true);
+  });
+});
+
+// The lead's ruling of Dec 3, 2026, 5:25 PM MT: "THE LEADING EDGE IS CUT AT THE LANE'S START ... the Charge's
+// and the Twin's leading edge hurts nowhere behind the card's near end (the lane's start); its depth
+// (boss_leading_edge_L), its width and its place at the body's front are otherwise untouched". Until then the
+// band lay its whole depth behind the front from the run's first tick, 0.870 L behind the lane's start there.
+describe('the leading edge of a run hurts nowhere behind the lane\'s start (ENEMIES-bosses.md l.153, l.155; BUILD-36, point one)', () => {
+  /** How far a place is from a capsule: nothing inside it. */
+  function awayFrom(s: AnyShape, p: Vec): number {
+    if (s.kind !== 'capsule') throw new Error(`the leading edge is a ${s.kind}`);
+    const ax = s.x1 - s.x0;
+    const ay = s.y1 - s.y0;
+    const len2 = ax * ax + ay * ay;
+    const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - s.x0) * ax + (p.y - s.y0) * ay) / len2));
+    return Math.max(0, Math.hypot(p.x - (s.x0 + ax * t), p.y - (s.y0 + ay * t)) - s.r);
+  }
+
+  for (const [strong, attack] of [[false, 'charge'], [true, 'twin']] as const) {
+    it(`the ${attack}: on every tick of the run the band lies in the lane; a rider beside the body, behind the lane's start, is not hurt on the first tick`, () => {
+      const f = breaker(1, strong);
+      const hurtR = f.data.number('rider_hurt_radius_L');
+      const deep = f.data.number('boss_leading_edge_L');
+      let runs = 0;
+      let whole = 0;
+      let card: Lane | null = null;
+      let aim = 0;
+      let first = false;
+      for (let i = 0; i < RIDE_S * f.data.stepHz; i++) {
+        rideRound(f, i);
+        const was = own(f).phase;
+        tick(f);
+        const o = own(f);
+        if (o.attack !== attack) continue;
+        if (o.phase === 'tell' && was !== 'tell') {
+          card = cardOf(f);
+          aim = o.aim;
+          first = true;
+        }
+        if (o.phase !== 'strike' || card === null) continue;
+        const h = hazard(f);
+        expect(h.phase).toBe('live');
+        const what = `${attack}, run ${o.run}, tick ${f.state.clock.tick}`;
+        const reach = reachOf(h.shape, card);
+        expect(reach.near, `${what}: behind the lane's start`).toBeLessThanOrEqual(TINY);
+        expect(reach.far, `${what}: beyond the lane's end`).toBeLessThanOrEqual(TINY);
+        expect(reach.side, `${what}: past a side`).toBeLessThanOrEqual(TINY);
+        // Where the body's front is now, along the lane from its start.
+        const b = bossBody(f);
+        const ran = (b.pos.x - card.x0) * Math.cos(aim) + (b.pos.y - card.y0) * Math.sin(aim) + b.hurtRadius;
+        const start = { x: card.x0, y: card.y0 };
+        // The band is at the body's front and still hurts there, on the lane's middle line.
+        expect(inside(h.shape, at(start, aim, ran - Math.min(NEAR, ran / 2))), `${what}: at the front`).toBe(true);
+        if (first) {
+          first = false;
+          runs += 1;
+          expect(ran).toBeLessThan(deep);
+          // A rider beside the body, behind the lane's start and inside the lane's width: his hurt circle
+          // is clear of the band, on either side of the body.
+          for (const turn of [Math.PI / 2, -Math.PI / 2]) {
+            const beside = at(at(start, aim, -hurtR - NEAR), aim + turn, card.r - hurtR);
+            expect(awayFrom(h.shape, beside), `${what}: a rider beside the body`).toBeGreaterThan(hurtR);
+          }
+          // A rider in the lane before the front is hurt as before.
+          expect(awayFrom(h.shape, at(start, aim, ran / 2))).toBe(0);
+        }
+        if (ran >= deep + NEAR) {
+          // Once the front is the band's depth past the start the band is whole: boss_leading_edge_L deep, as wide as the lane.
+          whole += 1;
+          expect(inside(h.shape, at(start, aim, ran - deep + NEAR)), `${what}: its back`).toBe(true);
+          expect(inside(h.shape, at(start, aim, ran - deep - NEAR)), `${what}: behind its back`).toBe(false);
+          for (const turn of [Math.PI / 2, -Math.PI / 2]) {
+            expect(inside(h.shape, at(at(start, aim, ran - deep / 2), aim + turn, card.r - NEAR)), `${what}: its side`).toBe(true);
+          }
+        }
+      }
+      expect(runs).toBeGreaterThan(1);
+      expect(whole).toBeGreaterThan(runs);
+    });
+  }
+});
+
+describe('the printed lane of a run stays as it was told', () => {
   it('the mark stays the told rectangle, letter for letter, to the run\'s end', () => {
     const f = breaker(1, false);
     untilPhase(f, 'tell', 'charge');
