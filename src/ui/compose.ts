@@ -4,7 +4,8 @@
 // src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour.
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
-import { STROKED_ICONS } from './icon-strokes';
+import kitParts from '../data/ui/kit_parts.json';
+import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold } from './line-break';
 import { LINE_HEIGHT } from './own-words';
@@ -103,7 +104,18 @@ export interface Control {
  * A list that scrolls: its window, how far its rows reach below it and how far it has been moved. `bar` is its
  * scroll bar's track and `thumb` the thumb on it, where the list carries the bar (LEAD-RULINGS.md l.391, LR304).
  */
-export interface Scroll { name: string; rect: Rect; over: number; at: number; bar?: Rect; thumb?: Rect }
+export interface Scroll {
+  name: string; rect: Rect; over: number; at: number; bar?: Rect; thumb?: Rect;
+  /** `x`: the window pans sideways (a file's `content_w`); not there on a list that scrolls up and down. */
+  axis?: 'x';
+  /** The window moves by its file's own word (`content_h`, `content_w`): a place, as a map is, not a list of rows. */
+  place?: true;
+  /**
+   * The window stands where another of its file stands (the windows of one map move as one): that window's name.
+   * The place is kept under that name, in that window's pixels; `over` and `at` here are this window's own.
+   */
+  lead?: string;
+}
 
 export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
 
@@ -335,6 +347,25 @@ export const STEPPER_ENDS = ['less', 'more'] as const;
  * l.185, "the arrow dimmed because it cannot step"). The value's word keeps the two cells free (compose.py
  * l.1374).
  */
+/** Where the record keeps the kit's part pictures; a layout may name an icon by such a file (SCHEMA.md l.121). */
+const KIT_PICTURES = 'references/kit/parts/';
+const KIT_IDS: ReadonlySet<string> = new Set((kitParts.parts as unknown as { id: string }[]).map((one) => one.id));
+/**
+ * The kit's name of an icon. A layout names an icon by "a part id `icon.<name>` or a picture path" (research/
+ * round7/compose/SCHEMA.md l.121). The built site loads nothing of references/, and its kit is asked by a part's
+ * name: a path into the record's part pictures is read as the part whose name leads the file's name
+ * (`.../redraw/seal.seal.png`, the piece `seal` of the part `seal`: src/data/ui/kit_parts.json), the longest
+ * such name. Any other word is the name as it stands.
+ */
+export function iconPart(icon: string): string {
+  if (!icon.startsWith(KIT_PICTURES)) return icon;
+  const words = icon.slice(icon.lastIndexOf('/') + 1).split('.').slice(0, -1);
+  for (let n = words.length; n > 0; n--) {
+    const id = words.slice(0, n).join('.');
+    if (KIT_IDS.has(id)) return id;
+  }
+  return icon;
+}
 export const STEPPER_PLATE = 'stepper.plate';
 export const STEPPER_ICONS = ['icon.step_left', 'icon.step_right'] as const;
 /** The strength of an arrow that cannot step (styles.json `states["at end"].opacity`). */
@@ -409,6 +440,10 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   const pill = (rect: Rect, fill: Paint): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha });
   return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
 }
+
+/** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
+const BAR_TRACK = 'scroll.track';
+const BAR_THUMB = 'scroll.thumb';
 
 /** True where a point lies on a list's scroll bar (its track). */
 export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean =>
@@ -516,6 +551,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
+  /** The windows that move by their file's own word (`content_h`, `content_w`), the first of each length: its name, its way, its length in the file's units and in pixels, its scale. */
+  const moved: { name: string; axis: 'x' | 'y'; units: number; scale: number; over: number }[] = [];
+  /** The track of a bar the file draws itself, where one was laid (the pan bar of a window that pans). */
+  let panTrack: Rect | null = null;
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
   const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
@@ -554,6 +593,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // track's whole box.
       rect = { ...(wellIn(above.piece, within) ?? within) };
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
+    // The bar a file draws itself under a window that pans (the sideways phone's World Map: "pan bar track", "pan
+    // bar thumb"; SCHEMA.md l.156, "no bar is drawn sideways" by rule): its thumb stands where the window stands,
+    // as the bar drawn by rule does (scrollBar): along the track's way by the part of the way the window has moved.
+    if (top && el.part === BAR_TRACK) panTrack = rect;
+    if (top && el.part === BAR_THUMB && panTrack !== null) {
+      const pan = scrolls.find((sc) => sc.axis === 'x' && sc.place === true);
+      if (pan !== undefined && pan.over > 0) rect = { ...rect, x: rect.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+    }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
@@ -615,7 +662,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
-      // painter by its part; the ring is the STAND-IN of every icon the kit has not cut.
+      // painter by its part; the ring is the STAND-IN of an icon the kit has not cut and the painter does not
+      // draw from the data's own glyph (src/ui/icon-strokes.ts, FILLED_ICONS: the two arrows are such today).
       // PICK (research/round7/compose/compose.py l.1324, `ah = round(hs * 0.4, 2)`): the record's share of the
       // cell an arrow is high stands in no file of src/data/; the arrow is as high as an icon in a box is by
       // this file's own default, half of its cell (`icon_h`'s default below), until the data holds the share.
@@ -629,11 +677,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           const box = { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h };
           const icon = STEPPER_ICONS[i]!;
           items.push({ kind: 'rect', rect: box, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: strength, piece: { part: icon, pt, unit: scale }, ink: FACE.light });
-          if (options.cut?.(icon) !== true) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
+          if (options.cut?.(icon) !== true && !FILLED_ICONS.includes(icon)) items.push({ kind: 'ring', rect: box, fill: null, stroke: FACE.light, strokeW: Math.max(1, h / 8), radius: 0, alpha: strength });
         });
       }
       let beside: Beside | null = null;
       if (el.icon !== undefined) {
+        const icon = iconPart(el.icon);
         const h = (el.icon_h ?? bh / 2) * scale;
         // The colour of an icon drawn by strokes: the file's own, else dark on a plate whose label is dark, else light (SCHEMA.md l.390).
         const on = (el.icon_color !== undefined ? parsePaint(el.icon_color) : null) ?? (part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light);
@@ -641,15 +690,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const alone = el.text_key === undefined && el.text === undefined && el.name_id === undefined;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: el.icon, pt, unit: scale }, ink: on });
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: icon, pt, unit: scale }, ink: on });
         // An icon beside words rides on its word: the painter places the two as one group (Beside).
         // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
         // (rules.json `label_inset_pt`, the default room of a label in the same tool, l.1373) stands in.
-        else beside = { piece: { part: el.icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
-        if (alone && (options.cut?.(el.icon) === true || STROKED_ICONS.includes(el.icon))) {
+        else beside = { piece: { part: icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
+        if (alone && (options.cut?.(icon) === true || STROKED_ICONS.includes(icon))) {
           // the kit's piece stands for it, or the record's strokes in the box's ink (src/ui/icon-strokes.ts)
-        } else if (el.icon === 'icon.pause') {
+        } else if (icon === 'icon.pause') {
           for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
         } else if (alone) {
           // STAND-IN: every other icon is a ring until the kit's icons are cut.
@@ -745,6 +794,52 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           const to = above > 0 || f.drawn.height > rect.height ? at - above : below > 0 ? at + below : at;
           const reach = Math.min(over, Math.max(0, to));
           if (reach !== at) f.reach = reach;
+        }
+      }
+    }
+    // A window the file gives more than it shows, by its own word (research/round7/compose/SCHEMA.md l.154,
+    // `content_h`; l.156, `content_w`: "the same sideways (no bar is drawn sideways"): the World Map of the phones,
+    // which scrolls top to bottom on the upright phone and pans left to right on the sideways one
+    // (game-plan/SCREENS-menus.md l.517). A list cut at its top and foot alone (`clip: "y"`) is measured by its
+    // rows, above.
+    const told: 'x' | 'y' | null = el.clip === true && el.content_h !== undefined ? 'y' : (el.clip === true || el.clip === 'x') && el.content_w !== undefined ? 'x' : null;
+    if (told !== null) {
+      const units = told === 'y' ? el.content_h! - box.height : el.content_w! - box.width;
+      const over = Math.max(0, units * scale);
+      if (over >= 1) {
+        // PICK (SCREENS-menus.md l.517 moves "the map", and the files cut it at two or three windows: the painting,
+        // the lands, the halo under them; no line of the record ties them): windows of one file that move the same
+        // way by the same length, in the file's units, are one thing that moves: they stand at one place, kept
+        // under the first one's name and in its pixels (`Scroll.lead` on the others).
+        const lead = moved.find((m) => m.axis === told && m.units === units);
+        const name = lead?.name ?? el.name;
+        const leadScale = lead?.scale ?? scale;
+        const leadOver = lead?.over ?? over;
+        const at = Math.min(over, Math.max(0, Math.min(leadOver, Math.max(0, options.scroll?.[name] ?? 0)) / leadScale * scale));
+        if (lead === undefined) moved.push({ name, axis: told, units, scale, over });
+        const by = told === 'y' ? { x: 0, y: -at } : { x: -at, y: 0 };
+        const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
+        for (let i = from; i < items.length; i++) {
+          const item = items[i]!;
+          item.rect = shift(item.rect);
+          if (item.clip !== undefined) item.clip = shift(item.clip);
+          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: shift(item.well.rect) };
+        }
+        for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
+        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        if (bar !== null) items.push(...bar.items);
+        scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
+        // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.
+        for (let i = foundFrom; i < found.length; i++) {
+          const f = found[i]!;
+          if (f.list !== undefined) continue;
+          f.list = name;
+          const [start, size, edge, room] = told === 'y' ? [f.drawn.y, f.drawn.height, rect.y, rect.height] : [f.drawn.x, f.drawn.width, rect.x, rect.width];
+          const before = edge - start;
+          const after = start + size - (edge + room);
+          const to = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
+          const reach = Math.min(over, Math.max(0, to));
+          if (reach !== at) f.reach = Math.min(leadOver, reach / scale * leadScale);
         }
       }
     }

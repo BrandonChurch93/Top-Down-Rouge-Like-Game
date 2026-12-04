@@ -2,6 +2,85 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev B: the phones' World Map scrolls and pans; G3's kept bytes and growing panel; the whole run on t34 + 4026d6f2. Dec 3, 2026, 4:59 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 4026d6f2; this commit adds the report alone. It replaces 478ac8d2 (code fe2f4d80) for the trial after t34.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 478ac8d2 4026d6f2 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. No repack rides this rev.
+
+### What it holds (over fe2f4d80)
+
+- d3b821bc, the phones' World Map (the FAULT of the landing: 3 and 2 of 8 lands reached). `src/ui/compose.ts`: a window that scrolls has an axis (`Scroll.axis`), the windows of one file that move the same way by the same length are one, kept under the first's name (`Scroll.lead`), and each control says which list it is in and how far the list must move to show it (`list`, `reach`). The upright phone's two windows ("realm", the painted map, and "realm lands", the controls on it) scroll as one; the sideways phone's three (the painting, the halo, the lands) pan sideways as one, and the file's own pan bar thumb follows the pan. `src/app/game.ts`: a drag moves the map on its axis, the wheel too (deltaX sideways), the focus of the keys and the controller brings its land in sight, the place is kept through the screen's moments. `src/ui/layouts.ts` reads `content_w`.
+- 17b12057, the merge of agent/screens-3 9fff50c6 (code 72a60d68: the kit keeps the bytes of the sheets it fetched, a second hold of the menus fetches 0 files; the Bestiary's panel grows). The lead's item of 4:24 PM MT.
+- 4026d6f2, `tests/app/page-check.mjs`: with the bytes kept the menus' wait is 1 or 2 frames, so the menus arm reads the frames as they come and no longer waits to see the wait.
+
+### MEASURED
+
+- The whole run, niced, alone, on a scratch never pushed: 6d80e6b4, parents trial/t34 5e001e6f and 4026d6f2. `npm test`: 713 files passed, 0 failed; 10,904 passed, 1 expected fail, 45 skipped, 13 todo; 1,156.02 s; exit 0. tsc is inside npm test. `npm run build`: 0; dist 3,338 files, 93,666,185 bytes (`find dist -type f`). `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "all passed", page faults 0.
+- On the branch alone (17b12057, the quick list): 205 files, 204 passed, 1 failed, `tests/world/kit/ui_kit.test.ts`, the repack's red of main (green on t34); 2,563 passed, 1 expected fail, 4 skipped, 1 todo; 196.30 s.
+- The map on the page (`only=map`, the windows asked by `?mode=capture&window=<name>&scene=game`): upright phone, lands LA4 to LA8 out of sight at first; sideways phone, LA3 to LA8; each arrow stands once on each of the 10 controls and each is in sight when it does; the wheel moves the first land by [0, 1080] px upright and [886, 0] sideways; a drag of the ground by [0, 98] and [98, 0]; wide and iPad hold the map whole and move nothing.
+- By the composer (`tests/app/map-focus.test.ts`, 13 tests): "2 windows that scroll as one", "3 windows that pan sideways as one", "1 thumb of a pan bar follows its map". Red controls SEEN: without the scroll told to the composer 7 of the 13 fail; with the thumb left still the thumb's test fails.
+- `tests/ui/compose-scroll-bar.test.ts`: 1,771 lists carry the bar, 33 say no bar, 201 windows pan sideways and carry none (SCHEMA.md l.153 to 157: no bar is drawn sideways).
+- LOOKED AT: the stills `phoneUpright--world_map--focus_last_land--bound.png` and `phoneSideways--...`: the last land in sight under the focus ring; upright, the bar at the right with its thumb at the foot. The sideways still was taken before the thumb followed; not looked at again after.
+
+### PICKS (2 new)
+
+- `src/ui/compose.ts`: windows of one file that move the same way by the same length are one (game-plan/SCREENS-menus.md l.517 names one map that scrolls; the file lays it in two or three windows).
+- `src/app/game.ts`: the map's place is kept through its screen's moments (a locked land picked leaves the map where it stood; the layout file's own `proposals`).
+
+### A side effect, told to G3
+
+The Armoury's sections (22 files) and the Bestiary's land chips (116 files) are rows with `clip: 'x'`, `content_w` and a fade: they pan now too (KNOWN-ITEMS.md l.210, "a chip row that scrolls"), and their place is kept through the screen's moments.
+
+### NOT DONE
+
+- The pan bar is not dragged by itself; the map under it is.
+- The focus kept on its control through a screen's moments (the lead's YES of 4:12 PM MT; over the capture's 6373e77a): the next rev.
+- G2's REMAP PHONES 1 carried, the road by what is attached, Export's line: built (7c0cfb5c on a local branch), its whole run under way when this was written.
+- mount_won's opener: after t34 lands, the seam agreed with the stores' agent first.
+
+## The menus wait for their pictures, one stop for a land, an icon by its part; the whole run on t34 + fe2f4d80; BUILD-32B's lines. Dec 3, 2026, 4:08 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is fe2f4d80; this commit adds the report alone. It replaces 6a2f7ebe for the trial after t34. It holds main f7c9f80a (merge 25726c26) and G3's agent/screens-3 b12a0a11 and d4901926 (merges 0909feb7, 124d2fa1).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): over main the branch differs in 38 files of `src/ui/layouts` (36 of evolution and the two lists), the ones of 87234d42 already named to the sheets' painter, whose repack rides t34 (WORLD 11 rev 2). MEASURED `git diff --name-only origin/trial/t34 8191864a -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. No new repack is asked.
+
+### What it holds (first-parent line over 6a2f7ebe)
+
+- e8633872: an icon a layout names by a kit picture's path is asked by its part (`iconPart`; the seal among them, 12 files); no ring is laid under an arrow the painter fills (`FILLED_ICONS`); the square's PICK names its plan line.
+- 1b8f4a62, THE MENUS' WAIT (the lead's ruling of 3:30 PM MT, the stand-ins after a ride). `src/app/world.ts`: `holds()` gives the kit's promise or null, `holding()` says whether the menus' pictures are still coming, `WorldReport.holding` tells it. `src/app/game.ts`: while the world is holding, no menu is laid; the frame before stays on the canvas and no control answers. THE WORD the prober's check reads: `window.game.world().holding === true` is "the loading look stands"; `window.game.laid()` is the "id/moment" of what is on the canvas; `controls()` is empty while it stands. Told to the packs' agent 3:41 PM MT. The kept bytes are G3's (b55964870 on agent/screens-3 72a60d68e, not in this rev).
+- 104e2d71, THE WORLD MAP (the lead's ask of 3:34 PM MT; the capture's find). Cause, READ: a land is laid twice under one id (its plaque and its flag, `src/ui/binders/world_map.ts`, G2's, by the plan one control); `Focus.move` found where it stood by the id and so always landed on the first of the two, and the step after it was the second box of the same land. Cure: `src/app/inputs/intents.ts` `oneEach()`, one stop per id, in the focus's walk and in `game.controls()`. Test `tests/app/map-focus.test.ts`; the browser's `page-check.mjs only=map`.
+- fe2f4d80: my try at keeping the focus on its control through a screen's moments is taken out again (it turned `tests/capture/playproof.test.ts` red: the capture's follower mirrors the id/moment rule). See NOT DONE.
+
+### MEASURED
+
+- THE WHOLE RUN, scratch 8191864a (never pushed), parents trial/t34 5e001e6f and fe2f4d80; `nice -n 15`, alone in its tree (beside it, in another tree, single test files of rev B); 3:46 to 4:05 PM MT. `npm test`: 713 files passed, 0 failed; 10,898 passed, 1 expected fail, 45 skipped, 14 todo (10,958 in all); 1,125.14 s; exit 0 (plan-values, tsc inside it). `npm run build` exit 0; dist 3,338 files, 93,662,580 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`, `fresh`, `bar`, `menus`, `map`: each `page-check: all passed`.
+- THE QUICK LIST ON THE BRANCH ALONE (fe2f4d80, on main f7c9f80a) has one red that is not this rev's code: `tests/world/kit/ui_kit.test.ts`, "public/assets/ui/kit/register.json / pack.json is not what the sources give now". The branch holds the 38 layout files above and main does not hold their repack; on t34 + this rev the file is green (the whole run above). The quick list was run on 104e2d71's tree (205 files; 2 failed: this one and `tests/capture/playproof.test.ts`, red by my own change, cured by fe2f4d80, after which `tests/capture` alone was run again: 4 files, 72 passed); on fe2f4d80 itself the whole of it is covered by the whole run above and not by a second quick run. `npx tsc --noEmit` 0, build 0, hostcheck PASS on 104e2d71's tree.
+- The menus' wait, `tests/app/world-boot.test.ts` and `only=menus` in a browser: after a ride's Defeat, CONTINUE: 32 of 32 frames with `holding` true, `laid()` `defeat/defeat_standard`, 0 controls; then `main_menu/early_locked` with 7 controls. LOOKED AT: the waiting frame is byte-same as the Defeat frame (`cmp`); no stand-in in the first menu frame.
+- The World Map, `tests/app/map-focus.test.ts` (12 tests, four windows): each id once; Right, Left, Up and Down walk every land in sight, Back and `menu.map.enter`. RED CONTROL, SEEN: without `oneEach` in the walk 12 of 12 fail. In a browser (`only=map`, the computer's window): the same four walks by keys.
+
+### The lead's two lines
+
+- A LOCKED LAND TAKES THE FOCUS AND THE PRESS, by the plan: game-plan/SCREENS-menus.md l.580 ("a locked land shows its lock line in the land tip, in place of the land's action, and opens nothing") and l.517. The build does so: `press()` picks any land, ENTER answers on an open one alone.
+- MOUNT WON IS DUE, and its opener is mine: Victory's CONTINUE on a first lord win (GAME-PLAN-exact-rules.md l.89, F6, and l.172; SCREENS-menus.md l.38). Today it is a stand-in that is off (`src/app/core.ts` l.624, `src/ui/binders/results.ts` l.96). It needs the settlement's mount award and the Victory written into the account's `pending`, which the lead's rule of 12:48 PM MT holds until the stores' cure (SAVES 12, ab594765, on t34) is on main. It is my rev after t34 lands; the seam is agreed with the stores' agent in one line before it.
+
+### BUILD-32B (the lead's mail of 4:05 PM MT), my lines
+
+- 1 (i), Export refused. MEASURED by reading the code that runs (`src/app/game.ts` l.133; `src/app/core.ts` l.493): Export lays the code on the clipboard where the page has one and SHOWS NOTHING, whether the copy was made or refused; the line `menu.save.export_done` is shown by no press (`rg export_done src -g '*.ts'`: the key's type alone), though its moment `settings/save_export_done` is carried in every window. The build so differs from the manager's reading in both halves: no line on a made copy, no code in Import's paste box on a refused one (Import has no paste box yet; its binder is G3's, Settings' is G2's, the seam `core.onExport` is mine). Nothing is built for it until the lead says.
+- 5 (a), the carry in a partial clone. The cure IS IN and on main: 0aa0b848, `src/ui/carry-screen.mjs` l.49 to l.71 asks the server for all the lacking files of a source in one request (MEASURED `git merge-base --is-ancestor 0aa0b848 origin/main`: yes). The test was green in the whole run above (0 failed). `CARRY_MS` is not raised.
+- 2 (j) 6e: nothing new measured; when the dash on Defeat is measured again the tool is named.
+
+### PICKS (3 standing, 1 new)
+
+- NEW, `src/app/game.ts` (refresh): the loading look is the frame before, which stays (kit/03-METHOD.md l.184, kit/02-SUBJECT.md l.98). Easiest to undo: one branch.
+- Standing: the arrow's height half its cell (`src/ui/compose.ts`); the oldest square ends at a return (`src/app/elite-cue.ts`, ENEMIES-bosses.md l.71); Export lays the code on the clipboard (`src/app/core.ts` l.494).
+
+### NOT DONE
+
+- THE PHONES' WORLD MAP neither scrolls (upright) nor pans (sideways) in this rev: 3 and 2 of 8 lands are in sight and walked; the rest cannot be reached there. Rev B (written, its unit test green, its browser check not yet run) moves the map's windows as one by the file's `content_h` / `content_w` and brings the focused land into sight; it follows this rev.
+- THE FOCUS IS THROWN BACK to the first control when a press changes a screen's moment (a locked land picked: the focus stands on LA1 after it). The cure is written and red-controlled, and waits on the capture's follower moving with it (`tests/capture/playproof.test.ts` l.145). QUESTION to the lead, my pick: the focus stays on its control through a screen's moments, and the capture follows.
+- Mount won's opener (above). Remap keys on the phones; the banner's reason line on menus other than those of 12:29; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; two real tabs; Resume and Abandon; Import's paste box (G3's); remapped keys not saved; the Defeat panel stands right of centre on the 1280 by 720 live page (SEEN in the hold still, not looked into).
+
 ## The stepper drawn, a cut row's press, the fade told, the square's end; the background handed as its own branch; BUILD-33's six lines and BUILD-32's. Dec 3, 2026, 3:25 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 9cde7f22; this commit adds the report alone. It holds 87234d42 and G3's agent/screens-3 e019d04b (the shaped well of `src/ui/paint.ts`, `tests/ui/paint-hold-ride.test.ts`, its 14 rows of `tests/ui/fit/patience.ts`). Main is 3717e06c still (t33d's landing is not merged here).

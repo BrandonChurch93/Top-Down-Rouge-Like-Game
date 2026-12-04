@@ -35,7 +35,7 @@ import type { PadLike } from './inputs/gamepad';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
-import { Focus, listsFor, takeIntent } from './inputs/intents';
+import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import type { KeyGround } from './inputs/keyboard';
@@ -59,6 +59,12 @@ export interface AppGame extends Game {
   openLive(id: string, moment?: string): void;
   /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
   world(): WorldReport;
+  /**
+   * The screen moment whose composition stands on the canvas, as "id/moment"; null before the first. It is the
+   * screen before while the screen that stands waits to be laid: for its layout, or, after a ride, for the menus'
+   * pictures (`world().holding`).
+   */
+  laid(): string | null;
   /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
   graphicsQualities(): string[];
   setGraphicsQuality(word: string): void;
@@ -164,7 +170,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   let followed: string | null = null;
   let scrollOf = '';
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
-  let drag: { pointer: number; name: string; y: number; bar: boolean } | null = null;
+  let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
   let dead = false;
@@ -211,6 +217,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   /** Compose the screen that stands, when its layout is loaded; ask for the layout when it is not. */
   function refresh(): void {
+    // The ride was left: the kit is told the menus' time before any menu is composed, and until its pictures
+    // have come no menu is laid (the lead's ruling of Dec 3, 2026, 3:30 PM MT, O732: a menu's first frame holds
+    // none of the kit's stand-ins; "the menu's first frame waits with the loading look"). The page says it by
+    // `window.game.world().holding`.
+    // PICK (the plan draws no loading look: kit/03-METHOD.md l.184 has only "never stall the frame while
+    // secondary assets load", kit/02-SUBJECT.md l.98 a control's "loading" state): the look is the one this page
+    // has for a screen whose layout has not come, below: the picture of the screen before stays, and nothing of
+    // it can be pressed. No new form is drawn.
+    if (core.state() === null) {
+      const coming = world.holds(kit, 'menus');
+      if (coming !== null) { pending.add(coming); void coming.finally(() => pending.delete(coming)); }
+      if (world.holding()) { stale = true; return; }
+    }
     const screen = core.screen();
     const lay = core.layout();
     const pct = core.store.textSizePct();
@@ -289,7 +308,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
-    if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }
+    if (stands !== scrollOf) {
+      // A list begins at its top on every screen moment. A place that moves by its file's own word (the World Map
+      // of the phones) stays where it stands through the moments of its screen: a land picked changes the moment,
+      // and "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened
+      // land into view" (src/ui/layouts/world_map/realm_save_a_upright_phone.json, `proposals`).
+      const sameScreen = scrollOf.slice(0, scrollOf.indexOf('/')) === screen.id;
+      const places = sameScreen && composed !== null ? composed.scrolls.filter((sc) => sc.place === true && sc.lead === undefined && scrollAt[sc.name] !== undefined).map((sc) => [sc.name, scrollAt[sc.name]!] as const) : [];
+      scrollOf = stands;
+      scrollAt = Object.fromEntries(places);
+      drag = null;
+    }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const key = JSON.stringify([screen, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
@@ -304,11 +333,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   /** The list that scrolls under a point of the canvas, if one stands there. */
   function scrollUnder(p: { x: number; y: number }): Scroll | null {
     if (stale || composed === null) return null;
-    return composed.scrolls.find((sc) => p.x >= sc.rect.x && p.y >= sc.rect.y && p.x < sc.rect.x + sc.rect.width && p.y < sc.rect.y + sc.rect.height) ?? null;
+    const under = composed.scrolls.filter((sc) => p.x >= sc.rect.x && p.y >= sc.rect.y && p.x < sc.rect.x + sc.rect.width && p.y < sc.rect.y + sc.rect.height);
+    // Windows of one map lie over each other: the one whose bar is under the point, else the first.
+    return under.find((sc) => onBar(sc, p)) ?? under[0] ?? null;
+  }
+  /** The window a place is kept under: the list itself, or the one it moves with (Scroll.lead), with how many of that one's pixels one of this one's is. */
+  function keptUnder(sc: Scroll): { name: string; over: number; per: number } {
+    const lead = sc.lead === undefined ? undefined : composed?.scrolls.find((other) => other.name === sc.lead);
+    return lead === undefined || sc.over <= 0 ? { name: sc.name, over: sc.over, per: 1 } : { name: lead.name, over: lead.over, per: lead.over / sc.over };
+  }
+  /** Stand a list at a place of its own pixels, never past an end. */
+  function scrollTo(sc: Scroll, at: number): void {
+    const kept = keptUnder(sc);
+    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, at * kept.per)) };
   }
   /** Move a list by pixels: down the list is positive. It stops at its top and at its last row. */
   function scrollBy(sc: Scroll, by: number): void {
-    scrollAt = { ...scrollAt, [sc.name]: Math.min(sc.over, Math.max(0, (scrollAt[sc.name] ?? 0) + by)) };
+    const kept = keptUnder(sc);
+    scrollAt = { ...scrollAt, [kept.name]: Math.min(kept.over, Math.max(0, (scrollAt[kept.name] ?? 0) + by * kept.per)) };
   }
 
   function paint(alpha: number): void {
@@ -316,7 +358,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     refresh();
     const state = core.state();
     // The run was left: its land's pictures are freed.
-    if (state === null) { world.end(); world.holds(kit, 'menus'); }
+    if (state === null) world.end();
     tellQuality();
     tellFlashing();
     const shown = state !== null && !world.entering();
@@ -423,8 +465,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
     if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
     if (list !== null) {
-      if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollAt = { ...scrollAt, [list.name]: barTo(list, p.y) };
-      drag = { pointer: e.pointerId, name: list.name, y: p.y, bar };
+      if (bar && list.thumb !== undefined && (p.y < list.thumb.y || p.y >= list.thumb.y + list.thumb.height)) scrollTo(list, barTo(list, p.y));
+      drag = { pointer: e.pointerId, name: list.name, x: p.x, y: p.y, bar };
       e.preventDefault();
       return;
     }
@@ -438,7 +480,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
-      if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : drag.y - p.y);
+      // A window that pans sideways follows the pointer sideways (it carries no bar: research/round7/compose/SCHEMA.md l.156).
+      if (list !== undefined) scrollBy(list, drag.bar ? barDrag(list, p.y - drag.y) : list.axis === 'x' ? drag.x - p.x : drag.y - p.y);
+      drag.x = p.x;
       drag.y = p.y;
       return;
     }
@@ -450,7 +494,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
-    scrollBy(list, e.deltaY * core.window().deviceScale);
+    // A wheel that turns one way alone moves a window that pans sideways too.
+    scrollBy(list, (list.axis === 'x' && e.deltaX !== 0 ? e.deltaX : e.deltaY) * core.window().deviceScale);
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {
@@ -539,7 +584,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     openLive(id, moment) { core.openLive(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
-      return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
+      return oneEach(controlsNow()).map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
     },
     layout() {
       const lay = core.layout();
@@ -588,6 +633,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
     world: () => world.report(),
+    laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },

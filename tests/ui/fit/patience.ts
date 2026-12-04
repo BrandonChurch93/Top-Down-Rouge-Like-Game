@@ -28,6 +28,8 @@ export const WALK_TOOK_MS = {
   iconOnWord: 11_841,
   /** compose-icon: an icon alone has its own box. */
   iconAlone: 3_274,
+  /** compose-icon: an icon named by a picture path is asked by its part (the greatest of five taken alone, 3:28 to 3:29 PM MT; not yet taken inside a whole test). */
+  iconByPath: 791,
   /** compose-icon: an icon the record draws by strokes lays no stand-in ring. */
   iconByStrokes: 8_725,
   /** compose-icon: a part in a dim state is told whole where the kit has its picture. */
@@ -67,7 +69,7 @@ export const WALK_TOOK_MS = {
   // printed for the walk in the quick lists of Dec 3, 2026 on a sandbox of two cores, the whole quick list
   // running beside it (1:46 PM and 2:27 PM MT; paint-beside's is the first screens agent's of 1:26 PM MT).
   /** paint-clip: each word or mark that carries a clip is drawn under a mask of it. */
-  paintClipMask: 3_232,
+  paintClipMask: 3_862,
   /** paint-beside: every word that carries an icon is laid as a group, the icon first. */
   paintBesideGroup: 2_406,
   /** paint-fill-rows: a fill in the well of a track asks a part the register draws by code. */
@@ -94,6 +96,18 @@ export const WALK_TOOK_MS = {
   bestiaryUnmetEveryFile: 15_475,
   /** codex_bestiary_pairs: every land of the page's kind with every body of the pane's kind on each laid file. */
   bestiaryPairsEveryLand: 3_938,
+  /** own-words: no head the lists composed is changed by the reach, on every file of the Bestiary. */
+  ownWordsReachComposed: 331,
+  /** paint-filled: every element of every composed file is read for its stepper and its icon's name. */
+  paintFilledNamed: 985,
+  /** paint-hold-ride: three rides with the controller lost, walked in one window (two busy loops beside it, Dec 3, 2026, 3:14 PM MT). */
+  holdRideLost: 3_224,
+  /** paint-hold-ride: two rides of a page that cannot save, walked in one window (the same run). */
+  holdRideUnsaved: 638,
+  /** paint-fade: every carried file whose window names a fade is laid, one mask a window (two busy loops beside it, Dec 3, 2026, 3:28 PM MT). */
+  paintFadeEveryFile: 2_579,
+  /** codex_bestiary: the panel that grows, run alone so that it lays every body on every file of its page itself (two busy loops beside it, Dec 3, 2026, 3:54 PM MT). */
+  bestiaryPanelGrows: 4_135,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;

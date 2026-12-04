@@ -31,6 +31,11 @@ export interface LayoutElement {
   scrollbar?: boolean;
   /** The height of a list's rows as the record composed them, its foot's room with them (SCHEMA.md l.154); the composer measures the rows it draws. */
   content_h?: number;
+  /**
+   * The width of what a window that pans sideways holds (research/round7/compose/SCHEMA.md l.156: "`content_w`,
+   * `scroll_x`: the same sideways (no bar is drawn sideways"), in the layout's units.
+   */
+  content_w?: number;
   pin?: string;
   opacity?: number;
   text_key?: string;
