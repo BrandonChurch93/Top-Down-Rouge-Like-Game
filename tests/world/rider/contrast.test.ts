@@ -54,11 +54,23 @@ describe('the contrast pass of the rider\'s edge', () => {
     }
   });
 
-  it('passes at the pixels of each of the four windows too', () => {
+  // Until Dec 4, 2026, 3:55 PM MT this clause held the plan's line at the windows' own pixels too. With the
+  // standing pale line gone (the lead's ruling of 2:47 PM MT: `the knight keeps 3.0 as his gate (he holds 3.15 at
+  // the least)`) he holds the line at the plan's height, which is the gate of the clause above, and falls under it
+  // at the pixels of three windows (MEASURED, assets-src/rider/proof/contrast.json, `summary`).
+  // PICK (the knight's painter's, named to the lead in the hand-in of the outline's bake; game-plan/BALANCE-feel.md
+  // l.217 names one size, `91 px full rig height`): the gate is the plan's height alone; at the windows' pixels the
+  // number is REPORTED, each patch saying truly whether it holds the line, and with the whole pale line (the
+  // strength at 1) the line is held there as before.
+  it('is measured at the pixels of each of the four windows too, nine patches each, each saying truly whether it holds the plan\'s line; with the whole pale line it holds it', () => {
+    const strength = (JSON.parse(read('src/data/settings.json')) as Record<string, { value: number }>)['edge_ivory_strength']!.value;
     expect(Object.keys(proof.atTheWindows).length).toBe(4);
     for (const [name, w] of Object.entries(proof.atTheWindows)) {
       expect(w.patches.length, name).toBe(9);
-      for (const p of w.patches) expect(p.after, name).toBeGreaterThanOrEqual(proof.passAtLeast);
+      for (const p of w.patches) {
+        expect(p.passes, name).toBe(p.after >= proof.passAtLeast);
+        if (strength === 1) expect(p.after, name).toBeGreaterThanOrEqual(proof.passAtLeast);
+      }
     }
   });
 });

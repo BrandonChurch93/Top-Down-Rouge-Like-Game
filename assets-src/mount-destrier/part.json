@@ -767,7 +767,7 @@
       "name": "frost-1-horse-rear-2",
       "file": "frost/1-horse-rear-2.png",
       "anchor": [
-        31.14,
+        32.14,
         506.0
       ],
       "from": "original/t2_frost.png"
@@ -776,7 +776,7 @@
       "name": "flash-frost-1-horse-rear-2",
       "file": "frost/flash-1-horse-rear-2.png",
       "anchor": [
-        31.14,
+        32.14,
         506.0
       ],
       "from": "original/t2_frost.png"

@@ -12,72 +12,72 @@
   "patches": [
    {
     "patch": "grass 1",
-    "worstKey": "gallop-3",
-    "after": 3.83,
+    "worstKey": "gallop-5",
+    "after": 3.33,
     "before": 3.12,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.22,
-      "after": 3.96,
-      "median": 4.96,
-      "shareAtPass": 0.991,
+      "after": 3.63,
+      "median": 4.63,
+      "shareAtPass": 0.964,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.26,
-      "after": 4.02,
-      "median": 5.11,
-      "shareAtPass": 0.979,
+      "after": 3.51,
+      "median": 4.75,
+      "shareAtPass": 0.969,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.14,
-      "after": 3.83,
-      "median": 4.95,
-      "shareAtPass": 0.986,
+      "after": 3.45,
+      "median": 4.64,
+      "shareAtPass": 0.967,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.13,
-      "after": 3.92,
-      "median": 5.07,
-      "shareAtPass": 0.986,
+      "after": 3.4,
+      "median": 4.76,
+      "shareAtPass": 0.942,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.12,
-      "after": 3.95,
-      "median": 5.1,
-      "shareAtPass": 0.981,
+      "after": 3.33,
+      "median": 4.74,
+      "shareAtPass": 0.929,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.2,
-      "after": 3.92,
-      "median": 4.93,
-      "shareAtPass": 0.986,
+      "after": 3.43,
+      "median": 4.71,
+      "shareAtPass": 0.953,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.12,
-      "after": 4.06,
-      "median": 5.15,
-      "shareAtPass": 0.988,
+      "after": 3.54,
+      "median": 4.71,
+      "shareAtPass": 0.943,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.32,
-      "after": 4.2,
-      "median": 5.2,
-      "shareAtPass": 0.994,
+      "after": 3.57,
+      "median": 4.83,
+      "shareAtPass": 0.937,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -85,72 +85,72 @@
    },
    {
     "patch": "grass 2",
-    "worstKey": "gallop-6",
-    "after": 3.8,
+    "worstKey": "gallop-5",
+    "after": 3.15,
     "before": 3.01,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.28,
-      "after": 3.86,
-      "median": 5.08,
-      "shareAtPass": 0.989,
+      "after": 3.41,
+      "median": 4.65,
+      "shareAtPass": 0.96,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.13,
-      "after": 3.93,
-      "median": 5.0,
-      "shareAtPass": 0.984,
+      "after": 3.31,
+      "median": 4.63,
+      "shareAtPass": 0.949,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.14,
-      "after": 4.03,
-      "median": 5.22,
-      "shareAtPass": 0.989,
+      "after": 3.48,
+      "median": 4.89,
+      "shareAtPass": 0.978,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.26,
-      "after": 3.88,
-      "median": 5.14,
-      "shareAtPass": 0.984,
+      "after": 3.41,
+      "median": 4.91,
+      "shareAtPass": 0.946,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.01,
-      "after": 3.93,
-      "median": 5.12,
-      "shareAtPass": 0.978,
+      "after": 3.15,
+      "median": 4.65,
+      "shareAtPass": 0.922,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.21,
-      "after": 3.8,
-      "median": 5.02,
-      "shareAtPass": 0.987,
+      "after": 3.21,
+      "median": 4.66,
+      "shareAtPass": 0.944,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.18,
-      "after": 3.95,
-      "median": 5.01,
-      "shareAtPass": 0.988,
+      "after": 3.3,
+      "median": 4.61,
+      "shareAtPass": 0.964,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.25,
-      "after": 3.88,
-      "median": 5.15,
-      "shareAtPass": 0.99,
+      "after": 3.28,
+      "median": 4.68,
+      "shareAtPass": 0.943,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -158,72 +158,72 @@
    },
    {
     "patch": "grass 3",
-    "worstKey": "gallop-4",
-    "after": 3.83,
+    "worstKey": "halt-1",
+    "after": 3.3,
     "before": 3.05,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.38,
-      "after": 3.93,
-      "median": 5.07,
-      "shareAtPass": 0.979,
+      "after": 3.54,
+      "median": 4.83,
+      "shareAtPass": 0.94,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.25,
-      "after": 3.95,
-      "median": 4.91,
-      "shareAtPass": 0.983,
+      "after": 3.61,
+      "median": 4.61,
+      "shareAtPass": 0.966,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.17,
-      "after": 3.98,
-      "median": 4.99,
-      "shareAtPass": 0.989,
+      "after": 3.65,
+      "median": 4.76,
+      "shareAtPass": 0.978,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.16,
-      "after": 3.83,
-      "median": 4.88,
-      "shareAtPass": 0.987,
+      "after": 3.4,
+      "median": 4.58,
+      "shareAtPass": 0.958,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.05,
-      "after": 3.97,
-      "median": 4.93,
-      "shareAtPass": 0.978,
+      "after": 3.51,
+      "median": 4.66,
+      "shareAtPass": 0.945,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.16,
-      "after": 3.89,
-      "median": 4.99,
-      "shareAtPass": 0.981,
+      "after": 3.34,
+      "median": 4.71,
+      "shareAtPass": 0.941,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.29,
-      "after": 3.98,
-      "median": 5.18,
-      "shareAtPass": 0.986,
+      "after": 3.3,
+      "median": 4.81,
+      "shareAtPass": 0.937,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.23,
-      "after": 4.04,
-      "median": 5.16,
-      "shareAtPass": 0.992,
+      "after": 3.4,
+      "median": 4.78,
+      "shareAtPass": 0.94,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -231,72 +231,72 @@
    },
    {
     "patch": "wear a",
-    "worstKey": "gallop-4",
-    "after": 4.24,
+    "worstKey": "gallop-6",
+    "after": 3.65,
     "before": 3.46,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.68,
-      "after": 4.45,
-      "median": 5.69,
-      "shareAtPass": 0.99,
+      "after": 4.08,
+      "median": 5.49,
+      "shareAtPass": 0.983,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.58,
-      "after": 4.31,
-      "median": 5.54,
-      "shareAtPass": 0.983,
+      "after": 3.7,
+      "median": 5.43,
+      "shareAtPass": 0.968,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.57,
-      "after": 4.43,
-      "median": 5.8,
-      "shareAtPass": 0.989,
+      "after": 4.31,
+      "median": 5.71,
+      "shareAtPass": 0.986,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.71,
-      "after": 4.24,
-      "median": 5.76,
-      "shareAtPass": 0.987,
+      "after": 3.94,
+      "median": 5.59,
+      "shareAtPass": 0.984,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.52,
-      "after": 4.33,
-      "median": 5.55,
-      "shareAtPass": 0.984,
+      "after": 3.97,
+      "median": 5.34,
+      "shareAtPass": 0.974,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.51,
-      "after": 4.36,
-      "median": 5.59,
-      "shareAtPass": 0.986,
+      "after": 3.65,
+      "median": 5.43,
+      "shareAtPass": 0.96,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.67,
-      "after": 4.27,
-      "median": 5.79,
+      "after": 4.0,
+      "median": 5.64,
       "shareAtPass": 0.991,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.46,
-      "after": 4.33,
-      "median": 5.85,
-      "shareAtPass": 0.994,
+      "after": 3.84,
+      "median": 5.61,
+      "shareAtPass": 0.989,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -304,72 +304,72 @@
    },
    {
     "patch": "wear c",
-    "worstKey": "gallop-2",
-    "after": 3.96,
+    "worstKey": "gallop-4",
+    "after": 3.4,
     "before": 3.14,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.21,
-      "after": 4.08,
-      "median": 5.0,
-      "shareAtPass": 0.99,
+      "after": 3.78,
+      "median": 4.74,
+      "shareAtPass": 0.976,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.32,
-      "after": 3.96,
-      "median": 5.09,
-      "shareAtPass": 0.976,
+      "after": 3.58,
+      "median": 4.79,
+      "shareAtPass": 0.962,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.26,
-      "after": 4.07,
-      "median": 5.21,
-      "shareAtPass": 0.984,
+      "after": 3.66,
+      "median": 4.88,
+      "shareAtPass": 0.97,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.26,
-      "after": 3.96,
-      "median": 5.04,
-      "shareAtPass": 0.987,
+      "after": 3.4,
+      "median": 4.66,
+      "shareAtPass": 0.942,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.14,
-      "after": 4.05,
-      "median": 5.13,
-      "shareAtPass": 0.986,
+      "after": 3.46,
+      "median": 4.75,
+      "shareAtPass": 0.959,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.21,
-      "after": 4.03,
-      "median": 4.98,
-      "shareAtPass": 0.984,
+      "after": 3.41,
+      "median": 4.78,
+      "shareAtPass": 0.956,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.32,
-      "after": 4.02,
-      "median": 5.42,
-      "shareAtPass": 0.991,
+      "after": 3.5,
+      "median": 4.98,
+      "shareAtPass": 0.955,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.33,
-      "after": 4.21,
-      "median": 5.3,
-      "shareAtPass": 0.992,
+      "after": 3.55,
+      "median": 5.0,
+      "shareAtPass": 0.958,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -377,72 +377,72 @@
    },
    {
     "patch": "wear e",
-    "worstKey": "gallop-4",
-    "after": 4.02,
+    "worstKey": "gallop-5",
+    "after": 3.61,
     "before": 3.14,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.32,
-      "after": 4.14,
-      "median": 5.27,
-      "shareAtPass": 0.991,
+      "after": 3.85,
+      "median": 4.94,
+      "shareAtPass": 0.974,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.34,
-      "after": 4.03,
-      "median": 5.06,
-      "shareAtPass": 0.982,
+      "after": 3.66,
+      "median": 4.84,
+      "shareAtPass": 0.969,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.32,
-      "after": 4.07,
-      "median": 5.32,
-      "shareAtPass": 0.985,
+      "after": 3.7,
+      "median": 5.02,
+      "shareAtPass": 0.971,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.33,
-      "after": 4.02,
-      "median": 5.23,
-      "shareAtPass": 0.988,
+      "after": 3.69,
+      "median": 4.9,
+      "shareAtPass": 0.954,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.14,
-      "after": 4.16,
-      "median": 5.48,
-      "shareAtPass": 0.987,
+      "after": 3.61,
+      "median": 5.23,
+      "shareAtPass": 0.971,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.28,
-      "after": 4.1,
-      "median": 5.15,
-      "shareAtPass": 0.989,
+      "after": 3.72,
+      "median": 4.88,
+      "shareAtPass": 0.961,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.43,
-      "after": 4.18,
-      "median": 5.62,
-      "shareAtPass": 0.995,
+      "after": 3.83,
+      "median": 5.21,
+      "shareAtPass": 0.945,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.39,
-      "after": 4.34,
-      "median": 5.49,
-      "shareAtPass": 0.994,
+      "after": 3.95,
+      "median": 5.25,
+      "shareAtPass": 0.969,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -451,71 +451,71 @@
    {
     "patch": "paving a",
     "worstKey": "gallop-4",
-    "after": 3.96,
+    "after": 3.4,
     "before": 3.14,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.21,
-      "after": 4.01,
-      "median": 5.27,
-      "shareAtPass": 0.991,
+      "after": 3.72,
+      "median": 4.98,
+      "shareAtPass": 0.981,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.21,
-      "after": 3.99,
-      "median": 5.25,
-      "shareAtPass": 0.979,
+      "after": 3.56,
+      "median": 4.95,
+      "shareAtPass": 0.966,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.21,
-      "after": 4.04,
-      "median": 5.32,
-      "shareAtPass": 0.984,
+      "after": 3.65,
+      "median": 5.06,
+      "shareAtPass": 0.968,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.23,
-      "after": 3.96,
-      "median": 5.19,
-      "shareAtPass": 0.988,
+      "after": 3.4,
+      "median": 4.75,
+      "shareAtPass": 0.935,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.14,
-      "after": 4.12,
-      "median": 5.4,
-      "shareAtPass": 0.988,
+      "after": 3.75,
+      "median": 5.02,
+      "shareAtPass": 0.972,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.25,
-      "after": 4.08,
-      "median": 5.21,
-      "shareAtPass": 0.986,
+      "after": 3.48,
+      "median": 4.78,
+      "shareAtPass": 0.957,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.31,
-      "after": 4.01,
-      "median": 5.73,
-      "shareAtPass": 0.993,
+      "after": 3.77,
+      "median": 5.43,
+      "shareAtPass": 0.971,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.35,
-      "after": 4.27,
-      "median": 5.7,
-      "shareAtPass": 0.997,
+      "after": 3.83,
+      "median": 5.28,
+      "shareAtPass": 0.958,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -524,71 +524,71 @@
    {
     "patch": "paving d",
     "worstKey": "gallop-4",
-    "after": 3.89,
+    "after": 3.32,
     "before": 3.13,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.19,
-      "after": 3.99,
-      "median": 5.14,
-      "shareAtPass": 0.99,
+      "after": 3.44,
+      "median": 4.85,
+      "shareAtPass": 0.953,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.27,
-      "after": 3.97,
-      "median": 5.25,
-      "shareAtPass": 0.979,
+      "after": 3.35,
+      "median": 4.86,
+      "shareAtPass": 0.945,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.27,
-      "after": 3.99,
-      "median": 5.21,
-      "shareAtPass": 0.984,
+      "after": 3.6,
+      "median": 4.87,
+      "shareAtPass": 0.966,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.26,
-      "after": 3.89,
-      "median": 5.06,
-      "shareAtPass": 0.987,
+      "after": 3.32,
+      "median": 4.61,
+      "shareAtPass": 0.939,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.13,
-      "after": 4.08,
-      "median": 5.16,
-      "shareAtPass": 0.981,
+      "after": 3.36,
+      "median": 4.73,
+      "shareAtPass": 0.943,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.25,
-      "after": 4.08,
-      "median": 5.14,
-      "shareAtPass": 0.986,
+      "after": 3.47,
+      "median": 4.78,
+      "shareAtPass": 0.966,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.31,
-      "after": 4.06,
-      "median": 5.73,
-      "shareAtPass": 0.997,
+      "after": 3.6,
+      "median": 5.19,
+      "shareAtPass": 0.947,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.33,
-      "after": 4.2,
-      "median": 5.59,
-      "shareAtPass": 0.997,
+      "after": 3.59,
+      "median": 5.17,
+      "shareAtPass": 0.951,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -597,71 +597,71 @@
    {
     "patch": "paving f",
     "worstKey": "gallop-2",
-    "after": 3.88,
+    "after": 3.32,
     "before": 3.14,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.19,
-      "after": 3.99,
-      "median": 5.13,
-      "shareAtPass": 0.986,
+      "after": 3.45,
+      "median": 4.83,
+      "shareAtPass": 0.964,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.23,
-      "after": 3.88,
-      "median": 5.11,
-      "shareAtPass": 0.973,
+      "after": 3.32,
+      "median": 4.63,
+      "shareAtPass": 0.922,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.25,
-      "after": 4.01,
-      "median": 5.19,
-      "shareAtPass": 0.984,
+      "after": 3.61,
+      "median": 4.79,
+      "shareAtPass": 0.968,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.26,
-      "after": 3.95,
-      "median": 4.97,
-      "shareAtPass": 0.988,
+      "after": 3.53,
+      "median": 4.65,
+      "shareAtPass": 0.955,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.14,
-      "after": 4.07,
-      "median": 5.13,
-      "shareAtPass": 0.981,
+      "after": 3.55,
+      "median": 4.78,
+      "shareAtPass": 0.964,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.21,
-      "after": 4.04,
-      "median": 4.92,
-      "shareAtPass": 0.987,
+      "after": 3.41,
+      "median": 4.74,
+      "shareAtPass": 0.957,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.23,
-      "after": 3.94,
-      "median": 5.49,
-      "shareAtPass": 0.99,
+      "after": 3.38,
+      "median": 5.09,
+      "shareAtPass": 0.947,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.35,
-      "after": 3.99,
-      "median": 5.41,
-      "shareAtPass": 0.99,
+      "after": 3.54,
+      "median": 5.12,
+      "shareAtPass": 0.955,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -675,72 +675,72 @@
   "patches": [
    {
     "patch": "the plan's LA1 at 0.34, 0.38",
-    "worstKey": "gallop-5",
-    "after": 4.05,
+    "worstKey": "halt-2",
+    "after": 3.6,
     "before": 3.26,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.6,
-      "after": 4.39,
-      "median": 6.03,
-      "shareAtPass": 0.991,
+      "after": 4.11,
+      "median": 5.73,
+      "shareAtPass": 0.98,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.51,
-      "after": 4.22,
-      "median": 6.2,
-      "shareAtPass": 0.987,
+      "after": 3.77,
+      "median": 6.01,
+      "shareAtPass": 0.979,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.5,
-      "after": 4.49,
-      "median": 6.32,
-      "shareAtPass": 0.988,
+      "after": 4.16,
+      "median": 6.25,
+      "shareAtPass": 0.975,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.6,
-      "after": 4.42,
-      "median": 6.06,
-      "shareAtPass": 0.99,
+      "after": 3.87,
+      "median": 5.82,
+      "shareAtPass": 0.978,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.26,
-      "after": 4.05,
-      "median": 5.99,
-      "shareAtPass": 0.975,
+      "after": 3.69,
+      "median": 5.72,
+      "shareAtPass": 0.965,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.37,
-      "after": 4.18,
-      "median": 5.92,
-      "shareAtPass": 0.993,
+      "after": 3.81,
+      "median": 5.78,
+      "shareAtPass": 0.974,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.53,
-      "after": 4.2,
-      "median": 5.87,
-      "shareAtPass": 0.99,
+      "after": 3.72,
+      "median": 5.56,
+      "shareAtPass": 0.973,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.38,
-      "after": 4.26,
-      "median": 5.89,
-      "shareAtPass": 0.989,
+      "after": 3.6,
+      "median": 5.66,
+      "shareAtPass": 0.981,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -748,72 +748,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.34, 0.52",
-    "worstKey": "gallop-6",
-    "after": 4.14,
+    "worstKey": "halt-2",
+    "after": 3.46,
     "before": 3.21,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.57,
-      "after": 4.19,
-      "median": 5.62,
-      "shareAtPass": 0.99,
+      "after": 3.71,
+      "median": 5.51,
+      "shareAtPass": 0.972,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.38,
-      "after": 4.22,
-      "median": 5.54,
-      "shareAtPass": 0.98,
+      "after": 3.66,
+      "median": 5.23,
+      "shareAtPass": 0.97,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.59,
-      "after": 4.17,
-      "median": 5.32,
-      "shareAtPass": 0.988,
+      "after": 3.92,
+      "median": 5.04,
+      "shareAtPass": 0.986,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.52,
-      "after": 4.16,
-      "median": 5.42,
-      "shareAtPass": 0.99,
+      "after": 3.95,
+      "median": 5.34,
+      "shareAtPass": 0.981,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.37,
-      "after": 4.29,
-      "median": 5.67,
-      "shareAtPass": 0.987,
+      "after": 3.62,
+      "median": 5.46,
+      "shareAtPass": 0.975,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.21,
-      "after": 4.14,
-      "median": 5.63,
-      "shareAtPass": 0.987,
+      "after": 3.48,
+      "median": 5.34,
+      "shareAtPass": 0.937,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.36,
-      "after": 4.21,
-      "median": 5.66,
-      "shareAtPass": 0.991,
+      "after": 3.57,
+      "median": 5.29,
+      "shareAtPass": 0.943,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.32,
-      "after": 4.21,
-      "median": 5.64,
-      "shareAtPass": 0.989,
+      "after": 3.46,
+      "median": 5.37,
+      "shareAtPass": 0.963,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -821,72 +821,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.34, 0.66",
-    "worstKey": "halt-2",
-    "after": 4.23,
+    "worstKey": "halt-1",
+    "after": 3.57,
     "before": 3.41,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.66,
-      "after": 4.48,
-      "median": 6.25,
-      "shareAtPass": 0.989,
+      "after": 3.83,
+      "median": 6.11,
+      "shareAtPass": 0.969,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.63,
-      "after": 4.33,
-      "median": 6.17,
-      "shareAtPass": 0.989,
+      "after": 3.76,
+      "median": 6.01,
+      "shareAtPass": 0.975,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.52,
-      "after": 4.48,
-      "median": 6.19,
-      "shareAtPass": 0.989,
+      "after": 3.95,
+      "median": 6.0,
+      "shareAtPass": 0.986,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.77,
-      "after": 4.63,
-      "median": 6.62,
-      "shareAtPass": 0.987,
+      "after": 4.21,
+      "median": 6.37,
+      "shareAtPass": 0.975,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.63,
-      "after": 4.5,
-      "median": 6.53,
-      "shareAtPass": 0.988,
+      "after": 3.95,
+      "median": 6.32,
+      "shareAtPass": 0.945,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.51,
-      "after": 4.48,
-      "median": 6.35,
-      "shareAtPass": 0.993,
+      "after": 3.73,
+      "median": 6.01,
+      "shareAtPass": 0.969,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.42,
-      "after": 4.3,
-      "median": 5.79,
-      "shareAtPass": 0.993,
+      "after": 3.57,
+      "median": 5.45,
+      "shareAtPass": 0.961,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.41,
-      "after": 4.23,
-      "median": 5.95,
-      "shareAtPass": 0.995,
+      "after": 3.65,
+      "median": 5.52,
+      "shareAtPass": 0.968,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -894,72 +894,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.50, 0.38",
-    "worstKey": "halt-1",
-    "after": 4.04,
+    "worstKey": "halt-2",
+    "after": 3.45,
     "before": 3.53,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.69,
-      "after": 4.15,
-      "median": 5.79,
-      "shareAtPass": 0.991,
+      "after": 4.14,
+      "median": 5.53,
+      "shareAtPass": 0.984,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.61,
-      "after": 4.59,
-      "median": 5.98,
-      "shareAtPass": 0.987,
+      "after": 4.08,
+      "median": 5.66,
+      "shareAtPass": 0.945,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.53,
-      "after": 4.29,
-      "median": 5.9,
-      "shareAtPass": 0.988,
+      "after": 4.32,
+      "median": 5.8,
+      "shareAtPass": 0.989,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.66,
-      "after": 4.5,
-      "median": 5.81,
-      "shareAtPass": 0.983,
+      "after": 3.89,
+      "median": 5.53,
+      "shareAtPass": 0.955,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.56,
-      "after": 4.28,
-      "median": 5.83,
-      "shareAtPass": 0.983,
+      "after": 3.76,
+      "median": 5.5,
+      "shareAtPass": 0.965,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.63,
-      "after": 4.6,
-      "median": 5.99,
-      "shareAtPass": 0.983,
+      "after": 4.32,
+      "median": 5.68,
+      "shareAtPass": 0.961,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.66,
-      "after": 4.04,
-      "median": 5.87,
-      "shareAtPass": 0.981,
+      "after": 3.48,
+      "median": 5.55,
+      "shareAtPass": 0.95,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.56,
-      "after": 4.14,
-      "median": 5.58,
-      "shareAtPass": 0.987,
+      "after": 3.45,
+      "median": 5.44,
+      "shareAtPass": 0.969,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -967,72 +967,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.50, 0.52",
-    "worstKey": "gallop-3",
-    "after": 4.0,
+    "worstKey": "gallop-2",
+    "after": 3.69,
     "before": 3.22,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.75,
-      "after": 4.16,
-      "median": 5.5,
-      "shareAtPass": 0.991,
+      "after": 3.91,
+      "median": 5.29,
+      "shareAtPass": 0.99,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.55,
-      "after": 4.1,
-      "median": 5.66,
-      "shareAtPass": 0.986,
+      "after": 3.69,
+      "median": 5.29,
+      "shareAtPass": 0.965,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.47,
-      "after": 4.0,
-      "median": 5.76,
-      "shareAtPass": 0.984,
+      "after": 3.69,
+      "median": 5.55,
+      "shareAtPass": 0.975,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.66,
-      "after": 4.38,
-      "median": 5.9,
-      "shareAtPass": 0.986,
+      "after": 4.18,
+      "median": 5.67,
+      "shareAtPass": 0.971,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.38,
-      "after": 4.08,
-      "median": 5.51,
-      "shareAtPass": 0.981,
+      "after": 3.74,
+      "median": 5.32,
+      "shareAtPass": 0.975,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.22,
-      "after": 4.4,
-      "median": 5.52,
-      "shareAtPass": 0.99,
+      "after": 3.76,
+      "median": 5.26,
+      "shareAtPass": 0.964,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.4,
-      "after": 4.13,
-      "median": 5.59,
-      "shareAtPass": 0.991,
+      "after": 3.7,
+      "median": 5.35,
+      "shareAtPass": 0.979,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.62,
-      "after": 4.26,
-      "median": 5.56,
-      "shareAtPass": 0.998,
+      "after": 3.83,
+      "median": 5.4,
+      "shareAtPass": 0.981,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -1041,71 +1041,71 @@
    {
     "patch": "the plan's LA1 at 0.50, 0.66",
     "worstKey": "gallop-1",
-    "after": 3.8,
+    "after": 3.47,
     "before": 3.18,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.43,
-      "after": 3.8,
-      "median": 4.91,
-      "shareAtPass": 0.986,
+      "after": 3.47,
+      "median": 4.76,
+      "shareAtPass": 0.977,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.48,
-      "after": 3.96,
-      "median": 5.02,
-      "shareAtPass": 0.982,
+      "after": 3.62,
+      "median": 4.81,
+      "shareAtPass": 0.966,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.35,
-      "after": 4.14,
-      "median": 5.17,
-      "shareAtPass": 0.988,
+      "after": 3.83,
+      "median": 4.93,
+      "shareAtPass": 0.986,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.51,
-      "after": 4.17,
-      "median": 5.51,
-      "shareAtPass": 0.987,
+      "after": 3.76,
+      "median": 5.1,
+      "shareAtPass": 0.964,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.28,
-      "after": 3.97,
-      "median": 5.14,
-      "shareAtPass": 0.978,
+      "after": 3.47,
+      "median": 4.88,
+      "shareAtPass": 0.97,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.18,
-      "after": 3.87,
-      "median": 5.01,
-      "shareAtPass": 0.987,
+      "after": 3.59,
+      "median": 4.85,
+      "shareAtPass": 0.957,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.5,
-      "after": 4.08,
-      "median": 5.2,
-      "shareAtPass": 0.99,
+      "after": 3.71,
+      "median": 4.99,
+      "shareAtPass": 0.959,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.37,
-      "after": 4.07,
-      "median": 5.06,
-      "shareAtPass": 0.99,
+      "after": 3.73,
+      "median": 4.87,
+      "shareAtPass": 0.972,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -1113,72 +1113,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.66, 0.38",
-    "worstKey": "gallop-5",
-    "after": 3.9,
+    "worstKey": "halt-1",
+    "after": 3.23,
     "before": 3.16,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.37,
-      "after": 4.08,
-      "median": 5.05,
-      "shareAtPass": 0.991,
+      "after": 3.66,
+      "median": 4.86,
+      "shareAtPass": 0.967,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.26,
-      "after": 3.94,
-      "median": 5.18,
-      "shareAtPass": 0.986,
+      "after": 3.61,
+      "median": 4.91,
+      "shareAtPass": 0.973,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.37,
-      "after": 4.03,
-      "median": 5.33,
-      "shareAtPass": 0.988,
+      "after": 3.77,
+      "median": 5.1,
+      "shareAtPass": 0.971,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.54,
-      "after": 3.96,
-      "median": 5.25,
-      "shareAtPass": 0.987,
+      "after": 3.71,
+      "median": 5.06,
+      "shareAtPass": 0.967,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.16,
-      "after": 3.9,
-      "median": 5.03,
-      "shareAtPass": 0.98,
+      "after": 3.35,
+      "median": 4.66,
+      "shareAtPass": 0.952,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.16,
-      "after": 3.94,
-      "median": 5.1,
-      "shareAtPass": 0.99,
+      "after": 3.46,
+      "median": 4.74,
+      "shareAtPass": 0.961,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.25,
-      "after": 3.99,
-      "median": 5.09,
-      "shareAtPass": 0.973,
+      "after": 3.23,
+      "median": 4.75,
+      "shareAtPass": 0.947,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.34,
-      "after": 4.05,
-      "median": 5.12,
-      "shareAtPass": 0.992,
+      "after": 3.6,
+      "median": 4.81,
+      "shareAtPass": 0.966,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -1186,72 +1186,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.66, 0.52",
-    "worstKey": "gallop-4",
-    "after": 3.83,
+    "worstKey": "halt-1",
+    "after": 3.12,
     "before": 2.92,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.11,
-      "after": 4.02,
-      "median": 4.94,
-      "shareAtPass": 0.989,
+      "after": 3.62,
+      "median": 4.69,
+      "shareAtPass": 0.954,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.24,
-      "after": 3.96,
-      "median": 4.95,
-      "shareAtPass": 0.972,
+      "after": 3.47,
+      "median": 4.58,
+      "shareAtPass": 0.949,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.18,
-      "after": 3.87,
-      "median": 4.83,
+      "after": 3.53,
+      "median": 4.58,
       "shareAtPass": 0.985,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.06,
-      "after": 3.83,
-      "median": 5.06,
-      "shareAtPass": 0.986,
+      "after": 3.29,
+      "median": 4.63,
+      "shareAtPass": 0.925,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.13,
-      "after": 3.83,
-      "median": 5.14,
-      "shareAtPass": 0.977,
+      "after": 3.29,
+      "median": 4.67,
+      "shareAtPass": 0.929,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 2.92,
-      "after": 4.02,
-      "median": 5.11,
-      "shareAtPass": 0.989,
+      "after": 3.64,
+      "median": 4.88,
+      "shareAtPass": 0.944,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.17,
-      "after": 3.98,
-      "median": 5.12,
-      "shareAtPass": 0.983,
+      "after": 3.12,
+      "median": 4.71,
+      "shareAtPass": 0.923,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.3,
-      "after": 4.05,
-      "median": 5.14,
-      "shareAtPass": 0.99,
+      "after": 3.33,
+      "median": 4.86,
+      "shareAtPass": 0.938,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -1259,72 +1259,72 @@
    },
    {
     "patch": "the plan's LA1 at 0.66, 0.66",
-    "worstKey": "gallop-4",
-    "after": 4.29,
+    "worstKey": "halt-1",
+    "after": 3.82,
     "before": 3.26,
     "passes": true,
     "keys": {
      "gallop-1": {
       "before": 3.53,
-      "after": 4.51,
-      "median": 5.95,
-      "shareAtPass": 0.991,
+      "after": 4.05,
+      "median": 5.65,
+      "shareAtPass": 0.956,
       "contourPx": 702,
-      "shareWithNoInkInReach": 0.006
+      "shareWithNoInkInReach": 0.007
      },
      "gallop-2": {
       "before": 3.44,
-      "after": 4.36,
-      "median": 6.02,
-      "shareAtPass": 0.98,
+      "after": 4.1,
+      "median": 5.55,
+      "shareAtPass": 0.966,
       "contourPx": 709,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-3": {
       "before": 3.66,
-      "after": 4.43,
-      "median": 6.33,
-      "shareAtPass": 0.989,
+      "after": 4.22,
+      "median": 6.2,
+      "shareAtPass": 0.986,
       "contourPx": 729,
-      "shareWithNoInkInReach": 0.01
+      "shareWithNoInkInReach": 0.011
      },
      "gallop-4": {
       "before": 3.78,
-      "after": 4.29,
-      "median": 6.05,
-      "shareAtPass": 0.986,
+      "after": 4.0,
+      "median": 5.93,
+      "shareAtPass": 0.964,
       "contourPx": 691,
       "shareWithNoInkInReach": 0.01
      },
      "gallop-5": {
       "before": 3.6,
-      "after": 4.37,
-      "median": 6.02,
-      "shareAtPass": 0.978,
+      "after": 3.95,
+      "median": 5.83,
+      "shareAtPass": 0.967,
       "contourPx": 690,
-      "shareWithNoInkInReach": 0.009
+      "shareWithNoInkInReach": 0.01
      },
      "gallop-6": {
       "before": 3.26,
-      "after": 4.53,
-      "median": 5.89,
-      "shareAtPass": 0.991,
+      "after": 3.96,
+      "median": 5.5,
+      "shareAtPass": 0.954,
       "contourPx": 699,
       "shareWithNoInkInReach": 0.006
      },
      "halt-1": {
       "before": 3.59,
-      "after": 4.35,
-      "median": 5.97,
-      "shareAtPass": 0.993,
+      "after": 3.82,
+      "median": 5.68,
+      "shareAtPass": 0.966,
       "contourPx": 584,
       "shareWithNoInkInReach": 0.0
      },
      "halt-2": {
       "before": 3.56,
-      "after": 4.53,
-      "median": 6.04,
-      "shareAtPass": 0.997,
+      "after": 3.96,
+      "median": 5.82,
+      "shareAtPass": 0.959,
       "contourPx": 617,
       "shareWithNoInkInReach": 0.0
      }
@@ -1338,66 +1338,66 @@
    "patches": [
     {
      "patch": "grass 1",
-     "worstKey": "gallop-4",
-     "after": 4.19,
+     "worstKey": "gallop-5",
+     "after": 2.7,
      "before": 3.3,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "grass 2",
-     "worstKey": "halt-2",
-     "after": 4.25,
+     "worstKey": "gallop-5",
+     "after": 2.89,
      "before": 3.42,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "grass 3",
-     "worstKey": "gallop-2",
-     "after": 4.21,
+     "worstKey": "halt-1",
+     "after": 2.95,
      "before": 3.42,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "wear a",
      "worstKey": "gallop-5",
-     "after": 4.4,
+     "after": 3.2,
      "before": 3.84,
      "passes": true
     },
     {
      "patch": "wear c",
-     "worstKey": "gallop-2",
-     "after": 4.27,
+     "worstKey": "gallop-5",
+     "after": 2.84,
      "before": 3.44,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "wear e",
      "worstKey": "gallop-5",
-     "after": 4.38,
+     "after": 3.0,
      "before": 3.52,
      "passes": true
     },
     {
      "patch": "paving a",
-     "worstKey": "gallop-2",
-     "after": 4.33,
+     "worstKey": "gallop-5",
+     "after": 3.0,
      "before": 3.37,
      "passes": true
     },
     {
      "patch": "paving d",
      "worstKey": "gallop-5",
-     "after": 4.29,
+     "after": 2.77,
      "before": 3.37,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "paving f",
-     "worstKey": "gallop-2",
-     "after": 4.27,
+     "worstKey": "gallop-5",
+     "after": 2.8,
      "before": 3.37,
-     "passes": true
+     "passes": false
     }
    ]
   },
@@ -1406,66 +1406,66 @@
    "patches": [
     {
      "patch": "grass 1",
-     "worstKey": "gallop-4",
-     "after": 4.2,
+     "worstKey": "gallop-5",
+     "after": 2.73,
      "before": 3.43,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "grass 2",
-     "worstKey": "gallop-4",
-     "after": 4.27,
+     "worstKey": "gallop-6",
+     "after": 2.94,
      "before": 3.23,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "grass 3",
      "worstKey": "gallop-4",
-     "after": 4.2,
+     "after": 3.08,
      "before": 3.45,
      "passes": true
     },
     {
      "patch": "wear a",
-     "worstKey": "gallop-2",
-     "after": 4.34,
+     "worstKey": "halt-2",
+     "after": 3.57,
      "before": 4.03,
      "passes": true
     },
     {
      "patch": "wear c",
-     "worstKey": "gallop-2",
-     "after": 4.22,
+     "worstKey": "halt-1",
+     "after": 3.05,
      "before": 3.46,
      "passes": true
     },
     {
      "patch": "wear e",
-     "worstKey": "gallop-2",
-     "after": 4.35,
+     "worstKey": "halt-1",
+     "after": 3.27,
      "before": 3.5,
      "passes": true
     },
     {
      "patch": "paving a",
-     "worstKey": "gallop-2",
-     "after": 4.24,
+     "worstKey": "gallop-5",
+     "after": 3.19,
      "before": 3.38,
      "passes": true
     },
     {
      "patch": "paving d",
-     "worstKey": "gallop-2",
-     "after": 4.22,
+     "worstKey": "halt-2",
+     "after": 2.98,
      "before": 3.39,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "paving f",
-     "worstKey": "gallop-2",
-     "after": 4.21,
+     "worstKey": "halt-2",
+     "after": 2.98,
      "before": 3.39,
-     "passes": true
+     "passes": false
     }
    ]
   },
@@ -1474,66 +1474,66 @@
    "patches": [
     {
      "patch": "grass 1",
-     "worstKey": "gallop-4",
-     "after": 4.2,
+     "worstKey": "gallop-5",
+     "after": 2.73,
      "before": 3.43,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "grass 2",
-     "worstKey": "gallop-4",
-     "after": 4.27,
+     "worstKey": "gallop-6",
+     "after": 2.94,
      "before": 3.23,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "grass 3",
      "worstKey": "gallop-4",
-     "after": 4.2,
+     "after": 3.08,
      "before": 3.45,
      "passes": true
     },
     {
      "patch": "wear a",
-     "worstKey": "gallop-2",
-     "after": 4.34,
+     "worstKey": "halt-2",
+     "after": 3.57,
      "before": 4.03,
      "passes": true
     },
     {
      "patch": "wear c",
-     "worstKey": "gallop-2",
-     "after": 4.22,
+     "worstKey": "halt-1",
+     "after": 3.05,
      "before": 3.46,
      "passes": true
     },
     {
      "patch": "wear e",
-     "worstKey": "gallop-2",
-     "after": 4.35,
+     "worstKey": "halt-1",
+     "after": 3.27,
      "before": 3.5,
      "passes": true
     },
     {
      "patch": "paving a",
-     "worstKey": "gallop-2",
-     "after": 4.24,
+     "worstKey": "gallop-5",
+     "after": 3.19,
      "before": 3.38,
      "passes": true
     },
     {
      "patch": "paving d",
-     "worstKey": "gallop-2",
-     "after": 4.22,
+     "worstKey": "halt-2",
+     "after": 2.98,
      "before": 3.39,
-     "passes": true
+     "passes": false
     },
     {
      "patch": "paving f",
-     "worstKey": "gallop-2",
-     "after": 4.21,
+     "worstKey": "halt-2",
+     "after": 2.98,
      "before": 3.39,
-     "passes": true
+     "passes": false
     }
    ]
   },
@@ -1542,64 +1542,64 @@
    "patches": [
     {
      "patch": "grass 1",
-     "worstKey": "gallop-6",
-     "after": 3.83,
+     "worstKey": "gallop-5",
+     "after": 3.24,
      "before": 3.03,
      "passes": true
     },
     {
      "patch": "grass 2",
-     "worstKey": "halt-1",
-     "after": 3.79,
+     "worstKey": "gallop-5",
+     "after": 3.06,
      "before": 3.04,
      "passes": true
     },
     {
      "patch": "grass 3",
      "worstKey": "halt-2",
-     "after": 3.87,
+     "after": 3.2,
      "before": 3.11,
      "passes": true
     },
     {
      "patch": "wear a",
      "worstKey": "gallop-5",
-     "after": 4.25,
+     "after": 3.73,
      "before": 3.51,
      "passes": true
     },
     {
      "patch": "wear c",
      "worstKey": "gallop-5",
-     "after": 3.98,
+     "after": 3.26,
      "before": 3.21,
      "passes": true
     },
     {
      "patch": "wear e",
-     "worstKey": "gallop-5",
-     "after": 4.08,
+     "worstKey": "halt-1",
+     "after": 3.37,
      "before": 3.25,
      "passes": true
     },
     {
      "patch": "paving a",
-     "worstKey": "gallop-5",
-     "after": 3.99,
+     "worstKey": "gallop-2",
+     "after": 3.37,
      "before": 3.08,
      "passes": true
     },
     {
      "patch": "paving d",
-     "worstKey": "gallop-5",
-     "after": 3.97,
+     "worstKey": "halt-2",
+     "after": 3.16,
      "before": 3.08,
      "passes": true
     },
     {
      "patch": "paving f",
-     "worstKey": "gallop-5",
-     "after": 3.92,
+     "worstKey": "halt-1",
+     "after": 3.1,
      "before": 3.08,
      "passes": true
     }
@@ -1610,38 +1610,38 @@
   "atThePlansHeight": {
    "patches": 9,
    "passing": 9,
-   "least": 3.8
+   "least": 3.15
   },
   "atThePlansHeightOnThePlansFloor": {
    "patches": 9,
    "passing": 9,
-   "least": 3.8
+   "least": 3.12
   },
   "atTheWindows": {
    "iPad": {
     "patches": 9,
-    "passing": 9,
-    "least": 4.19
+    "passing": 3,
+    "least": 2.7
    },
    "sideways phone": {
     "patches": 9,
-    "passing": 9,
-    "least": 4.2
+    "passing": 5,
+    "least": 2.73
    },
    "upright phone": {
     "patches": 9,
-    "passing": 9,
-    "least": 4.2
+    "passing": 5,
+    "least": 2.73
    },
    "wide screen": {
     "patches": 9,
     "passing": 9,
-    "least": 3.79
+    "least": 3.06
    }
   }
  },
  "madeFrom": {
   "note": "sha256 over the sorted lines `<path> <sha256>` of every file of keys/ and edge/ of both folders and of src/world/rider/rig.json: the rig this was measured on (tests/world/rider/contrast.test.ts holds that it is the rig that stands)",
-  "sha256": "c11aa29aa41e2a75cc748207585b7a6b34b010ce12ec9a80badeb4e6646ee9d9"
+  "sha256": "46b82443a065dc5c1a33d904ce5dd3290023ae3c301f44744680464cdeb5af23"
  }
 }
