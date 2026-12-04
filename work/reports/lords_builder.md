@@ -3,6 +3,37 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 29, THE FINAL ON THE GATES-LANDED MAIN c4e49921194f085fe13acf34129f40f56903ac34, branch agent/lords (this section is the commit above the merge ca13f0ec662e594a8a9869353c571c9429e616cf), Dec 4, 2026, 10:40 AM MT
+
+THE ORDER (the lead, 10:30 AM MT): "merge this main into it, tsc, your quick list alone, and mail me the FINAL
+FULL SHA by the close, with one line on whether it moves a stored ride"; for the lords alone: "run
+shatter-shards.test.ts and your quick list on it and say in one line whether a shard at a gate moves a stored
+ride". No whole run is asked of this rev (LORD 29's whole run stands as mailed: on the walls' trial's union).
+
+WHAT IT HOLDS: LORD 29 80baa427 (O1087) with main 878347f4, 5a9039bf and c4e49921 merged, each a merge with
+no hand in it: no path of the lords', the ridges' or the shards' is in the gates' landing. Against this main
+the branch differs in src by six files (beats.ts, frame.ts, geometry.ts, vane.ts of src/sim/boss/lords;
+ridges.ts and shards.ts of src/sim/enemies), all of LORD 28 and LORD 29 as handed.
+
+MEASURED on ca13f0ec, nothing beside it on the machine:
+- tsc --noEmit: exit 0.
+- tests/sim/enemies/shatter-shards.test.ts alone: 1 file, 43 passed, 0 failed.
+- the quick list (tests/sim/boss/lords, tests/sim/enemies, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  166 files, 2,575 passed, 0 failed, 0 skipped, 1 todo; 115.50 s.
+- the nine stored rides, plain, by `node tools/replay.mjs replays/*.json judged/*.json`: 9 of 9 PASS, every
+  checkpoint and the end equal (131, 119, 47, 123, 120, 120, 117, 126, 126 checkpoints); exit 0; 6 min 10 s.
+  Plain only: not twice, not at 30, 60 and 120 pictures a second.
+- tests/bots/replays.test.ts, tests/sim/boss/warlord-stored-rides.test.ts, tests/config.test.ts: 3 files,
+  29 passed, 0 failed.
+
+A SHARD AT A GATE AND THE STORED RIDES: none moves. MEASURED: the nine play equal on this head (above), and
+each of the nine starts at LA1.1 (start.level read from the nine files). STATED: Shatter Shards is the rule
+of land 5 (ENEMIES-behaviours.md l.572 to l.577), so no ride of LA1.1 casts one; and a gate ends a shard as
+the wall it stands in did before the gates were laid (shards.ts reads the contract's stopsShot; the row of a
+gate is the wall's), which the test of O1087 holds for every class of SOLID_STOPS.
+
+NOT DONE: no whole run and no build on this head (none asked).
+
 ## Rev 29, O1087: A SHARD ENDS AT WHAT THE CONTRACT SAYS ENDS A SHOT, A GATE TOO, branch agent/lords 9c5424c10702229266a99618d94e81f36c72f448 (this section is the commit above it), Dec 4, 2026, 6:50 AM MT
 
 THE ORDER: the mapper's row O1087 (its mail of Dec 4, 6:09 AM MT, on the lead's word of 5:52 AM: "shards.ts
