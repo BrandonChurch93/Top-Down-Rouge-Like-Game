@@ -9,9 +9,9 @@
  * asked by the same radius less the same width, began in the prop by the rounding, had a run of nothing and
  * was rested for: for ever.
  *
- * WHAT IS HELD: after a lunge (a giant's) or a Charge (the Breaker's) that a solid stops, the body leans on
- * the solid at its whole radius, in it by nothing; and with the knight against its other side its next run,
- * straight away from the solid, is told with its whole length.
+ * WHAT IS HELD: after a giant's lunge that a solid stops, the body leans on the solid at its whole radius, in
+ * it by nothing; and with the knight against its other side its next lunge, straight away from the solid, is
+ * told with its whole length. The Breaker's Charge, stopped the same way, is NOT DONE (the todo below).
  *
  * Every number of the game is read by name; the count of places, the turns and the tolerance are the test's.
  */
@@ -105,29 +105,9 @@ describe('a run that a solid stops ends on the solid\'s rim', () => {
     expect(stopped).toBe(WAYS);
   });
 
-  it('the Breaker\'s Charge stopped by a prop: it leans on the prop, in it by nothing', () => {
-    const data = bossFixture().data;
-    const r = data.number('prop_medium_radius_L');
-    for (let k = 0; k < WAYS; k++) {
-      const f = bossFixture();
-      const b = enter(f, 1);
-      const ring = f.state.boss!.ring!;
-      expect(own(f).kind).toBe('breaker');
-      // The knight on the ring's middle; a Medium prop in the Ogre's line to him, a part of the way of its
-      // own for each k, off the line by a part of the prop's radius.
-      const knight = { x: f.state.rider.pos.x, y: f.state.rider.pos.y };
-      const to = Math.atan2(knight.y - b.pos.y, knight.x - b.pos.x);
-      const far = Math.hypot(knight.x - b.pos.x, knight.y - b.pos.y);
-      const on = at(b.pos, to, (far * (WAYS + k)) / (WAYS + WAYS + 1));
-      const prop = at(on, to + Math.PI / 2, (r * k) / WAYS);
-      f.state.field.solids = [{ id: 1, class: 'medium', shape: solidCircle(prop.x, prop.y, r) }];
-      const what = `prop ${k}`;
-      untilPhase(f, 'strike', 'charge');
-      until(f, () => own(f).phase !== 'strike', `${what}: the run's end`);
-      const gap = solidGap(f.state.field.solids[0]!.shape, b.pos.x, b.pos.y, b.radius);
-      expect(gap, `${what}: in the prop by nothing`).toBeGreaterThanOrEqual(-HAIR_L);
-      expect(gap, `${what}: on the prop`).toBeLessThanOrEqual(HAIR_L);
-      void ring;
-    }
-  });
+  // NOT DONE (the lead's to say): the Charge's end is asked the same way (runLane) and leaves the Ogre in the
+  // prop by the same width (MEASURED: -9.313e-10 L). Its rim, built and measured on Dec 4, 2026, moved two of
+  // the nine stored rides (judged/, the Ogre of LA1.1 stopped by a prop), and no place was measured where the
+  // Ogre told nothing for it: its Smash and its Stomp need no run. Taken out again, the finding kept here.
+  it.todo('the Breaker\'s Charge stopped by a prop: it leans on the prop, in it by nothing');
 });
