@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 12:45 AM MT: the manager's two counts held in the repo; A FINDING, the knight at the top of a ring that fits; way (A) measured; walledLevel; the walls' whole run; the ride tests' limits; the prev finding (its own branch)
+## Dec 4, 2026, 12:43 AM MT: the manager's two counts held in the repo; A FINDING, the knight at the top of a ring that fits; way (A) measured; walledLevel; the walls' whole run; the ride tests' limits; the prev finding (its own branch)
 
 Orders: the lead's mails of Dec 4, 2026, 12:13 AM (BUILD-40), 12:18 AM (the gate's rev, the shared test), 12:23 AM (the scene's finding), 12:30 AM (the limits; the line for the manager), 12:34 AM (the prev mend goes in t39).
 
