@@ -4,14 +4,14 @@
 // behind Host.link; the hand rules who is linked, when and for how long.
 // Its way between two casts is the seeking of l.410 (`seek`, below): the middle of the group of regulars
 // round it, the rider's circle kept clear. The two measures of that line are read by name from the body's
-// own card (the data lays them on both); where the data names neither, the Banner is the module's to move.
+// own card (the data lays them on both); a name lost from the data throws, as every measure of a card does.
 // NOT BUILT: the octagon of a formation skin and the refresh's pulse (l.415, l.428: pictures with no rule
 // in them).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
 import type { Hand, HandSays, Host } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, inProgress, keysOf, linked, over, spendOwn, takePlace, tierOf } from './hand';
-import { NEUTRAL_CLASS, has, num, tierNum } from './reads';
+import { NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'War Banner';
 const RALLY = 'Rally, War Banner';
@@ -141,9 +141,7 @@ function allyAt(state: State, e: Enemy, to: { x: number; y: number }): boolean {
  * 'free' is "follows the rider": the module's pursuit at the body's own gait.
  */
 function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
-  // Where the data names neither measure of the line the Banner is the module's to move.
   const heading = headingOf(e);
-  if (!has(heading, SEEK) || !has(heading, CIRCLE)) return 'free';
   const k = keysOf(e);
   const rider = state.rider.pos;
   const circle = num(heading, CIRCLE);
