@@ -1,5 +1,126 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 37: the field clearing takes the enemies' harmful marks, B632, cardOf in stoodFor (Dec 3, 2026, 10:22 PM MT)
+
+agent/boss-37: the handed sha is 89a39c5d98d55deeb4b89f1f1617aa88f6e90ebd, the measured code; this report
+alone lies above it. Below it: agent/boss-lanes 3df58771 (J LANES 0393820e, on main with t36) and
+origin/main 36e6bd11, the landed t36 (merged at de84ca2e, never rebased). Its own commits, each red test
+before its mend: ce4c001e and fe335956 (the clearing), 7831924e and d7370e9f (B632), 5348b14e (the kept
+test of a kill), 4b42775e and 89a39c5d (cardOf).
+
+### 1. The field clearing spends the enemies' shots and harmful marks (O843; ENEMIES-bosses.md l.72)
+
+- THE FAULT, MEASURED before the mend by rides of the whole rules, every module the real one
+  (`createSim` with `buildModules()`, the every-tick rider of tests/sim/integration/bed.ts; a temp test,
+  run and deleted): on the tick of `fieldCleared`, unspent hazards of the enemies that can hurt were left
+  on the field. LA3.2 seed 20261202, tick 18060: one live Lingering Bile pool (its maker gone). LA5.2 seed
+  20261202, tick 55768: 3 live Shatter Shards rays. LA1.1, LA2.2, LA6.2, LA7.2, LA8.2 (seeds 20261202 and
+  7): none left. So l.72 ("Enemy shots and harmful ground marks still on screen vanish, and marks not yet
+  released are dropped") did not hold for a mark laid to outlive its maker.
+- STATED (read, src/sim/enemies/): a body that leaves takes its marks with it, but those with
+  `own.stays === true` and what a hand's `leave` keeps (a land rule's patch, a Toad's loosed glob and its
+  pool, a Sapper's live blast).
+- THE MEND (src/sim/boss/index.ts, `clearField`): after the bodies leave, every unspent hazard of owner
+  'enemies' with no `effect` is spent. A hazard with an `effect` never hurts (the contract's H4, H5, 3B)
+  and stays: a rule's rest, a slowing patch, a wall to be. The boss's own hazards are not touched.
+- PICK (index.ts, `clearField`; ENEMIES-bosses.md l.72 says "still on screen" and names no fate for one off
+  the screen): those vanish too. To undo: keep one whose shape lies wholly outside the view.
+- THE TESTS (tests/sim/boss/clear-marks.test.ts, 3): on the boss's fixture, a live pool, a shot in flight,
+  a mark not yet released and a pool off the screen, each of a body already gone, stand until the clearing
+  and are spent at it, while a rest, a slowing patch and a wall to be stay; a hazard laid after the clearing
+  is not taken; and, WITH THE REAL ENEMIES MODULE and every other real module, LA3.1 seed 20261202 ridden
+  to the tick a Lingering Bile is laid, the warning asked (`state.due.bossWarning = 0`), and at
+  `fieldCleared` no hazard of the enemies that can hurt is left, the patch spent before its own end.
+  MEASURED red before the mend (2 of 3: "expected 'live' to be 'spent'"), green after.
+- MEASURED after the mend, the same temp rides: LA3.2 tick 18060: left 1, a Lingering Bile rest (effect
+  none); LA4.2 tick 18060: a Sand Ridges ridge to be (solid) and a rest; LA5.2 ticks 18060 and 55768: 3 and
+  6 Shatter Shards rests; nothing that can hurt.
+- NOT COVERED, said plainly: a record of the enemies that hurts nobody now and lays a hurt or a body LATER
+  (STATED from the files: a Sapper's Dead Fuse, a Splitter's birth and seed records, a rule's rest) is left
+  as it is. Whether those are "marks not yet released" of l.72 is the enemies' agent's to say; I spend
+  nothing whose `effect` says it cannot hurt.
+- A RULE MOVER: a ride in which a harmful mark of the enemies outlives its maker to a clearing moves from
+  that tick. Which stored rides move: see MEASURED, the replay.
+
+### 2. B632, the tell of Crossed Graft (O851; game-plan/sound/cues.tsv l.934)
+
+- src/sim/boss/breaker-la2.ts: one `sayBeat` on the tick the seam is locked, of no hazard, under the
+  signature's name, at the Sentinel, `liveAt` the tick the fill ends. Nothing where no seam is offered or
+  after a Quake Stomp that gave way. The key it makes: `enemy_la2_hollow_sentinel|Crossed Graft|tell`
+  (the SIGNS A agent's line of 8:33 PM MT; the sound's and the data's by their word).
+- STATED: on this tree src/data/sound-triggers.json still pairs B632 with `Quake Stomp|tell`; the data's
+  DV30 is to move it. Until then the beat is said and no cue is keyed to it.
+- tests/sim/boss/breaker-la2.test.ts, 1 new: plain and stronger, one tell a loop on the lock's tick with
+  the fill's end as `liveAt`; none where no seam is offered. MEASURED red first (`expected [] to deeply
+  equal [...]`), green after; beats.test.ts green with it (the name said is the body's signature's).
+
+### 3. The kept test of a killing hit through the frame (the lead, 6:56 and 7:43 PM MT)
+
+- tests/sim/boss/role-kill.test.ts: the data's first Warlord, its standard planted; a hit of half its
+  health leaves the standard; the hit that kills it gives `killed: true`, stage 'dead', the role's bag
+  without the standard and the standard's body gone. MEASURED to bite: with the frame's call of
+  `role.died` taken out, red ("expected 2 to be -1"); put back, green.
+
+### 4. cardOf in stoodFor (O834; J2's ask of 6:20 PM MT)
+
+- THE FAULT (STATED by J2, MEASURED here): `stoodFor` found the card of a beat played `instead` by the
+  kit's own name of the attack the joint named. The Skylord's joint at the Rookery Call's strike end names
+  `recovery` (J2's SEAMS A, on main with t36), which is no attack of the kit: no card, nothing said. A
+  takeoff laid there left the Call's recovery unsaid, and the data keys the Great Roc's takeoff boom to it
+  (`enemy_la4_great_roc|Rookery Call|recovery`, cues.tsv B183).
+- THE MEND (src/sim/boss/index.ts, `stoodFor`): the card is the one the role says the joint's word belongs
+  to (`Role.cardOf`, role.ts: an attack's word, and a word that names a part of one card), its name the
+  kit card's own (`kitNameOf`). A role that has no `cardOf` is read as before, by the kit's name.
+- THE TEST (tests/sim/boss/stand-in-part.test.ts, 2): through the real frame, the Great Roc's fight, the
+  land's signature replaced by the test's own takeoff (no danger mark, no tell, no strike, the kit's
+  recovery seconds) laid `instead` at the joint (`last` call, `next` recovery). The control (no beat): tell,
+  strike, recovery, once each. With the takeoff: the same three, the recovery once, of no hazard, on the
+  body, from the tick the takeoff was laid, and its key is one the data's sound triggers ask.
+  MEASURED red first on the landed main (said tell, strike; asked tell, strike, recovery), green after.
+- STATED: the land's own file (skylord-la4.ts, the SIGNS A agent's) lays its takeoff at `last` call, `next`
+  rest today and moves to this joint after this rev (J2's mail of 6:20 PM MT). MEASURED: stand-in.test.ts
+  (the sixteen Skylords told and struck, the Matriarch's Call beside her breath; 18 tests) green before and
+  after, and the whole boss folder green after (148 files, 2,660 passed, 10 skipped, 9 todo).
+
+### 5. The plain-kit count (O747)
+
+- On main 36e6bd11: 64 fights play a role's plain kit with no signature. MEASURED from src/data/levels.json
+  (a node line, not in the repo): 32 fights of the Marksman and 32 of the Bombardier, 4 a land each.
+  STATED from src/sim/boss/roles.ts: `marksman(frame)` and `bombardier(frame)` are handed no signature;
+  the Skylord, the Warlord and the Runner are handed all eight lands each, and `breakerSigns()` all eight.
+- The 16 bodies left, by name (src/data/attack-cards.json): Marksman: Brigand Quarrelmaster (LA1), Briar
+  Huntmistress, Fen Hydra-Spawn, Jackal Sun-Archer, Frostbow Draugr, Ruin Arbalester, Lantern Courtier,
+  Arbiter of Rays (LA8). Bombardier: Powder-Badger (LA1), Rotcap Sporemother, Marsh-Gas Ferryman, Cinder
+  Dung-Roller, Icebound Mortarman, Twin Forge-Wardens, Spore Duchess, Smoke-Chain Bearer (LA8).
+
+### MEASURED
+
+- Whole run g43, on a scratch detached at 89a39c5d itself (parent 4b42775e; it holds main 36e6bd11), niced
+  (`nice -n 15`), alone, started 9:58 PM MT: `npm test` exit 1: 778 files, 777 passed, 1 failed; 11,687
+  tests passed, 1 failed, 1 expected fail, 52 skipped, 9 todo.
+- THE ONE RED IS A TIME LIMIT, in no file of mine: tests/world/sheets/held.test.ts, "is named by the packer
+  with its reason, and its frames are in no pack of the game": 36,045 ms of the 30,000 allowed in the
+  whole run. Run again ALONE on the same tree (`nice -n 15 npx vitest run tests/world/sheets/held.test.ts`,
+  the replay stopped for it): 3 of 3 passed, that test 14,856 ms.
+- `nice -n 15 npx tsc --noEmit -p .`: exit 0. `nice -n 15 npm run build`: exit 0 ("built in 5.07s").
+- The boss folder on 89a39c5d (`npx vitest run tests/sim/boss`): 148 files, 2,660 passed, 10 skipped, 9 todo.
+- `npm run replay`: NOT IN at this stamp. The first replay of g43 was stopped by me (by its process group) to run
+  the timed-out file alone; started again alone at 10:21 PM MT on the same scratch. Its line is added here.
+
+### PICKS
+
+- 1 new: src/sim/boss/index.ts, `clearField` (marks off the screen vanish too).
+
+### NOT DONE
+
+- Crossfire's door (the lead's yes of 9:06 PM MT) is not in this rev: it stands on agent/boss-38 cb5df716
+  (red tests 5ce4fb7a first), for t38, to be merged over this rev and measured whole.
+- `BossFight.stronger` written where the fight is made (O722): after the contract's rev is on main.
+- J2's ask of 9:00 PM MT (1): solids to come in the way-out check (`raised?: AnyShape[]`). Not ruled yet.
+- The records of the enemies that hurt later (point 1, NOT COVERED).
+- As before: `cloudGone`/B314's sender; BUILD-32 3B; the Breaker's and the giants' locks on walled maps;
+  the Warlord's and the Runner's kits in stand-in.test.ts; the Loose Drum's condition as a test (O679).
+
 ## J LANES handed in (BUILD-36): a lane is its card's rectangle (Dec 3, 2026, 6:53 PM MT)
 
 agent/boss-lanes: the handed sha is 0393820e, the measured code; this report alone lies above it. Below it: agent/boss
