@@ -14,6 +14,10 @@ const prov = (provenance as unknown as { eliteBodies: { where: string; counts: {
 const planLine = (file: string, line: number): string => readFileSync(file, 'utf8').split('\n')[line - 1]!;
 const written = (n: number, text: string): boolean => new RegExp(`(?<![\\d.])${String(n).replace('.', '\\.')}0*(?![\\d])`).test(text);
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the named elites\' bodies in their own view', () => {
   it('gives every key of every elite by name, and the plan\'s own line holds the number', () => {
     const elites = views.eliteBodies.order;
@@ -34,7 +38,7 @@ describe('the named elites\' bodies in their own view', () => {
       if (eliteBodyHas(name, 'bandFrom_L') && eliteBodyHas(name, 'bandTo_L')) expect(eliteBodyNumber(name, 'bandFrom_L'), name).toBeLessThan(eliteBodyNumber(name, 'bandTo_L'));
     }
     expect(n).toBe(prov.counts.numbers);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws by name for what the view does not hold, and falls back to no number', () => {
     const first = views.eliteBodies.order[0]!;
@@ -42,7 +46,7 @@ describe('the named elites\' bodies in their own view', () => {
     expect(() => eliteBodyNumber(first, 'noSuchKey')).toThrow(/noSuchKey/);
     expect(eliteBodyHas('No Such Elite', views.eliteBodies.names[0]!)).toBe(false);
     expect(() => eliteBodyNumber('No Such Elite', views.eliteBodies.names[0]!)).toThrow(/No Such Elite/);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('a strike of two classes', () => {
@@ -66,7 +70,7 @@ describe('a strike of two classes', () => {
       expect(read.strikeClass).toBe(c.strikeClass);
       expect(read.strikeClasses).toEqual(c.strikeClasses);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('a setting the plan names after its value', () => {
@@ -76,5 +80,5 @@ describe('a setting the plan names after its value', () => {
     const text = planLine(p.file, p.line);
     expect(text).toContain('`' + name + '`');
     expect(written(settingNumber(name), text)).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
 });

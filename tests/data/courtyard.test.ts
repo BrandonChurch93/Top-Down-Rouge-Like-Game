@@ -7,6 +7,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 const view = views.courtyardPillars;
 const prov = (viewsProvenance as unknown as { courtyardPillars: { file: string; line: number; how: string; agreesWith: { setting: string; file: string; line: number } } }).courtyardPillars;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the pinned pillars of the Walled Courtyard', () => {
   it('holds the rings by the plan\'s words, each with its points and its one offset, as many as the setting says', () => {
     expect(view.order.length).toBeGreaterThan(0);
@@ -28,8 +32,8 @@ describe('the pinned pillars of the Walled Courtyard', () => {
     expect(courtyardPillars()).toEqual(view.order.flatMap((ring) => view.rings[ring].points));
     expect(courtyardPillars().length).toBe(n);
     expect(new Set(courtyardPillars().map((p) => `${p.x_L},${p.y_L}`)).size).toBe(n);
-  });
+  }, READS_MADE_DATA_MS);
   it('throws by name for a ring the plan does not name, with no number fallen back to', () => {
     expect(() => courtyardPillarRing('no such ring')).toThrow(/names no ring/);
-  });
+  }, READS_MADE_DATA_MS);
 });

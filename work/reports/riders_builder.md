@@ -3,6 +3,169 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE WALLS' TRIAL, REV W: THE GATHERPULL MEND; BOTH COUNTS; THE PLAN'S SAMPLE; NO END; THE FLIP; NAMED LIMITS. THE VIEW WAITS FOR T39 (Dec 4, 2026, 4:32 AM MT)
+
+By the lead's mail of 3:35 AM MT (the manager's BUILD-43, 3 (e)) the view the app tells does NOT ride the
+walls' trial: G amends its functions to the manager's new reading, and my view rule rides t39 in one rev on
+G's new sha. So this rev is everything else, ONE commit over agent/riders eeb62014 (d546529e: 19 files of
+bots/ and tests/bots/ and no other) and this report. It holds no line of the view: no bots/bar-view.ts, no
+`tell`, none of G's files. Nothing of replays/, judged/, bots/out/ or work/PICKS.md is in it.
+
+### 1. THE VIEW: BUILT, MEASURED, AND HELD BACK FOR T39
+
+STATED, for the record of what waits (code on no pushed branch: commit 4446bcbe over G's 7f65326f, in my
+scratch): `bots/bar-view.ts` joins G's three functions (`barMemoAtStart`, `barOwedNow`, `viewInputOf` of
+src/ui/hud-top.ts) to a window, `playRun` takes a teller by `PlayOptions.tell` and sends what it gives after
+the rider's inputs of the step, the three commands hand the app's module in; no copy of the rule in bots/.
+`tests/bots/bar-view.test.ts` rides the first level in the four windows and has THE APP'S OWN CORE play each
+ride: the same view inputs at the same ticks, no input added, the same end and last hash.
+- RED (MEASURED 2:28 to 2:44 AM MT, the teller cut out of playRun): 10 tests, 4 passed, 6 failed (the four
+  windows held no view input; the step-order test; one fault of the test itself, mended).
+- GREEN on 43ae4af6's rules with G's 7f65326f (MEASURED 2:44 to 3:11 AM MT, beside the table's ride and four
+  probes): 9 of 10; ipad ran into its own limit of 480,000 ms at 598.1 s on that loaded machine. GREEN on the
+  union with trial/t38 aeaaa6a4 (MEASURED 3:12 to 3:20 AM MT, beside the table's ride): tests/bots 14 files,
+  211 passed, 0 failed; the four windows 169.8 / 109.1 / 102.3 / 101.1 s.
+- CAPTURE'S FOUR PAGE RECORDS (agent/capture-page-records 31dfa172, on 43ae4af6; MEASURED 2:45 to 3:02 AM MT
+  by a scratch probe that plays each stored file's own inputs under Node with G's functions called as the
+  teller calls them): the four judged files are told ONE view each, the same numbers at the same tick as the
+  pages, and end as the pages end: wide {24000, 13500, 3338} at tick 23,684, clear at 44,380; ipad {20785,
+  15588, 4191} at 23,691, death at 29,814; phoneUpright {12225, 26503, 6315} at 23,897, death at 28,955;
+  phoneSideways {26503, 12225, 3842} at 24,065, no end at the file's last step.
+All of it is of G's FIRST reading; it is measured anew on G's amended rev.
+
+### 2. WHICH STORED RIDES MOVE BY THIS REV, AND WHAT THE VIEW WILL MOVE (MEASURED on 43ae4af6's seven, 2:45 to 3:13 AM MT)
+
+Of this rev's things ONE moves a ride: the gatherPull mend (the rider's inputs change). Both counts, the
+table's sample, the NO END wording and the named limits move no ride; the flip's mend is STATED to move none
+(`wholeOf` gives a whole shape back as it is; the policy tests of the whole shapes stand as they stood). The
+view (t39) will move them again; its column below is of G's first reading.
+BY THE VIEW ALONE (the file's own inputs, the app's rule on): 6 of 7 move, each at the first checkpoint after
+the tick the view is told; none seed 3 does not (death at tick 13,066, before the first fight is over).
+BY THE MEND ALONE (ridden again by this rev's rider, no view told): 6 of 7 move, each in the first fight, a
+little after its warning (in the wide judged file the warning is checkpoint 43 at gate tick 18,180 and the
+first input that parts is at 18,455) and before the view's tick, so in a file made anew the mend parts it
+first; none seed 3 does not move (every input and every checkpoint equal).
+
+| file | the mend: first input that parts (tick), first checkpoint that parts | the view: told at tick, first checkpoint that parts |
+|---|---|---|
+| judged la1-1-none-seed-20261202-wide | 18,455; 46 of 112 (livePlay, 18,907) | 23,684; 59 of 112 (beforeHand, 23,935) |
+| judged ...-ipad | 18,431; 47 of 114 (livePlay, 18,800) | 23,691; 60 of 114 (beforeChest, 23,733) |
+| judged ...-phone-upright | 18,463; 49 of 123 (livePlay, 18,966) | 23,897; 61 of 123 (beforeChest, 23,938) |
+| judged ...-phone-sideways | 18,403; 49 of 119 (livePlay, 18,820) | 24,065; 63 of 119 (beforeChest, 24,079) |
+| replays la1-1-all-seed-0 | 18,693; 65 of 129 (livePlay, 19,062) | 19,609; 71 of 129 (beforeChest, 19,691) |
+| replays la1-1-none-seed-0 | 18,578; 52 of 116 (livePlay, 18,860) | 20,463; 65 of 116 (livePlay, 20,987) |
+| replays la1-1-none-seed-3 | none; every input and checkpoint equal | none told; every checkpoint equal |
+
+The two judged files of seed 20261203 that trial/t38 brings (phone-upright, wide) are NOT MEASURED apart: they
+are rides of the same rider on the same level through the same first fight, so STATED: they move by both.
+With the mend alone all six that move still clear (ticks 44,768 / 44,266 / 42,463 / 44,572 / 38,083 / 40,345
+against the stored 44,380 / 44,465 / 43,670 / 44,072 / 38,110 / 40,362).
+
+### 3. LA1.6 ON THE UPRIGHT PHONE: THE FINDING AND THE GATHERPULL MEND (ruled by the lead, 1:48 AM MT)
+
+FINDING (MEASURED on 43ae4af6, seed 0): the ride reached no end in 288,000 calls of step(). In the second
+fight (the Warchief, who hangs back at his banner) gems lay 0.03 L and more OUTSIDE the locked ring's wall.
+They pulled the heading whose place would draw them in; a step on, that place lay past the wall and was
+charged; the rider rode a thought at them and a thought back for the whole fight, 8.84 L from the boss and out
+of his weapons' aim. It is the rider's fault, not the level's.
+MEND (bots/policy.ts alone): a thing lying outside a locked ring, or nearer its wall than a look ahead less the
+reach it is taken at, pulls no heading till the ring falls (`inReach`, the reading `goalOf` already had since
+LA4.9). Red first in tests/bots/policy.test.ts (run red in the scratch before the mend; its count of that
+hour is not in my notes). MEASURED after: LA1.6, upright phone, seed 0: clear, 41,611
+steps, 3 fights won.
+
+### 4. BUILD-41B 2 (b): BOTH COUNTS, THE DIRECTORS JUDGED
+
+The record `out/work/bots/levels.json` carries `caps[].laid` beside `caps[].highest`, with `laidLevel` and
+`laidWindow` (the names the gate reads, tools' mail of 1:31 AM MT); the table prints both counts and judges
+the directors' (laid); the verdict OVER BY THE LETTER is dropped. M5's table (bots/table.ts) prints both
+counts too (`maxLaid`, the mapper's O891).
+
+### 5. BUILD-41B 8 (b), O608: THE PLAN'S OWN SAMPLE
+
+The table says which of its rides are the sample the plan names (`planSampleOf`, read from
+game-plan/ENEMIES-behaviours.md) and prints the share of files that march over those rides alone, read and not
+steered.
+
+### 6. NO END SAID AS ITSELF
+
+A ride that reaches no end in the guard of bots/play.ts is printed NO END (`noEnd`), not THROW or "not built",
+in the row, the head line and the record.
+
+### 7. THE CONTRACT'S FLIP (Hazard.shape to HazardShape; contract's mail of 1:55 AM MT)
+
+bots/policy.ts reads a hazard's shape by `wholeOf` of the contract alone (a shape with a hole is measured
+whole: the rider only keeps clear). THE PROBE (MEASURED in the scratch, the contract's flipped files laid over
+the tree, `npx tsc --noEmit`, then the files put back and the diff clean): 0 lines of bots/.
+
+### 8. THE THREE RULES: NAMED LIMITS (the lead's mail of 1:22 AM MT, rule 1)
+
+`tests/bots/limits.ts`: LOOP_MS 240,000 (a test that rides the real loop), PACK_MS 60,000 (one that reads a
+pack or a carried file), TWO_RIDES_MS 480,000 (a ride and the app's own play of it). Every test of tests/bots/
+closes with one of the three; `tests/bots/limits.test.ts` reads the test files and fails where a test closes
+without one. RED on the old files: 12 of 14 failed; GREEN: 14 of 14.
+
+### 9. BUILD-41C 10 (d) (mailed 2:17 AM MT), AND A CORRECTION
+
+CORRECTION of my earlier word "it is the aim, not the reach": of the weapons held, only the longbow and the
+blight curse are aimed at the nearest within a reach (7.0 L); MEASURED no fire of either took a target past
+that reach.
+- LA1.10, fc03d98d, seed 0. Held: greatsword r5, longbow r3, censer r3, knight's lance r5 (r4 wide, r3 ipad),
+  all base. Upright phone: one longbow hit of 29.6, aimed at 5.40 L, landed at 7.51 L 29 steps after the lock;
+  the boss then stood 9.69 to 10.22 L off; 67 fires, all at nearer foes (the farthest 5.74 L). The other three
+  windows WON the fight (steps 22,937 / 25,251 / 22,737; nearest 0.96 L); first hits by the longbow at 5.18 /
+  4.14 / 4.83 L. Longbow: 383 fires in the four fights, 0 past reach (farthest nearest 6.99 L).
+- LA1.6, 43ae4af6, fight 2 (the Warchief). First hit, the blight curse: wide 34.2 at 5.20 L, ipad 57.6 at
+  5.37 L, sideways 57.6 at 4.71 L, each 12 steps after the lock; upright 32.68 at 5.55 L, 12 hits, the boss
+  then 9.71 L off. Longbow 164 fires, 0 past reach (6.93 L); blight curse 106 fires, 0 (6.96 L).
+
+### 10. THE TABLE BY LEVEL ON 43ae4af6, AND THE LOCKED RING'S COUNT
+
+MEASURED, 1:23 to 4:01 AM MT, full clone, a tree exactly 43ae4af6 (data 882170ab990b368d), `node bots/levels.mjs
+--jobs 3 --out bots/out/levels.md`, 9,506.6 s, beside other work of mine (rides, no time limit in them): exit 1,
+FAIL: 79 of 80 levels reached their own end in every ride; 319 of 320 rides clear; ONE ride reached NO END:
+LA1.6, the upright phone, seed 0 (288,000 calls of step(); 43ae4af6's code prints it THROWS and `not built`,
+whose: the riders; it is section 3's finding, and this rev's mend). By path: agent/riders-t37-levels =
+1cd4ecc738c4bb54c25b0219b4c6671dd1f08697, one commit, parent exactly 43ae4af6, bots/out/levels.md alone.
+- Caps, every body alive / the director's own / the cap: phone ordinary 151 (LA8.7, upright; 1 part) / 150
+  (LA4.2, sideways) / 150; phone event 191 / 191 / 220 (LA5.7, sideways); ipad ordinary 219 / 219 / 220
+  (LA5.7); ipad event 231 / 231 / 300 (LA7.9); computer ordinary 202 / 202 / 300 (LA8.7); computer event
+  247 / 247 / 450 (LA8.7). Judged by the director's count: none over.
+- M10: 1,067 cues fired, 208 not reached, 0 outside the list. Fights: 896 warned, 896 met, 852 won.
+- Beside t35's table (STATED from my notes of it: 80 of 80, 320 clear; phone 151 / 150, ipad 188, computer 195; 1,018 fired, 257 not
+  reached, 0 outside): one ride less clears, 49 cues more are reached, the ipad's and the computer's highest
+  ordinary counts rose to 219 and 202.
+THE LOCKED RING'S COUNT (the lead's ask of 1:48 AM MT): NOT DONE. Two of four parts of the probe are 40 and
+about 25 of 80 rides in, stopped for this rev's whole run; they go on after the hand-in.
+
+### MEASURED FOR THIS REV
+
+THE WHOLE RUN, ALONE (the two stopped probes of the locked ring's count held memory and no core; nothing else
+on the machine; a first start of 4:02:04 was killed at 4:03:00 for want of disk, 19 MB free, room made, and is
+thrown away): the scratch union, never pushed, of this rev's code d546529e with origin/trial/t38 aeaaa6a4
+(977566931c; it differs from the trial's head by this rev's 19 files alone), full clone, 4:03:09 to 4:27:57 AM
+MT: `npm test` exit 0: 866 files passed of 866; 12,892 tests passed, 0 failed, 6 expected fail, 52 skipped,
+9 todo (12,959); 1,478.0 s.
+ON THE MERGE WITH THE LANDED MAIN (cdde0066 = t38's landing 20f1bbd5 and the manager's BUILD-43 to 45; tree
+83726e4e; it differs from the union's tree by the capture's stored and judged rides made anew, config/
+showcase.json, and files of kit/ and work/), 4:28 to 4:30 AM MT, tsc and the quick list side by side, then the
+build beside the list's end: `npx tsc --noEmit` exit 0, no line; `npx vitest run tests/bots tests/capture`:
+28 files, 466 passed, 0 failed, 0 skipped; `npm run build` exit 0 (paths not relative 0; outside addresses
+that could be loaded 0). The other test files that name replays/ or
+judged/ (33 by `rg -l`, outside tests/bots and tests/capture), 4:30 to 4:32 AM MT: 33 files, 933 passed, 0 failed.
+NOT MEASURED: a whole `npm test` on the merge with the landed main itself (24 minutes; the list closes at
+4:40 AM MT). The lead rules whether the union's run stands for it.
+IN THE SCRATCHES (beside the table's ride): this rev's files on 43ae4af6, 3:39 to 3:41 AM MT: tests/bots 13
+files, 200 passed, 0 failed; tsc 0 lines of bots/, tests/bots/ or src/.
+
+PICKS in this rev: 2 new, both in bots/. `bots/policy.ts` l.597 (a thing outside a locked ring pulls no
+heading; game-plan/ENEMIES-bosses.md l.78; to undo: the filter of `gatherPull`). `bots/levels-ride.ts` l.525
+("portrait" of the plan's sample names no window: a window taller than wide is one; to undo: `isPortrait`).
+
+NOT DONE: the view rule on G's amended rev 0d9492a0 (and its R82 fill 77f62515: `windowView`), t39; the locked
+ring's count; the tables by level and of LA1.1 made anew by path after this rev lands; the walls' tables of
+levels 3, 5, 6, 8, 9; 300 seeds; the rider who skips the Revive; O94.
+
 ## T37: THE STORED RIDES AND LA1.1's TABLE BY PATH, MADE IN THE WAIT; THE SCRATCH UNION'S WHOLE RUN (Dec 4, 2026, 12:26 AM MT)
 
 trial/t37 = 8bfbdb14d115e61cd6af693e800b2eae98264f90 (main bced987f, t37's 26 revs, mine 9fdbdcc6 among them,
