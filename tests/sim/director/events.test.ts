@@ -220,16 +220,36 @@ describe('the events on the ground', () => {
     });
   });
 
-  it('a boss warning drops an event that waits, and its marks with it', () => {
+  // One ride in four tests, each a part of it, so that each stays well under the runner's own limit on a
+  // loaded machine (the mapper's O696; as one test it took 4,460 ms inside a whole run); no limit is lifted.
+  describe('a boss warning drops an event that waits, and its marks with it', () => {
     const b = makeBed({ modules: { boss: bossDouble() } });
-    b.toWave(settingNumber('ev_stampede_first_s'));
-    b.steps(1);
-    expect(marksOf(b).length).toBe(1);
-    b.sim.modules.director.withdrawElites(b.state, b.sim.ctx);
-    b.steps(1);
-    expect(marksOf(b).length).toBe(0);
-    b.steps(warnOf(b, 'stampede'));
-    expect(b.events.some((e: SimEvent) => e.type === 'enemySpawned' && e.form === 'event')).toBe(false);
+    const first = settingNumber('ev_stampede_first_s');
+
+    it('half the way to the first stampede: no mark yet', () => {
+      b.toWave(first / 2);
+      expect(marksOf(b).length).toBe(0);
+    });
+
+    it('three quarters of the way: no mark yet', () => {
+      b.toWave((first * 3) / 4);
+      expect(marksOf(b).length).toBe(0);
+    });
+
+    it('the first stampede warns: its mark is on the ground', () => {
+      b.toWave(first);
+      b.steps(1);
+      expect(marksOf(b).length).toBe(1);
+    });
+
+    it('the boss warning drops the mark, and no body of the event comes when its warning would have ended', () => {
+      expect(marksOf(b).length).toBe(1);
+      b.sim.modules.director.withdrawElites(b.state, b.sim.ctx);
+      b.steps(1);
+      expect(marksOf(b).length).toBe(0);
+      b.steps(warnOf(b, 'stampede'));
+      expect(b.events.some((e: SimEvent) => e.type === 'enemySpawned' && e.form === 'event')).toBe(false);
+    });
   });
 });
 
