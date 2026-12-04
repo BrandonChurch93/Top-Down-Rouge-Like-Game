@@ -59,7 +59,7 @@ describe('a ride of the first Walled Courtyard level on the real modules', () =>
         for (const s of solidsOf(state)) {
           if (s.class === 'barrier') continue;
           // The yard's walls, which the field lays past the bounds (./map-walls.test.ts).
-          if (s.class === 'wall') { walls += 1; continue; }
+          if (s.class === 'wall' || s.class === 'gate') { walls += 1; continue; }
           seen += 1;
           expect(s.class).toBe('pillar');
           expect(s.shape).toEqual({ kind: 'circle', x: places[s.id]!.x, y: places[s.id]!.y, r });
