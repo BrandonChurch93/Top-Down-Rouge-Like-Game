@@ -3,7 +3,7 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
-## KIT 26, THE WORD ON EACH PICTURE: `over` (12:57 to 1:14 PM MT, Dec 4, 2026; written 1:14 PM MT). NOT HANDED IN YET
+## KIT 26, THE WORD ON EACH PICTURE: `over` (12:57 to 1:13 PM MT, Dec 4, 2026; written 1:13 PM MT). NOT HANDED IN YET
 
 - THE LEAD, 12:48 PM MT: KIT 25 d951a479 TAKEN for the round after; the manager's seat ended; the disk is short. THE LEAD, 12:57 PM MT, the order: no wait inside a ride; what is never drawn while a ride goes is let go at a land's load and awaited back before its screen shows; the word on each picture says so, red first, agreed in name and meaning with the loader's agent, the sheets' builder and the packs' builder; one sha for the trial after the next landing.
 - AGREED: the packs' builder proposed `over` (and `asked`, the items') at 1:02 PM MT; the kit's yes at 1:05 PM MT with one change (the two save notices stay `run`: game-plan/GAME-PLAN-exact-rules.md l.131, the banner stands over a prompt, so over a ride that stands still); the builder's yes to that at 1:10 PM MT, the order of the words taken as written (run, over, menus; the stronger wins a file). STATED by it: one line to all four follows when the other three have answered; its ledger's rev comes on agent/packs over trial/t39 0592589f, its full sha by mail when green. UNKNOWN to me at this writing: the yes of the loader's agent and of the sheets' builder.
