@@ -45,6 +45,11 @@ export interface GiveWay {
   /** Whether a painter lays a picture for it: a stand-in is its foot alone and never gives way. */
   painted: boolean;
   /**
+   * How many pictures its painter lays for it: the last is the solid itself, those before it lie on the
+   * ground under it (a painted shadow) and are neither cut nor thinned (measure.ts, turnedBoxOf: a PICK).
+   */
+  pictures: number;
+  /**
    * The frame everything below is measured in: the ground turned by `rot` about the solid's place (px, py),
    * as its painter turns its picture (a wall is painted in a few ways and turned by what is left; a round
    * solid's picture is not turned, and the frame is then the ground itself). `cos` and `sin` are of `rot`.
@@ -87,7 +92,7 @@ export interface GiveWay {
 export type GivePart = 'under' | 'over';
 
 export function blankGive(id: number): GiveWay {
-  return { id, tick: -1, painted: false, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
+  return { id, tick: -1, painted: false, pictures: 0, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
 }
 
 /** Sets the frame of `g`: the ground turned by `rot` about (px, py). */

@@ -105,8 +105,8 @@ export function boxOf(painter: WorldPainter, it: DrawItem): PictureBox | null {
   return pictures.any ? pictures.box : null;
 }
 
-/** A box of pictures in the ground turned by `rot` about a place (give-way.ts, GiveWay). */
-export interface TurnedBox extends PictureBox { rot: number }
+/** The box of a picture in the ground turned by `rot` about a place (give-way.ts, GiveWay), and how many pictures the painter laid. */
+export interface TurnedBox extends PictureBox { rot: number; pictures: number }
 
 class Turned implements WorldSink {
   any = false;
@@ -114,18 +114,19 @@ class Turned implements WorldSink {
   py = 0;
   cos = 1;
   sin = 0;
-  readonly box: TurnedBox = { x0: 0, y0: 0, x1: 0, y1: 0, rot: 0 };
+  readonly box: TurnedBox = { x0: 0, y0: 0, x1: 0, y1: 0, rot: 0, pictures: 0 };
 
   add(): void {
     // A shape is no picture.
   }
 
   picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
-    if (!this.any) {
-      this.box.rot = rot;
-      this.cos = Math.cos(rot);
-      this.sin = Math.sin(rot);
-    }
+    // Each picture anew: the box is the last one's alone (turnedBoxOf).
+    this.any = false;
+    this.box.pictures++;
+    this.box.rot = rot;
+    this.cos = Math.cos(rot);
+    this.sin = Math.sin(rot);
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -159,14 +160,20 @@ class Turned implements WorldSink {
 const turned = new Turned();
 
 /**
- * As boxOf, in the frame of the picture itself: the ground turned about the item's place by the turn of the
- * first picture the painter lays (`rot`), so the box of a picture that is turned is the picture's own, not
- * the larger box that holds it on the ground. For a standing solid that gives way (give-way.ts): its
- * picture is cut along its own sides. A picture that is not turned: boxOf's box, `rot` 0. The box is the
- * measure's own, used again at the next call.
+ * The box of the picture that STANDS of those `painter` lays for the item, in the frame of that picture: the
+ * ground turned about the item's place by the picture's own turn (`rot`), so the box of a picture that is
+ * turned is the picture's own, not the larger box that holds it on the ground. For a standing solid that
+ * gives way (give-way.ts): its picture is cut along its own sides. A picture that is not turned: its box on
+ * the ground, `rot` 0. `pictures`: how many pictures the painter laid. Null where it lays none. The box is
+ * the measure's own, used again at the next call.
+ * PICK (src/contracts/world.ts gives a picture no word that says whether it stands or lies on the ground;
+ * the painter of the solids lays a painted shadow first and the solid after it, src/world/floors/solids.ts,
+ * painterOf): of the pictures a painter lays for a solid the LAST is the solid, and every one before it lies
+ * on the ground under it. To undo: a word of the contract for a picture that lies flat, read here.
  */
 export function turnedBoxOf(painter: WorldPainter, it: DrawItem): TurnedBox | null {
   turned.any = false;
+  turned.box.pictures = 0;
   turned.px = it.x;
   turned.py = it.y;
   painter(asWorldItem(it), turned);

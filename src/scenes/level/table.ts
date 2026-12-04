@@ -1242,7 +1242,7 @@ export function painterOf(it: DrawItem): WorldPainter | null {
 }
 
 /** A sink that lays a standing solid's pictures cut by what the solid gives way to: one for each sink it lays into, made once. */
-interface Cutter { sink: PictureSink; give: GiveWay; part: GivePart }
+interface Cutter { sink: PictureSink; give: GiveWay; part: GivePart; seen: number }
 const cutters = new WeakMap<PictureSink, Cutter>();
 
 /** The strength a column's part over the foot has in the item in hand. */
@@ -1311,24 +1311,31 @@ function layCut(s: PictureSink, g: GiveWay, part: GivePart, frame: string, x: nu
 }
 
 /**
- * The sink `s` for a standing solid that gives way: every picture laid into it is cut by `g` (layCut), and
- * nothing else of it is changed (the moment, the sizes and the settings are read through to `s`). The shapes
- * a painter lays (a solid's coded shadow lies on the ground whatever stands on it) stay as they are in the
- * solid's own place, and are not laid a second time with the part that goes after the knight.
+ * The sink `s` for a standing solid that gives way: the picture that stands, the last its painter lays
+ * (GiveWay.pictures; measure.ts, turnedBoxOf), is cut by `g` (layCut), and nothing else of it is changed (the
+ * moment, the sizes and the settings are read through to `s`). What lies on the ground under it, the shapes
+ * a painter lays and the pictures before the last (a solid's shadow, coded or painted, lies on the ground
+ * whatever stands on it), stays as it is in the solid's own place, and is not laid a second time with the
+ * part that goes after the knight.
  */
 function cutBy(s: PictureSink, g: GiveWay, part: GivePart): PictureSink {
   let t = cutters.get(s);
   if (!t) {
-    const made: Cutter = { sink: s, give: g, part };
+    const made: Cutter = { sink: s, give: g, part, seen: 0 };
     const sink = Object.create(s) as { add: PictureSink['add']; picture: PictureSink['picture'] };
     sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => { if (made.part !== 'over') s.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1); };
-    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => {
+      made.seen++;
+      if (made.seen >= made.give.pictures) layCut(s, made.give, made.part, frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+      else if (made.part !== 'over') s.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add);
+    };
     made.sink = sink as PictureSink;
     cutters.set(s, made);
     t = made;
   }
   t.give = g;
   t.part = part;
+  t.seen = 0;
   return t.sink;
 }
 

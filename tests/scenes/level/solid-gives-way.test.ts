@@ -24,7 +24,7 @@ import { drawnHeightL } from '../../../src/scenes/level/bodies';
 import { END_RAMP_STEPS, FOOT_RAMP_STEPS, FOOT_RAMP_STEP_OF_RADIUS, blankGive, columnsOf, footTop, footTopAcross, strengthsAt } from '../../../src/scenes/level/give-way';
 import { MOUNT_HALF_LENGTH_L, blankItem, riderRadius, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
-import { boxOf } from '../../../src/scenes/level/measure';
+import { boxOf, turnedBoxOf } from '../../../src/scenes/level/measure';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
 import type { PictureSink } from '../../../src/scenes/level/table';
@@ -73,6 +73,15 @@ const tallSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
 const turnedSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   const wide = 2 * (Math.hypot(item.x2, item.y2) + item.size);
   sink.picture('a test', item.x, item.y, wide, HIGH * item.size, Math.atan2(item.y2, item.x2), WHITE, LAID.picture, 0.5, 1);
+};
+
+/** The test's own painted shadow: this many of the solid's radius wide, turned by SHADOW_TURN (the picture over it is not). No number of the game. */
+const SHADOW_WIDE = 12;
+const SHADOW_TURN = Math.PI / 5;
+/** The test's painter of a solid whose shadow is a PICTURE, laid first (as the floors' solids are: src/world/floors/solids.ts, painterOf), then the tall picture. */
+const shadowedSolid: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
+  sink.picture('a test shadow', item.x, item.y, SHADOW_WIDE * item.size, item.size, SHADOW_TURN, 0, LAID.shadow);
+  sink.picture('a test', item.x, item.y, WIDE * item.size, HIGH * item.size, 0, WHITE, LAID.picture, 0.5, 1);
 };
 
 interface Bed { state: State; model: SceneModel; solid: Solid; top: number }
@@ -561,6 +570,56 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
     const dead = list.findIndex((it) => it.kind === 'enemy' && it.id === flier.id && it.deadAt !== undefined);
     expect(dead).toBeGreaterThan(list.indexOf(solidOf(list)));
     expect(solidOf(list).gives).toBeUndefined();
+  }, TEST_MS);
+
+  it('(d) a painted shadow lies on the ground: the solid is the LAST picture its painter lays, its box is that picture\'s alone, and the pictures before it are laid as they were, in the solid\'s own place alone', () => {
+    const it0 = blankItem();
+    it0.kind = 'solid'; it0.x = 3; it0.y = -2; it0.size = 0.5;
+    const box = turnedBoxOf(shadowedSolid, it0)!;
+    expect(box.pictures).toBe(2);
+    expect(box.rot).toBe(0);
+    expect({ x0: box.x0, y0: box.y0, x1: box.x1, y1: box.y1 }).toEqual({ x0: 3 - WIDE * 0.5 / 2, y0: -2 - HIGH * 0.5, x1: 3 + WIDE * 0.5 / 2, y1: -2 });
+    paint('solid', shadowedSolid);
+    const b = bed(PHASE_1_WINDOWS[0], false);
+    const s = b.solid.shape;
+    // A mark far to the side of the solid, under its shadow's picture and clear of the solid's own: nothing gives way.
+    mark(b.state, s.x + SHADOW_WIDE * s.r / 2 * Math.cos(SHADOW_TURN), s.y + SHADOW_WIDE * s.r / 2 * Math.sin(SHADOW_TURN), s.r / 2);
+    settle(b);
+    expect(solidOf(listOf(b)).gives?.gives ?? false).toBe(false);
+    // A mark behind the solid's own picture: it gives way, and its shadow is laid as it was.
+    b.state.hazards = [];
+    mark(b.state, s.x, s.y - HIGH * s.r / 2, s.r);
+    settle(b);
+    const item = solidOf(listOf(b));
+    expect(item.gives!.gives).toBe(true);
+    expect(item.gives!.pictures).toBe(2);
+    const laid: { frame: string; part: 'picture' | 'piece'; alpha: number; rot: number }[] = [];
+    const sink = {
+      add: () => undefined,
+      picture: (frame: string, _x: number, _y: number, _sx: number, _sy: number, rot: number, _t: number, alpha: number) => { laid.push({ frame, part: 'picture', alpha, rot }); },
+      part: (frame: string, _x: number, _y: number, _sx: number, _sy: number, rot: number, _t: number, alpha: number) => { laid.push({ frame, part: 'piece', alpha, rot }); },
+    } as unknown as PictureSink;
+    layItem(item, sink);
+    expect(laid[0]).toEqual({ frame: 'a test shadow', part: 'picture', alpha: LAID.shadow, rot: SHADOW_TURN });
+    expect(laid.filter((p) => p.frame === 'a test shadow').length).toBe(1);
+    const pieces = laid.filter((p) => p.frame === 'a test');
+    expect(pieces.length).toBe(2 + FOOT_RAMP_STEPS);
+    expect(pieces.every((p) => p.part === 'piece')).toBe(true);
+    expect(Math.min(...pieces.map((p) => p.alpha))).toBeCloseTo(LAID.picture * SHARE, CLOSE);
+    // The knight behind it: the part laid after him is the solid's alone, no shadow a second time.
+    b.state.hazards = [];
+    b.state.rider.pos = { x: s.x, y: s.y - s.r - riderRadius() };
+    b.state.rider.prev = { ...b.state.rider.pos };
+    settle(b);
+    const two = solidsOf(listOf(b));
+    expect(two.map((it) => it.givePart)).toEqual(['under', 'over']);
+    laid.length = 0;
+    layItem(two[1]!, sink);
+    expect(laid.length).toBeGreaterThan(0);
+    expect(laid.every((p) => p.frame === 'a test' && p.part === 'piece')).toBe(true);
+    laid.length = 0;
+    layItem(two[0]!, sink);
+    expect(laid.filter((p) => p.frame === 'a test shadow')).toEqual([{ frame: 'a test shadow', part: 'picture', alpha: LAID.shadow, rot: SHADOW_TURN }]);
   }, TEST_MS);
 
   it('(1) and (d) lays a solid that gives way in pieces: its shadow as it was, its foot whole, a ramp of FOOT_RAMP_STEPS steps over the foot, the rest at its strength; and after the knight the part over the foot alone', () => {

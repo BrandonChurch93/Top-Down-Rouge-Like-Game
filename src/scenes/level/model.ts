@@ -1281,6 +1281,7 @@ export class SceneModel {
       frameOf(g, sh.x, sh.y, 0);
       g.x0 = sh.x - hx - sh.r; g.x1 = sh.x + hx + sh.r; g.y0 = sh.y - hy - sh.r; g.y1 = sh.y + hy + sh.r;
       g.painted = false;
+      g.pictures = 0;
       const painter = lookFor('solid', so.class, '');
       if (painter) {
         probe.kind = 'solid'; probe.id = so.id; probe.x = sh.x; probe.y = sh.y; probe.size = sh.r; probe.look = so.class;
@@ -1289,7 +1290,7 @@ export class SceneModel {
         const box = turnedBoxOf(painter, probe);
         if (box) {
           frameOf(g, sh.x, sh.y, box.rot);
-          g.x0 = box.x0; g.y0 = box.y0; g.x1 = box.x1; g.y1 = box.y1; g.painted = true;
+          g.x0 = box.x0; g.y0 = box.y0; g.x1 = box.x1; g.y1 = box.y1; g.painted = true; g.pictures = box.pictures;
         }
       }
       // The solid's ground shape in the frame of its picture: a wall's spine is turned back as its picture is turned.
