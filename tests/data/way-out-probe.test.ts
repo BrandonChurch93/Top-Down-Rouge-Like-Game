@@ -10,6 +10,10 @@ import settingsProvenance from '../../src/data/provenance/settings.json';
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words: string; nameIsAPick?: string; nameIsThePlans?: string }>;
 const figures = (t: string) => (t.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the probe that keeps a way out', () => {
   const names = ['route_probe_step_s', 'route_probe_directions'] as SettingName[];
   it('holds each name as a number, on the plan\'s words that bear the name in code marks', () => {
@@ -23,7 +27,7 @@ describe('the probe that keeps a way out', () => {
       expect(p.nameIsAPick, name).toBeUndefined();
       expect(p.nameIsThePlans, name).toBeTruthy();
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('stands on one line of the plan, the step in seconds and the bearings a whole count', () => {
     const [step, bearings] = names as [SettingName, SettingName];
     expect(prov[step]!.file).toBe(prov[bearings]!.file);
@@ -32,5 +36,5 @@ describe('the probe that keeps a way out', () => {
     expect(Number.isInteger(settingNumber(bearings))).toBe(true);
     expect(settingNumber(step)).toBeGreaterThan(0);
     expect(settingNumber(step)).toBeLessThan(settingNumber(bearings));
-  });
+  }, READS_MADE_DATA_MS);
 });
