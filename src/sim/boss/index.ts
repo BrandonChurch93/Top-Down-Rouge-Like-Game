@@ -2806,11 +2806,23 @@ function sharesBar(part: Enemy): boolean {
  * boss's, so that a reader of either body reads the one bar. To undo: leave the part's bar full.
  */
 function shareBar(state: State, fight: BossFight, body: Enemy): void {
+  let ids: number[] | null = null;
   for (const part of partsOf(state, fight)) {
     if (!sharesBar(part)) continue;
     part.hp = body.hp;
     part.maxHp = body.maxHp;
+    (ids ??= [body.id]).push(part.id);
   }
+  // The contract's B10 (BossFight.enemyIds: "every body that shares the fight's one bar, in id order,
+  // `enemyId` among them ... Absent = the one body of `enemyId`"): written here, where the bar is shared, and
+  // taken off on the tick no part shares it. A lord's fight is the lords' own (lords/frame.ts): not touched.
+  if (ids === null) {
+    if (fight.enemyIds !== undefined && bossOwn(fight).beats !== undefined) delete fight.enemyIds;
+    return;
+  }
+  ids.sort((p, q) => p - q);
+  const told = fight.enemyIds;
+  if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.enemyIds = ids;
 }
 
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
