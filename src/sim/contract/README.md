@@ -928,3 +928,13 @@ No type and no line of code moves; the sentences that the manager's letters over
 - Absent: the caller cannot say and falls back; it is never read as a no. No caller breaks: the word is optional, and `inMark` stands beside it unchanged (a place, with a missile's clear radius).
 - PICK (`world.ts`, over the word; BALANCE-feel.md l.189): the answer is never false where paint lies in the box, and may be true where the grown shape is cut away (`hole`, `paintCut`).
 - Who: the bodies' builder asks it for the ice's allowance; the scene's builder builds the sink's side (its row O1257). Held by `tests/sim/contract/world-mark-over.test.ts` (3 tests; red first by tsc: 9 lines with no such word).
+
+### A picture that lies flat or stands, and the top of what stands by column: `FrameStand` (Dec 4, 2026, 4:07 PM MT; the lead's order of 3:53 PM MT; the mapper's row O1259)
+
+The scene lets a standing solid give way only where a thing lies behind what stands; it knew a picture's box alone (its sheet 45c). Two words of a frame's record in a pack, named as the scene asked and the floors' builder said yes to:
+
+- `lies: 'flat' | 'stands'`: a picture painted on the ground (a shadow, a footing), or one that stands up.
+- `top?: readonly number[]`: on a standing frame, K shares of the frame's height for K equal strips across its width, left to right, each where the hiding paint begins counted down from the top row (0 the top row, 1 none), the lowest of a strip's columns; K is the list's length. Absent on a flat frame.
+- The type is `FrameStand` in `src/contracts/world.ts`; the frame is the frame as packed, in its own upright; shares alone, no length in L.
+- NO NEW READER: one stands, `frameInfo(name)` of `src/world/sheets/pack.ts`, the same in node and in the browser. The two words are keys of the frame's own record, so `FrameInfo` gains `lies?` and `top?` (the sheets' builder's file; `Partial<FrameStand>` says it), and a record with no `lies` says nothing of its frame.
+- Who: the floors' builder bakes them into `part.json` (what hides, the longest run, K and the rounding are its make script's); the packer carries them untouched; the scene reads them. Held here by `tests/sim/contract/world-frame-stand.test.ts` (3 tests; red first by tsc: 3 lines with no such type).
