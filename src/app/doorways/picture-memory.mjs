@@ -29,6 +29,16 @@
 // after a ride; "the kept bytes are counted in the ledger's peak". They are held the whole time (beside the
 // menus' pictures while those stand, beside a land while they are released), so the peak is the base, the
 // kept bytes of the menus' files, and the heaviest of the menus and each land.
+// RULED (the lead's mail of Dec 4, 2026, 12:37 PM MT, row O619): "the textures the page makes itself (the
+// words) belong under the 300 MB line, as a row of the ledger measured by the played check." No file under
+// public/ tells them, so the played check (node tests/doorways/picture-memory-check.mjs --write) writes what it
+// measured into pipeline/PICTURE-MEMORY.page.json, a made file: by judged window, the bytes the page holds
+// beyond the files' pictures in two states, `shown` (the menus stand, every screen shown) and `ride` (a ride
+// begun after that). The ledger's row is the heaviest window of each state. PICK (the same mail, "under the
+// 300 MB line"): the peak counts `shown` beside the menus and `ride` beside each land, so it is the base, the
+// kept bytes and the heaviest of the menus with what the page makes while they stand and each land with what
+// the page makes in a ride. The played check holds the row to the page: a window that makes more than the
+// record says is red there.
 // PICK (the same line, "about"): a megabyte is the decimal one, the lower and so the stricter line.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
@@ -50,6 +60,46 @@ export const RUN = 'run';
 export const HOLD_FIELD = 'hold';
 export const HOLDS = [RUN, MENUS];
 export const PACK_FILE = 'pack.json';
+/** The record of the textures the page makes itself, written by the played check, and its two states. */
+export const PAGE_RECORD = 'pipeline/PICTURE-MEMORY.page.json';
+export const PAGE_STATES = ['shown', 'ride'];
+
+/**
+ * The ledger's row of the page's own textures, from the record's parsed text: the windows as measured, and of
+ * each state the heaviest window (the first of equals). A record that names no window, or a window without the
+ * bytes of a state, is a throw: what was not measured is not under the line.
+ */
+export function pageRow(record) {
+  const windows = record?.windows;
+  const names = windows !== null && typeof windows === 'object' ? Object.keys(windows) : [];
+  if (names.length === 0) throw new Error(`${PAGE_RECORD} names no window.`);
+  const row = { windows: {} };
+  for (const state of PAGE_STATES) row[state] = null;
+  for (const name of names) {
+    row.windows[name] = {};
+    for (const state of PAGE_STATES) {
+      const bytes = windows[name]?.[state];
+      if (!Number.isFinite(bytes) || bytes < 0) throw new Error(`${PAGE_RECORD}: window ${name} names no bytes of \`${state}\`.`);
+      row.windows[name][state] = bytes;
+      if (row[state] === null || bytes > row[state].bytes) row[state] = { window: name, bytes };
+    }
+  }
+  return row;
+}
+
+/** The row as the tree's record gives it; null where no record stands. */
+export function readPageRow(file = join(ROOT, PAGE_RECORD)) {
+  return existsSync(file) ? pageRow(JSON.parse(readFileSync(file, 'utf8'))) : null;
+}
+
+/** The record's text for the bytes measured, by window (what the played check writes with --write). */
+export function pageRecordText(windows) {
+  const row = pageRow({ windows });
+  return JSON.stringify({
+    what: `The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: \`${PAGE_STATES[0]}\` while the menus stand with every screen shown, \`${PAGE_STATES[1]}\` in a ride begun after that. Made by \`node tests/doorways/picture-memory-check.mjs --write\` on the built page; never edited by hand. ${LEDGER} counts the heaviest window of each state.`,
+    windows: row.windows,
+  }, null, 2) + '\n';
+}
 
 /** The sheet side and the danger line, read from the plan's sentence. */
 export function planLine(text = readFileSync(join(ROOT, PLAN), 'utf8')) {
@@ -172,7 +222,7 @@ export function holdsOf(dir, read = (p) => readFileSync(p)) {
 }
 
 /** The ledger's rows and sums of the pictures under a folder. */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read) } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), page = dir === join(ROOT, SHIPS) ? readPageRow() : null } = {}) {
   const rows = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
@@ -181,21 +231,25 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
     // What the kit keeps of a picture of the menus while it is released: the file itself, byte for byte.
     return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: group === MENUS ? packed.length : 0 };
   });
-  return sum(rows, plan, codes);
+  return sum(rows, plan, codes, page);
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
-export function sum(rows, plan = planLine(), codes = landCodes()) {
+export function sum(rows, plan = planLine(), codes = landCodes(), page = null) {
   const groups = [BASE, MENUS, ...codes].map((group) => {
     const mine = rows.filter((r) => r.group === group);
     return { group, files: mine.length, bytes: mine.reduce((n, r) => n + (r.bytes ?? 0), 0) };
   });
   const base = groups[0].bytes;
-  // The menus and a land are never held together: the heavier of the menus and of each land stands beside the base.
-  const heaviest = groups.slice(1).reduce((a, b) => (b.bytes > a.bytes ? b : a));
+  // The menus and a land are never held together: the heavier of the menus and of each land stands beside the
+  // base, each weighed with what the page itself makes in its state (the menus shown; a ride).
+  const [shown, ride] = PAGE_STATES.map((state) => page?.[state]?.bytes ?? 0);
+  const made = (g) => (g.group === MENUS ? shown : ride);
+  const heaviest = groups.slice(1).reduce((a, b) => (b.bytes + made(b) > a.bytes + made(a) ? b : a));
+  const pageBytes = made(heaviest);
   // The kept bytes of the menus' files are held beside whichever of them stands.
   const keptBytes = rows.reduce((n, r) => n + (r.group === MENUS ? r.kept ?? 0 : 0), 0);
-  const peakBytes = base + keptBytes + heaviest.bytes;
+  const peakBytes = base + keptBytes + heaviest.bytes + pageBytes;
   const faults = [];
   for (const r of rows) {
     const hold = r.hold ?? null;
@@ -208,17 +262,18 @@ export function sum(rows, plan = planLine(), codes = landCodes()) {
     if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
     else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
   }
-  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${besideWords(keptBytes, heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
+  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${besideWords(keptBytes, heaviest.files > 0 ? heaviest.group : null, pageBytes)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
   const peakWith = heaviest.files > 0 ? heaviest.group : null;
-  return { plan, rows, groups, keptBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, faults };
+  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, faults };
 }
 
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
 
 /** What stands at the peak, in words: the base, the kept bytes where there are any, and the heaviest group. */
-function besideWords(keptBytes, peakWith) {
+function besideWords(keptBytes, peakWith, pageBytes = 0) {
   const parts = ['the base'];
   if (keptBytes > 0) parts.push(`the kept bytes of the ${MENUS}' files`);
+  if (pageBytes > 0) parts.push('the page\'s own textures');
   if (peakWith !== null) parts.push(peakWith === MENUS ? `the ${MENUS}` : peakWith);
   if (parts.length === 1) return 'the base alone';
   return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
@@ -228,14 +283,15 @@ function besideWords(keptBytes, peakWith) {
 export function ledgerText(m) {
   const out = [
     `# The ledger of picture memory (${PLAN} l.${m.plan.line}). Made by \`node src/app/doorways/picture-memory.mjs\` from the pictures under ${SHIPS}/; never edited by hand.`,
-    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded (a pack's ${HOLD_FIELD} "${RUN}", or none); the ${MENUS} (a pack's ${HOLD_FIELD} "${MENUS}") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it.`,
+    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded (a pack's ${HOLD_FIELD} "${RUN}", or none); the ${MENUS} (a pack's ${HOLD_FIELD} "${MENUS}") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it. The textures the page makes itself (the words) are of no file: the line \`# page\` holds what the played check measured of them, counted in the peak beside the menus (while they are shown) or a land (in a ride).`,
     `# sheet side at most\t${m.plan.sideMax} px`,
     `# danger line\t${m.plan.dangerMb} MB`,
     ['group', 'file', 'width_px', 'height_px', 'bytes_loaded', 'bytes_kept'].join('\t'),
     ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN', r.kept ?? 0].join('\t')),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.bytes)} MB`),
     `# kept\tthe files of the ${MENUS}, as fetched\t${m.rows.filter((r) => r.group === MENUS && (r.kept ?? 0) > 0).length} files\t${mb(m.keptBytes)} MB`,
-    `# peak\t${besideWords(m.keptBytes, m.peakWith)}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+    ...(m.page ? [`# page\tthe textures the page makes itself, as the played check measured them (${PAGE_RECORD})\twith the menus shown ${mb(m.page[PAGE_STATES[0]].bytes)} MB (${m.page[PAGE_STATES[0]].window})\tin a ride ${mb(m.page[PAGE_STATES[1]].bytes)} MB (${m.page[PAGE_STATES[1]].window})`] : []),
+    `# peak\t${besideWords(m.keptBytes, m.peakWith, m.pageBytes)}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
   ];
   return out.join('\n') + '\n';
 }
@@ -345,6 +401,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const file = join(ROOT, LEDGER);
   const check = process.argv.includes('--check');
   const faults = [...m.faults];
+  if (m.page === null) faults.push(`${PAGE_RECORD} does not exist: the textures the page makes itself are not measured (node tests/doorways/picture-memory-check.mjs --write makes it)`);
   if (check) {
     if (!existsSync(file)) faults.push(`${LEDGER} does not exist`);
     else if (readFileSync(file, 'utf8') !== text) faults.push(`${LEDGER} is not current: make it again`);
@@ -352,7 +409,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const f of faults) console.log(`picture-ledger: FAIL  ${f}`);
   const of = (group) => m.groups.find((g) => g.group === group);
   const kept = m.keptBytes > 0 ? `, the kept bytes of the ${MENUS}' files ${mb(m.keptBytes)} MB` : '';
-  const beside = m.peakWith === null ? `the base alone${kept}` : `the base ${mb(of(BASE).bytes)} MB${kept} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
+  const own = m.pageBytes > 0 ? `, the page's own textures ${mb(m.pageBytes)} MB` : '';
+  const beside = m.peakWith === null ? `the base alone${kept}${own}` : `the base ${mb(of(BASE).bytes)} MB${kept}${own} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
   console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);

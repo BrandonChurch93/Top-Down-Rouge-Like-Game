@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE, CHANNELS, HOLDS, HOLD_FIELD, LEDGER, MENUS, PACK_FILE, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, HOLDS, HOLD_FIELD, LEDGER, MENUS, PACK_FILE, PAGE_RECORD, PAGE_STATES, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pageRow, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
 
 const root = resolve(__dirname, '..', '..');
 const plan = planLine();
@@ -104,7 +104,13 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     const lying = (file: string): number => readFileSync(resolve(root, SHIPS, file)).length;
     for (const r of m.rows) expect(r.kept, r.file).toBe(r.group === MENUS ? lying(r.file) : 0);
     expect(m.keptBytes).toBe(m.rows.filter((r) => r.group === MENUS).reduce((n, r) => n + lying(r.file), 0));
-    expect(m.peakBytes).toBe(bytesOf(BASE) + m.keptBytes + Math.max(bytesOf(MENUS), ...codes.map(bytesOf)));
+    // The page's own textures (the lead's ruling of Dec 4, 2026, 12:37 PM MT): the record the played check wrote
+    // stands in the tree, and the peak counts beside the menus what the page makes with the menus shown and
+    // beside a land what it makes in a ride.
+    expect(m.page, `${PAGE_RECORD} stands (node tests/doorways/picture-memory-check.mjs --write makes it)`).not.toBeNull();
+    expect(m.page).toEqual(pageRow(JSON.parse(readFileSync(resolve(root, PAGE_RECORD), 'utf8'))));
+    const [shown, ride] = PAGE_STATES.map((state) => m.page![state as 'shown' | 'ride'].bytes) as [number, number];
+    expect(m.peakBytes).toBe(bytesOf(BASE) + m.keptBytes + Math.max(bytesOf(MENUS) + shown, ...codes.map((code) => bytesOf(code) + ride)));
 
     // The sums: the menus and a land are never held together, so the heavier of them stands beside the base.
     const [first, second] = codes as [string, string];
@@ -140,6 +146,46 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     const keptOver = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room), row(first, 'a.png', third + 1)], plan, codes);
     expect(keptOver.faults.length, 'the kept bytes carry the peak to the danger line').toBe(1);
     expect(keptOver.faults[0]).toContain('kept bytes');
+  }, READ_MS);
+
+  it('M12.8: the textures the page makes itself stand in the peak, as the played check measured them: with the menus what it makes while they are shown, with a land what it makes in a ride', () => {
+    const [first, second] = codes as [string, string];
+    const row = (group: string, file: string, bytes: number, hold: string | null = null) => ({ group, file, width: 1, height: 1, bytes, hold });
+    const third = Math.floor(plan.dangerBytes / 3);
+    // The record: by window, the bytes of each state; the heaviest window of each state is the ledger's row.
+    const page = pageRow({ windows: { narrow: { shown: 3, ride: 2 }, broad: { shown: 1, ride: 4 } } });
+    expect(page.shown).toEqual({ window: 'narrow', bytes: 3 });
+    expect(page.ride).toEqual({ window: 'broad', bytes: 4 });
+    const rows = [row(BASE, 'kit.png', third, RUN), row(MENUS, 'road.png', third, MENUS), row(first, 'a.png', third + 1), row(second, 'b.png', third - 1)];
+    // Without a row the peak is as before; with it the land's side carries what a ride makes, not what the menus make.
+    expect(sum(rows, plan, codes).peakBytes).toBe(third + third + 1);
+    const withPage = sum(rows, plan, codes, page);
+    expect(withPage.faults).toEqual([]);
+    expect(withPage.peakWith).toBe(first);
+    expect(withPage.pageBytes).toBe(4);
+    expect(withPage.peakBytes).toBe(third + third + 1 + 4);
+    // What the page makes can turn the heavier side: the menus, lighter by a byte, stand at the peak by their words.
+    const wordy = sum(rows, plan, codes, pageRow({ windows: { narrow: { shown: 9, ride: 2 } } }));
+    expect(wordy.peakWith).toBe(MENUS);
+    expect(wordy.pageBytes).toBe(9);
+    expect(wordy.peakBytes).toBe(third + third + 9);
+    expect(ledgerText(withPage)).toContain(`# page\tthe textures the page makes itself, as the played check measured them (${PAGE_RECORD})\twith the menus shown 0.0 MB (narrow)\tin a ride 0.0 MB (broad)`);
+    expect(ledgerText(withPage)).toContain(`# peak\tthe base, the page's own textures and ${first}\t`);
+    expect(ledgerText(sum(rows, plan, codes)), 'no row, no line of it').not.toContain('\n# page\t');
+    // The red control: the same rows stand under the line without the page's row and at it with it.
+    const room = plan.dangerBytes - (third + third + 1);
+    expect(sum(rows, plan, codes, pageRow({ windows: { narrow: { shown: 0, ride: room - 1 } } })).faults).toEqual([]);
+    const over = sum(rows, plan, codes, pageRow({ windows: { narrow: { shown: 0, ride: room } } }));
+    expect(over.faults.length, 'the page\'s own textures carry the peak to the danger line').toBe(1);
+    expect(over.faults[0]).toContain('the page\'s own textures');
+    // A record that names no window, or a window without the bytes of a state, is refused aloud.
+    expect(() => pageRow({ windows: {} })).toThrow('window');
+    expect(() => pageRow({})).toThrow('window');
+    expect(() => pageRow({ windows: { narrow: { shown: 1 } } })).toThrow('ride');
+    expect(() => pageRow({ windows: { narrow: { shown: -1, ride: 1 } } })).toThrow('shown');
+    // A tree made for a test reads no record of the real tree.
+    const dir = shipped({ 'ui/kit/bar.png': [4, 4] }, {});
+    try { expect(measure({ dir, plan, codes }).page).toBeNull(); } finally { rmSync(dir, { recursive: true, force: true }); }
   }, READ_MS);
 
   it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {

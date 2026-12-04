@@ -1,4 +1,7 @@
-// node tests/doorways/picture-memory-check.mjs
+// node tests/doorways/picture-memory-check.mjs            the check
+// node tests/doorways/picture-memory-check.mjs --write    the same, and writes what the page makes itself into
+//                                                         pipeline/PICTURE-MEMORY.page.json (then make the
+//                                                         ledger again: node src/app/doorways/picture-memory.mjs)
 // The measured half of game-plan/STORES.md section 4, the eighth line ("Sprite sheets are ... px a side at
 // most, loaded per land and released. A written ledger of picture memory, with a danger line at about ... MB.
 // ... Proved by: the ledger file, and the peak shown on the measurement's results screen."). The written half
@@ -29,14 +32,19 @@
 // either page of a window; and the textures the page makes itself (the words; tests/doorways/page-made.mjs
 // tells them from the files' pictures) are no more bytes in the ride begun after the screens were shown than
 // in the first page's ride from the Title.
+// The ledger's row of those textures (the same ruling: they "belong under the 300 MB line, as a row of the
+// ledger measured by the played check"): of each window, the most bytes the page holds beyond the files'
+// pictures while the menus stand (the screens shown, before the ride and after it) and in the ride begun after
+// them. With --write they are written into the record the ledger reads; without it, a window that makes more
+// than the record says is red: the ledger's row is then too low and the record is to be written again.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, measure, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
-import { madeByThePage } from './page-made.mjs';
+import { BASE, LEDGER, MENUS, PAGE_RECORD, TALLY_SCRIPT, mb, measure, pageRecordText, pictureFiles, planLine, readPageRow } from '../../src/app/doorways/picture-memory.mjs';
+import { madeByThePage, overTheRow } from './page-made.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -49,6 +57,9 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'obje
 // A second of the run for each stop; the rate is the plan's, read by its name.
 const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
 const measures = [];
+// What the page makes itself, a window a row: the bytes while the menus stand and in the ride after them.
+const made = [];
+const WRITE = process.argv.includes('--write');
 // The check's own patience (no number of the game). The kit releases and loads in its own time (src/ui/paint.ts,
 // `Kit.hold`: a promise, and the page gives no word of its end), so each wait of this check is a condition,
 // the very count its line asks, asked again after a rest until it holds. No count of rests ends a wait. A
@@ -217,10 +228,29 @@ try {
         const fromTitle = madeByThePage(m.run, rows);
         const after = madeByThePage(w.run, rows);
         say(after.bytes <= fromTitle.bytes, `${name}: the textures the page makes itself are no more in a ride after the screens were shown than in a ride from the Title (${mb(after.bytes)} MB in ${after.textures} textures after; ${mb(fromTitle.bytes)} MB in ${fromTitle.textures} from the Title)`);
+        // The ledger's row: the most the page makes itself while the menus stand, and in the ride after them.
+        const most = (...snaps) => Math.max(...snaps.map((snap) => madeByThePage(snap, rows).bytes));
+        made.push({ window: name, shown: most(w.first, w.stand, w.again), ride: most(w.atOnce, w.run) });
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
       }
     }
     await context.close();
+  }
+  // The ledger's row of the page's own textures: written, or held to the page.
+  if (menusOwn.length > 0) {
+    const all = made.length === windows.length;
+    if (WRITE) {
+      if (all) writeFileSync(at(PAGE_RECORD), pageRecordText(Object.fromEntries(made.map((m) => [m.window, { shown: m.shown, ride: m.ride }]))));
+      say(all, `${PAGE_RECORD} is written from the ${made.length} of ${windows.length} windows measured (${made.map((m) => `${m.window}: ${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride`).join('; ')})${all ? '; make the ledger again (node src/app/doorways/picture-memory.mjs)' : ': not written, a window was not measured'}`);
+    } else {
+      const record = readPageRow();
+      for (const m of made) {
+        const over = overTheRow([m], record);
+        const says = record?.windows?.[m.window];
+        say(over.length === 0, `${m.window}: the page makes no more of its own textures than the ledger's row says (${mb(m.shown)} MB with the menus shown, ${mb(m.ride)} MB in a ride; ${says ? `${PAGE_RECORD}: ${mb(says.shown)} and ${mb(says.ride)} MB` : `${PAGE_RECORD} holds no row of this window: write it with --write`})`);
+      }
+      say(all, `the page's own textures were measured in ${made.length} of the ${windows.length} windows`);
+    }
   }
   mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });
   writeFileSync(at('out', 'work', 'picture-memory', 'peak.json'), JSON.stringify({ plan, measures }, null, 2) + '\n');
