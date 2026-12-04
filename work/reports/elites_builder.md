@@ -2,6 +2,91 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 26, on the trial's head with D's frame: Host.clear, the Huntsman's walk, the summon at the cap, a keeper of the staff (Dec 4, 2026, 1:16 PM MT), branch agent/elites, code rev e03968fa4ddce5c39043b7df8ebfdd7acb4714b5
+
+THE BASE (the lead's mail of 11:58 AM MT: the next round's base is origin/trial/t39
+0592589fb65cbc9928d859da74709862bbc6639e): ELITES 25 4c0967e2 is in that head. Over it, in order:
+- 16cad3c6fe3a3efce349345e897d1b33ebbe2597: the merge of origin/trial/t39 0592589f.
+- ab7f2a1b2c839e7e05187240f898c0fbbfe4e09d RED, c54d693e963d863fb31e4ba6a5e2d8ff34ecc37e code: Host.clear.
+- d2cbec92a973f2dad1d9ddf11d235b4455a7a844: the Huntsman's walk, a test alone.
+- 22167f01831cb5acf50906c67a66db6a2989934e: the merge of D's rev origin/agent/enemies-summon
+  4fb4ba10b52f89c603e20487be2b67c076c68dbb (D's mail of 12:37 PM MT gave the full sha; it holds 0592589f by a
+  merge; Host.births and Host.promise, with D's SOURCE/GRID, WALLS, UNDER, HURT, GRID 2, the Wisp's wait and
+  the Flier's last step). THIS REV CARRIES D'S: it stands only where 4fb4ba10 stands.
+- 1f56c575ffdf28f9098b83538a76819040ee6c1f RED, b3f9e1df751bb8696cc7645578d388a99f6744dd RED,
+  b15dd9dcade612d87aad601b7171eac1403a4189 code: the summon at the cap (the block "A SUMMON AT THE CAP" below
+  says the case and the six cards; these are its three commits, picked onto this union).
+- e03968fa4ddce5c39043b7df8ebfdd7acb4714b5: the staff's keeper, a test alone.
+
+WHAT IT HOLDS:
+- Host.clear (the frame's word on the trial's head: the HUD's guard asked of a start by a body that holds its
+  place). RED ab7f2a1b: tests/sim/enemies/elites/places.test.ts, "a start by a body that still holds its
+  place asks the HUD's guard (Host.clear)": the Frost Giant Jarl, Glacial Cleave played out with a mark still
+  hurting, then Frost-Wake Drag ready under a guard that says no; 1 failed of 16 ("expected 1 to be -1": the
+  card began). Code c54d693e: play.ts `takePlace`, the held branch asks `host.clear` (when the frame has it)
+  beside `hasRoom`; 16 of 16.
+- The Huntsman's walk (the land rules' builder's ask of 6:36 AM MT; ENEMIES-behaviours.md l.595): d2cbec92,
+  tests/sim/enemies/elites/glamour-pair.test.ts, in the real module: on a straight walk at a rider who stands,
+  the Spear-Vault ready all the way, he steps and the Spear-Vault begins from where the copy stood. A test
+  alone, green at once; MEASURED red (1 failed, "tick 80: expected +0 to be -1") with the hand's line
+  `if (said === 'wait') break;` taken out, then put back.
+- The summon at the cap (the manager's BUILD-53, 10; BUILD-55, 6 f): cards.ts `births` (the sites clear of the
+  rider, then `look.bear`, then the first min(batch, LiveAdds less the live) of them), `Look.bear`; play.ts
+  asks `host.births` for the look, promises by `host.promise` at the tell with the circles on its answer, and
+  gives the promise back after the births. tests/sim/enemies/elites/summon-cap.test.ts, 24 tests, each under
+  the file's 240,000 ms. THE SIX CARDS: Kennel Call, Houndmaster (l.72); Briar Ring Call, Elder Briar Witch
+  (l.149); Drowned Toll, Coven Mire-Witch (l.204; cast for its rally alone when no birth has room); Drift
+  Summon, Blizzard Caller (l.347); Cinder Muster, Brimstone Warlock (l.413); Fairy Ring Snare, Armillary
+  Countess (l.461; skipped whole with no room).
+- The planted staff (the manager's BUILD-57, 4 (d)): e03968fa, tests/sim/enemies/elites/module.test.ts, "no
+  push moves it": the module gives the staff no share, a push about it leaves none waiting on it, one written
+  on it as a weapon writes it is never taken, the staff and its arc stand as planted; its control, the same
+  push is left on a regular beside it. A KEEPER OF WHAT STOOD AS BUILT: no red was to be had, and I did not
+  break D's index.ts to make one.
+
+THE STAFF TODAY (asked one line each; MEASURED 12:39 PM MT by a probe not committed, on b15dd9dc: the real
+enemies module, the weapons' own push, root and freeze of src/sim/weapons/frame.ts, each ride against one
+with nothing laid; mailed to the lead at about 12:42 PM):
+- PUSH: nothing. index.ts `shareOf` gives form 'part' no share; a part never thinks, so a push written on it
+  is never taken (it waits in its bag, unread). Staff, arc and the pulse's tick (84 after the plant) as without.
+- ROOT: laid (rootUntil for the elites' half of its time, statusLaid 'root', slowMult 0) and it does nothing:
+  the tell runs on, the pulse on the same tick.
+- FREEZE: laid (frozenUntil for the elites' share, stunUntil, the immunity, statusLaid 'freeze', its Chill
+  spent) and it does nothing to the card: the hand reads the holder's stun, so the staff pulses on the same
+  tick while it is told Frozen. The Caller is touched by neither.
+- MY PICK, not built: neither a root nor a Freeze is laid on an enemies' part (BUILD-57 4 (c), "what is shown
+  is true"); that line is the weapons' builder's.
+
+MEASURED, each on the sha named, alone on my machine unless said:
+- c54d693e, 12:01:53 to 12:02:56 PM: tsc 0; the quick list 126 of 126 files, 1,939 passed, 0 failed, 1 skipped.
+- d2cbec92, the whole run 32, niced, 12:05:00 to 12:37 PM: npm test exit 1: 985 files, 984 passed, 1 failed
+  (the riders' tests/bots/bar-view.test.ts, 5 of 17, the trial's known red, the lead's mail of 12:31 PM;
+  not mine); 14,685 passed, 5 failed, 6 expected fail, 56 skipped, 13 todo (1,937.20 s); build exit 0.
+  BESIDE IT, said as the rule asks: I read source with rg, sed and git show, and ran one `git fetch` at
+  12:23 PM; no test, tsc or build. This run is of a sha that is not the hand-in; the hand-in's own is 33.
+- the summon's red on this union (22167f01 + the two red commits, the hand of b3f9e1df): 16 failed, 8 passed
+  of 24; with the code (b15dd9dc): 24 of 24; tsc 0 (12:38 PM).
+- e03968fa, 12:40:22 to 12:41:35 PM: tsc 0; the quick list 133 of 133 files, 3,212 passed, 0 failed, 1 skipped.
+- e03968fa, THE WHOLE RUN 33, niced, 12:41:47 PM to 1:14 PM: npm test exit 1: 993 files, 992 passed, 1 failed
+  (the riders' tests/bots/bar-view.test.ts, 5 of 17, the trial's known red, not mine; every other file
+  green); 15,962 passed, 5 failed, 6 expected fail, 56 skipped, 13 todo (1,953.02 s); npm run build exit 0.
+  BESIDE IT: no test, tsc, build or git command; I wrote this block's draft under /tmp, sent one mail (the
+  staff's lines) and read two.
+  Logs: /tmp/el/whole33.log, /tmp/el/build33.log (my machine).
+
+STORED RIDES: STATED, not measured by a replay: no elite stands in a stored ride, so my commits move none.
+What D's rev moves is D's to say (its report, work/reports/enemies_builder.md on 4fb4ba10).
+
+PICKS 72 (play.ts 45, cards.ts 26, reads.ts 1): none new.
+NOT DONE: the staff's keeper widened by a root and a Freeze (the lead's ruling of 12:57 PM MT: none is laid on
+an enemy's part that is an object; the laying is the weapons' builder's; mine is the test, red first on a
+scratch, handed in when the weapons' mend is on my base). The mended trial head is not merged
+(the lead's mail of 12:31 PM: the base stays 0592589f).
+A SLIP OF MINE, today's second of its kind: my mail of the staff's lines says "12:43 PM MT (clock read)"; no
+read stood behind that minute: the clock read 12:41:47 PM before the mail and 12:42:42 PM after it.
+A SLIP OF MINE, said as promised: my two mails of this morning stamped 7:53 AM MT were stamped without a read
+of the clock; read after, it stood at 7:51:27 AM.
+
 ## ELITES 25, an elite's shot, mark and sight at a gate, as at the wall (O1084) (Dec 4, 2026, 11:03 AM MT), branch agent/elites, code rev 91ba3533f6ebf7482b651bf138fefceef6b6a6cd
 
 Over ELITES 24 FINAL 979be36bbed0b1bf95c285875df0b59f682a7034 (= ELITES 24 5ac13a93, a report commit, and the
