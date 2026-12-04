@@ -2,6 +2,54 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 6:45 PM MT: B WALLS CLIP e3bda5e9 (holds the contract's 90b093df, main fc03d98d, B BOX SWEPT): step 10 and the way out read `Hazard.clip`; the stand-in of waveDamageMult is deleted
+
+THIS BRANCH NOW HOLDS THE CONTRACT'S e7256452 (merge 95021128, on the lead's YES of 6:12 PM MT) AND ITS 90b093df, the sector's form (merge 7ae98199; the contract's branch tip read at 6:20 PM MT, by the same mail's "the reader takes a sector too ... the contract's agent gives the key that form"). The lead's condition stands and I read it of both: f38fff66 stays the sha for t36, and no rev of this branch is listed before the contract's own rev with those commits is on main or ahead of it in the same list. src/data/MANIFEST.json is not moved by me.
+
+The order (the lead's mail of 5:31 PM MT): "step 10 and the way-out read it by the contract's firstHit with radius 0 from the shape's centre to the rider's ground pivot against solids of class 'wall' alone; red tests first (a rider behind a wall inside a clipped disk: not hurt, no danger to the way out; behind a pillar: hurt; no key: as before)." The plan lines are the elites' (game-plan/ENEMIES-elites.md l.20, l.188, l.390, l.479); the reading of the line (from the shape's centre) is the lead's PICK, held in the contract's `clipCentre`, not in the rider.
+
+WHAT IT HOLDS:
+- Step 10 (src/sim/rider/index.ts, one line): a live hazard that touches him and carries the key does not hurt where the contract's `clippedAt(state, h, r.pos.x, r.pos.y)` holds. The hazard is passed over whole: not spent, no event, no clock of his run. The sweep asks the touch first (his whole way of the tick), the clip second, at the place he stands now.
+- The way out (src/sim/rider/way-out.ts): a hazard that hurts and carries the key is gathered with `cut: h`; the walls are read once (`clipWalls(state)`, only where some gathered hazard carries the key). `cutAt(g, s, x, y)` = the contract's `clipCuts(walls, hazard, x, y)`. It is asked in `stays` (the place he would stand), in `rides` (each place of a travel) and in `diskAt` (a shape cut at the pivot of a disk does not close it). `lost` fells no bearing by a shape with `cut`, and such a shape sets no floor of the soonest disk: the two are prunings that take a shape for whole, and a wall may shorten it.
+- The rider names no centre and no wall of his own. A SECTOR (the manager's BUILD-36A, 6:07 PM MT: the Bell-Arc cut from the planted staff, the sector's own origin) is cut by the contract's `clipCentre` of 90b093df; no line of the rider moved for it, the tests alone are new. `clipCentre` is null for a capsule and a box, and the key on one cuts nothing (the contract's guard `clipStrays` says so; the test asks the guard, not a list of its own).
+- The stand-in `waveDamageMult` of src/sim/rider/index.ts is deleted (the lead's rulings of 5:05 PM and 5:46 PM MT); `classDamage` calls the contract's (src/sim/contract/data.ts). The PICK on "wave enemies" (BALANCE.md l.258) stays with classDamage. tests/sim/rider/wave-land.test.ts asks what it asked and imports the function from the contract.
+- No new PICK. Counts as before: rider/index.ts 37, way-out.ts 9, geometry.ts 3.
+
+THE TESTS (tests/sim/rider/walls-clip.test.ts, 16; sizes made of `rider_body_radius_L`, `rider_hurt_radius_L`, `way_out_clear_L` and whole steps). Red first, MEASURED before the code: 3 red by the rule (behind a wall not hurt; no danger to the way out; the ride into the shadow), the "as before" ones green.
+- Step 10 (5): behind a wall in a clipped disk or on a clipped ring, not hurt; no key, hurt; behind a pillar or a solid of any class that is no wall, hurt; a wall out of the line, or no wall, hurt; the key on a shape the contract names no centre for, hurt as with no key.
+- A sector (3; a wedge half the plane wide, with and without an inner radius, so that the wall stands in the wedge or in its hole nearer the origin): step 10 behind a wall, not hurt, and the wall gone it lands; with no key, behind a pillar or any solid that is no wall, behind a wall out of the line, behind nothing, hurt; the way out behind a wall, no danger, and with no key, a pillar, a wall aside or nothing, no way out. Red first, MEASURED on 0b8016d3 (this branch before the contract's sector form): 2 of the 3 red, the "hurt" one green.
+- The way out (8): behind a wall in a clipped disk he cannot ride out of, no danger; no key, no way out; a pillar, a wall out of the line, nothing, no way out; a laid shape counts whole; he stands and then rides behind the wall while the disk hurts; the same with no key, a pillar, the wall aside, no way out; beside the wall's shadow his way out is a ride into it; the same with no key or a pillar, no way out.
+
+The red controls, MEASURED (one change each, the file run, the sources put back and compared equal):
+| Control | Red of 16 |
+|---|---|
+| 1. step 10 does not read the key | 3 |
+| 2. `stays` does not read it | 1 |
+| 3. `rides` does not read it | 1 |
+| 4. `diskAt` does not read it | 4 |
+| 5. `lost` fells bearings by a clipped shape | 1 |
+| 6. a clipped shape sets the floor of the soonest disk | 2 |
+| 7. the walls are every solid, not the walls alone | 4 |
+| 8. the cut is asked from his own place, not the place asked | 1 |
+(On the 13 tests before the sector's: 1, 1, 1, 3, 1, 2, 3, 1.)
+And of the wave's factor after the move (tests/sim/rider/wave-land.test.ts, 8): the factor not put on, 3 red; put on a boss's too, 2 red.
+
+MEASURED:
+- Focused set on 0b8016d3, before the sector's merge (`npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/data/addenda-settings.test.ts`): 85 files passed; 1,281 passed, 30 skipped.
+- `npx tsc --noEmit`: clean.
+- tests/sim/rider/walls-clip.test.ts and tests/sim/contract/clip.test.ts on e3bda5e9: 2 files, 32 passed.
+- Whole run on e3bda5e9, 6:25 PM to 6:45 PM MT, `nice -n 15 npm test`: exit 0; 718 files passed; 10,928 passed, 0 failed, 1 expected fail, 48 skipped, 13 todo; 1,142 s. `nice -n 15 npm run build`: exit 0.
+
+STATED (read, not run):
+- A laid shape (the contract's `LaidShape`, what a hand asks of the way out before it lays) carries no key: it counts whole, behind a wall too. It errs toward danger (a hand holds a strike a wall would have cut). QUESTION with my pick: leave it whole until an owner needs it; to change, the contract adds `clip?` to `LaidShape` and the rider reads it by the same `cutAt`.
+- The disk's own middle is not asked apart from the pivot: the order's letter is "to the rider's ground pivot", and a disk is his pivot at a place.
+- The slow patches (src/sim/rider/words.ts, `slowShare`) and `diskCounts` do not read the key: the key is on what hurts; a slow of a clipped shape still slows through a wall. No plan line asks otherwise that I found.
+- Still not done, named in B BOX SWEPT: the way out's first travel does not ask the place he stands on (way-out.ts, `for (let j = first ? 1 : 0; ...`); the lead takes it to the manager as a finding.
+
+NOT DONE:
+- No ride (npm run bots) asked for, none run.
+- A whole run begun on 0b8016d3 at 6:18 PM MT was stopped at 6:20 PM MT, when the contract's sector form was read on its branch: no count of it.
+
 ## Dec 3, 2026, 6:08 PM MT: B BOX SWEPT 69356bb3 (holds main fc03d98d and B WAVE LAND): a box's hit is swept; shapeAway reads 0 in a turned box
 
 The order (the lead's mail of 5:27 PM MT, on the contract's table of box readers): "RIDER: a box's hit is read where the rider stands now, not swept as a capsule's is: mend it to swept; and shapeAway.d inside a turned box reads up to 1.99e-15 L, not 0: make inside read 0 or less." The ruling on my question (5:46 PM MT): "YES, your pick. Swept = his whole way of the tick against the standing box, exact, so one who stood in it and rode out within the tick is hit, as a capsule lane reads today: one rule for every shape ... Red first, with a control for the box that is turned."
