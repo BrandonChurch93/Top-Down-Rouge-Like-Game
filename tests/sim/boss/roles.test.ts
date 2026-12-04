@@ -320,11 +320,11 @@ describe('the two ends of a Runner (ENEMIES-bosses.md l.543, l.544; BALANCE.md l
   });
 });
 
-describe('a box is no mark of a role (contract 3, H1 and 3B: AnyShape; role.ts, ownShape)', () => {
+describe('a box is a mark a role reads back as it is (contract 3, H1 and 3B: AnyShape; BUILD-36, the box readers; role.ts, ownShape)', () => {
   // Every length here is the test's own choice, no number of the game.
   const box: AnyShape = { kind: 'box', x: 3, y: -2, hx: 0, hy: 4, w: 1 };
 
-  it('a role reads back its own shapes as they are, and a box as none', () => {
+  it('a role reads back its own shapes as they are, a box among them', () => {
     const own: Shape[] = [
       { kind: 'circle', x: 1, y: 2, r: 3 },
       { kind: 'ring', x: 1, y: 2, rInner: 3, rOuter: 4 },
@@ -332,7 +332,7 @@ describe('a box is no mark of a role (contract 3, H1 and 3B: AnyShape; role.ts, 
       { kind: 'capsule', x0: 0, y0: 0, x1: 4, y1: 0, r: 1 },
     ];
     for (const shape of own) expect(ownShape(shape)).toBe(shape);
-    expect(ownShape(box)).toBeNull();
+    expect(ownShape(box)).toBe(box);
   });
 
   it('the tests\' own reading of a shape takes a box: its middle, its half length along and its half width across', () => {

@@ -225,7 +225,8 @@ export function onScreen(state: State, e: Enemy): boolean {
  * The field clearing (ENEMIES-bosses.md l.63 to l.72; ruling O14): every ordinary body leaves without a kill.
  * One on screen leaves its gems and its coin where it stood ('clearedOnScreen'); one off screen leaves nothing
  * ('silent'). The elites are not its to take: they withdrew through the director on the warning's first tick
- * (the module's warning; LR4), and one that is on the field at the clearing is left where it is.
+ * (the module's warning; LR4), and one that is on the field at the clearing is left where it is. Then every
+ * shot and every mark of the enemies that can hurt is spent (l.72).
  */
 function clearField(state: State, ctx: Ctx): void {
   let left = 0;
@@ -240,6 +241,17 @@ function clearField(state: State, ctx: Ctx): void {
     if (seen) left += 1;
     removed += 1;
   }
+  // The enemies' shots and harmful marks go with them (l.72: "Enemy shots and harmful ground marks still on
+  // screen vanish, and marks not yet released are dropped"). A body that leaves takes its own marks with it
+  // (the enemies' module); what was laid to outlive its maker (a land rule's patch, a loosed glob and its
+  // pool, a live blast) and the marks of bodies that died before the clearing are spent here. A hazard that
+  // can hurt is one with no `effect` (the contract's H4, H5 and 3B): a rule's rest, a patch that slows and a
+  // wall to be hurt nobody and stay. The boss's own are not the field's (owner 'boss').
+  // PICK (l.72 says "still on screen" and names no fate for a shot or a harmful mark off the screen at the
+  // clearing): those vanish too, since the ring locks boss_warning_s after the warning's start wherever the
+  // knight then is, and a patch he rode to in that time would hurt him in a field said to be clear. To
+  // undo: keep one whose shape lies wholly outside the view.
+  for (const h of state.hazards) if (h.owner === 'enemies' && h.phase !== 'spent' && h.effect === undefined) h.phase = 'spent';
   // PICK (src/sim/contract/events.ts l.36 names the two counts and does not say what they hold): `left` is the
   // count of bodies that left their gems and coins (on screen), `removed` every body taken off the field.
   ctx.emit({ type: 'fieldCleared', left, removed });
@@ -3139,8 +3151,10 @@ function play(state: State, ctx: Ctx): void {
  * l.107 lets a blow cut her in the breath too): the card's strike is said where the breath ran through, on
  * the first tick of the beat's recovery, the tick its helpers are called, never at the breath's first tick.
  * To undo: say 'strike' for the beat's part `strike` below.
- * The card is found by the kit's own name of the attack the joint named (the role's kit holds each attack
- * under the loop's word for it); a joint that names no attack of the kit (`rest`, `perch`) names no card.
+ * The card is the one the role says the joint's word belongs to (role.ts, `cardOf`); for a role that says
+ * none, it is found by the kit's own name of the attack the joint named (the role's kit holds each attack
+ * under the loop's word for it). A joint that names no attack and no part of one (`rest`, `perch`) names no
+ * card.
  */
 function stoodFor(state: State, ctx: Ctx, fight: BossFight): Playing | null {
   const role = roleFor(state, ctx, fight);
@@ -3148,6 +3162,17 @@ function stoodFor(state: State, ctx: Ctx, fight: BossFight): Playing | null {
   const bag = fight.own[role.key] as unknown as (LoopOwn & { inter?: Interlude | null }) | undefined;
   const it = bag?.inter;
   if (!bag || !it || !it.instead || it.part === 'come' || it.part === 'stand') return null;
+  // The role's own word for the card of a word of its loop (role.ts, `cardOf`): an attack's word, and a word
+  // that names a PART of one card. The Skylord's joint at the Rookery Call's strike end is `recovery`
+  // (LA4-scorched-wastes.md l.124, l.128): a takeoff laid there stands in the place of the Call's recovery,
+  // and the Call's recovery is said with it (the data's sound trigger "Rookery Call|recovery").
+  const told = role.cardOf?.(it.next);
+  if (told !== undefined) {
+    const name = kitNameOf(told);
+    if (told === '' || name === '') return null;
+    return { state: it.part === 'recovery' ? 'recover' : 'tell', card: told, attack: name, until: bag.until, standIn: true };
+  }
+  // A role that says no card of its words: the kit's own name of the attack the joint named.
   const kit = role.kitOf(ctx.data, state.meta.level.land) as unknown as Record<string, { name?: unknown } | null | undefined>;
   const attack = Object.hasOwn(kit, it.next) ? kit[it.next]?.name : undefined;
   if (typeof attack !== 'string') return null;
