@@ -22,6 +22,15 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
 - NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
+## KIT 17's whole run on 98dc70b1: EXIT 1 by one worker ended, no test failed; that file alone passes (10:12 to 10:39 PM MT, Dec 3, 2026)
+
+In a thrown-away worktree of 98dc70b15a04083a0190088139a6e1e639813ed9 (it holds main 36e6bd11), after `npm run art`, `npm run kit` and the picture ledger, niced 15, 10:12:57 to 10:36:24 PM MT, beside the lead's trial t37 (running since 10:26:04 PM MT) and four pairs of stills of mine (10:13 to 10:16 PM MT, niced 19).
+
+- MEASURED: `npm test` EXIT 1. plan-values and tsc passed (vitest ran). Test Files 775 passed of 776, 0 failed; Tests 11,666 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo, of 11,754; 1316.69 s. The one error: "Worker exited unexpectedly with signal SIGTERM during started state while running test file tests/sim/integration/run-away.test.ts": its 27 tests were not run.
+- THAT FILE ALONE, the same worktree, niced 15, 10:36:45 to 10:38:55 PM MT: 1 file passed; 27 passed, 9 skipped, 0 failed; 128.20 s. Not a fault of the rev by this (no path of the kit is read by that file: UNKNOWN, not looked at; the kit's paths are not under src/sim). Both times: 1316.69 s whole with the worker ended, 128.20 s alone and green.
+- `npm run build` exit 0. The kit: 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes. picture-ledger PASS.
+- So NO WHOLE GREEN RUN of 98dc70b1 is claimed. By the lead's rule (5) of 10:28 PM MT the rev is merged with the landed main at the landing mail and run whole again; that run is the one to hand for t38.
+
 ## O864: the HUD's fills against the track's well, looked at on the landed main: CUT TO THE WELL in the four windows (10:13 to 10:18 PM MT, Dec 3, 2026)
 
 Owed by me since 8:10 PM MT ("to be looked at again in a still of the landed main"; the mapper's row O864). No code of the game or of the kit moved; a sheet and its script only, committed after the rev handed (98dc70b1), so it rides with the next.
