@@ -2986,23 +2986,38 @@ const GEM_STEPS = 1 << 12;
 
 /**
  * A gem's place on the ring's circle, or the first place straight toward the ring's middle where a gem may
- * lie (addendum 012, rule 10). Where one may lie is the field's to say: a place its `freePlace` gives back
- * as it is, for a thing of no radius, which is what the field asks of every thing it lays (the contract's
- * FieldModule). A field with no such call (a stub's) lets a gem lie anywhere.
- * PICK (kit/addenda/012-sizes-and-lengths.md, rule 10, names the way, "straight toward the ring's middle to
- * the first place where one may", and the contract's field has no call for the first free place along a
- * way: the field's own freePlaceAlong, src/sim/field/solids.ts, is not on the contract, and is asked of the
- * lead): the place walks toward the middle by as far as the field would move it. Out of one solid, or in
- * from one wall, that is how far the nearest free place lies, so the walk steps over none; where two of
- * them reach the place at once (no ground of the game by prop_min_gap_L, as the field's freePlace notes) it
- * may step over a free place narrower than the step. Where the field would move the place by no more than
- * a rounding the field's place is taken; a walk that comes to the middle, or that has not ended in
- * GEM_STEPS steps, takes the field's place too. To undo: the one call of the field, once the contract has it.
+ * lie (addendum 012, rule 10). Where one may lie is the field's to say, for a thing of no radius, which is
+ * what the field asks of every thing it lays (the contract's FieldModule). A field with neither call below
+ * (a stub's) lets a gem lie anywhere.
+ *
+ * THE SOLIDS are the field's own call (the lead's ruling of Dec 4, 2026, 5:33 AM MT, on O1061): the
+ * contract's `freePlaceAlong` (Contract 3B), "the first place from `pos` along the way (wx, wy), never back,
+ * where a circle of `radius` lies clear of every solid", asked with the unit way from the place to the
+ * ring's middle.
+ * PICK (kit/addenda/012-sizes-and-lengths.md, rule 10, names no place for a gem whose whole way to the
+ * middle holds no place where one may lie): the ring's middle, or where the field would put a thing laid
+ * there. The rule moves a gem toward the middle, never through it, so a place the call gives past the
+ * middle is not taken. To undo: the two lines that name the middle below.
+ *
+ * THE WALLS are the caller's ("It reads ... NO wall, a map's or a ring's: its caller holds the place to
+ * those"), and a field may have no such call: the place the field's `freePlace` would still move walks on
+ * toward the middle by as far as the field would move it, as before the call was on the contract. In from
+ * one wall that is how far the nearest free place lies, so the walk steps over none. Where the field would
+ * move the place by no more than a rounding the field's place is taken; a walk that comes to the middle, or
+ * that has not ended in GEM_STEPS steps, takes the field's place too.
  */
 function gemPlace(state: State, ctx: Ctx, middle: Vec, at: Vec): Vec {
+  const along = ctx.modules.field.freePlaceAlong;
   const free = ctx.modules.field.freePlace;
-  if (free === undefined) return at;
   let p = at;
+  if (along !== undefined) {
+    const whole = hypot(middle.x - at.x, middle.y - at.y);
+    if (whole > 0) {
+      const said = along(state, ctx, at, 0, (middle.x - at.x) / whole, (middle.y - at.y) / whole);
+      p = hypot(said.x - at.x, said.y - at.y) > whole ? { x: middle.x, y: middle.y } : said;
+    }
+  }
+  if (free === undefined) return p;
   for (let step = 0; ; step++) {
     const q = free(state, ctx, p, 0);
     const off = hypot(q.x - p.x, q.y - p.y);

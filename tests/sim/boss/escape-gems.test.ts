@@ -305,6 +305,35 @@ describe('a gem\'s place is asked of the field\'s freePlaceAlong where the field
     });
   }
 
+  it('a place the call gives past the ring\'s middle is not taken: the gem lies at the middle (toward the middle, never through it)', () => {
+    // A field whose call sends every second gem through the middle, as far beyond it as the gem lay before it.
+    let n = 0;
+    let ring: Escape['ring'] | null = null;
+    const e = escape(false, {
+      along: (_state, _ctx, pos) => {
+        n += 1;
+        return n % 2 === 0 && ring !== null ? { x: ring.x + (ring.x - pos.x), y: ring.y + (ring.y - pos.y) } : { x: pos.x, y: pos.y };
+      },
+      onRing: (r) => { ring = r; },
+    });
+    const { f, gems } = e;
+    const count = f.data.number('runner.escape_gem_count');
+    expect(gems.length).toBe(count);
+    expect(e.asked.length).toBe(count);
+    let through = 0;
+    for (let k = 0; k < count; k++) {
+      const a = e.asked[k]!;
+      if (dist(a.said, a.pos) < NEAR) {
+        expect(gems[k]!.pos, `gem ${k}: left where it was asked`).toEqual(a.said);
+        continue;
+      }
+      through += 1;
+      expect(gems[k]!.pos, `gem ${k}: the middle`).toEqual({ x: e.ring.x, y: e.ring.y });
+    }
+    expect(through).toBeGreaterThan(0);
+    expect(through).toBeLessThan(count);
+  });
+
   it('the walls are the caller\'s to hold: a place the call leaves, and that the field\'s freePlace would move, walks on toward the middle to one freePlace leaves', () => {
     // A field whose freePlaceAlong finds no solid in any way (it reads no wall), and whose freePlace holds
     // every place to one side of a line through the ring: a wall of the test's own, a quarter of the ring's
