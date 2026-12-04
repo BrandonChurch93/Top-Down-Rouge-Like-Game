@@ -149,7 +149,8 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   if (dist(e.pos, rider) < circle) {
     // "inside that circle move directly away in a free direction."
     // PICK (ENEMIES-behaviours.md l.410, "a free direction": the line names no other bearing and no rule
-    // for a blocked one): directly away first; where a solid or an ally's body stands in that step, sideways
+    // for a blocked one; it stands as a pick by the manager's mail BUILD-43, Dec 4, 2026, 3:27 AM MT, item
+    // 8): directly away first; where a solid or an ally's body stands in that step, sideways
     // by the body's own side, then by the other; with none of the three free it stands. A way is free when
     // the whole step is open (Host.way) and ends in no ally's body.
     const away = bearing(rider, e.pos, { x: -k.fx, y: -k.fy });
@@ -158,11 +159,12 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       && !allyAt(state, e, { x: e.pos.x + w.x * stride, y: e.pos.y + w.y * stride }));
     return dir ? go(state, ctx, e, host, dir, stride) : stand(state, e);
   }
-  // PICK (ENEMIES-behaviours.md l.410, "the nearest group of eligible regulars within 3.50 L": the line
-  // gives a group no count and no shape): the group is every regular of the kind a rally links within that
-  // length of the Banner, one or more; its middle is the mean of their places.
-  // PICK (ENEMIES-behaviours.md l.410 "eligible regulars" against l.414 "An eligible unbuffed ally": two
-  // words there): a regular a rally has linked is still of the group, so the Banner stays with its pack.
+  // "the nearest group of eligible regulars within 3.50 L" (l.410; the line gives a group no count and no
+  // shape): the group is every regular of the kind a rally links within that length of the Banner, one or
+  // more; its middle is the mean of their places. And "eligible regulars" (l.410) beside "An eligible
+  // unbuffed ally" (l.414), two words there: a regular a rally has linked is still of the group, so the
+  // Banner stays with its pack. Both readings stand as the card's own words by the manager's mail
+  // BUILD-43, Dec 4, 2026, 3:27 AM MT, item 8.
   const pack = state.enemies.filter((o) => o.id !== e.id && regular(o) && dist(o.pos, e.pos) <= num(heading, SEEK));
   if (pack.length === 0) {
     // "or follows the rider at Slow until a group forms. Stop outside the rider's 1.25 L circle".
@@ -180,9 +182,10 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   if (gap <= 0) return stand(state, e);
   const len = Math.min(stride, gap);
   const dir = bearing(e.pos, middle, { x: 0, y: 0 });
-  // PICK (ENEMIES-behaviours.md l.410, "Stop outside the rider's 1.25 L circle if allies block retreat":
-  // the line does not say what the Banner does there when no ally blocks): it takes no step that ends
-  // inside the circle, blocked or not, and stands where the next would.
+  // "Stop outside the rider's 1.25 L circle if allies block retreat" (l.410; the line does not say what
+  // the Banner does there when no ally blocks): it takes no step that ends inside the circle, blocked or
+  // not, and stands where the next would. So ruled: the manager's mail BUILD-43, Dec 4, 2026, 3:27 AM MT,
+  // item 8 (the card's own words).
   if (dist({ x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len }, rider) < circle) return stand(state, e);
   return go(state, ctx, e, host, dir, len);
 }
