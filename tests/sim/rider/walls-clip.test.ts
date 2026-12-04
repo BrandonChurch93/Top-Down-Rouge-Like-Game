@@ -66,6 +66,11 @@ function behind(shadow: Shadow, clip: HazardClip | undefined, phase: Hazard['pha
 const ring = (c: Vec): AnyShape => ({ kind: 'ring', x: c.x, y: c.y, rInner: FAR - CLEAR, rOuter: FAR + CLEAR });
 const sector = (c: Vec): AnyShape => ({ kind: 'sector', x: c.x, y: c.y, rInner: 0, rOuter: FAR + CLEAR, dir: Math.atan2(0, 1), halfAngle: Math.PI / (TWO + TWO) });
 const lane = (c: Vec): AnyShape => ({ kind: 'capsule', x0: c.x, y0: c.y, x1: c.x + FAR, y1: c.y, r: BODY });
+/**
+ * A wedge that opens toward him from the centre, half the plane wide and too long to ride out of; with an
+ * inner radius, the wall of `behind` stands in its hole, nearer the origin than the wedge begins.
+ */
+const wedge = (hole: boolean) => (c: Vec, f: Fixture): AnyShape => ({ kind: 'sector', x: c.x, y: c.y, rInner: hole ? FAR - CLEAR : 0, rOuter: FAR + longOf(f), dir: Math.atan2(0, 1), halfAngle: Math.PI / TWO });
 
 describe('step 10 reads the walls\' clip', () => {
   it('behind a wall, inside a clipped disk or on a clipped ring, he is not hurt', () => {
@@ -91,8 +96,8 @@ describe('step 10 reads the walls\' clip', () => {
     expect(hitsOf(behind('none', 'walls', 'live').f)).toBe(1);
   });
   it('the key on a shape the contract names no centre for (its guard clipStrays says which) cuts nothing: he is hurt as with no key', () => {
-    // The contract's one reading says which shapes have a centre (a circle and a ring on Dec 3, 2026,
-    // 6:00 PM MT; a sector is to follow, the lead's mail of 6:12 PM MT): the rider asks it and adds none.
+    // The contract's one reading says which shapes have a centre (a circle and a ring at e7256452, a sector
+    // too from 90b093df; a capsule and a box none): the rider asks it and adds none.
     let strays = 0;
     for (const shapeOf of [sector, lane]) {
       const { f, h } = behind('wall', 'walls', 'live', shapeOf);
@@ -100,6 +105,43 @@ describe('step 10 reads the walls\' clip', () => {
       if (clipStrays(h)) strays += 1;
     }
     expect(strays).toBeGreaterThan(0);
+  });
+});
+
+// The manager's BUILD-36A of Dec 3, 2026, 6:07 PM MT, by the lead's mail of 6:12 PM MT: "the Chime Caller's
+// Bell-Arc (ENEMIES-elites.md l.538 to l.543) is cut at a wall FROM THE PLANTED STAFF's place (l.541), one
+// point for the whole tell and the pulse (l.542); the veteran's second pulse, the 120-degree wedge (l.536),
+// from the same staff: so the reader takes a sector too, cut from the sector's own origin".
+describe('a clipped sector is cut from the sector\'s own origin', () => {
+  it('step 10: behind a wall he is not hurt, be the wall in the wedge or in its hole nearer the origin; the wall gone, it lands', () => {
+    for (const hole of [false, true]) {
+      const { f, h } = behind('wall', 'walls', 'live', wedge(hole));
+      expect(clipStrays(h), String(hole)).toBe(false);
+      expect(hitsOf(f), String(hole)).toBe(0);
+      expect(h.phase).toBe('live');
+      f.state.field.solids = [];
+      expect(hitsOf(f), String(hole)).toBe(1);
+    }
+  });
+  it('step 10: with no key, behind a pillar or any solid that is no wall, behind a wall out of the line, behind nothing: he is hurt', () => {
+    for (const hole of [false, true]) {
+      expect(hitsOf(behind('wall', undefined, 'live', wedge(hole)).f)).toBe(1);
+      for (const shadow of [...OTHERS, 'aside', 'none'] as Shadow[]) expect(hitsOf(behind(shadow, 'walls', 'live', wedge(hole)).f), shadow).toBe(1);
+    }
+  });
+  it('the way out: behind a wall the clipped wedge is no danger, he need not move; with no key or a pillar there is no way out', () => {
+    for (const hole of [false, true]) {
+      const { f, o } = behind('wall', 'walls', 'tell', wedge(hole));
+      const before = hashState(f.state);
+      expect(wayOut(f.state, f.ctx, []), String(hole)).toEqual({ place: o, at: now(f), still: true });
+      expect(hashState(f.state)).toBe(before);
+      const bare = behind('wall', undefined, 'tell', wedge(hole)).f;
+      expect(wayOut(bare.state, bare.ctx, []), String(hole)).toBeNull();
+      for (const shadow of ['pillar', 'aside', 'none'] as Shadow[]) {
+        const g = behind(shadow, 'walls', 'tell', wedge(hole)).f;
+        expect(wayOut(g.state, g.ctx, []), shadow).toBeNull();
+      }
+    }
   });
 });
 
