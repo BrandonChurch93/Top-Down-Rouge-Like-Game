@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE PACKS' ROUND ON THIS ROUND'S TRIAL (trial/t41 19c2c122): A RIDE TOLD WITH NO LIST, THE KIT'S ONE WORD, THE WALK (Dec 4, 2026, 3:33 PM MT)
+## THE PACKS' ROUND ON THIS ROUND'S TRIAL (trial/t41 19c2c122): A RIDE TOLD WITH NO LIST, THE KIT'S ONE WORD, THE WALK (Dec 4, 2026, 3:29 PM MT; the whole run added 4:07 PM MT)
 
 THE BASE (the lead, 2:39 and 2:56 PM MT): a hand-in for the round after holds trial/t41
 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (so main a5415529), with a whole run alone on that union.
@@ -53,6 +53,23 @@ MEASURED on the union (my machine, niced)
   On 8d107826a one more test is red, tests/world/kit/ui_kit.test.ts (1): the committed pack is not what the
   kit's sources give now; the sheets' builder's pack cures it. That is why the hand-in is 6dbf9be98's line
   without the kit's sha, on the branch agent/screens-3-packs-alone.
+
+THE WHOLE RUN on a6aba93b1 (6dbf9be98 + this report; it holds trial/t41 19c2c122 by the merge 5b67e8cb4),
+`nice -n 15 npm test`, ALONE (beside it only the wait, two reads of the clock and of the log's count),
+3:29:19 to 4:06:13 PM MT: exit 1; 1,052 files, 1,051 passed, 1 failed; 16,596 passed, 12 failed, 6 expected
+fail, 77 skipped, 15 todo. THE ONE RED FILE is mine, tests/ui/paint-hold-ride.test.ts, 12 of 18: the walk of
+a ride, every miss `floor.iron` on a ride's own screen (3 above); it goes green with the kit's builder's row
+(05b93ef47, in its 6132407b8) once the sheets' builder has packed it (MEASURED 18 of 18 by `DK_KIT_REGISTER`).
+No time-limit red. After it, on the same tree: build 0 (3,655 files, 115,457,615 B), hostcheck PASS.
+PICKS: 2, both in src/ui/paint.ts: `IDLE_WORDS_BYTES` (8,000,000; game-plan/STORES.md l.175) and a ride told
+with no list (at `Kit.hold`, with `Kit.ask`'s; game-plan/STORES.md l.175, pipeline/art/PACK.md "The single
+pictures").
+NOT DONE: the app's calls (`over` awaited before Defeat, Victory, Mount won, Settings and the rest of
+`over_screens`; the ride's list): the screens' builder's, after its R118 and R119 by the lead's order. The
+kit's pack with floor.iron as `run`: the sheets' builder's, on the kit's builder's one sha. `asked` on the
+items' pack: the sheets' builder's. The lines L3 and L4: the packs' builder's. AN ASK TAKEN: the screens'
+builder writes the painter's side of a layout's `rotate` (`turn`) in its R118 rev, in src/ui/paint.ts beside
+`mirrored()`, with my yes of 3:18 PM MT.
 
 ## THE PACKS' ROUND: THE LOADER'S THIRD TIME, THE ITEMS' KEEPING, THE WORDS' POOL (Dec 4, 2026, 2:18 PM MT; built and measured, not handed in)
 
