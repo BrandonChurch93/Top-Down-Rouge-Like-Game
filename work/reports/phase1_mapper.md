@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, seventh note: the fetch of 11:27 PM MT laid (the cards' and the riders' reports; addendum 016 on main) (Dec 3, 2026, 11:34 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 11:34 PM MT by `git ls-remote`: main is c4b8418a, one commit over bced987f, by its subject "Addendum 016: the hold under the strip" (one file, `kit/addenda/016-the-hold-under-the-strip.md`). It is not t37's landing: no landing mail has come, and `trial/t37` is on origin at 8bfbdb14 (not merged, not read). I have not merged it; the merge of main waits for the landing mail.
+- Read whole and laid since the sixth note, every quoted piece checked against the report's text by the script: the cards' block for t38 (the rattle's second row is turned by the manager's ruling BUILD-37 7 (d), in 3290c470 on `agent/signs-a`: so O52 does not close at t37's landing, it waits on the cards' own whole run and hand-in; O858, O730 and O820 moved with it), the riders' block of the model's way (O95: the rows measured; it waits on the lead for the 300 seeds after the table by level), and addendum 016 (O901: the hold under the strip is ruled, so the row waits on the rider's own laying).
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 595 open rows of 910 ids; 20 new since rev 41 (O891 to O910); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 204, the lead 202, another owner 118, not owed 32, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- The landing's pass, run dry over this store (a rehearsal of the script, not a result: the dry run takes a listed rev as landed where it stands in a listed head, and measures nothing on a landed main): it now leaves O52 open under "nothing". What landed is read from the landed main at the landing mail, not before.
+- 62 open rows wait on "the lead: t37 and its landing" (MEASURED by the script).
+- Not laid (heads that moved by 11:27 PM MT with no report block; each read by its commit subject alone, MEASURED by `git log`): `agent/world-effects` 8d2b7d6a (the Censer's curls built, red first then green, BUILD-37 4: O718 keeps its row until the painter's block), `agent/weapons` 0be6c7d9 (the Unbroken Charge's wind-ups and wave's tell, BUILD-37 9 (a)), `agent/boss-2` 09d35ac8 (the acid pool's ring on the hook), `agent/signs-b-cards` 9ecf74b5 (Follow Her Through), `agent/world-sheets` fdf11489 (an elite's tell through the door on a judged ride), `agent/world-rider-17` 826b706c (a merge of DV32), `agent/scene-32` 8c5ed66a, `agent/enemies` 6de518a5.
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`); the merge of main (at the landing mail); the landing's pass for true; the reports pushed after 11:27 PM MT; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, sixth note: the fetches of 11:08 and 11:17 PM MT laid (the capture's, the effects' and the data's reports) (Dec 3, 2026, 11:21 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
