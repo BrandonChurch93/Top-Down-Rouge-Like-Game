@@ -4,6 +4,13 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 24 TAKEN; the chest's box ruled (the lead's mail of 9:56 AM MT, Dec 4, 2026; written 9:57 AM MT)
+
+- KIT 24 is TAKEN: 6c74ca18 rides WORLD 22 and the larger trial. The two states' rows STAY in it (rows alone, not approved). The states' sheet (c0cbd42d) is in the lead's hands; its two questions are answered in his next mail; "if it shows a fault the rows come out by a rev of yours, red first".
+- THE CHEST'S BOX: RULED by the manager (BUILD-55, 9:44 AM MT, point 6 d): NO BOX GROWS; one body scale across the two chests is not asked. Written into RECIPE.md beside the finding. Nothing of the kit changes by it. What a player sees where the chest changes size between the reveal and a summary is the screens' agent's; a mend that asks a part asks me.
+- COMING, no picture: a plain plate of the kit's own parts over a stilled ride at a fault (BUILD-55 point 2), built by the screens' agent; a row or a part is asked of me by name; nothing generated.
+- MY LIST NOW: (1) KIT 25 (who waits for the field, whole) is green on the branch at 3e06a407, not handed in: it waits for the lead's word on question (b), then a whole run alone. (2) Held, by standing words: Defeat's clean plate; the 16 px icon; a second take of the divider or the chests. (3) Not ordered, no look: the five views' name ribbon; a tile both chosen and locked.
+
 ## KIT 25 in hand, not handed in: who waits for the field, whole (9:53 to 9:56 AM MT, Dec 4, 2026; written 9:56 AM MT)
 
 - The picture mail of 9:53 AM MT (c0cbd42d): the states' sheet, what is seen on it, and two questions: (a) the chosen rim at the gold line's thickness by the element's own `slice_pt`; (b) the wide tile's note into `OFFERED` as KIT 25.
