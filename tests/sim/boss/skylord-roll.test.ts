@@ -7,7 +7,7 @@ import { bossCards, kitCard, kitCardDurationS, kitCardNumber } from '../../../sr
 import type { Shape, Vec } from '../../../src/sim/contract/index';
 import { skylord, skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
-import { hazardById, rawOfClass, rideTo, roleFixture, tick, ticks, until } from './role-helpers';
+import { boxOfLane, cardLane, hazardById, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, tick, ticks, toldOfLane, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<SkylordKit>;
@@ -70,16 +70,23 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
     expect(ring.shape).toEqual({ kind: 'circle', x: middle.x, y: middle.y, r: kitCardNumber('S2', 'Tell', 'radius_L') });
     expect(lane).not.toBeNull();
     expect(lane!).toMatchObject({ owner: 'boss', ownerId: f.body.id, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
-    const shape = lane!.shape as Extract<Shape, { kind: 'capsule' }>;
-    expect(shape.kind).toBe('capsule');
-    expect(shape.r).toBe(n(f, WIDE) / 2);
+    // The card's lane, end to end: the line of the roll in the role's bag, as wide as the land says. The
+    // hazard carries it as a box in its mark for the paint; what is told is the STAND-IN, drawn in at both
+    // ends by half the lane's width so nothing of it reaches behind the ring's middle or beyond the roll's
+    // end (the lead's ruling of BUILD-36, 2: the drum's round ends drawn in).
+    const shape = { kind: 'capsule' as const, x0: o.roll!.x0, y0: o.roll!.y0, x1: o.roll!.x1, y1: o.roll!.y1, r: n(f, WIDE) / 2 };
+    expect(lane!.shape.kind).toBe('capsule');
+    expect(sameCapsule(lane!.shape, toldOfLane(shape))).toBe(true);
+    expect(lane!.mark).toEqual({ kind: 'lane', shape: boxOfLane(shape), from: lane!.mark!.from });
+    expect(lane!.mark!.from).toBeLessThanOrEqual(f.state.clock.tick);
+    expect(cardLane(lane!).r).toBe(n(f, WIDE) / 2);
     expect({ x: shape.x0, y: shape.y0 }).toEqual(middle);
     expect(shape.x1).toBeCloseTo(middle.x + u.x * n(f, LEN), 9);
     expect(shape.y1).toBeCloseTo(middle.y + u.y * n(f, LEN), 9);
     // It is told from the lock, through the ring's strike, and live for the roll's time after it.
     expect(lane!.liveAt).toBe(ring.endAt);
     expect(lane!.endAt - lane!.liveAt).toBe(f.ctx.ticks(n(f, TIME)));
-    expect(o.roll).toEqual({ hazard: lane!.id, x0: shape.x0, y0: shape.y0, x1: shape.x1, y1: shape.y1, from: -1, until: -1 });
+    expect(o.roll).toEqual({ hazard: lane!.id, x0: middle.x, y0: middle.y, x1: expect.closeTo(middle.x + u.x * n(f, LEN), 9), y1: expect.closeTo(middle.y + u.y * n(f, LEN), 9), from: -1, until: -1 });
     expect(JSON.parse(JSON.stringify(o.roll))).toEqual(o.roll);
     const check = f.calls.wayOut[f.calls.wayOut.length - 1]!;
     expect(check.marks).toEqual([ring.shape, lane!.shape]);
@@ -99,7 +106,13 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
     expect(o.phase).toBe('flight');
     expect(o.blocks).toEqual([]);
     expect(lane!.phase).toBe('live');
-    expect(lane!.shape).toEqual({ kind: 'circle', x: middle.x, y: middle.y, r: n(f, WIDE) / 2 });
+    // The drum where it landed: its body as wide as the lane, and nothing of it behind the lane's start
+    // (the lead's ruling of BUILD-36, 2): half a width ahead of the ring's middle, none behind it.
+    const line = { kind: 'capsule' as const, x0: o.roll!.x0, y0: o.roll!.y0, x1: o.roll!.x1, y1: o.roll!.y1, r: n(f, WIDE) / 2 };
+    const landed = reachAlong(line, lane!.shape);
+    expect(landed.back).toBeCloseTo(0, 9);
+    expect(landed.front).toBeCloseTo(n(f, WIDE) / 2, 9);
+    expect(landed.aside).toBeCloseTo(n(f, WIDE) / 2, 9);
     const began = f.state.clock.tick;
     const flightUntil = o.until;
     expect(flightUntil - began).toBe(f.ctx.ticks(kitCardNumber('S2', 'Recovery', 'time_s')));
@@ -110,10 +123,13 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
       const s = lane!.shape as Extract<Shape, { kind: 'capsule' }>;
       expect(lane!.phase).toBe('live');
       expect(s.kind).toBe('capsule');
-      expect(s.r).toBe(n(f, WIDE) / 2);
-      // The drum's way in this tick: from the share of the lane rolled a tick ago to the share rolled now.
-      expect(far({ x: s.x0, y: s.y0 }, middle)).toBeCloseTo((n(f, LEN) * (k - 1)) / rolls, 9);
-      expect(far({ x: s.x1, y: s.y1 }, middle)).toBeCloseTo((n(f, LEN) * k) / rolls, 9);
+      // The drum's way in this tick: from the share of the lane rolled a tick ago to the share rolled now,
+      // with half its width before and behind it as its body, as wide as the lane, and nothing of it behind
+      // the lane's start or beyond its end.
+      const reach = reachAlong(line, s);
+      expect(reach.back).toBeCloseTo(Math.max(0, (n(f, LEN) * (k - 1)) / rolls - n(f, WIDE) / 2), 9);
+      expect(reach.front).toBeCloseTo(Math.min(n(f, LEN), (n(f, LEN) * k) / rolls + n(f, WIDE) / 2), 9);
+      expect(reach.aside).toBeCloseTo(n(f, WIDE) / 2, 9);
       expect(o.blocks).toEqual([]);
     }
     tick(f);
@@ -139,7 +155,8 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
     const along = far(f.body.pos, ringOf);
     const rider = { x: f.body.pos.x + out.x * (along + reach - room), y: f.body.pos.y + out.y * (along + reach - room) };
     const { lane } = locked(f, rider);
-    const shape = lane!.shape as Extract<Shape, { kind: 'capsule' }>;
+    // The card's lane, end to end (the box in its mark).
+    const shape = cardLane(lane!);
     expect(far({ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 })).toBeCloseTo(room, 9);
     expect(far({ x: shape.x1, y: shape.y1 }, ringOf)).toBeCloseTo(reach, 9);
     expect(lane!.endAt - lane!.liveAt).toBe(Math.max(1, f.ctx.ticks((n(f, TIME) * room) / n(f, LEN))));
@@ -154,7 +171,8 @@ describe('the Skylord\'s Block Drop in a land whose block rolls on (LA4-scorched
     const lies = { id: 7, x: middle.x + u.x * (gap + r + r), y: middle.y + u.y * (gap + r + r), r, until: f.state.clock.tick + f.ctx.ticks(n(f, 'skylord.block_life_s')) * 4 };
     own(f).blocks.push(lies);
     const { lane } = locked(f, middle);
-    const shape = lane!.shape as Extract<Shape, { kind: 'capsule' }>;
+    // The card's lane, end to end (the box in its mark).
+    const shape = cardLane(lane!);
     expect(far({ x: shape.x0, y: shape.y0 }, { x: shape.x1, y: shape.y1 })).toBeCloseTo(gap, 9);
     expect(far({ x: shape.x1, y: shape.y1 }, lies)).toBeCloseTo(r + r, 9);
 

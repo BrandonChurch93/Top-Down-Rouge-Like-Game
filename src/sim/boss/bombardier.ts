@@ -38,7 +38,7 @@ import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -620,10 +620,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const from = { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
     const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
-    const half = Math.min(c.wideL, length) / 2;
-    const mark: Shape = {
-      kind: 'capsule', x0: lane.x0 + u.x * half, y0: lane.y0 + u.y * half, x1: lane.x1 - u.x * half, y1: lane.y1 - u.y * half, r: c.wideL / 2,
-    };
+    // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
+    const mark: Shape = laneTold(lane, c.wideL);
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     const travel = Math.max(1, ctx.ticks(length / kit.runLs));
     const end = { x: lane.x1, y: lane.y1, r: c.radiusL };
@@ -633,6 +631,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark,
       liveAt, endAt: liveAt + travel, once: false, raw: frame.raw(state, ctx, c.class), own: {},
+      // The card's rectangle for the paint ("Charge lane 1.0 L wide and 7 L long", l.386; BUILD-36 1 (e)).
+      mark: { kind: 'lane', shape: laneBox(lane, c.wideL), from: state.clock.tick },
     });
     own.roll = { id: hazard.id, ...lane, liveAt, endAt: liveAt + travel };
   }

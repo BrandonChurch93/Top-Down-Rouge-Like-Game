@@ -17,7 +17,7 @@ import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { PIN_THE_SHADOW_KEY, pinTheShadow, shadowOf, shadowOwn } from '../../../src/sim/boss/runner-la7';
 import { NEAR, at, rideTo, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, unnamed, withStandIns } from './signs-b-helpers';
+import { bareTells, cueAsks, landFixture, named, saidAt, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<RunnerKit>;
 type P = { x: number; y: number };
@@ -484,3 +484,68 @@ if (unnamed(HEAD)) {
     });
   });
 }
+
+describe('Pin the Shadow, its sounds (game-plan/sound/cues.tsv, B333 and B334)', () => {
+  /** The signature's name on its card: the name its tell is said under. */
+  const NAME = pinTheShadow().name;
+
+  it('the data asks for B333 by the tell of an attack of the Horse-Thief\'s named as the signature, and for B334 by a moment of its own, in both forms', () => {
+    for (const strong of [false, true]) {
+      const f = thief(strong);
+      expect(cueAsks(f, 'B333', 'attackBeat', NAME, 'tell')).toBe(true);
+      expect(cueAsks(f, 'B334', 'bossBeat', 'B334')).toBe(true);
+    }
+  });
+
+  it('B333, the shadow stretches: one tell under the signature\'s name on the stretch\'s first tick, with no hazard and no class, at the horse; none before it and none through the stretch', () => {
+    const f = thief();
+    run(f, () => {
+      if (shadow(f).stretch === null) expect(bareTells(f, NAME)).toEqual([]);
+      return shadow(f).stretch !== null;
+    }, 'the shadow stretches');
+    const s = shadow(f).stretch!;
+    expect(f.state.clock.tick).toBe(s.from);
+    const said = bareTells(f, NAME);
+    expect(said).toHaveLength(1);
+    expect(said[0]).toMatchObject({ type: 'attackBeat', tick: s.from, id: f.body.id, body: f.body.body, hazard: -1, attack: NAME, class: 'none', beat: 'tell' });
+    // At the horse, where it stood when the stretch began: the seam is asked before that tick's stride.
+    expect((said[0] as { pos: P }).pos).toEqual(f.body.prev);
+    expect(marks(f)).toEqual([]);
+    run(f, () => shadow(f).stretch === null, 'the shadow shrinks back');
+    expect(bareTells(f, NAME)).toHaveLength(1);
+    expect(saidAt(f, 'B334')).toEqual([]);
+  });
+
+  it('B334, the shadow pinned: said on the tick of the pin, once, and not through the opening', () => {
+    const f = thief();
+    stretched(f);
+    step(f);
+    expect(saidAt(f, 'B334')).toEqual([]);
+    pin(f);
+    expect(shadow(f).pinned).toBe(true);
+    const pinned = f.state.clock.tick;
+    expect(saidAt(f, 'B334')).toEqual([pinned]);
+    until(f, () => !f.fight.open, 'the opening ends');
+    expect(saidAt(f, 'B334')).toEqual([pinned]);
+  });
+
+  it('once a loop: the next loop\'s stretch tells again, and its pin is said again', () => {
+    const f = thief();
+    stretched(f);
+    pin(f);
+    until(f, () => !f.fight.open, 'the opening ends');
+    run(f, () => own(f).loop === 1, 'the next loop');
+    expect(bareTells(f, NAME)).toHaveLength(1);
+    const s = stretched(f);
+    expect(bareTells(f, NAME).map((e) => e.tick)).toEqual([bareTells(f, NAME)[0]!.tick, s.from]);
+    pin(f);
+    expect(saidAt(f, 'B334')).toHaveLength(2);
+  });
+
+  it('the role with no signature says neither through two loops on its tail', () => {
+    const f = plain();
+    run(f, () => own(f).loop >= 2, 'two loops');
+    expect(bareTells(f, NAME)).toEqual([]);
+    expect(saidAt(f, 'B334')).toEqual([]);
+  });
+});
