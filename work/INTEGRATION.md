@@ -1016,4 +1016,10 @@ NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with
 - The three revs ride ONE trial: this word; the scene's fill (`agent/scene-32`, `a12e5224` by the scene's mail of 2:58 AM MT, STATED); the floors' painter's reading (its sha by its own mail).
 - The same branch holds, for t39: `BossFight.openIds`, `BossFight.clearAt`, `settleCamera`'s words, `clipCentre(of: HazardShape)` (the elites' finding in the flip's probe: a holed shape is shadowed from its whole's point), and the gate's words by merge.
 
-NOT DONE: nothing here fills or reads the field (the scene's rev, the painter's rev).
+`WorldItem.hole` (the same file, lent by name for this one field and its words; R81, the scene's need, the lead's ruling of 3:17 AM MT; the mapper's row O1002): on an item of the kind hazard or warning that the scene makes from a hazard whose `Hazard.shape` is a `HoledShape`, the hole's box in the item's own frame, said as `mark` says a hazard's box (`x`, `y`, `x2`, `y2` the two ends of the capsule in it, `size` half its width, `size2` half its length, `angle`). Absent: the mark is whole. With `cut`: in the shape, in a piece of `cut` where given, and not in the hole.
+
+- Which kinds, by the rules: the hole rides `Hazard.shape` alone; a hazard that hurts is listed as `hazard`, one with an effect as `warning`, so the word stands on both. `HazardMark.shape` is an `AnyShape` and has no hole of its own.
+- Red first by tsc: `tests/sim/contract/world-hole.test.ts` (5 tests) gave 7 lines (TS2339, TS2344, TS2741) before the field, 0 after. The test reads the word back as a rectangle and holds it against the rules' `bodyInBox` on 25 places of each of 5 boxes.
+- It rides ONE trial with the scene's fill (model.ts hazard(), and its stand-in's read) and the marks' painter's read.
+
+NOT DONE: nothing here fills or reads either field (the scene's revs, the painters' revs).
