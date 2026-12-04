@@ -491,21 +491,30 @@ export type Gait = 'slow' | 'walk' | 'run';
  * Dec 4, 2026, 5:42 AM MT, point 5: "The card's gait where a card names one (LA4 l.246 the Golem at Slow,
  * l.225 the Jackal at Run, l.204 the Skitterer at Walk); where a card names none, Walk as today"; the
  * manager's BUILD-48). A word of the card, no number: its line of body and gait in game-plan/boss-cards/.
+ * Which cards name one, the lead's ruling of Dec 4, 2026, 7:17 AM MT: "a card names a gait where its
+ * body-and-gait line carries one of the four gait words, in small letters as in capitals. So lands 2, 3 and 4
+ * as you read them; in land 1 the Giant Gargoyle Hound (LA1 l.201, runs at the rider in a crouched lope)
+ * takes Run and the two that walk stay at Walk; in land 7 the giant of l.220 takes Run and the two that walk
+ * stay at Walk; land 8 stays at Walk; lands 5 and 6 name none and stay at Walk as today."
  * tests/sim/boss/giant-gait.test.ts reads every giant's card and holds this table to the cards.
- * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.201 "runs at the rider in a crouched lope";
- * LA7-gloaming-glade.md l.220 "runs in a low springing lope"; LA1 l.188, LA7 l.207 and l.234, LA8 l.212
- * "Walks at the rider"): a card names a gait where its line of body and gait holds the gait's own name as the
- * plan writes the gaits, Slow, Walk or Run, a whole word with its capital. The cards of lands 2, 3 and 4 do.
- * The cards of lands 1, 5, 6, 7 and 8 hold no such word, so their giants walk at Walk as before, the two
- * hounds that "run" in small letters among them. To undo: a row here for the land.
  */
 const GIANT_GAITS: Partial<Record<number, Partial<Record<GiantOf, Gait>>>> = {
+  // LA1-borderland-keep.md l.188 "Walks at the rider", l.201 "runs at the rider in a crouched lope", l.214
+  // "Walks heavily".
+  1: { Swarmer: 'walk', 'Pack Flanker': 'run', Charger: 'walk' },
   // LA2-blackwood-weald.md l.186 "jerky Walk", l.196 "wide Run arcs", l.205 "Slow shuffling square steps".
   2: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
   // LA3-blighted-mire.md l.187 "shuffling Walk", l.196 "Run by drawing tail to mouth", l.206 "Slow wade".
   3: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
   // LA4-scorched-wastes.md l.204 "Travels at Walk", l.225 "Travels at Run", l.246 "Travels at Slow".
   4: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
+  // LA5-frostpeak-pass.md l.173, l.187, l.201 and LA6-ashen-citadel.md l.172, l.186, l.200 name none.
+  // LA7-gloaming-glade.md l.207 "Walks at the rider", l.220 "runs in a low springing lope", l.234 "Walks at
+  // the rider".
+  7: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'walk' },
+  // LA8-dawnreach-terrace.md l.212 "Walks at the rider", l.239 "it walks with the lance braced"; l.226, the
+  // Giant Brazen Eye-Wheel, "rolls upright at the rider" and names none.
+  8: { Swarmer: 'walk', Charger: 'walk' },
 };
 
 /** The gait a giant's card names; Walk where its card names none. */
