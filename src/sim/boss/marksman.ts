@@ -34,7 +34,7 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, pro
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
-import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
+import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
 import { angleTo, dist, fleeStep, flownPart, footingOf, held, laneTold, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
@@ -254,6 +254,12 @@ export type MarksmanOwn = LoopOwn & BeatsOwn & {
   /** A signature's marks that locked with lines: their hazards, and the neutral ones for the drawing. */
   also: { id: number; liveAt: Tick; endAt: Tick }[];
   neutral: AnyShape[];
+  /**
+   * Every mark a signature answered as `also` at a lock, while it stands, with the tick it locked and the
+   * tick its tell is over (beat.ts, ToldMark; Ground.told). Left out until a signature answers one: the
+   * plain kit's bag is as it was.
+   */
+  told?: ToldMark[];
   /** The caltrops that lie or are about to (card M3): each patch's hazard, the tick it is live, the tick it ends. */
   patches: { id: number; liveAt: Tick; endAt: Tick }[];
   /** A Tracking Burst under way: the tick it began, the lines shown, whether a failed check cancelled the rest, and the tick its last shown line ends. */
@@ -368,6 +374,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.shots.push({ id: hazard.id, attack, nth: nth + k, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike, wideL: card.wideL });
     });
     for (const m of also) {
+      // What the signature tells with the attack, kept while it stands (Ground.told).
+      (own.told ??= []).push({ shape: { ...m.shape }, from: state.clock.tick, liveAt: state.clock.tick + ctx.ticks(tellS) });
       if (m.class === null) {
         own.neutral.push(m.shape);
         continue;
@@ -682,6 +690,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
   const bt = beats({
     frame,
     bag: marksmanOwn,
+    told: (fight) => marksmanOwn(fight).told ?? [],
     seams: seamsFor,
     round: (fight) => marksmanOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
@@ -721,6 +730,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         own.patches = own.patches.filter((p) => !unlit.has(p.id));
       }
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.burst.cancelled = true;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       return word;
@@ -815,6 +825,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
   function recover(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack, seconds: number, open: boolean): void {
     const own = marksmanOwn(fight);
     own.neutral = [];
+    if (own.told !== undefined) own.told = [];
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
     phase(state, ctx, own, 'recovery', seconds);
@@ -1025,6 +1036,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.shots = [];
       own.also = [];
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.patches = [];
       own.burst.cancelled = true;
       own.fellBack = false;

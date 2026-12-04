@@ -37,7 +37,7 @@ import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, pro
 import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
-import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
+import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
@@ -272,6 +272,12 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   /** A signature's marks that locked with rings: their hazards, and the neutral ones for the drawing. */
   also: { id: number; liveAt: Tick; endAt: Tick }[];
   neutral: AnyShape[];
+  /**
+   * Every mark a signature answered as `also` at a lock, while it stands, with the tick it locked and the
+   * tick its tell is over (beat.ts, ToldMark; Ground.told). Left out until a signature answers one: the
+   * plain kit's bag is as it was.
+   */
+  told?: ToldMark[];
   /** A Keg Lob under way: the tick of its first throw, the kegs thrown, whether a failed check cancelled the rest, and the tick the last thrown ring ends. */
   lob: { began: Tick; thrown: number; cancelled: boolean; ends: Tick };
   /** The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of the body to the lane's end, the tick it starts to roll and the tick it comes to the end. */
@@ -407,6 +413,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.blasts.push({ id: hazard.id, attack, nth: nth + k, x: r.x + 0, y: r.y + 0, r: r.r, liveAt: from, endAt: from + strike, lit: false, self: false, fell: [] });
     });
     for (const m of also) {
+      // What the signature tells with the attack, kept while it stands (Ground.told).
+      (own.told ??= []).push({ shape: { ...m.shape }, from: state.clock.tick, liveAt: state.clock.tick + ctx.ticks(tellS) });
       if (m.class === null) {
         own.neutral.push(m.shape);
         continue;
@@ -711,6 +719,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   const bt = beats({
     frame,
     bag: bombardierOwn,
+    told: (fight) => bombardierOwn(fight).told ?? [],
     seams: seamsFor,
     round: (fight) => bombardierOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
@@ -749,6 +758,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         own.also = own.also.filter((p) => !unlit.has(p.id));
       }
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.lob.cancelled = true;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       return word;
@@ -826,6 +836,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   function recover(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack, seconds: number): void {
     const own = bombardierOwn(fight);
     own.neutral = [];
+    if (own.told !== undefined) own.told = [];
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
     // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.412).
@@ -1073,6 +1084,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.blasts = [];
       own.also = [];
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.lob.cancelled = true;
       own.roll.id = -1;
       if (fight.open) setOpen(state, ctx, fight, false, tick);

@@ -160,13 +160,34 @@ export interface Ground {
   /** Checked as one mark; with no way out none is laid. */
   marks: AnyShape[];
   /**
-   * True when its place was told with the kit's own mark through the attack's whole tell and counted in
-   * that lock's way-out check (an `also` mark of the answer of `lines` or `rings`): it is laid live on the
-   * tick it is answered, with no tell of its own (`tellS` is not read, no extra of a first loop) and no
-   * second check (LA2-blackwood-weald.md l.87, the cloud "from impact"; LA3-blighted-mire.md l.59, the
-   * disk that "goes live there on arrival").
+   * True when its place was told with the attack: each of its marks is, shape for shape and place for
+   * place, a mark the signature answered as `also` at the lock of `lines` or `rings`, which locked with
+   * the attack, stands yet, and has stood for the whole tell the card gives that piece (ToldMark). Then
+   * it is laid live on the tick it is answered, with no tell of its own (`tellS` is not read, no extra of
+   * a first loop) and no second check (LA2-blackwood-weald.md l.87, the cloud "from impact";
+   * LA3-blighted-mire.md l.59, the disk that "goes live there on arrival"). Where a mark of it was not so
+   * told, none is laid: no strike with nothing drawn before it.
    */
   told?: boolean;
+}
+
+/**
+ * A mark a signature answered as `also` at a lock, while it stands: its shape, the tick it locked and the
+ * tick the tell the card gives that piece is over. The role keeps these in its bag beside what it draws
+ * and takes them away with it.
+ */
+export interface ToldMark {
+  shape: AnyShape;
+  from: Tick;
+  liveAt: Tick;
+}
+
+/** True where two shapes are the same shape at the same place: the same words, each with the same value. */
+function sameShape(a: AnyShape, b: AnyShape): boolean {
+  const one = a as unknown as Record<string, unknown>;
+  const other = b as unknown as Record<string, unknown>;
+  const words = Object.keys(one);
+  return words.length === Object.keys(other).length && words.every((w) => one[w] === other[w]);
 }
 
 /** The seams every role asks at. Each role's own seams extend these. */
@@ -279,6 +300,8 @@ export interface BeatHost {
    * flier's role leaves it out: it passes over them.
    */
   round?(fight: BossFight): Round;
+  /** The marks a signature told with the attack under way that stand yet (Ground.told); left out: none. */
+  told?(fight: BossFight): readonly ToldMark[];
   /** It has come to a stand's place (the Skylord is on the ground). */
   arrived?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** A beat that held it on the ground is over (the Skylord takes off). */
@@ -716,8 +739,15 @@ export function beats(host: BeatHost) {
       const told = ground.told === true;
       const tellS = told ? 0 : tellSeconds(ctx.data, own, ground.tellS);
       if (ground.marks.length === 0) return false;
-      // Ground whose place was told with the kit's mark was checked at that lock: no second check.
-      if (!told && !host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) return false;
+      if (told) {
+        // Ground with no tell of its own is laid only on a place told: each mark the same shape at the
+        // same place as one that locked with the attack and has stood its whole tell. It was counted in
+        // that lock's check: no second check.
+        const stands = host.told?.(fight) ?? [];
+        if (!ground.marks.every((shape) => stands.some((m) => tick >= m.liveAt && sameShape(m.shape, shape)))) return false;
+      } else if (!host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) {
+        return false;
+      }
       const liveAt = tick + ctx.ticks(tellS);
       const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
       const laid = ground.marks.map((shape) => addHazard(state, {
