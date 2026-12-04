@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, HazardShape, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -49,7 +49,7 @@ export interface SmallChild { hpClass: string; of: number }
  * `from` and before `to`). A thing that travels is laid as the whole ground it crosses.
  */
 export interface Laid {
-  shape: AnyShape;
+  shape: HazardShape;
   from: Tick;
   to: Tick;
 }
