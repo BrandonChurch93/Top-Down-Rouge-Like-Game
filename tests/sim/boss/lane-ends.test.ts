@@ -9,7 +9,13 @@
  * The card's line is read where the role keeps it: the line (x0, y0, x1, y1) of the role's bag that the told
  * shape's middle line lies on, on the tick the hazard is first seen.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { wholeOf } from '../../../src/sim/contract/index';
 import type { HazardShape, Vec } from '../../../src/sim/contract/index';
 import { bombardier } from '../../../src/sim/boss/bombardier';

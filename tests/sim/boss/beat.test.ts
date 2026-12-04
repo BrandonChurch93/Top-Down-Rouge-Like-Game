@@ -2,7 +2,13 @@
 // seam, on each role where the seam is every role's, on its own role where it is one role's. The signature is
 // the test's own (no land's card): its seconds and lengths are stand-ins of the test, no number of the game.
 // Every expected number of the game is read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Beat, BeatEnd, BeatNow, BeatSeams, BeatsOwn, Ground, Joint } from '../../../src/sim/boss/beat';
@@ -905,10 +911,6 @@ describe('the Skylord\'s own seams', () => {
     expect(h.calls.removed).toEqual([hPart.id]);
     expect(slabs(h)).toEqual([]);
   });
-
-  // The manager's BUILD-41B 1 (e): what is hit of the Hot Slab is the square of BALANCE-feel.md l.373. The
-  // contract's body is a circle today (its word of Dec 4, 2026, 1:52 AM MT); the PICK is at skylord.ts, lieBlock.
-  it.todo('landed with a `target`: a weapon that reaches one of the four corners of the slab\'s square (BALANCE-feel.md l.373, 1.00 x 1.00), beyond the circle of half its side, hits the block (waits for the contract\'s box of a body)');
 
   it('before: asked when an attack\'s tell would start; with a place it lands there, open, and then that attack starts with its full tell, asked once; with a block\'s number the block is taken off the floor', () => {
     const asked: string[] = [];

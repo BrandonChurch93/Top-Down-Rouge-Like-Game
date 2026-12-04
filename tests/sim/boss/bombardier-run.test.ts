@@ -27,7 +27,13 @@
 // and so is the Bombardier's, so that a fight is ridden for as many barrels as the measure asks. Every
 // number of the game is read by its name from the data; the counts of barrels, seeds and steps of a search
 // are the measure's own.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, State } from '../../../src/sim/index';
 import { levels } from '../../../src/data/index';
