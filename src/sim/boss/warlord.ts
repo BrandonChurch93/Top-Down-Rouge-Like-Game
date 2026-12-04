@@ -1471,6 +1471,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       writeGuards(state, ctx, fight, false);
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /**
      * A hit on the Warlord's own body goes to its signature's `hit` (beat.ts). A hit on its standard (a
      * part of it, role.ts) is read off the standard's health, here and on every tick (`tend`): the frame

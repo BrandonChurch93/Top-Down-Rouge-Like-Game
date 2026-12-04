@@ -719,6 +719,16 @@ export function beats(host: BeatHost) {
     stand,
     cut: host.cut,
 
+    /**
+     * True while a beat holds the body under (Beat.under; LA4-scorched-wastes.md l.187 "invulnerable while
+     * submerged"): what a role answers to Role.shut. It reads the bag and writes nothing; with no bag yet
+     * (before the fight's begin) it is false.
+     */
+    shut(fight: BossFight): boolean {
+      const own = host.bag(fight) as (LoopOwn & BeatsOwn) | undefined;
+      return own?.inter?.under != null;
+    },
+
     /** First thing on a tick: the signature's own clock, and the ground's. */
     pre(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
       host.seams(state)?.tick?.(state, ctx, fight, body);

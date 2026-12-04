@@ -1284,6 +1284,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       body.vel.y = 0;
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /**
      * The gold spill (l.545): "each time it loses a fifth of its health its chest spills a spray of coins
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted

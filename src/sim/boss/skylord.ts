@@ -1482,6 +1482,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       body.vel.y = 0;
     },
 
+    /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */
+    shut(_state, _ctx, fight) {
+      return bt.shut(fight);
+    },
+
     /**
      * A hit on the Skylord's own body goes to its signature's `hit` (beat.ts). A hit on another body of the
      * fight is a hit on a fallen block: the block whose target that body is, or else the block that body
