@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_JOIN, levels, soundCues, soundTriggers } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
+import { kitOf } from '../../../src/sim/boss/kit';
 import type { DataId, LevelId } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, moments, own, rideTo, tick, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
@@ -17,6 +18,16 @@ import type { BossFixture } from './helpers';
 const WALL = /(reaches|ends in) the (ring|hedge) wall/;
 const QUAKE = /the Quake Stomp band travels/;
 const REST = /once in a rest/;
+/**
+ * The plan's words of three giants' own strikes that the data keys as moments: the Treant's backhand, the
+ * Skitterer's mandibles, the Leech's jaw (game-plan/sound/cues.tsv, B120, B203, B158).
+ */
+const SHOVE = /landing or hit of Shield Shove/;
+const HOOK = /landing or hit of Hook/;
+const LUNGE = /each lunge leaves/;
+
+/** Two loops of every Breaker and giant of the data in one test: its time limit, in ms; no number of the game. */
+const EVERY_FIGHT_MS = 120_000;
 
 /** The moments the data keys to a body under `bossBeat` whose cue's own words hold a phrase. */
 function momentsOf(body: DataId, words: RegExp): string[] {
@@ -218,4 +229,50 @@ describe('the wall crack: a Breaker\'s Charge baited into the ring wall', () => 
     expect(withCue).toBeGreaterThan(0);
     expect(withCue).toBeLessThan(levels.length);
   });
+});
+
+describe('the giants\' own strikes that the data keys as moments, two loops of every Breaker and giant with a knight that stands still', () => {
+  /** The strikes of a phrase: the attacks whose strike its cue's words name. */
+  const STRIKES: { words: RegExp; attacks: string[] }[] = [
+    { words: SHOVE, attacks: ['shove'] },
+    { words: HOOK, attacks: ['hook'] },
+    // "each lunge leaves: the three impacts of G2 and the strike of the Cut-in".
+    { words: LUNGE, attacks: ['pounce', 'cutin'] },
+  ];
+
+  it('each is said on the tick the strike it names goes live, once a strike (each of a Pounce Chain\'s three lunges and the Cut-in\'s one), for the body the data keys it to and no other', () => {
+    const bodies = new Set<string>();
+    const heard = STRIKES.map(() => 0);
+    for (const where of fights()) {
+      const f = bossFixture({ level: where.level });
+      const body = enter(f, where.fight);
+      bodies.add(body.body);
+      const who = `${where.who} of land ${where.land}`;
+      // A strike is known by the tick it began on: a Pounce Chain's lunges are three strikes.
+      const watch: Watch = {};
+      for (const attack of STRIKES.flatMap((k) => k.attacks)) watch[attack] = () => own(f).phase === 'strike' && own(f).attack === attack && own(f).from;
+      const seen = begins(f, () => own(f).loop >= 2, watch);
+      const mine: string[] = [];
+      STRIKES.forEach((k, i) => {
+        const names = momentsOf(body.body, k.words);
+        mine.push(...names);
+        const ticks = k.attacks.flatMap((a) => seen[a]!).sort((a, b) => a - b);
+        expect(saidOf(f, names), who).toEqual(due(names, ticks));
+        if (names.length === 0) return;
+        // The body with the moment strikes so in every loop, each attack its words name.
+        for (const a of k.attacks) expect(seen[a]!.length, `${who}, ${a}`).toBeGreaterThanOrEqual(2);
+        heard[i] = heard[i]! + saidOf(f, names).length;
+      });
+      // The lunges of a Pounce Chain are its lanes, each a strike of its own.
+      if (seen['pounce']!.length > 0) expect(seen['pounce']!.length % kitOf(f.data, f.state.meta.level.land).giant.pounce.lanes, who).toBe(0);
+      // And no body says another body's strike.
+      expect(saidOf(f, STRIKES.flatMap((k) => allOf(k.words)).filter((m) => !mine.includes(m))), who).toEqual([]);
+    }
+    // The data keys each of the three to a body of this frame, and each was heard in both loops.
+    STRIKES.forEach((k, i) => {
+      expect(bodiesWith(k.words).length, String(k.words)).toBeGreaterThan(0);
+      for (const b of bodiesWith(k.words)) expect(bodies.has(b), b).toBe(true);
+      expect(heard[i], String(k.words)).toBeGreaterThanOrEqual(2 * k.attacks.length * bodiesWith(k.words).length);
+    });
+  }, EVERY_FIGHT_MS);
 });
