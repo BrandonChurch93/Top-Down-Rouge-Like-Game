@@ -127,6 +127,15 @@ export const GLASS = {
   seePane: 0.36,
   seeBefore: 0.56,
   /**
+   * THE ROW OVER A DANGER MARK (the lead's ruling of Dec 4, 2026, 3:14 PM MT, point 2: "If it is the ice at the
+   * feet, the same switch thins or cuts it over a mark and the allowance goes to none"): the row of a body whose
+   * ice lies over a mark (iceOverMark) at this share of its opacity. PICK: a half, the least thinning measured
+   * to hide no patch of a mark in the eight cases of the marks' judge (at its full opacity the row hides 9 of
+   * 285 that the bare held pack leaves seen; at a half and at a quarter none:
+   * assets-src/body-ice/proof/mark-measures.json, tests/world/bodies/ice-mark-proof.test.ts). To undo: 1.
+   */
+  rowOnMark: 0.5,
+  /**
    * The cluster: as tall as this share of the ice's box (the code crystal's shaft and point together stood as
    * high), its foot this share of the box's height above the box's foot (behind the feet). THE TALL CLUSTER
    * (BOTH; the lead, Dec 4, 2026, 1:35 PM MT: "UPWARD the box is not the bound: the tall cluster may rise over
@@ -235,7 +244,8 @@ const asked = new WeakMap<WorldSink, Answers>();
 let askedOf: WorldSink | null = null, answers: Answers | null = null;
 
 /**
- * THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead's ruling of Dec 4, 2026, 3:14 PM MT, on
+ * THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE, and the row before the feet is thinned there
+ * (GLASS.rowOnMark) (the lead's ruling of Dec 4, 2026, 3:14 PM MT, on
  * game-plan/BALANCE-weapons.md l.1208, enemy danger marks must stay readable over every effect of the
  * player's, and game-plan/BALANCE-feel.md l.190, floor shown clear is floor the game counts as clear): whether
  * any part of the ice of the held body `id` (iceBoxOf) lies over a danger mark of this picture AS PAINTED.
@@ -303,7 +313,9 @@ export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number,
   });
   // the row: aside of the body's middle, before the front foot of a body with one pane and before the back foot of a body with two; its tallest shard (the take's left) outward
   const aside = n % 2 === 1 ? back : -back;
-  laid += piece(GLASS.row, cx + aside * bw * GLASS.rowAside, foot + bh * GLASS.footBefore, 0, bw * GLASS.rowWide, -aside, GLASS.seeBefore);
+  // over a danger mark the row is thinned (GLASS.rowOnMark): the same answer as the cluster's, asked once a body a tick
+  const see = iceOverMark(sink, book, cx, cy, w, h, id) ? GLASS.seeBefore * GLASS.rowOnMark : GLASS.seeBefore;
+  laid += piece(GLASS.row, cx + aside * bw * GLASS.rowAside, foot + bh * GLASS.footBefore, 0, bw * GLASS.rowWide, -aside, see);
   return laid;
 }
 

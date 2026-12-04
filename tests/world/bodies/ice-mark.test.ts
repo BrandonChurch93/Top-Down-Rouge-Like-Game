@@ -115,13 +115,19 @@ describe('THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead, Dec 4
     }
   });
 
-  it('a held body whose ice lies over a mark wears NO cluster; its wash, its panes and its row are laid as on a body clear of every mark', () => {
+  it('a held body whose ice lies over a mark wears NO cluster, and its row before the feet at HALF its opacity (the probe: the row is what hides the nine patches a lay with no cluster hides; at a half it hides none); its wash and its panes are laid as on a body clear of every mark', () => {
+    // the lead, 3:14 PM MT, point 2: "If it is the ice at the feet, the same switch thins or cuts it over a mark and the allowance goes to none"
+    expect(GLASS.rowOnMark).toBe(1 / 2);
+    const isRow = (p: Pic): boolean => p.frame === `${ICE_PART}${GLASS.row}`;
     for (let id = 0; id < 12; id++) {
       for (const facing of [1, -1] as const) {
         const clear = held(40, NOWHERE, { id, facing }), on = held(40, EVERYWHERE, { id, facing });
         expect(on.pics.filter(isCluster)).toHaveLength(0);
-        expect(on.pics.filter(isIce).length).toBeGreaterThan(0);
-        expect(on.pics).toEqual(clear.pics.filter((p) => !isCluster(p)));
+        expect(on.pics.filter(isRow)).toHaveLength(1);
+        expect(clear.pics.find(isRow)!.alpha).toBe(GLASS.seeBefore);
+        expect(on.pics.find(isRow)!.alpha).toBe(GLASS.seeBefore * GLASS.rowOnMark);
+        // but for the cluster and the row's opacity the two are one picture
+        expect(on.pics.map((p) => (isRow(p) ? { ...p, alpha: GLASS.seeBefore } : p))).toEqual(clear.pics.filter((p) => !isCluster(p)));
         expect(on.shapes).toEqual([]);
       }
     }
