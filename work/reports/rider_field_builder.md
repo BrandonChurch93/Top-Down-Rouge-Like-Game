@@ -2,6 +2,18 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 5:11 AM MT: B FLIP 1, the rider answers a shape with a hole (for t39; not handed in)
+
+Orders: the contract's mail of 1:55 AM (THE FLIP: Hazard.shape and LaidShape.shape become HazardShape, for t39; the probe is never committed; "mail the LEAD your sha and the probe's count").
+
+- THE SHA: agent/rider-field-flip 480fb93d743cc1f7fb43dfc09e1374ae7578e474, on top of the gates' 3c39527c (so on the walls, 019 and the landed main 20f1bbd5); pushed 5:10 AM MT. NOT handed in: its whole run waits for the main t39 is built on.
+- RED FIRST. tests/sim/rider/holed.test.ts, new, 15 tests. MEASURED 5:09 AM MT on 3c39527c with the test alone laid in: 14 failed of 15.
+- WHAT IS BUILT. src/sim/rider/geometry.ts: `shapeTouchesRider`, `shapeGap` and `shapeAway` take a HazardShape and answer the hole by the contract's one rule (`isHoled`, `touchesHoled`, `wholeOf` of src/sim/contract/shapes.ts): the whole touches him and he does not lie wholly inside the hole where he is on this tick; `holeRoom` and `holeRide` read the hole's box as a length (the contract's bodyInBox by its own arithmetic). src/sim/rider/way-out.ts: the way out reads a hole as a way (a clear disk on the strip's middle line). So his hits (step 10), the slow patch over him and the way out's two readings of a place all answer the hole in one place.
+- MEASURED 5:09 to 5:10 AM MT on 480fb93d's tree: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 57 files, 57 passed; 1,127 passed, 4 expected fail, 1 todo.
+- THE PROBE (never committed: the contract's two lines turned by a script, `shape: AnyShape` to `shape: HazardShape` in Hazard of src/sim/contract/types.ts and in LaidShape of src/sim/contract/modules.ts, then `git checkout src/sim/contract`). MEASURED 5:10 AM MT: `npx tsc --noEmit -p .` exit 1, 584 lines of error in the whole tree, 0 of them in src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field (`rg "sim/rider|sim/field"`: no line). The most are the boss's and the enemies' tests (tests/sim/boss/lords/pharaoh-cards.test.ts 65, baron-cards 43, warden-cards 38; src/sim/enemies/elites/play.ts 11; src/sim/enemies/landrule.ts 5): theirs, told to nobody by me but the lead.
+- PICKS: none.
+- NOT DONE: the flip's whole run and hand-in (t39).
+
 ## Dec 4, 2026, 5:09 AM MT: 019 rides the walls' trial; its whole run on the union with the landed main; B GATES 1 on top of it, the gates' whole run
 
 Orders: the lead's mails of 4:10 AM (t38 landed, main 20f1bbd5; the walls' close 4:40 AM; then the gates' trial with "B's gates fbb7aaa5 or its successor", then t39) and 4:21 AM (RULED: addendum 019 rides the walls' trial as agent/rider-field-hold 32295f08 in 5ecc1377's place; 09656e93 is not needed, "run nothing on it"); the contract's mails of 2:54 AM (agent/contract-gate cfc6ca20: the bed's gates; "NOT measured on a field that hands gates on: yours to say on your merge"), 4:04 AM and 4:41 AM (its word on the two bed tests went to the lead).
