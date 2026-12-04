@@ -1,0 +1,105 @@
+{
+ "tree": "TREE: e709760407bf31e28f2975b611e9bcf1a6fee376, with 16 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 1.35,
+ "planPx": 87.63950892857143,
+ "approvedPx": 88,
+ "still": {
+  "file": "out/work/family/fight0-wide-item.png",
+  "sha256": "a978a926f62c3c8c33f3ead3c6e37f607e2f429634102c5a49c780bf3d334b2a",
+  "replay": "la1-1-none-seed-0",
+  "tick": 18339,
+  "pxPerL": 64.91815476190476,
+  "floorAtPx": [
+   756,
+   712
+  ],
+  "cellPx": [
+   175,
+   142
+  ]
+ },
+ "keysPx": {
+  "move-1": [
+   91,
+   91
+  ],
+  "move-2": [
+   83,
+   85
+  ],
+  "move-3": [
+   75,
+   90
+  ],
+  "move-4": [
+   83,
+   88
+  ],
+  "move-5": [
+   87,
+   84
+  ],
+  "move-6": [
+   79,
+   90
+  ],
+  "idle-1": [
+   81,
+   87
+  ],
+  "idle-2": [
+   82,
+   86
+  ],
+  "idle-3": [
+   77,
+   82
+  ],
+  "arrival-1": [
+   94,
+   85
+  ],
+  "arrival-2": [
+   83,
+   91
+  ],
+  "arrival-3": [
+   75,
+   95
+  ],
+  "arrival-4": [
+   86,
+   82
+  ],
+  "hit-1": [
+   87,
+   87
+  ],
+  "hit-2": [
+   93,
+   89
+  ],
+  "hit-3": [
+   89,
+   82
+  ],
+  "death-1": [
+   88,
+   99
+  ],
+  "death-2": [
+   77,
+   80
+  ],
+  "death-3": [
+   81,
+   60
+  ],
+  "death-4": [
+   94,
+   39
+  ]
+ },
+ "sheet": "Dusk Knight - Work In Progress - Houndmaster cut keys of move, idle, arrival, hit and death at the game size on land 1's painted floor beside EN3-2, 100 percent and 300 - 3801x3591.jpg",
+ "bytes": 2896067
+}
