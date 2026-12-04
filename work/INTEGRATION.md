@@ -1036,6 +1036,7 @@ NOT DONE: nothing here fills or reads either field of the world's item (the scen
 - A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
 
 NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.
+NOT DONE: nothing here fills or reads either field (the scene's revs, the painters' revs).
 
 ## For the walls' trial: the hand-in `155b71f2` and its merge over the landed t38 (`agent/integration`, on main `20f1bbd5`; Dec 4, 2026, 4:16 AM MT)
 
