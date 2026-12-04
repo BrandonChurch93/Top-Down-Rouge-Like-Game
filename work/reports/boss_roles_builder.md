@@ -45,6 +45,68 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## BOX READERS, with B643 over the landed t36 (Dec 3, 2026, 10:20 PM MT)
+
+Branch `agent/boss-2`, over main 36e6bd11 (the landed t36; merge 9a6ad38e, no conflict; `runner-la2.ts`
+merged by itself with SIGNS A's senders). Red first 1840f4b7, the mend 7a20012f (the code this section
+measures). B643 (366d7357) rides in the same sha, unchanged.
+
+### What is opened (the lead's 5:27 PM MT order: the places typed Shape, opened so a box can be laid and checked)
+
+- `role.ts`: `Frame.wayOut(..., marks: AnyShape[])`; `ownShape(shape: AnyShape): AnyShape` gives every shape
+  of the contract back as it is, a box among them (before: no shape for a box).
+- `beat.ts`: `BeatMark.shape`, `Beat.clearOf`, `Ground.marks`, the beat's bag (`Interlude.neutral`, the
+  marks that lock later) take AnyShape.
+- `marksman.ts`, `bombardier.ts`: the bag's `neutral` and the marks of a lock take AnyShape (a signature's
+  `also` mark may be a box).
+- `runner.ts`: `LandingMark.ring`, `LandingMark.neutral` and the bag's `landing.neutral` take AnyShape.
+- `skylord.ts`: a comment at the cross's second lane; and O836's first half: five comments of card S3 cite
+  their own lines (`game-plan/ENEMIES-bosses.md` l.455 Strike, l.456 Recovery; they stood one too high).
+- Tests: `tests/sim/boss/box-marks.test.ts` (new, 15 tests: a box through ownShape, a beat's danger mark,
+  a neutral mark, a mark that locks later, `clearOf`, a Ground, each role's bag), `roles.test.ts` (ownShape
+  of a box is that box), `role-helpers.ts` (the fixture's `wayOut` takes AnyShape).
+
+### What is NOT opened, and why (the 22 lines that know a lane by `kind === 'capsule'`: mine)
+
+- `runner.ts` l.534 and l.1163, `marksman.ts` l.652: each reads the role's OWN list (the Runner's circles,
+  the Marksman's caltrop patches), which the role makes itself as circles: a box never reaches the line.
+- `warlord.ts` `marksOf`'s `neutral: Shape[]` and `trails.shapes`: picture only, no hazard and no check;
+  opening them breaks SIGNS A's `tests/sim/boss/warlord-la4.test.ts` l.167, l.168, l.216 at tsc (MEASURED
+  on the scratch). Left typed Shape; said here so its owner opens its test with the type.
+- The roles' own made shapes stay typed Shape and stay the STAND-IN (`bandOn`, `leadingBand`, `laneTold`,
+  `flownPart`): no hazard that hurts is laid as a box (the lead's rule until his mail of the table).
+
+### MEASURED
+
+- On 1840f4b7 (the red test alone): `box-marks.test.ts` and `roles.test.ts`, 47 tests, 2 red (ownShape gives
+  no box back) and 45 green; `npx tsc --noEmit` 10 errors, all "BoxShape is not assignable to Shape" in
+  `box-marks.test.ts`.
+- On 7a20012f: those two files with the two of B643, 4 files, 89 tests green; `npx tsc --noEmit` clean.
+- The contract's row on 7a20012f (`tests/sim/integration/box-readers.test.ts`, on main since t36):
+  "boss ownShape (role.ts l.366): the boxes it gives no shape for": asked 80, same 80, missed 0. Green.
+- Whole `npm test` on 7a20012f, a fresh worktree, niced, 9:57 PM to 10:20 PM MT: 777 files, 776 passed,
+  1 failed; tests 11,700 passed, 1 failed, 1 expected fail, 51 skipped, 9 todo.
+- `npm run build`: exit 0.
+- THE ONE RED, not in a file of mine, not loosened: `tests/sim/boss/beats.test.ts` l.577 (the boss agent's):
+  "runner-la2.ts names the moment B643, which the data's sound triggers do not hold". The landed main's
+  `src/data/sound-triggers.json` l.5222 still pairs B643 as an attackBeat of R1's tell; the data's DV30 pairs
+  it as a bossBeat under the Hart's id. The lead lists B643 after SOUND 20 and DV30 for that reason. The
+  stampede's hair of the last run is gone with the scene's rev 13 on main.
+
+### PICKS
+
+None new. (The PICK at `skylord.ts` l.940 cites l.455 now, the Strike's own line.)
+
+### NOT DONE
+
+- O836's second half (the first loop's longer tell on a Ground or a beat with a tell of nothing): not
+  built; it is the same fact as SIGNS A's A3 and is mended with `Ground.told` in a hook rev.
+- The hook rev (t38): the three hands' cards over their merged shas. PROVEN AHEAD on a scratch (never
+  pushed) of trial/t36's tip with the weapons' helper's 04ae1f55: the hand in `roles.ts`, the two words and
+  keepers in both table tests, `tests/sound/owed.json` by the sound's tool (it drops exactly B024, B033,
+  B034, B540): quick list with `tests/sound` 158 files green, 2,785 tests passed; tsc clean.
+- The doors of the signs' list (the section below), the hot slab's part (t38, with SIGNS B).
+
 ## THE SIGNS' ONE MAIL on the Marksman's and the Bombardier's hook: my answers (Dec 3, 2026, 8:58 PM MT)
 
 Asked by SIGNS B for the three hands (the weapons' helper LA1, SIGNS A LA2 to LA5, SIGNS B LA6 to LA8), mail
