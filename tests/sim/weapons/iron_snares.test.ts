@@ -5,13 +5,13 @@
 // the data or computed from settings.
 import { describe, expect, it } from 'vitest';
 import { cos, sin } from '../../../src/core/math';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { Enemy, Fixture } from '../../../src/sim/contract/index';
 import { DEG, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
-import { checkRows, checkTolerance, crowdReads, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
-import type { CheckRow, WeaponFixture } from './helper';
+import { checkRows, checkTolerance, crowdReads, rideStraight, rowSetting, run, settled, still, testEnemies, weaponFixture } from './helper';
+import type { CheckRow, Landed, WeaponFixture } from './helper';
 
 const ID = 'iron_snares';
 const rows = checkRows(ID);
@@ -384,9 +384,11 @@ describe('the Iron Snares: the Maw of the Pit', () => {
     const at = jaw(fx, 0);
     const on = still(fx, at.x, at.y);
     const dir = { x: at.x / planWord('w_snares_ring_L_evolved'), y: at.y / planWord('w_snares_ring_L_evolved') };
-    // Inside the snap of the sprung jaw, and inside its pull farther out: both under ground.
+    // Inside the snap of the sprung jaw, and past the snap inside its pull: both under ground.
+    const pullR = settingNumber('w_snares_pull_radius_L_evolved');
+    expect(pullR).toBeGreaterThan(snapL(r));
     const inSnap = still(fx, at.x + dir.x * ((trigger + snapL(r)) / 2), at.y + dir.y * ((trigger + snapL(r)) / 2));
-    const inPull = still(fx, at.x + dir.x * settingNumber('w_snares_pull_L_evolved'), at.y + dir.y * settingNumber('w_snares_pull_L_evolved'));
+    const inPull = still(fx, at.x + dir.x * ((snapL(r) + pullR) / 2), at.y + dir.y * ((snapL(r) + pullR) / 2));
     for (const e of [inSnap, inPull]) e.targetable = false;
     run(fx, armAt(fx) + bites * gapTicks(fx) + pullTicks(fx));
     expect(blows(fx).length).toBe(bites);
@@ -394,6 +396,28 @@ describe('the Iron Snares: the Maw of the Pit', () => {
     // The jaw the body under ground lies on waits still: the sprung one alone is gone from the ring.
     expect(snares(fx).filter((j) => j.sprungAt < 0).length).toBe(count(r) - 1);
     for (const e of [alone, inSnap, inPull]) expect(e.status).toEqual({});
+  });
+
+  // BUILD-53 point 7 (d): a share of 0 is lawful. The pull is a push toward the jaw; a body whose share of a
+  // push the enemies give as 0 (BALANCE-build.md l.102, a named elite in a planted tell or strike) is bitten
+  // and is never asked to move.
+  it('the pull on a body whose share of a push is 0: bitten by the jaw, never pulled, no number that is no number', () => {
+    const planted = proseNumber('named_elite_push_share_planted');
+    expect(planted === 0).toBe(true);
+    const hits: Landed[] = [];
+    const fx = weaponFixture(ID, r.rank, r.form, { modules: { enemies: { ...testEnemies(hits), pushShare: () => planted } } });
+    const at = jaw(fx, 0);
+    still(fx, at.x, at.y);
+    const off = (trigger + snapL(r)) / 2;
+    const near = still(fx, at.x + (at.x / planWord('w_snares_ring_L_evolved')) * off, at.y + (at.y / planWord('w_snares_ring_L_evolved')) * off, 'elite');
+    let asked = false;
+    run(fx, armAt(fx) + bites * gapTicks(fx) + pullTicks(fx), () => {
+      asked ||= near.status['push'] !== undefined;
+    });
+    expect(hits.filter((h) => h.enemyId === near.id && h.kind !== 'status').length).toBe(bites);
+    expect(asked).toBe(false);
+    expect(Object.values(near.status).every((v) => typeof v !== 'number' || Number.isFinite(v))).toBe(true);
+    expect(Number.isFinite(near.slowMult)).toBe(true);
   });
 
   it('a body pulled into the jaws is bitten by the bites still to come when it is there', () => {
