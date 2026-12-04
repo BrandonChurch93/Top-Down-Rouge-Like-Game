@@ -1027,3 +1027,12 @@ NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with
 `ViewSize.hudOver?: HudRect[]` and `hudOverGround(state)` (R82, the manager's BUILD-44, 2; the lead's rulings of 3:35 and 3:41 AM MT; the enemies' Q1 on ENEMIES-behaviours.md l.37, "obscured by UI"): the HUD's parts that lie over the field, one rectangle a part a window, on `hudTop`'s own road (RunStart.view in L at 1.00x, the input `view` in thousandths of L, `state.view.base.hudOver`), hashed only where given; the one reader gives them on the ground now. The words are in `src/sim/contract/README.md`, its last section. The place was my pick, said to the screens and the enemies before it was written (their lines of 3:40 and 3:41 AM MT: one rectangle a part; `weapons` and `relics`; on the ground now; the strip no member). Red first by tsc: 13 lines (`tests/sim/contract/hud-over.test.ts`, 10 tests; one test more in `tests/sim/loop/gate.test.ts`).
 
 NOT DONE: nothing here fills or reads either field of the world's item (the scene's revs, the painters' revs); the capture's rev that drops its cast; the screens' fill of `hudOver` and the enemies' guard that reads it.
+
+## For the knight's trial: the form of the safety's ring (`agent/contract-knight`, on `155b71f2`; Dec 4, 2026, 03:52 AM MT)
+
+`RiderItemForm = '' | 'safetyRing'` (`src/contracts/world.ts`, lent by the lead by name for this one word; R86, the knight's painter's ask and its pick of the word; the lead's order of 3:48 AM MT): the forms of an item of kind rider. '' is the knight's own item; `safetyRing` is the one item more that R85 orders of the scene, among the floor paint, while the knight's own item says the state `risen`. A reader that wants the knight's own item asks kind rider and not this form. `WorldItem.form` stays a string, as every kind's form is.
+
+- Red first by tsc: `tests/sim/contract/world-rider-form.test.ts` (2 tests) gave 1 line (TS2305) before the word, 0 after.
+- A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
+
+NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.

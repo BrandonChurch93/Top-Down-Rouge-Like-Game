@@ -11,6 +11,19 @@
 // the same pictures at any picture rate, live or in a replay.
 import type { Texture } from 'pixi.js';
 
+/**
+ * The forms of an item of kind rider (see WorldItem.form).
+ * '': the knight's own item, as it was before this word.
+ * `safetyRing` (R86, the knight's painter's ask and its pick of the word; the lead's order of Dec 4, 2026,
+ * 3:48 AM MT; game-plan/SCREENS-run.md l.1130: "glowing with a clear golden safety aura"): one item more,
+ * the item R85 orders of the scene, listed among the floor paint (with the ground's own things, under every
+ * body and the knight, where the ring of the look `reviveFloor` is listed) for as long as the knight's own
+ * item says the state `risen`, and at no other time. It is no second knight: a reader that wants the
+ * knight's own item asks kind rider and NOT this form. What else the item carries is the scene's to say
+ * (src/scenes/level/kinds.ts). A painter that paints no such form leaves it to the scene's stand-in.
+ */
+export type RiderItemForm = '' | 'safetyRing';
+
 /** The kinds of things a level's scene lists, in the order of their layers from the ground up. */
 export type WorldKind =
   | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'status' | 'swing' | 'health' | 'rider'
@@ -115,7 +128,8 @@ export interface WorldItem {
   /**
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
    * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead. chest: its source
-   * (elite, boss, war). health: the form of the body it is the mark of. Else '' or a damage class.
+   * (elite, boss, war). health: the form of the body it is the mark of. rider: a word of RiderItemForm, ''
+   * on the knight's own item and `safetyRing` on the ring of his safety. Else '' or a damage class.
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
