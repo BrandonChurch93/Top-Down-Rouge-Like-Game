@@ -18,6 +18,9 @@ const removed = (id: string) => ({ key: 'menu.packs.removed', vars: { pack: pack
 /** The presses that end a ride from its Pause, and the one that leaves its results for the menus. */
 const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
 const TO_MENUS = 'run.result.main_menu';
+// The test's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// rides the real loop names its own limit, of four minutes at least, and stands on no default).
+const RIDE_MS = 240_000;
 
 /** The real pages behind the real core, with a count of what the core tells them. */
 function wired(p: Phone): { core: Core; told: { starts: number; ends: number } } {
@@ -90,7 +93,7 @@ describe('the wired door: the real pack pages behind the real core', () => {
     ride(core);
     expect(told).toEqual({ starts: 2, ends: 1 });
     expect(core.packThings()).toEqual([...pack(A).gives, ...pack(B).gives]); // the next ride has the pack's things
-  });
+  }, RIDE_MS);
 
   it('a pack refunded while a ride is in flight stays in that ride to its end and is gone from the next; its notice waits for the menus', async () => {
     const p = await launched();
@@ -115,7 +118,7 @@ describe('the wired door: the real pack pages behind the real core', () => {
     ride(core);
     expect(core.packThings()).toEqual([]); // the next ride holds no thing of the pack
     expect(p.pages.owned.runThings()).toEqual([]);
-  });
+  }, RIDE_MS);
 
   it('every way out of a ride tells the pages once, and a way out with no ride on hand tells them nothing', async () => {
     const ways: [string, (core: Core) => void][] = [
@@ -139,7 +142,7 @@ describe('the wired door: the real pack pages behind the real core', () => {
       core.openScreen('title', 'first_ride');
       expect(told, name).toEqual({ starts: 1, ends: 1 });
     }
-  });
+  }, RIDE_MS);
 
   it('a ride begun over a ride in flight ends the first before it starts the second: the pages never hold two', async () => {
     const p = await launched();
@@ -151,5 +154,5 @@ describe('the wired door: the real pack pages behind the real core', () => {
     expect(told).toEqual({ starts: 2, ends: 1 });
     expect(core.packThings()).toEqual([]); // the second ride began after the refund
     expect(p.pages.owned.runThings()).toEqual([]);
-  });
+  }, RIDE_MS);
 });

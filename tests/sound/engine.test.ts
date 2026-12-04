@@ -3,7 +3,7 @@
 // that covers the screen and uncovers it, with the sound back"; kit/08: no file, no call, ElevenLabs 0).
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { musicList, settingNumber, soundCues } from '../../src/data/index';
 import { COVER, CUE_IDS, LOOP_CUES, SoundCounter, SoundEngine, isLoop, pairing, planLevels } from '../../src/sound/index';
 import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
@@ -11,6 +11,9 @@ import { madeFor } from './events';
 import { ROOT } from './gen/pairing-gen';
 import type { SimEvent } from '../../src/sim/index';
 import { start } from './ride';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const AT = { x: 0, y: 0 };
 const TICK = 0;

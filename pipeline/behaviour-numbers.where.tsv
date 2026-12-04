@@ -35,6 +35,8 @@ Rally, War Banner	recovery_s	Recovery#s0
 Rally, War Banner	cap	When/(\w+) active cast/
 Rally, War Banner	capLater	When/cast, (\w+) from LA\d/
 Rally, War Banner	capLaterFromLand	When/cast, \w+ from LA(\d)/
+Rally, War Banner	seekWithin_L	Behaviour~eligible regulars within
+Rally, War Banner	riderCircle_L	Behaviour~Stop outside the rider's
 Marching Rally, elite War Banner	range_L	When#L0
 Marching Rally, elite War Banner	cooldown_s	When#s0
 Marching Rally, elite War Banner	targets	When/up to (\w+) targets/
@@ -43,6 +45,8 @@ Marching Rally, elite War Banner	strike_s	Strike#s0
 Marching Rally, elite War Banner	linkDuration_s	Strike#s1
 Marching Rally, elite War Banner	refreshAfter_s	Strike#s2
 Marching Rally, elite War Banner	recovery_s	Recovery#s0
+Marching Rally, elite War Banner	seekWithin_L	Behaviour~eligible regulars within
+Marching Rally, elite War Banner	riderCircle_L	Behaviour~Stop outside the rider's
 Erupt, Burrower	digFrom_L	Double Break, elite Burrower|=digFrom_L
 Erupt, Burrower	digTo_L	Double Break, elite Burrower|=digTo_L
 Erupt, Burrower	dig_s	Double Break, elite Burrower|=dig_s

@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	2048	1780	14581760	0
+base	assets/common/common-0.webp	2048	1684	13795328	0
 base	assets/items/blight_curse.webp	354	432	611712	0
 base	assets/items/cathedral_of_dawn.webp	432	432	746496	0
 base	assets/items/censer.webp	326	414	539856	0
@@ -58,8 +58,15 @@ base	assets/items/stormward_snares.webp	432	432	746496	0
 base	assets/items/the_wild_hunt.webp	432	432	746496	0
 base	assets/items/thunder_bell.webp	317	383	485644	0
 base	assets/items/unbroken_charge.webp	432	432	746496	0
-LA1	assets/la1/la1-0.webp	4096	4060	66519040	0
+LA1	assets/la1/la1-0.webp	4096	4056	66453504	0
 LA1	assets/la1/la1-1.webp	1094	1094	4787344	0
+base	assets/ui/icon/apple-touch-icon.png	180	180	129600	0
+base	assets/ui/icon/favicon-16.png	16	16	1024	0
+base	assets/ui/icon/favicon-32.png	32	32	4096	0
+base	assets/ui/icon/icon-any-192.png	192	192	147456	0
+menus	assets/ui/icon/icon-any-512.png	512	512	1048576	454285
+base	assets/ui/icon/icon-maskable-192.png	192	192	147456	0
+base	assets/ui/icon/icon-maskable-512.png	512	512	1048576	0
 base	assets/ui/kit/art.defeat.knight.png	410	141	231240	0
 base	assets/ui/kit/art.defeat.knight.sword.png	410	194	318160	0
 base	assets/ui/kit/badge.gold.png	652	72	187776	0
@@ -236,9 +243,9 @@ base	assets/ui/kit/tooltip.webp	759	314	953304	0
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	177 files	139.6 MB
-# sum	menus	54 files	27.1 MB
-# sum	LA1	2 files	71.3 MB
+# sum	base	183 files	140.3 MB
+# sum	menus	55 files	28.2 MB
+# sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -246,5 +253,5 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# kept	the files of the menus, as fetched	54 files	7.1 MB
-# peak	the base, the kept bytes of the menus' files and LA1	218.0 MB	of 300 MB
+# kept	the files of the menus, as fetched	55 files	7.5 MB
+# peak	the base, the kept bytes of the menus' files and LA1	219.1 MB	of 300 MB

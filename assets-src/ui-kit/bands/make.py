@@ -34,6 +34,10 @@ ruling of Dec 3, 2026, 5:36 PM MT: "a number that is not the band as drawn is no
 row's `slice_pt` there, as the record's function has it; that is the corner the frame is cut by, not its band
 as drawn (box.block: slice_pt 5, its rim and gold line end at 2.5 pt on the picture).
 
+A FRAME RULED TO NAME NO BAND (RULED_NONE below) names none though its row of the record says one: the record's
+number there is not the band as drawn. The list holds names and the words of each ruling, no number; the index
+says it of the row (`ruled`) and whole (`ruled_none`), and the record's own row is let be.
+
 Needs Pillow. Reads no clock and no random number: the same sources give the same bytes.
 """
 import hashlib, io, json, os, re, subprocess, sys, textwrap
@@ -45,6 +49,11 @@ ROOT = os.path.dirname(os.path.dirname(SRC))
 MEASURE = 'research/round7/compose/dk/widgets.py'
 INDEX = 'bands.json'
 SIDES = ['left', 'top', 'right', 'bottom']
+# The frames that name no band though the record's row says one, each with its ruling. A frame is put here by a
+# ruling alone, never to make a test green.
+RULED_NONE = {
+    'plate.row': 'The lead, Dec 3, 2026, 6:48 PM MT: "plate.row names no band". Its band_pt of the record is the inner edge of its gold line, not where its face begins: measured on the picture at 400 percent (work/reports/kit_builder.md, "plate.row: which line is the band"). A reader finds nothing of a band on the row and holds what it lays as composed.',
+}
 
 
 def sha256(b):
@@ -107,14 +116,26 @@ def make(text, measure):
             said = row.get('band_pt')
             if said is not None and not (isinstance(said, (int, float)) and said > 0):
                 raise SystemExit(f'{name}: its band_pt in the record is no one number over 0: {said!r}')
+            if name in RULED_NONE:
+                if said is None:
+                    raise SystemExit(f'{name}: ruled to name no band, and the record says none of it: take it out of RULED_NONE')
+                said = None
             out.update({'px': None, 'unread': [s for s, g in zip(SIDES, got) if g is None], 'band_pt': [said] * 4 if said is not None else None, 'from': 'record' if said is not None else 'none'})
+            if name in RULED_NONE:
+                out['ruled'] = RULED_NONE[name]
+        if name in RULED_NONE and 'ruled' not in out:
+            raise SystemExit(f'{name}: ruled to name no band, and its picture is read: take it out of RULED_NONE')
         rows[name] = out
     index = {
-        'note': 'Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame\'s painted band reaches in from its edge, as drawn: `px` is the reach on the frame\'s cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record\'s own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame\'s top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times the row\'s own band_pt in the record where the record says one (`from` "record"), and null where it says none (`from` "none"): no number that is not the band as drawn is written, and the register\'s row then names no band. See make.py.',
+        'note': 'Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame\'s painted band reaches in from its edge, as drawn: `px` is the reach on the frame\'s cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record\'s own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame\'s top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times the row\'s own band_pt in the record where the record says one (`from` "record"), and null where it says none (`from` "none"): no number that is not the band as drawn is written, and the register\'s row then names no band. A frame ruled to name no band though the record says one is listed under `ruled_none` with its ruling and carries it as `ruled`: `from` "none" as well. See make.py.',
         'measure': measure,
         'order': SIDES,
+        'ruled_none': {name: RULED_NONE[name] for name in sorted(RULED_NONE)},
         'rows': rows,
     }
+    for name in RULED_NONE:
+        if name not in rows:
+            raise SystemExit(f'RULED_NONE names {name}, no frame of kit.json with a picture')
     return (json.dumps(index, indent=2) + '\n').encode('utf8')
 
 
@@ -147,7 +168,7 @@ def main(argv):
     for name, r in rows.items():
         px = ' '.join(str(v) for v in r['px']) if r['px'] else f'not read ({", ".join(r["unread"])}: no clear px, its middle is painted)'
         band = ' '.join(str(v) for v in r['band_pt']) if r['band_pt'] else 'none named'
-        print(f'{name}: {px}; {r["slice_pt"]}; {r["top"]}; {band}' + (' (kept: the record\'s own band_pt)' if r['from'] == 'record' else ''))
+        print(f'{name}: {px}; {r["slice_pt"]}; {r["top"]}; {band}' + (' (kept: the record\'s own band_pt)' if r['from'] == 'record' else ' (ruled: the record\'s band_pt is not the band as drawn)' if r.get('ruled') else ''))
     for b in bad: print('FAULT', b)
     read = sum(1 for r in rows.values() if r['from'] == 'picture')
     none = sum(1 for r in rows.values() if r['from'] == 'none')
