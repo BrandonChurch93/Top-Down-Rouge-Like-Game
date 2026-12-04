@@ -8,6 +8,11 @@
 // ./ice-painted.ts; NOT BUILT in the game, nothing cut).
 //   node src/world/bodies/dev/ice-pack-still.mjs --marks <the marks' painter's tree> [--out <folder>]
 //   --marks <tree>   a tree of agent/world-marks-ice in which pack-still.mjs has run (out/work/marks/pack)
+//   --modes a,b,c    the looks laid (dev.ts, iceStill). THE CUT'S SHEET (assets-src/body-ice/cut-pack.py) asks
+//                    `--modes code,built`: `code` the game's ice of code (the check against the marks' own held
+//                    stills), `built` the game's own picture with the pack made of assets-src as it is (GLASS AS
+//                    CUT where the part body-ice is cut). The sheets of take 2 (take2-pack.py, not made again)
+//                    were laid on Dec 4, 2026 with `built,held,glass`, when `built` was the ice of code.
 // Where the pack stands is read, not typed: the two packs' middles from the marks' FACTS.json, the pack's rows
 // from the marks' own src/world/marks/dev/pack-places.ts (PACK: bodies, across, apart, rows), the body's radius
 // from the data by its name. Writes <out>/<mode>/<land>-<window>-<marks>-<pack>.png (the whole window: the
@@ -34,7 +39,7 @@ const packNumber = (name) => {
   return Number(m[1]);
 };
 const PACK = { bodies: packNumber('bodies'), across: packNumber('across'), apart: packNumber('apart'), rows: packNumber('rows') };
-const MODES = ['built', 'held', 'glass'];
+const MODES = typeof a.modes === 'string' ? a.modes.split(',') : ['code', 'built'];
 const HOUND = { look: 'body-la1-gargoyle-hound', form: 'regular' };
 
 /** The pack's places about (cx, cy) in L, row by row from the far row to the near: the marks' packPlaces, word for word. */

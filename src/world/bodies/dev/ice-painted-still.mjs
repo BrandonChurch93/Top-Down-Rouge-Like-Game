@@ -5,6 +5,11 @@
 // windows: the regular alone, the elite alone (its rim), and five regulars side by side.
 //   node src/world/bodies/dev/ice-painted-still.mjs --seed <seed> --floors <folder>
 //   --floors <folder>   the folder of floors.json (assets-src/body-common/ice-built-proof.py floors <folder>)
+//   --modes a,b,c       the stills' modes (dev.ts, iceStill), instead of the sheets' five of the takes
+//   --tag <name>        the stills' own name: out/work/bodies/<name>-... and out/work/bodies/<NAME>.json
+//                       THE CUT'S SHEET (assets-src/body-ice/cut-proof.py): --modes code,glass,built,wash,bare --tag icecut
+//                       (`built`: the game's own picture with the pack made of assets-src as it is, the painted pieces where
+//                       the part body-ice is cut; `code`: the game's ice of code; `wash`: `built` without the pieces)
 // Writes out/work/bodies/icep-<body>-<mode>-<window>-<floor>.png and out/work/bodies/ICE-PAINTED.json.
 // assets-src/body-ice/painted-proof.py reads them, proves that the stills set side by side differ, and lays
 // the sheet.
@@ -26,7 +31,9 @@ if (typeof a.floors !== 'string') { console.error('bodies painted ice: --floors 
 const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
 // `glass`: the same pieces laid more see-through, the row no wider than the ice's box
 // `held`: the second take's lay (./ice-painted.ts, HELD_ICE); `norim`: the bare elite without its rim, for the sheet's own measure of the rim alone
-const MODES = ['built', 'painted', 'held', 'glass', 'bare'];
+const MODES = typeof a.modes === 'string' ? a.modes.split(',') : ['built', 'painted', 'held', 'glass', 'bare'];
+const TAG = typeof a.tag === 'string' ? a.tag : 'icep';
+const LIST = TAG === 'icep' ? 'ICE-PAINTED' : TAG.toUpperCase();
 /** The page's own: how many held bodies stand side by side (the lead's five), and how far apart as a share of the body's still alone (a pack stands shoulder to shoulder). */
 const FIVE = 5, APART = 0.62;
 const BODIES = [
@@ -77,8 +84,8 @@ try {
       for (const b of BODIES) {
         for (const mode of b.name === 'elite' ? [...MODES, 'norim'] : MODES) {
           const s = await page.evaluate(([look, form, m, px, fl, w, more]) => window.bodiesDev.iceStill(look, form, m === 'norim' ? 'bare' : m, px, fl, w, 1, more), [b.look, b.form, mode, cam.pxPerL, under, win, { count: b.count, gapL, painted: true, norim: mode === 'norim' }]);
-          if (b.name === 'regular' && mode === 'built') gapL = (s.width / cam.pxPerL) * APART;
-          const file = `${OUT}/icep-${b.name}-${mode}-${name}-${floor}.png`;
+          if (b.name === 'regular' && mode === MODES[0]) gapL = (s.width / cam.pxPerL) * APART;
+          const file = `${OUT}/${TAG}-${b.name}-${mode}-${name}-${floor}.png`;
           const bytes = pngBytes(s.url);
           writeFileSync(at(file), bytes);
           stills.push({ file, body: b.name, look: b.look, form: b.form, count: b.count, gapL: b.count > 1 ? gapL : 0, mode, window: name, floor, floorFile: f.file, cameraZoom: cam.zoom, pxPerL: cam.pxPerL, windowWidthPx: width, windowHeightPx: height, capRow: win.capRow, width: s.width, height: s.height, shapes: s.shapes, box: s.box, place: s.place, frames: s.frames, sha256: createHash('sha256').update(bytes).digest('hex') });
@@ -89,7 +96,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies painted ice: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/ICE-PAINTED.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, modes: MODES, bodies: BODIES, five: FIVE, floors: `${a.floors}/floors.json`, cost, take, take2, stills }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/${LIST}.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, modes: MODES, bodies: BODIES, five: FIVE, floors: `${a.floors}/floors.json`, cost, take, take2, stills }, null, 2) + '\n');
   console.log(`bodies painted ice: ${version}, ${drawing}`);
 } finally {
   await browser.close();

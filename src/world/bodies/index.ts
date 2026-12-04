@@ -4,7 +4,7 @@
 // stand-in, and every body not named here stays a stand-in and still flags itself.
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
-import { FROZEN_ITEM, frozenMark } from './ice';
+import { FROZEN_ITEM, frozenMarkOf } from './ice';
 import type { FrameBook } from './regular';
 import { regularBody, regularPainter } from './regular';
 
@@ -108,12 +108,13 @@ export function installBodies(register: Sheets = world as Sheets): number {
     paint(line.pack, 'enemy', line.look, line.form, line.painter(frameInfo));
     named++;
   }
-  // The ice of the scene's `frozen` item (ice.ts, frozenMark), once for each pack that holds painted bodies:
-  // it is of code alone, and stands with the bodies it is laid over. `status` is the scene's agent's word of
+  // The ice of the scene's `frozen` item (ice.ts, frozenMarkOf), once for each pack that holds painted bodies:
+  // of the painted pieces where the register's frames hold them, else of code alone; it stands with the
+  // bodies it is laid over. `status` is the scene's agent's word of
   // Dec 3, 2026, 12:56 PM MT (R78), a kind of the contract since T34's main (src/contracts/world.ts l.15 to
   // l.17); a scene that lists no such item never asks for it.
   for (const pack of new Set(bodyLines().map((line) => line.pack))) {
-    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMark);
+    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMarkOf(frameInfo));
     named++;
   }
   return named;
