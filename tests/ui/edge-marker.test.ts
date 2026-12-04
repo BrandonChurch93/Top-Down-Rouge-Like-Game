@@ -164,6 +164,29 @@ describe('the attack-entry chevrons of an event\'s warning', () => {
   const TURN = 360; // degrees in a whole turn: a unit
 
   for (const window of WINDOWS) {
+    // A lane may be laid as a box (contract 3B: Hazard.shape is an AnyShape; the lead's order of Dec 3, 2026,
+    // 5:27 PM MT, "each owner reads its own lines and makes each take a box"): the same lane as a box, its
+    // half vector given either way round, has the same one chevron as the capsule's, by the mark's own `dir`.
+    it(`${window}: a stampede's lane laid as a box has the chevron of the same lane laid as a capsule, whichever way its half vector is given`, () => {
+      SIDES.forEach((_toward, quarter) => {
+        const dir = (TAU * quarter) / SIDES.length;
+        const chevronsOf = (shapeOf: (v: { x: number; y: number; w: number; h: number }, reach: number) => unknown) => {
+          const { state, lay, form, rects } = withMark(window, (st) => {
+            const v = st.view;
+            return { attack: 'Stampede lane', shape: shapeOf(v, v.w + v.h) as never, own: { event: 'stampede', dir } };
+          });
+          const chevrons = entryChevrons(form, state, lay);
+          return { names: chevrons.map((c) => c.name), rects: rects(chevrons), turns: chevrons.map((c) => arrowOf(c).rotate) };
+        };
+        const r = stampedeLaneWidthL() / HALF;
+        const capsule = chevronsOf((v, reach) => ({ kind: 'capsule', x0: v.x - cos(dir) * reach, y0: v.y - sin(dir) * reach, x1: v.x + cos(dir) * reach, y1: v.y + sin(dir) * reach, r }));
+        expect(capsule.names.length).toBe(1);
+        for (const way of [1, -1]) {
+          const box = chevronsOf((v, reach) => ({ kind: 'box', x: v.x, y: v.y, hx: way * cos(dir) * reach, hy: way * sin(dir) * reach, w: r }));
+          expect(box, `the half vector ${way > 0 ? 'along' : 'against'} the run`).toEqual(capsule);
+        }
+      });
+    });
     it(`${window}: a stampede's lane has one chevron where it enters the HUD-safe border, pointing the way it runs`, () => {
       SIDES.forEach((toward, quarter) => {
         // The lane runs toward a side through the middle of the view, from beyond the view to beyond it.

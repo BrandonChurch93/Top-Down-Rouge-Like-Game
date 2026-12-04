@@ -66,6 +66,15 @@ function walkTo(core: Core, focus: Focus, code: string, id: string): boolean {
   return false;
 }
 
+/**
+ * The time one walk of the map may take, in ms: a test's patience, not a number of the game (the lead's rule of
+ * Dec 3, 2026, 1:58 PM MT: each walk its own limit, sized by its measured time on a loaded machine). MEASURED
+ * Dec 3, 2026, 5:49 to 5:57 PM MT, two quick lists at once: the walks took 1,988 to 5,201 ms (the longest:
+ * ipad, 8 lands cleared, over the 5,000 ms every test has by default); alone 2,618 ms. Eight times the longest
+ * loaded walk, rounded up.
+ */
+const WALK_MS = 45_000;
+
 describe('the World Map by the keys and the controller', () => {
   for (const window of WINDOWS) for (const lands of ACCOUNTS) {
     it(`${window}, ${lands} lands cleared: the focus walks every land, Back and ENTER by each arrow, and every open land is entered`, () => {
@@ -143,7 +152,7 @@ describe('the World Map by the keys and the controller', () => {
         expect(walkTo(core, focus, KEYS[0], ENTER)).toBe(false);
       }
       console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands entered by each of ${KEYS.length} arrows, ${shut.length} locked picked${after.size === 0 ? '' : ` (the focus after: ${[...after].join(', ')})`}; the map: ${windowsOfMap.length === 0 ? 'whole in the window' : `${windowsOfMap.length} windows that ${windowsOfMap[0]!.axis === 'x' ? 'pan sideways' : 'scroll'} as one, moved by the focus to ${out.join(' ')}`}`);
-    });
+    }, WALK_MS);
   }
 
   // The bar the file draws under a map that pans (the sideways phone's "pan bar"): its thumb begins at its
