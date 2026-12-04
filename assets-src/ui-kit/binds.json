@@ -1,5 +1,5 @@
 {
-  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT). `also`: rows of the record that no screen of the order asks by name and the field's pictures are cut from (pipeline/art/ui_kit.field.py); they are taken with their files and laid in no register.",
+  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT). `also`: rows of the record that no screen of the order asks by name and the field's pictures are cut from (pipeline/art/ui_kit.field.py); they are taken with their files and laid in no register. KIT 12: a `piece` whose `take` is a file of the kit itself (under original/, not original/takes/) is that picture mirrored left to right by pieces/make.py, nothing else done to it; no tool's take, nothing generated, so it waits on no seeing of a take.",
   "also": [
     "bar.groove.track"
   ],
@@ -38,6 +38,12 @@
       "take": "original/takes/icon_quit_t1.png",
       "status": "not approved",
       "why": "The record's icon.quit is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear and icon.back passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its door and its arrow's shaft are lighter than the body of the kit's icon.gear, its arrowhead is small, and it is narrower than the gear. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height."
+    },
+    "icon.step_right": {
+      "piece": "pieces/icon.step_right.png",
+      "take": "original/redraw/icon.stepper.png",
+      "status": "not judged",
+      "why": "The record's icon.step_right is a copy of icon.step_left, the kit's one stepper arrow (redraw/icon.stepper.png, pointing left, not judged), and the record's tool mirrors it where it draws the right end of a stepper (research/round7/compose/compose.py l.1326 to l.1327). The screens' agent asked the right arrow as a row of its own, so that its composer flips nothing (mail of Dec 3, 2026, 3:08 PM MT). The piece is that picture mirrored left to right by pieces/make.py, pixel for pixel; none is generated. Its status is the left arrow's own."
     }
   }
 }
