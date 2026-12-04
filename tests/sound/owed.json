@@ -33,6 +33,9 @@
     "LA2 Hollow Sentinel": [
       "B633 bossBeat enemy_la2_hollow_sentinel|B633"
     ],
+    "LA2 Rotcap Sporemother": [
+      "B093 bossBeat enemy_la2_rotcap_sporemother|B093"
+    ],
     "LA2 Giant Barkskin Treant": [
       "B120 bossBeat enemy_la2_giant_barkskin_treant|B120"
     ],
@@ -72,6 +75,7 @@
     ],
     "LA4 Jackal Sun-Archer": [
       "B170 attackBeat enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell",
+      "B171 attackBeat enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell",
       "B172 bossBeat enemy_la4_jackal_sun_archer|B172",
       "B428 bossBeat enemy_la4_jackal_sun_archer|B428"
     ],
@@ -124,7 +128,6 @@
       "B611 bossBeat enemy_la7_giant_gloam_hound|B611"
     ],
     "LA7 Spore Duchess": [
-      "B305 bossBeat enemy_la7_spore_duchess|B305",
       "B306 attackBeat enemy_la7_spore_duchess|Powder Ring|recovery",
       "B437 bossBeat enemy_la7_spore_duchess|B437"
     ],
@@ -132,8 +135,6 @@
       "B428 bossBeat enemy_la7_hob_horse_thief|B428"
     ],
     "LA7 Lantern Courtier": [
-      "B292 attackBeat enemy_la7_lantern_courtier|Follow Her Through|tell",
-      "B294 bossBeat enemy_la7_lantern_courtier|B294",
       "B295 bossBeat enemy_la7_lantern_courtier|B295",
       "B296 bossBeat enemy_la7_lantern_courtier|B296",
       "B428 bossBeat enemy_la7_lantern_courtier|B428"
@@ -147,9 +148,7 @@
       "B324 bossBeat enemy_la7_hollow_herald|B324"
     ],
     "LA8 Arbiter of Rays": [
-      "B368 bossBeat enemy_la8_arbiter_of_rays|B368",
-      "B369 bossBeat enemy_la8_arbiter_of_rays|B369",
-      "B370 bossBeat enemy_la8_arbiter_of_rays|B370"
+      "B368 bossBeat enemy_la8_arbiter_of_rays|B368"
     ],
     "LA8 Seraph of the Long Watch": [
       "B391 bossBeat enemy_la8_seraph_of_the_long_watch|B391",
