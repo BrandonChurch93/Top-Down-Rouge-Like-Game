@@ -2,6 +2,8 @@
 // for the next step, the sound counts. src/app/game.ts puts the picture and the devices on it; the tests
 // and the headless checks drive it as it is.
 import { frameStallPauseS } from '../data/index';
+import { boughtOf } from './bought';
+import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf, viewOf } from '../sim/contract/index';
@@ -431,6 +433,14 @@ export function createCore(options: CoreOptions): Core {
     const view = viewNow(barAhead(level, null, []));
     const start = asked === undefined ? newSaveStart(level, base.loadout, view)
       : newSaveStart(level, { starter: String(asked.starter), mount: String(asked.mount) }, view);
+    // What the account bought is the ride's (exact-rules l.13, A3: "Admission is fixed at Ride"): the permanent
+    // ranks, the three single purchases, the bought card-pool unlocks (src/app/bought.ts).
+    Object.assign(start, boughtOf(account()));
+    // The level's loan of a found weapon, laid once at Ride by the cards' one function (exact-rules l.67, E1: "If
+    // not bought at Ride, add only that level's loan"; l.75, E5). PICK (work/OWED.md O341, "`startRun` writes
+    // `RunStart.loan` at Ride"): written here, where a screen begins a ride, and not in `startRun`, whose start
+    // is its caller's own (a replay's, a capture's): a record made before would else play another run.
+    start.loan = loanAt(start.level, start.poolUnlocks);
     // Ruling O10: a run started from a screen never has the model's way on; newSaveStart leaves it off.
     start.firstRun = first;
     // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.

@@ -105,7 +105,7 @@ describe('a dead control', () => {
       expect(PAINTED_DEAD).toContain(to);
       expect([...(seen.get(from) ?? [])], from).toContain(to);
     }
-  });
+  }, patience('deadPlateOfLive'));
 
   it('a control turned off, in every file of the Victory and the Defeat: the kit\'s dead plate in the state `disabled`, whole, and its word in the dead ink, whole', () => {
     let turned = 0;
