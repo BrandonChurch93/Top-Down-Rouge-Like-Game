@@ -4,7 +4,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
-## O238, one pair from a judged ride of Seed 20261202 (8:06 to 8:10 PM MT, Dec 3, 2026)
+## O238, one pair from a judged ride of Seed 20261202 (8:06 to 8:09 PM MT, Dec 3, 2026; rev 82b6603d)
 
 The lead, 8:06 PM MT: O238 is closed for the kit when the rev has ridden a whole run; the stand-in list's two rows are the scene agent's, PACK.md l.255 the sheets' painter's; the three faults go to the marks' painter's pick and the camera's measure (O845); "If your tool can play one of the four judged rides under judged/ ..., add one pair from it".
 
