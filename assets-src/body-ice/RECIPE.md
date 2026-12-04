@@ -4,7 +4,7 @@ Kept by bodies_builder (Q3). Newest take last. Every claim below is MEASURED on 
 
 The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI), named in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
-STATE, Dec 4, 2026, 10:44 AM MT: ONE TAKE, A WORKING PICTURE, NOT APPROVED; SHOWN TO THE LEAD ON ITS SHEET, AT THE GAME'S SIZE ROUND FROZEN BODIES (see "Shown" below); NOTHING CUT, by the lead's word of 9:28 AM MT ("shown first and nothing cut before my word"). Before that, 9:00 AM MT: one take, not shown yet. Nothing is cut from it, there is no `part.json`, it is in no pack and no line of the game lays it. The game's ice today is of code alone (`src/world/bodies/ice.ts`, the crystals).
+STATE, Dec 4, 2026, 10:40 AM MT: ONE TAKE, A WORKING PICTURE, NOT APPROVED; SHOWN TO THE LEAD ON ITS SHEET, AT THE GAME'S SIZE ROUND FROZEN BODIES (see "Shown" below); NOTHING CUT, by the lead's word of 9:28 AM MT ("shown first and nothing cut before my word"). Before that, 9:00 AM MT: one take, not shown yet. Nothing is cut from it, there is no `part.json`, it is in no pack and no line of the game lays it. The game's ice today is of code alone (`src/world/bodies/ice.ts`, the crystals).
 
 ## Why
 
@@ -28,7 +28,7 @@ Looked at whole at its full size: 9 pieces of 9 asked, none touching, no paint o
 
 - does not match the approved picture's finish: the planes are cut and toned as asked, but the paint is smoother and its blue is fuller than the pale ice of FX4-7 moment 2 and of the plan's ice colour (`ice_rgb`, GAME-PLAN-settings.md l.121); the outline is an even drawn line where the approved ice has none.
 - the two rows of shards dip in the middle as asked; the four loose shards are plain kites.
-- At 9:00 AM MT it was not yet seen at the game's size; since 10:44 AM MT it is: below.
+- At 9:00 AM MT it was not yet seen at the game's size; since 10:40 AM MT it is: below.
 
 ## Shown (the lead's order of Dec 4, 2026, 9:28 AM MT, (b))
 

@@ -8,7 +8,7 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
-## Dec 4, 2026, 10:44 AM MT, THE ICE AS A PAINTED PIECE, SHOWN, NOTHING CUT; THE ICE AS BUILT, ITS FINAL ON THE NEW MAIN
+## Dec 4, 2026, 10:40 AM MT, THE ICE AS A PAINTED PIECE, SHOWN, NOTHING CUT; THE ICE AS BUILT, ITS FINAL ON THE NEW MAIN
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
