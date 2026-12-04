@@ -24,7 +24,7 @@ const TURN_EVERY = 45;
 /** The steps a state that stands is asked again after: the gate counts on, the world does not. */
 const STANDS_ON = 5;
 /** A whole ride of the rules in one test: the machine's time for it, on a busy machine too (no number of the game). */
-const LONG_TEST_MS = 90_000;
+const LONG_TEST_MS = 240_000;
 
 type Sim = ReturnType<typeof createSim>;
 

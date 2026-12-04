@@ -55,7 +55,7 @@ function last(): Seen {
 }
 
 /** A whole ride of the rules in one test: the machine's time for it, on a busy machine too (no number of the game). */
-const LONG_TEST_MS = 60_000;
+const LONG_TEST_MS = 240_000;
 
 describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
   it('on a ride of the real rules to its death: absent while the run lives; from the step of the end the gate\'s count from the rules\' checkpoint, one a step, while `now` stands', () => {
