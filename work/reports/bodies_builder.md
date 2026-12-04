@@ -8,6 +8,53 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 4, 2026, 3:56 AM MT, THE ELITE RIM IN DEVICE PX, and one sheet for Brandon: the built rim beside a rim of 1 px gold and 1 px dark (the lead's mail of 3:36 AM, 2 and 3; the manager's BUILD-43, 9)
+
+Revs: 916f7e47 (the code) and the commit of this section (the sheet, made on the clean tree 916f7e47). No take, no pack file, no file of public/assets/, nothing built into the game: the game's painter (`regular.ts`) is not touched.
+
+### WHAT WAS ASKED, AND THE ANSWER (MEASURED on drawn pictures, `assets-src/body-common/proof/rim-measures.json`)
+
+| window (px a L, zoom) | built rim: gold | built rim: dark | veteran's ring as BUILT: light, dark | the ring by the letter of LEAD-RULINGS.md l.259 (width over 1179, rounded up) |
+|---|---|---|---|---|
+| wide 1920x1080 (80.00, 1.00) | 2 px | 1 px | 4 px, 2 px | 4, 2: BUILT |
+| iPad 2048x1536 (98.53, 1.00) | 2 px | 1 px | 4 px, 2 px | 4, 2: BUILT |
+| upright phone 1179x2556 (96.44, 1.00) | 2 px | 1 px | 2 px, 1 px | 2, 1: BUILT |
+| sideways phone 2556x1179 (96.44, 1.00) | 2 px | 1 px | 2 px, 1 px | 5, 3: NOT BUILT |
+
+- THE SIDEWAYS PHONE: the letter's 5 px and 3 px are NOT built. `ringScreenWidthPx` (plan.ts) hands a phone held sideways its shorter side, by the manager's ruling BUILD-31 item 8 (a) ("a turned phone is the same screen"), so its ring is the upright phone's 2 and 1. MEASURED both ways: the ring as the window hands itself measures 2 and 1; the ring the page draws when it is handed the width 2556 alone measures 5 and 3, as the letter's sum gives.
+- THE LETTER IS BUILT ON THE WIDE WINDOW AND THE iPAD: 4 px light and 2 px dark round a body whose rim is 2 and 1. With the rim that is 9 px a side: MEASURED the Boar elite at its first idle key is 81 px wide bare, 86 with the rim, 98 with the ring in the wide window (the Hound 100, 106, 118); on the phones 98, 104, 110 (the Hound 120, 126, 132). Whether a ring twice the phone's is wanted on the wide window and the iPad is the letter's question, not mine; said before more of it is built.
+- Both lines are whole device px at every zoom BY CODE (the sink's `pixelL`, R11): STATED for a zoom above 1.00; no still of mine catches a body in a ring's zoom (UNKNOWN at 1.25).
+
+### HOW IT WAS MEASURED (`assets-src/body-common/rim-proof.py`, its head says the whole)
+
+- The strips: each elite alone at its first idle key, at the window's px a L, drawn through the game's own painter by the bodies' proof page with the page's sink, on the page's flat ground, the shadow left out (it reaches past a body's side). By the page's hand (dev.ts, `Relay`; the sink moves or leaves out the pictures the painter lays, the painter is not touched): the body bare, the gold alone, the page's rim, the ring's light alone, and the ring handed the width alone.
+- A line laid outside another moves the figure's outermost pixel out by its width, the same to the left, to the right and upward: the rim's dark (1, 1, 1 in every window, both bodies), the ring's light and dark, the built gold past the page's gold of 1 px (1, 1, 1). Three directions that part STOP the script.
+- The gold lies against the body's own PAINTED edge, which is no line by code: all round (at each pixel of the gold's own rim, how far the bare body lies) its median is 2.00 px in every window on both bodies, least 1.00, most 3.00 to 4.00 (the corners of a shape laid twelve times round). At the left, right and top ends: 2, 2, 2 but for the Boar in the wide window (2, 1, 2) and on the iPad (2, 1, 1), where the painted edge reaches a pixel past its stated width.
+- THE PAGE'S RIM OF 1 PX GOLD: median 1.00, LEAST 0.00 on both bodies in all four windows: where the body's painted edge reaches a pixel further the gold of 1 px is not seen at all (the Boar's right end in the wide window, its right and top ends on the iPad). A fresh eye would fault it by kit/FAULTS.md l.7 as `empty or unfinished area` (a rim with gaps) and, at 100 percent on the pale floor, as `one thing reads as another` (a gold of one pixel between two dark lines reads as the body's own outline, not as a rim); the built gold of 2 px never falls under 1. No picture gets a number: the comparison sets do not exist.
+- A measure that parts from the plan's px (read by name from `src/world/bodies/plan-lines.json`) or from the px the page was asked STOPS the script before a sheet is written.
+
+### THE SHEET (for Brandon; the lead looks first)
+
+`assets-src/body-common/proof/Dusk Knight - Elite rim as built beside 1 px gold and 1 px dark, four windows at 100 percent, palest and darkest floor - 2064x1410.jpg`, 1,298,428 bytes, sha256 04174706d69868843261054ccc49934a21f84569ef0e5e5d03f4f5ac95f271d1 (JPEG of quality 92, the colour kept at every pixel: `sheet.write(..., fine=True)`, since the sheet is about lines of one pixel).
+
+- Rows: the four windows at 100 percent (one pixel of the sheet is one device pixel), each with its px a L and the zoom 1.00. Columns: on the palest floor the Boar elite as built, with the page's rim, the Hound elite as built, with the page's rim; the same four on the darkest floor. The legend on the picture says the rows, the columns, built and not built, the floors, the measures and the tree (916f7e47, no uncommitted file of src/ or assets-src/).
+- MEASURED before the sheet was written: 16 pairs of cells, each built cell differs from the page's cell beside it (1,214 to 1,469 px by more than 15 of 255), and where the two part reaches exactly as far left, right and up as the measured built rim; every cell's figure has its top at the measured strip's row.
+- NOT THE GAME'S FLOOR: the built level is land 1 and the rim is every land's, so the floors are cuts of the approved land pictures LA1 to LA8, read one at a time from origin/main, scaled to the window's px a L; the body is drawn over the cut by the page (pixel for pixel, no blur).
+
+### PICKS (2)
+
+1. The palest and the darkest floor: by the plan's own proof procedure of a body on a floor (game-plan/BALANCE-feel.md l.217, "nine representative floor patches", "linear sRGB luminance"; its tool research/round6/tools/mount_proof.py l.24 the px a L, l.45 the nine places, l.238 the picture 24 L wide, l.242 the patch; all four READ from the tool's file by the script): the mean luminance of 72 patches of the eight approved land pictures. Palest: LA5 Frostpeak Pass at (0.50, 0.38) of the picture, 0.4385. Darkest: LA2 Blackwood Weald at (0.34, 0.52), 0.0700.
+2. The pose: each elite's first idle key (the pose a body holds longest in the sight of a reader who looks at its rim; no line of the plan names a pose for a rim's proof).
+
+The proof's own numbers (no number of the game): the floor's cut 3.4 L a side (wider than a strip), a pixel is the figure's when it parts from the ground by more than 2 of 255.
+
+### NOT DONE
+
+- The whole run for t39 is made again (dev.ts, still.mjs, sheet.py changed after the run on cf058660): named in the hand-in.
+- The Chime Caller's planted Chime-Staff (the lead's 3:36 AM, 4; 3:45 AM): outside the sample, by script or prepared up to the take, with land 8's elite bodies. Nothing of it is made.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 4, 2026, 3:02 AM MT, BODY SHEETS 2 for t39: the regulars' keys and the four deaths under a legend; every still carries the zoom of its own tick; one false line of mine mended
 
 Rev: `agent/world-bodies`, the sha of the hand-in mail. Over BODY SHEETS 4f38e19c (t38 #19) it holds ae05f0c0, 7364888b, d52288c7, this report, and at the landing of t38 the merge of the landed main (@@MAIN@@). No pack file, no file of public/assets/, no take, no new PICK, no number of the game typed.
