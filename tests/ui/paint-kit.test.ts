@@ -1,6 +1,7 @@
 // kit/REQUESTS.md R5: a part of a layout is drawn by its picture where the kit's register has one, and as the
 // stand-in where it has none; a test holds both. The pictures of this file are made up (their sizes are no
 // number of the game); the size of a pt in each of the four windows is read from src/data/ui/rules.json.
+import './fit/limit-files';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';

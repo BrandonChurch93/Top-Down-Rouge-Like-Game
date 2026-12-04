@@ -3,7 +3,7 @@
 // (the lead's rule of Dec 3, 2026, 5:27 PM MT); every reader of the lords takes one: inShape reads it by the
 // contract's own words of it, ownShape hands it on, lay lays it, standProp lays a solid one as the capsule in
 // it. The figures here are the test's own, places on a plane; no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { shapeBox } from '../../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
@@ -13,6 +13,13 @@ import { inShape, ownShape } from '../../../../src/sim/boss/lords/geometry';
 import { enter, kit, lordFixture } from './helpers';
 import type { LordFixture } from './helpers';
 import { boxTouchesRider } from '../../../../src/sim/rider/geometry';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A hair of the test's arithmetic. */
 const HAIR = 1e-6;

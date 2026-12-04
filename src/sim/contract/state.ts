@@ -2,7 +2,7 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
+import type { BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, ViewSize } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -63,17 +63,40 @@ export const ZOOM_NONE = 1;
 
 /** The view of a run's first tick: the window at 1.00x round the origin, its top HUD strip in `base` (absent is 0). */
 export function viewAtStart(view: ViewSize): State['view'] {
-  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: { w: view.w, h: view.h, hudTop: view.hudTop ?? 0 } };
+  return { x: 0, y: 0, w: view.w, h: view.h, zoom: ZOOM_NONE, base: baseOf(view.w, view.h, view.hudTop ?? 0, view.hudOver) };
+}
+
+/** The view's base: the window at 1.00x, its top strip, and (R82) a copy of the HUD's parts over the field where one is given. */
+function baseOf(w: number, h: number, hudTop: number, hudOver: readonly HudRect[] | undefined): State['view']['base'] {
+  if (hudOver === undefined || hudOver.length === 0) return { w, h, hudTop };
+  return { w, h, hudTop, hudOver: hudOver.map((p) => ({ part: p.part, x: p.x, y: p.y, w: p.w, h: p.h })) };
 }
 
 /**
  * The loop's write of a window (the start, the input `view`): the base, and w and h as the base's times the
  * zoom that stands, so that nothing is stale before the rider's step writes them.
  */
-export function setViewBase(state: State, w: number, h: number, hudTop: number): void {
-  state.view.base = { w, h, hudTop };
+export function setViewBase(state: State, w: number, h: number, hudTop: number, hudOver?: readonly HudRect[]): void {
+  state.view.base = baseOf(w, h, hudTop, hudOver);
   state.view.w = w * state.view.zoom;
   state.view.h = h * state.view.zoom;
+}
+
+/**
+ * R82 (types.ts, HudRect; game-plan/ENEMIES-behaviours.md l.37, "obscured by UI"): the HUD's parts that lie
+ * over the field, on the state's ground NOW: each rectangle of state.view.base.hudOver laid from the upper
+ * left corner of the rectangle shown (state.view), its place and its sides times the zoom that stands, as
+ * the top strip is read (base.hudTop times the zoom under the view's top). `x`, `y` is the upper left
+ * corner, y down the screen. A list of its own on every asking; empty where the window has no such part.
+ * The top strip is not in it: a reader that wants the strip reads base.hudTop beside this.
+ */
+export function hudOverGround(state: State): HudRect[] {
+  const v = state.view;
+  const over = v.base.hudOver;
+  if (over === undefined) return [];
+  const left = v.x - v.w / 2;
+  const top = v.y - v.h / 2;
+  return over.map((p) => ({ part: p.part, x: left + p.x * v.zoom, y: top + p.y * v.zoom, w: p.w * v.zoom, h: p.h * v.zoom }));
 }
 
 /**

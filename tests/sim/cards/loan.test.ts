@@ -6,13 +6,17 @@
 // by E1. The tests read the other tellings of the same schedule: the Store's "Opened by" cell of each weapon
 // ("Reveal in LA4 level 3", GAME-PLAN-catalogue.md), the worked example J15, and the levels of the data.
 // No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels, weapons } from '../../../src/data/index';
 import type { DataId, LevelId } from '../../../src/sim/index';
 import { REVEAL_SCHEDULE, loanAt } from '../../../src/sim/cards/index';
 import { ALWAYS_OPEN, WEAPON_IDS } from '../../../src/sim/cards/pool';
 import { firstRideStart } from '../../../src/sim/index';
 import { worked } from './helpers';
+import { CARRIED_FILE_MS } from './helpers';
+
+/** Every test of this file reads the plan's carried tables or kept outputs: its time limit is that kind's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 const REVEAL = /^Reveal in (LA\d+) level (\d+)$/;
 /** The Store's telling: each weapon it opens by a reveal, and the level. */

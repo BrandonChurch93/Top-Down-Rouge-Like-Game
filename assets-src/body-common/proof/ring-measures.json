@@ -1,0 +1,2463 @@
+{
+ "tree": "TREE: 3666f1fb71921c23eab68964bf5083929cbc4088, no uncommitted file of src/ or assets-src/",
+ "seed": 20261202,
+ "plan": {
+  "elite_rim_gold_px": {
+   "value": 2,
+   "line": 232,
+   "file": "game-plan/LEAD-RULINGS.md"
+  },
+  "elite_rim_dark_px": {
+   "value": 1,
+   "line": 232,
+   "file": "game-plan/LEAD-RULINGS.md"
+  },
+  "veteran_ring_light_px": {
+   "value": 2,
+   "line": 259,
+   "file": "game-plan/LEAD-RULINGS.md"
+  },
+  "veteran_ring_dark_px": {
+   "value": 1,
+   "line": 259,
+   "file": "game-plan/LEAD-RULINGS.md"
+  },
+  "veteran_ring_phone_width_px": {
+   "value": 1179,
+   "line": 259,
+   "file": "game-plan/LEAD-RULINGS.md"
+  }
+ },
+ "mostZoom": 1.25,
+ "faintOf255": 2,
+ "floors": {
+  "wide": {
+   "land1": {
+    "file": "out/work/bodies/ring-floors/floor-land1-wide.png",
+    "still": "out/work/bodies/floor-wide.png",
+    "stillSha256": "6ae259fd11792dc35ad592adda2197e0be059b300de6a722955651ca58d1530b",
+    "tick": 0,
+    "cutAtPx": [
+     40,
+     760
+    ],
+    "sidePx": 272,
+    "pxPerL": 80,
+    "zoom": 1,
+    "luminance": 0.08776040796869024,
+    "darkestLuminance": 0.08498336200506235,
+    "cuts": 726
+   }
+  },
+  "wide@zoom": {
+   "land1": {
+    "file": "out/work/bodies/ring-floors/floor-land1-wide-zoomed.png",
+    "still": "out/work/bodies/floor-wide.png",
+    "stillSha256": "6ae259fd11792dc35ad592adda2197e0be059b300de6a722955651ca58d1530b",
+    "tick": 0,
+    "cutAtPx": [
+     40,
+     760
+    ],
+    "sidePx": 218,
+    "pxPerL": 64.0,
+    "zoom": 1.25,
+    "luminance": 0.08776040796869024,
+    "darkestLuminance": 0.08498336200506235,
+    "cuts": 726
+   }
+  },
+  "ipad": {
+   "land1": {
+    "file": "out/work/bodies/ring-floors/floor-land1-ipad.png",
+    "still": "out/work/bodies/floor-ipad.png",
+    "stillSha256": "9350429b7aff2f5a8e17eb281cc4d5bf07c59e45e836783a047f1f0be275cf76",
+    "tick": 0,
+    "cutAtPx": [
+     1470,
+     735
+    ],
+    "sidePx": 335,
+    "pxPerL": 98.53444594169613,
+    "zoom": 1,
+    "luminance": 0.08757532147376187,
+    "darkestLuminance": 0.08500771956752999,
+    "cuts": 719
+   }
+  },
+  "phoneUpright": {
+   "land1": {
+    "file": "out/work/bodies/ring-floors/floor-land1-phoneUpright.png",
+    "still": "out/work/bodies/floor-phoneUpright.png",
+    "stillSha256": "d24b616a5385799fa092f58a67acc8883da685e5d4b5857d1650b445c6dfc7eb",
+    "tick": 0,
+    "cutAtPx": [
+     672,
+     2112
+    ],
+    "sidePx": 328,
+    "pxPerL": 96.44169222903548,
+    "zoom": 1,
+    "luminance": 0.0989201970472806,
+    "darkestLuminance": 0.0850231574838166,
+    "cuts": 677
+   }
+  },
+  "phoneSideways": {
+   "land1": {
+    "file": "out/work/bodies/ring-floors/floor-land1-phoneSideways.png",
+    "still": "out/work/bodies/floor-phoneSideways.png",
+    "stillSha256": "258c231581d153f9f5f21628d6a972f8c2ac8573107b2b47eccd6217deab078d",
+    "tick": 0,
+    "cutAtPx": [
+     0,
+     672
+    ],
+    "sidePx": 328,
+    "pxPerL": 96.44169222903547,
+    "zoom": 1,
+    "luminance": 0.09897493370815823,
+    "darkestLuminance": 0.08499763600648017,
+    "cuts": 677
+   }
+  }
+ },
+ "procedure": {
+  "measure": "mean linear luminance (assets-src/body-common/rim-proof.py, luminance)",
+  "cutL": 3.4,
+  "stepL": 0.5,
+  "clearL": 1.5
+ },
+ "windows": {
+  "wide": {
+   "pxPerL": 80,
+   "zoom": 1,
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.0,
+       "pixels": 353
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 81,
+      "built": 86,
+      "veteran": 92,
+      "letter": 98
+     },
+     "letter": {
+      "light": 4,
+      "dark": 2
+     },
+     "lettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 301
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 100,
+      "built": 106,
+      "veteran": 112,
+      "letter": 118
+     },
+     "letter": {
+      "light": 4,
+      "dark": 2
+     },
+     "lettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    }
+   }
+  },
+  "ipad": {
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 4.0,
+       "pixels": 439
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 100,
+      "built": 105,
+      "veteran": 111,
+      "letter": 117
+     },
+     "letter": {
+      "light": 4,
+      "dark": 2
+     },
+     "lettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 4.0,
+       "pixels": 391
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 123,
+      "built": 129,
+      "veteran": 135,
+      "letter": 141
+     },
+     "letter": {
+      "light": 4,
+      "dark": 2
+     },
+     "lettersSum": {
+      "light": 4,
+      "dark": 2
+     }
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 427
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 98,
+      "built": 104,
+      "veteran": 110,
+      "letter": 110
+     },
+     "letter": {
+      "light": 2,
+      "dark": 1
+     },
+     "lettersSum": {
+      "light": 2,
+      "dark": 1
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 383
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 120,
+      "built": 126,
+      "veteran": 132,
+      "letter": 132
+     },
+     "letter": {
+      "light": 2,
+      "dark": 1
+     },
+     "lettersSum": {
+      "light": 2,
+      "dark": 1
+     }
+    }
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "bodies": {
+    "body-la1-boar-raider-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 427
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 98,
+      "built": 104,
+      "veteran": 110,
+      "letter": 120
+     },
+     "letter": {
+      "light": 5,
+      "dark": 3
+     },
+     "lettersSum": {
+      "light": 5,
+      "dark": 3
+     }
+    },
+    "body-la1-gargoyle-hound-elite": {
+     "rim": {
+      "gold": {
+       "median": 2.0,
+       "least": 1.0,
+       "most": 3.16,
+       "pixels": 383
+      },
+      "dark": 1
+     },
+     "ring": {
+      "light": 2,
+      "dark": 1
+     },
+     "figureWidePx": {
+      "bare": 120,
+      "built": 126,
+      "veteran": 132,
+      "letter": 142
+     },
+     "letter": {
+      "light": 5,
+      "dark": 3
+     },
+     "lettersSum": {
+      "light": 5,
+      "dark": 3
+     }
+    }
+   }
+  }
+ },
+ "ringsZoom": {
+  "window": "wide",
+  "pxPerL": 64,
+  "zoom": 1.25,
+  "bodies": {
+   "body-la1-boar-raider-elite": {
+    "rim": {
+     "gold": {
+      "median": 2.0,
+      "least": 1.0,
+      "most": 3.0,
+      "pixels": 282
+     },
+     "dark": 1
+    },
+    "ring": {
+     "light": 2,
+     "dark": 1
+    },
+    "figureWidePx": {
+     "bare": 65,
+     "built": 71,
+     "veteran": 77
+    }
+   },
+   "body-la1-gargoyle-hound-elite": {
+    "rim": {
+     "gold": {
+      "median": 2.0,
+      "least": 1.0,
+      "most": 3.0,
+      "pixels": 233
+     },
+     "dark": 1
+    },
+    "ring": {
+     "light": 2,
+     "dark": 1
+    },
+    "figureWidePx": {
+     "bare": 80,
+     "built": 86,
+     "veteran": 92
+    }
+   }
+  },
+  "ride": {
+   "seed": 20261202,
+   "rider": "meet",
+   "keptAlive": true,
+   "seconds": [
+    {
+     "window": "wide",
+     "asked": 299,
+     "clockS": 299,
+     "tick": 17940,
+     "end": "reached",
+     "enemies": 98,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 302,
+     "clockS": 302,
+     "tick": 18120,
+     "end": "reached",
+     "enemies": 0,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 305,
+     "clockS": 305,
+     "tick": 18300,
+     "end": "reached",
+     "enemies": 1,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 310,
+     "clockS": 310,
+     "tick": 18600,
+     "end": "reached",
+     "enemies": 7,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 320,
+     "clockS": 320,
+     "tick": 19200,
+     "end": "reached",
+     "enemies": 6,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 400,
+     "clockS": 400,
+     "tick": 24000,
+     "end": "reached",
+     "enemies": 106,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 500,
+     "clockS": 500,
+     "tick": 30000,
+     "end": "reached",
+     "enemies": 62,
+     "elitesInView": 1,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 598,
+     "clockS": 598,
+     "tick": 35880,
+     "end": "reached",
+     "enemies": 103,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 601,
+     "clockS": 601,
+     "tick": 36060,
+     "end": "reached",
+     "enemies": 104,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 605,
+     "clockS": 605,
+     "tick": 36300,
+     "end": "reached",
+     "enemies": 110,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 610,
+     "clockS": 610,
+     "tick": 36600,
+     "end": "reached",
+     "enemies": 109,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 620,
+     "clockS": 620,
+     "tick": 37200,
+     "end": "reached",
+     "enemies": 122,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 625,
+     "clockS": 625,
+     "tick": 37500,
+     "end": "reached",
+     "enemies": 126,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 630,
+     "clockS": 630,
+     "tick": 37800,
+     "end": "reached",
+     "enemies": 119,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 635,
+     "clockS": 635,
+     "tick": 38100,
+     "end": "reached",
+     "enemies": 124,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 640,
+     "clockS": 640,
+     "tick": 38400,
+     "end": "reached",
+     "enemies": 1,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 645,
+     "clockS": 645,
+     "tick": 38700,
+     "end": "reached",
+     "enemies": 1,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 650,
+     "clockS": 650,
+     "tick": 39000,
+     "end": "reached",
+     "enemies": 1,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 655,
+     "clockS": 655,
+     "tick": 39300,
+     "end": "reached",
+     "enemies": 1,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    },
+    {
+     "window": "wide",
+     "asked": 660,
+     "clockS": 660,
+     "tick": 39600,
+     "end": "reached",
+     "enemies": 1,
+     "elitesInView": 0,
+     "pxPerL": 80,
+     "basePxPerL": 80,
+     "zoom": 1
+    }
+   ]
+  }
+ },
+ "stills": [
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-built.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "682ce9b0c9e6dc8f8c778a3e70af759e592bf94f9d3f8669ab6377fab7d6087a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-bare.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "56ec7354faa1622f168137dd0dca220d4c21299925fe3121ec847b1feff23319"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-gold.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "15932b6592302014e1c67a7124d5f32981cfcd087d2835d2a6d55eceb552c938"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-thin.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "04b9c84e5ffa5497324448b32c763e63efb56b7bfd82f37d7ee45318cde22653"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-thin-gold.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "ccdeeacf340a7c159481bdf91df0813d5db7d28f0a32c243cc4d7b07356db0b4"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "010a9eb6480b374439d98c441719fe39ef7e6b902d46a814ed6fd6dfa12eae7b"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran-light.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "741e51dd024e9fddb24f9fa9ea87a06d54a634eaa2ec115f844c75bb9866e9a4"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran-letter.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "ccb386785cc13220aa1d31dd74db7817a725956c7b3d8797516e9b11a40d4316"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-veteran-letter-light.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "63957f313fe04e1ae3af98243efc6f633bae2d1d8bb935d110500048ea47b79f"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-land1-veteran.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "bb955456c222024ca51418336dea419efdaebb4d929b5bb177cefe5e731a73c0"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-land1-veteran-letter.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 216,
+   "height": 197,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "c119f58fc520e063a62b8669355c17d8313fb14cb3ef09b5e0790bc907e30d23"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-zoomed-built.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": true,
+   "relay": null,
+   "moved": 0,
+   "width": 173,
+   "height": 158,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "54b4c8490123c18a05141896b4036a2450facef06474f2c3849730831a5ed266"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-zoomed-bare.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": true,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 173,
+   "height": 158,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "567ca68ab1c52e2d08a5fb60dd740b0380b3a64391a6bfc19ed7f58dc1341ff9"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-zoomed-gold.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": true,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 173,
+   "height": 158,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "44475cce7fa319325eda42f7f3532bda42cfa36d12d1757cc78f58d15bc7690f"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-zoomed-veteran.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": true,
+   "relay": null,
+   "moved": 0,
+   "width": 173,
+   "height": 158,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "3b5ee00d50dcd4e7b136d5360a65ea116018395448a38d7220ef6e1166da3ab3"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-zoomed-veteran-light.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": true,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 173,
+   "height": 158,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "3f4f68c070758d0c2d5af46c3eec9c05ebaad34a56738afe7ffdd058c284a774"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-boar-raider-elite-zoomed-land1-veteran.png",
+   "window": "wide",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": true,
+   "relay": null,
+   "moved": 0,
+   "width": 173,
+   "height": 158,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "bfb3c8c05f1dd8f09f290ba12bdf0505bf4e22dd42f47943427b7ba599cfa96e"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-built.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "6b03dfadbfd1e55e9cd72f8127c962279c980575417b1db58a841736db2aa472"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-bare.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "eb369de777595cd4fed77666a7ca070fad6a95d948a8a966334712e19ab25290"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-gold.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "7adde81efeca98eaa377ff532c445d6598774b2ac02d7e135ae30b77a2b44be4"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-thin.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "bc35fac89b5a4436392c4ebdf92aadb4748e395a2b46f0023a79e379c0e4d2bf"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-thin-gold.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "e114308ba7e03d2331c43338c53c52a3e2008a0b983170580bf339a817fed709"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "c55a228bb4acf92bab6246fc1cecf39c0efcccd8c19b74b311e65dd36fa51d20"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran-light.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "4b0da6f68612117426a0c383ae3b04832e6fc98df554a553a22e33861ea25ad8"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran-letter.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "418a20c2197534ad1fd12961708a01594c4ebca7b3c01f51f7a09af85af6ac6a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "5b9d9bc57401e16369639b42b990dd42a652ee723b3fe322616f6c2876dbf43a"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-land1-veteran.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "91b3594ebd5ebc2dfbcd365d7b3b3b689245e84ea7cbc16ef9b4788cad0dc364"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-land1-veteran-letter.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 170,
+   "height": 155,
+   "pxPerL": 80,
+   "zoom": 1,
+   "sha256": "fcf6d36cf7cd309b1cb0d0c0aefadf10e2e887b18032797f44fbd4eed132fefb"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-zoomed-built.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": true,
+   "relay": null,
+   "moved": 0,
+   "width": 136,
+   "height": 124,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "703f63a411b09a600c5eea6b4f5c78c9bac936467812ce40017e280926440020"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-zoomed-bare.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": true,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 136,
+   "height": 124,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "f3730c9112ff8fc624fb40abbb45a9ff7051088685f6155e838da484ce645873"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-zoomed-gold.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": true,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 136,
+   "height": 124,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "0b6628184f1a9d75f1aabd0a8caffb245af87d45163598b253f4f6101c997322"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-zoomed-veteran.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": true,
+   "relay": null,
+   "moved": 0,
+   "width": 136,
+   "height": 124,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "8965f69c6dd328fcbaadf789c1fb6417676612c6b9e11258586a3959c891a00b"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-zoomed-veteran-light.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": true,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 136,
+   "height": 124,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "44546481177a2a92ca4fdd2eec8ec8b4506fb3ca4cb18536f5debe623f7f0ebc"
+  },
+  {
+   "file": "out/work/bodies/rim-wide-gargoyle-hound-elite-zoomed-land1-veteran.png",
+   "window": "wide",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": true,
+   "relay": null,
+   "moved": 0,
+   "width": 136,
+   "height": 124,
+   "pxPerL": 64,
+   "zoom": 1.25,
+   "sha256": "cbcb6bf48616b8188b931a3e952b912b27c7f8df06dbb6cefeba29a6e421811b"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-built.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "bd7986469f54f1648c21265940a52a3d3423ef608642891c85a2591cbb513198"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-bare.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "b73de009ed32e128e40e3a33b3feb6773f60b1ae464e197d4637941dd80d0bec"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-gold.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "d09767d05a73124f0e02850a7eac09d489ce9db722cda5f52a1d92019d656183"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-thin.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "d1b5442ca55ed7e9e8bada4a55ab2478bda58d5e60ecbddf596dd6f45dde5880"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-thin-gold.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "2bfef30e3ea8c42092d9ee03672daf936aa38dc1b83a31301143a198a4897b27"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "6dfd1f4b6b63262002107de5e3928e5592208a5701d528c0a46f398a37bd39ad"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran-light.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "defdc06c859605e1c2bd436e4e9467dafe5feb6b1a994759c8647945026ddcdb"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran-letter.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "7ba4d48ac505f287412d6f102a46fdb4f2575969cb19521790330ba590b35e06"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-veteran-letter-light.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "6279be66e18b2312feab062b25a16f3e5d7a602dbd714cda1c80548623cfedbd"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-land1-veteran.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "f2f0f5c537767c4ddb1e5cbaa5af680b230109406b6c0d2ad91590f50d291442"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-boar-raider-elite-land1-veteran-letter.png",
+   "window": "ipad",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 267,
+   "height": 242,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "cf95e1b45c3daacc99daf295d39574836d81d5c25f1561d710e39df481491556"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-built.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "afb6fc967fe2b1e9265a4e8a03db277e4c028a47b8ee4f2d6b34950bf639ea9e"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-bare.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "44987f84be696d2f8ab28164b5f84d44ee1c83cc079056384dea4436c424b2f5"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-gold.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "42369cfca521c3945d64bb8d3b36dba5cbea2a456d4ddec48b348f4dcf69c852"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-thin.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "5ceb2a8b881f7bb099a010641b572826710a7337b71fb7c22f17c3407dfff38f"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-thin-gold.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "341c4984270e5db2a05e8b8a9e0f1ac2a9a9b88b3de80057a5e46a6c7d6e5f3a"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "fc2e101a951ab05fcfd7a89c462af69c1dd67d8a43aca9795d673f55b1cd44dd"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran-light.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "93c980f0a0cd56d0fc6e2f1830e87c11ece25b7008c9bfe93f089f031fd070f4"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran-letter.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "bea0fabb9b4824186748ab837b88184556f79fd0729f9341c1529d60534e60ae"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "1e7d69291e3ab72d19e7feaf8d6cfbae152dd2de886c04f671250b1ea8730ae7"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-land1-veteran.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "d686893d35920f9820c906226673e6279909d3dcdc61ece4b4e6fc02e4beb4a0"
+  },
+  {
+   "file": "out/work/bodies/rim-ipad-gargoyle-hound-elite-land1-veteran-letter.png",
+   "window": "ipad",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    9,
+    7,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 210,
+   "height": 191,
+   "pxPerL": 98.53444594169613,
+   "zoom": 1,
+   "sha256": "f02e4291ca05d043a9aaa97792d72c1b135b8b2ae87f5f0565e0d1c636197d88"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "7150d069eb767b97aca6bb1478582ddc262e55d05eb559be29b5d25aa51f910f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-bare.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "300f0ec9d8c68383c33b4cefc0b4a27263d0a555d8b915a07d31ecd368166965"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "867253380502137a0c52dbfd60d8c1b91629431d4cd10bd3a46cfb8a5d50b84c"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "d2762f70dc56609338b700ba022b6edc247ebcab75984f3846233e2a4ff9ec80"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-thin-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "7cbacea9a0df95fb6b40f6be5d42961fc7643d96b6eaaba4a3367172bdc50236"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "5f5a0ead8db6c440edbd51abab834b506bb23f9b554e027abcfeff332d0755f0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "724dae0e16122c01c247746ff9ca55e7cd858424deda8393532b0cab2ffde4fc"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran-letter.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    6,
+    5,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "5f5a0ead8db6c440edbd51abab834b506bb23f9b554e027abcfeff332d0755f0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-veteran-letter-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    5,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "724dae0e16122c01c247746ff9ca55e7cd858424deda8393532b0cab2ffde4fc"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-land1-veteran.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "490324de89766336f08ec37aef6666b9190336d0c500bba02fd9205d752caa12"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-boar-raider-elite-land1-veteran-letter.png",
+   "window": "phoneUpright",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    6,
+    5,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "490324de89766336f08ec37aef6666b9190336d0c500bba02fd9205d752caa12"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-built.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "683525c432a0f36ecd36807da293b862e0e6404328e8ba04dc6f85083c608ff2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-bare.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "6ec91062c9a356a57eab15cbba4e655745d7fd3aa8992bfca3e556ce0f11cecf"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "8a5b174531193e13e50df673591d2f26face3b9bc6d1b592cf14edc023347ce2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-thin.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "06e9616c1b87694df94c4a4dda95f185604b6a012af0fb76faecc669b1248bc0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-thin-gold.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "6a2bc4d06f287fafb5a71dd143a91fa97a8025ce2219df9bf9058fcc0be16f43"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "85abbcee74c91b61d8bd15dfb7658fd7b10227b7113eddf4bb4127f57eb39b13"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "5ac3080c0703a9cbd94ce17c709b521090f6af728586d8fc7995342f652843b2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran-letter.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    6,
+    5,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "85abbcee74c91b61d8bd15dfb7658fd7b10227b7113eddf4bb4127f57eb39b13"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    5,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "5ac3080c0703a9cbd94ce17c709b521090f6af728586d8fc7995342f652843b2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-land1-veteran.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "b430350f59ed20c47729b02cd7a1af6760de3e17ae2d3aa592f78bbbc1c88ea8"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneUpright-gargoyle-hound-elite-land1-veteran-letter.png",
+   "window": "phoneUpright",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    6,
+    5,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903548,
+   "zoom": 1,
+   "sha256": "b430350f59ed20c47729b02cd7a1af6760de3e17ae2d3aa592f78bbbc1c88ea8"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "7150d069eb767b97aca6bb1478582ddc262e55d05eb559be29b5d25aa51f910f"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-bare.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "300f0ec9d8c68383c33b4cefc0b4a27263d0a555d8b915a07d31ecd368166965"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "867253380502137a0c52dbfd60d8c1b91629431d4cd10bd3a46cfb8a5d50b84c"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "d2762f70dc56609338b700ba022b6edc247ebcab75984f3846233e2a4ff9ec80"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-thin-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "7cbacea9a0df95fb6b40f6be5d42961fc7643d96b6eaaba4a3367172bdc50236"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "5f5a0ead8db6c440edbd51abab834b506bb23f9b554e027abcfeff332d0755f0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "724dae0e16122c01c247746ff9ca55e7cd858424deda8393532b0cab2ffde4fc"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran-letter.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    11,
+    8,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "577529572efe54d8bfbe9e74aa83c15757c8671ec42bb4951384b5e6a014a9d6"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-veteran-letter-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    8,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "da69a2faa739d468171ef9798bb6db3f7db280254930869a1267c2fc335c703a"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-land1-veteran.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "2f616876c3c75980e6f438b2a8a7592c349cdc510b4856317e59301f00ff260e"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-boar-raider-elite-land1-veteran-letter.png",
+   "window": "phoneSideways",
+   "part": "body-la1-boar-raider-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    11,
+    8,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 261,
+   "height": 237,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "5e3338853a1b97073698d8bfd4b72df78a033cf60ed840ba6d87a51a7e246646"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-built.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "built",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "683525c432a0f36ecd36807da293b862e0e6404328e8ba04dc6f85083c608ff2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-bare.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "bare",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "off",
+    "off"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "6ec91062c9a356a57eab15cbba4e655745d7fd3aa8992bfca3e556ce0f11cecf"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own"
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "8a5b174531193e13e50df673591d2f26face3b9bc6d1b592cf14edc023347ce2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-thin.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    2,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "06e9616c1b87694df94c4a4dda95f185604b6a012af0fb76faecc669b1248bc0"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-thin-gold.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "thin-gold",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    1,
+    1
+   ],
+   "moved": 24,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "6a2bc4d06f287fafb5a71dd143a91fa97a8025ce2219df9bf9058fcc0be16f43"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": null,
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "85abbcee74c91b61d8bd15dfb7658fd7b10227b7113eddf4bb4127f57eb39b13"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    "own",
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "5ac3080c0703a9cbd94ce17c709b521090f6af728586d8fc7995342f652843b2"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran-letter.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    11,
+    8,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "715ff9689aa94d378f2a4478035835c0586b24183e525f5e28c76a51c330e9d6"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-veteran-letter-light.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter-light",
+   "floor": null,
+   "zoomed": false,
+   "relay": [
+    "in",
+    8,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "013ca50540a251988dd9fdea5f61011fb5b035f90bc281e754ad966a8d1e4285"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-land1-veteran.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": null,
+   "moved": 0,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "f19f166faff06d808a223069202edd31e64c53d84bbe1c69ac68f51b965e30f6"
+  },
+  {
+   "file": "out/work/bodies/rim-phoneSideways-gargoyle-hound-elite-land1-veteran-letter.png",
+   "window": "phoneSideways",
+   "part": "body-la1-gargoyle-hound-elite",
+   "kind": "veteran-letter",
+   "floor": "land1",
+   "zoomed": false,
+   "relay": [
+    11,
+    8,
+    "own",
+    "own"
+   ],
+   "moved": 48,
+   "width": 205,
+   "height": 186,
+   "pxPerL": 96.44169222903547,
+   "zoom": 1,
+   "sha256": "2dab6197a7a87954dd53e9726d28de033c7c236c2a7dce4f41324862e07c8174"
+  }
+ ]
+}

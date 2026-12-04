@@ -1,8 +1,9 @@
 // The Pharaoh of Dust's seven cards, one test a card and more, each from its warning to its strike and its
 // recovery (game-plan/ENEMIES-lords.md l.295 to l.370). What a test expects is the plan's own line
 // (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
-import { describe, expect, it } from 'vitest';
-import type { AnyShape, Enemy, Hazard, Shape, Solid, Vec } from '../../../../src/sim/contract/index';
+import { describe, expect, it, vi } from 'vitest';
+import { wholeOf } from '../../../../src/sim/contract/index';
+import type { AnyShape, Enemy, Hazard, HazardShape, Shape, Solid, Vec } from '../../../../src/sim/contract/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { answerable, lordOwn, ridesOn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
@@ -11,6 +12,13 @@ import type { LordFixture } from './helpers';
 import { inRange, lasts, rawOf, toTell } from './lord-suite';
 import { pharaohAnswer } from './pharaoh-answers';
 import { take, takeWords } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const D1 = 'D1. Twin Pillar Sight, Pharaoh of Dust';
 const D2 = 'D2. Sandstorm Wall, Pharaoh of Dust';
@@ -32,9 +40,11 @@ const of = (f: LordFixture, code: string): Hazard[] => hazards(f).filter((h) => 
 const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => inside(h.shape, p));
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 const range = (from: number, to: number): number[] => Array.from({ length: Math.max(0, to - from) }, (_, i) => from + i);
-const circle = (s: AnyShape): Shape & { kind: 'circle' } => {
-  if (s.kind !== 'circle') throw new Error(`a ${s.kind} is no circle`);
-  return s;
+const circle = (s: HazardShape): Shape & { kind: 'circle' } => {
+  // What the shape is, its hole filled (CONTRACT 3C, wholeOf): no lord lays a shape with a hole.
+  const whole = wholeOf(s);
+  if (whole.kind !== 'circle') throw new Error(`a ${whole.kind} is no circle`);
+  return whole;
 };
 /** How far along an aim from a point the ring's wall is. */
 function toWall(f: LordFixture, from: Vec, aim: number): number {

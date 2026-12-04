@@ -16,7 +16,7 @@
  * The walls are the test's own, laid as the seam words them, from the field's own bounds (src/sim/field/maps.ts,
  * boundsOf). Every width is read by name from the data; the grain is the test's.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, proseNumber } from '../../../src/data/index';
 import { ringSpot } from '../../../src/sim/boss/index';
 import type { RingGround } from '../../../src/sim/boss/index';
@@ -24,6 +24,14 @@ import { solidCircle } from '../../../src/sim/contract/index';
 import type { Bounds, LevelId, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { boundsOf, mapShape } from '../../../src/sim/field/maps';
 import { bossFixture, until, warn } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const DATA = bossFixture().data;
 const BAND = proseNumber('boss_arena_band_L');

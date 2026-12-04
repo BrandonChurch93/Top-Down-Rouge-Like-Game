@@ -10,6 +10,7 @@
 // (game-plan/SCREENS-menus.md l.517; src/ui/compose.ts, `told`): a land out of the window takes the focus, and
 // the map is moved to show it whole, its windows as one. What the walks reached is printed, not typed. No
 // number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { Focus, listsFor, oneEach, takeIntent } from '../../src/app/inputs/intents';

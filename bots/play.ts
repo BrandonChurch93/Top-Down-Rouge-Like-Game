@@ -4,6 +4,7 @@
 import type { InputBody, ReplayFile, SimData, SimEvent, State } from '../src/sim/contract/index';
 import { ATTACK_KINDS, decide } from './policy';
 import type { AttackKind, Mind } from './policy';
+import type { Teller } from './bar-view';
 import { S_PER_MIN } from './plan';
 
 /** What the riders need of the loop's sim (src/sim/loop/: createSim gives one). */
@@ -115,6 +116,12 @@ export interface PlayOptions {
   data: SimData;
   /** The opening clocks, in seconds of the wave clock, at which the bodies alive are counted. */
   aliveAtS: readonly number[];
+  /**
+   * The app's telling of the view (bots/bar-view.ts; the rule is src/ui/hud-top.ts's, the one the app's step()
+   * calls): asked once a step, before the step's inputs, on the state as it stands. What it gives goes to the
+   * rules after the rider's own inputs of that step, as the app sends what it holds after the steering.
+   */
+  tell?: Teller;
 }
 
 /** Play one run to its end and measure it. Throws when the run does not reach an end. */
@@ -165,7 +172,9 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
 
   while (state.run.end === null) {
     if (steps >= guard) throw new Error(`Seed ${state.meta.seed}: ${NO_END_WORDS} ${guard} calls of step() (wave clock ${state.clock.wave / hz} s, phase ${state.run.phase})`);
-    const report = sim.step(decide(state, mind));
+    const told = options.tell?.(state) ?? null;
+    const inputs = decide(state, mind);
+    const report = sim.step(told === null ? inputs : [...inputs, told]);
     steps++;
     for (const event of report.events) {
       events[event.type] = (events[event.type] ?? 0) + 1;

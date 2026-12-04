@@ -4,13 +4,20 @@
 // a hazard that stands as a wall (contract 3B, Hazard.effect 'solid': a Sand Ridge), which its maker drops on
 // the tick the ring locks (ENEMIES-behaviours.md l.517; tests/sim/enemies/sand-ridges-arena.test.ts).
 // The lords of lands 1 to 4; the frame is one for all eight.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { HAZARD_EFFECTS } from '../../../../src/sim/contract/index';
 import type { Hazard, HazardEffect } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/frame';
 import { events, lordFixture, tick, warn } from './helpers';
 import type { LordFixture } from './helpers';
 import { SHARED_SPACE, take } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4].filter((land) => hasLord(land));
 

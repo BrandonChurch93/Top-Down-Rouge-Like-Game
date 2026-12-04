@@ -4,10 +4,14 @@
 // its shape in the plan's word (src/data/attack-cards: `terms`, and each card's marks). The painter's
 // answer for a kind is read from the same terms (paint.ts, shapesOf): here every term and every card of the
 // data is held against it, so that a footprint of a shape the painter has no answer for is met here first.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCards, type AttackMark, type AttackMarkShape } from '../../../src/data/index';
 import { NEUTRAL_WORDS, ROUND_SHAPE, shapesOf, squareEnded } from '../../../src/world/marks/paint';
 import type { MarkKind } from '../../../src/world/marks/seam';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 // Every kind of the rules' Hazard.mark: a kind the contract gains is red at tsc until it stands here.
 // The four neutral families (the contract's R71, NEUTRAL_MARK_KINDS: spark, aura, spot, bracket) stand here

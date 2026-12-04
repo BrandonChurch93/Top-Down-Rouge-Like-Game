@@ -1,0 +1,1735 @@
+{
+ "sheets": [
+  {
+   "sheet": "assets-src/body-common/proof/Dusk Knight - Ice of a Freeze as built beside two offers, sheet 1 of 4, all at 100 percent, and the wide window on the palest floor at 300 percent - 2234x5147.jpg",
+   "holds": "all at 100 percent, and the wide window on the palest floor at 300 percent",
+   "width": 2234,
+   "height": 5147,
+   "bytes": 2936195,
+   "sha256": "54f826982de2a9e1e6dd15feb9a43312c0761125fbf679a34b573917d2a17534"
+  },
+  {
+   "sheet": "assets-src/body-common/proof/Dusk Knight - Ice of a Freeze as built beside two offers, sheet 2 of 4, the wide window on the darkest floor at 300 percent - 2234x2852.jpg",
+   "holds": "the wide window on the darkest floor at 300 percent",
+   "width": 2234,
+   "height": 2852,
+   "bytes": 1551412,
+   "sha256": "f9d2310ee9f2fcd2d88021ac340001b89bcf2ce9c5989a906a950daf949ae4aa"
+  },
+  {
+   "sheet": "assets-src/body-common/proof/Dusk Knight - Ice of a Freeze as built beside two offers, sheet 3 of 4, the upright phone on the palest floor at 300 percent - 2621x3377.jpg",
+   "holds": "the upright phone on the palest floor at 300 percent",
+   "width": 2621,
+   "height": 3377,
+   "bytes": 1928046,
+   "sha256": "e57b135baa46096a283c60013ec094fbdcd60d33da0108f40713f393be90b4f2"
+  },
+  {
+   "sheet": "assets-src/body-common/proof/Dusk Knight - Ice of a Freeze as built beside two offers, sheet 4 of 4, the upright phone on the darkest floor at 300 percent - 2621x3377.jpg",
+   "holds": "the upright phone on the darkest floor at 300 percent",
+   "width": 2621,
+   "height": 3377,
+   "bytes": 1980194,
+   "sha256": "8f55789dad27675d7a0647103f4e761fdf5c2f1719a8be4206541626e3765922"
+  }
+ ],
+ "tree": "TREE: bb0db95a046c80a69fd25a34e2a5226884a86e27, no uncommitted file of src/ or assets-src/",
+ "cost": {
+  "shapes": {
+   "built": 18,
+   "cut": 18,
+   "crystals": 18,
+   "bare": 0
+  },
+  "caps": {
+   "phone": 150,
+   "ipad": 220,
+   "computer": 300
+  }
+ },
+ "pairs": 60,
+ "cuts": {
+  "body-la1-boar-raider wide": {
+   "at100": [
+    21,
+    6,
+    87,
+    98
+   ],
+   "at300": [
+    24,
+    9,
+    84,
+    95
+   ]
+  },
+  "body-la1-boar-raider-elite wide": {
+   "at100": [
+    50,
+    9,
+    188,
+    209
+   ],
+   "at300": [
+    53,
+    12,
+    185,
+    206
+   ]
+  },
+  "body-la1-giant-boar-raider wide": {
+   "at100": [
+    70,
+    12,
+    261,
+    293
+   ],
+   "at300": [
+    73,
+    15,
+    258,
+    290
+   ]
+  },
+  "body-la1-siege-breaker-ogre wide": {
+   "at100": [
+    68,
+    12,
+    233,
+    273
+   ],
+   "at300": [
+    71,
+    15,
+    230,
+    270
+   ]
+  },
+  "body-la1-ironclad-captain wide": {
+   "at100": [
+    49,
+    11,
+    188,
+    208
+   ],
+   "at300": [
+    52,
+    14,
+    185,
+    205
+   ]
+  },
+  "body-la1-boar-raider phoneUpright": {
+   "at100": [
+    27,
+    9,
+    103,
+    116
+   ],
+   "at300": [
+    30,
+    12,
+    100,
+    113
+   ]
+  },
+  "body-la1-boar-raider-elite phoneUpright": {
+   "at100": [
+    61,
+    13,
+    225,
+    251
+   ],
+   "at300": [
+    64,
+    16,
+    222,
+    248
+   ]
+  },
+  "body-la1-giant-boar-raider phoneUpright": {
+   "at100": [
+    87,
+    16,
+    314,
+    351
+   ],
+   "at300": [
+    90,
+    19,
+    311,
+    348
+   ]
+  },
+  "body-la1-siege-breaker-ogre phoneUpright": {
+   "at100": [
+    84,
+    15,
+    281,
+    328
+   ],
+   "at300": [
+    87,
+    18,
+    278,
+    325
+   ]
+  },
+  "body-la1-ironclad-captain phoneUpright": {
+   "at100": [
+    60,
+    13,
+    224,
+    249
+   ],
+   "at300": [
+    63,
+    16,
+    221,
+    246
+   ]
+  }
+ },
+ "measures": [
+  {
+   "body": "body-la1-boar-raider",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 30,
+    "top": 12,
+    "width": 46,
+    "height": 77
+   },
+   "blockToldPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "changedPx": 2506,
+   "builtPartsPx": {
+    "left": 0.24718433001028117,
+    "right": -0.45377566041030093,
+    "foot": -0.6994153771133114,
+    "crownAbove": 19.230184622886664
+   },
+   "blockDrawnPx": {
+    "width": 46,
+    "height": 57.8,
+    "crownAbovePx": 19.2
+   }
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 30,
+    "top": 14,
+    "width": 45,
+    "height": 76
+   },
+   "blockToldPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "changedPx": 2440
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 27,
+    "top": 22,
+    "width": 54,
+    "height": 70
+   },
+   "blockToldPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "changedPx": 2515
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 30,
+    "top": 12,
+    "width": 46,
+    "height": 77
+   },
+   "blockToldPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "changedPx": 2506,
+   "builtPartsPx": {
+    "left": 0.24718433001028117,
+    "right": -0.45377566041030093,
+    "foot": -0.6994153771133114,
+    "crownAbove": 19.230184622886664
+   },
+   "blockDrawnPx": {
+    "width": 46,
+    "height": 57.8,
+    "crownAbovePx": 19.2
+   }
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 30,
+    "top": 14,
+    "width": 45,
+    "height": 76
+   },
+   "blockToldPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "changedPx": 2440
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 27,
+    "top": 22,
+    "width": 54,
+    "height": 70
+   },
+   "blockToldPx": {
+    "x": 33.644143665200005,
+    "y": 34.62255999999999,
+    "w": 38.918304,
+    "h": 51.68447999999999
+   },
+   "changedPx": 2515
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 63,
+    "top": 19,
+    "width": 108,
+    "height": 178
+   },
+   "blockToldPx": {
+    "x": 69.52674136224002,
+    "y": 68.77743999999998,
+    "w": 94.918272,
+    "h": 123.51552
+   },
+   "changedPx": 13997,
+   "builtPartsPx": {
+    "left": -0.009562723800364381,
+    "right": 0.03780799932033574,
+    "foot": -0.6924451521546189,
+    "crownAbove": 44.37795484784533
+   },
+   "blockDrawnPx": {
+    "width": 108,
+    "height": 133.6,
+    "crownAbovePx": 44.4
+   }
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 61,
+    "top": 15,
+    "width": 109,
+    "height": 182
+   },
+   "blockToldPx": {
+    "x": 69.52674136224002,
+    "y": 68.77743999999998,
+    "w": 94.918272,
+    "h": 123.51552
+   },
+   "changedPx": 13827
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 56,
+    "top": 39,
+    "width": 126,
+    "height": 164
+   },
+   "blockToldPx": {
+    "x": 69.52674136224002,
+    "y": 68.77743999999998,
+    "w": 94.918272,
+    "h": 123.51552
+   },
+   "changedPx": 13753
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 63,
+    "top": 19,
+    "width": 108,
+    "height": 178
+   },
+   "blockToldPx": {
+    "x": 69.52674136224002,
+    "y": 68.77743999999998,
+    "w": 94.918272,
+    "h": 123.51552
+   },
+   "changedPx": 13997,
+   "builtPartsPx": {
+    "left": -0.009562723800364381,
+    "right": 0.03780799932033574,
+    "foot": -0.6924451521546189,
+    "crownAbove": 44.37795484784533
+   },
+   "blockDrawnPx": {
+    "width": 108,
+    "height": 133.6,
+    "crownAbovePx": 44.4
+   }
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 61,
+    "top": 15,
+    "width": 109,
+    "height": 182
+   },
+   "blockToldPx": {
+    "x": 69.52674136224002,
+    "y": 68.77743999999998,
+    "w": 94.918272,
+    "h": 123.51552
+   },
+   "changedPx": 13827
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 56,
+    "top": 39,
+    "width": 126,
+    "height": 164
+   },
+   "blockToldPx": {
+    "x": 69.52674136224002,
+    "y": 68.77743999999998,
+    "w": 94.918272,
+    "h": 123.51552
+   },
+   "changedPx": 13753
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 88,
+    "top": 22,
+    "width": 150,
+    "height": 256
+   },
+   "blockToldPx": {
+    "x": 96.65457102352,
+    "y": 93.19090399999999,
+    "w": 133.56691199999997,
+    "h": 178.700832
+   },
+   "changedPx": 28045,
+   "builtPartsPx": {
+    "left": -0.11382807308501697,
+    "right": -0.762225973954969,
+    "foot": -0.6684669589835721,
+    "crownAbove": 64.41417304101637
+   },
+   "blockDrawnPx": {
+    "width": 150,
+    "height": 191.6,
+    "crownAbovePx": 64.4
+   }
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 85,
+    "top": 18,
+    "width": 153,
+    "height": 261
+   },
+   "blockToldPx": {
+    "x": 96.65457102352,
+    "y": 93.19090399999999,
+    "w": 133.56691199999997,
+    "h": 178.700832
+   },
+   "changedPx": 27883
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 76,
+    "top": 50,
+    "width": 179,
+    "height": 237
+   },
+   "blockToldPx": {
+    "x": 96.65457102352,
+    "y": 93.19090399999999,
+    "w": 133.56691199999997,
+    "h": 178.700832
+   },
+   "changedPx": 27687
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 88,
+    "top": 22,
+    "width": 150,
+    "height": 256
+   },
+   "blockToldPx": {
+    "x": 96.65457102352,
+    "y": 93.19090399999999,
+    "w": 133.56691199999997,
+    "h": 178.700832
+   },
+   "changedPx": 28045,
+   "builtPartsPx": {
+    "left": -0.11382807308501697,
+    "right": -0.762225973954969,
+    "foot": -0.6684669589835721,
+    "crownAbove": 64.41417304101637
+   },
+   "blockDrawnPx": {
+    "width": 150,
+    "height": 191.6,
+    "crownAbovePx": 64.4
+   }
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 85,
+    "top": 18,
+    "width": 153,
+    "height": 261
+   },
+   "blockToldPx": {
+    "x": 96.65457102352,
+    "y": 93.19090399999999,
+    "w": 133.56691199999997,
+    "h": 178.700832
+   },
+   "changedPx": 27883
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 76,
+    "top": 50,
+    "width": 179,
+    "height": 237
+   },
+   "blockToldPx": {
+    "x": 96.65457102352,
+    "y": 93.19090399999999,
+    "w": 133.56691199999997,
+    "h": 178.700832
+   },
+   "changedPx": 27686
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 87,
+    "top": 21,
+    "width": 127,
+    "height": 239
+   },
+   "blockToldPx": {
+    "x": 95.11251472287998,
+    "y": 79.10784000000001,
+    "w": 110.306208,
+    "h": 175.51872
+   },
+   "changedPx": 22441,
+   "builtPartsPx": {
+    "left": 0.34142205169510476,
+    "right": 0.1273405025449108,
+    "foot": -0.5317340444452157,
+    "crownAbove": 52.20266595555486
+   },
+   "blockDrawnPx": {
+    "width": 127,
+    "height": 186.8,
+    "crownAbovePx": 52.2
+   }
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 85,
+    "top": 18,
+    "width": 127,
+    "height": 242
+   },
+   "blockToldPx": {
+    "x": 95.11251472287998,
+    "y": 79.10784000000001,
+    "w": 110.306208,
+    "h": 175.51872
+   },
+   "changedPx": 22193
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 74,
+    "top": 37,
+    "width": 153,
+    "height": 230
+   },
+   "blockToldPx": {
+    "x": 95.11251472287998,
+    "y": 79.10784000000001,
+    "w": 110.306208,
+    "h": 175.51872
+   },
+   "changedPx": 22711
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 87,
+    "top": 21,
+    "width": 127,
+    "height": 239
+   },
+   "blockToldPx": {
+    "x": 95.11251472287998,
+    "y": 79.10784000000001,
+    "w": 110.306208,
+    "h": 175.51872
+   },
+   "changedPx": 22441,
+   "builtPartsPx": {
+    "left": 0.34142205169510476,
+    "right": 0.1273405025449108,
+    "foot": -0.5317340444452157,
+    "crownAbove": 52.20266595555486
+   },
+   "blockDrawnPx": {
+    "width": 127,
+    "height": 186.8,
+    "crownAbovePx": 52.2
+   }
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 85,
+    "top": 18,
+    "width": 127,
+    "height": 242
+   },
+   "blockToldPx": {
+    "x": 95.11251472287998,
+    "y": 79.10784000000001,
+    "w": 110.306208,
+    "h": 175.51872
+   },
+   "changedPx": 22193
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 74,
+    "top": 37,
+    "width": 153,
+    "height": 230
+   },
+   "blockToldPx": {
+    "x": 95.11251472287998,
+    "y": 79.10784000000001,
+    "w": 110.306208,
+    "h": 175.51872
+   },
+   "changedPx": 22711
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 63,
+    "top": 18,
+    "width": 107,
+    "height": 178
+   },
+   "blockToldPx": {
+    "x": 68.92727213288,
+    "y": 69.18825600000001,
+    "w": 94.947552,
+    "h": 121.976448
+   },
+   "changedPx": 13848,
+   "builtPartsPx": {
+    "left": 0.5318982232407237,
+    "right": -0.33399448900073025,
+    "foot": -0.5674782651166481,
+    "crownAbove": 45.785481734883405
+   },
+   "blockDrawnPx": {
+    "width": 107,
+    "height": 132.2,
+    "crownAbovePx": 45.8
+   }
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 61,
+    "top": 17,
+    "width": 108,
+    "height": 179
+   },
+   "blockToldPx": {
+    "x": 68.92727213288,
+    "y": 69.18825600000001,
+    "w": 94.947552,
+    "h": 121.976448
+   },
+   "changedPx": 13709
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "wide",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 55,
+    "top": 40,
+    "width": 127,
+    "height": 162
+   },
+   "blockToldPx": {
+    "x": 68.92727213288,
+    "y": 69.18825600000001,
+    "w": 94.947552,
+    "h": 121.976448
+   },
+   "changedPx": 13594
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 63,
+    "top": 18,
+    "width": 107,
+    "height": 178
+   },
+   "blockToldPx": {
+    "x": 68.92727213288,
+    "y": 69.18825600000001,
+    "w": 94.947552,
+    "h": 121.976448
+   },
+   "changedPx": 13848,
+   "builtPartsPx": {
+    "left": 0.5318982232407237,
+    "right": -0.33399448900073025,
+    "foot": -0.5674782651166481,
+    "crownAbove": 45.785481734883405
+   },
+   "blockDrawnPx": {
+    "width": 107,
+    "height": 132.2,
+    "crownAbovePx": 45.8
+   }
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 61,
+    "top": 17,
+    "width": 108,
+    "height": 179
+   },
+   "blockToldPx": {
+    "x": 68.92727213288,
+    "y": 69.18825600000001,
+    "w": 94.947552,
+    "h": 121.976448
+   },
+   "changedPx": 13709
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "wide",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 55,
+    "top": 40,
+    "width": 127,
+    "height": 162
+   },
+   "blockToldPx": {
+    "x": 68.92727213288,
+    "y": 69.18825600000001,
+    "w": 94.947552,
+    "h": 121.976448
+   },
+   "changedPx": 13595
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 37,
+    "top": 15,
+    "width": 55,
+    "height": 92
+   },
+   "blockToldPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "changedPx": 3607,
+   "builtPartsPx": {
+    "left": 0.6139301486054691,
+    "right": 0.13701963259921968,
+    "foot": 0.1292342039375569,
+    "crownAbove": 22.206955941669413
+   },
+   "blockDrawnPx": {
+    "width": 55,
+    "height": 69.8,
+    "crownAbovePx": 22.2
+   }
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 36,
+    "top": 16,
+    "width": 55,
+    "height": 91
+   },
+   "blockToldPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "changedPx": 3524
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 33,
+    "top": 26,
+    "width": 64,
+    "height": 84
+   },
+   "blockToldPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "changedPx": 3585
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 37,
+    "top": 15,
+    "width": 55,
+    "height": 92
+   },
+   "blockToldPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "changedPx": 3607,
+   "builtPartsPx": {
+    "left": 0.6139301486054691,
+    "right": 0.13701963259921968,
+    "foot": 0.1292342039375569,
+    "crownAbove": 22.206955941669413
+   },
+   "blockDrawnPx": {
+    "width": 55,
+    "height": 69.8,
+    "crownAbovePx": 22.2
+   }
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 36,
+    "top": 16,
+    "width": 55,
+    "height": 91
+   },
+   "blockToldPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "changedPx": 3524
+  },
+  {
+   "body": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 33,
+    "top": 26,
+    "width": 64,
+    "height": 84
+   },
+   "blockToldPx": {
+    "x": 40.6661057566224,
+    "y": 40.88549391150505,
+    "w": 46.916838705550504,
+    "h": 62.30673391472175
+   },
+   "changedPx": 3585
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 76,
+    "top": 22,
+    "width": 129,
+    "height": 216
+   },
+   "blockToldPx": {
+    "x": 83.56446136398394,
+    "y": 83.50780893870622,
+    "w": 114.42598468919844,
+    "h": 148.90057206686595
+   },
+   "changedPx": 20189,
+   "builtPartsPx": {
+    "left": -0.11890696408430301,
+    "right": -0.43600045308198787,
+    "foot": -0.5065322653380804,
+    "crownAbove": 55.40965767894028
+   },
+   "blockDrawnPx": {
+    "width": 129,
+    "height": 160.6,
+    "crownAbovePx": 55.4
+   }
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 73,
+    "top": 19,
+    "width": 131,
+    "height": 219
+   },
+   "blockToldPx": {
+    "x": 83.56446136398394,
+    "y": 83.50780893870622,
+    "w": 114.42598468919844,
+    "h": 148.90057206686595
+   },
+   "changedPx": 20039
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 67,
+    "top": 48,
+    "width": 152,
+    "height": 197
+   },
+   "blockToldPx": {
+    "x": 83.56446136398394,
+    "y": 83.50780893870622,
+    "w": 114.42598468919844,
+    "h": 148.90057206686595
+   },
+   "changedPx": 19843
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 76,
+    "top": 22,
+    "width": 129,
+    "height": 216
+   },
+   "blockToldPx": {
+    "x": 83.56446136398394,
+    "y": 83.50780893870622,
+    "w": 114.42598468919844,
+    "h": 148.90057206686595
+   },
+   "changedPx": 20189,
+   "builtPartsPx": {
+    "left": -0.11890696408430301,
+    "right": -0.43600045308198787,
+    "foot": -0.5065322653380804,
+    "crownAbove": 55.40965767894028
+   },
+   "blockDrawnPx": {
+    "width": 129,
+    "height": 160.6,
+    "crownAbovePx": 55.4
+   }
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 73,
+    "top": 19,
+    "width": 131,
+    "height": 219
+   },
+   "blockToldPx": {
+    "x": 83.56446136398394,
+    "y": 83.50780893870622,
+    "w": 114.42598468919844,
+    "h": 148.90057206686595
+   },
+   "changedPx": 20039
+  },
+  {
+   "body": "body-la1-boar-raider-elite",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 67,
+    "top": 48,
+    "width": 152,
+    "height": 197
+   },
+   "blockToldPx": {
+    "x": 83.56446136398394,
+    "y": 83.50780893870622,
+    "w": 114.42598468919844,
+    "h": 148.90057206686595
+   },
+   "changedPx": 19843
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 108,
+    "top": 27,
+    "width": 180,
+    "height": 308
+   },
+   "blockToldPx": {
+    "x": 117.16949159732084,
+    "y": 112.52466974064339,
+    "w": 161.0177377385833,
+    "h": 215.4276330102072
+   },
+   "changedPx": 40546,
+   "builtPartsPx": {
+    "left": 0.7155123848677079,
+    "right": -0.0722333180926853,
+    "foot": -0.7107529634405978,
+    "crownAbove": 77.76621952805334
+   },
+   "blockDrawnPx": {
+    "width": 180,
+    "height": 230.2,
+    "crownAbovePx": 77.8
+   }
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 103,
+    "top": 22,
+    "width": 184,
+    "height": 314
+   },
+   "blockToldPx": {
+    "x": 117.16949159732084,
+    "y": 112.52466974064339,
+    "w": 161.0177377385833,
+    "h": 215.4276330102072
+   },
+   "changedPx": 40418
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 93,
+    "top": 61,
+    "width": 215,
+    "height": 284
+   },
+   "blockToldPx": {
+    "x": 117.16949159732084,
+    "y": 112.52466974064339,
+    "w": 161.0177377385833,
+    "h": 215.4276330102072
+   },
+   "changedPx": 40049
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 108,
+    "top": 27,
+    "width": 180,
+    "height": 308
+   },
+   "blockToldPx": {
+    "x": 117.16949159732084,
+    "y": 112.52466974064339,
+    "w": 161.0177377385833,
+    "h": 215.4276330102072
+   },
+   "changedPx": 40545,
+   "builtPartsPx": {
+    "left": 0.7155123848677079,
+    "right": -0.0722333180926853,
+    "foot": -0.7107529634405978,
+    "crownAbove": 77.76621952805334
+   },
+   "blockDrawnPx": {
+    "width": 180,
+    "height": 230.2,
+    "crownAbovePx": 77.8
+   }
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 103,
+    "top": 22,
+    "width": 184,
+    "height": 314
+   },
+   "blockToldPx": {
+    "x": 117.16949159732084,
+    "y": 112.52466974064339,
+    "w": 161.0177377385833,
+    "h": 215.4276330102072
+   },
+   "changedPx": 40417
+  },
+  {
+   "body": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 93,
+    "top": 61,
+    "width": 215,
+    "height": 284
+   },
+   "blockToldPx": {
+    "x": 117.16949159732084,
+    "y": 112.52466974064339,
+    "w": 161.0177377385833,
+    "h": 215.4276330102072
+   },
+   "changedPx": 40049
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 106,
+    "top": 26,
+    "width": 152,
+    "height": 288
+   },
+   "blockToldPx": {
+    "x": 115.42093316525259,
+    "y": 96.04109779019085,
+    "w": 132.97646703609965,
+    "h": 211.59152968342818
+   },
+   "changedPx": 32415,
+   "builtPartsPx": {
+    "left": 0.3594241357377257,
+    "right": -0.17775750234261523,
+    "foot": -0.3403973898089703,
+    "crownAbove": 63.33332787400086
+   },
+   "blockDrawnPx": {
+    "width": 152,
+    "height": 224.7,
+    "crownAbovePx": 63.3
+   }
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 103,
+    "top": 21,
+    "width": 153,
+    "height": 293
+   },
+   "blockToldPx": {
+    "x": 115.42093316525259,
+    "y": 96.04109779019085,
+    "w": 132.97646703609965,
+    "h": 211.59152968342818
+   },
+   "changedPx": 32137
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 90,
+    "top": 45,
+    "width": 185,
+    "height": 277
+   },
+   "blockToldPx": {
+    "x": 115.42093316525259,
+    "y": 96.04109779019085,
+    "w": 132.97646703609965,
+    "h": 211.59152968342818
+   },
+   "changedPx": 32825
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 106,
+    "top": 26,
+    "width": 152,
+    "height": 288
+   },
+   "blockToldPx": {
+    "x": 115.42093316525259,
+    "y": 96.04109779019085,
+    "w": 132.97646703609965,
+    "h": 211.59152968342818
+   },
+   "changedPx": 32415,
+   "builtPartsPx": {
+    "left": 0.3594241357377257,
+    "right": -0.17775750234261523,
+    "foot": -0.3403973898089703,
+    "crownAbove": 63.33332787400086
+   },
+   "blockDrawnPx": {
+    "width": 152,
+    "height": 224.7,
+    "crownAbovePx": 63.3
+   }
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 103,
+    "top": 21,
+    "width": 153,
+    "height": 293
+   },
+   "blockToldPx": {
+    "x": 115.42093316525259,
+    "y": 96.04109779019085,
+    "w": 132.97646703609965,
+    "h": 211.59152968342818
+   },
+   "changedPx": 32137
+  },
+  {
+   "body": "body-la1-siege-breaker-ogre",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 90,
+    "top": 45,
+    "width": 185,
+    "height": 277
+   },
+   "blockToldPx": {
+    "x": 115.42093316525259,
+    "y": 96.04109779019085,
+    "w": 132.97646703609965,
+    "h": 211.59152968342818
+   },
+   "changedPx": 32825
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 76,
+    "top": 22,
+    "width": 128,
+    "height": 214
+   },
+   "blockToldPx": {
+    "x": 82.63626737463707,
+    "y": 83.20857746950367,
+    "w": 114.46128234855428,
+    "h": 147.04518821508688
+   },
+   "changedPx": 19980,
+   "builtPartsPx": {
+    "left": 0.7393568138858484,
+    "right": -0.4731739117142695,
+    "foot": -0.3558820396062856,
+    "crownAbove": 55.10646111448794
+   },
+   "blockDrawnPx": {
+    "width": 128,
+    "height": 158.9,
+    "crownAbovePx": 55.1
+   }
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 73,
+    "top": 19,
+    "width": 131,
+    "height": 217
+   },
+   "blockToldPx": {
+    "x": 82.63626737463707,
+    "y": 83.20857746950367,
+    "w": 114.46128234855428,
+    "h": 147.04518821508688
+   },
+   "changedPx": 19813
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "phoneUpright",
+   "floor": "palest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 66,
+    "top": 48,
+    "width": 152,
+    "height": 195
+   },
+   "blockToldPx": {
+    "x": 82.63626737463707,
+    "y": 83.20857746950367,
+    "w": 114.46128234855428,
+    "h": 147.04518821508688
+   },
+   "changedPx": 19600
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "built",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 76,
+    "top": 22,
+    "width": 128,
+    "height": 214
+   },
+   "blockToldPx": {
+    "x": 82.63626737463707,
+    "y": 83.20857746950367,
+    "w": 114.46128234855428,
+    "h": 147.04518821508688
+   },
+   "changedPx": 19980,
+   "builtPartsPx": {
+    "left": 0.7393568138858484,
+    "right": -0.4731739117142695,
+    "foot": -0.3558820396062856,
+    "crownAbove": 55.10646111448794
+   },
+   "blockDrawnPx": {
+    "width": 128,
+    "height": 158.9,
+    "crownAbovePx": 55.1
+   }
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "cut",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 73,
+    "top": 19,
+    "width": 131,
+    "height": 217
+   },
+   "blockToldPx": {
+    "x": 82.63626737463707,
+    "y": 83.20857746950367,
+    "w": 114.46128234855428,
+    "h": 147.04518821508688
+   },
+   "changedPx": 19813
+  },
+  {
+   "body": "body-la1-ironclad-captain",
+   "window": "phoneUpright",
+   "floor": "darkest",
+   "mode": "crystals",
+   "shapes": 18,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "iceDrawnPx": {
+    "left": 66,
+    "top": 48,
+    "width": 152,
+    "height": 195
+   },
+   "blockToldPx": {
+    "x": 82.63626737463707,
+    "y": 83.20857746950367,
+    "w": 114.46128234855428,
+    "h": 147.04518821508688
+   },
+   "changedPx": 19600
+  }
+ ]
+}

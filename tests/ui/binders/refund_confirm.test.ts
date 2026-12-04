@@ -1,6 +1,6 @@
 // Refund confirm's binder: the amount that comes back is all the gold spent at the forge, the forge stands
 // under the dim as its own binder shows it. Every expectation is read from the data or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CANCEL, CONFIRM, bind, momentOf, newSaveView, screens, show } from '../../../src/ui/binders/refund_confirm';
 import type { RefundView } from '../../../src/ui/binders/refund_confirm';
 import { KINDS, SINGLES, newSaveView as newForge, rankCap, show as showForge, spent } from '../../../src/ui/binders/upgrades';
@@ -9,12 +9,15 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
-import { carried, forgeOn, said, uncontrolled } from './g2-kit';
+import { carried, forgeOn, said, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/refund_confirm';
 import { emptyKept, keptOf } from '../../../src/ui/binders/g2/account';
 import { DEED } from '../../../src/ui/binders/g2/deeds';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
 import { pressable, unanswered } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const FILES = carried('refund_confirm');
 const KEY = 'menu.upgrades.';

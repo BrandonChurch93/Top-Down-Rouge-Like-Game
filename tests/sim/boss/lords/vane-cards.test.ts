@@ -1,12 +1,19 @@
 // Castellan Vane's six cards, one test a card, each from its warning to its strike and its recovery
 // (game-plan/ENEMIES-lords.md l.61 to l.125). What a test expects is the plan's own line (plan-lords.ts) or a
 // setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Shape, Vec } from '../../../../src/sim/contract/index';
 import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideRound, rideTo, tick, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { take } from './plan-lords';
 import { planLordHitMult } from './plan-balance';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const V1 = 'V1. Gate Sweep, Castellan Vane';
 const V2 = 'V2. Gate Thrust, Castellan Vane';

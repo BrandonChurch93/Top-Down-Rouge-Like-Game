@@ -50,7 +50,7 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     const edge = frames(`${body.part}/edge-${pose.frame}`);
     if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, alpha, edge.ax, edge.ay);
     // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
-    // shape; under the player's `flashing` (sink.flashing) `reduced` the gentle dark tint in its place, for the
+    // shape; under the player's `flashing` (sink.flashing) `reduced` the bodies' tint in its place, for the
     // tint's own time from the hit where the moment gives the hit's tick, else for the flag's length; under
     // `off` nothing, whatever the flag says.
     if ((item.flags & FLAG.flash) !== 0) {

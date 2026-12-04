@@ -2,13 +2,17 @@
 // of the test drops the chests where an elite would fall, through chests.drop, at ticks of the world, so the
 // whole ride is in the replay: the field notes the touch, step 13 opens the chest, Collect pays through
 // field.addGold once, and at Clear the chest never opened pays once through payUnopened. No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { RunStart, SimEvent, State } from '../../../src/sim/index';
 import { landGoldFactor } from '../../../src/sim/field/index';
 import { RELIC_IDS } from '../../../src/sim/cards/pool';
 import { run, scripted } from '../cards/helpers';
+import { REAL_RIDE_MS } from '../cards/helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 const FIRST = 1;
 /**

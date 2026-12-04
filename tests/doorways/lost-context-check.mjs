@@ -34,6 +34,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 import { checkFile, differenceWords, openRules } from '../../tools/lib/replay-run.mjs';
+import { liveScreens } from './live-screens.mjs';
 
 const stills = process.argv.includes('stills');
 ensureBuilt();
@@ -45,9 +46,10 @@ const name = Object.entries(config().windows).find(([, w]) => typeof w === 'obje
 // The check's own patience (no number of the game): the far limit of the wait for the browser's word that the
 // context is back. The wait ends at that word; the limit is reached only where the word never comes.
 const PATIENCE_MS = 120000;
-// The screens' own names (none of the game's numbers): the screen of the live ride, and the row of Pause a
-// player presses to ride on.
-const RIDE = 'hud';
+// The screens' own names (none of the game's numbers): the screens of the live ride (the game's own list,
+// read by name: the HUD and each screen that is the HUD with a thing of its own over it), and the row of Pause
+// a player presses to ride on.
+const RIDE = liveScreens();
 const RESUME = 'run.pause.resume';
 
 /** A page in a run, stepped `before` steps of the rules. */
@@ -206,7 +208,7 @@ try {
   });
   const held = goneLive.held ?? { steps: null, inputs: null, hash: null, screen: null, last: null };
   say(!goneLive.fault && goneLive.lost === true && goneLive.answered === true, `played: the context is lost in the middle of the run and the page answers it (${JSON.stringify({ lost: goneLive.lost, answered: goneLive.answered, fault: goneLive.fault })})`);
-  say(held.screen !== null && held.screen !== RIDE, `played: at the loss the game pauses: the screen is ${held.screen}, no more the live ride's (${RIDE}); the rules' last input is \`${held.last}\`, at step ${held.steps}`);
+  say(held.screen !== null && !RIDE.includes(held.screen), `played: at the loss the game pauses: the screen is ${held.screen}, none of the live ride's (${RIDE.join(', ')}); the rules' last input is \`${held.last}\`, at step ${held.steps}`);
   const p1 = await pictures(STEPS);
   say(faults.length === 0 && still(held, p1) && p1.drawn > p0.drawn, `played: no step while the context is gone: over ${p1.drawn - p0.drawn} pictures asked the steps stand at ${held.steps} (${p1.steps}), the inputs at ${held.inputs} (${p1.inputs}) and the hash at ${held.hash} (${p1.hash})${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
   // A press made while the context is gone is no fresh press after the pictures have loaded again.

@@ -7,9 +7,10 @@
 // between two pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { ANY, frameInfo, paint, register, unregister } from '../index';
-import { SOLID_SHADOW } from './look';
+import { SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
+import { MAP_WALL_CLASS, groundOf, mapWall } from './walls';
 
 /** One row of solids.json (assets-src/floor-la1/solids.py). */
 export interface SolidRow {
@@ -103,17 +104,49 @@ function byClass(): ReadonlyMap<string, readonly SolidRow[]> {
   return out;
 }
 
+/**
+ * A wall of the field that is no edge of a walled map, on a land with no row of the walls' class: a flat
+ * along its spine, as long and as deep as the item says, of the look's own grey (look.ts, WALL_LOOK.plain).
+ * It is here so that naming a painter for the class never leaves a wall that stops a body unseen.
+ */
+export function plainWall(item: WorldItem, sink: WorldSink): void {
+  const p = WALL_LOOK.plain;
+  const spine = Math.hypot(item.x2 ?? 0, item.y2 ?? 0);
+  const turn = spine > 0 ? Math.atan2(item.y2 ?? 0, item.x2 ?? 0) : 0;
+  const long = 2 * (spine + item.size), deep = 2 * item.size;
+  sink.add('box', item.x, item.y, long, deep, turn, p.edge, 1);
+  sink.add('box', item.x, item.y, long - deep * p.edgeShare, deep * (1 - p.edgeShare), turn, p.colour, 1);
+}
+
+/**
+ * The painter of each class. A solid of the walls' class that carries the legal ground (R80: a wall of a
+ * walled map's edge, as the scene lists it) is handed to the map wall's painter (walls.ts); every other solid
+ * of the class, and every other class, is laid from its rows as before. The walls' class has a painter even
+ * where no row of the land is of it: the map's edge is no row.
+ */
+function painters(): ReadonlyMap<string, WorldPainter> {
+  const out = new Map<string, WorldPainter>();
+  for (const [cls, rows] of byClass()) out.set(cls, painterOf(rows));
+  const field = out.get(MAP_WALL_CLASS);
+  out.set(MAP_WALL_CLASS, (item: WorldItem, sink: WorldSink): void => {
+    if (groundOf(item) !== null) mapWall(item, sink);
+    else if (field) field(item, sink);
+    else plainWall(item, sink);
+  });
+  return out;
+}
+
 /** Name the painters of the solids for as long as their pack stands (`paint` of src/world/index.ts). */
 export function paintSolids(): void {
-  for (const [cls, rows] of byClass()) paint(SOLIDS_PACK, 'solid', cls, ANY, painterOf(rows));
+  for (const [cls, painter] of painters()) paint(SOLIDS_PACK, 'solid', cls, ANY, painter);
 }
 
 /** Name them outright, with no pack (a test). */
 export function registerSolids(): void {
-  for (const [cls, rows] of byClass()) register('solid', cls, ANY, painterOf(rows));
+  for (const [cls, painter] of painters()) register('solid', cls, ANY, painter);
 }
 
 /** Take them back (a test). */
 export function unregisterSolids(): void {
-  for (const cls of byClass().keys()) unregister('solid', cls, ANY);
+  for (const cls of painters().keys()) unregister('solid', cls, ANY);
 }

@@ -4,12 +4,20 @@
 // The last boss: clock.held is 'cleared' at the hit (the last kill wins before pending enemy damage); no hand
 // opens; no chest drops, and a ground chest is left as it lies, to pay its base gold only (exact-rules F1, J7).
 // Every expected number is read from the settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyById, hashState, noteDeparture, takeId } from '../../../src/sim/contract/index';
 import type { SettingName } from '../../../src/data/index';
 import { TELLS_NEW_EVENTS, boss } from '../../../src/sim/boss/index';
 import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, planNumber, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The middle boss in its fight, with the rider in the Hook's range. */
 function middle(): BossFixture {
