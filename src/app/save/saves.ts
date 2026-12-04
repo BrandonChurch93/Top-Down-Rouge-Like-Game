@@ -524,14 +524,16 @@ export function createSaves(options: SavesOptions): Saves {
   /**
    * Whether the profile the store names now is another than the one this page last knew it to hold (H7,
    * l.131: "If shared progress changed while blocked"): the account's record, or the record of the ride
-   * that account names, letter for letter in its body. Read as a launch reads them; nothing is written.
+   * that account names. Read as a launch reads them; nothing is written.
+   * PICK (exact-rules l.131, H7, names no way to tell "changed"): by the body of each record, letter for
+   * letter, and not by its count: a taking gives a record another count and the same body.
    */
   async function movedSince(): Promise<boolean> {
     const holder = await door.read(KEY.claim);
     const found = await accountShown(holder);
     if ((found.kept === null ? null : found.kept.body) !== (accountKept === null ? null : accountKept.body)) return true;
-    // The ride that account names, as a taking asks for it (`seize`): a record of another ride that lies
-    // beside it (addendum 015, rule 8) is no change of the profile.
+    // PICK (exact-rules l.131, H7, with addendum 015, rule 8): the ride that account names, as a taking
+    // asks for it (`seize`): a record of another ride that lies beside it is no change of the profile.
     const ride = await rideUnder(rideName(holder), rideNamed({ kept: found.kept, torn: [] }) ?? null);
     return (ride.kept === null ? null : ride.kept.body) !== (runKept === null ? null : runKept.body);
   }
@@ -1201,6 +1203,9 @@ export function createSaves(options: SavesOptions): Saves {
               // under the browser's claim and before anything is written, the store is compared with what
               // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
               // memory and its export stay under the banner, and a launch returns to the stored profile.
+              // PICK (exact-rules l.131, H7: "offer export of temporary progress or return to the existing
+              // saved profile"): the answer is the one of a store still shut, saved false; the offers are
+              // the banner's own, and `open()` is the return.
               if (await movedSince()) {
                 tabs.claim.release();
                 return { saved: false };
