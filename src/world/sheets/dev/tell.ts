@@ -123,10 +123,11 @@ const sheetsTell = {
    * earlier look where it walked whole in the window (`walkTick`): for a body that is one alone. Null where the rules' clock passes
    * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
    */
-  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = ''): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = '', marginRadii = 6): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
     const hz = settingNumber('sim_step_hz');
     const { width, height } = window.sheetsLevel;
-    const MARGIN = 6, APART = 5, CLEAR = clearRadii;
+    // `marginRadii`: a body is whole in the window this many of its own radii from every side (a large body: fewer)
+    const MARGIN = marginRadii, APART = 5, CLEAR = clearRadii;
     const inside = (b: Seen): boolean => b.px !== null && b.py !== null && b.rPx !== null && b.px > MARGIN * b.rPx && b.px < width - MARGIN * b.rPx && b.py > MARGIN * b.rPx && b.py < height - MARGIN * b.rPx;
     let tick = 0, passed = -1, last = 0;
     // `self` (a body that is one alone, as a named elite): the walker is the teller ITSELF at an earlier look, where

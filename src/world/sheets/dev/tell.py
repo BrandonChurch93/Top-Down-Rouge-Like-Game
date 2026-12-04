@@ -91,7 +91,9 @@ big = side * TIMES
 sheet = Image.new('RGB', (big * 2 + GAP, big + STRIP), (0, 0, 0))
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.load_default(size=20)
-roles = [f"in its tell, tick {ticks[0]}", f"walking, tick {ticks[1]}"] if own_still else ['in its tell', 'walking']
+# the state the item said (tell.mjs --state): a tell by default, a strike where that is looked for
+STATE = facts['teller'].get('state') or 'tell'
+roles = [f"in its {STATE}, tick {ticks[0]}", f"walking, tick {ticks[1]}"] if own_still else [f'in its {STATE}', 'walking']
 for i, (c, b, (box, count), role) in enumerate(zip(cuts, bodies, marks, roles)):
     ox = i * (big + GAP)
     sheet.paste(imgs[i].crop(c).resize((big, big), Image.NEAREST), (ox, 0))
@@ -110,12 +112,12 @@ facts['drawn'] = {
     'cuts': [list(c) for c in cuts], 'side': side, 'unlike': unlike,
 }
 if own_still:
-    name = f"{out}/Dusk Knight - {what} in its tell beside itself walking at 400 percent, seed {facts['seed']} ticks {ticks[1]} and {ticks[0]} - {sheet.width}x{sheet.height}.jpg"
+    name = f"{out}/Dusk Knight - {what} in its {STATE} beside itself walking at 400 percent, seed {facts['seed']} ticks {ticks[1]} and {ticks[0]} - {sheet.width}x{sheet.height}.jpg"
 else:
-    name = f"{out}/Dusk Knight - {what} in its tell beside one walking at 400 percent, seed {facts['seed']} tick {facts['tick']} - {sheet.width}x{sheet.height}.jpg"
+    name = f"{out}/Dusk Knight - {what} in its {STATE} beside one walking at 400 percent, seed {facts['seed']} tick {facts['tick']} - {sheet.width}x{sheet.height}.jpg"
 sheet.save(name, 'JPEG', quality=92)
 facts['sheet'] = name[name.index('pipeline/'):] if 'pipeline/' in name else name
 json.dump(facts, open(facts_path, 'w'), indent=2)
 open(facts_path, 'a').write('\n')
-print(f"tell: {name}  the cuts {cuts} of the window, each {side} x {side} px, {TIMES} times; left the tell, right the walker")
+print(f"tell: {name}  the cuts {cuts} of the window, each {side} x {side} px, {TIMES} times; left the {STATE}, right the walker")
 print(f"tell: MEASURED on the stills: the teller {bodies[0]['id']} is drawn in {marks[0][0]} ({marks[0][1]} px change when it is left out), the walker {bodies[1]['id']} in {marks[1][0]} ({marks[1][1]} px); {unlike} of {side * side} pixels of the two cuts differ")
