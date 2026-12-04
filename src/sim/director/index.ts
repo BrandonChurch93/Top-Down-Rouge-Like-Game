@@ -5,8 +5,8 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard, enemyById, solidsReach } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
-import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
-import type { MinutePlan, WaveBody } from './plan-of-level';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, newRoles, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
+import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
 import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
 import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
 import type { FileBook } from './file-budget';
@@ -21,6 +21,8 @@ export { eliteSlotBodies, lessonBeatS, stampedeLaneWidthL } from './plan';
 
 /** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
 export const EVENT_KINDS = ['stampede', 'ring', 'ambush'] as const;
+/** The kind the gold runner's event is said with (sendGold). */
+export const GOLD_EVENT = 'goldRunner';
 export type EventKind = (typeof EVENT_KINDS)[number];
 
 /** Degrees in half a turn: a unit of angle, not a number of the game. */
@@ -56,12 +58,16 @@ interface Kept extends JsonObject {
   ry: number;
 }
 
-/** A lesson's beat begins: its end and its role, and no first tell seen yet. */
-function beginLesson(state: State, ctx: Ctx, role: string): void {
+/**
+ * A lesson's beat begins: its end and its role, and no first tell seen yet. `eventOnly`: the lesson of a body
+ * no slot of the rows brings (l.648), a flock's or a gold runner's.
+ */
+function beginLesson(state: State, ctx: Ctx, role: string, eventOnly = false): void {
   const own = ownOf(state);
   own.lessonUntil = state.clock.tick + ctx.ticks(lessonBeatS());
   own.lessonRole = role;
   delete own.lessonTold;
+  if (eventOnly) own.eventBeatUntil = own.lessonUntil;
 }
 
 /**
@@ -103,6 +109,12 @@ interface Own {
    */
   lessonRole?: string;
   lessonTold?: number;
+  /** The tick the beat of the last event-only lesson ends (l.648); absent before the first. */
+  eventBeatUntil?: number;
+  /** The eligible mix the counts belong to (l.647; ./plan-of-level.ts, mixOf); absent before the first. */
+  mix?: string;
+  /** The gold runners of the level (BALANCE.md l.328): how many came, and the one on the field (-1: none). */
+  gold?: { sent: number; id: number };
   /** The live elites in arrival order. */
   elites: { id: number; slot: number }[];
   /** The elite slots that fell due and wait (a boss took priority, or a clear window). */
@@ -509,6 +521,9 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
     own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind });
+  } else if (gapOver && !bossNear && sendGold(state, ctx, level)) {
+    own.lastEvent = state.clock.wave;
+    ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
 
   // The ring lands round the rider where he then is: its mark goes with him until it lands.
@@ -527,6 +542,67 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   if (landing.length === 0) return;
   own.pending = own.pending.filter((p) => p.at > tick);
   for (const p of landing) land(state, ctx, p);
+}
+
+/** Whether the body of this number is on the field. */
+function alive(state: State, id: number): boolean {
+  const e = enemyById(state, id);
+  return e !== undefined && !e.gone;
+}
+
+/**
+ * What stands on the field on this tick, as far as the rows ask (./plan-of-level.ts, LiveNow): a lesson's
+ * beat and whether it is an event-only lesson's; the gold runner; an event in play, as the sweep counts it
+ * (formSweep: a warning that runs, or a body it brought); the row's last quiet seconds.
+ */
+export function liveNow(state: State, ctx: Ctx, level: LevelData): LiveNow {
+  const own = ownOf(state);
+  return {
+    lessonBeat: state.clock.tick < own.lessonUntil,
+    eventLesson: own.eventBeatUntil !== undefined && state.clock.tick < own.eventBeatUntil,
+    gold: own.gold !== undefined && own.gold.id >= 0 && alive(state, own.gold.id),
+    scripted: own.pending.length > 0 || bodies(state).some((e) => e.form === 'event'),
+    quiet: quietAt(level, waveS(state, ctx)),
+  };
+}
+
+/**
+ * The gold runner's event (BALANCE.md l.328, "Gold runner (Plunderer or loot runner) | 2:15 and 8:00 in 10
+ * minute levels; 3:00, 8:30 and 11:15 in the lord level ... | 1 | `ev_gold_runner_times_s`"; l.330, the gap
+ * between two events and the clear seconds before a boss, which the caller has asked): the level's gold
+ * runner (./plan-of-level.ts, goldRunner: the land's Plunderer, from the level that first meets it) comes
+ * alone at each of the level's times, in order; true when one came on this tick. A time that may not start
+ * waits (ENEMIES-behaviours.md l.648, "If the start is obstructed, wait for the next safe tick in that event
+ * window"), and none comes while the runner before it is on the field. On the level that first meets it the
+ * first runner's coming is its lesson, an event-only one (l.648: "Crow Sweep on LA1 level 5 and Plunderer on
+ * its first levels use their first eligible formation or gold-event time from `BALANCE.md`, not forced entry
+ * at minute 1. At that time reserve the same isolated `lesson_beat_s`"; "Subsequent encounters use the
+ * ordinary event clock ... not a new level lesson").
+ * PICK (the contract's forms of a body name none for a runner; l.647, "Scheduled bosses, elites, Plunderer and
+ * scripted formations use their own clocks; only ordinary wave arrivals earn against these shares"): the
+ * runner is a body of the form `regular` in no slot (-1), so no slot's count holds it; room is made for it
+ * under the cap as for an elite. To undo: the form in the request.
+ * PICK (l.648 names "that event window" and no end of it): a time that waits has no end; the next time
+ * comes after it. To undo: drop a time once the next is due.
+ * PICK (BALANCE.md l.328, "an edge glint, gold not danger red": a picture, and the contract names no kind of
+ * `eventStarted` for it): the event is said with the kind `goldRunner`. To undo: the word of GOLD_EVENT.
+ */
+function sendGold(state: State, ctx: Ctx, level: LevelData): boolean {
+  const data = ctx.data;
+  const runner = goldRunner(data, level);
+  const body = runner === null ? undefined : taughtBodies(data, level).find((b) => b.id === runner.id);
+  if (!body) return false;
+  const own = ownOf(state);
+  const book = (own.gold ??= { sent: 0, id: -1 });
+  if (book.id >= 0 && !alive(state, book.id)) book.id = -1;
+  const at = goldTimesS(level)[book.sent];
+  if (at === undefined || waveS(state, ctx) < at || book.id >= 0) return false;
+  makeRoom(state, ctx);
+  const e = request(state, ctx, body.id, 'regular', spawnPlace(state, ctx, bodyRadius(data, body.hpClass, 'regular')), -1);
+  if (book.sent === 0 && newRoles(data, level).includes(body.role)) beginLesson(state, ctx, body.role, true);
+  book.sent += 1;
+  book.id = e.id;
+  return true;
 }
 
 /**
@@ -559,7 +635,7 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
   for (const pos of plan.places) request(state, ctx, body.id, 'event', pos, -1, null, null, plan.dir);
   // The event-only lesson (l.648): the first sweep of the level that first meets the flock reserves the
   // lesson's beat.
-  if (body.first && book.block < 0) beginLesson(state, ctx, SWEEP_ROLE);
+  if (body.first && book.block < 0) beginLesson(state, ctx, SWEEP_ROLE, true);
   own.sweeps = noteSweep(book, state.clock.minute);
   delete own.sweepDue;
   return true;
@@ -648,7 +724,7 @@ function sendFile(state: State, ctx: Ctx, slot: MinutePlan['slots'][number], at:
 }
 
 /** The ordinary arrivals of this tick. */
-function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): void {
+function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, shares: number[]): void {
   const own = ownOf(state);
   const data = ctx.data;
   const now = waveS(state, ctx);
@@ -660,11 +736,12 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
     const short = budget.aliveMin - (state.director.alive + own.acc);
     if (short > 0) own.acc += short * data.number('topup_share_per_s');
   }
-  if (plan.slots.length === 0) {
+  // PICK (l.647, "If no slot remains, pause ordinary arrivals until a legal slot opens", says nothing of the
+  // flow of the pause): it is not owed afterwards, as in a minute of no slot. To undo: keep `acc`.
+  if (plan.slots.length === 0 || shares.every((w) => w === 0)) {
     own.acc = 0;
     return;
   }
-  const shares = plan.slots.map((s) => s.share);
   const growth = hpGrowth(data, level, now);
   let stopped = 0;
   let count = bodies(state).length;
@@ -812,7 +889,15 @@ export const director: DirectorModule = {
     }
 
     runEvents(state, ctx, level);
-    runWaves(state, ctx, level, plan);
+    // The shares of this tick (./plan-of-level.ts, liveShares), and the counts anew when the mix changes
+    // (l.647, "Reset counts at a minute change or when the eligible mix changes").
+    const shares = liveShares(plan, liveNow(state, ctx, level));
+    const mix = mixOf(shares);
+    if (own.mix !== mix) {
+      own.mix = mix;
+      own.arrivals = plan.slots.map(() => 0);
+    }
+    runWaves(state, ctx, level, plan, shares);
   },
 
   withdrawElites(state: State, ctx: Ctx): void {
