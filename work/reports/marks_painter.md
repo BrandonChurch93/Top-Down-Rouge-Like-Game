@@ -3,7 +3,56 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## MARKS ICE 4: test (a) judged HELD AGAINST FREE, the judge (Dec 4, 2026, 1:19 to 1:26 PM MT). NOT HANDED IN
+## MARKS ICE 5: the tool for the rides' measure, built ahead of the landing (Dec 4, 2026, 1:24 to 1:38 PM MT). NOT HANDED IN, NO NUMBER OF THE RIDES YET
+
+The lead, 1:19 PM MT: "after the landing mail, from the stored rides (read only), for every tick on which a
+hurting mark is live: the share of the mark that bodies' pictures cover; say the median, the worst tick, and
+on how many ticks of how many more than half and more than nine tenths is covered, per ride and window; by
+geometry of the drawn boxes or by stills, your pick, and say which."
+
+- MY PICK: BY GEOMETRY, and finer than the boxes: the mark's places on a lattice of the ground, each place
+  covered where a body's frame, laid as its own painter lays it, has a pixel of alpha 128 or more of 255 over
+  it. The drawn boxes' count stands beside it in every line as the most it could be (a box is mostly clear:
+  40.8% of la1's body frames' pixels are of alpha 128 or more, MEASURED). Why not stills: a still per tick of
+  nine rides is a picture batch the short disk forbids, and a still cannot say which pixel is a body's.
+- WHAT IS COUNTED: the bodies the scene lists on that tick (its own list, src/scenes/level/model.ts), alive
+  and dead, with their own painters named from the packs' json and no picture loaded. NOT COUNTED: the
+  knight, shots, effects, the HUD, a body's contact shadow (laid at 35% at most, BALANCE-feel.md l.216: under
+  half strength), ice drawn by code. A mark of which less than half lies in the view is left out of the
+  mark-by-mark lines; a tick or a mark of fewer than 50 places is judged by nothing (the measure's own).
+- THE FILES: `src/world/marks/dev/cover.ts` (the share of a mark under pictures), `dev/frame-masks.py` (the
+  frames' opaque pixels, a bit a pixel, refused where a sheet is not the pack's), `dev/pack-state.ts` (the dev
+  page's state, moved out of dev/pack.ts so that Node reads the very state the stills draw), `dev/tick-cover.ts`
+  (a tick: the scene's list, the mark, the bodies), `dev/rides-cover.mjs` (the runner: per ride THE STRIKE and
+  THE TELL, tick by tick and mark by mark and per attack; median, worst tick, more than half, more than nine
+  tenths; `--dense` holds the geometry against the dense stills).
+- RED FIRST (MEASURED): `tests/world/marks/cover.test.ts` before the code, 1:27 PM MT: 1 file failed, the
+  module not found, no test counted; with the code 15 passed. `tests/world/marks/tick-cover.test.ts` was
+  written AFTER its code (6 passed): not red first, said so here.
+- THE PAGE IS WHAT IT WAS (MEASURED 1:34 PM MT): 18 dense stills (LA5, wide and upright phone) and 9 pair
+  stills (LA5 wide) remade through the page on pack-state.ts: 27 of 27 of the same sha256 as before.
+- THE GEOMETRY HELD AGAINST THE STILLS (MEASURED, `node src/world/marks/dev/rides-cover.mjs --dense
+  out/work/marks/pack-dense`, the densest pack over the smallest mark, tell, LA5): every body has its painter
+  (300 and 150, 0 stand-ins); inside the drawn boxes 100.0% of the mark in both windows.
+  Under pixels of alpha 128 or more: 96.3% wide, 96.7% upright phone at the step 0.04 L; 96.8% and 96.7% at
+  0.0125 L. Under pixels of alpha 250 or more: 90.9% and 91.0%. THE STILLS say 94.3 to 94.8% of the mark's
+  pixels no longer differ under the free pack. So the measure at 128 reads about 2 points MORE covered than
+  the stills and the one at 250 about 4 points LESS: the stills lie between, and the difference is the soft
+  rim of a body (alpha 128 to 249), which thins a mark and does not hide it whole. NOT PROVED beyond that:
+  one layout, one kind of body, one mark. The rides' lines will carry both cuts.
+- A TRIAL OF THE RUNNER, UNPROVED AND NO NUMBER OF THE RIDES (MEASURED 1:32 PM MT, 9 s for 6,000 steps):
+  on this tree (the trial's head with my revs) THE RULES REFUSE ALL NINE STORED RIDES: they were made on the
+  data set 95cd29a31726, the data here is 716636919da3. Nothing mended, as ordered; the landing remakes them
+  (STATED by the earlier landings' commits, "the stored rides and the judged rides made on the landed tree").
+  With `--unproved` the runner played the stored inputs of replays/la1-1-none-seed-3.json on this tree, which
+  is NOT the stored ride, to see that it runs: 53 ticks with a tell in the view, median 9.9% under opaque
+  pixels, no tick over half. That line proves the tool runs and nothing else.
+- MEASURED 1:35 PM MT: `npx tsc --noEmit` no line; tests/world/marks with the scene's stand-ins test: 18
+  files, 785 passed. No whole run: not a hand-in.
+- NOT DONE: the rides' numbers (after the landing mail, on the remade rides); the cure's sheet (none before
+  the lead's word); R115's gate gaps; MARKS 22.
+
+## MARKS ICE 4: test (a) judged HELD AGAINST FREE, the judge (Dec 4, 2026, 1:19 to 1:23 PM MT). NOT HANDED IN
 
 The lead, 1:19 PM MT, on ICE 3's wide sheet ("under the free pack a few pink specks that are no shape;
 under the held pack nothing. Your finding stands: at the rules' nearest the BODIES hide the mark, not the
