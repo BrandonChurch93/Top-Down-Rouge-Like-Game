@@ -2,6 +2,52 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 8:57 PM MT: the lost-context check turned (O816), over the screens' rev F; O359 and O619 read
+
+THE ORDER (the lead, 6:03 and 8:26 PM MT): the build's going-on at a lost context is a fault by the plan
+(game-plan/GAME-PLAN-exact-rules.md l.195, I6); the screens' rev F (agent/screens bf45bac6, code 18f3aa6b) saves,
+pauses and holds the steps; my check is turned over that sha, the two in one trial, mine listed after it.
+THE REV: b794004301634bc7ed926d8112e67149df6d9fbe on agent/packs = b92f4a88 + main 7a5b39ce (merge cd7bf8ca)
++ the screens' 00ab6137 and bf45bac6 (merges 12eeb2f0, 5a022b2b; no conflict) + the turned check and seam 7's
+words. pipeline/PICTURE-MEMORY.tsv made anew after the merges: the same to the byte (177 pictures, peak 182.0 MB
+of 300 MB: base 103.7 MB, kept 7.1 MB, LA1 71.2 MB).
+WHAT TURNED, tests/doorways/lost-context-check.mjs, the played half only (the address a player opens):
+- at the loss the game pauses: the screen is no more the live ride's (`hud`); the rules' last input is told;
+- no step while the context is gone: the steps, the inputs and the state's hash as they stood when the page
+  had answered the loss;
+- a press made while the context is gone starts nothing (the same three still);
+- no step after the return until a press (the same three still);
+- the pictures load again: what is seen after the return, before any press, is not one flat colour;
+- after one fresh press (Pause's Resume) the steps advance by more than the press's own step, the hash moves,
+  and the run's record played again headless meets every checkpoint and ends at the page's state.
+The lines before ("the run goes on while the context is gone", "the steps advance" with no press) are gone:
+they asked what the plan forbids. THE DRIVEN HALF IS AS IT WAS: the capture's drive is not told of the loss
+(the screens' PICK in src/app/game.ts: no player, no press, and a recording must be the same whether or not
+its card lost the context), so there the check's own steps go on and the picture is the twin's byte for byte.
+MEASURED, green with rev F, 8:25 PM MT, the built page of 12eeb2f0 + the turned file: 21 PASS, 0 FAIL: Pause at
+the loss, last input `background`, at step 284; 64 pictures asked while gone, 61 after the return, the steps at
+284 and the hash 4a591ef2219119cc throughout; the press while gone not taken; Resume taken, 284 to 609 steps,
+3 of 3 checkpoints equal.
+MEASURED, red without rev F, 8:27 PM MT, a scratch of cd7bf8ca (main 7a5b39ce, never pushed) with the turned
+file: 17 PASS, 4 FAIL, exit 1: the screen stays `hud`; the steps go 290 to 350 while gone, to 410 under the
+press, to 762 after the return.
+STATED by the screens' agent (8:21 PM MT): the check as it was, on rev F: 16 PASS, 1 FAIL ("the steps advance
+(272 to 272"). So the turned check and rev F are green only together.
+MEASURED on b7940043, niced, alone: `npm test` 8:29 to 8:49 PM MT exit 0: 756 test files passed, 0 failed;
+11,400 tests passed, 50 skipped, 9 todo, 1 expected fail; tsc 0 (the same command); `npm run build` exit 0;
+`npm run seams` 8:49 to 8:54 PM MT: PASS, 6 of 6 commands, 308.0 s; `node tests/doorways/stand-in-check.mjs`
+8:55 PM MT: 45 PASS, 0 FAIL (this tree holds the menus' cure with the screens' rev).
+NOT MEASURED: the tree after t36 lands (owed: merge main, whole run, hand in). A real card, a real phone: UNKNOWN.
+O359, READ: my half is on main: the load and release of a land is measured by tests/doorways/
+picture-memory-check.mjs, which is a row of seam 8 in tools/store-seams.tsv (the gate runs it); the wired door's
+tests (tests/packs/wired-door.test.ts) are on main. LEFT: "the peak shown on the measurement's results screen"
+(STORES.md l.175). tools/probe.mjs says of that screen "the results screen is built in Phase 5": it waits on
+a screen that is not built; whose it is, is not named to me.
+O619, READ: done on main: the ledger by two holds with the kept bytes in the peak (b0e53427 in main 5c18b0b9;
+main's own 391bf78d made it anew: 177 pictures, 182.0 MB of 300 MB). The sheets' painter is told the rule
+(mail of 8:35 PM MT). UNKNOWN still: a second land beside the first; whether a land is loaded under Mount won;
+a phone.
+
 ## Dec 3, 2026, 5:54 PM MT: SIGHT 1 probed: the Pause with no press is the stall rule taking the ride's own first frames
 
 THE PROBE: tests/doorways/self-pause-probe.mjs (`node tests/doorways/self-pause-probe.mjs [--window=<name>]
