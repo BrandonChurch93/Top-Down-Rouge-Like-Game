@@ -7,6 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { addHazard, clipCuts, clipWalls, cutFrom, firstHit, makeFixture } from '../../../src/sim/contract/index';
 import type { Fixture, Hazard, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** The unit of this file: the rider's body. */
 const U = settingNumber('rider_body_radius_L');

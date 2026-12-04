@@ -53,6 +53,14 @@ export type WeaponBeat = (typeof WEAPON_BEATS)[number];
 export const LAID_STATUSES = ['bleed', 'burn', 'chill', 'freeze', 'shock', 'rot', 'root'] as const;
 export type LaidStatus = (typeof LAID_STATUSES)[number];
 
+/**
+ * Why a field event that fell due was not held (eventNotHeld below). 'noPlace': its window closed with no
+ * place inside the walls for it; 'walled': the level is walled (Field.bounds is no null) and the event is
+ * the gold runner's, who is not sent there until the gates ride with him.
+ */
+export const NOT_HELD_WHYS = ['noPlace', 'walled'] as const;
+export type NotHeldWhy = (typeof NOT_HELD_WHYS)[number];
+
 /** What a module hands to ctx.emit: an event without its tick (the context stamps it). */
 export type SimEventBody =
   | { type: 'enemySpawned'; id: number; body: DataId; form: EnemyForm; pos: Vec }
@@ -110,6 +118,22 @@ export type SimEventBody =
   | { type: 'eliteWithdrawn'; id: number; body: DataId; hp: number; pos?: Vec }
   | { type: 'eliteReturned'; id: number; body: DataId; hp: number }
   | { type: 'eventStarted'; kind: string }
+  /**
+   * A field event that fell due and was NOT held, said once, so that a count of it needs no key of State
+   * and no look into the director's own (the manager's BUILD-40, points 1 to 3: "counted not held"; the
+   * lead's yes of Dec 4, 2026, 12:18 AM MT). `kind` is the word eventStarted would have said. The director
+   * sends it once for an event: with 'noPlace' on the tick the event's window closes, where it waited unsaid
+   * through the window because no place inside the walls would take its whole count (an event at a wall
+   * keeps its whole count on the arc inside; it is never thinned to fit); with 'walled' once for the gold
+   * runner's event, on the tick his row falls due on a walled level, where he is not sent and no gold event
+   * is said until the escape gates ride with him (BALANCE-feel.md l.307). An event told by eventNotHeld is
+   * never also told by eventStarted. On an open level none is sent, so no stored ride of an open level moves.
+   * (PICK, the lead's, ENEMIES-behaviours.md l.648: the plan gives an event its time and no word for one that
+   * cannot be held; the reading is one event more and no state. To undo: this row, its name in EVENT_TYPES,
+   * NOT_HELD_WHYS, and the director's two senders.)
+   * None is sent until the director sends it (its walls' rev).
+   */
+  | { type: 'eventNotHeld'; kind: string; why: NotHeldWhy }
   /** Contract 3: `role` is BossFight.role (B7); `dread` is true for a warning with the Dread look (V5; SOUND.md, B006). Absent = not told. */
   | { type: 'bossWarning'; fight: number; card: string; role?: string; dread?: boolean }
   /** Revision 1 says the two counts: `left` the on-screen bodies that left their loot; `removed` all taken off. */
@@ -230,6 +254,8 @@ export const EVENT_TYPES = [
   'attackBeat', 'enemyBeat', 'hazardEnded', 'bossBeat', 'lordPhase', 'lordKilled', 'bossEscaped', 'ringChanged', 'ringFell',
   'weaponFired', 'statusLaid', 'riderMoved', 'riderTurned', 'riderBumped', 'propBroken', 'itemDropped', 'freezeEnded', 'auraEnded',
   'landRuleMet',
+  // The walls' seam (BUILD-40): a field event that could not be held.
+  'eventNotHeld',
 ] as const satisfies readonly SimEvent['type'][];
 
 /**

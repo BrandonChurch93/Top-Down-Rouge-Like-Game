@@ -280,6 +280,43 @@ export interface WorldItem {
    */
   readonly cut?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
   /**
+   * kinds hazard and warning, on an item the scene makes from a hazard whose shape that hurts has a hole (R81,
+   * the scene's need; the lead's ruling of Dec 4, 2026, 3:17 AM MT; src/sim/contract/types.ts, HoledShape:
+   * `of` the whole shape, `hole` a box cut out of it; game-plan/boss-cards/LA7-gloaming-glade.md l.53, "left
+   * unfilled behind it, in a strip", l.54, "the strip behind it stays safe"): the hole, the rules' box as it
+   * stands. The item's own places and sizes say the whole shape (or the printed footprint, see `mark`), as
+   * they did before this word. Absent: the mark is whole (the shape has no hole), and on every other kind. A
+   * painter that does not read it paints the mark whole: more than hurts, never less.
+   * Which items: the hole rides the rules' `Hazard.shape` alone. A hazard that hurts is a `hazard` item; a
+   * hazard with an effect (it never hurts) is listed as a `warning` and its shape is the same field, so the
+   * word stands on both. The printed footprint (HazardMark.shape) carries no hole of its own, and a warning
+   * made of anything that is no hazard (a prop's trail, a notice of the scene's own) never has one. The plan lays one
+   * hole today, LA7's strip, in a mark that hurts.
+   * The box is said the way `mark` says a hazard's box, one habit and no second way: the capsule that lies
+   * in it end to end (`x`, `y` and `x2`, `y2` its two ends, `size` its half width), `size2` half the box's
+   * length from flat end to flat end, and `angle` the way of its length in radians: the rectangle is the
+   * middle between the two ends, `size2` along `angle` either way, `size` across. A box not longer than it
+   * is wide has its two ends at one place, its middle. A hole with no length is its middle alone, `size` 0,
+   * `size2` 0 and `angle` 0: it holds no body (src/sim/contract/shapes.ts, bodyInBox) and cuts nothing.
+   * Frame: the item's own, L on the state's ground, y down the screen; `angle` in radians as atan2(y, x) of
+   * src/core/math.ts measures it. The hole is not clipped to the shape: it may reach past the mark's rim,
+   * and what of it lies outside the mark is nothing.
+   * With `cut`: a place is in the mark if it lies in the mark's own shape as the item says it, in a piece of
+   * `cut` where `cut` is given, and not in the hole's rectangle. The hole takes away; it adds no ground a
+   * wall has cut off.
+   * What hurts: a body is spared only while it lies WHOLLY inside the hole (shapes.ts, touchesHoled), so the
+   * rectangle left unfilled is exactly the ground that is no part of what hurts, and the floor a body's
+   * middle may stand on is narrower than it by the body on each side (LA7 l.53: a strip 2.1 L wide shows
+   * 1.16 L of clear floor). The hole's sides carry none of the mark's own rim lines; their line is the
+   * painter's by the plan (LA7 l.53: "The strip's edges are drawn with a thin ivory line, never the danger
+   * colour").
+   * The object is the scene's own, used again at the next picture: read it, do not keep it.
+   */
+  readonly hole?: {
+    readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
+    readonly size: number; readonly size2: number; readonly angle: number;
+  } | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
@@ -303,6 +340,19 @@ export interface WorldItem {
    * ring is locked. The object is the scene's own, used again at the next picture: read it, do not keep it.
    */
   readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
+  /**
+   * kind solid with the look `wall` (the scene's MAP_WALL) alone, on a wall the scene lays from the state's
+   * bounds (kit/REQUESTS.md R80, the floors' painter's request; the lead's working ruling of Dec 4, 2026,
+   * 2:56 AM MT): the legal ground's four edges in L on the state's ground, the lesser edges `x0`, `y0` and
+   * the greater `x1`, `y1`, null where the way is open: the state's own `field.bounds`
+   * (src/sim/contract/types.ts, Bounds; game-plan/ENEMIES-bosses.md l.78), the inner faces of the walls. A
+   * painter is not handed the state's field, and a wall across x runs past each corner by the deeper of the
+   * two depths (src/scenes/level/model.ts, mapWalls), so the wall's own ends are not the ground's corners:
+   * the corners are read here. Absent: on every other item, and on a wall of a state that has no bounds. The
+   * object is the state's own, the same on every wall of a picture: read it, do not keep it, write nothing
+   * of it.
+   */
+  readonly bounds?: { readonly x0: number | null; readonly y0: number | null; readonly x1: number | null; readonly y1: number | null } | undefined;
 }
 
 /**
