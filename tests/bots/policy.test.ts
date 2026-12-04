@@ -684,6 +684,32 @@ describe('the hand, the chest and the prompts', () => {
     expect(scoreCard(card('weapon', otherWeapon, 1, true), state, mind)).toBe(score.newWeaponLate);
   }, LOOP_MS);
 
+  it('with the named switch `holds` takes the card of the weapon he holds before every score, then the relic of its recipe; without it, the score\'s card', () => {
+    const state = withStarter();
+    const recipe = recipes[otherWeapon]!;
+    const elseRelic = Object.values(recipes).find((r) => r !== recipe && r !== recipes[starter])!;
+    const thirdWeapon = data.tables.catalogue['Armoury and build IDs']!.order[2]!;
+    // Before each of his two cards lies one the model scores the same: by the score alone the first of them is taken, never his.
+    const cards = [card('weapon', thirdWeapon, 1, true), card('relic', elseRelic, 1, true), card('relic', recipe, 1, true), card('weapon', otherWeapon, 1, true)];
+    expect(scoreCard(cards[0]!, state, mindOf())).toBe(scoreCard(cards[3]!, state, mindOf()));
+    expect(scoreCard(cards[1]!, state, mindOf())).toBe(scoreCard(cards[2]!, state, mindOf()));
+    const plain = mindOf();
+    expect(plain.holds).toBeNull();
+    const byScore = cards.map((c) => scoreCard(c, state, plain));
+    expect(bestCard(hand(cards), state, plain)).toBe(byScore.indexOf(Math.max(...byScore)));
+    expect(bestCard(hand(cards), state, plain)).not.toBe(cards.length - 1);
+    const holder = makeMind({ data, seed: 1, score, recipes, modelWay: true, lord: false, holds: otherWeapon });
+    expect(holder.holds).toBe(otherWeapon);
+    // The weapon's own card first, new or a rank of it; then the relic of its recipe; then the score's card.
+    expect(bestCard(hand(cards), state, holder)).toBe(cards.length - 1);
+    expect(bestCard(hand([cards[0]!, card('weapon', otherWeapon, 3, false), cards[2]!]), state, holder)).toBe(1);
+    expect(bestCard(hand(cards.slice(0, 3)), state, holder)).toBe(2);
+    expect(bestCard(hand(cards.slice(0, 2)), state, holder)).toBe(bestCard(hand(cards.slice(0, 2)), state, plain));
+    // The switch is his mind's alone: the answer to a hand is the same input, at the place he chose.
+    state.run.overlay = hand(cards);
+    expect(decide(state, holder)).toEqual([{ type: 'pick', position: cards.length - 1 }]);
+  }, LOOP_MS);
+
   it('picks the first card of the highest score, once the hand takes input', () => {
     const state = withStarter();
     const mind = mindOf();

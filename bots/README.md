@@ -29,6 +29,7 @@ node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model
 | `command.ts`, `run.mjs` | The command; `run.mjs` is the only file that reads or writes a file or the wall clock |
 | `bands.ts` | The band forms of the plan's targets table that the reader of `plan.ts` refuses (`readTargetsMore`), so that every level of the data is read |
 | `levels-ride.ts`, `levels.mjs` | The ride of the levels (`npm run levels`): every level once to its own end by a test rider the ride keeps alive, one line a level, the caps (M6) and the sound events (M10) |
+| `held.ts` | The second table (`node bots/levels.mjs --holds status`): one ride a level for each weapon that lays a status, by a rider who holds it; what it laid on which state of a body. |
 
 No number of the game is typed here. The rider's own numbers (how many headings he chooses among, how far he looks ahead) are in `OWN` of `policy.ts`, marked PICK.
 
@@ -44,6 +45,18 @@ node bots/levels.mjs [--levels A,B | --land N] [--windows a,b] [--rider none|exp
 - Under the lines: the throws by their place, the six caps beside the two highest counts seen (M6, BUILD-41B 2 (b): every body alive, the bodies of owner `boss` among them named, which is printed and not judged; and the director's own count, the bodies of owner `enemies` that are no part, which is the count the cap is judged by: `yes`, `FAIL`, or `not measured` where no ride of the family ran; the record carries it as `caps[].laid` with `laidLevel` and `laidWindow` beside `caps[].highest`), which of the rides are the plan's own sample of the land rules' shares (BUILD-41B 8 (b): the full portrait runs on the levels game-plan/ENEMIES-behaviours.md names; the record's `planSample`), the rides that reached no end within the command's guard by level and window (`NO END` in the head line and the level's cell; the record's `noEnd`), the count of every sound cue with the cues never reached and the cues the list does not name (M10), and the count of every event of the rules.
 - Exit 0 only when every level reached its own end in every ride and no cue fired outside the list.
 - `npm run bots` (the gate's ride of `run.mjs`) prints M10 under the riders' table from that record. When the record is not of this tree's `src/` (git's name of the tree of `src/`), it rides the levels first. It fails on a cue the list does not name, and when there is no record to read.
+
+## The second table: a rider who holds a weapon
+
+```
+node bots/levels.mjs --holds status [--levels A,B] [--windows a,b] [--seeds N] [--out FILE] [--jobs N]
+node bots/levels.mjs --holds iron_snares,longbow --levels LA2.5
+```
+
+- The first table rides each level with the build the model's score gives, so a status meets a state of a body only where a hand happens to give its weapon. With `--holds` the rider holds one weapon (`bots/policy.ts`, `MindOptions.holds`, a named switch, off everywhere else): the level lends it, so the first hand offers it by the rules' own guarantee, and he takes its card and then the relic of its recipe whenever a hand offers them. Nothing of the rules moves.
+- `--holds status` rides every weapon one of whose settings in the plan names a status of root, chill, freeze, burn or rot (`bots/held.ts`, `statusesOf`; eight weapons on today's data), each on one level a land (`heldLevels`: the fifth of lands 1 to 3, the sixth of the others, from the levels the enemies' builder named), in the window `wide`, on one seed, by the test rider `kept-alive`.
+- The table (`bots/held.ts`, `printHeld`): one line a ride (the end, when the weapon joined the build, its rank and form, the event `statusLaid` of that weapon by status, and how many of those fell on a body off the ground or in an act of its attack card); the states of the bodies over every ride (role, pose, act: the bodies seen in each, those that showed a status there, what was laid there); each weapon with the statuses of the plan it never laid.
+- With `--holds status` and no other word of choice it writes `bots/out/held.md` and the record `out/work/bots/held.json` (`pass`: every ride held its weapon and reached the level's own end; `notWell`, `states`, `rides`); any other choice writes `out/work/bots/held-part.json` and no table unless `--out` names one. It exits 0 on `pass`.
 
 ## The model's readings
 

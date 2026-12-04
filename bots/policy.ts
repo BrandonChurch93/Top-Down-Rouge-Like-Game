@@ -144,6 +144,8 @@ export interface Mind {
   round: 1 | -1;
   /** The reach in L of a weapon by rank (the plan's w_<weapon>_radius_L); an empty list for a weapon with no such row. */
   strikeOf: (weapon: string) => readonly number[];
+  /** The weapon he takes whenever a hand offers it (MindOptions.holds); null: he takes cards by the model's score alone. */
+  holds: string | null;
 }
 
 export interface MindOptions {
@@ -154,6 +156,13 @@ export interface MindOptions {
   /** True when RunStart.modelWay is on. */
   modelWay: boolean;
   lord: boolean;
+  /**
+   * A named switch, off when absent (the lead's ruling of Dec 4, 2026, 8:56 AM MT, point 10): the data id of
+   * a weapon he takes whenever a hand offers it, new or a rank of it, and after it the relic of its recipe
+   * (bestCard). It is his mind's alone: nothing of the rules moves. The second table of the riders
+   * (bots/held.ts) rides with it, one ride for each weapon that lays a status.
+   */
+  holds?: string | null;
 }
 
 export function makeMind(options: MindOptions): Mind {
@@ -171,6 +180,7 @@ export function makeMind(options: MindOptions): Mind {
     steer: { x: 0, y: 0 },
     round: 1,
     strikeOf: strikes(options.data),
+    holds: options.holds ?? null,
   };
 }
 
@@ -214,8 +224,21 @@ export function scoreCard(card: HandCard, state: State, mind: Mind): number {
   return 0;
 }
 
-/** The place of the best card: the first of the highest score, as the model's `max` takes it. */
+/**
+ * The place of the best card: the first of the highest score, as the model's `max` takes it.
+ * PICK (game-plan/model/balance_model.py l.257, Build.score, knows no rider who wants one weapon): with `holds` on,
+ * the first card of that weapon comes before every score, and after it the first card of the relic of its
+ * recipe, so that the weapon reaches its last rank and its evolved form as soon as the hands allow. To undo:
+ * the switch off, which is how every table but the second rides.
+ */
 export function bestCard(hand: HandOverlay, state: State, mind: Mind): number {
+  if (mind.holds !== null) {
+    const wanted = [mind.holds, mind.recipes[mind.holds]];
+    for (const item of wanted) {
+      const at = item === undefined ? -1 : hand.cards.findIndex((card) => card.item === item);
+      if (at >= 0) return at;
+    }
+  }
   let best = 0;
   let bestScore = -Infinity;
   hand.cards.forEach((card, i) => {
