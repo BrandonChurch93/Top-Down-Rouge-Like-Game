@@ -2,6 +2,37 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 12:08 PM MT: the larger trial's head played; the picture memory stands 24.9 MB under the line there
+
+THE LEAD, 11:58 AM MT: the larger trial runs a second pass (one red file, the riders'); the base of the next
+round is origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e; who holds a hand-in for the round after
+merges it now. I HOLD NONE: PACKS fb984866 is in that head (MEASURED by ancestry) and no code is in hand since;
+no path of tests/doorways, tests/packs, src/app/doorways, src/packs or tools/store-seams.tsv differs between
+fb984866 and the head (MEASURED by diff). So nothing is merged into agent/packs.
+PLAYED on a scratch of the head (0592589f itself, detached, never pushed; node_modules a real folder of its
+own, a copy; the build made there), alone, 12:00:21 to 12:07:40 PM MT: tsc 0; the quick list 19 files, 106
+tests passed, 0 failed; build 0; `npm run seams` 7 commands, 7 passed, 0 failed, 401.4 s (lost-context 48.5 s,
+21 PASS; picture-memory 257.1 s; stand-in 81.0 s, 54 PASS, 0 FAIL, 0 frames of 30 and 34 held the menus'
+pictures and a land's together in the wide window). No whole run made (the lead's is running).
+THE PICTURE MEMORY ON THAT HEAD (row O619), MEASURED:
+- the ledger made there (`node src/app/doorways/picture-memory.mjs`; the file as committed, nothing moved): 255
+  pictures, peak 269.8 MB of 300 MB (the base 151.5 MB, the kept bytes 7.5 MB, LA1 110.8 MB in three sheets:
+  4096 by 3976, 4096 by 2496, 1094 by 1094). On main c4e49921: 240 pictures, 219.1 MB (the base 140.3 MB, LA1
+  71.2 MB in two sheets). So the trial adds 50.7 MB: 39.6 MB to LA1 and 11.2 MB to the base (the pack is the
+  sheets' 11dc7aed, by the file's own last commit).
+- the played page, every menu shown and a ride then begun (tests/doorways/picture-memory-check.mjs, the page's
+  own count): wide 271.5 MB, iPad 275.1 MB, phone upright 243.3 MB, phone sideways 265.5 MB (on main c4e49921,
+  10:31 AM MT: 228.5, 232.5, 200.5, 223.0 MB). All four lines PASS.
+- THE ROOM LEFT: 30.2 MB by the ledger (its check is npm test's), 24.9 MB on the iPad's played line (seam 8's
+  first command). 24.9 MB is one sheet of 4096 by 1593 px, or a square of 2554 px (a sum of mine from the
+  measures). A sheet of 4096 by 2496 px, as the trial's second one, is 39.0 MB: more than the room.
+WHAT FOLLOWS, not mine to rule: the next pack of land 1 (the lead's order of 11:58 AM MT to the sheets'
+builder) turns the ledger's check or the iPad's line red if it adds more than that to LA1 or to the base. The
+two heavy parts are the base (151.5 MB: the kit's pictures, each held from its first showing on and never let
+go, as row O619 says since Dec 3) and LA1 as ONE group for the whole land. Told to the lead and to the sheets'
+builder at this hour. UNKNOWN: what the next pack weighs; a real card; a phone.
+PICKS: 0.
+
 ## Dec 4, 2026, 10:38 AM MT: the gates landed; main c4e49921 merged; the final sha for the larger trial
 
 THE LEAD, 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the larger trial's
