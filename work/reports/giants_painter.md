@@ -1,5 +1,31 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 2'S AND LAND 3'S GIANTS DRAWN BY THE GAME (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:03 PM MT of Dec 4 (2,071 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 12:57 PM MT: "NEXT for you: land 2's game-drawn still"; "la2 goes on the game's list after its game-drawn still is seen by me; la3 after my look at your three key sheets ... and its own game-drawn still"; "you say in one line in which level and at what time of its clock the rules first place him".
+- The lead's mail of 12:48 PM MT: 15e2448636d699803af780151ec609294c93d104 "TAKEN for the round after".
+
+### What was made
+
+- `assets-src/body-la2-giant-briar-thrall/level-proof.py` and `assets-src/body-la3-giant-bog-drowned/level-proof.py`, each with its sheet and `level-measures.json` under `proof/`: the land's three giants, standing and in the tell of their first attack, drawn by their own painters through the scene's sink beside the Giant Boar Raider in the first fight of a ride of LA1.1. No file under src/ or tests/ changed since 15e2448636d699803af780151ec609294c93d104.
+
+### MEASURED
+
+- THE COMMITTED REPLAYS ARE REFUSED ON THIS HEAD (12:45 PM MT): "This replay was made on the data set 95cd29a3...; the data set here is 71663691.... It is refused and not played." (STATED by the lead at 11:58 AM MT: the capture's builder makes them anew.) So the stills play a ride of the bots made on this tree: `node bots/run.mjs --level LA1.1 --seeds 1 --rider none`, 1 of 1 rides reached an end, "equal at 121 of 121 checkpoints and at the end"; the file stays under out/.
+- The stills: wide window 1920x1080, step 18700, tick 18440, 64.92 px a L, packs made of assets-src/ (la2: 348 frames, 42,401,792 bytes of picture memory; la3: 348 frames, 40,501,248 bytes; la1 with every part of this tree: 1,506 frames, 126,422,160 bytes).
+- Land 2: in each of the six cells the still with them and the still without differ by more than 15 of 255 in 8,603, 7,851, 11,073, 10,084, 8,269 and 12,200 px; 0 px differ outside the cells. Land 3: 7,744, 6,866, 10,395, 9,892, 6,354 and 12,004 px; 0 px outside.
+- WHERE THE RULES FIRST PLACE THE HOUNDMASTER, read from the data and not ridden: he is E2 of LA1 (src/data/plan-tables/ENEMIES-behaviours.json, table L686); level 2's slot 1 is E2 (table L678); slot 1 of levels 1 and 2 falls at 90 s of the wave clock (src/data/views.json, eliteTimes, setting elite_times_s). So LA1.2, 1:30 of the wave clock. `node bots/run.mjs --level LA1.2` did not ride ("the cells table has no row for land 1, level 2, rider none"); bots/out/levels.md says LA1.2, seed 0: 5 of 5 elites met.
+- THE EYE on the two sheets: all six of each land stand whole on the floor with their rim, at the Boar's size. The Giant Bog Drowned's tell parts little from its stand at this size (the hook a little higher); the Giant Marsh Leech, lying, reads smaller than the upright giants at the same drawn length.
+
+### NOT DONE
+
+- The floor under them is land 1's: no level of land 2 or 3 is ridden by a ride I can play. Their place is the page's, not the rules'.
+- The Houndmaster's WAITING row stays until the pack of land 1 that holds him lands. The regular Battering Rammer's line waits for the column Heavy. The ring on the Captain's line, O392.
+
 ## Dec 4, 2026, LAND 3'S SHEETS AND CODE, THE LINE THAT WAITS FOR ITS PACK, ON THE TRIAL'S HEAD (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 12:06 PM MT of Dec 4 (2,014 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
