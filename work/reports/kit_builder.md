@@ -4,6 +4,30 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O238 in a run: the numbers and an enemy's health mark, painted beside the stand-in, on main 5c18b0b9 (7:44 to 8:02 PM MT, Dec 3, 2026)
+
+The lead, 7:43 PM MT: t35 is on main at 5c18b0b9, O238 can go on; merge origin/main before the next rev.
+
+- THE MERGE: eaa2fa8a, origin/main 5c18b0b9 into agent/world-kit (`--no-ff`, the trailer; no conflict). MEASURED after it, the kit built anew (185 parts on 174 pictures, 6 by code, 1 lacking; the register byte for byte KIT 14's): tests/world/kit, engine-math, no-clock, the rights and the marks' tool's test 13 files, 149 passed; tsc 0; `npm run marks` PASS, 349 pictures.
+- WHERE O238 STANDS ON MAIN, MEASURED by reading: the shared pack as committed (`public/assets/common/pack.json`) holds the kit's 13 frames (`ui-kit/digit_0` to `digit_9`, `health_track`, `health_fill`, `health_rim`); the door names the two painters once that pack stands (`src/world/index.ts` l.232, `installField`; `src/world/marks/index.ts` l.93: the rows `number` and `health`, the marks' painter's `field.ts`). The pictures are the kit's, the painter is the marks' painter's, the place of a mark is the scene's.
+- WHAT THIS REV ADDS (no take, nothing generated, no code of the game):
+  - `tests/world/kit/field_stills.mjs`: the game's own page stilled twice at a step of a committed replay, once as it stands and once with the shared pack answered without the kit's 13 frames, so that `installField` names nothing and the scene's stand-in digits and bar show. The pattern is the marks' painter's still tool; what is held back is this tool's own. Not a test.
+  - `assets-src/ui-kit/proof_field_run.py`: a sheet a step, a row a window: the painted still whole (brought down), a line round every place where the two stills differ, and each such place cut from both, every pixel 3 times over. The places are found from the two stills, none typed.
+  - Four sheets in `assets-src/ui-kit/proof/`, each `Dusk Knight - kit field in a run, <what>, painted beside the stand-in in the four windows - WxH.webp` (each PNG was over 2 MB): an elite Boar Raider at step 12116 (2846x2580), the Giant Boar Raider at step 19264 (2340x2580), an elite Gargoyle Hound at step 24350 (2884x2580), the Siege-Breaker Ogre at step 38794 (2340x2580).
+- THE RUN: `replays/la1-1-all-seed-0.json` (the committed replay of the all-upgrades rider, its own seed 0; not Seed 20261202: no committed replay has that seed). The steps were found by playing it headless (a probe of mine, not committed): the step at which a body with a health mark takes its largest blow with between a quarter and four fifths of its health left, and six steps on.
+- MEASURED: 32 stills, exit 0, every one "checkpoints met" (42, 65, 82, 127 by step). The painted still of the wide window is byte for byte the marks' tool's `--painted` still (sha256 37ec77090dda at step 12116, c6fc192795b4 at 19264). Pixels of the two stills that differ, wide / iPad / upright / sideways: step 12116: 3,831 / 6,890 / 12,909 / 7,138; step 19264: 4,523 / 8,471 / 15,596 / 4,990; step 24350: 4,567 / 8,114 / 14,491 / 8,612; step 38794: 4,663 / 8,438 / 16,896 / 8,845. In every one the places that differ are the figures and the health marks and nothing else (SEEN on the four sheets: 1 to 3 places a still).
+- SEEN, all four sheets, all four windows: the figure is drawn with the kit's digits (gold with a dark edge, a big hit; lighter, a plain one) and the health mark with the kit's track, fill and rim (gold rim, pointed ends, the red in two bands), over an elite, a giant and the boss, on the painted floor beside painted and stand-in bodies. No stand-in bar and no stroked digit is left in a painted still.
+- WHAT A FRESH EYE WOULD FAULT (none of it the pictures'; each named with whose it is):
+  - the painted figure is smaller than the stand-in's (its em is the type table's size; the stand-in's stroked digit was that tall whole): the marks' painter's PICK, `src/world/marks/field.ts` l.38 to l.44;
+  - a plain figure near its end is faint (the "10" at step 12116, the second "5" at step 24350): the fade is the path's, in both stills;
+  - the sideways phone at step 19264: the figure over the Giant lies under the HUD's boss bar (overlap; the interface lies over the field, in both stills);
+  - the upright phone at step 19264: the Giant stands at the window's right edge, his mark and figure are cut by it (in both stills);
+  - the sheets are WebP of quality 90: the cuts at 3 times are a little softer than the stills.
+- NOT MINE, MEASURED by reading and named: `pipeline/art/PACK.md` l.255 still says `level.enemy.health ... stand-in` (the sheets' painter's file; told by mail); `src/scenes/level/STAND-INS.md` l.13 and l.33 and `standins.ts` l.18 and l.38 still list both (the scene's). UNKNOWN: whether the scene's list through the door drops `level.enemy.health` as it drops `level.number` (PACK.md l.275 says so of the number; I did not measure either).
+- NOT DONE: no still at Seed 20261202 (it wants a recorded ride of that seed; the dev page of the sheets has one, the game's page plays replays). No sheet beside an approved picture: none that I was given shows a figure over the field or a health mark over an enemy (as said under KIT 11).
+- MEASURED on this rev: the quick list with `tests/world/marks/field.test.ts` 14 files, 165 passed; tsc 0; `npm run marks` PASS, 349 pictures, 0 faults. No whole run: no code of the game or of the kit moved; the whole run is for the plate.row rev.
+
+
 ## MEND of 7d73579c: the Defeat working sheets' row says why its two files hold no block (7:16 PM MT, Dec 3, 2026)
 
 The sheets' painter, 7:14 PM MT: on its WORLD 15 with 7d73579c merged, `npm run marks` FAIL, 2 faults, both the two working pictures of the Defeat art under `references/working/`: "a kept original with no block and no line that says why" (the row at ASSETS.md l.307).
