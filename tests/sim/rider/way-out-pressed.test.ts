@@ -8,7 +8,7 @@
 // game-plan/ENEMIES-behaviours.md l.39: "A solid here is a wall, a pillar, a ring wall or a body that
 // blocks". No number of the game is typed: every size is a setting or reckoned from settings, a time is so
 // many steps of the probe, and a depth is a share of his own body.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { hypot } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, hashState, makeFixture, solidCircle, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
@@ -17,6 +17,10 @@ import { rider } from '../../../src/sim/rider/index';
 import { probeBearings, probeStepS, wayOut } from '../../../src/sim/rider/way-out';
 import type { Laid } from '../../../src/sim/rider/way-out';
 import { body } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = settingNumber('rider_body_radius_L');

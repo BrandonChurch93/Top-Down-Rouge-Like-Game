@@ -3,7 +3,7 @@
 // player always sees the stone parapet clearly and never sees empty void beyond the wall"), on the plan's
 // four windows. The windows and their top HUD shares are read from the plan's own table (l.55); every
 // expected number is read from the data or computed from it; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
@@ -13,6 +13,10 @@ import { OPEN_FIELD } from '../../../src/sim/field/solids';
 import { ringFit, rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const OVER = settingNumber('camera_wall_overscan_L');
 const COURT_HALF = settingNumber('courtyard_size_L') / (1 + 1);

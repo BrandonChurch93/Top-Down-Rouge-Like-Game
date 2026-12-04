@@ -3,7 +3,7 @@
 // (a Sand Ridge, game-plan/ENEMIES-behaviours.md l.510, l.562, l.564; the Great Roc's drum,
 // ENEMIES-bosses.md l.444; a lord's wall, ENEMIES-lords.md l.87). No expected number is typed: the sizes
 // are settings and sums of them, the ticks are counted from the clock as it stands.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { RIDER_PASSING, hashState, levelId, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Barrier, BarrierAsk, SolidShape, Vec } from '../../../src/sim/contract/index';
@@ -13,6 +13,10 @@ import { freePlace, wayClear } from '../../../src/sim/field/solids';
 import { body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const R = settingNumber('prop_small_radius_L');

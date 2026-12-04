@@ -9,12 +9,16 @@
 // The boss's own test of the law is tests/sim/boss/ringshown.test.ts; here it is only the camera's read.
 // The windows are the plan's own (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no
 // number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, hashState, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const RING_R = settingNumber('boss_arena_radius_L');
 const WARNING = ticksOf(settingNumber('boss_warning_s'));
