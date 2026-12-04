@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, waveDamageMult } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -28,6 +28,7 @@ import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
+import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
@@ -842,19 +843,31 @@ function leadPoint(state: State): Vec {
  * through it on the tick the wall left the list); the bounds are there on every tick, and a wall's flat face
  * lies on the bound's own line, so the two never disagree. An Open Field has no bounds: nothing is asked.
  * A part is its host's and is left to it.
+ * THE GATE (the lead's order of Dec 4, 2026, 12:18 AM MT, "hold by bounds lets him through a gate";
+ * BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its chase timer ends"): the one body a
+ * gate lets through is not held at the side of the gate it stands in (./plunderer.ts, gatePass), and its
+ * escape ends here, on the tick its middle is past that bound's line (ENEMIES-behaviours.md l.488, "only
+ * crossing an authored gate on a walled field ... finishes the escape"), so that no tick ends with it past
+ * a wall.
  */
-function heldByBounds(state: State): void {
+function heldByBounds(state: State, ctx: Ctx, host: Host): void {
   const b = state.field.bounds;
   if (b === undefined || b === null) return;
   for (const e of state.enemies) {
     if (e.owner !== 'enemies' || e.gone || e.form === 'part') continue;
+    const pass = gatePass(state, ctx, e);
+    if (pass !== null && pass.crossed) {
+      escapes(ctx, e, host);
+      continue;
+    }
+    const open = pass === null ? null : pass.side;
     const r = e.radius;
     let x = e.pos.x;
     let y = e.pos.y;
-    if (b.x0 !== null && x < b.x0 + r) x = b.x0 + r;
-    if (b.x1 !== null && x > b.x1 - r) x = b.x1 - r;
-    if (b.y0 !== null && y < b.y0 + r) y = b.y0 + r;
-    if (b.y1 !== null && y > b.y1 - r) y = b.y1 - r;
+    if (b.x0 !== null && open !== 'x0' && x < b.x0 + r) x = b.x0 + r;
+    if (b.x1 !== null && open !== 'x1' && x > b.x1 - r) x = b.x1 - r;
+    if (b.y0 !== null && open !== 'y0' && y < b.y0 + r) y = b.y0 + r;
+    if (b.y1 !== null && open !== 'y1' && y > b.y1 - r) y = b.y1 - r;
     if (x !== e.pos.x || y !== e.pos.y) e.pos = { x, y };
   }
 }
@@ -864,9 +877,12 @@ function heldByBounds(state: State): void {
  * flyers "glide cleanly over all interior props ...; blocked only by outer map walls on Walled Courtyard and
  * Bridge"): those near the view for a ground body, and of them only the ones the contract's table says stop
  * a flier (the walls' seam, fliersSolids) for a body that flies. Read through solidsOf, never bare.
+ * THE GATE (BALANCE-feel.md l.307; the contract's GATE_PASSER and stopsGround): for the escaping Plunderer
+ * whose clock is over (./plunderer.ts, passesGates), and for no other body, a gate is not among them.
  */
-function solidsFor(state: State, def: BodyDef): readonly Solid[] {
-  return def.flies ? fliersSolids(solidsOf(state)) : solidsOf(state);
+function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Solid[] {
+  if (def.flies) return fliersSolids(solidsOf(state));
+  return passesGates(state, ctx, e) ? solidsOf(state).filter((s) => stopsGround(s, GATE_PASSER)) : solidsOf(state);
 }
 
 /**
@@ -1333,7 +1349,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const dt = 1 / ctx.data.stepHz;
   begin(state, e);
   resume(state, ctx, e);
-  const solids = solidsFor(state, def);
+  const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
     standStill(state, e);
@@ -1487,7 +1503,7 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
     ai.left = [];
   }
   resume(state, ctx, e);
-  const solids = solidsFor(state, def);
+  const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
     standStill(state, e);
@@ -1561,7 +1577,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
     raw: (cls: DamageClass): number => rawOf(state, ctx, cls),
     // The way of a body along a line: stopped where a push along it would be (./clip.ts: a solid of the
     // field for a ground body, the wall of a locked ring), with no slide.
-    way: (e: Enemy, dx: number, dy: number): number => clipShare(state, e, { x: dx, y: dy }, solidsFor(state, defOf(e))),
+    way: (e: Enemy, dx: number, dy: number): number => clipShare(state, e, { x: dx, y: dy }, solidsFor(state, ctx, e, defOf(e))),
     step(e: Enemy, dx: number, dy: number): number {
       const share = host.way(e, dx, dy);
       e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
@@ -1883,7 +1899,7 @@ export const enemies: EnemiesModule = {
       // is put straight out of any it stands in.
       for (const e of mine) {
         const def = bodyDef(ctx.data, e.body, e.form);
-        const solids = solidsFor(state, def);
+        const solids = solidsFor(state, ctx, e, def);
         if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
         plainZeros(e);
         const hand = handOf(e);
@@ -1896,7 +1912,7 @@ export const enemies: EnemiesModule = {
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
-      heldByBounds(state);
+      heldByBounds(state, ctx, host);
       // The warning's clearing, before the shots' ends are noted: what it takes did not end.
       if (fieldClears(state, ctx)) {
         shotsCleared(state);
@@ -1935,7 +1951,11 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.29 removes a body the riding knight left behind; the Hierarch's card
       // names no guard that leaves): a guard that has a post is not left behind, however far past the edge
       // its post lies, and its count does not run. To undo: `postOf(e) !== undefined` here.
-      if (ai.st !== 'move' || postOf(e) !== undefined || pastEdge(state, e.pos, e.radius) <= margin) {
+      // PICK (ENEMIES-behaviours.md l.29 removes "a regular that is not attacking" far past the edge; l.488
+      // has the Plunderer leave a field with walls by a gate alone, "never through a wall or merely out of
+      // view ... no disappearance short of it", and his gate may lie farther off than that margin): a
+      // Plunderer between walls is not taken by the far removal. To undo: `gateRunner(state, e)` here.
+      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }
