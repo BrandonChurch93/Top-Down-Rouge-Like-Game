@@ -2,6 +2,23 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## The gates' main c4e49921 merged: the final of the point 9 rev (Dec 4, 2026)
+
+Written at 10:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No code and no test of mine changed over b5b0b3a8: the merge is 27b7a12bff7042fb15fd2adfe09ecfa1f7a4df45 (parents ec5886e3 and origin/main c4e49921194f085fe13acf34129f40f56903ac34; it merged by itself, 43 paths of main, none of my folders).
+
+MEASURED on 27b7a12b, 10:30 AM to 10:38 AM MT, alone on this machine (nothing beside it but the shell's own wait):
+- `RIDE_FACTS=/tmp/f10.txt npx vitest run tests/sim/weapons`: exit 0, 61 files passed of 61, 1,414 tests passed, 1 skipped, 435.85 s.
+- `npx tsc --noEmit`: exit 0.
+- The 30 lines of the rides' facts, sorted: identical (`diff`) to those of b5b0b3a8's whole run and of the walls' main: no real ride of the weapons' tests moves with the gates or with the mend.
+
+DOES IT MOVE A STORED RIDE: YES, TWO, as on b5b0b3a8. MEASURED on 27b7a12b, 10:38 AM to 10:40 AM MT, alone (`node tools/replay.mjs judged/la1-1-none-seed-20261203-phone-upright.json judged/la1-1-none-seed-20261203-wide.json`, plain, once each): both FAIL at checkpoint 124 of 126 (world tick 37,425: recorded 7ee1961d46fd0d5d, played 69c5742a3504ad48; world tick 37,430: recorded d89b73ba9315469f, played a11d6567cd881c34), the same hashes as on b5b0b3a8. The other seven were not played again on this union (on b5b0b3a8 they were equal). STATED: the lead's count on c4e49921 without my rev is 9 of 9.
+
+NOT RUN on this union: the whole `npm test`, `npm run build`, the nine replays in full (the lead's mail of 10:30 AM asks tsc and the quick list of an owner). The whole run of the code is the one on b5b0b3a8 in the section below, with its one time-limit red.
+
+THE KIT'S ICON TEST in my clone, for the lead's ruling (not mine, nothing of it touched): tests/world/kit/ui_kit.icon.test.ts "the kit ships the web's files byte for byte under icon/", alone on 27b7a12b, 10:40 AM MT: red three times at vitest's own 5,000 ms (5,674 ms, 5,424 ms, and 5,680 ms with dist/ moved out of the clone, so the built dist/ is NOT the cause: my guess in the section below is withdrawn). A `git rev-parse` of a blob takes the same time in my clone and in the scratch tree where the test is green in 1.4 s (0.03 s a call in both). Cause UNKNOWN.
+
+NOT DONE: as the section below, and a whole run on this union.
+
 ## BUILD-53 points 9 and 7 (b), (d); the Burrower's throw; the search for throws; LA6.5 seed 3 without an end (Dec 4, 2026)
 
 Written at 10:18 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved. No PICK new.
