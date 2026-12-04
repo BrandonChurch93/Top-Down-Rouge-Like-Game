@@ -1043,7 +1043,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
     const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
-      // It rides for the gate (l.542) and is through it when its body stands at the wall there.
+      // It rides for the gate (l.542) and is through it when its body stands at the wall there: where a
+      // prop leaves it no room there, at the nearest free place to its gate that it can come to (role.ts,
+      // freeSpot, nearestFree, reachOf; tests/sim/boss/runner-gate-prop.test.ts).
       /**
        * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
        * names no rule of the steering): it rounds the block as every ground body does (ENEMIES-behaviours.md

@@ -99,7 +99,7 @@ function through(f: F, solids: Solid[], what: string): number {
   let ticks = 0;
   while (!own(f).escaped) {
     ticks += 1;
-    if (ticks > most) expect.fail(`${what}: not through its gate in ${most} ticks; it stands at (${f.body.pos.x.toFixed(3)}, ${f.body.pos.y.toFixed(3)}), phase ${own(f).phase}`);
+    if (ticks > most) expect.fail(`${what}: not through its gate in ${most} ticks; it stands at (${f.body.pos.x.toFixed(3)}, ${f.body.pos.y.toFixed(3)}), phase ${own(f).phase}, the turn it keeps ${JSON.stringify(own(f).round)}; the props ${JSON.stringify(solids.map((p) => p.shape))}`);
     tick(f);
     if (!free(f, solids, f.body.pos)) expect.fail(`${what}: tick ${ticks}: the body lies over a prop or through a wall at (${f.body.pos.x}, ${f.body.pos.y})`);
   }
@@ -118,6 +118,43 @@ function nearestByGrid(f: F, solids: Solid[], to: Vec, step: number): number {
     for (let y = ring.y - ring.r; y <= ring.y + ring.r; y += step) {
       const p = { x, y };
       if (far(p, to) < best && free(f, solids, p, 0)) best = far(p, to);
+    }
+  }
+  return best;
+}
+
+/**
+ * The nearest place to a place that a body at `from` can come to, by search (the test's own way, not the
+ * role's): the grid's free places joined to `from`'s by free neighbours. A way narrower than the grid is
+ * not found by it, so what it gives is no nearer than the truth.
+ */
+function nearestReached(f: F, solids: Solid[], from: Vec, to: Vec, step: number): number {
+  const ring = f.fight.ring!;
+  const side = Math.ceil((ring.r + ring.r) / step) + 1;
+  const place = (i: number, j: number): Vec => ({ x: ring.x - ring.r + i * step, y: ring.y - ring.r + j * step });
+  const open = new Uint8Array(side * side);
+  for (let i = 0; i < side; i += 1) for (let j = 0; j < side; j += 1) open[i * side + j] = free(f, solids, place(i, j), 0) ? 1 : 0;
+  // The grid's free places next to where the body stands.
+  const queue: number[] = [];
+  const i0 = Math.floor((from.x - (ring.x - ring.r)) / step);
+  const j0 = Math.floor((from.y - (ring.y - ring.r)) / step);
+  for (const [i, j] of [[i0, j0], [i0 + 1, j0], [i0, j0 + 1], [i0 + 1, j0 + 1]] as [number, number][]) {
+    if (i >= 0 && j >= 0 && i < side && j < side && open[i * side + j] === 1) {
+      open[i * side + j] = 2;
+      queue.push(i * side + j);
+    }
+  }
+  let best = Infinity;
+  while (queue.length > 0) {
+    const k = queue.pop()!;
+    const i = Math.floor(k / side);
+    const j = k - i * side;
+    best = Math.min(best, far(place(i, j), to));
+    for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]] as [number, number][]) {
+      if (a >= 0 && b >= 0 && a < side && b < side && open[a * side + b] === 1) {
+        open[a * side + b] = 2;
+        queue.push(a * side + b);
+      }
     }
   }
   return best;
@@ -153,10 +190,20 @@ describe('the made case: a medium prop stands a lawful way_out_clear_L from the 
       const to = gatePlace(f, gate);
       const found = freeSpot(footingOf(f.state), f.fight.ring!, f.body.radius, to);
       expect(free(f, [prop], found), `(${found.x}, ${found.y})`).toBe(true);
-      const step = f.body.radius / 20;
-      expect(far(found, to)).toBeLessThanOrEqual(nearestByGrid(f, [prop], to, step) + TOUCH);
-      // And no nearer than the grid's nearest, less the grid's own reach: it is a place of the same kind.
-      expect(far(found, to)).toBeGreaterThanOrEqual(nearestByGrid(f, [prop], to, step) - step - step);
+      expect(far(found, to)).toBeLessThanOrEqual(nearestByGrid(f, [prop], to, f.body.radius / 20) + TOUCH);
+      // And no place nearer the gate's than the found one is free: a fine grid of the round about the
+      // gate's place, drawn in by a hair of the found one's distance, holds none.
+      const reach = far(found, to) * (1 - 1 / 100);
+      expect(reach).toBeGreaterThan(0);
+      const step = reach / 60;
+      for (let x = to.x - reach; x <= to.x + reach; x += step) {
+        for (let y = to.y - reach; y <= to.y + reach; y += step) {
+          if (far({ x, y }, to) <= reach) expect(free(f, [prop], { x, y }, 0), `(${x}, ${y})`).toBe(false);
+        }
+      }
+      // It touches the prop and the ring's wall both: where the two leave the body its nearest room.
+      expect(Math.abs(gapOf(f, [prop], found))).toBeLessThanOrEqual(TOUCH);
+      expect(Math.abs(far(found, f.fight.ring!) - (f.fight.ring!.r - f.body.radius))).toBeLessThanOrEqual(TOUCH);
     });
 
     it(`it is through its ${gate} gate within the bound, from the ring's middle and from each side of the prop at the wall, where it stood for ever`, () => {
@@ -208,6 +255,40 @@ describe('the made case: a medium prop stands a lawful way_out_clear_L from the 
     expect(own(f).gate).toEqual(gatePoint(f, 'bottom'));
     through(f, [prop], 'the whole fight');
   });
+});
+
+describe('room that is shut on both sides: a long prop along the ring\'s wall, each end nearer the wall than the body is wide, its middle not', () => {
+  for (const gate of ['bottom', 'top'] as Gate[]) {
+    it(`the ${gate} gate: the room over the prop's middle is free, nearer the gate than any place beside the prop, and no way leads into it; a Runner outside rides for the nearest place it can come to and is through there; one that stands in the room is through in it`, () => {
+      const f = leaving(gate);
+      const ring = f.fight.ring!;
+      const [, prop] = propsAt(f, gate, n(f, 'way_out_clear_L'), 0)[1]!;
+      f.state.field.solids = [prop];
+      const to = gatePlace(f, gate);
+      // The room: the gate's own place is free, and the grid joins it to no place of the ring's middle.
+      const room = freeSpot(footingOf(f.state), ring, f.body.radius, to);
+      expect(free(f, [prop], room)).toBe(true);
+      const middle = { x: ring.x, y: ring.y };
+      const step = f.body.radius / 8;
+      const beside = nearestReached(f, [prop], middle, to, step);
+      expect(beside).toBeGreaterThan(far(room, to) + f.body.radius);
+      // From outside: the place found is one it can come to, no farther than the nearest the grid joins.
+      const found = freeSpot(footingOf(f.state), ring, f.body.radius, to, middle);
+      expect(free(f, [prop], found)).toBe(true);
+      expect(far(found, to)).toBeLessThanOrEqual(beside + TOUCH);
+      expect(far(found, to)).toBeGreaterThan(far(room, to) + f.body.radius);
+      start(f, middle);
+      through(f, [prop], 'from the ring\'s middle');
+      expect(far(f.body.pos, found)).toBeLessThanOrEqual(TOUCH);
+      // From within the room: the room's own place.
+      const within = freeSpot(footingOf(f.state), ring, f.body.radius, to, room);
+      expect(far(within, room)).toBeLessThanOrEqual(TOUCH);
+      const g = leaving(gate);
+      g.state.field.solids = [prop];
+      start(g, room);
+      expect(through(g, [prop], 'from within the room')).toBe(1);
+    });
+  }
 });
 
 /** The props of the sweep: the data's medium round one, and the long one (the largest a field lays) along the wall, across it and aslant. */
@@ -344,6 +425,9 @@ describe('THE SWEEP: a prop at every lawful place about the gate, both gates, ev
                   start(f, from);
                   const what = `${name}, its edge ${roomL} L from the ring's wall, ${alongL} L along it from the gate; a body of ${b.radius} L from (${at.x - ring.x}, ${at.y - ring.y}) off the middle`;
                   longest = Math.max(longest, through(f, [prop], what));
+                  // It is through no farther from its gate than the nearest place it could come to.
+                  const to = inWalls(bounds, f.body.radius, gatePlace(f, gate));
+                  expect(far(f.body.pos, to), what).toBeLessThanOrEqual(nearestReached(f, [prop], from, to, f.body.radius / 4) + TOUCH);
                   cases += 1;
                 }
               }
@@ -356,6 +440,17 @@ describe('THE SWEEP: a prop at every lawful place about the gate, both gates, ev
     }
   }
 });
+
+/** A place drawn inside a map's walls by a body's radius. */
+function inWalls(b: Bounds | null, r: number, at: Vec): Vec {
+  if (b === null) return at;
+  let { x, y } = at;
+  if (b.x0 !== null) x = Math.max(x, b.x0 + r);
+  if (b.x1 !== null) x = Math.min(x, b.x1 - r);
+  if (b.y0 !== null) y = Math.max(y, b.y0 + r);
+  if (b.y1 !== null) y = Math.min(y, b.y1 - r);
+  return { x, y };
+}
 
 /** A solid's farthest reach from its middle. */
 function reachOf(shape: SolidShape): number {
