@@ -1022,4 +1022,6 @@ NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with
 - Red first by tsc: `tests/sim/contract/world-hole.test.ts` (5 tests) gave 7 lines (TS2339, TS2344, TS2741) before the field, 0 after. The test reads the word back as a rectangle and holds it against the rules' `bodyInBox` on 25 places of each of 5 boxes.
 - It rides ONE trial with the scene's fill (model.ts hazard(), and its stand-in's read) and the marks' painter's read.
 
-NOT DONE: nothing here fills or reads either field (the scene's revs, the painters' revs).
+`Game.playback?(on: boolean): void` (`src/contracts/game.ts`, lent by the lead by name for this one rev; R83, the capture's ask, the lead's ruling of 3:35 AM MT): the call the app already has (`src/app/game.ts`, `AppGame.playback`), named by the contract so that the capture asks it by the contract and by no cast. Red first by tsc: `tests/sim/contract/game-playback.test.ts` (2 tests) gave 11 lines before the word, 0 after. The capture's cast stands until its own rev.
+
+NOT DONE: nothing here fills or reads either field of the world's item (the scene's revs, the painters' revs); the capture's rev that drops its cast.
