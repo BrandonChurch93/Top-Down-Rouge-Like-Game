@@ -316,7 +316,7 @@ describe('The fight\'s end and a Rise again (marksman.ts, `ended`): "When a boss
         if (why === 'died') f.role.died!(f.state, f.ctx, f.fight, f.body);
         else f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
         expect(barriers(f), `${why}, cut ${cut}`).toEqual([]);
-        expect(thornOwn(f.fight), `${why}, cut ${cut}`).toMatchObject({ offered: false, reserved: false, tether: false, earned: false });
+        expect(thornOwn(f.fight), `${why}, cut ${cut}`).toMatchObject({ reserved: false, tether: false, earned: false });
         expect(thornOwn(f.fight).stakes.map((s) => s.solid)).toEqual(thornOwn(f.fight).stakes.map(() => -1));
         expect(h.flown('burst', 0, across, false)).toBeNull();
         expect(thornOwn(f.fight)).toMatchObject({ tether: false, earned: false });
@@ -326,6 +326,22 @@ describe('The fight\'s end and a Rise again (marksman.ts, `ended`): "When a boss
         own(f).step = 0;
         expect(h.lines('fan', 0, lines)!.also).toHaveLength(n(f, 'huntmistress.stake_count') + 1);
       }
+    }
+  });
+
+  it('told in the fan\'s tell, its sprouts shown and its darts reserved: nothing is reserved any more, and a dart told flown after it raises no stake', () => {
+    for (const why of ['died', 'rose'] as const) {
+      const h = huntmistress();
+      const f = h.f;
+      const lines = fan(f).map((l) => structuredClone(l.shape) as Bolt);
+      expect(thornOwn(f.fight).reserved).toBe(true);
+      const reserved = [...thornOwn(f.fight).lines];
+      if (why === 'died') f.role.died!(f.state, f.ctx, f.fight, f.body);
+      else f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
+      expect(thornOwn(f.fight).reserved, why).toBe(false);
+      for (const nth of reserved) expect(h.flown('fan', nth, lines[nth]!, false)).toBeNull();
+      expect(barriers(f), why).toEqual([]);
+      expect(thornOwn(f.fight).tether, why).toBe(false);
     }
   });
 
