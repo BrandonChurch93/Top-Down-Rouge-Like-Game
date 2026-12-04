@@ -23,10 +23,10 @@ const mid = (h: string): number => (num(h, 'rangeFrom_L') + num(h, 'range_L')) /
 const graceOf = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
 
 /** A Skirmisher set down on screen in the middle of its card's band: its card's "When" holds from its first tick. */
-function bedWith(): { bed: Bed; e: Enemy } {
+function bedWith(form: 'regular' | 'elite' = 'regular'): { bed: Bed; e: Enemy } {
   const bed = makeBed();
   const rider = bed.state.rider.pos;
-  return { bed, e: bed.put(bodyId(bed.data, LAND, BODY), 'regular', { x: rider.x + mid(BOLT), y: rider.y }) };
+  return { bed, e: bed.put(bodyId(bed.data, LAND, BODY), form, { x: rider.x + mid(BOLT), y: rider.y }) };
 }
 
 /** A hold as the weapons write a Freeze (Enemy.stunUntil): the next `ticks` moves of the enemies find the body held. */
@@ -106,6 +106,54 @@ describe('BUILD-57 10 (c): the arrival grace is a clock of the body and stands i
     expect(bed.state.clock.tick).toBe(e.stunUntil);
     expect(keysOf(e).st).toBe('move');
     expect(e.contact).toBe(true);
+  }, RIDE_LIMIT_MS);
+});
+
+describe('the grace in a hold, two cases more (the lead, Dec 4, 2026, 1:19 PM MT: "one test each"); green as built, no mend under them', () => {
+  it('an elite\'s own card: the elite frozen inside its grace tells later than its twin by the ticks it was held', () => {
+    const a = bedWith('elite');
+    const b = bedWith('elite');
+    const grace = graceOf(a.bed);
+    const before = Math.floor(grace / 2);
+    a.bed.step(before);
+    b.bed.step(before);
+    expect(a.e.form).toBe('elite');
+    expect(a.e.onScreenTick).toBeGreaterThanOrEqual(0);
+    expect(keysOf(a.e).st).toBe('move');
+    const held = grace;
+    freeze(a.bed, a.e, held);
+    const most = (grace + held + grace) * (1 + 1);
+    const twin = toldAt(b.bed, b.e, most);
+    // The twin tells no sooner than its grace ends; what it waits beyond that is its card's own.
+    expect(twin).toBeGreaterThanOrEqual(b.e.onScreenTick + grace);
+    expect(toldAt(a.bed, a.e, most)).toBe(twin + held);
+  }, RIDE_LIMIT_MS);
+
+  it('a stun: two short holds that both end inside the grace add up, and the body tells later by their sum', () => {
+    const a = bedWith();
+    const b = bedWith();
+    const grace = graceOf(a.bed);
+    // A hold of a few ticks: three of them and the steps between are less than the grace.
+    const stun = Math.floor(grace / (1 + 1 + 1 + 1 + 1 + 1));
+    expect(stun).toBeGreaterThan(0);
+    a.bed.step(stun);
+    b.bed.step(stun);
+    let held = 0;
+    for (let i = 0; i < 1 + 1; i++) {
+      freeze(a.bed, a.e, stun);
+      a.bed.step(stun);
+      held += stun;
+      // The thaw: a free tick inside the grace, no card begun.
+      a.bed.step();
+      expect(a.bed.state.clock.tick).toBe(a.e.stunUntil);
+      expect(a.bed.state.clock.tick).toBeLessThan(a.e.onScreenTick + grace);
+      expect(keysOf(a.e).st).toBe('move');
+    }
+    b.bed.step(a.bed.state.clock.tick - b.bed.state.clock.tick);
+    const most = grace + held + grace;
+    const twin = toldAt(b.bed, b.e, most);
+    expect(twin).toBe(b.e.onScreenTick + grace);
+    expect(toldAt(a.bed, a.e, most)).toBe(twin + held);
   }, RIDE_LIMIT_MS);
 });
 
