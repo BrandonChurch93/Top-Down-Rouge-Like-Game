@@ -504,6 +504,27 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
+/** The plan's words of an ordinary body's health class (types.ts, Enemy.hpClass; BALANCE-build.md l.99, l.100: Smite None). */
+const ORDINARY_CLASSES: readonly string[] = ['Fodder', 'Light', 'Medium', 'Heavy'];
+
+/**
+ * Whether a hit flagged Smite takes the bonus on this body (BALANCE-build.md l.89; the table's l.98 to l.106).
+ * The lead's order of Dec 4, 2026, 4:00 PM MT (BUILD-57 4 (e)): "NO SMITE ON THE PLANTED STAFF. A hit flagged
+ * Smite lands plain on it: no bonus, no flag on the hit, nothing shown ... Build it so that a part says for
+ * itself whether it takes Smite, the staff saying no; the boss's parts (standard, slab, clapper) stay as they
+ * are" (l.89: "An ordinary helper does not inherit its caller's class"; the staff is of the Light health
+ * class, ENEMIES-elites.md l.540).
+ * PICK (the order names no word for a part to say it by; the contract is frozen): a part says it by the
+ * contract's own word of its class, Enemy.hpClass. A part whose own class word is an ordinary body's takes
+ * no Smite, as the table's rows l.99 and l.100 give an ordinary body none; a part that says another word or
+ * none (the boss's parts, made with no class word) takes it as before. The staff's word is its builder's to
+ * write (the elites' rev a96fcbb4, `Light` from the tick it is planted). To undo: this function is isBig again.
+ */
+export function smites(e: Enemy): boolean {
+  if (e.form === 'part') return !ORDINARY_CLASSES.includes(e.hpClass);
+  return isBig(e);
+}
+
 /**
  * A kill effect of a hit or a mark of this module, in this tick's fire: the mount's mutations read them. One
  * for a body killed; for a boss or a giant one for each health step (killEffects). `died` is true on the one
@@ -622,7 +643,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   if (!options.plain) {
     crit = f.ctx.stream('crit').next() * PERCENT < f.d.critChancePct;
     if (crit) amount *= num('crit_damage_mult');
-    smote = options.smite === true && isBig(e);
+    smote = options.smite === true && smites(e);
     if (smote) amount *= 1 + num('status_smite_bonus');
   }
   const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
@@ -1094,26 +1115,35 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
  * the class share here; without it this module cannot see a pose and takes the class ceiling.
  * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
+ * It answers whether the body is one this push moves: true when a push of this tick stands on it after the
+ * call (this one, or a longer one of the same tick), false when the rule asks nothing of the body.
  */
-export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
+export function push(f: Fire, e: Enemy, from: Vec, distance: number): boolean {
   // Nor is a part that is a thing pushed (the lead's order of Dec 4, 2026, 12:57 PM MT; BLD l.112, "Push never
   // ... moves a scripted object").
-  if (!alive(e) || hardBody(e) || thing(f.state, e) || distance === 0) return;
+  if (!alive(e) || hardBody(e) || thing(f.state, e) || distance === 0) return false;
   // The call is the contract's (EnemiesModule.pushShare; the lead's ruling of Dec 2, 2026, 8:01 PM MT).
   // Contract 2: the place the push comes from goes with it, for a card that splits the share by side.
   const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
-  if (share <= 0) return;
+  if (share <= 0) return false;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;
   const dy = e.pos.y - from.y;
   const len = hypot(dx, dy);
-  if (len === 0) return;
+  if (len === 0) return false;
   const s = bag(e);
   const asked = { x: (dx / len) * d, y: (dy / len) * d, tick: f.now };
-  // Same tick: the longest request stands (BLD l.112).
-  if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return;
+  // Same tick: the longest request stands (BLD l.112). The body is pushed on this tick either way.
+  if (s.push && s.push.tick === f.now && hypot(s.push.x, s.push.y) >= Math.abs(d)) return true;
   s.push = asked;
+  return true;
+}
+
+/** The push that stands on a body on this tick (SharedStatus.push), or none: for a rule that shows it. */
+export function pushed(f: Pick<Fire, 'now'>, e: Enemy): Vec | undefined {
+  const asked = bag(e).push;
+  return asked && asked.tick === f.now ? { x: asked.x, y: asked.y } : undefined;
 }
 
 /**
