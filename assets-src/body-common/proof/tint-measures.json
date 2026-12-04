@@ -1,5 +1,5 @@
 {
- "tree": "TREE: 3816d9f4ebe4a16eff2a75429b82c40a2b2d2dfb, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: d7274b4e69ed33867603662fdf7629736758428b, no uncommitted file of src/ or assets-src/",
  "seed": 20261202,
  "windows": [
   "wide",
@@ -17,7 +17,8 @@
  "laidAgainstDrawnOf255": 2.0,
  "reduced": {
   "rgb": "#FFFFFF",
-  "alphaPct": 35
+  "alphaShareOfOn": 0.35,
+  "name": "src/world/bodies/plan.ts HIT_LOOK.reducedAlpha"
  },
  "floors": {
   "wide": {
