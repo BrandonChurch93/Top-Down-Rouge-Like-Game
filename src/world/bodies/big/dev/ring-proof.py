@@ -6,8 +6,9 @@ row at 100 percent and then at 400 percent.
   python3 src/world/bodies/big/dev/ring-proof.py [out/work/giants/ring]
 
 Laid by script from the page's own drawings; nothing is generated. Before it writes, the script PROVES the
-stills stand apart: in each strip the cell with the ring differs from the cell without it, the differing pixels
-reach above the top of the body and its rim, and the dying cell differs from both; it stops where they do not.
+stills stand apart: in each strip the cell with the ring lays paint where the cell without it shows the flat
+ground, that paint reaches above the top of the body and its rim, and the dying cell differs from both; it stops
+where they do not.
 The sheet is written, JPEG at quality 92 (a side by side sheet), into the Captain's proof/.
 """
 import json
@@ -19,6 +20,8 @@ from PIL import Image, ImageChops
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', '..'))
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'out/work/giants/ring'
 PAD = 16
+# the script's own: how far a channel stands from the ground's before a pixel counts as paint (of 255)
+CLEAR = 40
 WHAT = 'Work In Progress - Ironclad Captain no veteran then the veteran ring then the ring drawing in as he dies, the wide window above the upright phone, at 100 and 400 percent'
 
 
@@ -33,6 +36,16 @@ def differ(a, b):
     return d.histogram()[255], d.getbbox()
 
 
+def new_on_ground(plain, other, ground):
+    """The pixels that are the flat ground in `plain` and clearly not ground in `other` (a channel differs by more
+    than CLEAR): how many, and their box. A body drawn a part of a pixel aside does not count here."""
+    was = ImageChops.difference(plain, Image.new('RGB', plain.size, ground)).convert('L').point(lambda v: 0 if v else 255)
+    now = ImageChops.difference(other, Image.new('RGB', other.size, ground))
+    clear = Image.merge('RGB', [c.point(lambda v: 255 if v > CLEAR else 0) for c in now.split()]).convert('L').point(lambda v: 255 if v else 0)
+    both = ImageChops.multiply(was, clear)
+    return both.histogram()[255], both.getbbox()
+
+
 def main():
     facts = json.load(open(os.path.join(ROOT, SRC, 'FACTS-ring.json')))
     rows = []
@@ -40,9 +53,9 @@ def main():
         im = Image.open(os.path.join(ROOT, s['file'])).convert('RGB')
         plain, ring, dying = cells(im, s['cells'])
         ground = im.getpixel((0, 0))
-        n, box = differ(plain, ring)
+        n, box = new_on_ground(plain, ring, ground)
         if n == 0:
-            raise SystemExit(f"{s['file']}: the cell with the ring is the cell without it, pixel for pixel")
+            raise SystemExit(f"{s['file']}: the cell with the ring lays no paint where the cell without it shows ground")
         # the ring lies outside the body and its rim: its pixels reach above the highest pixel of the plain cell
         # that is not ground (the rim's top; the shadow lies under the feet and is wider than the ring there)
         body = ImageChops.difference(plain, Image.new('RGB', plain.size, ground)).getbbox()
@@ -52,7 +65,7 @@ def main():
         n3, _ = differ(plain, dying)
         if n2 == 0 or n3 == 0:
             raise SystemExit(f"{s['file']}: the dying cell is one of the others, pixel for pixel")
-        print(f"{s['file']}: ring against none {n} px differ in {box} (the body alone {body}); dying against ring {n2} px, against none {n3} px")
+        print(f"{s['file']}: the ring lays {n} px of paint on what is ground without it, in {box} (the body, its rim and its shadow alone {body}); the dying cell differs from the ring's in {n2} px and from the plain one in {n3} px")
         if s['zoom'] == 1:
             rows.append([im])
         else:
