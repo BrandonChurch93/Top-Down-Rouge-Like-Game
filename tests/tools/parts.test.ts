@@ -5,9 +5,17 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import * as script from '../../pipeline/parts.mjs';
 import { everyStandIn } from '../../src/scenes/level/parts';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 // The script is plain .mjs: its shapes are read here as they come.
 const { KINDS, STATES, REGISTER_FILE, FIRST_RUN_FILE, FIRST_RUN_WAYS, FIRST_RUN_MARKED, STAND_INS_FILE, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;

@@ -9,6 +9,9 @@ import {
 } from '../../../src/sim/contract/index';
 import type { AnyShape, BoxShape, Hazard, HazardShape, HoledShape } from '../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** The rider's hurt circle (the body the hit rule tests), and the width of the one hole of the plan. */
 const HURT = settingNumber('rider_hurt_radius_L');

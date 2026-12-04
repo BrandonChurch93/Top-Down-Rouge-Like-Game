@@ -8,7 +8,11 @@ import { expect, it } from 'vitest';
 import { planTable } from '../../../src/data/index';
 import { ZOOM_NONE, viewOf } from '../../../src/sim/contract/index';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
+import { knightRoom, lockZoom, ringNeed } from './ring';
 import { bedSuite } from './suite';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const PER_CENT = 100;
 /** The two places the table writes a zoom to. */
@@ -28,11 +32,13 @@ const WINDOW = {
   fits: zoomRow[zooms.header.indexOf('Full outer fits?')] === 'Yes',
 };
 
+const VIEW = viewOf(WINDOW.aspect, data, WINDOW.share);
+
 bedSuite({
   name: `a new steer every tick on the window ${device} with its top HUD strip, seed ${BED_SEEDS[0]}`,
   seed: BED_SEEDS[0],
   rider: () => new EveryTickRider(BED_SEEDS[0]),
-  start: { ...start, view: viewOf(WINDOW.aspect, data, WINDOW.share) },
+  start: { ...start, view: VIEW },
   also: (run) => {
     it('the window is the plan\'s: wider than tall, with a strip, a zoom over ZOOM_NONE and a ring that fits', () => {
       expect(WINDOW.aspect).toBeGreaterThan(1);
@@ -47,10 +53,20 @@ bedSuite({
       expect(run().facts.ring.watched).toBeGreaterThan(0);
     });
 
-    it('from the ease\'s end to the fight\'s end the zoom is the table\'s', () => {
+    // The plan's table is held over the ring alone, with the setting or without it: the zoom the ring seen
+    // needs in this window is the table's. The ride's zoom is the lock's (kit/addenda/018-the-knights-room-
+    // above-a-ring.md, rules 1 and 2; the lead's ruling of Dec 4, 2026, 2:14 AM MT): the table's where the
+    // data makes no room for the knight, and the least that holds the ring and his room where it does.
+    it('the zoom the ring needs is the table\'s; from the ease\'s end to the fight\'s end the zoom is the lock\'s, the table\'s where the data makes no room above the ring', () => {
       const ring = run().facts.ring;
-      expect(ring.zoomLeast).toBeCloseTo(WINDOW.zoom, PLACES);
-      expect(ring.zoomMost).toBeCloseTo(WINDOW.zoom, PLACES);
+      const need = ringNeed(VIEW, ring.ringR);
+      const lock = lockZoom(data, VIEW, ring.ringR);
+      console.log(`  the zoom the ring of ${ring.ringR} L needs here: ${need} (the table's ${WINDOW.zoom}); with the knight's room of ${knightRoom(data)} L the lock's: ${lock}`);
+      expect(need).toBeCloseTo(WINDOW.zoom, PLACES);
+      if (knightRoom(data) === 0) expect(lock).toBe(need);
+      expect(lock).toBeGreaterThanOrEqual(need);
+      expect(ring.zoomLeast).toBeCloseTo(lock, PLACES);
+      expect(ring.zoomMost).toBeCloseTo(lock, PLACES);
     });
 
     it('from the ease\'s end to the fight\'s end the whole outer ring lies inside the HUD-clear rectangle', () => {

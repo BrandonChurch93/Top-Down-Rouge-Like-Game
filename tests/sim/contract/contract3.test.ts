@@ -12,6 +12,9 @@ import type {
   AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, Enemy, EnemyForm, EnemyHit, LaidShape, RiderModule, SimEvent, Solid, State, WayOut,
   WayOutOutcome, WeaponShape,
 } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const SMALL = settingNumber('prop_small_radius_L');
 const GAP = settingNumber('prop_min_gap_L');

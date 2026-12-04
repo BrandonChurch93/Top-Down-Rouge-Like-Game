@@ -5,6 +5,9 @@
 import { AwayRider, BED_SEEDS } from './bed';
 import { giantFight } from './fight';
 import { bedSuite } from './suite';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 bedSuite({ name: `a rider who keeps as far from a boss as its ring lets him, seed ${BED_SEEDS[1]}`, seed: BED_SEEDS[1], rider: () => new AwayRider(BED_SEEDS[1], 'far'), also: (run) => giantFight(run, true) });
 bedSuite({ name: `a rider who steers straight away from a boss, seed ${BED_SEEDS[1]}`, seed: BED_SEEDS[1], rider: () => new AwayRider(BED_SEEDS[1], 'straight'), also: (run) => giantFight(run, false) });
