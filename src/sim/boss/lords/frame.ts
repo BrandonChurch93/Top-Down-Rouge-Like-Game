@@ -127,8 +127,9 @@ export type LordOwn = {
   shielded: boolean;
   /** The weapon of the blow that locked victory. */
   killer: string | null;
-  /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
+  /** The neutral marks that stand, each a hazard with the effect `none` named by its id (neutralMark, O126). */
   marks: LordMark[];
+  /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
   props: LordProp[];
   owed: LordOwed[];
   /**
@@ -316,6 +317,70 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
   });
   c.own.hazards.push(h.id);
   return h;
+}
+
+/**
+ * The class a hazard that hurts nobody carries: "`class` is still written (the type asks one) and says
+ * nothing on such a hazard" (types.ts, Hazard.effect). The least word of the type, as the enemies' neutral
+ * cues carry it (src/sim/enemies/reads.ts, NEUTRAL_CLASS); no reader of a hazard with an effect reads it.
+ */
+const NO_CLASS: DamageClass = 'Graze';
+
+/**
+ * Lay a neutral mark of the card under way (O126): a helper's entry circle, "non-damaging" (l.41), a
+ * "broken neutral entry cue" (FX6, l.32). It is the contract's hazard that hurts nobody (CONTRACT 3, H4:
+ * `effect: 'none'`, "a mark on the ground only (a spawn circle, an entry circle ...)") under the neutral
+ * mark `spot` ("a neutral broken circle where a body will stand", R71), told from this tick (H6). It is
+ * no danger mark: it stands in `LordOwn.marks` by its id and never in `LordOwn.hazards`, so the way-out
+ * check, the one-hit cap and the beats (beats.ts) never read it. `own.effect` says the same in the bag, as
+ * the enemies' cues do, for a reader of the older stand-in. The card makes it live (`liveNeutral`) and ends
+ * it (`endNeutral`); a gate, the death and a Rise again end it with every other mark.
+ */
+export function neutralMark(c: CardCtx, card: LordCard, at: Vec, r: number, strikeAt: Tick, strikeTicks: number): Hazard {
+  const tick = c.state.clock.tick;
+  const shape = { kind: 'circle' as const, x: at.x, y: at.y, r };
+  const h = addHazard(c.state, {
+    ownerId: c.body.id,
+    owner: 'boss',
+    attack: card.name,
+    card: card.code,
+    class: NO_CLASS,
+    phase: 'tell',
+    shape,
+    liveAt: strikeAt,
+    endAt: strikeAt + strikeTicks,
+    once: false,
+    raw: 0,
+    effect: 'none',
+    tellAt: tick,
+    mark: { kind: 'spot', shape: { ...shape }, from: tick },
+    own: { card: card.code, effect: 'none' },
+  });
+  c.own.marks.push({ id: h.id, card: card.code, kind: 'entry', x: at.x, y: at.y, r, from: tick, until: strikeAt + strikeTicks });
+  return h;
+}
+
+/** The neutral marks of a card stand live: the strike they were told for has begun (the helpers step out in them). */
+export function liveNeutral(c: CardCtx, code: string): void {
+  for (const m of c.own.marks) {
+    if (m.card !== code) continue;
+    const h = c.state.hazards.find((x) => x.id === m.id);
+    if (h && h.phase === 'tell') h.phase = 'live';
+  }
+}
+
+/** The neutral marks of a card are ended, or with no code every neutral mark of his. */
+export function endNeutral(c: CardCtx, code?: string): void {
+  const keep: LordMark[] = [];
+  for (const m of c.own.marks) {
+    if (code !== undefined && m.card !== code) {
+      keep.push(m);
+      continue;
+    }
+    const h = c.state.hazards.find((x) => x.id === m.id);
+    if (h) h.phase = 'spent';
+  }
+  c.own.marks = keep;
 }
 
 /**
@@ -1029,7 +1094,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   // the locked rider has one placement; the mirror and the rotation are a card's own to try in its tell.
   if (!answerable(c, card)) {
     endHazards(c);
-    own.marks = [];
+    endNeutral(c);
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (heldMarks(c).length > 0) {
       // "If no safe layout exists, wait for the old area to expire, then try the plain fallback once" (l.33).
@@ -1335,7 +1400,7 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   for (const h of state.hazards) if (h.owner === 'boss' || own.helpers.some((x) => x.id === h.ownerId)) h.phase = 'spent';
   removeHelpers(c, helpersSay);
   own.held = [];
-  own.marks = [];
+  endNeutral(c);
   sinkProps(c, () => true);
   own.mem = {};
   own.card = '';
@@ -1646,7 +1711,7 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   closeWindow(c);
   own.held = [];
-  own.marks = [];
+  endNeutral(c);
   sinkProps(c, () => true);
   own.mem = {};
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.

@@ -4,7 +4,7 @@
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
 import { attackCard } from '../../../data/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
-import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, runs, spend } from './frame';
+import { callHelpers, endNeutral, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, liveNeutral, neutralMark, runs, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { PLACE, hasField, measure, measureCount, named, words } from './numbers';
@@ -268,8 +268,9 @@ export function legalEntry(c: CardCtx, ref: Vec, r: number, taken: Vec[]): Vec |
 }
 
 /**
- * A call of helpers (V6, W4): neutral entry marks through the tell, the helpers stepping out in the strike, no
- * damage. `refs` gives the card's entry points in their order, at the lock.
+ * A call of helpers (V6, W4, G4): neutral entry marks through the tell, the helpers stepping out in the strike,
+ * no damage. `refs` gives the card's entry points in their order, at the lock. Each mark is a hazard that hurts
+ * nobody (frame.ts, neutralMark; O126).
  */
 export function callCard(code: string, heading: string, refs: (c: CardCtx, r: number) => Vec[]): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
@@ -292,7 +293,7 @@ export function callCard(code: string, heading: string, refs: (c: CardCtx, r: nu
         const at = legalEntry(c, ref, r, taken);
         if (!at) continue;
         taken.push(at);
-        c.own.marks.push({ card: code, kind: 'entry', x: at.x, y: at.y, r, from: c.state.clock.tick, until: strikeAt + of });
+        neutralMark(c, this, at, r, strikeAt, of);
       }
       return of;
     },
@@ -301,10 +302,11 @@ export function callCard(code: string, heading: string, refs: (c: CardCtx, r: nu
       // hit during it"): the bodies stand at the strike's first tick, so that the whole step out is the
       // entry; a helper's life is counted from that tick.
       if (t !== 0) return;
+      liveNeutral(c, code);
       callHelpers(c, c.own.marks.filter((m) => m.card === code).map((m) => ({ x: m.x, y: m.y })));
     },
     after(c) {
-      c.own.marks = c.own.marks.filter((m) => m.card !== code);
+      endNeutral(c, code);
     },
   };
 }
