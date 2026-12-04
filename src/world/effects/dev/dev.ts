@@ -24,8 +24,12 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
-import { GROUND_SHAPE_LOOKS, ITEM_KINDS, shapeCases } from '../../../scenes/level/kinds';
+import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
+import { isGround, isShot } from '../../../scenes/level/footprint';
+import { inMark } from '../../../scenes/level/in-mark';
+import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
+import { GROUND_LAYER } from '../../../scenes/level/view';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -127,9 +131,27 @@ let held: number[] = [];
  */
 let stood: { tick: number; shapes: unknown[] } | null = null;
 
+/** A hazard of the state as this page copies one: the keys it reads and moves; every other key goes with it untouched. */
+type MarkCopy = { id: number; phase: string; liveAt: number; endAt: number; tellAt?: number; clip?: string; mark?: { kind: string; from: number }; attack: string; class: string; shape: Record<string, number | string> };
+/**
+ * The last danger mark of each shape the ride's own enemies laid on the ground (no shot, no mark that hurts
+ * nobody), with the tick it was first seen at: what `markHere` copies. Read in `rideToTick`, nothing written back.
+ */
+const lastMark = new Map<string, { hazard: MarkCopy; seen: number }>();
+const markSeen = new Map<number, number>();
+/**
+ * `markHere`: a stand-in danger mark shown to the scene's draw on this tick alone, in a copy of the state
+ * (BUILD-44 10: whether a mark reads through the Censer's smoke). `on`: shown or not, so that one tick gives
+ * the still with the mark and the still without it.
+ */
+let marked: { tick: number; hazard: MarkCopy; on: boolean } | null = null;
+/** `groundShownAs`: the strength the page shows the ground looks' one layer at in place of the scene's own (view.ts, GROUND_LAYER); null: the scene's own. */
+let groundAs: number | null = null;
+
 function shownState(): State {
   const real = need().state;
-  const st = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
+  const st0 = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
+  const st = marked && marked.on && marked.tick === real.clock.tick ? ({ ...st0, hazards: [...st0.hazards, marked.hazard] } as unknown as State) : st0;
   if (!held.length && !striking && !bare) return st;
   const now = st.clock.tick;
   const at = st.rider.pos;
@@ -334,6 +356,12 @@ const effectsDev = {
         else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'riderHealed' || e.type === 'levelEarned' || e.type === 'revived') seen.push({ type: e.type === 'riderHealed' ? 'heal' : e.type === 'levelEarned' ? 'level' : 'revive', tick: e.tick, x: sim.state.rider.pos.x, y: sim.state.rider.pos.y, guarded: false });
       }
+      // the ride's own danger marks on the ground, the last of each shape (for `markHere`)
+      for (const h of sim.state.hazards) {
+        if (!markSeen.has(h.id)) markSeen.set(h.id, sim.state.clock.tick);
+        if (h.phase === 'spent' || h.effect !== undefined || isShot(h) || isNeutralHazard(h) || !isGround(h, sim.state.clock.tick)) continue;
+        lastMark.set(h.shape.kind, { hazard: JSON.parse(JSON.stringify(h)) as MarkCopy, seen: markSeen.get(h.id)! });
+      }
       for (const sh of sim.state.shapes ?? []) {
         if (begunIds.has(sh.id)) continue;
         begunIds.add(sh.id);
@@ -353,6 +381,95 @@ const effectsDev = {
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+  },
+  /** The shapes of the danger marks the ride's own enemies have laid so far, each with the attack of the last one and its ticks: what `markHere` can copy. */
+  marksSeen(): { kind: string; attack: string; class: string; tellTicks: number; liveTicks: number; seen: number; shape: Record<string, number | string> }[] {
+    return [...lastMark.entries()].map(([kind, m]) => ({ kind, attack: m.hazard.attack, class: m.hazard.class, tellTicks: m.hazard.liveAt - (m.hazard.tellAt ?? m.seen), liveTicks: m.hazard.endAt - m.hazard.liveAt, seen: m.seen, shape: m.hazard.shape }));
+  },
+  /**
+   * A STAND-IN danger mark for a still alone (BUILD-44 10): a copy of the last danger mark of the shape `kind`
+   * that the ride's own enemies laid (its attack, its class, its size and its ticks, as the rules wrote them),
+   * shown to the scene's draw on this tick, its middle `dxL`, `dyL` from the knight's place (a sector: its point
+   * `dxL` back from the knight along the sector's own way and `dyL` across it), `share` of its
+   * tell spent (the tick its tell began is written into the copy, Hazard.tellAt), or live where `live` is
+   * true. The copy carries no walls' clip (the page lays it on open floor). Nothing of the rules' state is
+   * touched; `markShown(false)` takes it out of the picture again. Not of a ride: said in the still's facts.
+   */
+  markHere(kind: string, dxL: number, dyL: number, share: number, live = false): { kind: string; attack: string; class: string; copiedFromTick: number; tellTicks: number; liveTicks: number; phase: string; tellAt: number; liveAt: number; endAt: number; shape: Record<string, number | string>; px: [number, number]; rPx: number } {
+    const st = need().state;
+    const src = lastMark.get(kind);
+    if (!src) throw new Error(`The ride's enemies have laid no danger mark of the shape "${kind}" so far (seen: ${[...lastMark.keys()].join(', ') || 'none'})`);
+    const now = st.clock.tick;
+    const began = src.hazard.tellAt ?? src.seen;
+    const tellTicks = src.hazard.liveAt - began, liveTicks = src.hazard.endAt - src.hazard.liveAt;
+    const tellAt = live ? now - tellTicks - Math.round(share * liveTicks) : now - Math.round(share * tellTicks);
+    const by = tellAt - began;
+    const sh = { ...src.hazard.shape };
+    // a sector: `dxL` back from the knight along the sector's own way and `dyL` across it, so that the knight stands inside it whatever way the copied one looked
+    const way = typeof sh['dir'] === 'number' ? (sh['dir'] as number) : null;
+    const to = way === null ? { x: st.rider.pos.x + dxL, y: st.rider.pos.y + dyL } : { x: st.rider.pos.x - dxL * Math.cos(way) - dyL * Math.sin(way), y: st.rider.pos.y - dxL * Math.sin(way) + dyL * Math.cos(way) };
+    if (typeof sh['x0'] === 'number') {
+      const mx = ((sh['x0'] as number) + (sh['x1'] as number)) / 2, my = ((sh['y0'] as number) + (sh['y1'] as number)) / 2;
+      for (const key of ['x0', 'x1']) sh[key] = (sh[key] as number) - mx + to.x;
+      for (const key of ['y0', 'y1']) sh[key] = (sh[key] as number) - my + to.y;
+    } else { sh['x'] = to.x; sh['y'] = to.y; }
+    const hazard: MarkCopy = { ...src.hazard, id: Number.MAX_SAFE_INTEGER - 77, phase: live ? 'live' : 'tell', tellAt, liveAt: src.hazard.liveAt + by, endAt: src.hazard.endAt + by, shape: sh };
+    delete hazard.clip;
+    if (hazard.mark) hazard.mark = { ...hazard.mark, from: hazard.mark.from + by };
+    marked = { tick: now, hazard, on: true };
+    const v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const r = (sh['r'] ?? sh['rOuter'] ?? 0) as number;
+    return { kind, attack: hazard.attack, class: hazard.class, copiedFromTick: src.seen, tellTicks, liveTicks, phase: hazard.phase, tellAt, liveAt: hazard.liveAt, endAt: hazard.endAt, shape: sh, px: [Math.round((width / 2 + (to.x - v.x) * k) * 100) / 100, Math.round((height / 2 + (to.y - v.y) * k) * 100) / 100], rPx: Math.round(r * k * 100) / 100 };
+  },
+  /** A number of the game by its name, as src/data gives it: for the facts of a still. */
+  number(name: string): number { return settingNumber(name as SettingName); },
+  /**
+   * THE SCENE'S OWN ANSWER, for every pixel of the picture last shown, to "does this place lie inside a drawn
+   * enemy danger mark, or near a drawn enemy missile" (src/scenes/level/in-mark.ts, inMark, on the model's own
+   * list: what `sink.inMark` tells a painter; BALANCE-weapons.md l.1208 to l.1210): a PNG, white where yes.
+   * `share`: the share of the tick the picture was shown at (the view is the state's at 1, as `show(1)` draws it).
+   */
+  inMarkMask(): string {
+    const st = shownState(), v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
+    const marks = list.filter((it) => it.kind === 'hazard' || it.kind === 'shot');
+    const pad = document.createElement('canvas');
+    pad.width = canvas.width; pad.height = canvas.height;
+    const g = pad.getContext('2d')!;
+    const data = g.createImageData(pad.width, pad.height);
+    const sx = width / pad.width, sy = height / pad.height;
+    for (let py = 0; py < pad.height; py++) {
+      const y = v.y + ((py + 0.5) * sy - height / 2) / k;
+      for (let px = 0; px < pad.width; px++) {
+        const o = (py * pad.width + px) * 4;
+        const yes = marks.length > 0 && inMark(marks, v.x + ((px + 0.5) * sx - width / 2) / k, y);
+        data.data[o] = data.data[o + 1] = data.data[o + 2] = yes ? 255 : 0;
+        data.data[o + 3] = 255;
+      }
+    }
+    g.putImageData(data, 0, 0);
+    return pad.toDataURL('image/png');
+  },
+  /** The stand-in mark of `markHere` shown or not, on its own tick. */
+  markShown(on: boolean): boolean { if (marked) marked.on = on; return marked !== null && marked.on; },
+  /**
+   * The strength the ground looks' one layer is SHOWN at by this page, in place of the scene's own (view.ts,
+   * GROUND_LAYER; kinds.ts, groundShownAt): `share` brought down to a whole step of a screen's channel, as the
+   * scene brings its own down. Each part inside the layer keeps its own share of the cap, as the scene lays
+   * it. null: the scene's own again. For a sheet alone (BUILD-44 10): nothing of it is in the game.
+   */
+  groundShownAs(share: number | null): number | null { groundAs = share; return groundAs; },
+  /** The strength each ground looks' layer of the picture last shown is shown at, read back from the drawn tree. */
+  groundShown(): number[] {
+    const out: number[] = [];
+    const walk = (c: Container): void => {
+      if (c.label === GROUND_LAYER && c.visible) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') out.push(f.alpha);
+      for (const child of c.children) walk(child as Container);
+    };
+    walk(top);
+    return out;
   },
   /**
    * The steel line's pulse, for a still alone. No ride of the page's rider reaches the stage that lays it
@@ -834,6 +951,13 @@ const effectsDev = {
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; left: string[]; unpainted: Record<string, number>; painted: Record<string, number> } {
     scene.setDiagnostic('none');
     scene.draw(shownState(), alpha);
+    // `groundShownAs`: the ground looks' layer shown at the page's strength, or at the scene's own again
+    const shownAt = groundAs === null ? groundShownAt() : Math.floor(groundAs * CHANNEL_WHOLE) / CHANNEL_WHOLE;
+    const lay = (c: Container): void => {
+      if (c.label === GROUND_LAYER) for (const f of (c.filters ?? []) as unknown as { alpha?: number }[]) if (typeof f.alpha === 'number') f.alpha = shownAt;
+      for (const child of c.children) lay(child as Container);
+    };
+    lay(top);
     stage.renderer.render(top);
     finish(stage);
     // The scene's own list of the stand-ins it can still lay (table.ts, standInIdsLeft), by id; and, of the

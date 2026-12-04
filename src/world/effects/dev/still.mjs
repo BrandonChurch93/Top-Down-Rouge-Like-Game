@@ -20,6 +20,8 @@
 //                        the game does there (the field of view is a rule: another window, another run), so a tick
 //                        is found for each window. A named window: one run in every window asked, drawn larger or
 //                        smaller than the game draws it there (the scene fills the canvas with the rules' view)
+//   --times 1.2055       the window drawn that many times its size, at the nearest size of exactly its own shape: a ride
+//                        of one window seen at another window's pixels a length unit (the sizes are said in the facts)
 //   --clip 5             also the frames of that many seconds at the wide window from the tick (out/work/effects/clip/)
 //   --out out/work/x     another folder under out/
 // The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
@@ -84,7 +86,13 @@ const facts = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 async function open(name) {
-  const { width, height } = cfg.windows[name];
+  // --times r: the window drawn r times its size, at the nearest size of exactly its own shape (so a replay made in
+  // it is still ridden as recorded): a ride of the wide window seen at another window's pixels a length unit
+  const own = cfg.windows[name];
+  const part = (x, y) => (y === 0 ? x : part(y, x % y));
+  const unit = part(own.width, own.height);
+  const steps = typeof a.times === 'string' ? Math.max(1, Math.round(unit * Number(a.times))) : unit;
+  const width = (own.width / unit) * steps, height = (own.height / unit) * steps;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const outside = [], errors = [];
@@ -509,6 +517,39 @@ try {
         facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, mode: 'the control: the stamps of the trail whole', want, weave: weaveAt, trail: shot.read, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  the trail read: ${JSON.stringify(shot.read)}`);
       }
+      // --marks: says the shapes of the danger marks the ride's own enemies have laid up to the tick (dev.ts, marksSeen): what --mark can copy
+      if (a.marks) console.log(`effects still: ${name}: danger marks of the ride up to tick ${got.tick}: ${JSON.stringify(await w.page.evaluate(() => window.effectsDev.marksSeen()))}`);
+      // --mark circle,1.2,0.3,0.5[,live]: THE SHEET OF BUILD-44 (10), nothing of it in the game: a stand-in danger mark (dev.ts, markHere: a copy of the last
+      // danger mark of that shape of the ride's own enemies, its middle so many L from the knight, that share of its tell spent) under the knight's ground looks,
+      // the ground looks' layer shown at the scene's own strength and at each of --caps 0.45,0.55,0.65 (dev.ts, groundShownAs), and at each of them times
+      // `effect_in_mark_alpha` (the strength BALANCE-weapons.md l.1210 names inside a mark; the sheet's script cuts that still in along the mark's rim), each
+      // with the mark and without it, and with no ground look at all. Every still at the END of the tick (share 1), where the picture stands on the state's own places.
+      if (typeof a.mark === 'string') {
+        const [kind, dx, dy, share, live] = a.mark.split(',');
+        const [built, inMark] = await w.page.evaluate(() => [window.effectsDev.number('weapon_ground_alpha_max'), window.effectsDev.number('effect_in_mark_alpha')]);
+        const caps = [built, ...(typeof a.caps === 'string' ? a.caps.split(',').map(Number) : [])];
+        const laid = await w.page.evaluate(([k, x, y, sh, l]) => window.effectsDev.markHere(k, x, y, sh, l), [kind, Number(dx), Number(dy), Number(share ?? 0.5), live === 'live']);
+        const by = 'the dev page: a stand-in mark in a copy of the state and the ground looks\' layer shown at another strength than the scene\'s; not of a ride, nothing of it in the game';
+        const rows = [{ key: 'none', shown: 0, cap: 0, inMark: false }];
+        for (const cap of caps) { rows.push({ key: `cap${Math.round(cap * 100)}`, shown: cap, cap, inMark: false }); rows.push({ key: `cap${Math.round(cap * 100)}x`, shown: cap * inMark, cap, inMark: true }); }
+        for (const row of rows) {
+          for (const on of [true, false]) {
+            const shot = await w.page.evaluate(([shown, mark, sum]) => {
+              window.effectsDev.markShown(mark); window.effectsDev.groundShownAs(shown);
+              const ground = sum ? window.effectsDev.groundSum([], 1) : null;
+              const url = window.effectsDev.png(1);
+              return { url, ground, mask: shown === 0 ? window.effectsDev.inMarkMask() : null, shownAt: window.effectsDev.groundShown(), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() };
+            }, [row.shown, on, !on && row.shown > 0]);
+            const file = `${OUT}/mark-${name}-t${tick}-${row.key}-${on ? 'mark' : 'bare'}.png`;
+            // the scene's own answer for every pixel of this picture (dev.ts, inMarkMask): where a painter is told it lies inside a danger mark
+            const maskFile = shot.mask ? `${OUT}/mark-${name}-t${tick}-inmark-${on ? 'mark' : 'bare'}.png` : null;
+            if (maskFile) facts.push({ file: maskFile, window: name, tick: got.tick, mode: 'the scene\'s own inMark for every pixel of the still (src/scenes/level/in-mark.ts), white where yes', withTheStandInMark: on, sha256: save(maskFile, shot.mask) });
+            facts.push({ file, window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, tick: got.tick, pxPerL: got.pxPerL, share: 1, mode: by, capAsked: row.cap, insideAMark: row.inMark, shownAsked: row.shown, shownAt: shot.shownAt, mark: on ? laid : null, ...(shot.ground ? { ground: shot.ground } : {}), knight: shot.knight, shapes: shot.shapes, builtCap: built, effectInMarkAlpha: inMark, sha256: save(file, shot.url) });
+            console.log(`effects still: ${file}  shown at ${JSON.stringify(shot.shownAt)}${shot.ground ? `, on the bare floor ${shot.ground.mean.toFixed(3)} (${shot.ground.over} px over the built cap)` : ''}`);
+          }
+        }
+        await w.page.evaluate(() => { window.effectsDev.markShown(false); window.effectsDev.groundShownAs(null); });
+      }
       // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
       for (const t of more) {
         // --pulse 14880: at that tick the page shows the scene the steel line's pulse (dev.ts, pulseHere): said in the still's facts
@@ -524,6 +565,7 @@ try {
         // --sum mutation_blight (or --sum true): with each later still the MEASURE of what the ground looks, and the looks named with them, lay together on the bare floor at that tick (dev.ts, groundSum), drawn at the still's own share of the tick: said in the still's facts (`ground`)
         const sumLooks = typeof a.sum === 'string' && a.sum !== 'true' ? a.sum.split(',') : [];
         const shot = await w.page.evaluate(([sum, looks]) => { const share = window.effectsDev.standsNow() ? 1 : 0; const counts = window.effectsDev.show(share); const out = { url: window.effectsDev.png(share), share, counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; return sum ? { ...out, ground: { ...window.effectsDev.groundSum(looks, share), with: looks } } : out; }, [a.sum !== undefined && a.sum !== false && a.sum !== 'false', sumLooks]);
+        if (a.marks) console.log(`effects still: ${name}: danger marks of the ride up to tick ${on.tick}: ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.marksSeen())).map((m) => `${m.kind} ${m.attack} seen ${m.seen}`))}; carried ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.shapes())).build.map((b) => `${b.weapon} ${b.rank}`))}`);
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
         facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
