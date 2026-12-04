@@ -1,8 +1,9 @@
 // The props of a lord's fight, for the picture (the lead's order of Dec 3, 2026, 4:05 PM MT, BUILD-32B:
 // "Draw the props of lordView in your next rev"). A lord's cards stand things in the ring for a while that
 // are no hazard and that the contract does not carry: they live in the fight's bag, and the lords give a
-// reader outside them one way in, `lordView` (src/sim/boss/lords/seam.ts, "What a reader outside the lords
-// may know of a lord's fight today"). The scene reads that view and never the bag.
+// reader outside them one way in to the props, `lordProps(fight)` (src/sim/boss/lords/seam.ts: the fight's own
+// list as it stands at the call, with nothing built; the mapper's O773, the scene's need of BUILD-32B answered
+// by the lords' LORD 23). The scene reads that list and never the bag, asks again each picture and keeps none.
 //
 // The four kinds the lords stand today, and what the scene does with each (model.ts, lordProps):
 //  - 'seam' (the Sand Pharaoh's D3 Beneath the Crown; game-plan/ENEMIES-lords.md l.320, "a thin neutral
@@ -13,9 +14,8 @@
 //    solid already; nothing more is laid for it here.
 //  - 'copy' (the Queen's false figures): the contract carries them as BossFight.figures (B14), a body's
 //    picture and no mark; nothing is laid for it here. NOT DONE: the figures are not drawn by the scene.
-import { buildData } from '../../sim/contract/index';
-import type { BossFight, Enemy, SimData } from '../../sim/contract/index';
-import { lordView } from '../../sim/boss/lords/index';
+import type { BossFight } from '../../sim/contract/index';
+import { lordProps as propsOfTheLords } from '../../sim/boss/lords/index';
 import type { LordProp } from '../../sim/boss/lords/index';
 import { LORD_ROLE } from './kinds';
 
@@ -25,19 +25,14 @@ export const PROP_SEAM = 'seam';
 export const PROP_COPY = 'copy';
 
 const NONE: readonly LordProp[] = [];
-/**
- * The data `lordView` asks for (it reads a lord's phases for the bar's notches, which the scene does not
- * use). A NEED of the lords' seam: a reader of the props that takes the fight alone; until then the data is
- * built here once, at the first lord's fight (it is a table of the readers of src/data, and holds no state).
- */
-let data: SimData | null = null;
 
-/** The props standing in a lord's fight now, as the lords' view gives them; none for any other fight. */
-export function lordProps(fight: BossFight | null, body: Enemy | undefined): readonly LordProp[] {
+/**
+ * The props standing in a lord's fight now, the lords' own list (nothing is built here: no view, no data, no
+ * array); none for any other fight, and none once the fight is over (the scene lays nothing of a dead fight).
+ */
+export function lordProps(fight: BossFight | null): readonly LordProp[] {
   if (!fight || fight.role !== LORD_ROLE || fight.stage === 'dead') return NONE;
-  data ??= buildData();
-  const view = lordView(data, fight, body);
-  return view ? view.props : NONE;
+  return propsOfTheLords(fight);
 }
 
 /** A straight piece of ground: its two ends. */

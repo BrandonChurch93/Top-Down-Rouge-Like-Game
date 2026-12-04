@@ -8,6 +8,8 @@ import { cos, hypot, sin, TAU } from '../../src/core/math';
 import { addHazard } from '../../src/sim/contract/index';
 import type { Enemy, Hazard, State } from '../../src/sim/contract/index';
 import { stampedeLaneWidthL } from '../../src/sim/director/index';
+import { crowSweep } from '../../src/sim/enemies/crow';
+import { keysOf } from '../../src/sim/enemies/hand';
 import { STANDING_STAGES } from '../../src/ui/bind';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { compose } from '../../src/ui/compose';
@@ -17,6 +19,7 @@ import type { Side } from '../../src/ui/edge-marker';
 import { textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { layoutFile, makeCore, WINDOW_NAMES } from '../app/helpers';
+import { makeHandBed } from '../sim/enemies/handbed';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const HALF = 2;
@@ -142,7 +145,7 @@ describe('the boss\'s marker under the boss\'s bar', () => {
 
 describe('the attack-entry chevrons of an event\'s warning', () => {
   /** A ride with an event's mark laid on the state as the director lays it (src/sim/director/index.ts, markEvent). */
-  function withMark(window: string, mark: (state: State, data: ReturnType<typeof makeCore>['data']) => Pick<Hazard, 'attack' | 'shape' | 'own'> & Partial<Pick<Hazard, 'owner' | 'ownerId'>>) {
+  function withMark(window: string, mark: (state: State, data: ReturnType<typeof makeCore>['data']) => Pick<Hazard, 'attack' | 'shape' | 'own'> & Partial<Pick<Hazard, 'owner' | 'ownerId' | 'mark'>>) {
     const core = makeCore(window);
     core.act('menu.title.ride');
     core.step();
@@ -340,6 +343,88 @@ describe('the attack-entry chevrons of an event\'s warning', () => {
         return { attack: 'A lane', shape: { kind: 'capsule', x0: v.x - v.w / HALF + side / HALF, y0: v.y, x1: v.x, y1: v.y, r: stampedeLaneWidthL() / HALF }, own: {}, owner: 'boss', ownerId: 0 };
       });
       expect(entryChevrons(form, state, lay)).toEqual([]);
+    });
+  }
+
+  // The lead's ruling of Dec 3, 2026, 9:56 PM MT: the Crow Sweep's band says it is a cross-screen lane by the
+  // contract's own field, `mark.kind` 'stampede' (src/sim/enemies/crow.ts, lockSweep; DANGER_MARK_KINDS), whatever
+  // its owner: the reader lays the one chevron for it, for the whole tell; one, not two, when that hazard is also a
+  // boss's or the director's. The band is laid by the real hand (crowSweep on the enemies' own bed, in this
+  // window's view), not by this file: a flock outside an edge of the view, heading in through its middle.
+  const CROWS = { land: 'LA1', body: 'Carrion Crow-Swarm', band: 'crow.band' };
+  function crowBand(view: State['view'], dir: number, back: (v: State['view'], out: number) => number): Hazard {
+    const bed = makeHandBed([crowSweep]);
+    bed.state.view = structuredClone(view);
+    const d = { x: cos(dir), y: sin(dir) };
+    const out = back(view, bed.data.number('spawn_ring_margin_L'));
+    for (const rank of [0, 1]) {
+      for (const file of [-1, 0, 1]) {
+        const crow = bed.put(CROWS.land, CROWS.body, 'event', { x: 0, y: 0 });
+        const along = -out - rank * crow.radius * HALF;
+        const across = file * crow.radius * HALF;
+        crow.pos = { x: view.x + d.x * along - d.y * across, y: view.y + d.y * along + d.x * across };
+        crow.prev = { ...crow.pos };
+        keysOf(crow).fx = d.x;
+        keysOf(crow).fy = d.y;
+      }
+    }
+    bed.rider({ x: view.x - d.y * (view.w + view.h), y: view.y + d.x * (view.w + view.h) });
+    bed.step();
+    const band = bed.state.hazards.find((h) => h.own['hand'] === CROWS.band);
+    expect(band, 'the hand laid its band').toBeDefined();
+    expect(band!.phase).toBe('tell');
+    expect(band!.mark?.kind).toBe('stampede');
+    return band!;
+  }
+  /** How far back from the view's middle a flock stands that is beyond the view's edge by the spawn ring's margin, on a heading. */
+  const beyond = (dir: number) => (v: State['view'], out: number): number => (Math.abs(cos(dir)) * v.w + Math.abs(sin(dir)) * v.h) / HALF + out;
+  for (const window of WINDOWS) {
+    it(`${window}: the Crow Sweep's band, as the hand lays it from off the screen, has the one chevron a stampede's lane of the same line has, for its tell`, () => {
+      SIDES.forEach((toward, quarter) => {
+        const dir = (TAU * quarter) / SIDES.length;
+        const told = (mark: (st: State) => Pick<Hazard, 'attack' | 'shape' | 'own'> & Partial<Pick<Hazard, 'owner' | 'ownerId' | 'mark'>>) => {
+          const { state, lay, form, rects, hazard } = withMark(window, mark);
+          const chevrons = entryChevrons(form, state, lay);
+          return { state, lay, form, hazard, marks: eventMarks(state), names: chevrons.map((c) => c.name), rects: rects(chevrons), turns: chevrons.map((c) => arrowOf(c).rotate) };
+        };
+        const stampede = told((st) => {
+          const v = st.view;
+          const reach = v.w + v.h;
+          return { attack: 'Stampede lane', shape: { kind: 'capsule', x0: v.x - cos(dir) * reach, y0: v.y - sin(dir) * reach, x1: v.x + cos(dir) * reach, y1: v.y + sin(dir) * reach, r: stampedeLaneWidthL() / HALF }, own: { event: 'stampede', dir } };
+        });
+        expect(stampede.names).toEqual([`${CHEVRON}, ${FROM[toward]}`]);
+        const band = (st: State): Hazard => crowBand(st.view, dir, beyond(dir));
+        const crows = told((st) => { const b = band(st); return { attack: b.attack, shape: b.shape, own: b.own, owner: b.owner, ownerId: b.ownerId, mark: b.mark! }; });
+        expect(crows.hazard.owner).toBe('enemies');
+        expect(crows.hazard.own['event'], 'the band names no event of the director').toBeUndefined();
+        expect(crows.marks, toward).toBe(true);
+        expect(crows.names, toward).toEqual(stampede.names);
+        expect(crows.turns, toward).toEqual(stampede.turns);
+        expect(crows.rects.length, toward).toBe(stampede.rects.length);
+        crows.rects.forEach((rect, i) => {
+          for (const key of ['x', 'y', 'width', 'height'] as const) expect(rect[key], `${toward}, rect ${i}, ${key}`).toBeCloseTo(stampede.rects[i]![key], NEAR);
+        });
+        // For the whole tell, and no longer.
+        crows.hazard.phase = 'live';
+        expect(entryChevrons(crows.form, crows.state, crows.lay), toward).toEqual([]);
+        // One, not two, where the same hazard is also the director's or a boss's.
+        // (The lane of each is laid from beyond the view, as the director and a boss lay theirs; the mark is the band's.)
+        const through = (v: State['view']): Hazard['shape'] => {
+          const reach = v.w + v.h;
+          return { kind: 'capsule', x0: v.x - cos(dir) * reach, y0: v.y - sin(dir) * reach, x1: v.x + cos(dir) * reach, y1: v.y + sin(dir) * reach, r: stampedeLaneWidthL() / HALF };
+        };
+        const directors = told((st) => ({ attack: 'Stampede lane', shape: through(st.view), own: { event: 'stampede', dir }, mark: band(st).mark! }));
+        expect(directors.names, `${toward}: the director's too`).toEqual(stampede.names);
+        const boss = told((st) => ({ attack: 'A lane', shape: through(st.view), own: {}, owner: 'boss', ownerId: 0, mark: band(st).mark! }));
+        expect(boss.names, `${toward}: a boss's too`).toEqual(stampede.names);
+      });
+    });
+    it(`${window}: a band whose flock is already in the middle of the screen has no chevron`, () => {
+      SIDES.forEach((toward, quarter) => {
+        const dir = (TAU * quarter) / SIDES.length;
+        const { state, lay, form } = withMark(window, (st) => { const b = crowBand(st.view, dir, () => 0); return { attack: b.attack, shape: b.shape, own: b.own, owner: b.owner, ownerId: b.ownerId, mark: b.mark! }; });
+        expect(entryChevrons(form, state, lay), toward).toEqual([]);
+      });
     });
   }
 
