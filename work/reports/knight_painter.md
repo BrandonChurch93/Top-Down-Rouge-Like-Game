@@ -1,5 +1,42 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 12:53 PM MT: FROST 1, A LOOK SHEET OF MU6-1'S FROST ON THE DESTRIER'S NOSE (the lead's mail of 11:18 AM, answer (3): `Start with a LOOK SHEET only ... rank 1 (MU6-1) on the gallop and the halt at the game's size on land 1's palest and darkest floor, wide and upright phone, at 100 and 300 percent, beside the approved MU6-1; your own list of faults on it; takes under your tripwire and counted. Nothing cut before I have looked`)
+
+Start: 12:38 PM MT (after MUZZLE 2 was mailed). Written at 12:53 PM MT; about 15 working minutes. Takes: 2, both `gpt_image_2_6_flare` named in the call (12:39 and 12:45 PM MT); none kept as a key; the tripwire of 12 with none kept is not touched.
+
+### What it holds (branch `agent/world-rider-24`, after the handed 9884938c; NO CODE OF THE GAME: nothing under `src/`, `tests/`, no key, no `part.json`, no rig)
+- `assets-src/mount-destrier/original/t1_frost.png`, `t2_frost.png`: the tool's files as they came (sha256 in `RECIPE.md`, The frost look, and in the row of `ASSETS.md`); `prompts/t1_frost.txt`, `t2_frost.txt` whole, written before each call; `passed-in/MU6-1-head.png` (first) and `passed-in/halt-1-head.png`.
+- `assets-src/mount-destrier/frost-look.py` (marks `frost-marks.json`, words `frost-sheet.json`): lays the frost alone of a take over `horse-<key>` and its edge by `assets-src/rider/rigdraw.py`, on the build's LA1 floor with the contact shadow of `contrast-pass.py`, at the px a L of `assets-src/rider/proof/level.json` (wide 80, upright phone 96.44). Stops with NOT PROVEN unless every still with the frost differs from its still without. Writes `proof/frost-look.json` and the sheet.
+- THE SHEET: `assets-src/mount-destrier/proof/Dusk Knight - The Destrier, frost rank 1 LOOK on the gallop and the halt beside the approved MU6-1 - 4730x3784.jpg` (2,791,173 B, JPEG quality 84: at 92 it was over 3,000,000 B).
+
+### MEASURED (by the script, on the stills themselves; `proof/frost-look.json`)
+- Each of the 12 stills with the frost is not equal pixel for pixel to its still without (8 of the offer, 4 of take 1 beside it).
+- The offer (take 2) at the game's size: the pixels that differ lie in a box of 10 to 12 px by 15 to 19 px (0.12 by 0.18 to 0.20 L), 95 to 145 pixels; the box's middle within 1.1 px of the nostril's place read from the key. MU6-1's frost: 0.12 by 0.19 L (STATED: marks by eye).
+- THE PALEST AND THE DARKEST FLOOR: of the nine patches of `contrast-pass.py`, the spot of 0.4 L under the nose that is lightest (on `paving a`) and darkest (on `grass 2`) with the whole rig still on the patch (MEASURED: no paint on any patch's rim). The frost's paint is 1.0 to 1.3 times as light as the palest spot and 1.8 to 2.3 times as light as the darkest (linear luminance, middle values); take 1's is 0.7 to 0.8 times the palest.
+- The lighter half of the frost's box at the upright phone's size: 171, 182, 192 on the offer, 151, 162, 166 on MU6-1 brought to that size on the darkest spot (red, green, blue of 255).
+- In my clone, 12:54 PM MT, on the files as committed: `node tools/marks.mjs` PASS (451 pictures, 446 named by a row, 5 with no row: the giants' painter's, none mine; 0 faults); `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/rider tests/tools/marks.test.ts`: 14 files, 189 passed, 0 failed. No whole run: no code of the game is touched; the handed sha stays 9884938c.
+
+### STATED
+- The eye and the nostril of gallop-1, halt-1 and of the two takes, and MU6-1's frost box, are told by eye on a grid (`frost-marks.json`).
+- How it is laid: scaled by the head (eye to nostril of the key over eye to nostril-hole of the take: 6.4 to 6.8 take px a key px), the take's hole on the key's nostril, turned by the angle between the two (2.7 and -0.3 degrees), over the horse and its edge, under the mane, the cape and the knight.
+
+### What a fresh eye would fault (the offer; by the kinds of `kit/FAULTS.md`; no number given)
+1. ONE THING READS AS ANOTHER: at 100 percent a pale blue dot; crystals and icicles are a pixel or less and gone. Alone it reads as a pale nose or a steel cap, not as cold. MU6-1 at the same size is no clearer without its cloud of breath (the effects' painter's).
+2. DOES NOT MATCH THE APPROVED PICTURE: MU6-1's frost is rougher, with dark flecks and the brown showing through, short crystals all round; the offer is cleaner and whiter, a thin blue line for ink, three icicles off the chin that MU6-1 has not. The size matches.
+3. VISIBLE SEAM OR EDGE: the layer lies over the horse's edge, so the rig's white rim is broken at the nose; on the palest paving the frost is hardly lighter than the stone.
+4. FLAT OR PLASTIC MATERIAL: two flat tones and a dark dot at 300 percent; nothing glints.
+5. FLICKER OR POP (a still cannot show it): one picture moved and turned with each key's nose; marks by eye on two keys only.
+6. EMPTY OR UNFINISHED AREA: only gallop-1 and halt-1; ranks 2 and 3 not begun.
+
+### NOT DONE
+- Nothing cut (as ordered). The other eight keys of the horse; an edge round horse and frost as one shape; the horns, the beard, the crown (MU6-2, MU6-3); a named rank in the rig and a test.
+- THE DISK (the lead's mail of 12:48 PM): my thrown-away worktree `/tmp/wr` (2.4 GB) is removed; 5.5 GB free after it at 12:49 PM MT (MEASURED by `df`). No further takes until the landing mail.
+
+### QUESTIONS (each with my pick)
+1. Which take: my pick take 2 (the offer).
+2. If cut: the frost under one edge with the horse (a second edge key a rank a key), or over the edge as shown? My pick: one edge round both, so the rim stays whole on pale floor.
+3. Rank 1 alone is a dot at the game's size. My pick: cut it small as it is (it matches MU6-1's size) and let the breath carry the read; no enlarging past the approved picture without your word.
+
 ## Dec 4, 2026, 12:39 PM MT: MUZZLE 2, THE MUZZLE'S POINT NAMED IN THE RIG WITH A READER (the lead's mail of 11:18 AM, answer (2): `a named muzzle per key in src/world/rider/rig.json with a reader, red first ... hand it in for the round after the trial: full sha, whole run alone, and the line that no stored ride moves`; his mail of 11:58 AM: `Merge it [origin/trial/t39 0592589f] into your branch now ... run tsc and your whole run alone on that union, and hand in ONE sha`)
 
 Start: 11:18 AM MT (the lead's mail). Written at 12:39 PM MT; about 22 working minutes and two whole runs I waited on (26 and 36 minutes). Takes: none.

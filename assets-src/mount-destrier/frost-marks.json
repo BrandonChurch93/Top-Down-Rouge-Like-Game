@@ -1,0 +1,110 @@
+{
+ "note": "Marks for the frost LOOK (assets-src/mount-destrier/frost-look.py). Told by eye on a grid (the take at 100 percent, the keys at 600 percent): STATED, not measured. Nothing here is read by the game. originXL and originYL: where on a floor patch (3.2 by 2.4 L, contrast-pass.py) the rider may stand so that the whole rig stays on it; spotL: the side of the square of floor about the nostril whose lightness picks the palest and the darkest spot.",
+ "holeReachPx": 45,
+ "holeDarkBelow": 70,
+ "keys": {
+  "halt-1": {
+   "eye": [
+    298.2,
+    64.0
+   ],
+   "nostril": [
+    327.3,
+    102.8
+   ]
+  },
+  "gallop-1": {
+   "eye": [
+    311.5,
+    58.5
+   ],
+   "nostril": [
+    336.8,
+    96.3
+   ]
+  }
+ },
+ "mu6": {
+  "file": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+  "pxPerL": 558,
+  "nostril": [
+   1008,
+   597
+  ],
+  "eye": [
+   962,
+   525
+  ],
+  "frostBox": [
+   973,
+   533,
+   1039,
+   640
+  ],
+  "headBox": [
+   820,
+   420,
+   1120,
+   720
+  ]
+ },
+ "differBy": 6,
+ "patchL": [
+  2.8,
+  2.25
+ ],
+ "headL": 1.0,
+ "times": 3,
+ "takes": {
+  "take 1": {
+   "file": "original/t1_frost.png",
+   "eye": [
+    658,
+    365
+   ],
+   "holeNear": [
+    840,
+    635
+   ],
+   "pieceFromX": 1100
+  },
+  "take 2": {
+   "file": "original/t2_frost.png",
+   "eye": [
+    690,
+    372
+   ],
+   "holeNear": [
+    875,
+    620
+   ],
+   "pieceFromX": 1100
+  }
+ },
+ "offer": "take 2",
+ "beside": "take 1",
+ "behindL": 1.3,
+ "overL": 1.9,
+ "spotL": 0.4,
+ "originXL": [
+  1.3,
+  1.75
+ ],
+ "originYL": [
+  1.75,
+  2.3
+ ],
+ "headBackL": 0.12,
+ "showBox": [
+  380,
+  120,
+  1672,
+  860
+ ],
+ "leftPx": 1040,
+ "plainRgb": [
+  72,
+  100,
+  60
+ ]
+}

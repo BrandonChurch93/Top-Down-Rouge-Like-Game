@@ -168,3 +168,20 @@ Fully transparent background. No ground, no floor, no cast shadow, no dust, no m
 - The gallop's six keys are an eye's stride, not a studied one: the body's fall on key 3 is the largest step between two keys and may read as a jolt at a slow gallop (motion that stutters).
 - The narrow gaps of `game-plan/BALANCE-feel.md` l.214 are left open within a key (the script lays no edge on background bracketed by paint within the clearance, and stops if one is filled; the count a key is `openGapPx` in `keys/index.json`). Not seen by it: a gap between two layers (the lance over the head, the tail by the hind leg).
 - The two rearing keys (`horse-rear-1`, `horse-rear-2`, for the knight's fall in the death moment, a working picture; `assets-src/rider/RECIPE.md`, The fall): two painted keys carry the whole rear, so the horse goes up in one step and comes down in one step to the standing key (motion that stutters); they are scaled up from a figure smaller than the gallop's and are softer than those keys (blurry, at a large size); the mane and the tail are the gallop's and the halt's own, turned to the neck and the dock of the rearing horse by the marks `rear` of `assets-src/rider/rig-marks.json`, and are not painted for a rear (flat or plastic material, where the mane should fly). Seen in the wide window on the fall's sheet of the rider's folder.
+
+## The frost look (MU6-1, rank 1): a LOOK, nothing cut
+
+Ordered by the lead's mail of Dec 4, 2026, 11:18 AM MT, answer 3 (`MU6's ice on the horse's head ... as a layer over the horse keys. Start with a LOOK SHEET only ... Nothing cut before I have looked`). No key, no line of `part.json`, nothing of the rig and nothing of the game is changed by it.
+
+- Tool and model: `generate_image`, `model: "gpt_image_2_6_flare"` named in each call, `aspect_ratio: "16:9"`, `background: "transparent"`. Dec 4, 2026, 12:39 PM and 12:45 PM MT (`TZ=America/Boise date`).
+- Passed in, in this order, on both takes: (1) `passed-in/MU6-1-head.png` (the head of the approved MU6-1, x 800 to 1120, y 400 to 720, at three times by Lanczos); (2) `passed-in/halt-1-head.png` (the head of `keys/horse-halt-1.png`, x 154 to 394, y -27 to 212, at four times by Lanczos).
+- The prompts, whole, written before each call: `prompts/t1_frost.txt`, `prompts/t2_frost.txt`.
+
+| take | file | sha256 | kept |
+|---|---|---|---|
+| frost 1 | `original/t1_frost.png` | `198b8b4341e793c57e31738c5e2913a915ff84cf9256dfd2c93c16d2e9a4999b` | no: set aside. Even spikes all round read as a spiked ball; grey at the game's size (MEASURED: its paint 0.7 to 0.8 times as light as the palest spot of floor) |
+| frost 2 | `original/t2_frost.png` | `6544d9935fb159bf4c7326eebb7ae66e79386fb6ef5af0f9705d8cd435c51e33` | offered as the look, not cut: the frost follows the nose, short ragged crystals, a thin blue line for ink, the nostril open so the key's own shows through |
+
+Frost takes made: 2 (counted apart from the 6 of the horse keys, the mane and the tail); the tripwire of 12 with none kept is not touched.
+
+How the look is laid (`frost-look.py`, marks in `frost-marks.json`, words in `frost-sheet.json`): the frost alone of a take, scaled by the head (eye to nostril of the key over eye to nostril-hole of the take), its hole on the key's nostril, turned by the angle between the two, over `horse-<key>` and its edge and under the mane, the cape and the knight, by `assets-src/rider/rigdraw.py`. The eye and the nostril of the two keys and of the takes are told by eye: STATED. The script stops with NOT PROVEN unless every still with the frost differs pixel for pixel from its still without, and it measures the frost's box and its middle on the stills (`proof/frost-look.json`). The sheet's own list says what a fresh eye would fault.
