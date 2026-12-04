@@ -2,7 +2,37 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE t38 HAND-IN IS 0704eb4a4 ON THE LANDED MAIN; ITS WHOLE RUN (Dec 4, 2026, 1:52 AM MT)
+## FOR t39: NO TEST OF MINE ON VITEST'S OWN LIMIT, BY G'S WAY; AND HOW 0704eb4a4 RIDES t38 (Dec 4, 2026, 2:05 AM MT)
+
+A slip of mine: the section below was stamped 1:52 AM MT; it was written at 1:50 AM MT by the clock. Mended.
+
+HOW IT RIDES. STATED (lead, 1:53 AM MT): t38 started on main f7132890 with 33 revs; G3 is not a line of its
+own. MEASURED by ancestry: 0704eb4a4 (and 504581f90, 57fcd618f, bf8ef0233, 61e9cb27c) is in G's rev J
+f02b697c5cf06d158e36676d604f6ffcb9146dd6, line 14 of the list; it is not in G2's e79c5db9.
+
+THE LIMITS (the lead's rule 1 of 1:22 AM MT), NOT YET ON THIS BRANCH:
+- MEASURED on 93c6d216a: of G3's 42 older test files (the 23 binder tests that stand on `screens3_helpers`,
+  the 16 `paint-*`, `line-break`, `kit_lacking`, `own-words`; found by my clone's own commits), 367 tests stand
+  on vitest's own 5,000 ms, 25 name a walk of `tests/ui/fit/patience.ts`, 9 name the two of 0704eb4a4.
+- MEASURED: `patience(walk)` as it stands on main gives under 60,000 ms for 52 of its 56 walks (least 2,648 ms).
+  Mailed to G, 1:55 AM MT, with my pick (a floor inside `patience`).
+- STATED (G, 1:58 AM MT): built already by G, a4aaee08e on origin/agent/screens-icons, for t39: `READS_FILES_MS`,
+  `RIDES_LOOP_MS`, `patience` the greater of the walk's own and the least, and `tests/ui/fit/limit-files.ts`,
+  which a test file takes by its first import (the file's own limit for a test that names none). Not yet on
+  origin/agent/screens (G's whole run is running).
+- MY PICK: G's way in my files too, not one of my own (one way in tests/ui; a line a file, no second set of
+  names). A first try of mine (a name behind each of the 367 tests, `tests/ui/limits3.ts`, a stand-in over
+  `patience`) was thrown away unpushed.
+- MEASURED on a scratch never pushed (93c6d216a merged with a4aaee08e, 1a5b52b9f + my change): a new
+  `tests/ui/limits3.test.ts`, two clauses: (1) every test file of G3 takes the least by its FIRST import: RED
+  first, 41 files without (the 42nd, paint-treatment, has it by G's a4aaee08e); green with it laid in the 41; (2) no limit behind a test is a typed number:
+  green as it stands, and red by a mutation (`}, 5_000);` laid in paint-turned, then taken back). The two names
+  of 0704eb4a4 now read `READS_FILES_MS`. tsc 0; tests/ui there, 1:58 to 1:59 AM MT: 116 files, 1,270 passed,
+  2 skipped, exit 0.
+- NOT DONE: on this branch. It waits for a4aaee08e on origin/agent/screens (a rev of mine holds that branch and
+  no side branch of G's); then red first, green, the quick list, and the whole run on the union with trial/t38.
+
+## THE t38 HAND-IN IS 0704eb4a4 ON THE LANDED MAIN; ITS WHOLE RUN (Dec 4, 2026, 1:50 AM MT)
 
 Hand-in: 0704eb4a4e59d98b31c001165adc946e8a78f7d9 (mailed to the lead 1:28 AM MT, the count 1:50 AM MT).
 It is 504581f90 (the candidate of the section below) + ef538a3ba (a merge of origin/main
