@@ -1,5 +1,59 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 2:53 AM MT, Dec 4: O669's measure in the real browser (agent/signs-b 80d35540); the flip's four lines (agent/signs-b-cards 175ed94c)
+
+THE LIMIT, before any count: this is Chromium 159.0.8154.6, headless, on one machine of two cores, on the check's own page (tests/app/save/page/entry.ts), not the game's. Two kinds of old tab are BOUNDED here: one that runs its tasks and writes its wallet back to back (9a), and one whose thread is held busy for 1.5 x take_over_reply_s with a wallet change under way (9b). A tab the browser itself truly freezes (discarded, put to sleep by the system) is NOT made here and NOT counted; no other browser is run (O511 stands). The old tab's loop is the worst case of a writer, a change of the account every fraction of a millisecond; how often the game itself writes the account is NOT MEASURED here.
+
+Both are for t39. Neither is handed in before t38's landing mail (the lead's wait rule of 1:53 AM MT).
+
+### A. O669: section 9 of tests/app/save/page-check.mjs (80d3554030f35c231288e79c09c2b7f0df3ba0f4)
+
+The lead's word of 1:26 AM MT. A command outside npm test: `node tests/app/save/page-check.mjs [--takings=<n>]`, N = 500 by default. Two tabs change places: the old tab changes its wallet in a loop, each change under the guard (src/app/save/saves.ts, `owns`); the other takes the claim. After each taking a third page is opened; the taking is LATE when that launch is offered a wallet other than the one the taker holds.
+
+- 9a, a live old tab. The taker asks 0 to 20 ms after the old tab's loop began, the offsets one after another (500 takings: each offset 23 or 24 times). One line "MEASURE (not judged)" with the count and one judged line of its own ground (every taking made, every taker writes, every launch is offered the taker's ride).
+- 9b, a silent old tab. It begins a wallet change, runs 0 to 12 turns of its own microtask queue, then holds its thread for 3 s; the taker takes the claim meanwhile (2 takings a turn, 26 in all). Two judged lines.
+
+MEASURED, each run alone on the machine (the ends read from the clock; logs in /tmp, not kept in the repo):
+
+| run ended | takings of 9a | late, 9a | 9b late, question sent (5 turns or more) | 9b late, before it |
+|---|---|---|---|---|
+| 2:12 AM MT | 500 | 2 | 16 of 16 | 0 of 10 |
+| 2:17 AM MT | 500 | 0 | 16 of 16 | 0 of 10 |
+| 2:29 AM MT | 1,500 | 2 | 16 of 16 | 0 of 10 |
+| 2:41 AM MT | 1,500 | 1 | 16 of 16 | 0 of 10 |
+| 2:45 AM MT, the committed file as it stands | 500 | 1 | 16 of 16 | 0 of 10 |
+
+9a over the five runs: 6 late of 4,500 takings. The first three runs were made on earlier forms of the section (the count and the loop the same; the lines of detail were added between them).
+
+- WHAT A LAUNCH WAS THEN OFFERED, both halves, every late taking: the OLD tab's wallet, and the taker's ride (the ride stands under its writer's name, addendum 015 rule 2). In the 4 late takings of 9a where it was recorded, and in all 16 of 9b: the taker's next change of the account is answered false and the taker reads only ("elsewhere"), though the claim is its own; a launch after that is still offered the old tab's wallet.
+- 9a, WHAT A LATE TAKING IS (MEASURED on the 4 recorded): the old tab's last change was answered true 1.2 to 4.7 ms AFTER the taker asked and 3.5 to 6.9 ms BEFORE the taker's Take over answered: the old tab held the claim when it wrote, so the guard is not at fault. The taker holds a wallet 1 to 5 changes older. In the 2 takings where it was read (runs of 2:41 and 2:45 AM), the taker's own process read the store, in the task its taking answered in, other than it read it after the old tab's loop; in the last run this happened in 1 taking of 500 and that one was the late one. INFERRED, not proven further: the browser keeps a copy of the store for each page's process, and another tab's write reaches it some milliseconds after the claim was given. Nothing the old tab wrote is lost; the taker shows a wallet that is behind and turns read-only at its next account change.
+- 9b, THE GUARD HOLDS before its question is sent (fewer than 5 turns after the change began): the old tab's change is answered false when it runs again, the launch is offered the taker's wallet, the taker's next change is written. 10 of 10 in every run.
+- 9b, NOT STOPPED once the question is sent and the answer waits for the tab (5 turns or more): the answer names it the holder, it runs again after the taking, and its change is written. 16 of 16 in every run. The line is green while the loss stands, so that the day a mend lands it turns red and is rewritten.
+- THE WIDTH OF THAT WINDOW: the browser's answer to `locks.query` took 0.00 to 0.40 ms (middle 0.00 to 0.10 ms) over 50 askings in each run. How often a real tab is frozen for more than take_over_reply_s inside that window while another tab takes over is NOT measurable on this machine: UNKNOWN.
+- RED CONTROL, by hand, run ended 2:20 AM MT, taken back and never committed: without the guard's line (`if (!atOnce && !(await tabs.claim.holds())) throw new ClaimLost();`) and `--takings=42`: 3 FAILED, "the guard at the write" (section 7), "9b, the guard" and "9b, NOT STOPPED" (26 of 26 late; the split by turns is gone).
+- A CORRECTION OF MINE: the report of SAVES 10 called this hole "STATED, not forced". It is FORCED in the real browser now (9b).
+- NOT HIDDEN: in the run that ended 2:29 AM MT the last line of section 8 ("the page that takes the claim next brings that ride under its own name ...") FAILED, once in seven runs of the unbroken code. The line did not print what the taker showed, so the cause is UNKNOWN; it prints it now (status, the ride's kind and why, both hashes). It may be the same lag as 9a's; that is a guess.
+- MEASURED on 80d35540 besides: tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 257 passed. tsc was not run on it (the rev is one .mjs file; tsconfig has checkJs false). No whole run (a command outside npm test; no file of npm test's is touched).
+
+THE SMALLEST MEND, NOT BUILT (my opinion; it moves rules of addenda 012 and 015, so it needs the manager's word):
+- For 9b: a refusal in the WRITER cannot hold, whatever number the record carries: the silent tab's own copy of the store still names it the holder in that task (MEASURED, section 7: "in that task it still read its own token"). What holds is the READER's side: the account's record stands under its writer's own name, as the ride's does (addendum 015, rule 2), and is copied at a taking; a late write then lands on a name nobody reads.
+- For 9a: that copy is read from a store that may be some ms behind. The old tab, when it lets go, says over the line the number of its last account write, and the taker waits until its own store shows it, bounded by take_over_reply_s.
+
+### B. The flip of Hazard.shape to HazardShape: my four lines (175ed94c64c5286f6076ed9386b21d24d2cfe88d, on d8d38ab8)
+
+J2's mail of 2:08 AM MT (the contract's order of 1:55 AM MT; O988). Handed to J2 for the t39 hook.
+
+- src/sim/boss/warlord-la8.ts, `inLiveMark`: "does this place hurt" tests the hole (`hurts`: `isHoled`, `touchesHoled`; a place is a point). RED FIRST: five cases of a live mark with a hole in tests/sim/boss/warlord-la8.test.ts; before the mend 3 failed and 2 passed (a holed shape held nothing at all, so the two cases that expect nothing passed by accident), after it 5 pass. Their limit is `HOLED_MS`, 60,000.
+- tests/sim/boss/bombardier-la8.test.ts: the two `touched` helpers ask the rider's reader a place; they go through `riderTouched(shape: HazardShape, ...)`, which tests the hole.
+- tests/sim/boss/skylord-la6.test.ts: `capsules` takes `HazardShape[]` and reads what the shape is, whole (`wholeOf`).
+- No expect moved. MEASURED on 175ed94c: tsc 0 (before the flip); the three files 192 passed; quick list 176 of 176 files, 3,129 passed, 10 skipped, 8 todo, 183.77 s.
+- THE PROBE (J2's: `shape: HazardShape` in interface Hazard and interface LaidShape, `npx tsc --noEmit -p .`, then `git checkout src/sim/contract`; never committed): on 175ed94c alone, 618 errors, of them 4 in files of mine (marksman-la6.test.ts 1, skylord-la8.test.ts 3), all four calls of J2's helpers `awayFrom` and `inside`. On a scratch union with agent/boss-2 e880000c (never pushed, deleted after): 528 errors, 413 lines of sim/boss in 40 files, 0 in a file of mine. Still on that union, not mine: src/sim/boss/runner-la2.ts l.129, 1 line (said to J2).
+
+### C. Owed, not built
+
+- G's ask of 2:31 AM MT (screens/app): a field of the account for the lessons shown once (SCREENS-run.md l.889, l.907), read at the page's start and written when one more is told. "After t39 is fine." Not begun; G's stand-in holds the keys in memory.
+- Card 6 (Crossfire), `raised`, DV31's four names: as in the section below; they wait on t38's landing.
+
 ## 2:00 AM MT, Dec 4: the cards after the door rulings: the reading of the hoof-mark, B5, THE HOT SLAB as a target, B9's leading edge; two whole runs on the scratch union with trial/t37
 
 One branch, `origin/agent/signs-b-cards`, HANDED IN FOR T38 at **d8d38ab8aae1e8948a9005ed5ba8347ce234e325** (mail to the lead, 1:29 AM MT) = the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (t37) merged, no rebase, into 6e2911bc3129524b6ae5ecf07eeb251a532f2c9f = J2's hook 3 (agent/boss-2 8ae826ad9f704f3616fd82378396bb88aa18f44f, which holds my b2451e19 and hands Follow Her Through to the Marksman in roles.ts) + one rev of mine, c5449a86 (two files: the B9 test and words). It is not on agent/signs-b: agent/signs-b's code is a9c93e07, unchanged; only reports lie on top of it.
