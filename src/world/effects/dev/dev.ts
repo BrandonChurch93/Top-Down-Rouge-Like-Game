@@ -443,7 +443,18 @@ const effectsDev = {
     return need().state.run.end;
   },
   /** Ride the run to a tick of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
-  rideToTick(tick: number): { end: string; tick: number; hz: number; enemies: number; pxPerL: number } {
+  /**
+   * `rideToStep`: the ride played on until so many steps of the rules are played (the count of an input of a
+   * replay: tools/view.mjs, `--clock step`, its default), world tick by world tick. The world tick stands
+   * still while a hand of cards is open, so the step asked for may lie in such a stand: the answer names the
+   * step and the world tick reached.
+   */
+  rideToStep(step: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
+    let got = this.rideToTick(need().state.clock.tick);
+    while (played < step && got.end === 'reached') got = this.rideToTick(need().state.clock.tick + 1);
+    return got;
+  },
+  rideToTick(tick: number): { end: string; tick: number; step: number; hz: number; enemies: number; pxPerL: number } {
     const sim = need();
     const hz = settingNumber('sim_step_hz');
     let end = 'stepCap';
@@ -503,7 +514,7 @@ const effectsDev = {
       scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
-    return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+    return { end, tick: sim.state.clock.tick, step: played, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
   },
   /** The shapes of the danger marks the ride's own enemies have laid so far, each with the attack of the last one and its ticks: what `markHere` can copy. */
   marksSeen(): { kind: string; attack: string; class: string; tellTicks: number; liveTicks: number; seen: number; shape: Record<string, number | string> }[] {

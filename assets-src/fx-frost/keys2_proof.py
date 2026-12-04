@@ -26,6 +26,8 @@ KEYS, TREE = os.path.abspath(sys.argv[1]), sys.argv[2]
 ASKED = sys.argv[3].split(',') if len(sys.argv) > 3 else ['frost', 'pulse']
 SEEN = 24            # of 765: a pixel whose three channels changed by more than this in sum counts as painted (under it: the page's own dither)
 EDGE = 3             # px: the scaling's own spread at an edge
+DARK = 150           # of 765: under it a pixel of a still with nothing laid counts as a dark edge (a body's inked line)
+MID = (250, 420)     # of 765: the mid tones beside the dark edges (bodies and floor)
 BIN = 1.0            # degrees: the round and the cone are told in bins of this on a still
 MIN_GAP = 12         # degrees: an empty wedge of the round narrower than this is not counted as a gap
 BANDS = ((0.47, 0.53), (0.90, 0.96))   # of the cone's length: where the breath's span is read (as assets-src/fx-frost/measure.py reads it on the keys)
@@ -436,7 +438,119 @@ def last():
     json.dump(numbers, open(os.path.join(out, 'keys2-frost-last-measured.json'), 'w'), indent=1)
 
 
+# ------------------------------------------------------------------------------------------------------ in a crowd
+def crowd():
+    """THE BREATH AND THE PULSE IN A CROWD (the lead, Dec 4, 2026, 4:00 PM MT: "the crowd stills"). The lays are the ticks
+    of the trial's stored rides where the most bodies stand in the breath's sector and inside the pulse's radius (a search
+    by the still tool, one lay every 60 ticks from 33000 to 43200). PROVED on the drawn stills: every pair differs; the
+    breath's paint lies in the rules' sector but for the fall, the pulse's inside its radius; and MEASURED: how many bodies
+    stand in the shape on the still, and how much the look changes the picture ON THEM against on the open floor beside them."""
+    places = json.load(open(os.path.join(ROOT, 'src', 'world', 'effects', 'frost.json')))
+    keys = json.load(open(os.path.join(HERE, 'pieces', 'measured.json')))
+    mx, my = places['muzzleL']
+    most = share('export const FROST = {', 'most')
+    fall_far = max(r['fallFarthestFromMuzzleL'] for r in keys['rows'])
+    name = 'mutation_frost_winter_crown'
+    _, length, deg, _ = setting(name)
+    half = math.radians(deg) / 2
+    radius = setting('mutation_steel_ironclad')[1]
+    words = json.load(open(os.path.join(HERE, 'crowd_words.json')))
+    rows = [row('DUSK KNIGHT: THE FROST LINE\'S BREATH (STAGE 3) AND THE STEEL LINE\'S PULSE IN A CROWD, AS BUILT (the parts fx-frost and fx-pulse): STILLS OF THE BUILT GAME, NOTHING LAID BY SCRIPT, AT THE GAME\'S SIZE AND AT 200 PERCENT.', size=40),
+            row(WORKING + f'THE TREE of the stills: {TREE}. ' + LAID
+                + 'ASKED (the lead, Dec 4, 2026, 4:00 PM MT): "the crowd stills". ' + words['search']
+                + f' RULED (BUILD-56): "The breath lies over the floor and the bodies and under a held body\'s ice"; "0.45 over a crowd stands as the working number" (`FROST.most` {most}, src/world/effects/mutations.ts). '
+                + f'ON THE STILLS a pixel counts as changed where its three channels differ by more than {SEEN} of 765 in sum from the still of the same tick with nothing laid. A BODY COUNTS AS IN THE SHAPE where its middle on the still lies in it; '
+                + 'THE CHANGE ON THE BODIES is the mean change of the pixels within each such body\'s own radius about its middle, THE CHANGE ON THE OPEN FLOOR that of the shape\'s other pixels. ' + STATUS, size=22)]
+    numbers = {}
+    steps = []
+    for window, title in WINDOWS:
+        got, replay = stills_of(window)
+        for (what, at), pairs in sorted(got.items(), key=lambda x: x[0][1]):
+            cells, said = [], []
+            for s, b in sorted(pairs, key=lambda p: p[0]['after']):
+                a, c, d = pair(s, b)
+                raw = change(a, c).sum(axis=2)
+                k = s['rider']['pxPerL']
+                side = s['riderAtLay']['facing']
+                yy, xx = np.mgrid[0:d.shape[0], 0:d.shape[1]]
+                if what == 'frost3':
+                    sh = shape_of(s, 'mutation_frost', 'sector')[-1]
+                    cx, cy = sh['px'], sh['py']
+                    far = np.hypot(xx - cx, yy - cy)
+                    off = np.abs((np.degrees(np.arctan2(yy - cy, xx - cx)) - (0 if side == 1 else 180) + 180) % 360 - 180)
+                    shape = (far <= length * k) & (off <= math.degrees(half))
+                    loose = (far <= length * k + EDGE) & (off <= math.degrees(half) + math.degrees(EDGE / max(1.0, length * k)) + 0.5)
+                    ux, uy = cx + side * mx * k, cy + my * k
+                    if 'p2x' in sh and math.hypot(sh['p2x'] - cx, sh['p2y'] - cy) > 0.01:
+                        ux, uy = sh['p2x'], sh['p2y']
+                    fall = np.hypot(xx - ux, yy - uy) <= fall_far * k + EDGE
+                    outside = int((d & ~loose & ~(far <= EDGE * 2) & ~fall).sum())
+                    assert outside == 0, (s['file'], 'paint outside the sector beyond the fall', outside)
+                    mid = cx + side * length * k / 2
+                    place = f'the paint\'s nearest pixel {float(np.hypot(xx - ux, yy - uy)[d].min()):.1f} px from the muzzle it was given (0 wanted); '
+                    # THE DARK EDGE UNDER THE BREATH: the pixels of the shape that are dark with nothing laid (a body's inked edge) and
+                    # the mid tones beside them (bodies and floor): how far the breath lifts each, and what is left of the step between them
+                    tone = np.asarray(c).astype(int).sum(axis=2)
+                    lit = np.asarray(a).astype(int).sum(axis=2)
+                    edge_px = shape & (far >= k) & (tone < DARK)
+                    mid_px = shape & (far >= k) & (tone >= MID[0]) & (tone < MID[1])
+                    e0, e1, m0, m1 = float(tone[edge_px].mean()), float(lit[edge_px].mean()), float(tone[mid_px].mean()), float(lit[mid_px].mean())
+                    place += (f'the dark edges in the shape ({int(edge_px.sum())} px under {DARK} of 765 with nothing laid) stand at {e0:.0f} and under the breath at {e1:.0f}, '
+                              f'the mid tones beside them ({MID[0]} to {MID[1]}) at {m0:.0f} and {m1:.0f}: the step from edge to body {m0 - e0:.0f} with nothing laid, {m1 - e1:.0f} under the breath; ')
+                    steps.append((m1 - e1) / (m0 - e0))
+                else:
+                    sh = shape_of(s, 'mutation_steel', 'circle')[-1]
+                    cx, cy = sh['px'], sh['py']
+                    far = np.hypot(xx - cx, yy - cy)
+                    shape = far <= radius * k
+                    beyond = int((d & (far > radius * k + EDGE)).sum())
+                    assert beyond == 0, (s['file'], 'paint beyond the pulse\'s radius', beyond)
+                    mid = cx
+                    place = f'the paint\'s farthest pixel {float(far[d].max()):.1f} px from the middle it was given, the radius {radius * k:.1f} px; '
+                assert int(d.sum()) > 0, (s['file'], 'nothing of the look is seen on the still')
+                on_bodies = np.zeros(d.shape, bool)
+                inside = 0
+                for body in s['bodies']:
+                    bx, by = int(round(body['px'])), int(round(body['py']))
+                    if 0 <= by < d.shape[0] and 0 <= bx < d.shape[1] and shape[by, bx]:
+                        inside += 1
+                        on_bodies |= np.hypot(xx - body['px'], yy - body['py']) <= body['rPx']
+                on_bodies &= shape
+                floor = shape & ~on_bodies
+                m_body = float(raw[on_bodies].mean()) if on_bodies.any() else 0.0
+                m_floor = float(raw[floor].mean())
+                painted_body = float(d[on_bodies].mean()) if on_bodies.any() else 0.0
+                line = (f'+{s["after"]}: the two stills differ in {int((raw > 0).sum())} px, {int(d.sum())} px changed; '
+                        + ('outside the sector beyond the fall 0 px; ' if what == 'frost3' else 'beyond the radius 0 px; ')
+                        + place
+                        + f'{len(s["bodies"])} bodies in the view, {inside} IN THE SHAPE; the mean change ON THEM {m_body:.0f} of 765 ({painted_body:.2f} of their pixels changed), ON THE OPEN FLOOR of the shape {m_floor:.0f}')
+                if what == 'pulse':
+                    caps = [x for x in s['shapes'] if x['look'] == 'mutation_steel' and x['shape'] == 'capsule']
+                    line += f'; {len(s["laid"]["pushed"])} bodies stood inside the radius when it was laid, {len(caps)} bundles listed on this still'
+                said.append(line)
+                cells.append((a, c, mid, cy, s['after']))
+            numbers[f'{window} {what} {"right" if side == 1 else "left"} @{at}'] = said
+            if what == 'frost3':
+                wide, tall = min(int(length * k + 2.4 * k), 440), min(int(2 * length * k * math.sin(half) + 2.2 * k), 420)
+                head = f'{title}, THE BREATH, STAGE 3 ({length} L, {deg} degrees, `{name}`), THE KNIGHT FACING {"RIGHT" if side == 1 else "LEFT"}'
+            else:
+                wide = tall = min(int(2 * radius * k + 2.2 * k), 440)
+                head = f'{title}, THE PULSE ({radius} L)'
+            rows.append(row(f'{head}, laid at tick {at} of {replay}; one L is {k:.1f} px. MEASURED on the stills, each against the same tick with nothing laid: ' + ' | '.join(said)
+                            + '. Left: the three moments at 100 percent, the game\'s size. Then the middle moment with nothing laid, and the middle moment at 200 percent (enlarged: not the game\'s size).',
+                            [cell(about(a, mx_, my_, wide, tall), f'+{m}') for a, _, mx_, my_, m in cells]
+                            + [cell(about(cells[1][1], cells[1][2], cells[1][3], wide, tall), f'+{cells[1][4]}, NOTHING LAID')]
+                            + [cell(about(cells[1][0], cells[1][2], cells[1][3], wide // 2 + 20, tall // 2 + 20), f'+{cells[1][4]}, 200 percent', 2)], size=20))
+    numbers['the step from a dark edge to a mid tone under the breath, as a share of the step with nothing laid'] = [round(min(steps), 2), round(max(steps), 2)]
+    rows.append(row(f'THE DARK EDGE UNDER THE BREATH, MEASURED on the {len(steps)} stills of the breath: the step from a dark edge to the mid tones beside it is left at {min(steps):.2f} to {max(steps):.2f} of the step with nothing laid. ' + words['faults'], size=22))
+    out = os.path.join(HERE, 'proof')
+    json.dump(numbers, open(os.path.join(out, 'crowd-measured.json'), 'w'), indent=1)
+    finish(rows, out, 'Dusk Knight - The frost breath stage 3 and the steel pulse in a crowd as built stills of the game upright phone and wide 100 and 200 percent')
+
+
 if __name__ == '__main__':
+    if 'crowd' in ASKED:
+        crowd()
     if 'frost' in ASKED:
         frost()
     if 'pulse' in ASKED:

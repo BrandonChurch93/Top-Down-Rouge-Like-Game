@@ -589,7 +589,8 @@ try {
   // <out>/keys-<window>-t<tick>-<what>-a<after>.png. --bare: the same ride and the same pictures with NOTHING laid (<...>-bare.png): the still a
   // sheet's script sets beside the first to prove that they differ and to measure where the paint lies on the DRAWN picture. <out>/keys-<window>[-bare].json says each.
   if (typeof a.keys === 'string') {
-    const lays = a.keys.split(',').map((x) => { const [t, what] = x.split(':'); return { tick: Number(t), what }; }).sort((x, y) => x.tick - y.tick);
+    // A lay may name its own moments: 38250:frost3@1+3+5 (the ticks after it shown); else --after stands for it.
+    const lays = a.keys.split(',').map((x) => { const [t, w] = x.split(':'); const [what, own] = w.split('@'); return { tick: Number(t), what, after: own ? own.split('+').map(Number).sort((p, q) => p - q) : null }; }).sort((x, y) => x.tick - y.tick);
     const after = (typeof a.after === 'string' ? a.after : '2,5').split(',').map(Number).sort((x, y) => x - y);
     const bare = a.bare === true || a.bare === 'true';
     for (const name of names) {
@@ -608,7 +609,7 @@ try {
         if (!bare) laid = l.what === 'pulse'
           ? { radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), pushed: await w.page.evaluate(() => window.effectsDev.pulsed()) }
           : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
-        for (const k of after) {
+        for (const k of l.after ?? after) {
           await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick + k]);
           const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies() }; });
           const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}.png`;
@@ -640,6 +641,9 @@ try {
       const dir = `${OUT}/film-${name}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
+      // --groundas 0.55: the ground looks' one layer shown at that strength in place of the scene's own for the whole film (dev.ts, groundShownAs): nothing of it built; said in the film's facts
+      const groundAs = typeof a.groundas === 'string' ? Number(a.groundas) : null;
+      if (groundAs !== null) await w.page.evaluate(([g]) => window.effectsDev.groundShownAs(g), [groundAs]);
       const laid = [];
       for (let i = 0; i < frames; i++) {
         const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from + i]);
@@ -649,7 +653,7 @@ try {
         const url = await w.page.evaluate(() => { window.effectsDev.show(0); return window.effectsDev.png(0); });
         writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
       }
-      writeFileSync(at(`${OUT}/film-${name}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, window: name, width: w.width, height: w.height, fromTick: from, frames, perSecond: hz, laid, by: 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen' }, null, 1) + '\n');
+      writeFileSync(at(`${OUT}/film-${name}.json`), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, window: name, width: w.width, height: w.height, fromTick: from, frames, perSecond: hz, laid, ...(groundAs !== null ? { groundShownAs: groundAs, groundBy: 'the dev page: the ground looks\' layer shown at another strength than the scene\'s; nothing of it in the game' } : {}), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stages; the bodies are not moved and nobody is frozen' }, null, 1) + '\n');
       console.log(`effects still: ${dir}: ${frames} frames, one a tick, from tick ${from}; laid ${laid.map((l) => `${l.what}@${l.tick}`).join(', ')}`);
       await w.context.close();
     }
@@ -684,7 +688,9 @@ try {
       const noRays = a.norays === true || a.norays === 'true';
       if (noRays) await w.page.evaluate(() => window.effectsDev.noRays(true));
       const motion = { ...(noRays ? { noRays: 'the dev page: the spark of the look smite painted by nothing, for a still to be laid beside the one with it' } : {}), ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
-      const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
+      // --clock step: --tick counts the steps of the replay (tools/view.mjs counts so by default), not the world's ticks; the facts name both
+      const got = await w.page.evaluate(([t, byStep]) => (byStep ? window.effectsDev.rideToStep(t) : window.effectsDev.rideToTick(t)), [tick, a.clock === 'step']);
+      if (a.clock === 'step') console.log(`effects still: ${name}: step ${got.step} of the replay is world tick ${got.tick} (${got.end})`);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
       const recent = seen.filter((d) => d.tick > tick - got.hz / 2);
@@ -732,7 +738,7 @@ try {
             // the scene's own answer for every pixel of this picture (dev.ts, inMarkMask): where a painter is told it lies inside a danger mark
             const maskFile = shot.mask ? `${OUT}/mark-${name}-t${tick}-inmark-${on ? 'mark' : 'bare'}.png` : null;
             if (maskFile) facts.push({ file: maskFile, window: name, tick: got.tick, mode: 'the scene\'s own inMark for every pixel of the still (src/scenes/level/in-mark.ts), white where yes', withTheStandInMark: on, sha256: save(maskFile, shot.mask) });
-            facts.push({ file, window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, tick: got.tick, pxPerL: got.pxPerL, share: 1, mode: by, capAsked: row.cap, insideAMark: row.inMark, shownAsked: row.shown, shownAt: shot.shownAt, mark: on ? laid : null, ...(shot.ground ? { ground: shot.ground } : {}), knight: shot.knight, shapes: shot.shapes, builtCap: built, effectInMarkAlpha: inMark, sha256: save(file, shot.url) });
+            facts.push({ file, window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, tick: got.tick, step: got.step, pxPerL: got.pxPerL, share: 1, mode: by, capAsked: row.cap, insideAMark: row.inMark, shownAsked: row.shown, shownAt: shot.shownAt, mark: on ? laid : null, ...(shot.ground ? { ground: shot.ground } : {}), knight: shot.knight, shapes: shot.shapes, builtCap: built, effectInMarkAlpha: inMark, sha256: save(file, shot.url) });
             console.log(`effects still: ${file}  shown at ${JSON.stringify(shot.shownAt)}${shot.ground ? `, on the bare floor ${shot.ground.mean.toFixed(3)} (${shot.ground.over} px over the built cap)` : ''}`);
           }
         }
