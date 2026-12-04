@@ -3,6 +3,95 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes).
 
+## MARKS 18, NOT HANDED IN (Dec 3, 2026, from 5:01 PM MT): BUILD-36, a square-ended lane with round corners
+
+Branch `agent/world-marks-offset` (apart, by the lead's YES of 5:05 PM MT; `agent/world-marks` stays at
+MARKS 17: code b6a8fa6a, the report's tip 1febd7cc). It is handed in only after the boss agent's mend is
+handed in (the lead's order of 5:01 PM MT: "the rules' shape first ... then the paint, in the same trial or a
+later one, never an earlier"). Until then nothing of it is in a handed tip.
+
+THE ORDER (the manager's BUILD-36, 4:54 PM MT, by the lead's mail of 5:01 PM MT): "the paint is the card's
+rectangle grown by 0.47 L as a true offset with round corners, 8.94 L by 2.54 L for the Charge ... the
+paint's corners are round, not square (GAME-PLAN-settings.md l.132)", for the four families (lane, stampede,
+clamp, fissure), "on a branch, a test red first".
+
+What went before it:
+- 4:05 PM MT the lead asked one line (BUILD-32B 4 (e) D.4): is the painted lane the card's rectangle grown by
+  0.47 L as a true offset with round corners. My line (4:08 PM MT): NO. It was the rectangle that holds the
+  rules' capsule grown by the outset, its corners square, and 0.80 L longer than the card at each end (the
+  capsule's round ends reach past the card's length). 4:12 PM MT: "Build nothing for it."
+- 5:01 PM MT the order above, with one line asked by 6:00 PM MT. My line went between 5:01 and 5:04 PM MT
+  (the lead's answer "taken whole" is of 5:05 PM MT): the ends' place is the scene's (footprint.ts, laneOf,
+  keptLane), the drawing is mine (shapes.ts); what I need from the mark is `Hazard.mark.shape` as the
+  contract's `box` equal to the card's rectangle for the four families, and then laneOf hands the right ends
+  with no change of the scene; one request of the scene, no blocker (a square-ended lane shorter than it is
+  wide: both ends one place, `size2` its half length, `angle` its way).
+- The scene's agent, 4:43 PM MT, two points, answered: (1) its row of a box with no length (size 0) stays;
+  with this rev it is painted as a disk of the outset's radius (tested). (2) the lords' props arrive as
+  `warning` rows of the look `neutral`: no word of its own for the seam until a still shows it; my pick of a
+  word if one is needed: `trail`.
+
+WHAT IS BUILT (STATED: read it in the code; MEASURED where it says so)
+- `shapes.ts`, `squareBand`: the part of a square-ended lane grown by `g` between two places along it, in
+  pieces that never lie over one another: the middle (as wide as the rectangle grown), beyond each short
+  side the side's own strip and a quarter circle of the radius `g` at each of its two corners; where a part
+  ends inside a grown end, slices that end inside the round. `squareAcross`: how wide the paint is at a place
+  along it. `fill` of a square lane is the whole band; `stroke` is a line beside each side and a quarter ring
+  at each corner. A growth of nothing or less keeps the rectangle's square corners (an inward offset of a
+  rectangle is a rectangle).
+- `paint.ts`: the front's fill, the head's line and the steps of the brightening are as wide as the paint is
+  inside a grown end, so nothing reaches past a round corner (before, each was a box right across).
+- The card's rectangle is the rectangle that holds the handed capsule (the scene's laneOf gives a box as the
+  capsule that lies in it end to end). No number of the game is typed: the outset is `mark_paint_outset_L`.
+- SAFE IN ANY ORDER: the rectangle that holds the capsule holds the capsule, so its growth holds the
+  capsule's growth. The paint shows no less than what hurts whether the rules carry the capsule (today) or
+  the card's rectangle (after the boss agent's mend). The test holds both at five sizes.
+- What the Charge is painted as: today the handed lane is the rules' capsule, 8.00 L between its ends with a
+  half width of 0.80 L (MEASURED off the stored ride's mark at step 38252), so the paint is 10.54 L by
+  2.54 L with round corners. With the card's rectangle in the mark (8 L by 1.6 L) the same code paints
+  8.94 L by 2.54 L: the test lays a box of `breaker.charge.length_L` through the scene's laneOf and reads
+  the paint's reach as the box grown by the outset on every side (the width is the test's own case: the data
+  names none).
+
+THE TEST, RED FIRST (MEASURED)
+- ff309450, the test alone: tests/world/marks/marks.test.ts 49 failed of 184 (its commit message says "of
+  188": mis-stated, corrected in 75c23bd8's message). Red: the fill at 5 sizes for each of the four words and
+  no word (25), the lines (5), the whole painter at 4 sizes and 4 moments (16), a rectangle of no size as a
+  disk, the box of the contract, the corner by the round line's test. Green before and after, as they must
+  be: all that hurts lies in the paint (5), a growth of nothing keeps square corners.
+- A fault of my own test found on the way: the lane's test took its frame by a division by the lane's
+  length, so on a lane of no length it read no place and passed. Mended (the frame is by the angle), and
+  every case now counts the places it read (more than 100).
+- 75c23bd8, the paint: tsc 0; tests/world/marks 5 files, 279 passed, 0 failed (233 at MARKS 17; 46 new);
+  `npm run mark-floor -- --check` PASS: LA1 10th percentile 3.68:1, 99.7% of the dark edge has its pale edge
+  within 12 px; LA2 3.39:1, 100.0%; LA8 6.27:1, 100.0% (the same lines as MARKS 17: the three pairs hold no
+  lane's corner). The run was made before the last change of that commit, comments alone (tsc 0 after it).
+- NOT RUN: the whole `npm test` and `npm run build`. They are owed on the rev that is handed in, on a
+  scratch of the trial's tip of that hour, niced, alone.
+
+THE PICTURE (assets-src/marks/proof/, its line in MADE.txt)
+- `Dusk Knight - Marks pair BUILD-36 square-ended lane before with square corners and now with round corners
+  Breaker Charge beside FX6-3 moment 2 - 2236x2812.png` (88f5ca34): the Breaker's Charge of the stored ride
+  (it plays on this data set: 127 checkpoints met) at the steps 38253, 38291, 38322 and 38345, before and
+  now, at 100% and 300%, on the painted floor of LA1 and on the stand-in ground, beside the approved FX6-3
+  moment 2. MEASURED: before and now differ in about 1,600 pixels a still, all inside the lane's own box, at
+  its four corners.
+- What a fresh eye would fault (kit/FAULTS.md l.7; no number, rule 6): "does not match the approved
+  picture": the lane of FX6-3 has square corners in all three moments and this one's are round. It is the
+  order (BUILD-36 names GAME-PLAN-settings.md l.132 over the picture); I say it so that nobody finds it
+  later. Nothing else new: no seam shows between the pieces at 300%, the rim and the pale edge keep their
+  widths round the corner.
+
+NOT DONE
+- The hand-in, the whole run, the mail of the rev: they wait for the boss agent's mail of what the mark
+  carries and for its mend to be handed in.
+- A lane shorter than it is wide has no way of its own until the scene hands `angle` and `size2` (asked;
+  the lead's 5:05 PM MT: it goes to the scene's agent and into kit/REQUESTS.md): I paint what is handed.
+- The neutral looks on a lane (the bracket, the plain dashes) lie on the card's rectangle itself, not grown:
+  they have no corner and are not touched.
+
+PICKS: none new (24 in all). Takes: 0 made, 0 kept (a code part).
+
 ## MARKS 17 (Dec 3, 2026, 2:51 to 4:28 PM MT): the four rows owed, on the landed main f7c9f80a
 
 The lead's order of 2:51 PM MT ("rows of yours wait on nothing: OWED rev 15 ... O260 ... O612 ... O658 ...
