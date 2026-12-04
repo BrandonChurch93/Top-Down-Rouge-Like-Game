@@ -11,6 +11,12 @@ export interface SaveDoor {
   write(key: string, text: string): Promise<void>;
   /** Forget a key. */
   remove(key: string): Promise<void>;
+  /**
+   * Every key the store holds (kit/addenda/015-the-save-at-the-hiding.md, rule 5: a page that has taken the
+   * claim "removes the names of the holders before it", and must see them to do so). A store that cannot
+   * list its keys leaves it out: the save then removes the names it knows of and no others.
+   */
+  names?(): Promise<string[]>;
 }
 
 /** The part of the browser's storage the doorway uses. */
@@ -18,6 +24,9 @@ export interface WebStore {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
   removeItem(key: string): void;
+  /** How many keys the storage holds, and the key at a place of that row (the browser's storage has both). */
+  readonly length?: number;
+  key?(index: number): string | null;
 }
 
 /**
@@ -38,6 +47,15 @@ export function webDoor(store: WebStore, prefix: string): SaveDoor {
     read: (key) => answer(() => store.getItem(k(key))),
     write: (key, text) => answer(() => store.setItem(k(key), text)),
     remove: (key) => answer(() => store.removeItem(k(key))),
+    names: () => answer(() => {
+      const names: string[] = [];
+      const count = store.key === undefined ? 0 : (store.length ?? 0);
+      for (let i = 0; i < count; i++) {
+        const key = store.key!(i);
+        if (key !== null && key.startsWith(prefix)) names.push(key.slice(prefix.length));
+      }
+      return names;
+    }),
   };
 }
 
@@ -47,6 +65,7 @@ export function memoryDoor(kept: Map<string, string> = new Map()): SaveDoor {
     read: (key) => Promise.resolve(kept.get(key) ?? null),
     write: (key, text) => { kept.set(key, text); return Promise.resolve(); },
     remove: (key) => { kept.delete(key); return Promise.resolve(); },
+    names: () => Promise.resolve([...kept.keys()]),
   };
 }
 

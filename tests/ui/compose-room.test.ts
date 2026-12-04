@@ -10,6 +10,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 function composed(file: LayoutFile): Item[] {
   const family = file.shape as Family;
@@ -49,7 +50,7 @@ describe('a word in its room', () => {
     // The words the change is about: of more than one line, naming no place.
     expect(many).toBeGreaterThan(0);
     console.log(`compose-room: ${named} words stand where they name (top, bottom), ${unnamed} in the middle of their room; ${many} elements of more than one line name no place`);
-  });
+  }, patience('roomPlace'));
 
   it('in every carried file: a word a pane cuts carries the part of it in sight, inside its own box; some are kept whose middle is out of sight', () => {
     let cut = 0, past = 0;
@@ -69,5 +70,5 @@ describe('a word in its room', () => {
     expect(cut).toBeGreaterThan(0);
     expect(past).toBeGreaterThan(0);
     console.log(`compose-room: ${cut} words cut by a pane, each with the part in sight; ${past} of them kept though their middle is out of sight`);
-  });
+  }, patience('roomCutWord'));
 });

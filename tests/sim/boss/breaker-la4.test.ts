@@ -8,7 +8,7 @@ import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { VENOM_SPRAY_KEY, sprayLines, sprayOwn, threatens, venomSpray } from '../../../src/sim/boss/breaker-la4';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hit, inside, own, phaseLog, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hit, inside, momentOf, moments, own, phaseLog, planNumber, radians, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = venomSpray();
@@ -303,6 +303,37 @@ describe('Venom Spray: the Stinger-Wrench opening (l.43)', () => {
     expect(f.state.boss!.open).toBe(false);
     expect(own(f).phase).toBe('rest');
     expect(s(f).wrench).toBe(false);
+  });
+
+  it('what it says (beats.ts, sayMoment): the spit on the tick the lines fire, once a spray, and the wrench on the tick the rider earns it, once; with the rider far from its flank no wrench is said', () => {
+    const f = scorpion();
+    const spit = momentOf(f, /la4_scorpion_venom_spit/);
+    const wrench = momentOf(f, /the earned opening of Venom Spray/);
+    const tip = smashed(f);
+    untilPhase(f, 'recovery', 'smash');
+    const laid = lines(f).filter((h) => h.phase === 'tell');
+    const fires = laid[0]!.liveAt;
+    tick(f);
+    expect(moments(f, spit, wrench)).toEqual([]);
+    rideTo(f, closeBy(f, tip));
+    tick(f);
+    expect(s(f).wrench).toBe(true);
+    const earned = f.state.clock.tick;
+    expect(earned).toBeLessThan(fires);
+    expect(moments(f, spit, wrench)).toEqual([{ moment: wrench, tick: earned }]);
+    until(f, () => own(f).phase !== 'recovery', 'the end of the recovery');
+    expect(moments(f, spit, wrench)).toEqual([{ moment: wrench, tick: earned }, { moment: spit, tick: fires }]);
+    // The second loop's spray, the rider far from the flank: its spit on its own tick, and no wrench.
+    nextLoop(f);
+    const again = smashed(f);
+    untilPhase(f, 'recovery', 'smash');
+    const b = bossBody(f);
+    rideTo(f, at(b.pos, Math.atan2(b.pos.y - again.y, b.pos.x - again.x), b.radius + f.data.number('scorpion.spray_flank_within_L') + NEAR));
+    const next = lines(f).filter((h) => h.phase === 'tell')[0]!.liveAt;
+    expect(next).toBeGreaterThan(fires);
+    until(f, () => own(f).phase !== 'recovery', 'the end of the recovery');
+    expect(s(f).wrench).toBe(false);
+    expect(moments(f, spit, wrench)).toEqual([{ moment: wrench, tick: earned }, { moment: spit, tick: fires }, { moment: spit, tick: next }]);
   });
 
   it('while it fires counts as while it fills: a rider who comes close in the fire earns it too; one who comes when the lines are spent does not', () => {
