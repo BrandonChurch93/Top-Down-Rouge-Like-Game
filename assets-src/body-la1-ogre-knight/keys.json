@@ -1,0 +1,27 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the sheet's first figure: on the move sheet the working look's own first figure, on the others the pose asked as a copy of it; it sets the sheet's scale (the lead, Dec 4, 2026, 8:19 AM MT: one scale for all by the first figure) and is not a key. 'rearHeel' names the sheets whose keys are set by the rear boot's heel and not by the middle of the stance: the card's wind-up, strike and recovery (game-plan/ENEMIES-behaviours.md l.171: S1 stamps forward within its stance, without moving the feet anchor).",
+  "reference": {
+    "key": "EN1-3",
+    "heightPx": 475
+  },
+  "canvas": {
+    "width": 1024,
+    "height": 640,
+    "footX": 512,
+    "footY": 600
+  },
+  "rearHeel": [
+    "t1_windup.png",
+    "t1_strike.png",
+    "t1_recovery.png"
+  ],
+  "sheets": {
+    "t2_move.png": ["cal", "move-1", "move-2", "move-3", "move-4", "move-5", "move-6"],
+    "t1_idlehit.png": ["cal", "idle-1", "idle-2", "hit-1", "hit-2", "hit-3"],
+    "t1_arrival.png": ["cal", "arrival-1", "arrival-2", "arrival-3"],
+    "t1_windup.png": ["cal", "windup-1", "windup-2", "windup-3"],
+    "t1_strike.png": ["cal", "strike-1", "strike-2", "strike-3"],
+    "t1_recovery.png": ["cal", "recovery-1", "recovery-2", "recovery-3"],
+    "t1_death.png": ["cal", "death-1", "death-2", "death-3", "death-4"]
+  }
+}
