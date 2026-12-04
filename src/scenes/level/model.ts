@@ -16,7 +16,7 @@ import {
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import type { DeadBody } from './bodies';
-import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BodyMoments, POSE_ALOFT, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { boxOf, topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -1173,7 +1173,7 @@ export class SceneModel {
       if (st.thin) continue;
       // (b) A living body behind it.
       for (const e of state.enemies) {
-        if (e.gone || winds(e) !== 0) continue;
+        if (e.gone || over(e) !== 0) continue;
         const y = lerp(e.prev.y, e.pos.y, a);
         if (y >= st.anchor || y < st.y0) continue;
         const x = lerp(e.prev.x, e.pos.x, a);
@@ -1191,12 +1191,14 @@ export class SceneModel {
    * anchor or lower, and its picture reaching into the solid's (bodyReaches); of several the lowest. Its place in
    * `standing`, or -1: none, or the knight is behind that solid (it is then laid after him, and nothing that
    * lies on the ground is laid over him for it).
+   * `aloft`: the body died aloft (bodies.ts, DeadBody.air): it was over every solid, so the solid is the
+   * lowest its picture reaches into, wherever its feet were.
    */
-  private solidBehind(x: number, y: number, r: number): number {
+  private solidBehind(x: number, y: number, r: number, aloft = false): number {
     const standing = this.standing;
     for (let k = standing.length - 1; k >= 0; k--) {
       const st = standing[k]!;
-      if (st.anchor <= y && bodyReaches(st, x, y, r)) return st.overRider ? -1 : k;
+      if ((aloft || st.anchor <= y) && bodyReaches(st, x, y, r)) return st.overRider ? -1 : k;
     }
     return -1;
   }
@@ -1665,7 +1667,7 @@ export class SceneModel {
       const d = deadBodies[k]!;
       if (now + a >= d.until || !seen(d.x, d.y, d.radius)) continue;
       if (!lookFor('enemy', bodyLook(d.body).id, d.form)) continue;
-      const solid = this.solidBehind(d.x, d.y, d.radius);
+      const solid = this.solidBehind(d.x, d.y, d.radius, d.air);
       if (solid >= 0) beforeSolid.push({ dead: true, at: k, solid });
       else layDead(d);
     }
@@ -1692,7 +1694,7 @@ export class SceneModel {
     const winders = this.winders;
     winders.length = 0;
     for (const e of state.enemies) if (!e.gone) bodies.push(e);
-    bodies.sort((p, q) => winds(p) - winds(q) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    bodies.sort((p, q) => over(p) - over(q) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
     // The solids that stand (R93), among the bodies by their ground anchors (kinds.ts, solidAnchorY): each is
     // laid right before the first body that stands as low as its anchor or lower, so every body higher up
     // lies under it and every other over it; two solids by their anchors, then by their ids.
@@ -1715,9 +1717,8 @@ export class SceneModel {
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
-      // Before a body that winds up, every solid left: the bodies that wind are the last of the order.
-      const windsUp = winds(e) !== 0;
-      layUpTo(windsUp, y);
+      // Before a body aloft or one that winds up, every solid left: those are the last of the order.
+      layUpTo(over(e) !== 0, y);
       if (!seen(x, y, e.radius)) continue;
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
@@ -2369,6 +2370,18 @@ function isLineFlash(it: DrawItem): boolean {
 interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem }
 
 /** 1 for a regular or an elite in its tell or its strike (Enemy.act), 0 for every other body: the bodies' order (list). */
+/**
+ * Where a living body lies among the standing solids: 0 by its feet; 1 aloft, over every solid and under
+ * the bodies that wind up (game-plan/GAME-PLAN-systems.md l.451, "fliers pass over"; BUILD-57, point 9 (e),
+ * "A flyer is drawn over every solid"; Enemy.pose, the contract's own word since contract 3); 2 winding up
+ * or striking, over all.
+ * PICK (no line orders a flier against a body that winds up): the wind-up stays on top, as it was. To undo:
+ * the two numbers.
+ */
+function over(e: Enemy): number {
+  return winds(e) !== 0 ? 2 : e.pose === POSE_ALOFT ? 1 : 0;
+}
+
 function winds(e: Enemy): number {
   const act = e.act;
   return act !== undefined && (act.state === 'tell' || act.state === 'strike') && WIND_UP_FORMS.includes(e.form) ? 1 : 0;

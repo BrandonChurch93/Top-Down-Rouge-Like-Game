@@ -206,6 +206,34 @@ describe('BUILD-57, point 9: the solid gives way', () => {
     expect(dead(far.id)).toBeLessThan(live(north.id));
   }, TEST_MS);
 
+  it('(e) a flier aloft is laid over every standing solid, which does not give way for it; dead, it stays over the solid it died behind', () => {
+    // The dead are listed for a painter alone (bodies.ts).
+    paint('enemy', () => {});
+    const b = bed(PHASE_1_WINDOWS[0]);
+    const s = b.solid.shape;
+    const spec = PHASE_1_BODIES[0]!;
+    // Behind the solid as (b) places a body: on the ground the solid gives way for it, and it lies under it.
+    const flier = placeBody(b.state, spec, s.x, s.y - s.r * 2);
+    let list = listOf(b);
+    expect(solidOf(list).seenThrough).toBe(solidSeenThroughShare());
+    expect(list.findIndex((it) => it.kind === 'enemy' && it.id === flier.id)).toBeLessThan(list.indexOf(solidOf(list)));
+    // Aloft (src/sim/contract/types.ts, EnemyPose: its owner writes it).
+    flier.pose = 'air';
+    b.model.tick(b.state, []);
+    list = listOf(b);
+    expect(solidOf(list).seenThrough).toBeUndefined();
+    expect(list.findIndex((it) => it.kind === 'enemy' && it.id === flier.id)).toBeGreaterThan(list.indexOf(solidOf(list)));
+    // It dies aloft: its dead body stays over the solid.
+    b.state.clock.tick++;
+    const killed: SimEvent = { type: 'enemyKilled', tick: b.state.clock.tick, id: flier.id, body: flier.body, form: flier.form, weapon: b.state.meta.start.loadout.starter, credit: true, pos: { ...flier.pos } };
+    b.state.enemies = b.state.enemies.filter((e) => e.id !== flier.id);
+    b.model.tick(b.state, [killed]);
+    list = listOf(b);
+    const dead = list.findIndex((it) => it.kind === 'enemy' && it.id === flier.id && it.deadAt !== undefined);
+    expect(dead).toBeGreaterThan(list.indexOf(solidOf(list)));
+    expect(solidOf(list).seenThrough).toBeUndefined();
+  }, TEST_MS);
+
   it('(d) lays a seen-through solid\'s picture at its share and its shadow as it was; a whole solid as its painter lays it; a stand-in thinned in its shapes', () => {
     paint('solid', tallSolid);
     const laid: { part: 'add' | 'picture'; alpha: number }[] = [];
