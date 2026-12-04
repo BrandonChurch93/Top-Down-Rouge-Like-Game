@@ -195,7 +195,13 @@ type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; b
 const ringsAs = new Map<RingLook, RingLook>();
 /** For a sheet alone (`reduceRings`): every ring is painted from a copy of its item with the bit of Reduce Motion on it. */
 let ringsReduced = false;
+/** For a sheet alone (`stillRays`): the Smite's spark is painted from a copy of its item with the bit of Reduce Motion on it. */
+let raysStill = false;
 function reRing(): void {
+  if (raysStill) {
+    const rays = smiteSparkPainter(frameInfo);
+    register('spark', SMITE, ANY, (item, sink) => rays({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
+  }
   for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
   if (ringsReduced) {
     for (const look of RING_LOOKS) {
@@ -441,6 +447,17 @@ const effectsDev = {
    * the bodies a Smite acts on (not the rules: for a ride whose knight holds no weapon of the Smite's rank);
    * 'all': every plain spark (not the rules: to see many at once); 'off': the scene as it is.
    */
+  /**
+   * For a sheet alone: the Smite's spark painted as under Reduce Motion (the bit of WorldFlags.reduceMotion on a
+   * copy of its item; the scene sets that bit on the rider's item only). A painter that does not read the bit
+   * lays the same picture. Nothing of the state changes.
+   */
+  stillRays(on: boolean): boolean { raysStill = on; if (!on) installEffects(); reRing(); return raysStill; },
+  /**
+   * For a sheet alone: the scene's own side of the player's Reduce Motion and the word of his `flashing`, as
+   * the app hands them (src/scenes/level/view.ts, setReduceMotion, setFlashing; null: the setting's start).
+   */
+  sceneMotion(reduce: boolean, flashing: string | null): { reduce: boolean; flashing: string | null } { scene.setReduceMotion(reduce); if (!scene.setFlashing) throw new Error('This scene takes no word of flashing'); scene.setFlashing(flashing); return { reduce, flashing }; },
   smites(mode: 'off' | 'event' | 'big' | 'all'): string { smiteMode = mode; if (mode === 'off') installEffects(); reRing(); return smiteMode; },
   /**
    * MEASURED off the rules' state at this tick: the living bodies whose own act is in `strike`, all of them
