@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 34 and SCENE 35 (the holed shapes; the two rings; a going named in cuedBodies) and the whole run for t39 (written Dec 4, 2:55 AM MT by my clock)
+## SCENE 34 and SCENE 35 (the holed shapes; the two rings; a going named in cuedBodies) and the whole run for t39 (written Dec 4, 2:54 AM MT by my clock)
 
 THE ORDERS. The contract's mail of 1:55 AM (THE FLIP of Hazard.shape to HazardShape: mend my readers on my own
 branch for t39, mail the lead the sha and the probe's count; "WHO TESTS THE HOLE: YOU, as the painter"). The
