@@ -4,6 +4,32 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O238, the sheet made again: the Giant Boar Raider in each window's OWN judged ride, on the landed main (10:00 to 10:07 PM MT, Dec 3, 2026)
+
+The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own window on the landed main, the file and the tick named on the sheet, and per panel whether a figure lies under a HUD piece. No take, nothing generated, no film.
+
+- THE TREE: agent/world-kit 2c040cc4, which is KIT 16 (79ab798a) with the landed main 36e6bd11 (T36) merged; the kit built by `node pipeline/art/ui_kit.mjs` (`--check` whole).
+- THE RIDES, the landed main's own files (blobs by `git ls-tree HEAD judged/`): wide 1f82fd29, iPad d71f978b, upright phone 83bb94a8, sideways phone a685c2b1.
+- THE STEPS, by `node tests/world/kit/field_steps.mjs --replay <ride> --form giant` (the Giant's largest blow with 0.25 to 0.8 of its health left, 6 steps on), MEASURED: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344 (the same four as the rehearsal on the tree before T36).
+- THE STILLS: `node tests/world/kit/field_stills.mjs --replay <ride> --steps <n> --window <its window> --bare`, four each (painted, stand-in, and both with the interface off); every one exit 0, 51 or 53 checkpoints met.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit field in a run, the Giant Boar Raider in each window's own judged ride, painted beside the stand-in in the four windows - 2480x2750.webp` (1,134,576 bytes). Each row names its ride's file and step. LOOKED AT.
+- PER PANEL, a figure under a HUD piece (MEASURED: the px of the figures and marks, found with the interface off, that the interface's own pixels cover):
+  - the wide window, `judged/la1-1-none-seed-20261202-wide.json`, step 21090: NOT SEEN. 0 of 4,154 px. The figure 1177 and the health mark stand over the Giant in the field's middle.
+  - the iPad, `judged/la1-1-none-seed-20261202-ipad.json`, step 21763: SEEN. 3,326 of 8,233 px lie under the interface: the figure 1435 stands under the boss bar's lower rail, its upper half hidden; the health mark below it is whole. The sheet shows the place a third time with the interface off.
+  - the upright phone, `judged/la1-1-none-seed-20261202-phone-upright.json`, step 20387: NOT SEEN. 0 of 8,352 px. The figure 855.
+  - the sideways phone, `judged/la1-1-none-seed-20261202-phone-sideways.json`, step 21344: NOT SEEN. 0 of 7,607 px. The figure 1233.
+- WHAT THIS IS NOT: one step a window is no search of the whole fight. That a figure is not under the interface at these four steps does not say it never is.
+- THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
+- NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word.
+
+## The Defeat working sheet as a JPEG under 3 MB (10:07 PM MT, Dec 3, 2026)
+
+The lead, 10:06 PM MT: the sheet's PNG of 5,398,326 bytes out of the tree at both places, a JPEG under 3,000,000 bytes in their place. Nothing composed again, nothing cut or painted for Defeat.
+
+- `python3 assets-src/ui-kit/proof_defeat_art.py --lighten 79ab798a` (a new way of that script, run once): it read the PNG from git (held to sha256 f557953d...), and wrote `... Defeat art, the four windows, cuts as drawn, no take - 4492x2344.jpg` at `references/working/` and at `assets-src/ui-kit/proof/`: MEASURED 4492 x 2344, JPEG quality 87 (the first of 95, 93, 91, 89, 87 under the limit), 2,817,668 bytes, sha256 cd642aa7e18d.... The two PNGs are out of the tree; they stand in the history at 79ab798a.
+- The row of ASSETS.md and the sheet's own RECIPE.md under references/working/ name the JPEG and say what it is made from. The wide window's PNG (2,792,331 bytes) stays as it is.
+- NOT RUN: the script's composing run (it would make the working sheet again from today's stills; nothing more is made for Defeat until Brandon's word). It still writes PNGs: a sheet made again by it would have to be lightened again.
+
 ## KIT 16: the app's icon by LR159, the master and the exports, a WORKING PICTURE, NOT APPROVED (9:19 to 9:35 PM MT, Dec 3, 2026)
 
 The lead, 9:17 PM MT (for the gate's M12.14): the master by ONE edit of the clean UI9-4; tests red first; the exports of LR159's list by one script; a row of ASSETS.md and the register's part as a working picture; a sheet. Built before the damage-figure sheet because the landed-t36 mail was not in.
