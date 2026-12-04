@@ -151,8 +151,11 @@ describe('the pictures baked narrower', { timeout: READS_MS }, () => {
   });
 
   it('a row not narrowed says nothing of it', () => {
+    // By the file: every row that lays a narrowed file says so (a part that stands for its first state too), and no other.
+    const narrowedFiles = new Set(Object.values(narrow.rows).flatMap((n) => n.rows).filter((n) => parts[n] !== undefined).map((n) => parts[n]!.file));
+    expect(narrowedFiles.size).toBe(Object.keys(narrow.rows).length);
     const said = Object.entries(parts).filter(([, p]) => p.narrowed !== undefined).map(([n]) => n).sort();
-    expect(said).toEqual(Object.values(narrow.rows).flatMap((n) => n.rows).filter((n) => parts[n] !== undefined).sort());
+    expect(said).toEqual(Object.entries(parts).filter(([, p]) => narrowedFiles.has(p.file)).map(([n]) => n).sort());
   });
 
   it('the ends are the original\'s pixel for pixel and the height is the same: the PNGs, read here', () => {

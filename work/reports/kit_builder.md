@@ -3,6 +3,23 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 27: a frame's floor is held as its frame; the nine baked to 2048 px; the guard (the lead's ruling of 3:05 PM MT, Dec 4, 2026; G3's fault of 3:10 PM MT; written 3:29 PM MT)
+
+- STANDS ON trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (51e28aec), so on main a5415529. src/data/MANIFEST.json does not move (nothing under src/ is touched).
+- THE FLOOR (G3, MEASURED by it on its loader's union with 19c2c122: Level up and ten more screens of a ride ask floor.iron, which carried `over`). My walk did not follow the floor a frame draws behind it. Red 3:08 PM (tests/world/kit/ui_kit.hold.test.ts 3 failed, 12 passed), green: `holdsOf` follows it as src/ui/kit-register.ts `floorOf` lays it. MEASURED: one row changes, floor.iron over to run. Sha 05b93ef4 mailed to G3, the packs' builder and the sheets' builder at 3:11 PM.
+- NOT A FAULT, looked at: `setPips` (src/ui/bind.ts l.98) can ask the `empty` twin of a `filled` state a layout names; the diamond pair is both of a run, the square pair is named by no ride screen, the star has no empty row.
+- THE SIDE: `SIDE_MOST` in pipeline/art/ui_kit.mjs, a marked PICK citing the lead's mail of 2:58 PM (the number is the lead's). ASKED for kit/REQUESTS.md: a named setting for the most a single picture's side may be, 2048 px.
+- THE NARROWING: assets-src/ui-kit/narrow/make.py and narrow.json; seven pictures and two masks at 2048 px; by 26, 8, 30, 35, 32, 30 and 32 px (0.42 to 1.86 percent of the run); the table is in assets-src/ui-kit/RECIPE.md, KIT 27. Originals untouched. Rows say `narrowed`.
+- THE GUARD: `overSide`, called by the build; tests/world/kit/ui_kit.side.test.ts (10 tests, red first at 3:13 PM: the file failed whole, none of the three names was there).
+- TESTS MENDED, each because it held a byte copy that a narrowed picture is not: tests/world/kit/ui_kit.test.ts (a row's file against its original), ui_kit.hold.test.ts (one file for two rows), ui_kit.wells.test.ts (the mask against wells.json, the pack's sheet of the mask, the built-in parts); ui_kit.side.test.ts now holds those pictures to their originals. assets-src/ui-kit/dead.json written again (least and most unchanged).
+- MEASURED 3:28 PM MT on the tree before the commit: quick list with tests/ui/compose-dead.test.ts 21 files, 231 passed, 1 expected fail; tsc 0; marks PASS, 591 pictures, 0 faults; wells, pieces, icon, bands and narrow `--check` whole; ui_kit `--check` whole (203 parts on 197 pictures, 202 files, 27,960,564 bytes); the dead plates 0 faults; `npm run build` exit 0 (3:22 PM).
+- MY MODEL'S NUMBERS, as given at 3:04 PM (PIL, bilinear, not the game's painter): the narrowed picture against today's in each window's widest drawing, largest difference 4 of 255 (button.disabled on the iPad), mean 0.11 to 0.37, 0 px over 8 levels in 14 cases. STATED then; not measured again on the baked files.
+- LOOKED AT by me at 100 percent: the nine on the built page, eight stills (assets-src/ui-kit/proof/, `Dusk Knight - KIT 27 ...`): ends whole, runs even, no seam, fills in their wells. Three of the nine have a wider drawing at a larger Text size, not drawn here (RECIPE.md says which).
+- (e) THE WIDEST WINDOW THE RULES LET STAND: UNKNOWN. src/ui/window-rule.ts `layoutWindow` takes any window's size and names no most; a search of src/ui, src/core, src/app, src/data/settings.json, src/data/ui/rules.json and config/ for a most of a window found none. A window wider than the four judged ones would draw the XP bar over 2048 px on screen from the same picture: named, not cured.
+- ASSETS.md: one row for the nine made by code. NOTE, not mine to cure: ASSETS.md on trial/t41 holds the rows of KIT 21 and KIT 23 three times each (l.436, l.477, l.647 before my row).
+- NOT DONE: the two pieces and the making smaller at load (the lead's (d)); a before and after sheet; the stills at the larger Text sizes; Q1's pack (public/assets/ui/ and packs.json are its to commit).
+
+
 ## THE NINE PICTURES WIDER THAN 2048 PX: measured and a pick, NOTHING BUILT (the lead's ask of 2:58 PM MT, Dec 4, 2026; answered 3:04 PM MT; written 3:04 PM MT)
 
 - THE ASK: nine single pictures of the kit under public/assets/ui/kit/ are 2,056 to 2,083 px wide (found by the screens' app builder); for each, where the game draws it widest and whether over 2048 px on screen; a pick how they come to at most 2048 px with no seam and no blur a player can see; a guard.

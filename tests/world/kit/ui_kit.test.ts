@@ -356,7 +356,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       const bytes = files.get(row.file);
       expect(bytes, `${name}: ${row.file}`).toBeDefined();
       // A piece made from a kept take is no byte copy of it: its own test below holds it to the take.
-      if ((row as { take?: string }).take === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
+      // Nor is a picture baked narrower (KIT 27, `narrowed`): tests/world/kit/ui_kit.side.test.ts holds it to its original.
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
       expect(sha(readFileSync(join(ROOT, row.from))), name).toBe(register.originals[row.from]);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
