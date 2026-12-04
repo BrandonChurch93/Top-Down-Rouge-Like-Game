@@ -2,6 +2,38 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 5:37 AM MT: DV37, the other places of a boss card's own length are held equal to its setting (the mapper's O873); addenda 020 and 021 read (no setting)
+
+- **MOVES src/data/MANIFEST.json.** Data set `dbc0afcfee885f00f75ce70b28565e4f922849c6ad3d3efeccbd097623cb666f`. One commit, 6ad9cb0d0f713dcee5fd823996ee338405ef4862, over f33b32bb (DV35 + DV36 with main 0062a2f9); then main 94be93b7 merged, 8ec3459b.
+- What it holds. Nine rows of `pipeline/views.where.tsv` (l.121 to l.129) whose column agrees_with names a setting: the place is read by the plan's own words, and the build stops, naming both lines, when it differs from the setting. No number is typed; each row's words stand once in its file.
+
+| view (views.prose) | read from | words | setting it must equal |
+| --- | --- | --- | --- |
+| courtier_arch_exit_behind_L_at_the_pass | game-plan/boss-cards/LA7-gloaming-glade.md l.82 | "s later, 1.0 L behind her" | courtier.arch_exit_behind_L (l.82, "his exit point, 1.0 L behind her, is drawn") |
+| courtier_arch_exit_behind_L_at_the_check | LA7-gloaming-glade.md l.84 | "on his exact exit point 1.0 L behind her" | the same |
+| courtier_arch_exit_behind_L_at_the_picture | LA7-gloaming-glade.md l.257 | "hoof-mark on the moss 1.0 L behind her" | the same |
+| sunarcher_mirror_width_L_at_the_look | game-plan/boss-cards/LA4-scorched-wastes.md l.53 | "desert sun-mirrors (1.0 L wide," | sunarcher.mirror_width_L (l.70) |
+| sunarcher_mirror_thick_L_at_the_look | LA4-scorched-wastes.md l.53 | "0.3 L thick, polished gold front face and dark matte slate back" | sunarcher.mirror_thick_L (l.70) |
+| sunarcher_mirror_offset_L_at_the_entry | LA4-scorched-wastes.md l.56 | "sun-mirrors rise cleanly from the sand 3.5 L left and right of arena centre" | sunarcher.mirror_offset_L (l.70) |
+| sunarcher_mirror_width_at_the_prop_footprints | game-plan/BALANCE-feel.md l.362 (PR15-1) | "Two bronze sun-mirrors \| 1.00 ×" | sunarcher.mirror_width_L |
+| sunarcher_mirror_thick_at_the_prop_footprints | BALANCE-feel.md l.362 | "× 0.30 each, centres" | sunarcher.mirror_thick_L |
+| sunarcher_mirror_offset_at_the_prop_footprints | BALANCE-feel.md l.362 | "each, centres 3.50 either side of arena centre" | sunarcher.mirror_offset_L |
+
+- The card says the Courtier's length four times, not three as my block of Dec 3 had it (l.82 twice, l.84, and the table of pictures, l.257): MEASURED by `rg`. The why-cell of the setting's row (pipeline/settings.prose.tsv l.144) now says four; that one text of provenance/settings.json moves with it, no value.
+- The nine names are mine (the plan gives a second place no name): the setting's name with its dot as an underscore and the place after it. They stand in the where table's first column; no comment line says PICK. No reader needs them: an agent reads the setting; the rows are there so that one place of the plan cannot move alone.
+- Additive only: 9 new entries of views.prose and of its record, 9 new names of the type ProseValueName; no entry that stood changes; no export renamed. No list a test holds equal grew (MEASURED: the whole run below).
+- MEASURED, red first (the tests before the rows): `node --test pipeline/tests/views.test.mjs` 24 pass, 1 fail ("settings of a boss card said again: none"); `tests/data/said-again.test.ts` 1 failed, 1 passed ("expected [] to deeply equal [ 'courtier', 'sunarcher' ]"). The node test's red control: for each of the nine rows, that place alone given another number makes readViews throw "the setting <name> ... differ in the plan".
+- Tests: `pipeline/tests/views.test.mjs` (+1, now 25), `tests/data/said-again.test.ts` (2, each with its named limit READS_MADE_DATA_MS). `pipeline/README.md`: one sentence in "Two places that must agree".
+- The second half of O873, the nine word-valued pairs of views.cardOverrides parsed into kinds: NOT BUILT, by decision. The plan gives each pair one word or phrase (arc, compass, haul-back, ...); a kind would be a word of mine laid over the plan's, and the lead's rule keeps a word no line of the plan gives out of the data. The view carries the cell's own words with file and line; an agent that reads one holds its meaning against those words in its own test. If the lead wants kinds, the list of kinds is the lead's or the plan's to give.
+- MEASURED on 6ad9cb0d (main 0062a2f9), 4:48 AM MT: `npm run data` 0 settings differ, pipeline tests 174 pass, 0 fail; data:check 0; plan-values 0; touch-wordings 0; tsc 0; quick list 61 files, 547 passed, 0 failed, 1 skipped.
+- MEASURED, the whole run on 6ad9cb0d, 5:11:14 to 5:35:24 AM MT, ALONE (nothing else on the machine; the script in the foreground; HEAD the same sha before and after): npm test exit 0: 866 files of 866; 12,871 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; 1,406.54 s; data:check 0; plan-values 0; touch-wordings 0; tsc 0; build 0; hostcheck PASS. Output kept at /tmp/h37x-whole-6ad9cb0d.txt (this machine only).
+- THROWN AWAY: a first whole run on 6ad9cb0d, begun 4:49:04 AM MT, was ended from outside at 5:10:06 AM MT: `npm test` exit 143 (SIGTERM), no line of counts, no test red in what it wrote. The kernel's log of that minute has "crng reseeded due to virtual machine fork". The cause is UNKNOWN; I ran one `date; cat` at 5:10:07 beside it. It was run again alone, as above.
+- The merge of main 94be93b7 (8ec3459b): MEASURED `git diff --name-only 6ad9cb0d 8ec3459b`: 30 paths, 6 under kit/, 22 under references/, 2 under work/, none elsewhere. On 8ec3459b, 5:36 AM MT: `npm run data` 0 differ, no file moved, 174 pass; data:check 0; plan-values 0; touch-wordings 0; tsc 0; quick list 61 files, 547 passed, 0 failed, 1 skipped.
+- The habit of the lead's mail of 4:21 AM MT, at this merge: addendum 020 (the veteran's ring): none ("No setting is made", its l.5; no heading of settings, no line `name` = value). Addendum 021 (the account's record at a taking): none ("No setting is made", l.5 and l.22; `take_over_reply_s` stands as it is). MEASURED by grep and read whole. 020 sets aside the clause of LEAD-RULINGS.md l.259 that `veteran_ring_phone_width_px` (1179) is read from; the plan's line is not amended, so the setting stands, and who reads it is the bodies' painter's.
+- The lead's one line of 4:46 AM MT, answered: `effect_in_mark_alpha` (0.4, game-plan/BALANCE-weapons.md l.1333, held equal to l.1210) and `shot_clear_radius_L` (0.45, game-plan/BALANCE-feel.md l.483) are in the data today under those names.
+- PICKS: 0 comment lines.
+- NOT DONE: a whole run on 8ec3459b itself (begun after the push; its count goes to the lead in one line). The mapper's O1051: the node tests of pipeline/tests name no time limit (they are run by `node --test`, not by vitest, and stand on no 5,000 ms: MEASURED here on node v20.20.2, a test that waits 6,500 ms passes with no limit named; QUESTION to the lead with my pick: none is named there). The older list below.
+
 ## Dec 4, 2026, 4:43 AM MT: the hand-ins on the landed main: DV34 (6cdf8a28) for the walls' trial; DV35 + DV36 (37eecbdb) for t39; DV36, `revive_aura_across_L`
 
 - **MOVES src/data/MANIFEST.json** (DV36). Data set on 37eecbdb `7255e63b157a85bd856a40bcd9ba395290ecc519e5a04d85576f67f493b3e420`; 1,272 settings (MEASURED). Data set on 6cdf8a28 `95cd29a31726180214ca9b3ad8ceccad6830ac30d4180036282e703db3fbeea3`.
