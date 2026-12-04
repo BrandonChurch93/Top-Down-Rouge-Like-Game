@@ -437,23 +437,43 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     // Beside the aisle, the card's depth from its edge: a place on the row on each side of the gap.
     const left = gap + gapL() / 2 + deepL();
     const right = gap - gapL() / 2 - deepL();
+    // The row is cut at the ring's wall (l.524 "those beyond the wall do not show"; the lead's ruling of
+    // BUILD-36, 3): a place of the row is asked to hurt where it stands on the floor, half the band's depth
+    // or more inside the wall (the STAND-IN's round end touches the wall from inside, its two corners
+    // short), and a place beyond the wall is asked not to hurt.
+    let stood = 0;
     for (let k = 1; k <= march; k++) {
       expect(own(f).phase).toBe('strike');
       const front = -ring.r + (2 * ring.r * k) / march;
-      const mid = front - deepL() / 2;
+      // The band along the march: from its back to its front, cut at the wall behind the Warlord.
+      const back = Math.max(front - deepL(), -ring.r);
+      const mid = (front + back) / 2;
+      const half = (front - back) / 2;
+      const onFloor = (across: number) => Math.hypot(mid, across) <= ring.r - half;
+      const beyond = (across: number) => Math.hypot(mid, across) > ring.r;
       // The gap: clear on its middle and just inside its two edges, wherever the row is.
       expect(hurts(hs, place(f, aim, mid, gap))).toBe(false);
       expect(hurts(hs, place(f, aim, mid, gap + gapL() / 2 - NEAR))).toBe(false);
       expect(hurts(hs, place(f, aim, mid, gap - gapL() / 2 + NEAR))).toBe(false);
       // The row: on both sides of the gap, from its front to its back and no farther.
-      expect(inside(hs[0]!.shape, place(f, aim, mid, left))).toBe(true);
-      expect(inside(hs[1]!.shape, place(f, aim, mid, right))).toBe(true);
-      expect(hurts(hs, place(f, aim, front - NEAR, left))).toBe(true);
+      if (onFloor(left)) {
+        stood += 1;
+        expect(inside(hs[0]!.shape, place(f, aim, mid, left))).toBe(true);
+        expect(hurts(hs, place(f, aim, front - NEAR, left))).toBe(true);
+      }
+      if (onFloor(right)) {
+        stood += 1;
+        expect(inside(hs[1]!.shape, place(f, aim, mid, right))).toBe(true);
+        expect(hurts(hs, place(f, aim, back + NEAR, right))).toBe(true);
+      }
+      if (beyond(left)) expect(hurts(hs, place(f, aim, mid, left))).toBe(false);
+      if (beyond(right)) expect(hurts(hs, place(f, aim, mid, right))).toBe(false);
       expect(hurts(hs, place(f, aim, front + NEAR, left))).toBe(false);
-      expect(hurts(hs, place(f, aim, front - deepL() + NEAR, right))).toBe(true);
-      expect(hurts(hs, place(f, aim, front - deepL() - NEAR, right))).toBe(false);
+      expect(hurts(hs, place(f, aim, back - NEAR, right))).toBe(false);
       tick(f);
     }
+    // Both places stood on the floor for the greater part of the march: the checks above were asked.
+    expect(stood).toBeGreaterThan(march);
     // It fades at the far wall; the recovery follows, the card's time long, and the banner is planted.
     for (const h of hs) expect(h.phase).toBe('spent');
     expect(own(f).phase).toBe('recovery');

@@ -3178,8 +3178,10 @@ function play(state: State, ctx: Ctx): void {
  * l.107 lets a blow cut her in the breath too): the card's strike is said where the breath ran through, on
  * the first tick of the beat's recovery, the tick its helpers are called, never at the breath's first tick.
  * To undo: say 'strike' for the beat's part `strike` below.
- * The card is found by the kit's own name of the attack the joint named (the role's kit holds each attack
- * under the loop's word for it); a joint that names no attack of the kit (`rest`, `perch`) names no card.
+ * The card is the one the role says the joint's word belongs to (role.ts, `cardOf`); for a role that says
+ * none, it is found by the kit's own name of the attack the joint named (the role's kit holds each attack
+ * under the loop's word for it). A joint that names no attack and no part of one (`rest`, `perch`) names no
+ * card.
  */
 function stoodFor(state: State, ctx: Ctx, fight: BossFight): Playing | null {
   const role = roleFor(state, ctx, fight);
@@ -3187,6 +3189,17 @@ function stoodFor(state: State, ctx: Ctx, fight: BossFight): Playing | null {
   const bag = fight.own[role.key] as unknown as (LoopOwn & { inter?: Interlude | null }) | undefined;
   const it = bag?.inter;
   if (!bag || !it || !it.instead || it.part === 'come' || it.part === 'stand') return null;
+  // The role's own word for the card of a word of its loop (role.ts, `cardOf`): an attack's word, and a word
+  // that names a PART of one card. The Skylord's joint at the Rookery Call's strike end is `recovery`
+  // (LA4-scorched-wastes.md l.124, l.128): a takeoff laid there stands in the place of the Call's recovery,
+  // and the Call's recovery is said with it (the data's sound trigger "Rookery Call|recovery").
+  const told = role.cardOf?.(it.next);
+  if (told !== undefined) {
+    const name = kitNameOf(told);
+    if (told === '' || name === '') return null;
+    return { state: it.part === 'recovery' ? 'recover' : 'tell', card: told, attack: name, until: bag.until, standIn: true };
+  }
+  // A role that says no card of its words: the kit's own name of the attack the joint named.
   const kit = role.kitOf(ctx.data, state.meta.level.land) as unknown as Record<string, { name?: unknown } | null | undefined>;
   const attack = Object.hasOwn(kit, it.next) ? kit[it.next]?.name : undefined;
   if (typeof attack !== 'string') return null;
