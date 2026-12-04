@@ -789,7 +789,12 @@ export function holdsOf(root, parts) {
           if (typeof name !== 'string' || !parts[name]) continue;
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
-          for (const file of [row.file, row.well_mask]) {
+          // A frame draws its floor behind it, another row's picture: the floor the element names, else the
+          // frame's row's; none behind a hollow frame (`floor: false` on the element) nor a frame of a fixed
+          // size (src/ui/kit-register.ts l.659, `floorOf`). The floor is held as its frame is (the third
+          // screens agent's fault of Dec 4, 2026, 3:10 PM MT: floor.iron was let go, and Level up draws it).
+          const floor = name === stood && row.kind === 'frame' && row.fixed !== true && e.floor !== false ? parts[typeof e.floor === 'string' ? e.floor : row.floor] : undefined;
+          for (const file of [row.file, row.well_mask, floor?.file]) {
             if (!file) continue;
             const list = askedBy.get(file) ?? [];
             if (!list.includes(screen)) list.push(screen);
