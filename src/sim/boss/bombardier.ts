@@ -34,8 +34,8 @@
 //   art's: the bag holds what the picture needs (the kegs thrown, the roll, the rings that wait).
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard, enemyById, leftOf, rightOf } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { addHazard, enemyById, leftOf, rightOf, wholeOf } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
@@ -85,6 +85,12 @@ export interface Burst extends Blast {
   twin?: true;
   /** The ids of the helpers that died in it. */
   fell: number[];
+  /**
+   * True when the solids `raises` answered for this ring would leave the knight no counted way out of the
+   * marks that stand in their tell (the frame's check, role.ts, Frame.wayOut, `raised`): the signature raises
+   * none. Left out when a way out stands, when no mark stands in its tell, and when `raises` named none.
+   */
+  shut?: true;
 }
 
 /**
@@ -122,6 +128,15 @@ export interface BombardierSeams extends BeatSeams {
    * the second (`twin`), of which it is asked apart, with the same ring; `body` is the first on both.
    */
   blasted?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Caught): { openS: number } | null;
+  /**
+   * Asked of a ring whose strike is over, just before `burst` is told of it: the solids its burst would
+   * raise on the field (the signature raises them itself, in `burst`; the role raises none). With an answer
+   * the role asks the frame's way-out check of every mark of the boss's that stands in its tell, as one mark,
+   * with these counted as raised, and where it finds no way out `burst` is told `shut`
+   * (LA5-frozen-reach.md l.83 "never raises a cluster where it would leave the knight no counted way out
+   * (LR29); that blast then leaves none"). No answer, or none named: nothing is asked of the frame.
+   */
+  raises?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): readonly SolidShape[] | null;
   /** Told when a ring's strike is over. The answer is ground laid beside the loop (beat.ts). */
   burst?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): Ground | null;
   /**
@@ -706,7 +721,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         // A blast that landed is spent by the rider's hand before its strike ends.
         const hit = !hazard || hazard.phase === 'spent';
         if (hazard) hazard.phase = 'spent';
-        const ground = seams?.burst?.(state, ctx, fight, body, { ...blastOf(b), hit, self: b.self, ...(b.twin === true ? { twin: true as const } : {}), fell: [...b.fell] }) ?? null;
+        const told: Burst = { ...blastOf(b), hit, self: b.self, ...(b.twin === true ? { twin: true as const } : {}), fell: [...b.fell] };
+        const rise = seams?.raises?.(state, ctx, fight, body, told) ?? null;
+        if (rise !== null && rise.length > 0 && !clearWith(state, ctx, fight, rise)) told.shut = true;
+        const ground = seams?.burst?.(state, ctx, fight, body, told) ?? null;
         if (ground) bt.ground(state, ctx, fight, body, ground);
       }
     }
@@ -717,6 +735,41 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       else if (tick >= p.liveAt && hazard.phase === 'tell') hazard.phase = 'live';
     }
     if (own.also.some((p) => tick >= p.endAt)) own.also = own.also.filter((p) => tick < p.endAt);
+  }
+
+  /**
+   * The way-out check of the marks that stand, asked for solids a signature would raise now (`raises`): true
+   * when the frame finds the knight a way out of every mark of the boss's that stands in its tell, checked
+   * as one mark (as a later ring is checked with the rings that stand: `lock`), in the seconds to the
+   * soonest of them, with the solids counted as raised. The marks: every hazard of the boss's in its tell
+   * (its shape whole, a hole filled: no shelter is counted that the check does not know), and every neutral
+   * mark a lock counted that tells ground to come and whose tell runs yet (`told`).
+   * PICK (LA5-frozen-reach.md l.83 "would leave the knight no counted way out (LR29)" names the check and
+   * not its marks at a burst; LR29 is "run at the moment the mark locks"): the marks are those that stand in
+   * their tell on this tick, and the time is what is left of the soonest tell: a place off all of them that
+   * he reaches before the first is live. To undo: each mark apart, with its own time left.
+   * PICK (the same line: "no counted way out" is said of a mark, ENEMIES-bosses.md l.144): where no mark
+   * stands in its tell there is nothing to find a way out of, and the answer is true with nothing asked.
+   * The next mark to lock counts the solid that then stands (the frame's own list).
+   */
+  function clearWith(state: State, ctx: Ctx, fight: BossFight, raised: readonly SolidShape[]): boolean {
+    const tick = state.clock.tick;
+    const marks: AnyShape[] = [];
+    let soonest: Tick | null = null;
+    const count = (shape: AnyShape, liveAt: Tick): void => {
+      marks.push(shape);
+      if (soonest === null || liveAt < soonest) soonest = liveAt;
+    };
+    for (const h of state.hazards) if (h.owner === 'boss' && h.phase === 'tell' && tick < h.liveAt) count(wholeOf(h.shape), h.liveAt);
+    const hazards = marks.length;
+    for (const t of bombardierOwn(fight).told ?? []) {
+      if (!t.counted || tick >= t.liveAt) continue;
+      // A told mark that hurts is its hazard, counted above.
+      if (marks.slice(0, hazards).some((m) => sameShape(m, t.shape))) continue;
+      count(t.shape, t.liveAt);
+    }
+    if (soonest === null) return true;
+    return frame.wayOut(state, ctx, fight, state.rider.pos, (soonest - tick) / ctx.data.stepHz, marks, raised);
   }
 
   // -------------------------------------------------------------------------------------------------
