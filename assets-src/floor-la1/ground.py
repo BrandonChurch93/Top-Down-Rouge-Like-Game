@@ -10,16 +10,20 @@ quilt   the base tile that repeats by itself. The tool's base does not repeat: i
         original, unmoved against its neighbours; the tile is `overlap` pixels smaller each way.
 wear    the broad worn paths. The tool's picture of worn ground is one even field; each path is a box
         of it with an alpha written here: full along a bent middle line, falling to nothing at the
-        path's sides, broken into bays and islands by three noises (broad, middle, fine). The noise is
+        path's sides, broken into bays and islands by noises (broad, middle, fine). The noise is
         numpy's RandomState seeded with the game's seed and the path's number: the same bytes every
-        time. No colour is changed.
+        time. Floor pass 5: the wear is full only at the cores of its places (`power`), a fine noise
+        takes it away in small places so that grass stands in it (`tufts`), and its colour is moved by
+        one gain a channel, the same for every pixel (`gain`).
 cast    the base's colour moved toward LA1's grass (floor pass 4). One curve a channel, the same for
         every pixel: the tile's own value at each of a few shares of its pixels (its 1st, 5th, 10th ...
         99th hundredth) goes to LA1's value at the same share, straight lines between and beyond. A
         curve that only rises: no pixel changes place with a neighbour, so the join stays where it is.
 stone   a cut-out of paving moved toward LA1's slabs: its stone made lighter by one gain a channel, its
         grass moved to the base's grass. What is stone and what is grass is read from green minus blue
-        (stone is the greyer), softly, so no line shows between the two.
+        (stone is the greyer), softly, so no line shows between the two. Floor pass 5: the stone's
+        light and dark spread about its own middle colour, and each slab given a side face on its two
+        lower edges: its own shape moved straight down, darker, where that is not the slab itself.
 No clock; no random number that is not seeded.
 """
 import math
@@ -82,7 +86,8 @@ def _noise(rs, h, w, sigma):
     return (n - n.mean()) / n.std()
 
 def wear_alpha(k, w, h, bend, waves, px_per_l, look):
-    """The alpha of worn path number k, w by h pixels: 0 to `most` (under 1 the grass shows through the wear)."""
+    """The alpha of worn path number k, w by h pixels: 0 to `most` (under 1 the grass shows through the wear).
+    `power` (floor pass 5), over 1: the wear is thin over most of its shape and full only at its cores."""
     rs = np.random.RandomState(SEED + k)
     x = np.arange(w, dtype=np.float32)[None, :]; y = np.arange(h, dtype=np.float32)[:, None]
     u = (x - w / 2) / (w / 2)
@@ -92,17 +97,29 @@ def wear_alpha(k, w, h, bend, waves, px_per_l, look):
     g = 1 - np.abs(y - middle) / np.maximum(half, 1e-3)
     for amount, size_l in look['noises']: g = g + amount * _noise(rs, h, w, size_l * px_per_l)
     t = np.clip((g + look.get('lift', 0.0)) / look['soft'], 0, 1)
-    a = t * t * (3 - 2 * t)
+    a = (t * t * (3 - 2 * t)) ** look.get('power', 1.0)
+    if 'tufts' in look:
+        # grass standing in the wear: a fine noise takes the wear away in small places, most at its thin sides
+        tf = look['tufts']
+        fine = np.zeros((h, w), np.float32)
+        for amount, size_l in tf['noises']: fine = fine + amount * _noise(rs, h, w, size_l * px_per_l)
+        fine = fine / math.sqrt(sum(m * m for m, _ in tf['noises']))
+        thin = t * t * (3 - 2 * t) * tf.get('skirt', 0.0)   # the path's whole shape, laid thin under its tufts
+        a = a * np.clip(tf['level'] + tf['depth'] * fine + tf['core'] * a, 0, 1)
+        a = a + (1 - a) * thin
     rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / (look['rim_l'] * px_per_l)
     return a * np.clip(rim, 0, 1) * look.get('most', 1.0)
 
 def wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, look):
-    """Worn path number k as RGBA uint8: the box of the worn ground `tex` at the shares `at` of the free room, with its alpha."""
+    """Worn path number k as RGBA uint8: the box of the worn ground `tex` at the shares `at` of the free
+    room, with its alpha; its colour by `gain` (one gain a channel, the same for every pixel) where one is given."""
     w, h = round(long_l * px_per_l), round(wide_l * px_per_l)
     assert w <= tex.shape[1] and h <= tex.shape[0], 'a picture is never scaled up'
     x0 = round((tex.shape[1] - w) * at[0]); y0 = round((tex.shape[0] - h) * at[1])
     a = wear_alpha(k, w, h, bend, waves, px_per_l, look)
-    return np.dstack([tex[y0:y0 + h, x0:x0 + w, :3], np.round(a * 255).astype(np.uint8)])
+    rgb = tex[y0:y0 + h, x0:x0 + w, :3]
+    if 'gain' in look: rgb = np.clip(rgb.astype(np.float32) * np.asarray(look['gain'], dtype=np.float32) + 0.5, 0, 255).astype(np.uint8)
+    return np.dstack([rgb, np.round(a * 255).astype(np.uint8)])
 
 def cast(rgb, shares, to):
     """`rgb` (uint8) with each channel sent through its curve: the channel's own value at each of `shares`
@@ -121,19 +138,36 @@ def cast(rgb, shares, to):
         out[..., c] = o
     return np.clip(out + 0.5, 0, 255).astype(np.uint8)
 
-def stone(rgba, look, grass_mean):
+def stone(rgba, look, grass_mean, px_per_l=None):
     """`rgba` (uint8, a cut-out of paving) with its stone lighter and its grass at the base's colour.
     `look`: `grey` (green minus blue at and under which a pixel is stone), `green` (at and over which it is
-    grass), `gain` (the stone's gain a channel), `grass` (how far, 0 to 1, the grass moves to `grass_mean`)."""
+    grass), `gain` (the stone's gain a channel), `grass` (how far, 0 to 1, the grass moves to `grass_mean`).
+    Floor pass 5, where the look names them: `contrast`, the stone's light and dark spread about its own
+    middle colour by so much (LA1's slabs run from lit tops to dark sides; the take's are one flat tan);
+    `face_l`, `face_gain`, `face_alpha`: each slab gets a side face on its two lower edges, as LA1's have: its
+    own shape moved straight down by `face_l` (of `px_per_l`, the sheet's pixels a L), where that is not the
+    slab itself, in the stone's middle colour times `face_gain`, laid `face_alpha` solid over what is there."""
     a = np.asarray(rgba, dtype=np.float32)
     rgb = a[..., :3]
     solid = a[..., 3] > 0
     gb = rgb[..., 1] - rgb[..., 2]
     g = np.clip((gb - look['grey']) / (look['green'] - look['grey']), 0.0, 1.0)[..., None]  # 0 stone, 1 grass
     lit = rgb * np.asarray(look['gain'], dtype=np.float32)
+    is_stone = solid & (g[..., 0] < 0.5)
+    middle = np.median(lit[is_stone], axis=0) if is_stone.any() else np.zeros(3, np.float32)
+    if 'contrast' in look: lit = middle + (lit - middle) * look['contrast']
     own = rgb[solid & (g[..., 0] >= 1.0)]
     shift = (np.asarray(grass_mean, dtype=np.float32) - own.mean(0)) * look['grass'] if len(own) else 0.0
     out = lit * (1.0 - g) + (rgb + shift) * g
-    res = a.copy(); res[..., :3] = np.clip(out + 0.5, 0, 255)
+    alpha = a[..., 3].copy()
+    if 'face_l' in look:
+        d = max(1, int(round(look['face_l'] * px_per_l)))
+        top = (1.0 - g[..., 0]) * alpha / 255.0                     # how much of a pixel is a slab's top
+        down = cv2.dilate(top, np.ones((d + 1, 1), np.uint8), anchor=(0, d))   # the largest of the d pixels above
+        face = np.clip(down - top, 0.0, 1.0) * look['face_alpha']
+        out = out * (1.0 - face[..., None]) + middle * look['face_gain'] * face[..., None]
+        alpha = np.maximum(alpha, down * 255.0)
+        solid = alpha > 0
+    res = np.dstack([np.clip(out + 0.5, 0, 255), alpha])
     res[~solid] = 0
     return res.astype(np.uint8)
