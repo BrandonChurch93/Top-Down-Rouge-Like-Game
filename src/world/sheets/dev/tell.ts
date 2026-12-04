@@ -72,7 +72,7 @@ const clipOf = (frame: string): string => (frame.split('/').pop() ?? '').replace
 
 const sheetsTell = {
   /** Why the last `find` gave up, null where it found: the run's end (`runOver`), the page's step cap, or the clock asked for; and how many bodies of the teller's form were seen at its looks. */
-  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number; why: { said: number; inside: number; spent: number; unflashed: number; away: number; clear: number; walker: number; frames: string[]; moving: number; walkClip: number; walkIn: number; walked: number; clips: string[] } } | null,
+  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number; why: { said: number; inside: number; spent: number; unflashed: number; away: number; clear: number; walker: number; frames: string[]; moving: number; walkClip: number; walkIn: number; walked: number; clips: string[]; states: string[] } } | null,
   /**
    * Stand between the scene and the painters of `look` in each of `forms`, and the ground's of the first of
    * `grounds` that has one. After the door has entered: before it there is no painter to stand before.
@@ -123,7 +123,7 @@ const sheetsTell = {
    * earlier look where it walked whole in the window (`walkTick`): for a body that is one alone. Null where the rules' clock passes
    * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
    */
-  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = '', marginRadii = 6): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = '', marginRadii = 6, movingToo: readonly string[] = []): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
     const hz = settingNumber('sim_step_hz');
     const { width, height } = window.sheetsLevel;
     // `marginRadii`: a body is whole in the window this many of its own radii from every side (a large body: fewer)
@@ -137,7 +137,7 @@ const sheetsTell = {
     // why the looks gave no moment: how many looks held a body of the form in the state at all, one whole in the window, one far enough spent, one clear, one with a walker beside
     // `away`: clear of the knight, whether or not it was seen walking; with --self the walker's own counts: looks with a body of the form
     // moving, in the walk's clip, whole in the window, clear; and the clips its painter laid while it moved
-    const why = { said: 0, inside: 0, spent: 0, unflashed: 0, away: 0, clear: 0, walker: 0, frames: [] as string[], moving: 0, walkClip: 0, walkIn: 0, walked: 0, clips: [] as string[] };
+    const why = { said: 0, inside: 0, spent: 0, unflashed: 0, away: 0, clear: 0, walker: 0, frames: [] as string[], moving: 0, walkClip: 0, walkIn: 0, walked: 0, clips: [] as string[], states: [] as string[] };
     const stop = (end: string, clockS: number): null => { sheetsTell.stopped = { end, tick, clockS, tellerForm, ofForm: ofForm.size, why }; return null; };
     sheetsTell.stopped = null;
     for (;;) {
@@ -155,7 +155,10 @@ const sheetsTell = {
       const tellers = got.bodies.filter((b) => b.state === state && inside(b) && (tellerForm === '' || b.form === tellerForm) && (cardHas === '' || (b.card ?? '').includes(cardHas)));
       // The rules write no act while a body moves (src/sim/enemies/index.ts, setAct), so a walker's item says no
       // state; neither does a dying one's. The walker is told from it by the clip its painter laid.
-      const walkers = got.bodies.filter((b) => (b.state === null || b.state === 'move') && clipOf(ownFrame(b)) === walk && inside(b));
+      // `movingToo`: a body of the fight says the fight's pose (model.ts: `it.state = fight.pose`), so its walk has a word
+      // of its own (the Ogre's "approach"); the clip its painter laid is asked for all the same.
+      const moves = (b: Seen): boolean => b.state === null || b.state === 'move' || movingToo.includes(b.state);
+      const walkers = got.bodies.filter((b) => moves(b) && clipOf(ownFrame(b)) === walk && inside(b));
       // a moment is one body's one tell: the same body in the same tell is not counted twice
       // not flashed white by a hit, and clear of the knight, who is drawn over a body behind him
       const clear = (b: Seen): boolean => !flashed(b) && (knight === null || Math.hypot(b.x - knight.x, b.y - knight.y) > CLEAR * b.size);
@@ -169,7 +172,8 @@ const sheetsTell = {
       if (tellers.some((b) => b.share !== null && b.share >= share && clear(b))) why.away++;
       if (t) why.clear++;
       if (self && tellerForm !== '') {
-        const moving = got.bodies.filter((b) => b.form === tellerForm && (b.state === null || b.state === 'move'));
+        const moving = got.bodies.filter((b) => b.form === tellerForm && moves(b));
+        for (const b of got.bodies) if (b.form === tellerForm && !why.states.includes(String(b.state))) why.states.push(String(b.state));
         if (moving.length > 0) why.moving++;
         for (const b of moving) { const c = clipOf(ownFrame(b)); if (!why.clips.includes(c)) why.clips.push(c); }
         const inClip = moving.filter((b) => clipOf(ownFrame(b)) === walk);
