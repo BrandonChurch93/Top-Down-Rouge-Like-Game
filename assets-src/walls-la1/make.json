@@ -2,7 +2,8 @@
   "originals": {
     "original/wall_run_top_t1.png": "a0507bf32b446110e1021ed2e185bc79ed00d303877e798a071be340ecb94593",
     "original/wall_run_left_t1.png": "882dcd3af84d1c3b37bd248610cd948cb21c7b46a1c84e20d1c5840106efdd75",
-    "original/wall_corner_t1.png": "2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c"
+    "original/wall_corner_t1.png": "2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c",
+    "original/rail_run_t1.png": "a15be58fc833df6e0d47c6d1a6cbdc8b5aaa8244066c97bad0a33e5f7ff0c17b"
   },
   "la1": {
     "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
@@ -3124,6 +3125,571 @@
       "moss_sat_scaled": 0.862
     }
   },
+  "rail": {
+    "from": "original/rail_run_t1.png",
+    "sha256": "a15be58fc833df6e0d47c6d1a6cbdc8b5aaa8244066c97bad0a33e5f7ff0c17b",
+    "look": "original/bridge_look_t1.png",
+    "picks": {
+      "RAIL": {
+        "high_L": 0.8,
+        "between": 2,
+        "move_L": 0.7,
+        "end_px": 8,
+        "ivy_margin_px": 12,
+        "upper": [
+          0,
+          1
+        ],
+        "lower": [
+          2,
+          1
+        ],
+        "posts_upper": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0
+        ],
+        "posts_lower": [
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "ivy": {
+          "hue": [
+            58.0,
+            150.0
+          ],
+          "sat_from": 0.5,
+          "share": 0.08,
+          "least_px": 5
+        },
+        "line_share": 2.0
+      },
+      "DROP": {
+        "deep_L": 0.5,
+        "alpha": 0.86,
+        "power": 1.6,
+        "beyond_L": 0.62
+      },
+      "CUT": {
+        "at": [
+          0.25,
+          0.75
+        ],
+        "wide_L": 1.0,
+        "high_L": 0.46,
+        "bow": 0.8,
+        "left": 0.5,
+        "right": 0.33,
+        "tint": [
+          0.92,
+          0.98,
+          1.06
+        ],
+        "line_px": 3,
+        "ridge_px": 3,
+        "tuck_px": 3
+      },
+      "BAY": {
+        "sill": 0.9,
+        "jut_L": 0.3,
+        "landing": 0.5,
+        "tint": [
+          0.9,
+          0.97,
+          1.06
+        ],
+        "line_px": 3,
+        "steps": 4,
+        "step_light": [
+          0.6,
+          0.24
+        ],
+        "iron_top_px": 28,
+        "iron_foot_px": 6
+      },
+      "LOW": {
+        "face": 0.72,
+        "tint": [
+          0.94,
+          0.98,
+          1.04
+        ],
+        "kerb": 0.84
+      },
+      "RIVER": {
+        "boxes": [
+          [
+            120,
+            30,
+            380,
+            110
+          ],
+          [
+            760,
+            20,
+            1240,
+            90
+          ],
+          [
+            1330,
+            60,
+            1560,
+            130
+          ]
+        ],
+        "w_L": 4.0,
+        "h_L": 2.0,
+        "waves": [
+          [
+            1,
+            2,
+            1.0
+          ],
+          [
+            2,
+            3,
+            0.8
+          ],
+          [
+            1,
+            5,
+            0.7
+          ],
+          [
+            3,
+            4,
+            0.5
+          ],
+          [
+            2,
+            7,
+            0.45
+          ],
+          [
+            5,
+            6,
+            0.3
+          ],
+          [
+            3,
+            9,
+            0.3
+          ]
+        ],
+        "dark_under": -0.3,
+        "dark": 0.9,
+        "crest_at": [
+          0.34,
+          -0.05
+        ],
+        "crest_wide": 0.035,
+        "crest": 1.16,
+        "crest_alpha": 0.7,
+        "salt": "walls-la1 river"
+      }
+    },
+    "rows_px": [
+      [
+        112,
+        223
+      ],
+      [
+        320,
+        432
+      ],
+      [
+        530,
+        641
+      ],
+      [
+        717,
+        855
+      ]
+    ],
+    "row_px": {
+      "high": 111,
+      "coping_line": 35,
+      "post_rise": 27,
+      "posts_cols": [
+        [
+          282,
+          358
+        ],
+        [
+          787,
+          863
+        ],
+        [
+          1293,
+          1369
+        ]
+      ]
+    },
+    "scale": 0.71011,
+    "setting": "bridge_escape_gate_spacing_L",
+    "run_L": 24,
+    "run_px": 2365,
+    "gate": {
+      "setting": "escape_gate_width_L",
+      "cols_px": [
+        1084,
+        1281
+      ],
+      "middle_L": 12.0,
+      "wide_L": 2.0036
+    },
+    "line_rgb": [
+      26,
+      17,
+      4
+    ],
+    "rail_top": {
+      "rows": [
+        0,
+        1
+      ],
+      "posts": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "side_0": {
+        "row": 0,
+        "from_px": 8,
+        "cols_px": 1526,
+        "ivy_cols_px": [],
+        "posts_moved_px": [
+          0,
+          0
+        ]
+      },
+      "side_1": {
+        "row": 1,
+        "from_px": 8,
+        "cols_px": 1526,
+        "ivy_cols_px": [
+          [
+            579,
+            611
+          ]
+        ],
+        "posts_moved_px": [
+          -16,
+          0
+        ]
+      },
+      "posts_at_L": [
+        0.0,
+        3.575,
+        7.142,
+        10.717,
+        13.283,
+        16.742,
+        20.425,
+        24.0
+      ],
+      "toward_la1": {
+        "stone": {
+          "hue_was": 30.0,
+          "sat_was": 0.411,
+          "hue_turned": -2.0,
+          "sat_scaled": 0.805,
+          "hue_is": 28.18,
+          "sat_is": 0.333
+        },
+        "moss": {
+          "hue_was": 44.79,
+          "sat_was": 0.772,
+          "hue_turned": 9.55,
+          "sat_scaled": 0.922,
+          "hue_is": 54.11,
+          "sat_is": 0.712
+        },
+        "by": "curves"
+      },
+      "settled": {
+        "stone_sat_scaled": 0.834,
+        "moss_hue_turned": 13.2,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.859
+      },
+      "is": {
+        "stone": {
+          "hue": 28.66,
+          "sat": 0.284,
+          "light": 0.604
+        },
+        "moss": {
+          "hue": 69.84,
+          "sat": 0.679,
+          "share": 0.089
+        }
+      },
+      "gate_iron": {
+        "x_l": 1526,
+        "x_r": 1804,
+        "sill_top": 191,
+        "low_top": 87,
+        "bars": 9,
+        "top_rows_px": [
+          79,
+          113
+        ],
+        "iron_first_row_px": 61
+      },
+      "wall_px": [
+        2365,
+        140
+      ],
+      "px": [
+        2365,
+        191
+      ],
+      "foot_px": 51,
+      "anchor_px": [
+        0.0,
+        140.0
+      ],
+      "rail_high_L": 0.8018,
+      "post_high_L": 0.9946,
+      "past_coping_L": 0.6191,
+      "drop_L": 0.4973,
+      "landing_L": 0.3027,
+      "sill_L": 0.2523,
+      "pieces": {
+        "most_px": 1024,
+        "count": 3,
+        "cuts_px": [
+          0,
+          788,
+          1577,
+          2365
+        ]
+      }
+    },
+    "cutwater": {
+      "at_L": [
+        6.0,
+        18.0
+      ],
+      "high_L": 0.4364,
+      "rail_high_L": 0.8018,
+      "light": 32.77,
+      "rail_light": 131.92,
+      "lower_than_coping": true,
+      "darker_than_rail": true
+    },
+    "rail_low": {
+      "rows": [
+        2,
+        1
+      ],
+      "posts": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "side_0": {
+        "row": 2,
+        "from_px": 116,
+        "cols_px": 1526,
+        "ivy_cols_px": [
+          [
+            1221,
+            1226
+          ],
+          [
+            1228,
+            1244
+          ]
+        ],
+        "posts_moved_px": [
+          0,
+          0
+        ]
+      },
+      "side_1": {
+        "row": 1,
+        "from_px": 116,
+        "cols_px": 1526,
+        "ivy_cols_px": [
+          [
+            579,
+            611
+          ]
+        ],
+        "posts_moved_px": [
+          12,
+          0
+        ]
+      },
+      "posts_at_L": [
+        0.0,
+        3.575,
+        7.142,
+        10.717,
+        13.283,
+        16.944,
+        20.425,
+        24.0
+      ],
+      "toward_la1": {
+        "stone": {
+          "hue_was": 30.0,
+          "sat_was": 0.415,
+          "hue_turned": -2.0,
+          "sat_scaled": 0.797,
+          "hue_is": 28.24,
+          "sat_is": 0.332
+        },
+        "moss": {
+          "hue_was": 44.91,
+          "sat_was": 0.771,
+          "hue_turned": 9.43,
+          "sat_scaled": 0.923,
+          "hue_is": 54.08,
+          "sat_is": 0.713
+        },
+        "by": "curves"
+      },
+      "settled": {
+        "stone_sat_scaled": 0.838,
+        "moss_hue_turned": 13.23,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.859
+      },
+      "is": {
+        "stone": {
+          "hue": 27.5,
+          "sat": 0.213,
+          "light": 0.451
+        },
+        "moss": {
+          "hue": 70.0,
+          "sat": 0.683,
+          "share": 0.058
+        }
+      },
+      "gate_iron": {
+        "x_l": 1526,
+        "x_r": 1804,
+        "sill_top": 132,
+        "low_top": 28,
+        "bars": 9,
+        "top_rows_px": [
+          20,
+          54
+        ],
+        "iron_first_row_px": 2
+      },
+      "wall_px": [
+        2365,
+        98
+      ],
+      "px": [
+        2365,
+        159
+      ],
+      "anchor_px": [
+        0.0,
+        0.0
+      ],
+      "kerb_L": 0.1946,
+      "stone_L": 0.9946,
+      "drop_L": 0.4973,
+      "steps": 4,
+      "over_the_bound_px": 0,
+      "pieces": {
+        "most_px": 1024,
+        "count": 3,
+        "cuts_px": [
+          0,
+          788,
+          1577,
+          2365
+        ]
+      }
+    },
+    "river": {
+      "from_look": "original/bridge_look_t1.png",
+      "boxes": [
+        [
+          120,
+          30,
+          380,
+          110
+        ],
+        [
+          760,
+          20,
+          1240,
+          90
+        ],
+        [
+          1330,
+          60,
+          1560,
+          130
+        ]
+      ],
+      "base_rgb": [
+        28,
+        49,
+        50
+      ],
+      "mean_rgb": [
+        27.8,
+        48.67,
+        49.79
+      ],
+      "px": [
+        394,
+        197
+      ],
+      "L": [
+        4.0,
+        2.0
+      ],
+      "crest_share": 0.1256,
+      "dark_share": 0.1925
+    },
+    "soft": {
+      "river": 0.483,
+      "rail_face": 18.616,
+      "how": "the mean step of light between two pixels side by side and one over the other, 0 to 255",
+      "river_softer": true
+    },
+    "band": {
+      "setting": "camera_wall_overscan_L",
+      "L": 1.5,
+      "upper": {
+        "rail_L": 0.8018,
+        "post_L": 0.9946,
+        "past_the_coping_L": 0.6982
+      },
+      "lower": {
+        "stone_L": 0.9946,
+        "past_the_stone_L": 0.5054
+      }
+    }
+  },
   "px_per_L": 98.527778,
   "sharpest_px_per_L": 98.534446,
   "run_L": 36,
@@ -3132,7 +3698,16 @@
     "corner_lr.png": "8483bb323fa7866dab9636ff5441ea1386b73d28714e7d808768694e00ce9596",
     "corner_ul.png": "db3e396a86288f9704a3f146deb63fb46b04134b57542479e1160f685cf31b82",
     "corner_ur.png": "0c0a0dedec680fed7bf4cdc1c06abe3104a30997ec1eeb9a6d76a013a7fca3f6",
-    "part.json": "f950b91ef9748a9f08c1a21d1f3689a5af65ffd7b6b4d9f0191dda6173f8d455",
+    "part.json": "ae95a2ee51ec3650f01d3e62de8dd78900b0362855f2118093606b773c973040",
+    "rail_low.png": "4516aa25cd71e2c9007176a1bcc4dfc150d76ec7415b1e6d3ec2416c43e91877",
+    "rail_low_0.png": "0062e8833f75c559737718e16137f1dcff1f48a26bc2d073f5673384cf7db8f6",
+    "rail_low_1.png": "b8d97df186d4980696bd9c8924db3ccf159f583c60c88341b3072b832efcf104",
+    "rail_low_2.png": "747e8223875d06d7b212d89aa19b49d4a495757d49843882a2053241eeb24be7",
+    "rail_top.png": "b6d4bac6fed4355d768be21e5985c3d1efcfafa765e69b530a09180e1d0a2ded",
+    "rail_top_0.png": "1a98d8e647fa6515b08d870363917e9f5f86bc975ac31ab5026d03e0a8cce3e7",
+    "rail_top_1.png": "1cfd2a5b5479f5c2f476ac95f1541c0651c3c7f906187dea7a7bc2ca962aba6c",
+    "rail_top_2.png": "0a1902986d00c0fabd2f57ac893a3d7e38b3489b4ec1aa691ebec227d3f54eda",
+    "river.png": "fc98228d41a3d614146b2345c587121265e381c503f7f9433951fc945adbf01e",
     "run_left.png": "d7b6bc4a129403b68497fef95634e11f3ffe9bfcf737632f39dcadbf49469310",
     "run_left_0.png": "65d4e4ba62bf42407062c0a4e59f54a14b37c94d98f4a8dca194be19bf032489",
     "run_left_1.png": "51d68e0c292c74dc2efa047648210198ca503144e3dedfa3e22b37c0a7e98a41",

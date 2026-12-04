@@ -41,6 +41,7 @@
 // It reads the item and what it is handed and changes nothing; it keeps nothing between two pictures.
 // A picture the pack does not hold is not laid: a wall with no run of its own yet shows the ground beyond.
 import { mix32 } from '../../core/rng';
+import { settingNumber } from '../../data/settings';
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { Bounds, SolidClass } from '../../sim/contract/types';
 import { frameInfo } from '../index';
@@ -104,6 +105,34 @@ export const WALL_FRAMES = {
   corner: { y0: ['corner_ul', 'corner_ur'], y1: ['corner_ll', 'corner_lr'] },
 } as const;
 
+/**
+ * THE BRIDGE'S RAIL (the lead's mail of Dec 4, 2026, 10:00 AM MT, on the look: "a low rail with one coping and
+ * short posts, no battlement and no walk, the gate between two posts, a river in shade past it"). A wall
+ * along x on a ground that is open at both ends of x is a Bridge's parapet (src/sim/field/maps.ts: the
+ * Bridge is the one walled shape that is endless along x); it is laid from the rail's own runs and, past it,
+ * from the river's tile (assets-src/walls-la1/rail.py), for as long as the pack holds them; a pack without
+ * them shows the wall's own run as before.
+ */
+export const RAIL_FRAMES = { run: { y0: 'rail_top', y1: 'rail_low' }, river: 'river' } as const;
+
+/**
+ * One run of the rail is as long as the rules' gates stand apart, its gate in its middle
+ * (game-plan/BALANCE-feel.md l.307: "side-wall gates every bridge_escape_gate_spacing_L = 24.0 L along both
+ * parapets, staggered 12.0 L between top and bottom walls").
+ */
+export const RAIL_RUN_SETTING = 'bridge_escape_gate_spacing_L';
+
+/** Whether a wall on `side` of the legal ground `b` is a Bridge's rail. */
+export const isRail = (side: WallSide, b: Bounds): side is 'y0' | 'y1' => (side === 'y0' || side === 'y1') && b.x0 === null && b.x1 === null;
+
+/**
+ * Where the rail's runs begin along x: the rules' gates stand at every whole spacing from the start's x on
+ * the upper wall and half a spacing on on the lower (src/sim/field/maps.ts, bridgeGateX, the PICK of
+ * gatesOf), and a run holds its gate in its middle: the upper rail's runs begin half a spacing before the
+ * start's x, the lower rail's at it. So a painted gate stands on every gate of the rules and nowhere else.
+ */
+export const railOrigin = (side: 'y0' | 'y1', spacing: number): number => (side === 'y0' ? -spacing / 2 : 0);
+
 const WHITE = 0xffffff;
 
 /** A tile's side on an axis: the tile's own where the ground is open, else the nearest that fits whole between the two edges. */
@@ -138,24 +167,44 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     const face = side === 'x0' ? b.x0 : side === 'x1' ? b.x1 : side === 'y0' ? b.y0 : b.y1;
     // The run's pieces, end to end along it: <run>_0, <run>_1, ... (assets-src/walls-la1/make.py cuts each run
     // so that no frame is longer than the pack's sheet bears); a part that holds the run whole is one piece.
+    // A Bridge's parapet is laid from the rail's runs where the pack holds them.
+    const railSide = isRail(side, b) && frameInfo(name(`${RAIL_FRAMES.run[side]}_0`)) !== null ? side : null;
+    const rail = railSide !== null;
+    const runName = railSide !== null ? RAIL_FRAMES.run[railSide] : WALL_FRAMES.run[side];
     const cut: { frame: string; f: NonNullable<ReturnType<typeof frameInfo>> }[] = [];
     for (let k = 0; ; k++) {
-      const frame = name(`${WALL_FRAMES.run[side]}_${k}`);
+      const frame = name(`${runName}_${k}`);
       const f = frameInfo(frame);
       if (!f) break;
       cut.push({ frame, f });
     }
     if (cut.length === 0) {
-      const frame = name(WALL_FRAMES.run[side]);
+      const frame = name(runName);
       const f = frameInfo(frame);
       if (f) cut.push({ frame, f });
     }
     // Across the run every piece is the same picture's cut: the first stands for the depth and the anchor.
     const run = cut.length > 0 ? cut[0]!.f : null;
     const runL = cut.reduce((n, c) => n + (along ? c.f.wL : c.f.hL), 0);
+    // 1r. Past a Bridge's rail lies no land: the river, lower than the deck. One box of the water's own colour
+    // over the floor that lies there, and the river's tile side by side over it from the face line outward (the
+    // rail's own picture holds the shade of the drop under its outer face). No thing of the land, no dusk.
+    if (rail && face !== null) {
+      const r = WALL_LOOK.river;
+      sink.add('box', item.x, item.y, right - left, bottom - top, 0, r.colour, 1);
+      const tile = name(RAIL_FRAMES.river);
+      const f = frameInfo(tile);
+      if (f) {
+        const rows = Math.ceil((bottom - top) / f.hL - 1e-9);
+        for (let row = 0; row < rows; row++) {
+          const y = side === 'y0' ? face - (row + 1) * f.hL : face + row * f.hL;
+          for (let c = stepsTo(left, 0, f.wL); c * f.wL < right; c++) sink.picture(tile, c * f.wL, y, f.wL, f.hL, 0, WHITE, 1, 0, 0);
+        }
+      }
+    }
     // The things of the land that stand past the wall, laid first so that the dusk lies over them: each past
     // the wall's own picture (the part of the run that lies outward of its anchor), its foot toward the field.
-    if (face !== null && y1 > y0) {
+    if (!rail && face !== null && y1 > y0) {
       const p = WALL_LOOK.past;
       const deep = !run ? 0 : along ? (side === 'y0' ? run.hL * run.ay : run.hL * (1 - run.ay)) : side === 'x0' ? run.wL * run.ax : run.wL * (1 - run.ax);
       const salt = WALL_LOOK.seamSalt + (side === 'x0' ? 5 : side === 'x1' ? 6 : side === 'y0' ? 7 : 8);
@@ -177,12 +226,12 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
       }
     }
     // The dusk: one box over the floor that lies there and over the things.
-    if (y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
+    if (!rail && y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
     if (face === null) return;
     // The steps into the dusk: each a box from `d` past the face to the wall's far side. The wall along x
     // lays, at each closed end, the corner's part of the same step (as far past the side's face as `d`).
     const outward = side === 'x0' || side === 'y0' ? -1 : 1;
-    for (let i = 0; i < dusk.steps; i++) {
+    for (let i = 0; !rail && i < dusk.steps; i++) {
       const d = dusk.fromL + i * dusk.stepL;
       if (along) {
         const far = outward < 0 ? top : bottom;
@@ -205,9 +254,10 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     const from = along ? left : top;
     const to = along ? right : bottom;
     if (run) {
-      const step = fitted(runL, lo, hi);
+      // A rail's run is as long as the rules' gates stand apart, by name, and begins where its gate lands on theirs.
+      const step = rail ? settingNumber(RAIL_RUN_SETTING) : fitted(runL, lo, hi);
       const k = step / runL;
-      const o = lo ?? 0;
+      const o = railSide !== null ? railOrigin(railSide, step) : lo ?? 0;
       const first = lo !== null ? 0 : stepsTo(from, o, step);
       for (let i = first; o + i * step < (hi ?? to) - 1e-9; i++) {
         const at = o + i * step;

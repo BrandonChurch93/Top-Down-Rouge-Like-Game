@@ -198,6 +198,10 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *    the kept floor's own solids (pack la1; a frame named twice is laid twice as often). One cell of `cellL`
  *    along the wall holds one at most, `share` of the cells do; its foot lies `gapL` to `gapL + reachL` past
  *    the wall's own picture. By eye beside the approved LA1, whose ruins stand in loose groups.
+ *  - `river`: the water past a Bridge's rail (walls.ts, 1r): the colour of the one box laid under the river's
+ *    tile, so that no line of the floor shows where two tiles meet between two pixels. It is the tile's own
+ *    mean colour as assets-src/walls-la1/make.json reads it back (`rail.river.mean_rgb`; a test holds the two
+ *    together), which is the look's own water (the lead's "a river in shade past it", Dec 4, 2026, 10:00 AM MT).
  */
 export const WALL_LOOK = {
   tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
@@ -205,5 +209,6 @@ export const WALL_LOOK = {
   /** A wall of the field that is no edge of a walled map and has no picture of the land: a flat of the stone's own grey, so that what stops a body is never unseen. */
   plain: { colour: 0x6e6c70, edge: 0x3c3a40, edgeShare: 0.18 },
   beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
+  river: { colour: 0x1c3132 },
   past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
 } as const;

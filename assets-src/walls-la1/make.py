@@ -1472,6 +1472,12 @@ def build():
         lower_frames = []
     facts['shade'] = dict(SHADE)
     facts['settled'] = settles
+    # The Bridge's rail and the river's tile (rail.py: one take of the rail, the rest by script).
+    import rail
+    rail_files, rail_frames, facts['rail'] = rail.build(sys.modules[__name__], ppl, cast_both, la1, la1_spread, read_back, shade_rgb)
+    assert not set(rail_files) & set(files), sorted(set(rail_files) & set(files))
+    files.update(rail_files)
+    facts['originals'][rail.TAKE_RAIL] = facts['rail']['sha256']
 
     part = {
         'part': 'walls-la1',
@@ -1487,6 +1493,7 @@ def build():
             {'name': 'corner_ul', 'file': 'corner_ul.png', 'anchor': anchor, 'from': TAKE_CORNER},
             {'name': 'corner_ur', 'file': 'corner_ur.png', 'anchor': anchor_r, 'from': TAKE_CORNER},
             *lower_frames,
+            *rail_frames,
         ],
     }
     facts['px_per_L'] = round(ppl, 6)

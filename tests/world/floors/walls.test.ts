@@ -16,7 +16,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
-import { WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
@@ -329,6 +329,13 @@ describe('the map wall is IN the game: the switch', () => {
       expect(count, `${run}: its pieces`).toBeGreaterThan(0);
       for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
     }
+    // The Bridge's rail (the lead's mail of Dec 4, 2026, 10:00 AM MT): its two runs' pieces and the river's tile.
+    for (const run of [RAIL_FRAMES.run.y0, RAIL_FRAMES.run.y1]) {
+      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      expect(count, `${run}: its pieces`).toBeGreaterThan(0);
+      for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
+    }
+    named.push(RAIL_FRAMES.river);
     expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
