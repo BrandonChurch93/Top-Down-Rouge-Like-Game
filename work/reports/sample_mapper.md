@@ -6,6 +6,56 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 13 (LORD 5-8), Dec 3, 2026, 8:50 PM MT: the four other rows of OWED 40 (O130, O215, O216, O504)
+
+By the lead's order of 8:26 PM MT ("then the rest, the smallest first"). On rev 12 (1155e974). One file of
+tests moved, no file of src. The mapper closes rows; these are my lines to it.
+
+- O215 (A7's turned fit has no test of its own): DONE ALREADY. READ: tests/sim/boss/lords/monarch-cards.test.ts,
+  "a pair that leaves no room on the rider's bearing is turned as one pair to the nearest turn that does"
+  (there since LORD 5-8 rev 3). MEASURED green in this rev's run below.
+- O130 (the events of the rim): DONE ALREADY, as rev 12's entry says. READ: tests/sim/boss/lords/sovereign-cards.test.ts,
+  the block "the warned rim for the scene and its moments (contract 3, B13 and V3)": `ringChanged` told
+  once on the tick the wall stands on the warned rim, a rider inside and a rider outside. MEASURED green below.
+- O216, its first half (the Monarch's own moments): DONE ALREADY by what the contract carries. READ: the
+  contract's list of `bossBeat` moments names none of the Monarch's; tests/sim/boss/lords/sound-rows-late.test.ts
+  asks every line of every sound row of lords 5 to 8 to be said in a whole fight, and its list of lines
+  that wait is empty. MEASURED green below.
+- O216, its second half (the hazards' group that outlives its card): ONE TEST, new, in
+  tests/sim/boss/lords/monarch-cards.test.ts: "a rider the first embers hurt meets no dotted ring after the
+  card: the one hit of the cast outlives its strike, through the hold and into the tell of A4 (l.34, l.520)".
+  No code of mine or of the first lords' agent moved: the frame's hold (its file, not mine) keeps it.
+  MEASURED: green; with the frame's line that ends a landed card's hazards taken out in my copy (not in the
+  clone), it and two others go red.
+- O504, its first half (the Winter Sovereign's fight with the rider held across the ring did not end in
+  60,000 ticks): TRACED, no fault. MEASURED by a probe I did not keep (land 5, the rider set across the ring
+  from the lord and a hit on every tick, 60,000 ticks): 53,804 of the 60,000 ticks stand in F3's strike in
+  phase 2, the lord's life unchanged from before tick 10,000 to the end, `ring.next` warned with no `at`,
+  the rider's feet farther from the middle than the warned rim on every sampled tick, no fallback. That is
+  F3's wait as the manager ruled it (BUILD-22, point 3: "for as long as the rider is outside the wall drawn
+  in, the lord is as in a phase break, unhittable and harmless ... All of it ends on the tick the rider
+  stands inside"): a rider held outside never rides in, so the fight waits. Asked already by
+  tests/sim/boss/lords/sovereign-cards.test.ts, "MEASURED for the ruling: a rider who stays outside for as
+  long as a lord's level is long, a hit on every tick: the lord took no damage and told nothing; the fight
+  took up on the tick he rode in". The same probe on land 6 (the Ashen Monarch) ended in 17,995 ticks.
+- O504, its second half (the rides' locks moved with main, which change): UNKNOWN still, not traced. No
+  test asks a count of locks.
+
+### MEASURED (8:48 PM MT, on this rev's tree)
+
+- `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/sim/boss/lords`: 52 files, 801 tests: 801 passed, 0 failed, 0 skipped, 0 todo.
+- The whole `npm test` and `npm run build`: not run for this rev; they are run after the merge of the
+  landed t36, before the hand-in. No file of src moved since rev 12's build (exit 0).
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+As rev 12, and: O504's second half (which change of main moved the rides' locks).
+
 ## LAND RULES 7-8 rev 12, Dec 3, 2026, 8:43 PM MT: what refused the copy's place, a re-entry played, "clear" of the Cantor's ray, the elite Lancer's return asked of the rule
 
 By the lead's order of 8:26 PM MT (OWED 40, agent/phase2-map 9f12556b: the rows O548 and O563 first). On

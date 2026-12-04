@@ -605,6 +605,26 @@ describe('A5 Ember Litany', () => {
     expect(hits).toHaveLength(1);
     expect(hits[0]).toMatchObject({ class: 'Crushing', from: lordBody(f).id });
   });
+
+  it('a rider the first embers hurt meets no dotted ring after the card: the one hit of the cast outlives its strike, through the hold and into the tell of A4 (l.34, l.520)', () => {
+    const f = monarch(true);
+    enter(f);
+    toPhase(f, 3);
+    const rider = { ...f.state.rider.pos };
+    untilStep(f, 'recovery', 'A5');
+    expect(hitsOf(f, 'Ember Litany')).toHaveLength(1);
+    // Where the dotted ring would stand through the hold: he rides onto it, and nothing of the card is there.
+    const gone = own(f).from + f.ctx.ticks(holdS!);
+    rideTo(f, at(rider, WEST, side!));
+    let followed = 0;
+    while (f.state.clock.tick < gone) {
+      expect(embers(f)).toHaveLength(0);
+      if (own(f).step === 'tell' && own(f).card === 'A4') followed += 1;
+      tick(f);
+    }
+    expect(followed).toBeGreaterThan(0);
+    expect(hitsOf(f, 'Ember Litany')).toHaveLength(1);
+  });
 });
 
 describe('A6 Hung Chain', () => {
