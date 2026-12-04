@@ -1,5 +1,31 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## BOTS/OUT (second child of trial/tw), THE WHOLE RUN OF 465a0288, BUILD-53 7 f, written Dec 4, 2026, 9:19 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of 6:31 and 8:04 AM MT (bots/out/ as a SECOND child of bc913752 when both tables stand and the tests that read them are green, alone), 8:47 and 8:53 AM (BUILD-53 7 f), 8:55 AM (the T39 rev is held until the gates' main).
+
+### 1. bots/out/: 2156141791c12452ccf0887f48cce06a7953222f on `agent/capture-tw-botsout`, mailed 9:17 AM MT
+- One parent, origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b; tree 056d202ca48dd02976bf1e40ca12eccd7a962d60; made by `git commit-tree` on an index of its own, so no HEAD moved. MEASURED by `git diff --cached --name-status` before the commit: M bots/out/LA1.1.md, M bots/out/levels.md, and no other path.
+- The files, each hash taken from the file in its place: LA1.1.md 29,680 B, blob 7f3201a8b7afad1c6dad86d32b6c426315646063, sha256 5ab99c37b8ce673bbecd9757c5208f207cb7e434cd0384af8e7d61c0018e816d; levels.md 46,805 B, blob 22eea446f260912e3af5877d441a092f73251292, sha256 7cf81584c361c667dbae917f38cdb605a4d2a90828160b4a997213438217b3d1.
+- MEASURED, both with H's own commands on the built tree of bc913752 (real node_modules; data 95cd29a31726180214ca9b3ad8ceccad6830ac30d4180036282e703db3fbeea3):
+  - `node bots/levels.mjs --jobs 3`, 5:08:30 to 9:15:28 AM MT: "320 rides in 14814.1 s of wall time, 3 side by side." and "levels: PASS  80 of 80 levels reached their own end in every ride; 0 of 320 rides threw; 0 sound cues fired that the list does not name; record: out/work/bots/levels.json; table: bots/out/levels.md".
+  - `node bots/run.mjs --out bots/out/LA1.1.md`: the table written 6:37 AM MT; its last lines at 9:15:30 when the levels' record stood: "60 runs in 2657.6 s of wall time: 44.29 s a run." and "bots: PASS  60 of 60 rides reached an end without error; the table was not compared (no --check); M10: 1073 cues fired in 320 rides of the levels, 202 not reached, 0 outside the list"; exit 0.
+  - STATED: run.mjs starts a levels' ride of its own when it finds no fresh record; a watcher of mine held that second ride stopped and ended it when my own ride ended, so run.mjs read the record of the ride above and the machine did not ride the 320 twice. The record it read is the one the table names.
+  - NOT ALONE, said plainly: both rode beside the replays, the determinism, the judged check and the 019 clips, and the levels' ride was twice held by SIGSTOP (7:20:31 to 7:58:50 AM for the play proof of main 878347f4; 8:19:58 to about 8:53 AM for the whole run of 465a0288). The wall times are no measure of speed; the rides are by seed and tick.
+- The tests that read them, ALONE (nothing else on the machine: 0 node, 0 chromium before the start), 9:16:13 to 9:17:32 AM MT: `npx vitest run tests/bots tests/tools/gate.test.ts tests/tools/gate2.test.ts tests/sim/cards/tools.real.test.ts`: 16 files, 16 passed; 322 tests passed, 0 failed, 0 skipped. The carry test: 0 missing.
+- What moved, MEASURED (a script of mine, each level's line of the old table beside the new): all 80 lines differ; the ticks move in 80 of 80; the end is the level's own, clear, in all 80 before and after; "The other windows" is "the same end" in all 80 before and after; "Fights won" moves in 8: to 3 of 3 in LA1.6, LA3.7, LA4.7, LA6.3, LA8.5; to 2 of 3 in LA1.7, LA2.7, LA4.5. LA1.1.md: 232 lines differ (its head now names data 95cd29a3..., build bc913752; health lost a minute, the rider none, 12.7% to 11.0%).
+- STATED: both tables name "build bc913752" in their own text; out/work/bots/levels.json is git-ignored and in no commit, so a gate on main reads the record of a ride of its own.
+- NOT DONE: `node bots/run.mjs --check` (a second ride of the 60) was not run. No whole npm test, no tsc, no build on this child: it holds no code.
+
+### 2. The whole run of T39 rev 465a02889c9ca1d1ac0dac788a130ce77a878bb7, mailed 8:54 AM MT; HELD by the lead (8:55 AM)
+- MEASURED, ALONE (the levels' ride held by SIGSTOP, said in the mail), 8:19:58 to 8:52:47 AM MT, exit 1: 900 files, 899 passed, 1 failed; tests 13,353 passed, 4 failed, 6 expected fail, 52 skipped, 13 todo. tsc 0. build 0 (dist 3,538 files, 100,702,450 B). PICKS 55 in 13 files.
+- The one red file, tests/sim/rider/walls-clip.test.ts (4 tests), is not mine: the riders' rev f21f3b07 in this tree carries the gates' seam without the gates' code. MEASURED 8:53 AM MT in a scratch union never pushed: with B's gates c0737387 merged the file is 19 of 19.
+- The lead's ruling: at the landing mail of the gates' main I merge it, run tsc and tests/capture alone and mail the final sha; that sha rides the larger trial.
+
+### 3. BUILD-53 7 f, what a player sees when the loop throws (answered 8:50 and 9:04 AM MT, from the code, no still asked)
+- MEASURED by reading src/app/game.ts l.566 to 582 on main 878347f4: the frame's callback has no try and no catch; a throw in step() or in the draw ends that callback, no next frame is asked, and the page stays on its last picture with no word to the player. STATED: not ridden in a browser, by the lead's "NO STILL NEEDED".
+- The capture's side (mine): in the driven drive a throw goes back through the page call to the helper command (tools/lib/game-page.mjs), which ends red with the throw's words; no picture is written for that tick.
+
 ## THE WALLS' RIDES (child of trial/tw), THE 019 STATES BY HAND, THE VIEW TOLD (T39), written Dec 4, 2026, 8:19 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mails of 4:36 and 5:02 AM MT (the stored rides, the judged rides, the showcase settings and the bots' output anew on trial/tw bc913752 as ONE child commit of four paths), 5:41 AM (the rides first; the 019 film and clips come when they come), 3:35 AM (item 6: stills and film for the owners); B's mail of 3:54 AM (the 019 states by hand); H's mails of 6:01 and 6:04 AM (the take of the view told in tools/lib/judged-ride.mjs); A's of 3:40 AM (`playback?(on)`).
