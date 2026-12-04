@@ -1,5 +1,65 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 22, in work while t38 runs: not handed in (Dec 4, 2026; written 3:10 AM MT)
+
+### What it holds
+
+- THE CUTS (on agent/sound, c239292b): a cue played once that a later moment cuts short. src/sound/cuts.json (made
+  by tests/sound/gen/cuts-gen.ts, `SOUND_CUTS_WRITE=1 npx vitest run tests/sound/cuts.test.ts`): 2 rows, B302 (cut
+  by B303) and B123 (cut by its own strike); src/sound/cuts.ts reads it; src/sound/count.ts counts a cut
+  (`Moves.cut`, `cutShort()`); src/sound/session.ts and src/sound/engine.ts take it; tests/sound/cuts.test.ts, 8
+  tests. 2 PICKS: `CUT_AT = { B302: 'B303' }` (cuts-gen.ts; game-plan/sound/cues.tsv l.614, l.615) and the oldest
+  voice of the cue is the one cut (engine.ts; cues.tsv l.614).
+- THE ACTED RIDES, 8 acts more (19 in all), each in the plain and the stronger form: tests/sound/acts.ts,
+  acts.test.ts, bosses.ts (`also`). They read senders that are on origin/trial/t38 and not on main, so they are
+  on a NEVER-PUSHED scratch (origin/trial/t38 aeaaa6a4 merged with c239292b; scratch f3735060) until t38 lands.
+
+| Cue | Boss | The ride | The owner's exports it reads |
+| --- | --- | --- | --- |
+| B633 | LA2 Hollow Sentinel (Crossed Graft) | across the middle of the seam its roots offer and back before the fill closes; the hold runs out | graftOwn (breaker-la2) |
+| B650 | LA4 Giant Dune Scorpion (Venom Spray) | from the Stinger Drop's lock to the nearest place by its flank that threatens it | sprayOwn, sprayLines, threatens (breaker-la4); bossOwn (boss/index) |
+| B566 | LA5 Avalanche Ettin (Two-Head Quarrel) | to the middle of the blind side and keeps to it until the heads quarrel | quarrelOwn, blindMid (breaker-la5); bossOwn |
+| B358 | LA8 Gold-Seam Titan (Loose Drum) | into the side of the lying drum, on its roll line | looseDrumOwn, type Drum (breaker-la8) |
+| B359 | LA8 Gold-Seam Titan | round, so that the drum lies between him and the Titan on its roll line; pushed into the Titan | looseDrumOwn, Drum |
+| B666 | LA8 Gold-Seam Titan | the drum pushed away from the Titan; it rolls to the ring of light | looseDrumOwn, Drum |
+| B295 (B296 with it) | LA7 Lantern Courtier (Follow Her Through) | he closes on her, she Falls Back through the arches, he rides into the near arch while it stands; the fixture with the real rider (`real`, tickWithWall) | followOwn, archesOf (marksman-la7); marksmanKit (marksman) |
+| B130 | LA3 Fen Hydra-Spawn (Acid Backwash) | he keeps behind her on the wall's side until she stands off the wall in an opening; takes her Fan Volley where its first line leaves the pool on her way back; rides round her so her Fall Back's wake runs through it | acidOwn, ACID_CENTRE_IN (marksman-la3); marksmanOwn, marksmanKit (marksman); toFirstWall (role.ts) |
+
+  The Titan's rides set state.rider.steer as they ride (the drum reads his steering). The Hydra's ride is a
+  reckoning of the knight's (`backwashPlan`): the numbers by their names from the kit and the data; where the
+  reckoning finds no stand it rides another loop; `made` holds it by acidOwn().earned. What it rests on, MEASURED
+  by a reckoning of my own (not the game's): a wake crosses a pool only when she stands about 1.0 to 4.4 L from
+  the ring's middle (never from the wall, where she enters), and a pool of a loop's last fan still stands at the
+  next loop's first fan and bars its ring, so he stays within card M1's When of her until then.
+- tests/sound/owed.json on the scratch, by the tool (`SOUND_OWED_WRITE=1`): 83 lines in 45 lists (the trial's
+  aeaaa6a4) to 74 in 40; fallen: B633, B130, B650, B566, B295, B296, B358, B359, B666.
+
+### Measured on the scratch (never pushed, never handed in)
+
+- MEASURED, the WHOLE run on scratch 3a9b981b (trial/t38 aeaaa6a4 + c239292b + the acts), niced and ALONE (nothing
+  beside it on my machine), 2:45:17 to 3:08:58 AM MT: `npm test` exit 0, 866 files of 866, 12,874 passed, 0
+  failed, 6 expected fail, 52 skipped, 9 todo (1,393.13 s); `npm run build` exit 0 (dist: 3,493 files,
+  100,185,599 bytes); `npx tsc --noEmit` exit 0.
+- MEASURED after it on f3735060 (one string of acts.ts changed: the Hydra's ride named as it is ridden), 3:10 AM
+  MT: tsc exit 0; tests/sound/acts.test.ts 1 file, 3 passed: 38 rides of 19 acts, 38 ask for their cue.
+- MEASURED on the scratch, 2:45 AM MT: the quick list 14 files, 114 passed, 0 failed.
+
+### Not acts, and why
+
+- No sender on the trial's tree (MEASURED by rg over src/sim, 2:29 AM MT), so they stay owed: B114 (the Giant
+  Briar Thrall's Briar Snags tell: the only senders are the enemies' module's, none in src/sim/boss); the Runner's
+  moments of every middle boss, B007 `lastSeconds`, B008 `sprint`, B430 `coins`, B439 and U004 `gate` (the words
+  stand in src/sim/contract/events.ts l.153 alone); B010.
+- B093 and B171: their keys move with the data's DV35 (STATED, the data's mail of 3:08 AM MT: pushed d4683794,
+  for t39). src/sound/pairing-ahead.json is remade by the tool only on a tree that holds DV35.
+- B261, B590 (the Ember Wyrm): no ride of the game as played reaches them (said before).
+
+### Owed still
+
+- The hand-in itself: after t38's landing mail, the landed main merged, the acts copied over, the tools run, a
+  WHOLE run on the landed merge, then the full sha by mail.
+- B023 (silent in a jam): a note; the Huntsman's own L078 line has no sender (UNKNOWN whose).
+
 ## After SOUND 21's hand-in, Dec 4, 2026, Mountain Time (written 1:56 AM MT)
 
 - T38 started on main f7132890 with SOUND 21 fcdc73a1 as its rev 27 (the lead's mail of 1:53 AM MT). STATED from that
