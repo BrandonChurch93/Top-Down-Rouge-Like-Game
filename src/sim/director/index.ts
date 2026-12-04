@@ -147,8 +147,8 @@ interface Own {
   noPlace?: string[];
   /**
    * The events of the level that were not held, counted by `<kind>.<why>` (NOT_HELD): absent until the first.
-   * A stand-in for the contract's event `eventNotHeld { kind, why }`, which is sent in its stead once the
-   * contract names it (the lead's word of Dec 4, 2026, 12:18 AM MT).
+   * Each is said by the contract's event `eventNotHeld { kind, why }` on the tick it is counted (the lead's
+   * word of Dec 4, 2026, 12:18 AM MT); the book is the director's memory of what it has said.
    */
   notHeld?: Record<string, number>;
   /** The files sent on this level so far (./file.ts): the next file's number is one more. */
@@ -746,10 +746,15 @@ export const NOT_HELD = { noPlace: 'noPlace', walled: 'walled' } as const;
 /** The key of a count of `own.notHeld`. */
 export const notHeldKey = (kind: string, why: keyof typeof NOT_HELD): string => `${kind}.${NOT_HELD[why]}`;
 
-/** One event more that was not held (Own.notHeld). */
-function notHeld(state: State, kind: string, why: keyof typeof NOT_HELD): void {
+/**
+ * One event more that was not held: said once by the contract's event eventNotHeld (`kind` the word
+ * eventStarted would have said), and counted in the director's own book (Own.notHeld), by which the gold
+ * runner's row is said once for a level.
+ */
+function notHeld(state: State, ctx: Ctx, kind: string, why: keyof typeof NOT_HELD): void {
   const book = (ownOf(state).notHeld ??= {});
   book[notHeldKey(kind, why)] = (book[notHeldKey(kind, why)] ?? 0) + 1;
+  ctx.emit({ type: 'eventNotHeld', kind, why: NOT_HELD[why] });
 }
 
 /** A kind that is due had no place inside the walls on this tick: noted until it is told or its window closes. */
@@ -787,7 +792,7 @@ function closeWindows(state: State, ctx: Ctx, now: number): void {
     own.next[kind] = own.next[kind]! + every;
     dropNoPlace(state, kind);
     if (kind === 'stampede') delete own.sweepDue;
-    notHeld(state, kind, 'noPlace');
+    notHeld(state, ctx, kind, 'noPlace');
   }
 }
 
@@ -802,7 +807,7 @@ function goldNotHeld(state: State, ctx: Ctx, level: LevelData): void {
   if (own.notHeld?.[notHeldKey(GOLD_EVENT, 'walled')] !== undefined) return;
   const first = goldTimesS(level)[0];
   if (first === undefined || waveS(state, ctx) < first) return;
-  notHeld(state, GOLD_EVENT, 'walled');
+  notHeld(state, ctx, GOLD_EVENT, 'walled');
 }
 
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
