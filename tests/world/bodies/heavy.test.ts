@@ -11,9 +11,11 @@ import { attackCard, enemyAttackNumber, settingNumber, views } from '../../../sr
 import behaviours from '../../../src/data/plan-tables/ENEMIES-behaviours.json';
 import feel from '../../../src/data/plan-tables/BALANCE-feel.json';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { clipsOf } from '../../../src/world/bodies/clip';
+import { clipsOf, poseAt } from '../../../src/world/bodies/clip';
 import { GAITS, bodyOfPlan, cardTicks, drawnLengthL, heavyClipTable, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
-import { eliteLines, regularBody, veteranBit } from '../../../src/world/bodies/regular';
+import { PAINTED, bodyLines } from '../../../src/world/bodies/index';
+import type { FrameBook } from '../../../src/world/bodies/regular';
+import { SHADOW_FRAME, eliteLines, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
 import { topOfLine } from '../../../src/world/bodies/top';
 import { BODY_TEST_LIMIT_MS } from './limit';
 
@@ -120,6 +122,22 @@ describe('the Ogre-Knight\'s body', () => {
     expect(c.death.ticks).toBe(ticksOf(t.deathS));
   });
 
+  it('walks with planted weight: the code adds no bob to a Heavy\'s walk, his keys carry it (red control: a Fodder bobs)', () => {
+    const heavy = regularBody(OGRE.id, OGRE.part).clips, fodder = regularBody('enemy_la1_boar_raider', 'body-la1-boar-raider').clips;
+    expect(heavy.planted).toBe(true);
+    expect(fodder.planted).toBe(false);
+    const swing = (clips: typeof heavy): number => {
+      let low = 0, high = 0;
+      for (let t = 0; t < clips.move.ticks; t++) { const p = poseAt(clips, { id: 0 }, t); low = Math.min(low, p.squash); high = Math.max(high, p.squash); }
+      return high - low;
+    };
+    expect(swing(heavy)).toBe(0);
+    expect(swing(fodder)).toBeGreaterThan(0);
+    // the lean toward where he goes stays, and the idle's breath
+    expect(poseAt(heavy, { id: 0 }, 0).tilt).toBe(poseAt(fodder, { id: 0 }, 0).tilt);
+    expect(poseAt(heavy, { id: 0, speed: 0 }, heavy.idle.ticks / 4).squash).toBeGreaterThan(0);
+  });
+
   it('times Shield Shove by its card of src/data, three keys a part', () => {
     const a = body.clips.attacks.get(OGRE.card)!;
     expect([...body.clips.attacks.keys()]).toEqual([OGRE.card]);
@@ -130,6 +148,23 @@ describe('the Ogre-Knight\'s body', () => {
     expect(a.windup.starts.length).toBeGreaterThanOrEqual(t.tellKeys);
     expect(a.strike.starts.length).toBe(t.strikeKeys);
     expect(a.recovery.starts.length).toBe(t.recoveryKeys);
+  });
+});
+
+describe('the Ogre-Knight\'s line of the register', () => {
+  it('is named for the pack of his land, as a regular, on his own part', () => {
+    const lines = PAINTED.filter((b) => b.id === OGRE.id);
+    expect(lines).toEqual([{ id: OGRE.id, pack: 'la1', part: OGRE.part, forms: ['regular'] }]);
+    expect(bodyLines().filter((l) => l.look === OGRE.id).map((l) => [l.pack, l.form])).toEqual([['la1', 'regular']]);
+  });
+
+  it('lays his key of the moment, his outline pair over it and his shadow under it, and nothing of an elite', () => {
+    const laid: string[] = [];
+    const every: FrameBook = () => ({ wL: 1, hL: 1, ax: 1 / 2, ay: 1 });
+    const sink = { now: 0, picture: (name: string) => { laid.push(name); } } as unknown as WorldSink;
+    const item = { kind: 'enemy', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: OGRE.id, form: 'regular', t: 0, value: 1, flags: 0 } as unknown as WorldItem;
+    regularPainter(regularBody(OGRE.id, OGRE.part), every)(item, sink);
+    expect(laid).toEqual([SHADOW_FRAME, `${OGRE.part}/move-1`, `${OGRE.part}/edge-move-1`]);
   });
 });
 

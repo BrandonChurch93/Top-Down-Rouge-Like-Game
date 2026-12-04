@@ -16,10 +16,15 @@ import { regularBody, regularPainter } from './regular';
  * and `event`, each on the regular's radius: one body, one painter.
  * The form `elite` (work/SAMPLE-MAP.md l.42 and l.44: the elite versions of both stand in LA1.1) is the same
  * body from its elite part: the regular's keys at the Elite's length, with the elite rim by code (P8).
+ * The Ogre-Knight is a regular of the Heavy row (plan.ts, bodyOfPlan: `heavy`): the Heavy column's 27 keys.
  */
 export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string; readonly forms: readonly string[]; readonly elite?: true }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider', forms: ['regular', 'event', 'helper'] },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound', forms: ['regular', 'event'] },
+  // PICK (game-plan/ENEMIES-rosters.md, Land 1, 3. Ogre-Knight: a regular first met at Level 2): the form
+  // `regular` alone. As a guard of the Keep's warlord (src/sim/boss/warlord.ts l.19) he is a `helper`, and no
+  // replay has measured that he stands on the regular's radius there: the scene's stand-in shows him then.
+  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular'] },
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound-elite', forms: ['elite'], elite: true },
 ];

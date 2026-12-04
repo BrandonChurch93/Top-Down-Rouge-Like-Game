@@ -32,6 +32,7 @@ import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { paintFloors } from '../../floors/index';
+import { bodyTopL } from '../top';
 import type { FrameBook } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import type { EnemyAttackCard } from '../../../data/index';
@@ -627,7 +628,7 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
  * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number; cell: { wL: number; hL: number; footL: number } }> {
   const { widthPx, heightPx, capRow } = typeof win === 'number' ? { widthPx: win, heightPx: undefined, capRow: undefined } : win;
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
@@ -645,8 +646,11 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const edgeL = edgeAndShadow().darkOutsideL;
   let moved = 0;
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
-  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1;
-  const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow, FOOT = 0.82;
+  // a regular taller than the room over the feet (the Ogre-Knight, of the Heavy row): by its kept top (top.ts) and a tenth of an L
+  const FOOT = 0.82, CLEAR = 0.1;
+  const tall = b.elite ? 0 : ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
+  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : Math.max(1, tall);
+  const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow;
   let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
@@ -725,13 +729,14 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     (veteran ? b.veteran! : b.real)(item, sink);
   });
   app.renderer.render(app.stage);
-  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved };
+  const cell = { wL: CELL_W, hL: CELL_H, footL: FOOT * CELL_H };
+  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved, cell };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
   const c = big.getContext('2d')!;
   c.imageSmoothingEnabled = false;
   c.drawImage(alone, 0, 0, w * zoom, h * zoom);
-  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved };
+  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved, cell };
 }
 
 /** The ice a still of `iceStill` wears: the game's (../ice.ts: the crystals), or a look kept for the sheets (./ice-offers.ts: offer A, the former block). */

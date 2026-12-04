@@ -42,6 +42,8 @@ export interface BodyClips {
   readonly rimGoesDark: boolean;
   /** A body with a moving layer (an elite's head, ENEMIES-animation.md l.32): its poses say where the layer travels (l.49). */
   readonly layered: boolean;
+  /** A body of the Heavy column, whose moves "use planted weight" (ENEMIES-behaviours.md l.622): its walk takes no bob by code. */
+  readonly planted: boolean;
 }
 
 /** The keys a painter has for a body: how many pictures stand for each clip. */
@@ -88,6 +90,7 @@ export function clipsOf(body: BodyOfPlan, table: ClipTable = regularClipTable(),
     motion: m,
     rimGoesDark,
     layered,
+    planted: body.heavy,
   };
 }
 
@@ -176,6 +179,15 @@ export const easeOut = (x: number): number => bezier(0, 0, EASE.x2, 1, x);
 // stays under the squash limit"). The plan gives the limits and not their use clip by clip.
 /** The breath of an idle body and the bob of a walk: half the limit, up and down. PICK (ENEMIES-animation.md l.71). */
 const BREATH_SHARE = 1 / 2;
+/**
+ * The bob of a walk of the Heavy column: none. PICK (game-plan/ENEMIES-behaviours.md l.622, the column's head:
+ * "Heavy (1.4x moves use planted weight)"; ENEMIES-animation.md l.30 gives a Heavy regular the regular's code
+ * motion and no share of it): the keys carry his walk, the code does not lift and sink him. MEASURED with the
+ * regular's bob on the Ogre-Knight at the wide window: 79 to 87 px above the feet through one turn, where his
+ * keys stand 83 to 84 (assets-src/body-la1-ogre-knight/proof/, played tick by tick); the lead's measure of a
+ * hop is 4 px of 84 (Dec 4, 2026, 9:36 AM MT). The lean, the idle's breath and every other clip are the regular's.
+ */
+const PLANTED_BOB_SHARE = 0;
 /** The lean of a walking body toward where it goes: half the limit. PICK (ENEMIES-animation.md l.29). */
 const WALK_LEAN_SHARE = 1 / 2;
 /** How deep the tell crouches at its loaded pose, and what is left of the limit for the tremble. PICK (l.47, l.72). */
@@ -346,7 +358,7 @@ function keyPose(clips: BodyClips, at: Moment, now: number): Pose {
   }
   // the walk: each body out of step with its neighbours by its id, two bobs to a stride of two steps
   const c = clips.move, t = phased(now, at.id, c.ticks);
-  return { clip: 'move', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
+  return { clip: 'move', key: keyAt(c, t), t, squash: sq * (clips.planted ? PLANTED_BOB_SHARE : BREATH_SHARE) * Math.sin((TURN * 2 * t) / c.ticks), tilt: tilt * WALK_LEAN_SHARE, alpha: 1 };
 }
 
 /** The name of a pose's frame within its part: `<clip>-<key from 1>`. */

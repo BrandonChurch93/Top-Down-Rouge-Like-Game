@@ -50,6 +50,13 @@
 //                          (strip-<window>-<short>-ice-<zoom>x.png), and each elite as a veteran with the ring as the
 //                          window hands itself after BUILD-31 8 (a) and by the width alone (…-ring-<ruled|letter>-…);
 //                          FROZEN.json
+//   --play <folder>        instead of the stills: the body of --part alone at the window's px a L, a still a moment, as its
+//                          painter plays its clips by the tick: the walk (one turn and its first key again), its first
+//                          card whole (tell, strike, recovery, with the last two ticks of the tell and the first two of
+//                          the strike), its death, a hit, its arrival and its idle; each on the page's flat ground with
+//                          no shadow (for the measure of the body's own height above its feet) and on each floor of
+//                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
+//   --every 3              with --play: a still every that many ticks (3 where none is given)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -103,6 +110,7 @@ const deaths = [];
 const acts = [];
 const frozen = [];
 const rims = [];
+const plays = [];
 const floorStills = [];
 const probes = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
@@ -149,6 +157,45 @@ try {
       const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
       floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, url) });
       console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+      await context.close();
+      continue;
+    }
+    if (typeof a.play === 'string') {
+      // The body of --part alone, a still a moment, as its painter plays its clips by the tick: on the flat
+      // ground with no shadow (the measure) and on the floors named by --play <folder>/floors.json (the sheet).
+      if (typeof a.part !== 'string') throw new Error('--play needs --part: the body that is played');
+      const every = typeof a.every === 'string' ? Number(a.every) : 3;
+      if (!(every >= 1)) throw new Error('--every needs a count of ticks of 1 or more');
+      const floors = JSON.parse(readFileSync(at(`${a.play}/floors.json`), 'utf8'))[name] ?? {};
+      const cam = await page.evaluate(() => window.bodiesDev.rideTo(0));
+      const b = (await page.evaluate(() => window.bodiesDev.bodies)).find((x) => x.part === a.part);
+      if (!b) throw new Error(`--play: "${a.part}" is no painted body`);
+      const win = { widthPx: width, heightPx: height, capRow: row };
+      const steps = (total) => Array.from({ length: Math.ceil(total / every) }, (_, i) => i * every);
+      const card = b.hook.tell + b.hook.strike + b.hook.recovery;
+      const snap = [b.hook.tell - 2, b.hook.tell - 1, b.hook.tell, b.hook.tell + 1];
+      const CLIPS = {
+        walk: [...steps(b.clips.move), b.clips.move].map((t) => ({ walk: t })),
+        card: [...new Set([...steps(card), ...snap])].sort((x, y) => x - y).map((t) => ({ hook: t })),
+        death: [...steps(b.clips.death), b.clips.death - 1].map((t) => ({ death: t })),
+        hit: steps(b.clips.hit).map((t) => ({ hit: t })),
+        arrival: steps(b.clips.arrival).map((t) => ({ arrival: t })),
+        idle: steps(b.clips.idle).map((t) => ({ idle: t })),
+      };
+      const GROUNDS = [['flat', null], ...Object.keys(floors).map((f) => [f, f])];
+      for (const [clip, moments] of Object.entries(CLIPS)) {
+        for (const [k, m] of moments.entries()) {
+          for (const [ground, floor] of GROUNDS) {
+            const more = floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[floor].file)).toString('base64')}` } : { noShadow: true };
+            const st = await page.evaluate(([mo, px, g, part, w, mr]) => window.bodiesDev.strip([mo], px, 1, g, 1, part, false, w, mr), [m, cam.pxPerL, GROUND, a.part, win, more]);
+            if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (is the part in the pack the page reads, out/work/bodies/pack?)`); }
+            const file = `${OUT}/play-${name}-${clip}-${String(k + 1).padStart(2, '0')}-${ground}.${STILL_KIND}`;
+            plays.push({ file, window: name, width: st.width, height: st.height, capRow: row, body: b.id, part: b.part, clip, tick: Object.values(m)[0], key: st.frames[0] ?? null, ground: floor ? null : GROUND, floor, shadow: floor !== null, footPx: st.cell.footL * cam.pxPerL, cellL: st.cell, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
+          }
+        }
+      }
+      console.log(`bodies still: ${name}: ${b.part} played, a still every ${every} ticks: ${Object.entries(CLIPS).map(([c, ms]) => `${c} ${ms.length}`).join(', ')}; on ${GROUNDS.map(([g]) => g).join(', ')}; ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}; card "${b.hook.card}": tell ${b.hook.tell}, strike ${b.hook.strike}, recovery ${b.hook.recovery} ticks`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
@@ -411,6 +458,7 @@ try {
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
   if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
   else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills }, null, 2) + '\n');
+  else if (typeof a.play === 'string') writeFileSync(at(`${OUT}/PLAY.json`), JSON.stringify({ browser: version, drawing, seed, part: a.part, every: typeof a.every === 'string' ? Number(a.every) : 3, floors: `${a.play}/floors.json`, packPxPerL: pack.pxPerL, stills: plays }, null, 2) + '\n');
   else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
   else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
   else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
