@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, levelId, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -393,15 +393,48 @@ const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', 
  * The damage of a class on this level before armour: the class's number times the level's and the land's
  * damage steps (BALANCE-build.md l.41: "Use the enemy-scaled hit value, not unscaled class damage").
  * PICK (game-plan/BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps
- * level_dmg_step and land_dmg_step only. The tuning of lands 4 to 8 and the land rules' share
- * (wave_dmg_land_mult, boss_hit_land_mult, land_rule_damage_share) are outside Phase 1; an owner that needs
- * another value writes it as the number `raw` in its hazard's `own` bag, and step 10 uses that instead.
+ * level_dmg_step and land_dmg_step, and for a strike of the wave's (`owner` 'enemies') the wave's factor of
+ * lands 4 to 8 (waveDamageMult, below; OWED O737). With no owner, or a boss's, it is the class's damage of
+ * the level alone. The bosses' and the land rules' (boss_hit_land_mult, land_rule_damage_share) are not the
+ * rider's: an owner that needs another value writes it as the number `raw` of its hazard, and step 10 uses
+ * that instead.
  */
-export function classDamage(state: State, ctx: Ctx, cls: DamageClass): number {
+export function classDamage(state: State, ctx: Ctx, cls: DamageClass, owner?: 'enemies' | 'boss'): number {
   const { land, level } = state.meta.level;
-  return ctx.data.number(classSetting(cls))
+  const raw = ctx.data.number(classSetting(cls))
     * (1 + ctx.data.number('level_dmg_step') * (level - 1))
     * (1 + ctx.data.number('land_dmg_step') * (land - 1));
+  return owner === 'enemies' ? raw * waveDamageMult(state, ctx) : raw;
+}
+
+/**
+ * What the damage of a wave enemy is multiplied by on this level (OWED O737; game-plan/BALANCE.md l.254 to
+ * l.261: "lands 4 to 8 carry one extra factor each ... Lands 1 to 3 are 1 in every row. Each is a named
+ * per-land tuple"; `wave_dmg_land_mult`, "Damage of wave enemies, levels 1 to 9"; `lord_wave_dmg_land_mult`,
+ * "Damage of wave enemies in the lord level"). The data holds each row by the columns it writes, Land 4 to
+ * Land 8: a land with no column in either row takes 1, which is the plan's own value for lands 1 to 3.
+ * The lord level is the level a lord fights on, as the data's own length of a level reads it (contract 3A,
+ * src/sim/contract/data.ts, levelData) and the model's `level == 10` (game-plan/model/balance_model.py
+ * l.210).
+ * Where it is put on (classDamage, asked by step 10 with the striker's owner): a body's touch and a hazard
+ * that names no raw, of the enemies module. Never on a boss's or a lord's ("Wave damage and crowd act on the waves only, not on boss or lord hits", the model's
+ * l.208), and never on a raw its maker gave: that number is whole as given.
+ * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every body and hazard whose owner is the
+ * enemies module, an elite of the level's among them, as the model takes every hit outside a fight (l.430).
+ * To undo: one test more on the body in the two lines of takeHits that pass the owner.
+ * STAND-IN, until the contract holds it: by the lead's ruling of Dec 3, 2026, 5:05 PM MT this one function
+ * goes into the contract's shared part (README l.9: a module imports no other module), where the enemies'
+ * rawOf calls it too; asked of the contract's agent at 5:08 PM MT. Until the enemies call it, a hazard of
+ * the wave's hands that names its raw (every warned attack of theirs) is without the factor.
+ */
+export function waveDamageMult(state: State, ctx: Ctx): number {
+  const ref = state.meta.level;
+  const column = `Land ${ref.land}`;
+  const wave = ctx.data.columns('wave_dmg_land_mult')[column];
+  const lord = ctx.data.columns('lord_wave_dmg_land_mult')[column];
+  if (typeof wave !== 'number' && typeof lord !== 'number') return 1;
+  const mult = ctx.data.level(levelId(ref)).fights.some((f) => f.row.lord === true) ? lord : wave;
+  return typeof mult === 'number' ? mult : 1;
 }
 
 /**
@@ -1552,12 +1585,14 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
         const h = s.hazard;
         if (h === null) {
           const e = s.body!;
-          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass), attack: 'contact', from: e.id, contact: true }, 'contact');
+          // A body of the wave's strikes with the land's factor on (waveDamageMult); a boss's body without.
+          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass, e.owner), attack: 'contact', from: e.id, contact: true }, 'contact');
         } else if (h.phase === 'live' && mayLand(words, h)) {
           // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
           // this tick before it. One they hold back is not met by his timers and is not counted.)
           const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
-          const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
+          // A raw its maker gave is whole; one the rider reads for a wave's hazard takes the land's factor.
+          const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class, h.owner);
           const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
           if (result.landed) {
             // A shot is spent by its first landed hit; a pool stays.
