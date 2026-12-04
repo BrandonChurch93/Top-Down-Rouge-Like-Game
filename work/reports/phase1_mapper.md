@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 80, PUSHED, NOT HANDED IN: section 2.4 made anew on the gates' main; D2's mail and four reports laid (Dec 4, 2026, 11:15 AM MT)
+
+- `agent/phase2-map` 49502e2e0964a8dbb615549a0a112ad75e98a3d5 (OWED rev 80, written 11:12 AM MT, one commit over rev 79 47b03fb6fe79b35eea0173a3d54ade5d4c132443; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 11:15 AM MT). Rev 78 stays my hand-in (10:44 AM MT); whether the lead took it is in no line I hold.
+- COUNTS (MEASURED by the script that writes the file): 783 open rows of 1,200 ids; 1 new (O1200); 0 closed; 2 rows under another wait than in rev 79.
+- BY WAIT (MEASURED, the same script): the lead 325, nothing 206, another owner 138, not owed 49, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- SECTION 2.4 MADE ANEW (it was rev 52's, of T38's main): every branch of origin under `agent/` (209 at the fetch of 10:45 AM MT when it was tried; the file has the count at 11:09 AM MT), the newest main it holds of twelve (the gates', the walls', T38 back to T29), and the lead's list of 10:30 AM MT for the larger trial: each of its 40 revs beside the head that holds it with the fewest commits on the head's first line. MEASURED by ancestry and `git rev-list --count --first-parent`. It does not say which sha the lead takes.
+- THE MAIL: D2's low mail of 11:03 AM MT: O1084 done and handed in (ELITES 25 4c0967e2, the code 91ba3533; whole run 890 of 890 files, by D2); O1126 ruled by the manager as D2 has it; D2's part of the summon at the cap built on a scratch, waiting on D SUMMON 1 (O1180).
+- THE FETCH of 11:09 AM MT: 12 heads moved, two of them mine, none new. Read whole: D2's, the data's, C's, Q3B's sections.
+- STATED BY OWNERS, laid, not measured by me: the data's final for the larger trial is 9b95d6c5 (DV38 with main); every stored ride is refused on a union with it by the data set's name and is the capture's to make anew (O926); DV39 (a table of unlawful values; a giant's health share above nothing) has a whole run alone on 350bc819, 889 of 889 files (O1200); C's list of nine states that cannot be struck is whole and waits on the manager's ruling (O1196); the Houndmaster's 42 keys are cut and no code draws him (O1181); the Leech's look is taken again (O1187).
+- MOVED (2): O1084 nothing to the lead (its taking of ELITES 25); O1126 the lead to not owed (ruled).
+- NEW (1): O1200 the data's builder, on the lead (to take DV39 in the round after the larger trial).
+- UPDATED IN PLACE: O1084, O1126, O1180, O926, O1170, O1196, O1181, O1187, and by their subjects alone O968, O1178, O267, O1183, O1198.
+- PICKS (0). No test, no tsc and no build were run for this rev: it moves `work/OWED.md` alone.
+- NOT DONE: BUILD-53 to BUILD-56 and addenda 024, 025 are not on main (row O1190). Six heads are read by their subjects alone (named in the file's section 6).
+- NOT LINES I HOLD: the owners' mails to the lead and what the lead takes of them; the lead's rulings to owners but as their reports quote them; no sheet, take or still is looked at by me.
+
 ## OWED rev 79, PUSHED, NOT HANDED IN: the owners' finals for the larger trial laid from eighteen reports (Dec 4, 2026, 10:54 AM MT)
 
 - `agent/phase2-map` 47b03fb6fe79b35eea0173a3d54ade5d4c132443 (OWED rev 79, written 10:51 AM MT, one commit over rev 78 806afab2fa87faeef461b3b7483f5e8630a7843b; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 10:54 AM MT). Rev 78 stays my hand-in (10:44 AM MT); whether the lead took it is in no line I hold.
