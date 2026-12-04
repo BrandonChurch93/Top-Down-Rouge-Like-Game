@@ -1,5 +1,38 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 3:49 PM MT, Dec 4: HAND-IN for the round after: DELETE SAVE BROUGHT A DELETED PROFILE BACK after a taking whose removals failed; found by running what stood NOT RUN, mended red first
+
+HAND-IN: agent/signs-b 3e5dd274e7fad6e368d6922a40432b94cca83d52 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It holds origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 by a merge (so main a5415529). Over that head, 3 paths: src/app/save/saves.ts, tests/app/save/delete.test.ts (new), tests/app/save/page-check.mjs. The trailer once on each of my 7 commits over the head.
+
+### What it is
+
+The open line of my mails since 10:03 AM: "NOT RUN: a holder-before's name that a taking failed to remove; Delete does not look for it". DECISION (mine; what, why, where): run it, because GAME-PLAN-settings.md l.70 says Delete "clears local profile, active run and receipts" and a save that comes back after a Delete is the one thing a Delete must not do. It was a fault.
+
+- THE FAULT, MEASURED (RED rev f4d5e8dd, tests/app/save/delete.test.ts, 3 of 4 failed): a page holds the claim with a wallet and a ride; a second page takes over while the store answers no removal (the taking swallows that, by its own comment: "A removal that fails leaves a name no page reads; the next taking removes it"); the second page's Delete save answers saved; the NEXT LAUNCH says local "loaded" with the wallet of the holder before. Cause, STATED from saves.ts: Delete cleared this page's own name and the plain name only; a launch whose holder's name holds no account looks for the account under the name of a holder before (addendum 021, rule 7, `accountBefore`), and found the one the taking could not remove. A page that reads beside the deleter showed that wallet too, and its Take over brought it.
+- HOW LIKELY, STATED and not measured in a browser: it needs a removal that fails while writes go through, in a page that lives on (a page cut in mid-taking is healed by the next taking, MEASURED by the older test (e)). A browser's storage does not fail a removal on asking; I know no way to make Chromium do it. So the fault is real in the code and rare in play.
+- THE MEND, 031283c7, src/app/save/saves.ts: the taking's step 4 is now a function, `sweep` (the names of the holders before this page and of them only: a lesser count, or the old build's name of a ride; never this page's own names, never the plain name of the account), and `deleteAll` calls it. PICK in the code (settings l.70 with addendum 021 rule 7): the sweep comes FIRST, while the wiped account still stands under this page's name, so that a removal that fails at the Delete itself leaves "not saved" and a launch that finds the wiped account, not the one before it. The taking does what it did (the same filter, the same order).
+- THE FIVE TESTS (each with the named limit of 240,000 ms): the launch after Delete is a first launch; Delete leaves no name of an account or a ride under whatever holder, the device's settings stay; a page that reads beside the deleter shows a first launch and its Take over brings a new profile; a removal that fails at the Delete itself (not saved, the next launch wallet 0, and that launch removes the name left); on a store that cannot list its keys the launch after Delete is a first launch.
+- SAID PLAINLY: the last of these was GREEN on the red rev (a store that cannot list its keys never finds a name of a holder before), and the fourth was added with the mend, not in the red rev. Both have a control below that makes them red. No expect of an older test was moved.
+- CONTROLS, MEASURED on the mend's files before the merge with 19c2c122, 2:46:15 to 2:49:22 PM MT, tsc 0 under each, tests/app/save run whole under each, each put back: D1 Delete does not sweep: 4 failed (delete.test.ts); D2 the sweep after the own name and the plain name are cleared: 1 failed (the fourth test); D3 the sweep leaves the rides: 2 of delete.test.ts and at least 9 of hiding.test.ts and tabs.test.ts; D4 the sweep leaves the accounts: 4 of delete.test.ts and at least 9 others; D5 the taking gives the sweep no known keys: 2 failed (the fifth test and rule 5's own in hiding.test.ts); D6 the sweep takes this page's own count too: 2 failed (hiding.test.ts).
+- IN A REAL BROWSER: page-check line 11 (90c7d594, 3e5dd274): the check reads the records the first tab kept under its name, lets a second tab take over (MEASURED: the names go), writes those very records back under the first tab's name, as a removal that failed leaves them, then Delete save in the second tab and a launch. THE LIMIT, STATED: the case is laid by the check; the browser was not made to fail a removal. RED CONTROL, MEASURED with D1 in the tree, 2:58:25 to 3:05:06 PM MT: exit 1, 1 FAILED, line 11: 4 names left, the launch says local "loaded"; put back.
+
+### What was measured on 3e5dd274, each alone on the machine
+
+- WHOLE RUN: 3:05:36 to 3:41:29 PM MT, exit 0, 1,048 of 1,048 test files, 16,573 tests passed, 6 expected fail, 78 skipped, 15 todo, 0 failed, 2,141.23 s (log /tmp/whole-V.log, not committed). No red file.
+- tsc exit 0 (on b5c823ba, the commit before; 3e5dd274 changes one line of words in page-check.mjs, which tsc does not read). Quick list on the mend before the merge: 12 of 12 files, 296 passed; NOT run again alone after the merge: the whole run holds every file of it.
+- THE OLDER-BUILD CHECK, Chromium: 3:41:43 to 3:41:59 PM MT, exit 0, ALL PASS, 16 judged PASS, 0 FAIL, 6 SEEN.
+- THE PAGE CHECK, Chromium: 3:42:05 to 3:48:54 PM MT, exit 0, ALL PASS, 39 judged lines, 0 FAIL; 9a 0 LATE of 500, 9b 0 LATE of 52; line 11: 4 records laid, 0 names left after Delete, the launch says local "new", wallet 0.
+- A STORED RIDE: STATED not moved (no path of src/sim, src/data, bots/, replays/ or judged/ differs from the head). NOT MEASURED by a replay.
+
+### NOT DONE, NOT RUN
+
+- Main moved to c6df503f while the run went (6 files of kit/ and work/: addenda 026 and 028, BUILD-57B, BUILD-58). NOT merged: the lead's mail of 2:56 PM asks for 19c2c122 by a merge.
+- A one-writer page (a browser with no locks or no channel) does not sweep at Delete: it holds no token, and its launch never looks under a holder's name. STATED from the code, no test of it.
+- Delete save pressed in an OLDER build's page: nothing built (the manager, BUILD-55).
+- halt()'s comments still name BUILD-55 point 2 and not addendum 024, which says the same; not changed.
+- The boss roles' builder's mail of 3:46 PM (the roles write Enemy.pose): MEASURED by search, no test of mine and no card of mine reads Enemy.pose; nothing to do.
+- Other browsers than Chromium: NOT COVERED (O511).
+
 ## 1:24 PM MT, Dec 4: THE ONE SHA for the next trial: dbc364e5, the A7 cure and halt() on the trial's head 0592589f AND main 204ce03a; whole run: one red file, the head's own
 
 HAND-IN: agent/signs-b dbc364e5981629f55625f32f600f016a519eb646 (the measured sha; this report is the commit after it and moves no file of src/ or tests/). It is 79bb0625 (the section below: the rev merged with origin/trial/t39 0592589f) with its report, merged with main 204ce03a791ecdf6fc3830205048a1d4bcc484a0, which moved while the first run went (the manager's BUILD-53 to 57, addenda 024 and 025, update 25). It takes 79bb0625's place, so that the handed sha holds no older main. Merge, no rebase, no force; no conflict (kit/REQUESTS.md merged by git itself; I edited no file of kit/); the trailer once on each of my 12 commits over the head and main.
