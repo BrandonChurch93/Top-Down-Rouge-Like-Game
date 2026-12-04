@@ -22,11 +22,17 @@
 //  - `boss`: the boss's bar stands on that step (runScreen names the screen of the boss's bar) and the pixel
 //    lies above the bottom of the boss's block (hudTopShare);
 // `any` is one of these three: what a replay holds.
+// `pieces`: it lies under a piece the standing screen's layout pins to the window (src/ui/layouts.ts, the
+// elements with a `pin` and a `box`; src/ui/window-rule.ts pinnedRect), wherever the piece stands: the
+// weapons' and the relics' slots hang below the top row at the left, and the relics' below the boss's block
+// on the wide window, the iPad and the sideways phone. `drawn` is `any` or `pieces`: every px that is outside
+// the window or under something the interface draws there. `clear`: above the rules' own line of the top
+// strip (State.view.base.hudTop times the zoom).
 // THE PAINTED FAN, beside the fan that hurts: "Every floor mark that can hurt the rider is painted as the
 // card's shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners)"
 // (game-plan/BALANCE-feel.md l.189). `paintAny`, `paintOutside`, `paintStrip`, `paintBoss` and the two
-// `paintStick...` are the same counts over every pixel no farther than that outset from the fan: what the
-// player is shown.
+// `paintStick...`, `paintPieces` and `paintDrawn` are the same counts over every pixel no farther than that
+// outset from the fan: what the player is shown.
 // THE STICK is not held by a replay nor by the rules: by the setting touch_stick_mode it floats, "nothing is
 // drawn until the first touch, and the ring appears where the thumb lands" (game-plan/LEAD-RULINGS.md,
 // LR338). So it is measured beside the count, on a touch window, at the two places a FIXED stick is given:
@@ -48,7 +54,7 @@ const outAt = args.indexOf('--out');
 const out = outAt >= 0 ? args.splice(outAt, 2)[1] : null;
 if (args.length === 0) throw new Error('name a replay file');
 
-const KEYS = ['any', 'outside', 'strip', 'boss', 'stickPlan', 'stickPage', 'clear', 'pieces', 'paintAny', 'paintOutside', 'paintStrip', 'paintBoss', 'paintStickPlan', 'paintStickPage'];
+const KEYS = ['any', 'outside', 'strip', 'boss', 'stickPlan', 'stickPage', 'clear', 'pieces', 'drawn', 'paintAny', 'paintOutside', 'paintStrip', 'paintBoss', 'paintStickPlan', 'paintStickPage', 'paintPieces', 'paintDrawn'];
 /** The tells of each level and window, and of each window over the levels, that begin with a pixel of each kind hidden. */
 function tableOf(rows, rides) {
   const table = {};
@@ -67,7 +73,7 @@ function tableOf(rows, rides) {
   return { table, sum };
 }
 const wholeOf = (r, key) => (key.startsWith('paint') ? r.paintFan : r.fan);
-const worstOf = (rows) => Object.fromEntries(['any', 'stickPlan', 'stickPage', 'clear', 'paintAny'].map((key) => [key, rows.filter((r) => r[key] > 0).sort((a, b) => b[key] / wholeOf(b, key) - a[key] / wholeOf(a, key) || b[key] - a[key])[0] ?? null]));
+const worstOf = (rows) => Object.fromEntries(['any', 'drawn', 'stickPlan', 'stickPage', 'clear', 'paintAny', 'paintDrawn'].map((key) => [key, rows.filter((r) => r[key] > 0).sort((a, b) => b[key] / wholeOf(b, key) - a[key] / wholeOf(a, key) || b[key] - a[key])[0] ?? null]));
 
 if (args[0] === '--sum') {
   const all = args.slice(1).map((file) => JSON.parse(readFileSync(file, 'utf8')));
@@ -165,13 +171,14 @@ try {
           const [x, y, width, height] = el.box;
           pieces.push(windowRule.pinnedRect(lay, { x, y, width, height }, el.pin));
         }
+        const under = (x, y) => pieces.some((p) => x >= p.x && x <= p.x + p.width && y >= p.y && y <= p.y + p.height);
         const bossStands = screen.id === 'boss_bar';
         const clearPx = v.base.hudTop * v.zoom * k;
         const s = h.shape;
         const cx = (s.x - left) * k;
         const cy = (s.y - top) * k;
         const R = s.rOuter * k;
-        const n = { fan: 0, outside: 0, strip: 0, boss: 0, any: 0, stickPlan: 0, stickPage: 0, clear: 0, pieces: 0, paintFan: 0, paintOutside: 0, paintStrip: 0, paintBoss: 0, paintAny: 0, paintStickPlan: 0, paintStickPage: 0 };
+        const n = { fan: 0, outside: 0, strip: 0, boss: 0, any: 0, stickPlan: 0, stickPage: 0, clear: 0, pieces: 0, paintFan: 0, paintOutside: 0, paintStrip: 0, paintBoss: 0, paintAny: 0, paintStickPlan: 0, paintStickPage: 0, drawn: 0, paintPieces: 0, paintDrawn: 0 };
         if (s.rInner !== 0) throw new Error(`${file}, step ${step + 1}: the fan has an inner radius, and the painted measure reads none`);
         const G = outsetL * k;
         // The two straight sides of the fan, from the apex: how far a place is from the nearer.
@@ -203,6 +210,9 @@ try {
               if (strip) n.paintStrip++;
               if (boss) n.paintBoss++;
               if (outside || strip || boss) n.paintAny++;
+              const piece = !outside && under(x, y);
+              if (piece) n.paintPieces++;
+              if (outside || strip || boss || piece) n.paintDrawn++;
               if (!outside && stickPlan !== null && Math.hypot(x - stickPlan.x, y - stickPlan.y) <= stickPlan.r) n.paintStickPlan++;
               if (!outside && stickPage !== null && Math.hypot(x - stickPage.x, y - stickPage.y) <= stickPage.r) n.paintStickPage++;
             }
@@ -220,7 +230,9 @@ try {
             if (!outside && stickPlan !== null && Math.hypot(x - stickPlan.x, y - stickPlan.y) <= stickPlan.r) n.stickPlan++;
             if (!outside && stickPage !== null && Math.hypot(x - stickPage.x, y - stickPage.y) <= stickPage.r) n.stickPage++;
             if (!outside && y < clearPx) n.clear++;
-            if (!outside && pieces.some((p) => x >= p.x && x <= p.x + p.width && y >= p.y && y <= p.y + p.height)) n.pieces++;
+            const piece = !outside && under(x, y);
+            if (piece) n.pieces++;
+            if (outside || strip || boss || piece) n.drawn++;
           }
         }
         rows.push({
