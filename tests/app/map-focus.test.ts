@@ -3,9 +3,9 @@
 // left the first land by Right or Down). One stop for a control: the focus walks every land, Back and ENTER by
 // Right, Left, Down and Up in each window; every land that can be entered is entered from the focus alone; a
 // land still locked takes the focus and the press (game-plan/SCREENS-menus.md l.580: "a locked land shows its
-// lock line in the land tip, in place of the land's action, and opens nothing"). Where the focus stands after
-// a locked land is picked is printed and not judged: today it is thrown back to the first land (NOT DONE,
-// src/app/inputs/intents.ts, Focus.peek).
+// lock line in the land tip, in place of the land's action, and opens nothing"). The focus stays on a locked
+// land that is picked: a new moment of the same screen keeps the control while it takes a press (the lead's
+// YES of Dec 3, 2026, 4:12 PM MT; src/app/inputs/intents.ts, Focus.peek).
 // On the two phones the file cuts the map at windows that scroll (upright) or pan (sideways)
 // (game-plan/SCREENS-menus.md l.517; src/ui/compose.ts, `told`): a land out of the window takes the focus, and
 // the map is moved to show it whole, its windows as one. What the walks reached is printed, not typed. No
@@ -137,6 +137,7 @@ describe('the World Map by the keys and the controller', () => {
         expect(takeIntent(core, focus, composed(core).controls, CONFIRM), `picks ${land.code}`).toBe('screen');
         expect(core.screen().id).toBe(MAP);
         expect(core.screen().moment, `the moment of ${land.code} picked`).not.toBe(before);
+        expect(focus.peek(core.screen(), composed(core).controls), `the focus after ${land.code}, locked, is picked`).toBe(landControl(land.code));
         after.add(focus.peek(core.screen(), composed(core).controls) === landControl(land.code) ? 'on it' : 'thrown off it');
         expect(ids(core)).not.toContain(ENTER);
         expect(walkTo(core, focus, KEYS[0], ENTER)).toBe(false);
