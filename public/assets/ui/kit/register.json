@@ -101,6 +101,8 @@
     "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
     "assets-src/ui-kit/original/redraw/icon.land_badge.tower.png": "df9a12c3c98bac4c4d8371805c53f6a71130ee121157cbb96666f596faa11380",
     "assets-src/ui-kit/original/redraw/icon.laurel_padlock.png": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9",
+    "assets-src/ui-kit/original/redraw/icon.lesson.mouse.lit.png": "f8005884fd9a6f9f0f6bc5874713602f7ab8b6078f1a1fd310f94a7a89091482",
+    "assets-src/ui-kit/original/redraw/icon.lesson.mouse.unlit.png": "ef7e402a66f07d347063fc9bd73bafaa890fd556eca751e78a524f81c88e2a55",
     "assets-src/ui-kit/original/redraw/icon.level_star.png": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9",
     "assets-src/ui-kit/original/redraw/icon.menu.castle.png": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
     "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
@@ -580,7 +582,7 @@
         28,
         9,
         29,
-        11
+        12
       ],
       "clear_from": [
         31,
@@ -2602,6 +2604,48 @@
         "codex_achievements"
       ],
       "hold": "menus"
+    },
+    "icon.lesson.mouse": {
+      "file": "kit/icon.lesson.mouse.png",
+      "size": [
+        78,
+        114
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 114
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.unlit.png",
+      "asked_by": [],
+      "awaited_by": [
+        "teach_captions"
+      ],
+      "hold": "run"
+    },
+    "icon.lesson.mouse_hold": {
+      "file": "kit/icon.lesson.mouse_hold.png",
+      "size": [
+        78,
+        114
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 78,
+        "h": 114
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.lit.png",
+      "asked_by": [],
+      "awaited_by": [
+        "teach_captions"
+      ],
+      "hold": "run"
     },
     "icon.padlock": {
       "file": "kit/icon.padlock.png",
