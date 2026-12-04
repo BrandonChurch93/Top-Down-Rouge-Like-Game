@@ -509,7 +509,8 @@ describe('the frost line\'s breath, from its keys', () => {
     for (const s of stages) {
       for (const t of SHARES) {
         const laid = run(painter, cone(s, t));
-        if (t >= 1) { expect(laid).toEqual([]); continue; }
+        // the whole of its life is its last picture (R94: the last tick a kept breath is listed); past it nothing
+        if (t > 1) { expect(laid).toEqual([]); continue; }
         expect(ofCone(laid).length).toBeGreaterThanOrEqual(1);
         expect(ofCone(laid).length).toBeLessThanOrEqual(2);
         expect(fallOf(laid).length).toBeLessThanOrEqual(1);
@@ -681,6 +682,19 @@ describe('the frost line\'s breath, from its keys', () => {
   });
   it('until the pack carries the part: the gust of before, on every picture', () => {
     for (const t of [0, 0.3, 0.9]) expect(run(frostBreath(bookBefore, bright, stages, gust), cone(stages[0]!, t)).map((p) => p.frame)).toEqual(['the-gust-of-before']);
+  });
+  it('R94: on the last tick a scene that names `keptUntil` lists a kept breath (the whole of its life) the far part is still seen: the tail alone, at FROST.most less FROST.fade of it, and no fall; past it nothing', () => {
+    const s = stages[stages.length - 1]!;
+    const painter = frostBreath(book, bright, stages, gust);
+    const last = run(painter, cone(s, 1));
+    expect(last.map((p) => p.frame)).toEqual([`${FROST_PART}/tail-${s.deg}`]);
+    expect(last[0]!.alpha).toBeCloseTo(FROST.most * (1 - FROST.fade), 12);
+    expect(run(painter, cone(s, 1.0001))).toEqual([]);
+    // in the register, on an item of the scene's kept time: its last listed tick is that picture, the tick after it nothing
+    const line = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
+    const kept = cone(s, 1, { stateSince: 300, until: 300, endAt: 300, keptUntil: 306 });
+    expect(run(line, kept, 306).map((p) => p.frame)).toEqual([`${FROST_PART}/tail-${s.deg}`]);
+    expect(run(line, kept, 307)).toEqual([]);
   });
   it('in the register: the rules\' sector of one tick is shown over the shortest hit\'s time, from the front on its first picture', () => {
     const painter = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;

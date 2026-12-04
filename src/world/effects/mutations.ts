@@ -789,7 +789,8 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     if (!whole || !front || !tail || !fall) { gust(item, sink); return; }
     if (!(item.size > 0) || !(item.arc > 0) || !(stage.lengthL > 0)) return;
     const t = item.t < 0 ? 0 : item.t;
-    if (t >= 1) return;
+    // the whole of its life is a picture too: the last tick a scene that names `keptUntil` lists it (R94), the far part alone; past it nothing
+    if (t > 1) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     const k = item.size / stage.lengthL;

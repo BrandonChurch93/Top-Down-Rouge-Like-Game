@@ -117,7 +117,7 @@ def frost():
                     off = np.abs((ang - (0 if side == 1 else 180) + 180) % 360 - 180)
                     # the muzzle the painter was given: the keys' own (frost.json), mirrored with the picture
                     ux, uy = cx + side * mx * k, cy + my * k
-                    named = math.hypot(sh['p2x'] - cx, sh['p2y'] - cy) > 0.01
+                    named = 'p2x' in sh and math.hypot(sh['p2x'] - cx, sh['p2y'] - cy) > 0.01
                     if named:   # the scene names a muzzle on the item (x2, y2): the painter lays the fall there
                         ux, uy = sh['p2x'], sh['p2y']
                     from_muzzle = np.hypot(xx - ux, yy - uy)
