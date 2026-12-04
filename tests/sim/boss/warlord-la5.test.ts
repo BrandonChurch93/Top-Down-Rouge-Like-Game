@@ -230,6 +230,7 @@ describe('Platform Crew, Happens (LA5 l.133), Can do (l.134)', () => {
     // No line, and no beat of the crew's name: nothing of it is told, thrown or said.
     expect(silent.marks).toEqual([]);
     expect(silent.name).not.toBe(PLATFORM_CREW);
+    expect(crewOwn(m.f.fight).lines).toEqual([]);
     // The timer's own time: the Bolt line's, the throw's tick and the crew's recovery, as the thrown beat's.
     expect(silent).toMatchObject({ tellS: thrown.tellS, recoveryS: thrown.recoveryS, openS: 0, instead: false, face: null, helpers: null, clearOf: null });
     expect(m.f.ctx.ticks(silent.strikeS)).toBe(1);
@@ -488,7 +489,8 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
       const log = phaseLog(m.f, () => {
         fellGuards(m);
         if (crewing(m) || m.bag.loop > loop) return true;
-        if (m.bag.phase === 'beat') {
+        // A beat of a name (a stand has none): the silent one.
+        if (m.bag.phase === 'beat' && m.bag.attack !== '') {
           silentTicks += 1;
           bolted += bolts(m).length + standing(m.f).filter((h) => h.attack === m.bag.attack).length;
           // In the last tick of the silent beat (its recovery): a blow on the rump.
