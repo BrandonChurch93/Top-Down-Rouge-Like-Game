@@ -2,6 +2,41 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 5:42 PM MT: B WAVE LAND b48b1082 (code f6f29c52; holds main fc03d98d): OWED O737, the wave's two land factors
+
+The row (the mapper's mail of 4:18 PM MT, OWED rev 20): `wave_dmg_land_mult` and `lord_wave_dmg_land_mult` (game-plan/BALANCE.md l.258 and l.261) were read by no line of src/sim outside the lords. The lead's rulings: 3:30 PM MT, "O737's owners B the wave's two, D the director's two"; 5:05 PM MT, "YES, one function in one place, the two factors by land and level read from the data, never two copies ... You put it in classDamage with a test red without it".
+
+WHAT IT HOLDS (src/sim/rider/index.ts):
+- `waveDamageMult(state, ctx)`, exported: the land's `wave_dmg_land_mult`; on the level a lord fights on, its `lord_wave_dmg_land_mult`; 1 in a land with no column in either row.
+- `classDamage(state, ctx, cls, owner?)`: with the owner 'enemies' the factor is on; with none or 'boss' it is the class's damage of the level as before. Step 10 passes the striker's owner in its two lines: a body's touch, and a hazard that names no raw. A raw its maker gave lands whole.
+- 1 new PICK (BALANCE.md l.258 says "wave enemies" and names no list: every body and hazard of the enemies module, elites among them, as the model takes every hit outside a fight). rider/index.ts now 37.
+
+THE DATA'S ROWS, MEASURED by the test (each cell of the data's columns equals the plan's kept table L256 of BALANCE; no column for a land the table does not write):
+| Setting | Land 1 to 3 | Land 4 | Land 5 | Land 6 | Land 7 | Land 8 |
+|---|---|---|---|---|---|---|
+| `wave_dmg_land_mult` (levels 1 to 9) | none: 1 | 1.15 | 1.18 | 1.18 | 1.20 | 1.18 |
+| `lord_wave_dmg_land_mult` (the lord level) | none: 1 | 1.05 | 1.06 | 1.08 | 1.08 | 1.08 |
+
+WHICH RIDES IT MOVES: those of lands 4 to 8 alone. MEASURED: on every level of lands 1 to 3 the function returns exactly 1 (the test "on every level of the data ..."), and a number times 1 is that number, so no hit of lands 1 to 3 changes by a bit. STATED: BALANCE.md l.254, "Lands 1 to 3 are 1 in every row".
+
+WHAT IS STILL WITHOUT IT, STATED (read, not run): every warned attack of the wave's hands. The enemies module names the raw of its hazards itself (src/sim/enemies/index.ts l.685, rawOf: the two steps only; charger, flier, plunderer, shards, landrule and the elites' hands give `raw: host.raw(cls)`), and a given raw lands whole. So until the enemies' agent calls the one function in rawOf (ordered by the lead at 5:05 PM MT, with O750), a wave body's touch in lands 4 to 8 carries the factor and its lane, ring, cone and shot do not.
+
+WHERE THE FUNCTION LIVES: a stand-in in the rider until the contract holds it. Contract README l.7 ("never import another module's folder") and l.9: "A module imports only `src/sim/contract/index` ..., `src/data/index` and `src/core/rng`"; no test guards that line (MEASURED by rg over tests/: none reads the imports of src/sim's modules), the rule does, and no module of src/sim imports another's folder today (MEASURED by rg). Asked of the contract's agent at 5:08 PM MT, with the body word for word. Its answer of 5:26 PM MT: `waveDamageMult` is exported from src/sim/contract/index on agent/integration e16c82c2 (its commit df092583), not on main; the lead's mail of 5:27 PM MT takes it as the ONE place of O737 for the trial after t35. When it is on main I delete mine and import the contract's, one rev; my branch holds none of e16c82c2.
+
+THE TESTS (tests/sim/rider/wave-land.test.ts, 8; every factor read from the plan's table, the lands and levels from the data) and the red control of each rule (MEASURED: one line changed, the file run, the source put back and compared equal):
+| Control | Red |
+|---|---|
+| 1. the factor not put on (classDamage as before) | 3: classDamage with the owner; the body's touch; the hazard with no raw |
+| 2. the lord level takes the wave's row | 4 |
+| 3. on a boss's too | 2: classDamage; the boss's body and hazard |
+| 4. a given raw multiplied too | 1 |
+| 5. the body's touch without its owner | 1 |
+| 6. the hazard without its owner | 1 |
+
+MEASURED on b48b1082 (f6f29c52 merged with main fc03d98d), 5:22 to 5:41 PM MT: `nice -n 15 npm test` exit 0: 713 test files passed; 10,874 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo; 1,115 s; the plan-values check and tsc inside it. `nice -n 15 npm run build` exit 0. The focused set before the commit (the rider's, the field's, hazard-effect, engine-math, no-clock, addenda-settings): 50 files, 837 passed. A whole run on f6f29c52 alone (on main f7c9f80a) was stopped unfinished at 5:21 PM MT when main moved: no count of it is stated.
+
+NOT DONE: no ride of a land 4 to 8 level (none ordered; `npm run bots` not run). The lords' `lord_hit_land_mult` and the bosses' `boss_hit_land_mult` are not mine and not touched; `land_rule_damage_share` neither.
+
 ## Dec 3, 2026, 5:03 PM MT: B PRESSED bd908ca6 (holds main f7c9f80a): OWED O447, ruled (a) by the lead at 4:05 PM MT
 
 The ruling, word for word: "the probe starts where his step will put him, straight out to the body's rim, first travel by his bare body; null only where the rim's place is not free. With your 3 tests and a red control each, and one more: a knight who steers at a giant's middle through a whole tell is asked for as a knight beside the giant is (no hand's asking shut by the overlap alone). The narrow door stands."
