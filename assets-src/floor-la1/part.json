@@ -13,6 +13,7 @@
       "file": "base.png",
       "alone": true,
       "opaque": true,
+      "repeat": true,
       "from": "original/floor_base_t9.png"
     },
     {

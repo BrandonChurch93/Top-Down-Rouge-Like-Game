@@ -1224,6 +1224,15 @@ export interface BossFight {
   phase?: number;
   phases?: number;
   /**
+   * The fight's boss is in its stronger form (game-plan/ENEMIES-bosses.md l.202, "From level 5 of a land on, a
+   * boss may come back in its stronger form"; l.96, the word Dread before its name): true, written by the boss
+   * module where the fight is made (the level's row, strongerForm). Absent = the plain form; never false. The
+   * scene reads it for the body's further picture (src/contracts/world.ts, WorldItem.picture; LR65,
+   * GAME-PLAN-systems.md l.521); the event bossWarning's `dread` says the same once. Cut from CONTRACT 4's
+   * list, the key alone (the lead's yes of Dec 3, 2026, 8:33 PM MT; OWED O722).
+   */
+  stronger?: true;
+  /**
    * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
    * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
    * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.

@@ -2,6 +2,8 @@
 // for the next step, the sound counts. src/app/game.ts puts the picture and the devices on it; the tests
 // and the headless checks drive it as it is.
 import { frameStallPauseS } from '../data/index';
+import { boughtOf } from './bought';
+import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
 import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf, viewOf } from '../sim/contract/index';
@@ -13,7 +15,8 @@ import { freshRunUi, runScreen } from '../ui/flow';
 import { layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import type { RunUiFacts } from '../ui/run-moments';
-import { hudTopShare } from '../ui/hud-top';
+import { barKindAhead, hudTopShare } from '../ui/hud-top';
+import type { BarKind } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
@@ -132,6 +135,25 @@ export interface Core {
    * gives back the first's answer.
    */
   away(): { state: State; why: string } | null;
+  /**
+   * The drawing context is lost (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "A lost graphics context is
+   * handled the same way: it is noticed, the game pauses, the pictures load again and the run goes on from the
+   * pause"; the lead's order of Dec 3, 2026, 6:03 PM MT; BUILD-32B 2 (b): no step of the run between the loss
+   * and a fresh press). The ride is paused and its checkpoint given back as for a page out of sight (`away`:
+   * the same answer, for the save's `leave`), an open decision stays as it is, and from here `frame` steps
+   * nothing until a press of the player after the context has come back (`pressed`).
+   */
+  contextLost(): { state: State; why: string } | null;
+  /** The context is back and the pictures load again: nothing steps yet; the next press of the player ends the hold. */
+  contextBack(): void;
+  /**
+   * A press of the player (a key, a pointer, a button of the controller, a control pressed by its id). False
+   * while the drawing context is gone: nothing is seen, so the press is dropped. Else true, and the hold of a
+   * lost context ends with it.
+   */
+  pressed(): boolean;
+  /** True from a context lost until the first press after it has come back: `frame` steps nothing. */
+  holding(): boolean;
   /**
    * The page is still seen and lost the focus, or a frame stalled (l.195, I6: "For ordinary focus loss while
    * still visible, `Pause on focus loss` controls whether live play pauses"): the rules are given `focusLost`
@@ -292,6 +314,9 @@ export function createCore(options: CoreOptions): Core {
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
   let wentAway: { state: State; why: string } | null = null;
+  /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
+  let gone = false;
+  let waits = false;
   let deviceCalm = options.deviceReduceMotion ?? false;
   /**
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
@@ -307,9 +332,22 @@ export function createCore(options: CoreOptions): Core {
     if (lay.family === 'computer') return 'computer';
     return lay.family === 'ipad' ? 'ipad' : 'phone';
   }
+  /**
+   * The kind of the boss's bar the rules are told the strip of (src/ui/hud-top.ts; the lead's ruling C of
+   * Dec 3, 2026, 5:46 PM MT: "ONE number per window per kind of bar, constant for as long as that bar shows
+   * ..., so the camera never moves in mid-fight"), and the clock's tick from which another kind is owed.
+   * PICK (the ruling names the number, not how the rules come to it; game-plan/SCREENS-run.md l.997): the
+   * app tells it as it tells a window, by the input `view`: at the start the number of the level's first
+   * fight's bar; when a fight is over and the next has another kind of bar, the next one's number, once the
+   * camera's way back is over (boss_camera_ease_s) and never with a fight on hand.
+   */
+  let barTold: BarKind = 'bar';
+  let barOwedSince: number | null = null;
+  /** The kind of the bar that shows or shows next in a level's run. */
+  const barAhead = (level: RunStart['level'], onHand: number | null, done: readonly number[]): BarKind => barKindAhead(data.level(level).fights, onHand, done);
   /** The window's view at 1.00x with the top HUD strip of a ring fight (work/CAMERA.md: hudTop, at the start and in every input view). */
-  function viewNow(): ViewSize {
-    return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct()));
+  function viewNow(kind: BarKind = barTold): ViewSize {
+    return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct(), kind));
   }
   /** The input view: thousandths of L, whole numbers. */
   function viewInput(): InputBody {
@@ -375,6 +413,8 @@ export function createCore(options: CoreOptions): Core {
     carry = 0;
     relay = null;
     skipOwed = false;
+    barTold = barAhead(start.level, null, []);
+    barOwedSince = null;
     cues.reset();
     store.countRun();
     sounds.runBegins(start);
@@ -388,8 +428,19 @@ export function createCore(options: CoreOptions): Core {
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
     const base = firstRideStart(data);
-    const start = asked === undefined ? newSaveStart(base.level, base.loadout, viewNow())
-      : newSaveStart(String(asked.level) as RunStart['level'], { starter: String(asked.starter), mount: String(asked.mount) }, viewNow());
+    const level = asked === undefined ? base.level : String(asked.level) as RunStart['level'];
+    // The strip of the level's first bar (begin holds the same kind as told).
+    const view = viewNow(barAhead(level, null, []));
+    const start = asked === undefined ? newSaveStart(level, base.loadout, view)
+      : newSaveStart(level, { starter: String(asked.starter), mount: String(asked.mount) }, view);
+    // What the account bought is the ride's (exact-rules l.13, A3: "Admission is fixed at Ride"): the permanent
+    // ranks, the three single purchases, the bought card-pool unlocks (src/app/bought.ts).
+    Object.assign(start, boughtOf(account()));
+    // The level's loan of a found weapon, laid once at Ride by the cards' one function (exact-rules l.67, E1: "If
+    // not bought at Ride, add only that level's loan"; l.75, E5). PICK (work/OWED.md O341, "`startRun` writes
+    // `RunStart.loan` at Ride"): written here, where a screen begins a ride, and not in `startRun`, whose start
+    // is its caller's own (a replay's, a capture's): a record made before would else play another run.
+    start.loan = loanAt(start.level, start.poolUnlocks);
     // Ruling O10: a run started from a screen never has the model's way on; newSaveStart leaves it off.
     start.firstRun = first;
     // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.
@@ -1023,6 +1074,20 @@ export function createCore(options: CoreOptions): Core {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
     }
+    // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
+    // camera's way back from the last one is over, so the view moves in no fight (see barTold).
+    if (!playback) {
+      const ahead = barAhead(state.meta.start.level, state.boss === null ? null : state.boss.fight, state.fightsDone);
+      if (ahead === barTold || state.boss !== null) barOwedSince = null;
+      else {
+        barOwedSince ??= state.clock.tick;
+        if (state.clock.tick - barOwedSince > ticksOf(data.number('boss_camera_ease_s'))) {
+          barTold = ahead;
+          barOwedSince = null;
+          held.push(viewInput());
+        }
+      }
+    }
     bodies.push(...held);
     held = [];
     // The player's options (the manager's ruling of Dec 2, point 13): a change while the run stands goes to the
@@ -1064,9 +1129,38 @@ export function createCore(options: CoreOptions): Core {
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
+    if (sim !== null) revealLoan(state);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
+  }
+
+  /**
+   * The reveal flag of a found weapon (game-plan/GAME-PLAN-exact-rules.md l.71, E3: "The moment the first loan
+   * card is presented to the player, write the reveal flag and add the weapon to the Armoury and Store and
+   * Loadout sale regardless of the next action. The first reveal is a permanent fact, not gated by Results. ...
+   * do not award the reveal again"), and its NEW badge (LEAD-RULINGS.md LR430, src/app/save/account.ts, `fresh`:
+   * "a thing is NEW from the moment it is revealed"). Written once a weapon, in the step the hand that holds the
+   * loan's card stands open; a weapon revealed before is given no second reveal and no second badge.
+   * PICK (E3 names no tick): "presented" is the step at whose end the hand with the loan's card is the open
+   * overlay, which the screen shows in the picture of that step. A ride played back and a page that reads only
+   * write nothing (exact-rules l.129, H6).
+   */
+  function revealLoan(state: State): void {
+    const loan = state.meta.start.loan;
+    const open = state.run.overlay;
+    if (playback || loan === null || open === null || open.kind !== 'hand' || !open.cards.some((card) => card.item === loan)) return;
+    const id = String(loan);
+    if ((account().revealed ?? []).includes(id)) return;
+    if (saves === null) { kept = { ...kept, revealed: [...(kept.revealed ?? []), id], fresh: [...new Set([...(kept.fresh ?? []), id])] }; ui.revealedNow = id; return; }
+    if (!ours || readsOnly()) return;
+    // The first revealing run's results list the weapon (E3): the ride keeps which one (src/ui/flow.ts, RunUi.revealedNow).
+    ui.revealedNow = id;
+    void saves.changeAccount((draft) => {
+      if (draft.revealed.includes(id)) return;
+      draft.revealed.push(id);
+      if (!draft.fresh.includes(id)) draft.fresh.push(id);
+    });
   }
 
   function away(): { state: State; why: string } | null {
@@ -1197,6 +1291,18 @@ export function createCore(options: CoreOptions): Core {
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
     away,
+    contextLost() {
+      gone = true;
+      waits = true;
+      return away();
+    },
+    contextBack() { gone = false; },
+    pressed() {
+      if (gone) return false;
+      waits = false;
+      return true;
+    },
+    holding: () => waits,
     focusLost,
     steer(x, y) { steering = { x, y }; },
     shut: (control) => shut(control),
@@ -1221,6 +1327,8 @@ export function createCore(options: CoreOptions): Core {
     step,
     frame(frameS) {
       if (sim === null) return 0;
+      // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
+      if (waits) { carry = 0; return 0; }
       const f = frame(carry, frameS, rules);
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the

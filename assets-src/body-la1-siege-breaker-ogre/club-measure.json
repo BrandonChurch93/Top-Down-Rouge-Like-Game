@@ -1,0 +1,138 @@
+{
+ "heightPx": 512,
+ "marksGoodToPx": 6,
+ "keys": {
+  "EN4-1": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 309.5,
+   "headPx": 81.4,
+   "pommelPx": 28.6,
+   "lengthOfHeight": 0.604,
+   "headOfHeight": 0.159,
+   "lengthAgainstEN4_1": 1.0,
+   "headAgainstEN4_1": 1.0
+  },
+  "smash-tell-1": {
+   "whole": false,
+   "endOn": true,
+   "lengthPx": null,
+   "headPx": 91.8,
+   "pommelPx": null,
+   "lengthOfHeight": null,
+   "headOfHeight": 0.179,
+   "lengthAgainstEN4_1": null,
+   "headAgainstEN4_1": 1.128
+  },
+  "smash-tell-2": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 334.1,
+   "headPx": 79.7,
+   "pommelPx": 34.1,
+   "lengthOfHeight": 0.653,
+   "headOfHeight": 0.156,
+   "lengthAgainstEN4_1": 1.079,
+   "headAgainstEN4_1": 0.979
+  },
+  "smash-tell-3": {
+   "whole": false,
+   "endOn": false,
+   "lengthPx": 286.6,
+   "headPx": 81.5,
+   "pommelPx": null,
+   "lengthOfHeight": 0.56,
+   "headOfHeight": 0.159,
+   "lengthAgainstEN4_1": 0.926,
+   "headAgainstEN4_1": 1.001
+  },
+  "smash-strike-1": {
+   "whole": false,
+   "endOn": true,
+   "lengthPx": null,
+   "headPx": 89.9,
+   "pommelPx": null,
+   "lengthOfHeight": null,
+   "headOfHeight": 0.176,
+   "lengthAgainstEN4_1": null,
+   "headAgainstEN4_1": 1.104
+  },
+  "smash-recovery-1": {
+   "whole": false,
+   "endOn": false,
+   "lengthPx": 280.4,
+   "headPx": 90.2,
+   "pommelPx": null,
+   "lengthOfHeight": 0.548,
+   "headOfHeight": 0.176,
+   "lengthAgainstEN4_1": 0.906,
+   "headAgainstEN4_1": 1.108
+  },
+  "smash-recovery-2": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 368.4,
+   "headPx": 90.6,
+   "pommelPx": 28.0,
+   "lengthOfHeight": 0.72,
+   "headOfHeight": 0.177,
+   "lengthAgainstEN4_1": 1.19,
+   "headAgainstEN4_1": 1.113
+  },
+  "smash-recovery-3": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 279.9,
+   "headPx": 80.6,
+   "pommelPx": 30.0,
+   "lengthOfHeight": 0.547,
+   "headOfHeight": 0.157,
+   "lengthAgainstEN4_1": 0.904,
+   "headAgainstEN4_1": 0.99
+  },
+  "charge-strike-1": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 402.0,
+   "headPx": 83.0,
+   "pommelPx": 25.0,
+   "lengthOfHeight": 0.785,
+   "headOfHeight": 0.162,
+   "lengthAgainstEN4_1": 1.299,
+   "headAgainstEN4_1": 1.02
+  },
+  "charge-strike-2": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 393.1,
+   "headPx": 85.0,
+   "pommelPx": 25.0,
+   "lengthOfHeight": 0.768,
+   "headOfHeight": 0.166,
+   "lengthAgainstEN4_1": 1.27,
+   "headAgainstEN4_1": 1.044
+  },
+  "charge-strike-3": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 393.1,
+   "headPx": 88.1,
+   "pommelPx": 25.0,
+   "lengthOfHeight": 0.768,
+   "headOfHeight": 0.172,
+   "lengthAgainstEN4_1": 1.27,
+   "headAgainstEN4_1": 1.082
+  },
+  "charge-strike-4": {
+   "whole": true,
+   "endOn": false,
+   "lengthPx": 407.1,
+   "headPx": 78.1,
+   "pommelPx": 25.0,
+   "lengthOfHeight": 0.795,
+   "headOfHeight": 0.153,
+   "lengthAgainstEN4_1": 1.315,
+   "headAgainstEN4_1": 0.959
+  }
+ }
+}
