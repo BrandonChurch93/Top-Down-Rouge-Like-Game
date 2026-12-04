@@ -30,6 +30,21 @@ export type RideDevice = 'touch' | 'keys' | 'controller' | 'mouse_hold' | 'mouse
 export const RIDE_MOMENTS: Readonly<Record<RideDevice, string>> = {
   touch: 'teach_ride', keys: 'teach_ride', controller: 'teach_ride_controller', mouse_hold: 'teach_ride_mouse_hold', mouse_point: 'teach_ride_mouse_point',
 };
+/** What the name of a build's own moment ends with (pipeline/compose/lay.py, MARK: a file the build composed, not approved). */
+export const BUILT = '_not_approved';
+/** The build's moment of the ride's lesson with a device's icon: the lesson's own moment, the device, the end. */
+export const builtRide = (device: RideDevice): string => `${RIDE_MOMENTS.touch}_${device}${BUILT}`;
+/**
+ * The moment the ride's lesson stands on for a device, in a window that `holds` the files it says it holds.
+ * The planning composed each device's icon on the families it is most used with; the build lays the pairs left
+ * out, each as a file of its own (O83). PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last
+ * used"; "it changes at once when the player changes device"): where the window holds the build's file of the
+ * device, the lesson stands on it; where it holds none, on the device's own moment, as before.
+ */
+export function rideMoment(device: RideDevice, holds: (moment: string) => boolean): string {
+  const built = builtRide(device);
+  return holds(built) ? built : RIDE_MOMENTS[device];
+}
 export const HAND_MOMENTS = { first: 'teach_first_hand', second: 'teach_second_hand' } as const;
 export const CHEST_MOMENTS = { reveal: 'teach_first_chest_reveal', summary: 'teach_first_chest_summary' } as const;
 export const BOSS_MOMENTS = { marks: 'teach_first_boss', alt: 'teach_first_boss_alt' } as const;
@@ -44,6 +59,8 @@ export interface LessonFacts {
   paletteDefault: boolean;
   /** Whether the first hand's layout of this window and Text size holds the tools' lesson beside the first card's (holdsLesson of its file). */
   firstHandHoldsTools: boolean;
+  /** Whether the window's family and Text size hold a file of a moment of teach_captions (the app's: hasLayout). Left out, the window holds no file of the build's. */
+  holds?: (moment: string) => boolean;
   /** Whether the rider has steered this run. Left out, it is read from the state (hasSteered) until the contract holds the tick of the first steer. */
   steered?: boolean;
 }
@@ -110,7 +127,7 @@ export function lessonNow(state: State, facts: LessonFacts): LessonNow | null {
   }
   const steered = facts.steered ?? hasSteered(state);
   if (!seen(RIDE) && !seen(RIDE_POINT) && !steered && clock.tick < ticksOf(rideCaptionSeconds())) {
-    return { moment: RIDE_MOMENTS[facts.device], keys: [facts.device === 'mouse_point' ? RIDE_POINT : RIDE] };
+    return { moment: rideMoment(facts.device, facts.holds ?? (() => false)), keys: [facts.device === 'mouse_point' ? RIDE_POINT : RIDE] };
   }
   return null;
 }

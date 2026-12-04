@@ -149,7 +149,7 @@ export function keptAlive(replay) {
  * @param {{ sim: object, data: object }} rules
  * @param {object} replay
  */
-export function traceOf(rules, replay) {
+export function traceOf(rules, replay, measures = {}) {
   const { sim, data } = rules;
   sim.refuseReplay(replay, data);
   const inputs = new Map();
@@ -159,10 +159,10 @@ export function traceOf(rules, replay) {
     else inputs.set(tick, [body]);
   }
   const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit ?? '' });
-  const trace = [factsOf(run.state, 0)];
+  const trace = [factsOf(run.state, 0, measures)];
   for (let step = 0; step < replay.steps; step++) {
     run.step(inputs.get(step) ?? []);
-    trace.push(factsOf(run.state, step + 1));
+    trace.push(factsOf(run.state, step + 1, measures));
   }
   return { trace, hash: run.hash(), end: run.state.run.end === null ? null : { ...run.state.run.end }, state: run.state };
 }
@@ -206,27 +206,60 @@ export function firstMomentOf(io, id) {
 /** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */
 const PACE_PLACES = 6;
 
+/** The view of the data that says a mutation's last stage (src/sim/weapons/recipes.ts reads the same: BALANCE-build.md l.140). */
+export const FINAL_STAGE = 'mutation_final_stage';
+
+/**
+ * What the trace needs of the data beside a state: the last stage of a mutation, so that "a mutation at its
+ * third stage" (kit/07-QUALITY-BAR.md l.104) is read from the data and no number of it is typed here.
+ * @param {{ load: (file: string) => Promise<object> }} rules
+ */
+export async function traceMeasures(rules) {
+  const dataIndex = await rules.load(DATA_INDEX);
+  const finalStage = dataIndex.proseNumber(FINAL_STAGE);
+  if (!(finalStage > 0)) throw new Error(`The data gives no last stage of a mutation (${FINAL_STAGE}).`);
+  return { finalStage };
+}
+
 /**
  * What one state holds for the rules: the enemies in the view (as bots/play.ts counts them), what stops the
- * world, the boss and its marks, the knight's speed as a share of his mount's (build.derived.mountSpeed), and
- * the weapons he holds, each as `item:rank:form`, joined by commas.
+ * world, the boss and its marks, the knight's speed as a share of his mount's (build.derived.mountSpeed),
+ * the weapons he holds, each as `item:rank:form`, joined by commas, the mount's mutation as `element:stage`
+ * joined by commas with the elements at the last stage apart (`mutationFinal`; none without `measures`), the
+ * pickups that lie in the view (field.pickups) and the enemies in the view whose body shows a status
+ * (Enemy.shown, the weapons' own list of what the scene draws).
+ * @param {object} state
+ * @param {number} step
+ * @param {{ finalStage?: number }} [measures] traceMeasures()
  */
-export function factsOf(state, step) {
+export function factsOf(state, step, measures = {}) {
   const { view } = state;
   const halfW = view.w / 2;
   const halfH = view.h / 2;
+  const seen = (pos, radius) => Math.abs(pos.x - view.x) <= halfW + radius && Math.abs(pos.y - view.y) <= halfH + radius;
   let inView = 0;
-  for (const e of state.enemies) if (Math.abs(e.pos.x - view.x) <= halfW + e.radius && Math.abs(e.pos.y - view.y) <= halfH + e.radius) inView += 1;
+  let statusInView = 0;
+  for (const e of state.enemies) {
+    if (!seen(e.pos, e.radius)) continue;
+    inView += 1;
+    if (Array.isArray(e.shown) && e.shown.length > 0) statusInView += 1;
+  }
+  let pickupsInView = 0;
+  for (const p of state.field?.pickups ?? []) if (seen(p.pos, 0)) pickupsInView += 1;
   let bossMarks = 0;
   for (const h of state.hazards) if (h.owner === 'boss' && h.phase === 'tell') bossMarks += 1;
   const overlay = state.run.overlay;
   const boss = state.boss;
   const mountSpeed = state.build.derived.mountSpeed;
+  const stages = Object.entries(state.build.mutation ?? {});
   return {
     step, inView, overlay: overlay === null ? null : overlay.kind, stage: overlay !== null && typeof overlay.stage === 'string' ? overlay.stage : null,
     paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage }, bossMarks, ended: state.run.end !== null,
     pace: mountSpeed > 0 ? Number((Math.hypot(state.rider.vel.x, state.rider.vel.y) / mountSpeed).toFixed(PACE_PLACES)) : 0,
     held: state.build.weapons.map((w) => `${w.item}:${w.rank}:${w.form}`).join(','),
+    mutation: stages.map(([element, stage]) => `${element}:${stage}`).join(','),
+    mutationFinal: measures.finalStage > 0 ? stages.filter(([, stage]) => stage >= measures.finalStage).map(([element]) => element).join(',') : '',
+    pickupsInView, statusInView,
   };
 }
 

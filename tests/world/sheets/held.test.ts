@@ -18,6 +18,16 @@ import { enter, entered, feedProps, leave, lookFor, paint, propsInView, type Pro
 import { heldBy } from '../../../src/world/sheets/pack';
 import { ROOT, checkAll, heldOf, readPart } from '../../../pipeline/art/pack.mjs';
 
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+
 const PACK = 'held-test';
 /**
  * The time the whole check may take, in ms. It reads every source and every original under assets-src/ and takes
@@ -26,7 +36,7 @@ const PACK = 'held-test';
  * painted part, so it has a time of its own (the lead's order of Dec 3, 2026, 6:59 AM MT: 30 s, named in the test);
  * what it checks is not changed.
  */
-const CHECK_MS = 30_000;
+const CHECK_MS = 60_000;
 const packOf = (held: PackJson['held']): PackJson => ({ pack: PACK, packer: 1, format: 'webp', pxPerL: 1, sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {}, memoryBytes: 0, ...(held ? { held } : {}) });
 const painter: WorldPainter = () => undefined;
 const view = {} as State['view'];

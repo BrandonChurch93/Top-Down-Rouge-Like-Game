@@ -306,6 +306,20 @@ export function snagsWhereShotsEnd(state: State, ctx: Ctx, host: Host): void {
 /** True for a body whose death plays Cinder Fall. */
 export const carriesCinder = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, CINDER_CARRIERS);
 
+/**
+ * The warning's clearing (ENEMIES-bosses.md l.72, "Enemy shots and harmful ground marks still on screen
+ * vanish, and marks not yet released are dropped"): a Lingering Bile ring, warned or live, a claim of one
+ * and a Cinder Fall pulse in its tell are spent. Each outlives its source (own.stays; l.554, "an already
+ * warned patch persists through source death until a clear"), so the body's leaving does not take it.
+ * The rest of a site is left: it hurts nothing and is no mark.
+ */
+export function effectsCleared(state: State): void {
+  for (const h of state.hazards) {
+    const hand = h.own['hand'];
+    if (h.phase !== 'spent' && (hand === BILE_POOL || hand === BILE_CLAIM || hand === PULSE)) h.phase = 'spent';
+  }
+}
+
 /** The pulse's measures: its radius in L, its tell and its strike in seconds (l.584, l.586). */
 export function cinderMeasures(): { radius: number; tell: number; strike: number } {
   return { radius: enemyCardNumber(CINDER, 'Tell', 'radius_L'), tell: enemyCardNumber(CINDER, 'Tell', 'time_s'), strike: enemyCardNumber(CINDER, 'Strike', 'time_s') };

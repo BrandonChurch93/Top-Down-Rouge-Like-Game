@@ -12,7 +12,7 @@
 import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, shield, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
@@ -241,7 +241,8 @@ function lowDiamonds(code: string, heading: string): LordCard {
       let of = 1;
       for (const k of picked) of = Math.max(of, c.ctx.ticks(k.travel / pace));
       for (const k of picked) {
-        const h = lay(c, this, lane(k.from, k.dir, k.travel, wide), strikeAt, of);
+        // "Tell: Two diverging Charge lanes" (l.420): each cut's rectangle is its mark, a charge lane's (frame.ts, layLane).
+        const h = layLane(c, this, 'lane', k.from, k.dir, k.travel, wide, strikeAt, of);
         h.own['x'] = k.from.x;
         h.own['y'] = k.from.y;
         h.own['dir'] = k.dir;
