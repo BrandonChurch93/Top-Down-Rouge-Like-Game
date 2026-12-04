@@ -115,9 +115,17 @@ describe('THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead, Dec 4
     }
   });
 
-  it('a held body whose ice lies over a mark wears NO cluster, and its row before the feet at HALF its opacity (the probe: the row is what hides the nine patches a lay with no cluster hides; at a half it hides none); its wash and its panes are laid as on a body clear of every mark', () => {
+  it('a held body whose ice lies over a mark wears NO cluster, and its row before the feet at HALF its opacity (the probe: the row is what hides the nine patches a lay with no cluster hides; at a half it hides none), AND ITS WASH AT THE WHOLE STRENGTH (the lead, 4:12 PM MT: without it the bodies over a mark read as set free); its panes are laid as on a body clear of every mark', () => {
     // the lead, 3:14 PM MT, point 2: "If it is the ice at the feet, the same switch thins or cuts it over a mark and the allowance goes to none"
     expect(GLASS.rowOnMark).toBe(1 / 2);
+    // the lead, 4:12 PM MT: "over a live mark a held body wears NO cluster, the row before the feet at a half, AND ITS WASH AT THE WHOLE STRENGTH"
+    expect(GLASS.washOnMark).toBe(1);
+    expect(iceVeil(BOOK, true).alpha).toBe(ICE.fill * GLASS.washOnMark);
+    expect(iceVeil(BOOK, true).alpha).toBeGreaterThan(iceVeil(BOOK, false).alpha);
+    // the code ice's veil knows no mark
+    expect(iceVeil(null, true)).toEqual(iceVeil());
+    const veil = iceVeil().rgb;
+    const isWash = (p: Pic): boolean => p.frame.includes('/flash-') && p.tint === veil;
     const isRow = (p: Pic): boolean => p.frame === `${ICE_PART}${GLASS.row}`;
     for (let id = 0; id < 12; id++) {
       for (const facing of [1, -1] as const) {
@@ -126,8 +134,12 @@ describe('THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead, Dec 4
         expect(on.pics.filter(isRow)).toHaveLength(1);
         expect(clear.pics.find(isRow)!.alpha).toBe(GLASS.seeBefore);
         expect(on.pics.find(isRow)!.alpha).toBe(GLASS.seeBefore * GLASS.rowOnMark);
-        // but for the cluster and the row's opacity the two are one picture
-        expect(on.pics.map((p) => (isRow(p) ? { ...p, alpha: GLASS.seeBefore } : p))).toEqual(clear.pics.filter((p) => !isCluster(p)));
+        expect(clear.pics.filter(isWash)).toHaveLength(1);
+        expect(on.pics.filter(isWash)).toHaveLength(1);
+        expect(clear.pics.find(isWash)!.alpha).toBe(ICE.fill * GLASS.wash);
+        expect(on.pics.find(isWash)!.alpha).toBe(ICE.fill * GLASS.washOnMark);
+        // but for the cluster, the row's opacity and the wash's strength the two are one picture
+        expect(on.pics.map((p) => (isRow(p) ? { ...p, alpha: GLASS.seeBefore } : isWash(p) ? { ...p, alpha: ICE.fill * GLASS.wash } : p))).toEqual(clear.pics.filter((p) => !isCluster(p)));
         expect(on.shapes).toEqual([]);
       }
     }
