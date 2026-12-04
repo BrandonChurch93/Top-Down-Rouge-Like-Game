@@ -2,6 +2,19 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE NINE STORED RIDES ON THE FINAL (Dec 4, 2026, 11:11 AM MT)
+
+- MEASURED: `nice -n 15 npm run replay` on f267cd52034958fcba35006de9de50443954b48f (the gates' main c4e49921
+  with my four hands' mends), 10:40:33 to 11:10:23 AM MT: exit 0, "PASS 9 of 9 replays equal at every
+  checkpoint and at the end, and at 30, 60, 120 pictures a second"; 0 lines of FAIL (/tmp/rows2d-replay.raw).
+  Beside it, twice, a second each: one `date; git status; ps; grep` of the log at 10:48:48 and one
+  `date; grep` at 11:01:35; nothing else on the machine. So the line "On this main: NOT RUN" of the section
+  below is answered: my mends move none of the nine stored rides on this main.
+- The fall-back 5476535b holds the same files the game loads (it differs by one test file): the same answer
+  by reading; NOT RUN on that sha itself.
+- The lead's mail of 11:07 AM MT: the fall-back 5476535b and 42729570 ride the larger trial (trial/t39);
+  the full final f267cd52 with the wave test comes the round after, on the main the trial leaves.
+
 ## THE FINAL ON THE GATES' MAIN (the lead's 10:30 AM; Dec 4, 2026, 10:40 AM MT)
 
 - f807ce91: `git merge --no-ff origin/main` of c4e49921194f085fe13acf34129f40f56903ac34 into rev c d5446d3a,
