@@ -6,6 +6,10 @@
 // the still: a side that repeats carries the far side's colour, a side that is held does not.
 //   node src/world/sheets/dev/axis.mjs            the look into pipeline/art/proof/ (a proof sheet, JPEG of quality 92)
 //   --times 6 --out <dir>
+//   --glass       a SEE-THROUGH run (the floors' ask of Dec 4, 2026, 2:40 AM MT): the picture's top half is
+//                 half see-through paint, its bottom half clear; packed alone with no word, "x" and "y" in a
+//                 part whose alpha is "asis" (the pack refuses true on a see-through frame). The colours the
+//                 sides are held against are the paint over the ground, as the page draws it.
 // Exit 0 only when every side of every frame is as its word says and no two of the four stills are equal.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -24,24 +28,30 @@ const PAGE = '/src/world/sheets/dev/axis.html';
 // The test run: a framing of this measure, no size of the game. Four flat fields: the top long side, the bottom
 // long side, and each in another colour at the right short side, so that every side has a far side unlike it.
 const RUN_W = 96, RUN_H = 24, RUN_L = 12;
-const FIELDS = { topLeft: [208, 56, 40], topRight: [216, 196, 48], bottomLeft: [40, 72, 208], bottomRight: [48, 200, 208] };
+const GLASS = Boolean(a.glass);
+const PAINT = { topLeft: [208, 56, 40], topRight: [216, 196, 48], bottomLeft: [40, 72, 208], bottomRight: [48, 200, 208] };
+// the alpha of each field: whole for the opaque run; for the see-through run half above and clear below
+const ALPHA = GLASS ? { topLeft: 128, topRight: 128, bottomLeft: 0, bottomRight: 0 } : { topLeft: 255, topRight: 255, bottomLeft: 255, bottomRight: 255 };
 const GROUND = 0x404040, GAP = 24;
-const WORDS = [['plain', undefined], ['both', true], ['along-x', 'x'], ['along-y', 'y']];
+const GROUND_RGB = [(GROUND >> 16) & 255, (GROUND >> 8) & 255, GROUND & 255];
+// what the page draws of a field: its paint over the ground by its alpha
+const FIELDS = Object.fromEntries(Object.entries(PAINT).map(([k, c]) => [k, c.map((v, i) => Math.round((v * ALPHA[k] + GROUND_RGB[i] * (255 - ALPHA[k])) / 255))]));
+const WORDS = GLASS ? [['plain', undefined], ['along-x', 'x'], ['along-y', 'y']] : [['plain', undefined], ['both', true], ['along-x', 'x'], ['along-y', 'y']];
 
 // 1. the part, made by code: the picture at the pack's own pixels (one source pixel a packed pixel)
 const img = { width: RUN_W, height: RUN_H, data: new Uint8Array(RUN_W * RUN_H * 4) };
 for (let y = 0; y < RUN_H; y++) for (let x = 0; x < RUN_W; x++) {
-  const c = FIELDS[`${y < RUN_H / 2 ? 'top' : 'bottom'}${x < RUN_W / 2 ? 'Left' : 'Right'}`];
-  img.data.set([...c, 255], (y * RUN_W + x) * 4);
+  const k = `${y < RUN_H / 2 ? 'top' : 'bottom'}${x < RUN_W / 2 ? 'Left' : 'Right'}`;
+  img.data.set([...PAINT[k], ALPHA[k]], (y * RUN_W + x) * 4);
 }
 rmSync(at(WORK), { recursive: true, force: true });
 mkdirSync(at(`${WORK}/src/axis-run`), { recursive: true });
 writeFileSync(at(`${WORK}/src/axis-run/run.png`), encodePng(img));
 writeFileSync(at(`${WORK}/src/axis-run/part.json`), JSON.stringify({
-  part: 'axis-run', pack: 'axis', made: 'code',
+  part: 'axis-run', pack: 'axis', made: 'code', ...(GLASS ? { alpha: 'asis' } : {}),
   // few pixels a L: under every window's own, so the pack lays the picture pixel for pixel (it never scales up)
   size: { px: RUN_W, L: RUN_L, pick: 'a test run kept at its own pixels: a framing of this measure (src/world/sheets/dev/axis.mjs), no size of the game' },
-  frames: WORDS.map(([name, word]) => ({ name, file: 'run.png', alone: true, opaque: true, ...(word === undefined ? {} : { repeat: word }) })),
+  frames: WORDS.map(([name, word]) => ({ name, file: 'run.png', alone: true, ...(GLASS ? {} : { opaque: true }), ...(word === undefined ? {} : { repeat: word }) })),
 }, null, 2));
 const built = buildAll({ src: at(`${WORK}/src`), format: 'webp' });
 if (built.faults.length) { console.error(`axis: the pack was not made: ${built.faults.join(' | ')}`); process.exit(1); }
@@ -49,7 +59,8 @@ writeAll(at(`${WORK}/assets`), built.packs);
 const json = built.packs.get('axis').json;
 const said = WORDS.map(([name]) => { const f = json.frames[`axis-run/${name}`]; const s = json.sheets[f.sheet]; return { frame: `axis-run/${name}`, sheet: s.file, width: s.width, height: s.height, repeat: s.repeat ?? null, sha256: s.sha256 }; });
 console.log(`axis: the pack: ${said.map((s) => `${s.frame} on ${s.sheet} ${s.width}x${s.height}, repeat ${JSON.stringify(s.repeat)}`).join('; ')}`);
-if (new Set(said.map((s) => s.sha256)).size !== 1) { console.error('axis: the four sheets are not one picture: the word moved a byte'); process.exit(1); }
+if (new Set(said.map((s) => s.sha256)).size !== 1) { console.error('axis: the sheets are not one picture: the word moved a byte'); process.exit(1); }
+if (said.some((s) => s.width !== RUN_W || s.height !== RUN_H)) { console.error(`axis: a sheet is not the whole picture of ${RUN_W} by ${RUN_H} px: a side was trimmed`); process.exit(1); }
 
 // 2. the page: the real loader, each frame laid once
 const git = (...c) => spawnSync('git', c, { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
@@ -83,12 +94,12 @@ try {
   const still = `${WORK}/still-${shot.width}x${shot.height}.png`;
   writeFileSync(at(still), bytes);
   const facts = {
-    made: `node src/world/sheets/dev/axis.mjs${typeof a.times === 'string' ? ` --times ${TIMES}` : ''}`, head: git('rev-parse', 'HEAD'),
-    browser: version, drawing, times: TIMES, ground: GROUND, fields: FIELDS, run: { width: RUN_W, height: RUN_H },
+    made: `node src/world/sheets/dev/axis.mjs${GLASS ? ' --glass' : ''}${typeof a.times === 'string' ? ` --times ${TIMES}` : ''}`, head: git('rev-parse', 'HEAD'),
+    browser: version, drawing, times: TIMES, ground: GROUND, fields: FIELDS, paint: PAINT, alpha: ALPHA, glass: GLASS, run: { width: RUN_W, height: RUN_H },
     pack: said, laid: shot.laid, still: { width: shot.width, height: shot.height, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), kept: false },
     outside: outside.length, errors,
   };
-  const record = `${OUT}/repeat-by-axis.json`;
+  const record = `${OUT}/repeat-by-axis${GLASS ? '-see-through' : ''}.json`;
   writeFileSync(at(record), JSON.stringify(facts, null, 2) + '\n');
   if (errors.length || outside.length) { failed = true; console.error(`axis: FAULT ${errors.join(' | ')}; ${outside.length} asked outside`); }
   await context.close();

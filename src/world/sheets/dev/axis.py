@@ -74,8 +74,12 @@ sheet = Image.new('RGB', (len(runs) * big + (len(runs) - 1) * GAP, big + STRIP),
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.load_default(size=16)
 WORD = {None: 'no word (as every other sheet)', True: '"repeat": true (a tile, both axes)', 'x': '"repeat": "x" (a run along x)', 'y': '"repeat": "y" (a run along y)'}
+GLASS = facts.get('glass', False)
 FOOT1 = f"One picture ({facts['run']['width']} x {facts['run']['height']} px, made by code; its top long side red, its bottom long side blue, its right end yellow and cyan) packed four ways, loaded by the game's loader, each laid {facts['times']} times its size."
 FOOT2 = 'Each side is read at a quarter of its length. The run along x (third from the left) keeps its own colour at its long sides: the far long side does not bleed into the near one.'
+if GLASS:
+    FOOT1 = f"One picture ({facts['run']['width']} x {facts['run']['height']} px, by code; its top half paint of alpha {facts['alpha']['topLeft']} (red, at its right end yellow), its bottom half clear), alone, alpha as is, each laid {facts['times']} times."
+    FOOT2 = 'The colours named are the paint over the grey ground. The run along x keeps its clear foot clear and its top its own: the far long side does not bleed in.'
 for i, r in enumerate(runs):
     x, y = r['box'][0] - OUTSIDE, r['box'][1] - OUTSIDE
     ox = i * (big + GAP)
@@ -92,7 +96,7 @@ for line in (FOOT1, FOOT2):
         sys.exit(1)
 draw.text((PAD, big + PAD // 2 + 7 * LINE + 8), FOOT1, font=font, fill=(170, 170, 170))
 draw.text((PAD, big + PAD // 2 + 8 * LINE + 8), FOOT2, font=font, fill=(170, 170, 170))
-name = f"{out}/Dusk Knight - a run that repeats by axis, the four words of repeat at 800 percent - {sheet.width}x{sheet.height}.jpg"
+name = f"{out}/Dusk Knight - a {'see-through run that repeats by axis, no word and x and y' if GLASS else 'run that repeats by axis, the four words of repeat'} at 800 percent - {sheet.width}x{sheet.height}.jpg"
 sheet.save(name, 'JPEG', quality=92)
 facts['measured'] = {'runs': [{k: v for k, v in r.items() if k not in ('lines', 'faults')} for r in runs], 'unlikePixels': unlike, 'sheet': name[name.index('pipeline/'):] if 'pipeline/' in name else name}
 json.dump(facts, open(facts_path, 'w'), indent=2)
