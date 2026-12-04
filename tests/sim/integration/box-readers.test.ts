@@ -30,6 +30,9 @@ import { boxTouchesRider, shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTo
 import { fill } from '../../../src/world/marks/shapes';
 import { cardOf } from '../../../src/world/marks/index';
 import type { WorldItem } from '../../../src/contracts/world';
+import { readLimit } from './limits';
+
+readLimit();
 
 /** The lattice's unit: the rider's hurt circle (the body the hit rule tests). */
 const U = settingNumber('rider_hurt_radius_L');

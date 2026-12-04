@@ -8,6 +8,9 @@ import type { Fixture, Hazard, HazardEffect } from '../../../src/sim/contract/in
 import { createSim } from '../../../src/sim/loop/index';
 import { rider } from '../../../src/sim/rider/index';
 import { slowShare } from '../../../src/sim/rider/words';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 /** A share of his health and of his speed that is no whole of it. */
 const SHARE = settingNumber('revive_health');

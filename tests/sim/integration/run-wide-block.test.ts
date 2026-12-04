@@ -14,6 +14,9 @@ import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
 import { RING_BAND_L } from './ring';
 import { bedSuite } from './suite';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const PER_CENT = 100;
 /** The name of the wide window in config/showcase.json. */
