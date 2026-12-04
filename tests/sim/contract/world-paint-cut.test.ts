@@ -38,19 +38,24 @@ function box(cx: number, cy: number, half: number, across: number, angle: number
   return { x: cx - cos(angle) * along, y: cy - sin(angle) * along, x2: cx + cos(angle) * along, y2: cy + sin(angle) * along, size: across, size2: half, angle };
 }
 
-/** A place in a box: from the middle between its two ends, no farther than `size2` along `angle` and `size` across. */
-function inBox(b: Box, x: number, y: number): boolean {
-  const dx = x - (b.x + b.x2) / 2;
-  const dy = y - (b.y + b.y2) / 2;
-  const along = dx * cos(b.angle) + dy * sin(b.angle);
-  const across = dy * cos(b.angle) - dx * sin(b.angle);
-  return Math.abs(along) <= b.size2 && Math.abs(across) <= b.size;
+/** How far a place lies from the stretch between two places (from the one place, where the two are one). */
+function fromStretch(x: number, y: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const long = dx * dx + dy * dy;
+  const along = long > 0 ? Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / long)) : 0;
+  return hypot(x - ax - dx * along, y - ay - dy * along);
+}
+
+/** A place in a box's body, as the rules hold a wall: no farther than `size` from the spine between its two ends. */
+function inWall(b: Box, x: number, y: number): boolean {
+  return fromStretch(x, y, b.x, b.y, b.x2, b.y2) <= b.size;
 }
 
 /**
  * A painter's reading, as the contract's sentence says it: a place of the grown mark is painted if it lies
  * inside `ring` where one is given, in a wedge (no farther than the wedge's `r` from the item's place) where
- * wedges are given, and in no box. (The hole is `hole`'s own word and is not asked here.)
+ * wedges are given, and in no box's body. (The hole is `hole`'s own word and is not asked here.)
  */
 function painted(item: WorldItem, x: number, y: number, grown: (x: number, y: number) => boolean = inGrown): boolean {
   if (!grown(x, y)) return false;
@@ -65,15 +70,7 @@ function painted(item: WorldItem, x: number, y: number, grown: (x: number, y: nu
     const inWedge = cut.wedges.some((w) => [-TURN, 0, TURN, TURN * 2].some((t) => way + t >= w.from && way + t <= w.to) && far <= w.r);
     if (!inWedge) return false;
   }
-  return !(cut.boxes ?? []).some((b) => inBox(b, x, y));
-}
-
-/** How far a place lies from the stretch between two places. */
-function fromStretch(x: number, y: number, ax: number, ay: number, bx: number, by: number): number {
-  const dx = bx - ax;
-  const dy = by - ay;
-  const along = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
-  return hypot(x - ax - dx * along, y - ay - dy * along);
+  return !(cut.boxes ?? []).some((b) => inWall(b, x, y));
 }
 
 /**
@@ -117,7 +114,7 @@ describe('WorldItem.paintCut: what cuts a mark\'s paint', () => {
     expect(painted(item, face.x - face.r + U, mark.y)).toBe(false);
   });
 
-  it('a box is said with all of `hole`\'s fields, and the paint lies in no box', () => {
+  it('a box is said with all of `hole`\'s fields, and the paint lies in no box\'s body: the wall\'s capsule, round ends and all', () => {
     // a wall to the right of the mark's middle, upright, its near face at half the mark's radius
     const wall = box(mark.x + R, mark.y, R * 2, R / 2, QUARTER);
     expect(Object.keys(wall).sort()).toEqual(['angle', 'size', 'size2', 'x', 'x2', 'y', 'y2']);
@@ -127,6 +124,16 @@ describe('WorldItem.paintCut: what cuts a mark\'s paint', () => {
     expect(painted(item, mark.x + R / 2 + U / 2, mark.y + R / 2)).toBe(false);
     // the far side of the mark is as it was
     expect(painted(item, mark.x - GROWN, mark.y)).toBe(true);
+    // a round wall: both ends its middle; its body is its circle, and the corner of the square about it is floor
+    const post = box(mark.x + R, mark.y, R / 2, R / 2, ALONG_X);
+    expect([post.x2, post.y2]).toEqual([post.x, post.y]);
+    expect(post.size2).toBe(post.size);
+    const round: WorldItem = { ...mark, paintCut: { boxes: [post] } };
+    const corner = { x: post.x - post.size + U / 8, y: post.y - post.size + U / 8 };
+    expect(Math.abs(corner.x - post.x) <= post.size2 && Math.abs(corner.y - post.y) <= post.size).toBe(true); // in the flat box
+    expect(inGrown(corner.x, corner.y)).toBe(true);
+    expect(painted(round, corner.x, corner.y)).toBe(true);
+    expect(painted(round, post.x - post.size + U / 8, post.y)).toBe(false);
     // @ts-expect-error a box said with five of the fields is no box
     const short: WorldItem = { ...mark, paintCut: { boxes: [{ x: wall.x, y: wall.y, size: wall.size, size2: wall.size2, angle: wall.angle }] } };
     expect(short.paintCut?.boxes?.length).toBe(item.paintCut?.boxes?.length);

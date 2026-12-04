@@ -854,10 +854,10 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 
 - `paintCut?: { ring?: {x, y, r}; boxes?: readonly {x, y, x2, y2, size, size2, angle}[]; wedges?: readonly {from, to, r}[] }`, every part optional; absent = nothing cuts the paint.
 - `ring`: the ring wall's inner face as the rules hold it (`state.boss.ring`), while a ring stands locked.
-- `boxes`: the solids of `clipWalls` alone (a map's wall, a gate as the wall), each said with all of `hole`'s fields by `hole`'s habit; on a mark of any shape, with the hazard's clip or without.
+- `boxes`: the solids of `clipWalls` alone (a map's wall, a gate as the wall), each said with all of `hole`'s fields by `hole`'s habit; on a mark of any shape, with the hazard's clip or without. What is cut is the wall's true body, the capsule of its spine and `size`, round ends included (the marks' painter's saying of 12:01 PM MT); `size2` and `angle` say the box that holds it.
 - `wedges`: only on a hazard that carries the clip and has a `clipCentre`: the walls' shadow alone, once round for every such shape, a narrow sector too (here they part from `cut`), each `r` the way's reach to the first wall, at most `size` + `mark_paint_outset_L`. An empty list: nothing is painted.
 - What the scene may list: what cuts is never left out; what lies clear of the circle about the grown mark is never listed; a ring or a box between the two that cuts nothing may be listed.
-- The rule a painter reads: painted = in the grown mark, inside `ring`, in a wedge where wedges stand, in no box, not in `hole`. Each part takes away; none adds ground.
+- The rule a painter reads: painted = in the grown mark, inside `ring`, in a wedge where wedges stand, in no box's body, not in `hole`. Each part takes away; none adds ground.
 - Who does what: the scene fills it; the marks' painter reads it and reads `cut` no more; `cut` stays for the scene's stand-in.
 - Held by `tests/sim/contract/world-paint-cut.test.ts` (8 tests: the form and a painter's reading of the rule; red first by tsc: 20 lines with no such word).
 

@@ -379,8 +379,13 @@ export interface WorldItem {
    * habit: a capsule of the rules (types.ts, SolidShape: `x`, `y`, `hx`, `hy`, `r`) has `x`, `y` and `x2`,
    * `y2` its spine's two ends, `size` = `r`, `size2` = half the spine and `r` (the box from flat end to flat
    * end, which holds the round ends' corners too) and `angle` the spine's way; a round one has both ends at
-   * its middle, `size` = `size2` = `r` and `angle` 0. The paint lies in no box. They stand on a mark of any
-   * shape, with the hazard's clip or without.
+   * its middle, `size` = `size2` = `r` and `angle` 0. What is cut is the wall's TRUE body, not the flat
+   * rectangle: the capsule of the spine `x`, `y` to `x2`, `y2` and the radius `size`, the round ends
+   * included, as the rules hold a wall (src/sim/contract/solids.ts, solidCapsule; the marks' painter's
+   * saying of 12:01 PM MT: the corners beyond a wall's round ends are floor where a hazard still hurts);
+   * `size2` and `angle` say the box that holds it, for a reader that wants one, and cut nothing by
+   * themselves. The paint lies in no such body. They stand on a mark of any shape, with the hazard's clip
+   * or without.
    * `wedges`: only where the hazard carries the walls' clip and its shape has a centre to be shadowed from
    * (clip.ts, clipCentre: a circle, a ring, a sector; never a capsule or a box, which carry boxes alone):
    * the walls' SHADOW alone, about the item's own `x`, `y`: each a wedge from the way `from` to the way `to`
@@ -394,7 +399,8 @@ export interface WorldItem {
    * there; one with less ends at a wall and carries no rim line; no side of a wedge carries a line. An
    * empty list: nothing of the mark is painted (its middle stands in a wall).
    * The rule: a place is painted if it lies in the grown mark, inside `ring` where one is given, in a wedge
-   * (no farther from `x`, `y` than that wedge's `r`) where wedges are given, in no box, and not in `hole`.
+   * (no farther from `x`, `y` than that wedge's `r`) where wedges are given, in no box's body (its capsule),
+   * and not in `hole` (its flat rectangle).
    * Each part takes away; none adds ground.
    * Frame: the item's own, L on the state's ground, y down the screen; ways in radians as atan2(y, x) of
    * src/core/math.ts measures them. The object and its lists are the scene's own, used again at the next
