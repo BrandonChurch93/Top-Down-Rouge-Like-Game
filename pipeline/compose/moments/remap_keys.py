@@ -44,9 +44,37 @@ def more(mod):
 
 
 def build(mod, S, m):
-    if S.name == 'upright_phone': return upright(mod, S, m)
-    if S.name == 'sideways_phone' and m['state'].get('pad'): return sideways_pad(mod, S, m)
-    return mod.build(S, m)
+    if S.name == 'upright_phone': lay = upright(mod, S, m)
+    elif S.name == 'sideways_phone' and m['state'].get('pad'): lay = sideways_pad(mod, S, m)
+    else: lay = mod.build(S, m)
+    return wide_caps(mod, S, lay)
+
+
+# ------------------------------------------------------------------ the triggers' caps
+def wide_caps(mod, S, lay):
+    """The caps the library's cap() lays on a painted piece that has a wide plate of its own in the kit (CAP_WIDE:
+    the triggers, LT and RT) wear that plate here at every Text size. cap() names the piece where the word holds in
+    it (on the phones at Text size 100%; at 125% and 150%, and on the computer and the iPad at every size, it names
+    the plate already). The game's register holds no row of the piece: it was never painted, so the cap would be
+    drawn by nothing (the screens agent's finding, O844, his mail of Dec 3, 2026, 8:21 PM MT; the lead's yes of
+    8:26 PM MT). cap(): "The box is the same on either plate", so no box moves."""
+    w = mod.w; turned = []
+
+    def walk(e):
+        wide = w.CAP_WIDE.get(e.get('part'))
+        if wide and w._kit_row(wide):
+            turned.append((e.get('text'), e['part'], wide)); e['part'] = wide
+        for c in e.get('children') or []: walk(c)
+
+    for e in lay['elements']: walk(e)
+    if turned:
+        said = ', '.join(sorted({str(t) for t, _, _ in turned}))
+        piece, plate = turned[0][1], turned[0][2]
+        lay['notes'] = lay.get('notes', []) + [
+            f'NOT APPROVED, the build\'s own: the {len(turned)} caps {said} wear the kit\'s wide plate `{plate}`, as on the computer '
+            f'and the iPad, and not the piece `{piece}` the library\'s cap() names where the word holds in the piece (this shape at '
+            f'Text size {S.text_scale * 100:g}%): the game holds no painting of the piece, so nothing would draw them. No box moves.']
+    return lay
 
 
 # ------------------------------------------------------------------ the sideways phone with a controller

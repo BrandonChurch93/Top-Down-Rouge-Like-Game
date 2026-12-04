@@ -1,7 +1,8 @@
 // The boss bar's binder: the boss's name, and its body's health of its maximum in the bar's fill; at the
 // level's clear the empty bar. Every expectation is read from the state or the data.
 import { describe, expect, it } from 'vitest';
-import { bind, screens } from '../../../src/ui/binders/boss_bar';
+import { settingNumber } from '../../../src/data/index';
+import { bind, phasesOf, screens } from '../../../src/ui/binders/boss_bar';
 import { fightsOf } from '../../../src/ui/binders/boss_warning';
 import { STANDING_STAGES, bossStands, clockText, count, each, healthVars, named, share } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
@@ -101,6 +102,46 @@ describe('the binder of the boss bar', () => {
         expect(shown(elements, 'Level clear')).toBe(words('run.boss.stage_clear'));
       }
     }
+  });
+
+  it('the phase notches read the fight\'s phases (contract 3, B1): none on a fight of one phase, at its clear too; a lord\'s keep them', () => {
+    const notches = (elements: ReturnType<typeof layout>['elements']): boolean[] => [...each(elements)].filter((el) => el.name.startsWith('phase notch')).map((el) => el.hidden === true);
+    const state = runState();
+    const fights = fightsOf(state);
+    const lastIndex = fights.length - 1;
+    // The data's level: its last fight is no lord's and has one phase.
+    expect(fights[lastIndex]!.row.lord === true).toBe(false);
+    for (const family of FAMILIES) {
+      for (const size of TEXT_SIZES) {
+        const file = layout('boss_bar', 'bar_level_clear', family, size);
+        expect(notches(structuredClone(file.elements)).length).toBeGreaterThan(0);
+        // The level cleared, the record gone: no notch of a boss that had no phases.
+        state.boss = null;
+        state.run.phase = 'settling';
+        let elements = structuredClone(file.elements);
+        bind(elements, { screen: 'boss_bar', state, ui: freshRunUi(), file });
+        expect(notches(elements).every((hidden) => hidden)).toBe(true);
+        // A fight on hand that holds more than one phase (a lord's, by the setting lord_phases): the notches stand.
+        stand(state, lastIndex, state.rider.maxHp, state.rider.maxHp);
+        state.boss!.stage = 'dead';
+        state.boss!.phases = settingNumber('lord_phases');
+        expect(state.boss!.phases).toBeGreaterThan(1);
+        elements = structuredClone(file.elements);
+        bind(elements, { screen: 'boss_bar', state, ui: freshRunUi(), file });
+        expect(notches(elements).every((hidden) => !hidden)).toBe(true);
+        // The same fight with one phase: none.
+        state.boss!.phases = 1;
+        elements = structuredClone(file.elements);
+        bind(elements, { screen: 'boss_bar', state, ui: freshRunUi(), file });
+        expect(notches(elements).every((hidden) => hidden)).toBe(true);
+      }
+    }
+    // By the level's row where no record stands: a lord's fight has the setting's phases.
+    expect(phasesOf(null, { row: { lord: true } })).toBe(settingNumber('lord_phases'));
+    expect(phasesOf(null, { row: {} })).toBe(1);
+    expect(phasesOf(null, null)).toBe(1);
+    expect(phasesOf({ phases: settingNumber('lord_phases') }, { row: {} })).toBe(settingNumber('lord_phases'));
+    expect(phasesOf({}, { row: { lord: true } })).toBe(settingNumber('lord_phases'));
   });
 
   it('leaves the file untouched, and a screen opened from outside as its file stands', () => {

@@ -1,11 +1,14 @@
 // The view the road hands a binder (BindContext.view): each binder of G2 shows it when it is there, and the
 // new save's view when it is not. The view is made of an account of the fixtures by the screen's own viewOf.
 import { describe, expect, it } from 'vitest';
+import { newAccount } from '../../../src/app/save/account';
+import { readSaveRules } from '../../../src/app/save/numbers';
 import type { BindContext, Binder } from '../../../src/ui/bind';
 import * as buy_confirm from '../../../src/ui/binders/buy_confirm';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
-import { keptOf } from '../../../src/ui/binders/g2/account';
+import { kept, keptOf } from '../../../src/ui/binders/g2/account';
 import { viewIn } from '../../../src/ui/binders/g2/view';
+import * as main_menu from '../../../src/ui/binders/main_menu';
 import * as mount_won from '../../../src/ui/binders/mount_won';
 import * as outfitter from '../../../src/ui/binders/outfitter';
 import * as refund_confirm from '../../../src/ui/binders/refund_confirm';
@@ -48,6 +51,20 @@ describe('the view the road hands a binder of G2', () => {
     const ctx = { screen: SCREENS[0]!.id, state: null, ui: freshRunUi(), file: carried(SCREENS[0]!.id)[0]!.file };
     expect(viewIn(ctx)).toBeUndefined();
     expect(viewIn({ ...ctx, view: ACCOUNT } as BindContext)).toBe(ACCOUNT);
+  });
+
+  // O208: the doors of Main, the found weapons revealed and the NEW things are keys of the save's own account
+  // (src/app/save/account.ts), read off it like every other key of Kept; none is the app's to hand beside it.
+  it('the save\'s own account is a Kept: its doors earned, its found weapons revealed and its things not yet seen are what Main and the Store show', () => {
+    const born = newAccount(readSaveRules());
+    expect([main_menu.viewOf(kept(born)).doors, store.viewOf(kept(born)).revealed, store.viewOf(kept(born)).fresh]).toEqual([born.doors, born.revealed, born.fresh]);
+    const found = store.ITEMS.filter((i) => i.lock.kind === 'reveal').map((i) => i.id);
+    expect(found.length).toBeGreaterThan([].length);
+    const earned = kept({ ...born, doors: [...main_menu.EARNED], revealed: found, fresh: found });
+    expect(main_menu.viewOf(earned).doors).toEqual([...main_menu.EARNED]);
+    expect([store.viewOf(earned).revealed, store.viewOf(earned).fresh]).toEqual([found, found]);
+    // The account's word stands, not the view's before: a new profile after an old one shows nothing of the old.
+    expect([store.viewOf(kept(born), store.viewOf(earned)).revealed, store.viewOf(kept(born), store.viewOf(earned)).fresh]).toEqual([born.revealed, born.fresh]);
   });
 
   for (const screen of SCREENS) {

@@ -7,7 +7,7 @@
 // disabled label colour by the tool, whatever its style". Every name and colour here is read from styles.json.
 import { describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
-import { compose, DEAD_STATE, DIM_STATES, LINE_HEIGHT, parsePaint } from '../../src/ui/compose';
+import { compose, DEAD_STATE, DIM_STATES, LINE_HEIGHT, PAINTED_DEAD, parsePaint } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
@@ -42,11 +42,17 @@ const labelOf = (state: string | undefined): string | null => {
 const flatOf = (name: string) => parsePaint(st.treatments[name]!.color ?? st.treatments[name]!.fill!);
 const hasWords = (el: LayoutElement): boolean => (el.text !== undefined || el.text_key !== undefined || el.name_id !== undefined) && el.size !== undefined;
 
+/**
+ * A child that is words alone (no picture of its own, no control) of a control on a plate that is painted dead:
+ * part of that control's label, marked `as_label` or not (src/ui/compose.ts; tests/ui/dead-words.test.ts).
+ */
+const labelOnDeadPlate = (el: LayoutElement, parent: LayoutElement | undefined): boolean =>
+  el.part === undefined && el.role === undefined && parent?.part !== undefined && PAINTED_DEAD.includes(parent.part);
 /** The treatment the files ask of a word: the dead label's where its state or its control's state is dim, else its style's. */
 function asked(el: LayoutElement, outer: LayoutElement[]): string | null {
   const own = labelOf(el.state);
   if (el.state !== undefined && DIM_STATES.includes(el.state)) { if (own !== null) return own; }
-  else if (el.as_label === true) { const from = labelOf(outer[outer.length - 1]?.state); if (from !== null) return from; }
+  else if (el.as_label === true || labelOnDeadPlate(el, outer[outer.length - 1])) { const from = labelOf(outer[outer.length - 1]?.state); if (from !== null) return from; }
   const row = el.style !== undefined ? st.styles[el.style] : undefined;
   return row !== undefined && st.treatments[row.treatment] !== undefined ? row.treatment : null;
 }

@@ -14,7 +14,7 @@
 // here; the command (bots/levels.mjs) reads the wall time outside. The name `probe` is not this file's: it is
 // the measurement page's (kit/05 l.136).
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../src/sim/contract/index';
-import type { CapRowName, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, ViewSize } from '../src/sim/contract/index';
+import type { CapRowName, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
 import { SHOWCASE_FILE, levelFactsOf, weaponIdsByName } from './command';
 import type { CommandIo, SimApi } from './command';
 import { BUILD_FILE, FEEL_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes, readTopHudShare } from './plan';
@@ -30,6 +30,11 @@ export const LEVELS_TABLE = 'bots/out/levels.md';
 export const LEVELS_RECORD = 'out/work/bots/levels.json';
 /** The form of a body an event of the director lands (EnemyForm of the contract). */
 export const EVENT_FORM = 'event';
+/** The form of a part (EnemyForm of the contract): a thing a body planted, which stands in no cap of the director. */
+export const PART_FORM = 'part';
+/** The owner whose bodies the director counts, and the owner of a boss's own bodies (Enemy.owner of the contract). */
+export const DIRECTOR_OWNER = 'enemies';
+export const BOSS_OWNER = 'boss';
 /** The two caps of a row, as the gate names them. */
 export const CAP_KINDS = ['ordinary', 'event'] as const;
 export type CapKind = (typeof CAP_KINDS)[number];
@@ -330,9 +335,21 @@ export interface LevelRide {
    * at one with such a body alive. Null for a kind the ride never saw.
    * PICK (kit/07-QUALITY-BAR.md, M6, "the count of enemies alive never passes the cap ..., ordinary or event";
    * game-plan/BALANCE.md l.297 names "Cap during an event" and no state tells an event is on): every enemy
-   * alive is counted, whoever owns it, and an event is on while a body of the form `event` lives.
+   * alive is counted, whoever owns it, and an event is on while a body of the form `event` lives. The
+   * director's own count stands beside it in `mostDirector`, and the verdict keeps the kit's letter until
+   * the manager's word (`capHolds`).
    */
   most: Record<CapKind, number | null>;
+  /**
+   * The director's count beside each cap (the lead's mail of Dec 3, 2026, 8:41 PM MT): the most bodies of owner
+   * `enemies` that are no part, at a step's end of that kind. It is the count the director stops its arrivals
+   * by (src/sim/director/index.ts, `bodies`). Null for a kind the ride never saw.
+   */
+  mostDirector: Record<CapKind, number | null>;
+  /** What stood beside the director's count at the step `most` of that kind was first seen at. */
+  beside: Record<CapKind, Beside | null>;
+  /** The same at the step `mostAlive` was first seen at. */
+  mostAliveBeside: Beside;
   /** The wave clock, in seconds, at the end or at the throw. */
   waveS: number;
   /** The world ticks run, to the end or to the throw. */
@@ -365,13 +382,51 @@ export function levelsSetup(sim: SimApi, io: Pick<CommandIo, 'read'>, rider: Lev
   return { sim, data, rider, score, recipes, ...(cues ? { cues } : {}), buildCommit };
 }
 
+
+/** The bodies that stand beside the director's count: a boss's own, and the parts of the enemies. */
+export interface Beside {
+  /** The bodies of owner `boss` alive (the boss, its helpers, its parts). */
+  ofBoss: number;
+  /** The parts of owner `enemies` alive (contract 3A3: a thing an elite planted). */
+  parts: number;
+}
+
+/** The bodies alive in a state, counted the two ways M6 is read. */
+export interface AliveCount extends Beside {
+  /** Every body alive, whoever owns it: the kit's letter (kit/07-QUALITY-BAR.md, M6). */
+  alive: number;
+  /** The director's count: the bodies of owner `enemies` that are no part. `alive` is this and the two of Beside. */
+  director: number;
+  /** The cap the state stands under: the event's while a body of the form `event` lives. */
+  kind: CapKind;
+  /** The bodies within the view, by their radius. */
+  onScreen: number;
+}
+
+/** The two counts of M6 on one state (the lead's mail of Dec 3, 2026, 8:41 PM MT). A body that is gone is no body. */
+export function aliveCount(state: State): AliveCount {
+  const halfW = state.view.w / 2;
+  const halfH = state.view.h / 2;
+  const out: AliveCount = { alive: 0, director: 0, ofBoss: 0, parts: 0, kind: 'ordinary', onScreen: 0 };
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    out.alive++;
+    if (e.owner === BOSS_OWNER) out.ofBoss++;
+    else if (e.form === PART_FORM) out.parts++;
+    else out.director++;
+    if (e.form === EVENT_FORM) out.kind = 'event';
+    if (Math.abs(e.pos.x - state.view.x) <= halfW + e.radius && Math.abs(e.pos.y - state.view.y) <= halfH + e.radius) out.onScreen++;
+  }
+  return out;
+}
+
 /**
  * Ride one level in one window on one seed: the ride of a level with or without a cell of the model. It
  * never throws: what the rules, the rider or the start throw is kept in `thrown`.
  */
 export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow, seed: number): LevelRide {
   const { sim, data } = setup;
-  const ride: LevelRide = { level, window: window.name, capRow: window.capRow, seed, end: null, thrown: null, events: {}, cues: {}, mostAlive: 0, mostAliveS: 0, mostOnScreen: 0, most: { ordinary: null, event: null }, waveS: 0, ticks: 0, fights: { warned: [], met: [], killed: [] }, eliteSlots: [] };
+  const ride: LevelRide = { level, window: window.name, capRow: window.capRow, seed, end: null, thrown: null, events: {}, cues: {}, mostAlive: 0, mostAliveS: 0, mostOnScreen: 0, most: { ordinary: null, event: null }, mostDirector: { ordinary: null, event: null }, beside: { ordinary: null, event: null }, mostAliveBeside: { ofBoss: 0, parts: 0 }, waveS: 0, ticks: 0, fights: { warned: [], met: [], killed: [] }, eliteSlots: [] };
   let run: SimLike | null = null;
   try {
     if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch');
@@ -404,23 +459,19 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           if (heard) count(heard.event(event));
         }
         const state = made.state;
-        const halfW = state.view.w / 2;
-        const halfH = state.view.h / 2;
-        let alive = 0;
-        let onScreen = 0;
-        let kind: CapKind = 'ordinary';
-        for (const e of state.enemies) {
-          if (e.gone) continue;
-          alive++;
-          if (e.form === EVENT_FORM) kind = 'event';
-          if (Math.abs(e.pos.x - state.view.x) <= halfW + e.radius && Math.abs(e.pos.y - state.view.y) <= halfH + e.radius) onScreen++;
-        }
-        if (alive > ride.mostAlive) {
-          ride.mostAlive = alive;
+        const now = aliveCount(state);
+        const beside: Beside = { ofBoss: now.ofBoss, parts: now.parts };
+        if (now.alive > ride.mostAlive) {
+          ride.mostAlive = now.alive;
           ride.mostAliveS = state.clock.wave / data.stepHz;
+          ride.mostAliveBeside = beside;
         }
-        if (onScreen > ride.mostOnScreen) ride.mostOnScreen = onScreen;
-        if (alive > (ride.most[kind] ?? -1)) ride.most[kind] = alive;
+        if (now.onScreen > ride.mostOnScreen) ride.mostOnScreen = now.onScreen;
+        if (now.alive > (ride.most[now.kind] ?? -1)) {
+          ride.most[now.kind] = now.alive;
+          ride.beside[now.kind] = beside;
+        }
+        if (now.director > (ride.mostDirector[now.kind] ?? -1)) ride.mostDirector[now.kind] = now.director;
         return out;
       },
       replay: () => made.replay(),
@@ -443,16 +494,27 @@ export interface LevelsIo extends Pick<CommandIo, 'read' | 'write'> {
   progress?(done: number, total: number, ride: LevelRide): void;
 }
 
-/** One cap of a row beside the highest count the rides saw under it: the gate's reading of M6. */
+/**
+ * One cap of a row beside the highest counts the rides saw under it: the gate's reading of M6. `highest` is
+ * every body alive (the kit's letter, what the gate reads); `director` is the director's own count.
+ */
 export interface CapLine {
   row: CapRowName;
   kind: CapKind;
-  /** Null when no ride of the row saw a step of this kind. */
+  /** Every body alive, the highest. Null when no ride of the row saw a step of this kind. */
   highest: number | null;
   cap: number;
   /** The level the highest count was seen on, and its window. */
   level: LevelId | null;
   window: string | null;
+  /** Of `highest`: the bodies of owner `boss` and the parts of the enemies, at the step it was first seen at. */
+  ofBoss: number | null;
+  parts: number | null;
+  /** The director's count, the highest: the bodies of owner `enemies` that are no part. Null as `highest` is. */
+  director: number | null;
+  /** The level the director's highest count was seen on, and its window. */
+  directorLevel: LevelId | null;
+  directorWindow: string | null;
 }
 
 /** The six caps beside what the rides saw: each row of the contract, ordinary and event. */
@@ -462,14 +524,38 @@ export function capLines(rides: readonly LevelRide[], data: SimData): CapLine[] 
     const caps = data.capRow(row);
     for (const kind of CAP_KINDS) {
       let top: LevelRide | null = null;
+      let topDirector: LevelRide | null = null;
       for (const r of rides) {
-        const n = r.capRow === row ? r.most[kind] : null;
+        if (r.capRow !== row) continue;
+        const n = r.most[kind];
         if (n !== null && (top === null || n > top.most[kind]!)) top = r;
+        const d = r.mostDirector[kind];
+        if (d !== null && (topDirector === null || d > topDirector.mostDirector[kind]!)) topDirector = r;
       }
-      out.push({ row, kind, highest: top ? top.most[kind] : null, cap: caps[kind], level: top?.level ?? null, window: top?.window ?? null });
+      out.push({
+        row, kind, highest: top ? top.most[kind] : null, cap: caps[kind], level: top?.level ?? null, window: top?.window ?? null,
+        ofBoss: top?.beside[kind]?.ofBoss ?? null, parts: top?.beside[kind]?.parts ?? null,
+        director: topDirector ? topDirector.mostDirector[kind] : null, directorLevel: topDirector?.level ?? null, directorWindow: topDirector?.window ?? null,
+      });
     }
   }
   return out;
+}
+
+/**
+ * The verdict of one cap's line (the lead's mail of Dec 3, 2026, 8:41 PM MT; kit/07-QUALITY-BAR.md, M6, "the
+ * count of enemies alive never passes the cap"): it keeps the kit's letter until the manager's word. Every
+ * body alive within the cap holds. Every body alive over the cap while the director's count holds is over by
+ * the letter, and the line says by which bodies; the director's count over the cap is a plain fail.
+ */
+export function capHolds(c: CapLine): string {
+  if (c.highest === null) return 'not measured';
+  if (c.highest <= c.cap) return 'yes';
+  if (c.director !== null && c.director > c.cap) return 'FAIL';
+  const ofBoss = c.ofBoss ?? 0;
+  const parts = c.parts ?? 0;
+  if (c.highest - ofBoss <= c.cap) return "OVER BY THE LETTER, by a boss's own bodies alone";
+  return `OVER BY THE LETTER, by bodies the director does not count (${ofBoss} of owner boss, ${parts} of the enemies' parts)`;
 }
 
 /** How many of a kind of thing a level has and the ride met. */
@@ -718,7 +804,7 @@ export function printLevels(input: LevelsTableInput): string {
 
   // M6: the highest count seen in each window beside its cap.
   out.push('', '## The highest count of enemies alive in each window beside its cap (M6)', '');
-  const capHeads = ['Window', 'Cap row', 'Cap, ordinary', 'Cap, event', 'Most alive in any ride', 'On level, at', 'Most on screen in any ride', 'Rides', 'Beside the caps'];
+  const capHeads = ['Window', 'Cap row', 'Cap, ordinary', 'Cap, event', 'Most alive in any ride (every body)', 'Of them of owner boss', "The director's count, most in any ride", 'On level, at', 'Most on screen in any ride', 'Rides', 'Beside the caps'];
   out.push(bar(capHeads), bar(capHeads.map(() => '---')));
   for (const w of windows) {
     const mine = rides.filter((r) => r.window === w.name);
@@ -726,16 +812,24 @@ export function printLevels(input: LevelsTableInput): string {
     const cap = data.capRow(w.capRow);
     const most = top?.mostAlive ?? 0;
     out.push(bar([
-      w.name, `${w.capRow} (cap_${w.capRow}, cap_event_${w.capRow})`, cap.ordinary, cap.event, most, top ? `${top.level}, ${clockText(top.mostAliveS)}` : '-',
+      w.name, `${w.capRow} (cap_${w.capRow}, cap_event_${w.capRow})`, cap.ordinary, cap.event, most, top ? top.mostAliveBeside.ofBoss : '-',
+      Math.max(0, ...mine.flatMap((r) => CAP_KINDS.map((kind) => r.mostDirector[kind] ?? 0))), top ? `${top.level}, ${clockText(top.mostAliveS)}` : '-',
       Math.max(0, ...mine.map((r) => r.mostOnScreen)), mine.length,
       mine.length === 0 ? '-' : most <= cap.ordinary ? 'within the ordinary cap' : most <= cap.event ? 'over the ordinary cap, within the event cap' : 'OVER the event cap',
     ]));
   }
-  out.push('', 'By cap row, each cap beside the highest count under it (ordinary: at a step with no body of an event alive; event: at a step with one alive):', '');
-  const lineHeads = ['Cap row', 'Cap', 'Its number', 'Highest count seen', 'On level, window', 'Holds'];
+  out.push(
+    '',
+    "By cap row, each cap beside the two highest counts under it (ordinary: at a step with no body of an event alive; event: at a step with one alive). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. A count of every body over its cap while the director's count holds is printed OVER BY THE LETTER; the director's count over its cap is a FAIL:",
+    '',
+  );
+  const lineHeads = ['Cap row', 'Cap', 'Its number', 'Every body alive, highest', 'On level, window', 'Of them of owner boss', "The director's count, highest", 'On level, window', 'Holds'];
   out.push(bar(lineHeads), bar(lineHeads.map(() => '---')));
   for (const c of capLines(rides, data)) {
-    out.push(bar([c.row, c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`, c.cap, c.highest ?? 'not seen', c.level === null ? '-' : `${c.level}, ${c.window}`, c.highest === null ? 'not measured' : c.highest <= c.cap ? 'yes' : 'NO']));
+    out.push(bar([
+      c.row, c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`, c.cap, c.highest ?? 'not seen', c.level === null ? '-' : `${c.level}, ${c.window}`,
+      c.ofBoss ?? '-', c.director ?? 'not seen', c.directorLevel === null ? '-' : `${c.directorLevel}, ${c.directorWindow}`, capHolds(c),
+    ]));
   }
   out.push('', 'A ride that throws counts to its throw: a level that throws before its densest minute has not shown its highest count.');
 
@@ -774,7 +868,7 @@ export function printLevels(input: LevelsTableInput): string {
 export function levelsRecordOf(result: LevelsResult, facts: { commit: string; tree: string; dataHash: string; table: string | null; srcTree?: string; cuesRead?: boolean }): string {
   const rides = result.rides.map((r) => ({
     level: r.level, window: r.window, capRow: r.capRow, seed: r.seed, end: r.end?.route ?? null, waveS: r.waveS, ticks: r.ticks, steps: r.end?.steps ?? null,
-    mostAlive: r.mostAlive, mostAliveS: r.mostAliveS, mostOnScreen: r.mostOnScreen, most: r.most, fights: r.fights, eliteSlots: r.eliteSlots, thrown: r.thrown, cues: r.cues, events: r.events,
+    mostAlive: r.mostAlive, mostAliveS: r.mostAliveS, mostOnScreen: r.mostOnScreen, most: r.most, mostDirector: r.mostDirector, beside: r.beside, mostAliveBeside: r.mostAliveBeside, fights: r.fights, eliteSlots: r.eliteSlots, thrown: r.thrown, cues: r.cues, events: r.events,
   }));
   return `${JSON.stringify({
     commit: facts.commit, tree: facts.tree, srcTree: facts.srcTree ?? '', dataHash: facts.dataHash, table: facts.table, pass: result.pass, levels: result.lines, cues: cueSums(result.rides),

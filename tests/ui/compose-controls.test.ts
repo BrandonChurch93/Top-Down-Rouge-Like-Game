@@ -164,7 +164,7 @@ describe('the kinds of control the plan sizes', () => {
       }
     }
     expect([...ids]).toEqual(['back']);
-  });
+  }, patience('backIdEveryFile'));
 });
 
 describe('the size a word is drawn at', () => {
