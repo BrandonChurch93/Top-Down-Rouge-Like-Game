@@ -584,13 +584,6 @@
         1998,
         149
       ],
-      "band_pt": [
-        5,
-        5,
-        5,
-        5
-      ],
-      "band_from": "slice_pt",
       "from": "assets-src/ui-kit/original/plate.stat.plate.webp",
       "asked_by": [
         "victory",
@@ -811,13 +804,6 @@
       "fixed": true,
       "middle": "own",
       "status": "not judged",
-      "band_pt": [
-        10,
-        10,
-        10,
-        10
-      ],
-      "band_from": "slice_pt",
       "from": "assets-src/ui-kit/original/redraw/button.iconbox.box.png",
       "asked_by": [
         "abandon_confirm",
@@ -871,13 +857,6 @@
       ],
       "middle": "own",
       "status": "not judged",
-      "band_pt": [
-        17.67,
-        17.67,
-        17.67,
-        17.67
-      ],
-      "band_from": "slice_pt",
       "from": "assets-src/ui-kit/original/redraw/button.iconbox.pause.png",
       "asked_by": [
         "hud",
@@ -1505,13 +1484,6 @@
       ],
       "middle": "own",
       "status": "fault",
-      "band_pt": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "band_from": "slice_pt",
       "from": "assets-src/ui-kit/original/redraw/field.text.field_c2.png",
       "asked_by": [
         "import_save"
@@ -3624,13 +3596,6 @@
       ],
       "middle": "own",
       "status": "not judged",
-      "band_pt": [
-        38,
-        38,
-        38,
-        38
-      ],
-      "band_from": "slice_pt",
       "not_a_part": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png",
       "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png",
       "asked_by": [
@@ -4174,13 +4139,6 @@
       ],
       "middle": "own",
       "status": "not judged",
-      "band_pt": [
-        9.67,
-        9.67,
-        9.67,
-        9.67
-      ],
-      "band_from": "slice_pt",
       "from": "assets-src/ui-kit/original/redraw/plate.lesson.frame.png",
       "asked_by": [
         "resume_panel",
@@ -4327,13 +4285,6 @@
       ],
       "middle": "own",
       "status": "not judged",
-      "band_pt": [
-        4.67,
-        4.67,
-        4.67,
-        4.67
-      ],
-      "band_from": "slice_pt",
       "from": "assets-src/ui-kit/original/redraw/plate.notice.frame.png",
       "asked_by": [
         "codex_armoury",
