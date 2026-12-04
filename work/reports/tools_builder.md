@@ -1,5 +1,86 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE T36, PLAY NOT RUN and M6 BOTH COUNTS (Dec 3, 2026, 9:57 PM to Dec 4, 1:45 AM MT)
+
+### The gate on the landed t36
+
+- MEASURED: `npm run gate -- --phase 2` on 6546cfec403412ef2f077727b3f299e6ae50f65c (main 36e6bd11 with the
+  gate's rev for t37), Dec 3, 9:57:43 PM to Dec 4, 1:27:37 AM MT, exit 1. 37 lines: 31 PASS, 3 FAIL, 1 NOT BUILT,
+  1 NOT GREEN, 1 NOT DUE. The output was mailed whole (1:30 AM MT).
+- PASS: M1 (npm run build exit 0, 14.0 s; npm test exit 0, 775 files, 11,694 passed, 1 expected fail, 51
+  skipped, 9 todo, 1,302.0 s), M2 (2,310 parts), M3, M4 (7 committed replays), M5 (LA1.1: 60 of 60 rides to an
+  end, 60 of 60 replays equal), M7, M8, M9 (203 tests; FAIL on T34 by the line that holds no count, mended by
+  4cf68c2c and 2351c10b), M10 (1,067 of 1,356 cues fired at least once across 320 rides, 289 not reached, 0
+  outside the list), M11, M12.1 to M12.13, M12.16, M12.17, M13, M15, WALK (182 of 182 screens and windows), LANDS
+  (8 of 8), MARKS (347 pictures), FLOOR (3 pairs).
+- M6 FAIL, 1 fault (2 on T34): phone ordinary 151 of 150 (LA8.7). The others: computer ordinary 202 of 300,
+  computer event 247 of 450, ipad ordinary 219 of 220, ipad event 221 of 300, phone event 191 of 220. All bodies
+  are counted, whoever lays them: the reading before BUILD-41B.
+- LEVELS FAIL: 79 of 80 levels to their own end in every ride, 319 of 320 rides. LA1.6, phoneUpright, seed 0:
+  "the run reached no end in 288000 calls of step() (wave clock 600 s, phase live)", bots/play.ts l.84, fights
+  warned and met 0, 1 and 2, killed 0 and 1. Its other three windows clear at 10:00. LA1.10 and LA5.9 (T34's two)
+  are clear in all four windows. The ride was sent whole to the riders' agent at 1:31 AM MT.
+- JUDGED FAIL: 15 of 70 views set, the Judged list of kit/PROGRESS.md reads none (the lead's).
+- M12.14 NOT BUILT: assets-src/ui-kit/icon/store/app-icon-1024.png is not in main's tree (it comes through the
+  sheets' painter's WORLD rev). M12.15 NOT DUE (Phase 6).
+- PLAY NOT GREEN: the clone's record is T34's (commit 2a04a57a, a site of 3,338 files); the fresh build is
+  3,428 files, 95,428,797 bytes, sha256 6b6e79965aca7cd3e8ff73bb5f4ad8c5beb0fc3351fa3d561379d0388d95eb0c.
+- Beside the gate, MEASURED on the same clone: `node tools/walk.mjs` 10:27:04 to 10:41:34 PM MT, exit 0, 1,068
+  stills, 47 of 47 screens in 4 windows; `node tools/playproof.mjs --lands` 10:41:34 to 10:52:04 PM MT, exit 0,
+  8 of 8 lands. The gate read both records at its end as "on this build".
+- A FAULT OF MINE: the walk rebuilt dist/ at about 10:27 PM MT, while the gate was in M4. tools/browser.mjs
+  builds when dist/ is older than its sources, and the gate's M3 (`npm run data`) had written src/data/*.ts
+  again after M1's build. M4 reads no dist, and the gate's sum of the build (taken after M1) equals the sum of
+  dist/ after the rebuild (WALK and LANDS read "on this build", PLAY prints the same sum), so the two builds
+  were equal byte for byte and no row is touched. From now on the order is build, walk, lands, then the gate,
+  with nothing beside it. The levels' ride took 96 minutes (83 on T34): my scratch tests ran beside its start.
+
+### PLAY reads NOT RUN (the lead's ruling of Dec 3, 10:33 PM MT; for t39 by the lead's mails of 11:02 PM and 1:22 AM)
+
+- The ruling: the proof of play has one maker, the capture agent, by both routes; the gate reads its record by
+  path and by the commit it was made on, reads NOT RUN with the cause quoted when the record is of another
+  main, and rides nothing of its own.
+- tools/gate.mjs `readPlay`: no record, or a record whose site sum is not the fresh build's, reads `NOT RUN`
+  (`PLAY_NOT_RUN`). The line opens `not run on this main: "<cause>"`: the record's path, its site sum and the
+  commit it was made on as the record has it, with whether this tree holds that commit (`held`, asked of git
+  by `holdsCommit`), beside the fresh build's sum. Then the one maker, `--play-record <file>` as the way the
+  record comes, and the maker's command. It no longer says "Run:". A record that cannot be read and a gate
+  with no fresh build stay NOT GREEN: they are the gate's own lack.
+- The last line: `summary2` (tools/lib/gate2.mjs) and `summary` (phases 0 and 1) count a line NOT RUN as red
+  (exit 1) and name it apart, "not run: PLAY", only when there is one.
+- Red first: MEASURED 6 failed of 111 in tests/tools/gate.test.ts and gate2.test.ts before the change.
+- MEASURED on T36's clone (T34's record against the build of 6546cfec): the old reader NOT GREEN, the new one
+  NOT RUN, `not run on this main: "out/work/playproof/phase-2.json is of another build: its dist is 3338
+  files, 93543785 bytes, sha256 79a9f51a... (made on commit 2a04a57aea9a8515181a14e531e8d099bf6ff921, which
+  this tree holds); the sum of dist/ ... of the fresh build: 3428 files, 95428797 bytes, sha256 6b6e7996..."`.
+- PICKS (tools/gate.mjs readPlay): the state's word and where it stands in the last line; a record that cannot
+  be read stays NOT GREEN; the commit is said as the record has it, with `held` beside it.
+
+### The walk's list (tools/walk-not-owed.tsv)
+
+- The two rows of remap_keys on the phones are gone: their layouts are in src/ui/layouts/remap_keys/ and the
+  gate named both rows "past and excusing nothing". The list holds 6 rows, all `always` (app_icon and
+  kit_swatch on the three device windows). The test of the committed list names the six.
+
+### M6 prints both counts and judges the director's (the manager's BUILD-41B, 2 (b); the lead's mail of 1:12 AM MT)
+
+- tools/lib/gate2.mjs `capsSeen` takes `laid` and `laidLevel` from a row of the riders' `caps` that has them;
+  `readM6` prints, a row and a kind, "the director's N of CAP (level); all bodies M (level)" and judges the
+  director's count alone: over the cap is FAIL, all bodies over the cap fail nothing ("the verdict by the
+  letter is dropped"). A `laid` that is no whole number, or over the `highest` of its own record, is a fault.
+- While no record carries `laid` the line reads NOT BUILT, owed by the riders (H2), with all bodies printed
+  beside the caps and nothing judged. Once one record carries it, a row and kind without it is red.
+- Red first: MEASURED 4 failed of the 7 tests of M6 before the change.
+- MEASURED on T36's record (out/work/bots/levels.json): NOT BUILT, "computer ordinary: the director's not in
+  the record; all bodies 202 (LA8.7), the cap 300 | ... | phone ordinary: ... all bodies 151 (LA8.7), the cap
+  150 | ...".
+- PICK (tools/lib/gate2.mjs readM6): the field's name, `caps[].laid` with `laidLevel`. The lead ruled YES at
+  1:32 AM MT; the riders' agent takes the names (1:35 AM MT) and writes them in its rev for t39.
+- PICK (tools/lib/gate2.mjs capsSeen; the riders' mail of 1:45 AM MT): the record of main 43ae4af6 already
+  holds the same count as `caps[].director` with `directorLevel` (STATED by the riders, read at
+  bots/levels-ride.ts l.501 to l.518). The reader takes `director` where a row has no `laid`, so the row is
+  judged on the record of today and on the riders' next one. It goes when their rev has landed.
+
 ## PLAY ROUTES, M9 CONDITION and M12.14 ICON (Dec 3, 2026, 9:37 to 9:42 PM MT; the lead's mail of 9:17 PM MT)
 
 - PLAY ROUTES (3a34968c; the lead's order (2)). The gate's PLAY row passed on T34's main on a record of one
