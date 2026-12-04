@@ -2,6 +2,23 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE SCREENS' REV H HELD; A WORD OF MANY LINES, WHY ITS LATER LINES STAND 1 TO 3 PX LOW (Dec 3, 2026, 9:42 PM MT)
+
+Tip f6db367ae = bf8ef0233 + a merge of origin/agent/screens 69ef419da (rev H, code 3c67e654); no conflict;
+`src/ui/paint.ts` not touched by it. Not yet over the landed t36 (origin/main 495c7a3d3 does not hold rev E).
+- QUICK LIST on f6db367ae (9:36 to 9:39 PM MT): 155 files, 1,753 passed, 2 skipped, exit 0; tsc clean; build 0
+  (3,428 files, 95,390,939 bytes); hostcheck PASS.
+- THE NEWEST KIT'S REGISTER (the lead's rule of 5:52 PM MT): tests/ui on a never-pushed scratch of bf8ef0233
+  with `public/assets/ui/kit` of origin/agent/world-sheets 93439e360 laid over (9:34 to 9:36 PM MT): 103 files,
+  1,170 passed, 2 skipped, exit 0.
+- THE BESTIARY'S LORE, +2 on the two phones (the section below, LEFT): looked into, MEASURED on the upright
+  phone's still against the proof, line by line: line 1 on the proof's rows (2053 to 2075), lines 2 to 5 lower by
+  1, 2, 2 and 3 px. CAUSE: the browser puts EVERY line's baseline on a whole point (a 16 pt word's lines of
+  19.2 pt fall 19, 19, 19, 19 points apart there, 57 px each), the canvas draws all lines of a word at one pitch
+  (57.6 px) from the first. One pitch cannot give those steps (they differ by a whole point, 3 px on a phone).
+  NOT CURED: the cure is a canvas a line (each told line put on its own whole point), more canvases for a word
+  of many lines, cost on a phone UNKNOWN. Not built; my pick is to leave it until someone sees it on a phone.
+
 ## THE TWO LISTS OF THE LINE RULE READ FROM THE DATA (Dec 3, 2026, 9:34 PM MT)
 
 Code bf8ef0233 (red 70bf3e7a2 beneath it: 1 failed of 9, "expected true to be false"). The carried open of
