@@ -36,10 +36,10 @@ export interface Frame {
    * The way-out check of one mark (lead ruling LR29; ENEMIES-bosses.md l.144), run at the moment the mark
    * locks: true when the rider can reach, in the tell less boss_reach_margin_s, a place where a clear disk
    * fits off the mark and off every solid the frame counts. The mark is the list of the shapes that lock
-   * together and are checked as one: a circle, a capsule (a lane), a sector (a cone), or several of them
+   * together and are checked as one: a circle, a capsule or a box (a lane), a sector (a cone), or several of them
    * (the two sides of the Muster Line's aisle, the knives of one flick).
    */
-  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: Shape[]): boolean;
+  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[]): boolean;
   /** The damage of a class on this level before armour (Hazard.raw). */
   raw(state: State, ctx: Ctx, cls: DamageClass): number;
   /**
@@ -369,12 +369,12 @@ export function toRingWall(ring: Ring, from: Vec, aim: number): number {
 }
 
 /**
- * A hazard's shape as a mark of a role: a role lays circles, rings, sectors and capsules, and the frame's
- * way-out check reads those (Frame.wayOut). A box (contract 3, H1: AnyShape, a weapon's shape) is none of a
- * role's and answers null. Asked where a role reads back the shape of a hazard it laid.
+ * A hazard's shape as a mark of a role, as it was laid: a circle, a ring, a sector, a capsule, or a box (a
+ * lane's rectangle: contract 3, H1, AnyShape; BUILD-36, the box readers). The frame's way-out check reads
+ * every one of them (Frame.wayOut). Asked where a role reads back the shape of a hazard it laid.
  */
-export function ownShape(shape: AnyShape): Shape | null {
-  return shape.kind === 'box' ? null : shape;
+export function ownShape(shape: AnyShape): AnyShape {
+  return shape;
 }
 
 /**
