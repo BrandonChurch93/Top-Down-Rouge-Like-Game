@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 31: the screens' rev B out of t35 and in t36 inside D2; SIGNS A SENDERS and LORD 23 read (Dec 3, 2026, 6:29 PM MT, read from the clock)
+
+OWED rev 31 is `3e80d1e8` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:29 PM MT; MEASURED by `git ls-remote`: 3e80d1e89dd726abd1173e41b58747bf8684ea6f). Main is still fc03d98d (MEASURED by a fetch at 6:29 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 555 open rows of 825 ids; 8 new (O818 to O825), 0 closed, 2 moves of a wait, 22 open rows changed. By wait: nothing 220, the lead 165, another owner 111, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 30 held 547 open: nothing 221, the lead 158, another owner 109.
+- Read for it: the lead's mail of 6:22 PM MT, the added lines of 3 reports beside my own between the fetches of 6:12 and 6:22 PM MT (E's, L1's, G3's), the subjects of the heads that moved.
+- The screens' rev B 0d2ba88c (the lead, 6:22 PM MT, STATED): out of t35 by the lead's hand at 5:34 PM MT, on a red of `tests/ui/own-words.test.ts`; it rides t36 inside the screens' rev D2 3b2b07e3 (0d2ba88c is an ancestor of 3b2b07e3: MEASURED by ancestry). Rows O384, O717, O732, O753, O766, O769, O795, O800 and the tables of section 2.2 say so.
+- Listed for t36 since rev 30 (the lead, STATED): the screens' rev D2 3b2b07e3; the contract's 2a4a7f3e in e16c82c2's place (its sector form 90b093df only with a whole run's counts by 7:00 PM MT: O807); SIGNS A SENDERS 8148904e (O704).
+- SIGNS A SENDERS (E's report of 6:17 PM MT): O704 built and moved to the lead. New: O818 DATA (B145 and B643 are keyed at another moment than the plan's; \"for the data agent through the lead\"); O819 no owner named (three tells are said and no line of the data keys them); O820 E (two sounds one tick late, the Roc's takeoff 36 ticks after its boom; waits on J2's seams, built by the subject of `agent/boss-2` 1e751f2a); O821 E (seven of its sixteen moments stay in the sound's owed list; why the rides do not reach them is UNKNOWN).
+- LORD 23 (L1's report of 6:14 PM MT): O782 built and moved to the lead; O773, O774 read. New: O822 L2 (the lanes of lands 5 to 8 carry no mark; after t36's landing); O823 L1 (a moving front hurts in the four short corners of the told capsule and the way out does not know it; the lead's to rule); O824 L1 (a lord held at the wall plays a run of float dust; nothing); O825 F (a lord's live bolt line is ground and a shot in the scene's lists; after t36's landing).
+- Whole runs STATED by their owners, on trees that hold main fc03d98d: SIGNS A SENDERS fd975b6e, 707 files, 10,886 passed, 0 failed, 47 skipped; LORD 23 13c6c830, 714 files, 10,899 passed, 0 failed, 46 skipped.
+- By subject alone: `agent/rider-field` 0b8016d3 and 18479ae3 (B WALLS CLIP: O737, O807); `agent/integration` 90b093df (the sector's clip: O807); `agent/riders-t35` 727fad83 (the three stored rides on t35's tip: O808); `agent/capture-t35` c293954e (JUDGED T35: O97).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (80 pieces of the rows and 6 of the generator's words, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:22 PM MT; the lead: with the PROGRESS commit after t35 lands, about 7:30 PM). Laid on no row: E's table of the twenty places a cue is said and its PICKS 1, 2, 3 and 6; L1's three PICKS and its tables of red controls. J2's seams for SIGNS A are read by their subjects alone, on E's row.
+
 ## OWED rev 30: five revs listed for t36; the stall rule and the walls' clip ruled; `trial/t35` read by ancestry (Dec 3, 2026, 6:21 PM MT, read from the clock)
 
 OWED rev 30 is `419abf5f` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:21 PM MT; MEASURED by `git ls-remote`: 419abf5f9a05b9b40d0005a6399d02e06b810cc9). It holds rev 29 (1e07d3f1, pushed 6:11 PM MT, not mailed). Main is still fc03d98d (MEASURED by a fetch at 6:21 PM MT); `trial/t35` is on origin at 5cf870e5 at the fetch of 6:12 PM MT, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
