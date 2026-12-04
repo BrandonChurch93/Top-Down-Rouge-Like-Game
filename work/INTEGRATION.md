@@ -1187,3 +1187,29 @@ MEASURED:
 PICK, one, marked in `modules.ts` over `landRuleAim` (ENEMIES-behaviours.md l.159 names no moment; the ruling names "start and strike"): the four moments are those a regular's own card has with a land rule.
 
 NOT MEASURED: a whole run on the union with the trial's later head `19c2c122` (named at 2:56 PM MT, after this run began); the stored rides on this tree. No module fills or calls the four yet: no ride can move by this rev.
+
+## For the round after t41, ONE sha in the place of R89's: the letters' sentences over the trial's head (`agent/contract-letters`; Dec 4, 2026, 4:03 PM MT)
+
+The lead's order in the landing mail of 2:39 PM MT and its base of 2:56 PM MT. The branch is R89's hand-in `9abbb8cf`, then a merge of the trial's head `19c2c122` (`1c2702d9`, no conflict; it holds main `a5415529`), then one commit of comments (`f52fa1bd`). Over `19c2c122` it moves six paths: `src/sim/contract/modules.ts`, `types.ts`, `events.ts`, the README, `tests/sim/contract/land-rule-seam.test.ts`, this file. `src/data/MANIFEST.json` does not move: it is `19c2c122`'s own.
+
+| What | Where | The letter |
+|---|---|---|
+| R89, the four optional calls of `EnemiesModule` (the section above) | `modules.ts` | the lead's ruling of 4:50 AM MT; ENEMIES-behaviours.md l.159 |
+| A tick of a status is no blow: E12's "a tick of it deals nothing" overturned | comments of `SharedStatus` (`types.ts`), `EnemiesModule.damage`, `BossModule.damage` (`modules.ts`), `enemyHit` (`events.ts`) | BUILD-55 point 5 (`work/manager/BUILD-55.md` l.39 to l.43); BUILD-57 points 3 and 4 (l.20 to l.28) |
+| H13's sentence: the module that owns the struck body sends `enemyHit` by whichever door the hit came in | `events.ts` | the lead's yes of 10:30 AM MT; `tests/sim/enemies/hurt-hit.test.ts` |
+| The plan lines in three docs | R97 `promisedBirths` (BUILD-53 l.60, l.58), R110 `regenHeld` (BUILD-57 l.16), R111 `endDots` (BUILD-57 l.35) | |
+| R117 (a status's tick on a boss's own body) | NO NEW WORD: `EnemyHit.kind` 'status' is the whole of it. One sentence ended and rewritten: by a tick, and by a tick alone, `boss.damage` may be asked for an untargetable body of its own | the lead's mail of 2:39 PM MT |
+
+Comments only in `f52fa1bd`: every changed line of the three `.ts` files is a comment's (read from `git diff -U0`); no test is added, for no clause of code moved.
+
+MEASURED on `f52fa1bd` (the code of this hand-in; it holds `19c2c122`, so the tree is the union):
+- `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`, `tests/tools/picks.test.ts`: 50 files, 462 passed, 0 failed.
+- The whole run, ALONE, niced, 3:27:52 to 4:02:20 PM MT: `npm test` exit 0; 1,048 files: 1,048 passed; 16,671 tests: 16,572 passed, 0 failed, 6 expected fail, 78 skipped, 15 todo (2,059.49 s). Beside it: one clock read and one mail.
+- `npm run build`, 4:02:27 to 4:02:41 PM MT: exit 0; 3,655 files, 115,455,734 bytes; paths not relative in `index.html` 0; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's).
+- The three red files of R89's run on `aff077ff` (the packs) are green here, as the sheets' `7f227947` is in this base.
+
+No PICK made in this rev. R89's one stands (over `landRuleAim`).
+
+STATED, not measured: that R117 is built as the enemies handing a tick on to `boss.damage` (the lead's words "the enemies' one clause, the boss's guard"); the comment says the enemies turn such a tick away until it stands, which is what `src/sim/enemies/index.ts` does on this tree (read, l.2277).
+
+NOT MEASURED: the nine stored rides by `tools/replay.mjs` on this tree. NOT DONE, the rev after: `markOver?` on `WorldSink` (the lead's 3:33 PM MT); the reader of a frame's `top` and `lies` (the lead's 3:53 PM MT; the form is the scene's and the floors' builder's); BUILD-58 is not on this tree.
