@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2, hypot } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, HazardShape, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -207,7 +207,7 @@ export interface LordCard {
    * validated route during the harmless pivot"): true when the rider has it. `tellS`: the seconds of the tell
    * now; `held`: the marks a card before left live. The card answers by the same check (wayOut, ridesOn).
    */
-  orElse?(c: CardCtx, tellS: number, held: AnyShape[]): boolean;
+  orElse?(c: CardCtx, tellS: number, held: HazardShape[]): boolean;
   /** The strike ended (its hazards are spent by the frame). */
   after?(c: CardCtx): void;
   /** The recovery ended. */
@@ -897,7 +897,7 @@ export function blocks(c: CardCtx): readonly Solid[] {
 }
 
 /** Room to answer (l.30) for the marks of a card: see the note above `blocks`. What it found is kept in own.way. */
-export function wayOut(c: CardCtx, shapes: AnyShape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
+export function wayOut(c: CardCtx, shapes: HazardShape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
   const way = wayOutOf(c, shapes, tellS, refuge, places);
   c.own.way = way;
   return way !== null;
@@ -915,7 +915,7 @@ export type LordWay = {
  * The measure of the way-out check for a knight at `rider` with so many ticks and so much floor to ride:
  * how far a place that counts may lie, which places count against the marks, and which he reaches.
  */
-function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes: AnyShape[], refuge: ((p: Vec) => boolean) | undefined): { reach: number; counts: (p: Vec) => boolean; reached: (p: Vec) => boolean } {
+function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes: HazardShape[], refuge: ((p: Vec) => boolean) | undefined): { reach: number; counts: (p: Vec) => boolean; reached: (p: Vec) => boolean } {
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
   const fromDamage = c.kit.safeGapL / 2;
@@ -947,13 +947,13 @@ function rideOf(c: CardCtx, rider: Vec, rideTicks: number, ride: number, shapes:
  * is the distance between the two middles, so that is what he must be able to ride: the half disk the first
  * ride is given (rideOf, `reach`) is not given a second time.
  */
-export function ridesOn(c: CardCtx, from: Vec, to: Vec, shapes: AnyShape[], seconds: number): boolean {
+export function ridesOn(c: CardCtx, from: Vec, to: Vec, shapes: HazardShape[], seconds: number): boolean {
   const s = Math.max(0, seconds);
   const { counts, reached } = rideOf(c, from, c.ctx.ticks(s), s * c.kit.rideLs, shapes, undefined);
   return dist(to, from) <= s * c.kit.rideLs + EDGE && counts(to) && reached(to);
 }
 
-function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
+function wayOutOf(c: CardCtx, shapes: HazardShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
   const { state, ctx, body } = c;
   const riderR = ctx.data.number('rider_body_radius_L');
   const stride = c.kit.rideLs / ctx.data.stepHz;

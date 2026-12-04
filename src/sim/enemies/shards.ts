@@ -5,7 +5,7 @@
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, the
 // three rays, their flight.
 import { firstHit, solidsOf } from '../contract/index';
-import type { Barrier, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
+import type { AnyShape, Barrier, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, radians } from './bodies';
@@ -78,7 +78,7 @@ function openTo(solids: readonly Solid[], at: Vec, dir: Vec, reach: number): num
 const plain = (v: number): number => v + 0;
 
 /** The stretch from `a` L to `b` L of the line from `at` along the unit `dir`, as the capsule a hazard carries. */
-function stretch(at: Vec, dir: Vec, a: number, b: number, r: number): Hazard['shape'] {
+function stretch(at: Vec, dir: Vec, a: number, b: number, r: number): AnyShape {
   return { kind: 'capsule', x0: plain(at.x + dir.x * a), y0: plain(at.y + dir.y * a), x1: plain(at.x + dir.x * b), y1: plain(at.y + dir.y * b), r };
 }
 
