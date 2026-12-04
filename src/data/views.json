@@ -11773,6 +11773,24 @@
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
   },
+  "roleCaps": {
+    "capstoneBlockRoles": 4,
+    "capstoneLevels": {
+      "from": 8,
+      "to": 10
+    },
+    "eventKinds": [
+      "event-only flock",
+      "fleeing loot target"
+    ],
+    "eventRolePlaces": 1,
+    "lessonRegularRoles": 2,
+    "ordinaryBlockRoles": 3,
+    "words": {
+      "caps": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10.",
+      "event": "An event-only flock or fleeing loot target takes one role place while active."
+    }
+  },
   "rosterChildren": {
     "bodies": {
       "Bramble Pod": {

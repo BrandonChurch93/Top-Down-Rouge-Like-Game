@@ -15871,6 +15871,77 @@
       }
     }
   },
+  "roleCaps": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the numbers of two sentences of the plan, each standing once in the file: a number word at <w>, figures at <n>; the names are the rows' of the where table",
+    "line": 649,
+    "names": {
+      "capstoneBlockRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 3 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "four",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "capstoneLevels.from": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the figures at place 4 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "8",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "capstoneLevels.to": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the figures at place 5 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "10",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "eventKinds": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the kinds of the where table, each standing in the sentence, in its order",
+        "line": 649,
+        "words": "An event-only flock or fleeing loot target takes one role place while active."
+      },
+      "eventRolePlaces": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 1 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives this number no name in code marks; the name is the one agreed with the enemies agent. The number is the plan's.",
+        "raw": "one",
+        "words": "An event-only flock or fleeing loot target takes one role place while active."
+      },
+      "lessonRegularRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 1 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "two",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "ordinaryBlockRoles": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the number word at place 2 of the sentence",
+        "line": 649,
+        "nameIsAPick": "PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.",
+        "raw": "three",
+        "words": "Keep at most two regular roles in an isolated lesson, and under ordinary role mix three roles in an ordinary block, four only in late capstone blocks on levels 8 to 10."
+      },
+      "words": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the two sentences as the plan writes them",
+        "line": 649,
+        "lines": {
+          "caps": 649,
+          "event": 649
+        }
+      }
+    },
+    "where": "pipeline/role-caps.where.tsv"
+  },
   "rosterChildren": {
     "bodies": {
       "Bramble Pod": {

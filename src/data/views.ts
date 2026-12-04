@@ -543,6 +543,8 @@ export interface Unlock { table: string; words: string; kind: string; land: stri
 export interface PickValue { value: string; source: string }
 /** A boss's signature as its land's table of bosses names it: the land's code, the boss's role and shown name (a mark in capitals the plan sets after the name, or null), the signature's name and the words after it. */
 export interface BossSignature { land: string; role: string; shown: string; mark: string | null; name: string; words: string }
+/** How many roles a block of a level may hold, as the plan's rule of escalation says it: the numbers of its two sentences, the levels of the capstone blocks, the kinds that take a place while active, and the sentences themselves. */
+export interface RoleCaps { lessonRegularRoles: number; ordinaryBlockRoles: number; capstoneBlockRoles: number; capstoneLevels: { from: number; to: number }; eventRolePlaces: number; eventKinds: string[]; words: { caps: string; event: string } }
 /** One pair of a boss card's cell "Overrides": the boss's id of the Bestiary, its land and shown name, the row's attack, the code of its kit card, the plan's own name and the card's value (a number where it reads as one, else the cell's words); isSetting says the settings hold the name, inPlaceOfSetting that they hold it with another value (the card's stands for this boss alone). */
 export interface CardOverride { body: string; land: string; shown: string; attack: string; kitCard: string; name: string; value: { raw: string; kind: 'number'; value: number; unitInValue?: string } | { raw: string; kind: 'word'; value: string }; isSetting: boolean; inPlaceOfSetting: boolean }
 /** The charge a single purchase gives: the setting's name and its number. */
@@ -755,6 +757,7 @@ export interface Views {
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
   picks: { order: string[]; values: Record<string, PickValue> };
   bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
+  roleCaps: RoleCaps;
   cardOverrides: { cell: string; noneWord: string; order: string[]; pairs: Record<string, CardOverride>; byBody: Record<string, string[]> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -890,6 +893,10 @@ export function bossSignature(id: string): BossSignature {
 /** What a boss card sets for a name of its kit card, by the boss's id of the Bestiary, the kit card's code and the plan's name (enemy_la8_arbiter_of_rays, M1, marksman.fan.angle_deg), or null where the card's cell "Overrides" holds no such pair. */
 export function cardOverride(body: string, kitCard: string, name: string): CardOverride | null {
   return (views.cardOverrides.pairs as Record<string, CardOverride | undefined>)[body + '|' + kitCard + '|' + name] ?? null;
+}
+/** How many roles a block of a level may hold (two regular roles in an isolated lesson, three in an ordinary block, four in late capstone blocks of the levels it names; a place for an event's kind while active), each number read from the plan's sentence. Which starts are late capstone blocks the plan does not say, and the view does not either. */
+export function roleCaps(): RoleCaps {
+  return views.roleCaps;
 }
 /** The word of a value no line of the plan gives, laid by an order, by its name (elite_boar_raider_weapon_hand). Throws for a name the picks do not hold. */
 export function pickWord(name: string): string {
