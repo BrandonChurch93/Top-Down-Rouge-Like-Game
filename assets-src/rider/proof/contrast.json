@@ -1341,63 +1341,81 @@
      "worstKey": "gallop-5",
      "after": 2.7,
      "before": 3.3,
-     "passes": false
+     "passes": false,
+     "band": 2.7,
+     "bare": 3.3
     },
     {
      "patch": "grass 2",
      "worstKey": "gallop-5",
      "after": 2.89,
      "before": 3.42,
-     "passes": false
+     "passes": false,
+     "band": 2.89,
+     "bare": 3.42
     },
     {
      "patch": "grass 3",
      "worstKey": "halt-1",
      "after": 2.95,
      "before": 3.42,
-     "passes": false
+     "passes": false,
+     "band": 2.95,
+     "bare": 3.42
     },
     {
      "patch": "wear a",
      "worstKey": "gallop-5",
      "after": 3.2,
      "before": 3.84,
-     "passes": true
+     "passes": true,
+     "band": 3.2,
+     "bare": 3.84
     },
     {
      "patch": "wear c",
      "worstKey": "gallop-5",
      "after": 2.84,
      "before": 3.44,
-     "passes": false
+     "passes": false,
+     "band": 2.84,
+     "bare": 3.44
     },
     {
      "patch": "wear e",
      "worstKey": "gallop-5",
      "after": 3.0,
      "before": 3.52,
-     "passes": true
+     "passes": true,
+     "band": 3.0,
+     "bare": 3.52
     },
     {
      "patch": "paving a",
      "worstKey": "gallop-5",
      "after": 3.0,
      "before": 3.37,
-     "passes": true
+     "passes": true,
+     "band": 3.0,
+     "bare": 3.37
     },
     {
      "patch": "paving d",
      "worstKey": "gallop-5",
      "after": 2.77,
      "before": 3.37,
-     "passes": false
+     "passes": false,
+     "band": 2.77,
+     "bare": 3.37
     },
     {
      "patch": "paving f",
      "worstKey": "gallop-5",
      "after": 2.8,
      "before": 3.37,
-     "passes": false
+     "passes": false,
+     "band": 2.8,
+     "bare": 3.37
     }
    ]
   },
@@ -1409,63 +1427,81 @@
      "worstKey": "gallop-5",
      "after": 2.73,
      "before": 3.43,
-     "passes": false
+     "passes": false,
+     "band": 2.73,
+     "bare": 3.43
     },
     {
      "patch": "grass 2",
      "worstKey": "gallop-6",
      "after": 2.94,
      "before": 3.23,
-     "passes": false
+     "passes": false,
+     "band": 2.94,
+     "bare": 3.23
     },
     {
      "patch": "grass 3",
      "worstKey": "gallop-4",
      "after": 3.08,
      "before": 3.45,
-     "passes": true
+     "passes": true,
+     "band": 3.08,
+     "bare": 3.45
     },
     {
      "patch": "wear a",
      "worstKey": "halt-2",
      "after": 3.57,
      "before": 4.03,
-     "passes": true
+     "passes": true,
+     "band": 3.57,
+     "bare": 4.03
     },
     {
      "patch": "wear c",
      "worstKey": "halt-1",
      "after": 3.05,
      "before": 3.46,
-     "passes": true
+     "passes": true,
+     "band": 3.05,
+     "bare": 3.46
     },
     {
      "patch": "wear e",
      "worstKey": "halt-1",
      "after": 3.27,
      "before": 3.5,
-     "passes": true
+     "passes": true,
+     "band": 3.27,
+     "bare": 3.5
     },
     {
      "patch": "paving a",
      "worstKey": "gallop-5",
      "after": 3.19,
      "before": 3.38,
-     "passes": true
+     "passes": true,
+     "band": 3.19,
+     "bare": 3.38
     },
     {
      "patch": "paving d",
      "worstKey": "halt-2",
      "after": 2.98,
      "before": 3.39,
-     "passes": false
+     "passes": false,
+     "band": 2.98,
+     "bare": 3.39
     },
     {
      "patch": "paving f",
      "worstKey": "halt-2",
      "after": 2.98,
      "before": 3.39,
-     "passes": false
+     "passes": false,
+     "band": 2.98,
+     "bare": 3.39
     }
    ]
   },
@@ -1477,63 +1513,81 @@
      "worstKey": "gallop-5",
      "after": 2.73,
      "before": 3.43,
-     "passes": false
+     "passes": false,
+     "band": 2.73,
+     "bare": 3.43
     },
     {
      "patch": "grass 2",
      "worstKey": "gallop-6",
      "after": 2.94,
      "before": 3.23,
-     "passes": false
+     "passes": false,
+     "band": 2.94,
+     "bare": 3.23
     },
     {
      "patch": "grass 3",
      "worstKey": "gallop-4",
      "after": 3.08,
      "before": 3.45,
-     "passes": true
+     "passes": true,
+     "band": 3.08,
+     "bare": 3.45
     },
     {
      "patch": "wear a",
      "worstKey": "halt-2",
      "after": 3.57,
      "before": 4.03,
-     "passes": true
+     "passes": true,
+     "band": 3.57,
+     "bare": 4.03
     },
     {
      "patch": "wear c",
      "worstKey": "halt-1",
      "after": 3.05,
      "before": 3.46,
-     "passes": true
+     "passes": true,
+     "band": 3.05,
+     "bare": 3.46
     },
     {
      "patch": "wear e",
      "worstKey": "halt-1",
      "after": 3.27,
      "before": 3.5,
-     "passes": true
+     "passes": true,
+     "band": 3.27,
+     "bare": 3.5
     },
     {
      "patch": "paving a",
      "worstKey": "gallop-5",
      "after": 3.19,
      "before": 3.38,
-     "passes": true
+     "passes": true,
+     "band": 3.19,
+     "bare": 3.38
     },
     {
      "patch": "paving d",
      "worstKey": "halt-2",
      "after": 2.98,
      "before": 3.39,
-     "passes": false
+     "passes": false,
+     "band": 2.98,
+     "bare": 3.39
     },
     {
      "patch": "paving f",
      "worstKey": "halt-2",
      "after": 2.98,
      "before": 3.39,
-     "passes": false
+     "passes": false,
+     "band": 2.98,
+     "bare": 3.39
     }
    ]
   },
@@ -1545,66 +1599,89 @@
      "worstKey": "gallop-5",
      "after": 3.24,
      "before": 3.03,
-     "passes": true
+     "passes": true,
+     "band": 3.24,
+     "bare": 3.03
     },
     {
      "patch": "grass 2",
      "worstKey": "gallop-5",
      "after": 3.06,
      "before": 3.04,
-     "passes": true
+     "passes": true,
+     "band": 3.06,
+     "bare": 3.04
     },
     {
      "patch": "grass 3",
      "worstKey": "halt-2",
      "after": 3.2,
      "before": 3.11,
-     "passes": true
+     "passes": true,
+     "band": 3.2,
+     "bare": 3.11
     },
     {
      "patch": "wear a",
      "worstKey": "gallop-5",
      "after": 3.73,
      "before": 3.51,
-     "passes": true
+     "passes": true,
+     "band": 3.73,
+     "bare": 3.51
     },
     {
      "patch": "wear c",
      "worstKey": "gallop-5",
      "after": 3.26,
      "before": 3.21,
-     "passes": true
+     "passes": true,
+     "band": 3.26,
+     "bare": 3.21
     },
     {
      "patch": "wear e",
      "worstKey": "halt-1",
      "after": 3.37,
      "before": 3.25,
-     "passes": true
+     "passes": true,
+     "band": 3.37,
+     "bare": 3.25
     },
     {
      "patch": "paving a",
      "worstKey": "gallop-2",
      "after": 3.37,
      "before": 3.08,
-     "passes": true
+     "passes": true,
+     "band": 3.37,
+     "bare": 3.08
     },
     {
      "patch": "paving d",
      "worstKey": "halt-2",
      "after": 3.16,
      "before": 3.08,
-     "passes": true
+     "passes": true,
+     "band": 3.16,
+     "bare": 3.08
     },
     {
      "patch": "paving f",
      "worstKey": "halt-1",
      "after": 3.1,
      "before": 3.08,
-     "passes": true
+     "passes": true,
+     "band": 3.1,
+     "bare": 3.08
     }
    ]
   }
+ },
+ "windowsFloor": {
+  "land": "la1",
+  "value": 2.5,
+  "by": "The lead's ruling of Dec 4, 2026, 3:56 PM MT, point 3: `A marked floor at the windows on land 1: no patch's band under 2.5 (your least is 2.70, the iPad). A patch under it stops the bake and comes to me. A working pick for land 1 alone; the darker lands are judged when their floors stand, and a pale line by land is the named way out, not built.` The lead's working pick, not the plan's: the plan's line (game-plan/BALANCE-feel.md, `Pass number`) is held at the plan's height."
  },
  "summary": {
   "atThePlansHeight": {
