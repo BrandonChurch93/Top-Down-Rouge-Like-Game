@@ -918,6 +918,12 @@ function sightLines(shape: SolidShape, from: Vec, radius: number): Edge[] {
 
 /** The id the boss's own body stands under in the way-out check's list of solids: no prop's (a prop's is 0 or more). */
 const BODY_AS_SOLID = -1;
+/**
+ * The id of a solid that is to be raised, in the list the way-out check reads (role.ts, Frame.wayOut, its last
+ * word): no solid of the state has it, and neither its id nor its class is read by the check.
+ */
+const RAISED_AS_SOLID = -2;
+const NONE_RAISED: readonly SolidShape[] = Object.freeze([]);
 
 /**
  * What a card gives the way-out check of its mark, for the distance a clear disk's centre keeps from damage:
@@ -973,8 +979,8 @@ interface Kept {
  * it that the check may count, and the check fails (rule 4). The lords' finding of Dec 3, 2026, 2:41 AM MT:
  * the check run from a place over the body counted him clear in one step in the open.
  */
-function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
-  const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark);
+function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[] = NONE_RAISED): boolean {
+  const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark, raised);
   bossOwn(fight).way = way;
   return way !== null;
 }
@@ -991,7 +997,7 @@ export type WayOut = {
 interface ShoveWay { x: number; y: number; at: Vec; far: number }
 type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
 
-function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept): WayOut | null {
+function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[] = NONE_RAISED): WayOut | null {
   const boss = enemyById(state, fight.enemyId);
   const body = ctx.data.number('rider_body_radius_L');
   let rider = knight;
@@ -1018,9 +1024,17 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
   for (const edge of edges) places.push(...nearestOnEdge(edge, rider), ...edgesCross(edge, floor));
   // The props of the state's list and the boss's own body, a round solid of its own radius (its class is not read).
-  const solids: readonly Solid[] = boss && !boss.gone
+  const standing: readonly Solid[] = boss && !boss.gone
     ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }]
     : solidsOf(state);
+  // PICK (ENEMIES-bosses.md l.144 "by a path clear of the ring wall, map walls, solid blocks and every mark
+  // live then" names the solids that stand and none that is yet to stand): a solid a signature raises with
+  // this mark (role.ts, Frame.wayOut, `raised`) is counted from the lock on as one that stands: no place on
+  // it, no path across it. It never counts him clear sooner than the game does. To undo: drop the word.
+  // With none the list is the one above, untouched.
+  const solids: readonly Solid[] = raised.length === 0
+    ? standing
+    : [...standing, ...raised.map((shape): Solid => ({ id: RAISED_AS_SOLID, class: 'small', shape }))];
   // What the solids add to the edge of the ground that counts: each solid grown by the disk's half, and
   // the lines of sight past it. The nearest place may stand on one, or where one meets any other edge.
   const added: Edge[] = [];
@@ -3022,7 +3036,9 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
  * way out of the body for a knight who lies over it, and what it found stands in the bag (BossOwn.way).
  */
 export const FRAME: Frame = {
-  wayOut: (state, ctx, fight, rider, tellS, marks) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks)),
+  // The last word (`raised`, the solids a signature raises with the mark: counted as standing) is taken here
+  // before role.ts names it in `Frame` (J2's line; the ruling of Dec 3, 2026, 10:28 PM MT).
+  wayOut: (state, ctx, fight, rider, tellS, marks, raised?: readonly SolidShape[]) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks), raised),
   raw: (state, ctx, cls) => rawOf(state, ctx, cls),
   helper: (state, ctx, fight, behaviour, mark) => helperOn(state, ctx, fight, behaviour, mark),
 };
