@@ -25,8 +25,6 @@
       "B052 bossBeat enemy_la1_skull_banner_warchief|B052"
     ],
     "LA2 Briar Huntmistress": [
-      "B086 attackBeat enemy_la2_briar_huntmistress|Thorn Stakes|tell",
-      "B087 bossBeat enemy_la2_briar_huntmistress|B087",
       "B428 bossBeat enemy_la2_briar_huntmistress|B428"
     ],
     "LA2 Giant Briar Thrall": [
@@ -49,10 +47,8 @@
     ],
     "LA3 Marsh-Gas Ferryman": [
       "B132 bossBeat enemy_la3_marsh_gas_ferryman|B132",
-      "B134 attackBeat enemy_la3_marsh_gas_ferryman|False Moorings|tell",
       "B136 bossBeat enemy_la3_marsh_gas_ferryman|B136",
-      "B437 bossBeat enemy_la3_marsh_gas_ferryman|B437",
-      "B556 bossBeat enemy_la3_marsh_gas_ferryman|B556"
+      "B437 bossBeat enemy_la3_marsh_gas_ferryman|B437"
     ],
     "LA3 Giant Marsh Leech": [
       "B158 bossBeat enemy_la3_giant_marsh_leech|B158"
