@@ -188,7 +188,9 @@ describe('a regular\'s strike paints no ground mark: mark kind none on its own b
     expect(seen.length).toBeGreaterThan(0);
     for (const s of seen) {
       expect(s.phase).toBe('tell');
-      expect(s.mark).toBeUndefined();
+      // The lane's mark is its card's rectangle (BUILD-36), of the lanes' family, never the kind none.
+      expect(s.mark?.kind).toBe('lane');
+      expect(s.mark?.shape.kind).toBe('box');
     }
   });
 });
