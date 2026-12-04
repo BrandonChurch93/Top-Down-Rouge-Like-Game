@@ -74,9 +74,15 @@ base	assets/ui/kit/badge.gold.png	652	72	187776	0
 menus	assets/ui/kit/badge.iron.png	583	72	167904	37818
 base	assets/ui/kit/banner.danger.png	715	153	437580	0
 base	assets/ui/kit/banner.save.png	1337	285	1524180	0
+base	assets/ui/kit/bar.boss.dread.floor.png	1909	38	290168	0
+base	assets/ui/kit/bar.boss.dread.png	1875	152	1140000	0
+base	assets/ui/kit/bar.boss.dread.well.png	1875	152	1140000	0
 base	assets/ui/kit/bar.boss.notch.webp	192	1054	809472	0
 base	assets/ui/kit/bar.boss.track.png	2074	94	779824	0
 base	assets/ui/kit/bar.boss.track.well.png	2074	94	779824	0
+base	assets/ui/kit/bar.boss.twin.png	22	108	9504	0
+base	assets/ui/kit/bar.escape.track.png	698	44	122848	0
+base	assets/ui/kit/bar.escape.track.well.png	698	44	122848	0
 menus	assets/ui/kit/bar.groove.track.png	515	30	61800	15414
 menus	assets/ui/kit/bar.groove.track.well.png	515	30	61800	282
 base	assets/ui/kit/bar.health.track.png	943	130	490360	0
@@ -131,6 +137,7 @@ base	assets/ui/kit/icon.banish.png	72	72	20736	0
 menus	assets/ui/kit/icon.book.png	141	88	49632	24764
 base	assets/ui/kit/icon.boss_skull.png	99	109	43164	0
 menus	assets/ui/kit/icon.castle.png	45	39	7020	4152
+base	assets/ui/kit/icon.chevrons.png	60	44	10560	0
 base	assets/ui/kit/icon.close.png	75	75	22500	0
 base	assets/ui/kit/icon.coin.png	58	42	9744	0
 base	assets/ui/kit/icon.controller_lost.png	253	165	166980	0
@@ -142,6 +149,7 @@ menus	assets/ui/kit/icon.element.frost.png	186	186	138384	42688
 menus	assets/ui/kit/icon.element.holy.png	186	186	138384	42323
 menus	assets/ui/kit/icon.element.steel.png	186	186	138384	54200
 menus	assets/ui/kit/icon.element.storm.png	186	186	138384	16295
+base	assets/ui/kit/icon.gate.png	66	66	17424	0
 base	assets/ui/kit/icon.gear.png	106	108	45792	0
 base	assets/ui/kit/icon.guide_arrow.png	75	75	22500	0
 base	assets/ui/kit/icon.hits_taken.png	33	36	4752	0
@@ -246,7 +254,7 @@ base	assets/ui/kit/tooltip.webp	759	314	953304	0
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	185 files	141.0 MB
+# sum	base	193 files	143.8 MB
 # sum	menus	55 files	28.2 MB
 # sum	LA1	3 files	84.7 MB
 # sum	LA2	0 files	0.0 MB
@@ -257,4 +265,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
-# peak	the base, the kept bytes of the menus' files and LA1	233.2 MB	of 300 MB
+# peak	the base, the kept bytes of the menus' files and LA1	236.1 MB	of 300 MB
