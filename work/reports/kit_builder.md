@@ -4,7 +4,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
-## The plate.row rev, PREPARED and measured on a scratch; nothing of it committed (7:07 PM MT, Dec 3, 2026)
+## The plate.row rev, PREPARED and measured on a scratch; nothing of it committed (7:06 PM MT, Dec 3, 2026)
 
 The lead, 6:48 PM MT: "PLATE.ROW: YES, your pick: plate.row names no band, as a KIT rev of its own after KIT 14 is on main ... Red test first: the register's row of plate.row carries no band_pt, and frameIn on a plate.row gives null (a head word on it is held as composed). In the same rev: the kit's own list reads the path of the seal's file as the row seal". "O500, THE 25: build nothing in the kit."
 
