@@ -47,11 +47,19 @@ export type LordMark = {
   until: number;
 };
 
+/**
+ * The shape of a prop: any shape of the contract, the box among them (CONTRACT 3, H1), as a hazard's shape
+ * is. It is the contract's AnyShape field for field; the box is written out here as a plain type because a
+ * prop is kept in the fight's own bag (BossFight.own, a JsonObject) and the contract's BoxShape is an
+ * interface, which no JSON bag takes. An AnyShape is a PropShape and a PropShape is an AnyShape.
+ */
+export type PropShape = Shape | { kind: 'box'; x: number; y: number; hx: number; hy: number; w: number };
+
 /** A thing a card stands in the ring for a while: V3's pikes. */
 export type LordProp = {
   card: string;
   kind: string;
-  shape: Shape;
+  shape: PropShape;
   from: number;
   until: number;
   /** True when the plan makes it solid: the frame then lays it with the field (frame.ts `standProp`). */

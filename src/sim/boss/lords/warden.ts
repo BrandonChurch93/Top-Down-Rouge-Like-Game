@@ -5,11 +5,11 @@
 // are his alone and are written here.
 // His order (I: W1, W3, W2. II: W4, W2, W5. III: W1, W5, W6), his fallback (W1), his signature (W6), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
-import type { Ctx, Shape, Vec } from '../../contract/index';
+import type { Ctx, DangerMarkKind, Hazard, Shape, Tick, Vec } from '../../contract/index';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
-import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, spend } from './frame';
+import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, printLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, dist, head, rad, toWall, unitOf } from './geometry';
+import { TURN, along, bearing, dist, head, laneBox, rad, toWall, unitOf } from './geometry';
 import { PLACE, lordHelpers, measure, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -18,6 +18,17 @@ export const WARDEN_LAND = 2;
 /** A stretch of a lane from a point along an aim, its ends square as far as the contract's shapes go (geometry.ts, head). */
 function stretch(from: Vec, aim: number, length: number, wide: number): Shape {
   return head(from, aim, length, wide, length, length);
+}
+
+/**
+ * Lay a stretch as a mark of a card, its rectangle carried in the hazard's mark as a box of the family the
+ * card's Tell names (frame.ts, printLane; the STAND-IN of the lead's rule of Dec 3, 2026, 5:27 PM MT: what
+ * is told and what hurts is the capsule inside the rectangle, the rectangle is the paint's).
+ */
+function layStretch(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, of: number): Hazard {
+  const h = lay(c, card, stretch(from, aim, length, wide), strikeAt, of);
+  printLane(c, h, family, laneBox(from, aim, length, wide));
+  return h;
 }
 
 /**
@@ -62,9 +73,10 @@ function antlerRush(code: string, heading: string): LordCard {
       c.own.mem['travel'] = travel;
       c.own.mem['strip'] = strip;
       // The marks in their order: the strip (when the lane has one), then the left tip and the right.
-      if (strip > 0) lay(c, this, stretch(at, c.own.aim, strip, wide), strikeAt, of).own['part'] = 'strip';
+      // "Tell: Charge lane" (l.142): the strip's rectangle and each tip's are their marks, a charge lane's.
+      if (strip > 0) layStretch(c, this, 'lane', at, c.own.aim, strip, wide, strikeAt, of).own['part'] = 'strip';
       for (const side of [-1, 1]) {
-        if (fork > 0) lay(c, this, stretch(tipFrom(at, c.own.aim, strip, side), c.own.aim, fork, tip), strikeAt, of).own['part'] = side < 0 ? 'left' : 'right';
+        if (fork > 0) layStretch(c, this, 'lane', tipFrom(at, c.own.aim, strip, side), c.own.aim, fork, tip, strikeAt, of).own['part'] = side < 0 ? 'left' : 'right';
       }
       return of;
     },
@@ -146,7 +158,8 @@ function crownInTheOak(code: string, heading: string): LordCard {
       const of = Math.max(1, c.ctx.ticks(longest / pace));
       lay(c, this, { kind: 'circle', x: at.x, y: at.y, r: knot }, strikeAt, of).own['part'] = 'knot';
       [-1, 1].forEach((side, i) => {
-        const h = lay(c, this, stretch(at, aimOf(c, side), reach[i]!, wide), strikeAt, of);
+        // "Tell: Fissure strips" (l.197): each branch's rectangle is its mark, a fissure's; the knot is a round.
+        const h = layStretch(c, this, 'fissure', at, aimOf(c, side), reach[i]!, wide, strikeAt, of);
         h.own['part'] = side < 0 ? 'left' : 'right';
         h.own['travel'] = reach[i]!;
       });
