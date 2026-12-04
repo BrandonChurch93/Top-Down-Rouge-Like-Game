@@ -1410,6 +1410,22 @@ export interface BossFight {
    */
   clearAt?: Tick;
   /**
+   * R110 (kit/REQUESTS.md; the lead's orders of Dec 4, 2026, 12:24 and 12:30 PM MT on the manager's BUILD-57,
+   * ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from the end of F3's
+   * strike until the tick he stands inside. Nothing else of his changes"; game-plan/ENEMIES-lords.md l.411,
+   * the Winter Sovereign's F3, "No following tell until the rider stands inside"): while the key stands,
+   * the knight's health does not mend by time. A PRESENCE and no more: no id and no count (one lord stands
+   * in a fight, and F3's wait is one at a time). Absent = none; it is never said `false`.
+   * WRITTEN by the lords alone: at the end of F3's strike while the knight is outside the new rim; taken
+   * away on the tick he stands inside, at a Rise again, and at every end of the fight (a fight that ends
+   * takes the key with it: state.boss is null).
+   * READ by the rider in rider.regen (step 11) through isRegenHeld(state) of state.ts: what mends by time
+   * alone (stats.regenPerS) mends nothing on a tick the key stands. Nothing else of the knight changes: a
+   * heal that is no time's (a pickup's, a card's) is paid as before, and no clock of his is held by it.
+   * A ride with no lord holds no key, so no hash of such a ride moves.
+   */
+  regenHeld?: true;
+  /**
    * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
    * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
    * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.
