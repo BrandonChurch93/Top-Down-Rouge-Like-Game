@@ -2,6 +2,104 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## BUILD-36 ASK, the lanes of the second hand measured (Dec 3, 2026, 5:21 PM MT), on agent/elites df01b1f8 (= ELITES 17 d2383799 + main fc03d98d)
+
+MEASURED by me, by a test file made for the measure and taken off again (not in the branch): every card of the
+sixteen that lays a rush, a lash or a strip, played once on an open floor, plain and as a veteran; of each
+such hazard, on every tick of its tell and of its life, the ends of its shape along its card's line beside
+the card's length. The numbers below are what the run printed; each is the card's own, read by its name.
+
+- Every lane of mine is a CAPSULE as wide as the card's width, SET IN by half that width at both ends
+  (cards.ts `lane`, the lead's pick of 6:22 AM MT): it reaches 0.0000 L past the card's far end and 0.0000 L
+  behind its origin, in the tell and on every tick it hurts. No shape of mine that hurts, and none that is
+  told, reaches beyond its card's rectangle.
+- What it is NOT, against BUILD-36 ("its card's rectangle, square at its two ends"): the two ends are round,
+  so at each of the four corners the shape falls SHORT of the rectangle, by (the root of two less one) times
+  half the width at the corner's point: 0.114 L for the narrowest (0.55 L wide) to 0.238 L for the widest
+  (1.15 L wide). The hurt, the way out's check and the picture (Hazard.mark: `lane` or `fissure`, the same
+  capsule) all read that capsule today. A head that moves (a rush, the lash) is the part of the same capsule
+  it has reached: round too, never past the lane.
+- No clamp of mine. The shots (Crossed Hex-Wands, the Split-Orb, the splinters) are disks in flight, not
+  lanes (BUILD-28, 2c, 2d): not in this list.
+
+The run's own lines (len and width in L; "past far end" and "behind origin" are how far the shape reaches
+beyond the card's two ends; 0 or less is none):
+
+```
+## Chain-Collar Lash, Houndmaster l.83 plain | reach_L 3.2 laneWidth_L 0.55 boxWide_L - boxDeep_L - trimReach_L - trimLaneWidth_L -
+   lash "Chain-Collar Lash" len 3.200 shape capsule mark lane/capsule | TELL width 0.550 past far end 0.0000 behind origin 0.0000 | LIVE (14 ticks) width 0.550 past far end 0.0000 behind origin 0.0000
+## Chain-Collar Lash, Houndmaster l.83 VETERAN | reach_L 3.2 laneWidth_L 0.55 boxWide_L - boxDeep_L - trimReach_L - trimLaneWidth_L -
+   lash "Chain-Collar Lash" len 3.200 shape capsule mark lane/capsule | TELL width 0.550 past far end 0.0000 behind origin 0.0000 | LIVE (14 ticks) width 0.550 past far end 0.0000 behind origin 0.0000
+   lash "Chain-Collar Lash" len 3.200 shape capsule mark lane/capsule | TELL width 0.550 past far end 0.0000 behind origin 0.0000 | LIVE (14 ticks) width 0.550 past far end 0.0000 behind origin 0.0000
+## Triple Briar Lunge, Alpha Dire Wolf l.106 plain | reach_L 2.4 laneWidth_L 0.65 boxWide_L 0.65 boxDeep_L 0.7 trimReach_L - trimLaneWidth_L -
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin -0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin -0.0000
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+## Triple Briar Lunge, Alpha Dire Wolf l.106 VETERAN | reach_L 2.4 laneWidth_L 0.65 boxWide_L 0.65 boxDeep_L 0.7 trimReach_L - trimLaneWidth_L -
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin -0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin -0.0000
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   rush "Triple Briar Lunge" len 2.400 shape capsule mark lane/capsule | TELL width 0.650 past far end 0.0000 behind origin -0.0000 | LIVE (17 ticks) width 0.650 past far end 0.0000 behind origin -0.0000
+## Acid Stampede, Bile-Belly Troll l.172 plain | reach_L 3.6 laneWidth_L 0.95 boxWide_L 0.95 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Acid Stampede" len 3.600 shape capsule mark lane/capsule | TELL width 0.950 past far end 0.0000 behind origin 0.0000 | LIVE (35 ticks) width 0.950 past far end 0.0000 behind origin 0.0000
+## Acid Stampede, Bile-Belly Troll l.172 VETERAN | reach_L 3.6 laneWidth_L 0.95 boxWide_L 0.95 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Acid Stampede" len 3.600 shape capsule mark lane/capsule | TELL width 0.950 past far end 0.0000 behind origin 0.0000 | LIVE (35 ticks) width 0.950 past far end 0.0000 behind origin 0.0000
+## Obsidian Lance-Charge, Obsidian Scarab-Guard l.238 plain | reach_L 3.8 laneWidth_L 0.9 boxWide_L 0.9 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Obsidian Lance-Charge" len 3.800 shape capsule mark lane/capsule | TELL width 0.900 past far end 0.0000 behind origin 0.0000 | LIVE (36 ticks) width 0.900 past far end 0.0000 behind origin 0.0000
+## Obsidian Lance-Charge, Obsidian Scarab-Guard l.238 VETERAN | reach_L 3.8 laneWidth_L 0.9 boxWide_L 0.9 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Obsidian Lance-Charge" len 3.800 shape capsule mark lane/capsule | TELL width 0.900 past far end 0.0000 behind origin 0.0000 | LIVE (36 ticks) width 0.900 past far end 0.0000 behind origin 0.0000
+   rush "Obsidian Lance-Charge" len 2.400 shape capsule mark lane/capsule | TELL width 0.900 past far end 0.0000 behind origin -0.0000 | LIVE (36 ticks) width 0.900 past far end 0.0000 behind origin -0.0000
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+## Horn-Toss Fissure, Obsidian Scarab-Guard l.249 plain | reach_L 2.6 laneWidth_L 0.85 boxWide_L - boxDeep_L - trimReach_L - trimLaneWidth_L -
+   strip "Horn-Toss Fissure" len 2.600 shape capsule mark fissure/capsule | TELL width 0.850 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.850 past far end 0.0000 behind origin 0.0000
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+## Horn-Toss Fissure, Obsidian Scarab-Guard l.249 VETERAN | reach_L 2.6 laneWidth_L 0.85 boxWide_L - boxDeep_L - trimReach_L - trimLaneWidth_L -
+   strip "Horn-Toss Fissure" len 2.600 shape capsule mark fissure/capsule | TELL width 0.850 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.850 past far end 0.0000 behind origin 0.0000
+## Twin-Blade Rush, Dread Champion l.370 plain | reach_L 3.5 laneWidth_L 0.95 boxWide_L 0.95 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Twin-Blade Rush" len 3.500 shape capsule mark lane/capsule | TELL width 0.950 past far end 0.0000 behind origin 0.0000 | LIVE (33 ticks) width 0.950 past far end 0.0000 behind origin 0.0000
+## Twin-Blade Rush, Dread Champion l.370 VETERAN | reach_L 3.5 laneWidth_L 0.95 boxWide_L 0.95 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Twin-Blade Rush" len 3.500 shape capsule mark lane/capsule | TELL width 0.950 past far end 0.0000 behind origin 0.0000 | LIVE (33 ticks) width 0.950 past far end 0.0000 behind origin 0.0000
+## Glamour Spear-Vault, Huntsman of the Glade l.437 plain | reach_L 4.2 laneWidth_L 0.6 boxWide_L 0.6 boxDeep_L 0.7 trimReach_L - trimLaneWidth_L -
+   rush "Glamour Spear-Vault" len 4.200 shape capsule mark lane/capsule | TELL width 0.600 past far end 0.0000 behind origin 0.0000 | LIVE (28 ticks) width 0.600 past far end 0.0000 behind origin 0.0000
+## Glamour Spear-Vault, Huntsman of the Glade l.437 VETERAN | reach_L 4.2 laneWidth_L 0.6 boxWide_L 0.6 boxDeep_L 0.7 trimReach_L - trimLaneWidth_L -
+   rush "Glamour Spear-Vault" len 4.200 shape capsule mark lane/capsule | TELL width 0.600 past far end 0.0000 behind origin 0.0000 | LIVE (28 ticks) width 0.600 past far end 0.0000 behind origin 0.0000
+## Cardinal Bastion March, Judicator of the Gate l.505 plain | reach_L 3.4 laneWidth_L 1.15 boxWide_L 1.15 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Cardinal Bastion March" len 3.400 shape capsule mark lane/capsule | TELL width 1.150 past far end 0.0000 behind origin 0.0000 | LIVE (35 ticks) width 1.150 past far end 0.0000 behind origin 0.0000
+## Cardinal Bastion March, Judicator of the Gate l.505 VETERAN | reach_L 3.4 laneWidth_L 1.15 boxWide_L 1.15 boxDeep_L 0.95 trimReach_L - trimLaneWidth_L -
+   rush "Cardinal Bastion March" len 3.400 shape capsule mark lane/capsule | TELL width 1.150 past far end 0.0000 behind origin 0.0000 | LIVE (35 ticks) width 1.150 past far end 0.0000 behind origin 0.0000
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+## Judgement Halberd-Cross, Judicator of the Gate l.516 plain | reach_L 2.6 laneWidth_L 0.65 boxWide_L - boxDeep_L - trimReach_L - trimLaneWidth_L -
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.6000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.4000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.4000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.4000)
+   (strip: its shape's near end is 0.0000 from the caster's feet; shape's whole length 2.4000)
+## Judgement Halberd-Cross, Judicator of the Gate l.516 VETERAN | reach_L 2.6 laneWidth_L 0.65 boxWide_L - boxDeep_L - trimReach_L - trimLaneWidth_L -
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.600 shape capsule mark fissure/capsule | TELL width 0.650 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.650 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.400 shape capsule mark fissure/capsule | TELL width 0.600 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.600 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.400 shape capsule mark fissure/capsule | TELL width 0.600 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.600 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.400 shape capsule mark fissure/capsule | TELL width 0.600 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.600 past far end 0.0000 behind origin 0.0000
+   strip "Judgement Halberd-Cross" len 2.400 shape capsule mark fissure/capsule | TELL width 0.600 past far end 0.0000 behind origin 0.0000 | LIVE (11 ticks) width 0.600 past far end 0.0000 behind origin 0.0000
+   ✓ BUILD-36 measure (1)
+     ✓ prints 301ms
+      Tests  1 passed (1)
+   Start at  00:21:12
+   Duration  874ms (tests 44%, transform 30%, import 25%, worker 1%)
+```
+
 ## ELITES 17, a site at rest refuses an elite's own glyph, pool and ridge by any intersection (the lead's ruling of 4:12 PM MT) (Dec 3, 2026, 4:37 PM MT), branch agent/elites, code rev f4a34ef6
 
 Holds ELITES 16 whole (code rev 449a52d2) and takes back its last commit's PICK. The same PAIR: the data's
