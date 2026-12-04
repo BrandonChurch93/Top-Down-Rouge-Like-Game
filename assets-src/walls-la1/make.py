@@ -134,13 +134,17 @@ GATE = {'pier_margin_px': 9, 'bar_step_px': 30, 'bar_px': 8, 'rail_px': 10, 'spe
 SHADE = {'per_height': 0.5, 'lean': 0.45, 'alpha': 0.56, 'far': 0.55, 'soft_px': 5, 'rgb': [10, 16, 22]}
 NICK = {'low': 0.16, 'deep': 0.34}
 HALF_SHARE = 0.22
-BLOCKS = {'a_breach': 2, 'cell_l': 3.2, 'share': 0.28, 'out_l': (0.04, 0.4), 'turn_deg': 38, 'size': (0.55, 1.0), 'light': (0.7, 0.92), 'shade': 0.5, 'salt': 'walls-la1 block'}
+# THE MEND OF BUILD-47 (Dec 4, 2026, 6:05 AM MT): "The fallen blocks: one block turned, evenly spaced, each read
+# as a solid on ridden ground; they go, or they become small flat litter as land 1's own." THEY GO ('laid':
+# False): the small flat litter at the foot is land 1's own already, laid by the painter from the floor's
+# part (src/world/floors/look.ts, WALL_LOOK.tuft: its stones and flowers). The weeds stay.
+BLOCKS = {'laid': False, 'a_breach': 2, 'cell_l': 3.2, 'share': 0.28, 'out_l': (0.04, 0.4), 'turn_deg': 38, 'size': (0.55, 1.0), 'light': (0.7, 0.92), 'shade': 0.5, 'salt': 'walls-la1 block'}
 WEEDS = {'cell_l': 0.42, 'share': 0.6, 'breach_share': 0.95, 'blades': (4, 9), 'tall_px': (7, 19), 'salt': 'walls-la1 weed'}
 # (j) THE TOWER stands higher than the runs: all five courses of its face as the take painted them (the
 # three of TOWER_COURSES were the second sheet's), and wider. Its foot stands on the upper wall's face line
 # and the left wall's top ends under it: kit/addenda/016, rule 1 asks the clear band for the parapet, and a
 # tower may stand over it.
-TOWER3 = {'wide_l': 1.8, 'courses': 5}
+TOWER3 = {'wide_l': 1.8, 'courses': 5, 'shade_fall': 0.8}
 # (k) THE SIDE WALLS told as walls. The left run: bites out of its outer side (a stub, the paving its painted
 # shadow lies on, down to the paving's own joints), its inner edge a dark line and a lit lip, its shade the
 # stubs' own outline thrown onto the field. The right run is made of the left take's own bands laid in
@@ -944,7 +948,7 @@ def build():
     spots = [((br['low_px'][0] + (br['low_px'][1] - br['low_px'][0]) * share_of(bs, 'b', br['cell'], j)) / ppl_t, f"b{br['cell']}.{j}") for br in breaches['breaches'] for j in range(BLOCKS['a_breach'])]
     spots += [((c + share_of(bs, 'c', c, 'at')) * BLOCKS['cell_l'], f'c{c}') for c in range(int(run_l / BLOCKS['cell_l'])) if share_of(bs, 'c', c) < BLOCKS['share']]
     laid = []
-    for x_l, key in spots:
+    for x_l, key in (spots if BLOCKS['laid'] else []):
         if abs(x_l - run_l / 2) < setting(GATE_SETTING) / 2 + 0.6 or x_l < 1.0 or x_l > run_l - 1.0: continue
         u = lambda w: share_of(bs, key, w)
         i, half = int(u('m') * len(ms_all)), int(u('h') * 2)
@@ -1040,7 +1044,9 @@ def build():
     pieces = bands(solid, 1)
     assert len(pieces) == 2, pieces
 
-    def tower_of(piece, salt):
+    def tower_of(piece, salt, side_px, field):
+        """`side_px`: the side wall's thickness in px; `field`: +1, the field lies to the right of the side
+        wall's face line (the left tower), -1 to the left (the right tower)."""
         x0, x1 = pieces[piece]
         (y0, y1), = bands(solid[:, x0:x1], 0)
         tower = t[y0:y1, x0:x1]
@@ -1068,17 +1074,26 @@ def build():
         out = np.zeros((th + n, tw + lean, 4), np.uint8)
         out[:th, :tw] = made
         out[th:, :, :3] = shade_rgb
-        out[th:, :, 3] = np.clip(thrown_shade(np.concatenate([np.full(tw, th * 0.6), np.zeros(lean)]) / 1.0, n) * 255 + 0.5, 0, 255).astype(np.uint8)
+        sh = thrown_shade(np.concatenate([np.full(tw, th * 0.6), np.zeros(lean)]) / 1.0, n)
+        # THE MEND OF BUILD-47 ("the square shade at the right tower's foot"): a shade lies on the ground, and
+        # past the side wall's face line there is no ground under the tower but the side wall's own top. The
+        # shade is kept on the field's side of that line alone, let go over SHADE['soft_px'], and it thins
+        # toward its far end as the runs' does, so that no straight dark edge stands at a tower's foot.
+        face_x = tw / 2 + field * side_px / 2
+        xs = np.arange(tw + lean, dtype=np.float32)
+        keep = np.clip((xs - face_x) * field / SHADE['soft_px'], 0, 1)
+        fade = np.clip(1 - np.arange(n, dtype=np.float32) / max(1, n), 0, 1)[:, None] ** TOWER3['shade_fall']
+        out[th:, :, 3] = np.clip(sh * keep[None, :] * fade * 255 + 0.5, 0, 255).astype(np.uint8)
         return out, {'piece_box': [int(x0), int(y0), int(x1), int(y1)], 'course_lines_px': courses, 'cut_at_px': int(cut), 'courses': TOWER3['courses'], 'scale': round(k_c, 6),
                      'tower_px': [tw, th], 'px': [int(out.shape[1]), int(out.shape[0])], 'toward_la1': la1_c, 'is': read_back(made), 'wide_L': round(tw / ppl, 4), 'tall_L': round(th / ppl, 4), 'foot_px': n}
 
     # A tower's place: its middle on the middle of the side wall's thickness, its foot on the upper wall's face line.
-    corner, fc = tower_of(TOWER_PIECE, 'tower ul')
+    corner, fc = tower_of(TOWER_PIECE, 'tower ul', left.shape[1], 1)
     anchor = [round(fc['tower_px'][0] / 2 + left.shape[1] / 2, 2), float(fc['tower_px'][1])]
     files['corner_ul.png'] = corner
     fc['anchor_px'] = anchor
     facts['corner_ul'] = fc
-    corner_r, fr = tower_of(1 - TOWER_PIECE, 'tower ur')
+    corner_r, fr = tower_of(1 - TOWER_PIECE, 'tower ur', right.shape[1], -1)
     files['corner_ur.png'] = corner_r
     anchor_r = [round(fr['tower_px'][0] / 2 - right.shape[1] / 2, 2), float(fr['tower_px'][1])]
     fr['anchor_px'] = anchor_r
