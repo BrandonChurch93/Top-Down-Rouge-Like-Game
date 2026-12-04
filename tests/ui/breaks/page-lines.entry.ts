@@ -43,8 +43,7 @@ function rowsOf(file: LayoutFile): { face: string; els: ElRow[]; items: ItemRow[
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
   // The composer is told the icons' widths as the app tells it (the painter's own sum): a word beside an icon is then broken by the breaker.
-  const options = { overScene: false, words, nameOf, deviceScale: win.deviceScale, iconWidth: (piece: Parameters<typeof iconWidth>[1], h: number): number => iconWidth(kit.register, piece, h) };
-  const composed = compose(file, layoutWindow(win), options as Parameters<typeof compose>[2]);
+  const composed = compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale, iconWidth: (piece, h) => iconWidth(kit.register, piece, h) });
   const items: ItemRow[] = [];
   for (const item of composed.items) {
     if (item.kind !== 'text') continue;

@@ -9,7 +9,7 @@ import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { iconWidth, wordsRoom } from '../../src/ui/beside';
 import { compose, iconPart } from '../../src/ui/compose';
-import type { ComposeOptions, Item } from '../../src/ui/compose';
+import type { Item } from '../../src/ui/compose';
 import { COMMITTED } from '../../src/ui/kit-register';
 import type { Piece } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -29,8 +29,7 @@ function composed(file: LayoutFile): Item[] {
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-  const options = { overScene: false, words, nameOf, deviceScale: win.deviceScale, iconWidth: (piece: Piece, h: number): number => iconWidth(COMMITTED, piece, h) };
-  return compose(file, layoutWindow(win), options as ComposeOptions).items;
+  return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale, iconWidth: (piece: Piece, h: number): number => iconWidth(COMMITTED, piece, h) }).items;
 }
 const wordOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
 const told = (item: Word): string[] | null => (item as { told?: string[] }).told ?? null;
