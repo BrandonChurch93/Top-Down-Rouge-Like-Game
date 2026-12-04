@@ -30,7 +30,7 @@ import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
-import { RESET as RESET_KEYS } from '../ui/binders/remap_keys';
+import { BUILT, RESET as RESET_KEYS } from '../ui/binders/remap_keys';
 import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
@@ -159,6 +159,19 @@ export interface Core {
   saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
+  /**
+   * What is attached beside the window's own touch: a keyboard, a controller (game-plan/GAME-PLAN-settings.md
+   * l.55, LR394). The Settings' Controls group is chosen by it when the group is next opened.
+   */
+  setAttached(now: { keyboard?: boolean; controller?: boolean }): void;
+  /**
+   * The page's answer to an Export (onExport): the code was laid on the clipboard, or the browser refused. A copy
+   * made shows the Save group with its line "Save code copied." (game-plan/GAME-PLAN-text.md l.383,
+   * `menu.save.export_done`, "After Export"; GAME-PLAN-settings.md l.68, "Generates and copies the portable
+   * account code"), while the Settings still stand on that group. A copy refused shows nothing yet (NOT DONE:
+   * what the player sees then is the manager's to say, BUILD-32B 1 (i)).
+   */
+  exported(made: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
   step(): boolean;
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
@@ -213,6 +226,10 @@ export const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
 const SETTINGS_FIRST = 'group_sound';
 /** How a group's moment is named, and the end of the moment composed for it over a paused run (`group_save`, `save_from_pause`). */
 const GROUP = 'group_', FROM_PAUSE = '_from_pause';
+/** The Save group, and the end of the moment composed for it after an Export (`save_export_done`). */
+const SETTINGS_SAVE = 'group_save', EXPORT_DONE = '_export_done';
+/** The ends of the names of a group's forms: for the keys, for touch, for touch with a controller's rows and REMAP KEYS. */
+const KIND = { keys: '_computer', touch: '_touch', touchRemap: '_touch_remap' } as const;
 /** The setting whose change is the app's own road (the layouts follow it), and the one Reduce Motion sets (the plan's names). */
 const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 
@@ -253,6 +270,8 @@ export function createCore(options: CoreOptions): Core {
   let bindings: Bindings = {};
   /** The Settings stand over the paused run: they were opened from Pause, and Back from them returns to it. */
   let aside = false;
+  /** What is attached beside the window's own touch (setAttached). */
+  let attached = { keyboard: false, controller: false };
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -626,9 +645,16 @@ export function createCore(options: CoreOptions): Core {
     // Over a paused run a group composed for it is shown (the Save group: Import and Delete dim, with their reason).
     const paused = `${group.slice(GROUP.length)}${FROM_PAUSE}`;
     if (aside && held.includes(paused)) return paused;
-    // The Controls group is composed twice, for the keys and for touch: a touch window shows the touch one where the family holds both.
+    // The Controls group is composed for the keys and for touch, and for touch with what is attached beside it
+    // (game-plan/GAME-PLAN-settings.md l.55, Remap keys: "Shown while a keyboard is attached (or a controller,
+    // while the controller list of Section 4 stays), not by the device's shape (LR394)"): a window with no touch
+    // shows the keys' form; a touch window with a keyboard the keys' form of its family, with a controller alone
+    // the touch form that holds the controller's rows and REMAP KEYS, with neither the touch form. A form the
+    // build laid itself is found under its name with the build's mark (src/ui/binders/remap_keys.ts, BUILT).
     const kinds = held.filter((m) => m.startsWith(`${group}_`));
-    return held.find((m) => m === group) ?? kinds.find((m) => m.endsWith(win.touch ? '_touch' : '_computer')) ?? kinds[0] ?? null;
+    const kind = (end: string): string | undefined => kinds.find((m) => m === `${group}${end}`) ?? kinds.find((m) => m === `${group}${end}${BUILT}`);
+    const asked = !win.touch ? [KIND.keys] : attached.keyboard ? [KIND.keys, KIND.touch] : attached.controller ? [KIND.touchRemap, KIND.touch] : [KIND.touch];
+    return held.find((m) => m === group) ?? asked.map(kind).find((m) => m !== undefined) ?? kinds[0] ?? null;
   }
 
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
@@ -1098,6 +1124,14 @@ export function createCore(options: CoreOptions): Core {
       if (fixed !== null) return 'none';
       if (playback && sim !== null) return 'none';
       return sim !== null && !aside ? actInRun(control, sim.state) : actInMenu(control, along);
+    },
+    setAttached(now) { attached = { ...attached, ...now }; },
+    exported(made) {
+      if (!made || menu.id !== SETTINGS || aside) return;
+      const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+      const group = SETTINGS_SAVE.slice(GROUP.length);
+      // The line stands on the Save group as it is shown outside a run (the one form composed with it).
+      if (menu.moment === settingsMoment(SETTINGS_SAVE) && held.includes(`${group}${EXPORT_DONE}`)) menu = at(SETTINGS, `${group}${EXPORT_DONE}`);
     },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback) return;

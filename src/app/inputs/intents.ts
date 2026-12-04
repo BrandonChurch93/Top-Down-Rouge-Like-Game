@@ -30,6 +30,21 @@ export function listsFor(on: { list?: string; reach?: number } | undefined, at: 
   return on?.list === undefined || on.reach === undefined ? null : { ...at, [on.list]: on.reach };
 }
 
+/**
+ * One of each control: a control a layout gives two places to press (the World Map's land: its plaque and its
+ * flag, src/ui/binders/world_map.ts) is one stop of the focus and one row of the page's list, at the first
+ * of its places that takes a press, else its first. The pointer presses every place (src/app/game.ts, under).
+ */
+export function oneEach<C extends { id: string; enabled: boolean; unseen?: boolean }>(controls: readonly C[]): C[] {
+  const takes = (c: C): boolean => c.enabled && c.unseen !== true;
+  const by = new Map<string, C>();
+  for (const c of controls) {
+    const was = by.get(c.id);
+    if (was === undefined || (!takes(was) && takes(c))) by.set(c.id, c);
+  }
+  return [...by.values()];
+}
+
 /** The focus of the keys and the controller: the id of a control of the screen showing. */
 export class Focus {
   private id: string | null = null;
@@ -40,6 +55,10 @@ export class Focus {
    */
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
+    // NOT DONE (game-plan/SCREENS-menus.md l.580: a land of the World Map, locked or not, is picked on the map and
+    // the map stays): a press that changes the moment of a screen throws the focus to the screen's first control
+    // (a locked land picked: back to the first land). The focus kept through a screen's moments cures it; the
+    // capture's follower (src/capture, tests/capture/playproof.test.ts) mirrors this rule and must move with it.
     const kept = `${screen.id}/${screen.moment}` === this.screen && this.id !== null && live.some((c) => c.id === this.id);
     // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
     // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
@@ -53,7 +72,9 @@ export class Focus {
     return this.id;
   }
   move(screen: ScreenNow, controls: readonly ControlLike[], step: 1 | -1): boolean {
-    const live = controls.filter((c) => c.enabled && c.id !== 'pause');
+    // One stop for a control, however many places it is pressed at: a step by the id's place in the list would
+    // else land on the second place of the same control and never leave it.
+    const live = oneEach(controls.filter((c) => c.enabled && c.id !== 'pause'));
     const now = this.on(screen, controls);
     if (now === null || live.length < 2) return false;
     const i = live.findIndex((c) => c.id === now);
