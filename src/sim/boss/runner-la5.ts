@@ -141,24 +141,24 @@ export function cutLoose(): Signature<RunnerSeams> {
       },
 
       /**
+       * The release ring's tell (l.159): the ring hurts nothing, so the beat lays no hazard, the looking of
+       * beats.ts sees none, and this file says it (the seam of beats.ts, rule 2), on the tick the slash is
+       * laid, which is the tick the ring shows (beat.ts, BeatSeams.beatLaid: a slash the role keeps to the
+       * next joint is said there); `liveAt` is the tell's own end.
+       */
+      beatLaid(_state, ctx, _fight, body, now) {
+        if (now.name === CUT_LOOSE) sayBeat(ctx, body, CUT_LOOSE, 'none', 'tell', body.pos, now.until);
+      },
+
+      /**
        * Happens (l.160), Never (l.162): the traces part on the tick the ring's time ends: the stall, open
        * `sled.cut_loose_open_s`, and Walk to the fight's end, with no burst (the role's pace, once set, is
        * its stride's in place of its Run and its bursts).
        * Walk is `speed_walk` of the riding speed the kit's Run is `speed_run` of.
        */
-      beatTick(state, ctx, fight, body, now) {
+      beatTick(_state, ctx, fight, body, now) {
         if (now.name !== CUT_LOOSE) return null;
-        if (now.phase === 'tell') {
-          // The release ring's tell (l.159): the ring hurts nothing, so the beat lays no hazard, the looking
-          // of beats.ts sees none, and this file says it (the seam of beats.ts, rule 2).
-          // PICK (boss-cards/LA5-frostpeak-pass.md l.159, the ring's tell; the slash a hit answers may be
-          // kept by the role to the next joint, beat.ts `hit`, and the role tells no signature that a beat
-          // was laid; it steps a beat from the tick after): said on the
-          // tell's first stepped tick, one sim tick after the ring shows; `liveAt` is the tell's own end.
-          // To undo: a word of the role's on the tick a beat is laid (asked of the roles' owner).
-          if (state.clock.tick === now.began + 1) sayBeat(ctx, body, CUT_LOOSE, 'none', 'tell', body.pos, now.until);
-          return null;
-        }
+        if (now.phase === 'tell') return null;
         const own = cutLooseOwn(fight);
         if (own.stalled) return null;
         own.stalled = true;

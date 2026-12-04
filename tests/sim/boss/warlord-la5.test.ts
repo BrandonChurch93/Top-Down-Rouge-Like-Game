@@ -29,6 +29,8 @@ const BOLT_WIDE = n('mammoth.crew_bolt_wide_L');
 const HALF = radians(n('mammoth.crew_arc_deg')) / 2;
 /** Loops enough for the calls to fill the cap with no guard felled: as many as the cap has places. */
 const LOOPS = bossHelperCap('Warlord');
+/** The Warlord's own words for W1 and W2 (warlord.ts): the crew's beat follows these. */
+const AFTER: readonly string[] = ['call', 'roar'];
 const RATTLE = { openS: n('mammoth.platform_stagger_s'), coins: 0, skip: 0, slowTo: null };
 /** The turn from one way to another, the short way round. */
 const turn = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -364,6 +366,112 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     expect(crewing(m)).toBe(true);
     expect(m.f.fight.open).toBe(false);
     expect(crewOwn(m.f.fight).silenced).toBe(false);
+  });
+
+  /** Runs to a crew beat's recovery, strikes the rump there and rides off again: whether the Mammoth stands open for it. */
+  const rattle = (m: Mammoth) => {
+    until(m.f, () => crewing(m), 'a crew beat');
+    until(m.f, () => bolts(m).length === 0, 'the throw is over');
+    fellGuards(m);
+    const home = { ...m.f.state.rider.pos };
+    ridesRound(m, Math.PI);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    const open = m.f.fight.open;
+    rideTo(m.f, home);
+    return open;
+  };
+  /** The loop from here to the next crew beat, or to the loop's end where no beat comes; the guards felled as they come. */
+  const toNextBeat = (m: Mammoth) => {
+    const loop = m.bag.loop;
+    return phaseLog(m.f, () => {
+      fellGuards(m);
+      return crewing(m) || m.bag.loop > loop;
+    });
+  };
+
+  // THE LEAD'S PICK (work/lead/to-manager/mail-13.md, 1 (c), on the manager's ASK of BUILD-32 2 (c); l.133
+  // "miss their next crew beat", "at most once per loop"): "The silence is not tied to the loop, so the beat
+  // missed is THE NEXT LOOP'S FIRST; 'at most once per loop' is counted by the loop the rattle fell in, so the
+  // new loop may be rattled again at a crew beat it still has; no rattle is lost and none is carried twice."
+  it('a rattle at the loop\'s last crew beat: the beat missed is the next loop\'s first; the new loop is rattled again at a beat it still has; no rattle is lost and none is carried twice', () => {
+    for (const strong of [false, true]) {
+      // How many crew beats a loop of this Mammoth has: counted on a twin that is never rattled.
+      const twin = mammoth(strong);
+      const whole = phaseLog(twin.f, () => {
+        fellGuards(twin);
+        return twin.bag.loop > 0;
+      });
+      const beatsALoop = whole.filter((l) => l.phase === 'beat' && l.attack === PLATFORM_CREW).length;
+      expect(beatsALoop).toBeGreaterThan(1);
+
+      const m = mammoth(strong);
+      const loop = m.bag.loop;
+      // To the loop's last crew beat, the others left alone.
+      for (let k = 1; k < beatsALoop; k++) {
+        until(m.f, () => {
+          fellGuards(m);
+          return crewing(m);
+        }, 'a crew beat');
+        until(m.f, () => !crewing(m), 'its end');
+      }
+      expect(rattle(m), `the loop's last beat rattles, strong ${strong}`).toBe(true);
+      expect(m.bag.loop).toBe(loop);
+      expect(crewOwn(m.f.fight)).toMatchObject({ rattled: loop, silenced: true });
+      // Nothing of this loop is left for the crew: the loop ends, and the next loop's first W1 has no beat.
+      const rest = toNextBeat(m);
+      expect(m.bag.loop).toBe(loop + 1);
+      expect(rest.some((l) => l.phase === 'beat' && l.attack === PLATFORM_CREW)).toBe(false);
+      expect(crewOwn(m.f.fight).silenced, 'carried over the loop\'s end').toBe(true);
+      const missed = toNextBeat(m);
+      expect(m.bag.loop).toBe(loop + 1);
+      expect(crewing(m)).toBe(true);
+      expect(missed.filter((l) => l.phase === 'recovery' && AFTER.includes(l.attack)), 'one W passed with no beat').toHaveLength(2);
+      expect(crewOwn(m.f.fight).silenced).toBe(false);
+      // The new loop is rattled at the beat it still has: counted by the loop the rattle falls in.
+      expect(rattle(m), `the next loop rattles again, strong ${strong}`).toBe(true);
+      expect(crewOwn(m.f.fight)).toMatchObject({ rattled: loop + 1, silenced: true });
+      // One beat is missed for it, and one only: the loop's beats that are left less one are thrown.
+      let thrown = 0;
+      phaseLog(m.f, () => {
+        fellGuards(m);
+        return m.bag.loop > loop + 1;
+      }).forEach((l) => {
+        thrown += l.phase === 'beat' && l.attack === PLATFORM_CREW ? 1 : 0;
+      });
+      expect(thrown).toBe(beatsALoop - 2 - 1);
+      // None is carried twice: the loop after it has its first beat.
+      const after = toNextBeat(m);
+      expect(m.bag.loop).toBe(loop + 2);
+      expect(crewing(m)).toBe(true);
+      expect(after.filter((l) => l.phase === 'recovery' && AFTER.includes(l.attack))).toHaveLength(1);
+    }
+  });
+
+  // THE LEAD'S PICK (the same line): "A missed beat's 1.5 s DOES NOT PASS: the silenced crew answers no beat,
+  // the role goes straight on to what the joint was about to begin; the rider gets the stagger's open time
+  // and a loop shorter by one crew window."
+  it('a missed beat\'s mammoth.crew_window_s does not pass: after the W the silenced crew misses, the loop goes straight on, part for part the loop of a Mammoth with no crew', () => {
+    for (const strong of [false, true]) {
+      const bare = mammoth(strong, LAND, false);
+      const without = phaseLog(bare.f, () => {
+        fellGuards(bare);
+        return bare.bag.loop > 0;
+      });
+      const m = mammoth(strong);
+      expect(rattle(m)).toBe(true);
+      const log = toNextBeat(m);
+      expect(crewing(m), 'the beat after the missed one').toBe(true);
+      // From the tell of the W whose beat is missed to the recovery of the W whose beat is thrown: the same
+      // parts, each as long, as the bare loop plays there. No part of the missed beat stands among them.
+      const fromW = (l: { phase: string; attack: string }) => l.phase === 'tell' && AFTER.includes(l.attack);
+      const mine = log.slice(log.findIndex(fromW));
+      // The bare loop's same stretch: from its second W (the first was the rattled beat's) as many parts.
+      const second = without.findIndex((l, k) => fromW(l) && without.slice(0, k).some(fromW));
+      expect(second).toBeGreaterThan(0);
+      expect(mine.length).toBeGreaterThan(1);
+      expect(line(mine), `strong ${strong}`).toEqual(line(without.slice(second, second + mine.length)));
+      expect(mine.some((l) => l.phase === 'beat' && l.attack === PLATFORM_CREW)).toBe(false);
+    }
   });
 
   it('a hit from before its tusks while the crew recovers, and a hit on its rump in the Bolt line\'s time: the beat goes on', () => {

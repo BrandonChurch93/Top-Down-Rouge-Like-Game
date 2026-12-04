@@ -20,6 +20,7 @@ import { buildMoments, buildNames, carriedNames } from '../../src/ui/carry-layou
 import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, listMoments, partsOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 import { hasLayout, layoutMoments } from '../../src/ui/layouts';
 import type { Family } from '../../src/ui/window-rule';
+import { patience } from './fit/patience';
 
 const here = (path: string): URL => new URL(`../../${path}`, import.meta.url);
 const COPIES = 'src/ui/layouts';
@@ -48,11 +49,11 @@ describe('the carried layouts', () => {
     const there = readdirSync(here(COPIES), { withFileTypes: true }).filter((d) => d.isDirectory())
       .flatMap((d) => readdirSync(here(`${COPIES}/${d.name}`)).map((f) => `${d.name}/${f}`));
     expect(there.sort()).toEqual([...names].sort());
-  });
+  }, patience('carryCopiesThere'));
   it('every copy is the bytes its manifest names', () => {
     expect(Object.keys(sums).sort()).toEqual([...names].sort());
     for (const name of names) expect(sha(`${COPIES}/${name}`), name).toBe(sums[name]!.sha256);
-  });
+  }, patience('carryCopyBytes'));
   it('no string of any file under src/ui/layouts/ or src/ui/carry/ is a path from a root: the built site loads everything by a relative path (tools/hostcheck.mjs, "js path from the root")', () => {
     /** Every string of a file's JSON, its keys too. */
     const strings = (value: unknown, into: string[] = []): string[] => {
@@ -70,7 +71,7 @@ describe('the carried layouts', () => {
     expect(files.length).toBeGreaterThanOrEqual(names.length);
     const faults = files.filter((file) => strings(JSON.parse(readFileSync(here(file), 'utf8'))).some(fromRoot));
     expect(faults).toEqual([]);
-  });
+  }, patience('carryNoRootPath'));
   const source = existsSync(here(SOURCE));
   (source ? it : it.skip)('every copy equals its source: the planning\'s in research/round7/compose/layouts, a copy named not approved in pipeline/compose/layouts (skipped where research/ is not checked out)', () => {
     for (const name of names) {
@@ -113,7 +114,7 @@ describe('the carried layouts', () => {
       expect(sums[name]!.notApproved, name).toBeUndefined();
       expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${SOURCE}/${name}`));
     }
-  });
+  }, patience('carryBothSources'));
   const git = existsSync(here('.git'));
   (git ? it : it.skip)('the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/: a whole carry into a folder aside leaves them as they were (skipped where there is no commit to compare with)', () => {
     const standing = (): string => execFileSync('git', ['status', '--porcelain', '--untracked-files=all', '--', ...NEVER_WRITTEN], { cwd: root }).toString();

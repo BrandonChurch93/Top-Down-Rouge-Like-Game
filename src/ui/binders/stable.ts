@@ -1,9 +1,9 @@
 // The binder of the Stable: the nine mounts and which are won, the mount in the stall with its name, the
 // mount ridden under the tick, EQUIP or the lord that holds a mount, the horse cloth worn, and the six
-// mutation lines previewed stage by stage. A menu: no run is on hand (state is null). The mounts are the
-// catalogue's Stable rows; the lines and their stages are the plan's (game-plan/BALANCE-build.md).
+// mutation lines previewed stage by stage. A menu: no run is on hand (state is null). The mounts, the
+// lines and their stages are the rows of the data's own tables (src/data/tables.ts).
 // See src/ui/bind.ts for a binder's shape.
-import { catalogue, levels, planTable } from '../../data/index';
+import { dataTable, dataTableIds, levels } from '../../data/index';
 import type { LandLevels } from '../../data/index';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
@@ -54,35 +54,25 @@ export const lineControl = (line: string): string => `${KEY}line.${line}`;
 export const CLOTH = `${KEY}cloth`;
 
 /**
- * A mount and the land whose lord holds it. PICK and stand-in (game-plan/GAME-PLAN-exact-rules.md l.145, I3
- * "locked entries show what opens them"; the cell's forms are the catalogue's own, game-plan/GAME-PLAN-catalogue.md,
- * Stable): the data agent's DATA1 gives the mount's land (its DV15); until that is on main the "Opened by"
- * cell is read here: "First clear <land code> level n" names the land, any other is owned from the start.
+ * A mount and the land whose lord holds it: the mounts' table of the data (`dataTable('mounts')`,
+ * game-plan/GAME-PLAN-catalogue.md, Stable) in the plan's order, each with the land its row names
+ * (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked entries show what opens them"); a mount whose row
+ * names no land is owned from the start.
  */
 export interface Mount { id: string; land: LandLevels | null }
-export const MOUNTS: readonly Mount[] = (catalogue['Stable']?.order ?? []).map((id) => {
-  const raw = catalogue['Stable']?.items[id]?.['Opened by']?.raw ?? '';
-  return { id, land: levels.find((l) => l.code !== undefined && raw.startsWith(`First clear ${l.code} `)) ?? null };
+export const MOUNTS: readonly Mount[] = dataTableIds('mounts').map((id) => {
+  const [code] = dataTable('mounts').rows[id].lands;
+  return { id, land: code === undefined ? null : levels.find((l) => l.code === code) ?? null };
 });
 export const mountOf = (id: string | null | undefined): Mount | undefined => MOUNTS.find((m) => m.id === id);
 
 /**
- * The mutation lines and the three stages of each, by the stage's id. PICK and stand-in
- * (game-plan/BALANCE-build.md l.146 to l.163, the table "Line / stage": a row is "<Line> <stage>: <name>" and
- * its setting): the data agent's table of the mutations (DATA1, its DV14) is not on main; until it is the
- * plan's table is read here.
+ * The mutation lines in the plan's order and the stages of each in theirs, by the stage's id: the mutations'
+ * table of the data (`dataTable('mutations')`, game-plan/BALANCE-build.md l.146 to l.163, the table "Line /
+ * stage").
  */
-export const LINES: Readonly<Record<string, readonly string[]>> = (() => {
-  const table = planTable('BALANCE-build').tables.find((t) => t.rows.some((r) => /^`mutation_\w+` = /.test(r[1] ?? '')));
-  const lines: Record<string, string[]> = {};
-  for (const row of table?.rows ?? []) {
-    const told = /^(\w+) (\d+): /.exec(row[0] ?? ''), id = /`(\w+)`/.exec(row[1] ?? '')?.[1];
-    if (told === null || id === undefined) continue;
-    const line = told[1]!.toLowerCase();
-    (lines[line] ??= [])[Number(told[2]) - 1] = id;
-  }
-  return lines;
-})();
+export const LINES: Readonly<Record<string, readonly string[]>> = Object.fromEntries(dataTableIds('mutations').map((line) =>
+  [line, [...(dataTable('mutations').rows[line].stages ?? [])].sort((a, b) => a.stage - b.stage).map((s) => s.id)]));
 /** The stage a view previews of a line: none to all of its stages. */
 export const stageOf = (view: StableView, line: string): number => Math.max(0, Math.min(Math.floor(view.preview[line] ?? 0), LINES[line]?.length ?? 0));
 /** The stage a row names: the one previewed, or the first while none is. */

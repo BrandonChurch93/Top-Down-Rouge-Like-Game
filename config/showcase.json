@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 12:44 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from 3e2a662d to 8bfbdb14; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -641,7 +641,7 @@
           "waitsOn": "C: a mutation that rises through its stages in one ride"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 12:44 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from 3e2a662d to 8bfbdb14; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -692,7 +692,7 @@
           "waitsOn": "C1 and E1 (the chests): one weapon from its first level to its evolved form in one ride"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 12:44 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from 3e2a662d to 8bfbdb14; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -744,7 +744,7 @@
           "waitsOn": "E1 (the chests) and C: a chest that opens into an evolution in a ride"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 12:44 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from 3e2a662d to 8bfbdb14; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -797,7 +797,7 @@
           "waitsOn": "G1 (the app's road from Main through the World map and the Land view) and the capture agent (a clip of the menus is not built)"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 12:44 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",
@@ -849,7 +849,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set game`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; views moved: still4: second 750.867 to 749.5. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 12:44 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set game`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from 3e2a662d to 8bfbdb14; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",

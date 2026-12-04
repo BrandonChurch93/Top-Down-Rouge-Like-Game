@@ -7,11 +7,11 @@
 // Where a line's own timers live: in state.build.own (contract 3, W2), the weapons' bag that is no slot's,
 // under `mutation_<line>`; the ledger of the whole build under `mutationAll`.
 //
-// STAND-IN of the rules here, named where it stands: terrain clips nothing. The rear hoof point is the
-// rider's (contract 3, W5: Rider.rearHoof), and the rider's place while he has not written it.
+// The walls cut the lines' areas (BLD l.142; `cut` below). The rear hoof point is the rider's (contract 3,
+// W5: Rider.rearHoof), and the rider's place while he has not written it.
 import { fusions, weapons as weaponRows } from '../../data/index';
-import { shapeBox, stepSeconds } from '../contract/index';
-import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State, Vec } from '../contract/index';
+import { clipWalls, firstHit, shapeBox, stepSeconds } from '../contract/index';
+import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
   freeze, guardFacts, inCapsule, inCircle, inSector, isBig, killsForHalo, killsNoted, mutationId, nearestFirst, num,
@@ -92,6 +92,59 @@ interface M {
   kills: Kill[];
   /** True on a tick after a hit removed rider health. */
   hurt: boolean;
+  /** The walls that stand, taken once a tick by the first effect that asks (`wallsOf`). */
+  walls?: readonly Solid[];
+}
+
+/**
+ * The solids an area of a line is cut by (game-plan/BALANCE-build.md l.142, "area effects clip against
+ * impassable terrain, travel does not go through walls"; l.172, "Retain ... any view/terrain clipping").
+ * The reading is the contract's ONE reading of a clip (the lead's order of Dec 3, 2026, 8:30 PM MT;
+ * src/sim/contract/clip.ts, clipWalls): the solids of class 'wall' that stand, never a pillar, a prop, a
+ * gate or a barrier.
+ * PICK (BLD l.142 says "impassable terrain" and names no class of solid): the walls alone, as the enemies'
+ * danger marks are cut (game-plan/ENEMIES-elites.md l.20, "never at field pillars"). To undo: another list
+ * here.
+ */
+function wallsOf(m: M): readonly Solid[] {
+  return (m.walls ??= clipWalls(m.state));
+}
+
+/**
+ * True when a wall stands between the point (x, y) an area is cast from and the body: the line of no width
+ * from the point to the body's place meets a wall (firstHit with radius 0). Such a body is out of the area:
+ * no hit, no status, no push of it, and a search that takes the nearest passes it by. The point is the
+ * area's own: a circle's middle and a sector's origin, as the contract's clipCentre names them; where the
+ * shape is a box or a capsule the point is a PICK at its line. The shape said to the scene stays whole: the
+ * contract has no cut form of a weapon's shape.
+ * STAND-IN, named: the line below is the contract's door `cutFrom(walls, x0, y0, x, y)` of
+ * src/sim/contract/clip.ts place for place (the contract agent's mails of Dec 3, 2026, 8:33 and 8:56 PM MT;
+ * its commit 2990d68b on agent/integration, not on main yet). That door takes this line's place in the first
+ * rev after it is on main.
+ */
+function cut(m: M, x: number, y: number, e: Enemy): boolean {
+  const walls = wallsOf(m);
+  return walls.length > 0 && firstHit(walls, x, y, e.pos.x, e.pos.y) !== null;
+}
+
+/** The bodies of a list no wall cuts from a point, in the list's order. */
+function open(m: M, list: Enemy[], from: Vec): Enemy[] {
+  return wallsOf(m).length === 0 ? list : list.filter((e) => !cut(m, from.x, from.y, e));
+}
+
+/**
+ * A piece of the Fire line's trail cut from a body by a wall.
+ * PICK (BLD l.142; the contract's clipCentre names no point for a capsule): the trail burns outward from
+ * where the hoof went, so the point is the nearest point of the piece's spine to the body. To undo: the
+ * piece's newer end, or no cut of the trail.
+ */
+function cutFromSpine(m: M, p: Piece, e: Enemy): boolean {
+  if (wallsOf(m).length === 0) return false;
+  const dx = p.x1 - p.x0;
+  const dy = p.y1 - p.y0;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((e.pos.x - p.x0) * dx + (e.pos.y - p.y0) * dy) / len2));
+  return cut(m, p.x0 + t * dx, p.y0 + t * dy, e);
 }
 
 /** The bag of this name in the weapons' own that is no slot's (contract 3, W2: state.build.own). */
@@ -263,7 +316,7 @@ function steel(m: M, stage: number, own: JsonObject): void {
       const at = m.state.rider.pos;
       beat(f, 'fire', at);
       show(f, `pulse@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
-      for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G)) push(f, e, at, pushOf(m, e, pushL!));
+      for (const e of foes(m.state)) if (inCircle(e, at.x, at.y, radius! * m.pw.G) && !cut(m, at.x, at.y, e)) push(f, e, at, pushOf(m, e, pushL!));
     }
   }
 }
@@ -297,7 +350,7 @@ function fire(m: M, stage: number, own: JsonObject): void {
   // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage.
   const due = every(m, own, 'tickAt', tickS!);
   for (const e of foes(m.state)) {
-    const inside = [...pieces].reverse().find((p) => inCapsule(e, p.x0, p.y0, p.x1, p.y1, p.half));
+    const inside = [...pieces].reverse().find((p) => inCapsule(e, p.x0, p.y0, p.x1, p.y1, p.half) && !cutFromSpine(m, p, e));
     const was = e.status['mutFireIn'] === true;
     if (!inside) {
       if (was) delete e.status['mutFireIn'];
@@ -342,7 +395,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
     own['scanAt'] = m.now + m.ctx.ticks(scanS!);
     let told = false;
     for (const e of foes(m.state)) {
-      if (!inCircle(e, at.x, at.y, sparkRadius! * m.pw.G) || !rearmed(m, e, 'mutStorm', rearm!)) continue;
+      if (!inCircle(e, at.x, at.y, sparkRadius! * m.pw.G) || cut(m, at.x, at.y, e) || !rearmed(m, e, 'mutStorm', rearm!)) continue;
       // The line's beat: once on a scan that sparks one foe or more.
       if (!told) beat(f, 'fire', at);
       told = true;
@@ -354,7 +407,8 @@ function storm(m: M, stage: number, own: JsonObject): void {
   if (stage < 2) return;
   const [period, radius, hp] = tuple('storm', 2);
   if (!every(m, own, 'arcAt', period!)) return;
-  const first = nearestFirst(foes(m.state), at, radius! * m.pw.G)[0];
+  // The arc is travel from the mount (BLD l.142, "travel does not go through walls"): the nearest it can reach.
+  const first = open(m, nearestFirst(foes(m.state), at, radius! * m.pw.G), at)[0];
   if (!first) return;
   beat(f, 'fire', first.pos);
   // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT, "its own body if it has one"; BALANCE-build.md l.154,
@@ -367,7 +421,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const visited = [first.id];
   let last = first;
   for (let i = 0; i < jumps!; i++) {
-    const next = nearestFirst(foes(m.state).filter((e) => !visited.includes(e.id)), last.pos, jumpRadius! * m.pw.G)[0];
+    const next = open(m, nearestFirst(foes(m.state).filter((e) => !visited.includes(e.id)), last.pos, jumpRadius! * m.pw.G), last.pos)[0];
     if (!next) break;
     visited.push(next.id);
     strike(m, 'storm', next, jumpHp!, { from: last.pos });
@@ -386,7 +440,7 @@ function frost(m: M, stage: number, own: JsonObject): void {
   beat(f, 'fire', at);
   show(f, `breath@${m.now}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: length! * m.pw.G, dir: facing, halfAngle: half }, { from: m.now, until: m.now });
   for (const e of foes(m.state)) {
-    if (!inSector(e, at.x, at.y, length! * m.pw.G, facing - half, facing + half)) continue;
+    if (!inSector(e, at.x, at.y, length! * m.pw.G, facing - half, facing + half) || cut(m, at.x, at.y, e)) continue;
     // Stage 3: a direct Freeze on a small foe; an immune one, and every other body, takes the Chill stacks.
     if (stage >= 3 && small(e)) {
       const before = e.stunUntil;
@@ -444,7 +498,9 @@ function holy(m: M, stage: number, own: JsonObject): void {
       for (const side of [1, -1]) {
         // A box out from the flank, across the facing: the nearest small foes in it are swept outward.
         const inBox = foes(m.state).filter((e) => small(e) && Math.abs(e.pos.x - r.pos.x) <= (width! * m.pw.G) / 2 && (e.pos.y - r.pos.y) * side > 0 && (e.pos.y - r.pos.y) * side <= body + reach! * m.pw.G);
-        for (const e of inBox.sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, e, pushL!));
+        // PICK (BLD l.142; the contract's clipCentre names no point for a box): a wing is cut from the
+        // knight's place, where its box begins (the shape below). To undo: drop `open`.
+        for (const e of open(m, inBox, r.pos).sort(byNearThenOld(r.pos)).slice(0, most)) push(f, e, { x: e.pos.x, y: r.pos.y }, pushOf(m, e, pushL!));
         // For the scene (contract 3, W1): the wing's box on its one tick, out from the knight across the facing.
         show(f, `wing${side}@${m.now}`, shapeBox(r.pos.x, r.pos.y, r.pos.x, r.pos.y + side * (body + reach! * m.pw.G), (width! * m.pw.G) / 2), { from: m.now, until: m.now });
       }
@@ -490,7 +546,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
     if (m.now >= ownNumber(own, 'puffAt', m.now)) {
       own['puffAt'] = m.now + m.ctx.ticks(cooldown!);
       beat(f, 'fire', at);
-      for (const e of nearestFirst(foes(m.state), at, radius! * m.pw.G).slice(0, most)) mark(e);
+      for (const e of open(m, nearestFirst(foes(m.state), at, radius! * m.pw.G), at).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the puff's circle on its one tick.
       show(f, `puff@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: radius! * m.pw.G }, { from: m.now, until: m.now });
     }
@@ -501,7 +557,7 @@ function blight(m: M, stage: number, own: JsonObject): void {
       if (!k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
       beat(f, 'fire', k);
-      for (const e of nearestFirst(foes(m.state), k, spread! * m.pw.G).slice(0, most)) mark(e);
+      for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
       show(f, `spread${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, { from: m.now, until: m.now });
     }
