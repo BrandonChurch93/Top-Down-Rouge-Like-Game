@@ -3,6 +3,65 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## T39, THE VIEW REV: A RIDE UNDER NODE HOLDS THE VIEW THE APP TELLS, ON THE NEW READING AND WITH R82'S WHOLE VIEW (Dec 4, 2026, 6:03 AM MT)
+
+By the lead's mails of 3:35 AM and 4:36 AM MT: ONE rev of mine for t39, over RIDERS-W db725911, with the
+screens' sha in it BY MERGE: 77f625158c0ec29f1e459fbbb203622390453766 (R82's fill, `windowView` and
+`viewInputOf`; it holds BAR NUMBER 0d9492a0 and the contract's t39 keys 30e4cfbf). The chain: merge 8879b4f1
+(db725911 + 77f62515, no conflict) -> the code b9d3fb0f (11 files of bots/ and tests/bots/, no other) -> merge
+e691efe1 of main 94be93b7 (no conflict) -> this report. Nothing of replays/, judged/, bots/out/ or
+work/PICKS.md is in it.
+
+### 1. WHAT IT HOLDS
+
+- `bots/bar-view.ts` (new): `barViewOf(bar, data, level, viewOfKind)` joins the app's own `barMemoAtStart`,
+  `barOwedNow` and `viewInputOf` (src/ui/hud-top.ts) to a level and a window: `.start`, the view of the level's
+  first bar, and `.teller()`, asked once a step. NO copy of the rule in bots/ (the lead, 2:08 AM MT).
+- `bots/play.ts`: `PlayOptions.tell`; what it gives goes to the rules after the rider's own inputs of the step.
+- `bots/command.ts`, `bots/levels-ride.ts`: the strip handed in (`HudStrip`, `WindowRule`) gains `viewOf(name,
+  size, data, kind?)`, the app's WHOLE view of a window under a kind of bar (`windowView`: ground, strip and
+  R82's `hudOver`), and `bar`, the app's rule. `startWindow` and `rideWindows` take the app's view where it is
+  handed in. `bots/record.ts`, `bots/run.mjs`, `bots/levels.mjs`, `bots/index.ts` hand them on.
+- `tests/bots/bar-view.test.ts` (17 tests): the doubles of the rule; the start's whole view by kind; the four
+  windows' views are the app's; the first level in the wide window is told no view; THE FIRST LORD'S LEVEL
+  (computed from the data: LA1.10, bars bar, bar, captioned) in the four windows by `levelRide`, and the APP'S
+  OWN CORE (`createCore`) plays each ride's inputs without the views: it tells the same one view at the same
+  tick, adds no input, ends the same with the same last hash.
+- `tests/bots/limits.ts`: `TWO_LORD_RIDES_MS`, a lord's level ridden twice.
+
+### 2. RED FIRST, THEN GREEN (MEASURED in a scratch copy of the tree, beside four probes of mine)
+
+- RED, 4:57 to 5:05 AM MT: the code of the first reading carried over G's new revs: 17 tests, 6 passed, 11
+  failed (every view lacked `hudOver`).
+- GREEN, 5:05 to 5:20 AM MT: `npx vitest run tests/bots/bar-view.test.ts tests/bots/limits.test.ts`: 32
+  passed, 0 failed. LA1.1 135 s; the lord's level 335 / 269 / 254 / 307 s in the four windows.
+
+### 3. THE STORED RIDES IT MOVES (MEASURED 5:07 to 5:15 AM MT, each ridden on this tree without and with the rule)
+
+9 of 9 (replays/ 3, judged/ 6), every one BY ITS START ALONE: `RunStart.view.hudOver` now holds the app's
+parts over the field (weapons, relics, in all four windows), so every checkpoint's hash differs from the first
+on (tick 0). No view input is told in any of the nine (all are LA1.1, whose bars are all of one kind); the
+rider's inputs, the steps and the ends are equal in all nine. Lines kept: /tmp/t36/keep/moves39.log.
+
+### 4. THE WHOLE RUN (MEASURED on e691efe1's tree, 5:25:09 to 5:57:50 AM MT, ALONE)
+
+Alone: the four stand probes were stopped (`kill -STOP`) for its length; beside it I read files and wrote text
+in a scratch folder and ran nothing. `dist` was a link to /dev/shm for the run (95 MB free on /).
+- `npm test`: 886 files, 885 passed, 1 FAILED; 13,104 tests: 13,030 passed, 4 FAILED, 52 skipped, 6 expected
+  fail, 12 todo; 1,932 s. tests/bots: all passed. `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, 3,538
+  files, 96.02 MiB, 0 paths not relative, 0 outside addresses.
+- THE RED IS NOT OF bots/: tests/sim/rider/walls-clip.test.ts, 4 tests (a solid of class `gate` cuts a clipped
+  shape; the test expects none). MEASURED 5:58 to 6:00 AM MT, that file alone: on main 94be93b7: 19 passed; on
+  the screens' 77f62515 alone: 3 failed; on this union: 4 failed; on this union with the rider's gates rev
+  (origin/agent/rider-field-gates c0737387, a scratch tree, on no branch): 19 passed. So it is the gates'
+  seam: 77f62515 carries the contract's gate words (5286aed7), main does not hold the rider's rev for them yet.
+
+### 5. PICKS, NOT DONE
+
+PICKS: none new. NOT DONE: the capture agent's take in tools/lib/judged-ride.mjs (its own rev over this sha,
+settled by mail at 4:48 AM MT); a standing test against STORED page records (my pick: the standing test is
+the live one of 1, the app's core on this tree, since a stored record goes red whenever rules move).
+
 ## THE WALLS' TRIAL, REV W: THE GATHERPULL MEND; BOTH COUNTS; THE PLAN'S SAMPLE; NO END; THE FLIP; NAMED LIMITS. THE VIEW WAITS FOR T39 (Dec 4, 2026, 4:32 AM MT)
 
 By the lead's mail of 3:35 AM MT (the manager's BUILD-43, 3 (e)) the view the app tells does NOT ride the
