@@ -2,6 +2,14 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A: the named time limits of my tests (the lead's rule 1 of 1:22 AM MT), and a whole run on the landed merge. Dec 4, 2026, 1:52 AM MT
+- b5edc9d085123d3cd0ab8132852436c24049fded, over the hand-in for T38 (da7d88f9, the section below), tests alone, no file of the game: every test file of tests/sim/cards and tests/sim/chests and tests/sim/boss/warlord-la7-ride.test.ts says a named limit at its head (`vi.setConfig({ testTimeout: NAME })`): REAL_RIDE_MS (240,000) in the 12 files that ride the real rules (createSim, themselves or through the chests' fixtures), CARRIED_FILE_MS (60,000) in the 6 that read the plan's carried tables or kept outputs; the two names live in tests/sim/cards/helpers.ts (the ridden game of land 7 has its own). They are the machine's milliseconds, the lead's own words, no number of the game.
+- tests/sim/cards/limits.test.ts (new, 21 tests) keeps the two folders to it: each test file says exactly one of the two names, the ride's where it rides; and a test is in fact given the limit its file says (read off the test's own task). MEASURED by hand: a file with the wrong name, and a file with none, each turn it red (1 failed, 20 passed).
+- My signatures' tests (tests/sim/boss/*-la*.test.ts) ride the role's fixture, not the real loop, and read no file: unchanged (STATED, read; warlord-la7-ride is the one that rides).
+- WHOLE RUN ON THE LANDED MERGE (MEASURED 1:28 to 1:51 AM MT Dec 4, niced, nothing beside it on the machine) on b5edc9d0 = the landed main 43ae4af6 + da7d88f9 + this rev: npm test exit 0, 808 files of 808; 12,128 tests passed, 1 expected fail, 52 skipped, 9 todo (12,190). npm run build exit 0. npm run mathcheck exit 0.
+- So the line "NOT MEASURED: a whole run on the landed merge" of the section below is answered for the tree that holds da7d88f9 whole.
+- The sha handed in holds this section over b5edc9d0: a commit of this file alone.
+
 ## SIGNS A for T38, on the landed main: the quick list on the merge, and BUILD-41B 3. Dec 4, 2026, 1:24 AM MT
 - THE MERGE: agent/signs-a 69144c21b02669e51a121ea3c703996e2adfd402 = 8792dbd9 merged with the landed main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37; e1805048) and with the takeoff's move 0b7eac86 and the report (never rebased). Over main it changes five files: src/sim/boss/skylord-la4.ts, src/sim/boss/warlord-la5.ts, their two tests and this report; none that the landing made anew (STATED: git diff --name-only origin/main).
 - QUICK LIST ON THE LANDED MERGE 69144c21 (MEASURED 1:21 to 1:24 AM MT Dec 4, niced, nothing beside it): tsc clean; tests/sim/boss + tests/sound exit 0, 163 files of 163; 2,804 tests passed, 0 failed, 10 skipped, 8 todo.
