@@ -157,12 +157,13 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       expect(m.inset, name).toEqual(onFile(row.well!, row.turned === true));
       expect(row.well, name).toEqual(index.rows[name]!.well);
       expect(index.rows[name]!.record_well, name).toEqual(kit[name]!.well);
-      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); continue; }
+      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); expect(index.rows[name]!.cut_px, name).toBe(0); continue; }
       moved++;
       expect(row.well_record, name).toEqual(kit[name]!.well);
       expect(row.well, name).not.toEqual(row.well_record);
       for (let i = 0; i < 4; i++) expect(row.well![i]!, `${name} side ${i}`).toBeGreaterThanOrEqual(row.well_record[i]!);
-      expect(index.rows[name]!.dropped_px, name).toBeGreaterThan(0);
+      // The bounds move where px of the measure's well were left out: islands dropped, or a short outermost row cut (KIT 21, KIT 22).
+      expect(index.rows[name]!.dropped_px + index.rows[name]!.cut_px, name).toBeGreaterThan(0);
     }
     // The finding of the screens' painter (G3, Dec 3, 2026, 11:14 AM MT): the record's well of bar.xp.track
     // reaches left over the stud of its tip. That one is moved; where the floor begins at the middle row is
