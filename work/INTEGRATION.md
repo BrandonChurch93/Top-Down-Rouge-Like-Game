@@ -911,8 +911,8 @@ Files: `src/sim/contract/types.ts` (`HAZARD_CLIPS`, `HazardClip`, `Hazard.clip`)
 PICK (one, `clip.ts`, `clipCentre`; ENEMIES-elites.md l.20): the line names a centre for a circle and a ring only, so a sector, a capsule and a box have none: the key on one cuts nothing and the guard says it strays. The lead's own pick (the shape's centre as the point the wall shadows from) stands as the line gives it.
 
 MEASURED on the tree of this commit:
-- Red first: the test with no key in the contract, 14 of 14 failed. With it: 15 passed (one test added after the fifth control below).
-- Red by hand on `clip.ts`, each put back and the file compared with its kept copy: every solid cuts (the class not asked), 3 fail; a sector given a centre, 1 fails; the key not asked, 2 fail; the place alone asked (no line), 10 fail; the guard forgetting the shape, 1 fails; a line a thousandth of an L wide: 0 failed at first, so the test of the line's no width was added, and then 1 fails.
+- Red first: the test was written and run before the key was in the contract and failed; counted afterwards with the export line of `index.ts` taken out and put back: 15 of 15 failed. With the key: 15 passed (one of the 15 was added after the last control below).
+- Red by hand on `clip.ts`, each put back and the file compared with its kept copy: every solid cuts (the class not asked), 3 fail; a sector given a centre, 1 fails; the key not asked, 2 fail; the place alone asked (no line), 10 fail; the guard forgetting the shape, 1 fails; a line a thousandth of an L wide (`firstHit` asked with a radius): 0 failed at first, so the test of the line's no width was added, and then 1 fails.
 - `npx tsc --noEmit -p .` exit 0. The quick list (`tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`): 44 files, 563 passed, 30 skipped.
 
 NOT DONE: no whole run on this commit (the order: its sha goes to the three readers before any whole run); the rider does not read the key yet, so a hazard with the key hurts as one without it until the rider's rev; the scene does not cut the picture yet; no card writes the key.
