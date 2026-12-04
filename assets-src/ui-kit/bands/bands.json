@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame's painted band reaches in from its edge, as drawn: `px` is the reach on the frame's cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record's own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame's top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times what the record's function has for it, the row's own band_pt in the record (`from` \"record\") or its slice_pt (`from` \"slice_pt\"). See make.py.",
+  "note": "Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame's painted band reaches in from its edge, as drawn: `px` is the reach on the frame's cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record's own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame's top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times the row's own band_pt in the record where the record says one (`from` \"record\"), and null where it says none (`from` \"none\"): no number that is not the band as drawn is written, and the register's row then names no band. See make.py.",
   "measure": {
     "file": "research/round7/compose/dk/widgets.py",
     "blob": "e70bc1108853545a01d07c5f525b62e347b624e6",
@@ -34,13 +34,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        5,
-        5,
-        5,
-        5
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "button.iconbox": {
       "of": "original/redraw/button.iconbox.box.png",
@@ -58,13 +53,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        10,
-        10,
-        10,
-        10
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "button.iconbox.pause": {
       "of": "original/redraw/button.iconbox.pause.png",
@@ -82,13 +72,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        17.67,
-        17.67,
-        17.67,
-        17.67
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "card.frame.dark": {
       "of": "original/redraw/card.frame.dark.frame.png",
@@ -198,13 +183,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        7,
-        7,
-        7,
-        7
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "panel.frame": {
       "of": "original/panel.frame.frame.webp",
@@ -245,13 +225,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        38,
-        38,
-        38,
-        38
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "panel.parchment.frame": {
       "of": "original/panel.parchment.frame.frame.webp",
@@ -316,13 +291,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        9.67,
-        9.67,
-        9.67,
-        9.67
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "plate.notice": {
       "of": "original/redraw/plate.notice.frame.png",
@@ -340,13 +310,8 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        4.67,
-        4.67,
-        4.67,
-        4.67
-      ],
-      "from": "slice_pt"
+      "band_pt": null,
+      "from": "none"
     },
     "plate.row": {
       "of": "original/redraw/plate.row.normal_t3.webp",

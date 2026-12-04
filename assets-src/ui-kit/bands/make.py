@@ -25,13 +25,14 @@ THE SCALE is the one a frame is drawn at, not the record's function's: one px of
 record's function divides by the mean of the four slices and understates a frame whose slices differ: the
 lead's ruling). `band_pt` is the reach times that, rounded to the hundredth of a pt.
 
-A FRAME THAT CANNOT BE READ (its middle is painted, so the walk finds no clear px on a side) keeps what the
-record's function has for it (the lead's ruling, 3:44 PM MT: "those keep slice_pt, as the record's function has
-it"): the row's own `band_pt` in the record where the row says one (the record's key of a frame with a painted
-face, widgets.py: "a frame with a painted face says its band itself"), else its `slice_pt`; four times the one
-number, and `from` says which ("record" or "slice_pt"; "picture" where the reach was read). That the record's
-own number goes before `slice_pt` is a PICK of this script, by the function's own order (widgets.py, `band_pt`:
-the row's key is asked first).
+A FRAME THAT CANNOT BE READ (its middle is painted, so the walk finds no clear px on a side) names a band only
+where the record's own row says one (the record's key of a frame with a painted face, widgets.py: "a frame with
+a painted face says its band itself"): four times that number, `from` "record". Where the record says none, NO
+band is written: `band_pt` null, `from` "none", and the kit's script puts no band_pt, band_px or band_from on
+the row, so that a reader takes the record's floor inset as it did before there was a band (KIT 14; the lead's
+ruling of Dec 3, 2026, 5:36 PM MT: "a number that is not the band as drawn is not written"). KIT 13 wrote the
+row's `slice_pt` there, as the record's function has it; that is the corner the frame is cut by, not its band
+as drawn (box.block: slice_pt 5, its rim and gold line end at 2.5 pt on the picture).
 
 Needs Pillow. Reads no clock and no random number: the same sources give the same bytes.
 """
@@ -106,11 +107,10 @@ def make(text, measure):
             said = row.get('band_pt')
             if said is not None and not (isinstance(said, (int, float)) and said > 0):
                 raise SystemExit(f'{name}: its band_pt in the record is no one number over 0: {said!r}')
-            one = said if said is not None else slice_pt
-            out.update({'px': None, 'unread': [s for s, g in zip(SIDES, got) if g is None], 'band_pt': [one] * 4, 'from': 'record' if said is not None else 'slice_pt'})
+            out.update({'px': None, 'unread': [s for s, g in zip(SIDES, got) if g is None], 'band_pt': [said] * 4 if said is not None else None, 'from': 'record' if said is not None else 'none'})
         rows[name] = out
     index = {
-        'note': 'Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame\'s painted band reaches in from its edge, as drawn: `px` is the reach on the frame\'s cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record\'s own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame\'s top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times what the record\'s function has for it, the row\'s own band_pt in the record (`from` "record") or its slice_pt (`from` "slice_pt"). See make.py.',
+        'note': 'Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame\'s painted band reaches in from its edge, as drawn: `px` is the reach on the frame\'s cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record\'s own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame\'s top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times the row\'s own band_pt in the record where the record says one (`from` "record"), and null where it says none (`from` "none"): no number that is not the band as drawn is written, and the register\'s row then names no band. See make.py.',
         'measure': measure,
         'order': SIDES,
         'rows': rows,
@@ -146,10 +146,12 @@ def main(argv):
     print('part: reach in px left top right bottom; slice_pt; top slice; band_pt left top right bottom')
     for name, r in rows.items():
         px = ' '.join(str(v) for v in r['px']) if r['px'] else f'not read ({", ".join(r["unread"])}: no clear px, its middle is painted)'
-        print(f'{name}: {px}; {r["slice_pt"]}; {r["top"]}; {" ".join(str(v) for v in r["band_pt"])}' + ('' if r['from'] == 'picture' else f' (kept: the record\'s {"own band_pt" if r["from"] == "record" else "slice_pt"})'))
+        band = ' '.join(str(v) for v in r['band_pt']) if r['band_pt'] else 'none named'
+        print(f'{name}: {px}; {r["slice_pt"]}; {r["top"]}; {band}' + (' (kept: the record\'s own band_pt)' if r['from'] == 'record' else ''))
     for b in bad: print('FAULT', b)
     read = sum(1 for r in rows.values() if r['from'] == 'picture')
-    print(f'bands: {len(rows)} frames, {read} read on their pictures, {len(rows) - read} not read; walk {measure["file"]} l.{measure["lines"][0]} to l.{measure["lines"][1]} (blob {measure["blob"][:8]})' + (', whole' if check and not bad else ''))
+    none = sum(1 for r in rows.values() if r['from'] == 'none')
+    print(f'bands: {len(rows)} frames, {read} read on their pictures, {len(rows) - read} not read ({none} of them name no band); walk {measure["file"]} l.{measure["lines"][0]} to l.{measure["lines"][1]} (blob {measure["blob"][:8]})' + (', whole' if check and not bad else ''))
     return 1 if bad else 0
 
 
