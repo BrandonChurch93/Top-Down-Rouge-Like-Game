@@ -808,3 +808,16 @@ Both are optional, laid with their lines of the plan and written by no module ye
 - The hash, rule 6: a base with the list is hashed whole; with none it is hashed as before, so no hash of a run made before the word moves.
 - PICK (`types.ts`, HudRect; ENEMIES-behaviours.md l.37 names no part): only what stands for the whole run is handed; a part that lies over the field for a time is not. To undo: the screens add the part under its own name.
 - Who does what: the screens fill it in `src/app/core.ts` beside `hudTop` (the start and every input `view`, sent when it changes; the Text size moves it); the enemies' guard reads `hudOverGround`. The three revs ride ONE trial (t39).
+
+### The land's rule at a giant's inherited attack (Dec 4, 2026, 6:00 AM MT; R89, the lead's ruling of 4:50 AM MT; for the trial after t39)
+
+`game-plan/ENEMIES-behaviours.md` l.159 (and the same line of every inherited giant card): "If this body carries a land rule, apply it to this attack as on its regular (LR74), including Fae Glamour for the Giant Gloam Hound (LR55)"; `ENEMIES-bosses.md` l.612 names the giants that carry one. A giant is the boss's body and the land rules live with the enemies; the boss imports nothing of `src/sim/enemies`. The seam is four optional calls of `EnemiesModule` (`modules.ts`), each with the boss's own body:
+
+| Call | Asked by the boss | The answer |
+|---|---|---|
+| `landRuleAim?(state, ctx, body, card, plain)` | where the body takes the aim of its inherited card, before its lane, its place and its way out | `plain` where no rule has a say, a unit bearing of a rule's own, or null: the card does not begin on this tick |
+| `landRuleStart?(state, ctx, body, ready)` | once the card is ready but for where the feet stand, the place and the way out; `ready()` gives the card's own shapes (`LaidShape[]`) from `body.pos` as it stands when called, or null | one of `LAND_RULE_STARTS`: `none` (go on as ever), `wait` (no card begins on this tick, the body moves as ever), `step` (a rule took the place and began a step: nothing more on this tick) |
+| `landRuleCarry?(state, ctx, body)` | once a tick for a body between its cards, from the tick after a `step` | true while the step carries the body: the rule moved it, the boss runs nothing of its own for it and it gives no touch; false, and the card is tried from where the body stands, with its full tell |
+| `landRuleEnded?(state, ctx, body, end)` | once for each completed inherited attack, where the card's last strike is over; `end` is a `LandRuleEnd` (`at`, `dir`, `card`, `blocked`) | nothing: the rules that follow an attack's end lay their effect from it |
+
+The stub holds none of the four, and a caller that finds none goes on as ever. The enemies' side fills them (the enemies' builder for the module's door and the rules it owns, the land rules' agents for theirs); the boss calls them; each side red first. One pick, marked in `modules.ts`: the plan names no moment and the ruling names "start and strike"; the four moments are those a regular's own card has with a land rule, so that a rule is written once for both. The test of the contract's part: `tests/sim/contract/land-rule-seam.test.ts` (the three words, the guarded reading, a filled module reached through `ctx.modules`, and that no file under `src/sim/boss` names the enemies' folder in an import).

@@ -491,6 +491,39 @@ export interface WeaponsModule {
   freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
 }
 
+/**
+ * R89 (the lead's ruling of Dec 4, 2026, 4:50 AM MT: "the land's rule at a giant's inherited attack goes
+ * through a SEAM OF THE CONTRACT ... a word by which a boss's body asks its land's rule at an inherited
+ * attack's start and strike"; game-plan/ENEMIES-behaviours.md l.159, "If this body carries a land rule,
+ * apply it to this attack as on its regular (LR74), including Fae Glamour for the Giant Gloam Hound
+ * (LR55)"; ENEMIES-bosses.md l.612, the giants that carry one): how the land's rules answered a boss's body
+ * whose inherited card is ready (EnemiesModule.landRuleStart). 'none': no rule took the tick, the body goes
+ * on as ever. 'step': a rule took the body's place of the land and began a step that carries the body
+ * (Fae Glamour's, l.595): the boss does nothing more with the body on this tick and asks `landRuleCarry`
+ * from the next tick on. 'wait': a rule took the tick with no place (it waits for one): no card begins on
+ * this tick and the body moves as ever.
+ */
+export const LAND_RULE_STARTS = ['none', 'wait', 'step'] as const;
+export type LandRuleStart = (typeof LAND_RULE_STARTS)[number];
+
+/**
+ * R89: where and how a boss's body's inherited attack ended, as the land's rules are told of it
+ * (EnemiesModule.landRuleEnded). The same four things a regular's hand tells of its own card's end.
+ */
+export interface LandRuleEnd {
+  /**
+   * The ground point the attack ended at: the stopped feet of a rush (the Giant Cut-in, the Giant Ram), the
+   * tip of a standing cone (the Giant Hook, the Giant Shield Shove).
+   */
+  at: Vec;
+  /** The attack's bearing as it was locked, a unit vector. */
+  dir: Vec;
+  /** The heading of the attack's card, as the plan writes it and the data's tables are read by it. */
+  card: string;
+  /** True for a rush that a solid or a root stopped short of its lane's end. */
+  blocked: boolean;
+}
+
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */
 export interface EnemiesModule {
   init(state: State, ctx: Ctx): void;
@@ -539,6 +572,50 @@ export interface EnemiesModule {
    * before, and no card of Phase 1 reads it.
    */
   pushShare?(state: State, ctx: Ctx, enemy: Enemy, from?: Vec): number;
+  /**
+   * R89, the four calls by which a boss's body asks its land's rule at an inherited attack (LR74; see
+   * LAND_RULE_STARTS). The boss calls them for a body it owns, where a regular's hand of the enemies asks
+   * the same of its own card; the enemies' side fills them, each rule answering for the bodies that carry
+   * it (a body that carries none is answered as if no rule stood); the boss imports nothing of
+   * src/sim/enemies. All four are optional and the stub holds none: a caller that finds none goes on as
+   * ever (the plain aim, no rule's start, no carry, no end told).
+   * PICK (ENEMIES-behaviours.md l.159, "apply it to this attack as on its regular", names no moment; the
+   * ruling names "start and strike"): the moments are the four a regular's own card has with a land rule,
+   * so that a rule is written once for both: the aim and the start at the attack's start, the step between
+   * the start and the tell, and the end of the strike. To undo: drop a call; no state is kept by them.
+   *
+   * landRuleAim: the land rules' say of the card's aim, asked where the body takes it and before its lane,
+   * its place and its way out are asked. `card` is the card's heading as the plan writes it; `plain` the
+   * body's own unit bearing. The answer is `plain` where no rule has a say, a unit bearing of a rule's own,
+   * or null: the card does not begin on this tick.
+   */
+  landRuleAim?(state: State, ctx: Ctx, body: Enemy, card: string, plain: Vec): Vec | null;
+  /**
+   * R89: a land rule's start before the body's own, asked once the inherited card is ready to make its
+   * attempt but for where the feet stand, the place and the way out ("test the fully formed copy's position
+   * first, rather than requiring the original feet to be in range", ENEMIES-behaviours.md l.595). `ready`
+   * reads the card's own When at `body.pos` as it stands when called and gives the shapes the card would
+   * lay from there, or null where it would not begin; a rule may set `body.pos` for the call and sets it
+   * back. The answer is one of LAND_RULE_STARTS.
+   */
+  landRuleStart?(state: State, ctx: Ctx, body: Enemy, ready: () => readonly LaidShape[] | null): LandRuleStart;
+  /**
+   * R89: true while a step that a rule began at `landRuleStart` carries the body, asked by the boss once a
+   * tick for a body between its cards, from the tick after the 'step' answer: the rule moved the body on
+   * this tick, the boss runs nothing of its own for it, and the body gives no touch ("During the step the
+   * real carrier stays hittable, but causes no body touch", l.597). On the first tick it answers false the
+   * body is the boss's again and its card is tried from where it stands, with its full tell ("immediately
+   * run the full parent Wind-up from that actual origin", l.596).
+   */
+  landRuleCarry?(state: State, ctx: Ctx, body: Enemy): boolean;
+  /**
+   * R89: the body's inherited attack ended, said by the boss once for each completed attack where the
+   * card's last strike is over (never for a cancelled one), as a regular's hand says its own card's end.
+   * The rules that follow an attack's end lay their effect from it, under their own caps and placement
+   * (ENEMIES-behaviours.md l.519, "Post-strike effects read the legal endpoint at the end of the parent
+   * move, using actual clipped travel").
+   */
+  landRuleEnded?(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void;
 }
 
 /** S5, src/sim/director/: the budget, the minute plan, caps, spawn places, elite slots, events. */
