@@ -278,7 +278,7 @@ export function layIce(sink: WorldSink, cx: number, cy: number, w: number, h: nu
   // the half under a rimmed body is no ice worn yet: its painter tells the box and lays the other half
   if (half === 'under' || !(w > 0) || !(h > 0) || !(alpha > 0)) return;
   if (last !== null && last.id === id && last.now === (sink.now ?? 0) && last.held) last.iced = true;
-  else last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: true, held: true };
+  else last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: true, held: true, within: false };
 }
 
 /**
@@ -319,7 +319,7 @@ export function layCrystals(sink: WorldSink, cx: number, cy: number, w: number, 
  * in the same picture, and is asked by the body's id and the picture's moment: so the same list gives the
  * same picture, and nothing is carried from one moment to the next.
  */
-let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean; held: boolean } | null = null;
+let last: { id: number; now: number; cx: number; cy: number; w: number; h: number; alpha: number; iced: boolean; held: boolean; within: boolean } | null = null;
 
 /**
  * The box the ice was laid round last: the body's id, the box's middle and its sides in L, the body's opacity;
@@ -338,10 +338,14 @@ export function icedBox(): { id: number; cx: number; cy: number; w: number; h: n
  * `held`: the body is held (the word a painter that tells held bodies alone need not say). The scene's `frozen`
  * item reads the box of a body told HELD alone (one told free is taken for a stand-in's, as before the thaw);
  * the scene's `thawed` item reads the box of either.
+ * `within`: this painter stands a held body IN its ice (it lays the half under the body itself: regular.ts).
+ * The thaw under Reduce Motion reads it: of such a body's ice the half that stood OVER it fades and the half
+ * that stood under it is not laid (the thaw's item comes after its body: what stood behind the body would
+ * step before it); a body told without it wore its ice whole over it, and the whole fades.
  */
-export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number, held = true): void {
-  if (last === null) { last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false, held }; return; }
-  last.id = id; last.now = sink.now ?? 0; last.cx = cx; last.cy = cy; last.w = w; last.h = h; last.alpha = alpha; last.iced = false; last.held = held;
+export function noteBody(sink: WorldSink, id: number, cx: number, cy: number, w: number, h: number, alpha: number, held = true, within = false): void {
+  if (last === null) { last = { id, now: sink.now ?? 0, cx, cy, w, h, alpha, iced: false, held, within }; return; }
+  last.id = id; last.now = sink.now ?? 0; last.cx = cx; last.cy = cy; last.w = w; last.h = h; last.alpha = alpha; last.iced = false; last.held = held; last.within = within;
 }
 
 /**
@@ -405,7 +409,11 @@ export const THAW = {
   low: 0.5,
   /** The shapes the thaw of one body is with the ice of code: each shard its dark line and its face. */
   shapes: 2 * ICE.shards.length,
-  /** Under Reduce Motion: the ice as it stood, still, begun at this share of its held strength (the first picture is already not the held one) and thinning evenly to nothing. */
+  /**
+   * Under Reduce Motion: the ice as it stood, still, begun at this share of its held strength (the first picture is already not the held
+   * one) and thinning evenly to nothing. Of a body that stood IN its ice, the half that stood over it alone: the thaw is laid after its
+   * body, and the cluster that stood behind the body would step before it (a pop, where a plain fade is asked).
+   */
   fadeFrom: 0.7,
 } as const;
 
@@ -419,19 +427,21 @@ export function thawStands(book: IceBook | null | undefined): book is IceBook {
  * was held at), `t` of its life spent (0 at the thaw's own tick, 1 at its end: plan.ts, thawTimes().ticks).
  * `alpha`: the body's own. `reduce`: Reduce Motion is on. `back`: the side the body's back is on.
  * With the pieces in the book: the heap and one or two chunks; else the foot's shards of code. Under Reduce
- * Motion the ice as it stood (the lay GLASS, or the crystals), thinning. Says how many pictures and shapes it
- * laid. It reads no clock and keeps nothing: the same body at the same share gives the same picture.
+ * Motion the ice as it stood (the lay GLASS, or the crystals), thinning: `stood` says which of it lay over the
+ * body, the half `over` (a body that stood in its ice) or the `whole` (a body that wore it whole over it).
+ * Says how many pictures and shapes it laid. It reads no clock and keeps nothing: the same body at the same
+ * share gives the same picture.
  */
-export function layThaw(sink: WorldSink, book: IceBook | null, cx: number, cy: number, w: number, h: number, id: number, alpha: number, t: number, reduce: boolean, back: 1 | -1 = -1): number {
+export function layThaw(sink: WorldSink, book: IceBook | null, cx: number, cy: number, w: number, h: number, id: number, alpha: number, t: number, reduce: boolean, back: 1 | -1 = -1, stood: 'over' | 'whole' = 'over'): number {
   if (!(w > 0) || !(h > 0) || !(alpha > 0) || !(t >= 0)) return 0;
   const times = thawTimes(), age = t * times.ticks;
   if (reduce) {
     const left = 1 - age / times.fadeTicks;
     if (!(left > 0)) return 0;
     const a = alpha * THAW.fadeFrom * left;
-    if (glassStands(book)) return layGlass(sink, book, cx, cy, w, h, id, a, 'behind', back) + layGlass(sink, book, cx, cy, w, h, id, a, 'before', back);
-    layCrystals(sink, cx, cy, w, h, id, a, ICE.shards, 'whole');
-    return ICE.parts;
+    if (glassStands(book)) return (stood === 'whole' ? layGlass(sink, book, cx, cy, w, h, id, a, 'behind', back) : 0) + layGlass(sink, book, cx, cy, w, h, id, a, 'before', back);
+    layCrystals(sink, cx, cy, w, h, id, a, ICE.shards, stood);
+    return stood === 'whole' ? ICE.parts : ICE.parts - ICE.under;
   }
   const spent = age / times.breakTicks;
   if (!(spent < 1)) return 0;
@@ -476,7 +486,7 @@ export function thawMarkOf(book: IceBook | null): WorldPainter {
     const told = last !== null && last.id === item.id && last.now === (sink.now ?? 0) ? last : null;
     const back = item.facing < 0 ? 1 : -1;
     const reduce = (item.flags & FLAG.reduceMotion) !== 0;
-    if (told === null) layThaw(sink, book, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, item.t, reduce, back);
-    else layThaw(sink, book, item.x + (told.cx - item.x2), item.y + (told.cy - item.y2), told.w, told.h, item.id, told.alpha, item.t, reduce, back);
+    if (told === null) layThaw(sink, book, item.x, item.y, 2 * item.size, 2 * item.size, item.id, 1, item.t, reduce, back, 'whole');
+    else layThaw(sink, book, item.x + (told.cx - item.x2), item.y + (told.cy - item.y2), told.w, told.h, item.id, told.alpha, item.t, reduce, back, told.within ? 'over' : 'whole');
   };
 }

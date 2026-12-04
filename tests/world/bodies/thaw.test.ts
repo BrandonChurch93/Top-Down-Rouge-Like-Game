@@ -59,9 +59,9 @@ const bw = BOX.w * (1 + 2 * ICE.pad), bh = BOX.h * (1 + 2 * ICE.pad), foot = BOX
 const HEAP = `${ICE_PART}${THAW.heap}`, CHUNK = `${ICE_PART}${THAW.chunk}`;
 const HELD = [...GLASS.behind, GLASS.row, ...GLASS.panes].map((n) => `${ICE_PART}${n}`);
 /** The thaw of one body round the tests' box, `t` of its life spent. */
-const thaw = (t: number, id = 0, reduce = false, book: FrameBook | null = withIce) => {
+const thaw = (t: number, id = 0, reduce = false, book: FrameBook | null = withIce, stood?: 'over' | 'whole') => {
   const s = sink(40);
-  const laid = layThaw(s.sink, book, BOX.cx, BOX.cy, BOX.w, BOX.h, id, 1, t, reduce);
+  const laid = stood === undefined ? layThaw(s.sink, book, BOX.cx, BOX.cy, BOX.w, BOX.h, id, 1, t, reduce) : layThaw(s.sink, book, BOX.cx, BOX.cy, BOX.w, BOX.h, id, 1, t, reduce, -1, stood);
   return { ...s, laid };
 };
 /** The shares of the thaw's life at its whole ticks, from the thaw's own tick to its last. */
@@ -70,9 +70,9 @@ const left = (p: Pic): number => p.x - (p.sx < 0 ? 1 - p.ax : p.ax) * Math.abs(p
 const top = (p: Pic): number => p.y - p.ay * p.sy;
 const area = (ps: Pic[]): number => ps.reduce((sum, p) => sum + Math.abs(p.sx * p.sy), 0);
 /** The ice of the same body held round the same box, as the lay GLASS lays it: the cluster behind, the panes and the row before. */
-const held = (id = 0) => {
+const held = (id = 0, behind = true) => {
   const s = sink(40);
-  layGlass(s.sink, withIce, BOX.cx, BOX.cy, BOX.w, BOX.h, id, 1, 'behind');
+  if (behind) layGlass(s.sink, withIce, BOX.cx, BOX.cy, BOX.w, BOX.h, id, 1, 'behind');
   layGlass(s.sink, withIce, BOX.cx, BOX.cy, BOX.w, BOX.h, id, 1, 'before');
   expect(s.pics.length).toBeGreaterThan(0);
   expect(s.pics.every((p) => HELD.includes(p.frame))).toBe(true);
@@ -213,11 +213,17 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     expect(s.pics.length).toBeLessThan(was);
   });
 
-  it('REDUCE MOTION, A PLAIN FADE: the ice as it stood, nothing moves, no fallen piece, weaker than held from the first picture and gone by the plan\'s fade', () => {
+  it('REDUCE MOTION, A PLAIN FADE: the ice that stood BEFORE the body as it stood, nothing moves, no fallen piece, weaker than held from the first picture and gone by the plan\'s fade; THE CLUSTER THAT STOOD BEHIND THE BODY IS NOT LAID (the thaw is laid after its body: what stood behind it would step before it); round a body whose ice lay whole over it (a stand-in), the whole ice', () => {
     const times = thawTimes();
+    const BEHIND = GLASS.behind.map((n) => `${ICE_PART}${n}`);
     for (const id of [0, 1]) {
-      const was = held(id);
+      // a stand-in's ice lay whole over it: the whole of it fades
+      const whole = thaw(0, id, true, withIce, 'whole');
+      expect(whole.pics.map((p) => p.frame)).toEqual(held(id).map((p) => p.frame));
+      expect(whole.pics.some((p) => BEHIND.includes(p.frame))).toBe(true);
+      const was = held(id, false);
       const first = thaw(0, id, true);
+      expect(first.pics.some((p) => BEHIND.includes(p.frame))).toBe(false);
       expect(first.shapes).toHaveLength(0);
       expect(first.pics.map((p) => p.frame)).toEqual(was.map((p) => p.frame));
       expect(first.pics.some((p) => p.frame === HEAP || p.frame === CHUNK)).toBe(false);
@@ -258,7 +264,9 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     expect(thaw(thawTimes().breakTicks / thawTimes().ticks, 0, false, noIce).laid).toBe(0);
     const calm = thaw(0, 0, true, noIce);
     expect(calm.pics).toHaveLength(0);
-    expect(calm.shapes).toHaveLength(ICE.parts);
+    // the half that stood over the body alone; round a stand-in, whose ice lay whole over it, the whole
+    expect(calm.shapes).toHaveLength(ICE.parts - ICE.under);
+    expect(thaw(0, 0, true, noIce, 'whole').shapes).toHaveLength(ICE.parts);
     const later = thaw(1 / thawTimes().ticks, 0, true, noIce);
     later.shapes.forEach((p, k) => {
       expect([p.shape, p.x, p.y, p.sx, p.sy]).toEqual([calm.shapes[k]!.shape, calm.shapes[k]!.x, calm.shapes[k]!.y, calm.shapes[k]!.sx, calm.shapes[k]!.sy]);
@@ -335,6 +343,16 @@ describe('the thaw\'s item of the scene (`status`, `thawed`): a living body, dra
     thawMarkOf(withIce)(mark({ id: 9, size: 0.5, flags: FLAG.reduceMotion }), calm.sink);
     expect(calm.pics.length).toBeGreaterThan(0);
     expect(calm.pics.every((p) => HELD.includes(p.frame))).toBe(true);
+    // no painter laid a half under the stand-in: its ice lay whole over it, and the whole of it fades
+    expect(calm.pics.some((p) => GLASS.behind.some((n) => p.frame === `${ICE_PART}${n}`))).toBe(true);
+    // a body its painter told of at its own moment stood IN its ice: the half over it alone
+    const told = sink(41);
+    regular(item({ id: 9 }), told.sink);
+    const before = told.pics.length;
+    thawMarkOf(withIce)(mark({ id: 9, size: 0.5, flags: FLAG.reduceMotion }), told.sink);
+    const fade = told.pics.slice(before);
+    expect(fade.length).toBeGreaterThan(0);
+    expect(fade.some((p) => GLASS.behind.some((n) => p.frame === `${ICE_PART}${n}`))).toBe(false);
     const s = sink(40);
     thawMarkOf(withIce)(mark({ id: 9, size: 0.5 }), s.sink);
     const disc = sink(40);

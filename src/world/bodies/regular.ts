@@ -270,7 +270,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // Every body tells its box, so that the scene's item after it (`frozen`; `thawed`, whose ice falls round
     // the box the body stood in: ice.ts, thawMarkOf) finds the body it is of.
     const stunned = (item.flags & FLAG.stunned) !== 0;
-    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned);
+    // and whether it stands a held body IN its ice (the half under it laid above): the thaw's plain fade reads it
+    noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
     if (stunned) {
       if (within) {
         const veil = iceVeil();
