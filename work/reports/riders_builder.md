@@ -3,6 +3,61 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-P: THE BAR-VIEW TEST UNDER 300 S, THE LONG RIDES BEHIND A FLAG; THE LORD'S LEVEL WHOLE ON TRIAL/T41 (Dec 4, 2026, 2:42 PM MT)
+
+The rev: this commit's parent b445b07e8a043bb332eb732a4bb5bc493497706d holds the code (two files over trial/t41
+aff077ff); this commit adds the report alone.
+
+### 1. tests/bots/bar-view.test.ts under 300 s (the lead's order of 1:28 PM MT, its rulings of 1:38 and 2:18 PM; commit b445b07e8)
+
+What moved: that test file and one line of bots/README.md. Nothing of bots/'s code, nothing of src/.
+- THE FLAG `BAR_VIEW_WHOLE`: with `BAR_VIEW_WHOLE=1` in the environment the four windows ride the first
+  lord's level of two kinds whole, as before. Without it they ride the level whose bar changes its kind
+  soonest (`CUT_LEVEL`, read from the data: LA1.3 today), each ride cut by the test `CUT_SPAN` calls of
+  step() (the data's stepHz: one second of the rules) after the call that told its first view; the app's
+  core plays as many steps. The cut is the test's own throw out of the spied step(); bots/ holds no cut.
+- A cut ride must hold: the app's view of the first bar at the start; the first told view alone, the app's
+  whole view of that kind; the span's calls made after it; no end; the app's play the same inputs, the same
+  views at the same ticks, the same hash.
+- Ridden whole in everybody's run, as before: the first level (one kind: told nothing, the finish too) and,
+  in the window of M5's table, the first level of two kinds (every change of its bar, and its finish).
+- A ride is made once and held (a memo by level, window and cut).
+- The 18 stay 18 in both ways; the four tests' titles say which way they ran.
+WHERE THE BITE THINS in everybody's run: the lord's own bar and the finish in the three windows that are
+not M5's are shown only under the flag.
+
+MEASURED first on eebadd5ef (RIDERS-O plus the same change, before the round's head stood), alone on my machine:
+- without the flag, with tests/bots/limits.test.ts beside it, 1:44:57 to 1:48:59 PM MT: 2 files, 37 tests,
+  37 passed; bar-view 18 of 18 in 238.3 s (the first level 75.4 s; the four cut rides 20.4, 18.5, 18.2,
+  18.5 s; the level of two kinds whole 87.2 s). Before: 1,223 s.
+- with `BAR_VIEW_WHOLE=1`, niced to 10, 1:49:46 to 2:10:04 PM MT: 18 of 18 in 1,213.6 s (the lord's level
+  whole: wide 245.7 s, ipad 253.4, phoneUpright 267.8, phoneSideways 273.8).
+- An input's tick in a replay is the count of the calls of step() before its own, not the clock's tick
+  (LA1.3, wide: the first view at input tick 14,790, the clock's tick 14,407 a second later, 14,851 steps).
+
+MEASURED on b445b07e8a043bb332eb732a4bb5bc493497706d (the same change as one commit over the round's head,
+trial/t41 aff077ff5f5a473d03c4adea86be2084a12bbd67), alone on my machine, niced to 10:
+- `npx tsc --noEmit` exit 0 (2:16 PM MT).
+- without the flag, `npx vitest run tests/bots/bar-view.test.ts tests/bots/limits.test.ts`, 2:17:09 to
+  2:21:18 PM MT: 2 files, 37 tests, 37 passed, 0 failed. bar-view 18 of 18 in 242.1 s: the first level
+  whole 77.1 s; the four windows cut 21.0, 19.0, 17.8, 18.9 s; the level of two kinds whole 88.2 s.
+- THE LORD'S LEVEL WHOLE IN THE FOUR WINDOWS on the round's head, `BAR_VIEW_WHOLE=1 npx vitest run
+  tests/bots/bar-view.test.ts`, 2:21:26 to 2:41:57 PM MT: 18 of 18 passed, 0 failed, 1,227.7 s: wide 253.8
+  s, ipad 256.8, phoneUpright 267.6, phoneSideways 274.6; the first level 75.8 s, the level of two kinds
+  99.0 s. By the lead's yes of 2:18 PM these rides are by the new file on b445b07e, not by the old file on
+  aff077ff: src/ is one tree in both (a0c82c52aeceb40a78a0aded65df50fc49cf8ed7); bots/ is b36f7559e12c on
+  aff077ff and 6e239db3b2c3 on b445b07e, and differs by the one line of bots/README.md alone (`git diff
+  --stat aff077ff b445b07e -- bots`: 1 file). The whole rides' checks are the old file's and one more: each
+  ride has an end.
+
+### NOT DONE
+
+- No whole run of mine on this sha: the round's trial rides it (the lead's mail of 2:16 PM). No build.
+- The stand count on RIDERS-O and LA7.7's 24 seeds on the landed main a5415529: next, as ordered.
+- The Runner's gate hunt (after the lock).
+
+PICKS: none new.
+
 ## RIDERS-O: THE TWO MENDS (THE PHIAL, THE GOAL AND THE WEDGE), THE SWITCH AND THE SECOND TABLE, THE BAR-VIEW TEST; ON THE TRIAL'S HEAD (Dec 4, 2026, 1:36 PM MT)
 
 The rev: this commit's parent 06320d407e8e75752b029196d5336d424ef91fa3 holds all the code (60df30071, 08fa9483b,
