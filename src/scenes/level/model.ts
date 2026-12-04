@@ -1032,25 +1032,28 @@ export class SceneModel {
     // The walls along y (a bound of x), then those along x over their ends.
     const y0 = b.y0 ?? top - d.x0;
     const y1 = b.y1 ?? bottom + d.x1;
-    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
-    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
+    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
+    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
     if (b.y0 !== null && top < b.y0) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
-      this.mapWall(MAP_WALL_IDS.y0, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+      this.mapWall(MAP_WALL_IDS.y0, b, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
     }
     if (b.y1 !== null && bottom > b.y1) {
       const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
       const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
-      this.mapWall(MAP_WALL_IDS.y1, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+      this.mapWall(MAP_WALL_IDS.y1, b, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
     }
   }
 
-  private mapWall(id: number, x: number, y: number, hx: number, hy: number, r: number): void {
+  private mapWall(id: number, b: Bounds, x: number, y: number, hx: number, hy: number, r: number): void {
     const it = this.item('solid', id, x, y, r);
     it.look = MAP_WALL;
     it.x2 = hx;
     it.y2 = hy;
+    // The legal ground itself, for the wall's painter (kinds.ts, DrawItem.bounds; kit/REQUESTS.md R80): the
+    // state's own object, read at the picture and not kept.
+    it.bounds = b;
   }
 
   /**
@@ -1086,7 +1089,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
     this.out.push(it);
     return it;

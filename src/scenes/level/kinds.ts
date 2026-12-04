@@ -123,6 +123,14 @@ export interface DrawItem {
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
   /**
+   * kind solid, a walled map's wall laid from the legal ground (MAP_WALL; model.ts, mapWalls): the state's own
+   * legal ground, its four edges in L, null where the way is open (kit/REQUESTS.md R80; the lead's ruling of
+   * Dec 4, 2026, 2:56 AM MT: "the state's own field.bounds ... read and not kept, as lordRing is on the
+   * ground's item"). The rules' own object: a painter reads it at the picture and keeps none of it.
+   * Undefined on every other item, and on a wall drawn as it lies among the solids of a state with no bounds.
+   */
+  bounds: Bounds | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
    * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
    * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
@@ -176,7 +184,7 @@ export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, picture: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
   };
 }
