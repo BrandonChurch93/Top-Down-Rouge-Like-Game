@@ -9,7 +9,7 @@
 // game-plan/boss-cards/LA5-frostpeak-pass.md l.107 ("If the rider strikes her exposed flanks or back during the 1.0 s
 // inhale or 0.4 s breath, the blow cuts her breath short ..., cancels the Crag Wyvern call for that loop").
 // Her names are read from the sound's own pairing, her body's from it too. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
 import { breathOwn } from '../../src/sim/boss/skylord-la5';
 import type { RunStart, SimEvent } from '../../src/sim/index';
@@ -18,6 +18,9 @@ import type { BossFixture } from '../sim/boss/helpers';
 import { start } from '../sim/integration/bed';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRow, End, Rider } from './bosses';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 /** The three cues, by the plan's ids. */
 const INHALE = 'B230';
@@ -114,7 +117,7 @@ describe('the Crag Wyvern Matriarch: her breath told and her Call, as the plan k
       }
     }
     console.log(`SOUND, the Matriarch's rides (${BREATH} beside ${CALL_NAME}):\n${lines.join('\n')}`);
-  }, 120000);
+  }, SOUND_TEST_LIMIT_MS);
 
   /** Her first breath in a fight of her plain form, ridden to its tell. */
   function toFirstTell(): { f: BossFixture; runStart: RunStart; limit: number } {
@@ -175,5 +178,5 @@ describe('the Crag Wyvern Matriarch: her breath told and her Call, as the plan k
     expect(saidAt(heardLate, BREATH, STRIKE), 'cut while live: the breath had struck').toHaveLength([BREATH].length);
     expect(saidAt(heardLate, CALL_NAME, STRIKE), 'cut while live: the Call never struck').toEqual([]);
     expect(heardLate.asked[CALL], 'cut while live: no call, though the breath had struck').toEqual([]);
-  }, 120000);
+  }, SOUND_TEST_LIMIT_MS);
 });

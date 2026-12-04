@@ -13,15 +13,15 @@ Run (the record's files are read out of git into a folder outside the tree; noth
     for f in dk/__init__.py dk/measure.py dk/strings.py styles.json rules.json fonts/Vollkorn-wght.ttf fonts/NotoSans-var.ttf; do
       git show origin/main:research/round7/compose/$f > $R/$f; done
     DK_COMPOSE=$R DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py [out/work/breaks/page.jsonl]
-    DK_COMPOSE=$R DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py --fixture          # step 2: also writes the two made files
+    DK_COMPOSE=$R DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py --fixture          # step 2: also writes the fixture
 
 --fixture (the lead's mail of Dec 3, 2026, 12:14 PM MT, step 2: "the record's lines of every such string as a fixture made
 once by a command named in the fixture's head (the record's tool run on the layouts, its output committed)") writes
   tests/ui/breaks/record-lines.json   a row for every string of the carried layouts that the record or the page sets on two
                                       lines or more (one row for one set of what the breaker reads: the element's keys, the
                                       shape, the Text size, the words), `differs` on those the page broke otherwise at step 1
-  src/ui/line-break-rules.json        the two lists the record's code holds in itself: dk/measure.py LITTLE, and the keys of
-                                      dk/strings.py sentence_lines()
+The two lists the record's code holds in itself (dk/measure.py LITTLE, the keys of dk/strings.py sentence_lines())
+are no longer written here: they are the data's `views.lineBreakRules`, made by the data's maker (DV27).
 
 Needs: pip install uharfbuzz fonttools (dk/measure.py's own needs).
 
@@ -106,12 +106,8 @@ def write_fixture(rows, counts):
     from dk import strings as st
     names = {str(st.names.name(i) or '').replace(NBSP, ' ').strip() for i in st.names.ids()}
     import re, subprocess
-    marked = st.sentence_lines(); keys = sorted(k for k in st.keys() if st.text(k).replace(NBSP, ' ').replace(WJ, '') in marked) if hasattr(st, 'keys') and hasattr(st, 'text') else sorted(st.SENTENCE_LINES)
     sha = subprocess.run(['git', 'log', '-1', '--format=%H', 'origin/main', '--', 'research/round7/compose/dk/measure.py'], capture_output=True, text=True).stdout.strip()
     made = 'MADE BY tests/ui/breaks/record-lines.py --fixture from research/round7/compose/dk (the record\'s tool, read and run only). Never edit by hand.'
-    rules = dict(_note=made + ' little: dk/measure.py LITTLE (l.358), the little words a line does not end on. sentence_keys: the keys of dk/strings.py '
-                 'sentence_lines() (l.907 to l.911), whose words start each sentence on a line.', little=sorted(m.LITTLE), sentence_keys=keys)
-    json.dump(rules, open('src/ui/line-break-rules.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2); open('src/ui/line-break-rules.json', 'a').write('\n')
     head = dict(_note=made + ' The lines research/round7/compose/dk/measure.py gives every string of the carried layouts that it or the page sets on two lines or more, '
                 'by the path of research/round7/compose/compose.py (text_html, glue_last). A row: the element\'s keys the path reads, its box\'s width and height, '
                 'the shape and Text size of its file, the words, the record\'s lines; `differs` where the page broke them otherwise before the port; `n` how many '
@@ -178,7 +174,7 @@ def main():
         rs = sorted(rows.values(), key=lambda r: (r['screen'], r['shape'], r['text_scale'], r['text'], json.dumps(r['el'], sort_keys=True)))
         write_fixture(rs, dict(files=n['files'], words_drawn=n['words drawn by the page'], rows=len(rs), rows_that_differ=sum(1 for r in rs if r.get('differs')),
                                elements_that_differ=n['BREAK OTHERWISE'], screens_that_differ=len(screens)))
-        print('fixture: tests/ui/breaks/record-lines.json', len(rs), 'rows,', sum(1 for r in rs if r.get('differs')), 'differ; src/ui/line-break-rules.json')
+        print('fixture: tests/ui/breaks/record-lines.json', len(rs), 'rows,', sum(1 for r in rs if r.get('differs')), 'differ')
     distinct = {(d['screen'], d['who'].split(' > ')[-1], json.dumps(d['record']), json.dumps(d['page'])) for d in out}
     print('record-lines:', ', '.join(f'{k} {v}' for k, v in n.items()))
     print('distinct (screen, element, record lines, page lines):', len(distinct), '; distinct strings:', len({' '.join(sum(wordsOf(d['record']), [])) for d in out}))

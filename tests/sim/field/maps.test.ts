@@ -3,7 +3,7 @@
 // the data, computed from it, or read from the plan's own line; none is typed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, planPoint } from '../../../src/sim/contract/index';
 import type { Fixture } from '../../../src/sim/contract/index';
@@ -12,6 +12,10 @@ import { BRIDGE, WALLED_COURTYARD, gatesOf, heldIn, nearestGate, wallGap, wallsO
 import type { Walls } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, mapShape } from '../../../src/sim/field/solids';
 import { fieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const COURT = settingNumber('courtyard_size_L');
