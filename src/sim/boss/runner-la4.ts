@@ -29,8 +29,9 @@
 //
 // What it gives the role: a beat in place of the rest after R2 (the neutral swirl for the dig's time), on each
 // tick of the dig whether the rider reached the swirl (`beatTick`: the dig ends, the Strider stands open,
-// spills its coins and skips R3), and at the dig's own unbroken end a second beat in the same place (the
-// dive: the body under, the wake, the Landing ring that fills, the breach).
+// spills its coins and skips R3), at the dig's own unbroken end a second beat in the same place (the dive: the
+// body under, the wake, the Landing ring that fills, the breach), and after a collapse a beat of nothing in
+// the place of the loop's opening (`restart`: the collapse's opening is the one opening).
 // Its state: the loop it last dug in, whether this dig was collapsed.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
@@ -65,13 +66,7 @@ export function plungeOwn(fight: BossFight): PlungeOwn {
   return signOwn<PlungeOwn>(fight, SAND_PLUNGE_COLLAPSE_KEY);
 }
 
-/**
- * How many attacks of the loop a collapse passes over: R3 (l.187 "skips R3").
- * PICK (l.187 "stays open for `goldthief.collapse_open_s`"; l.192 "if collapsed, goes to opening and restarts
- * loop"): read as l.192 writes it: after the collapse's own opening the loop's opening follows, as it follows
- * every loop's last attack in the role, and then the loop restarts (said to the lead: the two lines can be
- * read as one opening or as two).
- */
+/** How many attacks of the loop a collapse passes over: R3 (l.187 "skips R3"). */
 const PASSED = ['gore'].length;
 
 /**
@@ -133,6 +128,39 @@ function dive(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | nul
   };
 }
 
+/**
+ * HIS RULING (the manager, BUILD-31 item 5 (d), Dec 3, 2026, 12:23 PM MT; l.187 "stays open for
+ * `goldthief.collapse_open_s`", l.188, l.192 "if collapsed, goes to opening and restarts loop" read as one
+ * opening): after a collapse ONE opening of `goldthief.collapse_open_s`, the collapse's, in the place of the
+ * loop's opening; then the loop restarts.
+ * How: the role asks the joint `opening` before its own opening (runner.ts, `open`); after a collapse of this
+ * loop the signature answers a beat played `instead` of it, with no mark, no opening and no seconds, and the
+ * role restarts the loop at its end. The role steps a beat on the tick after it is laid, so the loop restarts
+ * one sim tick after the collapse's opening ends (a word of the role's on the collapse's end would take that
+ * tick away: the role's owner's).
+ * PICK (ENEMIES-bosses.md l.146 lengthens every tell of a first loop, and the role adds that time to every
+ * beat's tell, role.ts `tellSeconds`): this beat warns of nothing and shows nothing, so it has no tell to
+ * lengthen: the tell given to the role is that time taken off nothing, and the role plays no second of it.
+ * Its name is '', as the role's word of a stand: it is no attack and nothing of it is shown.
+ */
+function restart(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null {
+  const own = plungeOwn(fight);
+  if (own.loop !== loop || !own.collapsed) return null;
+  return {
+    name: '',
+    marks: [],
+    clearOf: null,
+    tellS: 0 - tellSeconds(ctx.data, runnerOwn(fight), 0),
+    strikeS: 0,
+    recoveryS: 0,
+    openS: 0,
+    instead: true,
+    by: body.id,
+    face: null,
+    helpers: null,
+  };
+}
+
 /** Sand-Plunge Collapse, for the Runner's role: `runner(frame, [sandPlungeCollapse()])`. */
 export function sandPlungeCollapse(): Signature<RunnerSeams> {
   return {
@@ -157,6 +185,7 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        */
       beat(_state, ctx, fight, body, joint) {
         const bag = runnerOwn(fight);
+        if (joint.next === 'opening') return restart(ctx, fight, body, joint.loop);
         if (joint.next !== 'rest') return null;
         if (joint.last === SAND_PLUNGE_COLLAPSE) return dive(ctx, fight, body, joint.loop);
         if (joint.last !== (bag.strong ? 'cart' : 'flick')) return null;

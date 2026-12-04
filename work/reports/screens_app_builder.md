@@ -2,6 +2,75 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev C: G2's REMAP PHONES 1 carried, the road to Remap keys by what is attached, Export's line; the whole run on t34 + 7c0cfb5c. Dec 3, 2026, 5:20 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 7c0cfb5c5c7cf2ef8898e1725f1f39e201d0e173 (rev B 4026d6f2 under it); the branch's tip adds the two report sections alone (MEASURED `git diff --stat 7c0cfb5c <merge>`: 1 file, this report). It takes rev B's place if the lead takes it.
+
+THE WHOLE RUN IS ON trial/t34 5e001e6f, not on main fc03d98d, which was pushed at 5:18 PM MT while the run's last checks ran. MEASURED `git diff --name-only origin/trial/t34 origin/main`: 11 files (judged 5, replays 4, config 1, bots/out 1), none of them mine. A whole run on fc03d98d + this code is not run.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-status 4026d6f2 7c0cfb5c -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit`: 87 files, all added, 54 under `src/ui/layouts/remap_keys` and 33 under `src/ui/layouts/settings`, each the build's own (`_not_approved` in its name). The sha is named to the sheets' painter; G2 STATES its 87 change the built register by nothing (cmp).
+
+### What it holds (over 4026d6f2)
+
+- e49ef9db, the merge of agent/screens-2 cc2659f4 (code 7323b4ba, REMAP PHONES 1). The lead's item of 4:28 PM MT.
+- 8dd721a6, the carry: `node src/ui/carry-screen.mjs remap_keys settings` (remap_keys 18 moments, 108 layouts; settings 29 moments, 284 layouts), the 87 files and the two lists of `src/ui/carry/`.
+- 7c0cfb5c, the road and Export. `src/app/core.ts`: what is attached is told to the road (`setAttached`), and the Controls group is the form by it: no touch, the keys' form; touch with a keyboard, the keys' form of the family; touch with a controller alone, the iPad too, the touch form that holds the controller's rows and REMAP KEYS; touch with neither, the touch form (game-plan/GAME-PLAN-settings.md l.55). `src/app/roads.ts`: the row opens Remap keys on a list the family holds, the build's own on the two phones. `src/app/game.ts`: a controller is attached while the page reads one; a keyboard from its first key pressed. Export: the page tells the road whether the copy was made (`core.exported`); a copy made shows the carried moment `settings/save_export_done` with the line `menu.save.export_done` ("Save code copied.", GAME-PLAN-text.md l.383); a copy refused shows nothing, the manager's to say.
+
+### MEASURED
+
+- The whole run, niced, alone, on a scratch never pushed: 24cbee76, parents trial/t34 5e001e6f and 7c0cfb5c. `npm test`: 714 files passed, 0 failed; 10,927 passed, 1 expected fail, 45 skipped, 13 todo; 1,148.94 s; exit 0. tsc is inside npm test. `npm run build`: 0; dist 3,425 files, 94,833,166 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "all passed".
+- `tests/app/remap-road.test.ts` (new, 5 tests): wide, nothing attached: group_controls_computer, then remap_keys/list. iPad: nothing, group_controls_touch (no row); a keyboard, group_controls_computer; a controller, group_controls_touch_remap_not_approved, then remap_keys/list. The two phones: a keyboard, group_controls_computer_not_approved; a controller, group_controls_touch_remap_not_approved; each then remap_keys/list_not_approved.
+- G2's two reds are green with the carry: `tests/ui/carry.test.ts`, `tests/ui/carry-screen.test.ts` (with road-walk, no-dead-control and road: 5 files, 49 tests passed, alone, before the whole run).
+- Export (`tests/app/no-dead-control.test.ts`, 1 test new): a copy refused leaves the group as it stood and says nothing; a copy made shows the line; Export pressed again keeps it; the group's tab shows the group bare. Red control SEEN: with the answer turned round the test fails ("a copy refused: expected 'save_export_done' to be 'group_save'").
+
+### PICKS (1 new)
+
+- `src/app/game.ts`: a keyboard is attached from its first key pressed on this page (GAME-PLAN-settings.md l.55 says "while a keyboard is attached"; a page has no word for a keyboard that is plugged in and silent).
+
+### NOT DONE
+
+- The copy on a real page's clipboard is not measured (the headless page of the check has none to read back); the road's half is.
+- What is attached is read when the Controls group is opened: a controller that comes while the group shows changes it at its next opening.
+- The road walked whole with a controller and with a keyboard attached, and the focus kept through a screen's moments: built as 737d95b7 on a local branch over the capture's 6373e77a, measured alone (road-walk and map-focus 29 tests passed; four files of the capture and the run 76 passed); the next rev, on main fc03d98d.
+- mount_won's opener: free now (SAVES 12 is on main); the seam with the stores' agent first.
+
+## Rev B: the phones' World Map scrolls and pans; G3's kept bytes and growing panel; the whole run on t34 + 4026d6f2. Dec 3, 2026, 4:59 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 4026d6f2; this commit adds the report alone. It replaces 478ac8d2 (code fe2f4d80) for the trial after t34.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 478ac8d2 4026d6f2 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. No repack rides this rev.
+
+### What it holds (over fe2f4d80)
+
+- d3b821bc, the phones' World Map (the FAULT of the landing: 3 and 2 of 8 lands reached). `src/ui/compose.ts`: a window that scrolls has an axis (`Scroll.axis`), the windows of one file that move the same way by the same length are one, kept under the first's name (`Scroll.lead`), and each control says which list it is in and how far the list must move to show it (`list`, `reach`). The upright phone's two windows ("realm", the painted map, and "realm lands", the controls on it) scroll as one; the sideways phone's three (the painting, the halo, the lands) pan sideways as one, and the file's own pan bar thumb follows the pan. `src/app/game.ts`: a drag moves the map on its axis, the wheel too (deltaX sideways), the focus of the keys and the controller brings its land in sight, the place is kept through the screen's moments. `src/ui/layouts.ts` reads `content_w`.
+- 17b12057, the merge of agent/screens-3 9fff50c6 (code 72a60d68: the kit keeps the bytes of the sheets it fetched, a second hold of the menus fetches 0 files; the Bestiary's panel grows). The lead's item of 4:24 PM MT.
+- 4026d6f2, `tests/app/page-check.mjs`: with the bytes kept the menus' wait is 1 or 2 frames, so the menus arm reads the frames as they come and no longer waits to see the wait.
+
+### MEASURED
+
+- The whole run, niced, alone, on a scratch never pushed: 6d80e6b4, parents trial/t34 5e001e6f and 4026d6f2. `npm test`: 713 files passed, 0 failed; 10,904 passed, 1 expected fail, 45 skipped, 13 todo; 1,156.02 s; exit 0. tsc is inside npm test. `npm run build`: 0; dist 3,338 files, 93,666,185 bytes (`find dist -type f`). `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "all passed", page faults 0.
+- On the branch alone (17b12057, the quick list): 205 files, 204 passed, 1 failed, `tests/world/kit/ui_kit.test.ts`, the repack's red of main (green on t34); 2,563 passed, 1 expected fail, 4 skipped, 1 todo; 196.30 s.
+- The map on the page (`only=map`, the windows asked by `?mode=capture&window=<name>&scene=game`): upright phone, lands LA4 to LA8 out of sight at first; sideways phone, LA3 to LA8; each arrow stands once on each of the 10 controls and each is in sight when it does; the wheel moves the first land by [0, 1080] px upright and [886, 0] sideways; a drag of the ground by [0, 98] and [98, 0]; wide and iPad hold the map whole and move nothing.
+- By the composer (`tests/app/map-focus.test.ts`, 13 tests): "2 windows that scroll as one", "3 windows that pan sideways as one", "1 thumb of a pan bar follows its map". Red controls SEEN: without the scroll told to the composer 7 of the 13 fail; with the thumb left still the thumb's test fails.
+- `tests/ui/compose-scroll-bar.test.ts`: 1,771 lists carry the bar, 33 say no bar, 201 windows pan sideways and carry none (SCHEMA.md l.153 to 157: no bar is drawn sideways).
+- LOOKED AT: the stills `phoneUpright--world_map--focus_last_land--bound.png` and `phoneSideways--...`: the last land in sight under the focus ring; upright, the bar at the right with its thumb at the foot. The sideways still was taken before the thumb followed; not looked at again after.
+
+### PICKS (2 new)
+
+- `src/ui/compose.ts`: windows of one file that move the same way by the same length are one (game-plan/SCREENS-menus.md l.517 names one map that scrolls; the file lays it in two or three windows).
+- `src/app/game.ts`: the map's place is kept through its screen's moments (a locked land picked leaves the map where it stood; the layout file's own `proposals`).
+
+### A side effect, told to G3
+
+The Armoury's sections (22 files) and the Bestiary's land chips (116 files) are rows with `clip: 'x'`, `content_w` and a fade: they pan now too (KNOWN-ITEMS.md l.210, "a chip row that scrolls"), and their place is kept through the screen's moments.
+
+### NOT DONE
+
+- The pan bar is not dragged by itself; the map under it is.
+- The focus kept on its control through a screen's moments (the lead's YES of 4:12 PM MT; over the capture's 6373e77a): the next rev.
+- G2's REMAP PHONES 1 carried, the road by what is attached, Export's line: built (7c0cfb5c on a local branch), its whole run under way when this was written.
+- mount_won's opener: after t34 lands, the seam agreed with the stores' agent first.
+
 ## The menus wait for their pictures, one stop for a land, an icon by its part; the whole run on t34 + fe2f4d80; BUILD-32B's lines. Dec 3, 2026, 4:08 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is fe2f4d80; this commit adds the report alone. It replaces 6a2f7ebe for the trial after t34. It holds main f7c9f80a (merge 25726c26) and G3's agent/screens-3 b12a0a11 and d4901926 (merges 0909feb7, 124d2fa1).

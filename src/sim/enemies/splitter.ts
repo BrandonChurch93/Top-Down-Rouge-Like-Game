@@ -113,8 +113,12 @@ function boxOf(e: Enemy, heading: string, k: { dx: number; dy: number } = keysOf
 }
 
 export const splitter: Hand = {
-  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
-  planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
+  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
+  // for the strike. The Recovery takes the class's push.
+  // PICK (the manager's BUILD-31, item 7 (f), names a regular's cone strike; the Shell Snap is a box whose
+  // card says "The feet anchor does not advance", l.321): read as a pose written planted, as the Hook's and the
+  // Back Kick's. To undo: `keysOf(e).st === 'tell'` alone.
+  planted: (e: Enemy): boolean => keysOf(e).st === 'tell' || keysOf(e).st === 'strike',
 
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),

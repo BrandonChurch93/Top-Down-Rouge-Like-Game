@@ -35,7 +35,7 @@ import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
-import { choiceAt, settingRow } from '../ui/settings-rows';
+import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { NEXT } from '../ui/binders/results';
 import { landCode } from './save/index';
@@ -118,6 +118,24 @@ export interface Core {
   setPlayback(on: boolean): void;
   /** An input of a device, for the next step. */
   press(body: InputBody): void;
+  /**
+   * The page goes out of sight (kit/addenda/015 rule 1; game-plan/GAME-PLAN-exact-rules.md l.195, I6: "When
+   * visibility goes to background, save and pause live play every time"): the rules are given `background` and
+   * take one step in this same call, so the Pause stands and its checkpoint is made before the call ends,
+   * whatever `pause_on_focus_loss` says. Given back: the rules' saved state and the checkpoint's reason, for the
+   * save's `leave`, the one write of it (that step's checkpoint is not also handed to the save's `checkpoint`).
+   * Null where there is nothing to keep: no ride, an ended ride, a replay playing, a ride that is not the
+   * profile's, or no save. The Pause is made in every case in which a ride is under way. Told twice with no
+   * step between (the document and the window both tell a page's end), the second telling steps nothing and
+   * gives back the first's answer.
+   */
+  away(): { state: State; why: string } | null;
+  /**
+   * The page is still seen and lost the focus, or a frame stalled (l.195, I6: "For ordinary focus loss while
+   * still visible, `Pause on focus loss` controls whether live play pauses"): the rules are given `focusLost`
+   * for the next step where the player's own switch is on, and nothing where it is off.
+   */
+  focusLost(): void;
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
@@ -191,6 +209,10 @@ const ONE_RIDE = 1;
 const ELSEWHERE = 'elsewhere';
 /** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
 const SETTINGS_EXPORT = 'menu.settings.export';
+/** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
+const BACKGROUND = 'background';
+/** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
+const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
 const ASKED = 'asked';
 const PAUSED = 'pause';
@@ -260,6 +282,10 @@ export function createCore(options: CoreOptions): Core {
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
+  /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
+  let leaving: { why: string | null } | null = null;
+  /** What `away` gave last, until the rules step again by any other road. */
+  let wentAway: { state: State; why: string } | null = null;
   let deviceCalm = options.deviceReduceMotion ?? false;
   /**
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
@@ -939,8 +965,14 @@ export function createCore(options: CoreOptions): Core {
     const report = sim.step(bodies);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
-    if (saves !== null && ours && !ended) {
-      for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
+    if (leaving !== null) {
+      // The step of a page going out of sight: its checkpoint is `leave`'s to write, in that task (away).
+      for (const event of report.events) if (event.type === 'checkpoint') leaving.why = event.why;
+    } else {
+      wentAway = null;
+      if (saves !== null && ours && !ended) {
+        for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
+      }
     }
     for (const event of report.events) {
       sounds.event(event);
@@ -957,6 +989,33 @@ export function createCore(options: CoreOptions): Core {
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
+  }
+
+  function away(): { state: State; why: string } | null {
+    if (sim === null || sim.state.run.end !== null || playback) return null;
+    if (wentAway !== null) return wentAway;
+    // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
+    steering = { x: 0, y: 0 };
+    held.push({ type: BACKGROUND });
+    const kept: { why: string | null } = { why: null };
+    leaving = kept;
+    try { step(); } finally { leaving = null; }
+    // The step ended the ride (its last tick): it is settled by its own road, and there is no ride to keep.
+    if (sim === null || sim.state.run.end !== null || saves === null || !ours) return null;
+    wentAway = { state: sim.saved(), why: kept.why ?? BACKGROUND };
+    return wentAway;
+  }
+
+  /**
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "`Pause on focus loss` controls whether live play
+   * pauses"; GAME-PLAN-settings.md l.56): the switch that governs is the player's own (the Settings' row), asked
+   * here; the loop reads the data's start value alone (the contract's c453fd49: "do not press `focusLost` when
+   * his switch is off"). Undone by handing the loop the player's value as an option.
+   */
+  function focusLost(): void {
+    if (sim === null || sim.state.run.end !== null || playback) return;
+    if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
+    held.push({ type: 'focusLost' });
   }
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
@@ -1056,6 +1115,8 @@ export function createCore(options: CoreOptions): Core {
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
+    away,
+    focusLost,
     steer(x, y) { steering = { x, y }; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
@@ -1081,7 +1142,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim === null) return 0;
       const f = frame(carry, frameS, rules);
       carry = f.carry;
-      if (f.stalled) held.push({ type: 'background' });
+      // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
+      // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
+      if (f.stalled) focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
