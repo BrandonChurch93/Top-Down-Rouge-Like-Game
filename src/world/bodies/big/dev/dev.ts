@@ -149,15 +149,27 @@ function elite(): Record<string, unknown> | null {
  * own painter through the sink the scene hands the shown body's painter, so at the game's size and on the game's
  * floor; the rules place none of them, and they face as the shown body faces.
  */
-interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string }
-let BESIDE: readonly { body: BigBody; dx: number; dy: number; state: string }[] = [];
+// A named elite beside (the Houndmaster, whom the rules place in no level a committed replay rides): `state` is
+// `rest` (he stands), `move` (he runs) or a state of a card (`tell`, `strike`, `recover`) with the card's place
+// among his cards and how far through the clip he is held (a share from 0 to 1): the moment is handed to his
+// own painter in the words the scene's item carries (R19), held at that share while the level plays on.
+interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string; readonly card?: number; readonly share?: number }
+let BESIDE: readonly { body?: BigBody; elite?: EliteBody; id: string; dx: number; dy: number; state: string; card: number; share: number }[] = [];
 function beside(list: readonly Beside[]): string[] {
   BESIDE = list.map((b) => {
-    const body = ALL.find((x) => x.id === b.look);
-    if (!body) throw new Error(`The page holds no big body "${b.look}"`);
-    return { body, dx: b.dx, dy: b.dy, state: b.state };
+    const body = ALL.find((x) => x.id === b.look), elite = ELITES.find((x) => x.id === b.look);
+    if (!body && !elite) throw new Error(`The page holds no big body "${b.look}"`);
+    return { ...(body ? { body } : {}), ...(elite && !body ? { elite } : {}), id: b.look, dx: b.dx, dy: b.dy, state: b.state, card: b.card ?? 0, share: b.share ?? 0 };
   });
-  return BESIDE.map((b) => b.body.id);
+  return BESIDE.map((b) => `${b.id} ${b.state}${b.elite ? ` card ${b.card} at ${b.share}` : ''}`);
+}
+
+/** The moment of an elite drawn beside: its state held at a share of its clip, counted from the sink's own tick. */
+function besideMoment(elite: EliteBody, b: { state: string; card: number; share: number }, id: number, now: number): EliteMoment {
+  const a = elite.clips.attacks[b.card];
+  const clip = !a ? undefined : b.state === 'tell' ? a.tell : b.state === 'strike' ? a.strike : b.state === 'recover' ? a.recovery : undefined;
+  if (clip) return { id, state: b.state, until: now + clip.ticks * (1 - b.share), card: b.card };
+  return b.state === 'move' ? { id } : { id, speed: 0 };
 }
 
 let asked = 0;
@@ -169,8 +181,10 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
     painter(item, sink);
     BESIDE.forEach((b, k) => {
-      const form = BODIES.find((l) => l.look === b.body.id)?.form ?? item.form;
-      bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.body.id, form, size: b.body.radiusL, flags: 0, hitAt: undefined, deadAt: undefined }, sink);
+      const form = BODIES.find((l) => l.look === b.id)?.form ?? item.form;
+      const own = { ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.id, form, flags: 0, hitAt: undefined, deadAt: undefined };
+      if (b.body) bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...own, size: b.body.radiusL }, sink);
+      else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
     });
   });
 }
