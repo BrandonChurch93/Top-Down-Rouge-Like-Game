@@ -24,7 +24,7 @@ THE STILLS (side branch agent/rider-field-still dbc26bfd, tests/sim/rider/still/
 - Made by `npm run view` in the second clone on 127fea87 from replays written by a throwaway test (not committed).
 - SEEN (by eye, not counted): in both, the knight stands at the north gate, whole, under the foot of the two rows
   of slots; above the wall the outside ground is painted to the window's top (ruins, flagstones), no void; the
-  tray lies over the outside ground and the wall's left end, not over the knight. The painted iron gate shows.
+  tray lies over the outside ground and ends just above the wall's top, not over the knight. The painted iron gate shows.
 
 ## Dec 4, 2026, 4:37 PM MT: B PART 1, a part is no body to the mount (the lead's order of 4:08 PM)
 
