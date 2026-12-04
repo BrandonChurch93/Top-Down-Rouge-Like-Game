@@ -51,14 +51,9 @@ export function recorder(): { sink: PictureSink; parts: Part[]; pictures: Pic[];
   };
 }
 
-/**
- * The stand-in of a thing as the scene lays it: its row's parts, and where the thing is a solid that gives
- * way (kinds.ts, DrawItem.seenThrough) each of them at that share of its strength.
- */
+/** The stand-in of a thing as the scene lays it: its row's parts. A stand-in of a solid is its foot alone and never gives way. */
 export function layRow(it: DrawItem, sink: PictureSink): void {
-  const share = it.seenThrough;
-  if (share === undefined) { rowOf(it.kind).parts(it, sink); return; }
-  rowOf(it.kind).parts(it, { ...sink, add: (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => sink.add(shape, x, y, sx, sy, rot, colour, alpha * share, p0, p1) });
+  rowOf(it.kind).parts(it, sink);
 }
 
 /** A copy of a list of the model: the model uses its items again at the next call. */

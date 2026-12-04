@@ -6,6 +6,7 @@ import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
+import type { GivePart, GiveWay } from './give-way';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
@@ -118,13 +119,19 @@ export interface DrawItem {
    */
   keptUntil: number | undefined;
   /**
-   * kind solid, on a solid that stands (STANDING_SOLIDS) alone: the share of its strength its picture is laid
-   * at while it gives way to what lies behind it (the lead's mail of Dec 4, 2026, 12:17 PM MT, BUILD-57,
-   * point 9 (d): "It is the solid that gives way, never the mark or the body"; solidSeenThroughShare). The
-   * scene lays the picture at the share itself (table.ts, layItem); a painter reads nothing for it. Absent:
-   * the solid is whole. Not a word of src/contracts/world.ts.
+   * kind solid, on a solid that stands (STANDING_SOLIDS) alone, while it gives way to what lies behind it
+   * (the lead's rulings of Dec 4, 2026, 12:17 PM MT, BUILD-57, point 9 (d): "It is the solid that gives way,
+   * never the mark or the body", and 2:18 PM MT): what the solid keeps for that (give-way.ts), the model's
+   * own record and not a copy. The scene cuts the picture by it itself (table.ts, layItem): the foot whole,
+   * the part over it at each column's strength; a painter reads nothing for it. Absent: the solid is whole.
+   * Not a word of src/contracts/world.ts.
    */
-  seenThrough: number | undefined;
+  gives: GiveWay | undefined;
+  /**
+   * kind solid, with `gives`: which of the solid's two items this is. `under`: the solid in its own place of
+   * the order. `over`: the part over its foot once more, laid right after the knight where he is behind it.
+   */
+  givePart: GivePart | undefined;
   /**
    * kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19).
    * kind burst: the id of the mutation line whose circle the rules laid about the fallen body on the tick of
@@ -221,7 +228,7 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, seenThrough: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, gives: undefined, givePart: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
   };
@@ -583,6 +590,30 @@ export function solidAnchorY(shape: { readonly y: number }): number {
  */
 export function solidSeenThroughShare(): number {
   return settingNumber('effect_in_mark_alpha');
+}
+
+/**
+ * The share of its strength the part of a standing solid over its foot is laid at over the knight while he
+ * is behind it (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 5: "Q2, the share 0.40 above the foot:
+ * KEEP for (a) and (b). For (c), the knight: show his cell at 0.40 and at 0.25, side by side; I pick from
+ * the sheet").
+ * PICK (until the lead picks from the sheet): the same share as for a mark and a body. To undo: this function.
+ */
+export function solidOverKnightShare(): number {
+  return solidSeenThroughShare();
+}
+
+/**
+ * How long a standing solid takes to give way and to come back, in seconds (the lead's ruling of Dec 4,
+ * 2026, 2:18 PM MT, point 4: "A FADE, in and out, by ticks ... your pick of its length between 0.10 and
+ * 0.20 s ... The same under Reduce Motion").
+ * PICK (no line of the plan times a prop that gives way; game-plan/GAME-PLAN-settings.md l.104 and l.182
+ * have one length over which a thing of the ground fades in, with Reduce Motion and without, "the missing
+ * pieces of the edge fade in over the same 0.15 s"): that setting, `mark_preview_close_s`, which lies
+ * between the two bounds of the ruling. To undo: this function.
+ */
+export function solidGivesS(): number {
+  return settingNumber('mark_preview_close_s');
 }
 
 /**
