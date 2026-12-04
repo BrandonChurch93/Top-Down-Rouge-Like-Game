@@ -3,6 +3,7 @@
 // The fault this stands on: `111 / 110` read on the working copy at 5:00 on the iPad and at 8:00 on the
 // upright phone (the lead's mail of Dec 3, 2026, 12:27 AM MT). No number of the game is typed: the most
 // health is the run's own, the parts added to it are parts of one whole health.
+import '../fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';

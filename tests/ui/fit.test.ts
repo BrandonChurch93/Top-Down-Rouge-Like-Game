@@ -8,6 +8,7 @@
 // fit is judged by the real measure alone; the faces are not in the built game yet): the measure here is the
 // real face's widths from a table made of the font file, not a drawing in a browser. To undo: delete
 // tests/ui/fit/ and judge in the page once the faces are in it.
+import './fit/limit-files';
 import { afterAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import provenance from '../../src/data/provenance/text.json';

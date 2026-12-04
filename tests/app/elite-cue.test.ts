@@ -3,6 +3,7 @@
 // view's middle while the warning stands, and it is gone with the warning and with the run.
 // The withdrawal is laid in a step as the director lays it (src/sim/director/index.ts, withdrawElites: the event,
 // then the body taken off with its record); the cue reads the id and the place, nothing else.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { addEnemy, noteDeparture } from '../../src/sim/contract/index';
 import type { Ctx, Enemy, State } from '../../src/sim/contract/index';

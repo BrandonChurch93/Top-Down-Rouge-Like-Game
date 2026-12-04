@@ -2,6 +2,7 @@
 // at a level's start before its scene is shown, and its leave at the level's end; the scene is told the player's
 // graphics quality at boot and at each change of the option. With no pack (and under Node) every answer is
 // false and the game plays on its stand-ins as before. The door here is a fake that keeps what it was asked.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { choicesOf, createStore } from '../../src/app/store';
 import { failedPacks, installOfWorld, noWorld, WorldBoot } from '../../src/app/world';

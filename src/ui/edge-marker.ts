@@ -309,7 +309,7 @@ export const chestMarkerForm = (file: LayoutFile): LayoutElement | null => file.
 const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
 /** The chests on the ground that are not opened, and the elites that stand. */
 export const chestsToFind = (state: State): { pos: { x: number; y: number } }[] => state.field.chests.filter((c) => !c.opened);
-export const elitesToFind = (state: State): { pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
+export const elitesToFind = (state: State): { id: number; pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
 
 /**
  * The ground the screen shows clear of the top strip, in L: the view's rectangle with the strip taken off its
@@ -324,9 +324,11 @@ export function inSight(view: State['view'], stripL: number = view.base.hudTop):
  * The arrows to the chests and the elites out of view, as elements to lay over the HUD: one for each whose
  * centre is off the screen (the PICK above), pinned on the HUD-safe rectangle's border and pointing off the
  * side it is pinned on. `stripShare` is the top strip as it stands on the screen (the row alone in the field);
- * with none given, the view's own.
+ * with none given, the view's own. `cued` names the elites whose coming cue the scene draws itself (the level's
+ * view, cuedBodies; the manager's BUILD-37, point 3 (c)): none of those has an arrow here, so that one cue stands
+ * where both would say it. A chest's arrow is no cue of the scene's.
  */
-export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
+export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number, cued: readonly number[] = []): LayoutElement[] {
   const view = state.view;
   const stripL = stripShare === undefined ? view.base.hudTop : stripShare * view.base.h;
   const safe = hudSafe(view, stripL);
@@ -344,7 +346,7 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
       out.push(marker);
     }
   };
-  add(forms.elite, ELITE_MARKER, elitesToFind(state), isChevronPart);
+  add(forms.elite, ELITE_MARKER, elitesToFind(state).filter((e) => !cued.includes(e.id)), isChevronPart);
   add(forms.chest, CHEST_MARKER, chestsToFind(state), () => true);
   return out;
 }

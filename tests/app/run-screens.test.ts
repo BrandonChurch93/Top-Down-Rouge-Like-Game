@@ -3,6 +3,7 @@
 // carried file of this window's family, and a press of its control is the rules' input. The three whose fact
 // the app does not hold yet (the fusion's reveal, the safety after a revive, the notice of a land's rule) are
 // asked and answer null: they never stand in for the HUD.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { settingNumber } from '../../src/data/index';

@@ -2,6 +2,7 @@
 // name tells, and that every copy still equals its source. The source is read from research/ where it is
 // checked out and from the commit on hand where it is not; where neither is there (no .git), the comparison
 // is skipped by name, and tests/ui/carry.test.ts still holds the copies against their own lists.
+import './fit/limit-files';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

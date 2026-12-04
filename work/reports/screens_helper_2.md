@@ -6,6 +6,66 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### O83 (Dec 3, 2026, 10:32 PM MT): Hold to ride with the keys' caps and the controller's stick on the families the planning's list leaves out; for t38
+
+Commits: `77a3bdd6c` (the test, red: 3 of 3, nothing laid), `7350672aba777c6403860e2c62dbd34df41e77ab` (the
+module, the 15 files, the README's row). Over `cfd43bb6` (G2 ROWS 1, in the lead's list of t37, his mail of
+10:28 PM MT).
+
+THE ROW (the third screens agent's finding): "A keyboard on an iPad or a touch on the computer has no composed
+plate." The lesson shows the icon of the device last used (the planning's module: R8), and its list lays each
+icon on the shapes it is most used with: `teach_ride` the ring and knob on the three touch shapes and the
+W A S D caps on the computer, `teach_ride_controller` the left stick on the sideways phone and the computer.
+
+LAID (`pipeline/compose/moments/teach_captions.py`, `more()` only; the module's own `build` reads
+`state.device`, nothing is wrapped; `pipeline/compose/layouts/teach_captions/`, 15 files, not approved):
+
+| Moment | Shapes | Files | What |
+|---|---|---|---|
+| `teach_ride_keys_not_approved` | ipad, upright_phone, sideways_phone | 9 | the four key caps (the kit's `key.square`) before the words; the HUD as with a keyboard |
+| `teach_ride_controller_not_approved` | ipad, upright_phone | 6 | the left stick (`cap.stick`) before the words |
+
+The controller's two shapes are not in the row's words: the same gap (a device last used on a shape with no
+file of its icon), laid with it. SEEN (the composer's own pictures, a copy outside the repo, 5 of the 15 looked
+at: iPad keys 100%, sideways phone keys 150%, upright phone keys 150%, upright phone controller 100%, iPad
+controller 150%): the plate in the lesson's own place, the icon, the words, the spark; on the two phones at 150%
+the words stand on two lines beside the caps (the library's own wrap; its lint passes).
+
+NOT LAID: the touch's ring on the computer. The planning's library refuses it (`dk/shapes.py` `using()`: "the
+computer has no touch (LR-K4 (1))"; MEASURED: `lay.py` printed that error for the three Text sizes when I asked
+for it). Nothing here goes round a ruling of the planning. QUESTION to the lead, my pick: the computer keeps the
+keys' caps, as now, until it is ruled.
+
+NOT MINE: the binder's road to the two moments (`src/ui/binders/teach_captions.ts`, G3's: `RIDE_MOMENTS` gives
+touch and keys the one moment whatever the family; mailed 10:32 PM MT) and the carry with the word to the
+sheets' painter (G's: `teach_captions` is in his `CARRY.json`; mailed 10:32 PM MT).
+
+THE TEST, `tests/ui/binders/teach-ride-devices.test.ts` (3), reads the laid files only: (1) where a family's
+own Hold to ride does not show the keys' caps, the build's file does, with the computer's own caps, at every
+Text size; (2) every family at every Text size has one file of the controller's lesson, the planning's (by its
+name in the commit's tree; left out where there is no commit) or the build's, never both, and the build's shows
+the stick; (3) a build's file is the family's own Hold to ride but for the lesson's plate.
+
+MEASURED on `7350672a`: `lay.py teach_captions` 15 files, lint PASS; `lay.py teach_captions --prove` 96 equal,
+0 differ (the tool lays the planning's own files of this screen byte for byte); `npx tsc --noEmit -p .` printed
+nothing; `node --test pipeline/tests/` 162 pass, 0 fail; `tests/ui tests/app tests/tools tests/packs
+tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`: 181 files, 181 passed; 2,154 tests: 2,152
+passed, 0 failed, 2 skipped (neither carry test is red: the screen is not carried by its folder).
+- ADDED 10:54 PM MT: whole `npm test` on `7bb9ba383ed0c003025deb6bcb3f07391643d3f8` (7350672a and this report; 10:32
+  to 10:54 PM MT, niced, alone): exit 0; 781 files, 781 passed; 11,792 tests: 11,731 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS. Mailed to the lead 10:55 PM
+  MT as O83 rev 1. G's mail of 10:41 PM MT: 7350672a is merged into his t38 tree (77ce0e16); the carry of the 15
+  files is not in his rev ("nothing reads them until G3's road exists, and a layout rev is Brandon's to order").
+- ADDED 11:53 PM MT, THE SCRATCH UNION (the lead's mail of 11:29 PM MT, point 2): a local branch, never pushed and
+  never handed in, `9c982af3874d43345c4fa1508508bace1167b88d` = `trial/t37` 8bfbdb14d115e61cd6af693e800b2eae98264f90
+  merged with `agent/screens-2` a14d46c7b6561ec96fef477755f2e4cd26203747 (no conflict). Whole `npm test` on it
+  (11:30 to 11:53 PM MT, niced, alone): exit 0; 808 files, 808 passed; 12,169 tests: 12,108 passed, 0 failed, 1
+  expected fail, 51 skipped, 9 todo. The lead's answer of 10:57 PM MT: O83 rev 1 taken for t38 through the
+  screens' agent; YES to the pick (the computer keeps the keys' caps; LR-K4 (1)).
+
+---
+
+
 ### ROWS 1 (Dec 3, 2026, 9:37 PM MT): O844 (CAP WIDE 1), O208, O285, O78; O410 and O549 checked; O79 looked at
 
 The lead's mail of 8:26 PM MT (OWED 40, `agent/phase2-map` 9f12556b, my rows that wait on nothing: O78 O79

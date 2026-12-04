@@ -1,5 +1,6 @@
 // The screens' state machine, driven by the events of the rules on the real registry: a hand opens, a tool
 // is used, a pick closes it; a chest; Pause and its prompts; the results from the run's end.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import type { Modules, SimEvent, State } from '../../src/sim/index';

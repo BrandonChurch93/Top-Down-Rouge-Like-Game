@@ -131,10 +131,21 @@ export const WALK_TOOK_MS = {
   carryNoRootPath: 6_007,
   /** carry: where both sources hold a file of one name the planning's is the copy (skipped where research/ is not checked out; sized as the bytes' walk, which reads the same files once). */
   carryBothSources: 5_061,
+  /**
+   * carry: a copy of the build's own source is named not approved by file (each such copy asked of the disk twice
+   * and held to the build's source to the byte). Sized as the bytes' walk, its fellow, which reads the same disk.
+   * It stood on vitest's own limit and ran out of it in the sheets' painter's loaded whole run of Dec 3, 2026,
+   * 11:31 PM to Dec 4, 12:00 AM MT (STATED by it: alone 2,491 ms; the lead's order of Dec 4, 12:34 AM MT).
+   */
+  carryNotApproved: 5_061,
   /** compose-controls: the Back of every carried file is pressed by the id "back" (beside a whole test of another tree, Dec 3, 2026, 8:53 PM MT). */
   backIdEveryFile: 1_391,
   /** compose-dead: the dead plate of a live plate, read off every carried file (the same run). */
   deadPlateOfLive: 1_193,
+  /** rules: every piece of one linear gradient in every carried file is read as a line (inside a quick list on four cores, Dec 4, 2026, 1:10 to 1:14 AM MT; alone 1,138; not yet taken inside a whole test). */
+  rulesEveryPiece: 1_167,
+  /** rules: every carried file is composed and its rules counted (the same quick list; alone 2,758). */
+  rulesEveryFile: 3_223,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;
@@ -146,5 +157,19 @@ export type Walk = keyof typeof WALK_TOOK_MS;
  */
 export const TIMES_OVER = 2 * 2 * 2;
 
-/** The time limit of a walk, in ms, for the last argument of its `it`. */
-export const patience = (walk: Walk): number => WALK_TOOK_MS[walk] * TIMES_OVER;
+/**
+ * The least limit of a test that reads a pack, a carried file or decodes pictures, in ms, and of every other
+ * test of these folders that rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: "A TEST'S TIME LIMIT IS
+ * A NAMED NUMBER OF MILLISECONDS OF ITS OWN: at least 240,000 for a test that rides the real loop, at least
+ * 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on vitest's own 5,000").
+ */
+export const READS_FILES_MS = 60_000;
+
+/** The least limit of a test that rides the real loop, in ms (the same rule). */
+export const RIDES_LOOP_MS = 240_000;
+
+/**
+ * The time limit of a walk, in ms, for the last argument of its `it`: its loaded time so many times over, and
+ * never under the least of a test that reads the carried files.
+ */
+export const patience = (walk: Walk): number => Math.max(READS_FILES_MS, WALK_TOOK_MS[walk] * TIMES_OVER);
