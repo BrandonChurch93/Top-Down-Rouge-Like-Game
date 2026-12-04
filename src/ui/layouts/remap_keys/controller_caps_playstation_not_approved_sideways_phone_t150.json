@@ -1,0 +1,1294 @@
+{
+ "screen": "Remap keys, controller_caps_playstation_not_approved",
+ "screen_id": "remap_keys",
+ "shape": "sideways_phone",
+ "proposals": [
+  "Every slot is as wide as the widest key name (`PageDown`) or its column's head asks. Why: equal slots keep the two columns straight under their heads.",
+  "An arrow key shows its own mark on a square cap; `menu.glyph.arrows` is not drawn on this view. Why: a slot holds one key, and the hardware prints an arrow, not a word.",
+  "`RESET TO DEFAULTS` stands at the foot under the list's right edge, on the legend's line. Why: it is apart from the slots, so it is not pressed by mistake, and the list keeps the height.",
+  "The legend reads Enter CONFIRM and Esc BACK. Why: the slots look like keys, not buttons; the legend says that Enter sets one. LR-K5 (5) asks only for the Back key.",
+  "The Controller tab (M26a, which Brandon can cut) opens with a read-only row, `Button prompts` and the family, above its list. Why: it says why the caps look as they do; the setting itself stays in Settings, Controls.",
+  "PlayStation's four face buttons show their shapes, not the words Cross, Circle, Square, Triangle. Why: the caps show what the hardware prints (GAME-PLAN-text.md line 651), and a word does not fit a round cap."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Remap panel",
+   "box": [
+    59.0,
+    29.5,
+    734.0,
+    339.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      25.5,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Remap panel head crest",
+     "box": [
+      285.5,
+      -17.0,
+      163.0,
+      43.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Remap panel head crest sprig left",
+       "box": [
+        0.0,
+        24.0,
+        67.5,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Remap panel head crest sprig right",
+       "box": [
+        95.5,
+        24.0,
+        67.5,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Remap panel head crest seal",
+       "box": [
+        60.0,
+        0.0,
+        43.0,
+        43.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Remap panel head crest seal star",
+         "box": [
+          11.5,
+          10.5,
+          20.5,
+          21.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Remap panel head word",
+     "box": [
+      256.0,
+      32.5,
+      222.0,
+      34.0
+     ],
+     "style": "title",
+     "size": 34.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.remap.title"
+    },
+    {
+     "name": "Remap panel head rule",
+     "box": [
+      287.0,
+      60.5,
+      160.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "Remap panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Remap panel head rule right",
+       "box": [
+        88.0,
+        3.5,
+        72.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Remap panel head rule diamond",
+       "box": [
+        76.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RESET TO DEFAULTS",
+   "box": [
+    551.0,
+    264.0,
+    223.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "menu.remap.reset"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    78.0,
+    324.0,
+    509.0,
+    26.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap L1",
+     "box": [
+      0.0,
+      0.0,
+      42.0,
+      26.0
+     ],
+     "part": "cap.bumper",
+     "style": "small_bold",
+     "text": "L1",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend Previous Tab",
+     "box": [
+      46.0,
+      0.0,
+      112.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.previous_tab"
+    },
+    {
+     "name": "cap R1",
+     "box": [
+      168.0,
+      0.0,
+      42.0,
+      26.0
+     ],
+     "part": "cap.bumper",
+     "style": "small_bold",
+     "text": "R1",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend Next Tab",
+     "box": [
+      214.0,
+      0.0,
+      76.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.next_tab"
+    },
+    {
+     "name": "cap ✕",
+     "box": [
+      300.0,
+      0.0,
+      26.0,
+      26.0
+     ],
+     "part": "cap.round",
+     "style": "small_bold",
+     "text": "✕",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend CONFIRM",
+     "box": [
+      330.0,
+      0.0,
+      88.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.confirm"
+    },
+    {
+     "name": "cap ○",
+     "box": [
+      428.0,
+      0.0,
+      26.0,
+      26.0
+     ],
+     "part": "cap.round",
+     "style": "small_bold",
+     "text": "○",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      458.0,
+      0.0,
+      51.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    78.0,
+    111.0,
+    291.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab KEYBOARD",
+     "box": [
+      0.0,
+      0.0,
+      141.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.remap.tab_keyboard",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 2, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 18.9 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab CONTROLLER",
+     "box": [
+      149.5,
+      0.0,
+      141.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "focus": true,
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.remap.tab_controller"
+    }
+   ]
+  },
+  {
+   "name": "row Button prompts",
+   "box": [
+    377.0,
+    111.0,
+    397.0,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.row",
+   "children": [
+    {
+     "name": "Button prompts label",
+     "box": [
+      10.0,
+      9.0,
+      212.0,
+      34.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.settings.gamepad_prompts.label"
+    },
+    {
+     "name": "Button prompts value",
+     "box": [
+      232.0,
+      0.0,
+      155.0,
+      52.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "right",
+     "text_key": "menu.settings.choice.playstation"
+    }
+   ]
+  },
+  {
+   "name": "action well",
+   "box": [
+    78.0,
+    171.0,
+    696.0,
+    85.0
+   ],
+   "fill": "rgba(12,9,6,.55)",
+   "stroke": "rgba(181,138,46,.45)",
+   "stroke_w": 1,
+   "radius": 4.0
+  },
+  {
+   "name": "action list",
+   "clip": "y",
+   "box": [
+    82.0,
+    175.0,
+    688.0,
+    77.0
+   ],
+   "content_h": 924.0,
+   "children": [
+    {
+     "name": "row Pause",
+     "box": [
+      7.0,
+      7.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Pause name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.pause"
+      },
+      {
+       "name": "Pause slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Pause slot 1 cap Options",
+         "box": [
+          22.5,
+          5.0,
+          96.0,
+          29.5
+         ],
+         "part": "key.wide",
+         "style": "small_bold",
+         "text": "Options",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Pause line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Reroll",
+     "box": [
+      7.0,
+      77.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Reroll name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.reroll"
+      },
+      {
+       "name": "Reroll slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Reroll slot 1 cap □",
+         "box": [
+          56.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "cap.round",
+         "style": "small_bold",
+         "text": "□",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Reroll line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Banish",
+     "box": [
+      7.0,
+      147.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Banish name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.banish"
+      },
+      {
+       "name": "Banish slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Banish slot 1 cap △",
+         "box": [
+          56.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "cap.round",
+         "style": "small_bold",
+         "text": "△",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Banish line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Hold",
+     "box": [
+      7.0,
+      217.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Hold name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.hold"
+      },
+      {
+       "name": "Hold slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Hold slot 1 cap L1",
+         "box": [
+          47.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "L1",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Hold line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Skip",
+     "box": [
+      7.0,
+      287.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Skip name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.skip"
+      },
+      {
+       "name": "Skip slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Skip slot 1 cap R1",
+         "box": [
+          47.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "R1",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Skip line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Quick-pick 1",
+     "box": [
+      7.0,
+      357.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Quick-pick 1 name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.quick_pick_1"
+      },
+      {
+       "name": "Quick-pick 1 slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Quick-pick 1 slot 1 cap empty",
+         "box": [
+          56.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "key.square",
+         "state": "empty",
+         "style": "small_bold",
+         "text": "-",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Quick-pick 1 line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Quick-pick 2",
+     "box": [
+      7.0,
+      427.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Quick-pick 2 name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.quick_pick_2"
+      },
+      {
+       "name": "Quick-pick 2 slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Quick-pick 2 slot 1 cap empty",
+         "box": [
+          56.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "key.square",
+         "state": "empty",
+         "style": "small_bold",
+         "text": "-",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Quick-pick 2 line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Quick-pick 3",
+     "box": [
+      7.0,
+      497.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Quick-pick 3 name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.quick_pick_3"
+      },
+      {
+       "name": "Quick-pick 3 slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Quick-pick 3 slot 1 cap empty",
+         "box": [
+          56.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "key.square",
+         "state": "empty",
+         "style": "small_bold",
+         "text": "-",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Quick-pick 3 line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Previous Tab",
+     "box": [
+      7.0,
+      567.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Previous Tab name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.previous_tab"
+      },
+      {
+       "name": "Previous Tab slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Previous Tab slot 1 cap L1",
+         "box": [
+          47.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "L1",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Previous Tab line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Next Tab",
+     "box": [
+      7.0,
+      637.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Next Tab name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.next_tab"
+      },
+      {
+       "name": "Next Tab slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Next Tab slot 1 cap R1",
+         "box": [
+          47.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "R1",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Next Tab line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Turn Knight Left",
+     "box": [
+      7.0,
+      707.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Turn Knight Left name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.turn_plinth_left"
+      },
+      {
+       "name": "Turn Knight Left slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Turn Knight Left slot 1 cap L2",
+         "box": [
+          47.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.trigger.wide",
+         "style": "small_bold",
+         "text": "L2",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Turn Knight Left line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Turn Knight Right",
+     "box": [
+      7.0,
+      777.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Turn Knight Right name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.turn_plinth_right"
+      },
+      {
+       "name": "Turn Knight Right slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Turn Knight Right slot 1 cap R2",
+         "box": [
+          47.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.trigger.wide",
+         "style": "small_bold",
+         "text": "R2",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      },
+      {
+       "name": "Turn Knight Right line",
+       "box": [
+        10.0,
+        69.0,
+        644.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      }
+     ]
+    },
+    {
+     "name": "row Open Settings",
+     "box": [
+      7.0,
+      847.0,
+      664.0,
+      70.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Open Settings name",
+       "box": [
+        10.0,
+        0.0,
+        493.0,
+        70.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.open_settings"
+      },
+      {
+       "name": "Open Settings slot 1",
+       "box": [
+        513.0,
+        15.0,
+        141.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Open Settings slot 1 cap Options",
+         "box": [
+          22.5,
+          5.0,
+          96.0,
+          29.5
+         ],
+         "part": "key.wide",
+         "style": "small_bold",
+         "text": "Options",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "NOT APPROVED, the build's own: on the sideways_phone at Text size 150% the read-only row `Button prompts` stands on the tabs' line at its right (397 wide, the tabs 291), not on a line of its own over the list: with a line of its own the list keeps less than one row of height on this shape.",
+  "P2C-88: on the sideways_phone at Text size 150% the legend asks 509 of width and the room beside `RESET TO DEFAULTS` is 463: the legend keeps the last line to itself and the button stands over it (the list gives 34 of its height).",
+  "P2C-161 (d) (2): on the sideways_phone at Text size 150% the row cut by the list's foot at rest would show 14 of 56, under a third, and the rows cannot be lowered to show a third of it (they would be 52.5, the least is 56): every row grows to 70 and 1 whole rows fill the window."
+ ]
+}

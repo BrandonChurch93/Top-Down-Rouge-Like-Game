@@ -1,0 +1,1183 @@
+{
+ "screen": "Remap keys, controller_caps_nintendo_not_approved",
+ "screen_id": "remap_keys",
+ "shape": "upright_phone",
+ "proposals": [
+  "NOT APPROVED, the build's own form of Remap keys on the upright phone: one row plate an action, as Settings keeps a plate per row on this shape; the action's name on the row's first line and its one slot under it at the row's right end (the name does not hold the room beside the slot at this Text size). Why: the module's row, the name beside two slots as wide as `PageDown`, does not hold in the phone's width; the room stacks before it wraps (LR321 (2)).",
+  "`RESET TO DEFAULTS` stands at the foot under the list's right edge, outside the scroll (M23); the caps legend, when keys or a controller were used last, stands under it on the panel's last lines, as Settings lays its own."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Remap panel",
+   "box": [
+    16.0,
+    92.0,
+    361.0,
+    683.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      31.0,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Remap panel head crest",
+     "box": [
+      75.0,
+      -22.0,
+      211.0,
+      55.5
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Remap panel head crest sprig left",
+       "box": [
+        0.0,
+        31.0,
+        87.0,
+        24.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Remap panel head crest sprig right",
+       "box": [
+        124.0,
+        31.0,
+        87.0,
+        24.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Remap panel head crest seal",
+       "box": [
+        78.0,
+        0.0,
+        55.5,
+        55.5
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Remap panel head crest seal star",
+         "box": [
+          14.5,
+          14.0,
+          26.5,
+          28.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Remap panel head word",
+     "box": [
+      82.5,
+      40.0,
+      196.0,
+      30.0
+     ],
+     "style": "title",
+     "size": 30.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.remap.title"
+    },
+    {
+     "name": "Remap panel head rule",
+     "box": [
+      80.5,
+      64.5,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "Remap panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Remap panel head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Remap panel head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RESET TO DEFAULTS",
+   "box": [
+    135.0,
+    640.0,
+    223.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 17.0,
+   "scales": false,
+   "text_key": "menu.remap.reset"
+  },
+  {
+   "name": "key legend 1",
+   "box": [
+    35.0,
+    700.0,
+    292.0,
+    26.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap L",
+     "box": [
+      0.0,
+      0.0,
+      42.0,
+      26.0
+     ],
+     "part": "cap.bumper",
+     "style": "small_bold",
+     "text": "L",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend Previous Tab",
+     "box": [
+      46.0,
+      0.0,
+      112.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.previous_tab"
+    },
+    {
+     "name": "cap R",
+     "box": [
+      170.0,
+      0.0,
+      42.0,
+      26.0
+     ],
+     "part": "cap.bumper",
+     "style": "small_bold",
+     "text": "R",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend Next Tab",
+     "box": [
+      216.0,
+      0.0,
+      76.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.next_tab"
+    }
+   ]
+  },
+  {
+   "name": "key legend 2",
+   "box": [
+    35.0,
+    730.0,
+    211.0,
+    26.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap B",
+     "box": [
+      0.0,
+      0.0,
+      26.0,
+      26.0
+     ],
+     "part": "cap.round",
+     "style": "small_bold",
+     "text": "B",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend CONFIRM",
+     "box": [
+      30.0,
+      0.0,
+      88.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.confirm"
+    },
+    {
+     "name": "cap A",
+     "box": [
+      130.0,
+      0.0,
+      26.0,
+      26.0
+     ],
+     "part": "cap.round",
+     "style": "small_bold",
+     "text": "A",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      160.0,
+      0.0,
+      51.0,
+      26.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    37.0,
+    179.0,
+    319.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab KEYBOARD",
+     "box": [
+      0.0,
+      0.0,
+      144.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.remap.tab_keyboard",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 2, each tab as wide as its word asks (the same room beside each label); every label 18 pt on one line; 21.0 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab CONTROLLER",
+     "box": [
+      152.5,
+      0.0,
+      166.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "focus": true,
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.remap.tab_controller"
+    }
+   ]
+  },
+  {
+   "name": "row Button prompts",
+   "box": [
+    35.0,
+    239.0,
+    323.0,
+    88.0
+   ],
+   "role": "read",
+   "part": "plate.row",
+   "children": [
+    {
+     "name": "Button prompts label",
+     "box": [
+      12.0,
+      8.0,
+      299.0,
+      34.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "text_key": "menu.settings.gamepad_prompts.label"
+    },
+    {
+     "name": "Button prompts value",
+     "box": [
+      12.0,
+      46.0,
+      299.0,
+      34.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "right",
+     "text_key": "menu.settings.choice.nintendo"
+    }
+   ]
+  },
+  {
+   "name": "action list",
+   "clip": "y",
+   "box": [
+    35.0,
+    335.0,
+    323.0,
+    297.0
+   ],
+   "content_h": 1470.0,
+   "children": [
+    {
+     "name": "row Pause",
+     "box": [
+      7.0,
+      7.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Pause name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.pause"
+      },
+      {
+       "name": "Pause slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Pause slot 1 cap +",
+         "box": [
+          45.0,
+          5.0,
+          55.0,
+          29.5
+         ],
+         "part": "cap.small",
+         "style": "small_bold",
+         "text": "+",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Reroll",
+     "box": [
+      7.0,
+      113.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Reroll name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.reroll"
+      },
+      {
+       "name": "Reroll slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Reroll slot 1 cap Y",
+         "box": [
+          58.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "cap.round",
+         "style": "small_bold",
+         "text": "Y",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Banish",
+     "box": [
+      7.0,
+      219.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Banish name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.banish"
+      },
+      {
+       "name": "Banish slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Banish slot 1 cap X",
+         "box": [
+          58.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "cap.round",
+         "style": "small_bold",
+         "text": "X",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Hold",
+     "box": [
+      7.0,
+      325.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Hold name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.hold"
+      },
+      {
+       "name": "Hold slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Hold slot 1 cap L",
+         "box": [
+          49.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "L",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Skip",
+     "box": [
+      7.0,
+      431.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Skip name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.skip"
+      },
+      {
+       "name": "Skip slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Skip slot 1 cap R",
+         "box": [
+          49.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "R",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Quick-pick 1",
+     "box": [
+      7.0,
+      537.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Quick-pick 1 name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.quick_pick_1"
+      },
+      {
+       "name": "Quick-pick 1 slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Quick-pick 1 slot 1 cap empty",
+         "box": [
+          58.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "key.square",
+         "state": "empty",
+         "style": "small_bold",
+         "text": "-",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Quick-pick 2",
+     "box": [
+      7.0,
+      643.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Quick-pick 2 name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.quick_pick_2"
+      },
+      {
+       "name": "Quick-pick 2 slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Quick-pick 2 slot 1 cap empty",
+         "box": [
+          58.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "key.square",
+         "state": "empty",
+         "style": "small_bold",
+         "text": "-",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Quick-pick 3",
+     "box": [
+      7.0,
+      749.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Quick-pick 3 name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.quick_pick_3"
+      },
+      {
+       "name": "Quick-pick 3 slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Quick-pick 3 slot 1 cap empty",
+         "box": [
+          58.0,
+          5.0,
+          29.5,
+          29.5
+         ],
+         "part": "key.square",
+         "state": "empty",
+         "style": "small_bold",
+         "text": "-",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Previous Tab",
+     "box": [
+      7.0,
+      855.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Previous Tab name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.previous_tab"
+      },
+      {
+       "name": "Previous Tab slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Previous Tab slot 1 cap L",
+         "box": [
+          49.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "L",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Next Tab",
+     "box": [
+      7.0,
+      961.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Next Tab name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.next_tab"
+      },
+      {
+       "name": "Next Tab slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Next Tab slot 1 cap R",
+         "box": [
+          49.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.bumper",
+         "style": "small_bold",
+         "text": "R",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Turn Knight Left",
+     "box": [
+      7.0,
+      1067.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Turn Knight Left name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.turn_plinth_left"
+      },
+      {
+       "name": "Turn Knight Left slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Turn Knight Left slot 1 cap ZL",
+         "box": [
+          49.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.trigger.wide",
+         "style": "small_bold",
+         "text": "ZL",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Turn Knight Right",
+     "box": [
+      7.0,
+      1173.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Turn Knight Right name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.turn_plinth_right"
+      },
+      {
+       "name": "Turn Knight Right slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Turn Knight Right slot 1 cap ZR",
+         "box": [
+          49.0,
+          5.0,
+          47.5,
+          29.5
+         ],
+         "part": "cap.trigger.wide",
+         "style": "small_bold",
+         "text": "ZR",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "row Open Settings",
+     "box": [
+      7.0,
+      1279.0,
+      299.0,
+      98.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Open Settings name",
+       "box": [
+        12.0,
+        8.0,
+        275.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.remap.open_settings"
+      },
+      {
+       "name": "Open Settings slot 1",
+       "box": [
+        142.0,
+        50.0,
+        145.0,
+        40.0
+       ],
+       "role": "small",
+       "part": "button.small",
+       "state": "iron",
+       "children": [
+        {
+         "name": "Open Settings slot 1 cap +",
+         "box": [
+          45.0,
+          5.0,
+          55.0,
+          29.5
+         ],
+         "part": "cap.small",
+         "style": "small_bold",
+         "text": "+",
+         "free": true,
+         "size": 14,
+         "scales": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "the two tabs stand 2 in at each side of the list (319 wide, the list 323): in 323 the widest label (124.5) holds an equal width by the test's room beside it (16) and not by the tab widget's (the rivets' reach), so the widget lays each tab as wide as its word and the test asks equal ones; this build changes neither (FINDING for the composer's owner).",
+  "on the upright_phone at Text size 150% the family's name at its widest asks 153.0 and the library's value row gives a value 149.5: the row stacks, the label over the family (LR321 (2)).",
+  "P2C-186 (b): on the upright_phone at Text size 150% the window's top at the list's end stop would hide 20 of a row's 98, more than the 8 of padding over its name: the content ends with a tail of 86."
+ ]
+}

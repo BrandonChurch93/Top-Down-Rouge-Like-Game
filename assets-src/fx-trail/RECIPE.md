@@ -54,6 +54,28 @@ By the kinds of `kit/FAULTS.md`, on the sheet of `proof/` (the real level LA1.1 
 
 FX 14 (98c7a044) drew every stamp with the frame taken as `cut.py` cut it, 340 rows high, the band half of it. The pack trims a frame to its paint (`pipeline/art/pack.mjs`, `buildPart`: 255x340 to 255x267, `hL` 1.5706 L) and places the anchor of a part that says `centre` on the middle of the trimmed frame. So the band lay about 27 percent wider than the rules' capsule (340 / 267) and its white-hot line 8.5 pixels of the piece off the line of the hooves. The FX 14 proof sheet shows that too-wide band. FX 15 reads the pack's own frame and the part's size, and `part.json` names the anchor; `tests/world/effects/mutations.test.ts` now builds its frame with the pack's own script instead of assuming one. The pixels of `pieces/trail.png` did not change (sha256 6784bafb30cd240a6e4115b6be2be28568c1e4a9f3ef283b2a94e8b39469ac9c), so no sheet and no byte of picture memory changes; the pack's JSON does (the frame's `ay`).
 
+## The weak half (FX 19; the lead's yes of Dec 3, 2026, 4:50 PM MT)
+
+No picture was generated: the frame is cut again by script from the kept original `original/t1_trail.png` (GENERATED, `gpt_image_2_6_flare`; sha256 `57a7ccdccb373a409b02a105d2b54406a143dbf164d29e72e65bf4b57468395f`, bytes untouched). A cut by script is not a take: the count stays 1 made, 1 kept.
+
+- A PICK, not a fault by a plan line (taken by the lead): no line of the plan or the kit says the rider's own trail must be told from the floor; the plan holds it down (`game-plan/BALANCE-weapons.md` l.1211). The reason: a patch hurts over its full width for its whole life (`game-plan/BALANCE-build.md` l.149 to l.151) and the picture is sized to the shape that hurts (`kit/03-METHOD.md` l.110).
+- PICK (a), `cut.py`, `GAIN` 2: after the band is measured on the light as painted, the frame's alpha goes to 1 - (1 - alpha) squared; the colour, the band (170 px), the frame (255x340) and its painted rows (28 to 295) are as before. `pieces/index.json` says it: `gain`, and of the band's painted pixels the share under half alpha, as painted 0.1388 (`bandFaintAsPainted`) and as written 0.0526 (`bandFaint`). `pieces/trail.png`: sha256 `91d08bf8efef95af7dc096b0579d37dd43ddc32546815bac682eed7e42b0b0f9` (was `6784bafb30cd240a6e4115b6be2be28568c1e4a9f3ef283b2a94e8b39469ac9c`; MEASURED: `GAIN` 1 writes those old bytes again).
+- PICK (b), `src/world/effects/mutations.ts`, `TRAIL.fadeFrom` 0.35 to 0.6 and `TRAIL.endTo` 0.3 to 0.6: a stamp burns whole for six tenths of its life and its embers die down to six tenths of itself.
+- MEASURED by `told.py` (the painter's own measure: NOT TOLD where the colour distance from the floor under it is no greater than the floor's own grain there), wide, the stored ride `replays/la1-1-none-seed-3.json`, the share of the trail's pixels NOT TOLD, and the weak half's share of the trail:
+
+| Tree | tick 480 (stage 1 STATED) | tick 10860 (stage 2 STATED) |
+|---|---|---|
+| before (fca860fd) | 16.1 percent; weak half 32.2 | 20.0 percent; weak half 43.3 |
+| (a) alone | 9.5 percent; weak half 21.7 | 14.8 percent; weak half 35.1 |
+| (b) alone | 13.8 percent; weak half 27.8 | 15.4 percent; weak half 30.1 |
+| both (this rev) | 7.3 percent; weak half 17.4 | 9.8 percent; weak half 19.7 |
+
+- (a) alone carries 75 and 51 percent of the gain in NOT TOLD and 71 and 35 percent of the gain in the weak half: more than a third by each, so (a) stays (the lead's rule of 4:50 PM MT).
+- THE CAP HOLDS, MEASURED in all four trees at both ticks: 0.349 the greatest share laid, 0 floor pixels over `weapon_ground_alpha_max`.
+- The sheet (made before the rev, of the same two picks and the same frame bytes): `proof/Dusk Knight - The fire trail weak half and its cure before and now on grass and paving wide 100 and 400 percent not in a rev - 2400x4911.png` (`weak_proof.py`).
+- What a fresh eye would fault, for Brandon's eye: under the cap the trail is a warm stain and not the bright band of the approved picture (MU5-6, "Mutation on the horse Fire step 3"); on paving it reads as stones stained orange; nothing says how long a patch has left; the band's edge is harder and a little wider to the eye; the oldest stamps stay as patches with an edge and a gap.
+- UNKNOWN: stage 3 (no ride reaches it); the other three windows; brightness under 1; every floor that is not LA1.1's grass or paving.
+
 ## The prompt, whole
 
 ### `t1_trail.png`
