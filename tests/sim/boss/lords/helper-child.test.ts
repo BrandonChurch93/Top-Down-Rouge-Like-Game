@@ -19,8 +19,11 @@ import { enter, events, kit, lordFixture, own, toGate, toPhase, until } from './
 import type { LordFixture } from './helpers';
 import { inRange } from './lord-suite';
 
-/** The limit of one test on the machine's clock, the test's own (the lead's rule of Dec 4, 1:22 AM MT): a bed, no real loop. */
-const FILE_LIMIT_MS = 60_000;
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type Beat = Extract<SimEvent, { type: 'enemyBeat' }>;

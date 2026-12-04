@@ -7,7 +7,7 @@
 // tests/sim/integration/bed.ts: the one who rides away in LA4, the round of the compass in LA5), how much of
 // the level is ridden, and the knight's health, filled before every tick so that the ride goes on (his hits
 // are real and are counted).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId } from '../../../src/sim/index';
 import { solidGap } from '../../../src/sim/contract/index';
@@ -20,6 +20,13 @@ import { AwayRider, ScriptedRider } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
 import { isWallOf, newSolidFacts, newSolidWatch, solidFaults, solidLine } from '../integration/solid-to-be';
 import type { SolidFacts } from '../integration/solid-to-be';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const data = buildData();
 const SEED = 20261203;

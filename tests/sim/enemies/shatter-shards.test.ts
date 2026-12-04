@@ -1,7 +1,7 @@
 // Shatter Shards, the land rule of LA5 (game-plan/ENEMIES-behaviours.md l.570 to l.579; the table of l.512;
 // the caps of l.522 to l.533; the shared placement of l.519). Every number is read from the data: the card's
 // measures, the settings, the views.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { makeFixture, sharedStatus, stubModules } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { cos, hypot, sin } from '../../../src/core/math';
@@ -16,6 +16,13 @@ import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider as riderModule } from '../../../src/sim/rider/index';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const CARD = 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper';
 const LAND = 'LA5';
