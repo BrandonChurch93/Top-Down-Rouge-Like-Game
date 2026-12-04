@@ -3,8 +3,8 @@
 // class up, its next Graze strike a Hit: `rally_speed_classes_up`, `rally_strike_class`) is the module's,
 // behind Host.link; the hand rules who is linked, when and for how long.
 // Its way between two casts is the seeking of l.410 (`seek`, below): the middle of the group of regulars
-// round it, the rider's circle kept clear. The two measures of that line are read by name from the Rally's
-// card; where the data names neither, the Banner is the module's to move as before.
+// round it, the rider's circle kept clear. The two measures of that line are read by name from the body's
+// own card (the data lays them on both); where the data names neither, the Banner is the module's to move.
 // NOT BUILT: the octagon of a formation skin and the refresh's pulse (l.415, l.428: pictures with no rule
 // in them).
 import { addHazard } from '../contract/index';
@@ -26,9 +26,9 @@ const NEVER = [ROLE, 'Sapper', 'Plunderer', 'Flier', 'Burrower'] as const;
 
 /** The Banner's gait (l.410: "Medium, Slow"; "follows the rider at Slow"). */
 const GAIT = 'Slow';
-/** "within 3.50 L" (l.410): the name of the measure on the Rally's card. */
+/** "within 3.50 L" (l.410): the name of the measure on each of the Banner's two cards. */
 const SEEK = 'seekWithin_L';
-/** "the rider's 1.25 L circle" (l.410): the name of the measure on the Rally's card. */
+/** "the rider's 1.25 L circle" (l.410): the name of the measure on each of the Banner's two cards. */
 const CIRCLE = 'riderCircle_L';
 
 /** The word a rally's outline carries in Hazard.own.hand. */
@@ -142,10 +142,11 @@ function allyAt(state: State, e: Enemy, to: { x: number; y: number }): boolean {
  */
 function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   // Where the data names neither measure of the line the Banner is the module's to move.
-  if (!has(RALLY, SEEK) || !has(RALLY, CIRCLE)) return 'free';
+  const heading = headingOf(e);
+  if (!has(heading, SEEK) || !has(heading, CIRCLE)) return 'free';
   const k = keysOf(e);
   const rider = state.rider.pos;
-  const circle = num(RALLY, CIRCLE);
+  const circle = num(heading, CIRCLE);
   const stride = host.stride(e, GAIT);
   if (dist(e.pos, rider) < circle) {
     // "inside that circle move directly away in a free direction."
@@ -164,7 +165,7 @@ function seek(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   // length of the Banner, one or more; its middle is the mean of their places.
   // PICK (ENEMIES-behaviours.md l.410 "eligible regulars" against l.414 "An eligible unbuffed ally": two
   // words there): a regular a rally has linked is still of the group, so the Banner stays with its pack.
-  const pack = state.enemies.filter((o) => o.id !== e.id && regular(o) && dist(o.pos, e.pos) <= num(RALLY, SEEK));
+  const pack = state.enemies.filter((o) => o.id !== e.id && regular(o) && dist(o.pos, e.pos) <= num(heading, SEEK));
   if (pack.length === 0) {
     // "or follows the rider at Slow until a group forms. Stop outside the rider's 1.25 L circle".
     if (dist(e.pos, rider) - stride >= circle) return 'free';

@@ -18,12 +18,14 @@ const LAND = 'LA1';
 const BANNER = 'Warhorn Herald';
 const ALLY = 'Boar Raider';
 
-/** "within 3.50 L" (l.410). */
-const seek = () => num(RALLY, 'seekWithin_L');
-/** "the rider's 1.25 L circle" (l.410). */
-const circle = () => num(RALLY, 'riderCircle_L');
-/** The aura of the Rally: an eligible unlinked ally inside it begins the card (l.414). */
-const aura = (form: 'regular' | 'elite' = 'regular') => num(form === 'elite' ? MARCH : RALLY, 'range_L');
+type Form = 'regular' | 'elite';
+const cardOf = (form: Form) => (form === 'elite' ? MARCH : RALLY);
+/** "within 3.50 L" (l.410): on each of the Banner's two cards. */
+const seek = (form: Form = 'regular') => num(cardOf(form), 'seekWithin_L');
+/** "the rider's 1.25 L circle" (l.410): on each of the Banner's two cards. */
+const circle = (form: Form = 'regular') => num(cardOf(form), 'riderCircle_L');
+/** The aura of the card: an eligible unlinked ally inside it begins the card (l.414, l.425). */
+const aura = (form: Form = 'regular') => num(cardOf(form), 'range_L');
 
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 /** One tick's way at the Banner's gait (l.410, "Slow"). */
@@ -31,12 +33,12 @@ const stride = (bed: HandBed, e: Enemy) => bed.host.stride(e, 'Slow');
 /** A length well under a stride. */
 const hair = (bed: HandBed, e: Enemy) => stride(bed, e) / 2;
 /** A place between the aura's edge and the seeking's: in the group, and no target of a rally yet. */
-const between = (form: 'regular' | 'elite' = 'regular') => (aura(form) + seek()) / 2;
+const between = (form: Form = 'regular') => (aura(form) + seek(form)) / 2;
 
 /** A Banner at the origin, the rider far below it (beyond every measure of the line). */
-function bedOf(form: 'regular' | 'elite' = 'regular'): { bed: HandBed; e: Enemy } {
+function bedOf(form: Form = 'regular'): { bed: HandBed; e: Enemy } {
   const bed = makeHandBed([banner]);
-  bed.rider({ x: 0, y: -(seek() + seek() + seek()) });
+  bed.rider({ x: 0, y: -(seek(form) + seek(form) + seek(form)) });
   const e = bed.put(LAND, BANNER, form, { x: 0, y: 0 });
   return { bed, e };
 }
@@ -45,9 +47,11 @@ const think = (bed: HandBed, e: Enemy) => banner.think(bed.state, bed.ctx, e, be
 const speedOf = (bed: HandBed, e: Enemy) => far(e.vel, { x: 0, y: 0 }) / bed.data.stepHz;
 
 describe('The War Banner\'s seeking (ENEMIES-behaviours.md l.410)', () => {
-  it('reads the two measures of its line by name', () => {
-    expect(seek()).toBeGreaterThan(0);
-    expect(circle()).toBeGreaterThan(0);
+  it('reads the two measures of its line by name, on each of its two cards, and the circle lies inside the range', () => {
+    for (const form of ['regular', 'elite'] as const) {
+      expect(circle(form), form).toBeGreaterThan(0);
+      expect(seek(form), form).toBeGreaterThan(circle(form));
+    }
   });
 
   // "or follows the rider at Slow until a group forms."
@@ -250,7 +254,7 @@ describe('The War Banner\'s seeking (ENEMIES-behaviours.md l.410)', () => {
     expect(e.pos.x).toBeCloseTo(stride(bed, e));
     expect(e.pos.y).toBeCloseTo(0);
     e.pos = { x: 0, y: 0 };
-    bed.rider({ x: 0, y: -(circle() / 2) });
+    bed.rider({ x: 0, y: -(circle('elite') / 2) });
     expect(think(bed, e)).toBe('busy');
     expect(e.pos.y).toBeCloseTo(stride(bed, e));
   });
