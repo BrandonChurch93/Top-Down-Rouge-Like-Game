@@ -14,3 +14,8 @@ export const TWO_RIDES_MS = 480_000;
  * by the app's own play of it: three fights, the longest ride a test of the riders holds.
  */
 export const TWO_LORD_RIDES_MS = 1_200_000;
+/**
+ * A test that rides a level deep in the campaign through the real loop to the end of its first fight: about
+ * half a level's steps among a late land's packs.
+ */
+export const FIGHT_RIDE_MS = 480_000;

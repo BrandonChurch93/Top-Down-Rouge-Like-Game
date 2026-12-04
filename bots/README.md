@@ -53,7 +53,7 @@ The table reads the corrected copy of the model's output, `research/round8/model
 
 Twenty times a second he chooses among sixteen headings and standing still. Each is the place he would reach after one look ahead (the length of `safety_after_hit_s`), and its cost is:
 
-- the marks and shots he has seen that lie on the way there (a hazard that carries an `effect` never hurts, `src/sim/contract/types.ts`, and is none of them: a mark on the ground, a patch that slows, a wall that stands; he does not flee it and it is no attack met);
+- the marks and shots he has seen that lie on the way there (a hazard that carries an `effect` never hurts, `src/sim/contract/types.ts`, and is none of them: a mark on the ground, a patch that slows, a wall that stands; he does not flee it and it is no attack met); a strike that flies elsewhere than it was told (a body that swoops down its lane: the state then holds only the bit it sweeps) is judged by the lane it was told by as well, kept in his own memory as it stood in its tell until the strike is spent (the lead's ruling of Dec 4, 2026, 5:24 AM MT; `laneOf`);
 - each body in sight, by the nearest it comes to him on the way if it holds its course (one over the gap squared);
 - the locked ring of a boss, outside which he does not ride;
 - less for each gem or coin the place would draw in (his pickup radius), and for each food, horn, keg or phial the place would touch (`pickup_collect_radius_L`: the rules take those at the touch, game-plan/BALANCE-build.md l.118);
