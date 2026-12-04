@@ -206,5 +206,74 @@ elif mode == 'lord':
         y += BAR + BH * BIG
     bar(d, W, H - BAR, tree_words)
     save(sheet, f"Hurt outline after a lord's hit lasts the lord's own safety, own ride of {fact['start']['level']} begun at its lord, hit at step {at}")
+elif mode in ('windows-rise', 'windows-fall'):
+    # the three other judged windows (config/showcase.json): out/work/rider/revive-<key>/ of `proof.mjs --revive <step> --last 3,1 --on yes
+    # --window <key>` and out/work/rider/fall-<key>/ of `proof.mjs --death <step> --ages ... --window <key>`; each window rides its own
+    # ride (its own field), so the steps differ a window. <step> here is the step the stick was let go at.
+    cfg = json.load(open(os.path.join(ROOT, 'config/showcase.json')))['windows']
+    keys = [k for k in cfg if isinstance(cfg[k], dict) and k != 'wide']
+    rise = mode == 'windows-rise'
+    facts = {k: json.load(open(os.path.join(ROOT, f"out/work/rider/{'revive' if rise else 'fall'}-{k}", 'revive.json' if rise else 'fall.json'))) for k in keys}
+    def shot(k, name):
+        return Image.open(os.path.join(ROOT, f"out/work/rider/{'revive' if rise else 'fall'}-{k}", name)).convert('RGB')
+    def cut(im, cx, cy, w, h):
+        return im.crop((cx - w // 2, cy - h // 2, cx + w // 2, cy + h // 2))
+    if rise:
+        CW, CH, BIG, BW, BH, LIFT = 300, 260, 2, 200, 180, 40
+        f0 = facts[keys[0]]
+        life = f0['life']
+        ticks = [t for t in f0['riseTicks'] if t not in f0['lastTicks'] or t in (life - 1, life)]
+        ticks = ticks[:2] + ticks[3:5] + ticks[-3:]   # the sheet's own choice of the ticks pictured, so that each is cut at a size that holds him whole
+        W = CW * (1 + len(ticks))
+        large = [ticks[len(ticks) // 2], life - 1]
+        H = BAR + len(keys) * (BAR + CH) + BAR + BH * BIG + BAR
+        sheet, d = new(W, H)
+        bar(d, W, 0, f"THE REVIVE PROMPT AND THE RISE BY THE RULES IN THE THREE OTHER WINDOWS, 100 percent of each: under the prompt at step {f0['promptAges'][-1]} of the gate, then the world's ticks {', '.join(str(t) for t in ticks)} after the rise (the last: the safety's end).")
+        y = BAR
+        for k in keys:
+            f = facts[k]
+            if f['life'] != life: sys.exit(f'{k}: another length of the safety')
+            def where(name, lift=LIFT):
+                r = f['riders'][name[:-4]]
+                return round(r['x']), round(r['y']) - lift
+            bar(d, W, y, f"{cfg[k]['name']}, {f['width']}x{f['height']}: its own ride (its own field); the prompt at step {f['prompt']['step']}, tick {f['prompt']['tick']}; risen at tick {f['rise']['tick']}, the safety until {f['rise']['safetyUntil']}; he rides on from the rise.")
+            name = f"prompt-{f['promptAges'][-1]:05d}.png"
+            sheet.paste(cut(shot(k, name), *where(name), CW, CH), (0, y + BAR))
+            for i, t in enumerate(ticks): sheet.paste(cut(shot(k, f'rise-{t:05d}.png'), *where(f'rise-{t:05d}.png'), CW, CH), ((i + 1) * CW, y + BAR))
+            y += BAR + CH
+        bar(d, W, y, f"{BIG}00 percent: ticks {large[0]} and {large[1]} after the rise, in the order {', '.join(cfg[k]['name'] for k in keys)}. The bursts, rings, cones and numbers are the effects' and the screens'.")
+        n = 0
+        for t in large:
+            for k in keys:
+                f = facts[k]
+                r = f['riders'][f'rise-{t:05d}']
+                sheet.paste(cut(shot(k, f'rise-{t:05d}.png'), round(r['x']), round(r['y']) - LIFT, BW, BH).resize((BW * BIG, BH * BIG), Image.NEAREST), (n * BW * BIG, y + BAR))
+                n += 1
+        bar(d, W, H - BAR, tree_words)
+        save(sheet, f"Revive prompt and rise by the rules in the three other windows, own rides of {os.path.basename(f0['replay'])[:-5]} with the stick let go at step {at}")
+    else:
+        # the cut is said in L and made at each window's own pixels a L (the sheet's own measures, none of the game's): he and the
+        # rearing horse whole, the knight where he is thrown
+        WIDE_L, TALL_L, LEFT_L, LIFT_L = 5.8, 3.6, 0, 0.86   # about him: he is thrown behind the horse, to the left or to the right by its facing
+        f0 = facts[keys[0]]
+        death = round(f0['deathTicks'])
+        ages = [a for i, a in enumerate(f0['ages']) if i not in (2, 4, 6)]   # the sheet's own choice of the ticks pictured
+        px = max(f['rider']['pxPerL'] for f in facts.values())
+        CW, CH = round(WIDE_L * px), round(TALL_L * px)
+        W = CW * len(ages)
+        H = BAR + len(keys) * (BAR + CH) + BAR
+        sheet, d = new(W, H)
+        bar(d, W, 0, f"THE FALL IN THE THREE OTHER WINDOWS, A WORKING PICTURE, 100 percent of each: the horse rears, the knight is thrown and lies. Ticks since the end {', '.join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still.")
+        y = BAR
+        for k in keys:
+            f = facts[k]
+            if any(a not in f['ages'] for a in ages): sys.exit(f'{k}: other ages')
+            p = f['rider']['pxPerL']
+            cx, cy = round(f['rider']['x'] - LEFT_L * p), round(f['rider']['y'] - LIFT_L * p)
+            bar(d, W, y, f"{cfg[k]['name']}, {cfg[k]['width']}x{cfg[k]['height']}, {p:.1f} px a L: its own ride (its own field), ended by the route {f['endRoute']} at step {f['step']}.")
+            for i, age in enumerate(ages): sheet.paste(cut(shot(k, f'{age:05d}.png'), cx, cy, CW, CH), (i * CW, y + BAR))
+            y += BAR + CH
+        bar(d, W, H - BAR, tree_words)
+        save(sheet, f"Knight falls in the death moment in the three other windows, a working picture, own rides of {os.path.basename(f0['replay'])[:-5]} with the stick let go at step {at}")
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall <step> "<words of the tree>"')

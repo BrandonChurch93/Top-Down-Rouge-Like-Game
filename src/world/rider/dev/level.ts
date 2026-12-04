@@ -334,6 +334,16 @@ const riderLevel = {
     const pxPerL = Math.max(width / v.w, height / v.h);
     return { parts: counts.parts, pictures: counts.pictures, standIns: scene.standIns().map((s) => s.id).sort(), rider: { x: width / 2 + (sim.state.rider.pos.x - v.x) * pxPerL, y: height / 2 + (sim.state.rider.pos.y - v.y) * pxPerL, pxPerL } };
   },
+  /** Who stands within `reach` L of the rider by the rules, nearest first: so a shape beside him on a picture can be named. */
+  near(reach: number): { tick: number; foes: { id: number; body: string; dx: number; dy: number; hp: number }[] } {
+    const sim = need();
+    const r = sim.state.rider.pos;
+    const foes = sim.state.enemies
+      .map((e) => ({ id: e.id, body: String(e.body), dx: e.pos.x - r.x, dy: e.pos.y - r.y, hp: e.hp }))
+      .filter((e) => Math.hypot(e.dx, e.dy) <= reach)
+      .sort((p, q) => Math.hypot(p.dx, p.dy) - Math.hypot(q.dx, q.dy));
+    return { tick: sim.state.clock.tick, foes };
+  },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(alpha: number): string {
     riderLevel.show(alpha);
