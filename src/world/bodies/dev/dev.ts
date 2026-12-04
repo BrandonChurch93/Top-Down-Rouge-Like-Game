@@ -761,8 +761,10 @@ type IceMode = keyof typeof ICE_LAYS;
  *   layPiece) a piece is set inward until it stands inside the box's sides. To undo: any other choice of the breadth.
  * `wash`: "The wash at half its strength is the second lever": the body's pale wash (../ice.ts, iceVeil) at this share of its opacity.
  * `drop`: A MEASURE'S OWN, on no sheet as a look: the pieces of the ice whose names begin so are not laid (which piece hides a mark).
+ * `see`: THE PROBE (the lead's word of Dec 4, 2026, 2:20 PM MT: "the cluster more see-through (GLASS.seeBehind)"): the cluster behind
+ *   the body at this share of its opacity as cut (above 0 and at most 1; no cluster at all is `drop`).
  */
-type IceLever = { tall?: boolean; wash?: number; drop?: string[] };
+type IceLever = { tall?: boolean; wash?: number; drop?: string[]; see?: number };
 /** What the lever `tall` laid behind one body: the piece, its height and breadth in L, the box's breadth and height, the height the cut gave it, whether its breadth was pressed. */
 type TallSaid = { id: number; piece: string; highL: number; wideL: number; boxWL: number; boxHL: number; cutHighL: number; pressed: boolean };
 /** The page's own: the clear room round the widest of a body's three stills, in L. */
@@ -899,6 +901,11 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
           if (lever.drop !== undefined && lever.drop.some((d) => name.startsWith(`${GLASS.part}/${d}`))) return;
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
+          // the cluster at a share of its opacity
+          if (lever.see !== undefined && name.startsWith(`${GLASS.part}/cluster-`)) {
+            if (!(lever.see > 0) || lever.see > 1) throw new Error('the cluster is seen through at a share above 0 and at most 1 (no cluster is `drop`)');
+            alpha *= lever.see;
+          }
           // the tall cluster in the cut's cluster's place: the same foot, the same side, as see-through as the cut's
           if (tallBox !== null && name.startsWith(`${GLASS.part}/cluster-`)) {
             const bw = tallBox.w * (1 + 2 * ICE.pad), bh = tallBox.h * (1 + 2 * ICE.pad);

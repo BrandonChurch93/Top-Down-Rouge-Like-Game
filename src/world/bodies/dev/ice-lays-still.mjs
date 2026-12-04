@@ -10,6 +10,8 @@
 //                      out/work/marks/pack (the two packs of twelve, a ring and a lane: pack-still.mjs) and
 //                      out/work/marks/pack-dense (the densest pack the cap allows over the land's smallest mark:
 //                      pack-still.mjs --lay dense), each with its FACTS.json
+//   --probe            THE PROBE alone (below, PROBING): the lay `both` with its cluster more see-through, into
+//                      out/work/bodies/iceprobe/ (the densest pack and the row of five Boar Raiders; lays-probe.py)
 // THE FOUR LAYS (dev.ts, iceStill, `more.lay`): `cut` the game's own picture with the pack made of assets-src as
 // it is (GLASS AS CUT); `tall`, `half`, `both`: the same with the page's levers over it (IceLever: the tall
 // cluster; the wash at HALF its strength; both). The levers are the page's: NOT BUILT, nothing of the game.
@@ -35,7 +37,7 @@ import { pageRowOf } from './rows.mjs';
 
 const a = args();
 const cfg = config();
-const OUT = 'out/work/bodies/icelays';
+const OUT = a.probe ? 'out/work/bodies/iceprobe' : 'out/work/bodies/icelays';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 if (typeof a.floors !== 'string') { console.error('bodies ice lays: --floors <folder of floors.json> is asked'); process.exit(1); }
 if (typeof a.marks !== 'string') { console.error("bodies ice lays: --marks <the marks' painter's tree> is asked"); process.exit(1); }
@@ -43,19 +45,30 @@ const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
 const WINDOWS = ['wide', 'phoneUpright'];
 /** The lead's word: "The wash at half its strength is the second lever". The sheet's own share, no number of the game. */
 const HALF = 1 / 2;
-const LAYS = { cut: {}, tall: { tall: true }, half: { wash: HALF }, both: { tall: true, wash: HALF } };
+/**
+ * THE PROBE (`--probe`; the lead's word of Dec 4, 2026, 2:20 PM MT): the lay BOTH with its cluster more see-through, at these shares
+ * of the cut's GLASS.seeBehind (the page's picks: quarters), and with no cluster at all; the densest pack and the row of five Boar
+ * Raiders alone, into its own folder. Numbers for the lead's line of test (a): against the same held pack bare of ice.
+ */
+const PROBING = Boolean(a.probe);
+const BOTH = { tall: true, wash: HALF };
+const SEE = { see75: 3 / 4, see50: 1 / 2, see25: 1 / 4 };
+const LAYS = PROBING
+  ? { both: BOTH, ...Object.fromEntries(Object.entries(SEE).map(([k, see]) => [k, { ...BOTH, see }])), see0: { ...BOTH, drop: ['cluster-'] } }
+  : { cut: {}, tall: { tall: true }, half: { wash: HALF }, both: BOTH };
 /**
  * A MEASURE'S OWN, on the densest pack alone and on no sheet as a look (which part of the held picture hides a mark from test (a)):
  * the held bodies with no ice and no wash (`bare`); with the wash and no piece (`wash`); the cut without its row before the feet,
  * without its panes, without its cluster (dev.ts, IceLever.drop: the pieces by the names of ../ice.ts, GLASS).
  */
-const PROBES = { bare: { mode: 'bare', lay: {} }, wash: { mode: 'wash', lay: {} }, norow: { mode: 'built', lay: { drop: ['row'] } }, nopane: { mode: 'built', lay: { drop: ['pane-'] } }, nocluster: { mode: 'built', lay: { drop: ['cluster-'] } } };
+const PROBES = PROBING ? { bare: { mode: 'bare', lay: {} } } : { bare: { mode: 'bare', lay: {} }, wash: { mode: 'wash', lay: {} }, norow: { mode: 'built', lay: { drop: ['row'] } }, nopane: { mode: 'built', lay: { drop: ['pane-'] } }, nocluster: { mode: 'built', lay: { drop: ['cluster-'] } } };
 /** The page's own (ice-painted-still.mjs): how many held bodies stand side by side (the lead's five), and how far apart as a share of the body's still alone. */
 const FIVE = 5, APART = 0.62;
 const BOAR = { look: 'body-la1-boar-raider', form: 'regular' };
 const HOUND = { look: 'body-la1-gargoyle-hound', form: 'regular' };
 /** The rows of five: five Boar Raiders; five with a Gargoyle Hound among them (the page's pick: the middle one). */
-const ROWS = [{ name: 'five', among: null }, { name: 'hound', among: { at: (FIVE - 1) / 2, ...HOUND } }];
+const ROWS = [{ name: 'five', among: null }, ...(PROBING ? [] : [{ name: 'hound', among: { at: (FIVE - 1) / 2, ...HOUND } }])];
+const KINDS = PROBING ? ['dense'] : ['pack', 'dense'];
 
 const placesTs = readFileSync(`${a.marks}/src/world/marks/dev/pack-places.ts`, 'utf8');
 const packNumber = (name) => {
@@ -109,7 +122,7 @@ const fives = [], cuts = [];
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 try {
   mkdirSync(at(`${OUT}/five`), { recursive: true });
-  for (const lay of Object.keys(LAYS)) for (const kind of ['pack', 'dense']) mkdirSync(at(`${OUT}/${lay}/${kind}`), { recursive: true });
+  for (const lay of Object.keys(LAYS)) for (const kind of KINDS) mkdirSync(at(`${OUT}/${lay}/${kind}`), { recursive: true });
   for (const probe of Object.keys(PROBES)) mkdirSync(at(`${OUT}/${probe}/dense`), { recursive: true });
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
@@ -154,7 +167,7 @@ try {
     const boarR = await page.evaluate(() => window.bodiesDev.setting('enemy_fodder_body_radius_L'));
     const houndR = await page.evaluate(() => window.bodiesDev.lightRadius());
     const sep = await page.evaluate(() => window.bodiesDev.setting('enemy_sep_factor'));
-    for (const kind of ['pack', 'dense']) {
+    for (const kind of KINDS) {
       const theirs = `${a.marks}/out/work/marks/${kind === 'dense' ? 'pack-dense' : 'pack'}`;
       const facts = JSON.parse(readFileSync(`${theirs}/FACTS.json`, 'utf8'));
       for (const bare of facts.stills.filter((s) => s.window === name && s.pack === 'none')) {
@@ -191,7 +204,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies ice lays: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/LAYS.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, lays: LAYS, probes: PROBES, half: HALF, five: FIVE, apart: APART, rows: ROWS, pack: PACK, firstId, marks: a.marks, floors: `${a.floors}/floors.json`, fives, cuts }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/LAYS.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, probing: PROBING, see: SEE, lays: LAYS, probes: PROBES, half: HALF, five: FIVE, apart: APART, rows: ROWS, pack: PACK, firstId, marks: a.marks, floors: `${a.floors}/floors.json`, fives, cuts }, null, 1) + '\n');
   console.log(`bodies ice lays: ${version}, ${drawing}; ${fives.length} stills of five, ${cuts.length} cuts of packs`);
 } finally {
   await browser.close();
