@@ -48,6 +48,31 @@ describe('the item icons: the recipe', () => {
     expect(ids('evolved icon')).toEqual(Object.values(weapons.weapons).map((w) => w.armoury['Evolved ID']).sort());
     expect(ids('fused icon')).toEqual(Object.keys(weapons.fusions).sort());
     expect(ids('relic icon')).toEqual(Object.keys(relics.items).sort());
+    // the red control: the same reading, as a list of what is off, finds a renamed id, a dropped one and one of the wrong kind
+    const own: Record<string, string[]> = {
+      'weapon icon': Object.keys(weapons.weapons),
+      'evolved icon': Object.values(weapons.weapons).map((w) => w.armoury['Evolved ID']),
+      'fused icon': Object.keys(weapons.fusions),
+      'relic icon': Object.keys(relics.items),
+    };
+    const off = (items: { id: string; kind: string }[]) => {
+      const out: string[] = [];
+      for (const [kind, want] of Object.entries(own)) {
+        const have = items.filter((i) => i.kind === kind).map((i) => i.id);
+        for (const id of want) if (!have.includes(id)) out.push(`${kind}: the data's ${id} has no icon`);
+        for (const id of have) if (!want.includes(id)) out.push(`${kind}: ${id} is no id of the data`);
+      }
+      return out;
+    };
+    const plain = recipe.items.map((i) => ({ id: i.id, kind: i.kind }));
+    expect(off(plain)).toEqual([]);
+    const first = plain[0];
+    const renamed = plain.map((i, n) => (n === 0 ? { ...i, id: `${i.id}-renamed` } : i));
+    expect(off(renamed)).toEqual([`${first.kind}: the data's ${first.id} has no icon`, `${first.kind}: ${first.id}-renamed is no id of the data`]);
+    expect(off(plain.slice(1))).toEqual([`${first.kind}: the data's ${first.id} has no icon`]);
+    const relic = plain.find((i) => i.kind === 'relic icon')!;
+    const moved = plain.map((i) => (i === relic ? { ...i, kind: 'fused icon' } : i));
+    expect(off(moved)).toEqual([`fused icon: ${relic.id} is no id of the data`, `relic icon: the data's ${relic.id} has no icon`]);
     // and pack.json names each id's file, width and height
     for (const i of recipe.items) {
       const sheet = pack.sheets[pack.frames[`${i.id}/whole`].sheet];
