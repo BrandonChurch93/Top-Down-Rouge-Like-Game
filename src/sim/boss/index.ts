@@ -2135,12 +2135,15 @@ function endOnRim(solids: readonly Solid[], boss: Enemy): void {
 }
 
 /**
- * True where the solid that leaves a Charge no run (runLane's null) is a map's wall: a wall has no way round,
- * so the Ogre gives ground in the rest that takes the Charge's place (giveGround). At a prop it walks on
- * round it, as built.
+ * True where the solid that leaves a Charge no run (runLane's null) is the map's edge: its wall, or a gate in
+ * the wall's line (the field cuts the wall at each gate and lays the gate there as one solid, which stops the
+ * Ogre as the wall does: BALANCE-feel.md l.307, "passable only by an escaping Plunderer"). The edge has no
+ * way round, so the Ogre gives ground in the rest that takes the Charge's place (giveGround). At a prop it
+ * walks on round it, as built.
  */
 function leansOnWall(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
-  return runMeets(state, ctx, fight, boss)?.solid.class === 'wall';
+  const met = runMeets(state, ctx, fight, boss)?.solid.class;
+  return met === 'wall' || met === 'gate';
 }
 
 /**
