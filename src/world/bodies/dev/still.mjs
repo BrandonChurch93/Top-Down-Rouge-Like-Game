@@ -57,6 +57,7 @@
 //                          no shadow (for the measure of the body's own height above its feet) and on each floor of
 //                          <folder>/floors.json (play-<window>-<clip>-<nn>-<ground>.png, PLAY.json)
 //   --every 3              with --play: a still every that many ticks (3 where none is given)
+//   --cell 2.4             with --play: the least width of a still in L (a strike that reaches past the page's cell)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -187,7 +188,7 @@ try {
       for (const [clip, moments] of Object.entries(CLIPS)) {
         for (const [k, m] of moments.entries()) {
           for (const [ground, floor] of GROUNDS) {
-            const more = floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[floor].file)).toString('base64')}` } : { noShadow: true };
+            const more = { ...(floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[floor].file)).toString('base64')}` } : { noShadow: true }), ...(typeof a.cell === 'string' ? { cellWL: Number(a.cell) } : {}) };
             const st = await page.evaluate(([mo, px, g, part, w, mr]) => window.bodiesDev.strip([mo], px, 1, g, 1, part, false, w, mr), [m, cam.pxPerL, GROUND, a.part, win, more]);
             if (st.frames.length !== 1) { failed = true; console.error(`bodies still: ${name}: ${clip}, tick ${Object.values(m)[0]}, on ${ground}: the painter laid ${st.frames.length} keys, not one (is the part in the pack the page reads, out/work/bodies/pack?)`); }
             const file = `${OUT}/play-${name}-${clip}-${String(k + 1).padStart(2, '0')}-${ground}.${STILL_KIND}`;

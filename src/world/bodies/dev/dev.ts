@@ -591,7 +591,7 @@ interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['
  */
 type Relay = readonly ('own' | 'in' | 'off' | number)[];
 /** What a strip may be given beside its window: the lines laid elsewhere, a picture of a floor under the bodies (a PNG's data address, laid pixel for pixel about the strip's middle), and the shadow left out (for a measure of the figure's own reach: the shadow reaches past a body's side). */
-interface StripMore { relay?: Relay; floor?: string; noShadow?: boolean }
+interface StripMore { relay?: Relay; floor?: string; noShadow?: boolean; /** The least width of a cell in L, for a body whose strike reaches past the page's cell. */ cellWL?: number }
 /**
  * The veteran's ring by the LETTER of game-plan/LEAD-RULINGS.md l.259 (`on other screens multiply by screen
  * width over 1179 and round up`), which is BUILT NOWHERE since the manager's ruling of Dec 4, 2026
@@ -650,7 +650,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const FOOT = 0.82, CLEAR = 0.1;
   const tall = b.elite ? 0 : ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
   const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : Math.max(1, tall);
-  const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow;
+  const CELL_W = Math.max(1.1 * grow, more.cellWL ?? 0), CELL_H = 1.0 * grow;
   let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;

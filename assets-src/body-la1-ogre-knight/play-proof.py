@@ -17,9 +17,9 @@ the key the painter laid, and the body's height above the feet's line as measure
 MEASURED and printed: the height, the width and the count of the body's pixels at every still; every key of
 every clip was laid; no two stills of a clip that lay two keys are one picture (the script stops if they are).
 No size is typed: the windows' px a L are the stills' own, the plan's length is read as in look-proof.py;
-EVERY, ZOOM, ACROSS and ROOM are the sheet's own layout.
+EVERY, ZOOM, ACROSS and CLEAR are the sheet's own layout.
 """
-import importlib.util, json, os, shutil, subprocess, sys
+import importlib.util, io, json, os, shutil, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
@@ -44,7 +44,7 @@ OUT = 'out/work/bodies'      # the dev page reads its packs there (dev.ts, PACK_
 FLOORS = 'play-floors'
 EVERY = 3           # a still every this many ticks
 ACROSS = 8          # cells in a row of the enlarged sheet
-ROOM = 2.0          # the cut of the floor is this many L a side: wider than the page's cell, whose middle shows
+CLEAR = 0.15        # clear floor beside the widest key's reach, in L: the sheet's own layout
 PAD = look.PAD
 LINE = (255, 255, 255)
 CLIPS = ['walk', 'card', 'death', 'hit', 'arrival', 'idle']
@@ -67,7 +67,8 @@ def captioned(cell, words, font):
 
 
 def titled(row, words, font):
-    out = Image.new('RGB', (row.width, row.height + round(font.size * 1.6)), S.BAND)
+    wide = PAD * 2 + round(ImageDraw.Draw(Image.new('RGB', (8, 8))).textlength(words, font=font))
+    out = Image.new('RGB', (max(row.width, wide), row.height + round(font.size * 1.6)), S.BAND)
     ImageDraw.Draw(out).text((PAD, round(font.size * 0.3)), words, font=font, fill=S.TITLE)
     out.paste(row, (0, round(font.size * 1.6)))
     return out
@@ -76,16 +77,23 @@ def titled(row, words, font):
 def main():
     floor_stills = {st['window']: st for st in json.load(open(os.path.join(ROOT, look.STILLS)))['stills']}
     out = os.path.join(ROOT, OUT)
+    reuse = os.environ.get('PLAY_REUSE') == '1'
     shutil.rmtree(os.path.join(out, FLOORS), ignore_errors=True)
     os.makedirs(os.path.join(out, FLOORS))
     for f in os.listdir(out):
-        if f.startswith('play-') and f.endswith('.png'):
+        if f.startswith('play-') and f.endswith('.png') and not reuse:
             os.remove(os.path.join(out, f))
     floors, found_at = {}, {}
+    # the cell's width: twice the farthest reach of any key from the foot point, at the part's own scale, and clear floor beside it
+    spec, index, size = (json.load(open(os.path.join(HERE, f))) for f in ('keys.json', 'keys/index.json', 'part.json'))
+    foot_x = spec['canvas']['footX']
+    reach = max(max(foot_x - b['box'][0], b['box'][0] + b['box'][2] - foot_x) for b in index['keys'].values())
+    cell_l = 2 * (reach * size['size']['L'] / size['size']['px'] + CLEAR)
+    room = max(cell_l, 2 * size['size']['L'])   # the cut of the floor: no smaller than the cell on either side
     for w in SHOWN:
         st = floor_stills[w]
         still = Image.open(os.path.join(ROOT, st['file'])).convert('RGB')
-        side = int(np.ceil(ROOM * st['pxPerL']))
+        side = int(np.ceil(room * st['pxPerL'])) + 1
         found, _ = look.places(still, side, st['pxPerL'])
         if found['palest'][1:] == found['darkest'][1:] or not found['palest'][0] > found['darkest'][0]:
             sys.exit(f'STOPPED, no sheet written: {w}: the palest place and the darkest are one')
@@ -97,9 +105,11 @@ def main():
             found_at[w][place] = {'atPx': [x, y], 'sidePx': side, 'luminance': lum}
     json.dump(floors, open(os.path.join(out, FLOORS, 'floors.json'), 'w'), indent=1)
     seed = json.load(open(os.path.join(ROOT, look.STILLS)))['seed']
-    run = subprocess.run(['node', 'src/world/bodies/dev/still.mjs', '--seed', str(seed), '--windows', ','.join(SHOWN), '--play', f'{OUT}/{FLOORS}', '--part', PART,
-                          '--every', str(EVERY)], cwd=ROOT, capture_output=True, text=True)
+    run = subprocess.CompletedProcess([], 0, '', '') if reuse else subprocess.run(['node', 'src/world/bodies/dev/still.mjs', '--seed', str(seed), '--windows', ','.join(SHOWN), '--play', f'{OUT}/{FLOORS}', '--part', PART,
+                          '--every', str(EVERY), '--cell', f'{cell_l:.4f}'], cwd=ROOT, capture_output=True, text=True)
     sys.stdout.write('\n'.join(l for l in run.stdout.splitlines() if l.startswith('bodies still')) + '\n')
+    if reuse:
+        print('PLAY_REUSE=1: the stills of the last run are laid out again; NOT a sheet to keep')
     if run.returncode != 0:
         sys.exit(f'STOPPED, no sheet written: the page\'s stills failed: {run.stderr[-600:]}')
     play = json.load(open(os.path.join(out, 'PLAY.json')))
@@ -108,7 +118,7 @@ def main():
     keys_of = json.load(open(os.path.join(HERE, 'part.json')))['looks'][0]['sets']
     small = ImageFont.load_default(size=11)
     head = ImageFont.load_default(size=18)
-    measures, part1, part2, said = {}, [], [], []
+    measures, parts, part3, said = {}, {}, [], []
     for w in SHOWN:
         stills = [s for s in play['stills'] if s['window'] == w]
         px_l, zoom = stills[0]['pxPerL'], stills[0]['zoom']
@@ -119,7 +129,9 @@ def main():
         mean = {p: tuple(int(v) for v in np.asarray(Image.open(os.path.join(ROOT, floors[w][p]['file'])).convert('RGB')).reshape(-1, 3).mean(axis=0)) for p in floors[w]}
         ref, got = S.at_length(approved, want, True, mean['palest'], f'{NAME}, {w}')
         measures[w]['approvedPx'] = got
-        part1.append(titled(Image.new('RGB', (8, 2), S.BAND), f'{S.WINDOWS[w].upper()} at 100 percent: {px_l:.2f} px a L, zoom {zoom:.2f}; the plan\'s length {want:.1f} px, the approved {REF} painted {got} px', head))
+        part1 = parts.setdefault(w, [])
+        tail = []
+        at_window = f'{S.WINDOWS[w].upper()} at 100 percent, {px_l:.2f} px a L, zoom {zoom:.2f}, the plan\'s length {want:.1f} px, the approved {REF} painted {got} px. '
         for clip in CLIPS:
             rows = sorted([s for s in stills if s['clip'] == clip], key=lambda s: s['file'])
             flat = [s for s in rows if s['floor'] is None]
@@ -161,15 +173,21 @@ def main():
                 first = first.crop(((first.width - cw) // 2, (first.height - ch) // 2, (first.width - cw) // 2 + cw, (first.height - ch) // 2 + ch))
                 first.paste(ref, (cw // 2 - ref.width // 2, round(foot) - ref.height), ref)
                 ImageDraw.Draw(first).line([(0, round(foot) - got), (cw, round(foot) - got)], fill=LINE, width=1)
-                every = [(first, [REF, 'approved', f'{got} px'])] + cells
-                part1.append(titled(look.row_of([captioned(c, words, small) for c, words in every]), f'{WORDS[clip]}, on the {place} place of the floor', head))
+                # the long clips (the card, the idle): the first still of every key and every second still; the others every still
+                thin = [c for i, (c, t) in enumerate(zip(cells, table)) if clip not in ('card', 'idle') or i == 0 or t['key'] != table[i - 1]['key'] or t['tick'] % ((4 if clip == 'idle' else 2) * EVERY) == 0]
+                every = [(first, [REF, 'approved', f'{got} px'])] + thin
+                if clip in ('hit', 'arrival', 'idle'):
+                    tail += [captioned(c, [clip.upper() if i == 0 else ''] + words, small) for i, (c, words) in enumerate(thin)]
+                else:
+                    part1.append(titled(look.row_of([captioned(c, words, small) for c, words in every]), f'{at_window}{WORDS[clip]}, on the {place} place of the floor', head))
                 if w == 'wide' and place == 'palest' and clip in ('walk', 'card', 'death'):
-                    # enlarged: the walk's every second still, the card's and the death's every still
-                    pick = every[:1] + (cells[::2] if clip == 'walk' else cells)
+                    # enlarged: the walk's every second still, the card's as at 100 percent, the death's every still
+                    pick = cells[::2] if clip == 'walk' else thin if clip == 'card' else [c for c, t in zip(cells, table) if t['pixels'] > 0]
                     big = ImageFont.load_default(size=11 * 2)
                     up = [captioned(c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST), [' '.join(words)], big) for c, words in pick]
                     for i in range(0, len(up), ACROSS):
-                        part2.append(titled(look.row_of(up[i:i + ACROSS]), f'{WORDS[clip]}' + (f', stills {i + 1} to {min(len(up), i + ACROSS)} of {len(up)}' if len(up) > ACROSS else ''), ImageFont.load_default(size=26)))
+                        part3.append(titled(look.row_of(up[i:i + ACROSS]), f'WIDE at {ZOOM}00 percent, nearest pixel, on the palest place. {WORDS[clip]}' + (f', stills {i + 1} to {min(len(up), i + ACROSS)} of {len(up)}' if len(up) > ACROSS else ''), ImageFont.load_default(size=26)))
+        part1.append(titled(look.row_of(tail), f'{at_window}A HIT, THE ARRIVAL, THE IDLE, on the palest place of the floor', head))
         walk, death, card = (measures[w]['clips'][c] for c in ('walk', 'death', 'card'))
         hs = [t['heightPx'] for t in walk]
         said.append(f'{S.WINDOWS[w]} ({px_l:.2f} px a L, zoom {zoom:.2f}; the plan\'s {want:.1f} px, the approved figure painted {got} px): the walk stands {min(hs)} to {max(hs)} px above the feet\'s line; '
@@ -178,7 +196,7 @@ def main():
                     f'the strike\'s: {", ".join(k + " " + str(max(t["heightPx"] for t in card if t["key"] == k)) for k in keys_of["strike"])}')
     hz = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))['sim_step_hz']['value']
     common = [
-        f'EVERY CELL IS DRAWN BY THE GAME\'S OWN PAINTER (src/world/bodies/regular.ts, the Heavy column of src/world/bodies/plan.ts) from the packed keys, the body alone, a still every {EVERY} ticks of {hz} a second, through the bodies\' dev page (src/world/bodies/dev/still.mjs --play): BUILT as a painter; NOT in a level: he is first met at Level 2 and the sample level holds none of him.',
+        f'EVERY CELL IS DRAWN BY THE GAME\'S OWN PAINTER (src/world/bodies/regular.ts, the Heavy column of src/world/bodies/plan.ts) from the packed keys, the body alone, a still every {EVERY} ticks of {hz} a second (of Shield Shove and of the idle: the first still of every key and every second or fourth still), through the bodies\' dev page (src/world/bodies/dev/still.mjs --play): BUILT as a painter; NOT in a level: he is first met at Level 2 and the sample level holds none of him.',
         f'THE FIRST CELL of a row at 100 percent is the approved {REF} standing (a cut of the approved sheet EN1, NOT a take) at the plan\'s length. THE WHITE HAIRLINE is the sheet\'s own, not the game\'s: the approved figure\'s top above the feet\'s line. UNDER A CELL: its tick, the key the painter laid, the body\'s height above the feet\'s line (MEASURED on the same still on a flat ground with no shadow; the outline pair is in it).',
         'THE FLOOR IS BUILT: land 1\'s painted floor as the game\'s own window draws it at the run\'s first tick (seed 20261202), cut at the palest and the darkest place of each window\'s still. The contact shadow is the game\'s.',
         'MEASURED: ' + '. '.join(said) + '.',
@@ -192,10 +210,24 @@ def main():
         if f.startswith(stem):
             os.remove(os.path.join(folder, f))
     names = []
-    for n, (rows, what, where) in enumerate([(part1, 'the walk, Shield Shove, the death, a hit, the arrival and the idle', 'wide and upright phone at 100 percent'),
-                                             (part2, 'the walk, Shield Shove and the death', f'wide at {ZOOM}00 percent')]):
-        sheet = S.legend(kp.stack(rows), f'{NAME}: AS HIS PAINTER PLAYS HIM, tick by tick, at the game\'s size on land 1\'s painted floor: {what}; {where} (part {n + 1} of 2)', common)
-        name = f'{stem}, part {n + 1} of 2, {where} - {sheet.width}x{sheet.height}.jpg'
+    def fits(rows):
+        buf = io.BytesIO()
+        S.legend(kp.stack(rows), 'x' * 240, common).save(buf, 'JPEG', quality=92)
+        return buf.tell() <= S.LIMIT * 0.97
+
+    # a sheet over the limit is parted where it stands: as many rows a file as the limit holds
+    sheets = []
+    for rows, where in [(parts[w], f'{S.WINDOWS[w]} at 100 percent') for w in SHOWN] + [(part3, f'wide at {ZOOM}00 percent')]:
+        held = []
+        for r in rows:
+            if held and not fits(held + [r]):
+                sheets.append((held, where))
+                held = []
+            held.append(r)
+        sheets.append((held, where))
+    for n, (rows, where) in enumerate(sheets):
+        sheet = S.legend(kp.stack(rows), f'{NAME}: AS HIS PAINTER PLAYS HIM, tick by tick, at the game\'s size on land 1\'s painted floor: the walk, Shield Shove, the death, a hit, the arrival and the idle; {where} (part {n + 1} of {len(sheets)}; each row is named over it)', common)
+        name = f'{stem}, part {n + 1} of {len(sheets)}, {where} - {sheet.width}x{sheet.height}.jpg'
         size = S.write(sheet, os.path.join(folder, name))
         names.append({'sheet': name, 'bytes': size})
         print(f'{name}  {size} bytes')
