@@ -3,6 +3,40 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## T37: THE STORED RIDES AND LA1.1's TABLE BY PATH, MADE IN THE WAIT; THE SCRATCH UNION'S WHOLE RUN (Dec 4, 2026, 12:26 AM MT)
+
+trial/t37 = 8bfbdb14d115e61cd6af693e800b2eae98264f90 (main bced987f, t37's 26 revs, mine 9fdbdcc6 among them,
+the sound's owed lines; the lead's mail of 11:29 PM names it the trial's union; data 882170ab990b368d). Ridden
+in the full clone, detached at that tip, HEAD the tip itself through every ride. Made ahead of the landing
+mail, in the wait; if the trial's head moves, both are made anew.
+
+THE RIDES (MEASURED, 11:22 to 11:25 PM): agent/riders-t37-rides = de18300301caa7597298ae231b25e4b835b539f7;
+one commit, parent the tip; replays/ alone (4 M). `node bots/run.mjs --record replays` exit 0, 3 of 3, 175.3 s.
+- none seed 0: 41,072 steps, 116 checkpoints, clear at tick 40,362, end hash 1cec6d55cf1f530d.
+- none seed 3: 13,429 steps, 47 checkpoints, death at tick 13,066, end hash 0ec263fe811ae4a7.
+- all seed 0: 39,061 steps, 129 checkpoints, clear at tick 38,110, end hash c923550014200397.
+`npm run replay` on the tip with them (MEASURED, 11:54 PM to 12:01 AM): the three PASS (every checkpoint and
+the end equal, two plays equal, 30, 60 and 120 pictures a second end the same); exit 1 by the four of judged/
+alone, each REFUSED as made on t36's data set 6bdb4e7a (the capture agent's, made anew at the landing).
+
+THE TABLE (MEASURED, 11:25 to 11:54 PM): agent/riders-t37-table = b08b64946014d352bdffa2a06384f80bc44f4e7a;
+one commit, parent the tip; bots/out/LA1.1.md alone (M). `node bots/run.mjs --level LA1.1 --seeds 20 --out
+bots/out/LA1.1.md` exit 0: PASS 60 of 60 rides reached an end without error; 1,702.0 s, 28.37 s a ride.
+BESIDE T36's TABLE (MEASURED by `diff`): three lines differ and all three are of the heading (the data's hash
+and the build; the line of src/ui/hud-top.ts and its last commit; the main the tree holds and the last commits
+of the modules weapons, enemies and boss). No reading of any row moved: every number of the section T36 below
+stands for t37 as it is written there (none and expected 18 clear with the deaths of seeds 3 and 16, all 20
+clear; the same 10 readings under their bands).
+
+THE SCRATCH UNION (the lead's rule of 11:29 PM for t38): a local branch never pushed, trial/t37 8bfbdb14 merged
+with agent/riders a0f523dd; it differs from the trial's tip by this report alone (MEASURED: `git diff --stat
+origin/trial/t37 HEAD`, one file). THE WHOLE RUN on it, full clone, nice 15, alone, 12:01 to 12:25 AM: `npm test` exit 0: 807 files
+passed of 807; 12,104 tests passed, 0 failed, 52 skipped, 1 expected fail, 9 todo (12,166); 1,381.6 s. `npx tsc
+--noEmit` exit 0, no line. `npm run build`: the first time exit 1, "No space left on device (os error 28)"
+inside the bundler: MY machine's disk (1 MB free), no fault of a rev; with room made (the browser's cache
+moved to memory) and run again alone, 12:25 to 12:26 AM: exit 0 (paths not relative 0; outside addresses that
+could be loaded 0). The union's commit 066c4d79 is local and is never pushed.
+
 ## O95: THE ROWS OF THE MODEL'S WAY ON THE REAL MODULES, LA1.1, 20 SEEDS A RIDER (Dec 3, 2026, 11:21 PM MT)
 
 MEASURED, 10:50 to 11:20 PM, on agent/riders 5db68035 (its src/ is main's of t36's landing: `git rev-parse
