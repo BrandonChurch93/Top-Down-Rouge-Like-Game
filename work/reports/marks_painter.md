@@ -3,6 +3,73 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## MARKS 19 HANDED IN (Dec 3, 2026, 9:56 to 10:38 PM MT): the landed main 36e6bd11 merged, one whole run, the proofs owed
+
+The lead's mail of 9:56 PM MT (T36 landed, main 36e6bd11; "merge the landed main ... say in one line where
+MARKS 19 stands (sha, whole run)") and its order of 6:12 PM MT ("the proofs of your point 7 are owed on that
+main with the hand-in or right after, the pair beside FX6-3 first").
+
+THE SHA HANDED IN: `agent/world-marks-stampede` 0b9ef20b5ab1eb922511084394a4162ce3d5ae1e, the merge of main
+36e6bd11 over 92cf8366 (never rebased; the trailer once as its last line). MARKS 18 (the round corners of
+BUILD-36, b65f59f6) rides inside it. Mailed at 10:20 PM MT to the lead and to the sheets' painter (WORLD 17).
+The lead's mail of 10:28 PM MT lists it in t37 ("MARKS 19 0b9ef20b (by itself ...)"); the trial judges.
+The commits after 0b9ef20b on this branch hold pictures, MADE.txt and this report only: no file of src/ or
+tests/ (`git diff 0b9ef20b HEAD --stat -- src tests` is empty).
+
+MEASURED on 0b9ef20b, 9:57 to 10:19 PM MT, niced (nice -n 15), alone, one whole run:
+- `npm test` exit 0: 779 files passed of 779; 11,812 tests passed, 0 failed, 1 expected fail, 51 skipped,
+  9 todo; 1,340.60 s. tsc 0 (inside it). `npm run build` exit 0 (dist/ 3,428 files, 95,430,253 bytes).
+- tests/world/marks: 9 files, 363 passed.
+- `npm run mark-floor -- --check`: PASS, 3 pairs (LA1 3.68:1 with 99.7%, LA2 3.39:1, LA8 6.27:1): on the
+  STORED pairs, which are of main f7c9f80a's ride (the square corners of before). See NOT DONE.
+These counts are STATED to the lead until its trial t37 ends.
+
+THE PROOFS OWED, MADE ON THAT SHA (10:20 to 10:37 PM MT; `assets-src/marks/proof/MADE.txt` has how, to the
+pixel). Ten pictures committed, each under 3,000,000 B (the rule of 9:56 PM MT), each looked at by me:
+1. the pair before and now beside FX6-3 moment 2 (2241x949): before, the square corners of main f7c9f80a;
+   now, the round corners; the approved picture; under each the lane's far end three times;
+2. to 4. the lane beside FX6-3, moments 1, 2 and 3, on the painted floor (1398x798 each);
+5. the lane beside FX6-3 moment 2 on the stand-in ground (1908x1746);
+6. the four windows at one third size (1075x1265);
+7. the release flash and the lane cleared behind (2176x1240), steps 38244 to 38341;
+8. the rim accent of the first live step 38284 beside the step after (4434x1116);
+9. the pair field number and health mark over the live lane, stand-in and painted, step 38313 (1208x1016);
+10. the real cards of land 4 on an own ride of LA4.1 (1824x1020): the bracket, the Fissure strip, the Spray.
+MADE AND NOT COMMITTED (in out/work/marks-19/proof-main, which git ignores): the clip of the tell (mp4,
+7,009,750 B: no film is committed), the four window stills and the live still (each over 5,000,000 B), the
+whole sheets of circle, sector, Stampede and rings (not owed again).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md l.7, its kinds; no number: rule 6), on these ten:
+- DOES NOT MATCH THE APPROVED PICTURE: the lane's corners are round and FX6-3's are square. Ordered so by
+  the manager's BUILD-36 (GAME-PLAN-settings.md l.132) over the approved picture; the lead's word of
+  5:49 PM MT. Picture 1 is the one for Brandon's eye.
+- does not match the approved picture: the rim is a dark line with a thin pale one inside; FX6-3's edge is
+  crimson with a white line inside (the decided pair of before: the dark rim is in use for contrast).
+- does not match the approved picture: the front of the tell is a dark and a pale line and the fill behind
+  it is only a little denser; FX6-3 has one white line with a bright wash behind it.
+- does not match the approved picture: the lane begins at the Breaker's front and he stands beside its
+  start (the rules' card since the roles' lanes, J LANES); in FX6-3 the lane begins under his feet.
+- parts pass through each other: the rider's flail ball lies over the lane's upper far corner (pictures 1,
+  2 to 4) and over the boss's health mark and beside his number (picture 9). The bodies' layer, not the marks'.
+- flicker or pop: the whole rim turns pale for the first live step and is dark again the step after
+  (pictures 7 and 8). That is the plan's accent (ACCENT_TICKS, numbers.ts); a paused frame shows it.
+- no kind of the list fits: in the upright phone window the lane's start and the boss lie beyond the left
+  edge of the view (picture 6); the window's view is the scene's.
+- land 4 (picture 10) is on stand-in ground and bodies: unfinished by the list's words, not a mark's fault.
+
+NOT DONE:
+- The floor check's stored pair of LA1 (tests/world/marks/screens/, dev/screens.json) is still of main
+  f7c9f80a's ride. proof.mjs made the new pair (step 38244; out/work/marks-19/screens-main) and I put the
+  stored one back: each still is about 5,000,000 B, over the rule for a new proof. QUESTION for the lead;
+  my pick: remake them as a rev of their own for t38 only on the lead's word, since the paint's colours did
+  not move in MARKS 18 or 19 and the check measures colour against floor, not the corners.
+- The proofs of main f7c9f80a in the folder hold 36 files over 3,000,000 B and one clip, all committed
+  before the rule ("no NEW proof"). My pick: they stay (taking them out shrinks no clone) unless ordered.
+- No picture of a Skylord's dive or of a lane shorter than wide: no stored ride reaches one.
+- The walls' clip (`cut`, the scene's mail of 8:27 PM MT): not built, no order; a painter that ignores it
+  paints the whole mark (more than hurts, never less).
+PICKS of this rev: 0 new (25 in all). Takes: 0 made, 0 kept (code part). Start 2:32 AM MT.
+
 ## MARKS 19, since (Dec 3, 2026, 8:16 to 8:34 PM MT): the contract's row, two held tests, the bit of Reduce Motion, a rehearsal. STILL NOT HANDED IN
 
 Tip of the code d074e27a on `agent/world-marks-stampede` (0d52a026 the merge of main 7a5b39ce, T35 landed,
