@@ -157,7 +157,8 @@ def main():
             if fl != floor:
                 continue
             what = next((x[3] for x in ROWS if x[:3] == (body, mode, way)), "A REGULAR, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack): the foot's shards sink")
-            cells = [P.captioned(P.big(p[t]), word(t)) for t in ticks]
+            # every second still of the strip (a sheet is 3,000,000 bytes at the most); every still is on the sheets at 100 percent
+            cells = [P.captioned(P.big(p[t]), word(t)) for n, t in enumerate(ticks) if n < 2 or n % 2 == 1 or t == ticks[-1]]
             rows3.append(P.under([P.label(f"WIDE at {ZOOM}00 percent, nearest pixel, on the {floor} place of land 1's painted floor: {what}", size=18, colour=S.TITLE), P.beside(cells)], gap=4))
 
     cost = said['cost']
