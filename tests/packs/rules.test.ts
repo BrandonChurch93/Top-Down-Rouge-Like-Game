@@ -3,7 +3,7 @@
 // list's limits and the sample list. Each carries the plan's name.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { isAbsolute, join, relative } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bindDoor } from '../../src/packs/bind';
 import { KEEP_KEY, memoryKeep, storageKeep } from '../../src/packs/keep';
 import type { PackList } from '../../src/packs/list';
@@ -19,6 +19,11 @@ import { KINDS, kindKey } from '../../src/packs/list';
 import { words } from '../../src/ui/words';
 import { A, B, HERE, LONG, SHAPES, TEXT_PCTS, allWords, carried, composedFor, controls, laid, launched, named, pack, phone, plain, toList, toPack } from './helpers';
 import type { Phone } from './helpers';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 /** Let what was asked of the store come back as far as it can. */
