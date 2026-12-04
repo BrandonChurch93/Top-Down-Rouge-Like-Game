@@ -3,13 +3,17 @@
 // are the yard's pillars, of the contract's class 'pillar' (the lead's order of Dec 3, 2026, 8:26 AM MT:
 // "a ride of the first Courtyard level for 60 s in tests with the real modules, no throw").
 // The minute and the seeds are the test's own, no numbers of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { courtyardPillars, planTable, settingNumber } from '../../../src/data/index';
 import { buildModules, createSim, levelId, planPoint, solidsOf, ticksOf } from '../../../src/sim/index';
 import type { InputBody, RunStart } from '../../../src/sim/index';
 import { WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { mapShape } from '../../../src/sim/field/solids';
 import { BED_SEEDS, EveryTickRider, realModules, start } from '../integration/bed';
+import { RIDE_LIMIT_MS } from '../rider/ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 /** The order's length of the ride, in seconds. */
 const RIDE_S = 60;
