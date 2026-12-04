@@ -2,6 +2,20 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## BUILD-46 item 13, the four rides of LA7.7 that ended in death: the level, not my stand-in start (Dec 4, 2026)
+
+Written at 04:52 MT (24-hour clock, read at the writing). The manager's ASK (work/manager/BUILD-46.md l.46): "one line on the four rides of level 7 of land 7 that ended in death, whether the stand-in start or the level, when the riders' table has it". A measure, report only; no code, no test, nothing tuned. Main 0062a2f9 (BUILD-43 to 46 laid, four files of work/manager/ over 20f1bbd5) is merged: b5517fd2.
+
+MEASURED on b5517fd2 (t38 landed), 4:48 AM to 4:51 AM MT, the scratch ride file with one line more (`MAW_CARRY=0` leaves the weapons' module as the riders build it, so the knight carries no Snares: the riders' own start, `riderStart('all', ...)` of bots/riders.ts, steered by `decide` and `makeMind` as before); the file untracked and removed after, `git status --short` empty. Two runs side by side, no whole run beside them:
+- `MAW_CARRY=0 MAW_LEVEL=LA7.7 MAW_RIDERS=all MAW_SEEDS=0,1,2,3`: 4 of 4 rides to their end without a throw; ALL FOUR END IN DEATH, at 261 s, 253 s, 243 s and 260 s (seeds 0 to 3), each inside the first boss's fight, the Death's-Head Moth (from 213 s; the Moth at 5928 life had taken 2397, 3421, 1894 and 3220).
+- the same with my stand-in (the Snares evolved from tick 0), on this main: seed 0 clears at 724 s; seed 1 dies at 244 s; seed 2 dies at 731 s; seed 3 dies at 241 s. On t37's main (the section below) the four were 256, 244, 235 and 372 s, all deaths: t38 moved these rides, as a landing with the riders' and the field's revs may.
+
+So: it is the level as the rider `all` rides it, not the stand-in. The stand-in start is the kinder of the two (it carries one weapon more), and without it the rider dies in the Moth's fight in four seeds of four.
+
+STATED: the riders' table of the levels (bots/out/levels.md l.81, LA7.7 "clear at 10:00") is ridden by the test rider `kept-alive`, whose health no hit takes under its floor (the same file, l.3), so it cannot say whether the rider `all` lives through LA7.7; whether M5's table rides LA7.7 at all I did not read. The window is the first ride's (firstRideStart's view). UNKNOWN: what in the Moth's fight kills him; that read is the riders' and the boss's.
+
+The helper (C2) asked at 4:47 AM MT, by the lead's word, for the scratch file and the list of the 11 fights with no Snare damage: both sent at 04:47 MT, the 11 confirmed from the rides' own output.
+
 ## After t38's landing (Dec 4, 2026): main 20f1bbd5 merged, no code of the weapons over it
 
 Written at 04:19 MT (24-hour clock, read at the writing). T38 landed WEAPONS 15, 16 and 17 (fc473b56 is in origin/main 20f1bbd537436b05142e0382ac900c2ad0f3337e, MEASURED by `git merge-base --is-ancestor`). The merge is d30bd886eace8906d08c833b9119463bc17b7839; `git diff --stat origin/main` on it names one file, this report (the two measures of the Snares below and this block). No file of src/ or tests/ differs from main.
