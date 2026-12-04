@@ -2,6 +2,7 @@
 // tests/doorways/picture-memory-check.mjs, M12.8: "after a ride is entered no texture of a menus-only sheet may be
 // held", and they are held again after the ride is left; the first screens agent's seam of Dec 3, 2026, 1:24 PM
 // MT: the painter gives `hold(word)`). The register and the pictures of this file are made up; no number of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';

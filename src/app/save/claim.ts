@@ -80,6 +80,14 @@ export interface WriterClaim {
    * the count of holders alone, as unique as that count is, and `holds` is no guard there either.
    */
   self(): Promise<string>;
+  /**
+   * Whether a page of that name (another page's `self`, as a token carries it) is still there, asked of the
+   * browser now: the page's own lock is held for as long as the page lives, frozen or not, and is gone
+   * with it (kit/addenda/021-the-account-at-a-taking.md, rule 3: "The taker waits only where a number was
+   * said or a page can still say one: a launch with no holder alive waits for nothing"). False where the
+   * browser's locks answer no question, and for the empty name. Rejects when the browser does not answer.
+   */
+  lives(page: string): Promise<boolean>;
 }
 
 /** The line between the pages of one profile: what one says, every other hears. */
@@ -258,6 +266,13 @@ export function webClaim(locks: WebLocks, name: string, timer: PageTimer = pageT
       if (holders === null || me === undefined) throw new Error('The browser did not say which page holds the claim.');
       return held !== null && holders.get(name) === me;
     },
+    async lives(page) {
+      if (locks.query === undefined || page === '') return false;
+      const holders = holdersIn(await locks.query());
+      if (holders === null) throw new Error('The browser did not say which pages are there.');
+      for (const [lock, client] of holders) if (client === page && lock.startsWith(`${name}.page.`)) return true;
+      return false;
+    },
     async self() {
       if (locks.query === undefined) return '';
       const mine = await own();
@@ -283,7 +298,7 @@ export function webLine(channel: WebChannel): TabLine {
  * (then ./saves is given none, and a profile another page wrote is still never overwritten: ./saves counts
  * its writes). `close` lets the claim go and leaves the line: for a page that makes its save anew.
  */
-export function pageTabs(name: string): { claim: WriterClaim; line: TabLine; close(): void } | null {
+export function pageTabs(name: string): { claim: WriterClaim; line: TabLine; timer: PageTimer; close(): void } | null {
   try {
     if (typeof navigator === 'undefined' || navigator.locks === undefined || typeof BroadcastChannel === 'undefined') return null;
     const locks = navigator.locks;
@@ -296,6 +311,7 @@ export function pageTabs(name: string): { claim: WriterClaim; line: TabLine; clo
     return {
       claim,
       line: webLine(channel),
+      timer: pageTimer,
       close() {
         claim.stopWaiting();
         claim.release();

@@ -7,13 +7,20 @@
 // stride a tick, as the rider's module would move him once the Herald's body gives no shove (WAITS, below).
 //
 // Every number of this signature has its name in the data: no stand-in is used.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BETWEEN_THE_STILTS_KEY, betweenTheStilts, stiltsOwn } from '../../../src/sim/boss/warlord-la7';
 import { NEAR, rideTo, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { cueAsks, landFixture, saidAt } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<WarlordKit>;
 type P = { x: number; y: number };

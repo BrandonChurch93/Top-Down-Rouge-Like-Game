@@ -2,12 +2,19 @@
 // the data's view of the lords' fights (DV16). The proof is a second reading: this test reads the same things
 // off the words of his section card with patterns of its own (the reader the code had before the view), for
 // all eight lords, and holds the two against each other. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../../src/data/index';
 import { bodyIdOf } from '../../../../src/sim/boss/kit';
 import { hasLord, lordOf } from '../../../../src/sim/boss/lords/frame';
 import { countWord, lordHelpers, lordSection, words } from '../../../../src/sim/boss/lords/numbers';
 import { lordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ORDER = /^I: ([^.]+)\. II: ([^.]+)\. III: ([^.]+)\. Plain fallback: (\w+)\. Signature: (\w+)\./;
 /** "F3 once to set the rim, then F4, F2, F6": a phase's one-time entry card, then its loop. */

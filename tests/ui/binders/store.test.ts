@@ -1,6 +1,6 @@
 // The Store's binder: the tabs, the stock in the state of each thing, the thing picked on its plinth and BUY,
 // from the catalogue's rows. Every expectation is read from the data or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
 import { BUILT, BUY, FOUND_TAB, ITEMS, LORD_TAB, TABS, bind, kindOf, deedTarget, formOf, idOn, isPicked, itemOf, momentOf, newSaveView, ownOf, pickedOf, screens, show, stateOf, stateOn, stockOf, tabControl, tabOn, tileControl, tilesOf } from '../../../src/ui/binders/store';
 import type { Form, StoreView } from '../../../src/ui/binders/store';
@@ -9,11 +9,14 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, laid, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, laid, said, sayings, storeOn, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { pressable, unanswered } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
 const FILES = carried('store').filter((f) => !f.moment.endsWith(BUILT));

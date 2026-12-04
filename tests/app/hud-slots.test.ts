@@ -1,6 +1,7 @@
 // The build's slots on the HUD (src/ui/bind.ts, bindHud): an owned slot shows its picture's plate and its rank
 // pips, as many filled as its rank; an empty slot shows nothing; the pieces that tell a ready evolution are
 // hidden. And the boss's name on its plate (src/ui/binders/boss_bar.ts): set in the middle of its box.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { relics, weapons } from '../../src/data/index';
 import { bindHud } from '../../src/ui/bind';

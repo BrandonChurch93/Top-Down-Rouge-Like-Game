@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_gargoyle_hound --what \"Gargoyle Hound elite\" --replay judged/la1-1-none-seed-20261202-wide.json --teller elite --forms regular,event,helper,elite --to 760",
-  "tree": "cbd6ce9115b1b2417ce1b5460d3fd52fd3ebdb29",
-  "head": "cbd6ce9115b1b2417ce1b5460d3fd52fd3ebdb29",
+  "tree": "5143d78d89abb1e2ca2adffadbf560a20fef156b",
+  "head": "5143d78d89abb1e2ca2adffadbf560a20fef156b",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -14,7 +14,7 @@
   "ride": {
     "actsOfTheForm": 10,
     "replay": "judged/la1-1-none-seed-20261202-wide.json",
-    "sha256": "ec86b4df0fc5ee8a2fc75e37a232a1e4608e609af33b89173af6ccb068f08341",
+    "sha256": "20cd7ba7fc978fa02b3e59ae2a8babbcb6ed6fb6f174b545670244c830b6041c",
     "steps": 44946,
     "checkpoints": {
       "passed": 68,
@@ -148,8 +148,46 @@
     ]
   },
   "file": "pipeline/art/proof/Dusk Knight - Gargoyle Hound elite in a tell beside one walking through the door, seed 20261202 tick 28320 - 1920x1080.png",
-  "bytes": 5322480,
-  "sha256": "7123cec344a032bafcb8210fc896d77ada4418a5cf94a3094f35ce0fd9fa1296",
+  "bytes": 5326362,
+  "sha256": "c7c96abe0e265068ea88188d4399e0a701309d1a58f4fd657d417ef2c2e8b3fb",
   "outside": 0,
-  "errors": []
+  "errors": [],
+  "drawn": {
+    "how": "the same tick drawn again with the one body left out; the box of the pixels of the two stills that differ, in pixels of the window (x0, y0, x1, y1), and their count",
+    "teller": {
+      "box": [
+        1076,
+        674,
+        1203,
+        737
+      ],
+      "pixels": 5252
+    },
+    "walker": {
+      "box": [
+        1273,
+        765,
+        1329,
+        803
+      ],
+      "pixels": 912
+    },
+    "cuts": [
+      [
+        984,
+        550,
+        1294,
+        860
+      ],
+      [
+        1146,
+        629,
+        1456,
+        939
+      ]
+    ],
+    "side": 310,
+    "unlike": 96096
+  },
+  "sheet": "pipeline/art/proof/Dusk Knight - Gargoyle Hound elite in its tell beside one walking at 400 percent, seed 20261202 tick 28320 - 2488x1382.jpg"
 }

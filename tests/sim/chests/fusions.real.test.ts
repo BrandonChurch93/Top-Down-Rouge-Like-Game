@@ -13,7 +13,7 @@
 // the earlier parent slot, the other slot empties, both identities close, both parents' elements go to the
 // final stage, nothing takes effect before Collect), D5 (the other places are ranks of legal carried targets)
 // and D6 (a Redraw cannot change the chosen transformation). No number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestOverlay, Ctx, DataId, InputBody, Modules, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
@@ -23,6 +23,10 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { scripted } from '../cards/helpers';
 import type { Script } from '../cards/helpers';
+import { REAL_RIDE_MS } from '../cards/helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The first tick of the world, one step, one rank: a count of one, not a number of the game. */
 const FIRST = 1;

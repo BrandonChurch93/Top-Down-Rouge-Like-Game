@@ -9,8 +9,8 @@
 //    l.263) is the same rule's and counts under the same cap.
 // A follow-up is a hazard of its own, laid by the body that carries the rule and outliving it (l.517: "Drop
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
-import { addHazard } from '../contract/index';
-import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { addHazard, wholeOf } from '../contract/index';
+import type { AnyShape, Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import { eliteAttackNumber, enemyCardNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { measure, rosterBody } from './bodies';
@@ -132,15 +132,20 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
  * undo: the last test below.
  * The footprint asked for: a disk, a capsule or a box (disksOf).
  */
-export function siteFree(state: State, shape: AnyShape): boolean {
+export function siteFree(state: State, footprint: HazardShape): boolean {
+  // A shape with a hole is read whole, the hole filled (contract 3, wholeOf: wrong toward a site held back
+  // only), the footprint asked for and every shape it is read against.
+  const shape = wholeOf(footprint);
   const disks = disksOf(shape);
   // Both ways (the box readers' table of Dec 3, 2026, work/INTEGRATION.md: a chain of discs leaves a box's
   // corners and the rim between two discs unread): the footprint's disks against the other shape, and the
   // other shape's against the footprint, each by the exact test of a shape and a disk. A disk or a point
   // is its own chain, so a footprint against one is read whole, corners and all.
-  const meets = (other: AnyShape): boolean =>
-    disks.some((d) => shapeTouches(other, d, d.r))
-    || (other.kind === 'circle' || other.kind === 'capsule' || other.kind === 'box') && disksOf(other).some((d) => shapeTouches(shape, d, d.r));
+  const meets = (holed: HazardShape): boolean => {
+    const other = wholeOf(holed);
+    return disks.some((d) => shapeTouches(other, d, d.r))
+      || (other.kind === 'circle' || other.kind === 'capsule' || other.kind === 'box') && disksOf(other).some((d) => shapeTouches(shape, d, d.r));
+  };
   for (const h of state.hazards) {
     // A solid to be or a standing one, of any owner: no rule's effect is laid where a wall rises.
     if (h.effect === 'solid' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
@@ -200,8 +205,10 @@ export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNA
  * after `endAt`. `of`: the number of the effect it rests for, so that a rule whose effect never went live
  * may end its rest with it (spend the hazard whose `own.of` is the effect's id).
  */
-export function restSite(state: State, ctx: Ctx, e: Pick<Enemy, 'id'>, rule: string, card: string | undefined, shape: AnyShape, endAt: number, of: number): Hazard {
+export function restSite(state: State, ctx: Ctx, e: Pick<Enemy, 'id'>, rule: string, card: string | undefined, footprint: HazardShape, endAt: number, of: number): Hazard {
   const until = endAt + ctx.ticks(eliteAttackNumber(SHARED, 'snagSiteRest_s'));
+  // The footprint that rests is the whole shape, a hole filled (wholeOf): only its reach is kept.
+  const shape = wholeOf(footprint);
   const at = disksOf(shape)[0]!;
   return addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: rule, class: NEUTRAL_CLASS, phase: 'tell',

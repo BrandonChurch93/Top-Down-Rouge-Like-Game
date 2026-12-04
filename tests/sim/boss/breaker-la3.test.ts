@@ -2,7 +2,7 @@
 // game-plan/boss-cards/LA3-blighted-mire.md l.31 to l.36. The rim and its lip at the Overhead Smash's lock, the
 // solid disk the field lays as the strike ends, the longer open recovery the lip earns, and the plain Smash
 // where the lip cannot fit. Every expected number is read from the settings or off card B2.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { BELLSIDE_SINKHOLE_KEY, bellsideSinkhole, sinkholeOwn } from '../../../src/sim/boss/breaker-la3';
@@ -10,6 +10,14 @@ import { RIDER_PASSING, solidCircle } from '../../../src/sim/contract/index';
 import type { Barrier, LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const LAND = bellsideSinkhole().land;
 const QUARTER = Math.PI / 2;

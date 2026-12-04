@@ -1,5 +1,6 @@
 // The lines of a card are the data's: the rank cards of text.json, the steps of the relics' settings, the
 // relics' table for the partners. No value is typed here; each is read from src/data/.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { rankCards, relicCardDescKey, relicCardLineKeys, relics, settingNumber, settings, weapons } from '../../src/data/index';
 import type { RelicId, SettingName } from '../../src/data/index';

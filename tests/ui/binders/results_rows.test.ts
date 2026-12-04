@@ -4,6 +4,7 @@
 // <name>`) for a place, so every second weapon was handed to a plate and never shown, and rows past the first
 // stood half bound. Every carried file of the two results is walked; the weapons are the sample's own names'
 // count, the damage a count of the test (no number of the game).
+import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { makeCore, WINDOW_NAMES } from '../../app/helpers';
 import { count, each, kids } from '../../../src/ui/bind';

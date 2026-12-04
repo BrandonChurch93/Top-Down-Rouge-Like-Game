@@ -5,6 +5,7 @@
 // reads the lines of <folder>/README.md (the file, the level, the rider, the seed), plays each of those runs
 // once on the rules of this tree, plays it again from its file, and writes the file and its line anew.
 import type { CapRowName, LevelId } from '../src/sim/contract/index';
+import { barViewOf } from './bar-view';
 import { CAP_ROW, levelFactsOf, startWindow, weaponIdsByName } from './command';
 import type { CommandIo, CommandResult, HudStrip, SimApi } from './command';
 import { BUILD_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readRecipes } from './plan';
@@ -62,16 +63,19 @@ export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildC
   const data = sim.buildData();
   const score = readCardScore(io.read(MODEL_FILE)).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
-  const { view, share } = startWindow(sim, io, data, strip);
+  const { share, viewOfKind } = startWindow(sim, io, data, strip);
   const capRow: CapRowName = CAP_ROW;
   const failures: string[] = [];
   const lines = new Map<string, string>();
   wanted.forEach((want, i) => {
     try {
-      const start = riderStart(want.rider, { level: want.level, view, modelWay: false, data });
+      // The view the app tells (bots/bar-view.ts): the strip of the level's first bar at the start, the next kind's as the app's step() tells it.
+      const barView = barViewOf(strip?.bar, data, want.level, viewOfKind);
+      const tell = barView.teller();
+      const start = riderStart(want.rider, { level: want.level, view: barView.start, modelWay: false, data });
       const run: SimLike = sim.createSim!(structuredClone(start), want.seed, capRow, sim.buildModules(), { data, buildCommit });
       const mind = makeMind({ data, seed: want.seed, score, recipes, modelWay: false, lord: levelFactsOf(want.level, data).lord });
-      const replay = playRun(run, mind, { data, aliveAtS: [] }).replay;
+      const replay = playRun(run, mind, { data, aliveAtS: [], ...(tell ? { tell } : {}) }).replay;
       const text = `${JSON.stringify(replay)}\n`;
       const end = replay.end;
       if (end === null) throw new Error('the run reached no end');
