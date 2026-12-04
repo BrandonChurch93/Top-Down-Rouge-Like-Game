@@ -2,6 +2,55 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev I: rev H over the landed t36; the reveal flag, the Found tag and the results' reveal lines (E2, E3); O832's test under Node; paint-fill-rows' patience. Dec 3, 2026, 10:23 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 5d1e4c9af51f3299ff97c4a3924428a7f5897482, over rev H (69ef419da3c8d97256a5a81cabece4e47f431bad): 3e380a56 (the patience of paint-fill-rows), 1c9addbd (O832), bc9f9f45 (the reveal flag), 21e7441b (the Found tag and the results' lines), 5d1e4c9a (the merge of the landed main 36e6bd111462ccba22b83b48fbf73dcf288da059, t36; no conflict).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only origin/main 5d1e4c9a -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 8, the eight files of `src/ui/layouts/remap_keys/` of rev H and no other (named to the sheets' painter at 69ef419d; it answered 9:40 PM MT that they ask no new register). No commit after rev H touches the four places: the same count from 3c67e654 is 4, all four main's own files of `assets-src/ui-kit/` come by the merge.
+
+A FAULT OF MINE, MENDED BEFORE ANY PUSH: the first commit of the reveal flag wrote its tests over `tests/app/reveal.test.ts`, which held the eight tests of the evolution's and the fusion's reveal (addendum 012 rule 9). SEEN in the quick list's count (2,863 passed where 2,867 stood and four were added). The file was put back as it was and the new tests stand in `tests/app/reveal-flag.test.ts`; the commit was amended while it was on no pushed branch. MEASURED after: the quick list 226 files, 2,874 passed.
+
+### 1. THE REVEAL FLAG (exact-rules l.71, E3; LR430), bc9f9f45
+
+- `revealLoan` of `src/app/core.ts`, called in the step after the rules': when the open overlay is a hand that holds the ride's loan (`meta.start.loan`), the weapon is written into the account's `revealed` and `fresh`, once. In the save by `saves.changeAccount` (never on a page that reads only, never in a ride played back); on a page with no save in the page's own memory. A weapon revealed before is given no second reveal and no second NEW.
+- Red first: `tests/app/reveal-flag.test.ts`, 1 failed of 3 (`expected [] to deeply equal ['pyre_nova']`); a fourth test holds the page with no save (the Store read by its own road reads the weapon as revealed and NEW after the hand, and not before).
+- So the Store's tab of the found weapons shows the weapon after its first hand (READ `stockOf` of `src/ui/binders/store.ts`; the Store's view is tested, its picture not looked at).
+
+### 2. THE FOUND TAG AND THE RESULTS' LINES (exact-rules l.69, E2; l.71, E3; SCREENS-run.md l.408, l.811, l.861), 21e7441b
+
+- The loan's card reads `Found` (`run.card.badge_found`) where a new item reads `New`: `src/ui/binders/level_up.ts`, `isLoan` (the card's item is `meta.start.loan` and is new to the build). SEEN in the Round 6 picture `UI58-1_m3` (read by `git show`, one file): `Weapon`, then `Found` on the light plate of `New`, and no `New` in the row. On a first reveal and on a later ride alike (E3: "use FOUND to mark the trial").
+- MEASURED on the four windows (a scratch, not committed): the word `Found` is laid at the size of `Weapon` beside it (26, 32, 36, 36 px) on a plate 169, 214, 255, 255 px wide (the second place's own width; no file draws a Found tag, so no width of its own is carried). The picture's star before the word is not drawn (no part).
+- The results of the first revealing run: `RunUi.revealedNow` (`src/ui/flow.ts`, the app's alone, written where the flag is); `runScreen` opens `victory_weapon_revealed` or `defeat_weapon_revealed`; `src/ui/binders/results.ts` fills `{weapon}` with the shown name and `{price}` with the Store's own price row (`ITEMS` of `src/ui/binders/store.ts`). A file that holds the two lines under a run that revealed nothing hides them.
+- Red first, `tests/app/reveal-flag.test.ts`: 1 failed of 6 (the results' moment), then 1 failed of 7 (the tag). Seven tests now. No picture of the built page was looked at for these three (the hand with Found, the two results).
+
+### 3. O832: THE WAIT FOR THE CARD HAS ITS TEST UNDER NODE, 1c9addbd
+
+`onePicture(clock, tMs, riding, does)` of `src/app/frame-clock.ts` is the loop's one picture, taken out of `src/app/game.ts` whole so it runs with no page; 2 new tests in `tests/app/frame-clock.test.ts`, red first 2 of 8.
+
+### 4. THE PATIENCE OF paint-fill-rows (found after rev H's run had begun), 3e380a56
+
+`tests/ui/paint-fill-rows.test.ts` l.82 "one track, one fill part where the kit has the track's picture": `paintFillOneTrack`, sized as the walk above it in the same file, which reads the same files (1,733 ms; alone this one took 664 ms, the greatest of three, 9:33 PM MT). No expect changed. The one-screen walks (eight places; the lead's yes of 9:56 PM MT) are NOT in this rev: each is owed its measure alone first.
+
+### Measures
+
+- MEASURED, the whole run of 5d1e4c9a in a clone of its own, niced, alone, 9:58 to 10:23 PM MT: `npm test`: 779 files, 11,729 passed, 0 failed, 1 expected fail, 50 skipped, 9 todo, 1,301.79 s, exit 0. `npx tsc --noEmit`: 0 lines. `npm run build`: exit 0; dist 3,428 files, 95,438,664 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.". The five arms of `tests/app/page-check.mjs` (live, fresh, bar, menus, map): each "page-check: all passed".
+- MEASURED before the merge, the quick list on 21e7441b, 9:54 to 9:58 PM MT: 226 files, 2,874 passed, 0 failed, 1 expected fail, 8 skipped, 221.52 s.
+- NOT RUN at the time of the mail: this sha on the newest kit's register (origin/agent/world-sheets 08b74f22, not on main). The new code reads no register (a text key on a tag, two lines' blanks, a moment's name); rev H's scratch on 329ae1d9 stands. It is run next and told only if red.
+
+### PICKS (3 new; rev H's four stand)
+
+- `src/app/core.ts` `revealLoan`: "presented" (E3 names no tick) is the step at whose end the hand with the loan's card is the open overlay. To undo: move the one call.
+- `src/ui/flow.ts` `runScreen`: where two results moments hold at once the chests left unopened keep Victory's (the reveal's file has no line for their gold; LR373) and the ring keeps Defeat's (G7); the reveal's lines are not shown on those two (SCREENS-run.md l.811, l.861 draw each alone). To undo: one line each.
+- `src/ui/binders/level_up.ts` `isLoan`: Found stands on the loan's card while the weapon is not carried; a later card that ranks the lent weapon up reads no Found (GAME-PLAN-systems.md l.245, "FOUND on a found weapon's loan").
+
+### NOT DONE
+
+- THE CROW SWEEP'S CHEVRON by `mark.kind === 'stampede'` (the lead's ruling of 9:56 PM MT, neither of my roads) is NOT in this sha: it is built and committed after it (d02b4f9d on my working branch, red first 4 of 48 with the band laid by the real hand; its file alone 48 passed), with no whole run yet: t38. ONE THING DIFFERS FROM THE RULING'S WORDS, a PICK there: the hand cuts the lane at the view's own edge (READ `src/sim/enemies/crow.ts`, `laneOf`), so no band's first end lies beyond the screen and the boss's test of the view would give the Crow Sweep no chevron ever; the band is run along its mark's rectangle and is "from off the screen" as the director's stampede is, where its first end lies outside the HUD-safe rectangle. A band locked by a flock already in the middle of the screen has none.
+- The one-screen walks' patience (eight places, each measured alone first); the four rows; G3's two lines; the Defeat art's part after WORLD 16 is on main; the icons' binding (owed after t37).
+- A ride resumed from a save after its reveal does not keep `revealedNow` (it is the app's and no save holds it): its results list no reveal. The reveal's lines on a Victory with chests left unopened and on a Defeat in a ring (the PICK above). The Found tag's star. The `Weapon revealed` banner's own road (`found_banner`) is as it was.
+- `firstRun` is "begun at the Title": READ that it equals "no ride begun before" on every road the screens offer (the Title's first ride shows only while `saves.rides() === 0`); dropped from this list for that reason unless told otherwise.
+- No boss fight ridden to see a chevron. The standing list of rev H stands (ending and credits; the saved Victory from the receipt; `fresh` for a mount; the read-only page's mount road; O833; the pan bar; clipboard; Controls group; the banner's reason line; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; `LINE_HEIGHT` O639; two real tabs; Resume and Abandon; Import's paste box; remapped keys not saved; O755; the scroll gaps; the pad's default; Item.shade; the Bestiary's empty pane; the first frame's loading look; the seven readers of `stage === 'fight'`; the Runner's escape bar).
+
 ## Rev H: the dead Skip's words in the dead ink; the loan at the ride (O341); the six disk walks get a named patience; a boss's or a lord's lane from off the screen gets its chevron; G2's wide trigger cap carried. Dec 3, 2026, 9:32 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 3c67e6546df7fb31820f8e9009904989534ec313, over rev F and rev G (18f3aa6b): 46e3daad3561c9cadeef0e5e29c560022049d376 (dead words), 23eec28fd7da945ea9ae3812e39da8984434d771 (the loan), acfb2166018703d96aca3c161240aa710ddde2ac (the patience), be8f12c40cbd1b674b9ef588c27ac797e2a53c31 (the chevrons), ae37dfb6ed4cc23a119937d82a6793622c86f5e4 (G2's agent/screens-2 25a654df383d1122d122274221821dc07edd255d merged, which holds main 7a5b39ce, documents only) and 3c67e654 (the carry of its eight files).
