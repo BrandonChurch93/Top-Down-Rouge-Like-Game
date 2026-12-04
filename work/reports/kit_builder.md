@@ -3,6 +3,17 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 26, THE WORD ON EACH PICTURE: `over` (12:57 to 1:14 PM MT, Dec 4, 2026; written 1:14 PM MT). NOT HANDED IN YET
+
+- THE LEAD, 12:48 PM MT: KIT 25 d951a479 TAKEN for the round after; the manager's seat ended; the disk is short. THE LEAD, 12:57 PM MT, the order: no wait inside a ride; what is never drawn while a ride goes is let go at a land's load and awaited back before its screen shows; the word on each picture says so, red first, agreed in name and meaning with the loader's agent, the sheets' builder and the packs' builder; one sha for the trial after the next landing.
+- AGREED: the packs' builder proposed `over` (and `asked`, the items') at 1:02 PM MT; the kit's yes at 1:05 PM MT with one change (the two save notices stay `run`: game-plan/GAME-PLAN-exact-rules.md l.131, the banner stands over a prompt, so over a ride that stands still); the builder's yes to that at 1:10 PM MT, the order of the words taken as written (run, over, menus; the stronger wins a file). STATED by it: one line to all four follows when the other three have answered; its ledger's rev comes on agent/packs over trial/t39 0592589f, its full sha by mail when green. UNKNOWN to me at this writing: the yes of the loader's agent and of the sheets' builder.
+- RED: 4c89e01d, tests/world/kit/ui_kit.hold.test.ts, MEASURED 6 failed, 5 passed at 1:05:37 PM MT; tsc 0 (the list read by name so the red is the tests').
+- GREEN: ef8fdbeb, pipeline/art/ui_kit.mjs: HOLDS three words, RIDE_OVER (victory, defeat), `in_a_ride` on the save notices' row, holdsOf works the word out. MEASURED: the hold's test 11 passed (1:08:23 PM MT); quick list at 1:09 PM MT before the Defeat art's test was mended 18 of 19 files, 212 passed, 1 failed (that test read `run`), 1 expected fail; after the mend ui_kit.test.ts and the hold's test 39 passed, 1 expected fail; tsc 0; kit 203 parts on 197 pictures, 202 files, 28,030,847 bytes, whole.
+- MEASURED, decoded bytes (width times height times four): `run` 101 files, 72,542,788 B; `over` 35 files, 27,691,176 B; `menus` 55 files, 28,179,928 B (before: run 136 files, 100.2 MB). The prober's own count on its scratch was 31.2 MB never drawn in a ride; the 3.5 MB between are the save notices' pictures, kept of a run by the plan's line.
+- KNOWN RED on this branch until the ledger's rev is merged, MEASURED 1:11 PM MT: `node src/app/doorways/picture-memory.mjs` FAIL, "its pack's hold is \"over\"; the holds are run and menus" on each of the 35 (so `npm run build`'s ledger and its test are red here). Not handed in before that rev is in and a whole run alone is green.
+- The loader today (src/ui/kit-register.ts l.577) keeps every picture whose word is not `menus`: `over` is kept as `run` was until the loader lets it go. No picture is lost by the word alone.
+- NOT DONE: the whole run; the hand-in. No take, no picture.
+
 ## KIT 25 ON THE TRIAL'S HEAD, handed in: d951a479 (11:58 AM to 12:37 PM MT, Dec 4, 2026; written 12:37 PM MT)
 
 - THE LEAD, 11:12 AM MT: KIT 25 266cc8a1 taken for the round after the larger trial; the locked rim's pale line on the phone: KEEP, shown to Brandon with the Outfitter at the play review. THE LEAD, 11:58 AM MT: the larger trial has one red file and runs a second pass; the base of the next round is origin/trial/t39 0592589f; merge it, whole run alone, ONE sha by 2:15 PM MT.

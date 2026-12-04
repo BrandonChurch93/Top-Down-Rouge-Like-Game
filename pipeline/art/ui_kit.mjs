@@ -221,9 +221,10 @@ export const LAYOUTS = 'src/ui/layouts';
  * for it and no control is built from it (those stay `run`), and a screen of RIDE_OVER or of OVER_A_RUN names it
  * or waits for it whole. The screens of a going or standing ride: every screen of the run half but those of
  * RIDE_OVER, and the rows of OVER_A_RUN that say `in_a_ride` with the plan's line that lets them stand there.
- * PICK (RIDE_OVER; the lead's own two, "Defeat, Victory"; src/data/ui/screens_run.json l.5663, `victory`, "The
- * player reads the run's results and picks Next level, Upgrades, Retry or Main menu", and l.5994, `defeat`,
- * "The player reads what was kept and lost and picks Retry, Upgrades or Main menu"): the ride is over under both.
+ * PICK (RIDE_OVER; the lead's own two, "Defeat, Victory"; src/data/ui/screens_run.json l.5663, `victory`, its
+ * `what` l.5990, "The player reads the run's results and picks Next level, Upgrades, Retry or Main menu", and
+ * l.5994, `defeat`, its `what` l.6433, "The player reads what was kept and lost and picks Retry, Upgrades or
+ * Main menu"): the ride is over under both.
  * Every other screen of the run half stays `run`: the leave, end-the-run and restart prompts and the banish
  * prompt stand over Pause or Level up, controller lost and the time after a revive come with no press.
  * PICK (`in_a_ride` on the save notices; game-plan/GAME-PLAN-exact-rules.md l.131, H7: the banner "stays while
