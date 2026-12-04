@@ -126,14 +126,35 @@ describe('the forecast of a land whole in the ledger of picture memory', () => {
     expect(lines.some((l) => l.includes('beside') && l.includes('of 300 MB'))).toBe(true);
   }, OWN_MS);
 
-  it('the plan\'s list of a land is read from the carried data: every body of its roster, an elite form of every regular, every giant and boss its levels name, and its lord', () => {
-    const rosters = json('src/data/rosters.json'), levels = json('src/data/levels.json'), table = json('src/data/plan-tables/BALANCE-feel.json');
+  it('the plan\'s list of a land is read from the carried data: every body of its roster, an elite form of the regulars the plan\'s elite slots name and of no other, every giant and boss its levels name, and its lord', () => {
+    const rosters = json('src/data/rosters.json'), levels = json('src/data/levels.json'), table = json('src/data/plan-tables/BALANCE-feel.json'), slots = json('src/data/plan-tables/ENEMIES-behaviours.json');
     const code = rosters.lands[0].code as string;
-    const p = planOfLand(code, { rosters, levels, table });
+    const p = planOfLand(code, { rosters, levels, table, slots });
     const names = (kind: string) => p.bodies.filter((b) => b.kind === kind).map((b) => b.name);
     const roster = rosters.lands[0].bodies.map((b: { name: string }) => b.name) as string[];
     expect([...names('regular'), ...names('namedElite')].sort()).toEqual([...roster].sort());
-    expect(names('eliteForm')).toEqual(names('regular'));
+    // The elite forms (the lead's ruling of Dec 4, 2026, 4:23 PM MT: "mend the forecast to the plan's table";
+    // game-plan/ENEMIES-behaviours.md, "Boss boundaries and elite cadence": the slots' letters by level, and the
+    // bodies of the letters by land; the letters that begin with E are the named elites, the others regulars
+    // in their elite form). The same two tables the director reads (src/sim/director/plan.ts, eliteSlotBodies).
+    type Table = { header: string[]; rows: string[][] };
+    const letters = (slots.tables as Table[]).find((t) => t.header[0] === 'Level' && t.header.some((h) => h.startsWith('Slot ')))!;
+    const byLand = (slots.tables as Table[]).find((t) => t.header[0] === 'Land' && t.header.some((h) => h.startsWith('E1')))!;
+    const row = byLand.rows.find((r) => r[0] === code)!;
+    const asked = [...new Set(letters.rows.flatMap((r) => r.slice(1)))].filter((letter) => !letter.startsWith('E'));
+    const formed = asked.map((letter) => row[byLand.header.findIndex((h) => h.split(',')[0]!.trim() === letter)]!);
+    expect(formed.length).toBeGreaterThan(0);
+    expect([...names('eliteForm')].sort()).toEqual([...new Set(formed)].sort());
+    for (const name of names('eliteForm')) expect(names('regular'), name).toContain(name);
+    // A regular no slot names has no elite form in the plan: it stands in no pack and in no sum.
+    const unnamed = names('regular').filter((name) => !formed.includes(name));
+    for (const name of unnamed) expect(p.bodies.some((b) => b.name === name && b.kind === 'eliteForm'), name).toBe(false);
+    // The red control: slots that name one letter give one form; a letter whose body is no regular of the roster is refused aloud.
+    const one = { tables: [{ header: letters.header, rows: [[letters.rows[0]![0]!, ...letters.rows[0]!.slice(1).map(() => asked[0]!)]] }, byLand] };
+    expect(planOfLand(code, { rosters, levels, table, slots: one }).bodies.filter((b) => b.kind === 'eliteForm').map((b) => b.name)).toEqual([formed[0]]);
+    const wrong = { tables: [letters, { header: byLand.header, rows: [row.map((cell, i) => (i === 0 ? cell : 'No Such Body'))] }] };
+    expect(() => planOfLand(code, { rosters, levels, table, slots: wrong })).toThrow('No Such Body');
+    expect(() => planOfLand(code, { rosters, levels, table, slots: { tables: [] } })).toThrow('elite slots');
     const land = levels.lands.find((l: { code: string }) => l.code === code);
     const fights = land.levels.flatMap((l: { fights: { cardName?: string; giantOf?: unknown }[] }) => l.fights);
     const named = (giant: boolean) => [...new Set(fights.filter((x: { cardName?: string; giantOf?: unknown }) => x.cardName && (x.giantOf !== undefined) === giant).map((x: { cardName: string }) => x.cardName))].sort();
