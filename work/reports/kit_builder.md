@@ -4,6 +4,17 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 19 and KIT 20 on the landed main: the whole run GREEN on the union itself (4:15 to 4:41 AM MT, Dec 4, 2026; written 4:42 AM MT)
+
+The lead, 4:10 AM MT: T38 is landed (main 20f1bbd5); a hand-in is a full sha with a whole run on a union with this main.
+
+- THE TREE: 38d4e456ccea50108a05580051220084d7616872 on agent/world-kit, the merge of KIT 20 04effa3e3120fc00e80cd2256f102c1479a20a75 (it holds KIT 19 2f790327) with origin/main cdde0066963bc46bd0790cf3cc40bbd9aa3a55c2 (T38's landing 20f1bbd5 and the manager's BUILD-43 to 45 over it, three files of work/manager/). No conflict.
+- ALONE: nothing beside it on this machine from 4:15:50 to 4:41:22 AM MT (I only waited), in a worktree of that sha, removed after. Niced 15: `npm run art`, `npm run kit`, the picture ledger, `npm test`, `npm run build`.
+- MEASURED: `npm test` exit 0: 865 of 865 files passed; 12,869 tests passed, 6 expected fail, 51 skipped, 9 todo, 0 failed; 1424.63 s. `npm run build` exit 0. The kit: 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes: no shipped byte moved by KIT 19 or KIT 20.
+- BEFORE THE LANDING, the same count on a scratch never pushed, a8cdb7d2 (KIT 20 04effa3e with origin/trial/t38 aeaaa6a4), alone from 3:49:37 to 4:14:43 AM MT: exit 0, 865 of 865 files, 12,869 passed, 6 expected fail, 51 skipped, 9 todo, 0 failed, 1405.09 s; build exit 0. Removed.
+- KIT 20 alone on its own tree (04effa3e, nothing beside it): tsc 0; the quick list 14 files passed, 163 passed, 1 expected fail, 0 failed; `node tools/marks.mjs` PASS (390 pictures).
+- NEXT (the lead's yes of 3:48 AM MT): icon.lesson.mouse and icon.lesson.mouse_hold carried by script from the record's two pictures, red first, no take.
+
 ## KIT 20: O864's rest (the XP bar's right end at a whole bar, the Pause's and the chest's bars) and O756's UNKNOWN (3:21 to 3:46 AM MT, Dec 4, 2026)
 
 The lead, 3:19 AM MT: the rows of OWED 48 under my name that wait on nothing, now; red first; no agent idle. No take, NOTHING GENERATED. No test's count moves and no shipped byte: three tools, a script, a sheet, words.
