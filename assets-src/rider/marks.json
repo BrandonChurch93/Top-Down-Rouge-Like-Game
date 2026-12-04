@@ -13,6 +13,30 @@
    "original": "assets-src/rider/original/t2_rider.png",
    "sha256": "3984bb90266456ef1b21f3284e6ba5fd06f5477937be6b8bc900d118c944ecea"
   },
+  "assets-src/rider/keys/fall-1.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
+  "assets-src/rider/edge/fall-1.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
+  "assets-src/rider/flash/fall-1.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
+  "assets-src/rider/keys/fall-2.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
+  "assets-src/rider/edge/fall-2.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
+  "assets-src/rider/flash/fall-2.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
   "assets-src/rider/keys/cape-1.png": {
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"

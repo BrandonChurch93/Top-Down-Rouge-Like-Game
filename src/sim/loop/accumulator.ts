@@ -40,7 +40,8 @@ export interface FrameResult {
   clamped: boolean;
   /**
    * True when the frame was a stall and pause_on_focus_loss is on: no tick runs, nothing is carried, and the
-   * caller gives the sim the input `background`, which pauses it.
+   * caller gives the sim the input `focusLost`, which pauses it (a stall is a focus lost on a page still
+   * seen: game-plan/BALANCE-feel.md l.412; a page out of sight is `background`, which asks no switch).
    */
   stalled: boolean;
 }
