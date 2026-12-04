@@ -582,10 +582,14 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   }
 
   /**
-   * The Rookery Call's recovery (l.457 "Recovery, 0.6 s: it takes off again"), from the tick its strike ends.
+   * The Rookery Call's recovery (l.456 "it takes off again"), from the tick its strike ends.
    * A joint: a land whose card plays its own takeoff there (LA4-scorched-wastes.md l.124 "wingbeat takeoff",
    * l.128 "the instant the 3 L Shockwave ring finishes") lays its beat on this tick, the Skylord still on the
    * ground; with no beat the kit's recovery runs.
+   * PICK (l.457 "hit the Skylord before it lifts" and the land cards' "open ... from that hit" name no joint
+   * for a hit's answer that waited through the cry's tell and strike): it is taken at the first joint after
+   * the strike, as at every joint, which is now this one: the stand is on the ground, before the recovery,
+   * where it was after it.
    */
   function liftNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = skylordOwn(fight);
@@ -653,7 +657,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           return beginStep(state, ctx, fight, body, own.step + 1);
         case 'recovery':
           if (!instead) return liftNow(state, ctx, fight, body);
-          // What stood in the recovery's place is over: "it takes off again" (l.457), and the land's rest follows.
+          // What stood in the recovery's place is over: "it takes off again" (l.456), and the land's rest follows.
           own.air = 'air';
           return restNow(state, ctx, fight, body);
         case 'opening':
