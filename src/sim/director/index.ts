@@ -348,76 +348,6 @@ function edgeBlocked(state: State, ctx: Ctx, place: Vec, radius: number): boolea
   return !insideWalls(state, place, radius) || !freeAt(state, ctx, place, radius);
 }
 
-/**
- * The window's top edge, for an elite's entry (the manager's BUILD-41B, 6 (a), Dec 4, 2026; the lead's order
- * of 1:26 AM MT: "for an ELITE's entry the window's top edge counts as blocked ... The elite's arrival is a
- * shown thing (the gold arrow, the arrival clip, the grace) and under the plates none of it is seen"): true
- * of a place on the side of the ring round the view that lies above the view's top.
- * PICK (the lead's reading, the same order: "the side of the ring round the view that lies above the view's
- * top, whole, not only the part under a plate, unless the plan says otherwise"; ENEMIES-elites.md l.18 and
- * ENEMIES-bosses.md l.71 name an edge "unblocked" and "clear" and no part of one): every place whose middle
- * is above the view's top line, which is the top side from end to end and the two ends of the upright sides
- * above that line. To undo: this one line.
- */
-export function aboveTop(state: State, place: Vec): boolean {
-  return place.y < state.view.y - state.view.h / 2;
-}
-
-/** The edges an elite's entry passes to from the top, as the clock's hand goes (EDGES_CLOCKWISE). */
-const PAST_TOP = EDGES_CLOCKWISE.filter((edge) => edge !== 'top');
-
-/**
- * An elite's first arrival (ENEMIES-elites.md l.18, "Each elite enters from an unblocked camera edge"; the
- * order above): a place drawn above the view's top "passes to the next clear edge clockwise, with no draw
- * more from the stream; where no other edge is clear the top is taken as today (no elite is held back for
- * this rule)". A place that is not above the top is given back as it is.
- * PICK (the order names the edge and no place on it; a drawn place has no "nearest" that would not gather
- * every arrival of the top in one corner): on the edge it takes, the place the same share of the way along
- * it as the place drawn lay along the ring's top side, both counted as the clock's hand passes them (the top
- * from the left, the right edge downward, the bottom from the right, the left edge upward), along the part
- * of the edge that lies beside the view, so never above the view's top. `out`: the whole body that far past
- * the edge. An edge is blocked when that place is (`blocked`). To undo: the three places of `along` below.
- */
-export function pastTop(state: State, at: Vec, out: number, blocked: (place: Vec) => boolean): Vec {
-  if (!aboveTop(state, at)) return at;
-  const v = state.view;
-  const share = Math.min(Math.max((at.x - (v.x - v.w / 2 - out)) / (v.w + out + out), 0), 1);
-  for (const edge of PAST_TOP) {
-    const place: Vec = edge === 'right' ? { x: v.x + v.w / 2 + out, y: v.y - v.h / 2 + share * v.h }
-      : edge === 'bottom' ? { x: v.x + v.w / 2 - share * v.w, y: v.y + v.h / 2 + out }
-        : { x: v.x - v.w / 2 - out, y: v.y + v.h / 2 - share * v.h };
-    if (!blocked(place)) return place;
-  }
-  return at;
-}
-
-/**
- * An elite's return after a boss's fight (ENEMIES-bosses.md l.71, returnPlace; the order above): the top
- * edge counts as blocked. From the edge nearest where it left, as the clock's hand goes, the first clear
- * edge that is not the top, at the place on it nearest where it left; with no such edge the place it took
- * before this rule (returnPlace: the top where the top is clear, else the nearest edge as if clear).
- * PICK (the order names no place on the edge): on an upright edge the place nearest where it left is held
- * to the view's top line, so an elite that left above the view's top comes back beside the view and never
- * above it. To undo: the `Math.max` below.
- */
-export function eliteReturnPlace(state: State, rx: number, ry: number, out: number, blocked: (place: Vec) => boolean): Vec {
-  const first = EDGES_CLOCKWISE.indexOf(nearestEdge(state, rx, ry));
-  for (let turn = 0; turn < EDGES_CLOCKWISE.length; turn++) {
-    const edge = EDGES_CLOCKWISE[(first + turn) % EDGES_CLOCKWISE.length]!;
-    if (edge === 'top') continue;
-    const place = placeOnEdge(state, edge, rx, Math.max(ry, -state.view.h / 2), out);
-    if (!blocked(place)) return place;
-  }
-  return returnPlace(state, rx, ry, out, blocked).place;
-}
-
-/** An elite's place of arrival: the place drawn (spawnPlace), passed on from the top edge (pastTop); null where none is legal. */
-function elitePlace(state: State, ctx: Ctx, radius: number): Vec | null {
-  const at = spawnPlace(state, ctx, radius);
-  if (at === null) return null;
-  return pastTop(state, at, ctx.data.number('spawn_ring_margin_L') + radius, (place) => edgeBlocked(state, ctx, place, radius));
-}
-
 /** Drop the events that wait for their landing, and their marks with them. */
 function dropPending(state: State): void {
   const own = ownOf(state);
@@ -804,7 +734,7 @@ function arriveElite(state: State, ctx: Ctx, slot: number): boolean {
   const level = levelOf(state, ctx);
   const def = eliteSlots(ctx.data, level)[slot];
   if (!def) return true;
-  const place = elitePlace(state, ctx, bodyRadius(ctx.data, def.hpClass, def.form));
+  const place = spawnPlace(state, ctx, bodyRadius(ctx.data, def.hpClass, def.form));
   if (place === null) return false;
   makeRoom(state, ctx);
   const e = request(state, ctx, def.body, def.form, place, slot);
@@ -1492,11 +1422,10 @@ export const director: DirectorModule = {
       const def = eliteSlots(data, level)[held.slot]!;
       const base = baseHp(data, def.hpClass, def.form);
       const radius = bodyRadius(data, def.hpClass, def.form);
-      // Through the screen edge nearest where it left, or the next clear one clockwise (ENEMIES-bosses.md l.71),
-      // the top edge counted as blocked (eliteReturnPlace).
+      // Through the screen edge nearest where it left, or the next clear one clockwise (ENEMIES-bosses.md l.71).
       const place = kept
-        ? eliteReturnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, ctx, at, radius))
-        : elitePlace(state, ctx, radius);
+        ? returnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, ctx, at, radius)).place
+        : spawnPlace(state, ctx, radius);
       // On a level with walls a return with no legal place inside them defers (BALANCE-feel.md l.398): the
       // elite stays held, first of its line, and is asked again on the next tick. An Open Field holds nobody.
       if (place !== null && insideWalls(state, place, radius)) {

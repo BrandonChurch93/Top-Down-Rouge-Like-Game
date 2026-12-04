@@ -279,11 +279,9 @@ describe('an elite that comes back while a solid stands on its edge', () => {
     if (!back || back.type !== 'eliteReturned') throw new Error('no elite returned');
     const at = bed.events.find((x) => x.type === 'enemySpawned' && x.id === back.id);
     if (!at || at.type !== 'enemySpawned') throw new Error('the returned elite was never spawned');
-    // The top is next after the left, clockwise as the player sees it, and for an elite's entry the top counts
-    // as blocked (the manager's BUILD-41B, 6 (a), Dec 4, 2026; tests/sim/director/elite-top.test.ts): it takes
-    // the right, the edge after the top, beside where it left. Until that rule this test asked the top.
-    expect(at.pos.x).toBeGreaterThan(view.x + view.w / 2);
-    expect(at.pos.y - view.y).toBeCloseTo(left.y);
+    // The top is next after the left, clockwise as the player sees it: the lesser y, level with where it left.
+    expect(at.pos.y).toBeLessThan(view.y - view.h / 2);
+    expect(at.pos.x - view.x).toBeCloseTo(left.x);
     expect(pastEdge(bed.state, { ...e, pos: at.pos })).toBeCloseTo(MARGIN);
   }, RIDE_LIMIT_MS);
 });
