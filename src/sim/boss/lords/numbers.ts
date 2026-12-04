@@ -4,7 +4,7 @@
 // - the settings of the plan (src/data/settings.json), through ctx.data: lord_entry_warning_s, lord_phases,
 //   lord_phase_break_s, lord_death_s, lord_hit_grace_s, lord_moving_head_depth_L, lord_helper_lifetime_s,
 //   lord_helper_clearance_L, lord_payout_levels, hp_lord, lord_hp_land_mult, lord_land_step,
-//   lord_hit_land_mult, open_bonus_lord, enemy_lord_body_radius_L, enemy_lord_hurt_radius_L, and the ones the
+//   open_bonus_lord, enemy_lord_body_radius_L, enemy_lord_hurt_radius_L, and the ones the
 //   two built bosses read too (speed_walk, knight_ride_speed_L_s, boss_reach_margin_s, boss_safe_gap_L,
 //   way_out_clear_L, rider_body_radius_L);
 // - the named measures of the lords' cards (enemyCardNumber: V1's Strike angle_deg, to_L ...);
@@ -18,7 +18,9 @@
 //   sentences (DV17: lordBaseRest, lordGateShare; ENEMIES-lords.md l.767, l.38);
 // - a lord's fight order, helpers, mount and land: the data's view of the lords' fights (DV16,
 //   lordFightOfLand), where the pipeline has read his section card's words.
-import { enemyCardNumber, enemyCards, levels, lordBaseRest, lordFightOfLand, lordGateShare, proseNumber, views } from '../../../data/index';
+// - what a lord's strike is multiplied by in his land, lord_hit_land_mult: the data's view of the plan's row
+//   by all eight lands (DV17, landMult; BALANCE.md l.254, l.263), land 1's own note in it.
+import { enemyCardNumber, enemyCards, landMult, levels, lordBaseRest, lordFightOfLand, lordGateShare, proseNumber, views } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
 import type { DataId, SimData } from '../../contract/index';
 
@@ -123,17 +125,6 @@ export interface LordKit {
   hitMult: number;
 }
 
-function hitMultOf(data: SimData, land: number): number {
-  const columns = data.columns('lord_hit_land_mult');
-  const v = columns[`Land ${land}`];
-  // STAND-IN (BALANCE.md l.254 "Lands 1 to 3 are 1 in every row"; l.263 "(land 1: 1.08, LR58)"; l.1042): the
-  // data holds the columns of lands 4 to 8 only (the data agent's DV15: a view of all eight lands is NOT DONE
-  // there), so a land without a column takes no factor. That is the plan's value for lands 2 and 3 and NOT
-  // for land 1, whose 1.08 no file of src/data holds and this file does not type: NOT DONE until the data
-  // has it, named so in the report.
-  return typeof v === 'number' ? v : 1;
-}
-
 const cache = new WeakMap<SimData, Map<number, LordKit>>();
 
 export function lordKit(data: SimData, land: number): LordKit {
@@ -178,7 +169,10 @@ export function lordKit(data: SimData, land: number): LordKit {
     reachMarginS: n('boss_reach_margin_s'),
     safeGapL: n('boss_safe_gap_L'),
     wayOutClearL: n('way_out_clear_L'),
-    hitMult: hitMultOf(data, land),
+    // BALANCE.md l.254 "Lands 1 to 3 are 1 in every row", l.263 the row of lands 4 to 8 and its own note
+    // "(land 1: 1.08, LR58)": the data's view of the row by all eight lands (DV17, landMult), which throws
+    // for a land the plan does not hold. No factor is fallen back to here.
+    hitMult: landMult('lord_hit_land_mult', land),
   };
   byLand.set(land, kit);
   return kit;
