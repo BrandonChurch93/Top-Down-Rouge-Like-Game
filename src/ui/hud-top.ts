@@ -21,16 +21,10 @@ const SCREEN = 'boss_bar';
  * counted where they reach lower"; the lead's yes of Dec 4, 2026, 4:50 AM MT: "each a kind with its own
  * number"; game-plan/SCREENS-run.md l.972 to l.976):
  * `bar` is the name plate and the bar (a standard boss's and a giant's);
- * `dread` is a stronger form's, the bar in its second outer iron band (l.973). PICK (l.973; undone by one
- *   line of `barKindOf`): the number is the band's from this rev on, though flow.ts lays the plain bar under
- *   the Dread name until the pack holds bar.boss.dread and its floor (drawn without them the band is a slab
- *   with no frame). So the strip of a stronger form moves once, now, and not again when the band is painted;
- *   until then the camera fits to a strip deeper than the bar drawn, by the band's own height;
+ * `dread` is a stronger form's, the bar in its second outer iron band (l.973);
  * `captioned` is a lord's: the phase notches, the phase tag and `Guarded` under the bar (l.974, l.989);
- * `runner` is a Runner's: the gate clock under the bar, running or paused (l.975). OWED: the clock run out
- *   with `Escaping` between its chevrons (boss_bar/bar_runner_escaping) is not carried: its icon.chevrons has
- *   no row in the kit's register (tests/world/kit/ui_kit.test.ts), and the kit is not this file's to write.
- *   Composed, its block ends where the other two end, in every family: the number waits for nothing;
+ * `runner` is a Runner's: the gate clock under the bar, running or paused, and once it has run out `Escaping`
+ *   between its chevrons in the clock's place (l.975). The three end at one foot in every family;
  * `twin` is the Twins': the divider and the line `One health for both` under the bar (l.976).
  * A kind's moments are every composed layout of the boss's bar that the fight shows while its boss lives; its
  * number is the deepest of them.
@@ -40,7 +34,7 @@ const MOMENTS_OF: Record<BarKind, readonly [string, ...string[]]> = {
   bar: ['bar_giant'],
   dread: ['bar_dread'],
   captioned: ['bar_lord_phase', 'bar_lord_guarded'],
-  runner: ['bar_runner_running', 'bar_runner_paused'],
+  runner: ['bar_runner_running', 'bar_runner_paused', 'bar_runner_escaping'],
   twin: ['bar_twin'],
 };
 /** The moments of the boss's bar's screen that a kind of bar shows while its boss lives, the one a fight opens on first. */

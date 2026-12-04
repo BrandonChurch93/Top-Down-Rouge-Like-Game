@@ -16,6 +16,7 @@ import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
 import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
+import { gotAwayOf } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
@@ -1198,6 +1199,8 @@ export function createCore(options: CoreOptions): Core {
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
     if (sim !== null) revealStep(state, report.events);
+    // The Runner that got away is the event's alone (the fight's record is gone with it): kept for its notice.
+    if (sim !== null) ui.gotAway = gotAwayOf(report.events, state, ui.gotAway);
     if (sim !== null) revealLoan(state);
     if (sim !== null) lessonStep(state);
     cues.note(state, report.events);
