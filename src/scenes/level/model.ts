@@ -28,7 +28,11 @@ import { lookFor } from '../../world/index';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
-/** The marks that carry the bit `reduceMotion` while the option is on: the ones a painter moves. */
+/**
+ * The marks of an event that carry the bit `reduceMotion` while the option is on: the ones a painter moves.
+ * The two rings the model lays itself (the going's cue and the coming's) carry it too, where they are laid:
+ * so every item of the kinds spark, ring and burst says the player's word (tests/scenes/level/reduce-motion.test.ts).
+ */
 const STILLED: readonly EffectKind[] = ['ring', 'spark', 'burst'];
 
 /**
@@ -1390,6 +1394,9 @@ export class SceneModel {
       const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
       it.look = RING_GOING;
       it.form = g.form;
+      // The player's word on motion on every ring, as on the rider's item and on the marks of an event
+      // (the lead's order of Dec 3, 2026, 6:12 PM MT, O817: "on the item of EVERY spark and ring").
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       // How far over his place the top of a health mark of his form is, in L, as on the coming's item (asked
       // by the marks' painter on Dec 3, 2026, 2:13 PM MT; the lead's YES of 2:35 PM MT): a cue laid over him
       // starts where it started while he was coming. He is listed with no health mark as he goes (R36).
@@ -1421,6 +1428,8 @@ export class SceneModel {
       const it = this.item('ring', e.id, x, y, e.radius);
       it.look = RING_COMING;
       it.form = e.form;
+      // The player's word on motion, as on the going's cue (O817).
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       // His drawn place held to the view of this picture (asked by the marks' painter, Dec 3, 2026, 10:27 AM
       // MT): equal to `x`, `y` once he is inside; while he is outside, the place on the view's edge nearest
       // him, where a painter lays the cue so that it is seen before he is.
