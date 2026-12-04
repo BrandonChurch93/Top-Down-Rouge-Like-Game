@@ -12,9 +12,9 @@
 // data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
 import { atan2 } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
-import { followedBy, frontFoot, hold, holdInRing, laid, lay, spend } from './frame';
+import { followedBy, frontFoot, hold, holdInRing, laid, lay, layLane, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall, unitOf } from './geometry';
+import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { QUARTER, base, crossing, firstLegal, steerOf } from './late';
 import { PLACE, measure, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -60,7 +60,8 @@ function furnaceLance(code: string, heading: string): LordCard {
       c.own.mem['y'] = at.y;
       c.own.mem['travel'] = travel;
       c.own.mem['run'] = run;
-      lay(c, this, lane(at, c.own.aim, travel, wide), strikeAt, of).own['part'] = 'lane';
+      // "Tell: Charge lane and endpoint rear Cone" (l.476): the lane's rectangle is its mark (frame.ts, layLane).
+      layLane(c, this, 'lane', at, c.own.aim, travel, wide, strikeAt, of).own['part'] = 'lane';
       // PICK (l.475 "a 110-degree rear cone at the predicted stop" names no point of him the cone is drawn
       // from): the middle of his body where it will stop, the cone pointing back the way he came.
       const stop = along(c.body.pos, c.own.aim, travel);
@@ -207,7 +208,8 @@ function rake(code: string, heading: string): LordCard {
       const fore = Math.max(0, Math.min(long / 2, toWall(ring, p, dir)));
       const from = along(p, dir, -back);
       const of = c.ctx.ticks(strikeS);
-      const h = lay(c, this, lane(from, dir, back + fore, wide), strikeAt, of);
+      // "Tell: ... Bolt line with a running tip" (l.509): the line's rectangle is its mark (frame.ts, layLane).
+      const h = layLane(c, this, 'boltLine', from, dir, back + fore, wide, strikeAt, of);
       h.own['x'] = from.x;
       h.own['y'] = from.y;
       h.own['dir'] = dir;

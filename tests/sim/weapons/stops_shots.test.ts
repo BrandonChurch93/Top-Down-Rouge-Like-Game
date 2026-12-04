@@ -7,7 +7,7 @@
 // own case stands in contract3.test.ts.
 // Every expected number is read from the data, from the slot or from what the weapons said.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { solidCapsule, solidCircle } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, SimEvent, SolidShape, WeaponShape } from '../../../src/sim/contract/index';
 import { TURN } from '../../../src/sim/weapons/frame';
@@ -167,6 +167,76 @@ describe('rune_stones: a barrier that stops shots ends a stone at its near edge'
       expect(open.facts.ended + open.facts.flying).toBe(open.facts.thrown);
     });
   }
+});
+
+// The manager's BUILD-37, 7 (c), of Dec 3, 2026, 10:45 PM MT: "the hit lies before the edge, and after it the
+// stone does what it does after any hit (BALANCE-weapons.md l.718), using one bounce; its next leg is judged
+// by the ridge as every leg is. A stone that hit nothing still ends at the near edge (l.185)."
+describe('rune_stones: a hit in the tick whose stretch reaches a barrier that stops shots is a hit as any other', () => {
+  const bounceReach = settingNumber('w_runestones_bounce_reach_L');
+  const side = settingNumber('w_runestones_box_L');
+  interface Flying { x: number; y: number; dx: number; dy: number; step: number; radius: number; bounces: number }
+
+  /**
+   * One stone is thrown and read from the slot; then the scene is laid round it. The wall's near edge ends
+   * the stone half a step past a whole count of its steps, and the foe before the wall is reached only in
+   * the last quarter of a step before that place: so the hit and the edge fall in one tick, whatever the
+   * stone's speed. With `mate`, an unhit foe stands on the near side within a bounce's reach of the first,
+   * off the stone's way.
+   */
+  function scene(mate: boolean) {
+    const fx = weaponFixture('rune_stones', checkRows('rune_stones')[0]!.rank, checkRows('rune_stones')[0]!.form);
+    const facing = fx.state.rider.facing;
+    const stones = () => fx.slot.own['stones'] as unknown as Flying[];
+    for (let i = span(fx); i > 0 && named(fx) === undefined; i--) watch(fx, 1);
+    expect(stones().length).toBe(1);
+    const stone = { ...stones()[0]! };
+    expect(stone.dy).toBe(0);
+    expect(stone.bounces).toBeGreaterThan(0);
+    const steps = Math.ceil(half(bounceReach) / stone.step);
+    const edge = stone.x + (steps + half(1)) * stone.step * facing;
+    const first = fx.modules.enemies.spawn(fx.state, fx.ctx, {
+      body: 'still_target', form: 'regular', pos: { x: edge + (stone.radius - half(half(stone.step))) * facing, y: stone.y }, hpMult: 1, hp: Number.MAX_SAFE_INTEGER, slot: -1,
+    });
+    // The wall's near face is past the first foe, and all of it inside the box.
+    const wall = edge + (stone.radius + body) * facing;
+    expect((wall - body * facing - first.pos.x) * facing).toBeGreaterThan(0);
+    expect(Math.abs(wall - fx.state.rider.pos.x) + body).toBeLessThan(half(side));
+    raise(fx, solidCapsule(wall, stone.y, side + side, body + body, TURN / 4), true);
+    const off = half(half(bounceReach));
+    expect(off).toBeGreaterThan(stone.radius);
+    const next = mate
+      ? fx.modules.enemies.spawn(fx.state, fx.ctx, { body: 'still_target', form: 'regular', pos: { x: first.pos.x - off * facing, y: first.pos.y + off }, hpMult: 1, hp: Number.MAX_SAFE_INTEGER, slot: -1 })
+      : undefined;
+    return { fx, first, next, edge, stone, steps, stones };
+  }
+
+  it('with an unhit foe in reach on the near side, the stone turns to it at the edge, using one bounce, and hits it', () => {
+    const { fx, first, next, edge, stone, steps, stones } = scene(true);
+    // To the tick of the hit: the turn is said where the stone stood when it hit, at the near edge, so the
+    // hit and the edge were one tick; the stone is still in flight, one bounce the poorer.
+    const to = watch(fx, steps + 1);
+    const turns = to.fired.filter((b) => b.beat === 'bounce');
+    expect(turns.length).toBe(1);
+    expect(turns[0]!.pos.x).toBeCloseTo(edge);
+    expect(turns[0]!.pos.y).toBeCloseTo(stone.y);
+    expect(count(to, 'end')).toBe(0);
+    expect(stones().map((q) => q.bounces)).toEqual([stone.bounces - 1]);
+    expect([hitsOn(fx, first), hitsOn(fx, next!)]).toEqual([1, 0]);
+    // Its next leg leads away from the barrier and is not ended by it: it reaches the foe it turned to.
+    watch(fx, steps);
+    expect(named(fx)).toBe(1);
+    expect(hitsOn(fx, next!)).toBeGreaterThanOrEqual(1);
+    expect(hitsOn(fx, first)).toBe(1);
+  });
+
+  it('with no foe in reach, the hit in that tick pays its returns to the body it hit, and no stone flies past the edge', () => {
+    const { fx, first, edge, stone, steps } = scene(false);
+    const seen = watch(fx, steps + 1 + fx.ctx.ticks(proseNumber('rune_stone_jump_gap_s')) * stone.bounces);
+    expect(named(fx)).toBe(1);
+    expect(fx.hits.filter((h) => h.enemyId === first.id).length).toBe(1 + stone.bounces);
+    expect(farthest(fx, seen)).toBeLessThanOrEqual((edge - fx.state.rider.pos.x) * fx.state.rider.facing);
+  });
 });
 
 describe('the_wild_hunt: the arrows are shots in flight for the scene, and a barrier that stops shots ends them', () => {

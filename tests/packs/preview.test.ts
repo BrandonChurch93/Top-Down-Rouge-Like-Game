@@ -1,10 +1,15 @@
 // The previews and the keys (PACKS.md section 5; the composed `thing_tapped`, `thing_in_focus` and
 // `opened_with_controller`): a thing tapped, a thing in focus and the page opened with keys or a controller,
 // laid by the binder from the page's own state, are the composed pages, element for element.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CONTROL } from '../../src/packs/view';
 import { kindKey } from '../../src/packs/list';
 import { A, SHAPES, TEXT_PCTS, carried, each, laid, launched, named, pack, plain, toPack } from './helpers';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const WEAPON = 'menu.packs.kind_weapon';
 const things = pack(A).gives;

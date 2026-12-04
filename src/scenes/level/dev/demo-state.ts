@@ -37,6 +37,19 @@ export interface BodySpec {
 const HOOK_CARD = 'Hook, Swarmer';
 const STRIKER = 12;
 
+/**
+ * The ticks a mark of the dev sheets tells for, and is live for: a length of the sheets' own, so that a
+ * setting of the game that goes to no time takes no picture of theirs with it (the lead's ruling of Dec 3,
+ * 2026, 11:20 PM MT, point 3: "dev.ts's three spans: a span of their own that is not 0 with the row"). They
+ * read `facing_flip_s` times 8 before, 48 ticks on the day of the ruling.
+ * PICK (no line of the plan times a dev sheet): twice `arrival_grace_s`, the same 48 ticks on that day. To
+ * undo: any other named length.
+ */
+export function devMarkTicks(): number {
+  const TWICE = 2;
+  return ticksOf(settingNumber('arrival_grace_s')) * TWICE;
+}
+
 /** Put a body on the field, standing, with the radii and the health of its class read from the data. */
 export function placeBody(state: State, spec: BodySpec, x: number, y: number, more: Partial<Enemy> = {}): Enemy {
   const size = sizeClass(spec.hpClass, spec.form);
