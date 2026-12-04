@@ -2,7 +2,7 @@
 
 ## Dec 3, 2026, RIDER 17 (the lead's mails of 5:46, 8:26 and 10:15 PM MT: O366, O365; the three other windows of rise and fall; the rise's clip; main 36e6bd11 merged; a new branch, agent/world-rider-17)
 
-Start: 2:32 AM MT (the lead's mail). Written at 10:40 PM MT, 1208 minutes since the start, of which about 201 I stood still (as in RIDER 10; none since). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture for the pack, no new key, no change of `rig.json`, no line of `src/world/rider/index.ts` changed. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+Start: 2:32 AM MT (the lead's mail). Written at 10:40 PM MT, 1208 minutes since the start, of which about 201 I stood still (as in RIDER 10) and about 85 more from 8:50 to 10:15 PM MT, waiting for the landed main with f0f4562f pushed and not handed in. Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece allows, the rider 4 of 12; each `gpt_image_2_6_flare`). No new picture for the pack, no new key, no change of `rig.json`, no line of `src/world/rider/index.ts` changed. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 ### What this rev holds
 
