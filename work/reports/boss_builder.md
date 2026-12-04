@@ -1,5 +1,88 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 44: O106, a fight on the field's own walls; a whole slow (slowMult 0) as a keeper (Dec 4, 2026, 8:48 AM MT)
+
+agent/boss-39, over J 43 (c85294e2). THE MEASURED CODE IS 27c37123831ab44ad9a461a429c76e1d2e4427a8; this
+report alone lies above it. origin/main is 5a9039bf, already in it (fetched 8:48 AM MT: not moved). TWO NEW TEST
+FILES ALONE: tests/sim/boss/field-walls.test.ts and tests/sim/boss/rooted.test.ts. NO RULE MOVED, no file
+of src/ moved, src/data/MANIFEST.json not moved, no PICK. Both are KEPT TESTS, green as they were written:
+the code as built holds them; no red came first because none could be made on this tree but by a mutant.
+
+What it holds, a commit a thing:
+
+- 324e4f99: tests/sim/boss/field-walls.test.ts, 6 tests. The walls are the FIELD'S OWN, not the
+  test's: src/sim/field/solids.ts `solidsWindow` writes the state's list for a view set on the knight (the
+  camera's stand-in), `solidsNear` and `freePlace` answer for the fixture's field, `boundsOf` of maps.ts
+  gives the bounds. The fights are the boss's fixture, not the real loop. The levels are the first of each
+  walled shape that holds a Breaker: LA1.3 (Walled Courtyard), LA1.5 (Bridge).
+  1. The field lays a wall of class 'wall' for each bound near the knight, its face on the bound's line.
+  2. Rule 7: the knight tucked in a Courtyard corner (his edge on both walls), where the ring's wall passes
+     the map's (rule 5's last case). Each fight of LA1.3 (Breaker, Runner, Bombardier) enters whole inside
+     the walls, in no solid, boss_entry_min_L or more from him, inside the ring. READING: the Breaker and
+     the Bombardier 4.59 L from the knight, the Runner 6.11 L, each 0.60 L (its radius) inside the walls:
+     its edge on the wall's face, not at the ring's wall, which lies past the map's there.
+  3. A Charge at a map's wall that stands inside the ring (ENEMIES-bosses.md l.253, l.263; BALANCE-feel.md
+     l.326): the fight locked in the corner, the knight leads the Ogre off the wall, then leans on the wall
+     level with the ring's middle. READING: the ring's wall 1.65 L past the map's; the Ogre ends 0.000 L
+     from the wall, Wall Stun true. THE CONTROL, in the test: with no wall in the list the same Charge ends
+     1.452 L PAST the bound.
+  4. l.144: no way out is counted nearer a map's wall than half of way_out_clear_L. READING: 4 places
+     counted, the nearest 1.177 L inside the walls; the control (no wall in the list): 1 of 4 nearer.
+  5. Rule 9, THE LOCKS BY RULE 5'S CASES, through the fight's own lock, from a lattice of 1 L of the
+     knight's places (radius boss_arena_radius_L), on the field's own walls and props. READINGS:
+     Walled Courtyard (LA1.3): 1,345 places; the walls and the 2 L both kept 925; the 2 L yields 188; the
+     walls yield 232; the ring slid 1,054; a prop makes a pocket at the lock 223.
+     Bridge (LA1.5): 320 places; both kept 236; the 2 L yields 42; the walls yield 42; the ring slid 226; a
+     prop makes a pocket at the lock 10.
+     Held at each place: his whole body inside the ring; nearer a wall than the band and the keep no spot
+     does both; his edge nearer than the band, the ring is not whole inside the walls; the walls yield only
+     where the 2 L has yielded. THESE ARE PLACES OF A LATTICE, NOT LOCKS OF RIDES.
+- 27c37123: tests/sim/boss/rooted.test.ts, 1 test (the lead's order of 8:13 AM MT). A giant and a Breaker
+  of the fixture's level, slowMult 0 from the fight's start, 30 s: 0 L in every tick that begins and ends
+  in a phase the frame walks in (approach, rest), every place a number; the control, unslowed, walks.
+  READING: giant 1,020 ticks of a walk, 0 L (unslowed 363 ticks, 4.36 L); Breaker 141 ticks, 0 L (unslowed
+  141 ticks, 3.40 L).
+
+MEASURED
+
+- npx vitest run tests/sim/boss/rooted.test.ts tests/sim/boss/field-walls.test.ts: 2 files, 7 passed.
+- Scratch mutants of src/sim/boss/index.ts (/tmp/mut106.py, /tmp/mut_root.py, not in the repo), under
+  field-walls.test.ts: 7 of 8 red (the entry asks no free place of the field; the entry nearer than
+  boss_entry_min_L; a Charge's run reads no map wall; a Charge that a solid ends has no Wall Stun; the
+  way-out check reads no map wall, in its branch with the boss's body; the lock reads no bounds; the
+  lock's band is none). ALIVE: the way-out check reads no map wall in its branch for a fight whose boss is
+  gone (`wayOutOf`, the `: solidsOf(state)` arm): no test of this file reaches it. Under rooted.test.ts:
+  2 of 2 red (walk reads no slow; a slow never whole).
+- THE WHOLE RUN, ALONE (only reads beside it, and this report drafted in /tmp), at 27c37123 on the union
+  with main 5a9039bf, 8:22:13 to 8:48:34 AM MT (/tmp/g58.log): npm test 0: 886 files passed; 13,252
+  passed, 0 failed, 6 expected fail, 52 skipped, 12 todo; tsc 0; build 0. It is J 43's whole run on this
+  main too (J 43's code is under it, unmoved).
+- node tools/picks.mjs --check: NOT RUN.
+
+A READING, NOT A FAULT CALLED (scratch, MEASURED on the fixture, a knight who stands still 120 s, no real
+rider and no shove; removed):
+
+- LA1.3's Breaker, the knight tucked in the Courtyard's corner: 0 attacks told; 40 rests in a Charge's
+  place, 20 openings; the Ogre stands against him, leaning on the wall, each time.
+- The knight leaning on the middle of a Courtyard side: the first Charge ends at the wall with its Wall
+  Stun beside him; after it 13 of 13 Charges are rests (Smash told 14 times, Quake 7).
+- The same on the Bridge's rail (LA1.5): 17 of 17 after the first.
+  WHY, STATED by reading: `runLane` gives no run where a solid leaves the lane shorter than one tick of the
+  Charge (the PICK of Dec 3, 1:15 AM MT: an Ogre that leans on a solid rests in the Charge's place "and
+  walks round the solid in it"). An Ogre that leans on a map's wall with the knight nearer that wall than
+  its own middle (his radius is the smaller) aims into the wall, and there is no way round a map's wall.
+  ENEMIES-bosses.md l.145 has the rest for "the knight pinned against a wall by a block". Whether the
+  plan wants a corner where the Ogre of LA1.3 tells nothing at all is the manager's. NOTHING BUILT.
+
+NOT DONE (O106's rest)
+
+- Rule 9's locks OF RIDES by case: needs the riders' rides on walled levels with the ring at each lock;
+  whether bots/out carries it is UNKNOWN. The lattice above is what exists.
+- The Runner's radius on the lattice; a Twin Charge at a map's wall; a giant's lunge at a map's wall (no
+  giant's fight was sought on a walled level: UNKNOWN whether one is); the Bridge's rail, where the ring's
+  wall and the rail meet (the scratch saw a Wall Stun there; no committed test).
+- The roles' own bodies at a map's wall (J2's): not read.
+
 ## J 43: the giants' gait (O1071), a giant comes at the gait its card names; the stride question answered (Dec 4, 2026, 8:11 AM MT)
 
 agent/boss-39. THE MEASURED CODE IS e1192e7dc9494b084282e737427e5fdb82e743ff; this report alone lies above
