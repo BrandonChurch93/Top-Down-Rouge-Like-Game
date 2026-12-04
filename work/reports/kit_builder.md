@@ -3,6 +3,15 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 25 HANDED IN (266cc8a1); KIT 24's final for the larger trial (ee8300c5) (10:04 to 11:12 AM MT, Dec 4, 2026; written 11:13 AM MT)
+
+- THE GATES LANDED (the lead's mail of 10:30 AM MT): main = c4e49921. MEASURED: the landing moved 0 files under assets-src/ui-kit, pipeline/art, tests/world/kit, public/assets/ui, src/ui, src/data/ui, tools, ASSETS.md and package.json (git diff 5a9039bf..c4e49921 on those paths).
+- KIT 24's FINAL for the larger trial: ee8300c5c67a29ec9e1d2873546889205a3e1751 = 6c74ca18 merged with main c4e49921 in a clean worktree (no conflict; KIT 25 not in it). MEASURED on it, node_modules a real copy, alone (10:37 to 10:39 AM MT): npm run art 0; kit 203 parts on 197 pictures, 202 files, 28,030,910 bytes; quick list 19 of 19 files, 211 passed, 0 failed, 1 expected fail (27.50 s); tsc 0; marks PASS 402 of 402. NOT RUN on it: whole npm test, build (not asked of the kit by that mail). It moves no stored ride (61 paths differ from main, none under src/, bots/ or replays/). Mailed to the lead as the final at 10:40 AM MT. Q1's word of 10:39 AM MT: KIT 24 is packed in WORLD 22 (821aa678), 28,030,756 bytes on its tree (154 under mine: asked_by on its layouts).
+- KIT 25 = 266cc8a1bf06c151535ad24354f7e685635ee213: the branch (59e4d640) merged with ee8300c5, so it holds main c4e49921. THE WHOLE RUN, ALONE, MEASURED, in a clean worktree /tmp/wt-25 with a node_modules of its own (a copy, a real folder): `npm run art`, `npm run kit`, `node src/app/doorways/picture-memory.mjs` each exit 0; `npm test` 10:44:33 to 11:10:44 AM MT exit 0: 887 of 887 files, 13,276 passed, 0 failed, 51 skipped, 6 expected fail, 13 todo (1,562.57 s); `npm run build` exit 0 (dist 3,507 files, 103,827,667 bytes); kit 203 parts on 197 pictures, 202 files, 28,030,931 bytes. Beside it on the machine: reads of its log alone. The worktree removed.
+- THROWN AWAY as a hand-in, both named: the first whole run of KIT 25 on 59e4d640 (10:05:40 to 10:33:07 AM MT; npm test exit 0, 882 of 882 files, 13,227 passed, 1,541.07 s; build 0) stood on the old main 5a9039bf; the landing came at 10:30 AM, so it was run again on the union.
+- Handed in by mail at 11:12 AM MT to the lead (the full sha, the upright phone's sheet attached) and told to Q1 (not for WORLD 22). One question in it: the locked rim's pale line on the phone, mend or keep; my pick: keep.
+
+
 ## The states' sheet RULED; one still more on the upright phone; KIT 25 ordered (the lead's mail of 9:57 AM MT, Dec 4, 2026; written 10:02 AM MT)
 
 - RULED: the two states' rows STAY in KIT 24. (a) YES: a chosen tile's rim at the gold line's thickness by the element's own `slice_pt`; the cut corners growing with it taken; the lighter middle of the ground taken as a working look. Which `slice_pt` goes into a layout is the screens' agent's: told to `/root/screens_app_builder` by mail, 9:59 AM MT (low priority, no answer asked). (b) YES: KIT 25, not into WORLD 22.
