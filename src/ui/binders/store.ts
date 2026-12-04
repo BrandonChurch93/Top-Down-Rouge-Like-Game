@@ -408,8 +408,9 @@ export const kindOf = (tab: string): string | undefined => Object.keys(catalogue
 /**
  * The view of an account: its wallet, what it bought, its clears and its achievements. The tab and the thing
  * picked are the screen's own, kept from the view before; the first tab is the weapons'
- * (GAME-PLAN-exact-rules.md l.199, I8). The found weapons revealed and the things not yet seen are holes of
- * the account (./g2/account, Kept): the app's where it gives them, else the view's before, else none.
+ * (GAME-PLAN-exact-rules.md l.199, I8). The found weapons revealed and the things not yet seen are the
+ * account's own (./g2/account, Kept); where a view is made of an account that names neither (a fixture), the
+ * view's before, else none.
  */
 export function viewOf(account: Kept, was?: StoreView): StoreView {
   return {
