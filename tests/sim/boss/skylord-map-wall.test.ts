@@ -24,9 +24,9 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import type { Bounds } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
-import type { SkylordKit } from '../../../src/sim/boss/skylord';
+import type { SkylordKit, SkylordSeams } from '../../../src/sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, buckTheDowndraft, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
-import { at, loopOf, rideTo, roleFixture, tick } from './role-helpers';
+import { at, fightOf, loopOf, rideTo, roleFixture, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<SkylordKit>;
@@ -100,6 +100,9 @@ interface Seen {
   /** Dives begun, and those whose lane's near end, at the ring's wall, lies beyond a wall of the map. */
   dives: number;
   fromBeyond: number;
+  /** Ticks of its flight to the ring's wall for a new block, and the most two steps of one flight turned from each other. */
+  flight: number;
+  bend: number;
 }
 
 /** A play of so many loops; each perch is held against the plan's line as it is taken. */
@@ -109,8 +112,10 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
   const ring = f.fight.ring!;
   const own = skylordOwn(f.fight);
   const inside = f.kit.insideL;
-  const seen: Seen = { ground: 0, farthest: -Infinity, perches: 0, byMapWall: 0, short: 0, step: -Infinity, places: [], aloft: 0, farthestAloft: -Infinity, dives: 0, fromBeyond: 0 };
+  const seen: Seen = { ground: 0, farthest: -Infinity, perches: 0, byMapWall: 0, short: 0, step: -Infinity, places: [], aloft: 0, farthestAloft: -Infinity, dives: 0, fromBeyond: 0, flight: 0, bend: 0 };
   let was = { phase: '', attack: '', pos: { ...f.body.pos }, stride: 0 };
+  /** The last step of the flight under way: its way, as a unit. */
+  let flew: P | null = null;
   const limit = f.ctx.ticks(f.data.number('level_length_s'));
   for (let i = 0; i < limit && loopOf(f).loop < LOOPS; i++) {
     tick(f);
@@ -119,6 +124,19 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
     if (own.air === 'ground' && bounds) {
       seen.ground += 1;
       seen.farthest = Math.max(seen.farthest, beyond(bounds, pos));
+    }
+    if (own.phase === 'flight' && was.phase === 'flight') {
+      // Its flight to the ring's wall is straight: it flies to a place it comes to, and bends at no wall.
+      const d = { x: pos.x - was.pos.x, y: pos.y - was.pos.y };
+      const far = Math.hypot(d.x, d.y);
+      if (far > EPS) {
+        seen.flight += 1;
+        const u = { x: d.x / far, y: d.y / far };
+        if (flew) seen.bend = Math.max(seen.bend, Math.abs(flew.x * u.y - flew.y * u.x));
+        flew = u;
+      }
+    } else {
+      flew = null;
     }
     if (own.air !== 'ground' && bounds) {
       seen.aloft += 1;
@@ -229,6 +247,8 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
             const what = `${strong ? 'stronger' : 'plain'}, a wall ${cut} L inside the ring's on ${sides === 'all' ? 'all four sides' : 'the east'}, rider ${r}`;
             expect(seen.aloft, `${what}: it was off the ground`).toBeGreaterThan(0);
             expect(seen.farthestAloft, `${what}: its middle beyond a wall of the map while off the ground`).toBeLessThanOrEqual(EPS);
+            expect(seen.flight, `${what}: it flew to the ring's wall`).toBeGreaterThan(0);
+            expect(seen.bend, `${what}: its flight to the ring's wall bends`).toBeLessThanOrEqual(EPS * 1000);
             aloft += seen.aloft;
             dives += seen.dives;
             fromBeyond += seen.fromBeyond;
@@ -241,6 +261,80 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
     expect(dives - fromBeyond).toBeGreaterThan(0);
     console.log(`THE SKYLORD ALOFT AT A MAP WALL: ${aloft} ticks off the ground; ${dives} dives, ${fromBeyond} of them on a lane that begins beyond a wall of the map`);
   });
+
+  it('a ring whose middle lies beyond a wall of the map: it lands for its opening at the place inside the walls nearest the middle, and the play goes on', () => {
+    for (const strong of [false, true]) {
+      const f = fixture(strong);
+      const ring = f.fight.ring!;
+      // The east wall stands west of the ring's middle by the kit's length; the rider stands inside it.
+      const walls = walled(f, ring.r + f.kit.insideL, 'east');
+      const own = skylordOwn(f.fight);
+      f.state.field.bounds = walls;
+      rideTo(f, at(ring, Math.PI, ring.r / 2));
+      let openings = 0;
+      let was = '';
+      const limit = f.ctx.ticks(f.data.number('level_length_s'));
+      for (let i = 0; i < limit && loopOf(f).loop < LOOPS; i++) {
+        tick(f);
+        expect(beyond(walls, f.body.pos), `tick ${i}: its middle`).toBeLessThanOrEqual(EPS);
+        if (own.phase === 'opening' && was !== 'opening') {
+          openings += 1;
+          expect(f.body.pos.x).toBeCloseTo(walls.x1!, 9);
+          expect(f.body.pos.y).toBeCloseTo(ring.y, 9);
+        }
+        was = own.phase;
+      }
+      // The play went on: it landed, opened, and began its loop again.
+      expect(loopOf(f).loop, 'the loops were played').toBe(LOOPS);
+      expect(openings).toBeGreaterThan(0);
+    }
+  });
+
+  for (const door of ['before', 'staggers'] as const) {
+   it(`a stand a land's signature asks (${door}) at a place beyond a wall of the map is taken at the place inside the walls nearest it, and the play goes on`, () => {
+    for (const strong of [false, true]) {
+      const seams: SkylordSeams = {};
+      const f: F = roleFixture((frame) => skylord(frame, [{ land: fightOf('Skylord', strong).land, role: 'Skylord', name: 'a test', key: 'test', seams }]), 'Skylord', strong);
+      f.answer = () => true;
+      const ring = f.fight.ring!;
+      const walls = walled(f, f.kit.insideL * 2, 'east');
+      f.state.field.bounds = walls;
+      // The place asked: on the ring's wall, beyond the map's east wall. Asked once.
+      const asked = at(ring, 0, ring.r - f.body.radius);
+      expect(beyond(walls, asked)).toBeGreaterThan(0);
+      let asks = 0;
+      const own = skylordOwn(f.fight);
+      if (door === 'before') {
+        seams.before = () => {
+          asks += 1;
+          return asks === 1 ? { at: asked, openS: f.kit.perchS } : null;
+        };
+      } else {
+        // A stagger, once, as it rests in the air.
+        seams.staggers = () => {
+          if (asks > 0 || own.phase !== 'rest') return null;
+          asks += 1;
+          return { at: asked, openS: f.kit.perchS };
+        };
+      }
+      let stood = 0;
+      const limit = f.ctx.ticks(f.data.number('level_length_s'));
+      for (let i = 0; i < limit && loopOf(f).loop < 1; i++) {
+        tick(f);
+        expect(beyond(walls, f.body.pos), `tick ${i}: its middle`).toBeLessThanOrEqual(EPS);
+        if (own.phase === 'beat' && own.inter?.part === 'stand') {
+          stood += 1;
+          expect(f.body.pos.x).toBeCloseTo(walls.x1!, 9);
+          expect(f.body.pos.y).toBeCloseTo(asked.y, 9);
+        }
+      }
+      // It came to the stand and stood it out; the loop went on to its end.
+      expect(asks).toBeGreaterThan(0);
+      expect(stood).toBeGreaterThan(0);
+      expect(loopOf(f).loop, 'the loop was played').toBe(1);
+    }
+   });
+  }
 
   it('a lane whose part inside the map\'s walls is too short for the kit\'s length from both ends: the perch is that part\'s middle, inside the walls', () => {
     let short = 0;
