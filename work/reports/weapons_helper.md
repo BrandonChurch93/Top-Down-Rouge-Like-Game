@@ -2,6 +2,194 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS 2 rev 1: O347 and O192, with O246, O431 and O348 as measured (Dec 4, 2026, 8:17 AM MT)
+
+Branch agent/helper-rows2 from the landed main 878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (the lead's mail of
+7:17 AM MT, point 8). CODE 24d918f09893d73625454b1c7854ed06c03a9cd3 (one commit over that main: four files
+of src/sim/enemies and four new test files); the commit that adds this section is over it and moves this
+file alone. Ordered by the lead's mail of 5:34 AM MT, item 4, on the enemies' agent's row list of 5:05 AM.
+src/data/MANIFEST.json did not move.
+
+### What it holds
+
+O347 (ENEMIES-behaviours.md l.28: "Ignore external push during authored strike travel. Root stops a regular
+or elite's travel, not its tell. If Root interrupts a travelling strike, stop the body, clear the unreached
+mark immediately and enter Recovery at the stop point"; BALANCE-build.md LR80; the cards l.118, l.440 to
+l.446, l.451, l.462, l.466):
+- src/sim/enemies/flier.ts: `planted` in the Dive's strike (no push moves the dive); a root in the descent
+  spends the ring, and the Recovery begins where the body is. A root after the feet touched stops nothing.
+- src/sim/enemies/crow.ts (on the walls' crow.ts as landed): `planted` in the crossing's strike; a root on a
+  body that is launched and whose crossing has not ended stops it there (`short` 1 in its bag), its Recovery
+  runs where it stands and it then leaves by Host.escape (no kill, no reward); the band is spent on the tick
+  the last body that still flew is stopped, and slides on while one flies.
+- src/sim/enemies/burrower.ts: under the soil a body with no stride goes no step and keeps its bearing; it
+  breaks out at the travel's cap where it dug, on the bearing of the dig's start (before: a bearing of NaN
+  and a strip of NaN, see the measure below).
+O192 (l.283, l.294 "Applies to rider and enemies", l.305 "Heavy to enemies only"):
+- src/sim/enemies/sapper.ts: `blastBodies` lists the boss's bodies in the disk before any body is hurt and
+  hands each the zone's raw damage through `ctx.modules.boss.damage` as a hit of no weapon (`weapon: null,
+  source: 'enemy'`; contract 3, H13). Lit Fuse, Deep Fuse (core or outer zone, once) and Dead Fuse. No line
+  in a file of the enemies' agent's.
+Tests (17 in 4 files, each on the module's bed `makeBed`, the limit `RIDE_LIMIT_MS` of driver.ts):
+tests/sim/enemies/flier-root-push.test.ts (6), crow-root-push.test.ts (6), burrower-root-push.test.ts (2),
+sapper-boss.test.ts (3). No number of the game is typed in one: card measures by `num`, settings by name,
+or a twin body nothing was laid on.
+
+### MEASURED
+
+- RED FIRST on the landed main, `git stash push -- src` then `npx vitest run` of the four files: 4 files
+  failed, 15 failed, 2 passed (the two controls: a root after the touchdown; the ordinary push before the
+  launch). With the mends: 4 passed, 17 passed.
+- THE WHOLE RUN, ALONE (nothing beside it on the machine), on 24d918f0, `nice -n 15 npm test`, 7:20:00 to
+  7:46:15 AM MT: exit 0; 885 of 885 files passed; 13,226 passed, 6 expected fail, 52 skipped, 12 todo
+  (13,296); 1,567 s. Beside the lead's count of the trial (881 files, 13,210 passed, 51 skipped): 4 files
+  and 17 tests are mine; one test more is skipped here and one fewer passed. UNKNOWN which (the log names
+  no skipped test; my clone is sparse); not chased. ui_kit.icon did not red.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0 (12 s).
+- `nice -n 15 npm run replay` on 24d918f0, alone but for one mail written and one file read, 7:47 to 8:17 AM
+  MT: exit 0; "PASS  9 of 9 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a
+  second". The rev moves no stored ride of this main.
+- A scratch run thrown away: tw bc913752 with the mends, `npm test` begun 6:58:22 AM MT, stopped unfinished
+  at the landing mail (7:19 AM). An earlier one there, 6:16 to 6:44 AM MT, ran to exit 0 with the same
+  counts (885; 13,226; 6; 52; 12) but I read files beside it and a comment and one ask moved after: no
+  measure of this rev.
+- THE BEHAVIOUR BEFORE AND AFTER (a scratch probe on main 94be93b7, before the walls; never committed):
+  | case | before | after |
+  |---|---|---|
+  | Flier, regular, a push of the cap in the descent | pushShare 1; moved (0.3358, 1.7869) in the tick | pushShare 0; no move off its path |
+  | Flier, regular, a push after the touchdown | moved the whole push (0.3818, 1.9632); the Recovery there | pushShare 0; stays on its disk |
+  | Flier, a root in the descent | the dive ran on to the point (off the point 0.0000) | stopped where it was, ring gone, Recovery (strike 1 tick) |
+  | Flier, a root from the tell that holds past it | the strike flew on to the locked point (off it 0.0000) | no step in the strike; the Recovery where it stood, no disk |
+  | Burrower, a root that holds under the soil | bearing (NaN, NaN), strip of null corners | bearing (1, 0), a strip of numbers; surfaced at the cap, travelled 0 |
+  | Crow, a push of the cap in the crossing | moved (0.1159, 2.0000) in the tick | moved (0.1159, 0.0000): the flight alone |
+  | Crow, a root in the crossing | flew on (0.1159 a tick) | stopped; the others fly on, band live |
+  | Crow, a root on the whole flock | flew on, band live | all stopped, band gone |
+  An elite Flier and an elite Burrower took no push in a tell or a strike before either (the frame's rule
+  for an elite); their roots moved as the regulars'. The probe's lines stand in no tree (two files of /tmp);
+  what the rev asks of each case is in the four tests, red first above.
+
+### PICKS (4, each marked in the code with the plan's line and its undo)
+
+1. src/sim/enemies/flier.ts, `planted`: the whole strike is planted, the landed window with the descent
+   (l.28 names the travel; l.444 names a push for the Recovery alone).
+2. src/sim/enemies/flier.ts, the root: the descent is the Dive's travel on every tick before the feet touch.
+3. src/sim/enemies/crow.ts, the root: l.118 gives the Recovery "after crossing, harmless and outside the
+   screen" and none for a body stopped inside it: the card's own Recovery where it stands, then gone as
+   every crow goes. The flight out past the far edge, after the band's end, stops the same way.
+4. src/sim/enemies/sapper.ts: a body of the boss's that is not targetable takes no blast (the cards name
+   none; l.462 "ordinary hits miss").
+
+### QUESTIONS, each with my pick (the enemies' agent's mail of 6:14 AM MT: "I rule nothing where the plan has no line ... Put both as QUESTIONS with that pick in your report to the lead")
+
+1. A push on a Burrower in its tell and its strike after it broke out: today a regular takes its class's
+   push there (the frame's tests/sim/enemies/tell-planted.test.ts pins the tell of a hand that says
+   nothing). l.28 would plant the strike's travel; the Erupt has none after the break-out. MY PICK: leave it.
+2. A push on a Burrower under the soil (not targetable; a writer that does not ask moves it, and the
+   circle of a push moves it by its share): l.462 "ordinary hits miss". MY PICK: planted under the soil,
+   which is one line in `shareOf` of src/sim/enemies/index.ts (the enemies' agent's file) with its test,
+   on the lead's word; not laid.
+3. A push on a crow in its flight out past the far edge, after the band's end: the walls' crow.ts puts the
+   body in 'recover' there and the frame asks `Hand.planted` in a tell or a strike alone, so it takes its
+   class's push (the manager's BUILD-41A 4 (a) ends the crossing with "the whole group past the far view
+   edge"). MY PICK: leave it (the body is at or past the screen's edge and harmless); to plant it is a line
+   in the frame's `planted` (index.ts).
+
+### NOT DONE, and one fault seen in a file that is not mine
+
+- src/sim/boss/index.ts, `emitHit`: the enemyHit event it emits carries `weapon`, `amount`, `crit`, `pos`
+  and no `source`, though the contract's EnemyHit has `source: 'enemy'` for a hit no weapon dealt (STATED,
+  read at l.2831 of the landed file). My O192 test reads the boss's door (`bed.calls.bossHits`), not the
+  event. For the roles' agent.
+- The lead's item 3 of 5:34 AM (the rev of t38 where a ride parts): not begun.
+- O192 on the real loop with a real boss (a Sapper beside a boss in a level's fight): not ridden; the test
+  is on the bed with the boss's door counted.
+
+### O246, O431, O348 (mailed 5:43 AM MT; closed by the mapper's mail of 5:50 AM, their rest O1077, O1078)
+
+Tree: origin/main 94be93b7326f39246fff706fff778b841a15136f (src equal to 20f1bbd5: MEASURED,
+`git diff --name-only 20f1bbd5 origin/main -- src` gives 0 files).
+
+#### O246 (a read, MEASURED by `git grep` on origin/main; 37 files in src/sim/enemies and src/sim/director)
+
+- Bare `state.field.solids`: NO file of the two folders (0 hits for `field.solids`, `.solids`, a
+  destructuring of it, `['solids']`).
+- `field.solidsNear`: no file of the two folders calls it (0 hits).
+- Through `solidsOf(state)` of the contract: enemies/index.ts l.840 (`solidsFor`; none for a flier),
+  elites/play.ts l.332, ridges.ts l.122, l.144, l.177, shards.ts l.62, skirmisher.ts l.118.
+- Through the field's door `ctx.modules.field.freePlace?.`: director/index.ts l.216, l.377; burrower.ts
+  l.107, l.156; flier.ts l.56; hand.ts l.272; index.ts l.1543, l.1926; landrule.ts l.170; elites/play.ts
+  l.408, l.1041, l.1162, l.1270.
+- Handed the list by its caller, no read of its own: clip.ts (`clipShare`'s `solids`; caller index.ts).
+  director/index.ts l.233 reads `solidsReach(ctx.data)` (a length, no list).
+- One bare read of a neighbour list: elites/play.ts l.1119 `state.field.barriers ?? []` (it counts the
+  enemies' own live barriers in `ridgesInPlay`; barriers are in solidsOf, types.ts l.1062). Writers:
+  ridges.ts l.251 `field.lower?`, l.353 `field.raise?`; elites/play.ts l.1343 `field.raise`.
+  landrule.ts l.146 reads the hazards with `effect === 'solid'`.
+- Outside the two folders (not asked): bare reads in src/scenes/level/model.ts l.1196, l.1272 to l.1274
+  and dev files; contract/state.ts l.217 (solidsOf itself), stubs.ts l.105, hash.ts l.118.
+
+#### O431 (MEASURED; the scratch test zz_cutin.test.ts, here as zz_cutin.test.ts.txt)
+
+How: LA1.1, rider none, window as firstRideStart, the riders' own mind (bots/policy decide), the real
+loop to the ride's end; seeds 20261202, 1, 2, 3, 4, 5. The probe reads `Enemy.act` (the module's copy,
+E15) of every body after every world tick: a tell is opened when act.state is 'tell' on a card that
+begins "Cut-in" or "Crossing Pair", and closed on the first tick it is no longer that tell; the cause
+is what the body is then (strike of that card; out of the list with or without an enemyKilled of the
+tick; anything else). Command, in the scratch worktree at 94be93b7:
+`CUT_SEEDS=20261202,1,2 CUT_OUT=/tmp/cutin-on.txt npx vitest run tests/sim/enemies/zz_cutin.test.ts`
+(and 3,4,5): 3 passed and 3 passed. Whole output: cutin-rule-on.txt.
+
+| seed | end | world ticks | Cut-in tells (regular + formation) | reached the strike | killed in the tell | other |
+| --- | --- | --- | --- | --- | --- | --- |
+| 20261202 | clear | 44,422 | 495 (487 + 8) | 348 | 147 | 0 |
+| 1 | clear | 38,965 | 405 (401 + 4) | 88 | 317 | 0 |
+| 2 | clear | 40,263 | 455 (451 + 4) | 208 | 247 | 0 |
+| 3 | death | 12,155 | 151 (151 + 0) | 75 | 75 | 1: the ride ended in the tell |
+| 4 | clear | 38,270 | 238 (236 + 2) | 61 | 176 | 1: taken by the field's clearing at the boss warning |
+| 5 | clear | 40,336 | 348 (346 + 2) | 108 | 240 | 0 |
+| sum | | 214,411 | 2,092 | 888 | 1,202 | 2 |
+
+- Every Cut-in tell that reached no strike but two ended because the knight's weapons killed the body
+  in its tell (an enemyKilled of that body on the tick it left the list). No tell went back to 'move'
+  or to 'recover'; none was ended by a stun, a root, a solid or the budget.
+- The one without a kill (seed 4, body 1673, tick 18,060, tell 18,019 to 18,063): the events of that
+  tick hold `fieldCleared`, clock.held 'warning', wave 18,000: the field's clearing at the boss warning.
+- How far into the tell the kill came, as a share of the tell's length: least 0.02 on every seed;
+  median 0.34, 0.23, 0.27, 0.36, 0.25, 0.27.
+- By weapon, seed 20261202: greatsword 63, censer 37, blight_curse 32, knight_lance 14, mutation_steel 1.
+- A stun or a freeze in the tell: 2 tells of the 2,092 (seed 20261202: the tell reached its strike
+  after it; seed 5: the body was killed after it).
+- Crossing Pair (elite): 14 tells (3, 4, 4, 0, 1, 2), 14 reached the strike.
+- The strikes' ends, seed 20261202: 348 Cut-in strikes: 321 to the recovery at their time, 1 stopped
+  short, 26 killed in the strike.
+- Beside D's count (80e4dc5a: 517 tells, 328 strikes; 38a325a2: 472, 320; same level, seed, rider): on
+  94be93b7 495 Cut-in tells and 3 Crossing Pair tells, 351 strikes begun (348 + 3). The ride is not the
+  same ride: main moved between.
+- UNKNOWN: the same on another level or with a rider of recipes (not ridden).
+
+#### O348 (MEASURED; the same probe; the rule put off in the scratch alone)
+
+The rule off: in `aim` of src/sim/enemies/index.ts, `if (!(across * ai.side > 0)) return null;` behind a
+scratch switch (CUT_OFF=1), in the scratch worktree alone, put back after (`git status` there: no file
+of src changed). Whole output: cutin-rule-off.txt.
+
+| seed | rule on: end, Cut-in tells, strikes begun | rule off: end, Cut-in tells, strikes begun |
+| --- | --- | --- |
+| 20261202 | clear, 495, 348 | clear, 586, 333 |
+| 1 | clear, 405, 88 | death at tick 6,871, 65, 33 |
+| 2 | clear, 455, 208 | clear, 496, 238 |
+| 3 | death at tick 12,155, 151, 75 | clear, 332, 119 |
+| 4 | clear, 238, 61 | clear, 318, 74 |
+| 5 | clear, 348, 108 | clear, 455, 139 |
+
+- The four seeds that cleared both ways (20261202, 2, 4, 5): rule on 1,536 Cut-in tells and 725 strikes
+  in 163,291 world ticks (9.41 and 4.44 a thousand ticks); rule off 1,855 and 784 in 163,890 (11.32 and
+  4.78). With the rule: 17.2% fewer tells, 7.5% fewer strikes begun.
+- All six, by the thousand world ticks: rule on 9.76 tells, 4.14 strikes; rule off 10.75, 4.47.
+- A caution on the measure: a ride with the rule and a ride without part early (seed 20261202: 2,396
+  kills on, 3,282 off), so a seed's pair is two different fights; the sums are the measure, and six
+  seeds of one level are few.
+
 ## HELPER ROWS rev 2: rev 1 merged with the landed main 43ae4af6 (T37) (Dec 4, 2026, 1:24 AM MT)
 
 Code 05ced64b0984b5aecb2758e3e872f1c8024922e1 = rev 1 (47b8f49d) merged with origin/main 43ae4af6, no
