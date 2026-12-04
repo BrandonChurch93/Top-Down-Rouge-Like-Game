@@ -1,7 +1,7 @@
 // The camera: the field camera (game-plan/BALANCE-feel.md l.172 to l.175) and the camera at a ring
 // (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), on the plan's four windows. The windows, their top HUD shares and the zooms are read from the plan's own tables
 // (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, ZOOM_NONE, makeFixture, optionOn, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
@@ -10,6 +10,10 @@ import { ringFit, rider } from '../../../src/sim/rider/index';
 import { bossBarFile, stripBottomPx } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { planTables } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const RING_R = settingNumber('boss_arena_radius_L');
 /** The floor's radius and the band outside it (BALANCE-feel.md l.132). */

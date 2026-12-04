@@ -21,9 +21,10 @@
 //   The stronger form (l.133): "Added attack: Sun-Cross Dive (S4) slotted after the second Swoop's perch
 //                    before the opening" (the role's loop of the stronger form).
 //
-// What it gives the role: a beat at the joint after S3 (the neutral cone, no tell and no strike, the two
-// wingbeats as its recovery; the cone turned to the nearest clear bearing where the rider's is not clear, and
-// the wingbeats with no cone where none is), and on each tick of it whether the rider bucked the downdraft
+// What it gives the role: a beat at the joint of S3's recovery, in that recovery's place (l.124 the Cry's
+// Recovery poses are the "wingbeat takeoff, `greatroc.gust_s`"): the neutral cone, no tell and no strike, the
+// two wingbeats as its recovery; the cone turned to the nearest clear bearing where the rider's is not clear,
+// and the wingbeats with no cone where none is; and on each tick of it whether the rider bucked the downdraft
 // (`beatTick`: the beat ends, the Roc stands open).
 // Its state: the cone as locked, whether one is shown and how far it was turned from the rider's bearing,
 // whether the rider has been outside S3's ring in this downdraft, whether it was settled.
@@ -125,7 +126,8 @@ function wingbeats(body: Enemy, marks: Beat['marks'], face: number | null, gustS
     strikeS: 0,
     recoveryS: gustS,
     openS: 0,
-    instead: false,
+    // In the place of the Cry's own recovery (l.124): the role goes on with what follows it.
+    instead: true,
     by: body.id,
     face,
     helpers: null,
@@ -147,8 +149,13 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
 
       /**
        * Sees (l.128): the neutral cone, for `greatroc.gust_s`.
-       * PICK (l.128 "the instant the 3 L Shockwave ring finishes"): the first joint the role asks at after
-       * S3, before the rest, as the Mire's Queen; the cry's own recovery is not cut (the role's kit).
+       * "the instant the 3 L Shockwave ring finishes" (l.128), and l.124, the Cry's Recovery poses: "3
+       * (wingbeat takeoff, `greatroc.gust_s` = 1.2 s) ... (replaced by Stall opening if rider charges
+       * straight up the downdraft)": the takeoff IS the Cry's recovery. It is laid at the joint the role
+       * asks as the Cry's strike ends (skylord.ts, liftNow: `last` the Cry, `next` its recovery), the Roc
+       * still on the ground, in the place of the kit's recovery (`instead`); the frame says the Cry's
+       * recovery under the kit's name with it (index.ts, stoodFor; role.ts, cardOf), which is where the
+       * data keys the takeoff's boom (game-plan/sound/cues.tsv l.495, B183).
        * PICK (l.128 "for `greatroc.gust_s`" names no part): the two wingbeats are the beat's recovery, with
        * no tell of its own and no strike: the cone warns of nothing. The role still adds the first loop's
        * longer tell to every beat (tellSeconds), so a first loop's downdraft blows that much longer, and may
@@ -164,7 +171,7 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
        */
       beat(state, ctx, fight, body, joint) {
         const clearL = ctx.data.number('greatroc.gust_clear_L');
-        if (joint.last !== 'call' || joint.next !== 'rest') return null;
+        if (joint.last !== 'call' || joint.next !== 'recovery') return null;
         const own = downdraftOwn(fight);
         own.outside = false;
         own.bucked = false;
@@ -173,8 +180,8 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         // beats.ts sees none, and this file says it (the seam of beats.ts, rule 2), cone or no cone. A beat
         // of no danger mark always fits (beat.ts, fits), so it is laid on this tick; `liveAt` is the tick
         // the wingbeats begin: the beat has no tell but the first loop's longer one, which the role adds.
-        // No line of the data keys it today: the takeoff's boom (game-plan/sound/cues.tsv l.495, B183) is
-        // keyed to the cry's recovery, the role's.
+        // No line of the data keys this name today: the takeoff's boom (B183) is keyed to the Cry's
+        // recovery, which the frame says with this beat (above).
         sayBeat(ctx, body, BUCK_THE_DOWNDRAFT, 'none', 'tell', body.pos, state.clock.tick + ctx.ticks(tellSeconds(ctx.data, skylordOwn(fight), 0)));
         const his = angleTo(body.pos, state.rider.pos, skylordOwn(fight).aim) + 0;
         const aim = turnOf(state, fight, body, his, clearL, ctx.data.number('rider_body_radius_L') / clearL);

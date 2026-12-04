@@ -6,7 +6,7 @@
 // of the compass, his body's circle is in neither solid on any tick, he comes to rest in the corner, and he
 // rides out of it again at his own speed. The solids are the real field's own shapes, moved to touch; every
 // expected number is read from the data or computed from it; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, solidGap, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, Solid, SolidShape } from '../../../src/sim/contract/index';
@@ -14,6 +14,10 @@ import { field } from '../../../src/sim/field/index';
 import { cellSide, solidsNear } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const FULL = settingNumber('knight_ride_speed_L_s');

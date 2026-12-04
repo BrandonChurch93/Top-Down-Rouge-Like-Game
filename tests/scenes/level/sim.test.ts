@@ -21,6 +21,12 @@ function ride(window: string, seconds: number, each: (state: ReturnType<typeof c
   }
 }
 
+/**
+ * A ride of the real rules in one test: the machine's time for it, under a loaded whole run too (the lead's
+ * rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const LONG_TEST_MS = 240_000;
+
 describe('the scene on a run of the real rules', () => {
   // The length of the test's run: the scene's longest mark lived many times over (a length of the test, no number of the game).
   const seconds = Math.ceil(LIFE_S.number * 16);
@@ -46,7 +52,7 @@ describe('the scene on a run of the real rules', () => {
       expect(ticks).toBe(seconds * settingNumber('sim_step_hz'));
       expect(moved).toBe(true);
     }
-  });
+  }, LONG_TEST_MS);
 
   it('gives the same lists for the same run played twice, one of them drawn between its ticks', () => {
     const lists: string[][] = [[], []];
@@ -62,5 +68,5 @@ describe('the scene on a run of the real rules', () => {
     }
     expect(lists[0]!.length).toBeGreaterThan(0);
     expect(lists[1]).toEqual(lists[0]);
-  });
+  }, LONG_TEST_MS);
 });

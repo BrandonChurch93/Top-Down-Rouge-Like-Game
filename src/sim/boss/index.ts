@@ -918,6 +918,12 @@ function sightLines(shape: SolidShape, from: Vec, radius: number): Edge[] {
 
 /** The id the boss's own body stands under in the way-out check's list of solids: no prop's (a prop's is 0 or more). */
 const BODY_AS_SOLID = -1;
+/**
+ * The id of a solid that is to be raised, in the list the way-out check reads (role.ts, Frame.wayOut, its last
+ * word): no solid of the state has it, and neither its id nor its class is read by the check.
+ */
+const RAISED_AS_SOLID = -2;
+const NONE_RAISED: readonly SolidShape[] = Object.freeze([]);
 
 /**
  * What a card gives the way-out check of its mark, for the distance a clear disk's centre keeps from damage:
@@ -973,8 +979,8 @@ interface Kept {
  * it that the check may count, and the check fails (rule 4). The lords' finding of Dec 3, 2026, 2:41 AM MT:
  * the check run from a place over the body counted him clear in one step in the open.
  */
-function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
-  const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark);
+function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[] = NONE_RAISED): boolean {
+  const way = wayOutOf(state, ctx, fight, kit, rider, tellS, mark, raised);
   bossOwn(fight).way = way;
   return way !== null;
 }
@@ -991,7 +997,7 @@ export type WayOut = {
 interface ShoveWay { x: number; y: number; at: Vec; far: number }
 type ShoveWayOf = (state: State, ctx: Ctx, body: Enemy, from?: Vec) => ShoveWay | null;
 
-function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept): WayOut | null {
+function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Vec, tellS: number, mark: (fromDamage: number) => Kept, raised: readonly SolidShape[] = NONE_RAISED): WayOut | null {
   const boss = enemyById(state, fight.enemyId);
   const body = ctx.data.number('rider_body_radius_L');
   let rider = knight;
@@ -1018,9 +1024,17 @@ function wayOutOf(state: State, ctx: Ctx, fight: BossFight, kit: Kit, knight: Ve
   const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
   for (const edge of edges) places.push(...nearestOnEdge(edge, rider), ...edgesCross(edge, floor));
   // The props of the state's list and the boss's own body, a round solid of its own radius (its class is not read).
-  const solids: readonly Solid[] = boss && !boss.gone
+  const standing: readonly Solid[] = boss && !boss.gone
     ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }]
     : solidsOf(state);
+  // PICK (ENEMIES-bosses.md l.144 "by a path clear of the ring wall, map walls, solid blocks and every mark
+  // live then" names the solids that stand and none that is yet to stand): a solid a signature raises with
+  // this mark (role.ts, Frame.wayOut, `raised`) is counted from the lock on as one that stands: no place on
+  // it, no path across it. It never counts him clear sooner than the game does. To undo: drop the word.
+  // With none the list is the one above, untouched.
+  const solids: readonly Solid[] = raised.length === 0
+    ? standing
+    : [...standing, ...raised.map((shape): Solid => ({ id: RAISED_AS_SOLID, class: 'small', shape }))];
   // What the solids add to the edge of the ground that counts: each solid grown by the disk's half, and
   // the lines of sight past it. The nearest place may stand on one, or where one meets any other edge.
   const added: Edge[] = [];
@@ -2772,6 +2786,45 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
  * sends it (the lead's ruling of 6:44 PM): the enemies module sends none for these bodies. The amount is
  * what the body lost, an opening's bonus in it.
  */
+/**
+ * The word a part carries in its `ai` bag when it shares its boss's bar (the lead's ruling of Dec 3, 2026,
+ * 9:06 PM MT, on Crossfire: LA6-ashen-citadel.md l.81 "their shared health bar"): `true`, set by the role
+ * that lays the part. Such a part is the boss's second body: a weapon's hit on it lowers the boss's health.
+ */
+const SHARED_WORD = 'shared';
+/** The word of such a part that stands open, alone of the two bodies: `true` while it does (the role's to write). */
+const OPEN_WORD = 'open';
+
+function sharesBar(part: Enemy): boolean {
+  return part.ai[SHARED_WORD] === true;
+}
+
+/**
+ * The one bar on both bodies: every part that shares the bar carries the boss's own health.
+ * PICK (LA6-ashen-citadel.md l.81 "their shared health bar" names one bar and not what the second body's own
+ * `hp` holds; taken by the lead, Dec 3, 2026, 9:06 PM MT): the part's `hp` and `maxHp` are kept equal to the
+ * boss's, so that a reader of either body reads the one bar. To undo: leave the part's bar full.
+ */
+function shareBar(state: State, fight: BossFight, body: Enemy): void {
+  let ids: number[] | null = null;
+  for (const part of partsOf(state, fight)) {
+    if (!sharesBar(part)) continue;
+    part.hp = body.hp;
+    part.maxHp = body.maxHp;
+    (ids ??= [body.id]).push(part.id);
+  }
+  // The contract's B10 (BossFight.enemyIds: "every body that shares the fight's one bar, in id order,
+  // `enemyId` among them ... Absent = the one body of `enemyId`"): written here, where the bar is shared, and
+  // taken off on the tick no part shares it. A lord's fight is the lords' own (lords/frame.ts): not touched.
+  if (ids === null) {
+    if (fight.enemyIds !== undefined && bossOwn(fight).beats !== undefined) delete fight.enemyIds;
+    return;
+  }
+  ids.sort((p, q) => p - q);
+  const told = fight.enemyIds;
+  if (told === undefined || told.length !== ids.length || told.some((id, i) => id !== ids[i])) fight.enemyIds = ids;
+}
+
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
   ctx.emit({
@@ -2995,7 +3048,9 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
  * way out of the body for a knight who lies over it, and what it found stands in the bag (BossOwn.way).
  */
 export const FRAME: Frame = {
-  wayOut: (state, ctx, fight, rider, tellS, marks) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks)),
+  // The last word (`raised`, the solids a signature raises with the mark: counted as standing) is taken here
+  // before role.ts names it in `Frame` (J2's line; the ruling of Dec 3, 2026, 10:28 PM MT).
+  wayOut: (state, ctx, fight, rider, tellS, marks, raised?: readonly SolidShape[]) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks), raised),
   raw: (state, ctx, cls) => rawOf(state, ctx, cls),
   helper: (state, ctx, fight, behaviour, mark) => helperOn(state, ctx, fight, behaviour, mark),
 };
@@ -3299,11 +3354,18 @@ const unsaid: BossModule = {
       openUntil: 0,
       own,
       role: fightRole(row.row),
+      // The stronger form, said where the fight is made (the contract, BossFight.stronger: "Absent = the plain
+      // form; never false"; ENEMIES-bosses.md l.202, l.96): the level's row says it.
+      ...(own.strong ? { stronger: true as const } : {}),
       pose: '',
       ringShown: { x: own.ringShown.x, y: own.ringShown.y },
       ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
     };
-    ctx.emit({ type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
+    // The stronger form is said once, here (ENEMIES-bosses.md l.96 "the word Dread in front"; events.ts,
+    // bossWarning: "`dread` is true for a warning with the Dread look"); a plain form carries no such key.
+    ctx.emit(own.strong
+      ? { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row), dread: true }
+      : { type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
     // The elites withdraw on the warning's first tick (the manager's ruling of Dec 2, 2026, 11:57 PM MT, on
     // ENEMIES-elites.md l.19 "The instant a boss or lord boss_warning_s 3.00 s warning begins ... every living
     // elite halts ... and withdraws", ENEMIES-behaviours.md l.697 and the contract's word at
@@ -3315,6 +3377,10 @@ const unsaid: BossModule = {
 
   move(state, ctx) {
     play(state, ctx);
+    // The one bar on both bodies, after what the tick took off it by no weapon (a role's own share of a
+    // blast is the role's to take: bombardier.ts, selfBlast).
+    const first = state.boss && state.boss.stage === 'fight' ? enemyById(state, state.boss.enemyId) : undefined;
+    if (state.boss && first && !first.gone) shareBar(state, state.boss, first);
     // What the fight shows is written last, from what the tick left (showFight).
     if (state.boss) showFight(state, ctx, state.boss);
   },
@@ -3322,6 +3388,29 @@ const unsaid: BossModule = {
   damage(state, ctx, enemy, hit): EnemyHitResult {
     const fight = state.boss;
     if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return { dealt: 0, killed: false };
+    if (fight && fight.stage === 'fight' && isPart(fight, enemy) && sharesBar(enemy)) {
+      // A part that shares its boss's bar (SHARED_WORD; LA6-ashen-citadel.md l.81 "their shared health bar"):
+      // the hit goes down the boss's own path against the boss's bar. The bonus is the struck body's alone
+      // (l.81 "drops the struck warden into a 1.5 s open stagger"): the part's own word, not `fight.open`,
+      // which is the first body's. The event is said with the struck body's id, the role reads the hit off
+      // the struck body, and the death is the boss's, once, through `die`.
+      const body = enemyById(state, fight.enemyId);
+      if (!body || body.gone || body.hp <= 0) return { dealt: 0, killed: false };
+      const role = roleFor(state, ctx, fight);
+      const kit = kitFor(state, ctx);
+      const own = bossOwn(fight);
+      const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
+      const dealt = Math.min(body.hp, hit.amount * (1 + (enemy.ai[OPEN_WORD] === true ? openBonus : 0)));
+      body.hp -= dealt;
+      shareBar(state, fight, body);
+      emitHit(ctx, enemy, hit, dealt);
+      if (role && body.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
+      if (body.hp > 0) return { dealt, killed: false };
+      body.hp = 0;
+      shareBar(state, fight, body);
+      die(state, ctx, fight, body, hit);
+      return { dealt, killed: true };
+    }
     if (fight && fight.stage === 'fight' && isPart(fight, enemy)) {
       // A part of the boss (role.ts, "A boss's part"; the mapper's B15): the hit lowers its health and never
       // removes it, with no opening bonus (the bonus is the open boss's, l.142); its role reads what it lost.
@@ -3353,8 +3442,12 @@ const unsaid: BossModule = {
     if (role && enemy.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
     // The kill effects of a boss (boss_kill_proc_every_share, BALANCE-weapons.md l.112) are counted by the
     // weapons, from the health they take off it (the contract's revision 1, line 13): no count is kept here.
-    if (enemy.hp > 0) return { dealt, killed: false };
+    if (enemy.hp > 0) {
+      shareBar(state, fight, enemy);
+      return { dealt, killed: false };
+    }
     enemy.hp = 0;
+    shareBar(state, fight, enemy);
     die(state, ctx, fight, enemy, hit);
     return { dealt, killed: true };
   },

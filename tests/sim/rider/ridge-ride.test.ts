@@ -23,13 +23,17 @@
 // he stands until a ridge tells (an overlay he answers as the bed's rider does), in its tell he rides to a
 // place beside it, and from the raise at its middle. The door is laid in no state: it is the `laid` of the
 // asking alone. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, hashState, levelId, shapeBox, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, Hazard, InputBody, LaidShape, State, Vec, WayOut } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { RIDGE, RIDGE_CARRIERS, ridgeMeasures } from '../../../src/sim/enemies/ridges';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
+import { RIDE_LIMIT_MS } from './ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = data.number('rider_body_radius_L');

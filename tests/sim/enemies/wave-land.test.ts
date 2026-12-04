@@ -6,9 +6,11 @@
 import { describe, expect, it } from 'vitest';
 import { landMult, levels, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { levelId, makeFixture } from '../../../src/sim/contract/index';
+import { levelId, makeFixture, waveDamageMult } from '../../../src/sim/contract/index';
 import type { DamageClass } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId, hostOf } from '../../../src/sim/enemies/index';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { hazardsOf, makeBed } from './driver';
 
 const { data } = makeFixture();
@@ -57,6 +59,25 @@ describe('the land\'s factor on the damage of the wave\'s enemies (BALANCE.md l.
     expect(raws.size).toBeGreaterThan(0);
     for (const h of raws.values()) {
       expect(h.raw).toBeCloseTo(settingNumber(h.cls.toLowerCase() as SettingName) * steps(level.land, level.level) * landMult('wave_dmg_land_mult', level.land));
+    }
+  });
+
+  it('O737, the ONE place (the lead\'s rulings of Dec 3, 2026, 5:05 PM and 5:27 PM MT): the module calls the contract\'s waveDamageMult, and no file of its own names the two rows or keeps a factor of its own', () => {
+    const dir = join(import.meta.dirname, '..', '..', '..', 'src', 'sim', 'enemies');
+    const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));
+    const index = readFileSync(join(dir, 'index.ts'), 'utf8');
+    expect(index.includes(`${waveDamageMult.name}(state, ctx)`)).toBe(true);
+    for (const f of files) {
+      const code = readFileSync(join(dir, f), 'utf8');
+      expect(code.includes('wave_dmg_land_mult'), f).toBe(false);
+      expect(code.includes('waveLandFactor'), f).toBe(false);
+    }
+    // And it is the same number as the two rows give, on every level.
+    for (const level of all) {
+      const bed = makeBed();
+      bed.state.meta.level = { land: level.land, level: level.level };
+      const lord = level.fights.some((f) => f.row.lord === true);
+      expect(waveDamageMult(bed.state, bed.ctx), level.id).toBe(landMult(lord ? 'lord_wave_dmg_land_mult' : 'wave_dmg_land_mult', level.land));
     }
   });
 });
