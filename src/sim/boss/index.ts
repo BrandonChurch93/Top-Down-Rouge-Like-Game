@@ -117,6 +117,12 @@ export type BossOwn = {
   round: number;
   roundOf: number;
   roundTurned: boolean;
+  /**
+   * True while it gives ground (giveGround): from a rest laid in an attack's place (restInstead) to the tick
+   * the loop's next place begins. The key is in the bag only then: a fight with no such rest carries the bag
+   * it carried before.
+   */
+  gives?: true;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
   /**
@@ -923,6 +929,8 @@ const BODY_AS_SOLID = -1;
  * word): no solid of the state has it, and neither its id nor its class is read by the check.
  */
 const RAISED_AS_SOLID = -2;
+/** The id the knight's body stands under in the list a boss that gives ground is slid by (giveGround): no prop's. */
+const KNIGHT_AS_SOLID = -3;
 const NONE_RAISED: readonly SolidShape[] = Object.freeze([]);
 
 /**
@@ -1354,9 +1362,59 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
  * ("the land's rest stands in the place, and then the opening"), which sends a giant the same way where the
  * When of its added attack does not hold and its inherited move cannot start either (beginStep).
  */
-function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
-  bossOwn(fight).attack = '';
+function restInstead(state: State, ctx: Ctx, fight: BossFight, gives = true): void {
+  const own = bossOwn(fight);
+  own.attack = '';
+  if (gives) own.gives = true;
   restBegins(state, ctx, fight);
+}
+
+/**
+ * IT GIVES GROUND (the manager's BUILD-55, point 3, Dec 4, 2026, 9:44 AM MT, ruled in Brandon's place: "ON NO
+ * FIELD IS THERE A PLACE WHERE A KNIGHT WHO STANDS STILL IS NEVER ATTACKED." "It is the boss's place: a boss
+ * whose own body, with a wall or a corner, leaves its attacks no way out does not stand there for a whole
+ * loop. How is its builder's (it gives ground at its own gait until a way opens, it turns the Quake's gap as
+ * the card already has it), with no step in one frame, no knight moved and no attack that is not on its
+ * card."). ENEMIES-bosses.md l.144 stays whole: every tell is checked as before, and the rest of l.145 stands
+ * in the place of the attack that failed. What moves is where the boss goes in that rest.
+ * MEASURED before it (tests/sim/boss/still-knight.test.ts, the Walled Courtyard of LA1.3): an Ogre born on a
+ * wall's line walked down the wall to a knight tucked in the corner and stood against him. Its Charge had no
+ * run (it leaned on the wall he leaned on, its aim a hair into it), and its Smash and its Quake had no way out
+ * (its body shut the corner: he could not pass between it and the other wall). In its rests it walked at him,
+ * so it stood there for every loop and told nothing.
+ * PICK (ENEMIES-bosses.md l.145 names the rest and not where the boss goes in it; the manager's "How is its
+ * builder's"; the lead's order of 9:56 AM MT, the pick said in my mail of 10:04 AM MT):
+ * from a rest laid in an attack's place to the tick the loop's next place begins (that rest and the loop's own
+ * rest after it, or that rest alone before the opening), the boss walks toward the ring's middle instead of at
+ * the rider: at the pace of its rest (paceOf: Walk, a giant never faster than its gait), a stride a tick, slid
+ * by the solids as its walk is, and round the knight's body as round a solid, so it never walks into him. At
+ * the middle it stands. The next place is tried as written. Toward the middle and not straight back from him,
+ * because a boss that backs along the wall he leans on still leans on it, and its Charge has no run there.
+ * A boss that already lies over him (addendum 008) takes no step that brings it nearer him. To undo: drop
+ * `gives` in restInstead.
+ * NOT GIVEN: a rest for a Charge that a prop at the Ogre's own body leaves no run of (runLane's PICK): there
+ * it walks on round the prop, as built. A map's wall has no way round: there it gives ground.
+ */
+function giveGround(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
+  const ring = fight.ring!;
+  const from = { x: boss.pos.x, y: boss.pos.y };
+  const far = dist(ring, from);
+  if (far <= EDGE) return;
+  const stride = Math.min(far, (paceOf(kit, own) * boss.slowMult) / ctx.data.stepHz);
+  const rider = state.rider.pos;
+  const body = ctx.data.number('rider_body_radius_L');
+  const was = dist(rider, from);
+  const over = was < boss.radius + body - EDGE;
+  const props = solidsFor(state, boss);
+  const solids: readonly Solid[] = over ? props : [...props, { id: KNIGHT_AS_SOLID, class: 'small', shape: solidCircle(rider.x, rider.y, body) }];
+  const to = moveRound(solids, from.x, from.y, boss.radius, ((ring.x - from.x) / far) * stride, ((ring.y - from.y) / far) * stride);
+  // Over him, it takes no step toward him; held in the corner of two solids, it stands where it stood.
+  if ((over && dist(rider, to) < was) || !placeFree(solids, to.x, to.y, boss.radius, -EDGE)) return;
+  boss.pos.x = to.x;
+  boss.pos.y = to.y;
+  holdInRing(fight, boss);
 }
 
 /**
@@ -1934,7 +1992,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
     }
     case 'charge': {
       const lane = runLane(state, ctx, fight, boss);
-      if (lane === null) return restInstead(state, ctx, fight);
+      if (lane === null) return restInstead(state, ctx, fight, leansOnWall(state, ctx, fight, boss));
       strikeS = own.lane / kit.breaker.charge.paceLs;
       // The way-out check on the plain attack itself (l.145): no place clear of the lane in reach, and the Ogre rests.
       if (!wayOut(state, ctx, fight, kit, rider, tellS, laneMark(lane))) return restInstead(state, ctx, fight);
@@ -1946,7 +2004,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       // The first run of a Twin Charge (card B4, l.292 "Charge lane as B1").
       own.run = 0;
       const lane = runLane(state, ctx, fight, boss);
-      if (lane === null) return restInstead(state, ctx, fight);
+      if (lane === null) return restInstead(state, ctx, fight, leansOnWall(state, ctx, fight, boss));
       strikeS = own.lane / kit.breaker.charge.paceLs;
       // The way-out check (LR29): no place clear of the first lane in reach, and the Ogre plays its plain
       // attack, which is checked in its turn.
@@ -2042,6 +2100,29 @@ function solidsFor(state: State, boss: Enemy): readonly Solid[] {
   return all.filter((s) => !(s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false)));
 }
 
+/** The first solid a run along the locked aim meets, by the Ogre's body (runLane); null where it meets none in the Charge's length. */
+function runMeets(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): SolidHit | null {
+  const own = bossOwn(fight);
+  const c = kitFor(state, ctx).breaker.charge;
+  const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
+  // A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
+  // PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
+  // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
+  // which lies on. To undo: the filter.
+  const low = signOf(state)?.seams.low?.(fight) ?? [];
+  const solids = low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+  return firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+}
+
+/**
+ * True where the solid that leaves a Charge no run (runLane's null) is a map's wall: a wall has no way round,
+ * so the Ogre gives ground in the rest that takes the Charge's place (giveGround). At a prop it walks on
+ * round it, as built.
+ */
+function leansOnWall(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
+  return runMeets(state, ctx, fight, boss)?.solid.class === 'wall';
+}
+
 /**
  * The lane of a run along the locked aim, from the body's front (cards B1 and B4): as long as the Charge's
  * length or to the ring wall if that is nearer. It writes the lane's length and whether it ends in a wall to
@@ -2057,14 +2138,7 @@ function runLane(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): Lane | 
   // PICK (the same line names no measure): the run ends where the Ogre's body, by its own radius as every
   // ground body's, meets the solid; the ring wall's end stays measured from its front, as built. The
   // radius is less the arithmetic's own width, so that a body that leans on a solid may charge away.
-  const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
-  // A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
-  // PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
-  // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
-  // which lies on. To undo: the filter.
-  const low = signOf(state)?.seams.low?.(fight) ?? [];
-  const solids = low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
-  const met = firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+  const met = runMeets(state, ctx, fight, boss);
   const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
   // A solid the land's signature names soft ends the run with no Wall Stun (breaker.ts, BreakerSeams.soft).
   const soft = met !== null && met.solid.class === 'barrier' && met.t * c.lengthL < wall && (signOf(state)?.seams.soft?.(fight) ?? []).includes(met.solid.id);
@@ -2115,6 +2189,8 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   own.step = step;
+  // The loop's next place begins: it gives ground no longer (giveGround).
+  delete own.gives;
   if (own.kind === 'giant') {
     const move = step === LAST_STEP ? addedOf(own) : inheritedOf(own);
     // The Warcry Rally is played at any range (card G1, l.627).
@@ -2788,7 +2864,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       break;
     case 'rest':
       if (own.kind === 'breaker' && earns(state, ctx, fight, boss)) break;
-      walk(state, ctx, fight, boss);
+      if (own.gives) giveGround(state, ctx, fight, boss);
+      else walk(state, ctx, fight, boss);
       break;
     case 'recovery':
       if (own.kind === 'breaker') recovers(state, ctx, fight, boss);

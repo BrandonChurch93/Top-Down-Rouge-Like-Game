@@ -360,7 +360,10 @@ describe("a rest in an attack's place, the knight pinned against the ring wall b
       ['opening', 'charge', loop + 1, open],
     ]);
     expect(f.state.hazards.length).toBe(marks);
-    // The Ogre walked at him through its rests and never into the block.
+    // The Ogre gave ground through its rests (index.ts, giveGround; the manager's BUILD-55, point 3): set on
+    // the ring's middle, it stands there, and walks at him in none of them. Never in the block. He is pinned
+    // by the block and the ring's wall and not by its body, so no way opens: the rests go on (l.145).
+    expect(away(bossBody(f).pos, ring)).toBeLessThanOrEqual(NEAR);
     expect(clearOf(f, bossBody(f).pos, bossBody(f).radius)).toBeGreaterThan(-NEAR);
   });
 
