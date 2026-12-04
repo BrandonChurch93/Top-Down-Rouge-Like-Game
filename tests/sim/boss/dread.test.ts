@@ -1,0 +1,43 @@
+// The stronger form is said where the fight is made (game-plan/ENEMIES-bosses.md l.202 "From level 5 of a land
+// on, a boss may come back in its stronger form", l.96 "A stronger form shows its name with the word Dread in
+// front"; game-plan/sound/cues.tsv, B006 "the warning of a Dread boss"): the event bossWarning carries
+// `dread: true` for a fight whose row of the level says strongerForm, and no such key for a plain one
+// (src/sim/contract/events.ts: "`dread` is true for a warning with the Dread look ... Absent = not told").
+// Every fight of this module in every level of the data is warned: the giants' and the six roles', the plain
+// and the stronger. A lord's entrance is the lords' own (src/sim/boss/lords/).
+import { describe, expect, it } from 'vitest';
+import { levels } from '../../../src/data/index';
+import type { LevelId } from '../../../src/sim/contract/index';
+import { bossFixture, events, warn } from './helpers';
+
+interface Row { level: LevelId; fight: number; card: string; strong: boolean }
+
+const ROWS: Row[] = (() => {
+  const out: Row[] = [];
+  for (const land of levels) for (const lv of land.levels) lv.fights.forEach((x, fight) => {
+    if (x.lord === true) return;
+    out.push({ level: `LA${land.number}.${lv.level}`, fight, card: x.card, strong: x.strongerForm === true });
+  });
+  return out;
+})();
+
+describe('a stronger form is said at the warning (ENEMIES-bosses.md l.96, l.202; cues.tsv B006)', () => {
+  it('the data holds plain fights and stronger ones', () => {
+    expect(ROWS.filter((r) => r.strong).length).toBeGreaterThan(0);
+    expect(ROWS.filter((r) => !r.strong).length).toBeGreaterThan(0);
+  });
+
+  it('bossWarning carries dread: true for every stronger form and no such key for a plain one, once a fight', () => {
+    const wrong: string[] = [];
+    for (const row of ROWS) {
+      const f = bossFixture({ level: row.level });
+      warn(f, row.fight);
+      const said = events(f, 'bossWarning');
+      if (said.length !== 1) { wrong.push(`${row.level} fight ${row.fight} (${row.card}): ${said.length} warnings`); continue; }
+      const e = said[0]!;
+      if (e.type !== 'bossWarning') continue;
+      if (row.strong ? e.dread !== true : 'dread' in e) wrong.push(`${row.level} fight ${row.fight} (${row.card}), ${row.strong ? 'stronger' : 'plain'}: dread ${'dread' in e ? String(e.dread) : 'absent'}`);
+    }
+    expect(wrong.length, wrong.slice(0, 5).join('; ')).toBe(0);
+  });
+});
