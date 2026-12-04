@@ -17,6 +17,12 @@ import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt } from '../../../../src/world/bodies/big/index';
 import { bigLineColour, eliteClipTable, eliteShadowShare } from '../../../../src/world/bodies/big/plan';
 
+/**
+ * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
+ * a time of its own, at least a minute, and none stands on the runner's own). A time of the test runner, no number of
+ * the game.
+ */
+const FILE_MS = 60_000;
 const body = captainBody();
 const P = CAPTAIN_PART;
 const C = body.clips;
@@ -298,5 +304,5 @@ describe('the Captain\'s painter', () => {
     const n = C.arrival.starts.length;
     const never = new Set(C.arrival.starts.slice(0, n - 2).map((_, k) => `rim-arrival-${k + 1}`));
     for (const f of part.frames) expect(asked.has(`${P}/${f.name}`), f.name).toBe(!never.has(f.name));
-  });
+  }, FILE_MS);
 });

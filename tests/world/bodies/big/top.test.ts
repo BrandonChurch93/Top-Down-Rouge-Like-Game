@@ -138,7 +138,7 @@ for (const b of BIG) {
       const grow = (kept.topL + px) / (f.ay * f.hL);
       const raised = frames.map((e, k): [string, PackFrame] => (k === 0 ? [name, { ...f, hL: f.hL * grow }] : e));
       expect(over(raised, kept.topL, kept.sideL)).toEqual([name]);
-    });
+    }, FILES_MS);
 
     it('is the frames\' reach with the code\'s stretch and lean, and no pose of the painter draws above it', () => {
       const m = codeMotionOfBig();
@@ -164,7 +164,7 @@ for (const b of BIG) {
       expect(laid.filter((l) => l.top > high.top * (1 - DIGIT)).map((l) => l.frame)).toContain(high.frame);
       // not loose by more than the stretch and the lean it allows for
       expect(high.top).toBeGreaterThan(kept.topL * (1 - m.squashShare));
-    });
+    }, FILES_MS);
 
     it('answers by look and form, read at the asking, and grows with a body the rules made larger', () => {
       const line = TOPS.find((t) => t.look === kept.look && t.form === kept.form)!;
@@ -181,7 +181,7 @@ for (const b of BIG) {
       const high = Math.max(...laid.map((l) => l.top));
       expect(high).toBeLessThanOrEqual(twice);
       expect(high).toBeGreaterThan(partTopL(b.part));
-    });
+    }, FILES_MS);
   });
 }
 

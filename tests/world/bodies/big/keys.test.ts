@@ -41,6 +41,12 @@ interface Spec { reference: { key: string; heightPx: number }; sheets: Record<st
  */
 const SHEETS_MS = 120_000;
 
+/**
+ * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
+ * a time of its own, at least a minute, and none stands on the runner's own). A time of the test runner, no number of
+ * the game.
+ */
+const FILE_MS = 60_000;
 for (const B of BODIES) {
   const PART = `assets-src/${B.part}`;
   const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
@@ -59,7 +65,7 @@ for (const B of BODIES) {
         for (const p of B.over) expect(names, k).toContain(`${p}${k}`);
       }
       expect(names).toHaveLength(keys.length * (1 + B.over.length));
-    });
+    }, FILE_MS);
 
     it('cuts every key from a sheet of the tool that stands untouched beside it', () => {
       const seen = new Map<string, string>();
@@ -128,8 +134,8 @@ for (const B of BODIES) {
 describe('what the big painters read of the parts and of the plan\'s prose', () => {
   it('keys.json is what keys.mjs reads of assets-src/ today', () => {
     expect(JSON.parse(JSON.stringify(readKeys()))).toEqual(JSON.parse(JSON.stringify(keptKeys)));
-  });
+  }, FILE_MS);
   it('plan-lines.json is what plan-lines.mjs reads of the plan today', () => {
     expect(JSON.parse(JSON.stringify(readLines()))).toEqual(JSON.parse(JSON.stringify(keptLines)));
-  });
+  }, FILE_MS);
 });
