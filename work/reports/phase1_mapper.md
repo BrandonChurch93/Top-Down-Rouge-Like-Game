@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 93, PUSHED, not handed in: Q2's hand-in read whole; the lead's mails 32 to 43 to the manager read by their revs (Dec 4, 2026, 2:03 PM MT)
+
+- `agent/phase2-map` 6589f4cd502e53510c923cc1f51398d3eb33c5ec (OWED rev 93, written 1:59 PM MT, one commit over rev 92 ba9d9aec02bad6a9222c56723cfb7f4d5331cbc9). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:03 PM MT). No fetch since rev 84's.
+- COUNTS (MEASURED by the script that writes the file): 815 open rows of 1,233 ids; 0 new; 0 closed; 5 rows of rev 92 changed; 1 row under another wait than in rev 92.
+- BY WAIT (MEASURED, the same script): the lead 333, nothing 222, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- MOVED: O1139 (nothing to the lead: Q2's one hand-in on the trial's head, `agent/world-floors` merge ed3d25fb and one commit: GATES 2, the Bridge's rail, the gate's painter, the deck B; its whole run is promised in a block and a mail I do not hold).
+- SET RIGHT: O1225. Rev 91 said of the 14 lines of Q2's section it had read that none names a ring's gates; the section's list of what is not done does, and Q2 holds that order after its hand-in.
+- MEASURED by a script of mine: the lead's mails 32 to 43 to the manager (main 204ce03a) name 113 short shas; 106 stand in a row of the file; the other seven are no rev that waits (four old hand-ins of mine, an addendum's commit, one commit in main since T38, one of Dec 3). The script counts shas alone: the mails 32 to 42 are not read line by line.
+- SEEN, not read: a branch `trial/t40` on origin at fe8a4e1b (MEASURED by `git ls-remote`, 1:57 PM MT); not fetched.
+- NOT DONE: the lead's ledger on main; mails 32 to 42 line by line; the older sections of L1's, D's and Q3's of the fetch of 12:42 PM; a fetch after the hand-ins' hour; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 92, PUSHED, not handed in: the lead's mails 44 to 45 to the manager read from main; K1's lines on what a ride holds and never draws (Dec 4, 2026, 1:57 PM MT)
 
 - `agent/phase2-map` ba9d9aec02bad6a9222c56723cfb7f4d5331cbc9 (OWED rev 92, written 1:53 PM MT, one commit over rev 91 fd1f3534f02f2bb28c7ac5bf190eb53b4975d58f). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:57 PM MT). No fetch since rev 84's.
