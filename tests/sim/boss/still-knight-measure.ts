@@ -32,10 +32,11 @@ export const WALK_STRIDE = (DATA.number('speed_walk') * DATA.number('knight_ride
 /** The grain the lattice of the knight's places is laid by (the manager's "a lattice of 1 L"). */
 export const GRAIN_L = 1;
 /**
- * The whole lattice of every other land is asked for by STILL_KNIGHT=all, run alone on a hand-in and named
+ * The whole lattice of every land is asked for by STILL_KNIGHT=all, run alone on a hand-in and named
  * there with its counts (the lead's order of Dec 4, 2026, 1:01 PM MT: the two scans of the other lands
- * together under 120 s in a whole run, "the full lattice behind a flag"). Without it those two files ride
- * a thinner lattice, laid by the grains below.
+ * together under 120 s in a whole run, "the full lattice behind a flag"; his word of 2:36 PM MT: land 1's
+ * whole lattice behind the same flag). Without it the three files ride a thinner lattice, laid by the
+ * grains below and by the rule each file's head writes.
  */
 export const ALL = process.env['STILL_KNIGHT'] === 'all';
 /** The grain of the thinner lattice of an open field, in L: the test's own, no number of the game. */

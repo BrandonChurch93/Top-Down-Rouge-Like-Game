@@ -1,7 +1,7 @@
 /**
  * THE KNIGHT WHO STANDS STILL, THE BREAKERS OF EVERY OTHER LAND ON THEIR WALLED FIELDS (the manager's
  * BUILD-55, point 3; the lead's order of Dec 4, 2026, 11:35 AM MT: the scan of all lands is a keeper and not
- * a scratch). Land 1 is held on its whole lattice in still-knight.test.ts, whose head says the measure and
+ * a scratch). Land 1 is held by the same rule in still-knight.test.ts, whose head says the measure and
  * what is held; this file holds the same for every Breaker's fight on a walled field of every other land,
  * on THE WALLS' BAND of the lattice: the knight's places whose body's edge is within a grain of a map's
  * wall (the manager's "over the Walled Courtyard's corners and walls and the Bridge's rails"), in every

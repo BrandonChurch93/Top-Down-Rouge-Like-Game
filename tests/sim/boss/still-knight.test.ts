@@ -53,7 +53,7 @@ import type { InputBody } from '../../../src/sim/index';
 import { BED_SEEDS, data, start } from '../integration/bed';
 import { at, bossBody, bossFixture, enter, own, rideTo, tick, tickWithHits, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
-import { BODY, DIGITS, EPS_L, HALF, LAND, LOOPS, NEAR_L, RING, STRIDES, WALK_STRIDE, away, fieldFixture, fields, insideWalls, lattice, measure, say, sight, still } from './still-knight-measure';
+import { ALL, BODY, DIGITS, EPS_L, GRAIN_L, HALF, LAND, LOOPS, NEAR_L, RING, STRIDES, THIN_OPEN_L, THIN_WALL_L, WALK_STRIDE, away, fieldFixture, fields, insideWalls, lattice, measure, say, sight, still } from './still-knight-measure';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -62,6 +62,25 @@ import { BODY, DIGITS, EPS_L, HALF, LAND, LOOPS, NEAR_L, RING, STRIDES, WALK_STR
  */
 const LATTICE_TEST_MS = 240_000;
 vi.setConfig({ testTimeout: LATTICE_TEST_MS });
+
+/**
+ * WHICH PLACES A WHOLE RUN RIDES, BY RULE (the lead's word of Dec 4, 2026, 2:36 PM MT: land 1's whole
+ * lattice behind the same flag as the other lands' and thin in a whole run, the thin sample "chosen by a
+ * rule written in the file", no list picked by hand). The rule is the other lands' own
+ * (still-knight-lands.test.ts, still-knight-giants.test.ts), with no place and no fight named:
+ *  - every fight of land 1 that the whole lattice rides is ridden, none left out;
+ *  - a walled field: the walls' band, the knight's places whose body's edge is within a grain (GRAIN_L) of
+ *    a map's wall, at every THIN_WALL_L along a wall's own row and at its corners;
+ *  - a giant's own field (no map's wall): the whole field at every THIN_OPEN_L.
+ * With STILL_KNIGHT=all each rides its whole lattice of GRAIN_L, run alone before a hand-in that moves a
+ * file of src/sim/boss or a role and named there with its counts. What the whole lattice found is held by
+ * its own named test whatever the lattice: the corner, the gate, the wedge and the rest's ways below.
+ */
+const BAND_L = GRAIN_L;
+const GRAIN_WALLED = ALL ? GRAIN_L : THIN_WALL_L;
+const GRAIN_OPEN = ALL ? GRAIN_L : THIN_OPEN_L;
+const WHERE_WALLED = ALL ? 'the lattice' : `the walls' band of ${BAND_L} L`;
+const WHERE_OPEN = ALL ? 'the lattice' : `the lattice of ${THIN_OPEN_L} L`;
 
 describe('BUILD-55, point 3: on no field is there a place where a knight who stands still is never attacked', () => {
   const walled = fields('Breaker').filter((w) => w.bounds !== null);
@@ -83,9 +102,9 @@ describe('BUILD-55, point 3: on no field is there a place where a knight who sta
   });
 
   for (const w of walled) {
-    it(`${w.what} of ${w.level} (${w.shape}): from every place of the lattice an attack is told in every loop, each tell with its way out`, () => {
-      const t = measure(w, lattice(w.bounds));
-      console.log(say(w, t));
+    it(`${w.what} of ${w.level} (${w.shape}): from every place of ${WHERE_WALLED} an attack is told in every loop, each tell with its way out`, () => {
+      const t = measure(w, lattice(w.bounds, ALL ? Infinity : BAND_L, GRAIN_WALLED));
+      console.log(`${say(w, t, GRAIN_WALLED)}; ${WHERE_WALLED}`);
       expect(t.places).toBeGreaterThan(0);
       expect(t.faults, `no tell without its counted way out (${t.worst})`).toBe(0);
       expect(t.bare, `no loop without an attack told (${t.worst})`).toBe(0);
@@ -102,9 +121,9 @@ describe('BUILD-55, point 3 d: a giant of land 1 on its own field, the knight st
   });
 
   for (const w of giants) {
-    it(`${w.what} of ${w.level} fight ${w.fight} (${w.shape}): from every place of the lattice an attack is told in every loop, each tell with its way out`, () => {
-      const t = measure(w, lattice(w.bounds));
-      console.log(say(w, t));
+    it(`${w.what} of ${w.level} fight ${w.fight} (${w.shape}): from every place of ${WHERE_OPEN} an attack is told in every loop, each tell with its way out`, () => {
+      const t = measure(w, lattice(w.bounds, Infinity, GRAIN_OPEN));
+      console.log(`${say(w, t, GRAIN_OPEN)}; ${WHERE_OPEN}`);
       expect(t.places).toBeGreaterThan(0);
       expect(t.faults, `no tell without its counted way out (${t.worst})`).toBe(0);
       expect(t.bare, `no loop without an attack told (${t.worst})`).toBe(0);
