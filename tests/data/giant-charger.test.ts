@@ -15,6 +15,10 @@ const prov = viewsProvenance as unknown as {
 const numbersOf = (text: string) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 const COUNT_WORDS = /the count word "([A-Za-z]+)"/;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the giants\' names for the boss loops', () => {
   const kit = views.kitNumbers, inherited = views.inheritedAttacks;
   // the cards of the giants: the plan's own word opens who bears the card
@@ -38,7 +42,7 @@ describe('the giants\' names for the boss loops', () => {
     expect(n).toBeGreaterThan(2);
     const names = chargerCodes.flatMap((code) => Object.keys(kit.cards[code]!.numbers));
     for (const key of ['Tell.count', 'When.from_L', 'Strike.ring_s']) expect(names).toContain(key);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('holds the Giant Ram in a view of its own, under the keys the regular Ram bears, and leaves the behaviours\' list as it was', () => {
     expect(inherited.order.length).toBeGreaterThan(0);
@@ -60,11 +64,11 @@ describe('the giants\' names for the boss loops', () => {
     const ramKeys = Object.keys(behaviourAttack(ram).numbers) as BehaviourAttackMeasure[];
     for (const key of Object.keys(inheritedAttack(giantRam).numbers)) expect(ramKeys, key).toContain(key);
     expect(inheritedAttack(giantRam).strikeClass).toBe(behaviourAttack(ram).strikeClass);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws on a key the card does not hold', () => {
     const card = inherited.order[0]!;
     expect(() => inheritedAttackNumber(card, 'no_such_key' as InheritedAttackMeasure)).toThrow(/names no no_such_key/);
     expect(() => inheritedAttackNumber('no such card' as InheritedAttackCard, inherited.names[0]!)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 });
