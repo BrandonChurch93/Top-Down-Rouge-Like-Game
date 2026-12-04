@@ -42,7 +42,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
-  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands,
+  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readHeld, readJudged, readLands, screenViews,
   readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
@@ -82,6 +82,9 @@ export const PHASE2 = {
   levels: 'src/data/levels.json',
   settings: 'src/data/settings.json',
   film: 'film',
+  // The proof of a view of a screen (the lead's mail of Dec 4, 2026, 3:33 PM MT, (1); the capture's tools/views.mjs):
+  // `node tools/views.mjs <unit> --only <view>` on the built page, its record out/work/views/<unit>/views.json.
+  views: { tool: 'tools/views.mjs', out: 'out/work/views', record: 'views.json' },
   marks: { script: 'marks', command: 'npm run marks', record: 'out/work/marks/marks.json' },
   // The danger marks against their floors: the plan's contrast screen on the stills of the marks' painter's list (R37).
   markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
@@ -134,6 +137,16 @@ export function levelsCommand(m) {
  */
 export function heldCommand(m) {
   return rideCommand(PHASE2.held, PHASE2.held.words, m);
+}
+
+/**
+ * The words that open one view of a screen on the built page, and the record they write (the capture's
+ * tools/views.mjs; the lead's mail of Dec 4, 2026, 3:33 PM MT, (1)).
+ * @param {string} unit @param {string} view
+ */
+export function viewCommand(unit, view) {
+  const V = PHASE2.views;
+  return { argv: ['node', V.tool, unit, '--only', view], shown: `node ${V.tool} ${unit} --only ${view}`, record: `${V.out}/${unit}/${V.record}` };
 }
 
 /** The words of a ride of the riders' file `R.own`: by the script where the script is that file, else the file by node. */
@@ -1174,7 +1187,19 @@ if (two) {
   {
     const replays = committedReplays().map((file) => { const r = readRecord(file); return { file, seed: r?.seed, level: r?.start?.level }; });
     const windows = Object.keys(cfg.windows).filter((k) => cfg.windows[k] !== null && typeof cfg.windows[k] === 'object');
-    const read = readJudged({ progress: readFileSync(at(cfg.paths.progress), 'utf8'), units: cfg.units, film: P.film, windows, levels: data.levels, replays, passes: p2.passes });
+    // The views of a screen that are set are opened here, each by the capture's own line; a view of a ride needs no browser.
+    const screens = {};
+    if (exists(P.views.tool)) {
+      for (const sv of screenViews({ units: cfg.units, film: P.film, windows })) {
+        const c = viewCommand(sv.unit, sv.view);
+        rmSync(at(c.record), { force: true });
+        const r = runWords(c.shown, c.argv);
+        screens[`${sv.unit}.${sv.view}`] = { command: { shown: c.shown, code: r.code }, path: c.record, record: readRecord(c.record) };
+      }
+    }
+    const read = readJudged({ progress: readFileSync(at(cfg.paths.progress), 'utf8'), units: cfg.units, film: P.film, windows, levels: data.levels, replays, passes: p2.passes, phase: Number(phase), head, screens });
+    log.push(`===== JUDGED, ${mt()}`, `the views not set and not due yet, a view a line:`, ...read.notDue.map((n) => `${n.name}: set in Phase ${n.phase}; waits on: ${n.waitsOn ?? 'nothing named'}`),
+      JSON.stringify(Object.fromEntries(Object.entries(screens).map(([k, v]) => [k, { command: v.command, record: v.record }])), null, 1));
     say('JUDGED', read.state, read.text);
   }
   // The pictures' marks: what each picture's own file says of its making, and what ships traced to it.

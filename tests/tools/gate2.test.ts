@@ -956,30 +956,100 @@ describe('the pictures\' marks, a line of the gate from the first pack\'s landin
 });
 
 describe('the judged list present', () => {
-  const view = { seed: 4, level: 'A.1', second: 12.5, window: 'wide' };
-  const units = { film: { views: { still1: { seed: null } } }, rider: { views: { still1: view, clip: { ...view, replay: 'replays/a.json' } } } };
-  const base = { progress: '# Progress\n\n## Judged list\n\n1. rider, still1.\n\n## Next', units, film: 'film', windows: ['wide'], levels: ['A.1'], replays: [{ file: 'replays/a.json', seed: 4, level: 'A.1' }], passes: new Map([['replays/a.json', true]]) };
+  // The lead's rule of Dec 4, 2026, 3:27 PM and 3:33 PM MT, (a) to (d). Every number and name below is the test's own.
+  const ride = { seed: 4, level: 'A.1', second: 12.5, window: 'wide' };
+  const screen = { seed: null, level: null, second: null, window: 'wide', screen: 'main_menu', moment: 'saved' };
+  const later = { seed: null, level: null, second: null, window: 'wide', waitsOn: 'the lords' };
+  const units = {
+    film: { builtInPhase: 9, views: { still1: null } },
+    rider: { builtInPhase: 2, views: { still1: ride, clip: { ...ride, replay: 'replays/a.json' } } },
+    menus: { builtInPhase: 4, views: { still1: screen, still2: later } },
+  };
+  const rows = (names: string[]) => `# Progress\n\n## Judged list\n\nWritten by the lead.\n\n| View | Set |\n|---|---|\n${names.map((n) => `| \`${n}\` | a row |`).join('\n')}\n\n## Next`;
+  const all = ['rider.still1', 'rider.clip', 'menus.still1', 'menus.still2'];
+  const proof = { command: { shown: 'node tools/views.mjs menus --only still1', code: 0 }, path: 'out/work/views/menus/views.json', record: { commit: 'h1', pass: true, views: [{ name: 'still1', screen: { id: 'main_menu', moment: 'saved' } }] } };
+  const base = {
+    progress: rows(all), units, film: 'film', windows: ['wide'], levels: ['A.1'], phase: 2, head: 'h1',
+    replays: [{ file: 'replays/a.json', seed: 4, level: 'A.1' }], passes: new Map([['replays/a.json', true]]), screens: { 'menus.still1': proof },
+  };
 
   it('reads a section of the progress file', () => {
-    expect(g.progressSection(base.progress, 'Judged list')).toBe('1. rider, still1.');
+    expect(g.progressSection(base.progress, 'Judged list')).toContain('| `rider.still1` | a row |');
     expect(g.progressSection(base.progress, 'Absent')).toBeNull();
   });
-  it('passes when the list is written and every view of every unit but the film is set, its replay passing M4', () => {
+  it('names the views of a screen that are set, for the gate to open', () => {
+    expect(g.screenViews({ units, film: 'film', windows: ['wide'] })).toEqual([{ unit: 'menus', view: 'still1', screen: 'main_menu', moment: 'saved' }]);
+    expect(gate.viewCommand('menus', 'still1')).toEqual({ argv: ['node', gate.PHASE2.views.tool, 'menus', '--only', 'still1'], shown: `node ${gate.PHASE2.views.tool} menus --only still1`, record: `${gate.PHASE2.views.out}/menus/views.json` });
+  });
+  it('passes when the list names every view, every view due is set and proved, and every view set early has its proof', () => {
     const r = g.readJudged(base);
     expect(r.state).toBe('PASS');
-    expect(r.text).toContain('2 views of the 1 unit other than the film, 2 set');
+    expect(r.text).toContain('written, 4 of the 4 views named');
+    expect(r.text).toContain('4 views of the 2 units other than the film, 3 set (2 of a ride, 1 of a screen), 3 with their proof');
+    expect(r.text).toContain('due at this gate (the units built in phase 2 or before): 2 views, 2 set, 2 proved');
+    // (d) A view of a later phase that is not set is no fault: it is printed with its phase and what it waits on.
+    expect(r.text).toContain('1 view not set and not due yet: Phase 4: 1 (menus.still2 waits on: the lords)');
+    expect(r.notDue).toEqual([{ name: 'menus.still2', phase: 4, waitsOn: 'the lords' }]);
+  });
+  it('(a) is red on a list that reads none, on a view the list does not name, on a name that is no view', () => {
+    expect(g.readJudged({ ...base, progress: '## Judged list\n\nnone\n' }).text).toContain('kit/PROGRESS.md, Judged list, reads none');
+    const less = g.readJudged({ ...base, progress: rows(all.slice(1)) });
+    expect(less.state).toBe('FAIL');
+    expect(less.text).toContain('written, 3 of the 4 views named');
+    expect(less.text).toContain('1 view the list does not name: rider.still1');
+    const over = g.readJudged({ ...base, progress: rows([...all, 'rider.still9']) });
+    expect(over.state).toBe('FAIL');
+    expect(over.text).toContain('1 name of the list that is no view of the config: rider.still9');
+    // A name in the words of a row is not a row's name: the row begins with it.
+    expect(g.readJudged({ ...base, progress: rows(all.slice(1)) + '\n' }).state).toBe('FAIL');
+    expect(g.readJudged({ ...base, progress: rows(all.slice(1)).replace('a row', 'as rider.still1') }).state).toBe('FAIL');
+  });
+  it('(b) is red on a view due at this gate that is not set, and takes a later phase\'s as not due', () => {
+    const due = { ...units, menus: { ...units.menus, builtInPhase: 2 } };
+    const r = g.readJudged({ ...base, units: due });
+    expect(r.state).toBe('FAIL');
+    expect(r.text).toContain('due at this gate (the units built in phase 2 or before): 4 views, 3 set, 3 proved');
+    expect(r.text).toContain('1 view due at this gate and not set: menus.still2 (seed, level, second)');
+    // The same views at the gate of a phase before theirs: none due.
+    const early = g.readJudged({ ...base, phase: 1 });
+    expect(early.state).toBe('PASS');
+    expect(early.text).toContain('due at this gate (the units built in phase 1 or before): 0 views, 0 set, 0 proved');
+    expect(g.readJudged({ ...base, units: { ...units, rider: { views: units.rider.views } } }).text).toContain('rider names no builtInPhase');
+  });
+  it('(c) holds a view set early all the same: a ride\'s replay committed and passing M4', () => {
+    const early = { ...units, rider: { ...units.rider, builtInPhase: 4 } };
+    expect(g.readJudged({ ...base, units: early }).state).toBe('PASS');
+    expect(g.readJudged({ ...base, units: early, replays: [] }).text).toContain('no committed replay of seed 4 and level A.1');
+    expect(g.readJudged({ ...base, units: early, passes: new Map([['replays/a.json', false]]) }).text).toContain('replays/a.json does not pass M4');
+    expect(g.readJudged({ ...base, units: early, passes: null }).state).toBe('FAIL');
+    const r = g.readJudged({ ...base, units: early, replays: [] });
+    expect(r.text).toContain('3 set (2 of a ride, 1 of a screen), 1 with their proof');
+    expect(r.text).toContain('2 views set without their proof');
+  });
+  it('(c) holds a view of a screen by the views tool on the built page: exit 0, pass, the same screen and moment', () => {
+    const with_ = (over: object) => g.readJudged({ ...base, screens: { 'menus.still1': { ...proof, ...over } } });
+    expect(g.readJudged({ ...base, screens: {} }).text).toContain('menus.still1 (not opened: no run of the views tool for it)');
+    expect(with_({ command: { shown: 'x', code: 1 } }).text).toContain('menus.still1 (x exit code 1)');
+    expect(with_({ record: null }).text).toContain('menus.still1 (no record out/work/views/menus/views.json)');
+    expect(with_({ record: { ...proof.record, pass: false } }).text).toContain('menus.still1 (the record does not say pass)');
+    expect(with_({ record: { ...proof.record, commit: 'h2' } }).text).toContain('menus.still1 (the record is of commit h2)');
+    expect(with_({ record: { ...proof.record, views: [{ name: 'still1', screen: { id: 'main_menu', moment: 'new' } }] } }).text).toContain('menus.still1 ("main_menu/new" stood, not main_menu/saved)');
+    expect(with_({ record: { ...proof.record, views: [] } }).text).toContain('menus.still1 (the record holds no view still1)');
+    expect(with_({ record: { ...proof.record, views: [{ name: 'still1', fault: 'the still is not written' }] } }).text).toContain('menus.still1 (the still is not written)');
+    expect(with_({ record: null }).state).toBe('FAIL');
+  });
+  it('is red on a view set in part, whatever its phase', () => {
+    const part = { ...units, menus: { ...units.menus, views: { still1: screen, still2: { ...ride, level: 'B.9' } } } };
+    const r = g.readJudged({ ...base, units: part });
+    expect(r.state).toBe('FAIL');
+    expect(r.text).toContain('1 view set in part: menus.still2 (level)');
+    const half = { ...units, menus: { ...units.menus, views: { still1: { ...screen, moment: undefined }, still2: later } } };
+    expect(g.readJudged({ ...base, units: half }).text).toContain('1 view set in part: menus.still1 (moment)');
   });
   it('is not built with nothing written and no view set', () => {
-    const empty = { rider: { views: { still1: { seed: null, level: null, second: null, window: 'wide' } } } };
+    const empty = { rider: { builtInPhase: 4, views: { still1: { seed: null, level: null, second: null, window: 'wide' } } } };
     expect(g.readJudged({ ...base, progress: '## Judged list\n\nnone\n', units: empty }).state).toBe('NOT BUILT');
     expect(g.readJudged({ ...base, progress: '# Progress', units: empty }).state).toBe('NOT BUILT');
-  });
-  it('fails on a part: the list not written, a view not set, a replay not committed or not passing M4', () => {
-    expect(g.readJudged({ ...base, progress: '## Judged list\n\nnone\n' }).state).toBe('FAIL');
-    expect(g.readJudged({ ...base, levels: ['B.1'] }).text).toContain('2 views not set: rider.still1 (level)');
-    expect(g.readJudged({ ...base, replays: [] }).text).toContain('no committed replay of seed 4 and level A.1');
-    expect(g.readJudged({ ...base, passes: new Map([['replays/a.json', false]]) }).text).toContain('replays/a.json does not pass M4');
-    expect(g.readJudged({ ...base, passes: null }).state).toBe('FAIL');
   });
 });
 
