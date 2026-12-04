@@ -28,8 +28,12 @@
 // "never raises a cluster where it would leave the knight no counted way out (LR29); that blast then leaves
 // none" (l.83): the role's two words (bombardier.ts, `raises` and `Burst.shut`, the roles' owner's door of
 // Dec 4, 2026). Before a ring's burst is told, the signature names the solid the burst would raise
-// (`raises`); the role asks the frame's way-out check of the marks that stand in their tell with that solid
-// counted as raised, and tells the burst `shut` where the check finds none: that blast leaves no cluster.
+// (`raises`); the role asks the frame's way-out check of the marks that stand in their tell, alone and then
+// with that solid counted as raised, and tells the burst `shut` where there is a way out of the marks alone
+// and none with the solid: that blast leaves no cluster. THE LEAD'S RULING (mail of Dec 4, 2026, 8:19 AM
+// MT, on l.80 and l.83): "A cluster is withheld only where it is the cluster that takes his way out, that
+// is where there is a counted way without the solids and none with them. Where the marks alone leave the
+// count none in the time that is left, the blast leaves its cluster, as l.80 says of every blast."
 // A cluster that does rise rises with the field's own word that the knight passes it until he is clear of
 // it (`passUntilClear`), so none holds him where it rises.
 // The fight's end and a Rise again (the roles' owner's door `ended`, bombardier.ts): the clusters that stand
@@ -151,8 +155,8 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
        * PICK (l.80 "all three Bo1 spike clusters ... at once", l.81 "all three fresh"): the three of one
        * lob, judged on the tick its last rises; a lob cut short (ENEMIES-bosses.md l.158) has fewer and
        * boxes nothing.
-       * Never (l.83 "that blast then leaves none"): told `shut` (the role's check found the knight no
-       * counted way out with this cluster raised), nothing rises and nothing is said; it is counted. The
+       * Never (l.83 "that blast then leaves none"): told `shut` (the role's check found the knight a
+       * counted way out of the marks and none with this cluster raised), nothing rises and nothing is said; it is counted. The
        * lob is counted all the same, so its clusters are never taken for another lob's; with one of the
        * three left out the lob has fewer and boxes nothing.
        */

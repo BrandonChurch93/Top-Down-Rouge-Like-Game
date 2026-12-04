@@ -41,12 +41,16 @@ const STILL = { keepFromL: null, keepToL: null, fleeL: null, stunS: null };
 
 /**
  * The Mortarman: the Bombardier's role with the Pass's signature; `plain` is the role with none, on the same ground.
- * `way`: the frame's answer to the way-out check the role asks before a ring's burst is told, with the
- * cluster named as raised (bombardier.ts, `raises`), by the ring: the roles' test frame counts no solid
- * (role-helpers.ts), so a test of the card answers that check itself, from the tick `raises` is asked to the
- * burst told. Left out: a way out is found, with every cluster. The role's other checks are the test frame's.
+ * The role asks the frame's way-out check before a ring's burst is told (bombardier.ts, `clearWith`; THE
+ * LEAD'S RULING of Dec 4, 2026, 8:19 AM MT on l.83: "A cluster is withheld only where it is the cluster that
+ * takes his way out, that is where there is a counted way without the solids and none with them"): of the
+ * marks alone, then with the cluster named as raised (`raises`). The roles' test frame counts no solid
+ * (role-helpers.ts), so a test of the card answers those checks itself, by the ring, from the tick `raises`
+ * is asked to the burst told. `way`: the answer with the cluster raised. `alone`: the answer of the marks
+ * alone. Left out: a way out is found, of the marks and with every cluster. The role's other checks are the
+ * test frame's.
  */
-function mortarman(strong = false, way: (blast: Burst) => boolean = () => true) {
+function mortarman(strong = false, way: (blast: Burst) => boolean = () => true, alone: (blast: Burst) => boolean = () => true) {
   const made = iceSpikeBoxIn();
   const seams = made.seams;
   const hold: { f: F | null } = { f: null };
@@ -55,8 +59,8 @@ function mortarman(strong = false, way: (blast: Burst) => boolean = () => true) 
     seams: {
       ...seams,
       raises(state, ctx, fight, body, blast) {
-        const answer = way(blast);
-        hold.f!.answer = () => answer;
+        const answers = { with: way(blast), alone: alone(blast) };
+        hold.f!.answer = (_marks, raised) => ((raised ?? []).length > 0 ? answers.with : answers.alone);
         return seams.raises?.(state, ctx, fight, body, blast) ?? null;
       },
       burst(state, ctx, fight, body, blast) {
@@ -531,7 +535,7 @@ describe('Never (l.83)', () => {
     expect(mine(f).boxed).toBe(true);
   });
 
-  it('through the role: before a ring\'s burst is told the frame\'s way-out check is asked with that ring\'s cluster named as raised; where it finds none that blast leaves none, and the lob\'s other blasts leave theirs', () => {
+  it('through the role: before a ring\'s burst is told the frame\'s way-out check is asked of the marks alone and then with that ring\'s cluster named as raised; a way out of the marks and none with the cluster: that blast leaves none, and the lob\'s other blasts leave theirs', () => {
     const m = mortarman(false, (blast) => !(blast.attack === 'lob' && blast.nth === 0));
     const f = m.f;
     const rings = circled(f, tight(f));
@@ -544,9 +548,16 @@ describe('Never (l.83)', () => {
     const asked = f.calls.wayOut.filter((c) => (c.raised ?? []).length > 0);
     for (const c of asked) expect(rings.map(cluster)).toContainEqual(c.raised![0]);
     for (const c of asked) expect(c.raised).toHaveLength(1);
-    // The first ring's was asked while the others were told, and the frame found none: it leaves none.
+    // The first ring's was asked while the others were told: a way out of them, and none with it raised: it leaves none.
     const first = rings[0]!;
+    const withFirst = f.calls.wayOut.findIndex((c) => (c.raised ?? []).length > 0 && c.raised![0]!.x === first.shape.x && c.raised![0]!.y === first.shape.y);
     expect(asked.filter((c) => c.raised![0]!.x === first.shape.x && c.raised![0]!.y === first.shape.y).map((c) => c.answer)).toEqual([false]);
+    // The asking just before it is of the same marks alone, from the same place, and found a way out.
+    const before = f.calls.wayOut[withFirst - 1]!;
+    expect(before.raised).toEqual([]);
+    expect(before.answer).toBe(true);
+    expect(before.marks).toEqual(f.calls.wayOut[withFirst]!.marks);
+    expect(before.rider).toEqual(f.calls.wayOut[withFirst]!.rider);
     expect(mine(f).shut).toBe(1);
     expect(barriers(f).map((b) => b.shape)).toEqual(rings.slice(1).map(cluster));
     expect(said(f, RISE)).toEqual(rings.slice(1).map((r) => r.fuse.endAt));
@@ -556,6 +567,27 @@ describe('Never (l.83)', () => {
     expect(mine(f).glint).toBe(-1);
     until(f, () => own(f).phase === 'tell', 'the next tell');
     expect(said(f, JAM)).toEqual([]);
+  });
+
+  it('through the role: where the marks alone leave the knight no counted way out, the cluster is not what takes it: every blast leaves its cluster (l.80), none is shut, and no check names a cluster; the three box him in', () => {
+    // Every asking between `raises` and the burst told is answered no: of the marks alone, and with a cluster if one were asked.
+    const m = mortarman(false, () => false, () => false);
+    const f = m.f;
+    const rings = circled(f, tight(f));
+    expect(rings).toHaveLength(count(f));
+    const last = Math.max(...rings.map((r) => r.fuse.endAt));
+    until(f, () => f.state.clock.tick >= last, 'the last shell\'s strike over');
+    const half = n(f, 'mortarman.spike_across_L') / 2;
+    expect(f.calls.wayOut.filter((c) => (c.raised ?? []).length > 0)).toEqual([]);
+    // The marks alone were asked of while a later ring was told, and the answer was no.
+    expect(f.calls.wayOut.filter((c) => !c.answer).length).toBeGreaterThan(0);
+    expect(mine(f).shut).toBe(0);
+    expect(barriers(f).map((b) => b.shape)).toEqual(rings.map((r) => ({ kind: 'circle', x: r.shape.x, y: r.shape.y, r: half })));
+    expect(said(f, RISE)).toEqual(rings.map((r) => r.fuse.endAt));
+    expect(mine(f).spikes.map((s) => s.lit)).toEqual(rings.map(() => true));
+    expect(mine(f).glint).toBe(last);
+    until(f, () => own(f).phase === 'tell', 'the next tell');
+    expect(said(f, JAM)).toHaveLength(1);
   });
 
   it('the box-in asks for no share of a blast: its answer names the seconds alone', () => {
