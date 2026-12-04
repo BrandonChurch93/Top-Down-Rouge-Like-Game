@@ -436,8 +436,8 @@ const effectsDev = {
   reviveAtLevel(on: boolean): boolean { reviveAtLevel = on; return reviveAtLevel; },
   /**
    * For a sheet alone: every ring is painted as under Reduce Motion (rings.ts, REDUCE_MOTION: the bit of
-   * WorldFlags.reduceMotion). The scene's rev 9 sets that bit on the rider's item only; the page lays it on a
-   * copy of each ring's item, as the scene is asked to. Nothing of the state changes.
+   * WorldFlags.reduceMotion). The page lays it on a copy of each ring's item, as the scene does itself while
+   * the option is on (model.ts, STILLED; sceneMotion below turns the scene's own option). Nothing of the state changes.
    */
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
@@ -449,8 +449,8 @@ const effectsDev = {
    */
   /**
    * For a sheet alone: the Smite's spark painted as under Reduce Motion (the bit of WorldFlags.reduceMotion on a
-   * copy of its item; the scene sets that bit on the rider's item only). A painter that does not read the bit
-   * lays the same picture. Nothing of the state changes.
+   * copy of its item, as the scene lays it on every spark while the option is on: model.ts, STILLED). A painter
+   * that does not read the bit lays the same picture. Nothing of the state changes.
    */
   stillRays(on: boolean): boolean { raysStill = on; if (!on) installEffects(); reRing(); return raysStill; },
   /**

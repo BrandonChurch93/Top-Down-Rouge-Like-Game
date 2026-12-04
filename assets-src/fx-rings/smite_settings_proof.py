@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import redraw_proof as R  # noqa: E402
 from redraw_proof import about, big, row  # noqa: E402
+from sheet_file import write_sheet  # noqa: E402
 
 OUT, TREE, PICK_TREE = os.path.abspath(sys.argv[1]), sys.argv[2], sys.argv[3]
 UP = 40          # a cut is centred this many pixels above the hit's place at the wide window: the body stands up from it
@@ -109,12 +110,7 @@ def main():
         y += r.height
     proof = os.path.join(HERE, 'proof')
     stem = 'Dusk Knight - The Smite rays under effect brightness 50 and 25 Reduce Motion and flashing off wide on two stored rides a dev page proof with a pick not pushed'
-    name = f'{stem} - {sheet.width}x{sheet.height}.png'
-    for old in os.listdir(proof):
-        if old.startswith(stem) and old != name:
-            os.remove(os.path.join(proof, old))
-    sheet.save(os.path.join(proof, name))
-    print(f'wrote {name}  {os.path.getsize(os.path.join(proof, name))} bytes')
+    write_sheet(sheet, proof, stem)   # JPEG of quality 92, at most 3 MB a file: parted between its rows if larger
 
 
 if __name__ == '__main__':

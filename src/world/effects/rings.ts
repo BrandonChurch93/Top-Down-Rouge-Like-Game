@@ -80,8 +80,8 @@ const fade = (t: number): number => { const left = 1 - clamp01(t); return left *
  * lead's order of Dec 3, 2026, 2:40 PM MT: "under Reduce Motion it does not grow or travel"): a light whose
  * item carries the bit is laid at its whole size from its first tick, does not turn, and its motes stand
  * where they are born; all of it fades as it does without the bit. The starbursts of a level and of a
- * revive never grew or travelled and are the same either way. Rev 9 sets the bit on the rider's item alone:
- * until a ring's item carries it too the bit is never seen here (asked of the scene's builder).
+ * revive never grew or travelled and are the same either way. The scene sets the bit on the item of every
+ * ring, spark and burst while the option is on (src/scenes/level/model.ts, STILLED; on main from T35 on).
  */
 export const REDUCE_MOTION = 4096;
 const open = (t: number, from: number): number => { const left = 1 - clamp01(t); return from + (1 - from) * (1 - left * left); };

@@ -83,9 +83,7 @@ for name, tick, (x, yy), words, root in lines:
         sheet.paste(im, (PAD + i * (CW + 10), y))
     y += CH + 24
 os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-for old in glob.glob(os.path.join(HERE, 'proof', 'Dusk Knight - BUILD-33 11 b *')):
-    os.remove(old)
-out = os.path.join(HERE, 'proof', 'Dusk Knight - BUILD-33 11 b corrected the greatest ground opacity on bare floor and the place of the wrong reading wide - %dx%d.png' % (W, H))
-sheet.save(out, optimize=True)
-print(out)
+sys.path.insert(0, os.path.join(HERE, '..', 'fx-rings'))
+from sheet_file import write_sheet  # noqa: E402
+write_sheet(sheet, os.path.join(HERE, 'proof'), 'Dusk Knight - BUILD-33 11 b corrected the greatest ground opacity on bare floor and the place of the wrong reading wide')   # JPEG of quality 92, at most 3 MB a file
 for l in scans: print(l)
