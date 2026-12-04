@@ -380,6 +380,19 @@ describe('the map wall is IN the game: the switch', () => {
     expect(sill?.line_columns_px).toBe(0);
   });
 
+  it('no dark upright joint stands on the lower wall under a pier\'s outer side: the run\'s own stones pass under the piers', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 10:30 AM MT, (b): "the joint under the piers by script in the same hand-in, if
+    // no new piece is made" (my own fault 4 on the tenth sheet). Read back by make.py from the made run (joint_facts).
+    type Joint = { columns_px: number; columns_as_the_run_px: number; of_px: number };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { joint?: Joint }; pieces: { count: number } } };
+    const joint = made.run_low.gate.joint;
+    expect(joint, 'make.json reads the joint back').toBeDefined();
+    expect(joint?.columns_px).toBe(0);
+    expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
+    // no new piece: the lower run is cut into as many pieces as GATES 1 had
+    expect(made.run_low.pieces.count).toBe(4);
+  });
+
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
     const files = (dir: string, out: string[] = []): string[] => {
       for (const n of readdirSync(dir)) {

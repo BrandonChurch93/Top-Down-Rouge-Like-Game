@@ -889,12 +889,32 @@ def second_parapet(strip, src, line_rgb, salt):
 #    now, the sill being the walk itself, since a shade that begins at once reads as that line again); a pier is a merlon of the parapet with
 #    the walk before it, as every merlon of this run is; the iron is the upper gate's own by gate_bars(), its
 #    top rail as far under the lower parapet's low course as the upper gate's is under the upper's, so no iron
-#    rises over the parapet's tops and none over the walk but where a merlon does.
+#    rises over the parapet's tops and none over the walk but where a merlon does. 'face_as_run' (the lead's
+#    mail of Dec 4, 2026, 10:30 AM MT, (b): "the joint under the piers by script in the same hand-in, if no new
+#    piece is made"): under a pier's merlon, from the parapet's low course down to the foot, the wall is the
+#    run's own stones as they pass, not the pier's own columns with the bay's dark line down their outer side
+#    (a thin dark upright joint on the face under each pier's outer side); the bay's jamb line at the iron stays.
 #  - 'in_part': False until the sheet is answered: the pictures are made and kept in the folder, and no
 #    manifest names them (`--lower` on the command line names them in part.json, for the sheet's stills alone).
 LOWER = {'in_part': True, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3,
          'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low',
-         'gate': {'sill_as_walk': True, 'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.0}}
+         'gate': {'sill_as_walk': True, 'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.0, 'face_as_run': True, 'jamb_px': 2}}
+JOINT = {'beside_px': 40, 'near_px': 3, 'share': 0.75}   # how a dark upright joint is read back (joint_facts)
+
+def joint_facts(low, g0, g1, row0):
+    """Read back from the made lower run (the take's px): on the rows from `row0` (the parapet's low course) to the
+    foot, the mean light (the greatest channel) of each column within JOINT['near_px'] of each pier's outer side,
+    as a share of the middle light of the columns beside it (JOINT['beside_px'] to each side, the near ones left
+    out); a column under JOINT['share'] is a dark upright joint."""
+    light = low[row0:, :, :3].max(axis=2).mean(axis=0)
+    n, b = JOINT['near_px'], JOINT['beside_px']
+    out = {}
+    for name, c in (('left', g0), ('right', g1 - 1)):
+        beside = np.r_[light[c - b:c - n - 1], light[c + n + 2:c + b + 1]]
+        part = light[c - n:c + n + 1] / float(np.median(beside))
+        out[name] = {'least_share_of_the_light_beside': round(float(part.min()), 3), 'columns_px': int((part < JOINT['share']).sum())}
+    return {'rows_src_px': [int(row0), int(low.shape[0])], 'columns_px': out['left']['columns_px'] + out['right']['columns_px'], **out}
+
 
 def sill_facts(low, x_l, x_r, g0, g1, rows, line_rgb):
     """Read back from the made lower run (the take's px, before the iron): over the walk's clear rows `rows` (under
@@ -1373,8 +1393,17 @@ def build():
     cast_g = worn(cast_g, top_of_b, LOWER['wear_salt'])
     g0, g1 = gate_b['piers'][0]['at_px'][0], gate_b['piers'][1]['at_px'][1]
     x_lb, x_rb = gate_b['x_l'], gate_b['x_r']
+    low_run = low.copy()
     low[:, g0:g1] = as_lower(cast_g)[:, g0:g1]
     pg = LOWER['gate']
+    # The face under the piers ('face_as_run'): the run's own stones from the parapet's low course down, where
+    # the run stands there as the bay's piece does (the same px solid), up to the bay's jamb line at the iron.
+    as_run = 0
+    if pg['face_as_run']:
+        for c0, c1 in ((g0, x_lb - pg['jamb_px']), (x_rb + pg['jamb_px'], g1)):
+            for cx in range(c0, c1):
+                if ((low_run[deep:, cx, 3] >= SOLID) == (low[deep:, cx, 3] >= SOLID)).all():
+                    low[deep:, cx] = low_run[deep:, cx]; as_run += 1
     # The sill is the walk's own flags as the walk wears them (as_top: no mossier than the walk beside it), not the
     # take's mossy ones (the lead's mail of Dec 4, 2026, 9:13 AM MT).
     sill_b = (walk_rows if pg['sill_as_walk'] else flags_rows)[:, x_lb:x_rb].copy()
@@ -1393,9 +1422,11 @@ def build():
         low[2:2 + LOWER['lip_px'], x_lb:x_rb, :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
     assert low.shape[0] == cast_g.shape[0], (low.shape, cast_g.shape)       # the sill course's rows are the same rows in both layouts
     sill_is = sill_facts(low, x_lb, x_rb, g0, g1, (2 + LOWER['lip_px'], deep - l0), line_b)
+    joint_is = joint_facts(low, g0, g1, deep)
     low, bars_b = gate_bars(low, {**gate_b, 'low_top': deep})
     bars_b['sill_rows_px'] = [0, int(deep)]
     bars_b['sill'] = sill_is
+    bars_b['joint'] = {**joint_is, 'columns_as_the_run_px': as_run, 'of_px': int((x_lb - g0) + (g1 - x_rb) - 2 * pg['jamb_px'])}
     lw = scaled(low, run_px, int(round(low.shape[0] * k)))
     hl = lw.shape[0]
     solid_b = lw[..., 3] >= SOLID
