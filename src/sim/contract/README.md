@@ -921,3 +921,10 @@ No type and no line of code moves; the sentences that the manager's letters over
 - R117 asks NO NEW WORD of the contract: the hit's `kind` is the whole of it. It does end one sentence, now rewritten: "boss.damage is never asked for such a body" holds for a gone body and for a blow; by a tick, and by a tick alone, `boss.damage` may be asked for an untargetable body of its own.
 - H13's sentence over `enemyHit`: the module that owns the struck body sends it, once for each hit that lands, by whichever door the hit came in (`enemies.damage`, or the enemies' own door for a strike of one body on another: `tests/sim/enemies/hurt-hit.test.ts`).
 - The plan lines of the letters: R97 (`promisedBirths`) names `BUILD-53.md` l.60 and l.58; R110 (`regenHeld`) `BUILD-57.md` l.16; R111 (`endDots`) `BUILD-57.md` l.35. BUILD-58 is not on this tree: nothing of it is cited.
+
+### Whether a box touches a danger mark as painted: `WorldSink.markOver` (Dec 4, 2026, 4:05 PM MT; the lead's order of 3:33 PM MT; the mapper's row O1258)
+
+- `markOver?(x0, y0, x1, y1): boolean` on `WorldSink` (`src/contracts/world.ts`, lent by the order's line): whether a box of the ground, in L, lesser corner first, touches an enemy danger mark of this picture as painted: R87's shape (the card's shape grown by `mark_paint_outset_L`), every item of the kind hazard from its tell until it is gone; not a drawn missile, not a warning. It reads only.
+- Absent: the caller cannot say and falls back; it is never read as a no. No caller breaks: the word is optional, and `inMark` stands beside it unchanged (a place, with a missile's clear radius).
+- PICK (`world.ts`, over the word; BALANCE-feel.md l.189): the answer is never false where paint lies in the box, and may be true where the grown shape is cut away (`hole`, `paintCut`).
+- Who: the bodies' builder asks it for the ice's allowance; the scene's builder builds the sink's side (its row O1257). Held by `tests/sim/contract/world-mark-over.test.ts` (3 tests; red first by tsc: 9 lines with no such word).

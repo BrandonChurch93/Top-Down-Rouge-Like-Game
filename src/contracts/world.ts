@@ -575,6 +575,25 @@ export interface WorldSink {
    * lays as outside every mark.
    */
   inMark?(x: number, y: number): boolean;
+  /**
+   * Whether a box of the ground touches an enemy danger mark of this picture AS PAINTED (the lead's order
+   * of Dec 4, 2026, 3:33 PM MT on its ruling of 3:14 PM MT; the mapper's row O1258; asked by the bodies'
+   * builder for the ice's allowance, built on the sink's side by the scene's builder). The box is given in
+   * L on the ground by its lesser corner (`x0`, `y0`) and its greater (`x1`, `y1`), as `bounds` names its
+   * edges; the caller keeps x0 <= x1 and y0 <= y1.
+   * A mark as painted is R87's shape: the card's shape grown outward by `mark_paint_outset_L` on every
+   * side (game-plan/BALANCE-feel.md l.189), of every item of the kind hazard of this picture, from its
+   * tell on until it is gone. NOT a drawn missile and NOT a warning: here it parts from `inMark`, which
+   * asks a place and counts a missile's clear radius.
+   * PICK (BALANCE-feel.md l.189, "Clipping at walls is done after growing"; the order names the grown shape
+   * and not its cuts): the answer is never false where paint of a mark lies in the box, and may be true
+   * where the grown shape is cut away (`hole`, `paintCut`): a sink may answer by the grown shape whole. To
+   * undo: say the cuts are taken off, and the sink's builder takes them off.
+   * It reads only: it lays nothing and counts nothing, and may be asked any number of times in a picture,
+   * before or after the marks are laid. Absent: the one who lays cannot say; the caller reads that as
+   * "cannot say", never as a no, and falls back to its own way.
+   */
+  markOver?(x0: number, y0: number, x1: number, y1: number): boolean;
 }
 
 /**
