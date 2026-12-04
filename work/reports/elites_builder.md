@@ -132,7 +132,8 @@ words for them, and the Spear-Vault alone is named by l.437 and l.438.
 
 - O45, O50 (the Finality on arena clear): held by item 1.
 - O451 ('copyStep'): sent by the rule's `start` for the Huntsman once the pair is in one tree (held by the
-  pair's test). 'linksSnap' stays as it was.
+  pair's test). 'linksSnap' is sent by the hand since ELITES 15 (cc0548d2, play.ts `snap`), so with the
+  pair the row names no word of the hand's that is not sent.
 - O479, O643 (the Fae Glamour copy and step): the hand's side is this rev; the rule's line is the land
   rules' 4a202bae.
 - O520 (the Chime-Staff's picture): waits on the bodies' painter by the lead's word of 3:23 AM MT.
@@ -149,7 +150,7 @@ words for them, and the Spear-Vault alone is named by l.437 and l.438.
   83c757ce").
 - A weapon's touch on the copy (the pop by a swept weapon hitbox, l.438) is the rule's and is not built
   there (STATED in glamour.test.ts's heading: "A weapon's touch on the copy is not built").
-- 'linksSnap'; Q1, Q2 (nothing built before the manager's word).
+- Q1, Q2 (nothing built before the manager's word).
 
 ## ELITES 21, the flip of Hazard.shape to HazardShape: the elites' readers fill (Dec 4, 2026, 2:40 AM MT), branch agent/elites, code rev 549b4cf9e78bf9a82aaab01165c4d239b83386ce (on main f7132890; a candidate for t39, handed in at t38's landing)
 
