@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
-"""A hit under the player's Flashing on, reduced and off, side by side on a giant and on a small body at 400
-percent of the wide window: one sheet, and the measure of how much the reduced tint darkens each (the lead's
-mail of Dec 4, 2026, 5:16 AM MT, 4).
+"""A hit under the player's Flashing on, reduced and off, side by side on a giant and on a small body, on the
+palest and the darkest floor: ONE STILL at 100 percent of the four windows and ONE SHEET at 400 percent of the
+wide window, and the measure of how far the reduced hit moves each body (the manager's BUILD-47 and the lead's
+mail of Dec 4, 2026, 6:12 AM MT: under reduced the hit is a capped pulse in on's colour, seen at the game's
+size with no pair beside it, never above half of on's).
 
-  node src/world/bodies/dev/tint-still.mjs --seed <seed>
-      each body alone on flat ground through its own painter, three moments a strip (TINT.json)
+  node src/world/bodies/dev/tint-still.mjs --seed <seed> --floors <folder of floors.json>
+      each body alone through its own painter, three moments a strip, in each window on three flat grounds
+      (and the small body on the two floors, laid by its page)                              (TINT.json)
   python3 assets-src/body-common/tint-proof.py [<folder of TINT.json>]
-      measures the strips, proves the three moments differ, writes the sheet and tint-measures.json into proof/
+      measures the strips, proves the three moments differ, writes the still, the sheet and tint-measures.json
+      into proof/
 
-THE MEASURE, on the strips at 100 percent. The figure is every pixel of the moment under `off` that parts from
-the flat ground by more than FAINT of 255; its box is the figure's bounding box. For each of `on` and `reduced`
-against `off`: the mean of every channel over the box, over the figure alone, and over the pixels the two
-moments differ in ("touched"). A mean over a box is thinned by the ground inside it: the share of the box the
-figure fills is said beside it. The script STOPS when two of the three moments are one picture.
+THE BODY ON A FLOOR. The giants' dev page lays no floor, so a body is laid over a floor here by what its own
+drawing says: drawn over black it is its own colour, and the white strip less the black one is how much of the
+ground shows through each pixel (every layer of a body is laid over, none added). The script holds that against
+a drawn picture before it believes it: the small body, laid here over the floor its own page drew it on, must
+equal the page's drawing within WITHIN of 255, or the script STOPS.
 
-No number of the game is typed here: the tint's colour and strength are read by name from src/data/settings.json
-(plan.ts, reducedHitTint: `edge_dark_rgb` at `contact_shadow_alpha_pct`), its time from the still's own facts.
+THE MEASURE, on the strips at 100 percent of each window. The body's own pixels: where less than half of the
+ground shows through under `off` (the contact shadow, at its opacity, is not the body). For `on` and `reduced`
+against `off`, of 255, the mean of the three channels over those pixels: above 0 brighter. The script STOPS
+when two of the three moments are one picture, when reduced moves a body by no more than SEEN (differ.py),
+or by more than CAP of on's.
+
+No number of the game is typed here: the reduced hit's opacity is read by name from src/data/settings.json
+(plan.ts, reducedHitTint: on's white at `contact_shadow_alpha_pct`), the bodies' lengths from their part.json.
 """
-import hashlib, json, os, sys
+import hashlib, io, json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -28,77 +38,181 @@ import differ  # noqa: E402
 import sheet as S  # noqa: E402
 
 PROOF = os.path.join(HERE, 'proof')
-FAINT = 2    # of 255: a pixel that parts from the ground by more than this is the figure's
-PAD = 14     # px between the rows of the sheet
-BIG = 4      # the enlargement shown (the lead's 400 percent)
+# The proof's own, no number of the game:
+WITHIN = 2   # of 255: how far a body laid over a floor here may part from the page's own drawing of it
+CAP = 0.5    # the ruling's cap: under reduced a hit moves a body by no more than this share of on's
+PAD = 14     # px between the cells of a sheet
+GAP = 44     # px between the two floors' blocks
+BIG = 4      # the enlargement of the sheet (the lead's 400 percent): each pixel of the 100 percent strip as BIG x BIG
 NAMES = {'giant': 'Giant Boar Raider', 'small': 'Boar Raider'}
+FLOORS = ['palest', 'darkest']
+FIRST = 'wide'
+
+
+def show(path):
+    r = subprocess.run(['git', 'show', f'origin/main:{path}'], cwd=ROOT, capture_output=True)
+    if r.returncode != 0:
+        sys.exit(f'STOPPED: git show origin/main:{path}: {r.stderr.decode()[:200]}')
+    return Image.open(io.BytesIO(r.stdout)).convert('RGB')
+
+
+def half_up(x):
+    return math.floor(x + 0.5)   # as the page rounds a place (Math.round)
+
+
+def over(black, white, floor):
+    """A body drawn over black and over white, laid over `floor` (all three one size, floats of 0 to 255)."""
+    return np.clip(np.rint(black + (white - black) / 255.0 * floor), 0, 255)
 
 
 def main(folder):
     facts = json.load(open(os.path.join(folder, 'TINT.json')))
     data = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
-    words = facts['words']
-    measures, rows = {}, []
+    fl = json.load(open(os.path.join(ROOT, facts['floors'])))
+    words, windows = facts['words'], facts['windows']
+    if windows != list(S.WINDOWS):
+        sys.exit(f'STOPPED: TINT.json holds the windows {windows}, wanted {list(S.WINDOWS)}')
+    still = {(s['body'], s['window'], s['ground']): s for s in facts['stills']}
+    pic = lambda b, w, g: np.asarray(Image.open(os.path.join(ROOT, still[(b, w, g)]['file'])).convert('RGB')).astype(np.float64)  # noqa: E731
+    lands = {}
+    laid, measures, worst = {}, {}, 0.0
     for body, name in NAMES.items():
-        of = {s['zoom']: s for s in facts['stills'] if s['body'] == body}
-        if sorted(of) != [1, BIG]:
-            sys.exit(f'STOPPED: TINT.json holds the strips of {body} at {sorted(of)}, wanted 1 and {BIG}')
-        strips = {z: Image.open(os.path.join(ROOT, s['file'])).convert('RGB') for z, s in of.items()}
-        for z, im in strips.items():   # the three moments of each strip are three pictures
-            cs = differ.cells(im, len(words))
-            for i in range(len(words)):
+        part = json.load(open(os.path.join(ROOT, 'assets-src', still[(body, FIRST, 'flat')]['part'], 'part.json')))
+        measures[body] = {'part': still[(body, FIRST, 'flat')]['part'], 'planLengthL': part['size']['L'], 'windows': {}}
+        for w in windows:
+            s = still[(body, w, 'flat')]
+            flat, black, white = pic(body, w, 'flat'), pic(body, w, 'black'), pic(body, w, 'white')
+            strip = Image.fromarray(flat.astype(np.uint8))
+            cs = differ.cells(strip, len(words))
+            for i in range(len(words)):   # the three moments of each strip are three pictures
                 for j in range(i + 1, len(words)):
-                    differ.must_differ(cs[i], cs[j], f'{name} at {z}00 percent: Flashing {words[i]} and {words[j]}')
-        s = of[1]
-        cell = {w: np.asarray(c).astype(np.float64) for w, c in zip(words, differ.cells(strips[1], len(words)))}
-        ground = np.array([(s['ground'] >> 16) & 255, (s['ground'] >> 8) & 255, s['ground'] & 255], dtype=np.float64)
-        fig = np.abs(cell['off'] - ground).max(axis=2) > FAINT
-        ys, xs = np.where(fig)
-        box = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
-        m = {'pxPerL': s['pxPerL'], 'figurePx': int(fig.sum()), 'boxPx': int(fig[box].size), 'figureWidePx': int(xs.max() - xs.min() + 1), 'figureHighPx': int(ys.max() - ys.min() + 1)}
-        for w in ('on', 'reduced'):
-            d = cell[w] - cell['off']
-            touched = np.abs(d).max(axis=2) > 0
-            if not touched.any():
-                sys.exit(f'STOPPED, no sheet written: {name}: Flashing {w} touches no pixel')
-            m[w] = {'box': float(d[box].mean()), 'figure': float(d[fig].mean()), 'touched': float(d[touched].mean()), 'touchedPx': int(touched.sum()),
-                    'seenPx': int((np.abs(d).max(axis=2) > differ.SEEN).sum()), 'most': float(np.abs(d).max())}
-        measures[body] = m
-        r = m['reduced']
-        print(f"MEASURED {name} ({s['pxPerL']:.2f} px a L, figure {m['figureWidePx']}x{m['figureHighPx']} px, {m['figurePx']} px of paint in a box of {m['boxPx']}, {100 * m['figurePx'] / m['boxPx']:.0f} percent): "
-              f"under REDUCED darker than off by {-r['box']:.2f} of 255 in the box's mean, {-r['figure']:.2f} over the figure alone, {-r['touched']:.2f} over the {r['touchedPx']} px it touches ({r['seenPx']} of them by more than {differ.SEEN}; the most {r['most']:.0f}); "
-              f"under ON brighter than off by {m['on']['box']:.2f} in the box's mean, {m['on']['figure']:.2f} over the figure alone")
-        rows.append(strips[BIG])
-    out = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + PAD * (len(rows) + 1)), (0, 0, 0))
-    y = PAD
-    for r in rows:
-        out.paste(r, (PAD, y))
-        y += r.height + PAD
-    first = facts['stills'][0]
-    g, sm = measures['giant'], measures['small']
-    tint = f"{data['edge_dark_rgb']['value']} at {data['contact_shadow_alpha_pct']['value']} percent"
-    title = f"A hit under Flashing on, reduced and off: the {NAMES['giant']} and the {NAMES['small']}, each alone at {BIG}00 percent of the wide window"
-    legend = [
-        f"ROWS, top to bottom: {NAMES['giant']} (the first key of its flinch, the flash's flag set); {NAMES['small']} (the hit's first tick). Both at the wide window's {first['pxPerL']:.2f} px a L, zoom {S.number(first['cameraZoom'])}, enlarged to {BIG}00 percent, nearest pixel.",
-        "COLUMNS, left to right, in each row: Flashing ON (the white shape); Flashing REDUCED (the dark tint in its place); Flashing OFF (nothing laid: the body as it stands).",
-        f"BUILT: every figure, by the game's own painters of this tree (the giant's by the giants' dev page, the small body's by the bodies' dev page), each body alone on the pages' flat ground. "
-        f"The reduced tint is the body's own white shape laid over it in {tint} (src/world/bodies/plan.ts, reducedHitTint: a PICK; the plan gives the tint its time and the words `a gentle 0.05 s opacity tint with no bright pulse`, game-plan/GAME-PLAN-settings.md l.97, and no colour or strength).",
-        f"MEASURED on the same strips at 100 percent before this sheet was written, of 255, mean of the three channels. {NAMES['giant']}: reduced is darker than off by {-g['reduced']['figure']:.1f} over the figure alone "
-        f"({-g['reduced']['touched']:.1f} over the {g['reduced']['touchedPx']} px the tint touches) and by {-g['reduced']['box']:.1f} in the mean of the figure's box, of which the figure fills {100 * g['figurePx'] / g['boxPx']:.0f} percent; on is brighter than off by {g['on']['figure']:.1f} over the figure. "
-        f"{NAMES['small']}: reduced darker by {-sm['reduced']['figure']:.1f} over the figure ({-sm['reduced']['touched']:.1f} over the {sm['reduced']['touchedPx']} px touched), {-sm['reduced']['box']:.1f} in the box's mean (the figure fills {100 * sm['figurePx'] / sm['boxPx']:.0f} percent); on brighter by {sm['on']['figure']:.1f}. "
-        f"In each row the three moments are three pictures (body-common/differ.py).",
+                    differ.must_differ(cs[i], cs[j], f'{name}, {S.WINDOWS[w]} at 100 percent: Flashing {words[i]} and {words[j]}')
+            cw = strip.width // len(words)
+            cut = {wd: slice(i * cw, (i + 1) * cw) for i, wd in enumerate(words)}
+            through = ((white - black) / 255.0).mean(axis=2)
+            own = through[:, cut['off']] < 0.5
+            ys, xs = np.where(own)
+            m = {'pxPerL': s['pxPerL'], 'cameraZoom': s['cameraZoom'], 'planLengthPx': part['size']['L'] * s['pxPerL'], 'ownPx': int(own.sum()),
+                 'ownWidePx': int(xs.max() - xs.min() + 1), 'ownHighPx': int(ys.max() - ys.min() + 1), 'grounds': {}}
+            # the small body, laid here over the floor its page drew it on, against that drawing
+            if body == 'small':
+                for floor in FLOORS:
+                    f = np.asarray(Image.open(os.path.join(ROOT, fl[w][floor]['file'])).convert('RGB')).astype(np.float64)
+                    drawn = pic(body, w, floor)
+                    h, wd_ = drawn.shape[:2]
+                    x0, y0 = -half_up((wd_ - f.shape[1]) / 2), -half_up((h - f.shape[0]) / 2)
+                    if x0 < 0 or y0 < 0:
+                        sys.exit(f'STOPPED: the floor of {w} is smaller than the strip of the {name}')
+                    d = float(np.abs(over(black, white, f[y0:y0 + h, x0:x0 + wd_]) - drawn).max())
+                    worst = max(worst, d)
+                    print(f'MEASURED {name}, {S.WINDOWS[w]}, {floor} floor: laid here over the floor against the page\'s own drawing on it: at most {d:.0f} of 255 apart over {wd_}x{h} px')
+                    if d > WITHIN:
+                        sys.exit(f'STOPPED, no sheet written: a body laid over a floor here parts from the drawn one by {d:.0f} of 255 (allowed {WITHIN})')
+            # each floor, cut about its place at the strip's own size and the window's px a L
+            for floor in FLOORS:
+                f = fl[w][floor]
+                if f['picture'] not in lands:
+                    lands[f['picture']] = show(f['picture'])   # read one at a time, never checked out
+                im = lands[f['picture']]
+                k = f['pictureWidthL'] * f['pxPerL'] / im.width
+                bigger = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+                h, wd_ = flat.shape[:2]
+                x0, y0 = round(bigger.width * f['place'][0] - wd_ / 2), round(bigger.height * f['place'][1] - h / 2)
+                if x0 < 0 or y0 < 0 or x0 + wd_ > bigger.width or y0 + h > bigger.height:
+                    sys.exit(f'STOPPED: the cut of {f["land"]} for the {name} leaves the picture in the window {w}')
+                laid[(body, w, floor)] = over(black, white, np.asarray(bigger.crop((x0, y0, x0 + wd_, y0 + h))).astype(np.float64))
+            for ground, a in [('flat', flat)] + [(floor, laid[(body, w, floor)]) for floor in FLOORS]:
+                g = {}
+                for wd in ('on', 'reduced'):
+                    d = a[:, cut[wd]] - a[:, cut['off']]
+                    g[wd] = {'own': float(d[own].mean()), 'seenPx': int((np.abs(d).max(axis=2)[own] > differ.SEEN).sum()), 'most': float(np.abs(d)[own].max())}
+                g['share'] = g['reduced']['own'] / g['on']['own']
+                m['grounds'][ground] = g
+                what = f"{name}, {S.WINDOWS[w]} ({s['pxPerL']:.2f} px a L, zoom {S.number(s['cameraZoom'])}), {'flat ground' if ground == 'flat' else ground + ' floor'}"
+                print(f"MEASURED {what}: the body's own {m['ownPx']} px ({m['ownWidePx']}x{m['ownHighPx']} px; the plan's length {m['planLengthPx']:.1f} px): under REDUCED brighter than off by {g['reduced']['own']:.1f} of 255 "
+                      f"({g['reduced']['seenPx']} of them by more than {differ.SEEN}), under ON by {g['on']['own']:.1f}: {g['share']:.3f} of on's")
+                if not g['reduced']['own'] > differ.SEEN:
+                    sys.exit(f'STOPPED, no sheet written: {what}: the reduced hit moves the body by {g["reduced"]["own"]:.1f} of 255, not more than {differ.SEEN}')
+                if not 0 < g['share'] <= CAP:
+                    sys.exit(f'STOPPED, no sheet written: {what}: the reduced hit is {g["share"]:.3f} of on\'s, the cap is {CAP}')
+            measures[body]['windows'][w] = m
+
+    # ---- the pictures ----
+    img = lambda b, w, floor: Image.fromarray(laid[(b, w, floor)].astype(np.uint8))  # noqa: E731
+
+    def row_of(w, floor, zoom):
+        parts = [img(b, w, floor) for b in NAMES]
+        if zoom != 1:
+            parts = [p.resize((p.width * zoom, p.height * zoom), Image.NEAREST) for p in parts]
+        out = Image.new('RGB', (sum(p.width for p in parts) + PAD * (len(parts) - 1), max(p.height for p in parts)), (0, 0, 0))
+        x = 0
+        for p in parts:
+            out.paste(p, (x, out.height - p.height))
+            x += p.width + PAD
+        return out
+
+    def stack(rows, gap):
+        out = Image.new('RGB', (max(r.width for r in rows) + 2 * PAD, sum(r.height for r in rows) + gap * (len(rows) - 1) + 2 * PAD), (0, 0, 0))
+        y = PAD
+        for r in rows:
+            out.paste(r, (PAD, y))
+            y += r.height + gap
+        return out
+
+    def beside(blocks):
+        out = Image.new('RGB', (sum(b.width for b in blocks) + GAP * (len(blocks) - 1), max(b.height for b in blocks)), (0, 0, 0))
+        x = 0
+        for b in blocks:
+            out.paste(b, (x, 0))
+            x += b.width + GAP
+        return out
+
+    f0 = fl[FIRST]
+    land = lambda f: f"{f['land']} ({os.path.basename(f['picture'])})"  # noqa: E731
+    alpha = data['contact_shadow_alpha_pct']['value']
+    g, sm = measures['giant']['windows'], measures['small']['windows']
+    span = lambda ms, wd, key: (min(ms[w]['grounds'][gr][wd][key] if wd != 'share' else ms[w]['grounds'][gr]['share'] for w in windows for gr in ['flat'] + FLOORS),  # noqa: E731
+                                max(ms[w]['grounds'][gr][wd][key] if wd != 'share' else ms[w]['grounds'][gr]['share'] for w in windows for gr in ['flat'] + FLOORS))
+    cams = '; '.join(f"{S.WINDOWS[w]} {still[('small', w, 'flat')]['windowWidthPx']}x{still[('small', w, 'flat')]['windowHeightPx']}, zoom {S.number(g[w]['cameraZoom'])}, {g[w]['pxPerL']:.2f} px a L" for w in windows)
+    sizes = '; '.join(f"{S.WINDOWS[w]} {g[w]['ownWidePx']}x{g[w]['ownHighPx']} and {sm[w]['ownWidePx']}x{sm[w]['ownHighPx']} px" for w in windows)
+    common = [
+        f"IN EACH STRIP, left to right: Flashing ON (the body's white shape, whole); Flashing REDUCED (the same shape in on's white at {alpha} percent, laid over, not added: the capped pulse); Flashing OFF (nothing laid: the body as it stands). "
+        f"Left strip: the {NAMES['giant']} (the first key of its flinch, the flash's flag set); right strip: the {NAMES['small']} (the hit's first tick).",
+        f"BUILT: every body, by the game's own painters of this tree (the giant's on the giants' dev page, the small body's on the bodies' dev page), each alone. The reduced hit is src/world/bodies/plan.ts, reducedHitTint "
+        f"(the manager's BUILD-47; game-plan/GAME-PLAN-settings.md l.36, `reduced caps luminance pulses and drops bright strike flares`); its strength, `contact_shadow_alpha_pct`, is a PICK the lead took (Dec 4, 6:17 AM MT).",
+        f"NOT THE GAME'S FLOOR (the built level is land 1) AND NOT DRAWN ON IT BY THE PAGE: the floors are cuts of the approved land pictures, palest {land(f0['palest'])}, darkest {land(f0['darkest'])}, each at the window's px a L. "
+        f"Each body is laid over the floor here by its own drawing over black and over white (the giants' page lays no floor); the same way held against the bodies' page's own drawing of the small body on both floors in the four windows: at most {worst:.0f} of 255 apart.",
+        f"MEASURED on these strips before the pictures were written, of 255, mean of the three channels over the body's own pixels, over flat ground and both floors in the four windows: the {NAMES['giant']} under reduced is brighter than off by "
+        f"{span(g, 'reduced', 'own')[0]:.1f} to {span(g, 'reduced', 'own')[1]:.1f}, under on by {span(g, 'on', 'own')[0]:.1f} to {span(g, 'on', 'own')[1]:.1f} ({span(g, 'share', '')[0]:.3f} to {span(g, 'share', '')[1]:.3f} of on's); "
+        f"the {NAMES['small']} by {span(sm, 'reduced', 'own')[0]:.1f} to {span(sm, 'reduced', 'own')[1]:.1f}, under on by {span(sm, 'on', 'own')[0]:.1f} to {span(sm, 'on', 'own')[1]:.1f} ({span(sm, 'share', '')[0]:.3f} to {span(sm, 'share', '')[1]:.3f}). "
+        f"The cap is {CAP} of on's. In each strip the three moments are three pictures (body-common/differ.py).",
+        f"THE BODIES' OWN PIXELS as drawn (giant and small): {sizes}. The plan's lengths: {measures['giant']['planLengthL']} L and {measures['small']['planLengthL']} L (each part's part.json).",
     ]
-    done = S.legend(out, title, legend)
     os.makedirs(PROOF, exist_ok=True)
     for old in os.listdir(PROOF):
         if old.startswith('Dusk Knight - Hit under Flashing on, reduced and off'):
             os.remove(os.path.join(PROOF, old))
-    path = os.path.join(PROOF, f"Dusk Knight - Hit under Flashing on, reduced and off, Giant Boar Raider and Boar Raider at {BIG}00 percent of the wide window - {done.width}x{done.height}.jpg")
+    written = []
+    # the still: 100 percent, the four windows a row each, the palest floor's block beside the darkest's
+    one = beside([stack([row_of(w, floor, 1) for w in windows], PAD) for floor in FLOORS])
+    done = S.legend(one, 'A hit under Flashing on, reduced and off at 100 percent (the game\'s own size) in the four windows, on the palest and the darkest floor',
+                    [f"LEFT BLOCK the palest floor, RIGHT BLOCK the darkest. ROWS, top to bottom, each at 100 percent: {cams}.", *common])
+    path = os.path.join(PROOF, f'Dusk Knight - Hit under Flashing on, reduced and off at 100 percent, four windows, palest and darkest floor - {done.width}x{done.height}.jpg')
     S.write(done, path, fine=True)
-    json.dump({'tree': S.tree(), 'seed': facts['seed'], 'window': facts['window'], 'words': words, 'faintOf255': FAINT, 'tint': {'rgb': data['edge_dark_rgb']['value'], 'alphaPct': data['contact_shadow_alpha_pct']['value']},
-               'bodies': measures, 'stills': [{k: s[k] for k in ('file', 'body', 'part', 'zoom', 'width', 'height', 'pxPerL', 'cameraZoom', 'moments', 'sha256')} for s in facts['stills']]},
+    written.append(path)
+    # the sheet: the wide window's strips of the still, each pixel BIG x BIG
+    four = stack([row_of(FIRST, floor, BIG) for floor in FLOORS], GAP)
+    done = S.legend(four, f"A hit under Flashing on, reduced and off at {BIG}00 percent of the wide window, on the palest and the darkest floor",
+                    [f"TOP ROW the palest floor, BOTTOM ROW the darkest. The wide window ({cams.split(';')[0][len('wide '):]}): the 100 percent still's own pixels of that window, each drawn {BIG} by {BIG}, nothing smoothed.", *common])
+    path = os.path.join(PROOF, f'Dusk Knight - Hit under Flashing on, reduced and off at {BIG}00 percent of the wide window, palest and darkest floor - {done.width}x{done.height}.jpg')
+    S.write(done, path)   # each pixel is BIG by BIG here: the colour's halved grid loses nothing of it
+    written.append(path)
+    json.dump({'tree': S.tree(), 'seed': facts['seed'], 'windows': windows, 'words': words, 'capShareOfOn': CAP, 'seenOf255': differ.SEEN, 'laidAgainstDrawnOf255': worst,
+               'reduced': {'rgb': '#FFFFFF', 'alphaPct': alpha}, 'floors': {w: fl[w] for w in windows}, 'bodies': measures,
+               'stills': [{k: s[k] for k in ('file', 'body', 'part', 'window', 'ground', 'width', 'height', 'pxPerL', 'cameraZoom', 'sha256')} for s in facts['stills']]},
               open(os.path.join(PROOF, 'tint-measures.json'), 'w'), indent=1)
-    print(f'{os.path.basename(path)}  {os.path.getsize(path)} bytes  sha256 {hashlib.sha256(open(path, "rb").read()).hexdigest()}')
+    for path in written:
+        print(f'{os.path.basename(path)}  {os.path.getsize(path)} bytes  sha256 {hashlib.sha256(open(path, "rb").read()).hexdigest()}')
 
 
 if __name__ == '__main__':
