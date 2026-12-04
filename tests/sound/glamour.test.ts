@@ -6,7 +6,7 @@
 // (tests/sim/enemies/driver.ts). The way to the step is the owner's own, of tests/sim/enemies/glamour.test.ts
 // (`bedAt`, `put`, `shown`, `lure`): a carrier set down past its card's range, stepped until its copy stands
 // whole, the rider set down where the copy's point is in the card's range. Every number is read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { cuesOf, newMemory, signalsOf } from '../../src/sound/index';
 import type { Enemy, Hazard, SimEvent, Vec } from '../../src/sim/contract/index';
 import { bodyDef, bodyId, enemies } from '../../src/sim/enemies/index';
@@ -16,6 +16,9 @@ import { num } from '../../src/sim/enemies/reads';
 import { makeBed } from '../sim/enemies/driver';
 import type { Bed } from '../sim/enemies/driver';
 import { start } from './ride';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 /** The cue, by the plan's id. */
 const STEP_CUE = 'L078';
