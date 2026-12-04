@@ -1595,6 +1595,14 @@ export function hostOf(state: State, ctx: Ctx): Host {
       return placesUsed(b, e) < b.budget;
     },
     place(e: Enemy, laid?: () => readonly Laid[]): boolean {
+      // The HUD's guard for a hand's card (ENEMIES-behaviours.md l.37, "obscured by UI ... do not enter
+      // wind-up"; the manager's BUILD-44, 1: "A support cast is no attack attempt"): a card that would lay a
+      // shape that hurts does not begin while a part of its body's box is under the strip. No place is taken
+      // and no claim noted: the body is not ready, as for StartGap.
+      // PICK (BUILD-44, 3 orders "the hands' cards without the Rally" and names no measure of a card that is
+      // no attack attempt): a card is bound when it says a shape that hurts to this asking; one that says
+      // none (the Shield-Wall Rally, the Banner's call) is not.
+      if (laid !== undefined && aiOf(e).place === undefined && underHud(state, e.pos, e.radius) && laid().length > 0) return false;
       const card = handOf(e)?.card;
       return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true), laid);
     },
