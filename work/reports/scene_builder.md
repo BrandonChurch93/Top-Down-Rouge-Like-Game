@@ -3,6 +3,117 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 33 (the limit audit of the scene's tests) and the four answers mailed after rev 3 (written Dec 4, 1:51 AM MT by my clock)
+
+THE ORDERS: the lead's mails of Dec 4, 1:22 AM (rule 1: a test's time limit is a named number of milliseconds
+of its own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a pack,
+a carried file or decodes pictures; none stands on vitest's own 5,000) and 1:34 AM (NEXT, in this order:
+BUILD-24's count on 43ae4af6, BUILD-41B's two lines, the floors' painter's lines and the bodies' question,
+the limit audit). No file outside tests/scenes/level/ and this report is touched; no file of src/ at all.
+src/data/MANIFEST.json is not moved. Scratch files named here are under out/work/scene/ (git ignores it).
+
+REV: b896f0be39c7230a6a6a5467c95fa433e0a1c237, its parent 347fa716 (rev 3's merge 44fba762 with the report on
+it). It is tests alone: 15 files, each change a named constant and an it()'s third argument.
+
+### The audit
+
+HOW IT WAS READ. Every test file of tests/scenes/level/ (57) was searched for the rules' own loop (createSim,
+buildModules, firstRideStart), for a read of the tree (readFileSync, readdirSync, a node: import, a pack) and
+for a decoded picture (none decodes one). Then the whole folder was run alone with vitest's JSON reporter
+(out/work/scene/limits/level.json) and every test's own time was read from it.
+
+WHAT STOOD BEFORE (fd23714e, in rev 3): LONG_TEST_MS = 240,000 in coming, going, since-end, rider-rise-fall,
+stands-at-one and sim; PATIENCE_MS = 600,000 on the three rides of forms-held.
+
+WHAT THIS REV ADDS, each a named constant with the rule's date in its comment and "No number of the game":
+
+| the class | the file | the tests | the name and the limit |
+|---|---|---|---|
+| rides the real loop | seam-rider.test.ts | "says the same end on a run of the real rules" | LONG_TEST_MS 240,000 |
+| rides the real loop | forms-held.test.ts | the red control that runs createSim | PATIENCE_MS 600,000 (the file's own) |
+| reads a carried file | forms-held.test.ts | "there are stored rides to play" (readdir of replays/) | PATIENCE_MS 600,000 |
+| reads a pack | field-standins.test.ts | all 5 (public/assets/common/pack.json) | PACK_TEST_MS 60,000 |
+| reads files of the tree | standins.test.ts | 4 (STAND-INS.md, the walks of src/scenes/level) | FILES_TEST_MS 60,000 |
+| reads files of the tree | ground-cap.test.ts | the walk of src/ | FILES_TEST_MS 60,000 |
+| reads files of the tree | parts.test.ts | the read of the register | FILES_TEST_MS 60,000 |
+| a long made-up run | wall-clip (1), table (2), cued (1), entry-mark (1), model (1), view (1), box-square (2), seam-bodies (1) | 10 tests | HEAVY_TEST_MS 60,000 |
+| a long made-up run | coming.test.ts | 2 tests by hand (262 ms and 220 ms alone) | LONG_TEST_MS 240,000 (the file's own) |
+
+PICK (mine, easy to undo; it is of the test machine, no number of the game): a made-up run that rides no rule
+and reads no file is outside the rule's two classes, yet the rule's last words say a limit that falls under a
+loaded whole run is the test's fault. So every such test that took 200 ms or more ALONE has a named 60,000 of
+its own; the slowest was wall-clip's "a round mark, a ring and a sector with the key" at 1,751 ms. The tests
+under 200 ms alone (the rest of the folder) still stand on vitest's 5,000: at 200 ms a test falls only under
+a slowing of 25 times. If "none" is meant of every test, the mend is one named line a file; say so.
+
+MEASURED after the rev (b896f0be's tree, alone, niced):
+`nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts --reporter=json`: 58 files, 375 tests,
+375 passed, 0 failed, 0 skipped, exit 0 (out/work/scene/limits/level2.json). Before the heavy limits, the
+folder alone: 57 files, 373 passed (level.json); the ten slowest tests of it: forms-held 40,098 ms, 35,187 ms,
+11,123 ms, 6,134 ms; coming 5,616 ms; stands-at-one 5,130 ms; rider-rise-fall 4,257 ms; since-end 3,254 ms;
+sim 1,800 ms; wall-clip 1,751 ms. Every one of them has a named limit now.
+`rg -c "^\s*\}, [A-Z_]+_MS\);" tests/scenes/level/*.test.ts`: 37 tests in 20 files carry a named limit.
+`npx tsc --noEmit -p .` on b896f0be: exit 1 by src/world/bodies/plan.ts l.35 and l.41 alone (2 lines; DV32's,
+mended by a8312ce7, in t38's head); on a scratch of b896f0be with a8312ce7 and 431b041f merged, not
+committed: exit 0.
+NOT RUN on this rev: the whole `npm test` and `npm run build`. The rev touches no file of src/ and none of the
+files the landing made anew; the whole run of rev 3 (821 files, 12,169 passed, 0 failed, on b7206330) is the
+last whole one. A whole run on the merge with t38's landed main is owed before this rides t39.
+
+### BUILD-24 on main 43ae4af6 (mailed 1:36 AM)
+
+MEASURED in a worktree of 43ae4af6 after `npm run build`:
+`node out/work/scene/p5/strikes.mjs wide 60 still none 20261202 0 43ae4af6-every60`: 43,076 steps to tick
+42,651, the level clear; 466 strikes of the Giant and the Ogre and their kin, 466 after a tell, 0 with no
+tell, 42 with a ground mark; errors 0, faults 0, 718 pictures. Every row equals the run on 36e6bd11. The
+output is under out/work/scene/p5/43ae4af6-every60/.
+
+### BUILD-41B, the two lines asked (mailed 1:41 AM); nothing is built
+
+Both are read from the four judged rides (judged/la1-1-none-seed-20261202-{wide,ipad,phone-upright,
+phone-sideways}.json) replayed by the rules, each end equal to the file's; scratch
+out/work/scene/b41/zz-b41.test.ts.txt, tables B41-<window>.json. MEASURED:
+
+- 6 (c), a tell that begins with part of its mark under the top strip: the Heavy Cleave told 65 times (15, 16,
+  17, 17 by window); 0 of 65 began with any part of the mark under the strip's band; 5 of 65 had part of it
+  there at a later tick of the tell (wide 1, sideways 4).
+- 7 (b), the flash of a telling body: the Giant's Hook tells flashed on 225 of 4,668 ticks, 4.8 % (61 of
+  1,212; 59 of 1,158; 50 of 1,086; 55 of 1,212), in 78 of 85 tells; the first Giant alone 90 of 1,938, 4.6 %,
+  in 31 of 35 tells.
+
+### The floors' painter's lines (mailed to /root/floors_builder 1:30 AM, the lead told at 1:36 AM)
+
+STATED from the code of rev 2: a map wall is an item of kind `solid`, look `wall` (MAP_WALL), ids -1 left, -2
+right, -3 top, -4 bottom (MAP_WALL_IDS); x, y the middle of its band, x2, y2 half its spine, radius half its
+depth; the depths from `mapWallDepths(bounds, state.view, out)` in kinds.ts (three sides 3.0 L, the top the
+strip and 3.0 L); the order ground, walls, props and gates, ground marks, bodies; a gate is an item of its own
+look `gate`. Nothing of the scene stands against the reading "lower and side walls as tops, the top wall alone
+shows a face". NEED: the painter is handed neither the bounds nor the camera; if it wants them that is a line
+of the contract's.
+
+### The bodies' question: 92.11 px a L against 96.4 on the sideways phone (mailed 1:41 AM)
+
+STATED: no rule of the scene's makes it; view.ts l.414 draws state.view as the rules hand it. The camera is
+the rider module's (src/sim/rider/index.ts l.221 to l.227, ringFit l.116 to l.131, the ease l.244 to l.263).
+MEASURED on the judged sideways ride (scratch zz-zoom.test.ts.txt, out/work/scene/b41/ZOOM-phone-sideways.json):
+the zoom is off 1.00 only in ticks 18,001 to 23,802 (the Giant's ring, r 6, to 1.25) and 41,714 to 44,072
+(the Ogre's); 1.047 at tick 24,738's neighbourhood is a moment of the ease back, no place it rests.
+
+### Main moved under this rev
+
+MEASURED `git fetch; git rev-parse origin/main`: f71328908c0c1d9cc195303acdf81c38d991aac2, two addenda of the
+kit over 43ae4af6 (017 the bodies a cap counts, 018 the knight's room above a ring; `git diff --stat
+43ae4af6 origin/main`: 3 files of kit/addenda/). STATED: neither names the scene; 018's frame is the rider
+module's camera, which the scene draws as handed. Not merged: no word of the lead's that main moved.
+
+### NOT DONE, carried
+
+The going's rule (e) mirrored in cuedBodies (red first, a rev of its own); wall-clip.ts l.95 to
+`clipsMark(solid)` with wall-clip.test.ts l.93 and l.286 (the gates' trial); the gate's own stand-in drawing;
+ENEMY_TURN_HOLD_S to `pickNumber('enemy_turn_hold_s')` and the facings proof made anew (t39, waits on the
+data's sha); `stronger` to the further picture (O722); the Skylord's 'block' part with no bar; O865 and O922
+(no mend ordered); O920's candidate is not asked of A by me.
+
 ## SCENE 32 rev 3 (a world that stands is drawn at alpha 1) and rev 2 (the wall from the bounds alone), with the walls' trial proof (written Dec 4, 1:29 AM MT by my clock)
 
 THE ORDERS: the lead's mails of Dec 4: 12:30 AM (rev 1 taken; (e) YES; O918), 12:44 AM (the ruling "A WORLD
