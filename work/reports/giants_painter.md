@@ -2,7 +2,7 @@
 
 ## Dec 4, 2026, THE HOUNDMASTER'S CODE AND HIS STILL DRAWN BY THE GAME (branch agent/world-giants)
 
-Start: 2:32 AM MT of Dec 3. Written at 11:41 AM MT of Dec 4 (1,989 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+Start: 2:32 AM MT of Dec 3. Written at 11:40 AM MT of Dec 4 (1,988 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
 ### Why
 
