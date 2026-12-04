@@ -1,5 +1,36 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS LIMITS (a named time limit on every test of the big bodies that reads a carried file; R77 into kit/REQUESTS.md; the hand-in of GIANTS WINDOWS on the landed main; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:52 AM MT of Dec 4 (1400 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is c4487691 (it holds main 43ae4af6, T37 landed); this report is the commit after it and changes no other file. A candidate for t39. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### The hand-in of GIANTS WINDOWS (the block below), as it went
+
+- T37 landed as it stood (the lead's mail of 1:22 AM MT; main 43ae4af6). I merged it (0ee0bb2e, never rebased) and mailed the full sha at 1:21 AM MT by my clock. MEASURED on that merge: tsc exit 0; `tests/world/bodies/big` 6 files, 103 passed. The whole run stands on the scratch union 8ae5eedc with trial/t37 (the block below); the merge differs from that union in no file of `src/`, `tests/`, `tools/`, `public/` or `package.json` (`git diff --name-only 8ae5eedc 0ee0bb2e`), and from main in 14 files, all mine. The lead's word of 1:29 AM MT: 0ee0bb2e is in t38's list.
+- Beside that whole run on my machine: one `git push` in its first minute and a text file written; no node, no test. Said in the mail.
+- Seen once, the sheets' painter's test: `tests/world/sheets/held.test.ts` was red once in a set of 8 files run cold right after the merge (I did not keep the message; its limit is 30,000 ms, named in the test); green alone in 25.4 s; green in the same set again, 22.6 s. STATED by the lead (1:29 AM MT): its limit is raised in WORLD 18.
+
+### What this rev holds
+
+- The lead's rule of 1:22 AM MT (a test's time limit is a named number of milliseconds of its own; at least 60,000 for one that reads a pack, a carried file or decodes pictures). MEASURED before: of the tests of `tests/world/bodies/big/` whose body reads a file, 3 named a limit and 9 stood on the runner's own. Now all 12 name one: `captain.test.ts` 1, `ogre.test.ts` 1, `painter.test.ts` 1 and `keys.test.ts` 3 by a new `FILE_MS` (60,000), `top.test.ts` 3 more by its `FILES_MS` (120,000). What each test checks is unchanged; no other line of a test changed. The tests that read no file at their run (the modules' own imports apart) keep the runner's limit.
+- `kit/REQUESTS.md`, row R77, written by me on the lead's word of 1:29 AM MT: `tools/view.mjs --flashing` (`on`, `reduced` or `off`), the capture agent's to build for t39. No branch of origin held an R77 at my fetch (MEASURED: the last row of the file on each).
+
+### MEASURED
+
+- The whole `npm test` on c4487691 (main 43ae4af6 merged), niced, ALONE (nothing beside it on my machine but the shell that waited for it): 1:29 to 1:52 AM MT, exit 0, 807 files passed of 807, 12,105 tests passed, 1 expected fail, 51 skipped, 9 todo.
+- tsc on c4487691: exit 0. `tests/world/bodies/big`: 6 files, 103 passed; with the 4 test files that name `REQUESTS.md`: 10 files, 337 passed.
+- `git config gc.auto 0` in my clone (the lead's rule 3).
+
+### NOT DONE
+
+- The hit under `reduced` in the iPad and the two phones: waits on R77.
+- The Giant and the Captain frozen in the upright phone; the Ogre whole and clear of the knight in the upright phone's Smash, Quake and ice (the block below).
+- FALLBACK (whole painted keys with squash and tilt by code) stays open until Brandon names the account's plan; nothing is built on it.
+
+### Takes
+
+- None this rev. Giant 24, Ogre 30, Captain 15; the Ogre's piece `Breaker Charge, strike` stands at 11 of 12.
+
 ## Dec 4, 2026, GIANTS WINDOWS (the map's rows O392 and O695, the remainders that are my own: the Warcry Rally, the Shield-Wall Rally, a later Ogre loop and each body frozen, in the iPad and the two phones, on rides of my own; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 1:17 AM MT of Dec 4 (1365 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is da15ed2d (it holds main c4b8418a); this report is the commit after it and changes no other file. A candidate for t38: no body, key, painter or test changed, only two dev tools, eight proof pictures and three recipes. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
