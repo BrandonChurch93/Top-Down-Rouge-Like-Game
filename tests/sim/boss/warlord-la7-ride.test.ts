@@ -9,7 +9,7 @@
 // wave's clock is put one tick before the Herald's fight and the fights before it are marked done, and his
 // health is filled before every tick (he rides in among the guards: whether he lives there is not asked).
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BETWEEN_THE_STILTS_KEY, stiltsOwn } from '../../../src/sim/boss/warlord-la7';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { State } from '../../../src/sim/contract/index';
@@ -19,6 +19,10 @@ import type { InputBody } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
 import { fightOf } from './role-helpers';
+
+/** The time limit of a test of this file, in the machine's milliseconds: it rides the real loop with every real module (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for such a test); no number of the game. */
+const REAL_RIDE_MS = 240_000;
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 const LAND = 7;
 /** The longest a ride of this file may take on a loaded machine, in ms: a limit of the test. */

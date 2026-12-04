@@ -1,10 +1,14 @@
 // The fixtures of an open chest give what they say, from the rules alone: the count, the places, the gold, the
 // source; and Collect on each gives the ranks and credits the gold through the field.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber, settings } from '../../../src/data/index';
 import type { DataId, State } from '../../../src/sim/index';
 import { chestGoldOf, chestOfFive, dreadLevel, fiveWithOverflow, overflowChest, waitGuard, warChest } from './fixtures';
 import type { ChestRide } from './fixtures';
+import { REAL_RIDE_MS } from '../cards/helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 const FIRST = 1;
 const COUNTS = Object.keys(settings.chest_odds.value as Record<string, number>).map(Number).sort((a, b) => a - b);
