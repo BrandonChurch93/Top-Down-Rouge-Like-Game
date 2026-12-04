@@ -94,8 +94,9 @@ export interface Mark {
   /**
    * The mark is cut at the walls: its hazard bears the contract's key `Hazard.clip` (the lead's ruling of
    * Dec 3, 2026, 5:27 and 5:31 PM MT; l.20 "danger marks ... clip strictly at solid boundary walls ...,
-   * never at field pillars"). On a round mark alone (a disk, a ring): the contract's one reading shadows a
-   * shape from its centre and names none for a wedge or a lane. The key and nothing else: no second shape.
+   * never at field pillars"). On a mark with a point to be shadowed from: a disk's or a ring's centre, a
+   * wedge's own origin; the contract's one reading names none for a lane. The key and nothing else: no
+   * second shape.
    */
   clip?: HazardClip;
   make(l: Lock): Laid;
@@ -1101,7 +1102,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const death: Death | null = t ? { cls: trimCls(x, t), r: t.n('finalityRadius_L'), tell: ticks(t.n('finalityTell_s')), live: ticks(t.n('finalityStrike_s')), clip: WALLS } : null;
     add({
       heading: x, line: 381, form: 'cone', forms: t ? 'cone x2, one to each side; a ring where he is killed' : 'cone x2, one to each side', ...(t ? { trim: t.name } : {}), ...(death ? { death } : {}),
-      waits: t ? ['the ring\'s own warning place once its body is gone and its skip on an arena clear (l.390): the module\'s count holds a body\'s place'] : [],
+      waits: t ? ['the ring\'s skip on an arena clear (l.390): no rule of the contract says the arena is clear on the lethal tick'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });
@@ -1299,11 +1300,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const echo: Act[] = t ? [{
       tell: ticks(t.n('trimTell_s')), strike: ticks(t.n('trimStrike_s')), rush: 0, rest: 0, recovery: ticks(n('recovery_s')),
       gate: (_look, was) => was,
-      marks: [mark({ form: 'cone', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), l.ux, l.uy, t.n('trimRadius_L'), t.n('trimCone_deg')), motion: STAND }) })],
+      // The manager's BUILD-36A, (c) (Dec 3, 2026, 6:07 PM MT): "the veteran's second pulse (l.536 ... 120-degree
+      // wedge pulse) is cut from the same staff, by l.20": the key, shadowed from the staff's place.
+      marks: [mark({ form: 'cone', cls: trimCls(h, t), clip: WALLS, tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), l.ux, l.uy, t.n('trimRadius_L'), t.n('trimCone_deg')), motion: STAND }) })],
     }] : [];
     add({
       heading: h, line: 538, form: 'arc', forms: t ? 'arc from a planted prop, then the wedge it left' : 'arc from a planted prop', ...(t ? { trim: t.name } : {}),
-      waits: ['the arc clipped at a boundary wall only (LR71)'],
+      waits: [],
       // "anchors its tall golden twin-ringed Chime-Staff upright onto the marble floor 1.80 L ahead of its shadow
       // as a stationary, targetable, non-solid breakable support prop (`Light` health class per `BALANCE.md`,
       // zero contact damage, never blocks riding ...)" (l.540); "a silent 1.10 s staff-reform Recovery" (l.542).
@@ -1315,7 +1318,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // The arc is the whole turn less the notch that opens on the rider (l.541): it is centred on the staff and faces away from him.
-        marks: [mark({ form: 'arc', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), -l.ux, -l.uy, n('reach_L'), n('arc_deg')), motion: STAND }) })],
+        // "2.60 L radius, clipped at solid boundary walls only, never at field pillars per LR71" (l.543), "centred on
+        // the planted Chime-Staff" (l.541): the key, shadowed from the staff's place, the wedge's own origin (the
+        // manager's BUILD-36A, Dec 3, 2026, 6:07 PM MT: "the Bell-Arc takes the key as the disk and the ring do").
+        // "The notch stays as the card has it."
+        marks: [mark({ form: 'arc', cls: cls(h), clip: WALLS, tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), -l.ux, -l.uy, n('reach_L'), n('arc_deg')), motion: STAND }) })],
       }, ...echo],
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });

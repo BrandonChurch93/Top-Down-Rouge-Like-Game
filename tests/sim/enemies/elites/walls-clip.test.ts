@@ -1,13 +1,16 @@
-// The walls' clip of the elites' round marks (game-plan/ENEMIES-elites.md l.20: "danger marks and projectiles
-// clip strictly at solid boundary walls ..., never at field pillars"; the lead's ruling of Dec 3, 2026, 5:27,
-// 5:31 and 5:59 PM MT): the four marks whose own line says the clip carry the contract's key `Hazard.clip`,
-// and no other mark of the 32 cards does:
+// The walls' clip of the elites' marks (game-plan/ENEMIES-elites.md l.20: "danger marks and projectiles clip
+// strictly at solid boundary walls ..., never at field pillars"; the lead's ruling of Dec 3, 2026, 5:27,
+// 5:31, 5:59 and 6:12 PM MT; the manager's BUILD-36A, 6:07 PM MT): the six marks whose own line says the
+// clip carry the contract's key `Hazard.clip`, and no other mark of the 32 cards does:
 // - Belly Belch, l.188: "fixed 2.00 L radius disk clipped at walls";
 // - Chain-Snare Orbit, l.452: "Clipped at solid boundary walls only (never at field pillars per LR71)";
 // - Ashen Finality, the veteran's death ring of X-Cleave Finish, l.390: "1 impact key pulsing Hit once over
 //   0.14 s clipped at walls";
 // - Closing Rim Echo, the veteran's ring of Fairy Ring Snare, l.479: "0.14 s active Graze pulse clipped at
-//   walls".
+//   walls";
+// - the Bell-Arc of the Resonant Chime-Staff, l.543: "2.60 L radius, clipped at solid boundary walls only,
+//   never at field pillars per LR71", "centred on the planted Chime-Staff" (l.541);
+// - the veteran's wedge of the same staff, l.536, by the manager's word: "cut from the same staff, by l.20".
 // The key is read by the contract's one reading (src/sim/contract/clip.ts): a place is cut off when the line
 // of no width from the shape's centre to it meets a wall, and never by a pillar. Every place below is made
 // of the shape the card itself laid; no size is typed.
@@ -15,7 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { clipCentre, clippedAt, clipStrays, isHazardClip } from '../../../../src/sim/contract/index';
 import type { Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
-import { half, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
+import { half, makeEliteBed, NEVER, PLAYS, polar, runOut, start } from './bed';
 import type { EliteBed, Play } from './bed';
 
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
@@ -60,39 +63,49 @@ function finality(): { bed: EliteBed; ring: Hazard; fell: Vec } {
   return { bed, ring: bed.hazards()[0]!, fell };
 }
 
-/** A place the shape hurts, a way off its centre: half way out of a disk, the middle of a ring's band. */
-function inside(h: Hazard): { centre: Vec; d: number } {
+/**
+ * The point a shape is shadowed from and the way from it to a place the shape hurts: half way out of a disk,
+ * the middle of a ring's band (any bearing: the ground's x), the middle of a wedge on its own bearing.
+ */
+function inside(h: Hazard): { centre: Vec; to: Vec } {
   const s = h.shape;
-  if (s.kind === 'circle') return { centre: { x: s.x, y: s.y }, d: half(s.r) };
-  if (s.kind === 'ring') return { centre: { x: s.x, y: s.y }, d: half(s.rInner + s.rOuter) };
+  if (s.kind === 'circle') return { centre: { x: s.x, y: s.y }, to: polar(half(s.r), 0) };
+  if (s.kind === 'ring') return { centre: { x: s.x, y: s.y }, to: polar(half(s.rInner + s.rOuter), 0) };
+  if (s.kind === 'sector') {
+    const d = half(s.rInner + s.rOuter);
+    return { centre: { x: s.x, y: s.y }, to: { x: d * Math.cos(s.dir), y: d * Math.sin(s.dir) } };
+  }
   throw new Error(`A ${s.kind} bears no walls' clip`);
 }
 
 /**
- * The key on one hazard and its one reading: with a wall between the shape's centre and a place it hurts the
- * place is cut off, the place across the centre is not; a pillar where the wall stood cuts nothing, and so
- * does an open floor.
+ * The key on one hazard and its one reading: with a wall between the point the shape is shadowed from and a
+ * place it hurts the place is cut off, the place across the point is not; a pillar where the wall stood cuts
+ * nothing, and so does an open floor.
  */
 function clips(bed: EliteBed, h: Hazard, at: Vec): void {
   expect(isHazardClip(h.clip), `${h.attack}: the key is a word of the contract's list`).toBe(true);
-  expect(clipStrays(h), `${h.attack}: the key lies on a shape with a centre`).toBe(false);
-  expect(clipCentre(h.shape), `${h.attack}: its centre is where the plan lays the mark`).toEqual(at);
-  const { centre, d } = inside(h);
-  const place = { x: centre.x + d, y: centre.y };
-  const across = { x: centre.x - d, y: centre.y };
-  // A round solid half way to the place, small enough to hold neither the centre nor the place.
-  const solid = (cls: 'wall' | 'pillar'): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', x: centre.x + half(d), y: centre.y, r: half(half(d)) } });
+  expect(clipStrays(h), `${h.attack}: the key lies on a shape with a point to be shadowed from`).toBe(false);
+  const point = clipCentre(h.shape);
+  expect(point, `${h.attack}: the shape has that point`).not.toBeNull();
+  expect(point!.x, `${h.attack}: the point is where the plan lays the mark`).toBeCloseTo(at.x);
+  expect(point!.y, `${h.attack}: the point is where the plan lays the mark`).toBeCloseTo(at.y);
+  const { centre, to } = inside(h);
+  const place = { x: centre.x + to.x, y: centre.y + to.y };
+  const across = { x: centre.x - to.x, y: centre.y - to.y };
+  // A round solid half way to the place, small enough to hold neither the point nor the place.
+  const solid = (cls: 'wall' | 'pillar'): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', x: centre.x + half(to.x), y: centre.y + half(to.y), r: half(half(Math.hypot(to.x, to.y))) } });
   bed.state.field.solids = [];
   expect(clippedAt(bed.state, h, place.x, place.y), 'an open floor cuts nothing').toBe(false);
   bed.state.field.solids = [solid('wall')];
   expect(clippedAt(bed.state, h, place.x, place.y), 'behind the wall the place is cut off').toBe(true);
-  expect(clippedAt(bed.state, h, across.x, across.y), 'across the centre it is not').toBe(false);
+  expect(clippedAt(bed.state, h, across.x, across.y), 'across the point it is not').toBe(false);
   bed.state.field.solids = [solid('pillar')];
   expect(clippedAt(bed.state, h, place.x, place.y), 'a pillar cuts nothing (l.20)').toBe(false);
   bed.state.field.solids = [];
 }
 
-describe('the walls\' clip: the four round marks whose line says it carry the contract\'s key', () => {
+describe('the walls\' clip: the six marks whose line says it carry the contract\'s key', () => {
   for (const veteran of [false, true]) {
     const who = veteran ? 'a veteran' : 'below the veteran\'s level';
     it(`Belly Belch (l.188), ${who}: the disk at the Troll's feet`, () => {
@@ -124,6 +137,26 @@ describe('the walls\' clip: the four round marks whose line says it carry the co
     if (disk!.shape.kind !== 'circle') throw new Error('The snare\'s disk is a circle');
     clips(r.bed, echo!, { x: disk!.shape.x, y: disk!.shape.y });
   });
+
+  // "2.60 L outer radius centred on the planted Chime-Staff" (l.541): the staff stands `plant_L` ahead of the
+  // Caller on his bearing to the rider (l.540), and the rider of the play stands on the ground's x.
+  const STAFF = 'Resonant Chime-Staff, Chime Caller';
+  const staff = (r: Ride): Vec => ({ x: r.stood.x + eliteNumber(STAFF, 'plant_L'), y: r.stood.y });
+  for (const veteran of [false, true]) {
+    it(`the Bell-Arc (l.543), ${veteran ? 'a veteran' : 'below the veteran\'s level'}: the arc from the planted staff`, () => {
+      const r = ride(playOf(STAFF), veteran);
+      const arc = r.laid.find((h) => h.attack === 'Resonant Chime-Staff' && h.own['form'] === 'arc');
+      expect(arc, 'the arc is laid').toBeDefined();
+      clips(r.bed, arc!, staff(r));
+    });
+  }
+
+  it('the veteran\'s second pulse (l.536; BUILD-36A, c): the wedge from the same staff', () => {
+    const r = ride(playOf(STAFF), true);
+    const wedge = r.laid.find((h) => h.attack === 'Resonant Chime-Staff' && h.own['form'] === 'cone');
+    expect(wedge, 'the wedge is laid').toBeDefined();
+    clips(r.bed, wedge!, staff(r));
+  });
 });
 
 describe('the walls\' clip: no other mark of the 32 cards carries the key, and no key strays', () => {
@@ -131,6 +164,8 @@ describe('the walls\' clip: no other mark of the 32 cards carries the key, and n
     'Belly Belch, Bile-Belly Troll: disk',
     'Chain-Snare Orbit, Huntsman of the Glade: donut',
     'Fairy Ring Snare, Armillary Countess: donut',
+    'Resonant Chime-Staff, Chime Caller: arc',
+    'Resonant Chime-Staff, Chime Caller: cone',
   ];
   for (const veteran of [false, true]) {
     it(`every card played once, ${veteran ? 'as a veteran' : 'below the veteran\'s level'}`, () => {
@@ -144,8 +179,8 @@ describe('the walls\' clip: no other mark of the 32 cards carries the key, and n
         }
       }
       expect(seen).toBeGreaterThan(half(PLAYS.length));
-      // Below the veteran's level the Countess lays no echo.
-      const want = CLIPPED.filter((k) => veteran || !k.startsWith('Fairy Ring Snare'));
+      // Below the veteran's level the Countess lays no echo and the Caller no second pulse.
+      const want = CLIPPED.filter((k) => veteran || !(k.startsWith('Fairy Ring Snare') || k.endsWith('cone')));
       expect([...keyed].sort()).toEqual([...want].sort());
     });
   }
