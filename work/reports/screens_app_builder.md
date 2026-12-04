@@ -2,6 +2,158 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## The count of BUILD-36B point 4: the names that take two lines in the upright phone's name plate. NOT A REV, a measure. Dec 3, 2026, 8:24 PM MT
+
+MEASURED 8:22 PM MT on 18f3aa6b by the layout's own text measure in a page (a scratch tool, not committed: the entry of `tests/ui/breaks/page-lines.entry.ts`, which composes a carried file as the app does and breaks each word as the painter draws it, `src/ui/paint.ts` `layingOf`; fed `boss_bar/bar_giant_upright_phone` and `boss_bar/bar_level_clear_upright_phone` at Text 100, 125 and 150 with the element `boss name` saying each name in turn). 0 page faults.
+
+- THE NAMES: every fight of every level of `src/data/levels.json` by its shown name (`fightName` of src/ui/binders/boss_warning.ts) and its kind word (`kindKey`: LORD, then DREAD BOSS, RUNNER, GIANT, BOSS), and each land's lord: 128 names, once each. 40 bosses, 24 giants, 8 lords, 8 Runners, 48 stronger forms (`Dread ...`).
+- THE PLATE IN A FIGHT is `bar_giant`'s on the upright phone: the name's box is 141 pt wide, room for two lines, 16 pt words. A lord's fight shows this plate too (src/ui/flow.ts l.117); the wider plate of `bar_level_clear` (175 pt) stands only at the level's clear (l.118).
+- Text 100, 125 and 150 break every name the same way (the upright phone's name keeps its size).
+
+| Kind | Names | Two lines in the fight's plate (141 pt) | Two lines in the Level clear plate (175 pt) |
+|---|---|---|---|
+| BOSS | 40 | 20 | 5 |
+| GIANT | 24 | 17 | 5 |
+| LORD | 8 | 5 | 0 |
+| RUNNER | 8 | 3 | 1 |
+| DREAD BOSS (stronger forms) | 48 | 47 | 34 |
+| All | 128 | 92 | 45 |
+
+- THE THREE TOTALS ASKED FOR: bosses 20 of 40, giants 17 of 24, lords 5 of 8.
+- DOES A LORD'S: YES. Five of the eight take two lines in his fight's plate: The Horned Warden, The Drowned Baron, The Winter Sovereign, The Ashen Monarch, The Gloaming Queen (each broken `The` / the rest, by the record's line rule the painter is told). Castellan Vane, Pharaoh of Dust and The Dawn Archon take one. In the Level clear plate none of the eight takes two.
+- No name takes three lines. One line is wider than its box by a tenth of a pixel: `Dread Wolfmother` of `Dread Wolfmother Thane`, 423.10 px of 423 (three device pixels a point).
+
+| Name | Kind | Lines in the fight's plate (141 pt) | As broken | Lines in the Level clear plate (175 pt) | Levels |
+|---|---|---|---|---|---|
+| Arbiter of Rays | BOSS | 1 | Arbiter of Rays | 1 | LA8-2, LA8-5 |
+| Avalanche Ettin | BOSS | 1 | Avalanche Ettin | 1 | LA5-3, LA5-5 |
+| Basalt Behemoth | BOSS | 1 | Basalt Behemoth | 1 | LA6-3, LA6-6 |
+| Battlement Gargoyle | BOSS | 2 | Battlement / Gargoyle | 1 | LA1-4, LA1-5 |
+| Bloodfen Mosquito Queen | BOSS | 2 | Bloodfen / Mosquito Queen | 2 | LA3-2, LA3-7 |
+| Briar Boggart | BOSS | 1 | Briar Boggart | 1 | LA7-2, LA7-6 |
+| Briar Huntmistress | BOSS | 2 | Briar / Huntmistress | 1 | LA2-1, LA2-4 |
+| Brigand Quarrelmaster | BOSS | 2 | Brigand / Quarrelmaster | 2 | LA1-2, LA1-4 |
+| Cinder Dung-Roller | BOSS | 2 | Cinder / Dung-Roller | 1 | LA4-3, LA4-6 |
+| Crag Wyvern Matriarch | BOSS | 2 | Crag / Wyvern Matriarch | 2 | LA5-4, LA5-6 |
+| Death's-Head Moth | BOSS | 2 | Death's-Head / Moth | 1 | LA7-1, LA7-4 |
+| Drowned Bell-Captain | BOSS | 2 | Drowned / Bell-Captain | 1 | LA3-4, LA3-6 |
+| Drowned Colossus | BOSS | 1 | Drowned Colossus | 1 | LA3-3, LA3-5 |
+| Ember Wyrm | BOSS | 1 | Ember Wyrm | 1 | LA6-4, LA6-6 |
+| Fen Hydra-Spawn | BOSS | 1 | Fen Hydra-Spawn | 1 | LA3-3, LA3-6 |
+| Frostbow Draugr | BOSS | 1 | Frostbow Draugr | 1 | LA5-1, LA5-4 |
+| Giant Dune Scorpion | BOSS | 2 | Giant / Dune Scorpion | 1 | LA4-1, LA4-4 |
+| Gold-Seam Titan | BOSS | 1 | Gold-Seam Titan | 1 | LA8-3, LA8-6 |
+| Great Roc | BOSS | 1 | Great Roc | 1 | LA4-3, LA4-5 |
+| Hierarch of the Host | BOSS | 2 | Hierarch of / the Host | 1 | LA8-1, LA8-4 |
+| Hollow Herald | BOSS | 1 | Hollow Herald | 1 | LA7-4, LA7-6 |
+| Hollow Sentinel | BOSS | 1 | Hollow Sentinel | 1 | LA2-2, LA2-7 |
+| Hollowmoon Owl | BOSS | 1 | Hollowmoon Owl | 1 | LA2-4, LA2-6 |
+| Icebound Mortarman | BOSS | 2 | Icebound / Mortarman | 1 | LA5-3, LA5-6 |
+| Jackal Sun-Archer | BOSS | 1 | Jackal Sun-Archer | 1 | LA4-3, LA4-5 |
+| Lantern Courtier | BOSS | 1 | Lantern Courtier | 1 | LA7-3, LA7-5 |
+| Mammoth Bull | BOSS | 1 | Mammoth Bull | 1 | LA5-2, LA5-5 |
+| Marsh-Gas Ferryman | BOSS | 2 | Marsh-Gas / Ferryman | 1 | LA3-1, LA3-4 |
+| Marshal of Ruin | BOSS | 1 | Marshal of Ruin | 1 | LA6-3, LA6-5 |
+| Powder-Badger | BOSS | 1 | Powder-Badger | 1 | LA1-3, LA1-5 |
+| Rotcap Sporemother | BOSS | 2 | Rotcap / Sporemother | 1 | LA2-3, LA2-5 |
+| Ruin Arbalester | BOSS | 1 | Ruin Arbalester | 1 | LA6-2, LA6-5 |
+| Sand-Khan of the Jackals | BOSS | 2 | Sand-Khan of / the Jackals | 2 | LA4-4, LA4-6 |
+| Seraph of the Long Watch | BOSS | 2 | Seraph of the / Long Watch | 2 | LA8-3, LA8-5 |
+| Siege-Breaker Ogre | BOSS | 2 | Siege-Breaker / Ogre | 1 | LA1-1, LA1-3 |
+| Skull-Banner Warchief | BOSS | 2 | Skull-Banner / Warchief | 1 | LA1-6, LA1-8 |
+| Smoke-Chain Bearer | BOSS | 2 | Smoke-Chain / Bearer | 1 | LA8-4, LA8-6 |
+| Spore Duchess | BOSS | 1 | Spore Duchess | 1 | LA7-3, LA7-5 |
+| Twin Forge-Wardens | BOSS | 2 | Twin / Forge-Wardens | 1 | LA6-1, LA6-4 |
+| Wolfmother Thane | BOSS | 2 | Wolfmother / Thane | 1 | LA2-3, LA2-6 |
+| Giant Ash Thrall | GIANT | 1 | Giant Ash Thrall | 1 | LA6-2 |
+| Giant Barkskin Treant | GIANT | 2 | Giant / Barkskin Treant | 1 | LA2-4 |
+| Giant Battering Rammer | GIANT | 2 | Giant Battering / Rammer | 2 | LA1-4 |
+| Giant Blackthorn Knight | GIANT | 2 | Giant Blackthorn / Knight | 2 | LA7-4 |
+| Giant Boar Raider | GIANT | 1 | Giant Boar Raider | 1 | LA1-1 |
+| Giant Bog Drowned | GIANT | 2 | Giant / Bog Drowned | 1 | LA3-1 |
+| Giant Brazen Eye-Wheel | GIANT | 2 | Giant / Brazen Eye-Wheel | 2 | LA8-1 |
+| Giant Briar Thrall | GIANT | 1 | Giant Briar Thrall | 1 | LA2-2 |
+| Giant Dawn Lancer | GIANT | 2 | Giant / Dawn Lancer | 1 | LA8-2 |
+| Giant Dire Wolf | GIANT | 1 | Giant Dire Wolf | 1 | LA2-1 |
+| Giant Frost Draugr | GIANT | 2 | Giant / Frost Draugr | 1 | LA5-1 |
+| Giant Gargoyle Hound | GIANT | 2 | Giant / Gargoyle Hound | 1 | LA1-2 |
+| Giant Glacial Ram | GIANT | 1 | Giant Glacial Ram | 1 | LA5-4 |
+| Giant Gloam Hound | GIANT | 2 | Giant / Gloam Hound | 1 | LA7-2 |
+| Giant Hellhound | GIANT | 1 | Giant Hellhound | 1 | LA6-1 |
+| Giant Iron Juggernaut | GIANT | 2 | Giant / Iron Juggernaut | 1 | LA6-4 |
+| Giant Jackal Raider | GIANT | 2 | Giant / Jackal Raider | 1 | LA4-1 |
+| Giant Marble Acolyte | GIANT | 2 | Giant / Marble Acolyte | 1 | LA8-4 |
+| Giant Marsh Leech | GIANT | 2 | Giant / Marsh Leech | 1 | LA3-2 |
+| Giant Mire Troll | GIANT | 1 | Giant Mire Troll | 1 | LA3-4 |
+| Giant Redcap Cutthroat | GIANT | 2 | Giant / Redcap Cutthroat | 2 | LA7-1 |
+| Giant Sand Skitterer | GIANT | 2 | Giant / Sand Skitterer | 1 | LA4-2 |
+| Giant Sandstone Golem | GIANT | 2 | Giant / Sandstone Golem | 2 | LA4-4 |
+| Giant Snow Stalker | GIANT | 2 | Giant / Snow Stalker | 1 | LA5-2 |
+| Castellan Vane | LORD | 1 | Castellan Vane | 1 | LA1-10, LA1 lord |
+| Pharaoh of Dust | LORD | 1 | Pharaoh of Dust | 1 | LA4-10, LA4 lord |
+| The Ashen Monarch | LORD | 2 | The / Ashen Monarch | 1 | LA6-10, LA6 lord |
+| The Dawn Archon | LORD | 1 | The Dawn Archon | 1 | LA8-10, LA8 lord |
+| The Drowned Baron | LORD | 2 | The / Drowned Baron | 1 | LA3-10, LA3 lord |
+| The Gloaming Queen | LORD | 2 | The / Gloaming Queen | 1 | LA7-10, LA7 lord |
+| The Horned Warden | LORD | 2 | The / Horned Warden | 1 | LA2-10, LA2 lord |
+| The Winter Sovereign | LORD | 2 | The / Winter Sovereign | 1 | LA5-10, LA5 lord |
+| Ashen Tithe-Rider | RUNNER | 1 | Ashen Tithe-Rider | 1 | LA6-3, LA6-5 |
+| Draugr Sled-Robber | RUNNER | 2 | Draugr / Sled-Robber | 1 | LA5-3, LA5-5 |
+| Fox Plunder-Rider | RUNNER | 1 | Fox Plunder-Rider | 1 | LA1-3, LA1-6 |
+| Gold-Thief on a Sand Strider | RUNNER | 2 | Gold-Thief on a / Sand Strider | 2 | LA4-2, LA4-5 |
+| Hob Horse-Thief | RUNNER | 1 | Hob Horse-Thief | 1 | LA7-3, LA7-5 |
+| Reliquary Hart | RUNNER | 1 | Reliquary Hart | 1 | LA2-3, LA2-5 |
+| Toadback Smuggler | RUNNER | 2 | Toadback / Smuggler | 1 | LA3-3, LA3-5 |
+| Treasury Chariot | RUNNER | 1 | Treasury Chariot | 1 | LA8-3, LA8-5 |
+| Dread Arbiter of Rays | DREAD BOSS | 2 | Dread Arbiter / of Rays | 1 | LA8-6, LA8-8 |
+| Dread Ashen Tithe-Rider | DREAD BOSS | 2 | Dread / Ashen Tithe-Rider | 2 | LA6-7 |
+| Dread Avalanche Ettin | DREAD BOSS | 2 | Dread / Avalanche Ettin | 1 | LA5-6, LA5-8, LA5-10 |
+| Dread Basalt Behemoth | DREAD BOSS | 2 | Dread / Basalt Behemoth | 2 | LA6-7, LA6-9, LA6-10 |
+| Dread Battlement Gargoyle | DREAD BOSS | 2 | Dread Battlement / Gargoyle | 2 | LA1-7, LA1-9 |
+| Dread Bloodfen Mosquito Queen | DREAD BOSS | 2 | Dread Bloodfen / Mosquito Queen | 2 | LA3-5, LA3-9 |
+| Dread Briar Boggart | DREAD BOSS | 2 | Dread / Briar Boggart | 1 | LA7-7, LA7-9, LA7-10 |
+| Dread Briar Huntmistress | DREAD BOSS | 2 | Dread Briar / Huntmistress | 2 | LA2-6, LA2-8 |
+| Dread Brigand Quarrelmaster | DREAD BOSS | 2 | Dread Brigand / Quarrelmaster | 2 | LA1-6, LA1-8 |
+| Dread Cinder Dung-Roller | DREAD BOSS | 2 | Dread Cinder / Dung-Roller | 2 | LA4-8, LA4-10 |
+| Dread Crag Wyvern Matriarch | DREAD BOSS | 2 | Dread Crag / Wyvern Matriarch | 2 | LA5-8, LA5-10 |
+| Dread Death's-Head Moth | DREAD BOSS | 2 | Dread Death's- / Head Moth | 2 | LA7-7, LA7-9 |
+| Dread Draugr Sled-Robber | DREAD BOSS | 2 | Dread Draugr / Sled-Robber | 2 | LA5-7 |
+| Dread Drowned Bell-Captain | DREAD BOSS | 2 | Dread Drowned / Bell-Captain | 2 | LA3-8, LA3-10 |
+| Dread Drowned Colossus | DREAD BOSS | 2 | Dread / Drowned Colossus | 2 | LA3-7, LA3-8, LA3-10 |
+| Dread Ember Wyrm | DREAD BOSS | 2 | Dread / Ember Wyrm | 1 | LA6-8, LA6-10 |
+| Dread Fen Hydra-Spawn | DREAD BOSS | 2 | Dread / Fen Hydra-Spawn | 2 | LA3-8, LA3-9 |
+| Dread Fox Plunder-Rider | DREAD BOSS | 2 | Dread / Fox Plunder-Rider | 2 | LA1-7 |
+| Dread Frostbow Draugr | DREAD BOSS | 2 | Dread / Frostbow Draugr | 2 | LA5-7, LA5-9 |
+| Dread Giant Dune Scorpion | DREAD BOSS | 2 | Dread Giant / Dune Scorpion | 2 | LA4-6, LA4-8, LA4-10 |
+| Dread Gold-Seam Titan | DREAD BOSS | 2 | Dread / Gold-Seam Titan | 2 | LA8-8, LA8-9, LA8-10 |
+| Dread Gold-Thief on a Sand Strider | DREAD BOSS | 2 | Dread Gold-Thief / on a Sand Strider | 2 | LA4-7 |
+| Dread Great Roc | DREAD BOSS | 1 | Dread Great Roc | 1 | LA4-7, LA4-9 |
+| Dread Hierarch of the Host | DREAD BOSS | 2 | Dread Hierarch / of the Host | 2 | LA8-7, LA8-9 |
+| Dread Hob Horse-Thief | DREAD BOSS | 2 | Dread / Hob Horse-Thief | 1 | LA7-7 |
+| Dread Hollow Herald | DREAD BOSS | 2 | Dread / Hollow Herald | 1 | LA7-8, LA7-10 |
+| Dread Hollow Sentinel | DREAD BOSS | 2 | Dread / Hollow Sentinel | 1 | LA2-5, LA2-9, LA2-10 |
+| Dread Hollowmoon Owl | DREAD BOSS | 2 | Dread / Hollowmoon Owl | 2 | LA2-7, LA2-9 |
+| Dread Icebound Mortarman | DREAD BOSS | 2 | Dread Icebound / Mortarman | 2 | LA5-8, LA5-9 |
+| Dread Jackal Sun-Archer | DREAD BOSS | 2 | Dread / Jackal Sun-Archer | 2 | LA4-7, LA4-9 |
+| Dread Lantern Courtier | DREAD BOSS | 2 | Dread / Lantern Courtier | 2 | LA7-6, LA7-8 |
+| Dread Mammoth Bull | DREAD BOSS | 2 | Dread / Mammoth Bull | 1 | LA5-7, LA5-9 |
+| Dread Marsh-Gas Ferryman | DREAD BOSS | 2 | Dread Marsh-Gas / Ferryman | 2 | LA3-6, LA3-9 |
+| Dread Marshal of Ruin | DREAD BOSS | 2 | Dread Marshal / of Ruin | 1 | LA6-8, LA6-9 |
+| Dread Powder-Badger | DREAD BOSS | 2 | Dread / Powder-Badger | 1 | LA1-7, LA1-9 |
+| Dread Reliquary Hart | DREAD BOSS | 2 | Dread / Reliquary Hart | 1 | LA2-7 |
+| Dread Rotcap Sporemother | DREAD BOSS | 2 | Dread Rotcap / Sporemother | 2 | LA2-8, LA2-9 |
+| Dread Ruin Arbalester | DREAD BOSS | 2 | Dread / Ruin Arbalester | 1 | LA6-6, LA6-8 |
+| Dread Sand-Khan of the Jackals | DREAD BOSS | 2 | Dread Sand-Khan / of the Jackals | 2 | LA4-8, LA4-9 |
+| Dread Seraph of the Long Watch | DREAD BOSS | 2 | Dread Seraph / of the Long Watch | 2 | LA8-7, LA8-9 |
+| Dread Siege-Breaker Ogre | DREAD BOSS | 2 | Dread Siege- / Breaker Ogre | 2 | LA1-5, LA1-8, LA1-10 |
+| Dread Skull-Banner Warchief | DREAD BOSS | 2 | Dread Skull- / Banner Warchief | 2 | LA1-9, LA1-10 |
+| Dread Smoke-Chain Bearer | DREAD BOSS | 2 | Dread Smoke- / Chain Bearer | 2 | LA8-8, LA8-10 |
+| Dread Spore Duchess | DREAD BOSS | 2 | Dread / Spore Duchess | 1 | LA7-8, LA7-9 |
+| Dread Toadback Smuggler | DREAD BOSS | 2 | Dread Toadback / Smuggler | 2 | LA3-7 |
+| Dread Treasury Chariot | DREAD BOSS | 2 | Dread / Treasury Chariot | 2 | LA8-7 |
+| Dread Twin Forge-Wardens | DREAD BOSS | 2 | Dread Twin / Forge-Wardens | 2 | LA6-7, LA6-9 |
+| Dread Wolfmother Thane | DREAD BOSS | 2 | Dread Wolfmother / Thane | 2 | LA2-8, LA2-10 |
+
 ## Rev F and rev G: the lost drawing context saves, pauses and waits for a fresh press; the top strip by the kind of bar (ruling C); the bar's notches read the fight's phases; G3's O500 under it; main 5c18b0b9 (T35) merged under all. Dec 3, 2026, 8:20 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 18f3aa6b586e084fe0697dc3c4896e677479b53b: rev F 754f1c1b4b258273d527b67c66ccff9682c96814, rev G 6130aeb1cb20c1e84a2020ef5c212f9b6cecbdaf and 2d582376 on it, G3's O500 (agent/screens-3 2e96139e8dca480a976f5322e5fe9a2458b6b71c, tests and its reader only) merged over them (f0871a3e), and the landed main 5c18b0b92c7f2d0eab94899b14de5982662097f3 (T35) merged over that. Rev E 45b4e7a3 (in trial t36) is under it. The tip adds this section alone. READ at 8:10 PM MT: origin/main is 7a5b39ce, one commit over 5c18b0b9 that changes `kit/` (3 files) and `work/` (29) and no code; the lead named 5c18b0b9 and that is the one merged.
@@ -67,7 +219,7 @@ THE TABLE, MEASURED (a scratch walk of the carried layouts through `pinnedRect` 
 - O844, `cap.trigger` (16 elements in the 8 not-approved phone layouts of Remap keys, drawn by nothing; the lead's point 7 of 8:14 PM MT names it mine in rev F): NOT IN THIS REV, and why. READ: the phones' boxes are 46.5 x 29 pt, the shape of the computer's 69 x 43 that names `cap.trigger.wide` (the register's plate with a plain run); `kit_parts.json`'s `cap.trigger` is 320 x 380, upright, and is never painted. So the layouts meant the plate the register holds, and the settling is the name: `cap.trigger.wide` in the 8 files. But the 8 are copies, byte for byte, of `pipeline/compose/layouts/remap_keys/` (`tests/ui/carry.test.ts` holds the bytes), laid by `pipeline/compose/moments/remap_keys.py`, which is lent to G2 and not to me. A name in `src/ui` that stands for the other was not built: G3's reader is held to the painter and the register, and it would be a second truth. My pick: G2 turns the name in its moment and lays the 8 files; I carry them in my next rev (the four places, the sha named to the sheets' painter); G3's count is reckoned, not typed, and falls to 4 by itself. Mailed to G2 with this rev.
 - The item icons (the lead's line of 6:48 PM MT): the binding is my rev after F over the landed t37, red first (BUILD-36B point 5). How many the screens hold at once, READ from the layouts (STATED, nothing is bound yet): in the menus `codex_armoury/later_reveal` names all 54 at once; in a ride the build's 12 slots (6 weapons, 6 relics) and the open decision's own: a Level Up hand with its slots names 12 distinct pictures at most, a fusion 7, a chest 5, Victory or Defeat 6. My pick: a ride holds its build's and its open decision's pictures only, the menus all 54.
 - BUILD-36B (the lead's mail of 8:14 PM MT): point 4, the count of names that take two lines in the upright phone's name plate, is owed and comes next as a measure, not a rev; point 3, nothing of a new upright block was begun; point 1, no layout is touched by this rev.
-- A real lord's level is not ridden in a test: the data has no lord's fight.
+- A real lord's level is not ridden in a test. (CORRECTED 8:24 PM MT: this line said "the data has no lord's fight", which was wrong. MEASURED on src/data/levels.json: 8 fights are a lord's, LA1-10 to LA8-10, each its level's last. What the made row of `tests/ui/hud-top.test.ts` holds is a lord's fight that is not its level's last, which the data does not have.)
 - The riders and the capture pass no kind yet (theirs; told by mail with this rev).
 - Standing, unchanged: the ending and credits finale on no road; a saved Victory shown again from its receipt; `fresh` for a mount; the read-only page's mount road not measured; O832 (the wait for the card `finish` has no test under Node); O833; the pan bar; the clipboard; Controls group at the next opening; the banner's reason line on other menus; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; `LINE_HEIGHT`; two real tabs (owed before Play review 2); Resume and Abandon; Import's paste box; remapped keys not saved; Defeat's dash contrast; scroll gaps; pad default; `Item.shade`; Bestiary's empty pane; the first frame's loading look; the seven readers of `stage === 'fight'` wait for L1; a Runner's escape bar has no composed layout.
 
