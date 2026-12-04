@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Proof sheet of a built giant: every cut key on its own canvas, clip by clip, beside the approved painting at the
+same scale, on a dark ground; the ground line and the anchor's column are drawn over each cell, so a key that jumps
+is seen. Writes proof/Dusk Knight - Work In Progress - <name> every cut key beside the approved painting ... .jpg
+
+  python3 src/world/bodies/big/dev/keys-sheet.py assets-src/body-la1-giant-gargoyle-hound [share of the size, 0.5]
+
+Nothing is repainted: the keys are pasted as they are cut, scaled by one factor for the sheet (named in the file)."""
+import json, os, sys
+
+from PIL import Image, ImageDraw
+
+GROUND = (58, 60, 68)
+
+
+def main():
+    folder = sys.argv[1]
+    share = float(sys.argv[2]) if len(sys.argv) > 2 else 0.5
+    plan = json.load(open(os.path.join(folder, 'prepared.json'), encoding='utf8'))
+    part = json.load(open(os.path.join(folder, 'part.json'), encoding='utf8'))
+    index = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))
+    cv = index['canvas']
+    sets = part['looks'][0]['sets']
+    # the cell: the box that holds the paint of every key, on the canvas
+    x0 = min(k['box'][0] for k in index['keys'].values()); y0 = min(k['box'][1] for k in index['keys'].values())
+    x1 = max(k['box'][0] + k['box'][2] for k in index['keys'].values()); y1 = max(k['box'][1] + k['box'][3] for k in index['keys'].values())
+    x0, y0, x1, y1 = max(0, x0 - 8), max(0, y0 - 8), min(cv['width'], x1 + 8), min(cv['height'], y1 + 24)
+    cw, ch = round((x1 - x0) * share), round((y1 - y0) * share)
+    cols = max(len(k) for k in sets.values()) + 1
+    sheet = Image.new('RGB', (cols * cw, len(sets) * ch), GROUND)
+    draw = ImageDraw.Draw(sheet)
+    ref = Image.open(os.path.join(folder, plan['parent']['cut']['file'])).convert('RGBA')
+    for r, (clip, keys) in enumerate(sets.items()):
+        cells = [None] + keys
+        for c, key in enumerate(cells):
+            ox, oy = c * cw, r * ch
+            if key is None:
+                im = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+                im.paste(ref, (cv['footX'] - ref.width // 2, cv['footY'] - ref.height))
+            else:
+                im = Image.open(os.path.join(folder, 'keys', key + '.png')).convert('RGBA')
+            cell = im.crop((x0, y0, x1, y1)).resize((cw, ch), Image.LANCZOS)
+            gy, gx = oy + round((cv['footY'] - y0) * share), ox + round((cv['footX'] - x0) * share)
+            draw.line([(ox, gy), (ox + cw - 1, gy)], fill=(96, 100, 112))
+            draw.line([(gx, gy - 6), (gx, gy + 6)], fill=(150, 156, 170))
+            sheet.paste(cell, (ox, oy), cell)
+            draw.text((ox + 6, oy + 4), 'the approved painting' if key is None else key, fill=(210, 214, 224))
+    os.makedirs(os.path.join(folder, 'proof'), exist_ok=True)
+    for old in os.listdir(os.path.join(folder, 'proof')):
+        if ' every cut key beside the approved painting ' in old:
+            os.remove(os.path.join(folder, 'proof', old))
+    name = (f"Dusk Knight - Work In Progress - {plan['name']} every cut key beside the approved painting at {round(share * 100)} percent "
+            f"of the painting's size - {sheet.width}x{sheet.height}.jpg")
+    sheet.save(os.path.join(folder, 'proof', name), quality=92)
+    print(name, os.path.getsize(os.path.join(folder, 'proof', name)))
+
+
+if __name__ == '__main__':
+    main()

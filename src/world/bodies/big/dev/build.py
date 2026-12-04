@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Builds the part of a prepared giant from its kept takes: cuts the sheets the picture tool returned (original/,
+bytes untouched) into one file a key (keys/), writes part.json, and makes the two frames the code lays over each
+key (edge/, flash/) with the mark's trail (marks.json). The Keep's first giant has the same three steps as three
+scripts of its own folder (cut-keys.py, make-part.py, derive.py); this is those steps for every giant prepared by
+prepare.py, reading what the folder already holds instead of a list typed twice.
+
+  python3 src/world/bodies/big/dev/build.py assets-src/body-la1-giant-gargoyle-hound
+
+What it reads:
+  prepared.json   the plan: each sheet's keys in their order, the reference pose that is a key (`calKey`), the pack
+  takes.json      the painter's book: which take of each piece is KEPT
+  cut.json        what is this body's own, where the cut needs a word (all of it optional):
+                    measure   `width` or `height`: the side of the reference pose the sheet is scaled by
+                              (when absent: the longer side of the approved cut under passed-in/)
+                    anchor    `feet` (the middle of the stance, read on the lowest rows of the body: a body on two
+                              legs) or `mass` (the body's own centre of paint: a body on four legs, whose lowest
+                              rows hold one paw)
+                    canvas    {width, height, footX, footY}
+                    figures   {sheet: [names]} where a kept sheet's figures are not the plan's (`unused`: a pose
+                              that is no key)
+                    stance    {key: [x0, x1]} the feet's own columns on the sheet
+                    ground    {key: row} the ground line's row on the sheet, where a pose stands above or lies
+                              below the lowest paint (a leap)
+                    leaveOut  {sheet: [[x0, y0, x1, y1]]} boxes of stray marks of the tool, no part of a figure
+What it does, and nothing else:
+  1. splits a sheet into its poses at the columns that hold no paint, or by the islands of paint where two poses
+     share a column (a small island joins the body nearest to it), so nothing is cut by eye;
+  2. scales the whole sheet by one factor, so that its first pose (asked as an unchanged copy of the approved
+     painting) is as long as that painting on its approved sheet: one scale a sheet, the same body in every key;
+  3. sets each key on one canvas with its ground on one line and its anchor on one column;
+  4. writes keys/<name>.png, keys/index.json, part.json, edge/<name>.png, flash/<name>.png and marks.json.
+The clip the plan calls `opening` is named `open` in the part, the name the painter asks (src/world/bodies/big).
+No colour is changed and nothing is painted in. No number of the game is typed here: the size is the class's drawn
+length read from the plan's table, the edge's widths and colours from src/world/bodies/plan-lines.json.
+Nothing reads a clock and nothing is random: run twice, the files are the same bytes."""
+import hashlib, json, os, sys
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..', '..'))
+ALPHA_MIN = 24      # a column or a row "holds paint" above this alpha
+GAP_MIN = 6         # empty columns that part two poses
+CANVAS = {'width': 1024, 'height': 800, 'footX': 512, 'footY': 740}   # the Keep's first giant's own canvas
+CLASS = 'Giant'
+
+
+def runs(mask, gap):
+    out, start, last = [], None, None
+    for i, v in enumerate(mask):
+        if v:
+            if start is None:
+                start = i
+            elif i - last > gap:
+                out.append((start, last + 1))
+                start = i
+            last = i
+    if start is not None:
+        out.append((start, last + 1))
+    return out
+
+
+def part_name(key):
+    return 'open-' + key.split('-')[-1] if key.startswith('opening-') else key
+
+
+def sheets_of(folder, plan, spec):
+    """The kept sheets and the name of each figure on them, left to right."""
+    book = json.load(open(os.path.join(folder, 'takes.json'), encoding='utf8'))
+    planned = {t['piece']: t for t in plan['takes']}
+    out = {}
+    for b in book:
+        if not b['kept'] or b['piece'] == 'look':
+            continue
+        t = planned[b['piece']]
+        names = spec.get('figures', {}).get(b['file'])
+        if names is None:
+            names = ['cal' + (':' + part_name(t['calKey']) if t.get('calKey') else '')] + [part_name(k) for k in t['keys']]
+        out[b['file']] = names
+    return out
+
+
+def split(im, a, n, sheet):
+    cols = [c for c in runs((a > ALPHA_MIN).sum(axis=0) > 1, GAP_MIN) if c[1] - c[0] > 40]
+    parts = []
+    if len(cols) == n:
+        for (x0, x1) in cols:
+            rows = np.where((a[:, x0:x1] > ALPHA_MIN).sum(axis=1) > 1)[0]
+            box = (x0, int(rows[0]), x1, int(rows[-1]) + 1)
+            parts.append((box, im.crop(box)))
+        return parts
+    lab, k = ndimage.label(a > ALPHA_MIN)
+    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, k + 1))
+    order = np.argsort(-sizes)
+    bodies = sorted([int(i) + 1 for i in order[:n]], key=lambda i: ndimage.center_of_mass(lab == i)[1])
+    if len(bodies) != n:
+        raise SystemExit(f'{sheet}: {len(bodies)} poses found, {n} named')
+    centres = [ndimage.center_of_mass(lab == i)[1] for i in bodies]
+    owner = np.full(k + 1, -1, dtype=int)
+    for i in range(1, k + 1):
+        if sizes[i - 1] > 12:
+            owner[i] = int(np.argmin([abs(ndimage.center_of_mass(lab == i)[1] - c) for c in centres]))
+    own = owner[lab]
+    for j in range(n):
+        m = own == j
+        ys, xs = np.where(m)
+        box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+        px = np.array(im.crop(box))
+        px[~m[box[1]:box[3], box[0]:box[2]]] = 0
+        parts.append((box, Image.fromarray(px, 'RGBA')))
+    return parts
+
+
+def cut(folder, plan, spec):
+    cv = spec.get('canvas', CANVAS)
+    ref = Image.open(os.path.join(folder, plan['parent']['cut']['file']))
+    measure = spec.get('measure', 'width' if ref.width > ref.height else 'height')
+    ref_px = ref.width if measure == 'width' else ref.height
+    anchor = spec.get('anchor', 'feet')
+    os.makedirs(os.path.join(folder, 'keys'), exist_ok=True)
+    index, order, bad = {}, [], 0
+    for sheet, names in sheets_of(folder, plan, spec).items():
+        path = os.path.join(folder, 'original', sheet + '.png')
+        sha = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+        im = Image.open(path).convert('RGBA')
+        left_out = spec.get('leaveOut', {}).get(sheet, [])
+        if left_out:
+            px0 = np.array(im)
+            for (bx0, by0, bx1, by1) in left_out:
+                px0[by0:by1, bx0:bx1, 3] = 0
+            im = Image.fromarray(px0, 'RGBA')
+        a = np.array(im)[:, :, 3]
+        parts = split(im, a, len(names), sheet)
+        cal = parts[0][0]
+        if not names[0].startswith('cal'):
+            raise SystemExit(f'{sheet}: its first figure is not the reference pose')
+        factor = ref_px / ((cal[2] - cal[0]) if measure == 'width' else (cal[3] - cal[1]))
+        for name, ((x0, y0, x1, y1), part) in zip(names, parts):
+            if name.startswith('cal'):
+                name = name[4:]
+            if name in ('', 'unused'):
+                continue
+            w, h = max(1, round(part.width * factor)), max(1, round(part.height * factor))
+            part = part.resize((w, h), Image.LANCZOS)
+            pa = np.array(part)[:, :, 3]
+            named = spec.get('stance', {}).get(name)
+            if named:
+                stance = ((named[0] + named[1]) / 2 - x0) * factor
+            else:
+                lab2, n2 = ndimage.label(pa > ALPHA_MIN)
+                if n2 > 1:
+                    big = 1 + int(np.argmax(ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))))
+                    pa = np.where(lab2 == big, pa, 0)
+                if anchor == 'mass':
+                    stance = float(ndimage.center_of_mass(pa > ALPHA_MIN)[1]) + 0.5
+                else:
+                    rows_b = np.where((pa > ALPHA_MIN).sum(axis=1) > 0)[0]
+                    foot_rows = pa[int(rows_b[-1] + 1 - (rows_b[-1] + 1 - rows_b[0]) * 0.12):rows_b[-1] + 1, :]
+                    xs = np.where((foot_rows > ALPHA_MIN).sum(axis=0) > 0)[0]
+                    stance = (int(xs[0]) + int(xs[-1]) + 1) / 2
+            ground = spec.get('ground', {}).get(name)
+            ox = round(cv['footX'] - stance)
+            oy = cv['footY'] - h if ground is None else cv['footY'] - round((ground - y0) * factor)
+            canvas = Image.new('RGBA', (cv['width'], cv['height']), (0, 0, 0, 0))
+            canvas.paste(part, (ox, oy))
+            if ox < 0 or oy < 0 or ox + w > cv['width'] or oy + h > cv['height']:
+                print(f'{name}: does not fit the canvas ({ox},{oy},{w},{h})', file=sys.stderr)
+                bad += 1
+            canvas.save(os.path.join(folder, 'keys', name + '.png'), optimize=True)
+            if name in index:
+                raise SystemExit(f'{name}: cut twice ({index[name]["sheet"]} and {sheet})')
+            index[name] = {'sheet': f'original/{sheet}.png', 'sheetSha256': sha, 'sheetBox': [x0, y0, x1, y1],
+                           'factor': round(factor, 5), 'box': [ox, oy, w, h], 'stance': round(float(stance), 1)}
+            order.append(name)
+    for stale in sorted(os.listdir(os.path.join(folder, 'keys'))):
+        if stale.endswith('.png') and stale[:-4] not in index:
+            os.remove(os.path.join(folder, 'keys', stale))
+    with open(os.path.join(folder, 'keys', 'index.json'), 'w') as f:
+        json.dump({'canvas': cv, 'reference': {'file': plan['parent']['cut']['file'], 'measure': measure, 'px': ref_px},
+                   'anchor': anchor, 'keys': index}, f, indent=1)
+        f.write('\n')
+    if bad:
+        raise SystemExit(f'{bad} keys do not fit the canvas')
+    return cv, ref_px, measure, index, order
+
+
+def drawn_length():
+    lines = open(os.path.join(ROOT, 'game-plan', 'BALANCE-feel.md'), encoding='utf-8').read().split('\n')
+    head = next(i for i, l in enumerate(lines) if l.startswith('| Enemy class |') and 'Drawn length (L)' in l)
+    col = [c.strip() for c in lines[head].strip('|').split('|')].index('Drawn length (L)')
+    for i in range(head + 2, len(lines)):
+        if not lines[i].startswith('|'):
+            break
+        cells = [c.strip() for c in lines[i].strip('|').split('|')]
+        if cells[0] == CLASS:
+            return float(cells[col]), i + 1
+    raise SystemExit('the plan gives no drawn length for ' + CLASS)
+
+
+def clip_of(name):
+    return name.rsplit('-', 1)[0]
+
+
+def write_part(folder, plan, cv, ref_px, measure, index, order):
+    L, line = drawn_length()
+    # the keys of a clip in their own order (move-1, move-2, ...), the clips in the order they were cut
+    sets = {}
+    for n in order:
+        sets.setdefault(clip_of(n), []).append(n)
+    for c in sets:
+        sets[c].sort(key=lambda n: int(n.rsplit('-', 1)[1]))
+    names = [n for c in sets.values() for n in c]
+    frames = [{'name': pre + n, 'file': f'{sub}/{n}.png', 'from': index[n]['sheet']}
+              for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for n in names]
+    side = 'length, nose to tail tip,' if measure == 'width' else 'height'
+    part = {
+        'part': os.path.basename(os.path.abspath(folder)), 'pack': f"la{plan['land']}",
+        'size': {'px': ref_px, 'L': L,
+                 'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
+                         f"{ref_px} px is the {plan['name']}'s {side} on its approved painting "
+                         f"({plan['parent']['cut']['file']}), to which build.py scales every key. "
+                         "tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this "
+                         "number parts from it."},
+        'anchor': [cv['footX'], cv['footY']],
+        'frames': frames,
+        'looks': [{'kind': 'enemy', 'look': plan['id'], 'form': 'giant', 'sets': sets}],
+    }
+    with open(os.path.join(folder, 'part.json'), 'w') as f:
+        json.dump(part, f, indent=2)
+        f.write('\n')
+    return part, names
+
+
+def band(s, lo, hi):
+    return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
+
+
+def derive(folder, part, names, index):
+    lines = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
+    value = lambda n: lines[n]['value']
+    rgb = lambda n: [int(value(n).lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)]
+    px_per_l = part['size']['px'] / part['size']['L']
+    inside = value('edge_dark_inside_L') * px_per_l
+    outside = (value('edge_dark_L') - value('edge_dark_inside_L')) * px_per_l
+    if outside > value('edge_dark_outside_max_L') * px_per_l + 1e-9:
+        raise SystemExit('the dark edge would stand further outside than the plan allows')
+    ivory = value('edge_ivory_L') * px_per_l
+    level = value('edge_contour_alpha_pct') / 100 * 255
+    dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
+    for sub in ('edge', 'flash'):
+        os.makedirs(os.path.join(folder, sub), exist_ok=True)
+        for stale in sorted(os.listdir(os.path.join(folder, sub))):
+            if stale.endswith('.png') and stale[:-4] not in index:
+                os.remove(os.path.join(folder, sub, stale))
+    part_dir = os.path.relpath(os.path.abspath(folder), ROOT).replace(os.sep, '/')
+    marks = {}
+    for name in names:
+        im = np.array(Image.open(os.path.join(folder, 'keys', name + '.png')).convert('RGBA'))
+        m = im[..., 3].astype(float) >= level
+        s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
+        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+        out = np.zeros_like(im)
+        w = np.maximum(cd + ci, 1e-9)[..., None]
+        out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
+        out[..., 3] = np.round(np.clip(cd + ci, 0, 1) * 255).astype(np.uint8)
+        out[out[..., 3] == 0] = 0
+        if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
+            raise SystemExit(f'{name}: the edge touches the canvas; the canvas is too small')
+        Image.fromarray(out, 'RGBA').save(os.path.join(folder, 'edge', name + '.png'), optimize=True)
+        fl = np.zeros_like(im)
+        fl[..., :3] = 255
+        fl[..., 3] = im[..., 3]
+        fl[fl[..., 3] == 0] = 0
+        Image.fromarray(fl, 'RGBA').save(os.path.join(folder, 'flash', name + '.png'), optimize=True)
+        sheet = index[name]['sheet']
+        sha = hashlib.sha256(open(os.path.join(folder, sheet), 'rb').read()).hexdigest()
+        if sha != index[name]['sheetSha256']:
+            raise SystemExit(f'{name}: {sheet} is not the file keys/index.json names')
+        for sub in ('keys', 'edge', 'flash'):
+            marks[f'{part_dir}/{sub}/{name}.png'] = {'original': f'{part_dir}/{sheet}', 'sha256': sha}
+    with open(os.path.join(folder, 'marks.json'), 'w') as f:
+        json.dump({'made_by': ['src/world/bodies/big/dev/build.py'], 'files': marks}, f, indent=1)
+        f.write('\n')
+    return outside, inside, ivory, px_per_l
+
+
+def main():
+    folder = sys.argv[1]
+    plan = json.load(open(os.path.join(folder, 'prepared.json'), encoding='utf8'))
+    spec_path = os.path.join(folder, 'cut.json')
+    spec = json.load(open(spec_path, encoding='utf8')) if os.path.exists(spec_path) else {}
+    cv, ref_px, measure, index, order = cut(folder, plan, spec)
+    part, names = write_part(folder, plan, cv, ref_px, measure, index, order)
+    outside, inside, ivory, px_per_l = derive(folder, part, names, index)
+    want = sorted(part_name(k) for k in plan['keys'])
+    missing = [k for k in want if k not in index]
+    print(f"{plan['name']}: {len(names)} keys of {len(want)} cut ({ref_px} px the {measure}, {px_per_l:.1f} px a L; edge "
+          f"{outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory)" + (f"; NOT YET: {', '.join(missing)}" if missing else ''))
+
+
+if __name__ == '__main__':
+    main()

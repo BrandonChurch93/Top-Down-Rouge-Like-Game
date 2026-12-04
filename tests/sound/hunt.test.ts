@@ -9,6 +9,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { KEY_JOIN, cuesOf, newMemory, signalsOf } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { settingNumber } from '../../src/data/index';
+import { fusionRow, run, still, weaponFixture } from '../sim/weapons/helper';
 import { HUNT, huntRide, start } from './hunt';
 import type { HuntRide } from './hunt';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -118,5 +120,78 @@ describe('The Wild Hunt on a ride: each of its two attacks tells its own start',
     console.log(`SOUND the Wild Hunt's ride, the two beats swapped: faults ${heard.faults.length}`);
     expect(heard.faults.length).toBeGreaterThanOrEqual(heard.diveOnly + heard.arrowsOnly);
     expect(heard.diveOnly + heard.arrowsOnly).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * A volley whose foes are gone at its tick (the mapper's row O605, NOT DONE: "a volley whose foes are gone at its
+ * tick is asked in no ride"). The owner's own words (src/sim/weapons/the_wild_hunt.ts l.177): "The arrows choose
+ * their foes on the tick they are loosed ... a volley with nothing left to aim at looses none and says nothing."
+ * On the weapons' own bed (tests/sim/weapons/helper.ts; the Hunt carried as the owner's test carries it, by the
+ * plan's row of the fusion): one still foe in the flock's orbit, so the volley's clock starts; then the foe is
+ * gone before the wind-up is over (or is left, the control), and the bed runs a volley's whole cooldown.
+ * What the volley did is read from the owner's own state (the slot's `attackNo` and `loosed`) and from the
+ * contract's shapes (a capsule of the Hunt is an arrow), not from its events.
+ */
+interface Empty {
+  /** The volleys whose clock started, and whether the first came to the tick its arrows leave. */
+  volleys: number; cameDue: boolean;
+  /** The first tick an arrow's shape stood from; -1: none. And how many arrows' shapes were seen. */
+  leftAt: number; arrows: number;
+  /** The ticks the Hunt said `volley`, and the ticks the arrows' cue was asked for. */
+  said: number[]; asked: number[];
+}
+
+function volleyOf(foeGone: boolean): Empty {
+  const row = fusionRow(HUNT);
+  const fx = weaponFixture(HUNT, row.rank, row.form);
+  const foe = still(fx, (fx.state.rider.facing * settingNumber('w_falcons_orbit_L')) / 2, 0);
+  const seen = new Set<number>();
+  const out: Empty = { volleys: 0, cameDue: false, leftAt: -1, arrows: 0, said: [], asked: [] };
+  const cooldown = fx.ctx.ticks(settingNumber('f_wildhunt_arrow_cooldown_s'));
+  for (let i = 0; i < cooldown; i++) {
+    run(fx, 1);
+    // The volley's clock has started on the first tick: the foe goes before its arrows are due.
+    if (i === 0 && foeGone) foe.gone = true;
+    for (const shape of fx.state.shapes) {
+      if (shape.weapon !== HUNT || shape.shape.kind !== 'capsule' || seen.has(shape.id)) continue;
+      seen.add(shape.id);
+      out.arrows++;
+      if (out.leftAt < 0) out.leftAt = shape.from;
+    }
+  }
+  out.volleys = Number(fx.slot.own['attackNo'] ?? 0);
+  out.cameDue = fx.slot.own['loosed'] === true;
+  const memory = newMemory(start);
+  for (const event of fx.ctx.events) {
+    if (event.type === 'weaponFired' && event.weapon === HUNT && event.beat === VOLLEY) out.said.push(event.tick);
+    for (const signal of signalsOf(event, memory)) if (cuesOf(signal).includes(ARROWS)) out.asked.push(event.tick);
+  }
+  return out;
+}
+
+describe('The Wild Hunt: a volley whose foes are gone at the tick its arrows are due', () => {
+  it('looses no arrow, says no volley, and W076 is asked for at no tick', () => {
+    const empty = volleyOf(true);
+    console.log(`SOUND the Wild Hunt's empty volley: volleys begun ${empty.volleys}, came due ${empty.cameDue}; arrows ${empty.arrows}; `
+      + `${VOLLEY} said on ticks [${empty.said.join(', ')}]; ${ARROWS} asked for on ticks [${empty.asked.join(', ')}]`);
+    // The owner's own state: the volley's clock started once and came to the tick its arrows were due.
+    expect(empty.volleys).toBe(1);
+    expect(empty.cameDue).toBe(true);
+    expect(empty.arrows).toBe(0);
+    expect(empty.said).toEqual([]);
+    expect(empty.asked).toEqual([]);
+  });
+
+  it('red control: the same volley with the foe left standing looses its arrows, and W076 is asked for once, on the tick they leave', () => {
+    const full = volleyOf(false);
+    console.log(`SOUND the Wild Hunt's volley, the foe left: volleys begun ${full.volleys}, came due ${full.cameDue}; arrows ${full.arrows}, the first from tick ${full.leftAt}; `
+      + `${VOLLEY} said on ticks [${full.said.join(', ')}]; ${ARROWS} asked for on ticks [${full.asked.join(', ')}]`);
+    expect(full.volleys).toBe(1);
+    expect(full.cameDue).toBe(true);
+    expect(full.arrows).toBe(settingNumber('f_wildhunt_arrows'));
+    expect(full.leftAt).toBeGreaterThanOrEqual(0);
+    expect(full.said).toEqual([full.leftAt]);
+    expect(full.asked).toEqual([full.leftAt]);
   });
 });

@@ -1,6 +1,7 @@
 // The Settings' rows on the road (game-plan/GAME-PLAN-settings.md l.26, the master table; l.297, the presses):
 // a press on a row sets the one value in the store, the screen stays and shows it. Every press here is a press
 // of a control the composed screen holds; every value is one of the plan's table (src/ui/settings-rows.ts).
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { Focus, listsFor, takeIntent } from '../../src/app/inputs/intents';

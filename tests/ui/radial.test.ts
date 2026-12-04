@@ -7,6 +7,7 @@
 // painter the ellipse and the stops the file's own words give; the painter lays one picture made of bytes, clear
 // where the file says clear; the fog's ellipses and the fills of several gradients are no such ground (they are
 // told as layers since the rev after: tests/ui/fog.test.ts). The boxes of the made-up files are made up; every share is read from the file it stands in.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, radialOf } from '../../src/ui/compose';
 import type { Composed, Item, Radial } from '../../src/ui/compose';

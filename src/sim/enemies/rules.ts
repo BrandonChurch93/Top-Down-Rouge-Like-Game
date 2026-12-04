@@ -3,7 +3,7 @@
 // ended, a body was killed, once a tick; a card's aim, a step that carries a body, a start before the body's
 // own, a march, a hazard of its own that leaves. Briar Snags (LA2) and Cinder Fall (LA6) stand in landrule.ts
 // beside what every rule shares, and Lingering Bile (LA3) with the Venom Toad's pool.
-import type { Ctx, Enemy, State, Vec } from '../contract/index';
+import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Host, Laid, LandRule, RuleEnd } from './frame';
 import { formation } from './formation';
 import { glamour } from './glamour';
@@ -12,6 +12,32 @@ import { shards } from './shards';
 
 /** The rules of the list: Sand Ridges (LA4), Shatter Shards (LA5), Fae Glamour (LA7), Geometric Formation (LA8). */
 export const RULES: readonly LandRule[] = [ridges, shards, glamour, formation];
+
+/**
+ * What a body withdrawn at a boss's warning keeps of the rules' own (LandRule.keep): each entry of its bag
+ * that a rule of the list names and the body carries, under the entry's own name; null where there is none.
+ */
+export function rulesKeep(e: Enemy): JsonObject | null {
+  let note: JsonObject | null = null;
+  for (const r of RULES) {
+    if (r.keep === undefined) continue;
+    const entry = e.ai[r.keep];
+    if (entry === undefined) continue;
+    note = { ...(note ?? {}), [r.keep]: entry };
+  }
+  return note;
+}
+
+/**
+ * A body that returned takes up what it kept (LandRule.keep): each entry of its bag's `note` goes back under
+ * its own name and the note is gone. The director hands the note back as the enemies wrote it.
+ */
+export function rulesTakeUp(e: Enemy): void {
+  const note = e.ai['note'];
+  if (note === undefined) return;
+  if (note !== null && typeof note === 'object' && !Array.isArray(note)) for (const key of Object.keys(note)) e.ai[key] = note[key]!;
+  delete e.ai['note'];
+}
 
 /** True when a rule of the list listens for an attack's end. */
 export function anyRuleEnds(): boolean {

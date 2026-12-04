@@ -72,8 +72,8 @@ def tree():
     def git(*a):
         return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     sha = git('rev-parse', 'HEAD')
-    # a picture of proof/ is what these scripts write: it is no edit of the code that draws
-    dirty = [l for l in git('status', '--porcelain', '--', 'src', 'assets-src').splitlines() if not l.rstrip('"').endswith(('.jpg', '.png'))]
+    # what lies in a proof/ folder is what these scripts write (sheets, stills, the run's facts): it is no edit of the code that draws
+    dirty = [l for l in git('status', '--porcelain', '--', 'src', 'assets-src').splitlines() if '/proof/' not in l]
     words = f'TREE: {sha}' + (f', with {len(dirty)} uncommitted file(s) of src/ or assets-src/' if dirty else ', no uncommitted file of src/ or assets-src/')
     note = os.environ.get('DUSK_PROOF_TREE')
     return words + (f' ({note})' if note else '')
@@ -113,9 +113,10 @@ def legend(sheet, title, lines):
 LIMIT = 3_000_000   # bytes: no proof over 3 MB (the lead's rule of Dec 3, 8:41 PM MT)
 
 
-def write(im, path):
-    """A sheet as JPEG of quality 92 (the lead's rule of Dec 3, 1:03 AM MT); a sheet over the limit is removed and the script stops."""
-    im.convert('RGB').save(path, quality=92)
+def write(im, path, fine=False):
+    """A sheet as JPEG of quality 92 (the lead's rule of Dec 3, 1:03 AM MT); a sheet over the limit is removed and the script stops.
+    `fine` keeps the colour at every pixel (no halving of the colour's grid), for a sheet that is about lines of one pixel."""
+    im.convert('RGB').save(path, quality=92, **({'subsampling': 0} if fine else {}))
     size = os.path.getsize(path)
     if size > LIMIT:
         os.remove(path)
@@ -139,13 +140,38 @@ def moments(ms):
 WINDOWS = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}
 
 
+def camera(s):
+    """What the dev page read of the rules' camera at a still (dev.ts, zoomOf): the pixels a L drawn, the window's own with no zoom, the rules' zoom."""
+    for c in (s.get('handed'), s.get('at'), s):
+        if isinstance(c, dict) and 'zoom' in c and 'basePxPerL' in c:
+            return c
+    sys.exit(f"STOPPED, no sheet written: the still {s.get('file')} names no zoom: ride it again with this tree's still.mjs")
+
+
+def number(z):
+    return f'{z:.2f}' if abs(z - round(z, 2)) < 5e-4 else f'{z:.3f}'
+
+
+def scale(stills):
+    """The scale of one window's stills in words: the pixels a L drawn and the rules' zoom beside the window's own pixels a L
+    (the lead's mail of Dec 4, 2026, 1:48 AM MT: in a fight's ring the rules' camera widens the view, and a body is drawn smaller by the zoom)."""
+    cams = [camera(s) for s in stills]
+    px, zoom, base = [c['pxPerL'] for c in cams], [c['zoom'] for c in cams], cams[0]['basePxPerL']
+    for c in cams:   # the claim is held on the still's own numbers: what is drawn is the window's scale over the zoom
+        if abs(c['pxPerL'] * c['zoom'] - c['basePxPerL']) > 0.01 * c['basePxPerL']:
+            sys.exit(f"STOPPED, no sheet written: {c['pxPerL']:.2f} px a L times the zoom {c['zoom']:.3f} is not the window's {c['basePxPerL']:.2f} px a L")
+    if max(zoom) - min(zoom) < 5e-4:
+        return f"{px[0]:.2f} px a L, zoom {number(zoom[0])} of the window's {base:.2f} px a L"
+    return f"{min(px):.2f} to {max(px):.2f} px a L, zoom {number(max(zoom))} to {number(min(zoom))} of the window's {base:.2f} px a L"
+
+
 def act_rows(stills, after=''):
     """The rows of a sheet of an attack in the level (ACT.json's stills): a window a row, its pixels a L, its body and its ticks."""
     said = []
     for w, label in WINDOWS.items():
         own = [s for s in stills if s['window'] == w]
         if own:
-            said.append(f"{label} ({own[0]['pxPerL']:.2f} px a L; body id {own[0]['id']}, attack from tick {own[0]['since']})")
+            said.append(f"{label} ({scale(own)}; body id {own[0]['id']}, attack from tick {own[0]['since']})")
     return f"ROWS, top to bottom: {', '.join(said)}, each at 100 percent of its window{after}."
 
 

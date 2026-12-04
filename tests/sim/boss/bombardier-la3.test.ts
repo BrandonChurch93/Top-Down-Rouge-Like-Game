@@ -10,7 +10,7 @@
 // built (its PROPOSAL of Dec 3, 2026, 8:59 PM MT). Where the role does not ask it, the test asks it on the
 // same tick and lays its answer as the role lays ground (`byHand`): a stand-in of that door, behind a check
 // that the role did not ask.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { addHazard } from '../../../src/sim/contract/index';
@@ -24,6 +24,15 @@ import { NEAR, at, rawOfClass, rideTo, roleFixture, tick, until } from './role-h
 import type { RoleFixture } from './role-helpers';
 import { momentOf, moments } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<BombardierKit>;
 type Circle = Shape & { kind: 'circle' };

@@ -9,6 +9,7 @@
 // his ruling of Dec 3, 7:12 AM MT): each copy of it is named not approved in its ledger, by file; the
 // planning's file is the one carried where both sources hold a name; the carry writes nothing but its own
 // copies and ledgers.
+import './fit/limit-files';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';

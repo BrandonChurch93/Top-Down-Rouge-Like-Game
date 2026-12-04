@@ -4,10 +4,11 @@
 // same line of no width against the same walls: floor shown clear is floor the rules count as clear.
 //
 // Pure functions: they read the state and write nothing; no rule reads the machine.
+import { wholeOf } from './shapes';
 import { clipsMark, firstHit } from './solids';
 import { solidsOf } from './state';
 import { HAZARD_CLIPS } from './types';
-import type { AnyShape, Hazard, HazardClip, Solid, State, Vec } from './types';
+import type { Hazard, HazardClip, HazardShape, Solid, State, Vec } from './types';
 
 const CLIPS: readonly unknown[] = HAZARD_CLIPS;
 const NO_WALLS: readonly Solid[] = [];
@@ -24,12 +25,14 @@ export function isHazardClip(word: unknown): word is HazardClip {
  * manager's BUILD-36A of Dec 3, 2026, 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc "takes
  * the key as the disk and the ring do", cut from "the planted staff's place", and "the point is one for the
  * whole tell and the pulse"; the sector's x, y is that place whatever its inner radius). Null for a capsule
- * and a box.
+ * and a box. A shape with a hole (HazardShape) is shadowed from its whole's point (wholeOf): the hole moves
+ * no centre.
  * PICK (game-plan/ENEMIES-elites.md l.20, "danger marks ... clip strictly at solid boundary walls"): no word
  * names a centre for a capsule or a box, so none is taken for them: the key on such a shape cuts nothing (it
  * reads as no key) and the guard clipStrays says so. Opening one more shape is one case here.
  */
-export function clipCentre(shape: AnyShape): Vec | null {
+export function clipCentre(of: HazardShape): Vec | null {
+  const shape = wholeOf(of);
   return shape.kind === 'circle' || shape.kind === 'ring' || shape.kind === 'sector' ? { x: shape.x, y: shape.y } : null;
 }
 

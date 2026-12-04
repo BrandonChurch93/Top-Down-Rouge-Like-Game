@@ -1,0 +1,36 @@
+// The tell sheets of level 1's bodies, all made again by one command (a landing makes the rides anew, and a
+// sheet is of the ride it names): each row is one run of tell.mjs, one after the other, never two at once.
+//   node src/world/sheets/dev/tells.mjs [--only <word of a row's name>]
+// It prints each run's last lines and its exit code, and ends with 1 where a run did (a moment that the new
+// ride no longer holds is a finding, named by tell.mjs with its counts; the row's words are then looked at
+// again by hand). The stills of the window that tell.mjs writes beside the sheets are over the proof rule's
+// 3 MB: they are moved out by hand, the untracked ones alone.
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const at = (p) => fileURLToPath(new URL(`../../../../${p}`, import.meta.url));
+const WIDE = 'judged/la1-1-none-seed-20261202-wide.json';
+const ROWS = [
+  ['Boar Raider', ['--look', 'enemy_la1_boar_raider', '--what', 'Boar Raider', '--replay', WIDE, '--teller', 'regular', '--forms', 'regular,event,helper']],
+  ['Gargoyle Hound', ['--look', 'enemy_la1_gargoyle_hound', '--what', 'Gargoyle Hound', '--replay', WIDE, '--teller', 'regular', '--forms', 'regular,event,helper']],
+  ['Gargoyle Hound elite', ['--look', 'enemy_la1_gargoyle_hound', '--what', 'Gargoyle Hound elite', '--replay', WIDE, '--teller', 'elite', '--forms', 'regular,event,helper,elite', '--to', '760']],
+  // the elite Boar Raider says a tell on the ride of seed 3 alone (acts.mjs)
+  ['Boar Raider elite', ['--look', 'enemy_la1_boar_raider', '--what', 'Boar Raider elite', '--replay', 'replays/la1-1-none-seed-3.json', '--teller', 'elite', '--forms', 'regular,event,helper,elite', '--to', '230']],
+  ['Ironclad Captain', ['--look', 'enemy_la1_ironclad_captain', '--what', 'Ironclad Captain', '--replay', WIDE, '--teller', 'namedElite', '--forms', 'namedElite', '--self', '--card', 'Heavy Cleave', '--to', '760']],
+  ['Ironclad Captain rally', ['--look', 'enemy_la1_ironclad_captain', '--what', 'Ironclad Captain rally', '--replay', WIDE, '--teller', 'namedElite', '--forms', 'namedElite', '--self', '--card', 'Shield-Wall Rally', '--to', '760']],
+  // the Ogre says the fight's pose and never a walk before a Charge: its tell beside the strike of the Charge before
+  ['Siege-Breaker Ogre', ['--look', 'enemy_la1_siege_breaker_ogre', '--what', 'Siege-Breaker Ogre', '--replay', WIDE, '--teller', 'boss', '--forms', 'boss', '--self', '--lead', '50', '--card', 'B1', '--margin', '2', '--clear', '2', '--moving', 'strike', '--walk', 'charge-strike', '--to', '760']],
+];
+const i = process.argv.indexOf('--only');
+const only = i > 0 ? process.argv[i + 1] : '';
+let red = 0;
+for (const [name, words] of ROWS) {
+  if (only && !name.includes(only)) continue;
+  const run = spawnSync('node', [at('src/world/sheets/dev/tell.mjs'), ...words], { encoding: 'utf8' });
+  const lines = `${run.stdout}${run.stderr}`.trim().split('\n');
+  console.log(`tells: ${name}: exit ${run.status}`);
+  for (const line of lines.slice(-2)) console.log(`  ${line}`);
+  if (run.status !== 0) red++;
+}
+console.log(`tells: ${red} of the runs ended red`);
+process.exit(red ? 1 : 0);

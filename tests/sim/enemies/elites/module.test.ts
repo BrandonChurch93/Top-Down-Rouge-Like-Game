@@ -11,7 +11,7 @@ import { siteFree } from '../../../../src/sim/enemies/landrule';
 import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { idByName, walkerOf } from './bed';
+import { idByName, rulesOf, walkerOf } from './bed';
 
 const probe = makeBed();
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -38,7 +38,7 @@ describe('the named elites in the real module', () => {
     });
     // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest: it
     // shows nothing and hurts nothing): no card's hazard, and it rests for a land's rule one of the cards lays.
-    for (const r of [...seen.values()].filter((h) => h.rest)) expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), 'a rest is of a rule a card lays').toContain(r.attack);
+    for (const r of [...seen.values()].filter((h) => h.rest)) expect(rulesOf(cards), 'a rest is of a rule a card lays').toContain(r.attack);
     const laid = [...seen.values()].filter((h) => !h.rest);
     expect(laid.length, 'it plays a card').toBeGreaterThan(0);
     for (const h of laid) {

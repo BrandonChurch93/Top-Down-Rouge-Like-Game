@@ -4,8 +4,8 @@
 // No number of the game is typed here. The numbers a test expects are read from the data (the settings, the
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
 import { SOUND_KEY_JOIN, catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters, soundCues, soundTriggers } from '../../../src/data/index';
-import { RIDER_PASSING, addEnemy, makeFixture, solidGap, stubModules } from '../../../src/sim/contract/index';
-import type { AnyShape, DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, LevelId, Modules, RemoveHow, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import { RIDER_PASSING, addEnemy, isHoled, makeFixture, solidGap, stubModules, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, HazardShape, LevelId, Modules, RemoveHow, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
 import type { BossOwn, BossPhase } from '../../../src/sim/boss/index';
@@ -392,8 +392,13 @@ function wrapAngle(a: number): number {
   return Math.atan2(Math.sin(a), Math.cos(a));
 }
 
-/** True when a point lies in a shape: any shape of the contract, the box among them (CONTRACT 3, H1). */
-export function inside(s: AnyShape, p: Vec): boolean {
+/**
+ * True when a point lies in a shape: any shape a hazard may carry, the box among them (CONTRACT 3, H1) and the
+ * shape with a hole (CONTRACT 3C, HazardShape). The hole is TESTED, never filled: a point in the hole is not
+ * in the shape (touchesHoled; the hole's own edge counts as the hole).
+ */
+export function inside(s: HazardShape, p: Vec): boolean {
+  if (isHoled(s)) return touchesHoled(s, p.x, p.y, 0, (whole) => inside(whole, p));
   switch (s.kind) {
     case 'box': {
       // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
@@ -438,15 +443,18 @@ export function laneOf(h: Hazard): { x0: number; y0: number; x1: number; y1: num
 export const NEAR = 1 / 1000;
 
 /** True where a place lies in one of the things' shapes: the marks of a tell, the pieces of a strike. */
-export function held(list: readonly { shape: AnyShape }[], p: Vec): boolean {
+export function held(list: readonly { shape: HazardShape }[], p: Vec): boolean {
   return list.some((h) => inside(h.shape, p));
 }
 
 /**
  * The ground of a shape by samples: the places of a square grid of the grain, laid from the world's zero,
- * that lie in it. The grain is a limit of the test that asks, no number of the game.
+ * that lie in it. The grain is a limit of the test that asks, no number of the game. Of a shape with a hole
+ * the grid is laid over the whole shape (its reach: wholeOf) and each place is asked of the shape with its hole
+ * (inside), so no place of the hole is ground.
  */
-export function groundOf(s: AnyShape, grain: number): Vec[] {
+export function groundOf(shape: HazardShape, grain: number): Vec[] {
+  const s = wholeOf(shape);
   let x0: number;
   let x1: number;
   let y0: number;
@@ -472,7 +480,7 @@ export function groundOf(s: AnyShape, grain: number): Vec[] {
   for (let i = Math.ceil(x0 / grain); i * grain <= x1; i++) {
     for (let j = Math.ceil(y0 / grain); j * grain <= y1; j++) {
       const p = { x: i * grain, y: j * grain };
-      if (inside(s, p)) out.push(p);
+      if (inside(shape, p)) out.push(p);
     }
   }
   return out;
@@ -482,7 +490,7 @@ export function groundOf(s: AnyShape, grain: number): Vec[] {
  * The floor's proof of a strike laid in pieces: the sampled ground of a piece that hurts which none of the
  * shapes its tell showed holds. None: the piece hurts only ground that was told.
  */
-export function untold(shown: readonly AnyShape[], piece: AnyShape, grain: number): Vec[] {
+export function untold(shown: readonly HazardShape[], piece: HazardShape, grain: number): Vec[] {
   const tells = shown.map((shape) => ({ shape }));
   return groundOf(piece, grain).filter((p) => !held(tells, p));
 }

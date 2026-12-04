@@ -9,6 +9,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { COMPOSE, GLOSS, ROOT, SRC, build, glossOfTool, rampFaultsOf } from '../../../pipeline/art/ui_kit.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Ramp = Record<string, unknown> & { kind?: string; gloss_strength?: number; gloss_h?: number; gloss_at?: number; gloss_from?: { file: string; blob: string; lines: [number, number]; names: string[] } };
 
 const made = build(ROOT);
@@ -23,7 +29,7 @@ function toolText(blob: string): string {
   return got.stdout;
 }
 
-describe('a fill drawn by code as a ramp', () => {
+describe('a fill drawn by code as a ramp', { timeout: READS_MS }, () => {
   it('gives gloss_strength in every row, and gloss_h and gloss_at where the strength is above 0', () => {
     expect(made.faults).toEqual([]);
     expect(ramps.length).toBeGreaterThan(0);
