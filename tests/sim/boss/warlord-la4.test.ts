@@ -4,7 +4,7 @@
 //
 // Two ways: the signature's seams asked as the role asks them, on the role's own called guards, to prove each
 // answer; and the Khan's whole loop run through the role (the last describe), to prove the answers are played.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Enemy, HazardShape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
@@ -14,6 +14,15 @@ import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-hel
 import type { RoleFixture } from './role-helpers';
 import { momentOf, moments } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<WarlordKit>;
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
