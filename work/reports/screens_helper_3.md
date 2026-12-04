@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE PACKS' ROUND: THE LOADER'S THIRD TIME, THE ITEMS' KEEPING, THE WORDS' POOL (Dec 4, 2026, 1:28 PM MT; in work, not handed in)
+## THE PACKS' ROUND: THE LOADER'S THIRD TIME, THE ITEMS' KEEPING, THE WORDS' POOL (Dec 4, 2026, 2:18 PM MT; built and measured, not handed in)
 
 THE ORDER (the lead, 12:57 PM MT): in src/ui/paint.ts (1) the loader lets go, at a land's load, the pictures
 whose word says a ride never draws them, and awaits them back before their screen shows; (2) an item's single
@@ -43,7 +43,7 @@ WHAT IS BUILT
 
 MEASURED (my machine, niced)
 - tsc 0. tests/ui/paint-over.test.ts 11 of 11 (8 red before), tests/ui/paint-words.test.ts 8 of 8 (8 red
-  before), tests/ui/paint-hold.test.ts and paint-hold-ride.test.ts green as they were. No whole run yet.
+  before), tests/ui/paint-hold.test.ts and paint-hold-ride.test.ts green as they were.
 - THE LEAD'S MEASURE (tests/ui/words-made.test.ts; the stored rides of replays/ played by the app's own core,
   a step a picture, the iPad's window; a texture made = a label on the painter's stage that was not on it the
   picture before; node, so counted by the painter's labels and not on a card):
@@ -56,15 +56,45 @@ MEASURED (my machine, niced)
       THE FILE SAYS 41,106 steps: the app's core ended this ride at 15,211. Not looked into; not mine.
   So one picture makes up to 44 word textures, and it is the picture that opens Level up; a going ride's own
   pictures over four are the wave's banner, 2 to 4 a ride.
-- THE PLAYED CHECK ON MY BUILD (tests/doorways/picture-memory-check.mjs, begun 1:24 PM MT): two lines of the
-  packs' builder turn red, wide and iPad so far: "the land's sheets are released when the run is left" (wide
-  109.9 MB freed of the land's 110.8; iPad 104.7) and "the next ride loads the land again". CAUSE: both compare
-  the page's whole live bytes; the Title's lettering was let go at the ride's beginning and is made anew after
-  it, the HUD's goes then: freed = land + HUD's words - Title's words. The land is given back (21 and 17
-  textures). Told to the packs' builder with my pick (count the land by its own sizes); the check is its.
+- THE PLAYED CHECK ON MY BUILD, FIRST (tests/doorways/picture-memory-check.mjs as it stood, on a6e0903ed,
+  1:24:27 to 1:29:12 PM MT, exit 1): 8 FAIL lines, two a window, both the packs' builder's: "the land's sheets
+  are released when the run is left" (freed of the land's 110.8 MB: wide 109.9, iPad 104.7, upright phone
+  107.6, sideways phone 107.8) and "the next ride loads the land again and holds no second copy". CAUSE: both
+  compared the page's whole live bytes; the Title's lettering is let go at the ride's beginning and made anew
+  after it, the HUD's goes then: freed = land + HUD's words - Title's words. The land WAS given back (21, 17,
+  17, 17 textures). Told to the packs' builder; the check is its; it mended it (the land judged by its own
+  files, `===` to the byte) on origin/agent/packs a946b37c, merged here as c3f22e463.
+- THE PLAYED CHECK AGAIN, on c3f22e463 (built anew; 2:11:50 to 2:16:27 PM MT with the build): exit 0, 43 PASS
+  lines, no FAIL. Held in a ride begun after every screen was shown (the line the order aims at), with the
+  packs' builder's numbers of the trial's head beside it (its report, 12:44 PM MT):
+      wide            235.2 MB   (271.5)
+      iPad            223.0 MB   (275.1)
+      upright phone   211.5 MB   (243.3)
+      sideways phone  211.6 MB   (265.5)
+  A ride from the Title: 133.6, 133.4, 133.3, 133.4 MB (iPad 141.3 before). THE AIM OF 189 MB IS NOT REACHED
+  BY MY PART ALONE and I say so: this is the words' pool only. The register of this head carries no `over` row
+  yet (the kit's builder's, agent/world-kit) and the app gives no list of a ride's single pictures (the
+  screens' builder's call), so every item's picture once shown and the 35 `over` files are still held in the
+  ride. The loader lets them go the moment the rows and the list are there (tests/ui/paint-over.test.ts).
+  The page's own textures in that ride, by a sum of mine over the check's record (the sizes of a power of two
+  that no row of pipeline/PICTURE-MEMORY.tsv has; a rough count, the packs' builder's L4 is the line): iPad 16
+  textures, 1.9 MB, the same as in a ride from the Title (it MEASURED 188 textures, 53.9 MB before); wide 20,
+  1.7 MB; upright 16, 1.8 MB; sideways 16, 1.8 MB.
+- tests/doorways/stand-in-check.mjs on a6e0903ed's build (ended about 1:31 PM MT): exit 0, 55 PASS, no FAIL.
+- THE QUICK LIST on d1212704b (a6e0903ed + this report), 1:31:17 to 1:37:07 PM MT: tsc 0; 189 files, 2,027
+  passed, 2 skipped, 0 failed; build 0 (3,649 files, 112,760,962 B); hostcheck PASS.
+- THE WHOLE RUN on d1212704b, `nice -n 15 npm test`, ALONE (beside it only the wait and the reading of two
+  mails), 1:37:20 to 2:11:06 PM MT: exit 1; 989 files, 988 passed, 1 failed; 14,709 passed, 5 failed, 6
+  expected fail, 56 skipped, 13 todo. The one red file is the riders' tests/bots/bar-view.test.ts, 5 tests,
+  the trial's known red; nothing of mine red; no time-limit red.
+- On c3f22e463 (the merge of a946b37c: the packs' builder's files only, none under src/ui): tsc 0; 5 files, 44
+  tests of the two doorways' tests and my three painter's tests green; build 0; the played check above. NO
+  WHOLE RUN ON c3f22e463 YET.
 
-NOT DONE: the whole run; the played proof of L2 to L5 (the packs' builder's lines, not written yet); the
-calls (`over`, the ride's list) are the screens' builder's.
+NOT DONE: the calls (`over` before Defeat, Victory, Mount won, Settings; the ride's list of single pictures)
+are the screens' builder's; the `over` rows the kit's builder's; `asked` on the items' pack the sheets'
+builder's; the lines L3 and L4 the packs' builder's (on its scratch). The new main is not merged: no landing
+mail names it yet (origin/main 204ce03a moves work/ and kit/ only, READ by `git diff --stat`).
 
 ## THE TRIAL'S HEAD: BESIDE HANDED IN ON IT, O1113 CLOSED (Dec 4, 2026, 1:14 PM MT)
 
