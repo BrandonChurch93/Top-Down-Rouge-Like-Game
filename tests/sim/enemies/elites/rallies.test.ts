@@ -4,9 +4,9 @@
 // game-plan/ENEMIES-rosters.md l.51), then card by card in the hand's own bed: each with the bodies its line
 // names and the bodies it does not.
 import { describe, expect, it } from 'vitest';
-import type { Enemy } from '../../../../src/sim/contract/index';
-import { enemyCards, proseNumber, rosters } from '../../../../src/data/index';
-import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import type { Enemy, Vec as Vec2 } from '../../../../src/sim/contract/index';
+import { enemyCards, proseNumber, rosterChild, rosters, views } from '../../../../src/data/index';
+import { eliteCards, eliteHas, eliteNumber, named } from '../../../../src/sim/enemies/elites/index';
 import { hostOf } from '../../../../src/sim/enemies/index';
 import { childClass } from '../../../../src/sim/enemies/splitter';
 import { hazardsOf, makeBed } from '../driver';
@@ -195,14 +195,22 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     const child = names.filter((n) => !land.bodies.some((b) => b.name === n));
     expect(child.length).toBe(1);
     expect(Object.values(pod.lines).some((l) => l.raw.includes(`${child[0]} children`))).toBe(true);
+    // The data names that child on the body (the view `rosterChildren`): the hand reads it there, by the body's name.
+    expect(rosterChild(POD)?.child).toBe(child[0]);
+    expect(rosterChild(POD)?.words).toContain(`${child[0]} children`);
+    // A body of the brackets leaves no child: its own name is the one the list holds.
+    for (const n of names.filter((x) => x !== child[0])) expect(rosterChild(n), n).toBeNull();
   });
 
-  /** A Bramble Pod's child as the module puts it down: the Pod's body, the id of the Pod it broke from, the class of a child. */
+  /**
+   * A Bramble Pod's child as the module puts it down: the Pod's body, the id of the Pod it broke from, the class
+   * of a child, and the host's word that it is a Small Child (../frame.ts, Host.small).
+   */
   const briarling = (bed: EliteBed, x: number, y: number): Enemy => {
     const o = bed.named(POD, x, y);
     o.parent = o.id + bed.state.enemies.length;
     o.hpClass = childClass(bed.state, bed.ctx);
-    return o;
+    return bed.small(o);
   };
 
   it('a child\'s class is not the Pod\'s own, and the bed lays a named body with its roster\'s class', () => {
@@ -240,7 +248,21 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     expect(staysShut(bed, at)).toBe(true);
   });
 
-  it('a child of a body whose lines name no Briarling is none: a Briar Thrall of a child\'s class is linked as a Briar Thrall, a Thorn Archer of one is not', () => {
+  it('a Pod that came of another body and has a child\'s class is no Briarling unless the host calls it a Small Child (Host.small: the class is not read)', () => {
+    const { bed, at } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    const looks = bed.named(POD, half(reach), half(half(reach)));
+    looks.parent = looks.id + bed.state.enemies.length;
+    looks.hpClass = childClass(bed.state, bed.ctx);
+    expect(staysShut(bed, at)).toBe(true);
+    // The same body once the host says it is one: the Snarl opens and links it.
+    const said = laid(SNARL, []);
+    const child = briarling(said.bed, half(reach), half(half(reach)));
+    runOut(said.bed, start(said.bed, SNARL));
+    expect(said.bed.links.flatMap((l) => l.targets)).toEqual([child.id]);
+  });
+
+  it('a body that came of another and is no Small Child bears its own name: a Briar Thrall of a child\'s class is linked as a Briar Thrall, a Thorn Archer of one is not', () => {
     const { bed } = laid(SNARL, []);
     const reach = card.rally!.reach;
     const thrall = bed.named('Briar Thrall', half(reach), half(half(reach)));
@@ -251,6 +273,37 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     }
     runOut(bed, start(bed, SNARL));
     expect(bed.links.flatMap((l) => l.targets)).toEqual([thrall.id]);
+  });
+
+  it('a Small Child of a body whose lines name no child bears no name: a Briar Thrall the host calls one is not linked', () => {
+    const { bed, at } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    expect(rosterChild('Briar Thrall')).toBeNull();
+    const thrall = bed.small(bed.named('Briar Thrall', half(reach), half(half(reach))));
+    thrall.parent = thrall.id + bed.state.enemies.length;
+    expect(staysShut(bed, at)).toBe(true);
+  });
+
+  it('a child bears the name the data gives its own body and no other child\'s: of the roster\'s other bodies that leave children, none\'s child is a Briarling', () => {
+    // The Snarl links its own land, and the Weald holds one body that leaves a child: no play of the card
+    // shows another land's child beside the Wolf, so the hand's own reading is asked here, body by body.
+    const bed = makeEliteBed(card.elite);
+    const names = card.rally!.who.names!;
+    const others = views.rosterChildren.order.filter((b) => b !== POD);
+    expect(others.length).toBeGreaterThan(0);
+    for (const b of others) {
+      const o = bed.named(b, half(card.rally!.reach), 0);
+      expect(named(o, names, bed.host), `a whole ${b}`).toBe(false);
+      expect(named(o, [b], bed.host), `a whole ${b} by its own name`).toBe(true);
+      // The host's word alone makes it a child: its class and its parent are not read.
+      bed.small(o);
+      const child = rosterChild(b)!.child;
+      expect(named(o, names, bed.host), `the ${child} of a ${b} among the Snarl's names`).toBe(false);
+      expect(named(o, [child], bed.host), `the ${child} of a ${b} by its own name`).toBe(true);
+      expect(named(o, [b], bed.host), `the ${child} of a ${b} by its body's name`).toBe(false);
+      // A host that keeps no Small Child (a bed of one hand with no `small`): the body bears its own name.
+      expect(named(o, [b], {}), `a ${b} under a host with no small`).toBe(true);
+    }
   });
 
   it('in the real module: a child the module\'s own spawnChild puts down is linked and goes at Run, one class up; the whole Pod beside it is not', () => {
@@ -282,6 +335,122 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     });
     expect(linked, 'the child was linked on some tick').toBeGreaterThan(0);
     expect(other, 'the whole Pod was never linked').toBe(0);
+  });
+});
+
+// The manager's BUILD-32, 2 (f): "`statue regular`: yes to every regular of land 8, with the Marching Rally's
+// own list kept (ENEMIES-elites.md l.551 `walking LA8 statue regular`; ENEMIES-behaviours.md l.414)", and its
+// ASK: "that the Winged Sentinel, the Standard of Dawn, the Votive Censer and the Idol Shard children are not
+// linked". The list of l.414: "No bosses, lords, elites, other Banners, Sappers, Plunderers, air or
+// underground units, pets or children." In the real module, where a body has its roster's role.
+describe('Harmonic Cadence, Chime Caller (l.551), in the real module: every walking regular of land 8, the Marching Rally\'s list kept (BUILD-32, 2 (f))', () => {
+  const CADENCE = 'Harmonic Cadence, Chime Caller';
+  const card = all.find((c) => c.heading === CADENCE)!;
+  const cards = all.filter((c) => c.elite === card.elite);
+  const at = cards.indexOf(card);
+  const IDOL = 'Shattered Idol';
+  const land = rosters.find((l) => l.code === idByName(card.elite).land)!;
+  const roleOf = (name: string): string | undefined => land.bodies.find((b) => b.name === name)?.fields['Behaviour']?.raw;
+
+  /**
+   * The Caller far from a rider who stands, the named bodies round it inside the Cadence's reach, the Cadence
+   * due and its other card held: whether the Cadence was laid, the names the Caller linked on any tick
+   * (`ai.rallyBy` is the linker's id, what Host.link writes), the names another body linked, and whether the
+   * Caller took a body out of another's link that still ran. `shards`: a whole Idol out of the reach and that
+   * many of its children inside it, put down by the module's spawnChild.
+   */
+  const ride = (names: string[], shards = 0): { laid: boolean; linked: string[]; byOther: string[]; taken: boolean; shardLinked: boolean } => {
+    const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far + far, y: rider.y });
+    const reach = card.rally!.reach;
+    // Behind the Caller and to either side, inside half the Cadence's reach: in the rally, and farther from the
+    // rider than it is, so that a body that walks at the rider walks through the reach and not out of it.
+    const side = half(half(reach));
+    const spot = (i: number): Vec2 => ({ x: e.pos.x + side, y: e.pos.y + (i % 2 === 0 ? side : -side) / (1 + Math.floor(i / 2)) });
+    const bodies = names.map((name, i) => ({ name, body: bed.put(idByName(name).id, 'regular', spot(i)) }));
+    const host = hostOf(bed.state, bed.ctx);
+    const born: Enemy[] = [];
+    if (shards > 0) {
+      const whole = bed.put(idByName(IDOL).id, 'regular', { x: e.pos.x + reach + reach + reach, y: e.pos.y });
+      for (let i = 0; i < shards; i++) {
+        const child = host.spawnChild(idByName(IDOL).id, spot(names.length + i), null, { hpClass: childClass(bed.state, bed.ctx), of: whole.id });
+        expect(child, 'the child is put down').not.toBeNull();
+        born.push(child!);
+      }
+      // The Idol they broke from is gone: a whole Idol is a walker of the land, and would be linked.
+      whole.gone = true;
+    }
+    const isLinked = (o: Enemy): boolean => !o.gone && typeof o.ai['rallyUntil'] === 'number' && (o.ai['rallyUntil'] as number) > bed.state.clock.tick;
+    const byCaller = (o: Enemy): boolean => isLinked(o) && o.ai['rallyBy'] === e.id;
+    let laid = false;
+    let shardLinked = false;
+    let taken = false;
+    const linked = new Set<string>();
+    const byOther = new Set<string>();
+    const others = new Set<number>();
+    bed.step(cards.reduce((sum, c) => sum + c.cooldown, 0), () => {
+      const bag = e.ai['elite'] as { cds?: number[] } | undefined;
+      if (bag?.cds && !laid) bag.cds = bag.cds.map((cd, i) => (i === at ? Math.min(cd, bed.state.clock.tick) : NEVER));
+      if (hazardsOf(bed, e).some((h) => h.attack === card.name && h.own['elite'] === true)) laid = true;
+      for (const b of bodies) {
+        if (byCaller(b.body)) {
+          linked.add(b.name);
+          if (others.has(b.body.id)) taken = true;
+        }
+        if (isLinked(b.body) && !byCaller(b.body)) {
+          byOther.add(b.name);
+          others.add(b.body.id);
+        } else if (!isLinked(b.body)) others.delete(b.body.id);
+      }
+      if (born.some(isLinked)) shardLinked = true;
+    });
+    return { laid, linked: [...linked].sort(), byOther: [...byOther].sort(), taken, shardLinked };
+  };
+
+  const WALKERS = land.bodies.filter((b) => gaitOf(b.name) === 'Walk' && b.name !== card.elite && !eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz).some((c) => c.elite === b.name)).map((b) => b.name);
+  const NOT: [string, string, string][] = [
+    ['Winged Sentinel', 'Flier', 'an air unit'],
+    ['Standard of Dawn', 'War Banner', 'another Banner'],
+    ['Votive Censer', 'Sapper', 'a Sapper'],
+  ];
+
+  it('the roster of land 8 gives the three bodies the roles the Marching Rally\'s list names, and the Idol its child', () => {
+    for (const [name, role] of NOT) expect(roleOf(name), name).toBe(role);
+    expect(rosterChild(IDOL)?.child).toBe('Idol Shard');
+  });
+
+  it.each(NOT)('does not begin for a %s alone (%s: %s)', (name) => {
+    const got = ride([name]);
+    expect(got.laid, 'the Cadence is not laid').toBe(false);
+    expect(got.linked).toEqual([]);
+  });
+
+  it('does not begin for Idol Shard children alone (children)', () => {
+    const got = ride([], rosterChild(IDOL)!.count);
+    expect(got.laid, 'the Cadence is not laid').toBe(false);
+    expect(got.shardLinked).toBe(false);
+  });
+
+  it('with every walking regular of land 8 beside them: each walker is linked, and no Sentinel, no Censer, no Idol Shard', () => {
+    expect(WALKERS.length).toBeGreaterThan(0);
+    expect(WALKERS.length).toBeLessThanOrEqual(card.rally!.targets);
+    const got = ride([...WALKERS, ...NOT.map((x) => x[0]).filter((name) => roleOf(name) !== 'War Banner')], rosterChild(IDOL)!.count);
+    expect(got.laid, 'the Cadence is laid').toBe(true);
+    expect(got.linked).toEqual([...WALKERS].sort());
+    expect(got.byOther).toEqual([]);
+    expect(got.shardLinked).toBe(false);
+  });
+
+  it('with the Standard of Dawn among the walkers: the Standard is linked by no one, each walker by the Caller or by the Standard, and none is taken out of a link that runs (l.414, "One link per ally")', () => {
+    const got = ride([...WALKERS, 'Standard of Dawn']);
+    expect(got.laid, 'the Cadence is laid').toBe(true);
+    expect(got.linked).not.toContain('Standard of Dawn');
+    expect(got.byOther).not.toContain('Standard of Dawn');
+    expect([...new Set([...got.linked, ...got.byOther])].sort()).toEqual([...WALKERS].sort());
+    expect(got.linked.length).toBeGreaterThan(0);
+    expect(got.taken, 'no body is taken out of a link that still runs').toBe(false);
   });
 });
 

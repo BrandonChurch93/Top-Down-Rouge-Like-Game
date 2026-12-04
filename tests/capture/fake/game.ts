@@ -10,6 +10,11 @@ import { STEER_GRID, createSim, firstRideStart, viewOf } from '../../../src/sim/
 import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, Sim, State } from '../../../src/sim/index';
 import { buildModules } from './modules';
 
+/** The screens of a chest's reveal, taken in turn by the chest's number, and its two controls. */
+const REVEALS = ['evolution', 'fusion'] as const;
+const REVEAL_SKIP = 'run.chest.skip';
+const REVEAL_CONTINUE = 'run.evolve.continue';
+
 export interface FakeWindow { width: number; height: number; touch: boolean; deviceScale: number }
 
 /** The page's side of the fake: what a browser gives it. Left out under Node. */
@@ -30,6 +35,19 @@ export interface FakeOptions {
    * stays and the rules take no step. Not given: the end's screen stands at the ending step.
    */
   endHold?: number;
+  /**
+   * The fake's rules open a chest each minute (./modules.ts, `chests`), shown on the screen `chest` with its
+   * Collect. Not given, and no `reveal` either: no chest.
+   */
+  chests?: boolean;
+  /**
+   * The reveal of the change a chest made (kit/addenda/012, rule 9, as the app shows it: G's mail of Dec 3,
+   * 2026, 1:59 PM MT). Given: a chest each minute as with `chests`, and every chest shows a reveal before its
+   * Collect, on the screen `evolution` and `fusion` in turn: first with the Skip alone, after a press of it
+   * with CONTINUE alone, after a press of that the chest's own screen. Neither press is an input of the
+   * rules, and the reveal does not pass by itself. Not given: no reveal.
+   */
+  reveal?: boolean;
 }
 
 /** What the fake adds to Game: a press by a control's id, for the tests. */
@@ -67,6 +85,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   let waiting: InputBody[] = [];
   /** The calls of the loop still to pass before the end's screen stands (`endHold`). */
   let held = 0;
+  /** The reveal on show (`reveal`): the chest it is of and whether it stands at rest; `done` once CONTINUE left it. */
+  let reveal: { chestId: number; stage: 'plays' | 'rest' | 'done' } | null = null;
   let steer = { x: 0, y: 0 };
   let sent = { x: 0, y: 0 };
   const keys = new Set<string>();
@@ -99,10 +119,20 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     return sim === null ? null : sim.state.run.overlay;
   }
 
+  /** The reveal of the chest that is open, begun when the chest is first seen; null with no chest open or no `reveal` asked. */
+  function revealNow(): NonNullable<typeof reveal> | null {
+    const open = overlay();
+    if (!options.reveal || open === null || open.kind !== 'chest') return null;
+    if (reveal === null || reveal.chestId !== open.chestId) reveal = { chestId: open.chestId, stage: 'plays' };
+    return reveal;
+  }
+
   function screenNow(): ScreenNow {
     if (sim !== null && !RESULTS.includes(screen.id)) {
       const run = sim.state.run;
       if (run.pause !== null) return { id: 'pause', moment: null };
+      const shown = revealNow();
+      if (shown !== null && shown.stage !== 'done') return { id: REVEALS[shown.chestId % REVEALS.length]!, moment: null };
       if (run.overlay !== null) return { id: run.overlay.kind === 'hand' ? 'level_up' : run.overlay.kind === 'chest' ? 'chest' : 'revive_prompt', moment: null };
       return { id: 'hud', moment: null };
     }
@@ -126,7 +156,11 @@ export function createFakeGame(options: FakeOptions): FakeGame {
           : box(`card:${i}`, 0.1, 0.15 + (0.7 / count) * i, 0.8, (0.7 / count) * 0.9, ready)));
       }
       case 'chest':
-        return [box('run.chest.collect', 0.3, 0.7, 0.4, 0.1)];
+        // As a hand's cards: it takes a press once the chest's input guard is over.
+        return [box('run.chest.collect', 0.3, 0.7, 0.4, 0.1, open === null || sim!.state.run.gateTick >= open.inputFrom)];
+      case 'evolution':
+      case 'fusion':
+        return [box(revealNow()?.stage === 'rest' ? REVEAL_CONTINUE : REVEAL_SKIP, 0.3, 0.7, 0.4, 0.1)];
       case 'pause':
         return [box('run.pause.resume', 0.3, 0.4, 0.4, 0.1)];
       default:
@@ -135,11 +169,12 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   }
 
   function startRun(start: RunStart, seed: number, row: CapRowName, buildCommit?: string): void {
-    sim = createSim(start, seed, row, buildModules(), buildCommit === undefined ? {} : { buildCommit });
+    sim = createSim(start, seed, row, buildModules({ chests: options.chests === true || options.reveal === true }), buildCommit === undefined ? {} : { buildCommit });
     screen = { id: 'hud', moment: null };
     queued = [];
     waiting = [];
     held = 0;
+    reveal = null;
     sent = { x: 0, y: 0 };
   }
 
@@ -155,6 +190,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     }
     if (id.startsWith('card:')) waiting.push({ type: 'pick', position: Number(id.slice('card:'.length)) });
     else if (id === 'run.chest.collect') waiting.push({ type: 'prompt', prompt: 'chestCollect' });
+    else if (id === REVEAL_SKIP) { const shown = revealNow(); if (shown !== null) shown.stage = 'rest'; }
+    else if (id === REVEAL_CONTINUE) { const shown = revealNow(); if (shown !== null) shown.stage = 'done'; }
     else if (id === 'pause') waiting.push({ type: 'pause' });
     else if (id === 'run.pause.resume') waiting.push({ type: 'resume' });
     else if (LEADS[id]) {

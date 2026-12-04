@@ -6,8 +6,9 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
 import { hasWords, nameOf } from '../words';
-import { growHead, growOwnWords, needOf, ownNeeds, panesOf, saidBy, wordWidth } from '../own-words';
-import type { Picked } from '../own-words';
+import { growHead, growOwnWords, needOf, ownNeeds, panesOf, reachHead, saidBy, wordWidth, type Way } from '../own-words';
+import type { FrameIn, Picked } from '../own-words';
+import { COMMITTED, frameIn } from '../kit-register';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
@@ -713,6 +714,31 @@ const HEAD_RULE = 'entry panel head rule';
  */
 export const isHead = (el: LayoutElement): boolean => el.name === HEAD_WORD;
 const isHeadRule = (el: LayoutElement): boolean => el.name === HEAD_RULE;
+/** The frame about a head word as the layout draws it, read from the committed register; null where the panel's part is no frame. */
+export const frameOf = (panel: LayoutElement): FrameIn | null => (panel.part === undefined ? null : frameIn(COMMITTED, panel.part, panel.slice_pt));
+/**
+ * `S.pad_s` in a file's units. PICK (LEAD-RULINGS.md l.640, LR481 (1) and (3); src/data/ui/rules.json
+ * `_tab_label_inset_note`: "at least S.pad_s ...: 8 pt"): read as the rules' `label_inset_pt` times the shape's `scale`.
+ */
+export const padOf = (file: Pick<LayoutFile, 'shape'>): number => rules.label_inset_pt * (rules.shapes as unknown as Record<string, { scale: number }>)[file.shape]!.scale;
+
+const GRID_PANEL = 'grid panel';
+/**
+ * Where a body's panel may grow for its name (`reachHead`): toward the grid's panel, where the grid stands beside
+ * its pane on the page, as far as leaves `pad` between them. The lead's ruling of Dec 3, 2026, 3:44 PM MT, point
+ * (b): "the entry panel wider toward the grid by what lacks". PICK (LEAD-RULINGS.md l.408, LR321: "never under
+ * 8 pt", the least the rule leaves a padding, read here for the gap left between two panels: `S.pad_s`). Null
+ * where no grid stands beside the pane (a paged shape): there the panel does not grow.
+ */
+export const towardGrid = (elements: LayoutElement[], pad: number) => (_panel: LayoutElement, pane: LayoutElement): Way | null => {
+  const grid = elements.find((el) => el.name === GRID_PANEL);
+  if (grid?.box === undefined || pane.box === undefined || !elements.includes(pane)) return null;
+  const [X, Y, W, H] = [0, 1, 2, 3] as const;
+  if (grid.box[Y]! >= pane.box[Y]! + pane.box[H]! || pane.box[Y]! >= grid.box[Y]! + grid.box[H]!) return null;
+  const left = pane.box[X]! - grid.box[X]! - grid.box[W]!;
+  const right = grid.box[X]! - pane.box[X]! - pane.box[W]!;
+  return left >= 0 ? { toward: 'left', room: left - pad } : right >= 0 ? { toward: 'right', room: right - pad } : null;
+};
 
 // ---------------------------------------------------------------------------------------------------------
 // THE LOCK'S DETAIL: the page of a body not met (`pageIn`). The build's own layout, NOT APPROVED.
@@ -784,9 +810,10 @@ export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
  * the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4), and its name the lines it needs (`isHead`);
  * without it the boxes stay as composed. `wide` gives the elements of the window's page laid in wide tiles (the
  * lesson's, `LAND_PAGES.lesson`), or null: asked only where a land's page holds a name in no count of columns
- * (`layWide`). Returns the head words that changed, for the test that holds them by name.
+ * (`layWide`). `frame` gives a panel's frame as drawn: the committed register's, or a test's own. Returns the
+ * head words that changed, for the test that holds them by name.
  */
-export function show(elements: LayoutElement[], view: BestiaryView, room?: Room, wide?: () => LayoutElement[] | null): Picked[] {
+export function show(elements: LayoutElement[], view: BestiaryView, room?: Room, wide?: () => LayoutElement[] | null, frame: (panel: LayoutElement) => FrameIn | null = frameOf): Picked[] {
   let picked: Picked[] = [];
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   // A pane of a body's page scrolls to the foot of what it holds: where that foot goes (words that grow or
@@ -861,6 +888,8 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room,
   if (room !== undefined && (reopened || relanded)) {
     if (reopened) settlePhases(elements, room);
     growOwnWords(elements, room, isOwn, composed);
+    // A name with a word wider than its head takes the word's width into the panel's padding, the panel growing toward the grid where the padding left would lack (the manager's ruling, `reachHead`), then its lines.
+    if (reopened) reachHead(elements, room, isHead, frame, padOf(room), towardGrid(elements, padOf(room)));
     if (reopened) picked = growHead(elements, room, isHead, isHeadRule);
   }
   // A land's page whose head took or gave height: the pane's content ends as far under its last tile as composed.

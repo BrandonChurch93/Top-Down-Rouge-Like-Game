@@ -317,13 +317,50 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
  * end: the rider came near, a member was hit, a member's footing was blocked, the file came level with the
  * rider, or the file was never taken.
  */
-function letGo(state: State, id: number, why: 'near' | 'hit' | 'blocked' | 'past' | 'denied'): void {
-  for (const o of state.enemies) if (fileWord(o)?.id === id) noteOf(o).file = stageAt('free');
+function letGo(state: State, ctx: Ctx, id: number, why: 'near' | 'hit' | 'blocked' | 'past' | 'denied'): void {
+  let one: Enemy | undefined;
+  for (const o of state.enemies) {
+    if (fileWord(o)?.id !== id) continue;
+    const note = noteOf(o);
+    if (note.file === stageAt('march')) one ??= o;
+    note.file = stageAt('free');
+  }
   const h = bracketOf(state, id);
   if (h) {
     h.own['out'] = why;
     h.phase = 'spent';
   }
+  // The bracket the frame spent with the body it was laid for (a body's hazards go with it, before the
+  // rule hears of the death) has no `out` yet and is still in the list: its end is said here too. The
+  // word goes with the bodies that marched until this call: a second call finds none and says nothing.
+  const went = h ?? state.hazards.find((z) => z.own['hand'] === BRACKET && z.own['file'] === id && z.own['out'] === undefined);
+  if (went && one) sendBeat(ctx, went, one, 'end');
+}
+
+/**
+ * The file's word for the sound (contract 3, V1 and V6, events.ts: "'tell' when its tell starts"; "'end'
+ * when the attack's travelling or standing thing is over"; work/CONTRACT-3-ASKS.md, V6: "the file breaks",
+ * the cue E096, sent by each for its own cards). The data keys the march's loop by these two
+ * (src/data/sound-triggers.json and sound-ends.json, E096: the Acolyte's body, the rule's name, `tell` and
+ * `end`; game-plan/SOUND.md l.483, "march at Walk inside a broken ivory bracket"; l.797, the "Neutral file
+ * bracket" is the file's tell).
+ * The lead's ruling of Dec 3, 2026, 4:05 PM MT: "one attackBeat 'tell' at the bracket's birth and one 'end'
+ * when the file is let go or the bracket fades: one pair a file, not one a body", the body the Acolyte's
+ * data id, the id the file's first body, the class 'none', the hazard the bracket's number, `pos` the
+ * bracket's middle. The id is the body the bracket was laid for, the same in both words (events.ts: "a loop
+ * that several bodies share ends with the last of them"). No `liveAt`: a bracket never goes live.
+ * PICK (the bracket goes at the last member's grace, l.606, while the file may march on to its release,
+ * l.608; the ruling says "or"): the 'end' is said at the first of the two; a file that marches on
+ * unbracketed says no second word. To undo: send it from `letGo` alone and keep the id in the rule's note.
+ * NOT SAID: the end of a bracket whose first body the frame takes off the field with no death (the far
+ * removal: the rule hears of a death, LandRule.died, and of no removal). The rule lays a new bracket on
+ * the next tick while a grace still runs, with its own tell and end; where none runs, the data's other
+ * lines end the loop (sound-ends.json: the last body of the name gone, the run's end).
+ */
+function sendBeat(ctx: Ctx, h: Hazard, member: Enemy, beat: 'tell' | 'end'): void {
+  const s = h.shape;
+  const pos = s.kind === 'capsule' ? { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 } : { x: member.pos.x, y: member.pos.y };
+  ctx.emit({ type: 'attackBeat', id: h.ownerId ?? member.id, hazard: h.id, body: member.body, attack: FORMATION_RULE, class: 'none', beat, pos });
 }
 
 /** True once a body's arrival grace is over: it came into view that long ago (l.606, "their full visible `arrival_grace_s`"). */
@@ -386,7 +423,7 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
         && formationInPlay(state) < cap
         && !(lesson && filesInPlay(state).size > 0);
       if (!legal) {
-        letGo(state, id, 'denied');
+        letGo(state, ctx, id, 'denied');
         continue;
       }
     }
@@ -415,7 +452,7 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
     }
     if (why === null && rider.x * w.x + rider.y * w.y <= along(first)) why = 'past';
     if (why !== null) {
-      letGo(state, id, why);
+      letGo(state, ctx, id, why);
       continue;
     }
     // The bracket: from the file's first body to its last along the bearing, from the first tick after a
@@ -427,15 +464,17 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
       if (h) {
         h.own['out'] = 'faded';
         h.phase = 'spent';
+        sendBeat(ctx, h, first, 'end');
       }
     } else if (h) h.shape = shape;
     else {
       const never = Number.MAX_SAFE_INTEGER;
-      addHazard(state, {
+      const laid = addHazard(state, {
         ownerId: first.id, owner: 'enemies', attack: FORMATION_RULE, class: NEUTRAL_CLASS, phase: 'tell', shape,
         liveAt: never, endAt: never, once: false, raw: 0, effect: 'none', tellAt: state.clock.tick, card: CARD,
         own: { hand: BRACKET, rule: FORMATION_RULE, effect: 'none', file: id },
       });
+      sendBeat(ctx, laid, first, 'tell');
     }
   }
 }
@@ -458,7 +497,7 @@ function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   const d = host.stride(e, fileGait());
   const went = host.step(e, w.x * d, w.y * d);
   e.vel = { x: w.x * d * went * ctx.data.stepHz, y: w.y * d * went * ctx.data.stepHz };
-  if (went < 1) letGo(state, id, 'blocked');
+  if (went < 1) letGo(state, ctx, id, 'blocked');
   return true;
 }
 
@@ -466,7 +505,7 @@ function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
 function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
   if (!onLand(state, ctx)) return;
   const w = fileWord(e);
-  if (w) letGo(state, w.id, 'hit');
+  if (w) letGo(state, ctx, w.id, 'hit');
 }
 
 /**

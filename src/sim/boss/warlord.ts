@@ -332,6 +332,13 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   standard: number;
   standardHp: number;
   standardLay: boolean;
+  /**
+   * How many times this fight the role found the standard's body gone while it stood, and made it again
+   * (BUILD-33 point 7: "each catch is counted where a test can read it"). The role never takes that body
+   * off while the standard stands, so every count is another module's kill that went round the frame's
+   * hand for a part. Nothing of the fight reads it: it is for a test and a measure.
+   */
+  standardCaught: number;
   /** True when what the topple broke off was the loop's opening: the next loop follows the raising. */
   brokeOpening: boolean;
   /** Call to Arms: the entry marks on the ring wall, locked with the tell. */
@@ -747,19 +754,43 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
 
   /**
    * The row on one side of the gap, its front that far along the march: a band the card's depth deep from
-   * the aisle's edge to beyond the ring wall.
+   * the aisle's edge to the ring's wall, and nothing of it beyond the wall (l.522 "reaches from wall to wall
+   * of the ring wherever it stands", l.524 "where the round wall cuts the row short, those beyond the wall
+   * do not show"; BUILD-36, the lead's word of Dec 3, 2026, 5:25 PM MT: "cut at the wall").
    * PICK (l.524 "The row hurts ... along its whole length ...; the gap does not" names no shape of the row's
    * end at the gap): the band's end at the aisle is round and touches the aisle's edge, so that no part of
    * the row reaches into the gap.
+   * PICK (l.522, l.524 name no shape of the row's end at a round wall; no reader takes a box yet, BUILD-36
+   * 1 (e)): a STAND-IN, a capsule across the march whose far round end touches the wall from inside. At the
+   * march's first ticks the band is as deep as the way its front has gone from the wall behind the Warlord.
+   * Where the wall leaves less room beside the aisle than the band is deep, it is the largest disc that
+   * touches the aisle's edge and the wall; where the aisle's edge lies at or beyond the wall on the row's
+   * middle line, the side has no floor on that tick: a point without size on that edge, which is no floor.
    */
   function rowOf(fight: BossFight, kit: WarlordKit, aim: number, gap: number, side: number, front: number): Shape {
     const ring = fight.ring!;
-    const r = kit.muster.deepL / 2;
-    const near = gap + side * (kit.muster.gapL / 2 + r);
-    const far = side * Math.max(side * near, ring.r);
-    const a = ringPoint(fight, aim, front - r, near);
-    const b = ringPoint(fight, aim, front - r, far);
-    return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+    // Along the march from the ring's middle: the band from its back to its front, cut at the two walls.
+    const to = Math.min(Math.max(front, -ring.r), ring.r);
+    const from = Math.min(Math.max(front - kit.muster.deepL, -ring.r), to);
+    let r = (to - from) / 2;
+    const along = to - r;
+    // Across the march, counted outward on this side: the aisle's edge, and the farthest middle of a disc
+    // of that radius that lies inside the wall.
+    const edge = side * gap + kit.muster.gapL / 2;
+    let far = Math.sqrt(Math.max(0, (ring.r - r) * (ring.r - r) - along * along));
+    let near = edge + r;
+    if (near > far) {
+      // No room for the band's depth between the aisle's edge and the wall: the disc that touches both.
+      const room = edge + ring.r > 0 ? (ring.r * ring.r - along * along - edge * edge) / ((edge + ring.r) * 2) : 0;
+      r = Math.max(0, Math.min(r, room));
+      near = edge + r;
+      far = near;
+    }
+    // A side that holds the whole ring (an aisle beyond the far wall): from wall to wall.
+    near = Math.max(near, -far);
+    const a = ringPoint(fight, aim, along, side * near);
+    const b = ringPoint(fight, aim, along, side * far);
+    return { kind: 'capsule', x0: a.x + 0, y0: a.y + 0, x1: b.x + 0, y1: b.y + 0, r };
   }
 
   /**
@@ -1029,6 +1060,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
        * keg's one hit of a boss on the part, is the field's to give through `enemies.damage`.
        */
       const stood = own.standard >= 0 && !own.standardLay && own.standardHp > 0 && own.standardHp < spec.full;
+      // The net's catch, counted (BUILD-33 point 7): a body there was, and it is gone with the standard up.
+      if (own.standard >= 0) own.standardCaught += 1;
       part = addPart(state, ctx, body, STANDARD, own.banner, spec.radiusL, spec.full);
       if (stood) part.hp = own.standardHp;
       own.standard = part.id;
@@ -1290,6 +1323,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         standard: -1,
         standardHp: 0,
         standardLay: false,
+        standardCaught: 0,
         brokeOpening: false,
         marks: [],
         guards: [],

@@ -8,7 +8,9 @@ import { readRegister, type KitRegister, type Piece } from '../../src/ui/kit-reg
 import type { Kit } from '../../src/ui/paint';
 import { glowMatrix, lookOf, stateLook, type Look } from '../../src/ui/state-look';
 import type { Rect } from '../../src/ui/window-rule';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+
 
 const STATES: Record<string, unknown> = styles.states;
 const EFFECTS: Record<string, string> = styles.effects;
@@ -129,7 +131,7 @@ describe('the states of the styles', () => {
     }
     for (const [part, states] of OWED) for (const state of states) console.log(`states of the styles: ${part} ${state}: ${count.get(`${part} ${state}`)?.n ?? 0} elements in ${count.get(`${part} ${state}`)?.files.size ?? 0} files`);
     expect(count.size).toBeGreaterThan(0);
-  });
+  }, patience('paintStatesOwed'));
 });
 
 describe('the painter lays a state of the styles on a part\'s own picture', () => {

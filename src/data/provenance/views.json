@@ -14269,6 +14269,52 @@
       }
     }
   },
+  "lineBreakRules": {
+    "file": "research/round7/compose/dk/measure.py",
+    "how": "little: the words of the line \"LITTLE = frozenset((...))\", in the order of the letters (asWritten keeps the line's own); sentenceKeys: as sentence_lines() of the record reads them, the keys of the text file with words and no blank that SENTENCE_LINES names or whose cell Fills holds the mark of SENTENCE_LINES_MARK, and every other key of the same words. Read from the record's code as text, never run",
+    "line": 358,
+    "little": {
+      "asWritten": [
+        "a",
+        "an",
+        "the",
+        "and",
+        "or",
+        "but",
+        "of",
+        "to",
+        "at",
+        "in",
+        "on",
+        "by",
+        "for"
+      ],
+      "file": "research/round7/compose/dk/measure.py",
+      "line": 358
+    },
+    "sentenceKeys": {
+      "file": "research/round7/compose/dk/strings.py",
+      "keys": {
+        "run.teach.first_chest": {
+          "alsoNamedAt": 908,
+          "file": "game-plan/GAME-PLAN-text.md",
+          "how": "the cell Fills of the key's row holds \"Each sentence starts a line\"",
+          "line": 118
+        }
+      },
+      "mark": "Each sentence starts a line",
+      "markLine": 907,
+      "named": [
+        "run.teach.first_chest"
+      ],
+      "namedLine": 908,
+      "withBlank": []
+    },
+    "sha256": {
+      "research/round7/compose/dk/measure.py": "860c555ed79b6bd908a9e19f0473ff38c88f6f0cc1ede6a3e5d3d2b1593aab15",
+      "research/round7/compose/dk/strings.py": "fd3a818d584b1ff1b07a938e1cc3384856d77a9f990fc833716ac2497b5edf90"
+    }
+  },
   "lordFights": {
     "counts": {
       "entryCards": 2,
@@ -14368,6 +14414,207 @@
     },
     "how": "four sentences of the lords' file, each found by its own words: the two gates' shares, the keys of a gate, the keys of the death, the base rest by land",
     "line": 38
+  },
+  "minutePattern": {
+    "clauses": {
+      "Escalation": 649,
+      "Event-only lessons": 648,
+      "Lesson slots": 646,
+      "Share accounting": 647,
+      "Slot order and eligibility": 645
+    },
+    "columnsLine": 643,
+    "emptyRequiredSlotLine": 645,
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "handRows": 40,
+    "headingLine": 641,
+    "how": "the table under the heading \"The minute pattern inside a level\": a row by its start; a cell of a run by its slot expression (\"A + B or C + optional D\": a slot for each plus sign, an alternative for each \"or\" or comma, in written order; a role by its whole name or by the one word of it no other role bears; a lesson by the name the clause gives in code marks) and, for every other word of it, by the hand rows of pipeline/minute-pattern.where.tsv (the plan's line, the column, the words, what they give); a cell that holds a word neither reads stops the build",
+    "lessonsLine": 646,
+    "line": 651,
+    "ownsLine": 643,
+    "rows": [
+      {
+        "line": 653,
+        "whereLines": [
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      {
+        "line": 654,
+        "whereLines": [
+          [],
+          []
+        ]
+      },
+      {
+        "line": 655,
+        "whereLines": [
+          [
+            5
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      {
+        "line": 656,
+        "whereLines": [
+          [
+            7
+          ],
+          [
+            8
+          ]
+        ]
+      },
+      {
+        "line": 657,
+        "whereLines": [
+          [
+            9,
+            10
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      {
+        "line": 658,
+        "whereLines": [
+          [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          [
+            17,
+            18
+          ]
+        ]
+      },
+      {
+        "line": 659,
+        "whereLines": [
+          [],
+          []
+        ]
+      },
+      {
+        "line": 660,
+        "whereLines": [
+          [
+            19,
+            20,
+            21,
+            22
+          ],
+          [
+            23
+          ]
+        ]
+      },
+      {
+        "line": 661,
+        "whereLines": [
+          [
+            24
+          ],
+          [
+            25
+          ]
+        ]
+      },
+      {
+        "line": 662,
+        "whereLines": [
+          [
+            26,
+            27
+          ],
+          [
+            28
+          ]
+        ]
+      },
+      {
+        "line": 663,
+        "whereLines": [
+          [
+            29
+          ],
+          [
+            30,
+            31
+          ]
+        ]
+      },
+      {
+        "line": 664,
+        "whereLines": [
+          [
+            32
+          ],
+          []
+        ]
+      },
+      {
+        "line": 665,
+        "whereLines": [
+          [
+            33
+          ],
+          [
+            34
+          ]
+        ]
+      },
+      {
+        "line": 666,
+        "whereLines": [
+          [
+            35
+          ],
+          [
+            36
+          ]
+        ]
+      },
+      {
+        "line": 667,
+        "whereLines": [
+          [
+            37
+          ],
+          [
+            38,
+            39
+          ]
+        ]
+      },
+      {
+        "line": 668,
+        "whereLines": [
+          [
+            40
+          ],
+          [
+            41
+          ]
+        ]
+      }
+    ],
+    "supportsLine": 645,
+    "where": "pipeline/minute-pattern.where.tsv"
   },
   "picks": {
     "file": "pipeline/picks.where.tsv",

@@ -7,11 +7,11 @@
 // THE SEAM OF THE DATA).
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
-import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import type { BoxShape, Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { answerable, blocks, followedBy, hold, laid, lay, moment, ridesOn, spend, wayOut } from './frame';
+import { answerable, blocks, followedBy, hold, laid, lay, layLane, moment, printLane, ridesOn, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, dist, gateAngle, head, lane, rad, unitOf } from './geometry';
+import { TURN, along, dist, gateAngle, head, lane, laneBox, rad, unitOf } from './geometry';
 import { PLACE, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -51,14 +51,29 @@ function clip(ring: { x: number; y: number; r: number }, from: Vec, aim: number,
   return end - start > EDGE ? { start, end } : null;
 }
 
+/**
+ * A beam along a line: what is told and hurts (the STAND-IN of the lead's rule of Dec 3, 2026, 5:27 PM MT: the
+ * capsule inside the beam's rectangle, geometry.ts `lane`) and the rectangle itself, the paint's.
+ */
+type Beam = { shape: Shape; box: BoxShape };
+
 /** A beam's lane along a line, clipped at the rim; null when none of it is inside. */
-function beam(c: CardCtx, from: Vec, aim: number, least: number, most: number, wide: number): Shape | null {
+function beam(c: CardCtx, from: Vec, aim: number, least: number, most: number, wide: number): Beam | null {
   const cut = clip(c.fight.ring!, from, aim, least, most);
-  return cut ? lane(along(from, aim, cut.start), aim, cut.end - cut.start, wide) : null;
+  if (!cut) return null;
+  const at = along(from, aim, cut.start);
+  return { shape: lane(at, aim, cut.end - cut.start, wide), box: laneBox(at, aim, cut.end - cut.start, wide) };
+}
+
+/** Lay a beam as a mark of a card: "Bolt lines" in the Tell of each of his cards of beams (D1 l.298, D5 l.342, D7 l.364). */
+function layBeam(c: CardCtx, card: LordCard, b: Beam, strikeAt: number, of: number): Hazard {
+  const h = lay(c, card, b.shape, strikeAt, of);
+  printLane(c, h, 'boltLine', b.box);
+  return h;
 }
 
 /** The whole chord of the arena along a line through a point: a beam "across the arena" (D5), clipped at the rim. */
-function chord(c: CardCtx, through: Vec, aim: number, wide: number): Shape | null {
+function chord(c: CardCtx, through: Vec, aim: number, wide: number): Beam | null {
   const across = c.fight.ring!.r + c.fight.ring!.r + dist(through, c.fight.ring!);
   return beam(c, through, aim, -across, across, wide);
 }
@@ -95,7 +110,7 @@ function twinPillarSight(code: string, heading: string): LordCard {
         const from = along(c.body.pos, c.own.aim + (side * TURN) / 4, seam / 2 + wide / 2);
         // "up to 7 L long, clipped at the rim".
         const mark = beam(c, from, c.own.aim, 0, long, wide);
-        if (mark) lay(c, this, mark, strikeAt, of);
+        if (mark) layBeam(c, this, mark, strikeAt, of);
       }
       return of;
     },
@@ -136,7 +151,8 @@ function sandstormWall(code: string, heading: string): LordCard {
       c.own.mem['y'] = from.y;
       c.own.mem['dir'] = dir;
       c.own.mem['long'] = long;
-      lay(c, this, lane(from, dir, long, wide), strikeAt, of);
+      // "Tell: One broad Stampede bank" (l.309): the bank's rectangle is its mark (frame.ts, layLane).
+      layLane(c, this, 'stampede', from, dir, long, wide, strikeAt, of);
       return of;
     },
     strike(c, t, of) {
@@ -151,9 +167,13 @@ function sandstormWall(code: string, heading: string): LordCard {
   };
 }
 
+/** The kind of the prop D3 stands for its travel seam (the fight's view, lordView's props). */
+export const SEAM = 'seam';
+
 /**
  * D3 Beneath the Crown (l.317 to l.326): he goes down into the sand, travels a straight seam to a point by the
- * rider through the whole tell, hittable all the way, and the sand erupts in the ring he comes up in.
+ * rider through the whole tell, hittable all the way, and the sand erupts in the ring he comes up in. The
+ * seam stands in the fight's view as a thin neutral trail from his old position (l.320), which never hurts.
  */
 function beneathTheCrown(code: string, heading: string): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
@@ -197,6 +217,7 @@ function beneathTheCrown(code: string, heading: string): LordCard {
       c.own.mem['fromY'] = c.body.pos.y;
       c.own.mem['toX'] = to.x;
       c.own.mem['toY'] = to.y;
+      c.own.mem['seamUntil'] = strikeAt + of;
       // "1.25 L radius Landing ring ... Spiral sand grains run inward in the fixed ring".
       lay(c, this, { kind: 'circle', x: to.x, y: to.y, r }, strikeAt, of);
       return of;
@@ -206,6 +227,25 @@ function beneathTheCrown(code: string, heading: string): LordCard {
     // second at the eruption's instant.
     told(c) {
       moment(c.ctx, c.body, 'bodySinks');
+      // "a thin neutral trail runs from the old position" (Tell, l.320); "pillars trail the neutral sand seam"
+      // (Wind-up); "The travel seam never hurts" (Strike).
+      // PICK (l.320 "a thin neutral trail runs from the old position"; the plan names no rule for it): the
+      // seam is a thing for the picture and no mark of danger: a prop of the fight's view (seam.ts LordProp,
+      // lordView's props), not solid, laid with no hazard, so it hurts nobody, blocks nobody and is asked no
+      // way out. It stands from the tick the tell stands to the strike's end (the Strike still names it).
+      // PICK ("runs from the old position" gives one end): its shape is the whole straight seam he travels,
+      // from where he stood at the lock to the Landing ring's middle, fixed at the lock; the part behind his
+      // body is the trail, and a reader has his body's place.
+      // PICK ("thin" names no width): a capsule of no width, the line itself; its stroke is the picture's.
+      const { mem } = c.own;
+      c.own.props.push({
+        card: code, kind: SEAM, solid: false, from: c.state.clock.tick, until: mem['seamUntil'] as number,
+        shape: { kind: 'capsule', x0: mem['fromX'] as number, y0: mem['fromY'] as number, x1: mem['toX'] as number, y1: mem['toY'] as number, r: 0 },
+      });
+    },
+    // The strike ended: the seam goes with it. A gate, the death and a Rise again take every prop (frame.ts).
+    after(c) {
+      sinkProps(c, (p) => p.card === code && p.kind === SEAM);
     },
     strike(c, t) {
       // "At 0.22 s the sand column erupts inside the final ring only ... The travel seam never hurts."
@@ -290,8 +330,8 @@ function crossedHorizons(code: string, heading: string): LordCard {
       // the other" (l.343): the first is the one to his left.
       const first = chord(c, at, c.own.aim - apart / 2, wide);
       const second = chord(c, at, c.own.aim + apart / 2, wide);
-      if (first) lay(c, this, first, strikeAt, of).own['part'] = 'first';
-      if (second) lay(c, this, second, strikeAt, of).own['part'] = 'second';
+      if (first) layBeam(c, this, first, strikeAt, of).own['part'] = 'first';
+      if (second) layBeam(c, this, second, strikeAt, of).own['part'] = 'second';
       return of;
     },
     // "A wedge counts as the way out only from 2.2 L from the crossing outward (LR471 (11) point 13)."
@@ -393,7 +433,7 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
       for (const side of [-1, 1]) {
         // "Clip lines at the rim."
         const mark = chord(c, along(at, way + TURN / 4, side * (corridor / 2 + wide / 2)), way, wide);
-        if (mark) lay(c, card, mark, strikeAt, of).own['part'] = name;
+        if (mark) layBeam(c, card, mark, strikeAt, of).own['part'] = name;
       }
     }
   };

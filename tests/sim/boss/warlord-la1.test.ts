@@ -217,8 +217,12 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       first.gone = true;
       first.targetable = false;
       if (how === 'out of the state') f.state.enemies.splice(f.state.enemies.indexOf(first), 1);
+      // Before the catch the role's count is at nothing (BUILD-33 point 7).
+      expect(own(f).standardCaught, how).toBe(0);
       tick(f);
       expect(own(f).toppled, how).toBe(false);
+      // The catch is counted where a test reads it, once: the ticks after it catch nothing more.
+      expect(own(f).standardCaught, how).toBe(1);
       const again = standard(f);
       expect(again.id, how).not.toBe(first.id);
       expect(again.gone, how).toBe(false);
@@ -232,6 +236,7 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       strike(f, (3 * full(f)) / 4);
       tick(f);
       expect(own(f).toppled, how).toBe(true);
+      expect(own(f).standardCaught, how).toBe(1);
     }
   });
 
@@ -386,6 +391,9 @@ describe('Strike the Standard, Happens (LA1 l.149)', () => {
     expect(own(f).toppled).toBe(true);
     expect(own(f).phase).toBe('toBanner');
     expect(bar(f).fell).toBe(1);
+    // BUILD-33 point 7: two bars, two topples and a raising, and the role's net caught nothing: the body
+    // of the standard was never made a second time.
+    expect(own(f).standardCaught).toBe(0);
   });
 
   it('a standard that topples in the loop\'s opening ends the opening; the next loop follows the raising and the land\'s rest', () => {
@@ -492,6 +500,8 @@ describe('Strike the Standard, Never (LA1 l.151)', () => {
     expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
     expect(own(f).phase).toBe('tell');
     expect(own(f).attack).toBe('call');
+    // BUILD-33 point 7: a topple, a Rise again and the standard up again are no catch of the role's net.
+    expect(own(f).standardCaught).toBe(0);
   });
 
   it('when the Warchief dies its standard goes with it, with no kill and no reward', () => {
@@ -502,6 +512,7 @@ describe('Strike the Standard, Never (LA1 l.151)', () => {
     f.role.died!(f.state, f.ctx, f.fight, f.body);
     expect(f.calls.removed).toEqual([id]);
     expect(own(f).standard).toBe(-1);
+    expect(own(f).standardCaught).toBe(0);
     expect(f.state.stats.kills).toBe(kills);
     expect(events(f, 'enemyKilled')).toHaveLength(0);
     expect(f.calls.xp).toHaveLength(0);

@@ -9,13 +9,13 @@
 // clearing, the same hazards (a tell is a hazard that cannot hurt yet), the same opening (BossFight.open and
 // `bossOpen`), the same payment through the cards, the same record of a body that left. What a lord needs and
 // today's contract does not carry stands behind one seam, seam.ts.
-import { atan2 } from '../../../core/math';
+import { atan2, hypot } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, DangerMarkKind, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
-import { TURN, along, dist, gateAngle, inShape } from './geometry';
+import { TURN, along, dist, gateAngle, inShape, lane, laneBox } from './geometry';
 import { gateHealth, lordHealth, lordKit, lordRaw, lordSection } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 import { LORD_ROLE, clearSolids, owe, shows } from './seam';
@@ -291,8 +291,13 @@ export function frontFoot(c: CardCtx, aim: number): Vec {
   return along(c.body.pos, aim, c.body.hurtRadius);
 }
 
-/** Lay a mark of the card under way: a hazard that cannot hurt until the card makes it live. */
-export function lay(c: CardCtx, card: LordCard, shape: Shape, strikeAt: Tick, strikeTicks: number): Hazard {
+/**
+ * Lay a mark of the card under way: a hazard that cannot hurt until the card makes it live. Its shape is any
+ * shape of the contract (CONTRACT 3, H1: Hazard.shape is an AnyShape), so that a box can be laid and checked;
+ * no card lays one as what hurts until the lead rules that every reader of a box reads it rightly (his mail
+ * of Dec 3, 2026, 5:27 PM MT): a lane is laid by `layLane`.
+ */
+export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick, strikeTicks: number): Hazard {
   if (card.cls === null) throw new Error(`${card.code} has no damage class and lays no danger mark`);
   const h = addHazard(c.state, {
     ownerId: c.body.id,
@@ -310,6 +315,31 @@ export function lay(c: CardCtx, card: LordCard, shape: Shape, strikeAt: Tick, st
     own: { card: card.code },
   });
   c.own.hazards.push(h.id);
+  return h;
+}
+
+/**
+ * The paint of a lane: its card's rectangle, carried in the hazard's mark as the contract's box under the
+ * family the card's Tell names (types.ts, HazardMark; "Charge lane" is 'lane', "Stampede" 'stampede', "Bolt
+ * line" 'boltLine', "Fissure" 'fissure'). It is set at the tell and stays the whole rectangle while a moving
+ * head hurts, as the two built bosses keep it (src/sim/boss/index.ts): the picture cuts a live lane behind
+ * what hurts by itself. The mark shows from the tick it is set.
+ */
+export function printLane(c: CardCtx, h: Hazard, family: DangerMarkKind, box: BoxShape): void {
+  h.mark = { kind: family, shape: box, from: c.state.clock.tick };
+}
+
+/**
+ * Lay a lane of a card: from a point along an aim, a length and a full width, as the card states them.
+ * STAND-IN (the lead's rule of Dec 3, 2026, 5:27 PM MT, BUILD-36): until every reader of a box reads it
+ * rightly, what hurts, what is told and what the way out asks is the capsule as wide as the lane, drawn in at
+ * both ends so that it reaches past neither end of the card, its four corners short (geometry.ts `lane`); the
+ * card's rectangle itself rides in the hazard's mark as a box for the paint (`printLane`), so that the paint
+ * at no time shows less than what hurts.
+ */
+export function layLane(c: CardCtx, card: LordCard, family: DangerMarkKind, from: Vec, aim: number, length: number, wide: number, strikeAt: Tick, strikeTicks: number): Hazard {
+  const h = lay(c, card, lane(from, aim, length, wide), strikeAt, strikeTicks);
+  printLane(c, h, family, laneBox(from, aim, length, wide));
   return h;
 }
 
@@ -363,7 +393,11 @@ export function spend(c: CardCtx, h: Hazard): void {
 /**
  * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
  * barrier (contract 3, S1: `field.raise?`), which "blocks and never hurts": a round-ended row shape of a card
- * (geometry.ts `lane`) is the barrier's capsule point for point. `passUntilClear`: "If the rider occupies a
+ * (geometry.ts `lane`) is the barrier's capsule point for point.
+ * PICK (types.ts, SolidShape holds a circle and a capsule and no box; ENEMIES-lords.md l.28 "a band or lane
+ * by full width"): a solid prop that is a box is laid as the STAND-IN of a lane, the capsule that lies in it,
+ * as wide as the box and drawn in at both ends, as round as the box is long where it is shorter than wide;
+ * the prop keeps the box for the picture. No lord stands a box today. To undo: a box among the solids. `passUntilClear`: "If the rider occupies a
  * pike segment as it locks, do not move or pin the rider: that segment stays non-solid to the rider until
  * they leave its footprint once" (ENEMIES-lords.md, V3's Strike). A field with no `raise` lays nothing and
  * the prop stands for the picture alone.
@@ -371,8 +405,16 @@ export function spend(c: CardCtx, h: Hazard): void {
 export function standProp(c: CardCtx, prop: LordProp): void {
   const { state, ctx, body } = c;
   const row = prop.shape;
-  if (prop.solid && row.kind === 'capsule') {
-    const shape: SolidShape = { kind: 'capsule', x: (row.x0 + row.x1) / 2, y: (row.y0 + row.y1) / 2, hx: (row.x1 - row.x0) / 2, hy: (row.y1 - row.y0) / 2, r: row.r };
+  let shape: SolidShape | null = null;
+  if (row.kind === 'capsule') {
+    shape = { kind: 'capsule', x: (row.x0 + row.x1) / 2, y: (row.y0 + row.y1) / 2, hx: (row.x1 - row.x0) / 2, hy: (row.y1 - row.y0) / 2, r: row.r };
+  } else if (row.kind === 'box') {
+    const half = hypot(row.hx, row.hy);
+    const r = Math.min(row.w, half);
+    const part = half > 0 ? (half - r) / half : 0;
+    shape = { kind: 'capsule', x: row.x, y: row.y, hx: row.hx * part, hy: row.hy * part, r };
+  }
+  if (prop.solid && shape !== null) {
     const id = ctx.modules.field.raise?.(state, ctx, { shape, until: prop.until, owner: 'boss', ownerId: body.id, passUntilClear: true });
     if (id !== undefined) prop.barrier = id;
   }
@@ -482,8 +524,9 @@ function onScreen(state: State, e: Enemy): boolean {
 
 /**
  * The shared field clearing (l.26; ENEMIES-bosses.md l.63 to l.72), as the two built bosses do it: every
- * ordinary body leaves without a kill, one on screen leaving its gems and its coin; the elites withdraw
- * through the director and do not come back in this last fight (LR4).
+ * ordinary body leaves without a kill, one on screen leaving its gems and its coin. The elites are not its
+ * to take: they withdrew through the director on the warning's first tick (`lordWarning`; LR4), and one
+ * that is on the field at the clearing is left where it is.
  */
 function clearField(state: State, ctx: Ctx, lordId: number): void {
   let left = 0;
@@ -496,9 +539,14 @@ function clearField(state: State, ctx: Ctx, lordId: number): void {
     if (seen) left += 1;
     removed += 1;
   }
-  ctx.modules.director.withdrawElites(state, ctx);
   // "Clear existing hostile shots and damaging ground" (l.26).
-  for (const h of state.hazards) if (h.phase !== 'spent') h.phase = 'spent';
+  // PICK (l.26 names shots and damaging ground; ENEMIES-bosses.md l.72 "Enemy shots and harmful ground marks
+  // still on screen vanish"): a hazard that stands as a wall (contract 3B, Hazard.effect 'solid': a Sand
+  // Ridge) is neither, and its barrier is its maker's to lower: spent here, the hazard left the list in the
+  // clean-up of this tick and its crest stood on to its `until` with no hazard (MEASURED, Sand Ridges 4).
+  // It is left to its maker, which drops it on the tick the ring locks (ENEMIES-behaviours.md l.517, "Drop
+  // pending or live land effects on an arena boundary"), as in a middle boss's warning.
+  for (const h of state.hazards) if (h.phase !== 'spent' && h.effect !== 'solid') h.phase = 'spent';
   ctx.emit({ type: 'fieldCleared', left, removed });
 }
 
@@ -630,6 +678,14 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
   showsFight(state, ctx);
   ctx.emit({ type: 'bossWarning', fight: index, card: lord.section.name, role: LORD_ROLE });
   moment(ctx, body, 'lordEnters');
+  // The elites withdraw on the warning's first tick, as at a middle boss's (ENEMIES-elites.md l.19, "The
+  // instant a boss or lord `boss_warning_s` 3.00 s warning begins ... every living elite halts ... and
+  // withdraws"; the contract's word at DirectorModule.withdrawElites, "a warning starts"), and do not come
+  // back in this last fight (l.26, LR4). l.26 puts "At 1.0 s into the warning" on the shared field clearing
+  // (the ordinary bodies, the shots, the damaging ground); its sentence of the elites names no moment. The
+  // one call of the director's withdrawal is here, before the checkpoint: a run resumed from it holds no
+  // elite on the field. (The lead's order of Dec 3, 2026, 4:12 PM MT, on the enemies' agent's measure.)
+  ctx.modules.director.withdrawElites(state, ctx);
   ctx.checkpoint('bossWarning');
 }
 

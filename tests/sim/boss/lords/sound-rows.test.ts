@@ -4,9 +4,10 @@
 // made of). This file rides each of the lords of lands 1 to 4 from his warning to his death, works out the keys
 // of every event sent, and asks that every line of every row of his is said at least once.
 //
-// One kind of line is counted and logged, not asked: a line no event of the contract can say (a beat that is
-// no member of ATTACK_BEATS, a phase that is no whole number): the data's to mend, read here from the line
-// itself and from no list of ids. The march's line (bossBeat, the moment `step`; ENEMIES-lords.md l.840, the
+// One kind of line is named apart: a line no event of the contract can say (a beat that is no member of
+// ATTACK_BEATS, a phase that is no whole number), read from the line itself and from no list of ids. The data
+// of today holds none for these four (the gates are keyed by the number of the phase they open), and the
+// test is red when one comes back. The march's line (bossBeat, the moment `step`; ENEMIES-lords.md l.840, the
 // setting lord_march_step_L) is asked as every other: WAITS below is empty, and stays as the place of a
 // moment that waits on another's work.
 //
@@ -183,10 +184,30 @@ describe('the lords\' sound rows are said by the events of a fight (SOUND.md, se
       console.log(`LORD SOUND, land ${land}, ${r.name} (${r.ticks} ticks, ${r.phases} phases, ${r.helpersCalled} calls, ${r.helpersRemoved} helpers removed and said): ${rows} rows of his, ${asked} lines asked, ${missing.length} not said; ${unsaid.length} lines no event can say [${unsaid.join('; ')}]; ${waiting.length} waiting [${waiting.join('; ')}]${noHelpers.length > 0 ? `; he calls no helper: ${noHelpers.join(', ')} not asked` : ''}`);
       expect(missing, missing.join('\n')).toEqual([]);
       expect(asked).toBeGreaterThan(0);
+      // The data keys every line of his by what an event carries (the gates by the number of the phase they
+      // open, since DV19), and no moment of his waits: a line that comes to be unsayable or waiting is red.
+      expect(unsaid, unsaid.join('\n')).toEqual([]);
+      expect(waiting, waiting.join('\n')).toEqual([]);
       // A lord who calls helpers loses some to their life's end or to a gate, each said once.
       if (r.helpersCalled > 0) expect(r.helpersRemoved).toBeGreaterThan(0);
       // The ride reached his death through both gates.
       expect([...r.said].some((s) => s === `lordKilled ${r.name}`)).toBe(true);
+    });
+  }
+
+  for (const land of LANDS) {
+    it(`land ${land}: each gate of his has its line, keyed by his name and the phase the gate opens, and the fight says each once it turns (O445)`, () => {
+      const r = ridden(land);
+      // The lines of the gates: the trigger lordPhase, the key's first word his name.
+      const gates = ROWS.flatMap((id) => CUES[id]!.filter((line) => line.trigger === 'lordPhase' && line.key.split(SOUND_KEY_JOIN)[0] === r.name).map((line) => ({ id, key: line.key })));
+      // What the fight said at its gates: one event a gate, the phase one more each time (held in the ride).
+      const said = [...r.said].filter((s) => s.startsWith('lordPhase ')).map((s) => s.slice('lordPhase '.length)).sort();
+      expect(said).toHaveLength(r.phases - 1);
+      // One line a gate, each in a row of its own, and the keys of the lines are the keys said: none more,
+      // none fewer, none keyed by a word.
+      expect(gates.map((g) => g.key).sort()).toEqual(said);
+      expect(new Set(gates.map((g) => g.id)).size).toBe(gates.length);
+      for (const g of gates) expect(g.key.split(SOUND_KEY_JOIN)[1], g.id).toMatch(/^\d+$/);
     });
   }
 

@@ -129,6 +129,69 @@ describe('the word of the player\'s flashing on the list', () => {
     expect(() => model.setFlashing(`${FLASHING.on}.other`)).toThrow(/flashing/);
     expect(() => model.setFlashing('')).toThrow(/flashing/);
   });
+  it('ends by the gate\'s ticks where the world stands: the knight\'s pulse, his capped pulse and a body\'s flash last their own length under a prompt, and stay while the gate stands too (RED CONTROL)', () => {
+    // One more step of the game with the world held: the gate's tick goes on, the world's stands (src/sim: a
+    // closed gate; game-plan/GAME-PLAN-settings.md l.96, l.97 give the pulse a length in seconds and no clock).
+    // The scene is told of a held step or is not (`told`): the count is the state's own either way.
+    const held = (model: SceneModel, state: State, told: boolean): DrawItem[] => {
+      state.run.gateTick++;
+      if (told) model.tick(state, []);
+      return copy(model.list(state, 0));
+    };
+    for (const told of [true, false]) for (const [word, bit] of [[FLASHING.on, FLAG.flash], [FLASHING.reduced, FLAG.hitTint]] as const) {
+      const { model, state } = begin(word);
+      const body = state.enemies.find((e) => !e.gone && e.hp > 0)!;
+      const bodyOf = (list: DrawItem[]): DrawItem => list.find((i) => i.kind === 'enemy' && i.id === body.id && i.windPart !== true)!;
+      const first = step(model, state, [hit(state), { type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon: state.meta.start.loadout.starter, amount: 1, crit: false, pos: { ...body.pos } }]);
+      expect(riderOf(first).flags & bit, word).toBe(bit);
+      expect(bodyOf(first).flags & FLAG.flash, word).toBe(FLAG.flash);
+      // RED CONTROL: the world and the gate both stand (a picture asked again): both stay, however often.
+      const world = state.clock.tick;
+      for (let n = 0; n < LONG; n++) {
+        const again = copy(model.list(state, 0));
+        expect(riderOf(again).flags & bit, word).toBe(bit);
+        expect(bodyOf(again).flags & FLAG.flash, word).toBe(FLAG.flash);
+      }
+      // The world stands and the gate goes on: each ends after its own length, to the tick.
+      const rider: boolean[] = [true];
+      const enemy: boolean[] = [true];
+      for (let n = 1; n < LONG + ENEMY_FLASH; n++) {
+        const list = held(model, state, told);
+        rider.push((riderOf(list).flags & bit) !== 0);
+        enemy.push((bodyOf(list).flags & FLAG.flash) !== 0);
+      }
+      expect(state.clock.tick).toBe(world);
+      expect(rider, word).toEqual(rider.map((_, n) => n < PULSE));
+      expect(enemy, word).toEqual(enemy.map((_, n) => n < ENEMY_FLASH));
+      // The world goes on again: nothing comes back, and the next hit runs whole by the world's ticks.
+      state.run.gateTick++;
+      const on = step(model, state);
+      expect([riderOf(on).flags & bit, bodyOf(on).flags & FLAG.flash], word).toEqual([0, 0]);
+      const next: boolean[] = [];
+      for (let n = 0; n < LONG; n++) next.push((riderOf(step(model, state, n === 0 ? [hit(state)] : [])).flags & bit) !== 0);
+      expect(next, word).toEqual(next.map((_, n) => n < PULSE));
+    }
+  });
+
+  it('ends at a rise: the pulse of the hit that felled him, and his capped pulse, are gone at the tick he rises; the hit\'s tick stays on his item (RED CONTROL: with no rise the bit stands at that tick)', () => {
+    // The pulse is longer than one tick: the tick after the hit is inside it.
+    expect(PULSE).toBeGreaterThan(1);
+    for (const [word, bit] of [[FLASHING.on, FLAG.flash], [FLASHING.reduced, FLAG.hitTint]] as const) {
+      for (const rises of [false, true]) {
+        const { model, state } = begin(word);
+        const felled = riderOf(step(model, state, [hit(state)]));
+        expect(felled.flags & bit, word).toBe(bit);
+        const next = riderOf(step(model, state, rises ? [{ type: 'revived', tick: state.clock.tick }] : []));
+        expect(next.flags & bit, `${word}, a rise: ${rises}`).toBe(rises ? 0 : bit);
+        expect(next.hitAt).toBe(felled.hitAt);
+        // A hit after the rise has its whole pulse again.
+        const again: boolean[] = [];
+        for (let n = 0; n < LONG; n++) again.push((riderOf(step(model, state, n === 0 ? [hit(state)] : [])).flags & bit) !== 0);
+        expect(again, word).toEqual(again.map((_, n) => n < PULSE));
+      }
+    }
+  });
+
   it('the scene\'s stand-in of a hit body by the word: white on (RED CONTROL), its own colours a little thinner under reduced, as if not hit under off', () => {
     const { model, state } = begin(FLASHING.on);
     const body = state.enemies.find((e) => !e.gone && e.hp > 0)!;

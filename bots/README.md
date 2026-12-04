@@ -3,13 +3,14 @@
 The three riders of `game-plan/BALANCE.md`, section 1 (no upgrades, the expected upgrades, all upgrades), playing the real rules headless through the loop's `createSim` and `step`, by logged inputs only, and the command that prints their numbers beside the model's (`kit/07-QUALITY-BAR.md`, M5; `work/PHASE-1-MAP.md`, section 5).
 
 ```
-node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--out FILE] [--check]
+node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--unlock ITEM] [--out FILE] [--check]
 ```
 
 - Plays seeds from the model's first seed (`balance_model.py`, `def cell`) for each rider; without `--seeds`, the model's own count for a cell.
 - Writes each run's replay file under `out/work/bots/<level>/<rider>/seed-<n>.json` (git ignores `out/work/`), and plays the first seed of each rider again from its file with the loop's `checkReplay`.
 - Prints the table of the map's 5.4 and, under it, the gold (ruling O4), the middle boss (ruling O8), the attacks really avoided by kind (ruling O10), the level and the kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6) and the count of every event.
 - `--model-way` adds the rows of the model's way (`RunStart.modelWay`: the rules waive a hit by a draw), under their own heading. The switch is off unless asked and stands in the replay file's start.
+- `--unlock ITEM` (once an item, an id of the armoury such as `iron_snares`) puts the item into the pool of every start (`RunStart.poolUnlocks`), so that a hand can deal a found weapon: `node bots/run.mjs --unlock iron_snares` rides the gate's level and seeds with the Snares in the pool. It is no ride of the gate: the table's head says so, it is refused beside `--check`, and it writes no record for M5 (the lead's mail of Dec 3, 2026, 4:12 PM MT). Without the word every rider starts as a new save's first Ride.
 - Two riders whose starts are equal (on a new save the expected rider holds no rank) ride the same runs: each is played once and counted for both, and the table's head says so.
 - `--out FILE` also writes the table to a file. The committed table is `bots/out/<level>.md`.
 - With neither `--level` nor `--seeds` it rides what the Phase 1 gate names (`GATE_LEVEL`, `GATE_SEEDS` of `bots/command.ts`: LA1.1, 20 seeds, the three riders; the lead's ruling of Dec 2, 2026, 9:34 PM MT). Every run empties `out/work/bots/<level>/` first, writes each ride's replay to `out/work/bots/<level>/<rider>/seed-<n>.json` and the record `out/work/bots/<level>/run.json` (`commit`, `tree`, `dataHash`, `rides` with `rider`, `seed`, `end`, `steps`, `hash`, `error`, and `table`, the committed table's path). `--check` compares the table made with the committed `bots/out/<level>.md`, every line of it with the commits masked (`build 21b770a` and the like; the data set's hash and every reading are compared), and exits 1 on a difference or on a ride that ended in an error. The last line of the output begins `bots: PASS` or `bots: FAIL`.

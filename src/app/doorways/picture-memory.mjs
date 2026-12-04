@@ -16,7 +16,19 @@
 // pipeline/PICTURE-MEMORY.tsv, a made file, never edited by hand.
 // PICK (game-plan/STORES.md l.175, "loaded per land and released"): a picture belongs to a land when a part of
 // its path under public/ is that land's code (src/data/levels.json), in any case; every other picture is of
-// the base, which stays loaded. The peak is the base and the heaviest land.
+// the base, which stays loaded.
+// RULED (the lead's mail of Dec 3, 2026, 12:03 PM MT; the field agreed by mail with the kit's painter and the
+// sheets' painter, 12:05 to 12:10 PM MT): a picture is held in one of two holds, named by the field `hold` on
+// its row of `sheets[]` in the pack.json of its pack (public/**/pack.json; the picture's path is the pack.json's
+// folder and the row's `file`). "run": it stays loaded, and is counted with the base. "menus": it is released
+// when a land is loaded and loaded again when the menus stand, so it is never held beside a land. A picture
+// with no `hold` is counted as before (its land's, else the base). The peak is the base and the heaviest of
+// the menus and each land. No list of pictures is typed here: the hold is read from the pack's field alone.
+// RULED (the lead's mail of Dec 3, 2026, 3:30 PM MT): the kit keeps the fetched bytes of the menus' files (the
+// files as they lie under public/, packed) while their pictures are released, so that no network is asked
+// after a ride; "the kept bytes are counted in the ledger's peak". They are held the whole time (beside the
+// menus' pictures while those stand, beside a land while they are released), so the peak is the base, the
+// kept bytes of the menus' files, and the heaviest of the menus and each land.
 // PICK (the same line, "about"): a megabyte is the decimal one, the lower and so the stricter line.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
@@ -32,6 +44,12 @@ const BYTES_A_PIXEL = CHANNELS.length;
 const BYTES_A_MB = 1e6; // a unit, no number of the game: the decimal megabyte
 export const PICTURE_ENDINGS = ['png', 'webp', 'jpg', 'jpeg', 'gif', 'avif', 'ktx2', 'basis', 'bmp'];
 export const BASE = 'base';
+/** The group of the pictures the menus alone hold, and the two words of a pack's field `hold`. */
+export const MENUS = 'menus';
+export const RUN = 'run';
+export const HOLD_FIELD = 'hold';
+export const HOLDS = [RUN, MENUS];
+export const PACK_FILE = 'pack.json';
 
 /** The sheet side and the danger line, read from the plan's sentence. */
 export function planLine(text = readFileSync(join(ROOT, PLAN), 'utf8')) {
@@ -118,52 +136,106 @@ export function pictureFiles(dir) {
   return found.sort();
 }
 
-/** The land a picture belongs to, or the base. */
-export function groupOf(path, codes) {
+/**
+ * The land a picture belongs to, or the base; with a hold of "menus" and no land in its path, the menus.
+ * A hold that speaks against the path (a land's sheet marked "menus" or "run") leaves the picture with its
+ * land: `sum` names the fault.
+ */
+export function groupOf(path, codes, hold = null) {
   const parts = path.toLowerCase().split(/[/._-]/);
-  return codes.find((c) => parts.includes(c.toLowerCase())) ?? BASE;
+  const land = codes.find((c) => parts.includes(c.toLowerCase()));
+  if (land !== undefined) return land;
+  return hold === MENUS ? MENUS : BASE;
+}
+
+/**
+ * The hold each picture's pack names: every pack.json under a folder, each row of its `sheets[]` that carries
+ * the field, by the picture's path from that folder. A row without the field is not in the map.
+ */
+export function holdsOf(dir, read = (p) => readFileSync(p)) {
+  const found = new Map();
+  const walk = (d) => {
+    for (const name of readdirSync(d).sort()) {
+      const path = join(d, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (name === PACK_FILE) {
+        const pack = JSON.parse(Buffer.from(read(path)).toString('utf8'));
+        for (const row of Array.isArray(pack?.sheets) ? pack.sheets : []) {
+          if (row === null || typeof row !== 'object' || typeof row.file !== 'string' || row[HOLD_FIELD] === undefined) continue;
+          found.set(relative(dir, join(d, row.file)).split(sep).join('/'), row[HOLD_FIELD]);
+        }
+      }
+    }
+  };
+  if (existsSync(dir)) walk(dir);
+  return found;
 }
 
 /** The ledger's rows and sums of the pictures under a folder. */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p) } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read) } = {}) {
   const rows = pictureFiles(dir).map((file) => {
-    const size = pictureSize(new Uint8Array(read(join(dir, file))));
-    return { group: groupOf(file, codes), file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null };
+    const packed = new Uint8Array(read(join(dir, file)));
+    const size = pictureSize(packed);
+    const hold = holds.get(file) ?? null;
+    const group = groupOf(file, codes, hold);
+    // What the kit keeps of a picture of the menus while it is released: the file itself, byte for byte.
+    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: group === MENUS ? packed.length : 0 };
   });
   return sum(rows, plan, codes);
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
 export function sum(rows, plan = planLine(), codes = landCodes()) {
-  const groups = [BASE, ...codes].map((group) => {
+  const groups = [BASE, MENUS, ...codes].map((group) => {
     const mine = rows.filter((r) => r.group === group);
     return { group, files: mine.length, bytes: mine.reduce((n, r) => n + (r.bytes ?? 0), 0) };
   });
   const base = groups[0].bytes;
+  // The menus and a land are never held together: the heavier of the menus and of each land stands beside the base.
   const heaviest = groups.slice(1).reduce((a, b) => (b.bytes > a.bytes ? b : a));
-  const peakBytes = base + heaviest.bytes;
+  // The kept bytes of the menus' files are held beside whichever of them stands.
+  const keptBytes = rows.reduce((n, r) => n + (r.group === MENUS ? r.kept ?? 0 : 0), 0);
+  const peakBytes = base + keptBytes + heaviest.bytes;
   const faults = [];
+  for (const r of rows) {
+    const hold = r.hold ?? null;
+    if (hold !== null && !HOLDS.includes(hold)) faults.push(`${r.file}: its pack's ${HOLD_FIELD} is ${JSON.stringify(hold)}; the holds are ${HOLDS.join(' and ')}`);
+    else if (hold === MENUS && r.group !== MENUS) faults.push(`${r.file}: marked ${MENUS} and counted with ${r.group}: a picture of the menus is released when a land is loaded and is never counted beside one`);
+    else if (hold === RUN && r.group !== BASE) faults.push(`${r.file}: marked ${RUN} and counted with ${r.group}: a land's sheets are released with their land`);
+    else if (r.group === MENUS && hold !== MENUS) faults.push(`${r.file}: counted with the ${MENUS} and its pack's ${HOLD_FIELD} does not say so: the hold is read from the pack's field alone`);
+  }
   for (const r of rows) {
     if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
     else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
   }
-  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (the base and ${heaviest.group}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
-  return { plan, rows, groups, peakBytes, peakLand: heaviest.files > 0 ? heaviest.group : null, faults };
+  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${besideWords(keptBytes, heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
+  const peakWith = heaviest.files > 0 ? heaviest.group : null;
+  return { plan, rows, groups, keptBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, faults };
 }
 
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
+
+/** What stands at the peak, in words: the base, the kept bytes where there are any, and the heaviest group. */
+function besideWords(keptBytes, peakWith) {
+  const parts = ['the base'];
+  if (keptBytes > 0) parts.push(`the kept bytes of the ${MENUS}' files`);
+  if (peakWith !== null) parts.push(peakWith === MENUS ? `the ${MENUS}` : peakWith);
+  if (parts.length === 1) return 'the base alone';
+  return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
+}
 
 /** The ledger file's text. */
 export function ledgerText(m) {
   const out = [
     `# The ledger of picture memory (${PLAN} l.${m.plan.line}). Made by \`node src/app/doorways/picture-memory.mjs\` from the pictures under ${SHIPS}/; never edited by hand.`,
-    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded; a land's pictures are loaded for that land and released after it.`,
+    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded (a pack's ${HOLD_FIELD} "${RUN}", or none); the ${MENUS} (a pack's ${HOLD_FIELD} "${MENUS}") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it.`,
     `# sheet side at most\t${m.plan.sideMax} px`,
     `# danger line\t${m.plan.dangerMb} MB`,
-    ['group', 'file', 'width_px', 'height_px', 'bytes_loaded'].join('\t'),
-    ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN'].join('\t')),
+    ['group', 'file', 'width_px', 'height_px', 'bytes_loaded', 'bytes_kept'].join('\t'),
+    ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN', r.kept ?? 0].join('\t')),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.bytes)} MB`),
-    `# peak\t${m.peakLand === null ? 'the base alone' : `the base and ${m.peakLand}`}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+    `# kept\tthe files of the ${MENUS}, as fetched\t${m.rows.filter((r) => r.group === MENUS && (r.kept ?? 0) > 0).length} files\t${mb(m.keptBytes)} MB`,
+    `# peak\t${besideWords(m.keptBytes, m.peakWith)}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
   ];
   return out.join('\n') + '\n';
 }
@@ -172,11 +244,12 @@ export function ledgerText(m) {
  * A count of picture memory made by the page itself, for a browser check or a measurement page: handed to the
  * browser before the page's own scripts (Playwright's `addInitScript`), it counts every texture and render
  * buffer the page asks of WebGL 2 and every one it gives back, and keeps the peak. Read it at
- * `window.__pictureMemory`: `liveBytes`, `peakBytes`, `largestSide`, `made`, `released`.
+ * `window.__pictureMemory`: `liveBytes`, `peakBytes`, `largestSide`, `made`, `released`, and `held`, the sizes
+ * ("width x height") of the textures held now, each to its count.
  */
 export const TALLY_SCRIPT = `(() => {
   const P = typeof WebGL2RenderingContext === 'undefined' ? null : WebGL2RenderingContext.prototype;
-  const tally = { liveBytes: 0, peakBytes: 0, largestSide: 0, made: 0, released: 0, textures: 0, buffers: 0 };
+  const tally = { liveBytes: 0, peakBytes: 0, largestSide: 0, made: 0, released: 0, textures: 0, buffers: 0, held: {} };
   window.__pictureMemory = tally;
   if (!P) return;
   const sizes = new Map();
@@ -198,7 +271,15 @@ export const TALLY_SCRIPT = `(() => {
     m.set(key, bytes);
     if (tally.liveBytes > tally.peakBytes) tally.peakBytes = tally.liveBytes;
   };
+  // The sizes of the textures held now, "width x height" to their count: what a check reads to know which pictures stand.
+  const shapes = new Map();
+  const shape = (holder, w, h) => {
+    const was = shapes.get(holder);
+    if (was !== undefined) { tally.held[was] -= 1; if (tally.held[was] <= 0) delete tally.held[was]; shapes.delete(holder); }
+    if (w > 0 && h > 0) { const key = w + 'x' + h; shapes.set(holder, key); tally.held[key] = (tally.held[key] ?? 0) + 1; }
+  };
   const drop = (holder) => {
+    shape(holder, 0, 0);
     const m = sizes.get(holder);
     if (!m) return;
     for (const b of m.values()) tally.liveBytes -= b;
@@ -223,12 +304,14 @@ export const TALLY_SCRIPT = `(() => {
     let w; let h;
     if (a.length >= 9) { w = a[3]; h = a[4]; } else { const s = a[5]; w = s?.videoWidth ?? s?.naturalWidth ?? s?.displayWidth ?? s?.width ?? 0; h = s?.videoHeight ?? s?.naturalHeight ?? s?.displayHeight ?? s?.height ?? 0; }
     side(w, h);
+    if (level === 0 && target === gl.TEXTURE_2D) shape(tex, w, h);
     set(tex, target + ':' + level, w * h * pixel(gl, internal));
   });
   wrap('texStorage2D', (gl, [target, levels, internal, w, h]) => {
     const tex = of(gl).bound.get(of(gl).unit + ':' + target);
     if (!tex) return;
     side(w, h);
+    if (target === gl.TEXTURE_2D) shape(tex, w, h);
     let bytes = 0;
     for (let i = 0, x = w, y = h; i < levels; i++, x = Math.max(1, x >> 1), y = Math.max(1, y >> 1)) bytes += x * y * pixel(gl, internal);
     set(tex, 'storage', bytes * (target === gl.TEXTURE_CUBE_MAP ? 6 : 1));
@@ -267,7 +350,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     else if (readFileSync(file, 'utf8') !== text) faults.push(`${LEDGER} is not current: make it again`);
   } else writeFileSync(file, text);
   for (const f of faults) console.log(`picture-ledger: FAIL  ${f}`);
-  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB; sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
+  const of = (group) => m.groups.find((g) => g.group === group);
+  const kept = m.keptBytes > 0 ? `, the kept bytes of the ${MENUS}' files ${mb(m.keptBytes)} MB` : '';
+  const beside = m.peakWith === null ? `the base alone${kept}` : `the base ${mb(of(BASE).bytes)} MB${kept} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
+  console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
   process.exit(faults.length === 0 ? 0 : 1);
 }

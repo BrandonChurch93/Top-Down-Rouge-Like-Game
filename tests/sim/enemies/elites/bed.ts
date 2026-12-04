@@ -67,6 +67,8 @@ export interface EliteBed extends Fixture {
   regular(x: number, y: number): Enemy;
   /** A regular by its shown name. */
   named(name: string, x: number, y: number): Enemy;
+  /** The body is a Small Child from now: the bed's host says so (../frame.ts, Host.small), as the module does of a child its spawnChild made with `small`. */
+  small(o: Enemy): Enemy;
   /** One tick: the clock, the module's flip, the hand's tick, its think (its hold on a held tick), the clean-up. */
   step(n?: number, each?: () => void): void;
   hazards(): Hazard[];
@@ -193,6 +195,8 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
   if (veteran) state.meta.level = { ...state.meta.level, level: data.number('elite_veteran_from_level') };
   const links: Link[] = [];
   const children: Enemy[] = [];
+  // The bodies the bed's host calls a Small Child: the bed's own list, no key of the module's.
+  const smalls = new Set<number>();
   const body = (id: DataId, form: Enemy['form'], x: number, y: number, radius: number): Enemy => addEnemy(state, {
     body: id, role: 'test', hpClass: 'test', form, owner: 'enemies', pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
     radius, hurtRadius: radius, hp: 1, maxHp: 1, spawnTick: state.clock.tick, onScreenTick: state.clock.tick, targetable: true,
@@ -305,6 +309,7 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
         children.push(child);
         return child;
       },
+      small: (o) => smalls.has(o.id),
     },
     bag: () => bagOf(e, bed.cards.length),
     keys: () => e.ai as unknown as CardKeys,
@@ -317,6 +322,10 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       const o = body(idByName(name).id, 'regular', x, y, radius);
       // The health class the roster names the body, as the module's spawn lays it.
       o.hpClass = healthWord(idByName(name).land, name) ?? o.hpClass;
+      return o;
+    },
+    small: (o) => {
+      smalls.add(o.id);
       return o;
     },
     step: (n = 1, each) => {

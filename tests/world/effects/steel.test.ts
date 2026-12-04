@@ -10,6 +10,7 @@ import { ANY, lookFor } from '../../../src/world/index';
 import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
 import { STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
+import { SWING_KIND } from '../../../src/world/effects/swing';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { LOOK, PART, guardSpark, hitSpark, shareOf, steelDeath } from '../../../src/world/effects/steel';
 import part from '../../../assets-src/fx-steel/part.json';
@@ -403,17 +404,19 @@ describe('installEffects', () => {
     // then the weapons' lines on the kind `shape` (weapons.test.ts)
     expect(n).toBe(lines.length);
     const rings = RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`);
-    // the marks of a body come last (status.test.ts)
+    // the marks of a body, then the one line of a regular's swing, last (status.test.ts, swing.test.ts)
     const marks = STATUS_LOOKS.map((look) => `${PACK}|${STATUS_KIND}|${look}|${ANY}`);
-    const tail = rings.length + marks.length;
+    const swing = `${PACK}|${SWING_KIND}|${ANY}|${ANY}`;
+    const tail = rings.length + marks.length + 1;
     const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - tail);
     expect(weapons.length).toBeGreaterThan(0);
     expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
     // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
     expect(lines.at(-1 - tail)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
-    // then the field's small lights, and last the marks of a body
-    expect(lines.slice(-tail, -marks.length)).toEqual(rings);
-    expect(lines.slice(-marks.length)).toEqual(marks);
+    // then the field's small lights, the marks of a body, and last the swing
+    expect(lines.slice(-tail, -marks.length - 1)).toEqual(rings);
+    expect(lines.slice(-marks.length - 1, -1)).toEqual(marks);
+    expect(lines.at(-1)).toBe(swing);
     expect(installEffects()).toBe(n);
     expect(installEffects()).toBe(n);
     // under Node no pack is entered: the scene keeps its stand-ins

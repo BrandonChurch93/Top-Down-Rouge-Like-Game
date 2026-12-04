@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
 import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { siteFree } from '../../../../src/sim/enemies/landrule';
 import { warningBudget } from '../../../../src/sim/enemies/plan';
 import { hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
@@ -29,13 +30,16 @@ describe('the named elites in the real module', () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(name).id, 'namedElite', { x: rider.x + far, y: rider.y });
-    const seen = new Map<number, { attack: string; elite: boolean }>();
+    const seen = new Map<number, { attack: string; elite: boolean; rest: boolean }>();
     // Long enough for a card and its cooldown: the two cards' cooldowns together.
     const long = cards.reduce((sum, c) => sum + c.cooldown, 0);
     bed.step(long, () => {
-      for (const h of hazardsOf(bed, e)) if (!seen.has(h.id)) seen.set(h.id, { attack: h.attack, elite: h.own['elite'] === true });
+      for (const h of hazardsOf(bed, e)) if (!seen.has(h.id)) seen.set(h.id, { attack: h.attack, elite: h.own['elite'] === true, rest: h.own['rest'] === true });
     });
-    const laid = [...seen.values()];
+    // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest: it
+    // shows nothing and hurts nothing): no card's hazard, and it rests for a land's rule one of the cards lays.
+    for (const r of [...seen.values()].filter((h) => h.rest)) expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), 'a rest is of a rule a card lays').toContain(r.attack);
+    const laid = [...seen.values()].filter((h) => !h.rest);
     expect(laid.length, 'it plays a card').toBeGreaterThan(0);
     for (const h of laid) {
       expect(h.elite, `${h.attack} is the elites' hand's`).toBe(true);
@@ -141,6 +145,66 @@ describe('the named elites in the real module', () => {
       expect(e.ai['place']).toBeUndefined();
       bed.step();
     }
+  });
+
+  // The rest of the snag's site in the real module (../frame.ts, Host.rest; ENEMIES-behaviours.md l.523, "use
+  // `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another
+  // instance"; ENEMIES-elites.md l.111, "obeying `LandRule.SiteRest`"): the hand asks the module to keep it,
+  // so that the land's own `siteFree` sees it, and keeps no site of it in its bag.
+  it('the Alpha Dire Wolf\'s Briar Snag rests by the module: its footprint is no free site of the land until the rest\'s end after the snag\'s, and the hand\'s bag keeps none', () => {
+    const heading = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const card = all.find((c) => c.heading === heading)!;
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L') + eliteNumber(heading, 'range_L'), y: rider.y });
+    const snag = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
+    let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);
+    while (!snag() && guard-- > 0) bed.step();
+    const h = snag();
+    expect(h, 'the snag is laid').toBeDefined();
+    const rests = (): Hazard[] => bed.state.hazards.filter((r) => r.phase !== 'spent' && r.own['rest'] === true && r.own['of'] === h!.id);
+    expect(rests().length).toBe(1);
+    const rest = rests()[0]!;
+    expect(rest.own['rule']).toBe(card.patch!.of);
+    expect(rest.own['site']).toEqual({ ...h!.shape });
+    expect(rest.endAt).toBe(h!.endAt + card.patch!.rest);
+    expect((e.ai['elite'] as { sites?: unknown[] }).sites ?? [], 'the bag keeps no site of a rule\'s patch').toEqual([]);
+    // The Wolf is taken off the field: the rest is the module's and does not go with him.
+    e.gone = true;
+    const end = h!.endAt;
+    const until = rest.endAt;
+    const shape = { ...h!.shape };
+    while (bed.state.clock.tick <= end) bed.step();
+    expect(snag(), 'the snag is over').toBeUndefined();
+    expect(bed.state.clock.tick).toBeLessThan(until);
+    expect(siteFree(bed.state, shape), 'the site rests after the snag').toBe(false);
+    while (bed.state.clock.tick < until) {
+      expect(siteFree(bed.state, shape)).toBe(false);
+      bed.step();
+    }
+    bed.step();
+    expect(siteFree(bed.state, shape), 'the rest is over').toBe(true);
+  });
+
+  // The glyph is "separately named so it never consumes regular `LandRule.BriarSnagsCap`" (ENEMIES-elites.md
+  // l.143): no rule of the land, so the module rests nothing for it (Host.rest: "one that names none is no
+  // rule's effect, and nothing rests") and its site rests in the hand's bag, as before.
+  it('the Elder Briar Witch\'s glyph is no rule of the land: its site rests in the hand\'s bag and the module keeps no rest of it', () => {
+    const heading = 'Crossed Hex-Wands, Elder Briar Witch';
+    const card = all.find((c) => c.heading === heading)!;
+    expect(card.patch!.rule).toBe(false);
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + eliteNumber(heading, 'range_L'), y: rider.y });
+    const glyph = (): Hazard | undefined => hazardsOf(bed, e).find((h) => h.own['form'] === 'patch' && h.phase !== 'spent');
+    let guard = all.filter((c) => c.elite === card.elite).reduce((sum, c) => sum + c.cooldown, 0);
+    while (!glyph() && guard-- > 0) bed.step();
+    const h = glyph();
+    expect(h, 'the glyph is laid').toBeDefined();
+    expect(h!.own['rule']).toBeUndefined();
+    expect(bed.state.hazards.filter((r) => r.own['rest'] === true)).toEqual([]);
+    const at = h!.shape as { x: number; y: number; r: number };
+    expect((e.ai['elite'] as { sites?: unknown[] }).sites).toContainEqual({ x: at.x, y: at.y, r: card.patch!.r, until: h!.endAt + card.patch!.rest });
   });
 
   // Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'): the planted Chime-Staff in the real module,

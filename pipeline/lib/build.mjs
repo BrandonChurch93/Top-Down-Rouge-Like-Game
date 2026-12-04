@@ -35,6 +35,8 @@ import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
+import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
+import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
@@ -300,6 +302,14 @@ export function buildData(root, opt = {}) {
       views.provenance.composeDefaults = { ...d.provenance, sha256: Object.fromEntries(d.files.map((f) => [f, sources[f].sha256])) };
       views.counts.views++;
     } catch (e) { if (e instanceof ComposeDefaultError) throw new BuildError(e.message); throw e; }
+    // The two lists the line rule holds in the record's own code: the little words and the sentence keys.
+    try {
+      const b = readLineBreakRules((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); },
+        { ...words.strings, ...otherWords.strings }, { ...words.provenance, ...otherWords.provenance });
+      views.values.lineBreakRules = b.value;
+      views.provenance.lineBreakRules = { ...b.provenance, sha256: Object.fromEntries(b.files.map((f) => [f, sources[f].sha256])) };
+      views.counts.views++;
+    } catch (e) { if (e instanceof LineBreakRuleError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 
@@ -356,6 +366,21 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof LandRuleTargetError) throw new BuildError(e.message); throw e; }
+  // The minute pattern inside a level: the slots of every row of the two runs, in written order, with the words
+  // of each row that are rules (views.minutePattern); a cell's prose beside its slots by the hand rows of
+  // pipeline/minute-pattern.where.tsv, each held against the plan's own line.
+  try {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view minutePattern: the plan holds no file ${behavioursFile}`);
+    const minuteWhere = 'pipeline/minute-pattern.where.tsv';
+    const rosterRoles = [...new Set(firstRun.rosters.values.lands.flatMap((land) => land.bodies.map((body) => body.fields.Behaviour?.raw)).filter(Boolean))];
+    const r = readMinutePattern({ file: behavioursFile, lines: md.lines, headings: md.headings, tables: md.tables }, settings,
+      { path: minuteWhere, text: fs.readFileSync(path.join(root, minuteWhere), 'utf8') }, rosterRoles);
+    views.values.minutePattern = r.value;
+    views.provenance.minutePattern = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof MinutePatternError) throw new BuildError(e.message); throw e; }
   // The two sentences of every Bestiary entry, from the three places the plan keeps them in, under one name
   // (views.bestiaryWords), and the lords' three class words in capitals.
   const bestiaryWords = (() => {

@@ -2,8 +2,8 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import { sharedStatus } from '../contract/index';
-import type { AnyShape, Ctx, DamageClass, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { shapeBox, sharedStatus } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
@@ -38,6 +38,50 @@ export function strikeClass(state: State, ctx: Ctx, e: Enemy, cls: DamageClass):
 export function bagOf<T extends JsonObject>(e: Enemy, key: string, make: () => T): T {
   if (e.ai[key] === undefined) e.ai[key] = make();
   return e.ai[key] as T;
+}
+
+/** The capsule a lane hurts by while the stand-in stands (laneStandIn). */
+export type LaneCapsule = Extract<AnyShape, { kind: 'capsule' }>;
+
+/**
+ * STAND-IN (the lead's order of Dec 3, 2026, 5:27 PM MT, on the manager's BUILD-36: "no hazard that hurts
+ * is laid as a box on main" until every reader of a hazard's shape reads a box rightly): what a lane hurts
+ * by, what its tell is and what Keep a way out asks with is the largest capsule that lies in the card's
+ * rectangle from (x0, y0) to (x1, y1), `halfWidth` to each side: as wide as the lane and drawn in at both
+ * ends, so that it reaches past neither end of the card and past neither side; its four corners are short
+ * of the card's. A stretch shorter than it is wide takes the capsule across it, by the same rule. To undo:
+ * lay the card's rectangle (cardBox) as the hazard's shape.
+ */
+export function laneStandIn(x0: number, y0: number, x1: number, y1: number, halfWidth: number): LaneCapsule {
+  const len = hypot(x1 - x0, y1 - y0);
+  if (len === 0) return { kind: 'capsule', x0, y0, x1, y1, r: 0 };
+  const ux = (x1 - x0) / len;
+  const uy = (y1 - y0) / len;
+  if (len >= halfWidth + halfWidth) {
+    return { kind: 'capsule', x0: x0 + ux * halfWidth, y0: y0 + uy * halfWidth, x1: x1 - ux * halfWidth, y1: y1 - uy * halfWidth, r: halfWidth };
+  }
+  const r = len / 2;
+  const mx = (x0 + x1) / 2;
+  const my = (y0 + y1) / 2;
+  const side = halfWidth - r;
+  return { kind: 'capsule', x0: mx + uy * side, y0: my - ux * side, x1: mx - uy * side, y1: my + ux * side, r };
+}
+
+/**
+ * The card's rectangle of a lane from (x0, y0) to (x1, y1), `halfWidth` to each side, square at its two
+ * ends, for the hazard's mark (the manager's BUILD-36: "a lane hurts and is painted as its card's
+ * rectangle"; the lead's order of 5:27 PM MT: "the card's rectangle is carried in the hazard's mark as a
+ * box for the paint"). The box's half length lies along the rectangle's longer side, since the painter reads
+ * a box longer than wide rightly (work/INTEGRATION.md, the readers of a box): the same rectangle either way.
+ */
+export function cardBox(x0: number, y0: number, x1: number, y1: number, halfWidth: number): BoxShape {
+  const len = hypot(x1 - x0, y1 - y0);
+  if (len === 0 || len >= halfWidth + halfWidth) return shapeBox(x0, y0, x1, y1, halfWidth);
+  const ux = (x1 - x0) / len;
+  const uy = (y1 - y0) / len;
+  const mx = (x0 + x1) / 2;
+  const my = (y0 + y1) / 2;
+  return shapeBox(mx + uy * halfWidth, my - ux * halfWidth, mx - uy * halfWidth, my + ux * halfWidth, len / 2);
 }
 
 export function dist(a: Vec, b: Vec): number {
@@ -188,14 +232,18 @@ export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, b
 /**
  * True when a circle touches a hazard's shape. A sector is read by the bearing of the circle's centre. A box
  * (contract 3, H1: a middle, a half length as a vector, a half width across) is read in its own two axes:
- * the circle touches it where its centre lies no farther than its radius from the rectangle.
+ * the circle touches it where its centre lies no farther than its radius from the rectangle. A box of no
+ * length is its middle point alone.
  */
 export function shapeTouches(shape: AnyShape, p: Vec, r: number): boolean {
   if (shape.kind === 'box') {
     const half = hypot(shape.hx, shape.hy);
-    // A box of no length has no long side to read: it stands as its width along the x axis.
-    const ux = half > 0 ? shape.hx / half : 1;
-    const uy = half > 0 ? shape.hy / half : 0;
+    // A box of no length has no normal for its width to lie along (the contract: "plus and minus the unit
+    // normal of (hx, hy) times w"): it is its own middle only, as the rider's reader has it
+    // (src/sim/rider/geometry.ts, boxTouchesRider; the lead's order of Dec 3, 2026, 4:12 PM MT).
+    if (half === 0) return hypot(p.x - shape.x, p.y - shape.y) <= r;
+    const ux = shape.hx / half;
+    const uy = shape.hy / half;
     const along = Math.abs((p.x - shape.x) * ux + (p.y - shape.y) * uy);
     const across = Math.abs((p.y - shape.y) * ux - (p.x - shape.x) * uy);
     return hypot(Math.max(along - half, 0), Math.max(across - shape.w, 0)) <= r;

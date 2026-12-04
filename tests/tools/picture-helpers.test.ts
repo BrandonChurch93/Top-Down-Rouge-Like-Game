@@ -58,6 +58,15 @@ function handPng(width: number, height: number, depth: number, kind: number, row
 const work = mkdtempSync(join(tmpdir(), 'dk-picture-helpers-'));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 const run = (tool: string, ...argv: string[]) => spawnSync(process.execPath, [at('tools', tool), ...argv], { cwd: at('.'), encoding: 'utf8' });
+/**
+ * The limit of a test that runs a tool as a process of its own (`run`), in ms: a loaded machine's, no number of the
+ * game. Each start of node costs its own time and the tests here start a tool two to five times. Alone the pack's
+ * test of the key apart takes 1,163 ms; in a whole npm test that was not alone it ran 7,566 ms against vitest's own
+ * 5,000 ms (the lead's mail of Dec 3, 2026, 4:18 PM MT, of the mapper's whole run on trial/t34). The limit is a
+ * minute, a time no run came near: it only keeps a tool that hangs from holding the whole run, and what the tests
+ * prove is in their expects.
+ */
+const SCRIPT_LIMIT_MS = 60 * 1000;
 
 describe('the PNG reader and writer', () => {
   it('gives a chunk the check sum the format names', () => {
@@ -222,7 +231,7 @@ describe('crops', () => {
     expect(bad.stderr).toMatch(/does not lie in the picture of 40 x 30/);
     expect(existsSync(outside)).toBe(false);
     expect(run('crops.mjs', source).status).toBe(1);
-  });
+  }, SCRIPT_LIMIT_MS);
 });
 
 describe('sheet and seq', () => {
@@ -277,7 +286,7 @@ describe('sheet and seq', () => {
     expect(run('sheet.mjs').status).toBe(1);
     expect(run('seq.mjs').status).toBe(1);
     expect(run('seq.mjs', files[0], '--to', '4').status).toBe(1);
-  });
+  }, SCRIPT_LIMIT_MS);
 });
 
 describe('pack: the reviewers\' pack', () => {
@@ -341,7 +350,7 @@ describe('pack: the reviewers\' pack', () => {
     const again = run('pack.mjs', '--name', 'trial', other, named, '--out', folder, '--key', key);
     expect(again.status, again.stderr).toBe(0);
     expect(readdirSync(folder).sort()).toEqual(['01.png', '02.png']);
-  });
+  }, SCRIPT_LIMIT_MS);
   it('fits every picture into one box when asked, and never makes one larger', () => {
     const files = [[40, 20], [10, 10]].map(([w, h], i) => { const f = join(work, `fit${i}.png`); writeFileSync(f, encodePng(ramp(w, h))); return f; });
     const folder = join(work, 'fitted');
@@ -349,7 +358,7 @@ describe('pack: the reviewers\' pack', () => {
     expect(run('pack.mjs', '--name', 'fitted', ...files, '--fit', '20x20', '--out', folder, '--key', key).status).toBe(0);
     const sizes = JSON.parse(readFileSync(key, 'utf8')).files.map((f: { width: number; height: number; scale: number }) => [f.width, f.height, f.scale]);
     expect(sizes.sort((a: number[], b: number[]) => a[0] - b[0])).toEqual([[10, 10, 1], [20, 10, 0.5]]);
-  });
+  }, SCRIPT_LIMIT_MS);
   it('refuses a key inside the pack, a folder that holds other files, and a pack with no name', () => {
     const source = join(work, 'frame.png');
     if (!existsSync(source)) writeFileSync(source, encodePng(ramp(8, 8)));
@@ -367,5 +376,5 @@ describe('pack: the reviewers\' pack', () => {
     expect(run('pack.mjs', source).status).toBe(1);
     expect(run('pack.mjs', '--name', '../x', source).status).toBe(1);
     expect(run('pack.mjs', '--name', 'x').status).toBe(1);
-  });
+  }, SCRIPT_LIMIT_MS);
 });

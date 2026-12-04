@@ -3,6 +3,717 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 13, its whole runs, the two lanes' tests and the hair (written Dec 3, 6:30 PM MT by my clock)
+
+THE SHAS, all on agent/scene-29 over main fc03d98d:
+- bac3f60a: rev 13's code and its own tests (the section under this one).
+- 5c1efe1b, d67ef210: tests only. tests/scenes/level/lane-read.ts (new, no test of its own): a live lane's
+  item held against the cut, a round lane as before, a square one by its rectangle (the cut to the far flat
+  end; the two ends the capsule that lies in what is left, or one place where less is left than it is wide;
+  nothing left = the far end's middle, no width). lane-ride.test.ts and stampede.test.ts read it.
+  lane-ride.test.ts l.74 (the boss's builder, 5:54 PM MT): what of the body hurts reaches the lane's back
+  edge; his drawn circle may still stand behind a lane that starts at his front.
+- 45e74f5dde083b97c193da6fe4e2c05979fb0f72: the hair, its own commit, tests/scenes/level/stampede.test.ts
+  alone (the lead's ruling of 6:12 PM MT): "never grows back" and "something is cut" take a rounding of the
+  sum, ROUNDING_L = 1e-9 L, with its reason in the test. It sits on rev 13, not on rev 12 53a3a8da: rev 13
+  holds the file (a box's kept lane is no longer "the far end where it was", so the two live branches of
+  that test read lane-read.ts), and a hair cut on rev 12 would not merge with it.
+WHY THE TESTS MOVED WITH REV 13: with the boss's and the roles' lanes carried as boxes (agent/boss-lanes
+0393820e, agent/boss-2 c889fb69, neither on main) a lane cut to less than it is wide is now the rectangle
+that is left, its two ends one place. MEASURED before the tests moved: the boss's own line laid over
+0393820e + rev 13 went red at tick 377 (the item's x2, y2 no longer the lane's far end).
+
+WHOLE RUN 1, MEASURED: `nice -n 15 npm test`, alone, 5:45 to 6:04 PM MT, scratch 626a4ef9 (never pushed) =
+main fc03d98d + bac3f60a + WORLD 13 rev 2 06ba4ccb (the effects' pair, which rev 12's `reviveFloor` needs)
++ WEAPONS 13 b015c8b6, merged in that order, no conflict.
+    exit 0; vitest's own 1141.36s
+    Test Files  722 passed (722)
+    Tests       10996 passed | 1 expected fail | 51 skipped | 12 todo (11060)
+WHOLE RUN 2, MEASURED: the same command, alone, 6:08 to 6:27 PM MT, scratch 6fa2fe68 (never pushed) =
+agent/boss-2 507abdd3 (code c889fb69) + agent/boss-lanes 0393820e + d67ef210 + 06ba4ccb + b015c8b6, merged
+in that order, no conflict.
+    exit 1; vitest's own 1130.36s
+    Test Files  9 failed | 719 passed (728)
+    Tests       10915 passed | 1 expected fail | 51 skipped | 12 todo (10979); no test failed
+    the 9: tests/bots/{bands,elites,levels,plan,policy,record,riders,run,solids}.test.ts, each at its
+    import: "ENOENT ... research/round8/model/balance_model_corrected_output.txt". A FAULT OF MY SCRATCH,
+    not of a rev: the new worktree was laid without the three research files the sparse set names.
+    After that file was checked out, on the same scratch: `nice -n 15 npx vitest run tests/bots`: 12 files,
+    165 passed, 0 failed (68 s). So every file of the run passed, 9 of them in a second step. NOT one
+    unbroken green run: said as it is.
+tsc --noEmit: the second step of both runs, passed in both (each reached vitest).
+THE HAIR'S FILE, MEASURED after both runs, 45e74f5d: `npx vitest run tests/scenes/level/stampede.test.ts`
+on my tree (fc03d98d, c889fb69 absent): 2 of 2 passed. 45e74f5d + c889fb69 (scratch 586ff9f6):
+stampede and lane-ride, 2 files, 4 passed. 6fa2fe68 + 45e74f5d: stampede, lane-ride, box-square, 3 files,
+15 passed. No whole run holds 45e74f5d (the lead: "by a path check, no whole run of its own").
+`npm run build` on 45e74f5d's tree: MEASURED exit 0 (paths not relative 0, outside addresses that could be
+loaded 0). PICKS of the scene: 90.
+
+THE ORDER OF LANDING: rev 13 (45e74f5d) with or before the boss's 0393820e and the roles' c889fb69, never
+after: without rev 13 their one line each is red; rev 13 without them is green (run 1; the two tests on my
+tree). The marks' painter (6:08 PM MT, STATED by him): his rev on agent/world-marks-stampede eecce9f6 reads
+the row's size2 and angle; without it the drum, the Wheel and the Gore are painted 0.161 L and 0.217 L
+outside the card (more than hurts, never less).
+
+OWED, closed by these shas: O809 (the hair) 45e74f5d. NOT in rev 13: O817, the lead's order of 6:12 PM MT
+(FLAG.reduceMotion on every spark and ring): rev 13's whole run had begun; it is the next rev's, red
+first. BUILD-24's wind-still on fc03d98d: after this mail.
+FROM THE LORDS (LORD 23 13c6c830, not on main; 6:16 PM MT, STATED): a lord's live boltLine is `once` with
+the line or its front as Hazard.shape, no swept shot; the scene's GROUND_AND_SHOT would list it as a shot
+too. Not looked at yet: for the rev that takes `lordProps`.
+
+## SCENE 29 rev 13 (written Dec 3, 5:44 PM MT by my clock): the box readers' table's two rows of the scene
+
+The order: the lead's mails of Dec 3, 5:27 PM MT (the table, rows (2) and (3) of the scene, and the 22
+lines) and 5:31 PM MT ("a box's item with square ends in inHazardItem; laneOf for a box not longer than
+wide, with size2 and angle as the marks' painter asks, red first"). Base: main fc03d98d (merge fdc65fa9).
+
+WHAT IT HOLDS
+- `src/scenes/level/footprint.ts`, `Lane`: two more, `half` (half the length of a box's rectangle, flat end
+  to flat end) and `way` (the direction of its length, radians, atan2 of src/core/math.ts). 0 or absent =
+  round ends or a point. Optional, because a reader outside the scene writes a Lane with five fields
+  (tests/sim/integration/box-readers.test.ts on agent/integration e16c82c2, STATED).
+- `laneOf`: a box says its rectangle whole. Longer than wide: the capsule that lies in it, as before, with
+  half and way. Not longer than wide: the two ends are one place, the box's middle, r its half width, half
+  and way its length and turn (the marks' painter's ask, the lead's mail of 5:05 PM MT). The PICK that read
+  such a box as a square is gone with its doc.
+- `keptLane`: a square lane is cut along its own way (its ends may be one place); what is kept is the
+  rectangle from the cut to the far flat end, said as laneOf says a box, also where less is left than the
+  lane is wide. Nothing left = the far end's middle, r 0 (as a box with no length). A capsule: unchanged.
+- `model.ts`: a lane's row carries `size2` = half and `angle` = way (0 and 0 on a capsule; the look stays
+  'capsule'). A weapon's box with no length has size 0 (the hazard's reading, now the weapon's too).
+- `in-mark.ts`, `inHazardItem`: a lane's item with `size2 > 0` is its rectangle, square ends and corners;
+  else the round stretch as before.
+- `table.ts` (the stand-in): a square lane, its warning and a weapon's box are drawn as the rectangle.
+- tests: `tests/scenes/level/box-square.test.ts` (new, 11), `box-no-length.test.ts` (one changed, one new).
+
+RED FIRST, MEASURED: `npx vitest run tests/scenes/level/box-square.test.ts` before any code of the rev:
+8 failed, 3 passed (11). The weapon's box with no length: 1 failed before its line. After: box-square,
+box-no-length and hazard-mark 24 passed; box-no-length and weapon-shapes 12 passed.
+
+THE COUNTS, MEASURED (the test's own lattice: unit settingNumber('rider_hurt_radius_L'), 8 ways, sizes
+[8,1] [6,2] [3,3] [2,3] [1,4] in units, the reference src/sim/rider/geometry.ts boxTouchesRider with
+radius 0, the rim within a hair left out; one run with the counts printed, the print not committed):
+- laneOf's rectangle against the box: 153,202 places asked, 9,523 inside, 0 missed, 0 over. The same boxes
+  read by the two ends alone, boxes not longer than wide: 70,286 asked, 181 missed, 4,359 over.
+- the model's item read by inHazardItem: 462,102 asked, 28,569 inside, 0 missed, 0 over. Round ends on the
+  long boxes: 251,244 asked, 618 missed, 0 over. Not longer than wide read as before: 210,858 asked, 1,647
+  missed, 7,488 over.
+- keptLane's kept rectangle: 847,320 asked, 57,206 inside, 0 missed, 0 over; 56 remainders shorter than
+  wide. Those read by the two ends alone: 101,040 asked, 107 missed, 3,699 over.
+
+THE TABLE'S TEST AS THE PROOF, MEASURED: origin/agent/integration e16c82c2's
+tests/sim/integration/box-readers.test.ts copied into the tree for the run and taken out again (never
+committed), BOX_READERS_OUT read. 9 passed both times.
+- as it is: inHazardItem, boxes longer than wide 165,832 asked, 412 differ (412 missed, 0 over); not longer
+  than wide 140,572 asked, 6,100 differ (1,098 missed, 5,002 over). The same numbers as before rev 13,
+  because that test makes its item itself (its l.154 to l.157: x, y, x2, y2, size) and says no size2.
+- with that one line saying `size2: lane.half, angle: lane.way` (what the model's row carries): 0 differ,
+  0 missed, 0 over on both rows. NEED of the integration's: that line, or the item taken from the model.
+- its rows "laneOf + marks fill squared" put the marks' fill together from the two ends (its l.138 to
+  l.153): a square box turned 33,596 asked, 868 differ (370 missed, 498 over); shorter than wide 87,092
+  asked, 8,220 differ (60 missed, 8,160 over); both unchanged by rev 13 and both the reading by ends. They
+  read 0 when the fill is taken from size2 and angle, which is the marks' painter's next rev (his ask), not
+  the scene's. keptLane's row: 80 asked, 0 differ, as before.
+
+THE 22 LINES, the scene's two (STATED from the code, pinned by tests):
+- footprint.ts `isShot` (`s.kind === 'capsule'`): a missile is a disk swept over the tick, which is a
+  capsule by its making; a box stands where it is laid. A live `once` box is ground and is drawn as a lane
+  (box-square.test.ts, "a live once box is ground, never a shot": MEASURED green). A box never reaches the
+  shot's row.
+- model.ts, the shot's row (`s.kind === 'capsule'` after isShot): reached only where isShot said yes, so a
+  box never reaches it. `boltLine` with a box as the flying shape lists the ground alone (same test).
+If the rules ever fly a box as a missile, isShot is the one line to open; nothing does on main (STATED).
+
+THE BOSS'S CRACK (boss_builder's mail of 5:18 PM MT, agent/boss-lanes, read not merged): a live hazard with
+mark `lane` whose shape is the stand-in capsule, along or across the rectangle, keeps its printed lane
+whole: keptLane takes nothing where the hurt shape's back lies at or behind the lane's back edge
+(box-square.test.ts, two cases, MEASURED green). No look of the scene breaks. NOT MEASURED on a ride: the
+branch is not on main.
+
+WHAT A READER OF A LANE'S ROW MUST KNOW
+- Every box's row says `size2` (half length) and `angle` (way) now, on boxes longer than wide too. The key
+  is `size2 > 0`, never "the two ends are one place": a square box turned has its two ends a rounding apart
+  (MEASURED: the table's 3.55e-15 L is that kind of distance).
+- A reader of the two ends alone (the marks' painter today, src/world/marks/paint.ts CARD_OF.capsule:
+  STATED) paints as before rev 13 on boxes longer than wide and on a square not turned, and on the rest a
+  square 2w by 2w not turned: over along the lane, short at the corners where turned. That is not less
+  than before rev 13 on any box (the ends and r of laneOf are the same as before; only the cut's remainder
+  shorter than wide moved, from the far end's square to the middle of what is left).
+- A cut that lands exactly on the far flat end leaves a point, r 0.
+
+MEASURED on the rev's tree: tsc --noEmit exit 0. The scene's subset (tests/scenes/level, no-clock,
+engine-math, world/marks, world/effects, the door's sheet, capture, app, world/rider, the boss's way out):
+118 files, 1,444 passed, 1 expected fail, 1 failed in 119 s: tests/world/effects/rings.test.ts l.60, the
+effects' list without `reviveFloor`. It is rev 12's, not rev 13's: rev 12 put `reviveFloor` into the
+scene's list and the effects' pair that answers it is on agent/world-sheets, not on main (the same file
+on fc03d98d alone: MEASURED 19 passed). The whole run is therefore on a scratch with that pair, as rev
+12's was (the section above this one, when it is run). PICKS of the scene: 90 (91 less laneOf's).
+
+NOT DONE: the contract's `mark` doc in src/contracts/world.ts (l.232 to l.240) does not say size2 and angle
+on a lane's row (not mine: asked of the lead). The holed shape (HazardShape 'holed') is not read by the
+scene. Hazard.clip: not begun, the key is on no branch yet (MEASURED 5:44 PM MT: `git grep clip` over
+origin/agent/contract, contract-3, contract-3a2 src/sim/contract finds no key). The page ride: waits for
+the main that holds t35.
+
+## SCENE 29 rev 12, its whole run (written Dec 3, 5:25 PM MT by my clock)
+
+MEASURED: `nice -n 15 npm test` (the plan-values check, tsc --noEmit, vitest run), alone on the machine, in
+a scratch tree that is never pushed: trial/t34 5e001e6f + rev 12 295f46dc (code c74f5cbd) + WORLD 13 rev 2
+06ba4ccb (origin/agent/world-sheets, which holds the effects' pair) + WEAPONS 13 b015c8b6, merged in that
+order with no conflict (scratch 13e281f8). No tip mail named a main; this is the set the lead's mail of
+5:01 PM MT names for the trial after t34.
+    exit 0; 1157 s by the shell, vitest's own 1148.91s
+    Test Files  721 passed (721)
+    Tests       10984 passed | 1 expected fail | 51 skipped | 12 todo (11048)
+    red files   none
+tsc --noEmit is the second step of that command and passed (the run reached vitest). `npm run build`:
+MEASURED exit 0 on the rev's own tree at c74f5cbd (22 s; paths not relative 0, outside addresses that could
+be loaded 0); NOT run on the scratch.
+BUILD-36, the lead's question of 5:01 PM MT, answered in the mail: footprint.ts `laneOf` sets where a
+lane's two ends lie and its half width, from the printed shape (Hazard.mark.shape where a mark that is not
+`none` stands, else Hazard.shape): a capsule as it is, a contract box as the capsule lying in it end to
+end, which the marks' painter squares back to the box; `keptLane` moves the first end at the cut. With the
+card's rectangle carried as the contract's box in the mark, the ends are right with no change of mine.
+NOT IN REV 12: a box shorter than it is wide (still a square 2w by 2w, footprint.ts l.71's PICK); rev 12
+holds the box with no length alone. It is the next rev's, a test red first.
+
+## BUILD-32B 6(b) (written Dec 3, 4:50 PM MT by my clock): what the interface's pieces hide of a danger mark under the top strip, sideways phone, a ring's fight, the built page
+
+UNKNOWN until now; MEASURED here. No code of the game is changed by it.
+THE RIDE: LA1.1, window phoneSideways 2556x1179, the bots' rider "none" kept alive, seed 20261202, made in
+node by the real rules (44,998 steps, world tick 44,371, route clear) and played from its replay on the
+built page (dist/) of c74f5cbd, probe mode, the game; page errors 0. (The rider "all" on the same seed:
+2,222 ticks of a ring's fight and no ground mark reached the strip's band, so that ride shows nothing.)
+THE MEASURE (out/work/scene/p5/hud-hide.mjs and hud-hide.py, git-ignored, as the other rides of p5): at
+every tick of a fight with a ring (8,453 ticks) every hazard the scene lays on the ground is asked how much
+of its printed shape lies in the strip's band, by the rider's reader `shapeGap`; 5 hazards had a part
+there, and each is shown at its worst tick twice, with the interface and without. A pixel "under a piece"
+is one where the two pictures differ. The shape's pixels are counted by `shapeGap` at each pixel's middle
+(the shape that is printed; the painter's outset about it is not counted). STATED: the picture's middle is
+the view's middle (model.ts l.930 to l.937); a shake would move it by some pixels.
+THE STRIP: `view.base.hudTop` times the zoom = 283.5 px of 1,179 (24.0%); the zoom in the ring 1.25.
+THE PIECES: the two pictures differ on rows 36 to 356. In the band (rows 0 to 283) on 294,915 of 725,904
+pixels (40.6% at tick 42435; 294,875 to 294,937 over the five ticks), columns 177 to 2,378. BELOW THE BAND, rows 284 to 356, columns 177 to 710, on 36,756
+pixels: the lower row of the weapon slots reaches 72 px under the strip the rules hold. And one small
+piece at the foot, rows 1,037 to 1,094, columns 1,120 to 1,197 (3,709 pixels).
+THE MARKS (pixels of the printed shape; in the band; of those under a piece; share):
+    tick 18589  Warcry Rally (G1, the Giant's ring), tell, a ring     116,889;   8,594;   7,722;  90%
+    tick 42435  Quake Stomp (B3, the Ogre), live, a sector            103,036;  21,027;  20,837;  99%   and 1,143 below the band
+    tick 42710  Breaker Charge (B1), live, a lane                      77,544;  32,766;  19,371;  59%
+    tick 43039  Quake Stomp, tell, a sector                           527,274;  61,623;  36,784;  60%
+    tick 43738  Quake Stomp, tell, a sector                           527,266; 132,195;  76,939;  58%   and 1,812 below the band
+Of the pixels under a piece nearly all are changed by 16 steps of a channel or more (tick 43738: 76,133 of
+76,939): the pieces are solid plates, no veil.
+WHAT I SEE (four cuts looked at, the interface on the left, off on the right, 200%; tick 43039's not):
+    tick 18589: the top of the Rally's pink disc and the Giant's own number "73" and health mark lie
+      under the boss's name plate ("Giant Boar Raider") and bar; the timer lies on the ring's wall.
+    tick 42435: the Quake's live band, red, runs under the boss's bar and the lower edge of the name
+      plate ("Siege-Breaker Ogre"); its upper edge cannot be seen with the interface on.
+    tick 42710: the Breaker Charge's live lane, red, runs up to the right through the name plate, the
+      boss's bar and the long bar at the top; about half of its part in the band shows between them.
+      A field number ("699") and a part's health mark are hidden by the plate as well.
+    tick 43738: the Quake's tell, an outlined half disc with a brown wash, lies under the timer, the name
+      plate, the boss's bar, the long top bar and the knight's own bar at the left.
+    The whole top of tick 42435 at 50% (the fifth still): two rows of six weapon slots at the left, dark
+      squares with pips and NO PICTURE of a weapon in them (the screens', not the scene's: told as seen).
+WHAT IT MEANS FOR THE SCENE: the scene draws every mark whole to the canvas's edge and reads `hudTop` for
+the coming cue's place alone; nothing of the scene moves a mark out from under a piece. Whether a mark
+in the band should be lifted over the pieces, or the pieces thinned in a fight, is not the scene's to
+pick: a QUESTION in the mail.
+Stills (out/work/scene/attach/, sha256 from the file in its place):
+    r12-hud-phoneSideways-seed20261202-none-tick18589-hazard255-with-left-without-right-200pct.png  5548cc8a86056d00c10704c21e79067d1f44cbeae187dd913b0ad591bbbaf6ab
+    r12-hud-phoneSideways-seed20261202-none-tick42435-hazard557-with-left-without-right-200pct.png  d7c94bf5d64e35038fccadf5c1716e78e1cc07f89778f94461de18bd8b2056b4
+    r12-hud-phoneSideways-seed20261202-none-tick42710-hazard558-with-left-without-right-200pct.png  055dcdecedfbd4e3c6712a8c1209679b18e8ee2516efb845f36caebccc4f5a7d
+    r12-hud-phoneSideways-seed20261202-none-tick43738-hazard563-with-left-without-right-200pct.png  caf222c7cf48a493f2ee07275adcd9cc9365006d5cbc83b275338b9753e5a848
+    r12-hud-phoneSideways-seed20261202-none-tick42435-top-420px-with-interface-50pct.png            8c8225036686b9a0cc462cb98e442560491f0c30ca72c8db157e34cef58b4b0a
+NOT DONE: the other three windows; a ride with more than one seed; the count with the painter's outset.
+
+## SCENE 29 rev 12 (written Dec 3, 4:39 PM MT by my clock): a box with no length is its middle only; the props of the lords' view; the ground layer shown at the cap's floor
+
+Three orders: the lead's of 4:12 PM MT (the box with no length), of 4:05 PM MT (the props of lordView) and
+of 4:28 PM MT (89 of 255 or less). It stands on rev 11 b172f254 (main f7c9f80a). THE WHOLE RUN of this rev
+is at the foot of this section.
+
+(A) A BOX WITH NO LENGTH (hx = hy = 0, half width w) IS DRAWN AS ITS OWN MIDDLE ONLY.
+    Before: src/scenes/level/footprint.ts `laneOf` gave such a box a lane of no length with the radius w,
+    and `keptLane` kept w to each side; the stand-in and the marks' painter both drew a SQUARE as wide as
+    the box. The lead's STATED "nothing is seen" of model.ts l.1584 was not so: MEASURED below.
+    Now: `laneOf` gives it both ends at the middle and the radius 0; `keptLane` takes nothing of its half
+    width. The row is still laid (PICK 1 below).
+    RED FIRST, MEASURED on the old code: `npx vitest run tests/scenes/level/box-no-length.test.ts
+    tests/scenes/level/hazard-mark.test.ts`: 6 failed (5 new, 1 changed), 7 passed. After: 13 passed.
+    tests/scenes/level/box-no-length.test.ts (5 tests): a box of half width 6 rider radii with no length;
+    the row's ends and size are held to the rider's own reader (src/sim/rider/geometry.ts,
+    `boxTouchesRider`) place by place: wherever the row's drawn lane holds a place, that reader says the
+    rider there is touched, and the places the old square held and the reader does not are named as the
+    red control. tests/scenes/level/hazard-mark.test.ts l.215 to l.216 changed with it.
+    THE PICTURE, on the dev page (not the game's page; LA1.1's demo state, window wide 1920x1080, 80 px to
+    an L; a hazard of a box with no length, half width 2.160 L = 172.8 px, laid by the page's
+    `sceneDev.loadPoint`): `node src/scenes/level/dev/point-still.mjs --windows wide`, which counts the
+    pixels that differ from the same picture without the hazard. MEASURED:
+      BEFORE (b172f254's code)  stand-in 86,741 pixels, the farthest 172.5 px = 2.156 L from the middle;
+                                marks' painter 165,054 (tell) and 165,127 (live), the farthest 2.626 L.
+      AFTER                     stand-in 0 pixels (nothing is seen); marks' painter 5,700 pixels, the
+                                farthest 37.5 px = 0.469 L from the middle (tell and live alike).
+    WHAT I SEE (each looked at): after, tell, marks' painter, 400%: one small pink square with a dark
+    edge and one dark line down its middle, on the grass in the middle of the cut, about as wide as a
+    footman; the demo's other marks lie about it. After, live, marks' painter, 100%: the same small
+    square, filled, below the knight. Before, tell, marks' painter, 400%: one pink square that fills the
+    whole cut. Before, tell, stand-in, 100%: a square outline as wide as the box.
+    FAULT, said plainly: the marks' painter still draws a square of about 0.47 L to each side for a thing
+    that hurts at its middle alone. It is the plan's outset laid about every danger mark
+    (`mark_paint_outset_L`) and its edge, about a lane of no size; it is his to say whether a point wears
+    it. Told to him in this rev's mail. Nothing as wide as the box is drawn.
+    Stills (out/work/scene/attach/, sha256 from the file in its place):
+      r12-point-after-tell-painted-400.png   566d193cdbeca97c254de9d449934156a3bb3cda187c0c157693f0b6b1791493
+      r12-point-after-tell-painted-100.png   3df23620e02b790b9d60ee2759947199c1c243da3824ce7efab386dae7d23f6d
+      r12-point-after-live-painted-100.png   d65d7bfaf2504dc457e746611c32bf0d3f249ca7a02e4f57aa8d0317633ce6eb
+      r12-point-after-live-painted-400.png   3a0fdbdd8f01a279c3611c35ee339645bc7d5beec93e1895226de05d4b42105b
+      r12-point-after-tell-standin-100.png   27713d7589fa1ed6ba3b25fd74445e2ffe25f54345dcdd0344008f64d046f5d3
+      r12-point-after-tell-standin-400.png   ca5ace47f411443e9ffac674cdd6b588a36ef98d42385ed9a799b62f2f8999f6
+      r12-point-before-tell-painted-400.png  5a01ef3f80e8e5eba73135239426701207f031a975b9ba46210eb2306aa2f679
+      r12-point-before-live-painted-100.png  fd936c74de8cedaadd5dd4d077804ab375caf0ed48f0faad13d24ab215bbd0a8
+      r12-point-before-tell-standin-100.png  9289d80aadbfa0b19342c12a83bdb4b6191093d8e3f8cf73b9b347b99ff07d59
+    NOT DONE: a WEAPON's shape that is a box with no length (model.ts, the weapon-shape row, `it.size =
+    s.w`; table.ts `case 'box'`) still lays two end lines as wide as the box. STATED by grep: no weapon
+    of the data lays a box with no length today. UNKNOWN: whether the bots' and the Warlord's readers
+    agree place by place; my test holds the row to the rider's reader alone.
+
+(B) THE PROPS OF THE LORDS' VIEW (lordView) ARE DRAWN.
+    New src/scenes/level/lord-props.ts: `lordProps(fight, body)` asks the lords' `lordView` (src/sim/boss/
+    lords/index) for a fight whose role is the lords' and that is not over, and `trailOf` gives the part
+    of a seam behind the body that travels it. model.ts `lordProps`, called after the ring and before
+    the hazards, lays each prop as a `warning` row of the look `neutral`, with ids below zero and the
+    prop's own two ticks:
+      a seam   a thin lane (shape `capsule`) from the seam's first end to the lord's drawn place on it;
+      a solid prop (the pikes) and a false figure (`copy`)   not laid here;
+      every other prop (the Sovereign's `rim` is the one today)   the neutral mark of its own shape.
+    tests/scenes/level/lord-props.test.ts (8 tests; the lords' index is mocked in part, since the seam is
+    not on main): MEASURED 8 passed.
+    NOT DONE: no still of the seam. The seam is on the lords' branch (LORD 21 7cbabae9), not on main, and
+    my branch merges main only; on main `lordView` gives no prop of the kind `seam`. STATED, not seen:
+    the marks' painter draws a neutral capsule as a lane's two broken sides. NOT DONE: the Queen's false
+    figures (BossFight.figures, B14) are not drawn; ring.next (B13) is drawn only through the `rim` prop.
+    NEED, to the lords' agent: `lordView` takes the game's data and builds a view each picture; the scene
+    builds the data once (lazily) and lets the view allocate. A reader of the props that takes the fight
+    alone and allocates nothing would be the scene's.
+
+(C) THE GROUND LAYER IS SHOWN AT THE CAP'S FLOOR: 89 OF 255, NOT 0.35.
+    kinds.ts `groundShownAt()` = floor(weapon_ground_alpha_max x 255) / 255 (`CHANNEL_WHOLE` = 255, a fact
+    of an 8-bit screen, no number of the game); view.ts shows the layer's one filter at it. A part's own
+    strength inside the layer stays its share of the cap itself.
+    RED FIRST, MEASURED: tests/scenes/level/ground-cap.test.ts changed to hold the filter to the floor and
+    the floor to 89 steps or less: 1 failed on rev 11's code ("expected 89.25 to be close to 89"). After:
+    ground-cap.test.ts 6 passed, ground-layer.test.ts 5 passed (its l.119 changed with it).
+    WHERE THE ALLOWANCE LAY: not in the vitest file but in src/scenes/level/dev/ground-cap.mjs (rev 11's
+    l.146, "within one step of an 8-bit channel"). It is cut: the measure now fails on any pixel over
+    the cap, and its control (cap off) is unchanged.
+    THE MEASURE ON THE PIXELS, MEASURED: `node src/scenes/level/dev/ground-cap.mjs --seed 1 --ticks 20000`
+    (51 s on this machine, without --time; exit 0). Tick 19294, 13 ground shapes of 2 kinds, 69 pairs
+    over each other. Capped, in each window: the greatest opacity on a pixel 0.3490 (89 of 255), pixels
+    over the cap 0.
+      wide 1920x1080           108,709 pixels the looks lie on; control (cap off) greatest 0.5647, 3,869 over
+      ipad 2048x1536           164,790; control 0.5647, 5,856 over
+      phoneUpright 1179x2556   157,899; control 0.5647, 5,639 over
+      phoneSideways 2556x1179  157,966; control 0.5647, 5,666 over
+    THE SAME MEASURE ON REV 11's SHOWING (the layer at 0.35, one line of kinds.ts put back, then
+    restored): exit 1; the greatest 0.3529 (90 of 255) in all four windows, over the cap on 1,327 (wide),
+    2,036 (ipad), 1,889 (phoneUpright), 1,888 (phoneSideways) pixels. So the measure sees what the
+    effects' painter saw, and rev 11's "at or under the cap" stood only by the allowance.
+    The effects' painter's own seed, MEASURED: `--seed 20261202 --ticks 12000 --windows wide`: my script
+    picks tick 4437 (3 ground shapes of 2 kinds), greatest 0.3490, 0 over; 16 s. NOT MEASURED: his tick
+    11580 and his pixel 1072,539: my script picks its own tick and I did not ride his.
+    WHAT I SEE in r12-ground-cap-wide-capped.png (looked at): the demo field with the ring; about the
+    knight a faint amber wash, round, a few L across, and faint amber lanes through it; every body and
+    the grass read through it. It is fainter than a danger mark would be. No fault seen.
+      r12-ground-cap-wide-capped.png   8dc1c9f405bea2e9607a640955bf6fe2e110c3a5d681aeb51c1cda854646dcf0
+      r12-ground-cap-wide-control.png  3b94e3d38ac05ae78e3f1e12dcaee317bdf6c1c1ad2fc1da2e8dd48a8f13ac0c
+    STATED, not measured: why the floor holds. The layer is drawn to its own picture and shown once at
+    89/255; over black and over white the two readings then differ by 255 - 89 = 166 steps at the least,
+    a whole number, on every pixel, so no rounding lifts one over.
+
+MUTATIONS, MEASURED (each one line changed, the named tests run, the line put back):
+    the call of lordProps dropped                  lord-props.test.ts  5 failed, 3 passed
+    the call moved to after the hazards            lord-props.test.ts  1 failed, 7 passed
+    `p.solid ||` dropped                           lord-props.test.ts  1 failed, 7 passed
+    `|| p.kind === PROP_COPY` dropped              lord-props.test.ts  1 failed, 7 passed
+    footprint.ts l.88 (`half === 0`) dropped       box-no-length.test.ts 4 failed (with hazard-mark: 9 passed)
+    view.ts shows the layer at the cap again       ground-cap + ground-layer  3 failed, 8 passed
+
+PICKS: 91 in src/scenes/level and tests/scenes/level (MEASURED: `node tools/picks.mjs`, counted, the file
+put back; 87 at rev 11). The four new:
+    1. footprint.ts l.79   the row of a box with no length is laid with no size, not left out.
+    2. model.ts l.1640     the seam's half width is the stand-in's trace width (the plan says "thin").
+    3. model.ts l.1643     the seam wears the look `neutral` with the shape `capsule`; no new look.
+    4. model.ts l.1650     a prop of a kind the scene has no word for is the neutral mark of its shape.
+
+MEASURED on this rev before the whole run: `npx tsc --noEmit` exit 0. `npm run build` exit 0 (paths not
+relative 0; outside addresses that could be loaded 0). The scene's subset (tests/scenes/level and the
+parts that read it, 108 files): 107 passed, 1 failed; 1315 tests: 1313 passed, 1 failed, 1 expected fail;
+108.04 s. The one red is tests/world/effects/rings.test.ts l.55, the stopgap of rev 10 that is green
+with the effects' pair (fca860fd), which is not on main.
+
+## SCENE 29 rev 11 (written Dec 3, 4:02 PM MT by my clock): the ground effects' cap, held by a test and a measure
+
+The lead's question of 2:48 PM MT and its order of 2:51 PM MT (BUILD-33 11(b); game-plan/BALANCE-weapons.md
+l.1211, `weapon_ground_alpha_max`: ground effects "never draw above this opacity anywhere"). NOTHING OF THE
+GAME'S DRAWING IS CHANGED: the ground looks have lain in one drawn layer, shown once at the cap, since rev 6
+bfdf52e3. This rev adds what holds it. It stands on rev 10 8ba8045e (main f7c9f80a).
+
+WHAT IT HOLDS:
+(a) tests/scenes/level/ground-cap.test.ts (6 tests, vitest, no canvas: the view's own bookkeeping). A test's
+    painter answers for every ground kind (kinds.ts, GROUND_SHAPE_LOOKS) with two shapes, a picture and a
+    picture that adds light, at strengths under the cap, at it and whole; two stamps of each kind lie on one
+    place. Held: every part lies in the one layer; the layer's one filter stands at the cap, read from the
+    data; no part inside is over the whole; none of a ground look lies outside it; a kind with a painter
+    and one with none (the stand-in) lie in the same layer. RED CONTROLS: with the cap switched off the
+    same parts lie at the strengths asked with no filter and pass the cap; the same painter on a shape that
+    is no ground look lies outside the layer at its own strengths. And: no file of src/ but view.ts and the
+    dev page's folder names the switch.
+(b) src/scenes/level/dev/ground-cap.mjs, the measure on the pixels, on the dev page with the game's packs
+    entered. THE COMMAND, as named to the tools' agent:
+      node src/scenes/level/dev/ground-cap.mjs --seed 1 --ticks 20000        (add --time for the times)
+    It rides the real rules in node (LA1.1, the bots' rider "all", kept alive), finds the tick where the
+    most ground kinds stand at once and lie over each other, lays those shapes about the knight on the dev
+    page in each window of config/showcase.json, and reads every pixel: the ground looks' box alone drawn
+    over black and over white, opacity = 1 - (white - black) / a channel's whole. The greatest is to be at
+    or under the cap within one step of an 8-bit channel. RED CONTROL: the same with the cap off is to read
+    over the cap. Exit 1 where the cap is passed, where the control is not over it, where a ground look's
+    part lies outside the layer, where a pack did not stand, where the ride holds no such tick, or on an
+    error of the page. Stills and FACTS.json go to out/work/scene/ground-cap/ (git ignores it). It does not
+    stand in npm test (the lead's word: no file of the repo runs a browser there).
+(c) src/scenes/level/view.ts: `setGroundCapped(on)`, the switch of the red control, for a test and the dev
+    page alone; with it off the ground looks stay in their box, laid plainly. Nothing of the game calls it
+    (held by (a)'s last test). src/scenes/level/dev/dev.ts: `enterWorld`, `loadGroundCap`, `groundOpacity`
+    on the page's `window.sceneDev`.
+
+MEASURED, the pixels (`nice -n 5 node src/scenes/level/dev/ground-cap.mjs --seed 1 --ticks 20000 --time`,
+on this rev's tree, exit 0, "passed"; Chromium 159.0.8154.6, drawn in software (SwiftShader); the cap 0.35
+from the data; one 8-bit step is 0.0039):
+- The ride: LA1.1, seed 1, rider "all", to tick 20000; a ground look stood on 111,020 shape-ticks of
+  mutation_fire and 8,280 of censer. The tick taken: 19294, 13 ground shapes of 2 kinds (the Censer's
+  circle and 12 capsules of the fire trail), 69 pairs over each other. Painted on the page:
+  mutation_fire, censer, mutation_holy (the painters' own work, not the stand-in's).
+- In each window: parts in the layer 68 = parts the ground looks laid 68 (none outside).
+
+  | window | CAPPED greatest | pixels over cap + a step | pixels covered | CONTROL (cap off) greatest | control's pixels over |
+  |---|---|---|---|---|---|
+  | wide 1920x1080 | 0.3529 | 0 | 108,709 | 0.5647 | 3,869 |
+  | ipad 2048x1536 | 0.3529 | 0 | 164,790 | 0.5647 | 5,856 |
+  | phoneUpright 1179x2556 | 0.3529 | 0 | 157,899 | 0.5647 | 5,639 |
+  | phoneSideways 2556x1179 | 0.3529 | 0 | 157,966 | 0.5647 | 5,666 |
+
+  0.3529 is 90 of 255, the 8-bit step next above 0.35 (89.25 of 255): the layer's alpha rounded by the
+  canvas. The measure allows that one step and no more.
+- An earlier run on the tree before the merge (seed 20261202, 6000 ticks, wide alone) held the Censer over
+  two boxes of mutation_holy: capped 0.3529, 0 over; control 0.5412, 13,256 over. So all three ground
+  kinds have been measured against another, in two rides.
+- NOT MEASURED: three kinds on one pixel in a ride (none of the six rides searched held the three at once over each other: seed
+  20261202 to tick 6000, seeds 1, 2, 3, 5, 7 to tick 20000 on the tree before the merge, seed 1 again on
+  this one); the vitest (a) holds every kind in the one layer, and
+  the layer is shown once, so the count of kinds does not enter. UNKNOWN on a real graphics card: every
+  number here is from software drawing.
+
+MEASURED, the times (the same run, `--time`): the dev page's crowd of the cap row `computer` with the
+ride's 13 ground shapes laid in it; medians of 5 runs, each 400 calls of draw() and 60 pictures drawn and
+rendered; the cost of the calls themselves taken off.
+
+  | window | parts | draw() alone, cap ON | draw() alone, cap OFF | draw + render, ON | draw + render, OFF |
+  |---|---|---|---|---|---|
+  | wide | 3813 | 1.928 ms | 1.928 ms | 402.4 ms | 389.6 ms |
+  | ipad | 3801 | 1.930 ms | 2.014 ms | 594.6 ms | 591.3 ms |
+  | phoneUpright | 3792 | 1.987 ms | 2.066 ms | 556.0 ms | 551.4 ms |
+  | phoneSideways | 3794 | 1.959 ms | 2.155 ms | 570.7 ms | 562.9 ms |
+
+  READ PLAINLY: draw() alone (the scene's own work, no pixel) is the same with the layer and without it,
+  within the run's noise (the differences go both ways). "Draw + render" is SOFTWARE rendering of a whole
+  window on this machine's two cores and says nothing of a real card's frame time; the layer costs 0.6 to
+  3.3 percent of it here. What the layer costs on a card (one filter pass over the layer's box) is
+  UNKNOWN on this machine. It is "the crowd's ride" only in this sense: the page's crowd of the cap row
+  stands still at one state; it is not a ride through time.
+
+LOOKED AT (out/work/scene/ground-cap/, the eight stills; wide's two side by side at 100 percent, the three
+other windows' capped ones): capped, the Censer's circle is a faint gold haze with a thin lighter rim
+round the knight and the fire trail a faint orange streak up and to the left; where they cross nothing
+grows brighter. Control: the same two, clearly brighter, and brightest where the circle and the trail
+cross. Bodies, marks and floor are the same in both. FAULTS SEEN, none of this rev: a pale square stands
+by one body left of the knight, there in both stills (what lays it I have not traced; it is no ground
+look: the layer's parts are all counted above); two bodies are flat grey ovals with a dark rim (stand-ins
+of the demo state); the Censer
+still shows a closed rim line (the effects' painter's sheet, ruled at 2:35 PM MT, his pair fca860fd is
+not in this tree).
+
+MEASURED on this rev's tree:
+- `npx tsc --noEmit 2>&1 | wc -l`: 0.
+- The same list of tests as rev 10's: 106 files, 105 passed, 1 failed; 1302 tests, 1300 passed, 1 failed,
+  1 expected fail, 0 skipped. My folder: 44 files, 282 tests, none failed. The one red is rev 10's
+  (tests/world/effects/rings.test.ts l.55, the effects' pair's).
+- `npm run build`: exit 0; not relative 0; outside addresses that could be loaded 0.
+- MUTATIONS of view.ts against ground-cap.test.ts and ground-layer.test.ts, each RED: the clamp of a
+  picture's alpha in the layer removed (3 failed); the clamp of a part's removed (3); the filter's alpha
+  set whole (3); the switch made dead, the filter always on (1); and on the earlier cut of the file the
+  ground's routing into the layer removed (2). The switch named in a file of the game (1 failed).
+- PICKS: 87, none new.
+
+NOT DONE: as rev 10's list, less the ground cap. The narrow type of RING_LOOKS stays a stopgap until the
+effects' pair fca860fd is on main (main's rings.test.ts still compares with `riderHit`; narrowed before it,
+tsc is red).
+
+## SCENE 29 rev 10 (written Dec 3, 3:32 PM MT by my clock): on the landed main f7c9f80a
+
+The code is afa4a3b4 (before the merge) and the merge of origin/main f7c9f80a over it, 9517a416; this
+section is the commit after. The merge moved no file of src/scenes/level/ or tests/scenes/level/ (main
+holds none of rev 6 to rev 10 yet), and no line of mine was mended for it: contract 3B's wider types
+(Hazard.shape an AnyShape, EnemyHit.weapon a null, Pickup.kind a PickupKind) compile as they stand.
+src/data/MANIFEST.json is main's own in the merge; I moved nothing in it.
+
+WHAT IT HOLDS (src/scenes/level/model.ts and the tests named):
+
+1. THE GOING'S ITEM CARRIES `size2` (the lead's YES of 2:35 PM MT on the marks' painter's ask): the top of
+   his health mark over his place for a form of FORMS_WITH_HEALTH, 0 for any other, as on the coming's
+   item. tests/scenes/level/going.test.ts.
+
+2. THE COMING CUE'S TIME (the lead's "weigh it"; a PICK, model.ts l.457). WEIGHED: the marks' painter's ask
+   was to count the cue's time from the tick his body is under the top HUD strip. TAKEN, in this reading:
+   the count starts at the first tick the rules have him on screen AND a part of his box (`pos.y + radius`)
+   is under the strip's lower side. WHAT IT CHANGES: (a) only a cue from ABOVE and only in a window with a
+   top strip: it outlasts the rules' `arrival_grace_s` by the ticks he is wholly behind the strip, so the
+   cue is still up when his body first shows; (b) the other three edges and a view with no strip are as
+   they were, to the tick; (c) the rules are not touched: his arrival's grace (no attack) ends when the
+   rules say, so for those ticks the cue stands while he may already strike. That gap is the price; the
+   other reading (the cue ends with the grace) leaves him unseen and uncued at once, which is the fault
+   the painter measured. (d) A body that stays behind the strip keeps no cue for ever: once the rules hold
+   him no more the cue goes. To undo: one line (`shown` is the rules' tick at once).
+   tests/scenes/level/coming.test.ts, "a cue from above lasts its time from the tick his body is under
+   the strip".
+
+3. A MARK OF THE LOOK `neutral` LIES UNDER EVERY OTHER MARK (game-plan/ENEMIES-elites.md l.43, "under all
+   danger marks"; a PICK, model.ts l.1101: the line names the Captain's aura alone and a hazard does not
+   name its footprint's family on this main, R71 not being on it, so every mark with an effect that is no
+   solid's and hurts nobody is laid first). tests/scenes/level/neutral-hazard.test.ts.
+
+4. THE SCENE'S OWN MARKS AGE BY THE GATE'S TICKS (the effects' painter's ask 1 of 2:43 PM MT; a PICK,
+   model.ts l.34, in the place of the old pick "a mark stands still while the rules do"): a trace, a spark,
+   a burst, a ring and a number are born at their event's tick plus the ticks the world had stood before
+   it, and their age is read from the count a hit's flash is read from. So a spark laid on the tick before
+   the revive prompt or the death moment runs out its own length under it and does not hang for the whole
+   hold. It still stands where the gate itself stands (the same picture asked twice).
+   tests/scenes/level/marks-held.test.ts.
+
+5. THE BIT `reduceMotion` ON `ring`, `spark` AND `burst` ITEMS while the option is on (the effects'
+   painter's ask 2), and on no other item. tests/scenes/level/marks-held.test.ts.
+
+MEASURED on 9517a416's tree (the merge; this commit adds this file alone):
+- `npx tsc --noEmit 2>&1 | wc -l`: 0.
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects tests/world/sheets/door.test.ts tests/capture tests/app tests/world/rider
+  tests/sim/boss/roles-wayout.test.ts`: 105 files, 104 passed, 1 failed; 1296 tests, 1294 passed, 1 failed,
+  1 expected fail, 0 skipped. My folder in it: 43 files, 276 tests, none failed. tests/no-clock.test.ts 2
+  of 2, tests/engine-math.test.ts 14 of 14.
+- THE ONE RED is not mine to mend: tests/world/effects/rings.test.ts, "answers every ring of the scene but
+  the hit on the rider" (the list lacks `reviveFloor`, a ring rev 9 added): green with the effects'
+  painter's pair, which is NOT on origin/agent/world-effects e94bc65e at 3:30 PM MT (`git grep reviveFloor
+  origin/agent/world-effects -- src/world tests/world`: no line). The three reds of tests/world/marks and
+  the one of tests/world/sheets/door.test.ts that rev 9 named are green on this main.
+- `npm run build`: exit 0; paths in dist/index.html that are not relative 0; outside addresses that could
+  be loaded 0.
+- `node src/scenes/level/dev/still.mjs --windows wide`: out/work/scene/level-wide.png, sha256
+  ad592792afabcbc4ae47129d90b6a199a33563620dc568e1c64d95493ee393fd, 35 bodies, 12 hazards, 564 parts,
+  requests to another site 0. LOOKED AT: the stand-ins' page as before; the five large bodies of the upper row with
+  their bars above, the purple ring, the two tan sectors and the two tan capsules of the
+  marks, the numbers 24, 40, 8 and 650; nothing new is wrong in it and nothing of this rev shows in it
+  (no elite is coming from above in that state).
+- MUTATIONS, each run against the tests of its line and each RED but one: the cue's `shown` set to the
+  rules' tick at once (1 failed); `shown` one tick late (4 failed); the going's `size2` line dropped (1);
+  two mutants of the neutral sort (1 each); a burst stamped by the world's tick, a heal's ring
+  stamped by the world's tick (2 each); the return of a spent mark removed (1); a number aged by the
+  world's tick (1); `burst` taken out of the stilled kinds (1); the bit set on every item (1). ONE MUTANT
+  STAYS GREEN: `markTick = now` in tick()'s cull of spent marks. It is housekeeping (when a spent mark
+  leaves the scene's own table); the list itself drops a spent mark at once, so no picture differs. It is
+  not held by a test.
+- PICKS of my folders: 87 (`node tools/picks.mjs`, then `rg -c` on the lines of src/scenes/level and
+  tests/scenes/level; work/PICKS.md put back, none of it committed). Rev 9 had 85: three new (the cue's
+  time, the neutral marks under the others, the marks by the gate's ticks), one gone (the old "stands
+  still").
+
+NOT DONE:
+- The whole `npm test` on a never-pushed scratch of the landed main + this rev + the effects' painter's
+  pair: the pair is not pushed (above). Owed as soon as it is, on trial/t34's tip as the lead's mail of
+  3:30 PM MT orders.
+- The page ride on the landed main and the stills of a Hook's wind-up and a Cut-in at play size.
+- The bar over a painted body by the painters' one number: `bodyTopL(look, form)` is on
+  origin/agent/world-bodies a9c8eeae and the giants' `bigTopL` on agent/world-giants d34a109b, neither on
+  main. Read by name when the sheets' painter's WORLD rev lands them. The bodies' painter's pick that the
+  bar keeps its place when a body freezes is mine too.
+- The ground layer's cap: a rev of its own after this one (the test, the page's script, the times).
+- R71's words by name (then the neutral rule may be narrowed to the aura); O407, O443; BUILD-30 3(b)'s
+  test; RING_LOOKS as a narrow type; the Warlord's pose `toPlace`; a part's health mark: left, as ruled.
+
+## SCENE 29: the answers owed by the lead's mail of 1:52 PM MT, in full (written Dec 3, 2:30 PM MT by my clock; the code of rev 9 is dc5147cc, this section a commit of the report alone after it)
+
+(1) THE DARK ROUNDED SQUARE UNDER THE CAPTAIN'S FEET. STATED by reading, not run: it is not the scene's.
+No row of the draw table lays a dark rounded square. It is the app's HUD cue of an elite that went off at
+the boss's warning (`withdrawCues`, src/ui/edge-marker.ts l.328, called from src/app/game.ts l.270;
+src/app/elite-cue.ts), pinned on the border he left by. Whether it is meant to lie there is the app's
+builder's to say.
+
+(3) R12, WHERE THE BAR IS LIFTED TO TODAY. Over a painted body the bar's middle lies
+`drawnHeightL(r) + r*RATIO.hpTall + (r*RATIO.hpTall*RATIO.hpBackTall)/2` over the body's place
+(src/scenes/level/bodies.ts l.56 to l.63): the lower side of its dark back one fill-height above the drawn
+length of the body's class in game-plan/BALANCE-feel.md l.233 to l.242 (an Elite 1.35 L, l.239). The class
+is picked by the least body radius of the table that is not under the body's own, the tallest row of it
+(PICK, bodies.ts l.32). That a bar lies over a body at all is a PICK (bodies.ts l.52: the plan's lines on a
+health bar are the HUD's). Over a stand-in: `healthBarLift` (standin-style.ts l.242). A number starts at the
+mark's top. SEEN in the giants' painter's two stills of 1:59 PM MT: the Boar Raider giant's raised cleaver
+and the Ogre's raised club stand above the class's drawn length, and the bar lies on them. The lift does
+not know a pose's raised arm: a NEED (the painter's drawn top for the pose). My pick: leave the lift until
+a painter can say its drawn top.
+
+(4) THE CENSER. One still: out/work/scene/attach/rev8-censer-before-rev6-and-at-rev8-wide-100-and-300pct.png,
+sha256 e180db26668262869fb4cee2bdd16f9923594153e746abb9a63cb85cf47e9ce8, 1312 by 1066. Top row: rev 8 with
+rev 6's one line undone (the `add` picture laid on the world's own layer); bottom row: rev 8. Left the wide
+window at 100 percent, right at 300. One state in both rows: LA1.1, MY OWN RIDE (seed 20261202, "all"),
+tick 3062, state hash 1e3c387ba2957e3b. Rev 5's own shots are of another state (the main moved under the
+ride), so the "before" is rev 8 with the one line undone, not rev 5's tree. LOOKED AT: before, the gold
+glow and the thin ring line are clearly brighter; at rev 8 both are fainter; the ring line is a thin closed
+gold circle in both; the knight and the bodies are the same in both.
+DOES LR290 (2) REACH THE KNIGHT'S OWN GROUND? By the plan's lines: LR290 (2) (game-plan/LEAD-RULINGS.md
+l.377) speaks of "a harmless cue", LR162's marks, and no line calls a weapon's effect a cue; a weapon's
+effect has its own rules (game-plan/BALANCE-weapons.md l.1208 to l.1212: brightness held down in a mark,
+`weapon_ground_alpha_max`, never the danger colour). But LR290 (1) is said without a limit: "Danger alone
+owns ... a closed loop ... and glow on the floor", and BALANCE-weapons.md l.803 calls the Censer "A circle
+of holy smoke". MY PICK: yes in (1)'s sense. The Censer is drawn as smoke, a thing, with no closed ring
+line and no picture that adds light. That is the effects' painter's sheet; the scene's cap stays and the
+undo is not needed.
+
+(5a) WHAT THE SCENE ASKS OF A CHILD AND OF A PART. Nothing more than of any body: an item of kind `enemy`,
+`look` its body's id (a boss's part carries its boss's id: src/sim/boss/role.ts, addPart, l.915), `form`
+the rules' word; the painter is the one `lookFor('enemy', id, form)` names, else the stand-in's regular body
+with no form mark. No health mark for either (FORMS_WITH_HEALTH, kinds.ts l.443: elite, namedElite, giant,
+boss). QUESTION: should a part that is a target show its health? My pick: leave. STATED: no rule of today
+gives a body the form `child` (spawnChild gives `regular` or `helper`, src/sim/enemies/index.ts l.1369);
+parts come from src/sim/boss/warlord.ts (l.978 the standard, l.1037 the clapper). MEASURED: the pairs the
+rides showed are in rev 9's section above; no `child` and no `part` among them.
+
+(5b) WHICH TEST ASKS FOR THE PLAN'S OTHER FORMS (LR65). A veteran elite: tests/scenes/level/seam-18.test.ts
+l.166 (R46, FLAG.veteran). A boss's pose: seam-18.test.ts l.284 (R7, R19, the fight's pose). A tougher
+form, a stronger boss form and a lord's phases: NO test of the scene asks for them, and WorldItem has no
+field for them (BossFight.phase and phases are in the rules' contract): a NEED. My pick: a field on the
+item when the contract's owner cuts it.
+
+(6) THE REVIVE'S DASHES. Settled with the effects' painter (its word of 1:58 PM MT): a second item, kind
+`ring`, look `reviveFloor`, under every body; in rev 9.
+
+## SCENE 29 rev 9: the swing (R72), a revive's floor paint, the harmless rings broken, the table of forms held by a test (BUILD-33, 3), a flash that ends where the world stands and at a rise (written Dec 3, 2:26 PM MT by my clock)
+
+Branch `agent/scene-29`. One commit on rev 8 05e31912 (dc5147cc), with this report. Built on the main of rev 8
+(470a8a74, T32; origin/main 3717e06c is not merged: t33d rides on it); `src/data/MANIFEST.json` not moved.
+Ordered by the lead's mail of 1:52 PM MT and the effects' painter's word of 1:58 PM MT.
+
+### What it holds
+
+1. THE SWING (R72). `'swing'` on the line of WorldKind (src/contracts/world.ts, lent) and in ITEM_KINDS
+   after `status`. One item for each living body of form regular (`SWING_FORMS`) whose own act is in
+   `strike` (`SWING_STATE`), right after its body and its status marks: `id` the body's, `look` the body's
+   id of the data, `form`, `x`, `y` its drawn place, `size` its radius, `facing` and `flags` the body's,
+   `angle` = atan2 of the act's locked `dir`, `state`, `stateSince`, `until`, `card` the act's, `t` the share
+   of the strike that is spent (0 for a strike of no length). NO stand-in: the row's list is empty and
+   nothing is laid with no painter; `casesOf('swing')` is the bodies in SWING_FORMS. The demo state holds
+   one regular in a Hook's strike (dev/demo-state.ts).
+2. A REVIVE'S FLOOR PAINT. At `revived` two items of kind `ring`: look `reviveFloor` (new word of
+   RING_LOOKS) listed right after the weapons' ground shapes (outside the one capped ground layer: view.ts
+   caps `shape` alone), under the gems, the gold, the pickups, the chests, every body and the knight; and
+   look `revive` where it was, over the knight. Same x, y, size, t; both follow him. The stand-in's one
+   ring of dashes is laid by the floor's item; `revive` lays nothing of the stand-in (PICK).
+3. THE HARMLESS RINGS (the lead's YES of 1:52 PM MT): the stand-ins of a chest (the boss's ring, the ring
+   of a touched one), a purse, a pickup's halo, a burst, a guard's spark and the knight's ground ring are
+   laid with `dash`, no closed line. STAND-INS.md says so.
+4. THE TABLE OF FORMS, HELD FROM THE OTHER SIDE (BUILD-33, point 3). FORMS_OF_KIND is wider: a Regular
+   also as `child`, a Boss and a Lord also as `part`; ENEMY_FORMS holds the contract's nine words; `child`
+   and `part` are drawn as the regular body with no form mark (`PLAIN_FORMS`). New test
+   tests/scenes/level/forms-held.test.ts plays each stored ride of replays/ by its inputs (today's rules;
+   the data hash is not asked) and a circling ride of each land's first level, and is red on any pair of
+   body and form on the field that the table lacks. Two red controls in the file.
+5. A FLASH WHERE THE WORLD STANDS (the knight's painter's finds of 1:37 PM and 2:19 PM MT). The flash of
+   a hit (the knight's pulse, his capped pulse, a body's flash) now ends by the gate's ticks while the
+   world's tick stands (a prompt, a pause, the end), and does not come back when the world goes on (PICK).
+   The knight's pulse ends at a rise (PICK); `hitAt` stays: it is still his last hit.
+
+### MEASURED (on the tree of the commit, before the commit; nothing changed after the runs)
+
+- `npx tsc --noEmit -p .`: 0 lines.
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects tests/world/sheets/door.test.ts tests/capture tests/app tests/world/rider
+  tests/sim/boss/roles-wayout.test.ts` (/tmp/r9.log): 99 files, 96 passed, 3 failed; 1151 tests, 1145
+  passed, 5 failed, 1 expected fail. My folder: 42 files of 42 passed. tests/no-clock.test.ts and
+  tests/engine-math.test.ts passed. The 5 red, all of other parts: the 4 of rev 8
+  (tests/world/sheets/door.test.ts R46, tests/world/marks/marks.test.ts, 3) and ONE NEW that this rev
+  makes: tests/world/effects/rings.test.ts l.55 (the scene's RING_LOOKS holds `reviveFloor`, the effects'
+  list not yet: green with the effects' painter's pair).
+- tests/scenes/level/forms-held.test.ts alone, run again after its two log lines were added (the only
+  change after the run above): 7 tests passed in 97.2 s (/tmp/forms2.log): the three stored rides take
+  35 s, 48 s and 8 s, the eight land rides 5.7 s together. This is the test's cost on this machine.
+- `npm run build`: exit 0 (/tmp/r9-build.log; 2911 files, 0 paths not relative, 0 outside addresses).
+- MUTATIONS, each run and each red, each restored (cmp with the kept copy): the swing's item listed as
+  another kind: swing.test.ts 4 of 4 failed; the floor's item not listed, and listed at the end: revive-
+  floor.test.ts 2 of 4 failed each; `dash` back to `edge` on a touched chest, on a burst, on the knight's
+  ground ring: harmless-rings.test.ts 2, 2 and 1 of 4 failed; `revive` laying the stand-in again: revive-
+  floor.test.ts 1 failed; the flash's count without the standing ticks, and without the ticks stood before:
+  flashing.test.ts 1 of 8 failed each; no end at a rise: flashing.test.ts 1 failed; `event` taken from the
+  Regular's row: forms-held.test.ts 3 of 7 failed, naming "enemy_la1_boar_raider as event" and
+  "enemy_la1_gargoyle_hound as event" (/tmp/mutforms.log).
+- The pairs of body and form the rides put on the field, as the test's own log says them
+  (/tmp/forms2.log). The stored rides la1-1-all-seed-0 and la1-1-none-seed-0, each: boar_raider as
+  regular, elite, event, helper; gargoyle_hound as regular, elite, event; giant_boar_raider as giant;
+  ironclad_captain as namedElite; siege_breaker_ogre as boss. la1-1-none-seed-3: boar_raider as regular,
+  event; gargoyle_hound as regular; ironclad_captain as namedElite. The land rides, all as regular: LA1.1
+  boar_raider, gargoyle_hound; LA2.1 briar_thrall, dire_wolf; LA3.1 bog_drowned; LA4.1 sand_skitterer;
+  LA5.1 frost_draugr; LA6.1 ash_thrall; LA7.1 redcap_cutthroat; LA8.1 marble_acolyte.
+  No `child` and no `part` was seen on any ride: the two words are in the table by reading alone (STATED).
+- `node src/scenes/level/dev/still.mjs --windows wide`: out/work/scene/level-wide.png, sha256
+  ad592792afabcbc4..., 1920x1080, bodies 35, parts 564, requests to another site 0. LOOKED AT: the boss's
+  chest stands in a gold ring of dashes, the touched chest in a white ring of dashes, the purse and the
+  four pickups each in a ring of dashes; the elite's, the named elite's, the giant's and the boss's form
+  marks are closed lines as before. FAULTS SEEN: the knight's ground ring cannot be told under the crowd
+  of bodies and the weapons' lines at the middle; the swing shows nothing here (no stand-in, and the dev
+  page registers no painter); the picture holds no revive.
+
+### PICKS
+
+85 in my folders (`node tools/picks.mjs`, then counted and work/PICKS.md restored), 82 at rev 8. New:
+- src/scenes/level/table.ts l.992: the stand-in of a revive is laid by the floor's item alone.
+- src/scenes/level/model.ts l.935: a flash ends by the gate's ticks where the world stands
+  (game-plan/GAME-PLAN-settings.md l.96, l.97 give its seconds and no clock).
+- src/scenes/level/model.ts l.604: the knight's pulse ends at a rise.
+Widened, not new: src/scenes/level/kinds.ts l.249 (FORMS_OF_KIND: + `child`, + `part`).
+
+### CLASSES ADDED TO LISTS ANOTHER PART'S TEST READS
+
+- ITEM_KINDS: + `swing` (tests/world/marks/marks.test.ts reads `casesOf` by kind).
+- RING_LOOKS: + `reviveFloor` (tests/world/effects/rings.test.ts l.55: red until the effects' pair).
+- ENEMY_FORMS, `casesOf('enemy')`: + `child` for every regular body, + `part` for every boss and lord.
+
+### NOT DONE
+
+- The page ride and the Hook and Cut-in stills: owed on the main that holds t33d's landing.
+- The Captain's aura listed first among the hazards (ENEMIES-elites.md l.43): needs HazardMark.kind on my
+  base; after the merge.
+- `size2` on the GOING's item (asked by the marks' painter, 2:13 PM MT): not handed. An elite going off is
+  drawn with no health mark (tests/scenes/level/going.test.ts l.397), so the honest value stays 0.
+- The marks' painter's point (3) of 2:13 PM MT (the coming cue's time counted from the tick his body's top
+  is under the strip): not weighed yet.
+- R12: the bar's lift does not know a pose's raised weapon (the giants' painter's two stills of 1:59 PM MT):
+  a need, no code.
+- R71's words by name; O407, O443; the BUILD-30 3(b) test; RING_LOOKS as a narrow type; the Warlord's pose.
+
+### NEEDS (the contract gives the scene no way to see the thing)
+
+- A tougher form, a stronger boss form and a lord's phases (LR65): WorldItem has no field for them, and no
+  test of the scene asks for them.
+- The drawn top of a painted body in its pose (R12): the scene lifts a bar and a number by the class's
+  drawn length, and a raised cleaver or club stands above it.
+
 ## SCENE 29 rev 8: the Smite's spark (R76), the window's height and cap row (R77), the gate's ticks since the end (R79), the frozen body, the coming cue under the top strip, the stand-in rings as dashes (written Dec 3, 1:09 PM MT by my clock)
 
 Branch `agent/scene-29`. Commits on rev 7 f0826fa4: 9133e59a (the rev), then this report. Built on the main

@@ -1630,6 +1630,30 @@
       "original": "original/redraw/icon.stat.blue_gem.png",
       "sha256": "2f089ecf49c9048045427120b52e92d1db7802e42e1d0b80d1e99b4655098f3c"
     },
+    "icon.step_left": {
+      "kind": "piece",
+      "size": [
+        55,
+        72
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stepper.png",
+      "original": "original/redraw/icon.stepper.png",
+      "sha256": "dc9746cae2da9108f39dc41cbdbc46bdbf2f915f32af9d1450b14e3dbbf2c2a7"
+    },
+    "icon.step_right": {
+      "kind": "piece",
+      "status": "not judged",
+      "bound": "The record's icon.step_right is a copy of icon.step_left, the kit's one stepper arrow (redraw/icon.stepper.png, pointing left, not judged), and the record's tool mirrors it where it draws the right end of a stepper (research/round7/compose/compose.py l.1326 to l.1327). The screens' agent asked the right arrow as a row of its own, so that its composer flips nothing (mail of Dec 3, 2026, 3:08 PM MT). The piece is that picture mirrored left to right by pieces/make.py, pixel for pixel; none is generated. Its status is the left arrow's own.",
+      "original": "pieces/icon.step_right.png",
+      "take": "original/redraw/icon.stepper.png",
+      "take_sha256": "dc9746cae2da9108f39dc41cbdbc46bdbf2f915f32af9d1450b14e3dbbf2c2a7",
+      "size": [
+        55,
+        72
+      ],
+      "sha256": "d94c2df4dd40be73dad0261cecbc5fdb858a1695e25b38617985d445701d3774"
+    },
     "icon.tick": {
       "kind": "piece",
       "size": [
@@ -2588,6 +2612,26 @@
       "source": "references/drafts/round-7/kit/proofs/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "original": "original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
       "sha256": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75"
+    },
+    "stepper.plate": {
+      "kind": "plate",
+      "size": [
+        2080,
+        236
+      ],
+      "caps": [
+        57,
+        57
+      ],
+      "run": 1966,
+      "status": "passed",
+      "clear_from": [
+        24,
+        22
+      ],
+      "source": "references/kit/parts/stepper.plate.plate.webp",
+      "original": "original/stepper.plate.plate.webp",
+      "sha256": "aabca1620604f6f91e14cb9f9abc5146c66e505fc798b83e6f22d6df516f7b93"
     },
     "strip.parchment": {
       "kind": "plate",

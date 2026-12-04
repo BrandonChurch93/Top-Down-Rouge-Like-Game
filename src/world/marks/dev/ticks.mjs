@@ -33,11 +33,15 @@ try {
     for (const h of state.hazards) {
       if (seen.has(h.id)) { const s = seen.get(h.id); if (h.phase === 'live' && s.liveStep === null) s.liveStep = step; s.lastStep = step; continue; }
       const shot = h.once === true && h.shape.kind === 'capsule';
-      const key = `${h.owner}|${h.attack}|${h.shape.kind}|${h.class}${shot ? '|shot' : ''}`;
+      // The printed footprint's word (Hazard.mark.kind) and the hazard's effect: a lane, a round line, a
+      // strip and a box are told apart by the first, a solid and a slow patch by the second.
+      const printed = h.mark ? h.mark.kind : '';
+      const effect = h.effect ?? '';
+      const key = `${h.owner}|${h.attack}|${h.shape.kind}|${h.class}${shot ? '|shot' : ''}|${printed}|${effect}`;
       let row = attacks.get(key);
-      if (!row) attacks.set(key, row = { owner: h.owner, attack: h.attack, shape: h.shape.kind, class: h.class, shot, count: 0, first: [] });
+      if (!row) attacks.set(key, row = { owner: h.owner, attack: h.attack, shape: h.shape.kind, class: h.class, shot, printed, effect, count: 0, first: [] });
       row.count++;
-      const rec = { id: h.id, step, tick: state.tick, phase: h.phase, liveAt: h.liveAt, endAt: h.endAt, liveStep: h.phase === 'live' ? step : null, lastStep: step, shape: h.shape, rider: { x: state.rider.pos.x, y: state.rider.pos.y }, own: Object.keys(h.own ?? {}) };
+      const rec = { id: h.id, step, tick: state.tick, phase: h.phase, mark: h.mark ? { kind: h.mark.kind, shape: h.mark.shape } : null, liveAt: h.liveAt, endAt: h.endAt, liveStep: h.phase === 'live' ? step : null, lastStep: step, shape: h.shape, rider: { x: state.rider.pos.x, y: state.rider.pos.y }, own: Object.keys(h.own ?? {}) };
       seen.set(h.id, rec);
       if (row.first.length < KEPT) row.first.push(rec);
     }
@@ -50,7 +54,7 @@ try {
   writeFileSync(at('out/work/marks-paint/ticks.json'), JSON.stringify({ replay: name, steps: replay.steps, stepHz: data.stepHz, attacks: rows, rings }, null, 1));
   for (const r of rows) {
     const f = r.first[0];
-    console.log(`${r.owner} ${r.attack} ${r.shape} ${r.class}${r.shot ? ' shot' : ''}: ${r.count} laid; first seen step ${f.step} (${f.phase}), live at tick ${f.liveAt} (step ${f.liveStep}), last step ${f.lastStep}`);
+    console.log(`${r.owner} ${r.attack} ${r.shape} ${r.class}${r.shot ? ' shot' : ''}${r.printed ? ` printed ${r.printed}` : ''}${r.effect ? ` effect ${r.effect}` : ''}: ${r.count} laid; first seen step ${f.step} (${f.phase}), live at tick ${f.liveAt} (step ${f.liveStep}), last step ${f.lastStep}`);
   }
   for (const r of rings) console.log(`ring: step ${r.step} ${r.stage}`);
 } finally {

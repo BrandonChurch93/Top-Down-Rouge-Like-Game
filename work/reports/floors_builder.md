@@ -2,6 +2,131 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:32 PM MT, Dec 3: FLOOR 10: why the plain floor's join steps on the phones (the lead's order of 4:28 PM MT); holds main f7c9f80a
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+No take, no picture, no frame, no look and no test changed. NEW: `assets-src/floor-la1/join_step.py` (a reading by hand, in no test). The table and the words: `assets-src/floor-la1/RECIPE.md`, section "Why the plain floor's join steps on the phones".
+
+- IT IS THE LAY, NOT THE PAINT. MEASURED: the frame's own join steps 1.095 down (the 28th of 1,094 columns) and 0.939 across: a line like any other. Laid as the game lays it (each tile a picture of its own), the base alone: 1.30 to 1.51 on the iPad and the phones, each the greatest of its picture. Drawn as one repeating picture: 1.02 to 1.12. The scaling softens every step but the one where no pixel is mixed from both sides.
+- AT THE EDGE ALONE? No, but greatest there: the paint's own hardest column reads 1.19 (iPad) to 1.32 (phones) and repeats with the tile; at the wide window it is above the joins.
+- It moves with the camera: 0.5 (a pixel's middle on the join) to 1.5.
+- The game's own stills (four, of 6:12 AM MT; the base drawn now lies 0.78 to 1.92 levels from them) read as the drawn base does at the joins (1.44 against 1.45; 1.41 against 1.40; 1.32 against 1.37). STATED: drawn by software; no phone's own drawing read.
+- FLOOR 8's seam meters stand as read; no test changed or loosened; no test holds the plain step.
+- The mend is not done: (a) the base as one repeating picture (the seam's and the pack's; MEASURED 1.02 to 1.12), (b) a rim on the frame (mine; not measured).
+- MEASURED on this tree, 4:31 PM MT: the quick list 42 files, 298 tests passed, 0 failed, 0 skipped; tsc not run (no TypeScript changed). The whole npm test not run (the lead's word of 4:28 PM MT: it rides in the sheets' painter's WORLD 13 rev 2).
+- Takes (made / in use), unchanged.
+
+## 4:23 PM MT, Dec 3: FLOOR 9: the packet of the blind reading (the lead's order of 4:12 PM MT); holds main f7c9f80a
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+No picture generated, no take, no row of ASSETS.md, no frame and no look changed. The tool's files are unchanged.
+
+- NEW: `tests/world/floors/reading.test.ts` (3 tests), `tests/world/floors/reading_layouts.json`, `assets-src/floor-la1/reading_packet.py`, `assets-src/floor-la1/proof/reading-key.json`, `assets-src/floor-la1/proof/reading-key.md`. The whole of it is in `assets-src/floor-la1/RECIPE.md`, section "The packet of the blind reading".
+- The eight pictures (PNG, 100%, decals on, nothing written in them) are mailed to the lead and not committed; the key holds their sha256; the script makes the same bytes again (MEASURED, three runs).
+- THE KEY (the first pixel after each line; x from the left, y from the top):
+
+| Name | Lay | Window | Lines down, x | Lines across, y |
+|---|---|---|---|---|
+| reading-01.png | plain | upright phone 1179 x 2556 | 667 | 680, 1751 |
+| reading-02.png | mirrored (the lines are folds) | upright phone 1179 x 2556 | 724 | 854, 1924 |
+| reading-03.png | THE DUMMY (the lines are seams) | wide 1920 x 1080 | 296, 1314 | 648 |
+| reading-04.png | plain | phone sideways 2556 x 1179 | 53, 1123, 2194 | 358 |
+| reading-05.png | mirrored (the lines are folds) | wide 1920 x 1080 | 496, 1384 | 548 |
+| reading-06.png | plain | iPad 2048 x 1536 | 235, 1329 | 1015 |
+| reading-07.png | THE DUMMY (the lines are seams) | upright phone 1179 x 2556 | 1052 | 248, 1475 |
+| reading-08.png | plain | wide 1920 x 1080 | 664, 1552 | 772 |
+
+- MEASURED on the pictures (the step of colour across a line, the median step of its picture = 1): the dummy's seams 1.46 to 1.95 (each the 1st or 2nd of its picture); the folds 0.46 to 0.65 (each among the two least); the plain floor's lines 0.92 to 1.27.
+- TO SAY PLAINLY: by that step the plain floor's line DOWN on the phones is among the greatest of its picture (sideways: the 4th, 13th, 19th of 2,555 columns; upright: the 12th of 1,178); on the iPad the 122nd and 300th of 2,047; wide the 453rd and 1,602nd of 1,919. Why: UNKNOWN, not read further. No test is changed or loosened for it. My eye finds no line there at 100%.
+- A fresh eye's fault of the set: the dummy can be told by its look (lighter grass with pale specks: the tool's file before the script's passes) before its seam, which is faint at 100%.
+- `floor_pixels.py` and `reading_packet.py` do not ride in `npm test` (run by hand; MEASURED: no test of mine spawns a process): no limit named.
+- MEASURED, 4:21 to 4:22 PM MT, on this tree: the quick list (`tests/world/floors tests/scenes/level tests/engine-math.test.ts tests/no-clock.test.ts`) 42 files, 298 tests passed, 0 failed, 0 skipped; `npx tsc --noEmit -p .` exit 0. The whole `npm test` and the build were NOT run again (the lead's word of 4:12 PM MT: nothing more to run now; FLOOR 8's whole run stands for 2334e1ec on the scratch, and this rev adds one test file and no code of the game).
+- Takes (made / in use), unchanged: floor reference 2/1; base 10/1; decals 6/3; earth 7/1; drifts 2/0; gems 2/1; keg 2/1; pillar sheet 2/1; the fifteen others 1/1.
+
+## 3:36 PM MT, Dec 3: FLOOR 8: BUILD-32's three points answered (the gems' edge by pixels; the strips, the hard-seam dummy and the mirrored floor; the owed list); holds main f7c9f80a
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+No picture generated, no take, no row of ASSETS.md. The tool's files are unchanged.
+
+### 2 (b), the gems' edge: held by the pixels
+
+- MEASURED on the files of 156b3dda by the pixels: the dark round a gem read 3.3 to 3.5 device px on the upright phone and 2.7 to 2.9 at the wide window. The kept gem sheet has a dark outline of its own; the script laid the plan's edge outside it.
+- MENDED by script, no take (`assets-src/props-la1/make.py`: `RIM_OFF` 48, a PICK; `core_of`; `edged`): the edge is counted from the gem's own colour and the outline is cut away. `gem_tier0.png` (72 x 110), `gem_tier1.png` (133 x 138), `gem_tier2.png` (163 x 157), `part.json` and `src/world/floors/things.json` made anew. MEASURED after: 10.18 pixels of the file = 3.00 px on the phone (upright and sideways), 3.07 on the iPad, 2.49 at the wide window.
+- THE TEST: `tests/world/floors/props.test.ts`, "paints each gem's dark edge as wide as the plan says for the upright phone, read from the pixels" (new; the older line that reads the script's own word stays). MEASURED: fails on the frames of 156b3dda, passes on these.
+- The plan's second number (2 px at computer size) is not held and cannot be by one sprite: 2.49. The lead's word of 3:07 PM MT: the pick stands and goes to the manager.
+
+### 2 (k), the floor read with the decals on
+
+The table, the words and what a fresh eye finds are in `assets-src/floor-la1/RECIPE.md`, section "FLOOR 8". In short, all MEASURED by `tests/world/floors/floor_pixels.py`:
+
+- The sixth dummy is paid: a second seam meter (`seam_local`, a test) finds the tool's take 9 laid without its join, under the decals, in each of the four windows (1.21 to 1.44 of its bound) and a slope (7.6 to 147); the floor's 35 tile lines in 10 layouts read 0.63 to 0.93 of their bound. The todo of `floor.test.ts` is a test; six dummies stand.
+- Two strips one tile apart, the four windows, decals on: a machine finds the plain floor's repeat at the blade (0.306 to 0.496; any other two strips at most 0.015) and at the tuft (0.276 to 0.466), 16 of 16; not at the landmark's size (inside the others' own range). The dummy reads the same (0.439 to 0.500): STRIPS finds it, and cannot tell it from the floor, because every tile laid plainly is the same painting one tile on. So STRIPS is a reading and no pass line, and is said so.
+- The same floor laid mirrored (kit/03-METHOD.md l.82), read the same way: no seam (0.52 to 0.81 of the bound); one tile apart nothing (at most 0.012 at the blade); folded about a tile line the same likeness as the plain floor one tile on (blade 0.332 to 0.451, 8 of 8), and two tiles apart again (0.369 to 0.471, 3 of 3). The plain floor folded: nothing (at most 0.006).
+- One eye (mine): plainly laid, no line and no shape found again at 100% on the four windows; mirrored, a figure with two like halves where four tiles meet, plain at 300% and to be found at 100% once seen. Three blind readers (LR330, proof 1) have not read the sheets.
+- My pick for the manager's ruling: keep it laid plainly. By the machine both repeat alike; the mirror puts the likeness beside the line, where an eye rests, and the plain lay puts it 11.1 L away under decals that never repeat one tile on.
+
+### 1 (d), the owed list
+
+No change needed: `tests/world/floors/solids.test.ts` l.45 holds `OWED` by name (empty since the pillar), and its classes are `SOLID_CLASSES`; a class the rules add later reddens l.62 until it is painted or named owed. A lord's barrier counted by `PROP_CLASSES` is the rules' owner's (B) and the scene's; no file of mine takes `barrier` away.
+
+### MEASURED, the whole run (3:43 to 4:03 PM MT, niced, alone: nothing ran beside it)
+
+- On a scratch that is never pushed, 4577cc7d = trial/t34 5e001e6f + agent/world-floors 2334e1ec (the lead's word of 3:40 PM MT): whole `npm test` exit 1: 707 files, 706 passed, 1 failed; 10,835 tests passed, 1 failed, 1 expected fail, 46 skipped, 12 todo; 1,179 s. tsc 0 (the run's own). `npm run build` exit 0, dist/ 3,338 files.
+- The one red, named: `tests/world/sheets/held.test.ts`, the known case: 15 sources of mine are ahead of the pack that the sheets' painter makes (`paving_a` to `paving_f`, `wear_a` to `wear_e` of FLOOR 7; `gem_tier0` to `gem_tier2` and `assets-src/props-la1/part.json` of this rev). MEASURED on 2334e1ec: `node pipeline/art/pack.mjs --out /tmp/p8pack` exit 0, la1: 1,021 frames, 2 sheets; nothing of the tree written.
+- A first whole run on 2334e1ec over main alone was begun at 3:37 PM MT and stopped by me at 3:42 PM MT when the lead's mail named trial/t34 as the tree to run on; it gave no count.
+- On 2334e1ec (holds main f7c9f80a): the quick list 41 files, 295 tests passed (`tests/world/floors tests/scenes/level tests/engine-math.test.ts tests/no-clock.test.ts`), run at 2334e1ec's parent tree b1bcb9c6 plus documents only; `npx tsc --noEmit -p .` 0; both `make.py --check` exit 0; `node tools/marks.mjs --rev 2334e1ec...` PASS, 343 pictures.
+
+### Observed, not mended
+
+- `floor_pixels.py` now runs about 7 minutes (2 minutes 20 before): the broad blurs and the folds. It is run by hand when a layout or a frame changes; no test runs it.
+- In the layouts where four tiles meet the floor's line across (y) reads far under the picture's own lines (rank about 0.001), by the old meter and the new. Cause not found; no seam is hidden by a low reading.
+
+## 2:36 PM MT, Dec 3: FLOOR 7, floor pass 5: the wear and the paving beside LA1 by script and layout, no new take (the lead's order of 1:58 PM MT); holds main 470a8a74
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What it holds
+
+- No picture generated, no take, no row of ASSETS.md. The tool's files are unchanged. Frames re-made by `make.py` from the same originals: `wear_a` to `wear_e` (from `original/floor_earth_t7.png`), `paving_a` to `paving_f` (from `original/floor_decals_t6.png`).
+- `assets-src/floor-la1/look_measure.py` (new): reads a picture at the wide window's pixels a L and LA1's meadow by the same rule (earth, dense earth, stone, grass, shares of hue).
+- `assets-src/floor-la1/ground.py`, `make.py` (`WEAR_LOOK` l.95, `SLAB_LOOK` l.63): the wear's cores thinner and broken by tufts, its colour toward LA1's dense earth; the slabs with a dark side face and a little more contrast.
+- `src/world/floors/look.ts` (l.74, l.95 to l.96) and `layout.ts` (`spotOf`, `decals`): the wear roams (no path mid cell any more), cell 4 L, share 0.9, alpha 0.7; the paving in cells of 2.8 L, a group's middle anywhere in its cell, of two groups nearer than 0.2 L only one lies.
+- `tests/world/floors/floor.test.ts`: two tests added, no old line changed (l.269: no two of a kind with `apartL` nearer than that; l.311: a kind that roams stands on no grid). `layouts.json` and `readings.json` re-made.
+- `assets-src/floor-la1/proof_pass5.py` and one JPEG of quality 92 under `assets-src/floor-la1/proof/` (2,156,543 bytes).
+- The recipe's section "FLOOR 7" holds the table of measures, what was tried and not kept, and the commands.
+
+### MEASURED (look_measure.py, the wide window, the far and the corner layout)
+
+| | earth | dense earth | dense earth's colour | stone | hue 30 to 40 | hue 40 to 50 |
+|---|---|---|---|---|---|---|
+| LA1's meadow | 0.344 | 0.110 | (176, 137, 69) | 0.069 | 0.173 | 0.279 |
+| pass 4 (918f8fa0) | 0.367, 0.334 | 0.235, 0.213 | (168, 138, 60) | 0.041, 0.026 | 0.068, 0.056 | 0.365, 0.336 |
+| pass 5 | 0.329, 0.299 | 0.145, 0.127 | (173, 135, 64) | 0.033, 0.024 | 0.192, 0.173 | 0.197, 0.180 |
+
+- The paving: 0.605 of the cells hold a group, 0.0772 groups a square L (pass 4: 0.117). The wear: 0.094 paths a square L, the under-wear of the paving counted.
+- The slabs' colour was right already (LA1's stone median (197, 161, 124); pass 4's slabs (192, 155, 118)); their value was flat (0.69 to 0.84 against LA1's 0.57 to 0.93). This corrects my words of 8:25 AM MT below ("Greyer and pinker than LA1's warm slabs").
+- The real level (my own ride, no committed replay): the first Walled Courtyard of LA1.3, seed 20261202, tick 59, the wide window and the upright phone, through the app's door; each still script ended with exit 0, no request to another site.
+- On the tested tree 08447da2 (holds main 470a8a74), 2:37 to 2:58 PM MT, niced: whole `npm test` exit 1: 621 files, 618 passed, 3 failed; 9,506 tests passed, 3 failed, 1 expected fail, 46 skipped, 14 todo; 1,243 s. The three reds, each named:
+  1. `tests/world/sheets/held.test.ts` l.66, the known case of a painter's branch (the lead, 6:31 AM MT): 11 faults, every one "the source ... has changed since the pack; run npm run art", for `paving_a` to `paving_f` and `wear_a` to `wear_e`. The pack is Q1's alone. Beside it: `node pipeline/art/pack.mjs --out /tmp/p5/packtry` and `--check --out` said "27 parts, 2 packs, 3 sheets, 1145 frames, 16752504 bytes: whole", exit 0; nothing of that folder is committed.
+  2. and 3. `tests/ui/piece.test.ts` l.23 and `tests/world/kit/ui_kit.contrast.test.ts` l.78: each "Test timed out in 5000ms". Neither is mine and neither reads a file of mine. I ran my own meters beside the whole run on the two cores (my fault: the machine has two). Run again alone on the same tree: 2 files passed, 8 tests passed. Whether they pass in a whole run with nothing beside it I did not measure: UNKNOWN; the trial judges.
+- `npm run build` exit 0, dist/ 2,911 files, 77,476,266 bytes. `npx tsc --noEmit` 0. `python3 assets-src/floor-la1/make.py --check` 0. `node tools/marks.mjs --rev 08447da2...` PASS, 246 pictures read, 246 named by a row, 0 faults. Quick list: 37 files, 258 passed, 1 todo.
+
+### Short of LA1 still, and what a fresh eye would fault (kinds of kit/FAULTS.md; no number given)
+
+- MEASURED short: dense earth 0.127 to 0.145 against 0.110; hue 40 to 50 now under LA1's (the base's grass); stone 0.024 to 0.033 against 0.069; fewer groups of paving than in pass 4.
+- Does not match the approved picture: the base's grass is softer, larger-bladed and flatter than LA1's short crisp grass (plain at 300 percent). No script cures it.
+- Does not match the approved picture: the slabs are near-equal rounded squares in neat lozenges, each group a separate island; LA1's are chipped, of mixed sizes, strewn with pebbles, and run as broken paths. The side face is now there by script; the shapes are the tool's.
+- The wear's edge is soft and even; LA1's earth breaks into the grass in tufts and specks of many sizes.
+- In the Courtyard still the pillars' faults of FLOOR 6 stand as they were (no take 3).
+
+### NOT DONE
+
+- The sixth seam dummy stays an `it.todo` (`tests/world/floors/floor.test.ts` l.437); it is next.
+- Land 4's floor: not ordered, not begun. The marks' painter was told so at 2:02 PM MT (STATED: about two hours from an order).
+
 ## 1:23 PM MT, Dec 3: FLOOR 6, the Courtyard's pillars by the painter of the game (the lead's order of 7:55 AM MT); holds main 470a8a74
 
 The clean still owed since 7:55 AM MT ("The pillar's clean still: on WORLD 5's tree once it is on main"). It became possible with T31 (B's class `pillar`, `src/sim/field/solids.ts` l.166 to l.183) and was made on T32's main, merged at 12:49 PM MT as 73d3176a (the merge of 470a8a74, trailer at its end).

@@ -14,7 +14,7 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: a body's status marks lie right after it, among the bodies (R62); the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, health: 9, rider: 10, shot: 11, shape: 12,
+  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, status: 8, swing: 8, health: 9, rider: 10, shot: 11, shape: 12,
   trace: 13, spark: 13, burst: 13, ring: 13, number: 14,
 };
 
@@ -41,14 +41,23 @@ describe('the model of a level\'s scene', () => {
       const dev = demoScene(aspectOf(name));
       const model = new SceneModel();
       shown(model, dev);
-      const list = copy(model.list(dev.state, 0.5));
+      const all = copy(model.list(dev.state, 0.5));
+      // The striking part of a stand-in's body that winds up is laid apart, over the rider (model.ts, winders):
+      // one such body is in the demo state, in its strike; its part is no body of its own.
+      const parts = all.filter((it) => it.windPart);
+      expect(parts.length).toBe(dev.state.enemies.filter((e) => e.act !== undefined).length);
+      expect(parts.length).toBeGreaterThan(0);
+      for (const part of parts) expect(all.indexOf(part)).toBeGreaterThan(all.findIndex((it) => it.kind === 'rider'));
+      const list = all.filter((it) => !it.windPart);
       expect(list[0]!.kind).toBe('ground');
       for (let i = 1; i < list.length; i++) expect(LAYER[list[i]!.kind]).toBeGreaterThanOrEqual(LAYER[list[i - 1]!.kind]);
       const bodies = list.filter((it) => it.kind === 'enemy');
+      // A body in its tell or its strike lies after the others (model.ts, winds); among each, by y.
+      const winds = (it: DrawItem): number => (it.wind !== 0 ? 1 : 0);
       for (let i = 1; i < bodies.length; i++) {
         const p = bodies[i - 1]!;
         const q = bodies[i]!;
-        expect(q.y > p.y || (q.y === p.y && q.id > p.id)).toBe(true);
+        expect(winds(q) > winds(p) || (winds(q) === winds(p) && (q.y > p.y || (q.y === p.y && q.id > p.id)))).toBe(true);
       }
       // Every kind the scene knows is in the demo state: none is left undrawn by the stills.
       expect(new Set(list.map((it) => it.kind))).toEqual(new Set(ITEM_KINDS));

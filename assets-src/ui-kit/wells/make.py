@@ -19,13 +19,24 @@ asked to lay the well at the picture's own size; its numbers (the lift, the rows
 are the tool's and none is typed here. A picture the record marks `turned` is read lying down, as the tool reads
 it (`image`, "its top is its left end"), and the mask is turned back, so that it lies as the file lies.
 
-ONE THING IS DONE TO WHAT THE MEASURE GIVES, and it is a PICK: of the well, only the one piece that holds the
+ONE THING IS DONE TO WHAT THE MEASURE GIVES, and it is a PICK (a second follows): of the well, only the one piece that holds the
 middle of the picture is kept. Why: the measure floods the dark floor from the middle and then closes specks with
 a filter; where the flood ran out along a hairline of shadow (bar.xp.track: under the stud of its left tip), the
 filter cuts the hairline into islands that lie on the rim, not on the floor. An island is not reached from the
 middle, so it is no part of the well. Where the measure leaves no island the mask is the measure's, pixel for pixel.
 The bounds of the mask (`well`: px in from each side of the picture, as SCHEMA.md l.546 writes them) and the
 record's own (`record_well`) are both written; they differ only where an island was dropped.
+
+A SECOND THING IS DONE, and it is a PICK too (the lead's order of Dec 3, 2026, 2:51 PM MT, on the nick the third
+screens agent measured in bar.xp.track's mask): a hole one row deep is closed. Why: on the row where the floor
+meets the rim's shadow the picture stands at the measure's own line between floor and rim, so the measure takes
+that row in runs with holes between them (bar.xp.track, as the file lies: its topmost row, six px under the left
+tip), and a fill laid in the mask showed the track through the hole, a dark nick in the fill's edge. A hole is
+closed when it lies between two px of the well on one row and the well runs all along it on the row next toward
+the middle of the picture (read as the measure reads the picture: lying down, where the record marks it `turned`).
+A hole deeper than a row is a thing of the track (bar.health.track: the stud that stands in its well) and stays
+out of the mask; and no end of a row is moved: where the measure ends a row, the mask ends it. `closed_px` says
+how many px were closed, 0 where the measure left no such hole.
 
 Needs Pillow and numpy. Reads no clock and no random number: the same sources give the same bytes.
 """
@@ -64,7 +75,7 @@ def measure_of(text):
 
 
 def read_well(Tool, name, row, picture):
-    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; islands dropped)"""
+    """-> (the mask as the file lies, H x W of True where the well is; the record's bounds; the mask's bounds; px of islands dropped; px of holes one row deep closed)"""
     tool = Tool()
     lying = picture.transpose(Image.ROTATE_90) if row.get('turned') else picture
     tool.P = {name: row}; tool.cache = {}; tool.image = lambda pid: lying
@@ -80,6 +91,19 @@ def read_well(Tool, name, row, picture):
     ImageDraw.floodfill(flood, (seed, sh // 2), 128)
     kept = np.asarray(flood) == 128
     dropped = int(well.sum() - kept.sum())
+    # A hole one row deep is closed (the second thing done to the measure, see the head): px between two px of
+    # the well on one row, with the well all along them on the row next toward the middle.
+    whole = kept.copy()
+    for y in np.where(kept.any(axis=1))[0]:
+        inner = y + 1 if y < sh // 2 else y - 1 if y > sh // 2 else None
+        if inner is None:
+            continue
+        xs = np.where(kept[y])[0]
+        for left, right in zip(xs[:-1], xs[1:]):
+            if right > left + 1 and kept[inner, left + 1:right].all():
+                whole[y, left + 1:right] = True
+    closed = int(whole.sum() - kept.sum())
+    kept = whole
 
     def bounds(m):
         ys, xs = np.where(m)
@@ -88,7 +112,7 @@ def read_well(Tool, name, row, picture):
     out = Image.fromarray(kept)
     if row.get('turned'):
         out = out.transpose(Image.ROTATE_270)
-    return np.asarray(out), bounds(well), bounds(kept), dropped
+    return np.asarray(out), bounds(well), bounds(kept), dropped, closed
 
 
 def png_of(mask):
@@ -110,7 +134,7 @@ def make(text, measure):
         original = open(os.path.join(SRC, row['original']), 'rb').read()
         if sha256(original) != row['sha256']:
             raise SystemExit(f'{name}: {row["original"]} is not the file kit.json holds (sha256)')
-        mask, record, own, dropped = read_well(Tool, name, row, Image.open(io.BytesIO(original)).convert('RGBA'))
+        mask, record, own, dropped, closed = read_well(Tool, name, row, Image.open(io.BytesIO(original)).convert('RGBA'))
         if record != row['well']:
             raise SystemExit(f'{name}: the measure gives the well {record}, the record\'s row says {row["well"]}: the measure and the row are not of one record')
         png = png_of(mask)
@@ -118,7 +142,7 @@ def make(text, measure):
         files[file] = png
         rows[name] = {'file': f'wells/{file}', 'sha256': sha256(png), 'size': [int(mask.shape[1]), int(mask.shape[0])],
                       'of': row['original'], 'of_sha256': row['sha256'], 'record_well': record, 'well': own,
-                      **({'turned': True} if row.get('turned') else {}), 'dropped_px': dropped}
+                      **({'turned': True} if row.get('turned') else {}), 'dropped_px': dropped, 'closed_px': closed}
     index = {
         'note': 'Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track\'s well as a picture of the track picture\'s own size, read by the record\'s own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure\'s well that are not reached from the middle and are left out (see make.py).',
         'measure': measure,
@@ -164,7 +188,7 @@ def main(argv):
             if f.endswith('.png') and f not in files: bad.append(f'{f} is a picture this script did not write')
     rows = json.loads(files[INDEX])['rows']
     for name, r in rows.items():
-        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (f', the record\'s {r["record_well"]}, {r["dropped_px"]} px dropped' if r['dropped_px'] else ', as the record\'s'))
+        print(f'{name}: {r["size"][0]} x {r["size"][1]}, well {r["well"]}' + (f', the record\'s {r["record_well"]}, {r["dropped_px"]} px dropped' if r['dropped_px'] else ', as the record\'s') + (f', {r["closed_px"]} px of holes one row deep closed' if r['closed_px'] else ''))
     for b in bad: print('FAULT', b)
     print(f'wells: {len(rows)} masks, measure {measure["file"]} l.{measure["lines"][0]} to l.{measure["lines"][1]} (blob {measure["blob"][:8]}), lift {measure["lift"]}' + (', whole' if check and not bad else ''))
     return 1 if bad else 0
