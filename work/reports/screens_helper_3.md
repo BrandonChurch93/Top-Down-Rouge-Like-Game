@@ -2,6 +2,35 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE hl PAIR WHOLE: THE BANNER'S NAME IS DRAWN GOLD AS THE RECORD'S; HAND-IN FOR t39 (Dec 4, 2026, 6:22 AM MT)
+
+Code 4701305d7a34a87cb02eec4e46cc365a7d53bf9b = my df1d6623b (the painter's half, the section below) + the
+checks of (b) and (c) + main 94be93b73 (5936f3a2c) + G's agent/screens b20532c9c (c24b804c0: his half of the
+pair, and his BAR KINDS) + 1fe788499 (the painter reads the item's own `hl`, no cast) + `tests/ui/stills/
+lit-sheet.py`. It rides behind G's hand-in that holds b20532c9c (his rev M, 28dd82c26, holds it and FRAME CAP
+besides; FRAME CAP is not in my tree). MANIFEST.json not moved.
+
+MEASURED on 4701305d7:
+- THE WHOLE `npm test`, 5:55:22 to 6:20:16 AM MT, niced, ALONE (nothing beside it on this machine): exit 0;
+  874 files; 12,957 passed, 6 expected fail, 51 skipped, 9 todo.
+- QUICK LIST 5:50:03 to 5:54:36 AM MT: tsc 0; 177 files, 1,936 passed, 2 skipped; build 0 (3,610 files,
+  101,271,301 bytes); hostcheck PASS.
+- `node tests/ui/stills/lit3.mjs` on the union: 14 of 14 in each of the four windows.
+- THE SHEETS, by `python3 tests/ui/stills/lit-sheet.py <stills with> <stills without>`: the plate at 100
+  percent and the lit pixels' own box at 400 percent, the record | the page WITHOUT | the page WITH, a sheet a
+  window (out/work/stills/screens-3/lit-sheet/found_banner_<family>.png, 245,816 to 571,729 bytes; not
+  committed; sent with the mail). WITH is a still of a build of 1fe788499 (`STILL_MOMENT=found_banner node
+  tests/ui/stills/screens3.mjs found_banner`); WITHOUT is the same tree with the painter's reading of `hl`
+  taken out by hand for one build and put back (not committed). The script PROVED, from the drawn pictures,
+  before a sheet was written, in each of the four windows: px of the lit colour in the word's box (the record
+  / WITHOUT / WITH): computer 862 / 0 / 881; iPad 1,660 / 0 / 1,673; sideways phone 2,442 / 0 / 2,467; upright
+  phone 2,442 / 0 / 2,467; px that differ between WITHOUT and WITH: in the word's box 1,356, 2,324, 3,235,
+  3,235; outside it 0 in all four.
+- SEEN on the sheets of the computer and the upright phone: the name gold, the sentence cream, both lines
+  where the record's are.
+NOT MEASURED: the banner with another weapon than the sample's (the binder's half is G's and his test's);
+a device. NOT DONE: nothing of this order.
+
 ## THE hl WORD'S COLOUR, THE PAINTER'S HALF; THE THREE UNKNOWNS COUNTED BY CHECKS IN THE TREE; THE LETTER SPACING (Dec 4, 2026, 5:42 AM MT)
 
 The lead's order of 5:09 AM MT, (a) to (c). Code df1d6623b (red ae0959c9c beneath it), on 027695154 = the
