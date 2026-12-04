@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, clipCentre, clipWalls, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
@@ -88,6 +88,23 @@ export interface Camera {
   y: number;
   w: number;
   h: number;
+}
+
+/** The share of a tick a world that stands is drawn at: the end of its last tick, every body at its place. */
+export const STANDS_AT = 1;
+
+/**
+ * The share between two ticks a picture is drawn at. A WORLD THAT STANDS IS DRAWN AT ALPHA 1 (the lead's
+ * ruling of Dec 4, 2026, 12:44 AM MT: "no rule of the sim moves for those four; the drawing lays every body
+ * at its place (alpha 1) while the gate is closed"): under a hand, a chest, a prompt, Pause, a freeze and
+ * after the run's end the rules keep every body's `prev` a stride behind its `pos`, and the page's loop
+ * hands the frame's own share, which moves with every picture that is no whole tick long (MEASURED on the
+ * app's loop, Dec 4, 2026: at 120 pictures a second the knight was drawn at two places 0.033 L apart, turn
+ * about). The gate is read from the state by the rules' own word (src/sim/contract/state.ts, gateClosed).
+ * With the gate open the share is the loop's, as before.
+ */
+export function shareOf(state: State, alpha: number): number {
+  return gateClosed(state) ? STANDS_AT : clamp01(alpha);
 }
 
 /** The shake of the last list: what the picture is moved by, in L, and rolled by, in radians, about its centre. */
@@ -1087,19 +1104,20 @@ export class SceneModel {
    */
   cutFade(state: State, alpha: number): number {
     if (this.cutAt < 0 || this.cutFades <= 0) return 0;
-    const t = (state.clock.tick + clamp01(alpha) - this.cutAt) / this.cutFades;
+    const t = (state.clock.tick + shareOf(state, alpha) - this.cutAt) / this.cutFades;
     return t < 0 || t >= 1 ? 0 : 1 - t;
   }
 
   /**
-   * The things to draw, in order. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`.
+   * The things to draw, in order. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`;
+   * where the world stands (shareOf) every body is at its `pos`, whatever `alpha` says.
    * The list and its items are the model's own and are used again by the next call: copy what you keep.
    * `beforeCut`: the picture before the last cut, for the cross-fade: everything at the end of the tick
    * before this one (`alpha` 0), in the rectangle that tick showed. It is a pure reading of the state and of
    * the model's memory, so the fade is the same whatever pictures were drawn before it.
    */
   list(state: State, alpha: number, beforeCut = false): readonly DrawItem[] {
-    const a = beforeCut ? 0 : clamp01(alpha);
+    const a = beforeCut ? 0 : shareOf(state, alpha);
     const now = state.clock.tick;
     // A hit's flash is a length of time (game-plan/GAME-PLAN-settings.md l.96, l.97), and the world's tick
     // stands under a prompt, a pause and after a run's end (src/sim/loop/sim.ts: the gate counts on).
