@@ -56,6 +56,12 @@ passed, 0 failed, 2 skipped (neither carry test is red: the screen is not carrie
   fail, 51 skipped, 9 todo; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS. Mailed to the lead 10:55 PM
   MT as O83 rev 1. G's mail of 10:41 PM MT: 7350672a is merged into his t38 tree (77ce0e16); the carry of the 15
   files is not in his rev ("nothing reads them until G3's road exists, and a layout rev is Brandon's to order").
+- ADDED 11:53 PM MT, THE SCRATCH UNION (the lead's mail of 11:29 PM MT, point 2): a local branch, never pushed and
+  never handed in, `9c982af3874d43345c4fa1508508bace1167b88d` = `trial/t37` 8bfbdb14d115e61cd6af693e800b2eae98264f90
+  merged with `agent/screens-2` a14d46c7b6561ec96fef477755f2e4cd26203747 (no conflict). Whole `npm test` on it
+  (11:30 to 11:53 PM MT, niced, alone): exit 0; 808 files, 808 passed; 12,169 tests: 12,108 passed, 0 failed, 1
+  expected fail, 51 skipped, 9 todo. The lead's answer of 10:57 PM MT: O83 rev 1 taken for t38 through the
+  screens' agent; YES to the pick (the computer keeps the keys' caps; LR-K4 (1)).
 
 ---
 
