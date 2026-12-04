@@ -24,7 +24,7 @@
 //
 // What it gives the role, through the Marksman's seams alone:
 // - the two mirrors, solids of the field (the contract's field.raise: a solid that blocks and never hurts),
-//   kept standing from the fight's first tick (`begin`, `tick`);
+//   raised once on the fight's first tick (`begin`) and lowered at his death (`ended`);
 // - at the lock of the Burst's last line (`lines`: the card's third shot is the last of the kit's count),
 //   the kit's line changed for two: bow to the facing mirror's face, and that face to the first wall on the
 //   reflected way. Both lock together on the kit's whole tell and are checked together (the role's lock);
@@ -38,11 +38,6 @@
 // serves both"), so no second call is made here.
 //
 // WAITS:
-// - The mirrors' end. The Marksman's role has no word for the fight's end yet (`ended`, asked of the roles'
-//   owner), so a mirror raised for the whole fight would stand after his death. Until the door is there a
-//   mirror is raised for a span and raised again a tick before the span ends, while the role asks `tick`:
-//   once he is asked no more, the mirrors fall within one span (PICK at `stand`). With `ended`: raised once,
-//   lowered at his end.
 // - His facing through the third shot: the role turns the bow to the rider's bearing at each line (its own
 //   word, `aim`); the first half leaves the edge of his body on the mirror's bearing all the same.
 // - One hit for the two halves: the role's lock has no word for lines that share one hit, so `locked` writes
@@ -54,7 +49,7 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { PI, atan2, hypot } from '../../core/math';
 import { solidCapsule } from '../contract/index';
-import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Json, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import { rad } from './kit';
 import { marksmanKit, marksmanOwn } from './marksman';
@@ -80,9 +75,8 @@ export type Mirror = {
   y: number;
   nx: number;
   ny: number;
-  /** The barrier that stands for it (-1 with none), and the tick that barrier falls. */
+  /** The barrier that stands for it; -1 with none. */
   solid: number;
-  until: Tick;
 };
 
 /** The third shot as it locked on a mirror: which mirror, the middle of its face, and the first half's hazard (the sighting runs while that line is in its tell). */
@@ -137,34 +131,25 @@ function placesOf(ctx: Ctx, fight: BossFight): { x: number; y: number; nx: numbe
  * The mirrors stand: each a solid of the field, its width across its face and its thickness through it.
  * PICK (l.70 "1.0 L wide, 0.3 L thick"; the contract's solids are circles and capsules, types.ts,
  * SolidShape): a capsule of that length and depth, its ends round.
- * "repositioning smoothly between loops if needed": its place is reckoned from the ring at each raise.
- * PICK, a stand-in for the role's word of the fight's end (WAITS, the file's head): a mirror is raised for
- * the land's rest (the kit's `restS`: a span the role's kit already holds, no number of this card) and
- * raised again a tick before that span ends, so that one always stands while he is asked and none stands
- * longer than a span after. A body it is raised on passes it until once clear (the field's own rule).
+ * "repositioning smoothly between loops if needed so each keeps at least 2.0 L clear of the ring wall": a
+ * fight's ring is one ring from its first tick to its last (the contract's BossFight.ring), so the place
+ * reckoned from it at the raise keeps that clear through every loop, and no mirror is moved.
+ * They stand for the whole fight: raised once, to no tick of their own (the field's `until` is given the
+ * last whole number there is, as the Breaker's stand of land 7: no number of the game), and lowered by
+ * `ended`. A body a mirror is raised on passes it until once clear (the field's own rule).
  */
 function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
   if (!fight.ring) return;
   const own = mirrorOwn(fight);
-  const tick = state.clock.tick;
-  const places = placesOf(ctx, fight);
-  if (own.mirrors.length === 0) own.mirrors = places.map((p) => ({ ...p, solid: -1, until: 0 }));
   const width = ctx.data.number('sunarcher.mirror_width_L');
   const thick = ctx.data.number('sunarcher.mirror_thick_L');
-  const span = Math.max(1, ctx.ticks(marksmanKit(ctx.data, LAND).restS));
-  own.mirrors.forEach((m, k) => {
-    if (m.solid >= 0 && tick + 1 < m.until) return;
-    const p = places[k]!;
-    m.x = p.x;
-    m.y = p.y;
-    m.nx = p.nx;
-    m.ny = p.ny;
-    m.until = tick + span;
+  own.mirrors = placesOf(ctx, fight).map((p) => ({
+    ...p,
     // Its length lies across the way its face looks.
-    m.solid = ctx.modules.field.raise?.(state, ctx, {
-      shape: solidCapsule(m.x, m.y, width, thick, atan2(m.ny, m.nx) + PI / 2), until: m.until, owner: 'boss', ownerId: body.id, passUntilClear: true,
-    }) ?? -1;
-  });
+    solid: ctx.modules.field.raise?.(state, ctx, {
+      shape: solidCapsule(p.x, p.y, width, thick, atan2(p.ny, p.nx) + PI / 2), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: body.id, passUntilClear: true,
+    }) ?? -1,
+  }));
 }
 
 /**
@@ -184,6 +169,8 @@ function bent(state: State, ctx: Ctx, fight: BossFight, body: Enemy, kitLine: Bo
   const reach = hypot(kitLine.x0 - body.pos.x, kitLine.y0 - body.pos.y);
   let best: { mirror: number; lines: Bolt[]; away: number } | null = null;
   own.mirrors.forEach((m, k) => {
+    // A mirror that stands no more reflects nothing.
+    if (m.solid < 0) return;
     const face = faceOf(m, thick);
     const dx = face.x - body.pos.x;
     const dy = face.y - body.pos.y;
@@ -227,12 +214,11 @@ export function sunMirrorFlank(): Signature<MarksmanSeams> {
       },
 
       /**
-       * The mirrors are kept standing (`stand`); a sighting whose tell is over, or whose line is gone, is
-       * none; and an offer the role's lock did not take (the bent shot had no way out: the role told
-       * nothing) is forgotten: `lines` and `locked` are asked within one tick (marksman.ts, the lock).
+       * A sighting whose tell is over, or whose line is gone, is none; and an offer the role's lock did not
+       * take (the bent shot had no way out: the role told nothing) is forgotten: `lines` and `locked` are
+       * asked within one tick (marksman.ts, the lock).
        */
-      tick(state, ctx, fight, body) {
-        stand(state, ctx, fight, body);
+      tick(state, _ctx, fight) {
         const own = mirrorOwn(fight);
         own.offered = -1;
         const sight = own.sight;
@@ -283,6 +269,25 @@ export function sunMirrorFlank(): Signature<MarksmanSeams> {
         const face = faceOf(own.mirrors[mirror]!, ctx.data.number('sunarcher.mirror_thick_L'));
         own.sight = { mirror, fx: face.x, fy: face.y, hazard: first.id };
         sayBeat(ctx, body, SUN_MIRROR_FLANK, 'none', 'tell', face, first.liveAt);
+      },
+
+      /**
+       * "When a boss dies, everything it made is cleared at once" (ENEMIES-bosses.md l.161): told of his
+       * death, the two mirrors are lowered (the field's own word) and stand no more. The sighting is none
+       * at either end: at a Rise again the role has spent his marks.
+       * PICK (l.70 "stand 3.5 L left and right of arena centre" names no end of the mirrors; a Rise again
+       * "clears every shot and mark" and restarts his loop, he keeps his health, ENEMIES-bosses.md l.1263,
+       * D17: a mirror is neither a shot nor a mark): at a Rise again the mirrors stand as they stood.
+       * To undo: lower them on 'rose' too and raise them when `tick` is next asked.
+       */
+      ended(state, ctx, fight, _body, why) {
+        const own = mirrorOwn(fight);
+        own.sight = null;
+        if (why !== 'died') return;
+        for (const m of own.mirrors) {
+          if (m.solid >= 0) ctx.modules.field.lower?.(state, ctx, m.solid);
+          m.solid = -1;
+        }
       },
 
       /**
