@@ -167,7 +167,13 @@ export function attacking(e: Enemy): boolean {
   return aiOf(e).st !== 'move';
 }
 
-/** True from the end of the arrival grace (BALANCE-feel.md l.399): it counts from the first tick on screen. */
+/**
+ * True from the end of the arrival grace (BALANCE-feel.md l.399): it counts from the first tick on screen.
+ * PICK (BALANCE-feel.md l.399, LR91: the body "must wait at least `arrival_grace_s`" after it "crosses onto
+ * the visible screen"; BALANCE-build.md l.96, LR80, stops "all its clocks" in a Freeze and does not name this
+ * one): the grace is the screen's wait, not a clock of the body, and runs on while the body is frozen. To
+ * undo: shift Enemy.onScreenTick by a tick in standStill.
+ */
 function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
   return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
 }

@@ -6,7 +6,7 @@
 import { addHazard, insideBounds } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, cardBox, keysOf, laneStandIn, lock, mayBegin } from './hand';
+import { bagOf, cardBox, keysOf, laneStandIn, lock, mayBegin, rooted } from './hand';
 import { classOf, num } from './reads';
 
 const ROLE = 'Swarmer (event)';
@@ -230,7 +230,10 @@ export const crowSweep: Hand = {
     }
     // The crossing: each body flies its heading until the flock's hindmost body is out past the far edge
     // (Lane.fly), the last step cut to end on that place.
-    const stepLen = Math.min(sweepSpeed() / ctx.data.stepHz, play.fly - play.flown);
+    // "If Root interrupts a travelling strike, stop the body ... and enter Recovery at the stop point" (l.28;
+    // BALANCE-build.md l.108, LR80): a bird a root holds has ended its crossing where it is, as one a wall
+    // stops. The band is the flock's and goes on with the birds that fly.
+    const stepLen = rooted(state, e) ? 0 : Math.min(sweepSpeed() / ctx.data.stepHz, play.fly - play.flown);
     let went = 0;
     if (stepLen > 0) {
       went = host.step(e, k.dx * stepLen, k.dy * stepLen);
@@ -246,8 +249,14 @@ export const crowSweep: Hand = {
     return 'busy';
   },
 
-  hold(): void {
-    // A body that is held falls behind its flock; the band is the flock's and goes on.
+  hold(_state: State, _ctx: Ctx, e: Enemy): void {
+    // PICK (ENEMIES-behaviours.md l.112 to l.121: the lane and the band are one mark of the whole flock, and
+    // no line says what they do when a bird is frozen; BALANCE-build.md l.96, LR80, stops the frozen body's
+    // own clocks and marks): the band is the flock's and goes on; a bird that is held falls behind it. To
+    // undo: shift the band (liveAt, endAt, own.launch) by a tick here while every bird of the flock is held.
+    // A bird's own clock, its recovery, stands with it (LR80).
+    const play = playOf(e);
+    if (play.rest >= 0) play.rest += 1;
   },
 
   leave(): void {

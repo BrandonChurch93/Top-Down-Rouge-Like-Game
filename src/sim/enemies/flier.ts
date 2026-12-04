@@ -6,7 +6,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, inProgress, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Flier';
@@ -132,6 +132,13 @@ function orbit(state: State, ctx: Ctx, e: Enemy, host: Host): 'busy' {
 }
 
 export const flier: Hand = {
+  // "Ignore external push during authored strike travel" (ENEMIES-behaviours.md l.28): no push moves the
+  // dive. Its tell is not planted: the shadow drifts in it (l.441).
+  // PICK (l.28 names the strike's travel; l.443 has the feet touch 0.18 s into the strike and the disk hurt
+  // for what is left of it): the landed rest of the strike takes no push either, so the body stays on the
+  // disk that hurts. To undo: `&& state.clock.tick < playOf(e).downAt` with the state handed in.
+  planted: (e: Enemy): boolean => keysOf(e).st === 'strike',
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
 
@@ -164,6 +171,16 @@ export const flier: Hand = {
       // The harmless descent (l.443): what is left of the way, evenly over what is left of its time; the
       // feet touch on the tick the disk goes live.
       const ticksLeft = play.downAt - tick;
+      // "If Root interrupts a travelling strike, stop the body, clear the unreached mark immediately and
+      // enter Recovery at the stop point" (l.28; BALANCE-build.md l.108, LR80): a body a root holds in its
+      // descent comes down where its shadow is, its ring is cleared and its recovery begins there.
+      if (ticksLeft >= 0 && rooted(state, e)) {
+        const h = hazardBy(state, k.hz);
+        if (h) h.phase = 'spent';
+        k.hz = -1;
+        enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+        return 'busy';
+      }
       if (ticksLeft >= 0) toward(e, host, dist(e.pos, { x: play.px, y: play.py }) / (ticksLeft + 1));
       return 'busy';
     }

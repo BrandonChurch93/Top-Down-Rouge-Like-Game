@@ -117,7 +117,14 @@ export function over(state: State, e: Enemy): boolean {
   return state.clock.tick >= keysOf(e).until;
 }
 
-/** True while a root holds the body (SharedStatus.rootUntil; the weapons write it). */
+/**
+ * True while a root holds the body (SharedStatus.rootUntil; the weapons write it).
+ * PICK (BALANCE-build.md l.108 says what a root does that lands in a travelling strike, "the body stops where
+ * it is ... and the strike ends into its recovery", and not what one does that still holds when a tell ends
+ * and the travel would begin): the same at the strike's first tick, in every hand that asks this: the tell
+ * runs its whole time, no step is gone, the unreached mark is cleared and the recovery begins where the body
+ * stands. To undo: in each hand, let the strike wait for the root's end before its first step.
+ */
 export function rooted(state: State, e: Enemy): boolean {
   const until = sharedStatus(e).rootUntil;
   return until !== undefined && state.clock.tick < until;
