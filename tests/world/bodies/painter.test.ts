@@ -229,7 +229,7 @@ describe('the painter of a regular painted body', () => {
     const pxPerL = kept.values.elite_rim_proof_phone_px.value / drawnLengthL('Elite');
     expect(ring.lightL * pxPerL).toBeCloseTo(kept.values.veteran_ring_light_px.value, 12);
     expect(ring.darkL * pxPerL).toBeCloseTo(kept.values.veteran_ring_dark_px.value, 12);
-    expect(ring.fromLevel).toBe(kept.values.veteran_from_level.value);
+    expect(ring.fromLevel).toBe(settingNumber('elite_veteran_from_level'));
     // where the sink gives the length of a device pixel (R11), every line is its stated count of whole device px
     const PIXEL_L = 1 / 64, px = sink(0);
     regularPainter(veteran, every)(item({ form: 'elite' }), { ...px.sink, pixelL: PIXEL_L } as WorldSink);
