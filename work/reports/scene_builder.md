@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 41, the enemy's turn hold read from the data (written Dec 4, 6:30 AM MT by my clock)
+## SCENE 41, the enemy's turn hold read from the data (written Dec 4, 6:29 AM MT by my clock)
 
 THE REV: agent/scene-turn-hold 7b4d4479feb3acbd5d0ea83d614e091f210297e0. It is NOT on agent/scene-32 and not
 part of the t39 rev (6ea7523e). It stands over the data's DV35, 37eecbdbc187af960e3f4ea46a03d6daebf39702
