@@ -1,8 +1,9 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
 import { partnerLine } from '../card-lines';
 import type { Slot, State } from '../../sim/contract/index';
-import { NO_VALUE, bindHud, byKey, clockText, count, healthVars, kids, named, setPips, setText, setVars } from '../bind';
+import { NO_VALUE, bindHud, byKey, clockText, count, each, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
+import { showItem, shownItem } from '../item-art';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
 
@@ -82,6 +83,8 @@ function bindBuildList(elements: LayoutElement[], state: State): void {
     const row = structuredClone(isWeapon ? weaponRow : relicRow);
     row.box = [first.box![0]!, first.box![1]! + pitch * i, first.box![2]!, first.box![3]!];
     row.name = `row ${slot.item}`;
+    // The row's picture is the held thing's own (the pattern row's is its sample's).
+    for (const k of each([row])) showItem(k, shownItem(slot));
     for (const k of kids(row)) {
       if (/ name$/.test(k.name)) setText(k, nameOf(slot.item));
       else if (k.text_key === 'run.pause.item_rank') {

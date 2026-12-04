@@ -510,14 +510,20 @@ describe('contract 3: the weapons the helper built', () => {
     const facing = fx.state.rider.facing;
     const seen = watch(fx, span(fx));
     const lanes = seen.shapes.flat().filter((s) => s.shape.kind === 'capsule');
-    const ids = new Set(lanes.map((s) => s.id));
+    // BUILD-37, 9 (a): the fusion shows its wind-up as its parents do, so a wind-up's shape stands beside the
+    // lanes. The lanes counted are the LIVE ones: at most one an attack, as before.
+    const ids = new Set(lanes.filter((s) => s.phase === 'live').map((s) => s.id));
+    const told = new Set(lanes.filter((s) => s.phase !== 'live').map((s) => s.id));
     expect(ids.size).toBeGreaterThan(0);
     expect(ids.size).toBeLessThanOrEqual(fx.slot.own['attackNo'] as number);
     const lastRank = checkRows('knight_lance').filter((row) => row.form === 'base').at(-1)!;
     for (const s of lanes) {
       if (s.shape.kind !== 'capsule') continue;
       expect(s.weapon).toBe('unbroken_charge');
-      expect(s.phase).toBe('live');
+      // A lane is live for its whole life; what is not a lane is a wind-up's tell, a shape of its own that
+      // never becomes one.
+      expect(s.phase).toBe(ids.has(s.id) ? 'live' : 'tell');
+      expect(ids.has(s.id) && told.has(s.id)).toBe(false);
       expect(s.flight).toBeUndefined();
       expect([s.shape.x0, s.shape.y0, s.shape.y1]).toEqual([at.x, at.y, at.y]);
       expect((s.shape.x1 - at.x) * facing).toBeCloseTo(rowSetting('w_lance_jab_length_L', lastRank));
@@ -897,7 +903,7 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
    * begins on the tick an attack began (`starts`), stands on every tick to its last and on none after, and
    * lasts `ticks` ticks; the shape that hits begins on the tick after it; the attack sends no hit on a tick of it.
    */
-  function held(fx: WeaponFixture, seen: Seen, tells: Life[], starts: number[], ticks: number, kind: WeaponShape['shape']['kind']): void {
+  function held(fx: WeaponFixture, seen: Seen, tells: Life[], starts: number[], ticks: number, kind: WeaponShape['shape']['kind'], own: (enemyId: number) => boolean = () => true): void {
     const last = seen.ticks.at(-1)!;
     const live = lives(seen).filter((l) => l[0]!.s.phase === 'live' && l[0]!.s.shape.kind === kind);
     expect(ticks).toBeGreaterThan(0);
@@ -910,7 +916,8 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
       // The shape that hits takes over on the next tick, under an id of its own.
       if (until < last) expect(live.filter((l) => l[0]!.s.from === until + 1 && l[0]!.tick === until + 1).length).toBe(1);
       // A status's own tick (the evolved wave's Bleed) is no hit of the attack: it runs on its own clock.
-      expect(fx.hits.filter((h) => h.tick >= from && h.tick <= until && h.kind !== 'status')).toEqual([]);
+      // `own` names the bodies the told shape alone can hit, where the weapon has another shape at work beside it.
+      expect(fx.hits.filter((h) => h.tick >= from && h.tick <= until && h.kind !== 'status' && own(h.enemyId))).toEqual([]);
     }
     // One tell an attack, and the shapes that hit are as they were: each begins on its own first tick.
     expect(tells.map((l) => l[0]!.s.from).sort((a, b) => a - b)).toEqual([...starts].sort((a, b) => a - b));
@@ -1003,4 +1010,55 @@ describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (
       }
     });
   }
+
+  // The manager's BUILD-37, 9 (a), of Dec 3, 2026, 10:45 PM MT: the fusion shows its wind-ups as its parents do
+  // (BALANCE-weapons.md l.1239, "Unbroken Charge as Lance and Bulwark"; l.1099, "Keeps from the Lance ... From
+  // the Bulwark: the shockwave"; l.125, l.133).
+  it('unbroken_charge: a thrust\'s wind-up shows the lane it will be, from the knight along the facing, for the Lance\'s wind-up\'s ticks', () => {
+    const r = fusionRow('unbroken_charge');
+    const fx = weaponFixture('unbroken_charge', r.rank, r.form);
+    field(fx);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    const seen = watch(fx, span(fx));
+    const tells = tellsOf(seen).filter((l) => l[0]!.s.shape.kind === 'capsule');
+    const scale = scaleOf(settingNumber('f_unbroken_cooldown_s'), settingNumber('w_lance_anim_s'));
+    expect(tells.length).toBe(fx.slot.own['attackNo']);
+    // The bodies out of the lane are the wave's alone; the thrust's own are those on the facing before the knight.
+    const inLane = new Set(fx.state.enemies.filter((e) => e.pos.y === at.y && (e.pos.x - at.x) * facing > 0).map((e) => e.id));
+    expect(inLane.size).toBeGreaterThan(0);
+    held(fx, seen, tells, seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick), fx.ctx.ticks(settingNumber('w_lance_windup_s') * scale), 'capsule');
+    expect(fx.hits.some((h) => inLane.has(h.enemyId))).toBe(true);
+    const lastRank = checkRows('knight_lance').filter((row) => row.form === 'base').at(-1)!;
+    for (const { s } of tells.flat()) {
+      if (s.shape.kind !== 'capsule') continue;
+      expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'unbroken_charge', slot: slotOf(fx), form: r.form });
+      expect([s.shape.x0, s.shape.y0, s.shape.y1]).toEqual([at.x, at.y, at.y]);
+      expect((s.shape.x1 - at.x) * facing).toBeCloseTo(rowSetting('w_lance_jab_length_L', lastRank));
+      expect(s.shape.r).toBeCloseTo(settingNumber('w_lance_lane_width_L') / 2);
+    }
+  });
+
+  it('unbroken_charge: a wave\'s wind-up shows the whole circle it will reach, round the knight, for the Bulwark\'s wind-up\'s ticks', () => {
+    const r = fusionRow('unbroken_charge');
+    const fx = weaponFixture('unbroken_charge', r.rank, r.form);
+    field(fx);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    const seen = watch(fx, span(fx));
+    const tells = tellsOf(seen).filter((l) => l[0]!.s.shape.kind === 'circle');
+    // A wave is called on the tick an attack's first hit lands (`land`), and told from that tick.
+    const calls = seen.fired.filter((b) => b.beat === 'land').map((b) => b.tick);
+    expect(calls.length).toBeGreaterThan(0);
+    // The thrust goes on hitting in its lane while the wave is told: the wave's own are the bodies out of the lane.
+    const inLane = new Set(fx.state.enemies.filter((e) => e.pos.y === at.y && (e.pos.x - at.x) * facing > 0).map((e) => e.id));
+    expect(fx.hits.some((h) => !inLane.has(h.enemyId))).toBe(true);
+    held(fx, seen, tells, calls, fx.ctx.ticks(settingNumber('w_bulwark_windup_s')), 'circle', (id) => !inLane.has(id));
+    for (const { s } of tells.flat()) {
+      if (s.shape.kind !== 'circle') continue;
+      expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'unbroken_charge', slot: slotOf(fx), form: r.form });
+      expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
+      expect(s.shape.r).toBeCloseTo(settingNumber('f_unbroken_wave_radius_L'));
+    }
+  });
 });

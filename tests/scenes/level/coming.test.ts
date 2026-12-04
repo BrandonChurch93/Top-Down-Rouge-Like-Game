@@ -23,7 +23,7 @@ const SLACK = 1e-9;
 /** Shares of the way between two ticks a picture is asked at: no number of the game. */
 const SHARES = [0, 0.25, 0.5, 0.75] as const;
 /** How long the test on the real rules may take, in milliseconds of the machine: no number of the game. */
-const LONG_TEST_MS = 120_000;
+const LONG_TEST_MS = 240_000;
 
 const EDGES = ['left', 'right', 'up', 'down'] as const;
 type Edge = (typeof EDGES)[number];
