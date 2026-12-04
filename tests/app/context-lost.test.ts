@@ -9,6 +9,7 @@
 // The app's half, under Node: core.contextLost, contextBack, pressed, holding, and what `frame` steps. The
 // page's wiring (the stage's own watch of the context, src/core/context.ts) is proved on the built site by the
 // packs' agent's check. No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

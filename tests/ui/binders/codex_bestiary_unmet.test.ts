@@ -2,6 +2,7 @@
 // MT; game-plan/LEAD-RULINGS.md l.330, LR243 (1) "can still be selected" and (2); rulings/LR487.md point 30;
 // game-plan/GAME-PLAN-text.md l.607). The build's own layout, NOT APPROVED. Every expectation is read from the
 // data, the fixture and the layouts as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { each, kids, named } from '../../../src/ui/bind';
 import { rosters } from '../../../src/data/index';

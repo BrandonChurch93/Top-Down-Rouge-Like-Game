@@ -13,13 +13,20 @@
 // The first half holds the lords' frame alone to the tick of its one call, for the lords of lands 1 to 4 (the
 // frame is one for all eight). The second half rides the game's own modules at level 10 of each of those
 // lands to an elite on the field and starts the lord's warning over him.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, enemyById, firstRideStart } from '../../../../src/sim/index';
 import type { LevelId, SimEvent } from '../../../../src/sim/index';
 import { hasLord } from '../../../../src/sim/boss/lords/frame';
 import { EveryTickRider } from '../../integration/bed';
 import { events, lordFixture, regular, tick, ticks, until, warn } from './helpers';
 import { SHARED_SPACE, take } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4].filter((land) => hasLord(land));
 /** The seed of the rides: the test's own, no number of the game. */

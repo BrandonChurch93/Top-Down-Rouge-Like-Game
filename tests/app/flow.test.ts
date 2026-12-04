@@ -1,5 +1,6 @@
 // The screens' state machine, driven by the events of the rules on the real registry: a hand opens, a tool
 // is used, a pick closes it; a chest; Pause and its prompts; the results from the run's end.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import type { Modules, SimEvent, State } from '../../src/sim/index';
@@ -17,6 +18,9 @@ import { nameOf } from '../../src/ui/words';
 import { fusions, settingNumbers, weapons } from '../../src/data/index';
 import { FAMILIES } from '../../src/ui/window-rule';
 import { composed, layoutFile, makeCore, pastDeathMoment, quietField, toHand } from './helpers';
+/** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
+const RIDING = ['hud', 'teach_captions'];
+
 
 /** The events of every step from now on. */
 function listen(core: Core): SimEvent[] {
@@ -229,7 +233,7 @@ describe('Pause and its prompts', () => {
     expect(core.act('run.pause.tab_build')).toBe('screen');
     core.act('run.pause.resume');
     core.step();
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
     core.step();
     expect(core.state()!.clock.tick).toBeGreaterThan(tick);
   });
@@ -293,7 +297,7 @@ describe('Pause and its prompts', () => {
     core.step();
     core.act('run.pause.restart_btn');
     core.step();
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
     expect(JSON.stringify(core.state()!.meta.start)).toBe(start);
     expect(core.state()!.clock.tick).toBeLessThanOrEqual(1);
   });
@@ -304,7 +308,7 @@ describe('Pause and its prompts', () => {
     core.setControllerLost(true);
     expect(core.screen()).toEqual({ id: 'controller_lost', moment: 'ctrl_lost_live' });
     expect(core.act('run.ctrl.lost_resume')).toBe('screen');
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
   });
 });
 
@@ -484,7 +488,7 @@ describe('the results', () => {
     expect(again.act('run.result.retry')).toBe('screen');
     expect(again.screen().id).toBe('loadout');
     expect(again.act('menu.loadout.ride_out')).toBe('screen');
-    expect(again.screen().id).toBe('hud');
+    expect(RIDING).toContain(again.screen().id);
     expect(again.state()!.run.end).toBeNull();
     expect(core.act('run.result.main_menu')).toBe('screen');
     // Main as its own reducer shows the account (src/ui/binders/main_menu.ts): the run has ended, so none is saved to resume.
@@ -516,7 +520,7 @@ describe('the two routes of the menus (ruling O2)', () => {
     const core = makeCore();
     expect(core.screen()).toEqual({ id: 'title', moment: 'first_ride' });
     core.act('menu.title.ride');
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
     expect(core.state()!.meta.start.firstRun).toBe(true);
   });
   it('a returning player: Title, Main menu, Level Select, Loadout, Ride out; the model\'s way is never on (O10)', () => {
@@ -530,7 +534,7 @@ describe('the two routes of the menus (ruling O2)', () => {
       expect(core.screen().id).toBe(screen);
     }
     expect(core.act('menu.loadout.ride_out')).toBe('screen');
-    expect(core.screen().id).toBe('hud');
+    expect(RIDING).toContain(core.screen().id);
     expect(core.state()!.meta.start.modelWay).toBe(false);
     expect(core.state()!.meta.start.firstRun).toBe(false);
   });

@@ -1,7 +1,7 @@
 // The Main menu's binder and reducer: the wallet, the open level, the two earned doors and their lock tip,
 // VIEW VICTORY where a presentation is owed, and the read-only Main under the other tab's banner.
 // Every expectation is read from the data or from the layouts as carried: a composed moment is itself a view.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { clockText, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
@@ -16,7 +16,10 @@ import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import { GROUNDS, OFFERS, SAYS, TROUBLES, press as pressNotice } from '../../../src/ui/binders/save_notices';
 import { hasWords, nameOf } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, boundOf, carried, laid, look, plain, pressable, unanswered } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, boundOf, carried, laid, look, plain, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = screens[0];
 /** The build's copy of the planning's VIEW VICTORY (not approved) is read apart, from where it is laid: carried or not, the tests of the others stand. */

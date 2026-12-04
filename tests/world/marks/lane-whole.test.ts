@@ -7,11 +7,15 @@
 // capsule, a point, every lane of a rules' build that lays no box) is read by its two ends alone, as before.
 // BUILD-36: the paint is that rectangle grown by the outset as a true offset with round corners, and it
 // never shows less than what hurts. The sizes here are the test's own and reach no picture of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { cardOf, fill, paintNumbers, stroke, type Lay } from '../../../src/world/marks/index';
 import { SOLID_LOOK, hazard, warning } from '../../../src/world/marks/paint';
 import { count, item, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const o = paintNumbers().outsetL;
 const EPS = 0.004;

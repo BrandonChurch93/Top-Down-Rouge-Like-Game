@@ -15,6 +15,12 @@ import { OGRE_PART, ogreBody } from '../../../../src/world/bodies/big/ogre';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { bigTimes, bossChargePoseRate, codeMotionOfBig, kitOfLand, landOf, partKeys } from '../../../../src/world/bodies/big/plan';
 
+/**
+ * The time a test that reads a carried file may take (the lead's rule of Dec 4, 2026, 1:22 AM MT: such a test names
+ * a time of its own, at least a minute, and none stands on the runner's own). A time of the test runner, no number of
+ * the game.
+ */
+const FILE_MS = 60_000;
 const body = ogreBody();
 const clips = body.clips;
 const times = clips.times;
@@ -215,7 +221,7 @@ describe('the Ogre\'s painter', () => {
     for (const name of asked) expect(held.has(name), name).toBe(true);
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-') && !n.startsWith('flash-'));
     for (const k of painted) expect(asked.has(`${OGRE_PART}/${k}`), k).toBe(true);
-  });
+  }, FILE_MS);
 
   it('is the same body asked again', () => {
     expect(ogreBody().clips).toEqual(clips);

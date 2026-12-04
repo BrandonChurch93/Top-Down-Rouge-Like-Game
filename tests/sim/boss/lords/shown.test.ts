@@ -1,11 +1,18 @@
 // Two places the frame leaves to a lord (frame.ts): `Lord.shown`, called wherever the frame has written what
 // the fight says of itself, and `LordOwn.keep`, his memory that outlives a card. On a lord of plain cards made
 // here for the test. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { lordRest, registerLord } from '../../../../src/sim/boss/lords/frame';
 import type { Lord, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { lordKit } from '../../../../src/sim/boss/lords/index';
 import { hit, lordBody, lordFixture, own, tick, toGate, untilStep, warn } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LAND = 3;
 

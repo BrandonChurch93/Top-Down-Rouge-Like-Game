@@ -1,7 +1,7 @@
 // The Remap keys view: the binder that lays a view's keys on the composed lists, and its reducer. Every
 // expectation is read from the layouts as carried, the text and the plan's tables; no word shown, no key
 // and no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, strings } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
 import { kids, named } from '../../../src/ui/bind';
@@ -13,8 +13,11 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, g2Patience, laid as built, pressable, sayings, unanswered, uncontrolled } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, sayings, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 /** The planning's files as carried; the files the build composed of the view on the two phones (not approved), read where they are laid, carried or not. */
 const PLANNED = carried('remap_keys').filter((c) => !c.moment.endsWith(BUILT));

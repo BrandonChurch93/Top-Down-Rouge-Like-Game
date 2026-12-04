@@ -5,15 +5,29 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Mortarman's
 // loop run through the role's maker itself (`bombardier(frame, [iceSpikeBoxIn()])`: roles.ts does not hand
 // it yet), to prove the clusters rise and the box-in opens him.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Barrier, Shape, Vec } from '../../../src/sim/contract/index';
-import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
-import type { BombardierAttack, BombardierKit, Keg } from '../../../src/sim/boss/bombardier';
+import { bombardier, bombardierKit, bombardierOwn } from '../../../src/sim/boss/bombardier';
+import type { BombardierAttack, BombardierKit, Burst, Keg } from '../../../src/sim/boss/bombardier';
 import { ICE_SPIKE_BOX_IN, ICE_SPIKE_BOX_IN_KEY, boxInOwn, iceSpikeBoxIn } from '../../../src/sim/boss/bombardier-la5';
-import { NEAR, at, hazardById, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { NEAR, at, fightOf, hazardById, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { fieldStep, momentOf, moments } from './helpers';
+import { bossBody, bossFixture, enter, fieldStep, momentOf, moments, rideTo as frameRideTo, tick as frameTick } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
+/**
+ * The time limit of a test of this file that rides the real loop (the frame itself, src/sim/boss/index.ts,
+ * with roles.ts's hand): the lead's rule 1, at least 240,000. No number of the game.
+ */
+const REAL_LOOP_MS = 240_000;
 
 type F = RoleFixture<BombardierKit>;
 type Circle = Shape & { kind: 'circle' };
@@ -25,16 +39,44 @@ const LAND = iceSpikeBoxIn().land;
 /** No ride and no stun: the Mortarman stands where a test puts him (the role's ride is the role's own test's). */
 const STILL = { keepFromL: null, keepToL: null, fleeL: null, stunS: null };
 
-/** The Mortarman: the Bombardier's role with the Pass's signature; `plain` is the role with none, on the same ground. */
-function mortarman(strong = false) {
-  const sign = iceSpikeBoxIn();
+/**
+ * The Mortarman: the Bombardier's role with the Pass's signature; `plain` is the role with none, on the same ground.
+ * The role asks the frame's way-out check before a ring's burst is told (bombardier.ts, `clearWith`; THE
+ * LEAD'S RULING of Dec 4, 2026, 8:19 AM MT on l.83: "A cluster is withheld only where it is the cluster that
+ * takes his way out, that is where there is a counted way without the solids and none with them"): of the
+ * marks alone, then with the cluster named as raised (`raises`). The roles' test frame counts no solid
+ * (role-helpers.ts), so a test of the card answers those checks itself, by the ring, from the tick `raises`
+ * is asked to the burst told. `way`: the answer with the cluster raised. `alone`: the answer of the marks
+ * alone. Left out: a way out is found, of the marks and with every cluster. The role's other checks are the
+ * test frame's.
+ */
+function mortarman(strong = false, way: (blast: Burst) => boolean = () => true, alone: (blast: Burst) => boolean = () => true) {
+  const made = iceSpikeBoxIn();
+  const seams = made.seams;
+  const hold: { f: F | null } = { f: null };
+  const sign: typeof made = {
+    ...made,
+    seams: {
+      ...seams,
+      raises(state, ctx, fight, body, blast) {
+        const answers = { with: way(blast), alone: alone(blast) };
+        hold.f!.answer = (_marks, raised) => ((raised ?? []).length > 0 ? answers.with : answers.alone);
+        return seams.raises?.(state, ctx, fight, body, blast) ?? null;
+      },
+      burst(state, ctx, fight, body, blast) {
+        hold.f!.answer = () => undefined;
+        return seams.burst!(state, ctx, fight, body, blast);
+      },
+    },
+  };
   const f: F = roleFixture((frame) => bombardier(frame, [sign]), 'Bombardier', strong, LAND);
+  hold.f = f;
   Object.assign(f.kit, STILL);
-  const seams = sign.seams;
   return {
     f,
     sign,
-    burst: (attack: BombardierAttack, nth: number, keg: Keg) => seams.burst!(f.state, f.ctx, f.fight, f.body, { ...keg, attack, nth, hit: false, self: false, fell: [] }),
+    raises: (attack: BombardierAttack, nth: number, keg: Keg) => seams.raises!(f.state, f.ctx, f.fight, f.body, { ...keg, attack, nth, hit: false, self: false, fell: [] }),
+    burst: (attack: BombardierAttack, nth: number, keg: Keg, shut = false) => seams.burst!(f.state, f.ctx, f.fight, f.body, { ...keg, attack, nth, hit: false, self: false, fell: [], ...(shut ? { shut: true as const } : {}) }),
     tick: () => seams.tick!(f.state, f.ctx, f.fight, f.body),
     staggers: () => seams.staggers!(f.state, f.ctx, f.fight, f.body),
   };
@@ -76,6 +118,22 @@ function park(f: F): void {
   rideTo(f, middle(f));
 }
 
+/** Through the role: the rider at a place before him at each throw, then off to the ring's middle; gives the lob's rings. */
+function circled(f: F, away: number) {
+  const places = round(f, away);
+  places.forEach((p, k) => {
+    until(f, () => {
+      if (own(f).attack === 'lob' && own(f).lob.thrown === k + 1) return true;
+      rideTo(f, p);
+      return false;
+    }, `throw ${k + 1}`);
+  });
+  park(f);
+  return ringsOf(f, 'lob');
+}
+/** Beyond the reach of a shell's blast on him, within the box's radius: half way between the two. */
+const tight = (f: F) => (f.kit.lob.radiusL + f.body.hurtRadius + box(f)) / 2;
+
 /** Play on, the rider far off, to the first tick after the walk in. */
 function begun(f: F): void {
   until(f, () => {
@@ -94,7 +152,7 @@ describe('Ice-Spike Box-In: the signature of the Icebound Mortarman (LA5-frostpe
     expect(ICE_SPIKE_BOX_IN).toBe(sign.name);
     const m = mortarman();
     expect(m.f.state.meta.level.land).toBe(LAND);
-    expect(mine(m.f)).toEqual({ spikes: [], lobs: 0, boxed: false, gave: -1, glint: -1 });
+    expect(mine(m.f)).toEqual({ spikes: [], lobs: 0, shut: 0, boxed: false, gave: -1, glint: -1 });
   });
 });
 
@@ -348,21 +406,6 @@ describe('The fight\'s end and a Rise again (bombardier.ts, `ended`): "When a bo
 });
 
 describe('Can do (l.82): circle tight round him so all three shells land within the box\'s radius', () => {
-  /** Through the role: the rider at a place before him at each throw, then off to the ring's middle; gives the lob's rings. */
-  function circled(f: F, away: number) {
-    const places = round(f, away);
-    places.forEach((p, k) => {
-      until(f, () => {
-        if (own(f).attack === 'lob' && own(f).lob.thrown === k + 1) return true;
-        rideTo(f, p);
-        return false;
-      }, `throw ${k + 1}`);
-    });
-    park(f);
-    return ringsOf(f, 'lob');
-  }
-  /** Beyond the reach of a shell's blast on him, within the box's radius: half way between the two. */
-  const tight = (f: F) => (f.kit.lob.radiusL + f.body.hurtRadius + box(f)) / 2;
 
   it('through the role: the three shells land round him, clear of him; when the last cluster rises he stands open mortarman.boxed_open_s in the lob\'s recovery\'s place, the jam said once, no share of a blast taken; the bowl follows', () => {
     const m = mortarman();
@@ -445,6 +488,108 @@ describe('Never (l.83)', () => {
     expect(own(f).neutral).toEqual([]);
   });
 
+  it('asked what a ring\'s burst would raise (bombardier.ts, `raises`): of the lob, the bowl and the mine ring the one solid its burst then raises, the same; of the barrel\'s ring none', () => {
+    const attacks: BombardierAttack[] = ['lob', 'roll', 'ring'];
+    for (const attack of attacks) {
+      const m = mortarman();
+      const f = m.f;
+      const keg = shell(f, at(middle(f), 1, 1));
+      const named = m.raises(attack, 0, keg);
+      expect(named).toHaveLength(1);
+      // Naming it raises nothing.
+      expect(barriers(f)).toEqual([]);
+      m.burst(attack, 0, keg);
+      expect(barriers(f).map((b) => b.shape)).toEqual(named);
+    }
+    const strong = mortarman(true);
+    expect(strong.raises('barrel', 0, { x: strong.f.body.pos.x, y: strong.f.body.pos.y, r: strong.f.kit.barrel.radiusL })).toBeNull();
+  });
+
+  it('told `shut` (the frame found the knight no counted way out with this cluster raised): that blast leaves none: no solid, no cluster, nothing said; it is counted, and so is its lob, whose other two box nothing', () => {
+    const m = mortarman();
+    const f = m.f;
+    const places = round(f, within(f));
+    expect(m.burst('lob', 0, shell(f, places[0]!), true)).toBeNull();
+    expect(barriers(f)).toEqual([]);
+    expect(mine(f).spikes).toEqual([]);
+    expect(said(f, RISE)).toEqual([]);
+    expect(mine(f).shut).toBe(1);
+    expect(mine(f).lobs).toBe(1);
+    // The lob's other shells burst round him, each within the box's radius: a cluster each, and no box-in.
+    places.slice(1).forEach((p, k) => m.burst('lob', k + 1, shell(f, p)));
+    expect(barriers(f)).toHaveLength(count(f) - 1);
+    expect(mine(f).spikes.map((s) => [s.lob, s.lit])).toEqual(places.slice(1).map(() => [1, true]));
+    expect(mine(f).boxed).toBe(false);
+    expect(mine(f).glint).toBe(-1);
+    expect(m.staggers()).toBeNull();
+    expect(said(f, JAM)).toEqual([]);
+    // The bowl's and the mine ring's leave none either, told so.
+    const before = barriers(f).length;
+    expect(m.burst('roll', 0, shell(f, at(middle(f), 1, 1)), true)).toBeNull();
+    expect(m.burst('ring', 0, shell(f, at(middle(f), 2, 1)), true)).toBeNull();
+    expect(barriers(f)).toHaveLength(before);
+    expect(mine(f).shut).toBe(count(f));
+    // The next lob is a lob of its own: its three round him box him in.
+    lobAt(m, places);
+    expect(mine(f).lobs).toBe(2);
+    expect(mine(f).boxed).toBe(true);
+  });
+
+  it('through the role: before a ring\'s burst is told the frame\'s way-out check is asked of the marks alone and then with that ring\'s cluster named as raised; a way out of the marks and none with the cluster: that blast leaves none, and the lob\'s other blasts leave theirs', () => {
+    const m = mortarman(false, (blast) => !(blast.attack === 'lob' && blast.nth === 0));
+    const f = m.f;
+    const rings = circled(f, tight(f));
+    expect(rings).toHaveLength(count(f));
+    const last = Math.max(...rings.map((r) => r.fuse.endAt));
+    until(f, () => f.state.clock.tick >= last, 'the last shell\'s strike over');
+    const half = n(f, 'mortarman.spike_across_L') / 2;
+    const cluster = (r: (typeof rings)[number]) => ({ kind: 'circle', x: r.shape.x, y: r.shape.y, r: half });
+    // Every check that names a solid to be raised names one cluster, a ring's own.
+    const asked = f.calls.wayOut.filter((c) => (c.raised ?? []).length > 0);
+    for (const c of asked) expect(rings.map(cluster)).toContainEqual(c.raised![0]);
+    for (const c of asked) expect(c.raised).toHaveLength(1);
+    // The first ring's was asked while the others were told: a way out of them, and none with it raised: it leaves none.
+    const first = rings[0]!;
+    const withFirst = f.calls.wayOut.findIndex((c) => (c.raised ?? []).length > 0 && c.raised![0]!.x === first.shape.x && c.raised![0]!.y === first.shape.y);
+    expect(asked.filter((c) => c.raised![0]!.x === first.shape.x && c.raised![0]!.y === first.shape.y).map((c) => c.answer)).toEqual([false]);
+    // The asking just before it is of the same marks alone, from the same place, and found a way out.
+    const before = f.calls.wayOut[withFirst - 1]!;
+    expect(before.raised).toEqual([]);
+    expect(before.answer).toBe(true);
+    expect(before.marks).toEqual(f.calls.wayOut[withFirst]!.marks);
+    expect(before.rider).toEqual(f.calls.wayOut[withFirst]!.rider);
+    expect(mine(f).shut).toBe(1);
+    expect(barriers(f).map((b) => b.shape)).toEqual(rings.slice(1).map(cluster));
+    expect(said(f, RISE)).toEqual(rings.slice(1).map((r) => r.fuse.endAt));
+    // Fewer than the card's count stand: no box-in, though each rose within the box's radius of him.
+    expect(mine(f).spikes.map((s) => s.lit)).toEqual(rings.slice(1).map(() => true));
+    expect(mine(f).boxed).toBe(false);
+    expect(mine(f).glint).toBe(-1);
+    until(f, () => own(f).phase === 'tell', 'the next tell');
+    expect(said(f, JAM)).toEqual([]);
+  });
+
+  it('through the role: where the marks alone leave the knight no counted way out, the cluster is not what takes it: every blast leaves its cluster (l.80), none is shut, and no check names a cluster; the three box him in', () => {
+    // Every asking between `raises` and the burst told is answered no: of the marks alone, and with a cluster if one were asked.
+    const m = mortarman(false, () => false, () => false);
+    const f = m.f;
+    const rings = circled(f, tight(f));
+    expect(rings).toHaveLength(count(f));
+    const last = Math.max(...rings.map((r) => r.fuse.endAt));
+    until(f, () => f.state.clock.tick >= last, 'the last shell\'s strike over');
+    const half = n(f, 'mortarman.spike_across_L') / 2;
+    expect(f.calls.wayOut.filter((c) => (c.raised ?? []).length > 0)).toEqual([]);
+    // The marks alone were asked of while a later ring was told, and the answer was no.
+    expect(f.calls.wayOut.filter((c) => !c.answer).length).toBeGreaterThan(0);
+    expect(mine(f).shut).toBe(0);
+    expect(barriers(f).map((b) => b.shape)).toEqual(rings.map((r) => ({ kind: 'circle', x: r.shape.x, y: r.shape.y, r: half })));
+    expect(said(f, RISE)).toEqual(rings.map((r) => r.fuse.endAt));
+    expect(mine(f).spikes.map((s) => s.lit)).toEqual(rings.map(() => true));
+    expect(mine(f).glint).toBe(last);
+    until(f, () => own(f).phase === 'tell', 'the next tell');
+    expect(said(f, JAM)).toHaveLength(1);
+  });
+
   it('the box-in asks for no share of a blast: its answer names the seconds alone', () => {
     const m = mortarman();
     lobAt(m, round(m.f, within(m.f)));
@@ -474,4 +619,100 @@ describe('The stronger form (l.84): Bo4 keeps its slot, and its blast leaves no 
     expect(with_).toEqual(seen(p));
     expect(with_.rings).toHaveLength(1);
   });
+});
+
+describe('On the real frame (src/sim/boss/index.ts with roles.ts\'s hand): its own way-out check counts the cluster as raised (l.83, LR29)', () => {
+  /** The Mortarman's fight on the frame itself, and what a test reads of it. */
+  function fought() {
+    const where = fightOf('Bombardier', false, LAND);
+    const g = bossFixture({ level: where.level });
+    enter(g, where.fight);
+    const fight = g.state.boss!;
+    const kit = bombardierKit(g.data, LAND);
+    const box = g.data.number('mortarman.box_radius_L');
+    return {
+      g,
+      fight,
+      kit,
+      box,
+      mine: () => boxInOwn(fight),
+      own: () => bombardierOwn(fight),
+      /** His middle, and the way from him to the ring's middle. */
+      him: () => bossBody(g).pos,
+      inward: () => bearing(bossBody(g).pos, { x: fight.ring!.x, y: fight.ring!.y }),
+      /** Beyond the reach of a shell's blast on him, within the box's radius: half way between the two. */
+      tight: (kit.lob.radiusL + bossBody(g).hurtRadius + box) / 2,
+      said: (words: RegExp) => moments(g, momentOf(g, words)).map((e) => e.tick),
+      solids: (): Barrier[] => g.state.field.barriers ?? [],
+    };
+  }
+  /** The lob's rings by their id, as they lock: where, and the tick the strike is over. */
+  type Rings = Map<number, { x: number; y: number; end: number }>;
+  const note = (rings: Rings, r: ReturnType<typeof fought>) => {
+    for (const b of r.own().blasts) if (b.attack === 'lob' && !rings.has(b.id)) rings.set(b.id, { x: b.x, y: b.y, end: b.endAt });
+  };
+
+  it('a cluster that would rise on the knight, who stands clear of the rings still told: the frame finds him no way out with it raised, and that blast leaves none; the lob\'s other two rise', () => {
+    const r = fought();
+    const g = r.g;
+    const rings: Rings = new Map();
+    const shells = r.kit.lob.count;
+    const limit = g.ctx.ticks(g.data.number('level_length_s'));
+    let over = false;
+    for (let i = 0; i < limit && !over; i++) {
+      // At each throw he stands at a place of his own before the Mortarman; then back where the first shell lands, and there he stays.
+      const first = [...rings.values()][0];
+      const k = rings.size;
+      frameRideTo(g, k < shells ? at(r.him(), r.inward() + ((k - (shells - 1) / 2) * Math.PI) / 3, r.tight) : { x: first!.x, y: first!.y });
+      frameTick(g);
+      note(rings, r);
+      over = rings.size === shells && g.state.clock.tick >= Math.max(...[...rings.values()].map((x) => x.end));
+    }
+    expect(over, 'the lob was played').toBe(true);
+    const all = [...rings.values()];
+    // The first ring's middle is where he stands, and he is clear of the other two.
+    expect(far(all[0]!, g.state.rider.pos)).toBe(0);
+    for (const x of all.slice(1)) expect(far(x, g.state.rider.pos)).toBeGreaterThan(r.kit.lob.radiusL + g.data.number('rider_body_radius_L'));
+    expect(r.mine().shut).toBe(1);
+    expect(r.mine().spikes.map((s) => [s.attack, s.nth])).toEqual(all.slice(1).map((_, k) => ['lob', k + 1]));
+    expect(r.solids().map((b) => [b.shape.kind, (b.shape as Circle).x, (b.shape as Circle).y])).toEqual(all.slice(1).map((x) => ['circle', x.x, x.y]));
+    expect(r.said(RISE)).toEqual(all.slice(1).map((x) => x.end));
+    expect(r.mine().boxed).toBe(false);
+    expect(r.said(JAM)).toEqual([]);
+  }, REAL_LOOP_MS);
+
+  it('Can do (l.82) on the frame: the knight rides to and fro, tight, on the arc before him that the floor leaves, at knight_ride_speed_L_s: no blast is shut, the three clusters rise lit, the shards glint and he stands open, the jam said once', () => {
+    const r = fought();
+    const g = r.g;
+    const rings: Rings = new Map();
+    const shells = r.kit.lob.count;
+    const stride = g.data.number('knight_ride_speed_L_s') / g.data.stepHz;
+    const body = g.data.number('rider_body_radius_L');
+    const ring = r.fight.ring!;
+    const limit = g.ctx.ticks(g.data.number('level_length_s'));
+    let angle: number | null = null;
+    let turn = 1;
+    let jammed = false;
+    for (let i = 0; i < limit && !jammed && r.own().loop === 0; i++) {
+      // The arc's half: as far to each side of the way inward as his circle stays on the ring's floor.
+      const d = far(r.him(), ring);
+      const half = Math.acos(Math.min(1, Math.max(-1, (d * d + r.tight * r.tight - (ring.r - body) * (ring.r - body)) / (2 * d * r.tight))));
+      angle = angle === null ? -half : angle + (turn * stride) / r.tight;
+      if (angle > half) [angle, turn] = [half, -1];
+      if (angle < -half) [angle, turn] = [-half, 1];
+      frameRideTo(g, at(r.him(), r.inward() + angle, r.tight));
+      frameTick(g);
+      note(rings, r);
+      jammed = r.said(JAM).length > 0;
+    }
+    const all = [...rings.values()];
+    expect(all).toHaveLength(shells);
+    expect(r.mine().shut).toBe(0);
+    const last = Math.max(...all.map((x) => x.end));
+    expect(r.mine().spikes.filter((s) => s.attack === 'lob').map((s) => s.lit)).toEqual(all.map(() => true));
+    expect(r.mine().glint).toBe(last);
+    expect(r.said(JAM)).toHaveLength(1);
+    expect(r.fight.open).toBe(true);
+    expect(r.mine().gave).toBe(0);
+  }, REAL_LOOP_MS);
 });

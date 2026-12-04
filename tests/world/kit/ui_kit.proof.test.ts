@@ -13,13 +13,19 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng, encodePng } from '../../../pipeline/art/lib/png.mjs';
 import { ROOT, SRC } from '../../../pipeline/art/ui_kit.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 const CUTTER = join(ROOT, SRC, 'proof_cuts.py');
 const WORK = join(ROOT, 'out/work/kit-proof-vitest');
 const pillow = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the sheet of cuts keeps no ground of the page round a part', () => {
+describe('the sheet of cuts keeps no ground of the page round a part', { timeout: READS_MS }, () => {
   it('cuts by the part\'s box alone: the cutter\'s one margin is nothing, and the cut\'s four sides take no other', () => {
     const text = readFileSync(CUTTER, 'utf8');
     const margins = [...text.matchAll(/^MARGIN\s*=\s*(.+?)\s*(#.*)?$/gm)].map((m) => m[1]);

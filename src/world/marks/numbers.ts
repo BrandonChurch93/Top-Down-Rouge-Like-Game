@@ -289,6 +289,32 @@ const rgb = (word: string): number => {
 };
 export const NEUTRAL = { outer: rgb(settingWord('neutral_cue_outer_rgb')), inner: rgb(settingWord('neutral_cue_inner_rgb')), bandWarning: 0x62584d, band: 0x6e644f } as const;
 
+// The line of a holed mark's hole (R81; game-plan/boss-cards/LA7-gloaming-glade.md l.53: "The strip's edges
+// are drawn with a thin ivory line, never the danger colour").
+// PICK 26 (l.53 names the line ivory and gives it no value; game-plan/BALANCE-feel.md l.222 holds the plan's
+// one ivory with a value, "the ivory companion, `#E7E6E1`", in the data under the name `edge_ivory_rgb`):
+// `line` is that ivory. Its width is the mark's own pale edge (paint.ts, Widths.pale: half the dark edge, with
+// its floor in points), the thinnest line a mark draws: l.53 says "thin" and no width, and the companion's
+// own 0.0104 L (`edge_ivory_L`) is a body's hairline, under a pixel of the ground at game size.
+// PICK 27 (no line of the plan; hole.ts): `rimOff` is how far, as a share of the pale edge, the round rim of a
+// piece cut beside the hole may lie off its circle, where that rim is laid in straight pieces. The wash ends
+// under the middle of the pale edge (paint.ts, paintDanger) and a front's fill under its own line, so a
+// quarter of that edge is hidden by them.
+// PICK 28 (no line of the plan; hole.ts, `lapped`; found on the sheet of Dec 4, 2026): `lap` is how far, as a
+// share of one device pixel (the sink's `pixelL`), a straight piece of a cut at full strength, and one of
+// the wash, is laid out over its neighbours at every side. The scene draws each part with hard edges, and
+// where a corner of one piece lies on the side of another (a triangle here is laid as triangles with two
+// equal sides: hole.ts, `triangle`) a pixel between them stays unpainted now and then. An eighth of a pixel
+// closed them in the lines and in the wash of the sheet's stills (MEASURED by eye at 600 percent on the
+// upright phone's still, Dec 4, 2026); no pixel's middle is reached that the piece did not already own or
+// that its neighbour does not paint in the same colour. NOT MENDED BY IT: the fill, which the floor shows
+// through, is laid side by side as before (a lap of it would be painted twice and stand darker), and keeps
+// single pixels a shade off in the slices the hole meets (dev/hole-specks.py counts them). `lapMost`: no
+// corner of a thin piece moves further than so many laps (half a device pixel); where a piece is lapped,
+// a triangle with a corner under 30 degrees is first cut into pieces with their point at that corner
+// (hole.ts, `sharp`), so that long thin pieces meet side to side and not corner to side.
+export const STRIP = { line: rgb(settingWord('edge_ivory_rgb')), rimOff: 1 / 4, lap: 1 / 8, lapMost: 4 } as const;
+
 // PICK (mark_paint.py, fixture FX9-4, "for a in (8, 128, 248): s.arc(.35, a, a + 70, 18)"): a neutral
 // circle is three arcs of 70 degrees, a third of a turn apart, 18 px wide at the plate's scale, which is
 // three widths of the dark edge (6 px there); a cue's arcs start 8 degrees on.
