@@ -125,6 +125,27 @@ describe('the hands\' guard: a hand\'s card that would hurt does not begin under
     expect(hostOf(bare.state, bare.ctx).place!(b)).toBe(true);
   });
 
+  it('Host.clear, for a start by a body that still holds its place (the elites\' hand asks it there): under the strip with a shape that hurts, no; with none, or clear of the strip, yes; and the place stays the body\'s', () => {
+    const bed = makeBed();
+    const e = snapper(bed);
+    strip(bed, e, -e.radius);
+    const host = hostOf(bed.state, bed.ctx);
+    const from = bed.state.clock.tick + bed.ctx.ticks(num(SNAP, 'tell_s'));
+    const hurts: Laid[] = [{ shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, from, to: from + 1 }];
+    expect(host.place!(e, () => hurts)).toBe(true);
+    const held = e.ai['place'];
+    expect(held).not.toBeUndefined();
+    expect(host.clear!(e, hurts), 'clear of the strip').toBe(true);
+    // The strip now over the half of its box: `place`, asked again by a body that holds one, is true and
+    // changes nothing (frame.ts, `place`); the HUD's guard alone says no.
+    strip(bed, e, e.radius);
+    expect(host.place!(e, () => hurts)).toBe(true);
+    expect(host.clear!(e, hurts), 'under the strip, a shape that hurts').toBe(false);
+    expect(host.clear!(e, []), 'under the strip, nothing that hurts').toBe(true);
+    expect(e.ai['place']).toBe(held);
+    expect(e.ai['ask']).toBeUndefined();
+  });
+
   it('a hand\'s body in the real module (the Splitter\'s Shell Snap): under the strip it tells nothing for the whole of its grace and its card; the strip gone, it tells', () => {
     const bed = makeBed();
     const e = snapper(bed);

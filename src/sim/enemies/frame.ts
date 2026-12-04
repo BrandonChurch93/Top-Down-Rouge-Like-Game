@@ -98,6 +98,18 @@ export interface Host {
    */
   hold?(e: Enemy, laid: readonly Laid[]): boolean;
   /**
+   * The HUD's guard alone (ENEMIES-behaviours.md l.37: "Attack attempts ... obscured by UI ... do not enter
+   * wind-up"), for a card's START by a body that still holds its place of the land, where `place` is not
+   * asked again (a start while its last card's marks still warn; a landing that kept the place). `laid`: the
+   * shapes the card would lay that hurt. True: the card may begin as far as the HUD goes (no part of the
+   * body's box is under the HUD, or the card lays nothing that hurts: a support cast is no attack attempt).
+   * False: it does not begin on this tick. Nothing is taken, noted or told: the body is not ready, and asks
+   * again on a later tick. `place` asks the same itself of a body that holds no place yet. Not for a later
+   * act or a follow-up of a card under way (`room` is theirs).
+   * Optional in the type alone, as `place` is.
+   */
+  clear?(e: Enemy, laid: readonly Laid[]): boolean;
+  /**
    * A land rule's follow-up of the body's attack that just ended (Shared placement, ENEMIES-behaviours.md
    * l.519: "A delayed follow-up consumes one `WarningBudget` place from its tell to the last possible
    * harmful hit, slow or block, transferring the parent place when one is still held rather than counting
