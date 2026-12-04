@@ -4,14 +4,19 @@ import { stepHz } from '../../sim/contract/ticks';
 import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
+import type { RunUi } from '../flow';
 import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
+import { ITEMS } from './store';
 
 export const screens = ['victory', 'defeat'] as const;
 
 /** Victory's main button, by its two words (GAME-PLAN-exact-rules.md l.89, F6): on levels 1 to 9, and on a lord's level. */
 export const NEXT = 'run.victory.next';
 export const CONTINUE = 'run.victory.continue';
+/** The two lines of a first reveal on the results (game-plan/GAME-PLAN-text.md l.313, l.314). */
+const REVEALED = 'run.result.weapon_revealed';
+const REVEALED_PRICE = 'run.result.weapon_price';
 
 /**
  * The amount of each gold line of the results, by the line's text key: every line apart, as the settlement's
@@ -41,7 +46,7 @@ export function goldLines(state: State): Record<string, number> | null {
   };
 }
 
-function bindResults(elements: LayoutElement[], state: State): void {
+function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
   const end = state.run.end;
   if (end === null) return;
   setText(named(elements, 'stat TIME value'), clockText(state.clock.wave));
@@ -85,6 +90,13 @@ function bindResults(elements: LayoutElement[], state: State): void {
     const bar = named(elements, 'boss health bar fill');
     if (bar) bar.amount = share(fight.hp, fight.maxHp);
   }
+  // The weapon this run was the first to reveal, and the price the Store sells it at (exact-rules l.71, E3;
+  // game-plan/GAME-PLAN-text.md l.313, l.314: the catalogue's own price row, as src/ui/binders/store.ts reads it).
+  // A file that holds the two lines and a run that revealed nothing: the sample's weapon is not shown as this run's.
+  const found = ui.revealedNow;
+  const price = found === undefined ? null : ITEMS.find((i) => i.id === found)?.price ?? null;
+  for (const el of byKey(elements, REVEALED)) { if (found === undefined) el.hidden = true; else el.vars = { weapon: nameOf(found) }; }
+  for (const el of byKey(elements, REVEALED_PRICE)) { if (found === undefined || price === null) el.hidden = true; else el.vars = { price: count(price) }; }
   // The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint.
   for (const el of byKey(elements, 'run.defeat.first_buy_hint')) el.hidden = true;
   // NEXT LEVEL and UPGRADES are live, as composed (game-plan/SCREENS-run.md l.823, l.1358): the app opens the
@@ -98,9 +110,9 @@ function bindResults(elements: LayoutElement[], state: State): void {
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
 /** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
 const FIELD_DIM = 'victory';
-export const bind: Binder = (elements, { state }) => {
+export const bind: Binder = (elements, { state, ui }) => {
   if (state === null) return;
-  bindResults(elements, state);
+  bindResults(elements, state, ui);
   // The run has ended and still stands under the screen (Victory's layout lays its panel over the field, dimmed).
   // STAND-IN (art owed: LR75's Defeat background, "PLACEHOLDER backdrop owed: Defeat background (LR75)", and the
   // left column's Defeat art, "PLACEHOLDER Defeat art", on the upright phone "PLACEHOLDER Defeat background: the

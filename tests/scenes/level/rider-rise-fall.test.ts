@@ -35,6 +35,9 @@ function answer(state: State): InputBody[] {
   return [{ type: 'pick', position: 0 }];
 }
 
+/** A whole ride of the rules in one test: the machine's time for it, on a busy machine too (no number of the game). */
+const LONG_TEST_MS = 60_000;
+
 describe('the rider\'s fall and the safety after a rise, on his item', () => {
   it('on a ride of the real rules with the Revive bought: nothing while he lives, `risen` to the rules\' tick through each safety, `down` from the death that ends the run', () => {
     const start = firstRideStart();
@@ -87,7 +90,7 @@ describe('the rider\'s fall and the safety after a rise, on his item', () => {
     }
     // A scene that saw no tick of the ride says the same fall from the state alone.
     expect(three(riderOf(new SceneModel(), sim.state))).toEqual([RIDER_STATE.down, end.tick, undefined]);
-  });
+  }, LONG_TEST_MS);
 
   it('by hand: none of the three with no safety and no end (RED CONTROL); the rise\'s tick only where the scene saw the rise; the end that is no death says nothing; no other item takes the words', () => {
     const { state } = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
