@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE t39 CANDIDATE b3012cf1d: THE LIMITS BY G'S WAY, AND THE LESSONS SHOWN BY THE APP'S FACTS (Dec 4, 2026, 2:45 AM MT)
+## THE t39 CANDIDATE b3012cf1d: THE LIMITS BY G'S WAY, AND THE LESSONS SHOWN BY THE APP'S FACTS (Dec 4, 2026, 2:44 AM MT)
 
 Candidate: b3012cf1d42bc8e54e420cc5ba7dbdfcaf91efbc on agent/screens-3 (pushed 2:43 AM MT). Over 0704eb4a4 it
 holds: 92bb64569 (a merge of origin/agent/screens 5c8a812e4: G's rev K, the hairline rules and G's limits
