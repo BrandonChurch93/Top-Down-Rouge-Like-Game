@@ -1,5 +1,12 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 10:33 AM MT: RIDER 23's FINAL ON THE GATES-LANDED MAIN (the lead's mail of 10:30 AM, point 4: `merge this main into it, tsc, your quick list alone, and mail me the FINAL FULL SHA by the close`)
+
+- WHAT IT IS: `agent/world-rider-22` (RIDER 23 b1e358217272b5ea557d4ab0fa36b19c11731a and the wall stills cb061f32b31fd5694dfb70448c2f051f3328657e over it) with main c4e49921194f085fe13acf34129f40f56903ac34 merged in by `git merge --no-ff` (10:32 AM MT): no conflict, no rebase, no force. The merge is 60a5f58cc27c9285d3dcb3f003af26c3eb73b5b6; this block is one commit over it and changes this file alone.
+- MEASURED on 60a5f58c, alone on my machine (no other vitest nor tsc was running: `pgrep` showed none), on a real `node_modules`, 10:32 to 10:33 AM MT: `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/rider tests/tools/marks.test.ts`: 13 files, 179 tests passed, 0 failed, 0 skipped (18.68 s).
+- NOT RUN: the whole `npm test`, `npm run art`, the build (the lead's mail asks a whole run only where it says so; RIDER 23's whole run stands on its own union, in the block of RIDER 23 below).
+- A STORED RIDE: MEASURED by the paths, this rev differs from main c4e49921 only under `assets-src/rider/`, `assets-src/mount-destrier/`, `src/world/rider/`, `tests/world/rider/`, in my rows of `ASSETS.md` and in this file; it holds no path of `src/sim/`, `src/core/`, `src/data/` nor `replays/`. STATED: it therefore moves no stored ride (the painter reads the state and changes nothing in it). The lead's own line stands: RIDER 23, B REACH 1 c6592b7f and DV38 1053bcfa ride together or not at all.
+
 ## Dec 4, 2026, AFTER RIDER 23: THE KNIGHT RISEN AT THE TOP WALL, THE INTERFACE ON (the lead's mails of 8:19 AM MT, `a still of it at the top wall ... how a ring cut by the wall looks`, of 8:47 AM, `with the interface ON`, and of 9:21 AM, NEXT (1)). No code of the game and no source picture changed: a dev tool, two scripts and five pictures over the taken sha b1e358217272b5ea557d4ab0fa36b19c11731aa0.
 
 Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 9:35 AM, Dec 4, MT, 1,863 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes: none (as before: 10 made, 10 kept; the mount 6 and the rider 4, `gpt_image_2_6_flare`; the tripwire of 12 with none kept was never met).
