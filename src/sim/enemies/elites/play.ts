@@ -13,7 +13,7 @@ import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
-import { births, cardsOfElite, flight, lane } from './cards';
+import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
@@ -266,6 +266,7 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
  * its half way, for a cone the point of its axis half way between its two reaches. To undo: this function.
  */
 function placeOf(s: Hazard['shape']): Vec {
+  // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
     const r = (s.rInner + s.rOuter) / 2;
@@ -379,6 +380,15 @@ function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark
   return null;
 }
 
+/**
+ * True for a shape that is long: a lane, a strip or a shot's line. Today the STAND-IN's capsule (./cards.ts
+ * `lane`) or a shot's flight; the contract's box the day a lane is laid as one (BUILD-36; the lead's order of
+ * Dec 3, 2026, 5:27 PM MT, point 2: a line that knows a lane by its kind takes a box).
+ */
+function long(s: AnyShape): boolean {
+  return s.kind === 'capsule' || s.kind === 'box';
+}
+
 /** A mark as it lies on the tick it is laid: its card's shape, no farther than the solids of this tick let it go. */
 function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   const laid = m.make(lock);
@@ -387,19 +397,22 @@ function shaped(state: State, m: Mark, lock: Lock): ReturnType<Mark['make']> {
   // solid boundary walls ..., never at field pillars"; LR71; the manager's BUILD-31, item 7c: "a Lash or an orb
   // is held back behind a pillar it would pass"), met by the lane's centre line (the pick of `openTo`).
   const sweep = laid.motion;
-  if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
+  if (sweep.k === 'sweep' && sweep.clip === true && long(laid.shape)) {
     sweep.open = openTo(wallsOf(state, false), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
     laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
+    // The card's rectangle is printed as far as the lane is open, as the stand-in is told.
+    if (laid.line) laid.line = { ...laid.line, len: sweep.open };
   }
   // A shot's line is drawn as far as its disk goes before it first meets a wall, and a strip's lane as far as
   // its first wall (l.20; l.143, l.341, l.519; the manager's BUILD-28, 2d and 2e).
-  if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
+  if (sweep.k === 'sweep' && sweep.walls === true && long(laid.shape)) {
     sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len, sweep.r);
     laid.shape = flight(sweep.x, sweep.y, sweep.ux, sweep.uy, 0, sweep.open, sweep.r);
   }
   if (m.form === 'strip' && laid.line) {
-    const c = laid.line;
-    laid.shape = lane(c.x, c.y, c.ux, c.uy, openTo(wallsOf(state, false), c.x, c.y, c.ux, c.uy, c.len), c.wide);
+    const c = { ...laid.line, len: openTo(wallsOf(state, false), laid.line.x, laid.line.y, laid.line.ux, laid.line.uy, laid.line.len) };
+    laid.shape = lane(c.x, c.y, c.ux, c.uy, c.len, c.wide);
+    laid.line = c;
   }
   return laid;
 }
@@ -438,7 +451,7 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   const laid = shaped(state, m, lock);
   const sweep = laid.motion;
   const liveAt = tick + m.tell;
-  const printed = m.cls !== null && laid.shape.kind === 'capsule' ? printedOf(m.form, sweep) : null;
+  const printed = m.cls !== null && long(laid.shape) ? printedOf(m.form, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
@@ -457,7 +470,11 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     // began; the shape that hurts is the disk's flight of the tick. So a reader tells the line from a missile.
     // By the lead's ruling of 8:22 AM MT the other marks whose shape that hurts is a capsule say theirs too
     // (`printedOf` above): a live `once` capsule with no printed footprint is drawn as a missile.
-    ...(printed ? { mark: { kind: printed, shape: { ...laid.shape }, from: tick } } : {}),
+    // BUILD-36, by the lead's order of Dec 3, 2026, 5:27 PM MT, point 1: a lane, a lash and a strip print their
+    // card's rectangle as the contract's box (./cards.ts `rect`), as far as the lane is open on this tick; the
+    // shape that is told, asked its way out and hurts is the STAND-IN inside it (./cards.ts `lane`). A shot
+    // has no lane: it prints the ground its disk sweeps, the shape of its tell.
+    ...(printed ? { mark: { kind: printed, shape: laid.line ? rect(laid.line) : { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of

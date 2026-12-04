@@ -9,7 +9,8 @@
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber, settingNumber } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
-import type { DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
+import { shapeBox } from '../../contract/index';
+import type { AnyShape, BoxShape, DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
 import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
 import type { Trim } from './reads';
 
@@ -51,8 +52,14 @@ export type Motion =
 /** A lane as its card words it: from (x, y) along (ux, uy), `len` L long and `wide` L wide. */
 export interface Line { x: number; y: number; ux: number; uy: number; len: number; wide: number }
 
-/** `line`: the lane of a mark that stands, kept so that ./play.ts can lay it no farther than its first wall. */
-export interface Laid { shape: Shape; motion: Motion; line?: Line }
+/**
+ * `line`: the lane of a rush, a lash or a strip as its card words it, kept so that ./play.ts can lay a strip no
+ * farther than its first wall and can print the card's rectangle (`rect`) beside the shape that hurts. A shot
+ * has none: its line is the ground its disk sweeps.
+ * `shape` is an AnyShape so that a lane may be handed on as the contract's box the day the STAND-IN ends
+ * (`lane` below); today every maker of this file gives a Shape.
+ */
+export interface Laid { shape: AnyShape; motion: Motion; line?: Line }
 
 /** One mark of an act. Times in ticks. `cls` null: a neutral mark that never hurts. */
 export interface Mark {
@@ -378,9 +385,16 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
  * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
  * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
  * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
- * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots"). The corners stay round until a
- * hazard may hold the contract's box (types.ts, "Hazard.shape stays a Shape in this cut"): a round corner cuts
- * the lane short there and never reaches past it. To undo: `lane`.
+ * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots").
+ * STAND-IN (the manager's BUILD-36 of Dec 3, 2026, 4:54 PM MT, "a lane hurts, is checked for a way out and is
+ * painted as its card's rectangle, square at its two ends"; the lead's order of 5:27 PM MT, point 1: "UNTIL I
+ * MAIL THAT THE TABLE READS RIGHT FOR EVERY READER, NO HAZARD THAT HURTS IS LAID AS A BOX ON MAIN ... what
+ * hurts, what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
+ * reaches past neither end of the card (the four corners short) ...; the card's rectangle is carried in the
+ * hazard's mark as a box for the paint"): `lane` is that capsule and `rect` that rectangle. A round corner
+ * cuts the lane short there and never reaches past it, so the paint shows no less than what hurts. To end the
+ * stand-in: `lane` gives `rect`'s box (and a head's part of it), and nothing else of this folder changes
+ * (./play.ts knows a lane by `long`, a capsule or a box). To undo: `lane`.
  * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its front
  * edge is at `to`, and it is never less deep than it is wide, since a round head cannot be.
  * PICK (no card words a lane shorter than it is wide; one cut by a wall may be): such a lane is a round as
@@ -392,6 +406,18 @@ export function lane(x: number, y: number, ux: number, uy: number, len: number, 
   const b = inside(to - r);
   const a = Math.min(inside(from + r), b);
   return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+}
+/**
+ * A lane as its card draws it: the rectangle from its origin to its length, its width across, square at its two
+ * ends, as the contract's box (BUILD-36). Printed in `Hazard.mark` beside the STAND-IN that hurts (`lane`).
+ * A lane of no length (a wall at its origin) is the contract's box of no length: its middle point.
+ */
+export function rect(l: Line): BoxShape {
+  return shapeBox(l.x, l.y, l.x + l.ux * l.len, l.y + l.uy * l.len, l.wide / 2);
+}
+/** A lane with a head that moves along it (a rush, a lash): the stand-in that is told, and the card's lane. */
+function run(x: number, y: number, ux: number, uy: number, len: number, wide: number): Pick<Laid, 'shape' | 'line'> {
+  return { shape: lane(x, y, ux, uy, len, wide), line: { x, y, ux, uy, len, wide } };
 }
 /**
  * The ground a disk of radius `r` sweeps as its middle goes from `from` to `to` along a line from (x, y):
@@ -549,7 +575,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: n('reach_L'),
       marks: [mark({
         form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L') } }),
       })],
     };
   };
@@ -636,7 +662,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       },
       marks: [mark({
         form: 'lash', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L'), r: t.n('trimLaneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L'), r: t.n('trimLaneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
       })],
     }] : [];
     add({
@@ -645,7 +671,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({
           form: 'lash', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')),
-          make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
+          make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
         })],
       }, ...snap],
       when: (look) => (inRange(h, look) ? look.lock() : null),
@@ -668,7 +694,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
         form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
     add({
@@ -860,7 +886,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({
         form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')),
-        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
+        make: (l) => ({ ...run(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
       })],
     }] : [];
     add({
