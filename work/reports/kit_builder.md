@@ -74,6 +74,8 @@ THE WHOLE RUN OF THE REV HANDED, a8450493 (KIT 11, 12 and 13), as the lead's mai
 - NOT MEASURED: the same without the ledger made anew. By the first run it is red in M12.8 alone, on those three rows.
 - The trial's own whole test was not ended when this ran (the lead: about 5:00 PM MT): what this run says of trial/t34 is no more than its tip as it stood.
 
+AFTER THE HAND-IN (5:20 PM MT): the lead received a057d358 at 4:24 PM MT (it lands through the sheets' painter's WORLD 13; question (a) yes, the record's own band_pt stays on plaque.land and plate.row; question (b) the sheets stay PNG; the three sheets not yet looked at by the lead). Main moved to fc03d98d at 5:18 PM MT (t34 landed): merged as 30e9fa8e, no conflict. MEASURED on the merged tree, no whole run (none is owed: no code of the kit changed): the kit taken and built anew, 185 parts on 174 pictures, 178 files, 23,022,469 bytes, `--check` whole; wells, pieces, bands `--check` whole; dead plates 0 faults; tsc 0 lines; the quick list with tests/doorways/rights.test.ts, 12 files, 94 passed, 0 failed.
+
 A QUESTION OF THE SHEETS' PAINTER, PASSED ON: it reads a rule of the lead's that a proof sheet is a JPEG of quality 92 (the game's stills stay PNG) and names my `painted_as` sheet (PNG, 2,322,227 bytes). My task mail names the proof pictures `.png`; no rule of JPEG is in a mail to me. PICK: mine stay PNG until the lead says; then the sheets are made again as JPEG by their scripts.
 
 A FAULT OF MINE, SAID: THE DISK
