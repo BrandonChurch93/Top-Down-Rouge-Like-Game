@@ -5,7 +5,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { posix, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { G2_READS_FILES_MS } from './binders/g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const LAID = new URL('../../pipeline/compose/layouts/', import.meta.url);
 const HERE = fileURLToPath(import.meta.url);
