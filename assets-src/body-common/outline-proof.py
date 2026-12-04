@@ -166,7 +166,11 @@ def main():
     M['darkestBody'] = darkest
     named = {'body-la1-boar-raider.regular': 'the Boar Raider', 'body-la1-gargoyle-hound.regular': 'the Gargoyle Hound'}
     name_of = lambda b: named.get(b, 'the ' + b.split('.')[0].replace('body-la1-', '').replace('enemy_la1_', '').replace('-', ' ').replace('_', ' ').title().replace(' Elite', '') + (' as an elite' if b.endswith('.elite') else ''))
-    three = list(dict.fromkeys([*named, darkest]))
+    # an elite and the Captain wear the rim by code outside the outline: their contour is the rim's, so the darkest body that wears no rim is said too
+    rimmed = lambda b: b.endswith('.elite') or 'captain' in b
+    darkest_bare = min([b for b in bodies if not rimmed(b)], key=lambda b: M['bodies'][b][plan_window]['meanLuminance'])
+    M['darkestBodyWithNoRim'] = darkest_bare
+    three = list(dict.fromkeys([*named, darkest, darkest_bare]))
     words = {'none': 'no outline', 'pair': 'column 1', 'dark': 'column 2', 'third': 'column 3'}
     for b in bodies:
         for window in windows:
@@ -181,8 +185,8 @@ def main():
         for b in three:
             r = M['bodies'][b][window]['how']
             cells = '; '.join(f"{words[h]} {r[h]['palest']['worst']:.1f} and {r[h]['darkest']['worst']:.1f}" for h in ['none', *hows])
-            rimmed = ' (the darkest painted body of land 1; his contour is his gold rim\'s, which lies outside the outline)' if b == darkest and b not in named else ''
-            out.append(f"   {name_of(b)[0].upper() + name_of(b)[1:]}{rimmed}, {S.WINDOWS[window]}, {px:.2f} px a L, to 1 on the palest and on the darkest place: {cells}.")
+            note = ' (the darkest painted body of land 1' + ('; his contour is his gold rim\'s, which lies outside the outline' if rimmed(b) else '') + ')' if b == darkest and b not in named else ' (the darkest that wears no rim)' if b == darkest_bare and b not in named else ''
+            out.append(f"   {name_of(b)[0].upper() + name_of(b)[1:]}{note}, {S.WINDOWS[window]}, {px:.2f} px a L, to 1 on the palest and on the darkest place: {cells}.")
         return out
 
     # THE SHEET: a part a floor
@@ -212,8 +216,11 @@ def main():
                 for c, im in zip(cells, pics):
                     if window == 'wide':
                         # the inset: about the still's middle (a row, the crowd) or about the head (one tall body), the still's own pixels three times
-                        side_w, side_h = min(INSET_PX, im.width), min(INSET_PX, im.height)
-                        x = (im.width - side_w) // 2
+                        # (the row of five: a Boar Raider and the Gargoyle Hound beside it, so the inset is wider by the way between two of the row)
+                        five = row == 'five'
+                        step = round((c['bodies'][1]['x'] - c['bodies'][0]['x']) * c['pxPerL']) if five else 0
+                        side_w, side_h = min(INSET_PX + step, im.width), min(INSET_PX, im.height)
+                        x = (im.width - side_w) // 2 - step // 2
                         y = (im.height - side_h) // 2 if len(c['bodies']) > 1 else min(im.height - side_h, max(0, round(0.06 * im.height)))
                         inset = im.crop((x, y, x + side_w, y + side_h)).resize((side_w * INSET, side_h * INSET), Image.NEAREST)
                         shown.append(P.beside([im, inset]))
