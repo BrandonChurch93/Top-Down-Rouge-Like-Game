@@ -1745,6 +1745,17 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
+    // R102 (the contract's Rider.faceTold, R101; SYS l.93, D4: "the mouse or right stick sets the facing for
+    // forward weapons only ... When the right stick is let go, facing follows the riding direction again"):
+    // where the player tells a side, that side is his facing, riding or standing, whichever way he rides;
+    // rider.facing stays the one facing every reader reads (the weapons, his picture, his way out of a body
+    // whose middle is his own). His place, his heading and his rear hoof point are the ride's alone. While a
+    // carry stands this step is not run and his facing stands as at the ask (carriedStep).
+    // PICK (SYS l.93 says "follows the riding direction again" and not what he faces where he rides no way
+    // sideways then): with the told side taken away he keeps the side he has until his sideways input next
+    // passes facing_flip_deadzone, as l.92 has it of a rider who stands. To undo: turn him to his heading's
+    // side on the tick the key goes.
+    if (r.faceTold !== undefined) r.facing = r.faceTold;
     afterStep(state, ctx, len > 0, wasRiding, faced);
     // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
