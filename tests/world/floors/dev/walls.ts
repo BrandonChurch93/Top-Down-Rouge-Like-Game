@@ -36,7 +36,7 @@ import type { WallSide } from '../../../../src/world/floors/walls';
 
 /** The plan's word for the walled square (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
 const COURTYARD = 'Walled Courtyard';
-/** The part of the working pictures and the pack walls-still.mjs packs it to (assets-src/walls-la1/part.dev.json). */
+/** The part of the working pictures (assets-src/walls-la1/part.json, in the land's pack since BUILD-47). */
 const WALLS_PART = 'walls-la1';
 
 /** A share as the per cent the Text size is asked in (a unit, no number of the game). */
@@ -195,6 +195,14 @@ const wallsDev = {
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
+    // The game's own painter of a map wall (since BUILD-47 the door names it: src/world/floors/solids.ts),
+    // counted as it is handed its walls: the count rides on it and lays nothing of its own.
+    const game = lookFor('solid', sceneWalls().MAP_WALL, '');
+    if (game !== null) paint(packOf(level), 'solid', sceneWalls().MAP_WALL, ANY, (item, sink) => {
+      seen.walls++;
+      if (groundOf(item) !== null) seen.carried++;
+      game(item, sink);
+    });
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null, wall: lookFor('solid', sceneWalls().MAP_WALL, '') !== null };
   },
   /**

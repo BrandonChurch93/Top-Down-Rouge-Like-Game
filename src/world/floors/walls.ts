@@ -3,9 +3,12 @@
 // face"; game-plan/BALANCE-feel.md l.175: "The player always sees the stone parapet clearly and never sees
 // empty void beyond the wall"; kit/02-SUBJECT.md l.21).
 //
-// WORKING: named by no code of the game. The lead's order of Dec 4, 2026, 1:06 AM MT: "nothing goes into the
-// game, the pack or the register before my word on the sheet and the manager's word on the look". Its one
-// caller is the dev page tests/world/floors/dev/walls.ts, which names it for a pack of its own.
+// IN THE GAME since the manager's BUILD-47 (Dec 4, 2026, 6:05 AM MT: the third sheet confirmed as a WORKING
+// look made by script, not approved, "a wall that is drawn") and the lead's order of 6:15 AM MT, THE SWITCH:
+// the solids' painter (solids.ts, paintSolids) hands every solid of the look `wall` that carries the legal
+// ground to `mapWall` below, for as long as the land's pack stands; the pictures are the part
+// assets-src/walls-la1/ (part.json) in that pack. Before that word nothing of it was in the game (the lead's
+// order of 1:06 AM MT). The dev page tests/world/floors/dev/walls.ts shows it through the app's own door.
 //
 // One wall of the scene's list (a solid of the look the scene names for a map wall: its middle, half its
 // run in x2 or y2, half its depth in `size`) is laid here from its inner face outward:
@@ -39,7 +42,7 @@
 // A picture the pack does not hold is not laid: a wall with no run of its own yet shows the ground beyond.
 import { mix32 } from '../../core/rng';
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import type { Bounds } from '../../sim/contract/types';
+import type { Bounds, SolidClass } from '../../sim/contract/types';
 import { frameInfo } from '../index';
 import { PART as FLOOR_PART } from './layout';
 import { WALL_LOOK } from './look';
@@ -65,6 +68,34 @@ export type WallItem = WorldItem & { readonly bounds?: Bounds | null | undefined
 
 /** The legal ground a wall's item carries, or null. */
 export const groundOf = (item: WorldItem): Bounds | null => (item as WallItem).bounds ?? null;
+
+/** The contract's class of a walled map's edge (src/sim/contract/types.ts, SolidClass): the look of the scene's wall items. */
+export const MAP_WALL_CLASS: SolidClass = 'wall';
+
+/** The part that holds the wall's pictures (assets-src/walls-la1/part.json). */
+export const WALLS_PART = 'walls-la1';
+
+/**
+ * Which wall an item is, read from its own place against the legal ground it carries (the lead's order of
+ * Dec 4, 2026, 6:15 AM MT: "the side read from the item's own place against its bounds, no import of the
+ * scene into src/world"): a wall with a run along x lies past the ground's lesser or greater y, one with a
+ * run along y past its lesser or greater x. Null: no legal ground on the item, no run, an open way on that
+ * side, or a middle inside the ground (a wall of the field, not of the map's edge).
+ */
+export function sideOf(item: WorldItem): WallSide | null {
+  const b = groundOf(item);
+  if (b === null) return null;
+  if (item.x2 > 0 && !(item.y2 > 0)) {
+    if (b.y0 !== null && item.y <= b.y0) return 'y0';
+    if (b.y1 !== null && item.y >= b.y1) return 'y1';
+    return null;
+  }
+  if (item.y2 > 0 && !(item.x2 > 0)) {
+    if (b.x0 !== null && item.x <= b.x0) return 'x0';
+    if (b.x1 !== null && item.x >= b.x1) return 'x1';
+  }
+  return null;
+}
 
 /** The names of a part's frames a wall is laid from (assets-src/walls-la1/). */
 export const WALL_FRAMES = {
@@ -105,7 +136,23 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     const y1 = along ? bottom : Math.min(bottom, b.y1 ?? bottom);
     const dusk = WALL_LOOK.beyond;
     const face = side === 'x0' ? b.x0 : side === 'x1' ? b.x1 : side === 'y0' ? b.y0 : b.y1;
-    const run = frameInfo(name(WALL_FRAMES.run[side]));
+    // The run's pieces, end to end along it: <run>_0, <run>_1, ... (assets-src/walls-la1/make.py cuts each run
+    // so that no frame is longer than the pack's sheet bears); a part that holds the run whole is one piece.
+    const cut: { frame: string; f: NonNullable<ReturnType<typeof frameInfo>> }[] = [];
+    for (let k = 0; ; k++) {
+      const frame = name(`${WALL_FRAMES.run[side]}_${k}`);
+      const f = frameInfo(frame);
+      if (!f) break;
+      cut.push({ frame, f });
+    }
+    if (cut.length === 0) {
+      const frame = name(WALL_FRAMES.run[side]);
+      const f = frameInfo(frame);
+      if (f) cut.push({ frame, f });
+    }
+    // Across the run every piece is the same picture's cut: the first stands for the depth and the anchor.
+    const run = cut.length > 0 ? cut[0]!.f : null;
+    const runL = cut.reduce((n, c) => n + (along ? c.f.wL : c.f.hL), 0);
     // The things of the land that stand past the wall, laid first so that the dusk lies over them: each past
     // the wall's own picture (the part of the run that lies outward of its anchor), its foot toward the field.
     if (face !== null && y1 > y0) {
@@ -158,18 +205,21 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     const from = along ? left : top;
     const to = along ? right : bottom;
     if (run) {
-      const own = along ? run.wL : run.hL;
-      const step = fitted(own, lo, hi);
+      const step = fitted(runL, lo, hi);
+      const k = step / runL;
       const o = lo ?? 0;
       const first = lo !== null ? 0 : stepsTo(from, o, step);
       for (let i = first; o + i * step < (hi ?? to) - 1e-9; i++) {
         const at = o + i * step;
         if (at + step <= from) continue;
         // Each run's own anchor (the pack's) lies on the face line: the wall outward of it, its shade inward.
-        if (side === 'y0') sink.picture(name(WALL_FRAMES.run.y0), at, face, step, run.hL, 0, WHITE, 1, 0, run.ay);
-        else if (side === 'y1') sink.picture(name(WALL_FRAMES.run.y1), at, face, step, run.hL, 0, WHITE, 1, 0, run.ay);
-        else if (side === 'x0') sink.picture(name(WALL_FRAMES.run.x0), face, at, run.wL, step, 0, WHITE, 1, run.ax, 0);
-        else sink.picture(name(WALL_FRAMES.run.x1), face, at, run.wL, step, 0, WHITE, 1, run.ax, 0);
+        let off = 0;
+        for (const c of cut) {
+          const len = (along ? c.f.wL : c.f.hL) * k;
+          if (along) sink.picture(c.frame, at + off, face, len, c.f.hL, 0, WHITE, 1, 0, c.f.ay);
+          else sink.picture(c.frame, face, at + off, c.f.wL, len, 0, WHITE, 1, c.f.ax, 0);
+          off += len;
+        }
       }
     }
 
@@ -211,3 +261,6 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     }
   };
 }
+
+/** The map wall's painter of the game: the part's pictures, the side by the item's own place (sideOf). */
+export const mapWall: WorldPainter = wallPainter(WALLS_PART, { side: sideOf });

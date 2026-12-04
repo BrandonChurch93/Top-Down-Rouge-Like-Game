@@ -2,13 +2,14 @@
 """assets-src/walls-la1/make.py: the map wall's WORKING pictures, made from the tool's own files in original/.
 
   python3 assets-src/walls-la1/make.py            writes run_top.png, run_left.png, corner_ul.png,
-                                                  part.dev.json and make.json
+                                                  part.json and make.json
   python3 assets-src/walls-la1/make.py --check    writes nothing; exit 0 only when all of them are as this
                                                   script makes them from original/ today
 
-WORKING pictures, not approved (the lead's order of Dec 4, 2026, 1:06 AM MT): nothing here is in the game,
-the pack or the register. The manifest is named part.dev.json so that the packer, which takes a folder by its
-part.json, does not take this one; the dev page's still script copies it to a folder of its own under out/.
+WORKING pictures made by script, not approved. Until the manager's BUILD-47 (Dec 4, 2026, 6:05 AM MT) nothing
+here was in the game (the manifest was part.dev.json, which the packer does not take). Since the switch (the
+lead's order of 6:15 AM MT) the manifest is part.json, of the land's own pack (the pack of
+assets-src/floor-la1/part.json, read and not typed), so the packer takes the folder and the game draws it.
 
 The tool's files in original/ are never written. What is done to them, all by this script:
   - run_top: the take's three rows are cut by their alpha, each brought to the first row's courses (a
@@ -827,6 +828,30 @@ def second_parapet(strip, src, line_rgb, salt):
     return out, {'moved_px': move, 'stubs_gone': gone, 'rows_px': [int(out.shape[0] - band.shape[0]), int(out.shape[0])]}
 
 
+# The longest a piece of a run may be along the run, in px: the sheets' builder's word of Dec 4, 2026, 6:18 AM MT
+# ("Cut each run along its length into pieces of AT MOST 1024 px"): a run in one frame put a sheet of
+# 4096x3552 nearly empty into the land's pack (128.8 MB of picture memory against 71.2 MB, MEASURED).
+PIECE_MOST_PX = 1024
+
+
+def cut_run(files, facts, name, axis, anchor, take):
+    """The run `name` cut along its length (axis 1: along x; axis 0: along y) into the fewest equal pieces of
+    PIECE_MOST_PX or under, each a file <name>_<k>.png and a frame of the same name with the run's own anchor
+    across the run and 0 along it; the painter lays them end to end (src/world/floors/walls.ts). The whole
+    run stays a file of the folder for the proofs; no manifest names it. No pixel is changed by the cut."""
+    whole = files[name + '.png']
+    length = whole.shape[axis]
+    n = math.ceil(length / PIECE_MOST_PX)
+    cuts = [round(k * length / n) for k in range(n + 1)]
+    frames = []
+    for k in range(n):
+        piece = whole[:, cuts[k]:cuts[k + 1]] if axis == 1 else whole[cuts[k]:cuts[k + 1], :]
+        files[f'{name}_{k}.png'] = piece
+        frames.append({'name': f'{name}_{k}', 'file': f'{name}_{k}.png', 'anchor': list(anchor), 'from': take})
+    facts[name]['pieces'] = {'most_px': PIECE_MOST_PX, 'count': n, 'cuts_px': cuts}
+    return frames
+
+
 def build():
     facts = {'originals': {t: sha(os.path.join(HERE, t)) for t in (TAKE_TOP, TAKE_LEFT, TAKE_CORNER)}}
     run_l = setting(RUN_SETTING)
@@ -1063,15 +1088,15 @@ def build():
 
     part = {
         'part': 'walls-la1',
-        'pack': 'walls-la1-dev',
-        'working': 'WORKING pictures, not approved: a dev page proof, nothing in the game, the pack or the register (the lead\'s order of Dec 4, 2026, 1:06 AM MT). Named part.dev.json so that the packer does not take this folder.',
+        'pack': json.load(open(os.path.join(HERE, '..', 'floor-la1', 'part.json')))['pack'],
+        'working': 'WORKING pictures made by script, not approved: the third sheet\'s look, confirmed by the manager as a working look (BUILD-47, Dec 4, 2026, 6:05 AM MT) and in the game since the switch (the lead\'s order of 6:15 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.',
         'size': {'px': run_px, 'setting': RUN_SETTING},
         'alpha': 'asis',
         'anchor': 'centre',
         'frames': [
-            {'name': 'run_top', 'file': 'run_top.png', 'anchor': anchor_top, 'from': TAKE_TOP},
-            {'name': 'run_left', 'file': 'run_left.png', 'anchor': anchor_left, 'from': TAKE_LEFT},
-            {'name': 'run_right', 'file': 'run_right.png', 'anchor': anchor_right, 'from': TAKE_LEFT},
+            *cut_run(files, facts, 'run_top', 1, anchor_top, TAKE_TOP),
+            *cut_run(files, facts, 'run_left', 0, anchor_left, TAKE_LEFT),
+            *cut_run(files, facts, 'run_right', 0, anchor_right, TAKE_LEFT),
             {'name': 'corner_ul', 'file': 'corner_ul.png', 'anchor': anchor, 'from': TAKE_CORNER},
             {'name': 'corner_ur', 'file': 'corner_ur.png', 'anchor': anchor_r, 'from': TAKE_CORNER},
         ],
@@ -1080,7 +1105,7 @@ def build():
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l
     out = {name: png(img) for name, img in files.items()}
-    out['part.dev.json'] = (json.dumps(part, indent=2) + '\n').encode()
+    out['part.json'] = (json.dumps(part, indent=2) + '\n').encode()
     facts['made'] = {name: hashlib.sha256(b).hexdigest() for name, b in sorted(out.items())}
     out['make.json'] = (json.dumps(facts, indent=2) + '\n').encode()
     return out

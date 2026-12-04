@@ -301,8 +301,12 @@ describe('the map wall is IN the game: the switch', () => {
       // a wall of the field (no legal ground on it): nothing of the map wall's part, and what the solids' rows lay for the class or nothing
       const field: Laid[] = [];
       painter!(wall('y0', null), sinkOf(field));
-      expect(field.filter((p) => p.what.startsWith(`${WALLS_PART}/`) || p.what === 'box')).toEqual([]);
-      if (!SOLIDS.some((r) => r.class === cls)) expect(field).toEqual([]);
+      expect(field.filter((p) => p.what.startsWith(`${WALLS_PART}/`))).toEqual([]);
+      // Where the land has no row of the class the wall is never unseen: the plain flat (solids.ts, plainWall), boxes alone, on the item's own place.
+      if (!SOLIDS.some((r) => r.class === cls)) {
+        expect(field.length).toBeGreaterThan(0);
+        expect(field.every((p) => p.what === 'box')).toBe(true);
+      } else expect(field.filter((p) => p.what === 'box')).toEqual([]);
     } finally { unregisterSolids(); drop(GAME as never); }
     expect(lookFor('solid', cls, '')).toBeNull();
   });
@@ -314,8 +318,16 @@ describe('the map wall is IN the game: the switch', () => {
     const floor = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'part.json'), 'utf8')) as { pack: string };
     expect(part.part).toBe(WALLS_PART);
     expect(part.pack).toBe(floor.pack);
-    const named = [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, ...WALL_FRAMES.corner.y0];
-    expect(part.frames.map((f) => f.name).sort()).toEqual([...named].sort());
+    // Each run is cut along its length into pieces <run>_0, <run>_1, ... (the sheets' builder's word of Dec 4, 2026,
+    // 6:18 AM MT: a run in one frame left a sheet nearly empty); the painter lays them end to end. The corners whole.
+    const names = part.frames.map((f) => f.name);
+    const named: string[] = [...WALL_FRAMES.corner.y0];
+    for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0]) {
+      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      expect(count, `${run}: its pieces`).toBeGreaterThan(0);
+      for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
+    }
+    expect([...names].sort()).toEqual([...named].sort());
     for (const f of part.frames) {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
       expect(existsSync(join(dir, f.from)), `${f.name}: its "from" ${f.from}`).toBe(true);

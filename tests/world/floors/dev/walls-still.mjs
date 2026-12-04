@@ -12,9 +12,10 @@
 // tick before and the view of this one (src/scenes/level/model.ts, cameraAt; the scene's answer of Dec 4,
 // 2026, 2:33 AM MT), so a picture drawn between two ticks stands between the ride's view and the held one.
 // THIS RUNS ONLY ON A TREE THAT HOLDS SCENE 32 (the scene's names of a map wall): a scratch merge that is
-// never pushed. It packs assets-src/ into out/work/floors/assets/ (never public/assets/), and the WORKING
-// walls (assets-src/walls-la1/part.dev.json, which no pack of the game reads) from a copy under
-// out/work/floors/walls-src/ into out/work/floors/assets-walls/. The stills go to out/work/floors/walls/
+// never pushed. It packs assets-src/ into out/work/floors/assets/ (never public/assets/). SINCE BUILD-47
+// THE WORKING WALLS ARE A PART OF THE LAND'S PACK (assets-src/walls-la1/part.json) and the game's own
+// painter draws them through the door: two stills a window, the stand-ins and `in the game`. (Before it
+// they were packed apart from part.dev.json into out/work/floors/assets-walls/; that way stays for an old tree.) The stills go to out/work/floors/walls/
 // (git ignores it), with FACTS.json. For each window three stills at one tick: the level on its stand-ins;
 // through the door (the floor and the pillars painted, the walls the scene's stand-in); with the working walls.
 import { spawnSync } from 'node:child_process';
@@ -45,6 +46,8 @@ const where = gate ? 'gate-' : right ? 'right-' : '';
 /** Where between the tick before and this tick a picture is drawn: at this tick, whole. A share, no number of the game. */
 const ALPHA = 1;
 const withWalls = !a['no-walls'] && existsSync(at(`${WALLS_PART}/part.dev.json`));
+/** Since BUILD-47 the walls' part is a part of the land's own pack (part.json): the door draws them, and the page packs nothing of its own. */
+const inGame = existsSync(at(`${WALLS_PART}/part.json`));
 
 function pack(extra) {
   const r = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), ...extra], { cwd: ROOT, encoding: 'utf8' });
@@ -102,8 +105,13 @@ try {
     shots.push(['stand-ins', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
     errors.length = 0;
     const door = await page.evaluate(([b]) => window.wallsDev.world(b), [`/${PACK_OUT}/`]);
-    if (!door.ready || !door.stood || !door.ground || door.wall || door.faults.length) { failed = true; console.error(`walls still: ${name}: the door: ${JSON.stringify(door)}`); }
-    shots.push(['through the door', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+    if (!door.ready || !door.stood || !door.ground || door.wall !== inGame || door.faults.length) { failed = true; console.error(`walls still: ${name}: the door: ${JSON.stringify(door)}`); }
+    shots.push([inGame ? 'in the game' : 'through the door', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
+    if (inGame) {
+      // R80: every wall the game's painter was handed carried the legal ground, or the scene's fill is not on this tree.
+      const last = shots[shots.length - 1][1].counts;
+      if (!(last.walls > 0) || last.carried !== last.walls) { failed = true; console.error(`walls still: ${name}: of ${last.walls} walls handed to the game's painter ${last.carried} carried the legal ground (R80)`); }
+    }
     let walls = null;
     if (withWalls) {
       walls = await page.evaluate(([b, p]) => window.wallsDev.walls(b, p), [`/${WALLS_OUT}/`, wallsPack]);
