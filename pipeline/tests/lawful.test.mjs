@@ -41,7 +41,11 @@ test('lawful: the build and the data\'s check refuse a value a line forbids, lai
   let checked = new Set();
   for (const r of rows) {
     const s = settings[r.setting], p = prov[r.setting];
-    assert.ok(!real.includes(r.setting), `${r.setting} has a line of the real overrides`);
+    // a setting has one line: where a line of the real file names it, the tried line stands in that line's place,
+    // written against the plan's value of that line's record
+    const others = REAL.split('\n').filter((l) => l.split('\t')[0] !== r.setting).join('\n');
+    assert.equal(others !== REAL, real.includes(r.setting), r.setting);
+    const planRaw = p.overridden ? p.overridden.plan_value : s.raw;
     const list = s.kind === 'list';
     // a number is laid whole; of a list the first place is laid through the build, each other place through the check alone
     const laid = (v, place) => (list ? s.value.map((x, i) => (i === place ? v : x)) : v);
@@ -49,7 +53,7 @@ test('lawful: the build and the data\'s check refuse a value a line forbids, lai
     refused(r).forEach((v, i) => {
       const file = path.join(dir, `${r.setting}-${i}.tsv`);
       const text = list ? laid(v, 0).join(', ') : String(v);
-      fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
+      fs.writeFileSync(file, others + [r.setting, p.file, String(p.line), planRaw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
       refuses(() => buildData(ROOT, { overridesFile: file }), named(v, 0));
       for (let place = 1; list && place < s.value.length; place++) {
         const copy = structuredClone(settings);
