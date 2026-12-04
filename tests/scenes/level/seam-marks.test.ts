@@ -9,7 +9,7 @@ import { planTable, settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { drawnHeightL, paintedHealthBarLift, paintedHealthBarTop } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, FORMS_WITH_HEALTH, SPARK_GUARD } from '../../../src/scenes/level/kinds';
+import { FLAG, FORMS_WITH_HEALTH, SPARK_GUARD, barAtTopShows } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, healthBarLift, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -70,12 +70,16 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
       const dev = demoScene(aspectOf(name));
       const model = new SceneModel();
       model.tick(dev.state, dev.events);
-      const living = (list: DrawItem[]): DrawItem[] => list.filter((item) => item.kind === 'enemy' && item.deadAt === undefined && (item.flags & FLAG.leaving) === 0 && (FORMS_WITH_HEALTH as readonly string[]).includes(item.form));
+      const living = (list: DrawItem[]): DrawItem[] => list.filter((item) => item.kind === 'enemy' && item.deadAt === undefined && (item.flags & FLAG.leaving) === 0 && (FORMS_WITH_HEALTH as readonly string[]).includes(item.form) && !barAtTopShows(dev.state, item.id));
       const marksOf = (list: DrawItem[]): DrawItem[] => list.filter((item) => item.kind === 'health');
       const list = copy(model.list(dev.state, 0));
       const bodies = living(list);
       const marks = marksOf(list);
-      expect(new Set(bodies.map((b) => b.form)).size).toBe(FORMS_WITH_HEALTH.length);
+      // Every form with health but the fight's own body's, whose health the large bar at the top shows
+      // (kinds.ts, barAtTopShows; bar-top.test.ts): the demo's fight names one body.
+      const atTop = dev.state.enemies.filter((e) => barAtTopShows(dev.state, e.id));
+      expect(atTop.length).toBe(1);
+      expect(new Set([...bodies.map((b) => b.form), ...atTop.map((e) => e.form)]).size).toBe(FORMS_WITH_HEALTH.length);
       // One mark a body, in the bodies' own order; no mark for a body of another form.
       expect(marks.map((m) => m.id)).toEqual(bodies.map((b) => b.id));
       // Over every body, under the rider.

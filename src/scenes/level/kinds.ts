@@ -482,6 +482,22 @@ export const SWING_STATE: EnemyAct['state'] = 'strike';
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
 
+/**
+ * Whether the large bar at the top shows the health of the body `id`: such a body bears no small bar over it
+ * (the manager's BUILD-37, point 5, as the lead mailed it on Dec 3, 2026, 10:48 PM MT; Brandon's word: "a body
+ * whose health the large bar at the top shows bears no small bar over it. That is a boss, a giant and a lord.
+ * Elites and named elites keep the small bar; a body with health that no bar at the top shows keeps it too").
+ * PICK (the word names the three and no field of the state): the bodies of the fight that stands, as the
+ * rules name them, `enemyIds` where bodies share the fight's one bar and `enemyId` else (src/sim/contract/
+ * types.ts, BossFight; B10): the bar at the top is that fight's. A giant or a boss in no fight, and a boss's
+ * helper, keep the small bar. To undo: by the form alone.
+ */
+export function barAtTopShows(state: State, id: number): boolean {
+  const fight = state.boss;
+  if (fight === null) return false;
+  return fight.enemyIds !== undefined ? fight.enemyIds.includes(id) : fight.enemyId === id;
+}
+
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
