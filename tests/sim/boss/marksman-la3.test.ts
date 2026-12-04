@@ -53,7 +53,9 @@ const middle = (f: F): Vec => ({ x: f.fight.ring!.x, y: f.fight.ring!.y });
 const radius = (f: F) => n(f, 'hydra.acid.radius_L');
 const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
 const pools = (f: F): Hazard[] => f.state.hazards.filter((h) => h.attack === ACID_BACKWASH);
-const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => ({ shot: s, hazard: hazardById(f, s.id), shape: hazardById(f, s.id).shape as Capsule }));
+// A shot's line is the role's own (bow to wall, what the seam `lines` is handed). The hazard's told shape is
+// the lane as told (role.ts, laneTold: past neither end of the card), so it is not where the line ends.
+const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => ({ shot: s, hazard: hazardById(f, s.id), shape: { ...(hazardById(f, s.id).shape as Capsule), x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1 } }));
 /** The moment the data keys to the Hydra whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
 const COUGH = /only when the retreat wake crossed the live acid pool/;
 const cue = (f: F) => momentOf(f as unknown as BossFixture, COUGH);
@@ -178,8 +180,8 @@ describe('Sees (l.58): one of the M1 lines shows a ring at its end point for the
   it('the fan\'s lines are the kit\'s own, each one: the ring changes no line', () => {
     const h = hydra();
     const p = plain();
-    const mine = fan(h.f).map((l) => structuredClone(l.shape));
-    const kit = fan(p).map((l) => structuredClone(l.shape));
+    const mine = fan(h.f).map((l) => structuredClone({ line: l.shape, told: l.hazard.shape }));
+    const kit = fan(p).map((l) => structuredClone({ line: l.shape, told: l.hazard.shape }));
     expect(mine).toEqual(kit);
     expect(mine).toHaveLength(h.f.kit.fan.count);
   });
@@ -504,7 +506,7 @@ describe('The kit\'s overrides (l.54, l.55) and the stronger form (l.62)', () =>
     const first = n(f, 'hydra.wall.first_globs');
     const second = n(f, 'hydra.wall.second_globs');
     expect(mine).toHaveLength(first + second);
-    expect(mine.map((l) => l.shape)).toEqual(kit.map((l) => l.shape));
+    expect(mine.map((l) => ({ line: l.shape, told: l.hazard.shape }))).toEqual(kit.map((l) => ({ line: l.shape, told: l.hazard.shape })));
     const tellEnd = own(f).until;
     // The kit's wall flies whole at the tell's end.
     for (const l of kit) expect(l.shot.liveAt).toBe(own(p).until);
