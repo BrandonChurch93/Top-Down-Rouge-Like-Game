@@ -2,6 +2,27 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE HAND-IN FOR T38 (Dec 4, 2026): WEAPONS 15, 16 and 17 as ONE sha, on the landed main 43ae4af6
+
+Written at 01:38 MT (24-hour clock, read at the writing). The last code commit is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c; what follows it on the branch is this report only.
+
+The chain over WEAPONS 14: 82b648a4 (WEAPONS 15, the stones at the ridge) -> ba679bb3 + 0be6c7d9 (WEAPONS 16, the Unbroken Charge's wind-ups) -> 9fa7c17f (WEAPONS 17, the seventeen real rides' time limit) -> 772d2b0a (the merge of origin/main 43ae4af65b8599bed82c3db995d1442215cdc460, t37 landed; never rebased) -> cd5d1a12 (mutation.ts: `cut` asks the contract's cutFrom; the stand-in is gone) -> e4bf4f72 (three more files' time limits, below).
+
+e4bf4f72, by the lead's rule 1 of 1:22 AM MT and its mail of 1:29 AM MT ("any other of tests/sim/weapons under the rule's numbers"): tests/sim/weapons/whole_run.test.ts rides the loop (createSim) and stood on vitest's own 5,000 ms: a named `LIMIT = 240_000` on its eight runs (the seven builds and the first Ride's replay). tests/sim/weapons/plague_mire.test.ts (the crowd's counts, 1.3 to 1.7 s each alone) and tests/sim/weapons/plays.test.ts (three counts, about 1 s each alone) ride no real loop and read no pack, so the rule names no number for them; they stood on vitest's 5,000 and would fall under the load that felled the two real rides (about four times the time alone), so each has a named `LIMIT = 60_000`. No expect moves. Every other test of the folder takes under 0.5 s alone (MEASURED, `--reporter=verbose`) and stands on vitest's own limit: named here, not changed.
+
+MEASURED ON THE LANDED MERGE, e4bf4f72 (the quick list of the folder, alone on the machine, begun 1:30 AM MT, read done 1:37 AM MT): `npx vitest run tests/sim/weapons` exit 0: 60 files passed of 60; 1,404 tests passed, 0 failed, 1 skipped; 412.34 s. `tsc --noEmit`: 0 errors. The 30 facts lines of the 17 real rides: identical to WEAPONS 14's (`sort | cmp`: same). The same list on cd5d1a12 (1:21 to 1:28 AM MT): 60 files, 1,404 passed, 1 skipped, exit 0.
+MEASURED ON THE SCRATCH UNION WITH trial/t37 8bfbdb14 (the sections below): three whole runs, each exit 0, 807 files of 807: 12,106 passed (WEAPONS 15), 12,108 passed (WEAPONS 16), 12,108 passed (WEAPONS 17 with the cutFrom change laid on it); builds exit 0. e4bf4f72's three files' limits were NOT in a whole run: the quick list above holds them.
+The rev touches no file the landing made anew (replays/, judged/, config/showcase.json, bots/out/, tests/sound/owed.json, tests/engine-math-owed.json, pipeline/PICTURE-MEMORY.tsv, src/data/): MEASURED, `git diff --stat 43ae4af6 e4bf4f72` names files of src/sim/weapons/, tests/sim/weapons/ and this report alone.
+
+A FACT FOR THE REPLAY ON THE LANDED MERGE, STATED (src/sim/contract/hash.ts l.151): shapes are in the state's hash when the list is not empty; WEAPONS 16 adds tells to the Unbroken Charge, so a stored ride that carried that fusion would move its hashes with no hit moved. `npm run replay` was 7 of 7 on 0be6c7d9 before the merge; it is NOT run by me on the landed merge.
+
+O424 (BUILD-41B 8 (a)): its one line that waited was the Unbroken Charge's tells; WEAPONS 16 builds it. None waits: closed when this sha lands.
+One line to the effects' painter (1:21 AM MT, STATED): src/world/effects/weapons.ts has no look 'unbroken_charge' today, so the fusion's tells draw nothing; the day it paints the fusion its painter passes a `tell` by, as for the Lance and the Bulwark.
+
+A CORRECTION of the section below (WEAPONS 17): "Before it, on that tree: tests/sim/weapons/mutation.test.ts 46 passed" was run on the scratch of WEAPONS 16 with the cutFrom change, not on the scratch of WEAPONS 17; the whole run of that section holds the file on its own tree.
+
+PICKS: 103 marks in 28 files, 1 new since WEAPONS 14 (rune_stones.ts, `leaves`). NOT DONE: 7 (f), the evolved Snares measured beyond LA1.1; O693 not built, by ruling.
+
 ## WEAPONS 17 (Dec 4, 2026): the real rides' time limit, by the lead's order of 12:34 AM MT; and the contract's cutFrom, ready for the landing
 
 Written at 00:58 MT (24-hour clock, read at the writing).
