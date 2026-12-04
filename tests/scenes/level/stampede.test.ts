@@ -11,11 +11,11 @@ import type { Hazard } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { laneOf } from '../../../src/scenes/level/footprint';
-import type { Lane } from '../../../src/scenes/level/footprint';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { hazardById, roleFixture, until } from '../../sim/boss/role-helpers';
+import { NEAR, hazardById, roleFixture, until } from '../../sim/boss/role-helpers';
 import type { RoleFixture } from '../../sim/boss/role-helpers';
+import { backOf, expectKept } from './lane-read';
 import { copy } from './run';
 
 type F = RoleFixture<SkylordKit>;
@@ -26,17 +26,6 @@ function markOf(f: F, model: SceneModel, h: Hazard): DrawItem | undefined {
   expect(all.length, `hazard ${h.id}, tick ${f.state.clock.tick}`).toBeLessThanOrEqual(1);
   if (all[0]) expect(all[0].kind).toBe('hazard');
   return all[0];
-}
-/** How far along a lane's way a place lies, from the lane's first end. */
-function along(lane: Lane, x: number, y: number): number {
-  const len = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
-  return ((x - lane.x0) * (lane.x1 - lane.x0) + (y - lane.y0) * (lane.y1 - lane.y0)) / len;
-}
-/** The back of what hurts along the lane's way: its hindmost middle less its radius. */
-function backOf(lane: Lane, h: Hazard): number {
-  const s = h.shape;
-  if (s.kind !== 'capsule') throw new Error(`the herd's hurt shape is a ${s.kind}, tick-by-tick a capsule was read`);
-  return Math.min(along(lane, s.x0, s.y0), along(lane, s.x1, s.y1)) - s.r;
 }
 /** Walk the fixture, the scene shown every tick, until a thing holds. */
 function walk(f: F, model: SceneModel, holds: () => boolean, what: string): void {
@@ -80,14 +69,15 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
         seen.tell++;
       } else {
         // Its dive: the ground from the herd's back to the far end; the far end, the width and the kind stand.
-        const start = Math.max(0, Math.min(len, backOf(lane, second) + lane.r));
-        expect(got, where).toMatchObject({ kind: 'hazard', mark: 'stampede', form: 'live', x2: lane.x1, y2: lane.y1, size: lane.r });
-        expect(along(lane, got.x, got.y), where).toBeCloseTo(start);
-        // The kept part lies on the lane's own line and never grows back.
-        expect((got.x - lane.x0) * (lane.y1 - lane.y0) - (got.y - lane.y0) * (lane.x1 - lane.x0), where).toBeCloseTo(0);
-        expect(start, where).toBeGreaterThanOrEqual(startBefore);
+        expect(got, where).toMatchObject({ kind: 'hazard', mark: 'stampede', form: 'live' });
+        // The kept part lies on the lane's own line, round or square as the lane is (lane-read.ts), and never
+        // grows back. The herd's back may stand at the lane's start for some ticks (the lead's ruling of Dec
+        // 3, 2026, 5:25 PM MT: the leading band is cut at the lane's start), where its place is a sum's
+        // rounding: nearer than the fixture's own hair is no growing back.
+        const start = expectKept(got, lane, backOf(lane, second), where);
+        expect(start, where).toBeGreaterThanOrEqual(startBefore - NEAR);
         startBefore = start;
-        if (start > 0) seen.cut++;
+        if (start > NEAR) seen.cut++;
         seen.live++;
       }
       return false;
@@ -110,7 +100,6 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
       walk(f, model, () => own().phase === 'tell' && own().attack === attack, `the tell of ${attack}`);
       const first = hazardById(f, own().hazard);
       const told = laneOf(first.mark ? first.mark.shape : first.shape)!;
-      const len = Math.hypot(told.x1 - told.x0, told.y1 - told.y0);
       let live = 0;
       walk(f, model, () => {
         if (first.phase === 'spent') return true;
@@ -120,8 +109,8 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
           expect(got, where).toMatchObject({ kind: 'hazard', form: 'tell', x: told.x0, y: told.y0, x2: told.x1, y2: told.y1, size: told.r });
         } else if (first.mark) {
           // With the mark (the boss roles' builder's rev): kept from the herd's back to the far end.
-          expect(got, where).toMatchObject({ mark: 'stampede', form: 'live', x2: told.x1, y2: told.y1, size: told.r });
-          expect(along(told, got.x, got.y), where).toBeCloseTo(Math.max(0, Math.min(len, backOf(told, first) + told.r)));
+          expect(got, where).toMatchObject({ mark: 'stampede', form: 'live' });
+          expectKept(got, told, backOf(told, first), where);
           live++;
         } else {
           // With none: the shape that hurts in this tick, and no kind said.
