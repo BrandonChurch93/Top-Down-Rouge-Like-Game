@@ -330,6 +330,16 @@ export function printLane(c: CardCtx, h: Hazard, family: DangerMarkKind, box: Bo
 }
 
 /**
+ * True when a stretch of a lane gets a tick of its strike: "A rim-shortened lane takes proportionally less
+ * time" (V4, l.99), read to its end (O824, the lead's word of Dec 3, 2026, 7:56 PM MT): a stretch whose
+ * proportional time, its length over the card's pace, comes to no tick lays no hazard and plays no tell for
+ * it. The time is counted as every time of the game is (ctx.ticks, LR86); no measure is this file's.
+ */
+export function runs(c: CardCtx, length: number, pace: number): boolean {
+  return c.ctx.ticks(length / pace) > 0;
+}
+
+/**
  * Lay a lane of a card: from a point along an aim, a length and a full width, as the card states them.
  * STAND-IN (the lead's rule of Dec 3, 2026, 5:27 PM MT, BUILD-36): until every reader of a box reads it
  * rightly, what hurts, what is told and what the way out asks is the capsule as wide as the lane, drawn in at
@@ -978,6 +988,15 @@ export function shield(c: CardCtx, on: boolean): void {
   if (c.own.step !== 'break' && c.own.step !== 'dying') c.body.targetable = !on;
 }
 
+/** "Take a harmless plain recovery" (l.30): the plain fallback's own recovery, with no tell and no strike before it. */
+function plainRecovery(c: CardCtx, card: LordCard): void {
+  const tick = c.state.clock.tick;
+  c.own.fallback = true;
+  c.own.step = 'recovery';
+  c.own.from = tick;
+  c.own.until = tick + c.ctx.ticks(card.recoveryS);
+}
+
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
 function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   const { state, ctx, own, body } = c;
@@ -996,6 +1015,10 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   if (card.fits && !card.fits(c)) {
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (card.code !== plain.code) return startTell(c, plain, true);
+    // The plain fallback itself has no placement at this lock (W1 against the wall, O824): "If even the plain
+    // fallback cannot be read safely, take a harmless plain recovery" (l.30). No mark is laid and no tell
+    // is played for it.
+    return plainRecovery(c, card);
   }
   const tellS = tellSOf(c, card);
   const tellTicks = ctx.ticks(tellS);
@@ -1019,11 +1042,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
       return;
     }
     if (card.code !== plain.code) return startTell(c, plain, true);
-    own.fallback = true;
-    own.step = 'recovery';
-    own.from = tick;
-    own.until = tick + ctx.ticks(card.recoveryS);
-    return;
+    return plainRecovery(c, card);
   }
   own.step = 'tell';
   own.from = tick;
