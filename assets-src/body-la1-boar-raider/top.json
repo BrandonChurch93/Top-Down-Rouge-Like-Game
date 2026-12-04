@@ -1,0 +1,8 @@
+{
+ "part": "body-la1-boar-raider",
+ "topL": 0.6637,
+ "at": "body-la1-boar-raider/edge-windup-3 as it is packed",
+ "posesL": 0.659,
+ "framesL": 0.6637,
+ "made": "BODIES_WRITE=1 npx vitest run tests/world/bodies/top.test.ts, from public/assets/la1/pack.json (npm run art) and the painter's poses; never typed by hand"
+}
