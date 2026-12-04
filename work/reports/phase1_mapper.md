@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 65, PUSHED, NOT HANDED IN: D2's mail, the fetches of 6:38 and 6:40 AM MT (Dec 4, 2026, 6:46 AM MT)
+
+- THE PUSH: `agent/phase2-map` 682e6911 (OWED rev 65, written 6:43 AM MT on main 94be93b7, one commit over rev 64's 251c357e; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 64: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 702 open rows of 1,100 ids; 2 new (O1099, O1100); 1 closed (O1059); 16 rows under another wait than in rev 64, 2 of them under nothing now (O1075, O1092).
+- BY WAIT (MEASURED, the same script): the lead 256, nothing 198, another owner 140, Brandon 48, not owed 47, CONTRACT 4 8, the data 3, UNKNOWN 2 (O732, O1078), CONTRACT 3 0.
+- D2'S MAIL (headed 6:40 AM MT; it reached me at 6:39 AM by my clock), its rows a line each. O1059 CLOSED by rev 62's PICK: D2's word, and the test read by me in `tests/sim/enemies/elites/trims-marks.test.ts` on main 94be93b7, commit 9900ac72 an ancestor of main (MEASURED). O45, O50, O451, O479, O643: D2 says DONE; each names a thing that rides t39 and is not on main (bc61f2c4, 00e9a2c5: MEASURED by ancestry), so they stay open on the lead until t39 lands. O681, O683: given, by D2; laid on the lead. O1085, O1086: ELITES 23 handed in by D2's word (05bf7aa6, code bf1d654d). O1088: stands untested, by D2; laid on the lead to rule.
+- L2'S REV 22, read whole (O1029): the lead's ruling of 6:12 AM MT word for word as L2 quotes it from its own file; built red first; no stored or judged ride moves (MEASURED by L2); its whole run and hand-in are L2's next entry. New row O1099: the Wisp that strafes while the rule waits, one line of the enemies' hand, told to D by L2.
+- D'S HAND-IN FOR t39 WITHOUT THE ELITE'S ENTRY, read whole (O1081, O970, O1035, O925, O957, O548, O827): `agent/enemies-t39` 90263d34, code 405f600b; its whole run alone green on a never-pushed union with the gates' three revs (MEASURED by D); on the rev alone one stored ride no longer plays equal, and by D the stampede lane's mark moves every stored ride at one checkpoint. New row O1100: D's three questions to the lead, each with its pick.
+- BY SUBJECT ALONE: `agent/scene-gate` 0b0bd747, new (O867: a gate's stand-in of its own, six files over `trial/tw` bc913752); `agent/world-rider-22` 2955a5ea, new (O1075: the rider's 22, so the row leaves the lead for nothing).
+- A FAULT OF MINE in the making: one bare `git fetch` at 6:40 AM MT beside the labelled ones; the labelled fetch of 6:40 AM MT followed at once and holds what it brought.
+- UNKNOWN: what the manager's BUILD-47 to BUILD-49 say (on no branch of origin I read); whether the three reds L2 found on D's candidate are gone with the entry (not measured in a line I read).
+- NOT LINES I HOLD: the lead's orders and rulings of 6:00, 6:12, 6:17, 6:26 and 6:31 AM MT; D2's and D's hand-in mails.
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 6:46 AM MT). No fetch since 6:40 AM MT.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 64, PUSHED, NOT HANDED IN: the fetch of 6:32 AM MT (Dec 4, 2026, 6:38 AM MT)
 
 - THE PUSH: `agent/phase2-map` 251c357e (OWED rev 64, written 6:35 AM MT on main 94be93b7, one commit over rev 63's c5706a89; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 63: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
