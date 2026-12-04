@@ -6,7 +6,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, keysOf, lock, mayBegin } from './hand';
+import { bagOf, cardBox, keysOf, laneStandIn, lock, mayBegin } from './hand';
 import { classOf, num } from './reads';
 
 const ROLE = 'Swarmer (event)';
@@ -57,10 +57,12 @@ function flockOf(state: State, sweep: number): Enemy[] {
  * along the flock's heading through the middle of its head row, from where that line enters the view to
  * where it leaves it. The mark is laid for the stampede's warning (l.116) and the band is live from its end
  * for the crossing's time, "the locked distance divided by that speed".
- * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the lane is the capsule that
- * lies in it, as wide as the lane; the band the capsule that lies across it, as deep as the band.
+ * The lane is its card's rectangle and the band the rectangle across it, as deep as the band (the manager's
+ * BUILD-36 of Dec 3, 2026: "nothing of a lane hurts beyond its card's rectangle"; GAME-PLAN-settings.md
+ * l.133). STAND-IN (./hand.ts, laneStandIn): what hurts, what is told and what Keep a way out asks with is
+ * the capsule that lies in the rectangle; the rectangle itself is the hazard's mark (`mark`).
  */
-interface Lane { from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: Hazard['shape'] }
+interface Lane { from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: Hazard['shape']; mark: Hazard['shape'] }
 
 /** The lane a flock would lock on this tick: where it lies and the ticks its band is live in. */
 function laneOf(state: State, ctx: Ctx, flock: Enemy[], d: Vec): Lane {
@@ -81,7 +83,8 @@ function laneOf(state: State, ctx: Ctx, flock: Enemy[], d: Vec): Lane {
   const perTick = sweepSpeed() / ctx.data.stepHz;
   return {
     from, len, enter, r, liveAt, endAt: liveAt + Math.ceil(len / perTick),
-    shape: { kind: 'capsule', x0: from.x + d.x * r, y0: from.y + d.y * r, x1: from.x + d.x * (len - r), y1: from.y + d.y * (len - r), r },
+    shape: laneStandIn(from.x, from.y, from.x + d.x * len, from.y + d.y * len, r),
+    mark: cardBox(from.x, from.y, from.x + d.x * len, from.y + d.y * len, r),
   };
 }
 
@@ -100,6 +103,8 @@ function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number
     ownerId: -1, owner: 'enemies', attack: SWEEP.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: lane.shape,
     liveAt: lane.liveAt, endAt: lane.endAt, once: true, raw: host.raw(cls),
+    // The card's rectangle, for the paint (BUILD-36): the whole lane in the tell, the band in the crossing.
+    mark: { kind: 'stampede', shape: lane.mark, from: state.clock.tick },
     // The head row is launched early by the time it needs to reach the entry edge as the band does.
     own: { hand: BAND, sweep, stays: true, x: lane.from.x, y: lane.from.y, dx: d.x, dy: d.y, len: lane.len, launch: lane.liveAt - Math.floor(lane.enter / perTick) },
   });
@@ -117,8 +122,8 @@ export const crowSweep: Hand = {
   tick(state: State, ctx: Ctx): void {
     const tick = state.clock.tick;
     const perTick = sweepSpeed() / ctx.data.stepHz;
-    const half = num(SWEEP, 'frontDepth_L') / 2;
-    const reach = num(SWEEP, 'laneWidth_L') / 2 - half;
+    const depth = num(SWEEP, 'frontDepth_L');
+    const wide = num(SWEEP, 'laneWidth_L') / 2;
     for (const h of state.hazards) {
       if (h.own['hand'] !== BAND || h.phase === 'spent') continue;
       const own = h.own as { sweep: number; x: number; y: number; dx: number; dy: number; len: number };
@@ -127,13 +132,17 @@ export const crowSweep: Hand = {
         continue;
       }
       if (h.phase !== 'live') continue;
-      // The band's leading edge after this tick's step; its middle line half its depth behind, never
-      // behind the lane's start.
+      // The band's leading edge after this tick's step; its rear edge the band's depth behind, never
+      // behind the lane's start: the rectangle across the lane, the lane's whole width. STAND-IN
+      // (./hand.ts, laneStandIn): the capsule that lies in it hurts; the rectangle is the mark.
       const front = Math.min((tick - h.liveAt + 1) * perTick, own.len);
-      const mid = Math.max(front - half, 0);
-      const cx = own.x + own.dx * mid;
-      const cy = own.y + own.dy * mid;
-      h.shape = { kind: 'capsule', x0: cx - own.dy * reach, y0: cy + own.dx * reach, x1: cx + own.dy * reach, y1: cy - own.dx * reach, r: half };
+      const rear = Math.max(front - depth, 0);
+      const x0 = own.x + own.dx * rear;
+      const y0 = own.y + own.dy * rear;
+      const x1 = own.x + own.dx * front;
+      const y1 = own.y + own.dy * front;
+      h.shape = laneStandIn(x0, y0, x1, y1, wide);
+      if (h.mark) h.mark.shape = cardBox(x0, y0, x1, y1, wide);
     }
   },
 

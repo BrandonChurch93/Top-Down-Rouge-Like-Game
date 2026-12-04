@@ -51,9 +51,14 @@ export const TRAIL = {
   /** Of the most the ground may carry, the share laid as paint and the share laid as light: together 1, so the two never pass the cap. */
   body: 0.6,
   glow: 0.4,
-  /** A stamp burns whole until this share of its life, then dies down to `endTo` of itself on its last tick: embers. */
-  fadeFrom: 0.35,
-  endTo: 0.3,
+  /**
+   * A stamp burns whole until this share of its life, then dies down to `endTo` of itself on its last tick:
+   * embers. The patch hurts for its whole life (game-plan/BALANCE-build.md l.149, "patch life s"), so its
+   * embers must still be told from the floor under the ground's cap: MEASURED (assets-src/fx-trail/told.py)
+   * at 0.3 of the cap they were not, on about half their pixels. Were 0.35 and 0.3 until then.
+   */
+  fadeFrom: 0.6,
+  endTo: 0.6,
 } as const;
 
 /** The arithmetic's own slack, in L and in opacity: no length of the game. A shared edge is not a shared place. */

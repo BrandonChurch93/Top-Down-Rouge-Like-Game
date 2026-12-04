@@ -500,6 +500,26 @@ function capsule(s: PartSink, x0: number, y0: number, x1: number, y1: number, r:
 }
 
 /**
+ * A lane with square ends (a hazard's row of a box, model.ts: `size2` its half length, `angle` its way, its
+ * middle half way between its two ends; footprint.ts, Lane): its rectangle, from its back flat end on over
+ * the share `t` of its length. Nothing round is laid: what is drawn is the box that hurts.
+ */
+function squareLane(s: PartSink, washed: boolean, it: DrawItem, t: number, colour: number, alpha: number): void {
+  const back = it.size2 * (t - 1);
+  lay(s, washed, 'box', (it.x + it.x2) / 2 + Math.cos(it.angle) * back, (it.y + it.y2) / 2 + Math.sin(it.angle) * back, 2 * it.size2 * t, 2 * it.size, it.angle, colour, alpha);
+}
+
+/** The edge of a rectangle about (x, y), `half` its half length along `turn` and `r` its half width: its two long sides and its two ends, each `w` wide and inside it. */
+function rectEdge(s: PartSink, x: number, y: number, half: number, r: number, turn: number, w: number, colour: number, alpha: number, broken: boolean): void {
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  for (const side of [-1, 1]) {
+    sideLine(s, x - uy * (r - w / 2) * side, y + ux * (r - w / 2) * side, 2 * half, w, turn, colour, alpha, broken);
+    sideLine(s, x + ux * (half - w / 2) * side, y + uy * (half - w / 2) * side, 2 * r, w, turn + Math.PI / 2, colour, alpha, broken);
+  }
+}
+
+/**
  * A hazard by its shape, in two readings. The tell: its edge at full size and a fill that grows to meet it
  * as the tell runs. The strike: the whole shape, bright.
  */
@@ -525,6 +545,12 @@ function hazard(it: DrawItem, s: PartSink): void {
       markLine(s, 'edgeThin', it.x, it.y, r, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
+      if (it.size2 > 0) {
+        // A box: its rectangle, and in the tell a fill that grows from its back end to its far end.
+        squareLane(s, washed, it, 1, colour, whole);
+        if (tell && it.t > 0) squareLane(s, false, it, it.t, colour, ALPHA.tellGrow);
+        break;
+      }
       capsule(s, it.x, it.y, it.x2, it.y2, r, colour, whole, washed);
       if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
@@ -580,13 +606,17 @@ function warning(it: DrawItem, s: PartSink): void {
       const dx = it.x2 - it.x;
       const dy = it.y2 - it.y;
       const len = Math.hypot(dx, dy);
-      capsule(s, it.x, it.y, it.x2, it.y2, r, c, ALPHA.warningFill);
+      if (it.size2 > 0) {
+        // A box: its rectangle and its two edge lines, each as long as the box.
+        squareLane(s, false, it, 1, c, ALPHA.warningFill);
+        for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 + Math.sin(it.angle) * r * side, (it.y + it.y2) / 2 - Math.cos(it.angle) * r * side, 2 * it.size2, line, it.angle, c, ALPHA.warningEdge);
+      } else capsule(s, it.x, it.y, it.x2, it.y2, r, c, ALPHA.warningFill);
       if (len === 0) break;
       const ux = dx / len;
       const uy = dy / len;
       const turn = Math.atan2(dy, dx);
       // The two edge lines of the lane, and chevrons along its middle the way it runs.
-      for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 - uy * r * side, (it.y + it.y2) / 2 + ux * r * side, len, line, turn, c, ALPHA.warningEdge);
+      if (!(it.size2 > 0)) for (const side of [-1, 1]) s.add('box', (it.x + it.x2) / 2 - uy * r * side, (it.y + it.y2) / 2 + ux * r * side, len, line, turn, c, ALPHA.warningEdge);
       const step = r * RATIO.chevronStep;
       const count = Math.floor(len / step);
       const from = (len - count * step) / 2;
@@ -688,6 +718,11 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
       const dx = it.x2 - it.x;
       const dy = it.y2 - it.y;
       const len = Math.hypot(dx, dy);
+      if (it.size2 > 0) {
+        // A lane with square ends (a box's row): the edge of its rectangle.
+        rectEdge(s, (it.x + it.x2) / 2, (it.y + it.y2) / 2, it.size2, r, it.angle, w, colour, alpha, broken);
+        return true;
+      }
       if (len === 0) {
         arcLine(s, it.x, it.y, r, 0, Math.PI, w, colour, alpha, broken);
         return true;
@@ -720,14 +755,8 @@ function shapeEdge(it: DrawItem, s: PartSink, w: number, colour: number, alpha: 
       if (it.size2 > 0) arcLine(s, it.x, it.y, Math.min(it.size2 + w, r), 0, Math.PI, w, colour, alpha, broken);
       return true;
     case 'box': {
-      const half = Math.hypot(it.x2 - it.x, it.y2 - it.y);
-      const ux = Math.cos(it.angle);
-      const uy = Math.sin(it.angle);
       // Its two long sides and its two ends.
-      for (const side of [-1, 1]) {
-        sideLine(s, it.x - uy * (r - w / 2) * side, it.y + ux * (r - w / 2) * side, 2 * half, w, it.angle, colour, alpha, broken);
-        sideLine(s, it.x + ux * (half - w / 2) * side, it.y + uy * (half - w / 2) * side, 2 * r, w, it.angle + Math.PI / 2, colour, alpha, broken);
-      }
+      rectEdge(s, it.x, it.y, Math.hypot(it.x2 - it.x, it.y2 - it.y), r, it.angle, w, colour, alpha, broken);
       return true;
     }
     default:
