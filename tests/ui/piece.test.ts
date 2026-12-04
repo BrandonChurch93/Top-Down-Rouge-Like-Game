@@ -10,6 +10,7 @@ import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/windo
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 function made(file: LayoutFile, cut?: (part: string) => boolean): Item[] {
   const family = file.shape as Family, ref = referenceSize(family);
@@ -41,7 +42,7 @@ describe('the parts the composer tells the painter', () => {
     console.log(`pieces: ${parts} items name a part; ${bands} elements give their own band, ${floors} their own floor, each told`);
     expect(bands).toBeGreaterThan(0);
     expect(floors).toBeGreaterThan(0);
-  });
+  }, patience('pieceUnit'));
 
   it('an icon standing alone is one item of its own box that draws nothing; where the kit has it cut, no stand-in face is laid', () => {
     let icons = 0;
@@ -71,5 +72,5 @@ describe('the parts the composer tells the painter', () => {
     }
     console.log(`pieces: ${icons} icons standing alone are told to the painter by their own box`);
     expect(icons).toBeGreaterThan(0);
-  });
+  }, patience('pieceIconAlone'));
 });

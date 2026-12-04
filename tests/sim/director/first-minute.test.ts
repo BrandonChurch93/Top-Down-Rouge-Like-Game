@@ -42,20 +42,35 @@ describe('the first minute of every level', () => {
   });
 
   // The first minute of every level holds the module's own roles alone (MEASURED, Dec 3, 2026). The level of
-  // the ride that threw is played on until a body of a hand is on the field.
-  it('LA1.6 plays on until a body of a hand is on the field, with no throw', () => {
+  // the ride that threw is played on until a body of a hand is on the field, and then on for as long again,
+  // so that the body plays (it may leave the field in that time). One ride in three tests, each a part of
+  // it, so that each stays well under the runner's own limit on a loaded machine (the mapper's O696: as one
+  // test it took 3,769 ms alone and 5,230 ms beside a whole run); no limit is lifted.
+  describe('LA1.6 plays on until a body of a hand is on the field, and as long again, with no throw', () => {
     const id = 'LA1.6' as LevelId;
     const bed = makeBed({ start: { level: id } });
     const ofHand = (): boolean => mine(bed.state).some((e) => !OWN_ROLES.includes(e.role));
-    let came = false;
-    const run = (): void => {
-      let left = bed.sim.ctx.ticks(bed.sim.data.level(id).lengthS);
-      while (!ofHand() && bed.state.run.end === null && left-- > 0) bed.steps(1);
-      came = ofHand();
-      // And on for as long again, so that the body plays (it may leave the field in that time).
-      bed.steps(bed.state.clock.tick);
-    };
-    expect(run).not.toThrow();
-    expect(came).toBe(true);
+    /** The ticks of the ride's second part, set when its first part ends; its first half and the rest. */
+    let again = -1;
+
+    it('until a body of a hand is on the field', () => {
+      const run = (): void => {
+        let left = bed.sim.ctx.ticks(bed.sim.data.level(id).lengthS);
+        while (!ofHand() && bed.state.run.end === null && left-- > 0) bed.steps(1);
+      };
+      expect(run).not.toThrow();
+      expect(ofHand()).toBe(true);
+      again = bed.state.clock.tick;
+    });
+
+    it('on for half as long again', () => {
+      expect(again).toBeGreaterThan(0);
+      expect(() => bed.steps(Math.floor(again / 2))).not.toThrow();
+    });
+
+    it('and on for the rest of as long again', () => {
+      expect(again).toBeGreaterThan(0);
+      expect(() => bed.steps(again - Math.floor(again / 2))).not.toThrow();
+    });
   });
 });
