@@ -3,6 +3,27 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## PAINT AT A WALL, SUMMONS, STAND-INS: the lines the lead asked (Dec 4, 2026, 7:47 to 8:50 AM MT). No rev.
+
+Asked 7:47 AM MT (the scene's measure on LA7.7, the Moth's Swoop: the lane's round end lies over the ring's
+wall band) and 8:47 AM MT (the manager's BUILD-53, 8 (d): "clipping at walls is done AFTER growing
+(game-plan/BALANCE-feel.md l.189): paint stops at a ring's wall as at any wall"). Answered 8:50 AM MT:
+- I read l.189 the same. BUILT OTHERWISE, in main: every mark is painted whole at every wall, the grown shape
+  uncut (MEASURED by grep on fc47169f: paint.ts reads no wall and not the item's `cut`; O866, no order).
+- STATED why: the painter gets one item at a time and no item says where a wall is; `cut` rides only a
+  circle, a ring and a sector whose hazard carries the walls' clip, and its pieces are of the card's shape,
+  not of the grown one; a lane carries nothing.
+- Cost: of A and the scene one word on the item (what cuts its paint: the ring's circle, each wall's box that
+  reaches the grown mark); of the marks: a wall's box rides MARKS 21's cut (a hole with no line), the ring's
+  wall is a new cut in hole.ts (keep what lies inside a circle), red first, with a sheet; 3 to 4 working
+  hours (STATED, a guess). PICKS: MARKS 22 after t39, one contract round with the one-part door; no edge line
+  where the paint ends at a wall; `cut` then not read by the marks, O866 closes with it. WAITS on the lead.
+- Summons (BUILD-53, 10): no circle of the marks is drawn by the cast; one circle an item the scene lists.
+- Stand-ins left in land 1 on the marks' side: none (code, no picture, in main; every look of the scene's
+  table has a case, tests/world/marks/marks.test.ts). Short of the plan in land 1: the paint at a wall, above.
+- Noted: 12 takes is a tripwire, not a cap; the status line of Dec 3 is withdrawn (no sheet or mail of the
+  marks carried it). The lead's 7:23 AM MT mail: the wait on pictures is over; the marks plan no take (code).
+
 ## MARKS 21 TAKEN FOR T39; the walls' main merged (Dec 4, 2026, 5:54 to 7:21 AM MT)
 
 The lead, 5:54 AM MT: MARKS 21 012b4f47 is taken for t39 (it starts after the gates land, so the rider's
