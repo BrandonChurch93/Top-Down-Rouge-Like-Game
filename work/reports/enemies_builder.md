@@ -1,5 +1,130 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 10:20 PM MT. ENEMIES 27 (O827): the minute's plan on a tick, the clauses of ENEMIES-behaviours.md l.647, l.648, l.658, l.661, l.666 and l.668, each with its own test, red without it
+
+MANIFEST NOT MOVED. On ENEMIES 26 (566e8cc0). Code revs: 11d32af01837213b3b3c7a3593e586e90585ac67 (the live
+shares, the pause, the quiet seconds, the gold runner's event, the event-only lesson) and
+f3029682a6ee61ba8a750a5b761875398112cdcd (the placement with no legal spawn point), the merge b22391b6269fa8dba0238f146f9875d8da49bf7b of origin/main
+36e6bd111462ccba22b83b48fbf73dcf288da059 (the landed t36), and 3a2a585df6db8120cca436864158ac7ba61d517c (the
+wave's land factor by the contract's `waveDamageMult`); the commit over it holds this file only. Files of mine
+that changed: `src/sim/director/plan-of-level.ts`, `src/sim/director/index.ts`,
+`src/sim/enemies/index.ts` (rawOf; `waveLandFactor` is gone); tests
+`tests/sim/director/minute-live.test.ts` (new, 34 tests), `tests/sim/director/legal-place.test.ts` (new, 5
+tests), `tests/sim/enemies/wave-land.test.ts` (one test more). No box that hurts is laid (the lead's standing word): the boxes get a rev of their own
+after the lead's mail that the table reads right.
+
+### What it holds, a clause a line (each MEASURED red by a mutation of the line that holds it: 45 mutations, 45 red, 0 left green, on f3029682's tree, 9:45 to 9:54 PM MT; the scripts are not in the tree)
+
+1. l.647, "zero any slot a scripted event replaces and renormalize the remaining shares without sliding a
+   later slot into an earlier weight": `liveShares(plan, live)` (plan-of-level.ts) gives the shares of a tick; a
+   slot at nought sends nothing, each other keeps its own weight scaled so that they add to one.
+2. l.647, "If no slot remains, pause ordinary arrivals until a legal slot opens": with every share at nought
+   `runWaves` sends nothing.
+3. l.647, "Reset counts at a minute change or when the eligible mix changes": `mixOf(shares)` is the word of
+   which slots send; the counts start anew on the tick the word changes.
+4. l.647, "When a role's next placement has no legal spawn point, try the next owed legal slot and carry the
+   deficit; if none works, wait": `legalPlace` (index.ts): one place drawn a role; the slots that send are
+   tried by their owed counts (ties by slot order); the arrival is counted on the slot that took it; with
+   none placed it is kept for the next tick.
+5. l.658 (`afterLessonBeat`), "optional Skirmisher or Sapper after the lesson beat": that slot sends nothing
+   while a lesson's beat runs.
+6. l.661 (the row's gold event), "A Plunderer event, if it has a safe exit, replaces the last occupied
+   non-Swarmer slot": while a runner the gold event sent is on the field.
+7. l.661 and l.666 (a scripted event): the slot of the row's number sends nothing while an event is in play
+   (a warning that runs, or a body of the form `event`), as the sweep counts it.
+8. l.648, the event-only lesson: "reserve the same isolated `lesson_beat_s` and only familiar Swarmer
+   pressure": the first sweep of the level that first meets the flock and the first gold runner of the level
+   that first meets it begin a beat in which only the Swarmer's slot sends (`own.eventBeatUntil`);
+   "Subsequent encounters ... not a new level lesson": a later runner, and a runner on a later level, begin none.
+9. BALANCE.md l.328 and l.330, the gold runner's event (`sendGold`): the land's Plunderer comes alone at each
+   of `goldRunnerTimesS(level.lengthS)`, in order, under the events' gap (`ev_min_gap_s`) and never inside the
+   clear seconds before a fight (`ev_boss_clear_s`); one at a time; room is made for it at the cap; the event
+   `eventStarted` is said with the kind `goldRunner`.
+10. l.668 (`quietLastS`), "No new behaviour, surge or mark in last `final_wave_quiet_s` 3 s before the lord
+    cue": `quietAt(level, waveS)`; in those seconds of the wave clock every share is nought.
+
+### CHANGES OF THE GAME with this rev
+
+- The Plunderer comes again: since ENEMIES 26 it was in no slot and came on no level; it now comes by the gold
+  event's clock on the levels 6 to 10 of LA1, LA2, LA3 and LA7 (the four rosters that hold one; MEASURED by a
+  scratch read of the data: lands 4, 5, 6 and 8 hold no body of the behaviour Plunderer, so no gold event
+  runs there: BALANCE.md l.328 says "Plunderer or loot runner" and I found no loot runner in the data).
+- In the 18 s after the first sweep (LA1.5) and after the first runner of a level 6, the waves send Swarmers only.
+- On a lord level the waves send nothing in the last `final_wave_quiet_s` seconds before the lord's second.
+- An arrival whose place is blocked on its whole bearing goes to another slot or waits a tick (before: it was
+  given the last place and enemies.spawn pushed it clear).
+
+### MEASURED
+
+- MEASURED on 3a2a585df6db8120cca436864158ac7ba61d517c (it holds main 36e6bd11, the landed t36), niced,
+  alone, 9:55 to 10:17 PM MT: whole `npm test` exit 0: 777 files passed, 0 failed; 11,721 passed, 0 failed, 1
+  expected fail, 52 skipped, 9 todo; 1,297 s; `npm run build` exit 0. tsc exit 0 on the same sha.
+- MEASURED before it, on a scratch never pushed, 937b3ca4 (f3029682 merged with trial/t36 3e2a662d, then with
+  main 55509eee, then the move's commit), 9:23 to 9:45 PM MT: the same counts, build exit 0. `git diff` of
+  937b3ca4 and 3a2a585d names no path under src, tests, tools or pipeline.
+- MEASURED on f3029682 (the two code revs on ENEMIES 26 566e8cc0, no main merged), 9:01 to 9:22 PM MT: whole `npm test`
+  exit 0: 723 files passed, 0 failed; 11,011 passed, 1 expected fail, 47 skipped, 13 todo; build exit 0.
+- The two new files alone: minute-live.test.ts 34 of 34, legal-place.test.ts 5 of 5.
+- `npm run replay`: begun at 10:17 PM MT on 3a2a585d and not at its end when this was written: UNKNOWN. The
+  stored and the judged rides of the landed main were made without this rev, and this rev changes the game
+  (above); whether a stored ride of LA1.1 moves by it is NOT MEASURED.
+
+### PICKS (127 lines in 20 files of mine at 3a2a585d, 118 in 20 at ENEMIES 26; the new ones, each in a comment with its plan line)
+
+- plan-of-level.ts, liveShares: "after the lesson beat" (l.658) = no beat of a lesson runs, whichever
+  lesson's; "safe" (l.645 "no safe eligible body", l.661 "if it has a safe exit", l.667 "subject to the safe
+  gap") asks nothing more: the plan gives no test of it; "the last occupied non-Swarmer slot" = the last
+  slot of the minute with a body and a share whose role is not the Swarmer's.
+- plan-of-level.ts, quietAt: the quiet seconds end on the row's own end (the lord's second).
+- index.ts, runWaves: the flow of a pause is not owed afterwards.
+- index.ts, sendGold: the runner is a body of the form `regular` in no slot; a gold time that waits has no
+  end; the event's kind word is `goldRunner` (the contract names none).
+- index.ts, legalPlace: "legal" = no solid blocks the place spawnPlace drew.
+None of them is owed work of another row, by my reading; the "safe" one is the QUESTION below.
+
+### NOT DONE (nothing built for it)
+
+- l.645 "An optional slot with no safe eligible body stays empty", l.661 "if it has a safe exit", l.667
+  "subject to the safe gap": no test of safe (the PICK above).
+- l.649, the role caps ("at most two regular roles in an isolated lesson ... three roles in an ordinary
+  block, four only in late capstone blocks on levels 8 to 10"; "takes one role place while active" beyond the
+  rows' own events): the numbers are in no view of the data.
+- l.646 "Recolours wait until the plain variant's introductory beat ends": the data names no recolour.
+- l.668 "No new behaviour ... or mark" on the enemies' side: a body on the field may still begin a card in
+  the quiet seconds; only the arrivals stop.
+- The gold slot's replacement (clause 6) is not ridden to 480 s in the director's own run: the pure test and
+  the reader's test hold it. The Plunderer's escape gates (O35).
+- L2's two asks of 8:45 PM MT: the elite Lancer's return leg asks the grid (O875, ruled YES by the lead at
+  10:09 PM MT: for t38, after L2's rev 12 is on main); a rule's note carried through a withdrawal (O548): no
+  word yet, nothing built.
+- The boxes that hurt. The gate's rows (O30 O39 O559 O575 O590 O661; O34 O481 O651): a line an id in ENEMIES 28.
+- The older list, unchanged: `Enemy.post` by postOf; `Hand.settle?`; form 'child'; helperRemoved;
+  `eliteArrived.veteran`; root and push in the travel of Dive, Crow Sweep and Erupt; a ride with two lesson
+  beats; Briar Snags through `landRuleAttackNumber`; l.553 the leech; l.266 the Toad's ring clipped; l.242 the
+  safe gap; a ridge rising on a body; no rule takes `LandRule.spent` yet; the director's 'Stampede lane'
+  mark unmeasured through the scene; the stand-in lanes' corners short of the cards'.
+
+### The lead's asks
+
+- The 151st (8:41 PM MT): the highest count a lord's helpers can add by the data is 2 (`views.lordFights`,
+  `helpers.cap`: Castellan Vane LA1, The Horned Warden LA2, The Gloaming Queen LA7, each cap 2, a call of 2;
+  the five other lords hold none; MEASURED by a scratch read, removed). A boss's helpers by role:
+  `bossHelperCaps()` gives at most 6 (Warlord). STATED, not measured: they are asked in the duel, after
+  fieldCleared, so they stand beside no body of the waves.
+- The `waveDamageMult` move: in this rev, 3a2a585d: `rawOf` calls the contract's
+  `waveDamageMult(state, ctx)`; `waveLandFactor` and the module's read of the two rows are gone; the test
+  (wave-land.test.ts, "the ONE place") was MEASURED red on the tree before the move and green after.
+
+### QUESTIONS, each with my pick
+
+1. "safe" (l.645, l.661, l.667). MY PICK: an optional slot, the gold slot and the scripted slot ask the way
+   out's rule of the field (B's function, as a regular's start asks it) at the moment the slot would send;
+   until the plan or the manager names the test, nothing is asked (as built).
+2. l.649's caps: a view of the data for the three numbers and the levels (the data's agent). MY PICK: no
+   build until the view.
+3. Lands 4, 5, 6 and 8 hold no Plunderer: is their gold event a "loot runner" of another body? MY PICK: no
+   gold event there until the plan names the body.
+
 ## Dec 3, 2026, 6:31 PM MT. ENEMIES 26 HANDED IN on the lead's word of 6:29 PM MT (QUESTION 1: YES)
 
 MANIFEST NOT MOVED by me (DV28's merge brings its own). Laid on agent/enemies: 68c48c23, then the merge
