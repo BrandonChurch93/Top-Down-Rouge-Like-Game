@@ -1,7 +1,7 @@
 // The minute pattern by the plan's rows (ENEMIES-behaviours.md l.643 to l.668; BALANCE.md l.216 to l.222): the
 // slots of a row resolved by the rule of l.645, a clause a test, then the profile and its shares. Every role
 // is a word of the plan's rows or of the rosters; every number is read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, minuteRows, views } from '../../../src/data/index';
 import type { MinuteRole, MinuteRow } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
@@ -10,6 +10,13 @@ import {
   lessonRoles, minutePlan, minuteRule, profileShares, profilesByMinute, resolveRows, resolvedRows, rowsOfLevel, slotRoles, slotShares, taughtBodies,
 } from '../../../src/sim/director/index';
 import type { WaveBody } from '../../../src/sim/director/index';
+
+/**
+ * The time limit of one test of this file, in milliseconds: a limit of the test's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "none stands on vitest's own 5,000"). It rides no loop.
+ */
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const { data } = makeFixture();
 const S_PER_MIN = 60;
