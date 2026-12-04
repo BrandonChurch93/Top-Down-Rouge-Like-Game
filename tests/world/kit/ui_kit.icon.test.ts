@@ -21,6 +21,7 @@ type Record = {
   take: { file: string; sha256: string; model: string };
   master: { file: string; size: [number, number]; bytes: number; sha256: string; from_original_px: number; mixed_px: number; from_take_px: number };
   adaptive: { layer_px: number; foreground_share: number; foreground_px: number; background: string };
+  monochrome?: { ink_px: number; slit_px: number; generated: boolean };
   part: { name: string; file: string };
   exports: Export[];
 };
@@ -216,6 +217,50 @@ describe('the app\'s icon by LR159: the corner edit of UI9-4 and the exports of 
     expect(inks.size).toBe(1);
     expect(drawn).toBeGreaterThan(0);
     expect(drawn).toBeLessThan(box * box);
+  });
+
+  it('the monochrome layer is the helm with its plume and no blob: the eye slit is a hole in it, and it lies on the plume as on the steel (BUILD-41C 3)', () => {
+    // The manager's fault of Dec 4, 2026 (the lead's mail of 1:58 AM MT): the layer "reads as a blob and no
+    // helmet", against "a single-colour helmet silhouette monochrome layer". What a blob lacks is measured
+    // on the layer itself and against the master it was cut from; the numbers are this test's own.
+    const SLIT_PX = 400; // the least the eye slit holds of the layer's pixels
+    const SLIT_LONG = 2; // the slit is at least this many times as wide as it is tall
+    const PLUME = 3; // a pixel of the master is the plume's crimson where its red is this many times its green and its blue
+    const PLUME_SHARE = 0.25; // the least share of the ink that lies on the plume
+    expect(there, `${SRC}/${RECORD}`).toBe(true);
+    const layer = record.adaptive.layer_px;
+    const box = Math.round(layer * record.adaptive.foreground_share);
+    const lead = (layer - box) / 2;
+    const mono = picture(byFile('adaptive-monochrome-432.png').file);
+    const master = picture(record.master.file);
+    const ink = (x: number, y: number) => mono.data[(y * layer + x) * 4 + 3]! > 0;
+    // every pixel with no ink that the layer's border reaches is outside; what is left with no ink is a hole
+    const outside = new Uint8Array(layer * layer);
+    const walk: number[] = [];
+    const reach = (x: number, y: number) => { if (x >= 0 && y >= 0 && x < layer && y < layer && !ink(x, y) && outside[y * layer + x] === 0) { outside[y * layer + x] = 1; walk.push(x, y); } };
+    for (let i = 0; i < layer; i++) { reach(i, 0); reach(i, layer - 1); reach(0, i); reach(layer - 1, i); }
+    while (walk.length > 0) { const y = walk.pop()!; const x = walk.pop()!; reach(x + 1, y); reach(x - 1, y); reach(x, y + 1); reach(x, y - 1); }
+    let hole = 0; let drawn = 0; let plume = 0;
+    let [left, top, right, bottom] = [layer, layer, -1, -1];
+    for (let y = 0; y < layer; y++) {
+      for (let x = 0; x < layer; x++) {
+        if (ink(x, y)) {
+          drawn += 1;
+          const at = (Math.floor(((y - lead + 0.5) / box) * SIDE) * SIDE + Math.floor(((x - lead + 0.5) / box) * SIDE)) * 4;
+          const [r, g, b] = [master.data[at]!, master.data[at + 1]!, master.data[at + 2]!];
+          if (r > PLUME * g && r > PLUME * b) plume += 1;
+        } else if (outside[y * layer + x] === 0) {
+          hole += 1;
+          [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+        }
+      }
+    }
+    expect(hole, 'the eye slit, a hole in the ink').toBeGreaterThanOrEqual(SLIT_PX);
+    expect(right - left + 1, 'the slit is long').toBeGreaterThanOrEqual(SLIT_LONG * (bottom - top + 1));
+    expect(plume / drawn, 'the share of the ink on the plume').toBeGreaterThanOrEqual(PLUME_SHARE);
+    expect(plume / drawn, 'and the helm is there too').toBeLessThanOrEqual(1 - PLUME_SHARE);
+    // the record says what the layer holds, and that nothing of it was generated
+    expect(record.monochrome).toEqual({ ...record.monochrome, ink_px: drawn, slit_px: hole, generated: false });
   });
 
   it('favicon.ico holds the 16, 32 and 48 px pictures', () => {
