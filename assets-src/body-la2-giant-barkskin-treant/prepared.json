@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look, move; no key is cut and no part.json stands",
  "id": "enemy_la2_giant_barkskin_treant",
  "name": "Giant Barkskin Treant",
  "land": 2,
@@ -49,6 +49,28 @@
   }
  },
  "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-barkskin-treant-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "82204517f880d1c995e2764b00e984c7077565231f9e15a1585025952dd33b70",
+  "box": [
+   8,
+   16,
+   1254,
+   1183
+  ],
+  "w": 1294,
+  "h": 1215,
+  "bytes": 2238843,
+  "sha256": "40b37c79a094f90f29a7ed9400a1e7dce783952b99387ae7a548c302877b1f6a",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 24,
+   "top": 0,
+   "bottom": 0
+  }
+ },
  "gait": {
   "card": "Slow",
   "rest": "Slow",
@@ -162,7 +184,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the shuffle, the card's gait",
@@ -190,7 +212,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the entry",
@@ -217,7 +239,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the rest between attacks",
@@ -248,7 +270,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the opening pose, winded",
@@ -275,7 +297,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the flinch",
@@ -303,7 +325,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Shield Shove",
@@ -329,7 +351,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the strike of the inherited Giant Shield Shove",
@@ -366,7 +388,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of the inherited Giant Shield Shove",
@@ -393,7 +415,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Bulwark Slam",
@@ -418,7 +440,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the release of Bulwark Slam",
@@ -445,7 +467,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of Bulwark Slam, open from the back",
@@ -472,7 +494,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-barkskin-treant-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the death",
@@ -513,6 +535,29 @@
    "sha256": "82204517f880d1c995e2764b00e984c7077565231f9e15a1585025952dd33b70",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the shield on its arm, no weapon, no red. MEASURED: 9 solid pixels on the right canvas edge, the shield's outer plank cut by a hair; no key is cut from a look."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:32 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-barkskin-treant-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1730377,
+   "sha256": "bd86cb05f9969635f9a47fe2de06a966fb5d79b12b2c4c6896a9f6b65597fc09",
+   "kept": true,
+   "why": "KEPT: five figures apart, the look's own pose first, then the shuffle's four keys; the shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on an edge, 14 px of clear canvas right of the last figure, 13 px left of the first). The steps are small by paint, as the card's Slow shuffle. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

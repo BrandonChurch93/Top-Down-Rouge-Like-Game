@@ -7,5 +7,14 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no weapon, the eye sockets alone glow, no red. MEASURED: no solid pixel on a canvas edge; its highest twig ends one row under the top."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:32 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: five figures apart, the look's own pose first, then the walk's four keys (contact, passing, contact, passing) at one scale, the crown at one height; reads as the look's body in every key. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

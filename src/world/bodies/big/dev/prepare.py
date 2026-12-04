@@ -146,6 +146,35 @@ def look_prompt(body):
 FIRST = "1. The exact pose of image 1, copied unchanged (the reference pose)."
 
 
+def cut_look(folder, parent):
+    """The kept look, cut by its alpha and laid on white: the picture every sheet of keys is passed. None while the
+    folder's book holds no kept take of the look."""
+    book = os.path.join(folder, 'takes.json')
+    if not os.path.exists(book):
+        return None
+    kept = [m for m in json.load(open(book, encoding='utf8')) if m.get('piece') == 'look' and m.get('kept')]
+    if not kept:
+        return None
+    if len(kept) > 1:
+        raise SystemExit('takes.json: more than one kept take of the look')
+    src = f"original/{kept[0]['file']}.png"
+    data = open(os.path.join(folder, src), 'rb').read()
+    px = np.array(Image.open(io.BytesIO(data)).convert('RGBA'))
+    rows, cols = np.where(px[..., 3] > ALPHA_MIN)
+    x0, y0, x1, y1 = int(cols.min()), int(rows.min()), int(cols.max()) + 1, int(rows.max()) + 1
+    cut = Image.fromarray(px[y0:y1, x0:x1].copy(), 'RGBA')
+    crop = Image.new('RGB', (cut.width + 2 * MARGIN, cut.height + 2 * MARGIN), (255, 255, 255))
+    crop.paste(cut, (MARGIN, MARGIN), cut)
+    rel = f"passed-in/look-giant-{parent['slug']}-crop.png"
+    crop.save(os.path.join(folder, rel), optimize=False, compress_level=9)
+    out = open(os.path.join(folder, rel), 'rb').read()
+    # the paint on each edge of the tool's canvas: a look whose edge cuts the figure is said, and no key is cut from it
+    solid = px[..., 3] > ALPHA_MIN
+    edges = {'left': int(solid[:, 0].sum()), 'right': int(solid[:, -1].sum()), 'top': int(solid[0].sum()), 'bottom': int(solid[-1].sum())}
+    return {'file': rel, 'of': src, 'ofSha256': sha256(data), 'box': [x0, y0, x1, y1], 'w': crop.width, 'h': crop.height,
+            'bytes': len(out), 'sha256': sha256(out), 'margin': MARGIN, 'paintOnEdge': edges}
+
+
 def sheet_prompt(body, piece):
     lines = [FIRST]
     n = 1
@@ -175,6 +204,7 @@ def prepare(body, folder):
             'passedIn': [parent['crop']['file'], parent['sheet'], EN3_GIANT],
             'what': f"the {body['name']}'s own painting, alone: the reference pose of every sheet after it"}
     drawn = bool(body.get('drawn'))
+    kept_look = None if drawn else cut_look(folder, body['parent'])
     if not drawn:
         prompts['t1_look'] = look_prompt(body)
         takes.append(look)
@@ -197,7 +227,7 @@ def prepare(body, folder):
             prompts[later] = text + '\n\n' + words
             again.append({'file': later, 'piece': piece['piece'], 'take': number, 'adds': words})
         takes.append({'file': file, 'piece': piece['piece'], 'figures': n, 'keys': keys, 'aspect_ratio': '16:9',
-                      'passedIn': [parent['crop']['file'] if drawn else '<the crop of the kept look>', parent['sheet']],
+                      'passedIn': [parent['crop']['file'] if drawn else kept_look['file'] if kept_look else '<the crop of the kept look>', parent['sheet']],
                       'what': piece['what'],
                       'card': [quoted(*c) if len(c) == 3 else quoted(card['file'], *c) for c in piece['card']],
                       **({'calKey': piece['calKey']} if piece.get('calKey') else {}),
@@ -228,6 +258,8 @@ def prepare(body, folder):
         # true where the land's approved sheet draws the giant itself: the look is that painting and no take is made of it
         'drawn': drawn,
         **({'drawnBy': quoted(card['file'], body['drawn']['line'], body['drawn']['quote'])} if drawn else {}),
+        # the kept look cut and laid on white, the picture every sheet of keys is passed
+        **({'look': kept_look} if kept_look else {}),
         'gait': {'card': body['gait']['card'], 'rest': body['gait']['rest'],
                  'from': quoted(card['file'], body['gait']['line'], body['gait']['quote']),
                  'rule': 'the card\'s gait where a card names one; in a rest a giant stands or walks at Walk and never faster '
@@ -400,7 +432,7 @@ def recipe(body, plan, prompts, folder):
         a(f"- Every sheet is passed, in this order: (1) `{folder}/{p['crop']['file']}`, the approved painting cut off its sheet and laid on white; (2) the approved sheet `{p['sheet']}`, whole. No rejected direction is passed, and no working picture.\n")
     else:
         a(f"- The look is passed, in this order: (1) `{folder}/{p['crop']['file']}`; (2) the approved sheet `{p['sheet']}`, whole; (3) `{EN3_GIANT}`, the approved giant of EN3 cut off its sheet, as the one approved picture of a giant of a regular.")
-        a(f"- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, as `passed-in/` of this folder will hold it; (2) the approved sheet. No rejected direction is passed, and no other working picture.\n")
+        a(f"- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, " + (f"`{folder}/{plan['look']['file']}` ({plan['look']['w']}x{plan['look']['h']}, sha256 `{plan['look']['sha256']}`, cut of `{plan['look']['of']}`; paint on the tool's canvas edges, in px: " + ', '.join(f'{k} {v}' for k, v in plan['look']['paintOnEdge'].items()) + ')' if plan.get('look') else "as `passed-in/` of this folder will hold it") + f"; (2) the approved sheet. No rejected direction is passed, and no other working picture.\n")
     a("## PICKS\n")
     a("- PICK (`kit/03-METHOD.md`, Bodies: keys by image generation with the body's approved picture passed in, one facing, each key alone on a ground the pack can cut by alpha): one sheet a clip, with the look asked first on every sheet as a figure of known size, so that a script brings every sheet to one scale (the way of the Keep's three big bodies).")
     if plan['drawn']:

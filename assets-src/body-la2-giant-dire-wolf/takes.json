@@ -7,5 +7,14 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with finer fur; it differs least from its regular of the three, the build no heavier. MEASURED: the tool gave 1536x1024 where 1:1 was asked; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:32 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: four figures apart, the look's own pose first, then the run's three keys (gathered, stretched, landing) at one scale, the head held low. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

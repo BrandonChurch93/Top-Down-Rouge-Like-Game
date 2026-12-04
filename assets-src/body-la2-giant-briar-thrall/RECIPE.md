@@ -2,7 +2,7 @@
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: IN TAKES. 1 of the 13 planned takes made (look); 1 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+**STATE: IN TAKES. 2 of the 13 planned takes made (look, move); 2 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 ## What is here
 
@@ -18,6 +18,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 | File | Piece, take | When | Model | Asked, got | Bytes | sha256 | Passed in | Kept | Why |
 |---|---|---|---|---|---|---|---|---|---|
 | `original/t1_look.png` | look, take 1 | Dec 4, 2026, 7:25 AM MT | `gpt_image_2_6_flare` | 1:1, 1254x1254 | 1,709,318 | `f9910f8303a4b2c6df92a58425a6266b201b5df4ccc004f6fcfc917f302c0df8` | `passed-in/EN12-1-briar-thrall-crop.png`; `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png`; `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`; the prompt `t1_look` of `original/prompts.json`, whole below | KEPT, a working picture | KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no weapon, the eye sockets alone glow, no red. MEASURED: no solid pixel on a canvas edge; its highest twig ends one row under the top. |
+| `original/t1_move.png` | move, take 1 | Dec 4, 2026, 8:32 AM MT | `gpt_image_2_6_flare` | 16:9, 2172x724 | 1,899,977 | `d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7` | `passed-in/look-giant-briar-thrall-crop.png`; `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png`; the prompt `t1_move` of `original/prompts.json`, whole below | KEPT, a working picture | KEPT: five figures apart, the look's own pose first, then the walk's four keys (contact, passing, contact, passing) at one scale, the crown at one height; reads as the look's body in every key. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge. |
 
 ## The card
 
@@ -35,7 +36,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 - The idea, on the Keep's body: `game-plan/ENEMIES-bosses.md` l.618, "leans on its cleaver, snout down, sides heaving, shield dragging".
 - On this body, by its card: `game-plan/boss-cards/LA2-blackwood-weald.md` l.188, "Opening, both wrists hang below belt, sockets down; ribs pull inward and leaf apron stirs". Keys: opening-1, opening-2.
 
-## The takes, in their order (1 made)
+## The takes, in their order (2 made)
 
 | Take | Piece | Figures | Keys asked | The card |
 |---|---|---|---|---|
@@ -62,7 +63,7 @@ Counts the card gives by a number, and the keys that answer them: hook-tell 4 (l
 - Tool: `generate_image` of the workspace, `background: "transparent"`; `aspect_ratio: "1:1"` on the look, `"16:9"` on the sheets.
 - Model: `model: "gpt_image_2_6_flare"` named in every call (the model of all the takes of the Keep's giant). Never the tool's default choice, never `seedream_5`.
 - The look is passed, in this order: (1) `body-la2-giant-briar-thrall/passed-in/EN12-1-briar-thrall-crop.png`; (2) the approved sheet `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png`, whole; (3) `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`, the approved giant of EN3 cut off its sheet, as the one approved picture of a giant of a regular.
-- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, as `passed-in/` of this folder will hold it; (2) the approved sheet. No rejected direction is passed, and no other working picture.
+- The look goes to Brandon before a sheet is asked for (a picture he must see). Each sheet is then passed (1) the kept look cut by its alpha and laid on white, `body-la2-giant-briar-thrall/passed-in/look-giant-briar-thrall-crop.png` (1236x1199, sha256 `cd1092321d306c21f15b4177e65eabe7d0504978c13550af0b6b0ad56a9e92ad`, cut of `original/t1_look.png`; paint on the tool's canvas edges, in px: left 0, right 0, top 1, bottom 0); (2) the approved sheet. No rejected direction is passed, and no other working picture.
 
 ## PICKS
 
@@ -82,7 +83,7 @@ Counts the card gives by a number, and the keys that answer them: hook-tell 4 (l
 
 ## NOT DONE
 
-- The 12 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
+- The 11 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
 - The layers the card names as painted apart (above).
 
 ## The prompts, whole

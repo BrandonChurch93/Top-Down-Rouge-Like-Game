@@ -29,7 +29,14 @@ def main():
     cols = max(len(k) for k in sets.values()) + 1
     sheet = Image.new('RGB', (cols * cw, len(sets) * ch), GROUND)
     draw = ImageDraw.Draw(sheet)
-    ref = Image.open(os.path.join(folder, plan['parent']['cut']['file'])).convert('RGBA')
+    if plan['drawn']:
+        ref = Image.open(os.path.join(folder, plan['parent']['cut']['file'])).convert('RGBA')
+    else:
+        # the kept look, cut by its alpha off the tool's canvas and brought to the size the keys were scaled to
+        box, r = plan['look']['box'], json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference']
+        ref = Image.open(os.path.join(folder, plan['look']['of'])).convert('RGBA').crop(tuple(box))
+        f = r['px'] / (ref.width if r['measure'] == 'width' else ref.height)
+        ref = ref.resize((max(1, round(ref.width * f)), max(1, round(ref.height * f))), Image.LANCZOS)
     for r, (clip, keys) in enumerate(sets.items()):
         cells = [None] + keys
         for c, key in enumerate(cells):

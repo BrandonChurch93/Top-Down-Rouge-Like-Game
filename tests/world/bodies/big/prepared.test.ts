@@ -44,6 +44,8 @@ interface Again { file: string; piece: string; take: number; adds: string }
 interface Built { keys: number; keyNames: string[]; sheets: string[]; clips: Record<string, number>; reference: { file: string; measure: string; px: number }; anchor: string }
 interface Plan {
   made?: Made[]; drawn?: boolean; drawnBy?: Quote; again?: Again[]; built?: Built;
+  /** The kept look cut by its alpha and laid on white: what every sheet of keys is passed. */
+  look?: { file: string; of: string; ofSha256: string; box: [number, number, number, number]; w: number; h: number; bytes: number; sha256: string; margin: number; paintOnEdge: Record<string, number> };
   state: string; id: string; name: string; land: number; landName: string; giantOf: string;
   card: { file: string; from: number; to: number; head: Quote };
   parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut };
@@ -159,7 +161,7 @@ describe('the giants prepared up to the take', () => {
       // a built folder holds, besides, each key with its outline pair and its flash shape, and nothing else
       const built = plan.built;
       const cutKeys = built ? built.keyNames.flatMap((k) => [`keys/${k}.png`, `edge/${k}.png`, `flash/${k}.png`]) : [];
-      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...made.map((m) => `original/${m.file}.png`), ...cutKeys].sort());
+      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...(plan.look ? [plan.look.file] : []), ...made.map((m) => `original/${m.file}.png`), ...cutKeys].sort());
       expect(readdirSync(join(SRC, folder, 'original')).sort(), folder).toEqual(['prompts.json', ...made.map((m) => `${m.file}.png`)].sort());
       expect(existsSync(join(SRC, folder, 'takes.json')), `${folder}/takes.json`).toBe(made.length > 0);
       for (const none of ['keys', 'edge', 'flash', 'part.json']) expect(existsSync(join(SRC, folder, none)), `${folder}/${none}`).toBe(built !== undefined);
@@ -215,7 +217,20 @@ describe('the giants prepared up to the take', () => {
         expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.sheet]);
         expect(existsSync(join(ROOT, look.passedIn[2]!)), look.passedIn[2]).toBe(true);
         expect(prompts[look.file]).toContain('Draw one single figure');
-        for (const t of sheets) expect(t.passedIn[0], `${folder} ${t.file}`).toBe('<the crop of the kept look>');
+        // every sheet is passed the kept look, cut by its alpha and laid on white, once a look is kept; until then its place is named
+        const keptLook = (plan.made ?? []).find((m) => m.piece === 'look' && m.kept);
+        expect(plan.look !== undefined, `${folder}: the kept look's crop`).toBe(keptLook !== undefined);
+        for (const t of sheets) expect(t.passedIn[0], `${folder} ${t.file}`).toBe(plan.look ? plan.look.file : '<the crop of the kept look>');
+        if (plan.look && keptLook) {
+          const data = readFileSync(join(SRC, folder, plan.look.file));
+          expect(plan.look.of).toBe(`original/${keptLook.file}.png`);
+          expect(plan.look.ofSha256).toBe(keptLook.sha256);
+          expect(data.length, `${folder}/${plan.look.file}`).toBe(plan.look.bytes);
+          expect(createHash('sha256').update(data).digest('hex'), `${folder}/${plan.look.file}`).toBe(plan.look.sha256);
+          expect(pngSize(data), `${folder}/${plan.look.file}`).toEqual([plan.look.w, plan.look.h]);
+          // the crop is the box of the look's paint on the tool's canvas with its margin all round
+          expect([plan.look.w, plan.look.h]).toEqual([plan.look.box[2] - plan.look.box[0] + 2 * plan.look.margin, plan.look.box[3] - plan.look.box[1] + 2 * plan.look.margin]);
+        }
       }
       const all: string[] = [];
       for (const t of plan.takes) {

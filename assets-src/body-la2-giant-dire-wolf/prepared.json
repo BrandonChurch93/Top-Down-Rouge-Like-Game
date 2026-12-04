@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look, move; no key is cut and no part.json stands",
  "id": "enemy_la2_giant_dire_wolf",
  "name": "Giant Dire Wolf",
  "land": 2,
@@ -49,6 +49,28 @@
   }
  },
  "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-dire-wolf-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "ee2bba72f23f07673bd2628661618f3ba139decc7a1258478f1ced28f38d5d1e",
+  "box": [
+   40,
+   84,
+   1495,
+   928
+  ],
+  "w": 1503,
+  "h": 892,
+  "bytes": 1348586,
+  "sha256": "12bd5a6d62f41e044e7b724580878855026036849e7c4a3ea02b3a8530018acc",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
  "gait": {
   "card": "Run",
   "rest": "Walk",
@@ -174,7 +196,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the run, the card's gait",
@@ -202,7 +224,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the walk it rests at",
@@ -230,7 +252,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the entry",
@@ -257,7 +279,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the rest between attacks",
@@ -283,7 +305,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the opening pose, winded",
@@ -310,7 +332,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the flinch",
@@ -336,7 +358,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Cut-in, its first two keys",
@@ -361,7 +383,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of the inherited Giant Cut-in, its last two keys",
@@ -387,7 +409,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the strike of the inherited Giant Cut-in",
@@ -424,7 +446,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of the inherited Giant Cut-in",
@@ -449,7 +471,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Pounce Chain, its first two keys",
@@ -474,7 +496,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the wind-up of Pounce Chain, its last two keys",
@@ -500,7 +522,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the three impacts of Pounce Chain",
@@ -525,7 +547,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the travel of a lunge of Pounce Chain and the crouch between two",
@@ -552,7 +574,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the recovery of Pounce Chain",
@@ -579,7 +601,7 @@
    ],
    "aspect_ratio": "16:9",
    "passedIn": [
-    "<the crop of the kept look>",
+    "passed-in/look-giant-dire-wolf-crop.png",
     "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
    ],
    "what": "the death",
@@ -620,6 +642,29 @@
    "sha256": "ee2bba72f23f07673bd2628661618f3ba139decc7a1258478f1ced28f38d5d1e",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with finer fur; it differs least from its regular of the three, the build no heavier. MEASURED: the tool gave 1536x1024 where 1:1 was asked; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 8:32 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-dire-wolf-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1045717,
+   "sha256": "625e26025e76f917a64f7c1e2bf3201c73d3ea1b4cff1611ee5e71e2edd688fa",
+   "kept": true,
+   "why": "KEPT: four figures apart, the look's own pose first, then the run's three keys (gathered, stretched, landing) at one scale, the head held low. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

@@ -7,5 +7,14 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the shield on its arm, no weapon, no red. MEASURED: 9 solid pixels on the right canvas edge, the shield's outer plank cut by a hair; no key is cut from a look."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 8:32 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT: five figures apart, the look's own pose first, then the shuffle's four keys; the shield stands whole inside the canvas in every figure (MEASURED: no solid pixel on an edge, 14 px of clear canvas right of the last figure, 13 px left of the first). The steps are small by paint, as the card's Slow shuffle. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
  }
 ]
