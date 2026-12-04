@@ -7,6 +7,7 @@
 // right` of boss_warning (a dark backing with the guide arrow): no new form. Pure: no Pixi, no page.
 import { cos, sin } from '../core/math';
 import { proseNumber } from '../data/index';
+import { drawnHeightL } from '../scenes/level/bodies';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
 import { bossStands } from './bind';
@@ -101,8 +102,25 @@ function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, v
 }
 
 /**
- * The marker of the boss that stands, as an element to lay over the HUD, or null when its centre is inside the
- * HUD-safe rectangle (or no boss stands). `barShare` is the top row with the boss's bar as a share of the
+ * The picture box of a body on the ground, in L: as high over its feet as its class is drawn and as wide, the
+ * feet (its ground point) in the middle of its foot. The box is the scene's (src/scenes/level/bodies.ts
+ * `drawnHeightL`, by the body's radius; the scene's builder, Dec 4, 2026, 2:58 PM MT: "the width as wide as
+ * high is a PICK of mine", marked in src/scenes/level/model.ts bodyBox; the plan's rows give a length and no width).
+ */
+export function pictureBox(body: { pos: { x: number; y: number }; radius: number }): SafeRect {
+  const HALF = 2; // the middle of the foot: half the box's width
+  const h = drawnHeightL(body.radius);
+  return { left: body.pos.x - h / HALF, right: body.pos.x + h / HALF, top: body.pos.y - h, bottom: body.pos.y };
+}
+/** True where two rectangles share ground (a shared border is none). */
+const overlap = (a: SafeRect, b: SafeRect): boolean => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+/**
+ * The marker of the boss that stands, as an element to lay over the HUD, or null while any part of his picture
+ * lies inside the HUD-safe rectangle (or no boss stands). R118, the lead's ruling of Dec 4, 2026, 2:47 PM MT, a
+ * marked reading of game-plan/BALANCE-feel.md l.405 (its "centre" read as the body): "the marker is laid only
+ * while NO part of the body's picture box lies inside that same HUD-safe rectangle; where it is pinned stays as
+ * today" (by the body's ground point). `barShare` is the top row with the boss's bar as a share of the
  * window's height (src/ui/hud-top.ts): while a bar shows, the marker at the top border stands below the bar
  * (the lead's ruling of Dec 2, 8:57 PM MT: "the app's own knowledge; the rules read only the row").
  */
@@ -111,7 +129,9 @@ export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout,
   const body = enemyById(state, state.boss.enemyId);
   if (body === undefined || body.gone) return null;
   const view = state.view;
-  const pin = pinOnBorder(bossSafe(view, barShare), body.pos);
+  const safe = bossSafe(view, barShare);
+  if (overlap(pictureBox(body), safe)) return null;
+  const pin = pinOnBorder(safe, body.pos);
   if (pin === null) return null;
   return place(form, `${FORM}, ${pin.side}`, pin, pin.side, view, lay, () => true);
 }
