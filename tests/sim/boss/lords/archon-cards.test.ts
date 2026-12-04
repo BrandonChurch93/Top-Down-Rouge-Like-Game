@@ -511,12 +511,13 @@ describe('R4 Marble Sentence', () => {
   const [strikeS, firstOn, firstOff, lowers, secondOn, secondOff] = take(R4, 'Strike', '^NUM s, Heavy once\\. At NUM s one wing stamps and the first opposite pair rises instantly, live through NUM s\\. At NUM s it lowers .* At NUM s the other wing stamps, lifting the other pair through NUM s\\.');
   const [recoveryS] = take(R4, 'Recovery', '^NUM s\\.');
   const slabs = COUNTS.indexOf(slabsWord!.toLowerCase());
-  /** The middles of the standing slabs: each the circle that stands inside its square (PICK, H1). */
+  /** The middles of the standing slabs: each a square of the card's side, the contract's box (types.ts, BoxShape: its middle, its half length, its half width). */
   function middles(f: LordFixture): Vec[] {
     return marksOf(f, 'Marble Sentence').map((h) => {
-      const s = h.shape as Shape & { kind: 'circle' };
-      expect(s.kind).toBe('circle');
-      expect(s.r).toBeCloseTo(side! / 2);
+      const s = h.shape as BoxShape;
+      expect(s.kind).toBe('box');
+      expect(Math.hypot(s.hx, s.hy)).toBeCloseTo(side! / 2);
+      expect(s.w).toBeCloseTo(side! / 2);
       return { x: s.x, y: s.y };
     });
   }
@@ -648,7 +649,7 @@ describe('R4 Marble Sentence', () => {
       expect(mids).toHaveLength(slabs);
       const board = middleOf(mids);
       expect(turnBetween(bearingOf(ring, board), way)).toBeLessThan(BESIDE);
-      // The squares' own corners, of which the rounded slab falls short: the outer four and the rest.
+      // The squares' own corners: the board's outer four, the farthest from its middle.
       const turnOf = bearingOf(board, mids[0]!);
       const reach = Array.from({ length: slabs }, (_, i) => away(at(board, turnOf + i * QUARTER, side! * Math.SQRT2), ring));
       expect(Math.max(...reach)).toBeLessThanOrEqual(ring.r + NEAR);
@@ -686,9 +687,10 @@ describe('R4 Marble Sentence', () => {
         expect(mids).toHaveLength(slabs);
         const aligned = boardOf(p, 0);
         const turned = boardOf(p, QUARTER / 2);
-        const room = (b: { slabs: Vec[] }): boolean => wayOut(c, b.slabs.map((q): Shape => ({ kind: 'circle', x: q.x, y: q.y, r: side! / 2 })), ticks / f.data.stepHz);
-        const alignedRoom = room(aligned);
-        const turnedRoom = !alignedRoom && room(turned);
+        // The test's own squares: a slab's middle, half a side along the layout's first line, half a side across.
+        const room = (b: { slabs: Vec[] }, turn: number): boolean => wayOut(c, b.slabs.map((q): BoxShape => ({ kind: 'box', x: q.x, y: q.y, hx: Math.cos(gate(f) + turn) * side! / 2, hy: Math.sin(gate(f) + turn) * side! / 2, w: side! / 2 })), ticks / f.data.stepHz);
+        const alignedRoom = room(aligned, 0);
+        const turnedRoom = !alignedRoom && room(turned, QUARTER / 2);
         // With no room in either the gate-aligned one is laid, and the frame's own order follows (l.30).
         const board = turnedRoom ? turned : aligned;
         for (const q of board.slabs) expect(mids.some((m) => away(m, q) < NEAR)).toBe(true);
