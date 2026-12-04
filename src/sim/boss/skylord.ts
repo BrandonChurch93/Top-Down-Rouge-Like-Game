@@ -30,14 +30,14 @@
 //   strike; the hazard's shape is what hurts on the tick (`laneMark`).
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard } from '../contract/index';
+import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { seamsOf } from './role';
+import { addPart, fadePart, seamsOf } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -175,7 +175,7 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
     },
     call: {
       name: kitCard('S3').name,
-      // Card S3, Strike (l.456): "inside it the knight takes a Graze and is not moved".
+      // Card S3, Strike (l.455): "inside it the knight takes a Graze and is not moved".
       class: 'Graze',
       tellS: data.number('skylord.call.tell_s'),
       strikeS: kitCardDurationS('S3', 'Strike'),
@@ -183,7 +183,7 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       radiusL: kitCardNumber('S3', 'Strike', 'to_L'),
       // The shared rule of l.157: "Travelling bands are 0.6 L thick unless the card says otherwise".
       bandL: proseNumber('travelling_band_thick_L'),
-      // "Up to three Fliers enter at the edges" (l.456).
+      // "Up to three Fliers enter at the edges" (l.455).
       fliers: kitNumber('S3', 'Strike', 'count'),
     },
     cross: {
@@ -208,7 +208,13 @@ export type Lane = { x0: number; y0: number; x1: number; y1: number; length: num
  * to the middle of one of its round ends. A round block says neither. `solid` is the field's id of the
  * barrier that makes it a solid (field.raise of CONTRACT 3); absent where the field has no such call.
  */
-export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number };
+export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number; part?: number };
+
+/**
+ * The word of a fallen block's body, as a part of the Skylord (role.ts, partName): the target a signature
+ * asks for a block a weapon may hit (SkylordSeams.landed, `target`; LA6-ashen-citadel.md l.107).
+ */
+export const BLOCK_PART = 'block';
 
 /**
  * A block stands as a solid of the field to its `until` (l.444 "a solid obstacle ... solid to the knight and
@@ -225,11 +231,15 @@ function raiseBlock(state: State, ctx: Ctx, body: Enemy, block: Block, until: Ti
   else block.solid = id;
 }
 
-/** The blocks of the bag that stay; the solid of each that goes is taken off the field. */
+/** The blocks of the bag that stay; the solid of each that goes is taken off the field, and its target with it. */
 function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[] }, stays: (block: Block) => boolean): void {
   if (own.blocks.every(stays)) return;
   for (const block of own.blocks) {
-    if (!stays(block) && block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+    if (stays(block)) continue;
+    if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+    // Its target goes with it, with no kill and no reward.
+    const part = block.part === undefined ? undefined : enemyById(state, block.part);
+    if (part) fadePart(state, ctx, part);
   }
   own.blocks = own.blocks.filter(stays);
 }
@@ -303,8 +313,12 @@ export interface SkylordSeams extends BeatSeams {
   /**
    * A Block Drop's block has landed. `lifeS` is its life in place of the kit's (nothing: no block lies);
    * `lines` are marks the role lays as its own ground, a tell and then live, if there is a way out of them.
+   * `target` has the role lay a body a weapon reaches on the block's middle, a circle of that radius, a
+   * part of the Skylord named BLOCK_PART: a hit on it is asked of `struck` with this block; it goes with
+   * the block (when it crumbles, breaks or is taken) and with the Skylord, with no kill and no reward
+   * (LA6-ashen-citadel.md l.107 "The cracked slab breaks after 3 hits from the rider's weapons").
    */
-  landed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block): { lifeS?: number; lines?: Ground } | null;
+  landed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block): { lifeS?: number; lines?: Ground; target?: { radiusL: number } } | null;
   /**
    * A weapon's hit on a fallen block (`body` is the Skylord's). `breaks`: the role takes the block off the
    * floor. `openS` not null: the Skylord drops where it hovers and stands open that long, its marks that are
@@ -937,7 +951,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
 
   /**
    * The shriek's band at a share of its strike; the whole disc as the mark of its tell (card S3).
-   * PICK (l.456 "the shriek's band grows to 3 L; inside it the knight takes a Graze" beside l.157 "hurt only
+   * PICK (l.455 "the shriek's band grows to 3 L; inside it the knight takes a Graze" beside l.157 "hurt only
    * where they are at that moment"): the band's outer edge runs from the Skylord to the card's radius over
    * the strike and the band is the shared thickness deep behind it, as the frame's Warcry Rally.
    */
@@ -946,7 +960,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     return { kind: 'ring', x: body.pos.x, y: body.pos.y, rInner: whole ? 0 : Math.max(0, outer - kit.call.bandL), rOuter: outer };
   }
 
-  /** Up to the card's count of Fliers enter at the marks, no more than the cap leaves room for (l.456, l.107). */
+  /** Up to the card's count of Fliers enter at the marks, no more than the cap leaves room for (l.455, l.107). */
   function callFliers(state: State, ctx: Ctx, fight: BossFight): void {
     const kit = kitFor(state, ctx);
     const own = skylordOwn(fight);
@@ -1048,6 +1062,14 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     if (block.until > tick) {
       own.blocks.push(block);
       raiseBlock(state, ctx, body, block);
+      // A block a weapon may hit: its target is a part of the Skylord on the block's middle, the circle
+      // the signature names. Its bar is the Skylord's whole one and never falls: the count of the hits is
+      // the signature's (`struck`).
+      if (landed?.target) {
+        const part = addPart(state, ctx, body, BLOCK_PART, { x: block.x, y: block.y }, landed.target.radiusL, body.maxHp);
+        part.targetable = true;
+        block.part = part.id;
+      }
     }
     if (landed?.lines) bt.ground(state, ctx, fight, body, landed.lines);
   }
@@ -1151,7 +1173,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           const second = state.hazards.find((h) => h.id === own.preview);
           const tellS = tellSeconds(ctx.data, own, kit.cross.tellS);
           own.preview = -1;
-          // The lane is the Skylord's own, laid as a capsule: a box is no lane of its (contract 3B, role.ts).
+          // The lane as it was laid: a capsule today (the STAND-IN), a box where the lane's form is one; the
+          // way-out check reads either (role.ts, ownShape; BUILD-36, the box readers).
           const lane = second ? ownShape(second.shape) : null;
           if (second && lane && frame.wayOut(state, ctx, fight, state.rider.pos, tellS, [lane])) {
             second.own['mark_state'] = 'tell';
@@ -1182,7 +1205,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         setOpen(state, ctx, fight, false, tick);
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'recovery':
-        // "it takes off again" (l.457); the land's rest follows (l.425).
+        // "it takes off again" (l.456); the land's rest follows (l.425).
         own.air = 'air';
         return restNow(state, ctx, fight, body);
       case 'flight':
@@ -1377,16 +1400,18 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
 
     /**
      * A hit on the Skylord's own body goes to its signature's `hit` (beat.ts). A hit on another body of the
-     * fight is a hit on a fallen block: the block that body stands in (SkylordSeams.struck).
-     * WAITS for the frame: a block has no body of its own yet, so no weapon reaches it.
+     * fight is a hit on a fallen block: the block whose target that body is, or else the block that body
+     * stands in (SkylordSeams.struck). A block has a body a weapon reaches where its signature asked a
+     * `target` of `landed`; that body's bar is made whole again on every hit.
      */
     hit(state, ctx, fight, body, dealt) {
       const own = skylordOwn(fight);
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
       const mine = state.enemies.find((e) => e.id === fight.enemyId);
-      const block = own.blocks.find((b) => blockDist(b, body.pos) <= b.r);
+      const block = own.blocks.find((b) => b.part === body.id) ?? own.blocks.find((b) => blockDist(b, body.pos) <= b.r);
       if (!mine || !block) return;
+      if (block.part === body.id) body.hp = body.maxHp;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
       if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id);
@@ -1398,6 +1423,15 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         return;
       }
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
+    },
+
+    /** The Skylord dies: the targets of its fallen blocks go with it, with no kill and no reward. */
+    died(state, ctx, fight) {
+      for (const block of skylordOwn(fight).blocks) {
+        const part = block.part === undefined ? undefined : enemyById(state, block.part);
+        if (part) fadePart(state, ctx, part);
+        delete block.part;
+      }
     },
   }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' }, { recovery: 'call' });
 }

@@ -15,13 +15,13 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, State, Tick, Vec } from '../contract/index';
 import { dist, footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
 export interface BeatMark {
-  shape: Shape;
+  shape: AnyShape;
   class: DamageClass | null;
   /** True when the mark is spent by its first landed hit (a bolt); left out, it stays for the strike. */
   once?: boolean;
@@ -32,6 +32,12 @@ export interface BeatMark {
    * tick. It locks no later than the tick before the tell's end. Left out: it locks on the first tick.
    */
   afterS?: number;
+  /**
+   * True on a neutral mark answered as `also` at the lock of `lines` or `rings` that tells ground to come
+   * there (Ground.told): the lock counts it in its one way-out check as what will hurt (LR29, all that
+   * locks together), though it hurts nothing while it is a mark. Read at those two locks only.
+   */
+  lands?: boolean;
 }
 
 export interface Beat {
@@ -43,7 +49,7 @@ export interface Beat {
    */
   marks: BeatMark[];
   /** The way-out check runs on these instead (a rim he must be able to leave); null: on the danger marks. */
-  clearOf: Shape[] | null;
+  clearOf: AnyShape[] | null;
   /** The role adds boss_first_loop_extra_tell_s in a first loop (tellSeconds). */
   tellS: number;
   /** The danger marks are live this long; nothing with no danger mark. */
@@ -158,7 +164,51 @@ export interface Ground {
    */
   once: boolean;
   /** Checked as one mark; with no way out none is laid. */
-  marks: Shape[];
+  marks: AnyShape[];
+  /**
+   * True when its place was told with the attack: each of its marks is, shape for shape and place for
+   * place, a mark the signature answered as `also` at the lock of `lines` or `rings`, which locked with
+   * the attack, was counted in that lock's way-out check (it hurts, it says `lands`, or it is one of the
+   * attack's own marks), stands yet, and has stood for the whole tell the card gives that piece (ToldMark). Then
+   * it is laid live on the tick it is answered, with no tell of its own (`tellS` is not read, no extra of
+   * a first loop) and no second check (LA2-blackwood-weald.md l.87, the cloud "from impact";
+   * LA3-blighted-mire.md l.59, the disk that "goes live there on arrival"). Where a mark of it was not so
+   * told, none is laid: no strike with nothing drawn before it.
+   */
+  told?: boolean;
+  /**
+   * The family its footprint is printed in (the contract's H7, HazardMark.kind), one word for all of its
+   * marks: each mark is printed as its own shape from the tick it is laid. Left out: as before, no print
+   * of its own.
+   */
+  mark?: DangerMarkKind;
+  /**
+   * True when its marks share one hit (the contract's H2): they are one group, the first mark's, so a hit
+   * that lands spends every live mark of it. Ground that stays (`once` false) is one group already, on
+   * the lingering clock.
+   */
+  shared?: boolean;
+}
+
+/**
+ * A mark a signature answered as `also` at a lock, while it stands: its shape, the tick it locked and the
+ * tick the tell the card gives that piece is over. The role keeps these in its bag beside what it draws
+ * and takes them away with it.
+ */
+export interface ToldMark {
+  shape: AnyShape;
+  from: Tick;
+  liveAt: Tick;
+  /** True when the lock's way-out check counted this shape at this place. */
+  counted: boolean;
+}
+
+/** True where two shapes are the same shape at the same place: the same words, each with the same value. */
+export function sameShape(a: AnyShape, b: AnyShape): boolean {
+  const one = a as unknown as Record<string, unknown>;
+  const other = b as unknown as Record<string, unknown>;
+  const words = Object.keys(one);
+  return words.length === Object.keys(other).length && words.every((w) => one[w] === other[w]);
 }
 
 /** The seams every role asks at. Each role's own seams extend these. */
@@ -181,6 +231,14 @@ export interface BeatSeams {
    */
   beatLaid?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, now: BeatNow): void;
   /**
+   * The role's word on ground a signature asked for (a Ground it answered at a seam of its role), on the
+   * tick the role answers it. Laid: the ids of its hazards in the order of its marks, the tick they go
+   * live and the tick they end. Not laid (no way out of it, LR29; told ground on a place not told): null.
+   * The signature may spend a hazard of it by its id (role.ts, `spend`): one spent before it is live never
+   * goes live. The signature writes its own key only.
+   */
+  groundLaid?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground, laid: { ids: number[]; liveAt: Tick; endAt: Tick } | null): void;
+  /**
    * Every hit on the role's own body that leaves it alive; `now` is the beat under way, or null. A BeatEnd
    * ends the beat under way; with none under way the role stands open as it says. A Beat is played at once.
    * Either waits for the end of an attack of the kit that is under way (its tell and its strike).
@@ -196,15 +254,22 @@ export type Interlude = {
   began: Tick;
   /** The ids of the beat's hazards, and its neutral marks. */
   hazards: number[];
-  neutral: Shape[];
+  neutral: AnyShape[];
   /** The danger marks that lock later in the tell (BeatMark.afterS), each with the tick it locks. */
-  later: { shape: Shape; class: DamageClass; once: boolean; by: number; raw: number; at: Tick }[];
+  later: { shape: AnyShape; class: DamageClass; once: boolean; by: number; raw: number; at: Tick }[];
   /** True while the beat's own end asks its joint once more (Beat.again). */
   again: boolean;
   strikeS: number;
   recoveryS: number;
   /** A stand's opening, in seconds. */
   openS: number;
+  /**
+   * A stand's wait, in seconds: it stands that long where it has come, shut, before its opening (the stand of
+   * a role's `before` with `waitS`). `shut` is true while that wait runs. Left out of a bag laid before these
+   * words: no wait.
+   */
+  waitS?: number;
+  shut?: boolean;
   /** The place of a stand, while the body is on its way there. */
   to: { x: number; y: number } | null;
   helpers: { behaviour: string; count: number; at: { x: number; y: number }[] | null; graceS: number | null } | null;
@@ -264,6 +329,8 @@ export interface BeatHost {
    * flier's role leaves it out: it passes over them.
    */
   round?(fight: BossFight): Round;
+  /** The marks a signature told with the attack under way that stand yet (Ground.told); left out: none. */
+  told?(fight: BossFight): readonly ToldMark[];
   /** It has come to a stand's place (the Skylord is on the ground). */
   arrived?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** A beat that held it on the ground is over (the Skylord takes off). */
@@ -381,7 +448,7 @@ export function beats(host: BeatHost) {
     const liveAt = tick + ctx.ticks(tellSeconds(ctx.data, own, beat.tellS));
     const endAt = liveAt + Math.max(1, ctx.ticks(beat.strikeS));
     const hazards: number[] = [];
-    const neutral: Shape[] = [];
+    const neutral: AnyShape[] = [];
     const later: Interlude['later'] = [];
     for (const m of beat.marks) {
       if (m.class === null) {
@@ -424,10 +491,27 @@ export function beats(host: BeatHost) {
     it.part = 'stand';
     it.to = null;
     own.from = tick;
+    const wait = ctx.ticks(it.waitS ?? 0);
+    if (wait > 0) {
+      // It has come there and waits, shut; its opening starts when the wait is over (`opens`).
+      it.shut = true;
+      own.until = tick + wait;
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+    } else {
+      opens(state, ctx, fight, it);
+    }
+    host.arrived?.(state, ctx, fight, body);
+  }
+
+  /** A stand's opening starts, for its whole time, on this tick. */
+  function opens(state: State, ctx: Ctx, fight: BossFight, it: Interlude): void {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    it.shut = false;
+    own.from = tick;
     own.until = tick + ctx.ticks(it.openS);
     if (it.openS > 0) setOpen(state, ctx, fight, true, own.until);
     else if (fight.open) setOpen(state, ctx, fight, false, tick);
-    host.arrived?.(state, ctx, fight, body);
   }
 
   /**
@@ -450,8 +534,9 @@ export function beats(host: BeatHost) {
    * PICK (the land cards name a stand's place and its seconds and no way there; ENEMIES-bosses.md l.427 "it
    * lands in the middle of the ring" is the kit's one stand with a place): it comes to the place at the
    * role's own pace, and the opening's whole time starts when it stands there, as the kit's opening does.
+   * With `waitS` it first stands there that long, shut, and the opening's whole time follows the wait.
    */
-  function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, at: Vec | null, next: string, instead: boolean): void {
+  function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, at: Vec | null, next: string, instead: boolean, waitS = 0): void {
     const own = host.bag(fight);
     const tick = state.clock.tick;
     if (own.inter) {
@@ -460,6 +545,7 @@ export function beats(host: BeatHost) {
     }
     const it: Interlude = {
       part: 'come', name: '', began: tick, hazards: [], neutral: [], later: [], again: false, strikeS: 0, recoveryS: 0, openS,
+      waitS: waitS > 0 ? waitS : 0, shut: false,
       to: at ? standAt(fight, body, at) : null, helpers: null, next, instead, guardsTo: null, ground: false, under: null,
     };
     own.inter = it;
@@ -541,6 +627,36 @@ export function beats(host: BeatHost) {
     }
     lay(state, ctx, fight, body, beat, next, must || beat.instead);
     return true;
+  }
+
+  /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
+  function layGround(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): { ids: number[]; liveAt: Tick; endAt: Tick } | null {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    const told = ground.told === true;
+    const tellS = told ? 0 : tellSeconds(ctx.data, own, ground.tellS);
+    if (ground.marks.length === 0) return null;
+    if (told) {
+      // Ground with no tell of its own is laid only on a place told: each mark the same shape at the
+      // same place as one that locked with the attack, was counted there and has stood its whole tell. It was counted in
+      // that lock's check: no second check.
+      const stands = host.told?.(fight) ?? [];
+      if (!ground.marks.every((shape) => stands.some((m) => m.counted && tick >= m.liveAt && sameShape(m.shape, shape)))) return null;
+    } else if (!host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) {
+      return null;
+    }
+    const liveAt = tick + ctx.ticks(tellS);
+    const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
+    const laid = ground.marks.map((shape) => addHazard(state, {
+      ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: told ? 'live' : 'tell', shape,
+      liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
+    }));
+    // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
+    if (!ground.once) lingering(ctx, laid);
+    else if (ground.shared === true) for (const h of laid) h.group = laid[0]!.id;
+    if (ground.mark !== undefined) for (const h of laid) h.mark = { kind: ground.mark, shape: { ...h.shape }, from: tick };
+    for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
+    return { ids: laid.map((h) => h.id), liveAt, endAt };
   }
 
   return {
@@ -625,6 +741,9 @@ export function beats(host: BeatHost) {
           it.part = 'recovery';
           own.from = tick;
           own.until = tick + ctx.ticks(it.recoveryS);
+        } else if (it.part === 'stand' && it.shut === true) {
+          // The wait of a stand is over: its opening starts (a stand with no opening ends on this tick).
+          opens(state, ctx, fight, it);
         } else {
           finish(state, ctx, fight, body, it);
           return;
@@ -672,22 +791,14 @@ export function beats(host: BeatHost) {
       dues(state, ctx, fight, body, answer);
     },
 
-    /** The role lays ground beside its loop; false when it has no way out and none is laid. */
+    /**
+     * The role lays ground beside its loop; false when it has no way out and none is laid. The signature
+     * is told either way (BeatSeams.groundLaid).
+     */
     ground(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): boolean {
-      const own = host.bag(fight);
-      const tick = state.clock.tick;
-      const tellS = tellSeconds(ctx.data, own, ground.tellS);
-      if (ground.marks.length === 0 || !host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) return false;
-      const liveAt = tick + ctx.ticks(tellS);
-      const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
-      const laid = ground.marks.map((shape) => addHazard(state, {
-        ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: 'tell', shape,
-        liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
-      }));
-      // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
-      if (!ground.once) lingering(ctx, laid);
-      for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
-      return true;
+      const laid = layGround(state, ctx, fight, body, ground);
+      host.seams(state)?.groundLaid?.(state, ctx, fight, body, ground, laid);
+      return laid !== null;
     },
 
     /** An attack of the kit begins: it is the loop's last, played once more. */

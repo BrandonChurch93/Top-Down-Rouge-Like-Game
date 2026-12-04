@@ -35,9 +35,9 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, leftOf, rightOf } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
-import { beats, beatsOwn } from './beat';
-import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { beats, beatsOwn, sameShape } from './beat';
+import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
@@ -89,8 +89,10 @@ export interface BombardierSeams extends BeatSeams {
    * Asked each time an attack of the loop would begin, and again after each stand it answered. With a place
    * the Bombardier comes there at Walk and stands for the seconds, open while they are more than none, and
    * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
+   * `waitS`: having come there it first stands that long, shut, and the open seconds follow the wait (a
+   * stand of a wait alone is never open: LA8-dawnreach-terrace.md, the Arbiter's sidestep).
    */
-  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number } | { skip: true } | null;
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { at: Vec | null; openS: number; waitS?: number } | { skip: true } | null;
   /**
    * Asked when rings would lock, before their way-out check: each ring of a Keg Lob (`nth` its number, from
    * 0), the end ring of a Fuse Roll, the four of a Powder Ring, the one of a Great Barrel. The answer's rings
@@ -114,6 +116,27 @@ export interface BombardierSeams extends BeatSeams {
   /** Told when a ring's strike is over. The answer is ground laid beside the loop (beat.ts). */
   burst?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): Ground | null;
   /**
+   * Asked once on every tick the Bombardier is moved, a held tick too, after its clocks (what `burst` told on
+   * this tick is known). Each ground of the answer is laid beside the loop as `burst`'s is (beat.ts,
+   * `ground`: its own check, its own tell, lingering when it stays); one with no way out is not laid. A
+   * signature finds what was laid among state.hazards by the ground's name and the body's id.
+   */
+  lays?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;
+  /**
+   * Asked on every tick of a rest: the band it keeps from the rider, in the place of the kit's
+   * (bombardier.keep_from_L, bombardier.keep_to_L): beyond `toL` it walks in to it, nearer than `fromL` it
+   * backs off to it, both at Walk; one keep is a band of no width. The length it flees within stays the
+   * kit's (LA6-ashen-citadel.md l.79 to l.85, the Cannon Warden's keep).
+   */
+  keeps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { fromL: number; toL: number } | null;
+  /**
+   * Asked when an attack that is thrown from a place would begin (today the Fuse Roll alone): the place its
+   * lane starts, in the place of the front edge of the Bombardier's own body; the lane is aimed from there
+   * at the rider. The Bombardier stands and faces the rider as it does (LA6-ashen-citadel.md l.79 to l.85:
+   * the roll is the Hammer Warden's). A second body's front edge is the signature's to add.
+   */
+  from?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): Vec | null;
+  /**
    * Asked on every tick but those of the walk in, an opening and a beat. An answer breaks off what it does:
    * rings not yet burst and a keg not yet rolling are cleared, what strikes finishes (l.160), it stands open
    * for the seconds, and what follows the attack follows the stand. With `blast` it takes the share of a
@@ -122,6 +145,12 @@ export interface BombardierSeams extends BeatSeams {
   staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; blast?: boolean } | null;
   /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
   recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { openS: number } | null;
+  /**
+   * Told of a Rise again ('rose': the role has spent its marks and begun its rest) and of the fight's end
+   * ('died'), each once and apart: what a signature raised or keeps waiting for the whole fight is its own
+   * to lower then (LA4-scorched-wastes.md l.70; LA3-blighted-mire.md l.85 "vent once per fight").
+   */
+  ended?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, why: 'rose' | 'died'): void;
 }
 
 interface Card {
@@ -262,7 +291,13 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   blasts: Fuse[];
   /** A signature's marks that locked with rings: their hazards, and the neutral ones for the drawing. */
   also: { id: number; liveAt: Tick; endAt: Tick }[];
-  neutral: Shape[];
+  neutral: AnyShape[];
+  /**
+   * Every mark a signature answered as `also` at a lock, while it stands, with the tick it locked and the
+   * tick its tell is over (beat.ts, ToldMark; Ground.told). Left out until a signature answers one: the
+   * plain kit's bag is as it was.
+   */
+  told?: ToldMark[];
   /** A Keg Lob under way: the tick of its first throw, the kegs thrown, whether a failed check cancelled the rest, and the tick the last thrown ring ends. */
   lob: { began: Tick; thrown: number; cancelled: boolean; ends: Tick };
   /** The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of the body to the lane's end, the tick it starts to roll and the tick it comes to the end. */
@@ -379,8 +414,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const changed = seams?.rings?.(state, ctx, fight, body, attack, nth, kitRings) ?? null;
     const rings = changed?.rings ?? kitRings;
     const also = changed?.also ?? [];
-    const marks: Shape[] = [...with_, ...rings.map(circle)];
-    for (const m of also) if (m.class !== null) marks.push(m.shape);
+    const marks: AnyShape[] = [...with_, ...rings.map(circle)];
+    // What hurts is checked, and a neutral mark that tells ground to come there (`lands`).
+    for (const m of also) if (m.class !== null || m.lands === true) marks.push(m.shape);
     if (marks.length === 0) return false;
     for (const b of own.blasts) if (!b.lit) marks.push(circle(b));
     if (!frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
@@ -398,6 +434,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.blasts.push({ id: hazard.id, attack, nth: nth + k, x: r.x + 0, y: r.y + 0, r: r.r, liveAt: from, endAt: from + strike, lit: false, self: false, fell: [] });
     });
     for (const m of also) {
+      // What the signature tells with the attack, kept while it stands (Ground.told).
+      (own.told ??= []).push({ shape: { ...m.shape }, from: state.clock.tick, liveAt: state.clock.tick + ctx.ticks(tellS), counted: marks.some((c) => sameShape(c, m.shape)) });
       if (m.class === null) {
         own.neutral.push(m.shape);
         continue;
@@ -615,9 +653,12 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const c = kit.roll;
     const ring = fight.ring!;
     const rider = state.rider.pos;
-    const aim = angleTo(body.pos, rider, own.aim);
+    const facing = angleTo(body.pos, rider, own.aim);
+    // The lane's start: the front edge of its body (l.153), or the place the signature answers (from).
+    const given = seamsFor(state)?.from?.(state, ctx, fight, body, 'roll') ?? null;
+    const aim = given ? angleTo(given, rider, facing) : facing;
     const u = unitOf(aim);
-    const from = { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
+    const from = given ? { x: given.x, y: given.y } : { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
     const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
     // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
@@ -626,7 +667,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const travel = Math.max(1, ctx.ticks(length / kit.runLs));
     const end = { x: lane.x1, y: lane.y1, r: c.radiusL };
     if (!lock(state, ctx, fight, body, { name: c.name, class: c.endClass, strikeS: 0 }, 'roll', 0, [end], tellS, travel, [mark])) return plainInstead(state, ctx, fight);
-    own.aim = aim + 0;
+    own.aim = facing + 0;
     const liveAt = tell(state, ctx, fight, own, 'roll', tellS);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark,
@@ -702,6 +743,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   const bt = beats({
     frame,
     bag: bombardierOwn,
+    told: (fight) => bombardierOwn(fight).told ?? [],
     seams: seamsFor,
     round: (fight) => bombardierOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
@@ -740,6 +782,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         own.also = own.also.filter((p) => !unlit.has(p.id));
       }
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.lob.cancelled = true;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       return word;
@@ -795,7 +838,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (first) {
       if ('skip' in first) return after(state, ctx, fight, body);
-      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false);
+      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false, first.waitS ?? 0);
     }
     switch (attack) {
       case 'lob': return startLob(state, ctx, fight);
@@ -817,6 +860,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   function recover(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack, seconds: number): void {
     const own = bombardierOwn(fight);
     own.neutral = [];
+    if (own.told !== undefined) own.told = [];
     const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
     if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
     // "Recovery: straight into the opening" (l.400), "Recovery: none for the barrel" (l.412).
@@ -978,9 +1022,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const rider = state.rider.pos;
       const away = dist(body.pos, rider);
       own.aim = angleTo(body.pos, rider, own.aim) + 0;
+      // The band: the signature's where it answers one (keeps), the kit's where it does not.
+      const band = seamsFor(state)?.keeps?.(state, ctx, fight, body) ?? null;
+      const keepFromL = band ? band.fromL : kit.keepFromL;
+      const keepToL = band ? band.toL : kit.keepToL;
       if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
-      else if (kit.keepFromL !== null && away < kit.keepFromL) flee(rider, Math.min(walk, kit.keepFromL - away));
-      else if (kit.keepToL !== null && away > kit.keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - kit.keepToL), own.round);
+      else if (keepFromL !== null && away < keepFromL) flee(rider, Math.min(walk, keepFromL - away));
+      else if (keepToL !== null && away > keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - keepToL), own.round);
     }
     holdOnGround(footingOf(state), ring, body);
   }
@@ -1031,6 +1079,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         clocks(state, ctx, fight, body);
+        // Ground the land's signature lays on a tick of its own.
+        for (const ground of seamsFor(state)?.lays?.(state, ctx, fight, body) ?? []) bt.ground(state, ctx, fight, body, ground);
         // A Freeze holds its rest, its recovery and its opening, and no wind-up, no tell and no strike (LR67).
         const part = own.inter?.part;
         const attacking = own.phase === 'windup' || own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike';
@@ -1062,6 +1112,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.blasts = [];
       own.also = [];
       own.neutral = [];
+      if (own.told !== undefined) own.told = [];
       own.lob.cancelled = true;
       own.roll.id = -1;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
@@ -1073,6 +1124,12 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
+    },
+
+    /** The Bombardier dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
+    died(state, ctx, fight, body) {
+      seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
     /** A hit on the Bombardier's own body goes to its signature's `hit` (beat.ts). */
