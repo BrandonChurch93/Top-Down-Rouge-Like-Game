@@ -1,10 +1,12 @@
 // The Phase 2 gate's readers (tools/lib/gate2.mjs), each on records and texts of the test's own: none stands
 // on what the repo holds today, but for the last block, which asks only that the plan's files still give the
 // readers something to read.
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { deflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import { crc32, pictureFacts } from '../../tools/lib/png.mjs';
 import * as g from '../../tools/lib/gate2.mjs';
 import * as gate from '../../tools/gate.mjs';
 import { faultsOf, lay, ledgerLines, listRows, OPEN, toTsv } from '../../tools/known-items.mjs';
@@ -229,6 +231,108 @@ describe('M12, one line a seam', () => {
   });
 });
 
+describe('M12.14, the icon read as a picture (the lead, Dec 3, 2026, 9:17 PM MT, (5))', () => {
+  // A small PNG made here chunk by chunk: its colour kind, its colour space's chunk and a clear colour are the
+  // test's to choose. Sizes are the test's own, no value of the game.
+  const u32 = (n: number) => Uint8Array.from([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]);
+  const chunk = (type: string, data: Uint8Array) => {
+    const body = new Uint8Array(4 + data.length);
+    for (let i = 0; i < 4; i += 1) body[i] = type.charCodeAt(i);
+    body.set(data, 4);
+    return [u32(data.length), body, u32(crc32(body))];
+  };
+  const RGB = 2;
+  const RGBA = 6;
+  const png = (width: number, height: number, m: { kind?: number, alpha?: number, space?: 'sRGB' | 'iCCP' | null, iccName?: string, clear?: boolean } = {}) => {
+    const kind = m.kind ?? RGB;
+    const wide = kind === RGBA ? 4 : 3;
+    const rows = new Uint8Array(height * (1 + width * wide));
+    for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
+      const at = y * (1 + width * wide) + 1 + x * wide;
+      rows[at] = 10; rows[at + 1] = 20; rows[at + 2] = 30;
+      if (kind === RGBA) rows[at + 3] = x === 0 && y === 0 ? (m.alpha ?? 255) : 255;
+    }
+    const space = m.space === undefined ? 'sRGB' : m.space;
+    const parts = [
+      Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10]),
+      ...chunk('IHDR', Uint8Array.from([...u32(width), ...u32(height), 8, kind, 0, 0, 0])),
+      ...(space === 'sRGB' ? chunk('sRGB', Uint8Array.from([0])) : []),
+      ...(space === 'iCCP' ? chunk('iCCP', Uint8Array.from([...Buffer.from(m.iccName ?? 'sRGB IEC61966-2.1', 'latin1'), 0, 0, ...deflateSync(Buffer.from('made-up'))])) : []),
+      ...(m.clear ? chunk('tRNS', Uint8Array.from([0, 10, 0, 20, 0, 30])) : []),
+      ...chunk('IDAT', deflateSync(rows)),
+      ...chunk('IEND', new Uint8Array(0)),
+    ];
+    return Buffer.concat(parts);
+  };
+  const SIDE = 8;
+
+  it('reads what a PNG says of itself: its size, its alpha, its pixels that are not opaque, its colour space', () => {
+    expect(pictureFacts(png(SIDE, SIDE))).toEqual({ width: SIDE, height: SIDE, alpha: null, notOpaque: 0, space: 'sRGB (the chunk sRGB)', srgb: true });
+    expect(pictureFacts(png(SIDE, SIDE + 1, { space: null }))).toEqual({ width: SIDE, height: SIDE + 1, alpha: null, notOpaque: 0, space: null, srgb: false });
+    expect(pictureFacts(png(SIDE, SIDE, { kind: RGBA }))).toMatchObject({ alpha: 'an alpha channel', notOpaque: 0 });
+    expect(pictureFacts(png(SIDE, SIDE, { kind: RGBA, alpha: 254 }))).toMatchObject({ alpha: 'an alpha channel', notOpaque: 1 });
+    expect(pictureFacts(png(SIDE, SIDE, { clear: true }))).toMatchObject({ alpha: 'a clear colour (tRNS)', notOpaque: SIDE * SIDE });
+    expect(pictureFacts(png(SIDE, SIDE, { space: 'iCCP' }))).toMatchObject({ space: 'the profile "sRGB IEC61966-2.1" (iCCP)', srgb: true });
+    expect(pictureFacts(png(SIDE, SIDE, { space: 'iCCP', iccName: 'Display P3' }))).toMatchObject({ space: 'the profile "Display P3" (iCCP)', srgb: false });
+    expect(() => pictureFacts(Buffer.from('no picture'))).toThrow();
+  });
+
+  const plan = ['## 4. What the build must do', '', `- [ ] The icon exists at ${SIDE} px square with no transparency. Why: a store asks it. Proved by: the file.`, '- [ ] Another seam, with no size. Proved by: the file.'].join('\n');
+  const seams = g.storeSeams(plan);
+  const path = 'art/icon.png';
+  const ledger = g.seamsLedger(['n\topens\tdue\thow\tproof\towner\tnote', `1\tThe icon exists\t\tpicture\t${path}\tthe painter\ta working picture`].join('\n'));
+  const base = { seams, ledger, file: 'STORES.md', tests: [], exists: () => false, commands: {}, lines: {}, phase: 2 };
+  const read = (picture: unknown) => g.readM12({ ...base, pictures: { [path]: picture } } as any)[0];
+
+  it('reads the size the plan\'s line asks, and none where it names none', () => {
+    expect(g.squareOf(seams[0].text)).toBe(SIDE);
+    expect(g.squareOf(seams[1].text)).toBeNull();
+  });
+  it('is not built while the picture is not in the tree, and says whose it is', () => {
+    for (const none of [{ missing: true }, undefined]) {
+      const line = read(none);
+      expect(line.state).toBe('NOT BUILT');
+      expect(line.text).toMatch(/^not built: .*the picture art\/icon\.png, which is not in the tree.*Owner: the painter/);
+    }
+  });
+  it('passes on the plan\'s size, square, with no alpha, every pixel opaque and sRGB named', () => {
+    const line = read(pictureFacts(png(SIDE, SIDE)));
+    expect(line.state).toBe('PASS');
+    expect(line.text).toContain(`the picture ${path}: ${SIDE} by ${SIDE} px (the plan's line asks ${SIDE} px square), no alpha channel and no clear colour, 0 pixels that are not opaque, colour space sRGB (the chunk sRGB) (a working picture)`);
+    expect(read(pictureFacts(png(SIDE, SIDE, { space: 'iCCP' }))).state).toBe('PASS');
+  });
+  it('goes red on another size, a side not equal, an alpha channel, a pixel not opaque, no sRGB, a file not read, a line with no size', () => {
+    const red = (picture: unknown, word: string) => {
+      const line = read(picture);
+      expect(line.state, word).toBe('FAIL');
+      expect(line.text, word).toContain(word);
+    };
+    red(pictureFacts(png(SIDE + 1, SIDE + 1)), `it is not ${SIDE} px square`);
+    red(pictureFacts(png(SIDE, SIDE + 1)), `it is not ${SIDE} px square`);
+    red(pictureFacts(png(SIDE, SIDE, { kind: RGBA })), 'it holds an alpha channel');
+    red(pictureFacts(png(SIDE, SIDE, { kind: RGBA, alpha: 0 })), '1 pixel is not opaque');
+    red(pictureFacts(png(SIDE, SIDE, { clear: true })), 'it holds a clear colour (tRNS)');
+    red(pictureFacts(png(SIDE, SIDE, { space: null })), 'it names no colour space, so it is not said to be sRGB');
+    red(pictureFacts(png(SIDE, SIDE, { space: 'iCCP', iccName: 'Display P3' })), 'its colour space is not sRGB');
+    red({ fault: 'not a PNG file' }, 'cannot be read (not a PNG file)');
+    const noSize = g.readM12({ ...base, ledger: g.seamsLedger(['n\topens\tdue\thow\tproof\towner\tnote', `2\tAnother seam\t\tpicture\t${path}\tthe painter\t`].join('\n')), pictures: { [path]: pictureFacts(png(SIDE, SIDE)) } } as any)[1];
+    expect(noSize.state).toBe('FAIL');
+    expect(noSize.text).toContain('the plan\'s line names no size');
+  });
+  it('stands in the real ledger for seam 14, with the size from the real plan\'s line', () => {
+    const root = new URL('../../', import.meta.url);
+    const real = g.storeSeams(readFileSync(new URL('game-plan/STORES.md', root), 'utf8'));
+    const rows = g.seamsLedger(readFileSync(new URL('tools/store-seams.tsv', root), 'utf8')).filter((r) => r.how === 'picture');
+    expect(rows).toHaveLength(1);
+    const seam = real.find((s) => s.n === Number(rows[0].n))!;
+    expect(seam.opens.startsWith(rows[0].opens)).toBe(true);
+    expect(seam.opens).toContain('icon');
+    expect(g.squareOf(seam.text)).toBeGreaterThan(0);
+    expect(rows[0].proof.endsWith('.png')).toBe(true);
+    expect(gate.ledgerPictures(rows)).toEqual([rows[0].proof]);
+  });
+});
+
 describe('M7, the plan\'s check of record on a copy', () => {
   const C = g.TEXT_CHECK;
   const base = { shown: 'python3 -m x', code: 0, lastLine: '', copy: C.copy, fault: null, fresh: 'a\nb\nc', freshPath: `${C.copy}/${C.report}`, kept: 'a\nb\nc', keptPath: C.kept, plan: 'a\nb\nc', planPath: C.report };
@@ -295,10 +399,20 @@ describe('M9, the list of ground marks card by card', () => {
     const notTheLists = 'the count the tests print is not the list\'s (2 with a mark, 1 with none)';
     expect(g.readGroundMarks({ ...base, printed: [line('enemies', 1, 1)] }).faults).toEqual([notTheLists]);
     expect(g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), line('bosses', 1, 0)] }).faults).toEqual([notTheLists]);
-    // A line with no pair of counts is a fault by itself, and counts nothing.
-    const bare = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), 'M9: 2 cards with a mark, 1 with none'] });
-    expect(bare.faults).toHaveLength(1);
-    expect(bare.faults[0]).toContain('gives no pair of counts');
+    // A line that holds one of the phrases and no pair of counts is a fault by itself, and counts nothing.
+    for (const half of [`M9: enemies: ${withMark} 2`, `M9: enemies: ${withMark} two, ${without} one`, `M9: 2 cards, 1 ${without}`]) {
+      const bare = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), half] });
+      expect(bare.faults, half).toHaveLength(1);
+      expect(bare.faults[0]).toContain('gives no pair of counts');
+    }
+    // A line that holds neither phrase counts no card: it is named beside the count and fails nothing.
+    const pieces = 'M9: marks laid in pieces (two made-up casts): 2 casts, 0 untold';
+    const beside = g.readGroundMarks({ ...base, printed: [line('enemies', 2, 1), pieces] });
+    expect(beside.faults).toEqual([]);
+    expect(beside.text).toContain(`(1 read) sum to 2 with a mark and 1 with none`);
+    expect(beside.text).toContain(`; 1 printed line beside the count, with neither phrase, counting no card: ${pieces}`);
+    // It counts nothing: with no other line the sums are not the list's, and that is the fault.
+    expect(g.readGroundMarks({ ...base, printed: [pieces] }).faults).toEqual([notTheLists]);
     // No printed line: the tests' own reading says so (readTests); the list's half adds no fault.
     expect(g.readGroundMarks({ ...base, printed: [] })).toEqual({ faults: [], text: 'the list pipeline/GROUND-MARKS.tsv: 3 cards, 2 with a mark, 1 with none' });
     expect(g.readGroundMarks({ ...base, exists: false, list: null }).faults).toEqual(['there is no list pipeline/GROUND-MARKS.tsv']);
@@ -308,7 +422,7 @@ describe('M9, the list of ground marks card by card', () => {
   });
   it('reads a count as the whole number after its phrase, never a part of a longer one', () => {
     const [withMark, without] = [g.MARK_PHRASES.withMark, g.MARK_PHRASES.without];
-    expect(g.countsPrinted([`M9: a: ${withMark} 51, ${without} 4.`, `M9: b: ${withMark} 2; ${without} 0`])).toEqual({ withMark: 53, without: 4, read: 2, unread: [] });
+    expect(g.countsPrinted([`M9: a: ${withMark} 51, ${without} 4.`, `M9: b: ${withMark} 2; ${without} 0`])).toEqual({ withMark: 53, without: 4, read: 2, unread: [], beside: [] });
     expect(g.countsPrinted([`M9: a: ${withMark} 1,203, ${without} 4`]).unread).toHaveLength(1);
     expect(g.countsPrinted([`M9: a: ${withMark} 5`]).read).toBe(0);
   });
@@ -316,6 +430,81 @@ describe('M9, the list of ground marks card by card', () => {
     const bySet = g.groundMarks(['kind\tset\tcard\tmark', 'enemy\tbehaviours\tHook\tCone', 'enemy\tbehaviours\tSplit\tnone', 'boss\tboss\tW1\tRing'].join('\n'));
     expect(bySet!.sets).toEqual([{ set: 'behaviours', cards: 2, withMark: 1, without: 1 }, { set: 'boss', cards: 1, withMark: 1, without: 0 }]);
     expect(g.readGroundMarks({ path: 'p', list: bySet, exists: true, printed: [] }).text).toBe('the list p: 3 cards, 2 with a mark, 1 with none, by set: behaviours 2 (1 and 1), boss 1 (1 and 0)');
+  });
+});
+
+describe('M9, the condition of the reader\'s mend (the lead, Dec 3, 2026, 9:17 PM MT)', () => {
+  // "Every line the reader reads today must still be there with both its count phrases (take one out: red), and
+  // the sum must still be the list's; the line that holds neither phrase is printed in the gate's row as named
+  // and not read."
+  const root = new URL('../../', import.meta.url);
+  const [withMark, without] = [g.MARK_PHRASES.withMark, g.MARK_PHRASES.without];
+  // The tests that print a counted line of M9 today, a line an owner: the enemies, the named elites, the bosses'
+  // loop, the roles, the lords of lands 1 to 4 and of lands 5 to 8. A name of a file, no value of the game.
+  const COUNTED_TODAY = [
+    'tests/sim/enemies/m9.test.ts', 'tests/sim/enemies/elites/m9.test.ts', 'tests/sim/boss/m9.test.ts',
+    'tests/sim/boss/m9-roles.test.ts', 'tests/sim/boss/lords/m9-early.test.ts', 'tests/sim/boss/lords/m9-late.test.ts',
+  ];
+  // Every statement of tests/sim that prints a line beginning "M9: ", as it stands in its file.
+  const printers = (readdirSync(new URL('tests/sim', root), { recursive: true }) as string[])
+    .map((f) => `tests/sim/${f.split('\\').join('/')}`).filter((f) => f.endsWith('.test.ts')).sort()
+    .flatMap((file) => readFileSync(new URL(file, root), 'utf8').split('\n').filter((l) => l.includes('console.log(`M9: ')).map((line) => ({ file, line })));
+  // A phrase followed by the place of a number of the test's own.
+  const gives = (line: string, phrase: string) => new RegExp(`(^|[^A-Za-z])${phrase} \\$\\{`).test(line);
+  const holds = (line: string, phrase: string) => new RegExp(`(^|[^A-Za-z])${phrase}([^A-Za-z]|$)`).test(line);
+
+  it('finds each counted line of today in its test, with both count phrases, each before a number', () => {
+    const counted = printers.filter((p) => gives(p.line, withMark) && gives(p.line, without));
+    for (const file of COUNTED_TODAY) expect(counted.filter((p) => p.file === file).map((p) => p.file), `${file} prints no line "M9: " with "${withMark} <n>" and "${without} <n>"`).toEqual([file]);
+    // No statement holds one of the phrases alone, or a phrase with no number after it: the gate would read it as a fault.
+    for (const p of printers) {
+      const any = holds(p.line, withMark) || holds(p.line, without);
+      expect(!any || (gives(p.line, withMark) && gives(p.line, without)), `${p.file}: ${p.line.trim().slice(0, 120)}`).toBe(true);
+    }
+    // The other statements hold neither phrase: the reader names them beside the count and reads no card from them.
+    const others = printers.filter((p) => !counted.includes(p));
+    for (const p of others) expect(g.countsPrinted([p.line]), p.file).toMatchObject({ read: 0, unread: [], beside: [p.line] });
+  });
+
+  it('goes red when a counted line is taken out or loses a phrase, and holds the sum against the list\'s own count', () => {
+    const path = 'pipeline/GROUND-MARKS.tsv';
+    const list = g.groundMarks(readFileSync(new URL(path, root), 'utf8'))!;
+    expect(list.cards).toBeGreaterThan(0);
+    expect(list.withMark + list.without).toBe(list.cards);
+    // A line a set of the real list, with the list's own two counts of the set: together they are the list.
+    const sets = list.sets!.filter((s) => s.cards > 0);
+    expect(sets.length).toBeGreaterThan(1);
+    const line = (s: { set: string, withMark: number, without: number }) => `M9: the cards of the set ${s.set}: ${withMark} ${s.withMark} (the plan's ${s.withMark}), ${without} ${s.without}; ${s.withMark + s.without} cards played`;
+    const lines = sets.map(line);
+    const pieces = 'M9: marks laid in pieces (two made-up casts): 2 casts, 0 untold';
+    const read = (printed: string[]) => g.readGroundMarks({ path, list, exists: true, printed });
+    const notTheLists = `the count the tests print is not the list's (${list.withMark} with a mark, ${list.without} with none)`;
+
+    // Every line there, and the line with neither phrase beside them: no fault, the sum is the list's count of
+    // cards, and the other line is printed in the row as named and not read.
+    const whole = read([...lines, pieces]);
+    expect(whole.faults).toEqual([]);
+    expect(whole.text).toContain(`the tests' printed lines (${lines.length} read) sum to ${list.withMark} with a mark and ${list.without} with none: ${list.cards} of the ${list.cards} cards played`);
+    expect(whole.text).toContain(`; 1 printed line beside the count, with neither phrase, counting no card: ${pieces}`);
+
+    for (const [i, s] of sets.entries()) {
+      const rest = lines.filter((_, at) => at !== i);
+      // Taken out: the sum is no longer the list's.
+      expect(read([...rest, pieces]).faults, `${s.set} taken out`).toEqual([notTheLists]);
+      // Both phrases gone: the line is beside the count, counts nothing, and the sum is red as before.
+      const neither = `M9: the cards of the set ${s.set}: ${s.withMark} and ${s.without}`;
+      const gone = read([...rest, neither, pieces]);
+      expect(gone.faults, `${s.set} with neither phrase`).toEqual([notTheLists]);
+      expect(gone.text).toContain('2 printed lines beside the count');
+      // One phrase gone, or a phrase with no number: a fault by itself, beside the sum's.
+      for (const half of [`M9: the cards of the set ${s.set}: ${withMark} ${s.withMark}`, `M9: the cards of the set ${s.set}: ${s.withMark} cards, ${without} ${s.without}`, `M9: the cards of the set ${s.set}: ${withMark} some, ${without} ${s.without}`]) {
+        const faults = read([...rest, half, pieces]).faults;
+        expect(faults.some((f) => f.includes('gives no pair of counts')), half).toBe(true);
+        expect(faults, half).toContain(notTheLists);
+      }
+    }
+    // A line counted twice is more than the list: red.
+    expect(read([...lines, lines[0], pieces]).faults).toEqual([notTheLists]);
   });
 });
 

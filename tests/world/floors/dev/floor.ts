@@ -5,7 +5,7 @@
 // nothing here is in the built site.
 import '../../../../src/scenes/level/dev/dev';
 import type { WorldPainter } from '../../../../src/contracts/world';
-import { ANY, SHARED, enter, entered, leave, register, unregister } from '../../../../src/world/index';
+import { ANY, SHARED, enter, entered, frame, leave, register, unregister } from '../../../../src/world/index';
 import { installBodies } from '../../../../src/world/bodies/index';
 import { LANDS, paintFloors, paintGround } from '../../../../src/world/floors/index';
 import { PACK, PART } from '../../../../src/world/floors/layout';
@@ -50,6 +50,24 @@ const floorDev = {
    */
   ground(painted: boolean): void {
     for (const land of LANDS) { if (painted) register('ground', land, ANY, paintGround); else unregister('ground', land, ANY); }
+  },
+  /**
+   * For the sheet of the lay before and after (assets-src/floor-la1/join_step.py, floor-still.mjs --lay): how the
+   * base's sheet is read past its own edge, whatever the pack says of it. 'tile' reads each tile as a picture of
+   * its own (the edge's pixel is held past the edge: the lay before the mend); 'repeat' reads the sheet as one
+   * repeating picture (the edge's pixel is mixed with the far edge's: the mend). Call it after on(); false where
+   * the pack does not stand. It changes the reading of this page's sheet alone, never a file and never the state.
+   */
+  lay(how: 'tile' | 'repeat'): boolean {
+    const base = frame(BASE);
+    if (!base) return false;
+    base.source.style.addressMode = how === 'repeat' ? 'repeat' : 'clamp-to-edge';
+    base.source.style.update();
+    return true;
+  },
+  /** How the base's sheet is read past its own edge now ('repeat' or 'clamp-to-edge'); '' where the pack does not stand. */
+  layNow(): string {
+    return frame(BASE)?.source.style.addressMode ?? '';
   },
   /** `n` whole pictures of the scene, one after the other: how long each took, in milliseconds of the page's own clock (a measure, never a rule of the game). */
   time(n: number): number[] {
