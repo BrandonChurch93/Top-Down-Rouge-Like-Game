@@ -1,5 +1,59 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE REGULAR BATTERING RAMMER IN KEYS, LAND 2'S GIANTS IN CODE, THE HOUNDMASTER'S LOOK (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 9:51 AM MT of Dec 4 (1,879 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 9:04 AM MT: the regular Battering Rammer is mine from look to last sheet; land 1 before land 2; land 2's code second.
+- The lead's ruling of 9:21 AM MT: the first sheet holds as the working walk; the walk laid as a loop by script before it is cut; ONE retake if it reads as a hop or as one leg leading twice; ONE factor for all 27 keys from EN2-2's lunge length; the percent over the plan's length said in the RECIPE and on the sheet.
+- The lead's mail of 9:28 AM MT: the Houndmaster of land 1 is mine from the look to the last sheet; its look, one take, beside its approved figure, to the lead before any sheet.
+
+### What the revs hold (full shas, newest last)
+
+- a580848d4e844fb7dfa0f5ea5956dbc3584d33f6: land 2's three giants in code (`src/world/bodies/big/`: big.ts, giant.ts, flanker.ts, charger.ts, the new heavy.ts, index.ts, the keys' and tops' lists; `tests/world/bodies/big/land2.test.ts`).
+- accc81f1ab2da8e4af65ece3e62542d00c5359f0: the Rammer's six other sheets, `loop-proof.py` and the walk laid as a loop for take 1 and take 2.
+- 5389a9005ec2f653f1e84ab37eed92d9f39d90ff: the Rammer's 27 keys cut from seven sheets with outline pair and flash, `part.json`, `keys.json`, `cut-keys.py`, `derive.py`, `marks.json`, `proof.py`, the all-keys sheet, `tests/world/bodies/big/regular.test.ts`, 7 rows at the end of ASSETS.md's Pictures.
+- the commit of this report: `assets-src/body-la1-houndmaster/` (the look, one take, its proof, its RECIPE), one row at the end of ASSETS.md's Pictures, and this block. No file of src/ or tests/ differs from 5389a900.
+
+### MEASURED
+
+- 5389a900: `npx tsc --noEmit` clean; `npx vitest run tests/world/bodies/big` 11 files, 203 passed, 15 skipped (the skipped read the pack la2, which is not packed); `node tools/marks.mjs` PASS.
+- The whole `npm test` of 5389a900 began at 9:45 AM MT in the main clone; beside it ran one picture call, python scripts of the proofs, `node tools/marks.mjs` and git. NOT ENDED at this writing.
+- The whole `npm test` of e4740e92834c8d84d6e487a1683ca2ab65e148c3: exit 1; 883 of 884 files passed, 13,259 tests passed, 1 failed, 1,634.48 s. The one red: `tests/world/sheets/held.test.ts` (it waits on land 2's pack, the sheets' builder's). Beside it ran picture calls, python scripts, ffmpeg, git, tsc and vitest runs of tests/world/bodies/big.
+- The Rammer's walk as a loop, at the game's size, 6 keys at the clip's own rate: take 1 stands 66, 57, 72, 68, 58, 73 px (a HOP; keys 4 to 6 near copies of 1 to 3); take 2 stands 70, 71, 71, 70, 70, 70 px (a level tread). Take 2 is in use.
+- The Rammer's size: one factor a sheet; the walk stands 479 to 487 px where the plan's length is 468 px at the source scale, 3 to 4 percent over.
+- The Houndmaster's look at the game's size: the approved figure 88 px tall (the plan's 87.6), the take's three figures 88, 84, 85 px.
+
+### Takes made and kept
+
+- The regular Battering Rammer: 10 made, 7 sheets in use (move 2, idle and hit 1, arrival 1, wind-up 1, strike 1, recovery 2, death 2). Not kept: recovery take 1 (its last figure bolt upright; my prompt asked "the tallest figure"), death take 1 (its last two figures turned round). Walk take 1 stays as the first sheet shown; no key is cut from it.
+- The Houndmaster: 1 made, 1 kept as the working look.
+- 12 a piece is a tripwire, not a cap; no piece came near it.
+
+### PICKS
+
+- `assets-src/body-la1-battering-rammer/RECIPE.md`, PICKS (game-plan/BALANCE-feel.md l.238, l.244; game-plan/ENEMIES-behaviours.md, the clip table's column Heavy and the card Ram l.203 to l.212).
+- `assets-src/body-la1-houndmaster/RECIPE.md`, PICKS (game-plan/BALANCE-feel.md, the row Elite; game-plan/ENEMIES-elites.md l.64 to l.90).
+
+### What a fresh eye would fault
+
+- The Rammer: the legs' swap is not plainly painted in the walk; the idle and the hit stand 12 to 17 percent lower than the walk; the death's first key has the helmet tipped like a cap; the walk's and the idle's keys are scaled up by a quarter to a third from the tool's file.
+- The Houndmaster's look: with the fist lowered the three collars are lost at the game's size; figure 1 carries a second whistle at the chest; the hanging whistle reads as a bell.
+
+### NOT DONE
+
+- The Rammer: no shadow; not packed; the column Heavy is not in `src/world/bodies/plan.ts` at origin/agent/world-bodies e4cff2e341b5c5b6a91f69037bdf2663488edba2 (MEASURED: no file of src/ differs from 977a6dbb), so a pack before it would play him by the Regular counts; no top.json.
+- The Houndmaster: no sheet of keys before the lead's word.
+- Land 2's giants: no game-drawn still (the pack la2 is the sheets' builder's). Land 3's looks: not begun. O392 (the Ogre's entry on the upright phone): not begun.
+
+### QUESTIONS (each with my pick)
+
+1. The Rammer's idle and hit stand lower than his walk, so a walk that stops sinks. MY PICK: one retake of that sheet at the walk's height.
+2. The Rammer's legs' swap. MY PICK: the walk stands as a tread; no third take.
+3. The Houndmaster between his moves. MY PICK: the whistle on its cord and the chains at the waist as the cards say, with the three collars hung CLEAR of his outline in every key, all three seen.
+
 ## Dec 4, 2026, GIANTS LAND 2 IN KEYS (the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant cut whole; the whole run of land 1's rev; the answers to the lead's mail of 8:47 AM MT; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 9:04 AM MT of Dec 4 (1,832 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The keys of this rev are e4740e92834c8d84d6e487a1683ca2ab65e148c3; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
