@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 43 pushed: t38's closed list placed by rows, section 4.5 from the gate of T36's main (Dec 4, 2026, 2:11 AM MT, read from the clock)
+
+OWED 43 is `agent/phase2-map` 7625e896586fc4bfa76b8e54b7161508199afd74, over the merge cace1a27 of main f7132890; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only cace1a27 7625e896`). `src/data/MANIFEST.json` is not moved. It is not for t38 (rev 42, 934da804, is place 31 of the lead's closed list); it is handed in again at t38's landing mail with the landed main merged.
+
+- COUNTS (MEASURED by the script that writes the file): 636 open rows of 981 ids; 7 closed in this rev (O30, O39, O252, O566, O590, O661, O802); 38 new (O944 to O981); 62 rows under another wait than in rev 42.
+- BY WAIT (MEASURED, the same script): nothing 220, the lead 201, another owner 133, Brandon 36, not owed 35, CONTRACT 4 8, the data 3, CONTRACT 3 0, UNKNOWN 0. Rev 42 held 605 open rows.
+- SECTION 2.2: the 33 revs of the lead's mail of 1:53 AM MT, in its order and under its names, each with a branch of origin that holds it and the rows that name it (MEASURED by `git rev-list f7132890..<rev>` at my fetch of 1:54 AM MT). 44 rows moved from nothing to the lead (t38 and its landing); no row is closed by the list.
+- SECTION 4.5, made anew as the lead's order of 10:09 PM MT, Dec 3, asks: from the tools' block GATE T36 on `agent/gate` b64d46c7 (STATED by the tools; I did not run the gate). It is a gate of 6546cfec, T36's main with the gate's rev: exit 1, 37 lines, 31 PASS. The six lines not PASS, each with the block's sentence and the rows beside it: M6 FAIL, LEVELS FAIL, JUDGED FAIL, M12.14 NOT BUILT, PLAY NOT GREEN, M12.15 NOT DUE. The block holds no table of its 37 lines. No gate has run on T37's main 43ae4af6 (row O941).
+- CLOSED BY THE OWNER'S WORD since the last block: O566 (the scene's count for BUILD-24 on 43ae4af6: STATED by F) and O802 (Q6's mail to me of 1:58 AM MT: nothing of it is left with Q6).
+- A WART MENDED: row O211's detail opened with the lead under the wait nothing; it is worded anew.
+- MEASURED for this rev: no whole npm test and no build (the rev changes one file of words). `agent/parts` stands at b2517582 with the counts of the block below (tsc exit 0; tests/tools/parts 1 file, 17 passed), not run again.
+- NOT DONE: five heads moved with no new text of their report and are not read past the head (`agent/boss-2` c4fdb469, `agent/riders` eeb62014, `agent/signs-a-cards-dv31` 31ef5d64, `agent/signs-la1` 824b8396, `agent/world-floors` 8363108f); MARKS 20 is laid from Q6's mail alone, its head not in my clone at the fetch of 1:54 AM MT; the owners' hand-in mails to the lead are not held by me.
+- A FAULT OF MINE, not in rev 43's section 6: my low mail to D2 for rev 42 called both candidates of ASKS rev 26 D2's; a second mail corrected it. It goes into the next rev's list of faults.
+- NEXT: the owners' rows that wait on nothing since rev 42, a mail each, once; then the fetches, and at t38's landing the pass over the 33 revs by ancestry, main merged into both branches, tsc and the quick list, and the hand-in.
+
 ## PARTS rev: every test of tests/tools/parts.test.ts under a named limit; OWED rev 43 being laid, not handed in (Dec 4, 2026, 1:47 AM MT, read from the clock)
 
 No hand-in of OWED is in this block: rev 42 (`agent/phase2-map` 934da804) is still the newest handed in. `src/data/MANIFEST.json` is not moved.
