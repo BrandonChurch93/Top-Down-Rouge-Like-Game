@@ -38,6 +38,7 @@ import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
+import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
@@ -577,12 +578,19 @@ export function buildData(root, opt = {}) {
   const behaviourNumbersWhere = 'pipeline/behaviour-numbers.where.tsv';
   const behaviourNumbers = (() => {
     const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'behaviours').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
-    const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-behaviours.md`,
+    // A behaviour's own line (the words under its heading, before its first card) is handed to its cards as the
+    // field "Behaviour", so that a measure of that line is read as a card's (pipeline/lib/behaviourlines.mjs).
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, behavioursMd = firstRun.byPath.get(behavioursFile);
+    if (!behavioursMd) throw new BuildError(`${behaviourNumbersWhere}: the plan holds no file ${behavioursFile}`);
+    let own;
+    try { own = withBehaviourLines(enemyCards.values, enemyCards.provenance, { lines: behavioursMd.lines, headings: behavioursMd.headings }, behavioursFile); } catch (e) { if (e instanceof BehaviourLineError) throw new BuildError(e.message); throw e; }
+    const r = readEliteNumbers(own.cards, own.prov, cardMeasures.values, behavioursFile,
       (heading) => { if (!classes.has(heading)) throw new BuildError(`${behaviourNumbersWhere}: the attack cards hold no behaviour card "${heading}"`); return classes.get(heading); },
       { path: behaviourNumbersWhere, text: fs.readFileSync(path.join(root, behaviourNumbersWhere), 'utf8') });
+    r.behaviourField = { name: BEHAVIOUR_FIELD, how: 'the one line of words under a behaviour\'s heading, before its first card, read as a field of each of its cards', lines: own.lines };
     views.values.behaviourAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
     views.counts.views++;
-    views.provenance.behaviourAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: behaviourNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    views.provenance.behaviourAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: behaviourNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance, behaviourField: r.behaviourField };
     return r;
   })();
 
