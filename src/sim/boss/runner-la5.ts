@@ -30,6 +30,7 @@
 //   the enemies' module; nothing here.
 import { PI, cos, hypot, sin } from '../../core/math';
 import type { BossFight, Ctx, Enemy, Json } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { laySignOwn, signOwn } from './role';
 import type { Beat, Signature } from './role';
 import { runnerKit, runnerOwn } from './runner';
@@ -145,11 +146,28 @@ export function cutLoose(): Signature<RunnerSeams> {
        * its stride's in place of its Run and its bursts).
        * Walk is `speed_walk` of the riding speed the kit's Run is `speed_run` of.
        */
-      beatTick(_state, ctx, fight, _body, now) {
-        if (now.name !== CUT_LOOSE || now.phase === 'tell') return null;
+      beatTick(state, ctx, fight, body, now) {
+        if (now.name !== CUT_LOOSE) return null;
+        if (now.phase === 'tell') {
+          // The release ring's tell (l.159): the ring hurts nothing, so the beat lays no hazard, the looking
+          // of beats.ts sees none, and this file says it (the seam of beats.ts, rule 2).
+          // PICK (boss-cards/LA5-frostpeak-pass.md l.159, the ring's tell; the slash a hit answers may be
+          // kept by the role to the next joint, beat.ts `hit`, and the role tells no signature that a beat
+          // was laid; it steps a beat from the tick after): said on the
+          // tell's first stepped tick, one sim tick after the ring shows; `liveAt` is the tell's own end.
+          // To undo: a word of the role's on the tick a beat is laid (asked of the roles' owner).
+          if (state.clock.tick === now.began + 1) sayBeat(ctx, body, CUT_LOOSE, 'none', 'tell', body.pos, now.until);
+          return null;
+        }
         const own = cutLooseOwn(fight);
         if (own.stalled) return null;
         own.stalled = true;
+        // "the trace-snap is one shot at the slash that ends the 0.9 s release ring of Cut Loose"
+        // (game-plan/sound/cues.tsv l.551, B239).
+        // PICK (cues.tsv l.551: B239 is one cue for "two moments", the panting a loop while the wolves are hitched): the
+        // one shot is said; a loop is no moment of the boss (bossBeat is one event a moment), and the cue
+        // has no second line to key it by. To undo: nothing here; a loop needs a line of its own in the data.
+        sayMoment(ctx, body, 'B239');
         const walk = (runnerKit(ctx.data, LAND).runLs / ctx.data.number('speed_run')) * ctx.data.number('speed_walk');
         return { openS: ctx.data.number('sled.cut_loose_open_s'), coins: 0, skip: 0, slowTo: walk };
       },
