@@ -1,5 +1,87 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 7:56 AM MT. THE BURROWER UNDER A ROOT (agent/enemies-burrower, for the larger trial after the gates): the loop no longer throws
+
+MANIFEST NOT MOVED. Over the gates' final c3ccd9b0 (main 878347f4): RED FIRST 9d0f94a9 (the test alone), the mend
+86a146eb (`src/sim/enemies/burrower.ts`, one guard), then this report. Found by the weapons' builder (7:34 AM MT)
+and ordered by the lead (7:36 AM MT): with the evolved Iron Snares the real loop threw, "The state holds a
+number that is no number at enemies[N].ai.burrower.bx".
+
+WHY IT THREW. A root is written as slowMult 0 (src/sim/weapons/frame.ts, root, tickStatuses). Under the soil
+the Burrower's stride was then 0, its share of the way left 0, the way of the tick (dx, dy) 0; the host's step
+of a way of no length answers 1 (clip.ts: no push, the whole share), so `went > 0` held and the travel's
+bearing was written as 0 / (left x 0).
+
+THE MEND. The bearing is written only by a way of some length (`const length = left * share; if (went > 0 &&
+length > 0)`); the arithmetic of a travelled tick is the same as before to the bit.
+
+WHAT A ROOTED BURROWER UNDER GROUND DOES, BY THE PLAN (no pick): it WAITS WHERE IT IS, and its travel's time
+runs on; when that time ends it breaks out (or pops up harmlessly) where it stands, whether the root is over or
+not. Read from: BALANCE-build.md l.108, "A root stops travel and nothing else: a tell runs on";
+ENEMIES-behaviours.md l.462, "`burrower_soil_travel_s` is at most 1.20 s"; l.466, "pop up harmlessly with
+arrival grace rather than wait invulnerable" and "If travel length was zero, use the bearing sampled at dig
+start". THIS DIFFERS from the sketch in the lead's order ("comes up again when the root ends, not before"): a
+root longer than the travel's time left (the base root is 0.80 s, the travel at most 1.20 s; a weapon's rank
+may give more) does not keep the body under, since the plan caps the time under the soil and a root stops
+travel alone. To undo, should the manager rule the other way: in the UNDER branch, shift `play.seenAt` by one
+on each rooted tick (as `hold` does for a Freeze).
+
+A FREEZE (the lead's 7:41 AM MT, the second case; a full Chill is no zero, it turns into a Freeze): read, then
+held by a test that is green without the mend: a frozen body does not think (index.ts l.1508), the hand's
+`hold` shifts the dig's end and the travel's end by a tick a tick, so it does not travel, does not throw, and
+comes up later by every tick it was held.
+
+TESTS (tests/sim/enemies/burrower-root.test.ts, new, 5, on the real module; each tick the bearing is asked
+finite and the state is hashed as the loop's guard hashes it):
+- stopped by a root, and by a slow of the whole speed with no mark, from its dig past its travel's time: it
+  stays targetable in the dig, waits under the soil where it dug on every tick of the travel's time, breaks
+  out there on the tick that time ends, its strip toward where the rider stood at the dig's start; the tell,
+  the strike and the recovery run on under the root. (2)
+- stopped the same two ways under the soil for the base root's time (`snare_root_s`): it stands while it
+  lasts, goes on on the first tick after, is up by the travel's end and nearer the rider than it stood. (2)
+- frozen in its dig and under the soil for `status_freeze_s` each. (1)
+
+THE SEARCH, the same shape in my files (a division by a stride, a share or a length that a root or a slow of
+the whole speed can bring to 0). Read, every `/` of src/sim/enemies (mine) and src/sim/director; none other
+found. What holds each place a stride or a length is under a line:
+- burrower.ts l.268 `stride / left`: `left <= 0` ends the travel before it. l.273, l.274: this mend.
+- flier.ts l.108 `most / left`: `if (left <= 0) return` above it; a stride of 0 gives a share of 0 and a step
+  of no way, and nothing is divided by the share. l.54 `cap / len`: only where len > cap. l.167: ticks + 1.
+- index.ts l.1217 `left / (speed * dt)` (a stampede's last step): taken only where speed * dt > left, and
+  left > 0 there (left <= 0 has left above). l.1261 `/ d` (a guard to its post): only where d > reach >= 0.
+  l.1298, l.1305, l.1095, l.1110, l.964, l.2008, l.2182: each under `> 0`. l.830 `cap / len`: len > cap.
+  l.1759: d made 1 where it is 0. l.1782: `len === 0` goes on above. l.1402: a rooted body's lunge takes the
+  share 0 by `rooted`, nothing divided.
+- plunderer.ts l.429, l.430 `/ went`: a length, under `went > 0`. l.141: `len2 > 0`.
+- skirmisher.ts l.333 `/ step`: `if (step <= 0) continue`. l.508, summoner.ts l.263, banner.ts l.126,
+  flier.ts l.129: times the share, over dt (a constant).
+- charger.ts l.117 `play.len / play.n`, index.ts l.1395 `reachL / ticks(strikeS)`, crow.ts l.101, l.136
+  `/ perTick`: the data's numbers alone (a strike's ticks, the sweep's speed), no slowMult in them; a root in
+  a charge is asked by `rooted` (charger.ts l.199).
+- hand.ts l.58, l.80, l.94, l.245, l.255, landrule.ts l.101, l.111, clip.ts l.61, crow.ts l.43, banner.ts
+  l.180: each under a `=== 0` or `> 0` of its divisor, or a count that is not empty.
+- director: ring.ts l.69 (`ask.size <= 0` is turned away at l.156), l.74, l.75 (a body's width, a radius);
+  index.ts l.279, l.290, l.407, l.700, l.1066, l.1328, sweep.ts l.160: each under its `=== 0` or `> 0`.
+NOT SEARCHED: the folders that are not mine (elites/, formation.ts, glamour.ts, shards.ts, ridges.ts,
+ruleland.ts, the bosses').
+
+MEASURED:
+- RED FIRST, 9d0f94a9, the new file alone: 4 failed, 1 passed of 5 (the four: "expected [ false, false ] to
+  deeply equal [ true, true ]", the bearing no number; the fifth is the Freeze, green as the code stood).
+- The mend 86a146eb: burrower-root.test.ts and burrower.test.ts, 2 files, 22 passed; `npx tsc --noEmit` exit 0.
+- THE WEAPONS' BUILDER'S OWN RIDE on 86a146eb (its scratch test, never committed): LA2.5, rider `all`, seed 0,
+  the evolved Iron Snares carried: "end clear at tick 39870 (665 s)", 1 passed, 50.6 s; on main 878347f4 it
+  measured the throw at tick 4112. The other five seeds it named (LA2.5 2, 3; LA4.6 0, 1, 2): NOT RUN by me.
+- The quick list on 86a146eb, niced, nothing beside it, 7:44 to 7:49 AM MT: 135 of 135 files, 2,129 passed,
+  0 failed, 1 todo; 5 min 07 s.
+- `node tools/replay.mjs` on 86a146eb, niced, alone, 7:50 to 7:55 AM MT: PASS, 9 of 9 replays equal at every
+  checkpoint and at the end.
+- NO WHOLE RUN and no build for this rev (the lead's order: the larger trial runs whole).
+
+STORED RIDES: not moved (replay above). PICKS: none new; 152 in 22 files marks at this sha in my files.
+NOT DONE: the Burrower's "If terrain blocks the strip, clip it before the tell" and the second site's way out,
+as the file's head says; nothing else of this order.
+
 ## Dec 4, 2026, 5:46 AM MT. THE GATE (agent/enemies-gate, for the gates' trial, right behind the walls' trial): the Plunderer leaves a walled field by a gate
 
 MANIFEST NOT MOVED. CODE TIP (the hand-in is this report's commit over it): the merge 8e7ba4187b82a1946b0ffea9e7173d1af0d785a8 = the gate's code 868d2bcf
