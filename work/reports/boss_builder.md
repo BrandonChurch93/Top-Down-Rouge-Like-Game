@@ -1,5 +1,128 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J LANES handed in (BUILD-36): a lane is its card's rectangle (Dec 3, 2026, 6:53 PM MT)
+
+agent/boss-lanes: the handed sha is 0393820e, the measured code; this report alone lies above it. Below it: agent/boss
+6faf5295 (J NEXT, J RAW, J ENDS, J DRUM, the tip the lead holds in t35) and origin/main fc03d98d (merged at
+b20523e0, never rebased). Its own commits: 8b584073 (red tests), f61945e2 (the mend), 74c6e97c (red tests of
+the 5:25 and 5:27 PM words), 0393820e (their mend).
+
+### The ask, as measured before the mend (main f7c9f80a, mailed 5:04 PM MT)
+
+- MEASURED by a temp test, run and deleted: the Breaker's Charge and the Twin's TOLD shape reached 0.800 L
+  beyond the card's far end and 0.800 L behind its near end (a capsule's two round ends), 0 past its sides;
+  the strike HURT 0.870 L behind the near end (the leading edge on its first tick), 0 beyond the far end.
+- MEASURED the same way: the crack of Cracked Step Plates (LA6.3, 40 cracks) HURT 0.800 L beyond both ends.
+- MEASURED: the giants' lunges 0 / 0 / 0 on a long lane; with a pillar half a hurt radius before the body
+  the Giant Ram's told shape reached 0.750 L beyond the far end and the Pounce Chain's 0.450 L (a second
+  fault, of a lane shorter than it is wide; mended here).
+- Venom Spray's round ends (0.125 L) stay as they are, by the lead's ruling of 5:05 PM MT.
+
+### What the rev holds
+
+- `src/sim/boss/lane.ts` (new): a lane is its card's rectangle (`Lane`: the two ends of its middle line and
+  its half width). `laneBox` is the contract's box of it for the hazard's mark; `laneOfMark` reads it back;
+  `laneTold` is the STAND-IN for what is told and what hurts; `laneAway` is the distance to the rectangle;
+  `laneKept` is the way-out check's reading: the rectangle grown as a true offset (two sides, two flat ends,
+  four round corners).
+- THE STAND-IN (the lead's words of 5:01 and 5:27 PM MT), named so in lane.ts over `laneTold` and in
+  index.ts over `lungeTold`: what is told and what hurts is a capsule as wide as the lane, drawn in at both
+  ends so that it reaches past neither end of the card; the four corners are unhurt. No hazard of mine is
+  laid as a box. The box is where it ends, when the lead mails that every reader reads a box.
+- The Breaker's Charge and the Twin's: told shape `laneTold(lane)`; the mark is
+  `{ kind: 'lane', shape: laneBox(lane), from }`, the card's rectangle, for the paint; the way-out check
+  reads `laneMark(lane)`, the rectangle grown.
+- The leading edge (the lead's ruling of 5:25 PM MT): cut at the lane's start. Until the front is
+  `boss_leading_edge_L` past the start the band is as deep as the front has gone; its front, width and place
+  are untouched, and nothing else of l.155 moves. Agreed with J2 in one mail each way (5:28, 5:29 PM MT): the
+  same rule, no shared helper.
+- The giants' lunges: the way-out check reads the lunge's rectangle (`lungeLane`); a lane shorter than it is
+  wide is told and hurts by `laneTold`. The Wall Breaker's check is the lane and its end ring as one mark.
+- Cracked Step Plates (breaker-la6.ts): the crack hurts by `laneTold` and carries a mark (it had none), the
+  rectangle as a box; `underRing` reads the rectangle. breaker-la7.ts reads the stone's place from the mark.
+- THE BOX READERS (the lead's word of 5:27 PM MT): `shapeMark`, `shapesMark` and `layTell` of index.ts take
+  AnyShape; a box handed to the frame's way-out check is read as its rectangle grown as a true offset.
+  `Frame.wayOut` (role.ts l.42) and `BeatMark.shape` (beat.ts l.24) are J2's, who opens them in the rev
+  after his lane mend (his mail of 5:29 PM MT); my test hands the box in through a cast until then.
+- THE LINES THAT KNOW A LANE BY `kind === 'capsule'`, mine of the table's list, each read:
+  breaker-la4.ts l.120 (`linesOf`) reads Venom Spray's own lines, which la4 itself lays as capsules and
+  which stay capsules by ruling: a box never reaches it. breaker-la6.ts l.110 and breaker-la7.ts l.189 are
+  gone: both read the lane from the mark's box (`laneOfMark`), MEASURED `grep -n "kind === 'capsule'"
+  src/sim/boss/breaker-la6.ts src/sim/boss/breaker-la7.ts`: no line. breaker-la8.ts l.133 reads the rolling
+  drum's own SolidShape, a barrier's shape and no hazard's: a box never reaches it. index.ts l.875
+  (`grownEdges`) reads a SolidShape too.
+
+### Red first, and the red controls
+
+- MEASURED on 8b584073, `npx vitest run tests/sim/boss/lanes.test.ts`: 7 of 10 red.
+- MEASURED on the old band, the two tests of the leading edge red: the band hurt 0.8667 L (the Charge) and
+  0.8682 L (the Twin) behind the lane's start on the strike's first tick.
+- MEASURED before `shapeMark` took a box: the box test red, "TypeError: mark is not a function".
+- Red controls, MEASURED: `laneKept` and `laneTold` put back on the capsule's arithmetic, 3 unit tests red;
+  the short lane's lines of the lunges taken out, the giants' tests red (0.750 L and 0.450 L, above).
+- A TEST MOVED WITH A RULE, said plainly: breaker.test.ts "only the leading edge ... hurts" asked the whole
+  depth on every tick and was red on the cut band; it now asks the depth the ruling gives (the lesser of
+  `boss_leading_edge_L` and the front's way). The red test of the ruling came first (74c6e97c).
+
+### MEASURED
+
+- g39, MEASURED 5:34 to 5:53 PM MT, `nice -n 15 npm test`, alone, on 0393820e itself (it holds origin/main
+  fc03d98d, merged at b20523e0; tree 5dfd4ad5): exit 1; 710 files, 709 passed, 1 failed; 10,869 tests passed,
+  1 failed, 1 expected fail, 47 skipped, 13 todo. `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,338
+  files). THE ONE RED is the scene's tests/scenes/level/lane-ride.test.ts l.74, "Breaker Charge, hazard 1,
+  tick 318: expected -0.9999999999999997 to be greater than -0.8": the test took the old capsule's round end
+  as its slack. The card's lane starts at the body's front by his hurt radius (ENEMIES-bosses.md l.153); the
+  scene's `laneOf` draws a box's ends in by its half width; on the strike's first picture his drawn circle
+  (0.6 L) ends 0.2 L short of the rectangle's near end. Mailed to the scene at 5:54 PM MT; not my file, not
+  touched in any branch.
+- g40, MEASURED 5:54 to 6:13 PM MT, the same command, alone, on 0393820e with that ONE LINE of the scene's
+  test laid over it by path, never committed (`expect(bodyAt + body.hurtRadius, where).toBeGreaterThan(
+  -lane.r - NEAR)`): exit 0; 710 files passed, 0 failed; 10,870 tests passed, 1 expected fail, 47 skipped,
+  13 todo. Stopped after the tests (tsc and build of the same code are g39's).
+- THE SCENE'S MEND is agent/scene-29 d67ef210 (SCENE 29 rev 13, the scene's mail of 6:08 PM MT): l.74 in
+  substance, with the scene's own two rows of the box readers' table. "d67ef210 lands with your 0393820e or
+  before it, never after."
+- g41, MEASURED 6:13 to 6:33 PM MT, the same commands, alone, on the never-pushed scratch fe6cd869 (parents
+  0393820e and d67ef210; tree 8cd9f13d): npm test exit 1; 719 files, 718 passed, 1 failed; 10,927 tests
+  passed, 1 failed, 1 expected fail, 47 skipped, 13 todo; tsc 0; build 0 (dist: 3,338 files). The scene's
+  lane-ride test passes. THE ONE RED is the effects' tests/world/effects/rings.test.ts ("answers every ring
+  of the scene ..."): the scene's rev lays a ring `reviveFloor` the effects on main do not answer. STATED
+  from the scene's mail: the effects' pair 06ba4ccb answers it, and the scene's own whole run of 0393820e +
+  507abdd3 + d67ef210 + 06ba4ccb + b015c8b6 began 6:08 PM MT and goes to the lead from the scene. UNKNOWN to
+  me: its counts. It passed on 0393820e alone (g39, g40), so it is no red of the lane mend.
+- The boss's folder, MEASURED 5:31 to 5:33 PM MT on 0393820e's tree, `npx vitest run tests/sim/boss`: 135
+  files passed; 2,455 tests passed, 10 skipped, 9 todo.
+- THE STORED RIDES, MEASURED 6:33 to 6:53 PM MT on the same scratch, `nice -n 15 npm run replay`: exit 1,
+  "FAIL 4 of 7 replays equal". Equal: replays/la1-1-all-seed-0, la1-1-none-seed-0, la1-1-none-seed-3,
+  judged/...-phone-upright. MOVED, as a rule mover's rides may: judged/la1-1-none-seed-20261202-ipad (first
+  at checkpoint 117 of 120, livePlay, world tick 41750), -phone-sideways (109 of 116, beforeChest, world tick
+  41896), -wide (114 of 119, beforeChest, world tick 42942); each plays twice alike. All three part in the
+  level's last stretch, where its Breaker stands. UNKNOWN: which of my lines parts each (not looked into);
+  STATED: the scene's d67ef210 is no rule. The three want remaking on the landed tree.
+
+### PICKS
+
+One new, one gone, the count as it was. New: lane.ts, a lane shorter than it is wide (the stand-in's words
+name no such lane; it is told ACROSS, a capsule of half its length; to undo: the box). Gone: index.ts,
+`lungeTold`'s pick is the STAND-IN now and named so.
+
+### NOT DONE
+
+- The box as the rules' form: waits on the lead's word that the table reads right for every reader.
+- The dodge check of the manager's point Two: STATED, no file of mine holds one (`grep -i dodge
+  src/sim/boss/index.ts`: no line); the frame's way-out check is the one check of mine.
+- L1's note on clearField (STATED: `enemies.remove` spends a removed body's hazards; the hazards of a body
+  dead before the warning are not spent by clearField; no test with the real enemies module yet).
+- `cloudGone` and B314 with SIGNS B, once ec9a82a9 is on main. BUILD-32 2(g), 3B, the Breaker's and the
+  giants' locks on walled maps, the Warlord's and the Runner's kits in stand-in.test.ts: as before.
+
+### QUESTION, with my pick
+
+The 5:27 PM mail's stand-in line says the way-out check asks the drawn-in capsule too. Mine reads the
+card's RECTANGLE grown as a true offset, the manager's point Two. It asks more of a place than the capsule
+does (the four corners are kept clear too), it reads no Hazard.shape, and it needs no change when the box
+comes. My pick: keep the rectangle.
+
 ## J ENDS and J RAW handed in with their whole run; J DRUM; BUILD-32B (Dec 3, 2026, 5:01 PM MT)
 
 ### The whole run of J ENDS + J RAW + J DRUM
