@@ -1,7 +1,97 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
+
+## MARKS 21 (R81: the hole of a mark), Dec 4, 2026, 3:17 to 5:56 AM MT
+
+Branch `agent/world-marks-hole`. It holds MARKS 20 (9d94e9c5) whole, A's contract rev 4f8615a4 (the field
+`hole` of an item of kind hazard and warning) and the landed main (20f1bbd5 and the records over it, to
+ad9e467e: MEASURED, `git diff --stat 20f1bbd5 origin/main -- src tests tools package.json bots replays` is empty).
+
+THE ORDER (the lead, 3:17 AM MT): "nothing of the mark is painted inside the hole, and the hole's two long
+sides carry the mark's own edge line ... Absent = whole, as before." And 4:13 AM MT: "The single-pixel gaps
+of the holed mark: mend first, then the sheet at 100 and 300 percent on the upright phone with the hand-in."
+
+WHAT IS BUILT
+- `src/world/marks/hole.ts` (new): `holedSink(sink, hole, tol, lap, most)` is a sink that hands every part of
+  a mark on cut by the hole's rectangle (`cut`): a part the hole does not meet goes on as it came; a part it
+  meets is laid in straight pieces (triangles with two equal sides and boxes, the two shapes the scene's sink
+  draws turned) and round rims in straight pieces no further than `rimOff` of the pale edge off their circle
+  (PICK 27). `paint.ts` wraps the sink where the item carries `hole` and lays the line after the mark.
+- The line (PICK 26, numbers.ts): the plan's ivory `edge_ivory_rgb` (#E7E6E1, read by its name), as wide as
+  the mark's pale edge, inside the hole flush with each long side, on the two long sides only, and only as
+  far as the mark reaches (a side that leaves the mark carries no line there). A mark that hurts nobody
+  (neutral) is cut and carries no line.
+- Absent `hole`: the painter's path is the one of MARKS 20, part for part (the count test of hole.test.ts and
+  the eleven older files stand unchanged).
+- Dev: `dev/install-hole.ts` and `still.mjs --hole` (no rule lays a hole on this tree: the scene's word of
+  3:54 AM MT), `dev/hole-sheet.py` (the sheet and its refusals), `dev/differ.py` (the proof that stills differ:
+  row O913 of work/OWED.md rides in with this rev), `dev/hole-specks.py` (the count of single pixels).
+
+THE GAPS AND THE MEND (PICK 28)
+Found at 4:08 AM MT: the upright phone's first sheet was refused by its own script (pixels of the bare floor
+in the mark beside the hole). Cause, MEASURED on the stills at 600 percent: the scene draws every part with
+hard edges (`antialias: false`), and where a corner of one straight piece lies on the side of another, a pixel
+between them is painted by neither, or by both. The mend (c92ccbc4, red first in a771770f): on a sink that
+says its device pixel (`pixelL`), a piece at full strength and a piece of the wash is laid out over its
+neighbours by an eighth of a pixel at every side (`STRIP.lap`), no corner further than half a pixel
+(`lapMost`); and where pieces are lapped, a triangle with a corner under 30 degrees is first cut into pieces
+with their point at that corner (`sharp`), so that long thin pieces meet side to side. MEASURED after it:
+the dark and the pale edge, the ivory line and the wash show no gap in the four stills (the sheet's script
+passes: 0 px of the hole's inside differ from the bare floor, and no bare pixel in the patch beside it).
+NOT MENDED: the fill. The floor shows through it, so a lap of it would be painted twice and stand darker;
+it is laid side by side as before and keeps single pixels a shade darker (painted twice) or lighter (not
+painted) in the slices the hole meets. `python3 src/world/marks/dev/hole-specks.py --dir out/work/marks-21
+--step <n> --window <w>`, MEASURED about 4:47 to 4:57 AM MT on the stills of c92ccbc4: pixels that differ
+from the whole mark by 12 of 255 or more, alone among their eight neighbours, further than 8 px from the
+hole and from every line: wide 35 (step 18815; 16 darker, 19 lighter) and 69 (18838; 38, 31); upright phone
+83 (18815; 47, 36) and 82 (18838; 29, 53). The count is the least there are (the tool keeps away from every
+flat colour at full strength). Seen at 300 percent and over, not at game size (my eye; STATED). UNKNOWN: how
+a real GPU lays the same parts (the stills are drawn in software). The cure for the fill is the scene's: a
+door that lays a shape of many corners (or a triangle of three free corners) as one part. One line for
+kit/REQUESTS.md is asked in the hand-in, for the rev after t39.
+ALSO SEEN, not of the hole: the holed and the whole still differ in single pixels along the round rims all
+round (a rim beside the hole is laid in straight pieces, the whole mark's is the scene's own sector), and the
+faint bands in the glow near the rim stand in the whole mark too.
+
+MEASURED
+- On c92ccbc4 (4:33 AM MT): `npx tsc --noEmit` no line; `npx vitest run tests/world/marks`: 12 files, 720
+  passed, 0 failed; 40.59 s (hole.test.ts 333). 61e778f8 over it changes a comment of numbers.ts, two dev
+  scripts in python, the proofs and their list: no line a test or the page reads.
+- The sheets' lines (hole-sheet.py, 4:38 AM MT) are in assets-src/marks/proof/MADE.txt, top entry: the hole
+  2.090 to 2.097 L wide against the plan's 2.1 L (`boggart.lee_width_L`), 0 px painted inside it, the ivory
+  only in the holed still, each still different from each.
+- THE WHOLE RUN: two, each ALONE on this machine (nothing beside it but a text file written in /tmp
+  during the first), niced, node_modules a real folder, gc off.
+  (a) 4:58:35 to 5:23:42 AM MT on the scratch 94b28c5e (never pushed, deleted): 588cd4f2 (this branch with
+  main ad9e467e) + A's agent/contract-t39 e72dbd5b + the scene's agent/scene-32 6ea7523e. npm test exit 1:
+  886 files, 885 passed, 1 failed; 13,301 passed, 4 failed, 6 expected fail, 51 skipped, 12 todo; build exit
+  0. The four reds are all of tests/sim/rider/walls-clip.test.ts ("gate: expected +0 to be 1") and NONE IS
+  THE MARKS': MEASURED 5:24 to 5:26 AM MT, that file alone: 19 passed on main ad9e467e and on MARKS 20
+  9d94e9c5; 3 failed of 16 on A's 4f8615a4 by itself; 4 failed of 19 on A's e72dbd5b by itself and on
+  588cd4f2 (which holds A's 4f8615a4, as it must: the marks read `hole` of it); still 4 failed with the
+  walls' trial's eight revs merged in; 19 passed once the rider's agent/rider-field-gates d6cfe3d3 is in
+  (its three changed lines of that file: the list of solids that cut no clipped mark is the contract's
+  SOLID_STOPS, "a wall cuts it, and a gate as the wall"). So: A's contract of t39 makes a gate cut a clipped
+  mark, and the rider's test follows in the gates' trial.
+  (b) 5:25:59 to 5:53:28 AM MT on the scratch 4a228cd1 (never pushed, deleted): 588cd4f2 + main 94be93b7
+  (records and keys over 20f1bbd5: no file of src, tests, tools changed) + A's agent/contract-t39 c5f917d7
+  (it holds a5513d97) + the walls' trial's other seven revs (6cdf8a28, 32295f08, 02746303, b8b8ddd7,
+  7f65326f, 2de066ce, db725911) + the scene's agent/scene-32 0eea9c62 + the rider's agent/rider-field-gates
+  d6cfe3d3. npm test exit 0: 901 files passed, 0 failed; 13,676 passed, 0 failed, 6 expected fail, 55
+  skipped, 13 todo; 1,630 s. npm run build exit 0. tests/world/kit/ui_kit.icon.test.ts did not red.
+  NOT MEASURED: a whole run on a union with the main after the gates' landing itself (it did not stand).
+
+PICKS: 28 (26 the line's ivory and width, numbers.ts, by LA7-gloaming-glade.md l.53 and BALANCE-feel.md l.222;
+27 `rimOff`, no line of the plan; 28 `lap` and `lapMost`, no line of the plan).
+Takes: 0 made, 0 kept (code part; no picture model was called).
+
+QUESTIONS in the hand-in, each with my pick: (1) the lead's "the mark's own edge line" against the plan's and
+the contract's "thin ivory line, never the danger colour" (LA7 l.53): built the plan's ivory. (2) a neutral
+mark is cut and carries no line. (3) the fill's single pixels end with a door of the scene; asked for the
+rev after t39. (4) the lap reaches up to an eighth of a device pixel into the hole (a sharp corner at most
+half a pixel): kept, it is under a pixel's middle.
 
 ## MARKS 20 ON THE LANDED MAIN (Dec 4, 2026, 4:10 to 4:13 AM MT): the hand-in
 
