@@ -2,7 +2,7 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## WEAPONS 14, the code before the merge of the landed t36 (Dec 3, 2026, 8:47 PM MT): O19, the walls cut the areas of the mount's lines
+## WEAPONS 14, the code before the merge of the landed t36 (Dec 3, 2026, 8:46 PM MT, clock read before the commit): O19, the walls cut the areas of the mount's lines
 
 OWED 40 row O19 (game-plan/BALANCE-build.md l.142, "area effects clip against impassable terrain, travel does not go through walls"; l.172, "Retain target-side caps and any view/terrain clipping"), by the lead's order of 8:26 PM MT and its change of 8:30 PM MT: no second meaning of a clip; the contract's ONE reading (src/sim/contract/clip.ts of trial/t36 3e2a662d, read only, never merged).
 
@@ -21,7 +21,7 @@ PICKS, 3 new (102 marks in 28 files; MEASURED by `rg -c "PICK \(" src/sim/weapon
 3. mutation.ts, the wings (clipCentre names no point for a box): a wing is cut from the knight's place, where its box begins. To undo: drop `open` at that line.
 Also by the same reading and not a pick of mine: the body's place is its centre, as clipCuts asks the rider's place; a big body whose rim is in an area and whose centre is behind a wall is cut.
 
-Tests, red first (MEASURED, 8:33 to 8:36 PM MT): the describe "the walls cut the areas of the lines (O19)", 10 tests, one clause each. Each of nine lays its scene twice, with a wall and with a pillar of the same shape at the same place, and expects the pillar to cut nothing; the tenth is a wall that does not stand between. On b4795f12's mutation.ts: 9 failed, 37 passed. With the change: 46 passed. With the change taken out again (HEAD's mutation.ts): the same 9 failed.
+Tests, red first (MEASURED; ended 8:36 PM MT by the clock; begun after the contract agent's mail stamped 8:33 PM MT, the start not read): the describe "the walls cut the areas of the lines (O19)", 10 tests, one clause each. Each of nine lays its scene twice, with a wall and with a pillar of the same shape at the same place, and expects the pillar to cut nothing; the tenth is a wall that does not stand between. On b4795f12's mutation.ts: 9 failed, 37 passed. With the change: 46 passed. With the change taken out again (HEAD's mutation.ts): the same 9 failed.
 
 A FAULT OF MY OWN TEST, cured here: mutation.test.ts, "Blight ... stage 3: the death of a Rotted body near the knight marks the nearest living round its corpse, at the raised bonus" proved nothing since it was written. Its body was killed by the test's own call of enemies.damage after the fire of the tick, which notes no kill of the frame, so no spread ever ran, and its one expect on the marks was `every` over an empty list. Found by the wall test's pillar control, which stayed false. Now the body stands in the path of the line's own weapon (found by a ride against a row of bodies: `struckWithin`), is Rotted by its hit, and dies to its next hit inside the fire; the expect is the list of the other body's marks equal to one mark of the raised bonus. The test is stronger, not weaker; the rule was right all along (MEASURED: it passes on b4795f12's mutation.ts).
 
