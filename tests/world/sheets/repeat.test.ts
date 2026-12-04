@@ -3,12 +3,12 @@
 // file, goes to its sheet in pack.json, and the loader gives that sheet, and no other, the address mode
 // `repeat`. The word moves no byte of a picture.
 import { createHash } from 'node:crypto';
-import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import { ROOT, buildAll } from '../../../pipeline/art/pack.mjs';
 import { webpEncoder } from '../../../pipeline/art/lib/webp.mjs';
-import { holdSide, loadPack } from '../../../src/world/sheets/load';
+import { PACKS, holdSide, loadPack } from '../../../src/world/sheets/load';
 import type { PackJson } from '../../../src/world/sheets/pack';
 
 const TEST_PART = join(ROOT, 'pipeline/art/test-part');
@@ -80,6 +80,37 @@ describe('a tile that joins itself: the pack', () => {
     expect(scratch('packed', () => undefined, (frames) => { frames[0].repeat = true; }).faults.join('\n')).toMatch(words);
     expect(scratch('false', (f) => { f.repeat = false; }).faults.join('\n')).toMatch(words);
     expect(scratch('a-word', (f) => { f.repeat = 'yes'; }).faults.join('\n')).toMatch(words);
+  });
+});
+
+describe('a tile that joins itself: the game\'s packs', () => {
+  const said: string[] = [];
+  for (const part of readdirSync(join(ROOT, 'assets-src'))) {
+    const path = join(ROOT, 'assets-src', part, 'part.json');
+    if (!existsSync(path)) continue;
+    const m = JSON.parse(readFileSync(path, 'utf8')) as { part: string; pack: string; frames?: { name: string; repeat?: unknown }[] };
+    for (const f of m.frames ?? []) if (f.repeat !== undefined) said.push(`${m.pack} ${m.part}/${f.name}`);
+  }
+
+  it('name `repeat` on the sheet of each frame whose part says the word, and on no other sheet', () => {
+    const got: string[] = [];
+    for (const pack of PACKS) {
+      const json = JSON.parse(readFileSync(join(ROOT, 'public/assets', pack, 'pack.json'), 'utf8')) as PackJson;
+      json.sheets.forEach((sheet, n) => {
+        if (!('repeat' in sheet)) return;
+        expect(sheet.repeat, `${pack} ${sheet.file}`).toBe(true);
+        const on = Object.entries(json.frames).filter(([, f]) => f.sheet === n);
+        // one frame, the whole sheet: a second frame on a repeating sheet would bleed over its edge
+        expect(on.length, `${pack} ${sheet.file}`).toBe(1);
+        expect([on[0][1].x, on[0][1].y, on[0][1].w, on[0][1].h], on[0][0]).toEqual([0, 0, sheet.width, sheet.height]);
+        got.push(`${pack} ${on[0][0]}`);
+      });
+    }
+    expect(got.sort()).toEqual([...said].sort());
+  });
+
+  it('hold the floor\'s base of LA1 as such a tile (FLOOR 11: the base as one repeating picture)', () => {
+    expect(said).toContain('la1 floor-la1/base');
   });
 });
 

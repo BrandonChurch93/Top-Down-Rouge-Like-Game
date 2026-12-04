@@ -16,7 +16,8 @@
    "width": 1094,
    "height": 1094,
    "bytes": 1672044,
-   "sha256": "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8"
+   "sha256": "5f656fe1a55da3e91bd4b3277731256dd0c1521eaa5220f41945fc7f4fdcefe8",
+   "repeat": true
   }
  ],
  "parts": {
@@ -15954,7 +15955,7 @@
   "assets-src/floor-la1/base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
   "assets-src/floor-la1/flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
   "assets-src/floor-la1/flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
-  "assets-src/floor-la1/part.json": "4d05a5bffac5f684092987ce0c9e0377f2f1c5565a47fb0c3daf272a7d412f35",
+  "assets-src/floor-la1/part.json": "44dd5bc923e2f6061e18454bcc13bdff0ca99beea05aa486425a0b9efb117512",
   "assets-src/floor-la1/paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
   "assets-src/floor-la1/paving_b.png": "92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa",
   "assets-src/floor-la1/paving_c.png": "c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987",
