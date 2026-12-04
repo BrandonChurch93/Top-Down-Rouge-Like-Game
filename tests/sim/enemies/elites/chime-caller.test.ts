@@ -246,7 +246,9 @@ describe('the planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; addendum 01
     expect(bed.bag().refreshAt).toBe(-1);
     bed.step(pulse - bed.state.clock.tick + 1);
     expect(bed.links.length).toBe(1);
-    expect(momentsOf(bed).map((m) => m.beat)).toEqual(['staffBroken']);
+    // The Cadence's link was live when the staff broke: its snap is said, then the staff's own moment (l.542;
+    // ./links-snap.test.ts); the pulse that was due says no 'cadence' after them.
+    expect(momentsOf(bed).map((m) => m.beat)).toEqual(['linksSnap', 'staffBroken']);
   });
 
   it('a veteran\'s staff stands through the echo: a target in each of the two tells and in neither chime, recalled after the echo', () => {

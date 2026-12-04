@@ -122,9 +122,10 @@ export function recoveryPushOf(heading: string): number | null {
 /**
  * How deep a lane's leading hurtbox is: the Strike's own `deep_L` where the card names it (the Cut-in, "a
  * 0.52 L deep hurtbox", ENEMIES-behaviours.md l.133); else the lane's width, as the Crossing Pair's one
- * measure says of both ("a 0.52 L wide and deep leading body", l.144).
+ * measure says of both ("a 0.52 L wide and deep leading body", l.144). Never the Strike's `wide_L` where a
+ * `deep_L` is named (the manager's BUILD-32B 1 (h)); exported for the test that holds it.
  */
-function depthOf(heading: string, width: number): number {
+export function depthOf(heading: string, width: number): number {
   return enemyCardMeasures[heading]?.['Strike']?.named['deep_L'] ?? width;
 }
 

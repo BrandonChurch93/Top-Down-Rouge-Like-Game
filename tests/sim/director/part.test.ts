@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { proseNumber } from '../../../src/data/index';
 import type { State } from '../../../src/sim/contract/index';
-import { makeBed, mine } from './driver';
+import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
 
 /** The seed of the ride the lead names: a seed is no number of the game. */
 const RIDE_SEED = 20261202;
@@ -37,5 +37,5 @@ describe('a part of the enemies\' own in the director\'s run', () => {
     // The part stood beside them for a tick or more of the measure, and bodies arrived while it did.
     expect(stood).toBeGreaterThan(0);
     expect(plain.state.director.onScreen).toBeGreaterThan(0);
-  });
+  }, RIDE_LIMIT_MS);
 });

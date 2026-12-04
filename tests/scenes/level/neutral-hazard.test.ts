@@ -207,6 +207,45 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
     expect(() => rowOf('warning').parts({ ...round, shape: 'no_such_shape' }, recorder().sink)).toThrow(/no_such_shape/);
   });
 
+  it('lays every mark of the look `neutral` under all the other marks, whenever it lands, and keeps the order of the marks on each side (red control: by the landing alone the neutral ones lie among danger\'s)', () => {
+    // game-plan/ENEMIES-elites.md l.43: the Captain's aura expands "under all danger marks".
+    const b = bed();
+    const at = (i: number): Shape => ({ kind: 'circle', x: b.x + R * (4 + i), y: b.y, r: R * 2 });
+    const tick = b.state.clock.tick;
+    const lands = (n: number): Partial<Hazard> => ({ liveAt: tick + SPAN * n, endAt: tick + SPAN * (n + 1) });
+    // In the state's order: danger soon, an aura that lands first of all, danger late, an aura that lands
+    // last of all, an event's warning between, a solid's tell, danger that is live.
+    const soon = lay(b, at(0), { raw: rawOf(b), ...lands(2) });
+    const auraFirst = lay(b, at(1), { raw: 0, effect: 'none', ...lands(1) });
+    const late = lay(b, at(2), { raw: rawOf(b), ...lands(4) });
+    const auraLast = lay(b, at(3), { raw: rawOf(b), effect: 'none', ...lands(5) });
+    const notice = lay(b, at(4), { raw: 0, ...lands(3) });
+    const solid = lay(b, at(5), { raw: 0, effect: SOLID, ...lands(3) });
+    const live = lay(b, at(6), { raw: rawOf(b), phase: 'live', liveAt: tick, endAt: tick + SPAN });
+    const all = [soon, auraFirst, late, auraLast, notice, solid, live];
+    b.model.tick(b.state, []);
+    const list = b.model.list(b.state, 0);
+    const ids = new Set(all.map((h) => h.id));
+    const drawn = list.filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && ids.has(it.id));
+    expect(drawn.length).toBe(all.length);
+    const neutral = drawn.filter((it) => it.look === WARNING_NEUTRAL);
+    expect(neutral.map((it) => it.id)).toEqual([auraLast.id, auraFirst.id]);
+    // Every neutral one before every other one.
+    const lastNeutral = Math.max(...neutral.map((it) => drawn.indexOf(it)));
+    const others = drawn.filter((it) => it.look !== WARNING_NEUTRAL);
+    expect(Math.min(...others.map((it) => drawn.indexOf(it)))).toBeGreaterThan(lastNeutral);
+    // The others keep the order of mark_draw_order: the latest strike first, a live one last; two of one
+    // tick in the state's order.
+    expect(others.map((it) => it.id)).toEqual([late.id, notice.id, solid.id, soon.id, live.id]);
+    // Red control: sorted by the landing alone, the last aura is first and the first aura lies over danger.
+    const byLanding = [...all].sort((p, q) => q.liveAt - p.liveAt).map((h) => h.id);
+    expect(byLanding).not.toEqual(drawn.map((it) => it.id));
+    expect(byLanding.indexOf(auraFirst.id)).toBeGreaterThan(byLanding.indexOf(soon.id));
+    // And no mark of them over a body.
+    const firstBody = list.findIndex((it) => it.kind === 'enemy' || it.kind === 'rider');
+    expect(firstBody).toBeGreaterThan(Math.max(...drawn.map((it) => list.indexOf(it))));
+  });
+
   it('shakes the picture for a boss\'s strike that hurts, and not for one with an effect, whatever its raw', () => {
     const shaken = (more: Partial<Hazard>): number => {
       const b = bed();
