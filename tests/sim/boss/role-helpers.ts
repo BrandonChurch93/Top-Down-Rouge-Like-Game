@@ -12,7 +12,7 @@
 import { expect } from 'vitest';
 import { levels, rosters } from '../../../src/data/index';
 import { addEnemy, isHoled, makeFixture, shapeBox, stubModules, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
-import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, HazardShape, LevelId, Modules, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, HazardShape, LevelId, Modules, SimEvent, SolidShape, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
 import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
@@ -23,8 +23,12 @@ export interface RoleCalls {
   spawned: SpawnRequest[];
   /** Every helper the role asked the frame for: its behaviour and its entry mark. */
   helpers: { behaviour: string; mark: Vec }[];
-  /** Every way-out check the role asked for, with the answer given. */
-  wayOut: { marks: AnyShape[]; tellS: number; rider: Vec; answer: boolean }[];
+  /**
+   * Every way-out check the role asked for, with the answer given. `raised`: a copy of the solids handed as
+   * to be raised; the roles' test frame always writes it (none handed: an empty list), another frame of a
+   * test that hands none may leave it out.
+   */
+  wayOut: { marks: AnyShape[]; tellS: number; rider: Vec; answer: boolean; raised?: SolidShape[] }[];
   removed: number[];
   placed: unknown[];
   xp: { amount: number; source: string }[];
@@ -199,9 +203,10 @@ export function roleFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, 
   const base = makeFixture({ modules, start: { level: where.level } });
   const out = { ...base, calls, answer: () => undefined } as unknown as RoleFixture<K>;
   const frame: Frame = {
-    wayOut(state, _ctx, fight, rider, tellS, marks) {
+    wayOut(state, _ctx, fight, rider, tellS, marks, raised) {
+      // The test frame counts no solid, standing or to be raised (wayOutByTrying): it tells what it was handed.
       const answer = out.answer(marks) ?? wayOutByTrying(base, fight, rider, tellS, marks);
-      calls.wayOut.push({ marks: structuredClone(marks), tellS, rider: { ...rider }, answer });
+      calls.wayOut.push({ marks: structuredClone(marks), tellS, rider: { ...rider }, answer, raised: structuredClone([...(raised ?? [])]) });
       void state;
       return answer;
     },

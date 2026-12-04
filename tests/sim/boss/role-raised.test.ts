@@ -61,6 +61,6 @@ describe('the roles\' Frame hands a solid to be raised to the way-out check (rol
     const [plain, told] = f.calls.wayOut.slice(before);
     expect(plain!.raised).toEqual([]);
     expect(told!.raised).toEqual(raised);
-    expect(told!.raised[0]).not.toBe(raised[0]);
+    expect(told!.raised![0]).not.toBe(raised[0]);
   });
 });
