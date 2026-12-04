@@ -2,6 +2,40 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WHICH REV OF T38 MOVED THE SEVEN RIDES (the lead's item 3 of 5:34 AM; Dec 4, 2026, 8:48 AM MT)
+
+No file of the game moved; nothing committed but this section. The UNKNOWN of the section "BUILD-46" below
+("Moved by t38 ... UNKNOWN which part of t38") is answered for six of the seven rides.
+
+How (MEASURED; a scratch test never committed, zz_part.test.ts, in two scratch worktrees, one at C's tree
+c015b474 and one at main 20f1bbd5): the same ride as before (the evolved Iron Snares from tick 0, rider
+`all`, the riders' own mind), the whole State but `meta` and `log` hashed after every step on both trees,
+the key `stronger` left out of the hash; the first step where the two hashes part, and the two states of
+that step laid side by side. Then the same step's hash on the merges of t38, one after another
+(`git checkout --detach <merge>`), to see at which merge it turns from C's hash into main's.
+
+| ride | first parting, tick | what parts there | the rev |
+|---|---|---|---|
+| LA4.7 s0 | 13,363 | the Great Roc: main begins the tell of Buck the Downdraft where C's tree goes on in the Cry's recovery (boss.own.skylord.attack "call" against "Buck the Downdraft") | SIGNS A da7d88f9 (its commit 0b7eac86, which adds src/sim/boss/skylord-la4.ts): STATED by `git log` of that file, not walked |
+| LA4.7 s1 | 13,329 | the same | the same |
+| LA4.7 s3 | 13,318 | the same | the same |
+| LA3.4 s2 | 3,600 | a War Banner body (enemy_la3_swamp_hag, id 201) on the tick it spawned: its first step goes another way | MY OWN: HELPER ROWS rev 2 e3c2f7ec (O36, the Banner seeks the middle of its group; commit 62eb0eb2). MEASURED: at the merge before it (32701f36) step 3,700 has C's hash, at its merge (2f9032f0) and after main's |
+| LA6.4 s1 | 3,616 | a War Banner body (enemy_la6_banner_of_ruin, id 250) on the tick it spawned | the same, MEASURED the same way (step 3,736) |
+| LA5.7 s1 | 6,060 | a spawn of that tick draws another body (enemy_la5_frost_draugr against enemy_la5_snow_stalker; state.rng parts) | the ENEMIES merge 7eab6b62 (ENEMIES 27, 27b, 28). MEASURED: on agent/enemies at 1bb5c62b (27b) and every commit after, step 6,239 has C's hash and step 6,240 main's. Which commit of ENEMIES 27: UNKNOWN (before 27b the director's bag moves the hash from the first tick; READ: 11d32af0, "the minute's plan on a tick ... live shares") |
+| LA5.2 s1 | 36,774 | a spawn of that tick draws another body (frost_draugr against icebound_huskarl), the same keys as LA5.7 s1 (`ai.far`, `round`, `roundOf`, `slot`) | UNKNOWN by measure (not walked); READ: the same |
+
+- Before those partings one key alone differs, from tick 12,600 of LA4.7 s0 on: `boss.stronger: true` on
+  main (J 38 47cb1edb, "the fight carries stronger: true"); with it left out the states are equal to the
+  tick of the table (MEASURED on LA4.7 s0: 0 lines of diff at step 13,723).
+- So the Snares' numbers that moved on LA3.4 s2 and LA6.4 s1 moved by my own O36 (a Banner that walks
+  another way changes the fight that follows), not by a rule on a standing boss; LA4.7's three by the
+  Roc's signature, which comes before the Runner's fight in that level.
+- AGAINST THE ORDER, said plainly: the lead's word was "do not ride whole levels for it". LA5.2 s1 parts
+  late, so finding it rode 37,825 steps on both trees, nearly the whole level; and my first try of LA4.7 s0
+  rode 40,000 steps on both. The others stopped at 8,000 or 16,000 steps. All between 8:26 and 8:48 AM MT,
+  nothing else running.
+- The four rides that did not move (LA5.7 s0, LA5.7 s3, LA6.7 s0, LA4.4 s1): not ridden again.
+
 ## HELPER ROWS 2 rev 1: O347 and O192, with O246, O431 and O348 as measured (Dec 4, 2026, 8:17 AM MT)
 
 Branch agent/helper-rows2 from the landed main 878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (the lead's mail of
