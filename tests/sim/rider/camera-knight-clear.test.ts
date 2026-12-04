@@ -13,6 +13,8 @@
 // outer ring alone at no more than the window's cap; at the cap the lock stands with the outer ring whole,
 // its lower edge on the lower edge of the HUD-clear rectangle, and what room there is above the ring. The
 // limit, (v): "after a hit, under the aura and in the fall his picture stands higher; no zoom is spent on it".
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
@@ -26,7 +28,7 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
 import { knightReach } from './knight-reach';
-import { BARE, ROOM, ROOMY, UP, UP_NAME, heldAtCap } from './knight-room';
+import { BARE, MADE, ROOM, ROOMY, UP, UP_NAME, heldAtCap } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
@@ -50,6 +52,9 @@ const SMALL = Number.EPSILON * COURT_HALF * COURT_HALF * COURT_HALF;
 const REST = EASE * PER_CENT;
 /** A stretch of a ride: long enough to come to speed, to the wall and along it. */
 const STRETCH = EASE + EASE;
+
+/** The text of the addendum that makes the knight's setting (a carried file: the limit above is a reader's). */
+const ADDENDUM_018 = readFileSync(fileURLToPath(new URL('../../../kit/addenda/018-the-knights-room-above-a-ring.md', import.meta.url)), 'utf8');
 
 /** The painted knight's reach above his pivot, in L, from the painter and the pack. */
 const REACH = knightReach();
@@ -182,7 +187,18 @@ describe('the painted knight\'s reach above his pivot, read from his painter and
     expect(BAND + BODY + ROOM).toBeGreaterThanOrEqual(REACH.plain);
   });
 
-  it.todo(`the made data holds ${UP_NAME} (addendum 018, after the landing; the data's agent makes it): until then the number is carried in this test alone`);
+  // BUILD-42 (a), the lead's word of Dec 4, 2026, 1:33 PM MT ("Make the todo a real test at the addendum's
+  // number"): the made data holds the setting (src/data/settings.json), and its number is the one the
+  // addendum writes on its own line, read here from the addendum's text and typed nowhere.
+  it(`the made data holds ${UP_NAME} at the number kit/addenda/018 writes under "The setting"`, () => {
+    const line = ADDENDUM_018.split('\n').find((l) => l.startsWith(`- \`${UP_NAME}\` = `));
+    expect(line).toBeDefined();
+    const said = Number(line!.slice(line!.indexOf('=') + 1).trim().split(' ')[0]);
+    expect(Number.isFinite(said)).toBe(true);
+    expect((MADE.tables.settings as Record<string, unknown>)[UP_NAME]).toBeDefined();
+    expect(MADE.number(UP_NAME)).toBe(said);
+    expect(UP).toBe(said);
+  });
 });
 
 describe('(1) no part of the painted knight above the strip\'s lower side: a short ride at the top wall', () => {

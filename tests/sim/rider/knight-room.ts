@@ -8,27 +8,18 @@ import type { SimData, State } from '../../../src/sim/contract/index';
 import { ringFit } from '../../../src/sim/rider/index';
 
 /** The plan's setting of addendum 018, by its name: "how far the knight's standing or riding picture reaches above his place on the ground". */
-export const UP_NAME = 'rider_picture_reach_up_L';
+export const UP_NAME = 'rider_picture_reach_up_L' satisfies SettingName;
 /** The made data, as src/data holds it. */
 export const MADE = buildData();
-/** Whether the made data holds the setting yet (the data's agent makes it: DV34). */
-export const madeHolds = (MADE.tables.settings as Record<string, unknown>)[UP_NAME] !== undefined;
 /**
- * STAND-IN, the one number carried here, in the tests alone (the lead's order of Dec 4, 2026, 12:44 AM MT:
- * "The setting is read BY ITS NAME from the made data (the data's agent makes rider_picture_reach_up_L when
- * addendum 018 is on main ...); until then your branch may ... carry it in the TEST alone, never typed in
- * src/"). Addendum 018, The setting: "`rider_picture_reach_up_L` = 1.40 L". It is read only while the made
- * data holds no such name; from the day it does, the data's number is the one read and this line goes.
+ * The setting's number, read from the made data by its name (the lead's order of Dec 4, 2026, 12:44 AM MT:
+ * "The setting is read BY ITS NAME from the made data"). The made data holds it since the landing of
+ * addendum 018 (src/data/settings.json, rider_picture_reach_up_L; the lead's word of Dec 4, 2026, 1:33 PM
+ * MT), so the number once carried in this file is gone and no number of it is typed in a test.
  */
-const CARRIED_UP = 1.40;
-/** The setting's number: the made data's where it holds it. */
-export const UP = madeHolds ? MADE.number(UP_NAME as SettingName) : CARRIED_UP;
-/** The data with the setting: the made data where it holds it, else the made data and the carried number under the name. */
-export const ROOMY: SimData = madeHolds ? MADE : {
-  ...MADE,
-  number: (name) => ((name as string) === UP_NAME ? CARRIED_UP : MADE.number(name)),
-  tables: { ...MADE.tables, settings: { ...MADE.tables.settings, [UP_NAME]: { kind: 'number', value: CARRIED_UP } } as SimData['tables']['settings'] },
-};
+export const UP = settingNumber(UP_NAME);
+/** The data with the setting: the made data. */
+export const ROOMY: SimData = MADE;
 /** The data without the setting, as the made data stood before addendum 018: the rules' stand-in reads it as no room. */
 export const BARE: SimData = {
   ...MADE,
