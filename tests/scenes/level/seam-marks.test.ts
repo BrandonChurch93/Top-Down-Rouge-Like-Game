@@ -7,14 +7,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
-import { drawnHeightL, paintedHealthBarLift, paintedHealthBarTop } from '../../../src/scenes/level/bodies';
+import { drawnHeightL, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver, paintedHealthBarTop } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, FORMS_WITH_HEALTH, SPARK_GUARD, barAtTopShows } from '../../../src/scenes/level/kinds';
+import { FLAG, FORMS_WITH_HEALTH, SPARK_GUARD, barAtTopShows, bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, healthBarLift, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
+import { bodyTopL } from '../../../src/world/bodies/top';
 import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 import type { Part } from './run';
 
@@ -26,6 +27,17 @@ afterEach(() => {
   if (healthPainted) unregister('health', ANY, ANY);
   healthPainted = false;
 });
+
+/**
+ * How far over a painted body's feet the middle of its health mark lies: above the body's own top where it
+ * says one (src/world/bodies/top.ts, bodyTopL: one number a body, over all its poses; the manager's BUILD-37,
+ * point 5, of Dec 3, 2026), else above the drawn length of its class. And the mark's top, dark back and all.
+ */
+const paintedLift = (look: string, form: string, r: number): number => {
+  const top = bodyTopL(look, form);
+  return top !== undefined ? paintedHealthBarLiftOver(top, r) : paintedHealthBarLift(r);
+};
+const paintedTop = (look: string, form: string, r: number): number => paintedLift(look, form, r) + paintedHealthBarHalf(r);
 
 /** The plan's table of body classes: the drawn length and the body radius of a class, by its name. */
 function classRow(name: string): { drawn: number; radius: number } {
@@ -123,8 +135,8 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
         // The item's place is the body's feet; up the screen is the lesser y. The lower side of the mark,
         // dark back and all, lies above the body's drawn height, and not on it.
         const lower = back[0]!.y + back[0]!.sy / 2;
-        expect(lower).toBeLessThan(body.y - drawn);
-        expect(body.y - mark.y).toBeCloseTo(paintedHealthBarLift(body.size), 12);
+        expect(lower).toBeLessThan(body.y - (bodyTopL(body.look, body.form) ?? drawn));
+        expect(body.y - mark.y).toBeCloseTo(paintedLift(body.look, body.form, body.size), 12);
         expect(back[0]!.y).toBe(mark.y);
         // The same mark as over the stand-in, moved up and nowhere else: its size, its colour, its fill inside it.
         const was = plain.get(body.id)!;
@@ -133,7 +145,7 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
         expect(fill[0]!.y).toBe(back[0]!.y);
         expect(fill[0]!.sy).toBeLessThan(back[0]!.sy);
         // Its top, where a number starts, is the back's upper side.
-        expect(body.y - paintedHealthBarTop(body.size)).toBeCloseTo(back[0]!.y - back[0]!.sy / 2, 12);
+        expect(body.y - paintedTop(body.look, body.form, body.size)).toBeCloseTo(back[0]!.y - back[0]!.sy / 2, 12);
       });
       // A painter of `health`: it lays the mark, and the scene lays no bar of its own with it.
       const got: DrawItem[] = [];
@@ -198,7 +210,7 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
       // Over a painted body the lift is the painted body's.
       register('enemy', ANY, ANY, () => {});
       painted = true;
-      expect(sizeOf()).toBeCloseTo(paintedHealthBarLift(body.radius) + body.radius * TRACK.tall * TRACK.anchor, 12);
+      expect(sizeOf()).toBeCloseTo(paintedLift(bodyLook(body.body).id, body.form, body.radius) + body.radius * TRACK.tall * TRACK.anchor, 12);
       unregister('enemy', ANY, ANY);
       painted = false;
       // A painter that lays a box: half of it stands over its middle.
@@ -270,9 +282,10 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
     painted = true;
     const over = new SceneModel();
     over.tick(state, [hit()]);
-    expect(numberOf(over).size2).toBe(paintedHealthBarTop(body.radius));
+    const look = bodyLook(body.body).id;
+    expect(numberOf(over).size2).toBe(paintedTop(look, body.form, body.radius));
     expect(numberOf(over).size2).toBeGreaterThan(bare);
-    expect(numberOf(over).size2).toBeGreaterThan(drawnHeightL(body.radius));
+    expect(numberOf(over).size2).toBeGreaterThan(bodyTopL(look, body.form) ?? drawnHeightL(body.radius));
   });
 
   it('starts a damage number over a painted body with no health mark clear of the body\'s drawn top (R12)', () => {
@@ -346,5 +359,44 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
       expect(Math.cos(spark.angle)).toBeCloseTo(facing, 12);
       expect(Math.sin(spark.angle)).toBeCloseTo(0, 12);
     }
+  });
+});
+
+// One number a body (the manager's BUILD-37, point 5, as the lead mailed it on Dec 3, 2026, 10:48 PM MT: "YES to
+// one number a body (its highest drawn top over all its poses), the bar above it, the same for every pose").
+describe('the health mark over a painted body that says its own top', () => {
+  it('lies one fill-height over that top, hit and turned too, and over the class\'s drawn length where the body says none', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    register('enemy', ANY, ANY, () => {});
+    painted = true;
+    const bodies = state.enemies.filter((e) => !e.gone && FORMS_WITH_HEALTH.includes(e.form) && !barAtTopShows(state, e.id));
+    const own = bodies.filter((e) => bodyTopL(bodyLook(e.body).id, e.form) !== undefined);
+    // The test bites: a body of the demo says its own top. RED CONTROL: the two measures differ for it.
+    expect(own.length).toBeGreaterThan(0);
+    for (const e of own) expect(paintedLift(bodyLook(e.body).id, e.form, e.radius)).not.toBe(paintedHealthBarLift(e.radius));
+    const model = new SceneModel();
+    model.tick(state, dev.events);
+    const liftOf = (e: { id: number }): number => {
+      const list = copy(model.list(state, 0));
+      const body = list.find((o) => o.kind === 'enemy' && o.id === e.id && o.windPart !== true)!;
+      return body.y - list.find((o) => o.kind === 'health' && o.id === e.id)!.y;
+    };
+    for (const e of bodies) {
+      const look = bodyLook(e.body).id;
+      const top = bodyTopL(look, e.form);
+      const first = liftOf(e);
+      expect(first).toBeCloseTo(paintedLift(look, e.form, e.radius), 12);
+      // The lower side of the dark back is over the body's own top, and never on it.
+      if (top !== undefined) expect(first - paintedHealthBarHalf(e.radius)).toBeGreaterThan(top);
+      else expect(first).toBeCloseTo(paintedHealthBarLift(e.radius), 12);
+      expect(paintedHealthBarTop(e.radius)).toBeCloseTo(paintedHealthBarLift(e.radius) + paintedHealthBarHalf(e.radius), 12);
+    }
+    // The same whatever he does: hit, turned and moving another way, the lift does not move.
+    const before = bodies.map(liftOf);
+    for (const e of bodies) e.vel = { x: -e.vel.x - 1, y: e.vel.y + 1 };
+    state.clock.tick++;
+    model.tick(state, bodies.map((e): SimEvent => ({ type: 'enemyHit', tick: state.clock.tick, id: e.id, weapon: state.meta.start.loadout.starter, amount: e.hp / 2, crit: false, pos: { ...e.pos } })));
+    expect(bodies.map(liftOf)).toEqual(before);
   });
 });

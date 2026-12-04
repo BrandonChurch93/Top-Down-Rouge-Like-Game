@@ -15,7 +15,7 @@ import {
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepthL,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
+import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -27,6 +27,7 @@ import type { PropSignal } from './prop-sounds';
 import { wallCut } from './wall-clip';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
+import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
@@ -2030,7 +2031,13 @@ export function shownRing(fight: BossFight): { x: number; y: number } {
  * the stand-in's own top is over a stand-in.
  */
 function healthLift(look: string, form: EnemyForm, r: number): number {
-  return lookFor('enemy', look, form) !== null ? paintedHealthBarLift(r) : healthBarLift(form === 'namedElite', r);
+  if (lookFor('enemy', look, form) === null) return healthBarLift(form === 'namedElite', r);
+  // Over a painted body that says its own top: above that one number, in every pose alike (BUILD-37, point
+  // 5). The lines by code round an elite (a few device px, another length in L in each window: bodyTopOf)
+  // are not in it; the mark's own gap, one fill-height, stands over them. A painted body with no number of
+  // its own keeps the drawn length of its class.
+  const top = bodyTopL(look, form);
+  return top !== undefined ? paintedHealthBarLiftOver(top, r) : paintedHealthBarLift(r);
 }
 
 const measured = blankItem();
@@ -2052,7 +2059,7 @@ function healthTop(look: string, form: EnemyForm, r: number): number {
     const top = topOver(painter, measured);
     if (top > 0) return healthLift(look, form, r) + top;
   }
-  return lookFor('enemy', look, form) !== null ? paintedHealthBarTop(r) : healthBarTop(form === 'namedElite', r);
+  return lookFor('enemy', look, form) !== null ? healthLift(look, form, r) + paintedHealthBarHalf(r) : healthBarTop(form === 'namedElite', r);
 }
 
 /**
