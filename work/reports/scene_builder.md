@@ -3,6 +3,65 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 13, its whole runs, the two lanes' tests and the hair (written Dec 3, 6:30 PM MT by my clock)
+
+THE SHAS, all on agent/scene-29 over main fc03d98d:
+- bac3f60a: rev 13's code and its own tests (the section under this one).
+- 5c1efe1b, d67ef210: tests only. tests/scenes/level/lane-read.ts (new, no test of its own): a live lane's
+  item held against the cut, a round lane as before, a square one by its rectangle (the cut to the far flat
+  end; the two ends the capsule that lies in what is left, or one place where less is left than it is wide;
+  nothing left = the far end's middle, no width). lane-ride.test.ts and stampede.test.ts read it.
+  lane-ride.test.ts l.74 (the boss's builder, 5:54 PM MT): what of the body hurts reaches the lane's back
+  edge; his drawn circle may still stand behind a lane that starts at his front.
+- 45e74f5dde083b97c193da6fe4e2c05979fb0f72: the hair, its own commit, tests/scenes/level/stampede.test.ts
+  alone (the lead's ruling of 6:12 PM MT): "never grows back" and "something is cut" take a rounding of the
+  sum, ROUNDING_L = 1e-9 L, with its reason in the test. It sits on rev 13, not on rev 12 53a3a8da: rev 13
+  holds the file (a box's kept lane is no longer "the far end where it was", so the two live branches of
+  that test read lane-read.ts), and a hair cut on rev 12 would not merge with it.
+WHY THE TESTS MOVED WITH REV 13: with the boss's and the roles' lanes carried as boxes (agent/boss-lanes
+0393820e, agent/boss-2 c889fb69, neither on main) a lane cut to less than it is wide is now the rectangle
+that is left, its two ends one place. MEASURED before the tests moved: the boss's own line laid over
+0393820e + rev 13 went red at tick 377 (the item's x2, y2 no longer the lane's far end).
+
+WHOLE RUN 1, MEASURED: `nice -n 15 npm test`, alone, 5:45 to 6:04 PM MT, scratch 626a4ef9 (never pushed) =
+main fc03d98d + bac3f60a + WORLD 13 rev 2 06ba4ccb (the effects' pair, which rev 12's `reviveFloor` needs)
++ WEAPONS 13 b015c8b6, merged in that order, no conflict.
+    exit 0; vitest's own 1141.36s
+    Test Files  722 passed (722)
+    Tests       10996 passed | 1 expected fail | 51 skipped | 12 todo (11060)
+WHOLE RUN 2, MEASURED: the same command, alone, 6:08 to 6:27 PM MT, scratch 6fa2fe68 (never pushed) =
+agent/boss-2 507abdd3 (code c889fb69) + agent/boss-lanes 0393820e + d67ef210 + 06ba4ccb + b015c8b6, merged
+in that order, no conflict.
+    exit 1; vitest's own 1130.36s
+    Test Files  9 failed | 719 passed (728)
+    Tests       10915 passed | 1 expected fail | 51 skipped | 12 todo (10979); no test failed
+    the 9: tests/bots/{bands,elites,levels,plan,policy,record,riders,run,solids}.test.ts, each at its
+    import: "ENOENT ... research/round8/model/balance_model_corrected_output.txt". A FAULT OF MY SCRATCH,
+    not of a rev: the new worktree was laid without the three research files the sparse set names.
+    After that file was checked out, on the same scratch: `nice -n 15 npx vitest run tests/bots`: 12 files,
+    165 passed, 0 failed (68 s). So every file of the run passed, 9 of them in a second step. NOT one
+    unbroken green run: said as it is.
+tsc --noEmit: the second step of both runs, passed in both (each reached vitest).
+THE HAIR'S FILE, MEASURED after both runs, 45e74f5d: `npx vitest run tests/scenes/level/stampede.test.ts`
+on my tree (fc03d98d, c889fb69 absent): 2 of 2 passed. 45e74f5d + c889fb69 (scratch 586ff9f6):
+stampede and lane-ride, 2 files, 4 passed. 6fa2fe68 + 45e74f5d: stampede, lane-ride, box-square, 3 files,
+15 passed. No whole run holds 45e74f5d (the lead: "by a path check, no whole run of its own").
+`npm run build` on 45e74f5d's tree: MEASURED exit 0 (paths not relative 0, outside addresses that could be
+loaded 0). PICKS of the scene: 90.
+
+THE ORDER OF LANDING: rev 13 (45e74f5d) with or before the boss's 0393820e and the roles' c889fb69, never
+after: without rev 13 their one line each is red; rev 13 without them is green (run 1; the two tests on my
+tree). The marks' painter (6:08 PM MT, STATED by him): his rev on agent/world-marks-stampede eecce9f6 reads
+the row's size2 and angle; without it the drum, the Wheel and the Gore are painted 0.161 L and 0.217 L
+outside the card (more than hurts, never less).
+
+OWED, closed by these shas: O809 (the hair) 45e74f5d. NOT in rev 13: O817, the lead's order of 6:12 PM MT
+(FLAG.reduceMotion on every spark and ring): rev 13's whole run had begun; it is the next rev's, red
+first. BUILD-24's wind-still on fc03d98d: after this mail.
+FROM THE LORDS (LORD 23 13c6c830, not on main; 6:16 PM MT, STATED): a lord's live boltLine is `once` with
+the line or its front as Hazard.shape, no swept shot; the scene's GROUND_AND_SHOT would list it as a shot
+too. Not looked at yet: for the rev that takes `lordProps`.
+
 ## SCENE 29 rev 13 (written Dec 3, 5:44 PM MT by my clock): the box readers' table's two rows of the scene
 
 The order: the lead's mails of Dec 3, 5:27 PM MT (the table, rows (2) and (3) of the scene, and the 22
