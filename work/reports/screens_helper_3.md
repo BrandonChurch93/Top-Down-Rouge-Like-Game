@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE SCREENS' REV H HELD; A WORD OF MANY LINES, WHY ITS LATER LINES STAND 1 TO 3 PX LOW (Dec 3, 2026, 9:42 PM MT)
+## THE SCREENS' REV H HELD; A WORD OF MANY LINES, WHY ITS LATER LINES STAND 1 TO 3 PX LOW (Dec 3, 2026, 9:41 PM MT)
 
 Tip f6db367ae = bf8ef0233 + a merge of origin/agent/screens 69ef419da (rev H, code 3c67e654); no conflict;
 `src/ui/paint.ts` not touched by it. Not yet over the landed t36 (origin/main 495c7a3d3 does not hold rev E).
