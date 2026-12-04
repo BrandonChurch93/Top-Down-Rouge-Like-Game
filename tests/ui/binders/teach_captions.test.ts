@@ -9,12 +9,14 @@ import { healthVars, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import {
   BOSS_MOMENTS, CARD_TOOLS, CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_BOSS, FIRST_BOSS_ALT, FIRST_CARD, FIRST_CHEST, HAND_MOMENTS, RIDE,
-  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, screens, show, shownFacts,
+  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, builtRide, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, rideMoment, screens, show, shownFacts,
 } from '../../../src/ui/binders/teach_captions';
 import type { LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
+import type { LayoutFile } from '../../../src/ui/layouts';
 import { newAccountLessons } from '../../../src/ui/binders/fixtures/account';
 import { hasWords, words } from '../../../src/ui/words';
 import { runState, warn } from './boss_helpers';
+import { laid } from './g2-kit';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, wordFaults } from './screens3_helpers';
 
 const SCREEN = screens[0];
@@ -67,6 +69,41 @@ describe('the ride\'s lesson', () => {
       const due = lessonNow(fresh(), facts({ device }));
       expect(due).toEqual({ moment: RIDE_MOMENTS[device], keys: [device === 'mouse_point' ? RIDE_POINT : RIDE] });
     }
+  });
+  it('stands on the build\'s own file of the device where the window holds one, and on the device\'s own moment where it holds none (O83)', () => {
+    for (const device of Object.keys(RIDE_MOMENTS) as RideDevice[]) {
+      const built = builtRide(device);
+      expect(built).not.toBe(RIDE_MOMENTS[device]);
+      expect(rideMoment(device, (moment) => moment === built)).toBe(built);
+      expect(rideMoment(device, (moment) => moment === RIDE_MOMENTS[device])).toBe(RIDE_MOMENTS[device]);
+      expect(lessonNow(fresh(), facts({ device, holds: (moment) => moment === built }))?.moment).toBe(built);
+      expect(lessonNow(fresh(), facts({ device, holds: () => false }))?.moment).toBe(RIDE_MOMENTS[device]);
+      // The lesson is the same one whatever file it stands on: the key the save keeps does not turn.
+      expect(lessonNow(fresh(), facts({ device, holds: () => true }))?.keys).toEqual(lessonNow(fresh(), facts({ device }))?.keys);
+    }
+  });
+  it('over the files as laid, a device\'s lesson wears one icon in every window that has a file of it: the family\'s own or the build\'s (O83)', () => {
+    // The files a window holds: the carried ones, and the build's where they are laid and not yet carried
+    // (pipeline/compose/layouts/teach_captions/; the carry is not a binder's).
+    const files = [...everyFile(SCREEN), ...laid(SCREEN).filter((b) => !everyFile(SCREEN).some((c) => c.moment === b.moment && c.family === b.family && c.size === b.size))];
+    const windows = [...new Set(files.map((f) => `${f.family}${f.size}`))];
+    const at = (moment: string, window: string) => files.find((f) => f.moment === moment && `${f.family}${f.size}` === window) ?? null;
+    /** The icon of a file's lesson: what its plate holds beside the words, by part or by shape, in order. */
+    const iconOf = (file: LayoutFile): string => platesOf(file.elements).flatMap((p) => (p.plate.children ?? []).filter((k) => k.text_key === undefined).map((k) => k.part ?? k.shape ?? '')).join();
+    // The devices the build laid a file for: each must wear one icon wherever a window has a file of it.
+    const devices = (Object.keys(RIDE_MOMENTS) as RideDevice[]).filter((device) => files.some((f) => f.moment === builtRide(device)));
+    expect(devices.length).toBeGreaterThan([].length);
+    const faults: string[] = [];
+    for (const device of devices) {
+      const worn = new Map<string, string[]>();
+      for (const window of windows) {
+        const file = at(rideMoment(device, (moment) => at(moment, window) !== null), window);
+        if (file === null) continue; // the planning's own file of this device, not carried (O81)
+        worn.set(iconOf(file.file), [...(worn.get(iconOf(file.file)) ?? []), window]);
+      }
+      if (worn.size !== [device].length) faults.push(`${device}: ${[...worn].map(([icon, where]) => `${icon} in ${where.join(' ')}`).join(' | ')}`);
+    }
+    expect(faults).toEqual([]);
   });
   it('goes as soon as the rider steers', () => {
     const state = fresh();

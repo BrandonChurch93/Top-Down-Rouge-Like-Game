@@ -2,6 +2,217 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O83: THE RIDE'S LESSON STANDS ON THE BUILD'S OWN FILE OF THE DEVICE (Dec 4, 2026, 12:26 AM MT)
+
+Code 504581f90 (red f15418bd2), over a merge of origin/agent/screens 1398d32cb (66aead5f6: G2's 15 laid files
+and its test, O876; no conflict, never rebased; it does not hold trial/t37: MEASURED by ancestry).
+
+WHAT (G2's mail of 10:32 PM MT; the row O83, "A keyboard on an iPad or a touch on the computer has no composed
+plate"): the planning composed the keys' caps on the computer alone and the controller's stick on two families;
+G2 laid the pairs left out in `pipeline/compose/layouts/teach_captions/` (`teach_ride_keys_not_approved` on the
+iPad and both phones, `teach_ride_controller_not_approved` on the iPad and the upright phone, each at the three
+Text sizes). My binder gave `RIDE_MOMENTS[device]` whatever the window.
+BUILT, in `src/ui/binders/teach_captions.ts` (my file):
+- `BUILT` (the end of a build's moment, as the other binders name it), `builtRide(device)`
+  (`${RIDE_MOMENTS.touch}_${device}${BUILT}`, the name G2's files wear and its test builds the same way).
+- `rideMoment(device, holds)`: the build's file of the device where the window holds it, else the device's own
+  moment. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last used"; "it changes at once when
+  the player changes device"): the binder asks the WINDOW what it holds and types no family: the laid files
+  are the list of the pairs left out. G2's road named the same thing by reading the own file's icon.
+- `LessonFacts.holds?` (the app's: `hasLayout` of the window's family and Text size); left out, no build's
+  file is taken, so every caller of today gets what it got. `lessonNow` reads it. `RIDE` and `RIDE_MOMENTS`
+  stay exported as they were (G2's test reads both).
+TESTS, red first (f15418bd2: both failed, `builtRide`, `rideMoment` not there), in
+`tests/ui/binders/teach_captions.test.ts` (28 tests now):
+- the rule on a made-up window: the build's moment where it is held, the device's own where not; the lesson's
+  key does not turn with the file.
+- over the files as laid (the carried ones and, where not yet carried, the build's in pipeline/compose): for
+  every device the build laid a file for, the lesson wears ONE icon in every window that has a file of it.
+  Tried with the road taken out (`rideMoment` giving the device's own moment always): it fails with
+  "keys: ...key.square x4... in computer computer_t125 computer_t150 | ...ring,ring,ellipse... in ipad ..." as
+  it should; with the road it passes.
+MEASURED on 504581f90: tsc --noEmit no output; the two files (mine and G2's teach-ride-devices) 31 of 31.
+The whole run: on the scratch union with trial/t37 (60d149308 = 8bfbdb14d + 504581f90, never pushed), begun
+12:24:28 AM MT; its counts in the hand-in's section.
+NOT DONE, and whose:
+- THE CARRY of the 15 files into `src/ui/layouts/teach_captions/` is G's (0 of them carried at 12:20 AM MT);
+  until then the game holds none of them and `holds` says no. My second test reads them where they are laid
+  and will read the carried ones once they are there.
+- THE APP'S HAND: nothing of `src/` calls `lessonNow` but my binder's `bind`, which shows the facts of a new
+  account on touch (`shownFacts`); the device last used and `holds` are the app's to give (G's; one line mailed).
+- NO STILL of the two built moments: the page opens carried files only.
+- Seen while here (the row O81, G's, not new): of the planning's 32 moments x families of teach_captions, 16
+  are carried (`teach_ride`, `teach_first_hand`, `teach_first_chest_summary`, `teach_first_boss`); the
+  controller's own moment on the computer and the sideways phone, the two mouse moments, the second hand, the
+  chest's reveal and the boss's other wording are not, so on those the lesson has no file whatever the road.
+- The touch's ring on the computer: no file (the planning's library refuses it, G2's note); not mine.
+
+## O753: THE FADE'S RAMP MEASURED PIXEL FOR PIXEL; THE MASK'S COST A FRAME IN SOFTWARE (Dec 4, 2026, 12:21 AM MT)
+
+No code of mine moved: the code stays 57fcd618f. A measure only (the two things the row O753 names as left).
+
+HOW: three stills of the same moment in the build's browser (software drawing, SwiftShader), made by a scratch
+switch in `Faded.close` of `src/ui/paint.ts` read from the page's address, taken back after (`git status`
+clean, never committed; the build made anew after, 3,428 files, 95,437,722 bytes as before): the fade ON (the
+build as it is), the fade OFF (no mask laid), the row GONE (the holder not drawn: the ground under the row).
+The script holds that the three differ. The window's box and the two widths are read from the carried file
+(`box`, `fade`, in points) times the window's px a point, not from the still. The rule tested (SCHEMA.md l.627:
+"clear at the window's edge and whole at that width inward, in a straight ramp"): for every pixel of a ramp
+where the row has ink, ON = GONE + (OFF - GONE) x share, share = (the pixel's middle - the edge) / the width.
+
+MEASURED, the ramp (channel values of 255):
+| still | ramp | px with ink | worst off | within 1 | the share by column: worst off the straight ramp | its own line: width (told), clear at x (told) |
+|---|---|---|---|---|---|---|
+| codex_bestiary elite_entry, computer 1920x1080 | right 38 px | 1,976 | 1.17 | 99.95% | 0.0029 | 37.97 (38), 1871.98 (1872) |
+| codex_bestiary elite_entry, iPad 2048x1536 | right 56 px | 5,824 | 1.21 | 99.86% | 0.0029 | 55.96 (56), 1999.98 (2000) |
+| codex_armoury sections_scrolled t125, upright phone | left 72 px | 8,008 | 1.19 | 99.90% | 0.0075 | 72.03 (72), 104.98 (105) |
+| the same | right 72 px | 4,871 | 1.27 | 99.84% | 0.0048 | 71.98 (72), 1073.99 (1074) |
+| codex_armoury sections_scrolled t125, sideways phone | left 72 px | 8,003 | 1.20 | 99.93% | 0.0082 | 71.99 (72), 234.00 (234) |
+| the same | right 72 px | 4,606 | 1.34 | 99.72% | 0.0036 | 71.95 (72), 1205.99 (1206) |
+| codex_armoury sections_scrolled t150, upright phone | left 72 px | 8,007 | 1.25 | 99.94% | 0.0080 | 72.03 (72), 104.97 (105) |
+| the same | right 72 px | 8,640 | 1.25 | 99.91% | 0.0024 | 71.99 (72), 1073.99 (1074) |
+Every pixel of every ramp is within 2 of 255 (100.00% in all eight); the mean is 0.39. The share by column is
+the median, over the column's pixels where the row stands 64 or more from the ground, of (ON - GONE) / (OFF - GONE).
+- Left and right of the window: 0 px differ between ON and OFF, in all five stills.
+- Between the ramps (where the mask is whole): ON differs from OFF by 1 of 255 at most, on 214 px (computer),
+  3,856 (iPad), 1,400 (upright phone t125), 1,442 (sideways phone t125); 1,211 px differ on the upright phone
+  t150 (their size not read). STATED: the row goes through the mask's own picture and is rounded once more.
+So the ramp is the straight ramp of the schema to the rounding of a byte, its ends on the told columns.
+
+MEASURED, the mask's cost a frame, in the build's browser on this machine, SOFTWARE drawing (SwiftShader), not a
+phone: 60 frames a round, 5 rounds a state, the two states by turns, each frame ended by a read of one pixel
+(so the drawing is done before the clock is read); the median of the rounds, ms a frame:
+| window, moment | fade on | fade off | the mask | of the frame |
+|---|---|---|---|---|
+| upright phone 1179x2556, codex_armoury sections_scrolled t125 (two ramps) | 328.90 | 314.67 | 14.23 | 4.5% |
+| sideways phone 2556x1179, the same | 342.11 | 323.20 | 18.91 | 5.9% |
+| computer 1920x1080, codex_bestiary elite_entry (one ramp) | 245.79 | 232.72 | 13.07 | 5.6% |
+| iPad 2048x1536, the same | 343.58 | 322.23 | 21.35 | 6.6% |
+The rounds of a state lie within 4 ms of one another (the upright phone, on: 326.83 to 332.05), so the
+difference is no noise. What it says: drawn in software the mask adds about a twentieth to a frame of the
+whole page. What it does NOT say: the cost on a phone's graphics card, which stays UNKNOWN (a device in
+Brandon's hand); whether a menu is drawn anew every frame was not looked at.
+NOT DONE: no test of this in the tree (it needs the build's browser and the three states; `tests/ui/paint-fade.test.ts`
+holds the bands by number). The other 133 windows that tell a fade were not stilled.
+
+## RULED: A CANVAS A LINE IS NOT BUILT NOW (AN OWED ROW); THE WHOLE RUN ON THE UNION WITH trial/t37 (Dec 4, 2026, 12:00 AM MT)
+
+No code of mine moved: the code stays 57fcd618f.
+
+OWED ROW, for the quality phase (the lead's ruling of 11:59 PM MT: not built now; built then if a critic's
+comparison or a page check of the gate fails by a line's drift; first tried the cheap way, one canvas with each
+line laid at its own row from the layout, before a canvas a line):
+- WHAT: the later lines of a word of many lines stand 1 to 3 px under the record's rows on a phone. Cause
+  (MEASURED, the section of 9:41 PM MT below): the browser lays every line's baseline on a whole point, the
+  canvas lays the lines at one pitch from the first.
+- MEASURE (Codex bestiary, entry, the lore, 16 pt; the lines' foot rows of ink against the proof's, px; read
+  from the stills by the sheet's script; the proof is
+  `research/round7/compose/gallery/codex_bestiary/entry_<family>.webp`):
+  upright phone 1179x2556, six lines: today +0 +1 +2 +2 +3 +0; a canvas a line +0 +0 +0 +0 +0 +0.
+    the proof's rows of ink (2044-2075) (2110-2132) (2157-2189) (2214-2246) (2273-2303) (2341-2363);
+    today's (2045-2075) (2111-2133) (2159-2191) (2216-2248) (2276-2306) (2341-2363).
+  sideways phone 2556x1179, five lines: today +0 +1 +2 +2 +3; a canvas a line +0 +0 +0 +0 +0.
+    the proof's (701-731) (766-788) (816-845) (870-902) (930-959);
+    today's (701-731) (767-789) (818-847) (872-904) (933-962).
+  The upright phone's sixth line is a line of its own word, so it stands on the proof's row today.
+- THE PATCH'S PLACE (the patch itself stays out of the repo): `src/ui/paint.ts`, `ScreenPainter.lay`, in the
+  loop over the items, before the branch `if (item.kind === 'text')`: a text item with `unit`, no `icon` and
+  `lines > 1`, whose lines (CanvasTextMetrics.measureText with the item's own laying) fit the room, is laid
+  as one item a line (`lines: 1`, `valign: 'middle'`, a rect one line high at `top + j * linePx`), each through
+  `this.dressed(one, this.word(one))`; `wordPlace` then puts each baseline on its whole point. 28 lines.
+- THE CHEAP WAY, not tried: one canvas, each line drawn at `Math.round` of its own whole-point row; Pixi's
+  Text lays its lines at one `lineHeight`, so it needs the lines drawn by hand on one canvas or a pitch a line.
+- UNKNOWN: the cost on a phone; how many words of the game stand on many lines. NOT LOOKED AT: a word with
+  an icon, a word scaled to fit, the iPad, the computer, the other Text sizes.
+
+THE WHOLE RUN ON THE SCRATCH UNION (the lead's mail of 11:29 PM MT). Tree 9e6bbe6a0cd55bdb793f477561b63574304219db
+= trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 merged with my tip 614ab9a7f (code 57fcd618f); never
+pushed, never handed in. MEASURED there:
+- the whole `npm test`, 11:30:51 to 11:54:08 PM MT, niced, alone of mine: exit 0; 807 files passed, 0 failed;
+  12,110 passed, 1 expected fail, 51 skipped, 9 todo. tsc is of that run.
+- build 0 (3,485 files, 99,157,470 bytes); hostcheck PASS.
+- tests/ui with the newest kit laid over (origin/agent/world-sheets 534434a49, the kit of KIT 17):
+  with `public/assets/ui` whole laid over, 11:57 to 11:59 PM MT: 106 files, 1,199 passed, 2 skipped, exit 0.
+  With `public/assets/ui/kit` ALONE laid over (the way of the lead's mail of 5:52 PM MT): 2 failed, 1,197
+  passed, both by the overlay and not by a line of mine: KIT 17's register names `icon/icon-any-512.png`
+  (the row `app.icon`), a file under `public/assets/ui/icon/`, outside the kit's folder
+  (`tests/ui/paint-kit.test.ts` l.443, `tests/ui/paint-hold.test.ts` l.273). So from KIT 17 on the overlay
+  that tells the truth is `public/assets/ui` whole.
+- SEEN in that diff (MEASURED by reading both registers): KIT 17's register (188 parts) against the trial's
+  (187): one new row `app.icon`; the row `plate.row` no longer holds `band_pt` [1.44 x 4] and
+  `band_from: record` (9 rows with a `band_pt` in the trial's, 8 in KIT 17's); `lacking` is empty. Whether
+  the row's band was meant to go is the kit's to say (one line mailed to Q8 at 12:01 AM MT); tests/ui is
+  green on both, so no test of the tree holds that row's band.
+
+## A CANVAS A LINE, THE SHEET THE LEAD ASKED FOR; THE SCRATCH UNION WITH trial/t37 (Dec 3, 2026, 11:42 PM MT)
+
+No code of mine moved: tip stays code 57fcd618f. This section is the report only.
+
+THE SHEET (the lead's mail of 10:33 PM MT: my pick stands and is NOT built into the game until it is seen on a
+phone; a sheet at 100 percent in the upright and the sideways phone windows first). Mailed to the lead at
+11:37 PM MT, two PNGs (1,167,295 B and 1,184,900 B), neither committed.
+- What it shows: Codex bestiary, entry, the lore (16 pt; 6 lines on the upright phone, 5 sideways), three
+  columns at 100 percent: the record's proof (`research/round7/compose/gallery/codex_bestiary/entry_<family>.webp`),
+  today (one canvas, one pitch; the build of 57fcd618f), a canvas a line (the scratch below). Under each, the
+  start of the two lines where today is furthest off, 4 times, a red hairline on the PROOF'S foot row of ink.
+- MEASURED by the sheet's script on the three stills themselves, before it made the sheet (the rule of the
+  lead's mail of 11:34 PM MT). The lines' foot rows of ink against the proof's, px:
+  upright phone 1179x2556: today +0 +1 +2 +2 +3 +0; a canvas a line +0 +0 +0 +0 +0 +0.
+  sideways phone 2556x1179: today +0 +1 +2 +2 +3; a canvas a line +0 +0 +0 +0 +0.
+  The script holds (assert) that the three crops differ pixel for pixel, each pair; today against a canvas a
+  line: 68,621 px differ (upright crop), 85,377 px (sideways crop).
+  The sixth line of the upright phone (+0 today) is a line of its own word (the proof breaks the lore there).
+- How the scratch is made: in `ScreenPainter.lay`, a word of many lines that has a unit and no icon and is not
+  scaled to fit is laid as one word a line, each in a room one line high, `valign: 'middle'`; so the painter's
+  own rule of PAINT 61e9cb27c (`wordPlace`: the baseline on a whole point) holds for every line. The lines are
+  those Pixi breaks today; none moved.
+- STATED, not measured: 6 canvases for 1 on the upright phone and 5 for 1 sideways, about the same area of
+  canvas in all. UNKNOWN: how many words of the game stand on many lines; the cost on a phone.
+- NOT LOOKED AT: a word with an icon beside it and a word scaled to fit (both left as today by the scratch);
+  the iPad and the computer; the other Text sizes; a fade or a `told` word (the scratch drops `told` from the
+  lines, so the row's telling would have to be kept by the build if it is ever built).
+- The scratch was taken back from my work tree after the stills (`git status` clean) and never committed as
+  code. Its text stood in this section in f146541e6 and is taken out here by the lead's ruling of 11:59 PM MT
+  (the patch stays out of the repo); its place is told in the section above.
+
+THE SCRATCH UNION WITH trial/t37 (the lead's mail of 11:29 PM MT). A never-pushed worktree `/tmp/t25` at
+9e6bbe6a0 = trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 merged with my tip 614ab9a7f (no conflict).
+The whole `npm test` there began 11:30:51 PM MT, niced, alone of mine. Its counts: the section above.
+
+O83 (G2's mail of 10:32 PM MT: the ride's caption for keys on the three touch families and for the controller
+on the iPad and the upright phone). G2 laid 15 not-approved files in `pipeline/compose/layouts/teach_captions/`
+(agent/screens-2 7350672a, held by origin/agent/screens 77ce0e164). MEASURED at 11:42 PM MT:
+`git ls-tree -r origin/agent/screens src/ui/layouts/teach_captions` names 0 files with `not_approved`, so the
+carry (G's) is not made yet. My part is `src/ui/binders/teach_captions.ts`: `lessonOf` gives
+`RIDE_MOMENTS[facts.device]` whatever the family; the road G2 names (`${RIDE_MOMENTS.touch}_${device}_not_approved`
+where the family's own file of the device's moment does not show that device) needs the carried moments to be
+built red first. NOT DONE; it waits on the carry. `RIDE` and `RIDE_MOMENTS` stay exported (G2's test reads them).
+
+THE PLAIN PLATE CUT BY A PANE (my line 1 to G, 9:09 PM MT): G built it as O876 (d6e0b04ce on agent/screens);
+nothing of it is mine.
+
+## HAND-IN OVER THE LANDED t36: 57fcd618f (Dec 3, 2026, 10:19 PM MT). RIDES t38 THROUGH G
+
+Head 57fcd618f95ca842f1c386720e4d0d714001b585: the landed main 36e6bd111 and origin/agent/screens 1c9addbdd
+merged (no conflict, never rebased). G did not take it into its t37 rev (G's mail of 10:00 PM MT: its whole run
+began 9:58 PM on 5d1e4c9a), so it rides t38 through G; told to the lead at 10:13 PM MT.
+WHAT IT HOLDS OF MINE that is not on main (the sections below tell each):
+- PAINT 61e9cb27c (red 7c73467b5): a word's baseline where the browser lays it in the layout's points; the
+  hud's 3 px (O640) cured. `src/ui/paint.ts`, `tests/ui/paint-treatment.test.ts` (26 of 26).
+- LINE BREAKS bf8ef0233 (red 70bf3e7a2): the two lists read from `views.lineBreakRules` (O655);
+  `src/ui/line-break-rules.json` ended.
+- `tests/ui/paint-well.test.ts` a35b973dc: two tests of `scroll.track`'s turned well (O640).
+- O500 2e96139e (in G's rev F already). This report.
+MEASURED on 57fcd618f:
+- the whole `npm test` (9:55 to 10:16 PM MT, niced, alone of mine; the machine loaded by other agents' runs):
+  exit 0; 778 files passed, 0 failed; 11,726 passed, 1 expected fail, 51 skipped, 9 todo. tsc is of that run.
+- build 0 (3,428 files, 95,437,722 bytes); hostcheck PASS.
+- tests/ui on a never-pushed scratch with `public/assets/ui/kit` of origin/agent/world-sheets 39007fc5e laid
+  over (10:17 to 10:19 PM MT): 104 files, 1,190 passed, 2 skipped, exit 0.
+MANIFEST.json not moved. PICKS: 0 new. NOT DONE: the later lines of a word of many lines (1 to 3 px low on a
+phone, cause told below, not cured); 20 of 359 words measured off the proof's row by 1 or 2 px (list below);
+the clock's foot rows; a window that is none of the four has no proof; the costs on a phone (UNKNOWN).
+
 ## THE SCREENS' REV H HELD; A WORD OF MANY LINES, WHY ITS LATER LINES STAND 1 TO 3 PX LOW (Dec 3, 2026, 9:41 PM MT)
 
 Tip f6db367ae = bf8ef0233 + a merge of origin/agent/screens 69ef419da (rev H, code 3c67e654); no conflict;
