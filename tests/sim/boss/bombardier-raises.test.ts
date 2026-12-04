@@ -1,5 +1,5 @@
 // The Bombardier's word at a burst for a signature that raises a solid there (SIGNS A's A1, asked Dec 4,
-// 2026, 6:16 AM MT; game-plan/boss-cards/LA5-frozen-reach.md l.83 "never raises a cluster where it would
+// 2026, 6:16 AM MT; game-plan/boss-cards/LA5-frostpeak-pass.md l.83 "never raises a cluster where it would
 // leave the knight no counted way out (LR29); that blast then leaves none"). The role's half: the seam
 // `raises`, asked of a ring whose strike is over, just before `burst` is told of it, for the solids its
 // burst would raise; the role asks the frame's way-out check (role.ts, Frame.wayOut, `raised`) of every

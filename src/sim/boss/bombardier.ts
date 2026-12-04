@@ -86,9 +86,11 @@ export interface Burst extends Blast {
   /** The ids of the helpers that died in it. */
   fell: number[];
   /**
-   * True when the solids `raises` answered for this ring would leave the knight no counted way out of the
-   * marks that stand in their tell (the frame's check, role.ts, Frame.wayOut, `raised`): the signature raises
-   * none. Left out when a way out stands, when no mark stands in its tell, and when `raises` named none.
+   * True when the solids `raises` answered for this ring would take the knight's counted way out of the
+   * marks that stand in their tell (the frame's check, role.ts, Frame.wayOut: a way out of the marks alone,
+   * and none with the solids counted as `raised`): the signature raises none. Left out when a way out stands
+   * with the solids, when the marks alone leave none, when no mark stands in its tell, and when `raises`
+   * named none.
    */
   shut?: true;
 }
@@ -131,9 +133,10 @@ export interface BombardierSeams extends BeatSeams {
   /**
    * Asked of a ring whose strike is over, just before `burst` is told of it: the solids its burst would
    * raise on the field (the signature raises them itself, in `burst`; the role raises none). With an answer
-   * the role asks the frame's way-out check of every mark of the boss's that stands in its tell, as one mark,
-   * with these counted as raised, and where it finds no way out `burst` is told `shut`
-   * (LA5-frozen-reach.md l.83 "never raises a cluster where it would leave the knight no counted way out
+   * the role asks the frame's way-out check of every mark of the boss's that stands in its tell, as one mark:
+   * of the marks alone, and then with these counted as raised; where the first finds a way out and the
+   * second none, `burst` is told `shut`
+   * (LA5-frostpeak-pass.md l.83 "never raises a cluster where it would leave the knight no counted way out
    * (LR29); that blast then leaves none"). No answer, or none named: nothing is asked of the frame.
    */
   raises?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): readonly SolidShape[] | null;
@@ -738,19 +741,29 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   }
 
   /**
-   * The way-out check of the marks that stand, asked for solids a signature would raise now (`raises`): true
-   * when the frame finds the knight a way out of every mark of the boss's that stands in its tell, checked
-   * as one mark (as a later ring is checked with the rings that stand: `lock`), in the seconds to the
-   * soonest of them, with the solids counted as raised. The marks: every hazard of the boss's in its tell
+   * The way-out check of the marks that stand, asked for solids a signature would raise now (`raises`):
+   * false when the solids would take the knight's way out of the marks of the boss's that stand in their
+   * tell, checked as one mark (as a later ring is checked with the rings that stand: `lock`), in the
+   * seconds to the soonest of them: the frame finds a way out of the marks alone, and none with the solids
+   * counted as raised. The marks: every hazard of the boss's in its tell
    * (its shape whole, a hole filled: no shelter is counted that the check does not know), and every neutral
    * mark a lock counted that tells ground to come and whose tell runs yet (`told`).
-   * PICK (LA5-frozen-reach.md l.83 "would leave the knight no counted way out (LR29)" names the check and
+   * PICK (LA5-frostpeak-pass.md l.83 "would leave the knight no counted way out (LR29)" names the check and
    * not its marks at a burst; LR29 is "run at the moment the mark locks"): the marks are those that stand in
    * their tell on this tick, and the time is what is left of the soonest tell: a place off all of them that
    * he reaches before the first is live. To undo: each mark apart, with its own time left.
    * PICK (the same line: "no counted way out" is said of a mark, ENEMIES-bosses.md l.144): where no mark
    * stands in its tell there is nothing to find a way out of, and the answer is true with nothing asked.
    * The next mark to lock counts the solid that then stands (the frame's own list).
+   * PICK (the same line: it is the cluster that "would leave the knight no counted way out"): the frame is
+   * asked of the marks alone first, and where it counts no way out of them the solids take none that was
+   * there: the answer is true, and the check with the solids is not asked. Each mark had its own check when
+   * it locked, over its whole tell (LR29); what is left of a tell at a burst is short, and the frame counts
+   * no reach in it. MEASURED by SIGNS A on the real frame (Dec 4, 2026, 8:14 AM MT) with the one check of
+   * the solids alone: at a Keg Lob ring's burst the soonest later ring is 15 ticks off and the reach is
+   * nothing, so 79 clusters were shut in 72 Lobs and no box-in was played, against l.80 of the card ("Every
+   * blast ... leaves a solid cluster"). The lead's word of Dec 4, 2026, 8:19 AM MT rules this reading, as a
+   * marked one. To undo: ask the check with the solids alone.
    */
   function clearWith(state: State, ctx: Ctx, fight: BossFight, raised: readonly SolidShape[]): boolean {
     const tick = state.clock.tick;
@@ -769,7 +782,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       count(t.shape, t.liveAt);
     }
     if (soonest === null) return true;
-    return frame.wayOut(state, ctx, fight, state.rider.pos, (soonest - tick) / ctx.data.stepHz, marks, raised);
+    const tellS = (soonest - tick) / ctx.data.stepHz;
+    if (!frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return true;
+    return frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks, raised);
   }
 
   // -------------------------------------------------------------------------------------------------
