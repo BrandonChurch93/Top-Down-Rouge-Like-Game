@@ -1,5 +1,56 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 12:36 PM MT. D LINE 1 ON THE TRIAL'S HEAD (agent/enemies-summon): the one line merged with origin/trial/t39 0592589f; the Wisp's wait (O1029, O1099); the Flier's last step
+
+MANIFEST NOT MOVED by me (the merge brings the trial's). The lead's order of 11:58 AM MT: the base of the next
+round is origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e; merged, never rebased. Code tip
+a96daf14d7f5625b21d84492c1c422b636762f74; this report is the one commit over it.
+
+1. THE MERGE (1c833fba, parents 87ce24b0 and 0592589f). Two files in conflict.
+   - src/sim/enemies/flier.ts: the line (21f53bbc, 10:05 AM) and my final in the trial (24d918f0, O347) each
+     mended the root in the Dive's descent. The merge keeps the trial's text whole and drops the line's twin.
+     The two differed in one sign (point 3).
+   - work/reports/enemies_builder.md: both sides' sections, newest on top.
+   - src/sim/enemies/crow.ts merged by itself and left a dead `rooted ? 0` of the line under the trial's block
+     that stops a rooted bird before the crossing's step; the merge drops the dead half. MEASURED
+     crow-root-push, crow, the grid: green.
+   - The director's stand-in for the casts' promised births stays: the contract on 0592589f holds no
+     `promisedBirths` (R97 is the contract's round).
+2. THE WISP'S WAIT (the lead's ruling of 6:12 AM MT, the mapper's rows O1029 and O1099: "the carrier goes on
+   approaching until the point is in range"). RED 786a80ab (tests/sim/enemies/land-calls.test.ts, one case:
+   a Skirmisher in its band while a rule waits for a place strafed; 1 red of 34). MEND 87ce24b0
+   (src/sim/enemies/skirmisher.ts, one line: `took === 'wait' && d >= from` gives the body to the module's
+   pursuit; src/sim/enemies/frame.ts, the word of Host.ruleStart's 'wait'). Nearer than its band the body
+   backs away as ever (l.238). No rule of the land rules' files is touched; glamour.test.ts green with it.
+3. THE FLIER'S LAST STEP. The trial's text stopped a rooted Flier on every tick of the descent but the tick
+   of its last step (`ticksLeft > 0`); the line's had that tick too. RED c4961173
+   (tests/sim/enemies/flier-root-push.test.ts, one case, the tick named by a twin no root holds: the rooted
+   body went its last step onto its point; 1 red). MEND a96daf14 (`ticksLeft >= 0`; the PICK's text says
+   so). "Root stops ... travel" (ENEMIES-behaviours.md l.28): the last step is travel as the first is.
+4. THE LEAD'S 11:51 AM NOTES.
+   - The 13 Freezes on a land rule's carrier, counted in D GRID 2 as the test's own, hang on reading 5 (a
+     land rule's placed effect is the land's and fills on). If the manager turns it, they are TRUE REDS and
+     the grid's Freeze oracle takes the land marks back in (control-grid.test.ts, the `land` flag).
+   - D HURT 1 CAN BE LEFT OUT of this tip: one revert of fafdff57 and 1b46c5eb (six lines of
+     src/sim/enemies/index.ts and tests/sim/enemies/hurt-hit.test.ts); no later commit reads the telling.
+     MEASURED 11:58 AM on 87ce24b0 with the two reverted, not committed: tsc 0; sapper, owed, pairing and
+     land-calls 4 files, 62 passed. NOT MEASURED: a whole run without it.
+5. MEASURED on a96daf14, alone on the machine (nothing beside the run):
+   - tsc: 0 (`npx tsc --noEmit`, 12:02 PM).
+   - WHOLE RUN `nice -n 15 npm test`, 12:03:12 to 12:36:01 PM MT (1,968.62 s): 992 files, 991 passed, 1 failed;
+     15,933 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (16,014). THE ONE RED FILE is the riders'
+     tests/bots/bar-view.test.ts, 5 of 17, the trial's known red (the lead's 12:31 PM: mended in eeb09f67,
+     not merged here: this rev touches no tests/bots). Nothing else red.
+   - tests/sim/director/walls-ride.test.ts is GREEN on this union with no edit of mine: the stored ride
+     la1-1-none-seed-3 plays equal (it was the one red of the line's quick lists on main 878347f4).
+   - `npm run build`: exit 0, after the run.
+   - ALONE: no other test, build or tsc ran beside it. In its time I read one file with rg (the grace's
+     lines of index.ts), wrote this section's draft under /tmp and sent two mails; the tree was not touched.
+6. PICKS: 170 in 23 files on the union (163 of the line and those of the final). None new in this rev; the
+   Flier's PICK of the descent has one clause more.
+7. NOT DONE: R89; the relic guard; O878; the move to the contract's `promisedBirths`; the elites' states
+   and the weapons' own grid; nothing for a status's tick on an untargetable body (the manager's word).
+
 ## Dec 4, 2026, 11:49 AM MT. D GRID 2 (agent/enemies-summon, on top of D HURT 1 3c03fea7): the grid rides every land; the readers of enemyHit
 
 MANIFEST NOT MOVED. One commit of a test and a comment (e26eae32) and this report; no rule moved. The tree
