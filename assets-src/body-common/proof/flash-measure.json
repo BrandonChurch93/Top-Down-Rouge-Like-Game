@@ -57,6 +57,7 @@
      "frames": 23,
      "made": true,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     }
    },
@@ -72,6 +73,7 @@
      "frames": 31,
      "made": true,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     },
     "flash-head": {
@@ -80,6 +82,7 @@
      "frames": 26,
      "made": false,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     },
     "flash-nohead": {
@@ -88,6 +91,7 @@
      "frames": 26,
      "made": false,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     }
    },
@@ -103,6 +107,7 @@
      "frames": 23,
      "made": true,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     }
    },
@@ -118,6 +123,7 @@
      "frames": 31,
      "made": true,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     },
     "flash-head": {
@@ -126,6 +132,7 @@
      "frames": 26,
      "made": false,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     },
     "flash-nohead": {
@@ -134,6 +141,7 @@
      "frames": 26,
      "made": false,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     }
    },
@@ -149,18 +157,21 @@
      "frames": 27,
      "made": true,
      "opacityOffMost": 0,
+     "ringOffMost": 0,
      "whiteOffMost": 0
     }
    },
    "pack": "la1"
   }
  },
+ "ringPx": 2,
  "storedBytes": 2704060,
  "storedFrames": 104,
- "tree": "388239e7607afeb5e81de0ec58668c206dd4f5b0",
+ "tree": "91167b6324ad51b7b19009e834d72d99a7340286",
  "worst": {
   "box": 0,
   "opacity": 0,
+  "ring": 0,
   "white": 0
  }
 }
