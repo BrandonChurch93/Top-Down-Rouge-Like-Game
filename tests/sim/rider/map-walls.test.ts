@@ -4,7 +4,7 @@
 // the way out leave the classes wall and gate out of his solids), so nothing of his hold moves and no stored
 // ride of his"). Every expected number is a setting, a number computed from settings, or what the same ride
 // gives with no wall laid; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, solidCapsule, solidCircle, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, LaidShape, Solid, SolidClass } from '../../../src/sim/contract/index';
@@ -13,6 +13,10 @@ import { BRIDGE, WALLED_COURTYARD, boundsOf } from '../../../src/sim/field/maps'
 import { rider } from '../../../src/sim/rider/index';
 import { wayOut } from '../../../src/sim/rider/way-out';
 import { fieldFixture } from '../field/helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = settingNumber('rider_body_radius_L');
@@ -147,12 +151,12 @@ describe('the real field\'s walls: nothing of his ride moves', () => {
     return new Map(table.rows.map((row) => [Number(row[table.header.indexOf('Level')]), row[table.header.indexOf('Map shape')] as string]));
   })();
   const levelOf = (shape: string): number => [...SHAPE_OF].find(([, s]) => s === shape)![0];
-  /** The real rider on the real field of a level; `bare`: the same field that gives no wall, as before the seam. */
+  /** The real rider on the real field of a level; `bare`: the same field that gives no wall and no gate, as before the seam. */
   function onLevel(shape: string, bare: boolean): Fixture {
     const start = { level: levelId({ land: 1, level: levelOf(shape) }) };
     if (!bare) return fieldFixture(start);
     return fieldFixture(start, {
-      field: { ...field, solidsNear: (s, c, pos, reach) => field.solidsNear!(s, c, pos, reach).filter((x) => x.class !== 'wall') },
+      field: { ...field, solidsNear: (s, c, pos, reach) => field.solidsNear!(s, c, pos, reach).filter((x) => !OF_MAP.includes(x.class)) },
     });
   }
   interface Trace { x: number; y: number; vx: number; vy: number; events: unknown[] }
@@ -177,11 +181,12 @@ describe('the real field\'s walls: nothing of his ride moves', () => {
   }
 
   for (const shape of [WALLED_COURTYARD, BRIDGE]) {
-    it(`${shape}: the field gives him its wall, and he rides into it, along it and off it as with none laid, to the last digit`, () => {
+    it(`${shape}: the field gives him its wall and its gates, and he rides into the map's edge, along it and off it as with none laid, to the last digit`, () => {
       const real = onLevel(shape, false);
       const face = boundsOf(real.state, real.ctx)!.y1 as number;
-      // The wall is among what the field gives at his place against it.
-      expect(field.solidsNear!(real.state, real.ctx, { x: 0, y: face - BODY }, BODY).some((s) => s.class === 'wall')).toBe(true);
+      // The map's edge is among what the field gives at his place against it: a wall, or a gate as the wall
+      // (the gate's rev: the Courtyard's south gate stands where this ride meets the wall).
+      expect(field.solidsNear!(real.state, real.ctx, { x: 0, y: face - BODY }, BODY).some((s) => OF_MAP.includes(s.class))).toBe(true);
       const with_ = ride(real);
       const without = ride(onLevel(shape, true));
       expect(with_.touched).toBeGreaterThan(RIDE);

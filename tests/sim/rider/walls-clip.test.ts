@@ -7,13 +7,17 @@
 // (`Hazard.clip`, clippedAt, clipCuts: src/sim/contract/clip.ts).
 // No number of the game is typed: every length is a setting or reckoned from settings and his mount's
 // speed; a time is so many steps of the probe.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { clipStrays, clippedAt, hashState, makeFixture, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import { SOLID_STOPS, clipStrays, clippedAt, hashState, makeFixture, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Fixture, Hazard, HazardClip, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { probeBearings, probeStepS, wayOut } from '../../../src/sim/rider/way-out';
 import { hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = settingNumber('rider_body_radius_L');
@@ -22,8 +26,8 @@ const STEP = ticksOf(probeStepS());
 const N = probeBearings().length;
 /** From the shape's centre to him: far enough that the wall between the two stands clear of every width of his. */
 const FAR = (TWO + TWO) * CLEAR;
-/** Every class of a solid that is no wall; tsc holds the list whole. */
-const OTHERS = (Object.keys({ small: true, medium: true, long: true, wall: true, pillar: true, gate: true, barrier: true } satisfies Record<SolidClass, true>) as SolidClass[]).filter((c) => c !== 'wall');
+/** Every class of a solid that cuts no clipped mark (the contract's SOLID_STOPS: a wall cuts it, and a gate as the wall); tsc holds the list whole. */
+const OTHERS = (Object.keys({ small: true, medium: true, long: true, wall: true, pillar: true, gate: true, barrier: true } satisfies Record<SolidClass, true>) as SolidClass[]).filter((c) => !SOLID_STOPS[c].clips);
 
 /** A rider at tick 1 on open ground, with the field's stub (the solids are the state's list). */
 function bed(): Fixture {

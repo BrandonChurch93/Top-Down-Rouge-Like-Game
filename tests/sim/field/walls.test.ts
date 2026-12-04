@@ -2,7 +2,7 @@
 // l.304, l.306, l.398, l.404): a breakable is laid whole inside the walls and off the screen, or waits; a
 // gem, a coin and a pickup that fall outside the walls lie inside them. No expected number is typed: each
 // is a setting, a number computed from settings, or a row of the plan.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, solidGap, viewOf } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, field } from '../../../src/sim/field/index';
@@ -13,6 +13,10 @@ import { BED_SEEDS } from '../integration/bed';
 import { planTables } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const COURT_HALF = settingNumber('courtyard_size_L') / TWO;
@@ -120,7 +124,7 @@ describe('a breakable on a Walled Courtyard is laid inside the walls and off the
       expect(hw + PROP_R).toBeLessThan(COURT_HALF);
       expect(hh + PROP_R).toBeLessThan(COURT_HALF);
       // The yard's walls are solids too (./map-walls.test.ts): the pillars are the rest.
-      const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO).filter((s) => s.class !== 'wall');
+      const pillars = field.solidsNear!(f.state, f.ctx, { x: 0, y: 0 }, COURT_HALF * TWO).filter((s) => s.class !== 'wall' && s.class !== 'gate');
       expect(pillars.length).toBe(settingNumber('courtyard_pillar_count'));
       lay(f, settingNumber('courtyard_pillar_count'), (p) => {
         const onX = Math.abs(Math.abs(p.pos.x) - hw) <= tol && Math.abs(p.pos.y) <= hh + tol;

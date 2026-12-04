@@ -5,6 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { NOT_HELD_WHYS, makeFixture } from '../../../src/sim/contract/index';
 import type { NotHeldWhy, SimEvent, SimEventBody } from '../../../src/sim/contract/index';
 import { eventsHeld, heldFaults, heldLine, notHeldCount } from './events-held';
+import { readLimit } from './limits';
+
+readLimit();
 
 /** Two kinds of the test's own: the words are the director's to give, the reading takes any. */
 const RUNNER = 'aRunner';

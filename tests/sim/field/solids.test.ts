@@ -2,7 +2,7 @@
 // 9:45 PM MT): where they stand is a pure function of the seed, the level and the place; the density and the
 // least gap are held by where they stand; none near the start; the list near the view; the free places of
 // the things the knight must reach. Every expected number is read from the data or computed from it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, pushOut, solidGap, solidsOf, solidsReach, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, FieldModule, Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
@@ -13,6 +13,10 @@ import { rider } from '../../../src/sim/rider/index';
 import { body } from '../rider/helpers';
 import { BED_SEEDS } from '../integration/bed';
 import { fieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const GAP = settingNumber('prop_min_gap_L');
 const DENSITY = settingNumber('prop_density_per_100L2');
@@ -100,7 +104,7 @@ describe('where the solids stand', () => {
       expect(mapShape(f.state)).toBe(shape);
       // The solids of the ground: a walled map's walls, laid as solids of class 'wall' past its bounds, are
       // held by ./map-walls.test.ts.
-      const all = wide(f).filter((s) => s.class !== 'wall');
+      const all = wide(f).filter((s) => s.class !== 'wall' && s.class !== 'gate');
       if (shape === OPEN_FIELD) {
         open += 1;
         expect(all.length).toBeGreaterThan(0);

@@ -1,9 +1,11 @@
 // The map's walls as solids of the field (the walls' seam: the contract's words of Dec 3, 2026, 10:48 and
 // 10:49 PM MT; the lead's rulings of 10:49 and 10:51 PM MT; game-plan/BALANCE-feel.md l.304, l.306, l.326,
-// l.332). On a walled map the field lays one solid of class 'wall' for each bound of the level, a capsule
-// whose flat inner face lies on the bound's line; on an Open Field none. Every expected number is a
+// l.332). On a walled map the field lays solids of class 'wall' along each bound of the level, capsules
+// whose flat inner face lies on the bound's line; on an Open Field none. With the gate's rev (the lead's
+// order of Dec 4, 2026, 12:18 AM MT; ./gates.test.ts) a wall is cut at each escape gate, whose one solid of
+// class 'gate' stands in the wall's line: a side is its walls and its gates, end to end. Every expected number is a
 // setting, a number computed from settings, or what the field's own bounds give; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, solidGap, solidsOf, solidsReach } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
@@ -12,6 +14,10 @@ import { BRIDGE, WALLED_COURTYARD, boundsOf, gatesOf, heldIn, shapeOfLevel, wall
 import { OPEN_FIELD, freePlace, solidsNear } from '../../../src/sim/field/solids';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const HALF = settingNumber('courtyard_size_L') / TWO;
@@ -21,6 +27,8 @@ const DEPTH = settingNumber('camera_wall_overscan_L');
 const BODY = settingNumber('rider_body_radius_L');
 const GIANT = settingNumber('enemy_giant_body_radius_L');
 const PILLARS = settingNumber('courtyard_pillar_count');
+const GATES = settingNumber('courtyard_escape_gate_count');
+const GATE_W = settingNumber('escape_gate_width_L');
 /** The rounding of a few sums of places of the yard's size. */
 const SMALL = Number.EPSILON * HALF * HALF;
 /** How many stretches of a parapet a test looks at each way. */
@@ -36,11 +44,20 @@ const court = (): FieldFixture => fixture(levelsOf(WALLED_COURTYARD)[0]!);
 const bridge = (): FieldFixture => fixture(levelsOf(BRIDGE)[0]!);
 
 const isWall = (s: Solid): boolean => s.class === 'wall';
+const isGate = (s: Solid): boolean => s.class === 'gate';
+/** A solid of the map's edge: a wall, or a gate, which is the wall to everybody but its one passer. */
+const isEdge = (s: Solid): boolean => isWall(s) || isGate(s);
 /** The walls of a list, which must hold some: a test that reads none tests nothing. */
 function wallsIn(list: readonly Solid[]): Solid[] {
   const walls = list.filter(isWall);
   expect(walls.length).toBeGreaterThan(0);
   return walls;
+}
+/** The walls and the gates of a list, which must hold some of each. */
+function edgesIn(list: readonly Solid[]): Solid[] {
+  wallsIn(list);
+  expect(list.filter(isGate).length).toBeGreaterThan(0);
+  return list.filter(isEdge);
 }
 /** Every solid of the yard and its walls: the disc about the start that holds them whole. */
 const allOfCourt = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, (HALF + DEPTH + DEPTH) * TWO);
@@ -96,17 +113,21 @@ describe('an Open Field lays no wall', () => {
 });
 
 describe('the Walled Courtyard\'s four walls (BALANCE-feel.md l.304)', () => {
-  it('one solid of class wall for each bound of the level, on every Courtyard level of every land, with the pillars as they were', () => {
+  it('each bound of the level has its wall, cut at its one gate into two pieces, on every Courtyard level of every land, with the pillars as they were', () => {
     for (const land of levels) {
       for (const level of levelsOf(WALLED_COURTYARD)) {
         const f = fixture(level, land.number);
         const all = allOfCourt(f);
         const walls = all.filter(isWall);
-        expect(walls.map(sideOf).sort()).toEqual(Object.keys(boundsOf(f.state, f.ctx)!).sort());
+        const gates = all.filter(isGate);
+        const sides = Object.keys(boundsOf(f.state, f.ctx)!).sort();
+        // The plan's gates, one centred on each of the four walls (BALANCE-feel.md l.307): a side is two pieces of wall and the gate between them.
+        expect(gates.length).toBe(GATES);
+        expect(gates.map(sideOf).sort()).toEqual(sides);
+        expect(walls.map(sideOf).sort()).toEqual([...sides, ...sides].sort());
         expect(all.filter((s) => s.class === 'pillar').length).toBe(PILLARS);
-        expect(all.length).toBe(PILLARS + walls.length);
-        // No gate is laid in this cut (the contract's part 2 (iii)): the wall is whole through each gate's place.
-        expect(all.filter((s) => s.class === 'gate')).toEqual([]);
+        expect(all.length).toBe(PILLARS + walls.length + gates.length);
+        // A wall names no passer: it stops all.
         for (const w of walls) expect(w.passableBy).toBeUndefined();
       }
     }
@@ -114,23 +135,30 @@ describe('the Walled Courtyard\'s four walls (BALANCE-feel.md l.304)', () => {
 
   it('each wall\'s flat inner face lies on its bound\'s line', () => {
     const f = court();
-    for (const w of wallsIn(allOfCourt(f))) expect(Math.abs(face(w) - boundOf(f, sideOf(w)))).toBeLessThanOrEqual(Number.EPSILON * HALF);
+    for (const w of edgesIn(allOfCourt(f))) expect(Math.abs(face(w) - boundOf(f, sideOf(w)))).toBeLessThanOrEqual(Number.EPSILON * HALF);
   });
 
   it('each wall is as deep as the most of it the camera ever shows (camera_wall_overscan_L)', () => {
-    for (const w of wallsIn(allOfCourt(court()))) expect(capsule(w).r * TWO).toBe(DEPTH);
+    for (const w of edgesIn(allOfCourt(court()))) expect(capsule(w).r * TWO).toBe(DEPTH);
   });
 
-  it('each wall\'s spine runs past both corners of its side by its own radius or more', () => {
-    for (const w of wallsIn(allOfCourt(court()))) {
-      const [a, b] = span(w);
-      expect(a).toBeLessThanOrEqual(-HALF - capsule(w).r);
-      expect(b).toBeGreaterThanOrEqual(HALF + capsule(w).r);
+  it('each side\'s wall runs past both corners of the side by its own radius or more, and from corner to corner the side is its walls and its gate, end to end', () => {
+    const edges = edgesIn(allOfCourt(court()));
+    for (const side of ['x0', 'x1', 'y0', 'y1'] as const) {
+      const of = edges.filter((w) => sideOf(w) === side).sort((p, q) => span(p)[0] - span(q)[0]);
+      // The two ends are walls, past the corners.
+      expect(of[0]!.class).toBe('wall');
+      expect(of[of.length - 1]!.class).toBe('wall');
+      expect(span(of[0]!)[0]).toBeLessThanOrEqual(-HALF - capsule(of[0]!).r);
+      expect(span(of[of.length - 1]!)[1]).toBeGreaterThanOrEqual(HALF + capsule(of[of.length - 1]!).r);
+      // A wall, a gate, a wall: each begins where the last ends.
+      expect(of.map((w) => w.class)).toEqual(['wall', 'gate', 'wall']);
+      for (let i = 1; i < of.length; i++) expect(span(of[i]!)[0]).toBe(span(of[i - 1]!)[1]);
     }
   });
 
-  it('the ground past the walls\' faces is wall, whole, to the depth: along every side and in every corner', () => {
-    const walls = allOfCourt(court()).filter(isWall);
+  it('the ground past the walls\' faces is wall or gate, whole, to the depth: along every side and in every corner', () => {
+    const walls = edgesIn(allOfCourt(court()));
     const steps = TWO * TWO * TWO;
     for (let i = -steps; i <= steps; i++) {
       for (let j = 0; j <= steps; j++) {
@@ -143,9 +171,9 @@ describe('the Walled Courtyard\'s four walls (BALANCE-feel.md l.304)', () => {
     }
   });
 
-  it('a circle is clear of the walls by just what the bounds leave it: the solid and the bounds say one thing', () => {
+  it('a circle is clear of the walls and the gates by just what the bounds leave it: the solid and the bounds say one thing', () => {
     const f = court();
-    const walls = allOfCourt(f).filter(isWall);
+    const walls = edgesIn(allOfCourt(f));
     const ground = wallsOf(f.state, f.ctx);
     const steps = TWO * TWO * TWO;
     for (const r of [0, BODY, GIANT]) {
@@ -162,45 +190,56 @@ describe('the Walled Courtyard\'s four walls (BALANCE-feel.md l.304)', () => {
 });
 
 describe('the Bridge\'s two parapets (BALANCE-feel.md l.306; ENEMIES-behaviours.md l.25)', () => {
-  it('no wall across the bridge: every wall lies along x, on one of the two bounds along y', () => {
+  it('no wall across the bridge: every wall and every gate lies along x, on one of the two bounds along y', () => {
     for (const land of levels) {
       for (const level of levelsOf(BRIDGE)) {
         const f = fixture(level, land.number);
-        const walls = allOfBridge(f).filter(isWall);
+        const walls = edgesIn(allOfBridge(f));
         expect(new Set(walls.map(sideOf))).toEqual(new Set(['y0', 'y1']));
+        expect(new Set(walls.filter(isGate).map(sideOf))).toEqual(new Set(['y0', 'y1']));
         for (const w of walls) expect(capsule(w).hy).toBe(0);
-        expect(allOfBridge(f).filter((s) => s.class === 'gate')).toEqual([]);
+        for (const w of walls.filter(isWall)) expect(w.passableBy).toBeUndefined();
       }
     }
   });
 
   it('each stretch\'s flat inner face lies on its bound\'s line, and it is as deep as a Courtyard\'s wall', () => {
     const f = bridge();
-    for (const w of wallsIn(allOfBridge(f))) {
+    for (const w of edgesIn(allOfBridge(f))) {
       expect(Math.abs(face(w) - boundOf(f, sideOf(w)))).toBeLessThanOrEqual(Number.EPSILON * WIDE);
       expect(capsule(w).r * TWO).toBe(DEPTH);
     }
   });
 
-  it('each parapet is laid by stretches of bridge_escape_gate_spacing_L, end to end', () => {
+  it('each parapet is laid by a stretch and a gate in turn, bridge_escape_gate_spacing_L from gate to gate, end to end', () => {
     const f = bridge();
     for (const side of ['y0', 'y1'] as const) {
-      const spans = allOfBridge(f).filter((w) => isWall(w) && sideOf(w) === side).map(span).sort((a, b) => a[0] - b[0]);
-      expect(spans.length).toBeGreaterThanOrEqual(OUT);
-      for (const [a, b] of spans) expect(b - a).toBe(SPACING);
-      for (let i = 1; i < spans.length; i++) expect(spans[i]![0]).toBe(spans[i - 1]![1]);
+      const of = edgesIn(allOfBridge(f)).filter((w) => sideOf(w) === side).sort((p, q) => span(p)[0] - span(q)[0]);
+      expect(of.filter(isWall).length).toBeGreaterThanOrEqual(OUT);
+      for (let i = 1; i < of.length; i++) {
+        // A wall and a gate in turn, each beginning where the last ends.
+        expect(of[i]!.class).not.toBe(of[i - 1]!.class);
+        expect(span(of[i]!)[0]).toBe(span(of[i - 1]!)[1]);
+      }
+      // A stretch and its gate are one spacing long together: the gate is its opening and the wall's radius past it on each side.
+      for (const w of of) expect(span(w)[1] - span(w)[0]).toBe(isGate(w) ? GATE_W + DEPTH : SPACING - GATE_W - DEPTH);
+      const mids = of.filter(isGate).map((w) => capsule(w).x);
+      for (let i = 1; i < mids.length; i++) expect(mids[i]! - mids[i - 1]!).toBe(SPACING);
     }
   });
 
-  it('each escape gate\'s middle lies on a joint of its own parapet (the later gates fall on the joints)', () => {
+  it('each escape gate\'s middle is the middle of a gate\'s solid of its own parapet, where two stretches end', () => {
     const f = bridge();
-    const walls = allOfBridge(f).filter(isWall);
+    const edges = edgesIn(allOfBridge(f));
     const gates = gatesOf(f.state, f.ctx, -SPACING * TWO, SPACING * TWO);
     expect(gates.length).toBeGreaterThan(0);
     for (const g of gates) {
       const side = g.y < 0 ? 'y0' : 'y1';
-      const joints = walls.filter((w) => sideOf(w) === side).flatMap(span);
-      expect(joints).toContain(g.x);
+      const own = edges.filter((w) => isGate(w) && sideOf(w) === side && capsule(w).x === g.x);
+      expect(own.length).toBe(1);
+      const ends = edges.filter((w) => isWall(w) && sideOf(w) === side).flatMap(span);
+      expect(ends).toContain(span(own[0]!)[0]);
+      expect(ends).toContain(span(own[0]!)[1]);
     }
   });
 
@@ -213,7 +252,7 @@ describe('the Bridge\'s two parapets (BALANCE-feel.md l.306; ENEMIES-behaviours.
         for (let j = -steps; j <= steps; j++) {
           const x = (SPACING * TWO * i) / steps;
           const y = (WIDE * j) / steps;
-          const near = solidsNear(f.state, f.ctx, { x, y }, WIDE + WIDE + r).filter(isWall);
+          const near = solidsNear(f.state, f.ctx, { x, y }, WIDE + WIDE + r).filter(isEdge);
           const gap = Math.min(...near.map((w) => solidGap(w.shape, x, y, r)));
           expect(Math.abs(gap - wallGap(ground, x, y, r))).toBeLessThanOrEqual(SMALL);
         }
@@ -300,7 +339,7 @@ describe('a long wall is found by its nearest part, not by its middle', () => {
     expect(held).toBeGreaterThan(walls.length);
   });
 
-  it('on the Bridge the list holds the stretches of both parapets about the view, and no stretch from far along', () => {
+  it('on the Bridge the list holds the stretches and the gates of both parapets about the view, and none from far along', () => {
     const f = bridge();
     const far = solidsReach(f.ctx.data);
     const v = f.state.view;
@@ -308,7 +347,7 @@ describe('a long wall is found by its nearest part, not by its middle', () => {
       v.x = x;
       v.y = 0;
       field.solidsWindow(f.state, f.ctx);
-      const walls = solidsOf(f.state).filter(isWall);
+      const walls = solidsOf(f.state).filter(isEdge);
       for (const side of ['y0', 'y1'] as const) {
         const spans = walls.filter((w) => sideOf(w) === side).map(span).sort((a, b) => a[0] - b[0]);
         expect(spans.length).toBeGreaterThan(0);
@@ -331,7 +370,7 @@ describe('the field\'s own readers leave the walls to the bounds', () => {
       // A place on the middle line along x, against the wall at y1: no pillar and no solid of a rail is that near the middle.
       for (const r of [0, BODY]) {
         const at = { x: SPACING / TWO / TWO, y: (ground!.halfY as number) - r };
-        if (solidsNear(f.state, f.ctx, at, GIANT).some((s) => !isWall(s))) throw new Error('the place of the test is near a solid that is no wall');
+        if (solidsNear(f.state, f.ctx, at, GIANT).some((s) => !isEdge(s))) throw new Error('the place of the test is near a solid that is no wall');
         expect(freePlace(f.state, f.ctx, at, r)).toEqual(at);
         // And a place past the wall comes back to its face, as heldIn gives it.
         const past = { x: at.x, y: most + DEPTH };

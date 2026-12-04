@@ -7,7 +7,7 @@
 // plan's check output.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { courtyardPillars, planTable, settingNumber } from '../../../src/data/index';
 import { PROP_CLASSES, STEER_GRID, levelId, planPoint, solidGap, solidsOf } from '../../../src/sim/contract/index';
 import type { Solid } from '../../../src/sim/contract/index';
@@ -19,6 +19,10 @@ import { BED_SEEDS } from '../integration/bed';
 import { ROOT } from '../rider/helpers';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const COUNT = settingNumber('courtyard_pillar_count');
@@ -42,7 +46,7 @@ const court = (seed?: number, level = COURT_LEVELS[0]!): FieldFixture => fieldFi
  * Every solid of the yard: the disc about the start that holds it whole. The yard's four walls, which the
  * field lays as solids of class 'wall' past the bounds (./map-walls.test.ts), are no solid of the yard.
  */
-const all = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, HALF * Math.SQRT2 + R).filter((s) => s.class !== 'wall');
+const all = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, HALF * Math.SQRT2 + R).filter((s) => s.class !== 'wall' && s.class !== 'gate');
 
 /** The four lines of the plan's check on the pinned Courtyard, as it printed them: the measure and its bound. */
 const CHECK: Readonly<Record<string, { got: string; least: string }>> = ((): Record<string, { got: string; least: string }> => {
@@ -85,7 +89,7 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
           expect(s.shape).toEqual({ kind: 'circle', x: at.x, y: at.y, r: R });
         });
         // The state's list holds those the camera is near, the same solids.
-        for (const s of solidsOf(f.state)) if (s.class !== 'wall') expect(list[s.id]).toEqual(s);
+        for (const s of solidsOf(f.state)) if (s.class !== 'wall' && s.class !== 'gate') expect(list[s.id]).toEqual(s);
         // And the contract knows the word, and it is no prop's.
         expect(PROP_CLASSES as readonly string[]).not.toContain(PILLAR);
       }

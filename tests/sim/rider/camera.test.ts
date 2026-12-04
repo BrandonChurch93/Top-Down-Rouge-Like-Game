@@ -1,7 +1,7 @@
 // The camera: the field camera (game-plan/BALANCE-feel.md l.172 to l.175) and the camera at a ring
 // (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), on the plan's four windows. The windows, their top HUD shares and the zooms are read from the plan's own tables
 // (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, ZOOM_NONE, makeFixture, optionOn, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
@@ -10,6 +10,11 @@ import { ringFit, rider } from '../../../src/sim/rider/index';
 import { bossBarFile, stripBottomPx } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { planTables } from './helpers';
+import { BARE, MADE, liftOf } from './knight-room';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const RING_R = settingNumber('boss_arena_radius_L');
 /** The floor's radius and the band outside it (BALANCE-feel.md l.132). */
@@ -18,6 +23,11 @@ const WARNING = ticksOf(settingNumber('boss_warning_s'));
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
 const PER_CENT = 100;
 
+/**
+ * A window. `zoom` is the zoom its ring asks with no knight's room: the plan's table for the plan's windows
+ * (its "Zoom applied", worked before addendum 018), the rule's own over a data set without the setting for a
+ * composed one. The fight's zoom is `fightZoom(w)`, below: the same where the made data makes no room.
+ */
 interface Window { name: string; aspect: number; share: number; zoom: number; fits: boolean }
 /** The four windows of the plan: the table of l.55 (the reference size, the top HUD share) beside that of l.139 (the zoom of the boss's ring). */
 function windows(): Window[] {
@@ -58,11 +68,23 @@ function composedShare(key: string, win: { width: number; height: number }, part
 const COMPOSED: Window[] = JUDGED.map(([key, win]) => {
   const share = composedShare(key, win, ['row', 'boss']);
   const size = viewOf(win.width / win.height, undefined, share);
-  const fit = ringFit(makeFixture({ modules: { rider } }).ctx.data, { w: size.w, h: size.h, hudTop: size.hudTop! }, RING_R);
+  const fit = ringFit(BARE, { w: size.w, h: size.h, hudTop: size.hudTop! }, RING_R);
   return { name: `${key} ${win.width}x${win.height} under its composed strip, the row with the boss's block`, aspect: win.width / win.height, share, zoom: fit.zoom, fits: fit.fitsX && fit.fitsY };
 });
 /** Those the per-window tests ride: a ring that fits, or a window taller than wide (a wide window whose ring does not fit has its own tests). */
 const RIDDEN = [...WINDOWS, ...COMPOSED.filter((w) => w.fits || w.aspect < 1)];
+
+/**
+ * The zoom of a window's fight by the rule over the made data (kit/addenda/018, rules 1 and 2): where the
+ * ring fits and the data makes the knight's room, the least that holds the ring and the room, never past
+ * the cap; else the window's `zoom`.
+ */
+function fightZoom(w: Window): number {
+  const size = viewOf(w.aspect, undefined, w.share);
+  return ringFit(MADE, { w: size.w, h: size.h, hudTop: size.hudTop ?? 0 }, RING_R).zoom;
+}
+/** How far the lock lifts the window over the ring on this tick: half the knight's room shown (./knight-room.ts); 0 where the data makes none. */
+const lift = (f: Fixture): number => liftOf(f.ctx.data, f.state.view, RING_R);
 
 function fixture(w: Window): Fixture {
   return makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share) } });
@@ -214,17 +236,23 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
         expect(v.y).toBeCloseTo(r.pos.y + rest(f).y, 9);
       });
 
-      it('the zoom of the fight is the table\'s "Zoom applied" to its two places, reached at the end of the ease and held', () => {
+      it('the zoom of the fight is the table\'s "Zoom applied" to its two places, raised to the ring and the knight\'s room where the ring fits and the data makes his room (addendum 018), reached at the end of the ease and held', () => {
         const f = fixture(w);
+        // With no room made, the rule's zoom is the table's; with it, never less, and the same where the ring does not fit.
+        const bare = ringFit(BARE, f.state.view.base, RING_R).zoom;
+        expect(bare.toFixed(2)).toBe(w.zoom.toFixed(2));
+        const fight = fightZoom(w);
+        expect(fight).toBeGreaterThanOrEqual(bare);
+        if (!w.fits) expect(fight).toBe(bare);
         const zooms: number[] = [];
         toFight(f, () => { zooms.push(f.state.view.zoom); });
         // It only grows through the ease, by no jump, and stands from its end.
         for (let i = 1; i < zooms.length; i++) expect(zooms[i]!).toBeGreaterThanOrEqual(zooms[i - 1]!);
-        expect(zooms[EASE - 1]!.toFixed(2)).toBe(w.zoom.toFixed(2));
+        expect(zooms[EASE - 1]).toBe(fight);
         for (let i = EASE; i < zooms.length; i++) expect(zooms[i]).toBe(zooms[EASE - 1]);
         tick(f, WARNING);
         const v = f.state.view;
-        expect(v.zoom.toFixed(2)).toBe(w.zoom.toFixed(2));
+        expect(v.zoom).toBe(fight);
         expect(v.w).toBe(v.base.w * v.zoom);
         expect(v.h).toBe(v.base.h * v.zoom);
         // No zoom is over the window's cap.
@@ -270,9 +298,11 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             tick(f);
             expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
             const c = clear(f);
-            // The ring's centre is shown at the centre of the HUD-clear rectangle.
+            // The ring's centre is shown at the centre of the HUD-clear rectangle side to side; top to bottom
+            // it lies under the centre by half the knight's room shown (addendum 018, rules 1 to 3), on it
+            // where the data makes no room.
             expect((c.left + c.right) / 2).toBeCloseTo(ring.x, 9);
-            expect((c.top + c.bottom) / 2).toBeCloseTo(ring.y, 9);
+            expect((c.top + c.bottom) / 2).toBeCloseTo(ring.y - lift(f), 9);
           }
           expect(f.state.view.x).not.toBe(f.state.rider.pos.x);
         });
@@ -289,7 +319,7 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             expect(v.zoom).toBeGreaterThanOrEqual(ZOOM_NONE);
             if (w.zoom > ZOOM_NONE) {
               expect(v.zoom).toBeGreaterThan(ZOOM_NONE);
-              expect(v.zoom).toBeLessThan(w.zoom + 1 / PER_CENT);
+              expect(v.zoom).toBeLessThan(fightZoom(w) + 1 / PER_CENT);
             }
           });
           expect(seen).toBe(EASE - 1);
@@ -308,9 +338,9 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             const off = f.state.boss!.own.ringShownOff as unknown as { x: number; y: number };
             tick(f);
             const c = clear(f);
-            // The shown spot is at the centre of the HUD-clear rectangle.
+            // The shown spot is at the centre of the HUD-clear rectangle, under it by half the knight's room shown.
             expect(Math.abs((c.left + c.right) / 2 - (ring.x + off.x))).toBeLessThanOrEqual(ROUNDING(f));
-            expect(Math.abs((c.top + c.bottom) / 2 - (ring.y + off.y))).toBeLessThanOrEqual(ROUNDING(f));
+            expect(Math.abs((c.top + c.bottom) / 2 - (ring.y + off.y - lift(f)))).toBeLessThanOrEqual(ROUNDING(f));
             // No jump: at the lock the spot is where the rectangle stood, a glide's length on.
             const moved = Math.sqrt((f.state.view.x - before.x) * (f.state.view.x - before.x) + (f.state.view.y - before.y) * (f.state.view.y - before.y));
             expect(moved).toBeLessThanOrEqual(GLIDE + ROUNDING(f));
@@ -422,9 +452,10 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
     const next = viewOf(to.aspect, undefined, to.share);
     f.state.view.base = { w: next.w, h: next.h, hudTop: next.hudTop ?? 0 };
     tick(f);
-    expect(Math.abs(f.state.view.zoom - stood)).toBeLessThan(Math.abs(to.zoom - from.zoom) / (1 + 1));
+    expect(fightZoom(to)).not.toBe(fightZoom(from));
+    expect(Math.abs(f.state.view.zoom - stood)).toBeLessThan(Math.abs(fightZoom(to) - fightZoom(from)) / (1 + 1));
     tick(f, EASE);
-    expect(f.state.view.zoom.toFixed(2)).toBe(to.zoom.toFixed(2));
+    expect(f.state.view.zoom).toBe(fightZoom(to));
     expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
   });
 
@@ -515,7 +546,8 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
           expect(f.state.view.zoom).toBe(ZOOM_NONE);
           warn(f);
           const zoom = ringFit(f.ctx.data, f.state.view.base, RING_R).zoom;
-          expect(zoom.toFixed(2)).toBe(w.zoom.toFixed(2));
+          expect(ringFit(BARE, f.state.view.base, RING_R).zoom.toFixed(2)).toBe(w.zoom.toFixed(2));
+          expect(zoom).toBe(fightZoom(w));
           const whole = (): void => {
             const v = f.state.view;
             expect({ zoom: v.zoom, w: v.w, h: v.h }).toEqual({ zoom, w: v.base.w * zoom, h: v.base.h * zoom });
@@ -524,9 +556,9 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
           for (let i = 1; i <= WARNING; i++) {
             tick(f);
             whole();
-            // The faint ring rides with him: the rectangle stands on him, up by half the strip.
+            // The faint ring rides with him: the rectangle stands on him, up by half the strip and by half the knight's room shown.
             expect(f.state.view.x).toBeCloseTo(f.state.rider.pos.x, 9);
-            expect(f.state.view.y).toBeCloseTo(f.state.rider.pos.y - f.state.view.base.hudTop * zoom / 2, 9);
+            expect(f.state.view.y).toBeCloseTo(f.state.rider.pos.y - f.state.view.base.hudTop * zoom / 2 - lift(f), 9);
           }
           lock(f);
           for (let i = 0; i < EASE + EASE; i++) {
@@ -546,11 +578,11 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             const off = f.state.boss!.own.ringShownOff as unknown as { x: number; y: number };
             tick(f);
             expect(f.state.view.x).toBeCloseTo(ring.x + off.x, 9);
-            expect(f.state.view.y).toBeCloseTo(ring.y + off.y - f.state.view.base.hudTop * f.state.view.zoom / 2, 9);
+            expect(f.state.view.y).toBeCloseTo(ring.y + off.y - f.state.view.base.hudTop * f.state.view.zoom / 2 - lift(f), 9);
             glide(f);
           }
           expect(f.state.view.x).toBeCloseTo(ring.x, 9);
-          expect(f.state.view.y).toBeCloseTo(ring.y - f.state.view.base.hudTop * f.state.view.zoom / 2, 9);
+          expect(f.state.view.y).toBeCloseTo(ring.y - f.state.view.base.hudTop * f.state.view.zoom / 2 - lift(f), 9);
           expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
           const stood = { x: f.state.view.x, y: f.state.view.y };
           for (let i = 0; i < EASE; i++) {
@@ -617,7 +649,8 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
       tick(f);
       const v = f.state.view;
       expect(v.zoom).toBe(ringFit(f.ctx.data, v.base, RING_R).zoom);
-      expect(v.zoom.toFixed(2)).toBe(to.zoom.toFixed(2));
+      expect(v.zoom).toBe(fightZoom(to));
+      expect(ringFit(BARE, v.base, RING_R).zoom.toFixed(2)).toBe(to.zoom.toFixed(2));
       expect({ w: v.w, h: v.h }).toEqual({ w: v.base.w * v.zoom, h: v.base.h * v.zoom });
       expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
     });

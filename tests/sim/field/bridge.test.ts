@@ -2,7 +2,7 @@
 // the central lane stays wide)"; l.324: the least gap between two solids and between a solid and a map
 // wall; l.325: the clear start; l.307: an escape gate's clear ground; l.306: the Bridge). No expected
 // number is typed: each is a setting, a view of the data, or computed from them.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, solidGap, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
@@ -12,6 +12,10 @@ import { bridgeCell, cellId, longSize, solidsNear } from '../../../src/sim/field
 import { rider } from '../../../src/sim/rider/index';
 import { BED_SEEDS } from '../integration/bed';
 import { fieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const WIDTH = settingNumber('bridge_width_L');
@@ -195,9 +199,10 @@ describe('the knight on the Bridge and its solids', () => {
       f.state.clock.tick += 1;
       rider.move(f.state, f.ctx);
       const p = f.state.rider.pos;
-      // The solids of the cells: the parapets, which the field lays as solids of class 'wall' (./map-walls.test.ts),
+      // The solids of the cells: the parapets, which the field lays as solids of class 'wall' and their gates of class
+      // 'gate' (./map-walls.test.ts, ./gates.test.ts),
       // are the rails he rides against.
-      for (const s of solidsNear(f.state, f.ctx, p, LEN)) if (s.class !== 'wall') least = Math.min(least, solidGap(s.shape, p.x, p.y, BODY));
+      for (const s of solidsNear(f.state, f.ctx, p, LEN)) if (s.class !== 'wall' && s.class !== 'gate') least = Math.min(least, solidGap(s.shape, p.x, p.y, BODY));
       expect(Math.abs(p.y) + BODY).toBeLessThanOrEqual(HALF + SMALL);
     }
     return { f, least };

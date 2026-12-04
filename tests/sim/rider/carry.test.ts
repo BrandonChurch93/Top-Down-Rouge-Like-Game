@@ -13,13 +13,17 @@
 // The asker gives the place, the tick he comes out and the tick his safety ends: the card's 0.25 s, 1.0 L
 // and 3 L are the asker's to read, and none is typed here. The spans of these tests are settings of the
 // data taken as a test's own sizes; every expected number is read from the data or computed from it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { NO_TICK, STEER_GRID, makeFixture, solidCircle, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, RiderCarry, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { wayOut } from '../../../src/sim/rider/way-out';
 import { body, hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = settingNumber('rider_body_radius_L');

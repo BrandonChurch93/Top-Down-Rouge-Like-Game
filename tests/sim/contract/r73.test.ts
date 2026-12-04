@@ -5,6 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { COMPASS_FACES, hashState, isCompassFace, makeFixture, postStrays } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyPost, Fixture, State, Vec } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** The distance the card keeps between a post and the knight: the size of a step here. */
 const CLEAR = settingNumber('hierarch.post_clear_L');
