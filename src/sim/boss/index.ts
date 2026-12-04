@@ -2535,6 +2535,17 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // "the Quake Stomp band travels" (game-plan/sound/cues.tsv, B440, the family ground_rumble): the tick
       // the band goes live and starts outward. Said for the bodies whose cue is keyed to it (beats.ts).
       if (own.attack === 'quake') sayMoment(ctx, boss, 'B440');
+      // Three giants' own strikes that the data keys as moments (game-plan/sound/cues.tsv): B120, the Treant's
+      // root backhand, "landing or hit of Shield Shove"; B203, the Skitterer's mandible snap, "landing or hit
+      // of Hook"; B158, the Leech's jaw pop, "each lunge leaves: the three impacts of G2 and the strike of the
+      // Cut-in (0.30 s each)". Each is said for the body whose cue is keyed to it (beats.ts).
+      // PICK (the cues' words "landing or hit" name two ticks, and a hit is not there in every strike): the
+      // moment is said on the tick the strike goes live, as the cues worded "landing or hit of G2" are keyed
+      // by the data to an attack's strike beat (src/data/sound-triggers.json), and once a strike. To undo:
+      // say it where a strike's hit is counted instead.
+      if (own.attack === 'shove') sayMoment(ctx, boss, 'B120');
+      if (own.attack === 'hook') sayMoment(ctx, boss, 'B203');
+      if (own.attack === 'pounce' || own.attack === 'cutin') sayMoment(ctx, boss, 'B158');
       if (own.kind === 'breaker' && hazard) signOf(state)?.seams.live?.(state, ctx, fight, boss, nowOf(state, ctx, fight, own), hazard);
       return;
     }

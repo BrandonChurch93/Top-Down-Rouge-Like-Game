@@ -86,7 +86,7 @@ function fights(): { level: LevelId; fight: number; land: number; who: string; b
 type Watch = Record<string, () => number | boolean>;
 
 /** Run a fight to a tick, noting each tick a thing begins on: it is on that tick, and was not, or not the same, on the one before. */
-function begins(f: BossFixture, stop: () => boolean, what: Watch): Record<string, number[]> {
+function begins(f: BossFixture, stop: () => boolean, what: Watch, before: () => void = () => {}): Record<string, number[]> {
   const out: Record<string, number[]> = {};
   const was: Record<string, number | boolean> = {};
   for (const k of Object.keys(what)) {
@@ -96,6 +96,7 @@ function begins(f: BossFixture, stop: () => boolean, what: Watch): Record<string
   // Long enough for many loops: a limit of the test, no number of the game.
   const limit = f.ctx.ticks(f.data.number('level_length_s'));
   for (let i = 0; i < limit && !stop(); i++) {
+    before();
     tick(f);
     for (const k of Object.keys(what)) {
       const is = what[k]!();
@@ -240,6 +241,24 @@ describe('the giants\' own strikes that the data keys as moments, two loops of e
     { words: LUNGE, attacks: ['pounce', 'cutin'] },
   ];
 
+  /**
+   * The knight put at a distance from the giant at which the Cut-in's When and the Pounce Chain's both hold,
+   * on the side of the ring's middle, between two attacks: in a tell, a lunge and a crouch he stays.
+   */
+  function keepBoth(f: BossFixture): void {
+    const o = own(f);
+    if (o.phase === 'tell' || o.phase === 'strike' || o.phase === 'crouch') return;
+    const giant = kitOf(f.data, f.state.meta.level.land).giant;
+    const away = (giant.pounce.fromL + giant.cutin.toL) / 2;
+    expect(away).toBeGreaterThan(giant.cutin.fromL);
+    expect(away).toBeLessThan(giant.pounce.toL);
+    const ring = f.state.boss!.ring!;
+    const b = bossBody(f).pos;
+    const far = Math.hypot(ring.x - b.x, ring.y - b.y);
+    const way = far > NEAR ? { x: (ring.x - b.x) / far, y: (ring.y - b.y) / far } : { x: 1, y: 0 };
+    rideTo(f, { x: b.x + way.x * away, y: b.y + way.y * away });
+  }
+
   it('each is said on the tick the strike it names goes live, once a strike (each of a Pounce Chain\'s three lunges and the Cut-in\'s one), for the body the data keys it to and no other', () => {
     const bodies = new Set<string>();
     const heard = STRIKES.map(() => 0);
@@ -251,7 +270,11 @@ describe('the giants\' own strikes that the data keys as moments, two loops of e
       // A strike is known by the tick it began on: a Pounce Chain's lunges are three strikes.
       const watch: Watch = {};
       for (const attack of STRIKES.flatMap((k) => k.attacks)) watch[attack] = () => own(f).phase === 'strike' && own(f).attack === attack && own(f).from;
-      const seen = begins(f, () => own(f).loop >= 2, watch);
+      // The knight stands still, but before a body whose moment names the Pounce Chain: a giant that has walked
+      // up to a still knight is nearer than the chain's When and tells its Cut-in in the chain's place
+      // (addendum 010, rule 4), so that knight keeps a distance at which both hold (giant-flanker.test.ts).
+      const lunges = momentsOf(body.body, LUNGE).length > 0;
+      const seen = begins(f, () => own(f).loop >= 2, watch, lunges ? () => keepBoth(f) : undefined);
       const mine: string[] = [];
       STRIKES.forEach((k, i) => {
         const names = momentsOf(body.body, k.words);
