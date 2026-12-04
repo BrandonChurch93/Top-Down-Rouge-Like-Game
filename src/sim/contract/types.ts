@@ -1344,6 +1344,17 @@ export interface BossFight {
    */
   stronger?: true;
   /**
+   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
+   * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
+   * screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
+   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written
+   * by the boss module where the fight is made, beside `warningUntil`, and never moved after: the clearing
+   * is done on the first tick the clock stands on it or past it (the event fieldCleared says it was). A
+   * reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`.
+   * Absent = not told: the reader counts back as before.
+   */
+  clearAt?: Tick;
+  /**
    * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
    * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
    * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.
@@ -1354,6 +1365,16 @@ export interface BossFight {
    * them (the Twin Forge-Wardens). Absent = the one body of `enemyId`. A helper is never in it.
    */
   enemyIds?: number[];
+  /**
+   * The bodies of the fight that stand open in their own stagger, each by its Enemy id, in id order (the
+   * lead's yes of Dec 4, 2026, 1:29 AM MT; game-plan/boss-cards/LA6-ashen-citadel.md l.82, "earn a 1.5 s open
+   * punish window on the stunned warden"; l.240, "stuns the struck warden open", `warden.crossfire_open_s`;
+   * ENEMIES-bosses.md l.98, the twins' one bar). Written by the boss module while such a body stands open
+   * and taken away when none does: absent = none, never an empty list. `open` stays the loop's opening and
+   * the body of `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open`
+   * is false. The scene flags each body in it as it flags `enemyId` while `open` is true.
+   */
+  openIds?: number[];
   /**
    * B11: the role's pose, a named word for the scene, so that it need not read `own`. Absent or '' = none.
    * Phase 1's words, as the Ogre and the giant write them: 'entry', 'approach', 'tell', 'strike',
