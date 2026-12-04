@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
+import views from '../../src/data/views.json';
 
 const prov = provenance as unknown as { where: string; map: string; triggers: Record<string, { file: string; line: number }>; cues: Record<string, { file: string; line: number; field: string; how: string; whereLines?: number[]; mapLines?: number[] }> };
 
@@ -35,6 +36,33 @@ describe('the sound triggers', () => {
     expect(SOUND_KEY_JOIN).toBe(soundTriggers.join);
     expect(SOUND_KEY_ANY).not.toBe(SOUND_KEY_JOIN);
   });
+  it('keys the tell of a signature by the signature, and the last beat of a tell by the cue (O818)', () => {
+    // "tell of the signature <name>, after W2": the attack is the signature; the kit card says when.
+    const cue = soundCues as unknown as Record<string, { group: string; plays_when: string }>;
+    const opens = /^(?:the )?tell of (?:the )?signature ([^,(:]+)/i;
+    const signatures = new Set(Object.values((views as unknown as { bossSignatures: { bosses: Record<string, { name: string }> } }).bossSignatures.bosses).map((b) => b.name));
+    const signed = Object.keys(cue).filter((id) => cue[id]!.group === 'B' && opens.test(cue[id]!.plays_when) && signatures.has(opens.exec(cue[id]!.plays_when)![1]!.trim()) && !/\blast beat of\b/.test(cue[id]!.plays_when));
+    expect(signed.length).toBeGreaterThan(0);
+    let withKit = 0;
+    for (const id of signed) {
+      const name = opens.exec(cue[id]!.plays_when)![1]!.trim();
+      const lines = soundTriggerLines(id);
+      expect(lines.map((l) => l.trigger), id).toEqual(['attackBeat']);
+      expect(lines[0]!.key.split(SOUND_KEY_JOIN).slice(1), id).toEqual([name, 'tell']);
+      const head = cue[id]!.plays_when.split(':')[0]!;
+      if (/\b(?:B|M|Bo|S|W|R|G)\d\b/.test(head.slice(head.indexOf(name) + name.length))) withKit++;
+    }
+    expect(withKit).toBeGreaterThan(0);
+    // "tell of R1: ..., last beat of the linked R1 tell": no attack's beat carries it; the cue keys it.
+    const last = Object.keys(cue).filter((id) => cue[id]!.group === 'B' && /^(?:the )?tell of /i.test(cue[id]!.plays_when) && /\blast beat of (?:the )?[^:]*\btell\b/i.test(cue[id]!.plays_when));
+    expect(last.length).toBeGreaterThan(0);
+    for (const id of last) {
+      const lines = soundTriggerLines(id);
+      expect(lines.map((l) => l.trigger), id).toEqual(['bossBeat']);
+      expect(lines[0]!.key.split(SOUND_KEY_JOIN)[1], id).toBe(id);
+    }
+  });
+
   it('fires a named elite\'s own moment at the same beat of each body the map lays as a member of the cue', () => {
     // L078 (the copy's step): the Huntsman first, then the three regulars of his land that carry Fae Glamour, by the
     // rows of the plan's map; the names are read here from the made lines and the rosters, none is typed.

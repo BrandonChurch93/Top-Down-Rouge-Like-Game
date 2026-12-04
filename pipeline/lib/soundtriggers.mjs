@@ -25,6 +25,8 @@ const STRIKE = /\b(strike|strikes|landing|lands|release|released|blast|bursts?|c
 const RECOVERY = /\brecovery\b/i;
 const beatOf = (words) => (TELL.test(words) ? 'tell' : RECOVERY.test(words) ? 'recovery' : STRIKE.test(words) ? 'strike' : 'other');
 const BEAT_OF = /\b(tell|warning|strike|landing or hit|landing|release or travel|release and travel|release|travel|recovery|bursts?) of (?:the )?(?:inherited )?(.+)$/i;
+// A boss row that opens with "tell of <attack>" and then names a later moment of that tell: "last beat of the linked R1 tell".
+const LATER_IN_TELL = /\blast beat of (?:the )?[^:]*\btell\b/i;
 const CLAUSE = /\b(tell|strike|landing|release|travel|bursts?) of (.+?)(?= and (?:the )?(?:tell|strike|landing|release) of |$)/gi;
 const LAND_PREFIX = /^LA(\d+)\b/;
 const BOSS_NAME = /^(.+?) \(LA(\d+)\): (.*)$/;
@@ -178,6 +180,10 @@ export function readSoundTriggers(made, coverage, where) {
   // giant inherits, else a signature by its name, else the words themselves.
   const attacksIn = (tail) => {
     const head = tail.split(':')[0];
+    // "the signature Empty-Bank Clapper, after W2": words that open with the signature name the signature; a kit
+    // card after its name says when it comes and is not the attack (game-plan/sound/cues.tsv l.457, B145; O818).
+    const opens = /^(?:the\s+)?signature\s+([^,(]+)/i.exec(head);
+    if (opens && bossAttackNames.has(behaviourAttack(opens[1].trim()))) return [behaviourAttack(opens[1].trim())];
     const codes = [...head.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
     // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
     // "inherited" anywhere in the row but in a PROPOSAL ("PROPOSAL: also the tell of the inherited Cut-in").
@@ -387,6 +393,13 @@ export function readSoundTriggers(made, coverage, where) {
         else if (runner) say('a Runner\'s moment, named in brackets', 'plays_when', runner[1] === 'escape' ? [pair('bossEscaped', card)] : [pair('bossBeat', key(body.id, runner[1]))]);
         else if (/^(?:at 3\.0 s, )?(?:the )?entry\b/i.test(when)) say('the entry of the card', 'plays_when', [pair('ringLocked', card)]);
         else if (/\bflinch\b/i.test(when)) say('a flinch of the body', 'plays_when', [pair('enemyHit.body', body.id)]);
+        else if (tell && LATER_IN_TELL.test(when)) {
+          // "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" (game-plan/sound/cues.tsv l.945, B643; O818):
+          // the row names a later moment of the tell than its start, so no attack's beat carries it. It is a moment
+          // of the card's own, keyed by the cue as the rows that name their moment in words only (the PICK below).
+          isLoose();
+          say('a later moment of a tell than its start ("last beat of ..."), which no attack\'s beat carries: keyed by the cue', 'plays_when', [pair('bossBeat', key(body.id, id))]);
+        }
         else if (tell) say('the tell of the attacks named', 'plays_when', each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), ['tell']));
         else if (strike) say('the strike of the attacks named', 'plays_when', each('attackBeat', attacksIn(strike[2]).map((a) => key(body.id, a)), ['strike']));
         else if (recovery) say('the recovery of the attacks named', 'plays_when', each('attackBeat', attacksIn(recovery[1]).map((a) => key(body.id, a)), ['recovery']));

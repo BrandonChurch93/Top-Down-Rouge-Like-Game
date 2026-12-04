@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 618,
+      "attackBeat": 617,
       "auraEnded": 1,
-      "bossBeat": 136,
+      "bossBeat": 137,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -105,7 +105,7 @@
     },
     "cues": 1356,
     "lines": 2186,
-    "loose": 124,
+    "loose": 125,
     "mapMemberRows": 2650,
     "mapRows": 4248,
     "mapRowsWithoutCue": 153,
@@ -1737,7 +1737,7 @@
     ],
     "B145": [
       {
-        "key": "enemy_la3_drowned_bell_captain|Rallying Roar|tell",
+        "key": "enemy_la3_drowned_bell_captain|Empty-Bank Clapper|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -5155,7 +5155,7 @@
     ],
     "B632": [
       {
-        "key": "enemy_la2_hollow_sentinel|Quake Stomp|tell",
+        "key": "enemy_la2_hollow_sentinel|Crossed Graft|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -5221,8 +5221,8 @@
     ],
     "B643": [
       {
-        "key": "enemy_la2_reliquary_hart|Caltrop Spill|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la2_reliquary_hart|B643",
+        "trigger": "bossBeat"
       }
     ],
     "B644": [
@@ -11688,6 +11688,7 @@
     "B613",
     "B633",
     "B642",
+    "B643",
     "B644",
     "B650",
     "B652",
