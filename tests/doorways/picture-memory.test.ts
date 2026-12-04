@@ -104,7 +104,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     // The kept bytes (the lead's ruling of Dec 3, 2026, 3:30 PM MT): the menus' files as they lie under public/,
     // byte for byte, and no other file's; they stand in the peak beside the base and the heaviest.
     const lying = (file: string): number => readFileSync(resolve(root, SHIPS, file)).length;
-    // (Since Dec 4, 2026 the files marked `over` are kept as the menus' are; the pictures marked `over` and
+    // (Since Dec 4, 2026 the files marked `over` and `asked` are kept as the menus' are; the pictures marked `over` and
     // `asked` can stand beside the menus and beside a land, so the peak counts them with either.)
     for (const r of m.rows) expect(r.kept, r.file).toBe(KEPT.includes(r.group) ? lying(r.file) : 0);
     expect(m.keptBytes).toBe(m.rows.filter((r) => KEPT.includes(r.group)).reduce((n, r) => n + lying(r.file), 0));
@@ -146,9 +146,9 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(keptOver.faults[0]).toContain('kept bytes');
   }, READ_MS);
 
-  it('M12.8: a picture marked over or asked is let go while a ride goes and can stand beside a land: the peak counts it beside the heavier of the menus and a land, and the kept bytes of the files marked over', () => {
+  it('M12.8: a picture marked over or asked is let go while a ride goes and can stand beside a land: the peak counts it beside the heavier of the menus and a land, and the kept bytes of their files', () => {
     expect(HOLDS).toEqual([RUN, OVER, MENUS, ASKED]);
-    expect(KEPT).toEqual([MENUS, OVER]);
+    expect(KEPT).toEqual([MENUS, OVER, ASKED]);
     const [first, second] = codes as [string, string];
     const row = (group: string, file: string, bytes: number, hold: string | null = null, packed = 0) => ({ group, file, width: 1, height: 1, bytes, hold, kept: packed });
     const third = Math.floor(plan.dangerBytes / 3);
@@ -156,17 +156,19 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     const m = sum(rows, plan, codes);
     expect(m.faults).toEqual([]);
     expect(m.peakWith).toBe(first);
-    // The kept bytes: of the menus' file and of the file marked over; an asked file is fetched when it is asked and not kept.
-    expect(m.keptBytes).toBe(2 + 3);
-    expect(m.peakBytes).toBe(third + 5 + 7 + (2 + 3) + third + 1);
+    // The kept bytes: of the menus' file and of the files marked over and asked (nothing is asked of the network twice).
+    expect(m.keptBytes).toBe(2 + 3 + 11);
+    expect(m.peakBytes).toBe(third + 5 + 7 + (2 + 3 + 11) + third + 1);
     // Beside the menus too, where they are the heavier.
     const menusHeavier = sum([row(BASE, 'kit.png', third, RUN), row(OVER, 'defeat.png', 5, OVER, 3), row(ASKED, 'sword.png', 7, ASKED), row(MENUS, 'road.png', third + 2, MENUS, 2), row(first, 'a.png', third + 1)], plan, codes);
     expect(menusHeavier.peakWith).toBe(MENUS);
     expect(menusHeavier.peakBytes).toBe(third + 5 + 7 + (2 + 3) + third + 2);
+    expect(ledgerText(menusHeavier)).not.toContain(`# kept\tthe files marked ${ASKED}`);
     const text = ledgerText(m);
     expect(text).toContain(`# sum\t${OVER}\t1 files`);
     expect(text).toContain(`# sum\t${ASKED}\t1 files`);
     expect(text).toContain(`# kept\tthe files marked ${OVER}, as fetched\t1 files`);
+    expect(text).toContain(`# kept\tthe files marked ${ASKED}, as fetched\t1 files`);
     expect(text).toContain(`# peak\tthe base, the pictures marked ${OVER}, the pictures marked ${ASKED}, the kept bytes of the let-go files and ${first}\t`);
     // The red control: the same rows stand under the line without the picture marked over and at it with it.
     const room = plan.dangerBytes - (third + third + 1);
@@ -194,7 +196,7 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
       const made = measure({ dir, plan, codes });
       expect(made.faults).toEqual([]);
       expect(Object.fromEntries(made.rows.map((r) => [r.file, r.group]))).toEqual({ 'ui/kit/defeat.png': OVER, 'ui/kit/bar.png': BASE, 'items/sword.png': ASKED });
-      expect(made.keptBytes).toBe(pngHeader(8, 4).length);
+      expect(made.keptBytes).toBe(pngHeader(8, 4).length + pngHeader(2, 2).length);
       expect(made.peakBytes).toBe((8 * 4 + 4 * 4 + 2 * 2) * pixel + made.keptBytes);
     } finally {
       rmSync(dir, { recursive: true, force: true });
