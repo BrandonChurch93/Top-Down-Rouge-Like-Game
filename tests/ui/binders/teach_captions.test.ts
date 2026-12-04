@@ -10,7 +10,7 @@ import { healthVars, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import {
   BOSS_MOMENTS, CARD_TOOLS, CHEST_COLLECT, CHEST_MOMENTS, FIRST, FIRST_BOSS, FIRST_BOSS_ALT, FIRST_CARD, FIRST_CHEST, HAND_MOMENTS, RIDE,
-  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, builtRide, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, rideMoment, screens, show, shownFacts,
+  RIDE_CAPTION, RIDE_MOMENTS, RIDE_POINT, bind, builtRide, factsOf, hasSteered, holdsLesson, lessonNow, lessonsOf, lessonsOver, platesOf, rideCaptionSeconds, rideMoment, screens, show,
 } from '../../../src/ui/binders/teach_captions';
 import type { GivenFacts, LessonFacts, RideDevice } from '../../../src/ui/binders/teach_captions';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -30,6 +30,8 @@ const SCREEN = screens[0];
  * pictures; none stands on vitest's own"): the least of a test that reads files, by G's name of it.
  */
 const CARRIED_FILES_LIMIT_MS = READS_FILES_MS;
+/** The devices a ride is steered by, as the binder names them. */
+const DEVICES = Object.keys(RIDE_MOMENTS) as RideDevice[];
 const LESSONS = [RIDE, RIDE_POINT, FIRST_CARD, CARD_TOOLS, FIRST_CHEST, CHEST_COLLECT, FIRST_BOSS, FIRST_BOSS_ALT];
 const facts = (over: Partial<LessonFacts> = {}): LessonFacts => ({ seen: newAccountLessons(), device: 'touch', paletteDefault: true, firstHandHoldsTools: true, ...over });
 /** A run just begun, the rider not yet steered. */
@@ -222,40 +224,74 @@ describe('the binder of the lessons', () => {
   const files = everyFile(SCREEN);
   /** The state on which a carried moment's lesson is due. */
   const stateOf: Record<string, () => State> = {
-    [RIDE_MOMENTS.touch]: fresh,
+    ...Object.fromEntries(DEVICES.flatMap((device) => [[RIDE_MOMENTS[device], fresh], [builtRide(device), fresh]])),
     [HAND_MOMENTS.first]: () => hand(FIRST),
     [HAND_MOMENTS.second]: () => hand(FIRST + FIRST),
     [CHEST_MOMENTS.reveal]: () => chest('reveal'),
     [CHEST_MOMENTS.summary]: () => chest('summary'),
     [BOSS_MOMENTS.marks]: warning,
+    [BOSS_MOMENTS.alt]: warning,
   };
+  /** What the app must name for a carried moment to be the one that stands; none named: the shown facts. */
+  const givenOf: Record<string, GivenFacts> = {
+    [RIDE_MOMENTS.controller]: { lesson: { device: 'controller' } },
+    ...Object.fromEntries(DEVICES.map((device) => [builtRide(device), { lesson: { device, holds: (moment: string) => moment === builtRide(device) } }])),
+    [BOSS_MOMENTS.alt]: { lesson: { paletteDefault: false } },
+  };
+  const uiWith = (given: GivenFacts): RunUiFacts => ({ ...freshRunUi(), ...given }) as RunUiFacts;
+  /** A file bound over a state with what the run's ui gives of the lessons. */
+  const boundWith = (file: LayoutFile, state: State, given: GivenFacts): LayoutElement[] => {
+    const elements = structuredClone(file.elements);
+    bind(elements, { screen: SCREEN, state, ui: uiWith(given), file });
+    return elements;
+  };
+  /** What a file shows of the keys due: those it holds a plate of. */
+  const heldOf = (file: LayoutFile, keys: string[]): string[] => keys.filter((key) => holdsLesson(file.elements, key));
   const shownKeys = (elements: Parameters<typeof platesOf>[0]): string[] =>
     platesOf(elements).filter((p) => p.plate.hidden !== true).flatMap((p) => p.lines.filter((l) => l.hidden !== true).map((l) => l.text_key!));
 
   it('is found by its file, and every carried file holds a lesson of the plan', () => {
     expect(BINDERS[SCREEN]).toBe(bind);
     expect(files.length).toBeGreaterThan(0);
-    for (const { file } of files) {
+    for (const { moment, file } of files) {
       const held = lessonsOf(file.elements);
-      expect(held.length).toBeGreaterThan(0);
+      // The second hand's file may hold none (the next test).
+      if (moment !== HAND_MOMENTS.second) expect(held.length, `${moment} ${file.shape} ${file.text_scale}`).toBeGreaterThan(0);
       for (const key of held) expect(LESSONS).toContain(key);
     }
   }, CARRIED_FILES_LIMIT_MS);
+  it('the second hand\'s file holds the tools\' lesson where the first hand\'s of its window and Text size holds it not, and none where it does', () => {
+    const seconds = files.filter(({ moment }) => moment === HAND_MOMENTS.second);
+    expect(seconds.length).toBeGreaterThan(0);
+    for (const { family, size, file } of seconds) {
+      const first = files.find((c) => c.moment === HAND_MOMENTS.first && c.family === family && c.size === size);
+      expect(first, `${family}${size}`).toBeDefined();
+      expect(lessonsOf(file.elements), `${family}${size}`).toEqual(holdsLesson(first!.file.elements, CARD_TOOLS) ? [] : [CARD_TOOLS]);
+    }
+  }, CARRIED_FILES_LIMIT_MS);
   it('on the state of its moment shows the lessons due, each on a plate of the file, and no other', () => {
+    const stood = new Set<string>();
     for (const { moment, file } of files) {
       const make = stateOf[moment];
       if (make === undefined) continue;
       const state = make();
       const before = JSON.stringify(file);
-      const elements = boundBy(bind, SCREEN, file, state);
-      const due = lessonNow(state, shownFacts(file.elements));
-      if (due === null || due.moment !== moment) { expect(shownKeys(elements)).toEqual(due === null ? [] : due.keys.filter((k) => holdsLesson(file.elements, k))); continue; }
+      const given = givenOf[moment] ?? {};
+      const elements = boundWith(file, state, given);
+      const due = lessonNow(state, factsOf(file.elements, uiWith(given)));
+      if (due === null || due.moment !== moment) { expect(shownKeys(elements)).toEqual(heldOf(file, due?.keys ?? [])); continue; }
+      // A lesson due with no plate in the window's file is not shown (l.907, LR497): the second hand's file
+      // holds the tools' plate only where the first hand's had no room for it.
+      if (moment === HAND_MOMENTS.second && !holdsLesson(file.elements, CARD_TOOLS)) { expect(shownKeys(elements)).toEqual([]); continue; }
+      stood.add(moment);
       // Every lesson the rule calls for on this moment has its plate in this window and Text size.
       for (const key of due.keys) expect(holdsLesson(file.elements, key), `${moment} ${file.shape} ${file.text_scale} ${key}`).toBe(true);
       expect(shownKeys(elements).sort()).toEqual([...due.keys].sort());
       expect(wordFaults(elements)).toEqual([]);
       expect(JSON.stringify(file)).toBe(before);
     }
+    // Every carried moment stood as the lesson due on a file of its own, with its plate.
+    expect([...stood].sort()).toEqual(momentsOf(SCREEN).sort());
   }, CARRIED_FILES_LIMIT_MS);
   it('the moments the rule names and the binder was given: every carried moment has a state', () => {
     for (const moment of momentsOf(SCREEN)) expect(stateOf[moment], moment).toBeDefined();
@@ -285,24 +321,17 @@ describe('the binder of the lessons', () => {
   it('leaves a moment opened with no run as its file has it', () => {
     for (const { file } of files) expect(boundBy(bind, SCREEN, file, null)).toEqual(file.elements);
   }, CARRIED_FILES_LIMIT_MS);
-  it('is laid in the four windows with its lesson among the items', () => {
-    for (const window of WINDOWS) for (const moment of momentsOf(SCREEN)) {
-      const laid = inWindow(bind, SCREEN, moment, window, stateOf[moment]!());
-      expect(laid, `${moment} ${window}`).not.toBeNull();
-      expect(laid!.items.length).toBeGreaterThan(0);
+  it('is laid in every window whose family holds its moment, with its lesson among the items', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const laid = WINDOWS.map((window) => inWindow(bind, SCREEN, moment, window, stateOf[moment]!())).filter((composed) => composed !== null);
+      // A window has one family: as many windows are laid as families hold a file of the moment.
+      expect(laid.length, moment).toBe(new Set(files.filter((c) => c.moment === moment).map((c) => c.family)).size);
+      for (const composed of laid) expect(composed.items.length).toBeGreaterThan(0);
     }
   }, CARRIED_FILES_LIMIT_MS);
 
   // The app's facts (G's mail of Dec 4, 2026, 2:31 AM MT, TEACH FLOW: the flow answers the moment by lessonNow
   // with the facts it lays on the run's ui as `lesson` and `lessonsSeen`; the binder must show by the same).
-  /** A file bound over a state with what the run's ui gives of the lessons. */
-  const boundWith = (file: LayoutFile, state: State, given: Partial<Pick<GivenFacts, 'lesson' | 'lessonsSeen'>>): LayoutElement[] => {
-    const elements = structuredClone(file.elements);
-    bind(elements, { screen: SCREEN, state, ui: { ...freshRunUi(), ...given } as RunUiFacts, file });
-    return elements;
-  };
-  /** What a file shows of the keys due: those it holds a plate of. */
-  const heldOf = (file: LayoutFile, keys: string[]): string[] => keys.filter((key) => holdsLesson(file.elements, key));
   it('shows the first boss\'s lesson in the wording of the palette the app names', () => {
     const marks = files.filter(({ moment }) => moment === BOSS_MOMENTS.marks);
     expect(marks.length).toBeGreaterThan(0);
