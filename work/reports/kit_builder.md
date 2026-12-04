@@ -3,6 +3,13 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 26: the screens that ask `over`, and the ledger merged (1:13 to 1:19 PM MT, Dec 4, 2026; written 1:19 PM MT). NOT HANDED IN YET
+
+- THE FOUR YES: the loader's agent 1:14 PM MT (its side: heldIn by address, the bytes of what is let go kept, the word read from the row's `hold` alone); the packs' builder 1:16 PM MT, "THE WORD STANDS, four YES in"; the sheets' builder 1:17 PM MT (it does not pack before the hand-in mail).
+- NEW, by the packs' builder's (2): `asksOver(screen)` exported beside OVER_A_RUN, and the register's `over_screens` (nine: buy_confirm, credits, defeat, mount_won, refund_confirm, remap_keys, settings, upgrades, victory). The register's list is mine to add: the game reads files, not the script. MEASURED red 1:16:38 PM MT 3 failed, 11 passed; green 1:17:13 PM MT 14 passed; tsc 0.
+- MERGED: origin/agent/packs 236a9d36bca76c9c6d4c3c9164900aa9353dd1ae (the ledger that takes `over` and `asked`; its own whole run was going, STATED about 1:55 PM MT) = 80d631922bbfe7536a5137d3f8dafb0f490a2cf3. MEASURED on it: kit 203 parts on 197 pictures, 202 files, 28,031,023 bytes; `node src/app/doorways/picture-memory.mjs` PASS, peak 274.4 MB of 300; quick list with tests/doorways/picture-memory.test.ts and held-together.test.ts 21 files: 20 passed, 1 failed, 228 tests passed, 1 failed, 1 expected fail (1:17:47 to 1:18:30 PM MT), the one red "the ledger file is current" because I had put pipeline/PICTURE-MEMORY.tsv back; with the file written by the ledger that test file reads 9 passed (1:18:41 PM MT). The tsv is not mine to commit: the kit is packed by the sheets' builder.
+- NEXT: the whole run, alone, after the packs' builder's mail that its own is green; then one sha by mail.
+
 ## KIT 26, THE WORD ON EACH PICTURE: `over` (12:57 to 1:13 PM MT, Dec 4, 2026; written 1:13 PM MT). NOT HANDED IN YET
 
 - THE LEAD, 12:48 PM MT: KIT 25 d951a479 TAKEN for the round after; the manager's seat ended; the disk is short. THE LEAD, 12:57 PM MT, the order: no wait inside a ride; what is never drawn while a ride goes is let go at a land's load and awaited back before its screen shows; the word on each picture says so, red first, agreed in name and meaning with the loader's agent, the sheets' builder and the packs' builder; one sha for the trial after the next landing.
