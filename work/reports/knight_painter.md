@@ -1,5 +1,60 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, RIDER 20 (the lead's mails of 1:26 and 1:34 AM MT: RIDER 19's cure looked at, `a brass knight in a thick three-line outline`, `nothing of it glows`; ONE SECOND SHEET, the knight with no aura beside every offer, (d) built for the sheet alone; and RIDER 18 on the landed main, which came first)
+
+Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 2:10 AM, Dec 4, MT, 1418 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece, the rider 4 of the 12; every take named its model in the call, `gpt_image_2_6_flare`). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### RIDER 18 on the landed main (handed in at 1:27 AM MT, in t38's list as rev 7)
+
+- `agent/world-rider-17` 54a2b72e06405bf394ac68f4b6b1ec525deab373 = 5ad62eb0 merged with main 43ae4af6. MEASURED on it: quick list 10 files, 74 passed, 0 failed, 0 skipped; `npx tsc --noEmit` EXIT 1 by two errors in the bodies' `src/world/bodies/plan.ts` (35,40) and (41,75), TS2339, not mine to touch, cured by the bodies' mend a8312ce7.
+- MEASURED, THE WHOLE RUN on scratch 907b494f9d71ba18bcb80ff3f940cfbd217fbfa7 (54a2b72e + a8312ce7 + 431b041f, never pushed), a thrown-away worktree, after `npm run art`, niced, ALONE (nothing ran beside it on my machine; file edits only), 1:25:17 to 1:50:06 AM MT: 815 files passed, 0 failed; 12,140 passed, 0 failed, 1 expected fail, 51 skipped, 10 todo (12,202); `plan-values --check` 0; tsc 0; build 0; nothing of `public/assets/` committed. Mailed at 1:50 AM MT.
+
+### What this rev holds (branch `agent/world-rider-19`, over RIDER 19's 8f4d6c04 and RIDER 18 on the landed main 54a2b72e, merged in as f95d7705)
+
+- THE GAME'S AURA IS AS BUILT, and the game gives no gilt: every look of the sheet comes to the painter from the proof page's hand alone (`src/world/rider/index.ts`, `Proof.gilt`). The committed pack, `assets-src/*/part.json` and `src/world/rider/rig.json` are not changed.
+- 9a05634a, THE LOOKS FOR THE SHEET: `Gilt` gains `inner`, `low`, `breathS`, `outS`; `giltLight` (the breath by the tick of the rise, strongest on that tick; the middle under Reduce Motion; a straight fall over the last part of the safety); a frame `rim-<key>` of each layer laid added in the gold right over that layer and its outline pair, under the next layer. `assets-src/rider/rim-frames.py` derives the 25 rim frames from each key's own alpha into `out/work/rider/rim-src/` (untracked) and the pack's own script packs them to `out/work/rider/assets/` (untracked). `aura-cure-2.sh`, `moment-proof.py gilt2`, `proof.mjs --gilt` with the four new shares.
+- The same commit: every test file of `tests/world/rider/` names its own time limit in ms (the lead's rule 1 of 1:22 AM MT): 240,000 in `lord-hit`, `hurt`, `double-turn`, `reduce-motion`, `turn-whole` (the real loop); 60,000 in `contrast`, `keys`, `painter`, `gilt` (a pack, a carried file or the painter alone).
+- The sheet, its lines in `assets-src/rider/RECIPE.md` and this report: the commits after 9a05634a.
+- PICK, the sheet's own, no number of the game (`game-plan/SCREENS-run.md` l.1130 gives the aura's length alone, l.1143 that it `wraps the mount itself`; no line gives a colour, a width, a strength, a breath or how it ends): the gold is `elite_rim_gold_rgb` (the lead's YES of 1:26 AM MT); the fall 0.08 L, the breath 1 s and the going out 0.15 s are the lead's words; the strength 0.5 at the breath's top and 0.3 at its bottom are mine, by eye at 100 percent from 0.3, 0.4, 0.5, 0.6 and 0.8 on both pieces.
+
+### Picture (in `assets-src/rider/proof/`)
+
+- `Dusk Knight - Golden aura after a rise, the second sheet, the knight with no aura beside six looks on the palest and the darkest floor and the light inside his outline through a rise by the rules, a sheet and no look of the game - 2700x2270.png` (2,729,630 B; sha256 949795f6c89a2538a25c291a0f8bf8a10f729bea443d0bae08fdb74a73ddebca). Wide at 100 and 300 percent on the palest and the darkest piece and the upright phone at 100 percent on its two, six stills a piece: (a) no aura, (b) the first sheet's cure, (c) the cure with the dye at half, (d) the light inside his outline, (e) (d) with the dye at a quarter, (f) (d) with the gold line at half its width and no dark edge; (d) at 400 percent with the limit in sight; (d) through a rise by the rules at ticks 0, 6, 29, 59, 89, 110, 114, 118, 119 and the last four at 200 percent.
+
+### MEASURED
+
+- MEASURED by the sheet's own script before the sheet is written (it refuses the sheet if any two of the six are one still): every two of the six differ on both pieces in both windows, the least by 2,106 px.
+- MEASURED, wide, the pixels each offer changes against (a) and the box. Palest piece: (b) 8,621 px, 136x123; (c) 8,621, 136x123; (d) 5,474, 128x115; (e) 6,378, 128x115; (f) 6,273, 131x118. Darkest piece: (b) 8,581, 136x123; (c) 8,581, 136x123; (d) 5,473, 128x115; (e) 6,377, 128x115; (f) 6,417, 131x118.
+- MEASURED, the strength: pixels of the whole wide still with every channel at 235 or more (the same on either piece): (a) 27; at 0.3 37; at 0.5 51; at 0.8, tried and left, 111.
+- MEASURED, the breath and the going out on the stills of the rise by the rules (own ride of `la1-1-all-seed-0`, fallen at step 9190, risen at tick 6303, the safety until 6422): the light (d) adds over the same tick with no aura, of the strongest tick's 100: tick 0: 80; 6: 91; 29: 54; 59: 100; 89: 59; 110: 95; 114: 52; 118: 11; 119: 0, one still with no aura. Ticks 0 and 6 stand under the effects' burst, which leaves less to add.
+- MEASURED once by hand on the wide darkest still (the filled shape of (d)'s changed pixels taken as his figure): of (d)'s 5,473 changed pixels 1,331 rise by 20 of 255 or more and lie over 8 px (0.1 L) inside the figure's outer contour: the light is not on his outer outline alone.
+- MEASURED in the clone on 9a05634a: `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files passed; 85 passed, 0 failed, 0 skipped. `npx tsc --noEmit`: the two errors of the bodies' `src/world/bodies/plan.ts` alone (as on 54a2b72e; cured by a8312ce7, which is not in this branch), none of mine.
+- MEASURED, the red control of the five new tests: on the painter of before 3 failed (the rim's lay, the breath, the going out) and the two guards passed; under a painter that lays the light unasked the two guards failed too (with 8 more of `gilt.test.ts` and `painter.test.ts`).
+- MEASURED: the proof pack touched no tracked file (`git status` after it: nothing under `public/`, no `part.json`, no `rig.json`); the pack's script took the linked source folders.
+- THE WHOLE RUN on this code: see the line under NOT DONE.
+
+### What I see in the sheet, and what a fresh eye would fault (kinds of `kit/FAULTS.md`)
+
+- (a) beside the offers shows what the first sheet could not: he already wears a pale grey line inside his dark contour. (d) turns that line warm cream-gold and lifts the plate's edge a little, the dark contour outside it stays; the cape's red and its sun, the caparison and the plate stay as painted. At 100 percent it reads as his edge lit, not as paint, and not as a wide glow.
+- (d): the lit band is of one width all round and the 0.08 L fall is about 6 px at the game's size, so the falling inward is hardly seen: it reads as a cream edge, near a cut-out's border (flat or plastic material; one thing reads as another). It is quieter than `glowing with a clear golden safety aura` (l.1130): cream more than gold where it lies on pale plate.
+- (d): parts thinner than the fall are lit through: the horse's legs and the lance go pale (the lance is the pale lance Brandon still holds).
+- (d), THE LIMIT: inner contours are lit: his leg and boot on the flank, the cape's lower edge on the rump (visible seam or edge). At 100 percent they read as the knight lit apart from the horse more than as a fault.
+- (e): at 100 percent it is (d) a little warmer; the plate goes faintly yellow. (f): the thin gold line outside his dark contour is nearly lost at 100 percent on the worn dirt; on the grass it adds a hair of gold. (b) and (c): as the lead read them; at half dye the sun is back but he is still tan.
+- THE RISE: on ticks 0 and 6 the effects' burst and ring cover him. The breath shows between ticks 29 and 59 as a weaker and a stronger edge. Ticks 110, 114, 118, 119: the light falls away and is gone with the safety, no jump on one tick.
+
+### NOT DONE
+
+- Nothing of any look is built into the game (ordered so); the rim frames are in no committed pack. If (d) is taken: the frames go into the two `part.json` by `build-rig.py` and so into Q1's pack (25 frames more: to be told to Q1 and to the picture memory's owner), the strengths, the breath and the going out go into `rig-marks.json`, and the built aura's lays and their tests are mine to move.
+- THE WHOLE RUN on this code is not measured when this is written: it begins alone after the push, on a scratch of this tip with a8312ce7 and 431b041f; its count is added here. The rev rides no trial before the look is ruled.
+- His outer outline alone: not built (STATED: the sink holds no buffer today; about 200 lines over three owners, an estimate: the contract's sink, the scene's drawing of a figure into a buffer with the rim taken from it, the painter, the tests).
+- Reduce Motion is not pictured (held by a test: the light stands at the middle of the two strengths). No clip. Not judged on a paler land: none is built. iPad and the sideways phone are not on this sheet (not ordered).
+- Still Brandon's: the cape pair, the stop's strip and clip, MO1-1, the pale lance. The offer (cape and tail following): NOT BUILT.
+
+### QUESTIONS, each with my pick
+
+- Which look? MY PICK: (d) as shown, 0.5 breathing to 0.3, no dye, no line; if it is too quiet, the lever is the strength on the dark contour alone, not the dye.
+- The inner contours of (d): leave them, or the outer outline alone by a buffer? MY PICK: leave them; the buffer is three owners' work for a difference hardly seen at 100 percent.
+
 ## Dec 4, 2026, RIDER 19 (the lead's mail of 12:13 AM MT on the manager's BUILD-40, point 7: the aura after a rise is a fault of the look and its painter's to cure, A SHEET FIRST; the lead, 12:47 AM MT: nothing built before the lead has looked at it)
 
 Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 1:16 AM, Dec 4, MT, 1364 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece, the rider 4 of the 12; every take named its model in the call, `gpt_image_2_6_flare`). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
