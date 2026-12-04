@@ -8,7 +8,6 @@
 // The top edge: the side of the ring round the view that lies above the view's top, whole (aboveTop).
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { enemyById } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
 import { EDGES_CLOCKWISE, aboveTop, bodyRadius, eliteReturnPlace, eliteSlots, nearestEdge, pastTop, placeOnEdge, returnPlace, spawnPlace } from '../../../src/sim/director/index';
 import type { ScreenEdge } from '../../../src/sim/director/index';
@@ -146,10 +145,15 @@ describe('an elite\'s first arrival: a place drawn at the top passes to the next
   it('the crowd keeps its four edges: a body of the waves is still born above the view\'s top', () => {
     const b = makeBed();
     let above = 0;
-    b.steps(first.sim.data.stepHz * (1 + 1), (_state, events) => {
-      for (const e of events) if (e.type === 'enemySpawned' && aboveTop(b.state, e.pos)) above += 1;
-    });
+    // Before the level's first elite is due (its own time, of the data): only the waves lay bodies.
+    const until = b.sim.ctx.ticks(level.eliteTimesS[0]!);
+    while (above === 0 && b.state.clock.tick < until) {
+      b.steps(1, (state, events) => {
+        for (const e of events) if (e.type === 'enemySpawned' && aboveTop(state, e.pos)) above += 1;
+      });
+    }
     expect(mine(b.state).length).toBeGreaterThan(0);
+    expect(mine(b.state).every((e) => e.form === 'regular')).toBe(true);
     expect(above).toBeGreaterThan(0);
   });
 });
@@ -227,9 +231,9 @@ describe('an elite\'s return after a boss\'s fight: the top edge counts as block
       const v = { x: b.state.view.x, y: b.state.view.y };
       b.state.clock.tick += 1;
       b.sim.modules.director.spawn(b.state, ctx);
-      const back = b.events.find((x) => x.type === 'eliteReturned');
-      if (!back || back.type !== 'eliteReturned') throw new Error('no elite came back');
-      const r = enemyById(b.state, back.id)!;
+      expect(b.state.director.heldElites.length).toBe(0);
+      const r = b.state.enemies.find((e) => !e.gone && e.id !== elite.id && (e.form === 'elite' || e.form === 'namedElite'));
+      if (!r) throw new Error('no elite came back');
       expect(aboveTop(b.state, r.pos), edge).toBe(false);
       const rel = { x: r.pos.x - v.x + view.x, y: r.pos.y - v.y + view.y };
       expect(edgeOf(rel), edge).toBe(edge === 'top' ? 'right' : 'bottom');

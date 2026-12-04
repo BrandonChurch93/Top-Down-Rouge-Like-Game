@@ -91,16 +91,17 @@ describe.each(forms)('an elite ($form) that fell behind: the top edge counts as 
   it('the right edge blocked: the bottom, below where it stood; the bottom too: the left; edge by edge as the clock\'s hand goes', () => {
     const a = makeBed();
     const asked: Vec[] = [];
-    block(a, (p) => { asked.push(p); return rightOf(a, p); });
     const e = behind(a, body, form, 'top', a.state.view.w / 8);
     const stood = { x: e.pos.x, y: e.pos.y };
+    // The field's word is asked from here on: the bed's own laying of a body asks it too.
+    block(a, (p) => { asked.push(p); return rightOf(a, p); });
     run(a);
     expect(e.pos).toEqual({ x: stood.x, y: a.state.view.y + a.state.view.h / 2 + ring + e.radius });
     // It asked the right edge, then the bottom, and no farther.
     expect(asked.map((p) => (rightOf(a, p) ? 'right' : below(a, p) ? 'bottom' : 'left'))).toEqual(['right', 'bottom']);
     const b = makeBed();
-    block(b, (p) => rightOf(b, p) || below(b, p));
     const f = behind(b, body, form, 'top', b.state.view.w / 8);
+    block(b, (p) => rightOf(b, p) || below(b, p));
     run(b);
     expect(f.pos).toEqual({ x: b.state.view.x - b.state.view.w / 2 - ring - f.radius, y: topOf(b) });
   });
@@ -119,8 +120,8 @@ describe.each(forms)('an elite ($form) that fell behind: the top edge counts as 
   it('no other edge clear: the top is taken as before this rule, and the elite is not held back', () => {
     const bed = makeBed();
     const v = bed.state.view;
-    block(bed, (p) => rightOf(bed, p) || leftOf(bed, p) || below(bed, p));
     const e = behind(bed, body, form, 'top', v.w / 8);
+    block(bed, (p) => rightOf(bed, p) || leftOf(bed, p) || below(bed, p));
     const stood = { x: e.pos.x, y: e.pos.y };
     run(bed);
     expect(e.gone).toBe(false);

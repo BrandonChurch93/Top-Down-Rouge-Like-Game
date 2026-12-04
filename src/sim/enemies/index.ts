@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, waveDamageMult } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, waveDamageMult } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -1293,6 +1293,39 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
 }
 
 /**
+ * Where an elite that fell behind comes back in (BALANCE-feel.md l.400; ENEMIES-elites.md l.18: "it re-enters
+ * at the nearest clear camera edge alive"): the place of the ring round the view nearest where it stands,
+ * the whole body spawn_ring_margin_L past the edge.
+ * For an elite's entry the window's top edge counts as blocked (the manager's BUILD-41B, 6 (a), Dec 4, 2026;
+ * the lead's order of 1:26 AM MT: "it passes to the next clear edge clockwise, with no draw more from the
+ * stream; where no other edge is clear the top is taken as today (no elite is held back for this rule)";
+ * the elite's arrival is a shown thing, the gold arrow, the arrival clip, the grace, and under the plates
+ * none of it is seen). The top edge is the side of the ring that lies above the view's top, whole (the
+ * lead's reading, as the director's aboveTop reads it): a nearest place whose middle is above the view's top
+ * line passes to the right edge, then the bottom, then the left, as the player sees a clock's hand go.
+ * PICK (the order names the edge and no place on it): on the edge it takes, the place nearest where the body
+ * stands, an upright edge's held to the view's top line so that it is never above it. An edge is clear when
+ * the field gives that place back unmoved (contract 2, freePlace) and the body's circle there lies inside
+ * the level's walls (the same test the director's edgeBlocked makes). To undo: the three places below.
+ */
+function eliteBack(state: State, ctx: Ctx, e: Enemy): Vec {
+  const v = state.view;
+  const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
+  const hx = v.w / 2 + out;
+  const hy = v.h / 2 + out;
+  const x = Math.min(Math.max(e.pos.x, v.x - hx), v.x + hx);
+  const at = { x, y: Math.min(Math.max(e.pos.y, v.y - hy), v.y + hy) };
+  const top = v.y - v.h / 2;
+  if (at.y >= top) return at;
+  for (const place of [{ x: v.x + hx, y: top }, { x, y: v.y + hy }, { x: v.x - hx, y: top }]) {
+    if (!insideBounds(state.field.bounds, place.x, place.y, e.radius)) continue;
+    const free = ctx.modules.field.freePlace?.(state, ctx, place, e.radius);
+    if (free === undefined || (free.x === place.x && free.y === place.y)) return place;
+  }
+  return at;
+}
+
+/**
  * True when a body may touch the rider on this tick: its arrival grace is over (BALANCE-feel.md l.399) and,
  * for a body a Summoner added, the grace of its appearance too (ENEMIES-behaviours.md l.367).
  */
@@ -1942,10 +1975,7 @@ export const enemies: EnemiesModule = {
       if (ai.far < 0) ai.far = tick;
       if (tick - ai.far < delay) continue;
       if (e.form === 'elite' || e.form === 'namedElite') {
-        const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
-        const hx = state.view.w / 2 + out;
-        const hy = state.view.h / 2 + out;
-        e.pos = { x: Math.min(Math.max(e.pos.x, state.view.x - hx), state.view.x + hx), y: Math.min(Math.max(e.pos.y, state.view.y - hy), state.view.y + hy) };
+        e.pos = eliteBack(state, ctx, e);
         e.prev = { x: e.pos.x, y: e.pos.y };
         ai.far = -1;
         // "With a fresh edge cue and arrival grace" (ENEMIES-behaviours.md l.29; ENEMIES-elites.md l.18):
