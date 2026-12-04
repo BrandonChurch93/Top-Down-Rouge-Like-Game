@@ -2,6 +2,26 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 10:50 PM MT: the turned check handed in for t37; O732's row cut for t38
+
+HANDED IN, 10:20 PM MT, in t37's list (the lead, 10:28 PM MT): PACKS c5e9c72e4a078abde9ccc43c6b41f84c653e10fb =
+e3a84007 + main 36e6bd11 (T36 landed; merge d91eec5f) + the screens' rev H 69ef419d (merge c5e9c72e), both with
+no conflict. MEASURED on it, niced, alone, 9:57 to 10:19 PM MT: `npm test` exit 0: 778 test files passed, 0
+failed; 11,719 tests passed, 51 skipped, 9 todo, 1 expected fail; tsc 0; build exit 0; the turned lost-context
+check on its built page 21 PASS, 0 FAIL (9:57 PM MT); the ledger made anew, the same to the byte.
+O732'S ROW, bd8b16a9ebe7b5b804e36f0caf73837daece2ea0 (c5e9c72e + one row and words): tools/store-seams.tsv
+holds a second command for seam 8, `node tests/doorways/stand-in-check.mjs` (the lead's ruling of 5:49 PM MT:
+cut from the main that holds the screens' cure; it is on main with T36, by the mapper's OWED 41). Seam 8's
+words and proofs in src/app/doorways/seams.json name it.
+MEASURED on bd8b16a9's tree, 10:20 to 10:26 PM MT: `npm run seams` PASS, 7 of 7 commands, 0 failed, 0 not
+built, 379.0 s (the stand-in check exit code 0 in 76.0 s; the lost-context check 53.8 s; the picture check
+236.1 s). WHAT THE ROW ADDS TO THE GATE: 76 s here (73 to 81 s over six runs today).
+MEASURED on bd8b16a9, niced, alone, 10:27 to 10:48 PM MT: `npm test` exit 0: 778 test files passed, 0 failed;
+11,719 tests passed, 51 skipped, 9 todo, 1 expected fail; tsc 0.
+NOT HANDED IN YET: by the lead's rule of 10:28 PM MT the hand-in for t38 is on the landed main of t37: merge
+it, the whole run, then the mail. ON MAIN 36e6bd11 ALONE the row is UNMEASURED by me: bd8b16a9 holds the
+screens' rev H beside it; the cure itself (rev B inside rev E) is on main by the mapper's ancestry.
+
 ## Dec 3, 2026, 8:57 PM MT: the lost-context check turned (O816), over the screens' rev F; O359 and O619 read
 
 THE ORDER (the lead, 6:03 and 8:26 PM MT): the build's going-on at a lost context is a fault by the plan
