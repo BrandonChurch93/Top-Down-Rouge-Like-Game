@@ -10,6 +10,8 @@
 // has no row for a part that is a thing): Chill is a slow by its stacks and the road to a Freeze, so no Chill
 // is laid on a thing either; Rot, Shock and Smite are no hold on a body, they raise what a hit takes off a
 // bar, and they stand on a thing as on its owner's class. To undo: one line of frame.ts, addChill.
+// SMITE (the lead's order of Dec 4, 2026, 4:00 PM MT, BUILD-57 4 (e)): none on the planted staff; a part says
+// by its own class word whether it takes it (part_smite.test.ts); the boss's parts as before.
 // No number of the game is typed here: every one is read from the data or computed from settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -29,6 +31,8 @@ const toFreeze = settingNumber('status_chill_stacks_to_freeze');
 
 type Kind = 'the enemies\' part (the planted Chime-Staff)' | 'the boss\'s part with a bar of its own (the standard, the slab, the clapper)';
 const THINGS: Kind[] = ['the enemies\' part (the planted Chime-Staff)', 'the boss\'s part with a bar of its own (the standard, the slab, the clapper)'];
+/** The class word the plan gives the planted Chime-Staff (ENEMIES-elites.md l.540). */
+const STAFF_CLASS = 'Light';
 
 interface Scene { fx: WeaponFixture; boss: Enemy; thing: Enemy; twin: Enemy; plain: Enemy }
 
@@ -45,6 +49,9 @@ function scene(kind: Kind): Scene {
   twin.owner = 'boss';
   const thing = still(fx, off, 0, 'part');
   thing.owner = kind === THINGS[0] ? 'enemies' : 'boss';
+  // The planted staff says its own class word (ENEMIES-elites.md l.540, "`Light` health class"); a boss's
+  // part says none, as it is made today.
+  if (kind === THINGS[0]) thing.hpClass = STAFF_CLASS;
   const plain = still(fx, off, 0);
   const now = fx.state.clock.tick;
   fx.state.boss = {
@@ -122,16 +129,18 @@ describe.each(THINGS)('no hold is laid on a part that is a thing: %s', (kind) =>
     expect(ticks.length).toBeGreaterThan(0);
   });
 
-  it('Rot and Shock stand on it and Smite acts on it, as on its owner\'s class (PICK, BALANCE-build.md l.98 to l.106)', () => {
+  it('Rot and Shock stand on it; Smite acts on the boss\'s part and not on the planted staff (PICK, BALANCE-build.md l.98 to l.106; the lead\'s order of Dec 4, 2026, 4:00 PM MT)', () => {
     const { fx, thing, plain } = scene(kind);
     addRot(fireOf(fx), thing, settingNumber('status_rot_s'));
     addShock(fireOf(fx), thing);
     expect(Object.keys(thing.status).sort()).toEqual(['rot', 'shock']);
-    // Smite: a part is big, a regular is not (frame.ts, isBig): the hit on the thing is the regular's times the bonus.
+    // Smite: a part says by its own class word whether it takes it (frame.ts, smites; part_smite.test.ts).
+    // The boss's part: the hit on it is the regular's times the bonus, as before. The staff: the regular's.
     const smote = scene(kind);
     const on = hit(fireOf(smote.fx), smote.thing, basis, { smite: true });
     const off = hit(fireOf(fx), plain, basis, { smite: true });
-    expect(on.amount).toBeCloseTo(off.amount * (1 + settingNumber('status_smite_bonus')));
+    const mult = kind === THINGS[0] ? 1 : 1 + settingNumber('status_smite_bonus');
+    expect(on.amount).toBeCloseTo(off.amount * mult);
   });
 });
 
