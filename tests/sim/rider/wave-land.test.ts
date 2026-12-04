@@ -9,9 +9,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { levelId, makeFixture } from '../../../src/sim/contract/index';
+import { levelId, makeFixture, waveDamageMult } from '../../../src/sim/contract/index';
 import type { DamageClass, Fixture, Hazard, LevelRef, Shape, SimEvent } from '../../../src/sim/contract/index';
-import { classDamage, rider, waveDamageMult } from '../../../src/sim/rider/index';
+import { classDamage, rider } from '../../../src/sim/rider/index';
 import { ROOT, body, hazard, planTables } from './helpers';
 
 const TWO = 1 + 1;

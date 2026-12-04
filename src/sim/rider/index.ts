@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, levelId, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -394,10 +394,21 @@ const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', 
  * damage steps (BALANCE-build.md l.41: "Use the enemy-scaled hit value, not unscaled class damage").
  * PICK (game-plan/BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps
  * level_dmg_step and land_dmg_step, and for a strike of the wave's (`owner` 'enemies') the wave's factor of
- * lands 4 to 8 (waveDamageMult, below; OWED O737). With no owner, or a boss's, it is the class's damage of
- * the level alone. The bosses' and the land rules' (boss_hit_land_mult, land_rule_damage_share) are not the
- * rider's: an owner that needs another value writes it as the number `raw` of its hazard, and step 10 uses
- * that instead.
+ * lands 4 to 8 (OWED O737). With no owner, or a boss's, it is the class's damage of the level alone. The
+ * bosses' and the land rules' (boss_hit_land_mult, land_rule_damage_share) are not the rider's: an owner
+ * that needs another value writes it as the number `raw` of its hazard, and step 10 uses that instead.
+ *
+ * The wave's factor (game-plan/BALANCE.md l.254 to l.261: `wave_dmg_land_mult`, "Damage of wave enemies,
+ * levels 1 to 9"; `lord_wave_dmg_land_mult`, "Damage of wave enemies in the lord level"; "Lands 1 to 3 are
+ * 1 in every row") is read in ONE place, the contract's waveDamageMult (src/sim/contract/data.ts; the
+ * lead's ruling of Dec 3, 2026, 5:05 PM MT), which the enemies' own raw calls too.
+ * Where it is put on (asked by step 10 with the striker's owner): a body's touch and a hazard that names no
+ * raw, of the enemies module. Never on a boss's or a lord's ("Wave damage and crowd act on the waves only,
+ * not on boss or lord hits", game-plan/model/balance_model.py l.208), and never on a raw its maker gave:
+ * that number is whole as given.
+ * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every body and hazard whose owner is the
+ * enemies module, an elite of the level's among them, as the model takes every hit outside a fight (l.430).
+ * To undo: one test more on the body in the two lines of takeHits that pass the owner.
  */
 export function classDamage(state: State, ctx: Ctx, cls: DamageClass, owner?: 'enemies' | 'boss'): number {
   const { land, level } = state.meta.level;
@@ -405,36 +416,6 @@ export function classDamage(state: State, ctx: Ctx, cls: DamageClass, owner?: 'e
     * (1 + ctx.data.number('level_dmg_step') * (level - 1))
     * (1 + ctx.data.number('land_dmg_step') * (land - 1));
   return owner === 'enemies' ? raw * waveDamageMult(state, ctx) : raw;
-}
-
-/**
- * What the damage of a wave enemy is multiplied by on this level (OWED O737; game-plan/BALANCE.md l.254 to
- * l.261: "lands 4 to 8 carry one extra factor each ... Lands 1 to 3 are 1 in every row. Each is a named
- * per-land tuple"; `wave_dmg_land_mult`, "Damage of wave enemies, levels 1 to 9"; `lord_wave_dmg_land_mult`,
- * "Damage of wave enemies in the lord level"). The data holds each row by the columns it writes, Land 4 to
- * Land 8: a land with no column in either row takes 1, which is the plan's own value for lands 1 to 3.
- * The lord level is the level a lord fights on, as the data's own length of a level reads it (contract 3A,
- * src/sim/contract/data.ts, levelData) and the model's `level == 10` (game-plan/model/balance_model.py
- * l.210).
- * Where it is put on (classDamage, asked by step 10 with the striker's owner): a body's touch and a hazard
- * that names no raw, of the enemies module. Never on a boss's or a lord's ("Wave damage and crowd act on the waves only, not on boss or lord hits", the model's
- * l.208), and never on a raw its maker gave: that number is whole as given.
- * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every body and hazard whose owner is the
- * enemies module, an elite of the level's among them, as the model takes every hit outside a fight (l.430).
- * To undo: one test more on the body in the two lines of takeHits that pass the owner.
- * STAND-IN, until the contract holds it: by the lead's ruling of Dec 3, 2026, 5:05 PM MT this one function
- * goes into the contract's shared part (README l.9: a module imports no other module), where the enemies'
- * rawOf calls it too; asked of the contract's agent at 5:08 PM MT. Until the enemies call it, a hazard of
- * the wave's hands that names its raw (every warned attack of theirs) is without the factor.
- */
-export function waveDamageMult(state: State, ctx: Ctx): number {
-  const ref = state.meta.level;
-  const column = `Land ${ref.land}`;
-  const wave = ctx.data.columns('wave_dmg_land_mult')[column];
-  const lord = ctx.data.columns('lord_wave_dmg_land_mult')[column];
-  if (typeof wave !== 'number' && typeof lord !== 'number') return 1;
-  const mult = ctx.data.level(levelId(ref)).fights.some((f) => f.row.lord === true) ? lord : wave;
-  return typeof mult === 'number' ? mult : 1;
 }
 
 /**
