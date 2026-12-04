@@ -84,6 +84,8 @@
    "proof": [
     "pipeline/PICTURE-MEMORY.tsv (the ledger, made by node src/app/doorways/picture-memory.mjs; groups base, menus and each land)",
     "tests/doorways/picture-memory.test.ts (M12.8, with the red control of the two holds)",
+    "src/app/doorways/picture-forecast.mjs with tests/doorways/picture-forecast.test.ts (the forecast of a land whole as `# forecast` lines of the ledger, every part MEASURED, FORECAST or UNKNOWN; it judges nothing: the lead's words of Dec 4, 2026, 1:21 PM and 1:28 PM MT)",
+    "tests/doorways/land-held.mjs with tests/doorways/land-held.test.ts (the judging of the played check's lines of the land released and loaded again, by the land's own files)",
     "node tests/doorways/picture-memory-check.mjs (a command on the built page; last line `picture-memory: PASS`; it holds the peak, the sheet side, the land's group loaded with the run, released when the run is left and loaded again, and, once a pack marks pictures menus, on a second page: the menus held when every screen is shown, released in the run, the peak of that page, and loaded again)",
     "node tests/doorways/stand-in-check.mjs (a command on the played page, row O732: after a ride no file of the menus is asked again and no frame of the menu holds a stand-in; row O619: no painted frame holds the menus' pictures and a land's together; last line `stand-in: PASS`)",
     "tests/doorways/held-together.test.ts (the judging of the stand-in check's line 6, on made rows) and tests/doorways/mount-won-hold.test.ts (a run stands under Mount won over a lord's Victory, none under Mount won from Main)"
