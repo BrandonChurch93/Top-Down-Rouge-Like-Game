@@ -12,14 +12,9 @@
   "alpha": "asis",
   "frames": [
     {
-      "name": "smoke",
-      "file": "pieces/smoke.png",
-      "from": "original/t1_censer.png"
-    },
-    {
-      "name": "wisps",
-      "file": "pieces/wisps.png",
-      "from": "original/t1_censer.png"
+      "name": "curls",
+      "file": "pieces/curls.png",
+      "from": "original/t3_curls.png"
     }
   ]
 }

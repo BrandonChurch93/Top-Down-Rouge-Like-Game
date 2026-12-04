@@ -28,6 +28,8 @@ const SHOT = 'skirmisher.shot';
 const STOPPED = 'stopped';
 /** The key of a spent shot for the word of its end (shotsNoted, shotsOver): whose step spent it; 'cast' when it went with its cast's one hit. */
 const END = 'end';
+/** In a shot's `own.end`: the warning's clearing took it (shotsCleared), so it did not end and says no word. */
+const CLEARED = 'cleared';
 /** The words a Toad's pool carries in Hazard.own.hand: its reservation until the glob stops, the ring after. */
 const RESERVE = 'skirmisher.reserve';
 const POOL = 'skirmisher.pool';
@@ -295,6 +297,24 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
 }
 
 /**
+ * The warning's clearing (ENEMIES-bosses.md l.72, "Enemy shots and harmful ground marks still on screen
+ * vanish, and marks not yet released are dropped"; ENEMIES-behaviours.md l.269, "Shooter death does not cancel
+ * a warned released glob or a warned pool. A boss boundary cancels both"): every shot of this hand, every
+ * reservation and every pool is spent, in its tell or live. A glob and a pool outlive their Toad (own.stays),
+ * so the body's leaving at the clearing does not take them: this does. A shot that went so was cancelled and
+ * did not end: it says no word (shotsOver), and no land rule hears of it, its shooter gone with the field
+ * (shotsEnded tells a living shooter's alone).
+ */
+export function shotsCleared(state: State): void {
+  for (const h of state.hazards) {
+    const hand = h.own['hand'];
+    if (h.phase === 'spent' || (hand !== SHOT && hand !== RESERVE && hand !== POOL)) continue;
+    h.phase = 'spent';
+    if (hand === SHOT) h.own[END] = CLEARED;
+  }
+}
+
+/**
  * The shots that ended on this tick (on the rider, at their reach, or with their group), before the spent
  * leave the list: each is told to the land rules of the list (Host.ended) with its tip and its bearing; of
  * a fan the centre ray alone (the first laid, whose number is its group's). A shot that went with its
@@ -320,7 +340,7 @@ export function shotsEnded(state: State, ctx: Ctx, host: Host): void {
  * a Toad's glob, l.269: "Shooter death does not cancel a warned released glob").
  */
 function cancelled(state: State, h: Hazard): boolean {
-  if (h.own['rises'] !== state.stats.rises) return true;
+  if (h.own['rises'] !== state.stats.rises || h.own[END] === CLEARED) return true;
   return h.own['stays'] !== true && !state.enemies.some((o) => o.id === h.ownerId && !o.gone);
 }
 

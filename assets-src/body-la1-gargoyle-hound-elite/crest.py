@@ -24,13 +24,16 @@ sheets a third of the picture memory the layers cost (the painter lays the pair 
 colour and clearness, src/world/bodies/regular.ts, so the picture is the same).
 head + nohead laid on the same anchor give the key again where the head has not moved. The feather is the
 plan's dark edge width (`edge_dark_L`, src/world/bodies/plan-lines.json), so no number is typed for it.
+Where an oval cannot part the head from what passes under it (a foreleg under the jaw), crest.json's `stays`
+names that place of the key as polygons ([[x, y], ...] on the key's canvas): nothing of a place goes with the
+head, and the body keeps it as the key painted it (the rim between them feathered as the oval's is).
 A key of crest.json's `still` is one the head never travels from (the last key of a clip that ends by a cut or
 by the body's going: clip.ts): it gets its head alone, which says where the head of the key before travels to.
 It ends by adding its frames to part.json (each with the key's own `from`) and its files to marks.json.
 """
 import hashlib, json, os, shutil
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 from scipy.sparse import lil_matrix, csr_matrix
 from scipy.sparse.linalg import spsolve
@@ -55,6 +58,16 @@ def oval(shape, cx, cy, rx, ry, feather, lean=0.0):
     r = np.sqrt((across / rx) ** 2 + (along / ry) ** 2)
     inward = (1 - r) * min(rx, ry)
     return np.clip(inward / feather, 0, 1)
+
+
+def place(shape, corners, feather):
+    """The share of each pixel that lies in the polygon `corners` ([[x, y], ...], pixels of the key's canvas):
+    1 from half a `feather` inside its rim, falling to 0 half a feather outside it."""
+    mask = Image.new('L', (shape[1], shape[0]), 0)
+    ImageDraw.Draw(mask).polygon([tuple(c) for c in corners], fill=255)
+    inner = np.array(mask) > 0
+    signed = ndimage.distance_transform_edt(inner) - ndimage.distance_transform_edt(~inner)
+    return np.clip(0.5 + signed / feather, 0, 1)
 
 
 def whole_pieces(m, solid, feather):
@@ -128,6 +141,9 @@ def main():
     if sorted(spec['heads']) != sorted(index):
         raise SystemExit(f'crest.json marks {sorted(set(spec["heads"]) ^ set(index))} apart from the keys cut')
     still = set(spec['still'])
+    stays = spec.get('stays', {})
+    if set(stays) - set(index) or set(stays) & set(spec['still']):
+        raise SystemExit(f'crest.json: `stays` names {sorted((set(stays) - set(index)) | (set(stays) & set(spec["still"])))}, which are no keys the head travels from')
     if still - set(index):
         raise SystemExit(f'crest.json: `still` names {sorted(still - set(index))}, which are no keys')
     shutil.rmtree(os.path.join(HERE, 'crest'), ignore_errors=True)
@@ -137,6 +153,10 @@ def main():
         im = np.array(Image.open(os.path.join(HERE, 'keys', key + '.png')).convert('RGBA')).astype(float)
         edge = np.array(Image.open(os.path.join(HERE, 'edge', key + '.png')).convert('RGBA')).astype(float)
         m = whole_pieces(oval(im.shape, cx, cy, rx, ry, feather, *lean), im[..., 3] > 127, feather)
+        # what stays with the body though it lies inside the oval (a leg that passes under the jaw): taken out
+        # after the crumbs are mended, so that no mending hands a piece of it back to the head
+        for corners in stays.get(key, ()):
+            m = m * (1 - place(im.shape, corners, feather))
         core = m >= 1
         if core[0].any() or core[-1].any() or core[:, 0].any() or core[:, -1].any():
             raise SystemExit(f'{key}: the oval of crest.json leaves the canvas')

@@ -96,7 +96,7 @@ describe('the carried layouts', () => {
     for (const l of lists) if (l.build !== undefined) expect(l.build.source, l.screen).toBe(BUILD);
     const list = carry as unknown as { screens: Record<string, string[]> };
     for (const [id, moments] of Object.entries(buildMoments() as Record<string, string[]>)) for (const moment of moments) expect(list.screens[id] ?? [], `${id}/${moment}`).not.toContain(moment);
-  });
+  }, patience('carryNotApproved'));
   it('the source a name is carried from: the planning\'s where it holds the name, also where both do; the build\'s where it alone does; none where neither does', () => {
     const planned = ['a_computer.json', 'both_computer.json'], offered = ['both_computer.json', `b_${NOT_APPROVED}_computer.json`];
     expect(fromOf('a_computer.json', planned, offered)).toBe(PLANNING);
