@@ -59,9 +59,9 @@ ROWS = (
     ('elite', 'built', 'move', 'AN ELITE (its rim), THE PAINTED PIECES', True),
     ('five', 'built', 'move', 'FIVE SIDE BY SIDE THAW ON ONE TICK, THE PAINTED PIECES', False),
     ('five', 'built', 'calm', 'FIVE SIDE BY SIDE, THE PAINTED PIECES, REDUCE MOTION', False),
-    ('five', 'code', 'move', 'FIVE SIDE BY SIDE, THE ICE OF CODE (in the game until the cut lands)', False),
-    ('five', 'code', 'calm', 'FIVE SIDE BY SIDE, THE ICE OF CODE, REDUCE MOTION', False),
+    ('five', 'code', 'move', "FIVE SIDE BY SIDE, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack)", False),
 )
+# proved and measured like every row, and not set on a sheet (a sheet is 3,000,000 bytes at the most): the five of the ice of code under Reduce Motion
 BIG = (('regular', 'built', 'move'), ('regular', 'built', 'calm'), ('regular', 'code', 'move'), ('elite', 'built', 'move'))
 
 
@@ -156,7 +156,7 @@ def main():
         for (fl, body, mode, way, p, row) in big_rows:
             if fl != floor:
                 continue
-            what = next((x[3] for x in ROWS if x[:3] == (body, mode, way)), 'A REGULAR, THE ICE OF CODE (in the game until the cut lands): the foot\'s shards sink')
+            what = next((x[3] for x in ROWS if x[:3] == (body, mode, way)), "A REGULAR, THE ICE OF CODE (a pack made before the cut; not in the game with the round's pack): the foot's shards sink")
             cells = [P.captioned(P.big(p[t]), word(t)) for t in ticks]
             rows3.append(P.under([P.label(f"WIDE at {ZOOM}00 percent, nearest pixel, on the {floor} place of land 1's painted floor: {what}", size=18, colour=S.TITLE), P.beside(cells)], gap=4))
 
@@ -167,9 +167,9 @@ def main():
         "(whole, no wash, no ice of the hold on it), and the ice it stood in laid by the game's own code where the body STOOD (src/world/bodies/ice.ts, layThaw). Under each still: how many pixels the ice changes against the same body without it, and by how much (mean CIELAB distance).",
         f"THE THAW AS BUILT ON THIS TREE: its first picture is already broken: none of the held ice's pieces stands; a heap of small ice lies before the feet where the row stood and one chunk (two on every second body) drops straight down beside the body, "
         f"faster as it drops, down after {round(100 * times['down'])} in 100 of the break; nothing moves sideways, nothing rises, nothing is added as light, no shape of code; every piece thins to nothing and the floor is left clean. THE BREAK lasts {rate} "
-        f"(PICK: {round(100 * times['ofDeath'])} in 100 of the shortest death of the plan's clip table, a regular's, game-plan/ENEMIES-behaviours.md l.629: a thaw is over before any death is). UNDER REDUCE MOTION: the ice as it stood, still, at {round(100 * times['fadeFrom'])} in 100 of its held strength from the first picture, "
+        f"(PICK: {round(100 * times['ofDeath'])} in 100 of the shortest death of the plan's clip table, a regular's, game-plan/ENEMIES-behaviours.md l.629: a thaw is over before any death is). UNDER REDUCE MOTION: the ice that stood before the body as it stood, still, at {round(100 * times['fadeFrom'])} in 100 of its held strength from the first picture, "
         f"fading evenly over {times['fadeTicks']} ticks (the plan's named fade of GAME-PLAN-settings.md l.103); no piece moves. THE COST: at most {times['pictures']} pictures a body of 2 frames shared by every body (the held ice is at most {cost['shapes']['built']}); "
-        f"with the ice of code (a pack made before the cut) the foot's shards alone, low and sinking, {times['shapes']} shapes a body where the held ice is {cost['shapes']['code']}.",
+        f"with the ice of code (a pack made before the cut) the foot's shards alone, low and sinking (under Reduce Motion still and thinning), {times['shapes']} shapes a body where the held ice is {cost['shapes']['code']}.",
         "BUILT OR NOT: the code is BUILT on this tree and tested (tests/world/bodies/thaw.test.ts). IT IS NOT IN THE LEVEL YET: the scene does not list the item of the thaw (asked of the lead for kit/REQUESTS.md); these stills are the bodies' dev page's, "
         "where the body walks a straight line the way it looks at its own pace of the plan. No still here is a cut of the level's window. The frame time with a whole pack thawing on one tick is NOT measured here (owed on the browser sheet, BUILD-53 6 (d)); "
         "what is measured is what a thaw lays, counted. The telling of a long hold's end (BUILD-56 1 (g)) is NOT built: it is built with the Phial.",
