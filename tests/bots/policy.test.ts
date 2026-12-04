@@ -377,6 +377,55 @@ describe('steering by a plain rule', () => {
     }
   }, LOOP_MS);
 
+  it('rides onto a phial nearer than his look ahead though gems lie where a look ahead the other way would draw them in: he does not go a thought at it and a thought back (LA6.5, seed 3)', () => {
+    // The lead's order of Dec 4, 2026, 9:13 AM MT. MEASURED on trial/tg a736b981 (work/reports/riders_builder.md):
+    // a phial 0.76 to 0.99 L from him, three gems where the place one look ahead the other way would bring
+    // them inside his pickup radius, a boss standing far off: he turned about at every thought from tick
+    // 27,750 to the ride's end. The scene is the test's own, in multiples of lengths the data holds: a phial
+    // on a line off the headings' grid, from just outside the touch to half a look ahead off, and one to four
+    // gems straight the other way, a look ahead and most of his pickup radius off. The rules are stood in for
+    // by the least that matters: he moves by his steering, and a gem inside his pickup radius is his.
+    const touch = data.number('pickup_collect_radius_L');
+    const hz = data.stepHz;
+    const probe = fresh();
+    const ahead = reachOf(probe, mindOf());
+    const draw = probe.build.derived.pickupRadius;
+    const speed = probe.build.derived.mountSpeed;
+    const ux = Math.cos(0.5);
+    const uy = Math.sin(0.5);
+    for (const gems of [1, 2, 3, 4]) {
+      for (const far of [touch * 1.5, touch * 2, touch * 2.5, ahead / 3, ahead * 0.4, ahead / 2]) {
+        const state = fresh();
+        const mind = mindOf();
+        const at = { x: far * ux, y: far * uy };
+        state.field.pickups.push({ id: 1, pos: at, kind: 'phial', amount: 0 });
+        const off = ahead + draw * 0.9;
+        for (let g = 0; g < gems; g++) {
+          const side = (g - (gems - 1) / 2) * (draw / 8);
+          state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 10 + g, pos: { x: -ux * off - uy * side, y: -uy * off + ux * side } });
+        }
+        let touched = false;
+        let turns = 0;
+        // The time to ride to the gems and back to the phial, twice over, and a second.
+        const limit = ((2 * (off + far)) / speed) * 2 * hz + hz;
+        for (let i = 0; i < limit && !touched; i++) {
+          state.clock.tick = i;
+          const was = { ...mind.steer };
+          decide(state, mind);
+          if (was.x * mind.steer.x + was.y * mind.steer.y < 0) turns++;
+          const p = state.rider.pos;
+          p.x += ((mind.steer.x / STEER_GRID) * speed) / hz;
+          p.y += ((mind.steer.y / STEER_GRID) * speed) / hz;
+          state.field.gems = state.field.gems.filter((t) => Math.hypot(t.pos.x - p.x, t.pos.y - p.y) > draw);
+          touched = Math.hypot(p.x - at.x, p.y - at.y) <= touch;
+        }
+        expect(touched, `${gems} gems, the phial ${far} L off, ${turns} turns about`).toBe(true);
+        // He may take the gems first and come back: one turn about for the gems and one for the phial at most.
+        expect(turns, `${gems} gems, the phial ${far} L off`).toBeLessThanOrEqual(2);
+      }
+    }
+  }, LOOP_MS);
+
   it('in a locked ring holds no loose thing as his goal that his look ahead cannot come to, and rides round the boss (LA4.9, seed 8)', () => {
     // The state of that ride's last fight, in the data's own lengths: the plan's ring locked, a boss standing
     // at its west wall, and a horn lying half a touch inside the line the rules hold the rider at, on the
