@@ -56,7 +56,8 @@ this report's entry of 12:01 PM (19e307b0, the same commit the enemies' sha hold
   (the lead orders its building)". Not read by me yet.
 - MY DISK: 272 M were free after the checkout of the round's head; I deleted the picture sources
   (assets-src) of three old copies of the tree outside git (/home/user/workspace/dk-dev, dk-dev2, dk-dev3,
-  of Dec 3; no work of mine in those folders): 3.3 G free before the run.
+  of Dec 3; whether one of those three folders held a file that git does not hold is UNKNOWN: I did not
+  compare them before I deleted them): 3.3 G free before the run.
 
 ## The larger trial landed: revs 20 (keep) and 22 are in main; the grace order rides the enemies' hand-in for the round after (Dec 4, 2026, 2:40 PM MT)
 
