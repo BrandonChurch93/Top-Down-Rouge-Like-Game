@@ -31,7 +31,9 @@ import { ANY, enter, install, lookFor, packOf, paint, register, unregister } fro
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudRowShare, hudTopShareOf } from '../../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../../src/ui/window-rule';
-import { groundOf, wallPainter } from '../../../../src/world/floors/walls';
+import { MAP_WALL_FOOT, groundOf, wallPainter } from '../../../../src/world/floors/walls';
+import type { Hazard } from '../../../../src/sim/contract/types';
+import type { WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import type { WallSide } from '../../../../src/world/floors/walls';
 
 /** The plan's word for the walled square (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
@@ -80,6 +82,25 @@ let door: WorldDoor | null = null;
 let shown: State | null = null;
 /** The walls the working painter was handed at the last picture, and how many of them carried the legal ground (R80). */
 const seen = { walls: 0, carried: 0 };
+
+/**
+ * THE ORDER OF A WALL AMONG THE MARKS, A STAND-IN OF THIS PAGE (the lead's ruling of Dec 4, 2026, 1:25 PM MT: the
+ * wall is cut at its face line into WALL and FOOT; the scene lists the feet UNDER the marks, kit/REQUESTS.md R116,
+ * and the wall after the marks, R99). The tree this page runs on lists a map's wall before the marks and holds
+ * neither R99 nor R116, so the page lays the two orders itself, with the game's own two painters and the scene's
+ * own items, and a sheet reads what came of it back from the DRAWN picture alone:
+ *   'tree'    as the tree lists it: the wall's painter at the wall's place in the list;
+ *   'none'    no wall and no foot;
+ *   'wall'    the wall's painter alone, at the wall's place (a sheet reads the face line from it);
+ *   'before'  R99 as it rode before the cut: after the last mark of the picture the foot and then the wall, which
+ *             joined are the piece as it was (assets-src/walls-la1/make.json, feet, joined_equal);
+ *   'after'   R116 and R99 with the cut: the foot at the wall's place in the list (after the ground, before every
+ *             mark), the wall after the last mark.
+ * "After the last mark" is told by a count: the picture is listed once to count its marks (the kinds `hazard` and
+ * `warning`, the marks' painter's two rows of the ground), then drawn. A picture with no mark has no such place.
+ */
+type WallOrder = 'tree' | 'none' | 'wall' | 'before' | 'after';
+const order = { mode: 'tree' as WallOrder, counting: false, marks: 0, at: 0, walls: [] as WorldItem[], hidden: new Set<number>(), laidAfter: 0 };
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call wallsDev.startRun first');
@@ -215,11 +236,35 @@ const wallsDev = {
     // The game's own painter of a map wall (since BUILD-47 the door names it: src/world/floors/solids.ts),
     // counted as it is handed its walls: the count rides on it and lays nothing of its own.
     const game = lookFor('solid', sceneWalls().MAP_WALL, '');
+    const foot = lookFor('solid', sceneWalls().MAP_WALL, MAP_WALL_FOOT);
     if (game !== null) paint(packOf(level), 'solid', sceneWalls().MAP_WALL, ANY, (item, sink) => {
+      if (order.counting) return;
       seen.walls++;
       if (groundOf(item) !== null) seen.carried++;
-      game(item, sink);
+      if (order.mode === 'tree' || order.mode === 'wall') { game(item, sink); return; }
+      if (order.mode === 'none') return;
+      // The scene's items are its own and are written again for the next thing listed: a copy is kept.
+      order.walls.push({ ...item });
+      if (order.mode === 'after' && foot !== null) foot({ ...item, form: MAP_WALL_FOOT } as WorldItem, sink);
     });
+    // The marks' painter's two rows of the ground, each counted as it is handed a mark; after the last mark of
+    // the picture the walls kept are laid (see `order`). A stand-in mark of this page that is hidden is listed
+    // and counted and not painted, so the picture without it holds the wall at the same place of the order.
+    const after = (inner: WorldPainter): WorldPainter => (item, sink: WorldSink) => {
+      if (order.counting) { order.marks++; return; }
+      if (!order.hidden.has(item.id)) inner(item, sink);
+      order.at++;
+      if (order.at !== order.marks || game === null) return;
+      for (const w of order.walls) {
+        if (order.mode === 'before' && foot !== null) foot({ ...w, form: MAP_WALL_FOOT } as WorldItem, sink);
+        game(w, sink);
+        order.laidAfter++;
+      }
+    };
+    for (const kind of ['hazard', 'warning'] as const) {
+      const inner = lookFor(kind, '', '');
+      if (inner !== null) register(kind, ANY, ANY, after(inner));
+    }
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null, wall: lookFor('solid', sceneWalls().MAP_WALL, '') !== null };
   },
   /**
@@ -307,6 +352,42 @@ const wallsDev = {
     scene.tick(shown, []);
     return gems.length + pickups.length;
   },
+  /**
+   * STAND-IN MARKS OF THIS PAGE, for a sheet that must show a mark lapping a wall: the scene is shown a COPY of
+   * the state that holds these hazards beside the run's own (the rules' state is not touched; a stand-in hurts
+   * nobody: no rule ever reads the copy). Each is a tell of the class `cls`, whole (no clip at the walls), drawn
+   * by the marks' own painter. `false` takes them away. Gives the ids they were laid under.
+   */
+  marks(lay: { shapes: Hazard['shape'][]; cls: Hazard['class']; share: number } | false): number[] {
+    const st = need().state;
+    if (lay === false) { shown = null; scene.tick(st, []); return []; }
+    const top = Math.max(0, ...st.hazards.map((h) => h.id), ...st.enemies.map((e) => e.id));
+    const now = st.clock.tick;
+    const hz = settingNumber('sim_step_hz');
+    // A tell a second of the rules' clock long of which the share `share` has run (Hazard.tellAt, H6: the tick its tell began).
+    const hazards: Hazard[] = lay.shapes.map((shape, i) => ({ id: top + 1 + i, ownerId: -1, owner: 'enemies', attack: 'a stand-in of the floors\' dev page', class: lay.cls, phase: 'tell', shape, tellAt: now - Math.round(hz * lay.share), liveAt: now + Math.round(hz * (1 - lay.share)), endAt: now + hz, once: true, own: {} }));
+    shown = { ...st, hazards: [...st.hazards, ...hazards] } as State;
+    scene.tick(shown, []);
+    return hazards.map((h) => h.id);
+  },
+  /** The order of the wall among the marks for the next pictures (see `order`), and the stand-in marks listed but not painted. */
+  wallOrder(mode: WallOrder, hidden: number[] = []): WallOrder {
+    order.mode = mode;
+    order.hidden = new Set(hidden);
+    return order.mode;
+  },
+  /** The marks counted at the last picture and the walls laid after the last of them. Read only. */
+  orderNow(): { mode: WallOrder; marks: number; wallsLaidAfterTheMarks: number } {
+    return { mode: order.mode, marks: order.marks, wallsLaidAfterTheMarks: order.laidAfter };
+  },
+  /**
+   * The scene's own shake at this tick (it moves and rolls the whole picture about its centre). The scene gives
+   * the shake of its last picture, so one picture is drawn at the whole tick first. Read only.
+   */
+  shakeNow(): { x: number; y: number; roll: number; amplitudeL: number } {
+    scene.draw(shown ?? need().state, 1);
+    return (scene as LevelView).shake();
+  },
   /** The view the next picture is drawn in (the held one, else the run's own): its middle and its size in L. Read only. */
   viewNow(): { x: number; y: number; w: number; h: number } {
     const v = (shown ?? need().state).view;
@@ -314,8 +395,12 @@ const wallsDev = {
   },
   /** One picture on the canvas; what the scene's view counted for it. */
   show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[]; walls: number; carried: number } {
-    seen.walls = 0; seen.carried = 0;
     scene.setDiagnostic('none');
+    // The picture is listed once to count its marks (see `order`), then drawn.
+    order.counting = true; order.marks = 0;
+    scene.draw(shown ?? need().state, alpha);
+    order.counting = false; order.at = 0; order.walls.length = 0; order.laidAfter = 0;
+    seen.walls = 0; seen.carried = 0;
     scene.draw(shown ?? need().state, alpha);
     stage.renderer.render(top);
     finish(stage);

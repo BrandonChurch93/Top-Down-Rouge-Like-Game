@@ -13,6 +13,8 @@ read at its middle), and counts by side:
   OPAQUE: px whose alpha is 255 (of 255) after the resampling; ANY: px with alpha over 0; HALF OR MORE: alpha of
   128 or more; and the strongest alpha that lies deeper than the opaque reach (a shade's);
   REACH: how far the deepest such px lies inside the ground from that side's own face, in px and in L.
+Since the cut at the face line (the lead's ruling of Dec 4, 2026, 1:25 PM MT) the WALL'S painter and the FOOT'S
+painter are counted each alone (the tool names who laid a picture); a gate's count is the wall's painter's.
 Two kinds are kept apart: the WALL'S OWN pictures (the part walls-la1: runs, corners, rails) and the SMALL
 THINGS OF THE FLOOR the wall's painter lays at the wall's foot (the part floor-la1: stones and flowers; walls.ts,
 3). A GATE's count is its wall's own pictures inside the ground within the plan's gate width about the rules'
@@ -57,12 +59,17 @@ def main():
             # The px whose middle lies on the ground.
             W, H = int(np.floor((gx1 - gx0) * px + 0.5)), int(np.floor((gy1 - gy0) * px + 0.5))
             for side in [s for s in SIDES if any(l['of'] == s for l in laid)]:
-                for kind, part in (("the wall's own pictures", J['part'] + '/'), ("the floor's small things at its foot", 'floor-la1/')):
+                # Since the cut (the lead's ruling of Dec 4, 2026, 1:25 PM MT) two painters lay a wall: the WALL's, listed over the
+                # marks, and the FOOT's, listed under them. Each is counted alone; a tool run of a tree before the cut names one.
+                both = sorted({l['by'] for l in laid if l['kind'] == 'picture'})
+                kinds = [("the wall's own pictures", J['part'] + '/', None), ("the floor's small things at its foot", 'floor-la1/', None)] if len(both) < 2 else \
+                    [(f"{by}: {what}", part, by) for by in both for what, part in (("the wall's own pictures", J['part'] + '/'), ("the floor's small things", 'floor-la1/'))]
+                for kind, part, by in kinds:
                     canvas = np.zeros((H, W), dtype=np.uint8)
                     by_frame = {}
                     n = 0
                     for l in laid:
-                        if l['of'] != side or l['kind'] != 'picture' or not l['frame'].startswith(part): continue
+                        if l['of'] != side or l['kind'] != 'picture' or not l['frame'].startswith(part) or (by is not None and l['by'] != by): continue
                         a = alpha_of(l['frame'])
                         wL, hL = abs(l['sx']), l['sy']
                         left = (l['x'] - (l['ax'] if l['sx'] > 0 else 1 - l['ax']) * wL - gx0) * px
@@ -101,7 +108,7 @@ def main():
                            'strongest_alpha_past_the_opaque_reach': int(past(canvas, int(reach(ys, xs))).max(initial=0)),
                            'columns_or_rows_with_opaque_px': int(((canvas == OPAQUE).any(axis=0 if side in ('y0', 'y1') else 1)).sum()), 'of': W if side in ('y0', 'y1') else H}
                     R['sides'].setdefault(side, {}).setdefault(kind, {})[win] = row
-                    if kind.startswith("the wall"):
+                    if kind.startswith("the wall") and part.startswith(J['part']):
                         for g in m['gates']:
                             if g['side'] != side: continue
                             lo, hi = g['at'] - J['gateWidthL'] / 2, g['at'] + J['gateWidthL'] / 2
@@ -130,7 +137,7 @@ def main():
         print(f"== {name}: {R['counted']}")
         for side, kinds in R['sides'].items():
             for kind, wins in kinds.items():
-                print(f"  {SIDES[side]:5} | {kind:38} | " + ' | '.join(f"{w}: opaque {r['opaque_px']} px, reach {r['opaque_reach_px']:.0f} px = {r['opaque_reach_L']} L; any {r['any_px']} px, reach {r['any_reach_px']:.0f} px = {r['any_reach_L']} L" for w, r in wins.items()))
+                print(f"  {SIDES[side]:5} | {kind:52} | " + ' | '.join(f"{w}: opaque {r['opaque_px']} px, reach {r['opaque_reach_px']:.0f} px = {r['opaque_reach_L']} L; any {r['any_px']} px, reach {r['any_reach_px']:.0f} px = {r['any_reach_L']} L" for w, r in wins.items()))
         for g, wins in R['gates'].items():
             print(f"  {g:28} | " + ' | '.join(f"{w}: opaque {r['opaque_px']}, any {r['any_px']}" for w, r in wins.items()))
         for k, wins in R['boxes'].items():
