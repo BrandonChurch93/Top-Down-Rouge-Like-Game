@@ -161,7 +161,7 @@ const wallsDev = {
    * rules of this tree have it (the face that far inside the window's edge on every side).
    * Gives the places in L and in the picture's pixels as the page laid them: STATED until read from the still.
    */
-  hold(strip: boolean): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
+  hold(strip: boolean): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; shake: { x: number; y: number; roll: number; amplitudeL: number }; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
     const sim = need();
     const b = ground();
     if (b.x0 === null || b.y0 === null) throw new Error('the legal ground has no corner of the lesser x and the lesser y');
@@ -178,6 +178,8 @@ const wallsDev = {
     const topL = view.y - view.h / 2, leftL = view.x - view.w / 2;
     return {
       view: { x: view.x, y: view.y, w: view.w, h: view.h, zoom: view.zoom }, pxPerL, stripL, rowL, overscanL, depths: { ...depths },
+      // The scene's own shake of this tick (the drawing's: it moves and rolls the whole picture about its centre), so that a still can be read against it.
+      shake: (scene as LevelView).shake(),
       laid: { stripLowerPx: stripL * pxPerL, rowLowerPx: rowL * pxPerL, faceTopPx: (b.y0 - topL) * pxPerL, faceLeftPx: (b.x0 - leftL) * pxPerL, wallTopShownL: b.y0 - topL, wallLeftShownL: b.x0 - leftL },
     };
   },
