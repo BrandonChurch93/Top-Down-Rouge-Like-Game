@@ -12,7 +12,7 @@ import type { Ground } from '../../../src/sim/boss/beat';
 import { spend, tellSeconds } from '../../../src/sim/boss/role';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, boxOfLane, events, fightOf, hazardById, inside, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
+import { at, events, fightOf, hazardById, inside, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -1591,7 +1591,8 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     }
   });
 
-  it.each([['roll'], ['shot']] as const)('Ground.travels (DOOR B9; SIGNS A\'s mark that flies its line), as a %s: told and checked as its whole lane, the stand-in capsule that reaches past neither end; in its life it hurts only where it is on the tick, cut at the lane\'s two ends, and is spent at its end', (as) => {
+  it.each([['roll'], ['shot'], ['unsaid']] as const)('Ground.travels (DOOR B9; SIGNS A\'s mark that flies its line), as a %s (unsaid: a roll): the ground\'s last mark, the lane as it is told, is laid, told and checked as every mark is; in its life it hurts only where it is on the tick, cut at the lane\'s two ends, and is spent at its end', (word) => {
+    const as = word === 'shot' ? 'shot' : 'roll';
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
     const wide = 1;
@@ -1609,7 +1610,7 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
       if (askedOn >= 0) return null;
       askedOn = f.state.clock.tick;
       before = checks();
-      return { name: 'a haul', class: 'Hit', tellS: T.tell, lifeS: T.life, once: false, marks: [], travels: { x0: from.x, y0: from.y, x1: to.x, y1: to.y, wideL: wide, as } };
+      return { name: 'a haul', class: 'Hit', tellS: T.tell, lifeS: T.life, once: false, marks: [toldOfLane(lane)], travels: { from: { ...from }, to: { ...to }, wideL: wide, ...(word === 'unsaid' ? {} : { as }) } };
     };
     seams.groundLaid = (_s, _c, _f, _b, _g, got) => {
       laid = got === null ? null : structuredClone(got);
@@ -1634,9 +1635,8 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(f.calls.wayOut).toHaveLength(before + 1);
     expect(f.calls.wayOut[before]!.marks).toHaveLength(1);
     expect(sameCapsule(f.calls.wayOut[before]!.marks[0]!, toldOfLane(lane))).toBe(true);
-    // The paint: a roll carries its card's rectangle; a shot's track carries no box.
-    if (as === 'roll') expect(h.mark).toEqual({ kind: 'lane', shape: boxOfLane(lane), from: askedOn });
-    else expect('mark' in h).toBe(false);
+    // One shape for the rider and for the picture: no print of its own, no box.
+    expect('mark' in h).toBe(false);
     until(f, () => f.state.clock.tick >= h.liveAt - 1, 'the last tick of the haul\'s tell');
     expect(h.phase).toBe('tell');
     expect(sameCapsule(h.shape, toldOfLane(lane))).toBe(true);
