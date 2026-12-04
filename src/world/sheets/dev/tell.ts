@@ -123,7 +123,7 @@ const sheetsTell = {
    * earlier look where it walked whole in the window (`walkTick`): for a body that is one alone. Null where the rules' clock passes
    * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
    */
-  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = '', only: readonly (readonly [number, number])[] | null = null, self = false, cardHas = ''): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number; walkTick: number | null } | null {
     const hz = settingNumber('sim_step_hz');
     const { width, height } = window.sheetsLevel;
     const MARGIN = 6, APART = 5, CLEAR = clearRadii;
@@ -148,7 +148,8 @@ const sheetsTell = {
       if (tick % stride !== 0 && passed < 0) continue;
       const got = sheetsTell.look(alpha);
       for (const b of got.bodies) if (tellerForm !== '' && b.form === tellerForm) ofForm.add(b.id);
-      const tellers = got.bodies.filter((b) => b.state === state && inside(b) && (tellerForm === '' || b.form === tellerForm));
+      // `cardHas`: of a body of two cards, the tell of the card whose name holds the words alone
+      const tellers = got.bodies.filter((b) => b.state === state && inside(b) && (tellerForm === '' || b.form === tellerForm) && (cardHas === '' || (b.card ?? '').includes(cardHas)));
       // The rules write no act while a body moves (src/sim/enemies/index.ts, setAct), so a walker's item says no
       // state; neither does a dying one's. The walker is told from it by the clip its painter laid.
       const walkers = got.bodies.filter((b) => (b.state === null || b.state === 'move') && clipOf(ownFrame(b)) === walk && inside(b));

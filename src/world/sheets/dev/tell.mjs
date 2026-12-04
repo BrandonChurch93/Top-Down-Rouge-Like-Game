@@ -106,7 +106,13 @@ try {
   const acts = replayFile !== null && typeof a.teller === 'string' ? await page.evaluate(([f, tf, st]) => window.sheetsLevel.actsIn(f, tf, st), [replayFile, a.teller, state]) : null;
   if (acts !== null) for (const [k, n] of Object.entries(acts.reduce((m, x) => ({ ...m, [`${x.body}, card "${x.card}"`]: (m[`${x.body}, card "${x.card}"`] ?? 0) + 1 }), {}))) console.log(`tell: ${n} of ${k}`);
   if (acts !== null) console.log(`tell: ${replay.path}: ${acts.length} acts "${state}" of form ${a.teller}${acts.length ? `, the first at tick ${acts[0].since} (${acts[0].body}, card "${acts[0].card}")` : ''}`);
-  const found = await page.evaluate(([st, w, sh, t, n, k, al, c, tf, on, sf]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c, tf, on, sf), [state, walk, share, to, stride, skip, ALPHA, clear, typeof a.teller === 'string' ? a.teller : '', acts === null ? null : acts.map((x) => [x.since - (self ? Math.round(lead * hz) : 0), x.until]), self]);
+  // --card "<words>": of a replay's acts, only those whose card's name holds the words (a body of two cards: the one asked for)
+  const spans = acts !== null && typeof a.card === 'string' ? acts.filter((x) => String(x.card).includes(a.card)) : acts;
+  if (typeof a.card === 'string') {
+    if (spans === null || !spans.length) throw new Error(`--card "${a.card}": ${spans === null ? 'it needs --replay and --teller (the acts of a ride)' : 'no act of the ride names such a card'}`);
+    console.log(`tell: --card "${a.card}": ${spans.length} of the ${acts.length} acts, the first at tick ${spans[0].since}`);
+  }
+  const found = await page.evaluate(([st, w, sh, t, n, k, al, c, tf, on, sf, ch]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c, tf, on, sf, ch), [state, walk, share, to, stride, skip, ALPHA, clear, typeof a.teller === 'string' ? a.teller : '', spans === null ? null : spans.map((x) => [x.since - (self ? Math.round(lead * hz) : 0), x.until]), self, typeof a.card === 'string' ? a.card : '']);
   if (found === null) {
     const why = await page.evaluate(() => window.sheetsTell.stopped);
     const where = why === null || why.end === 'clock' ? `before ${to} s of the rules' clock` : `before the ride stopped at tick ${why.tick} (${why.clockS.toFixed(1)} s of the rules' clock, end "${why.end}": ${replay === null ? `the page's own ride is a slow round with no hand on it, so a run may be over before the ${to} s asked for` : `the replay ${replay.path}`})`;
@@ -154,7 +160,7 @@ try {
   const clipOf = (f) => (f.split('/').pop() ?? '').replace(/-\d+$/, '').replace(/^nohead-/, '');
   const tellClip = clipOf(own(teller)), walkClip = clipOf(own(walker));
   const facts = {
-    made: `node src/world/sheets/dev/tell.mjs --look ${look} --what "${what}"${replay ? ` --replay ${replay.path}` : ''}${typeof a.teller === 'string' ? ` --teller ${a.teller} --forms ${forms.join(',')}` : ''}${self ? ' --self' : ''}${typeof a.to === 'string' ? ` --to ${to}` : ''}${skip ? ` --skip ${skip}` : ''}${typeof a.clear === 'string' ? ` --clear ${clear}` : ''}${typeof a.share === 'string' ? ` --share ${share}` : ''}`,
+    made: `node src/world/sheets/dev/tell.mjs --look ${look} --what "${what}"${replay ? ` --replay ${replay.path}` : ''}${typeof a.teller === 'string' ? ` --teller ${a.teller} --forms ${forms.join(',')}` : ''}${self ? ' --self' : ''}${typeof a.card === 'string' ? ` --card "${a.card}"` : ''}${typeof a.to === 'string' ? ` --to ${to}` : ''}${skip ? ` --skip ${skip}` : ''}${typeof a.clear === 'string' ? ` --clear ${clear}` : ''}${typeof a.share === 'string' ? ` --share ${share}` : ''}`,
     tree: typeof a.joined === 'string' ? a.joined : git('rev-parse', 'HEAD'), head: git('rev-parse', 'HEAD'),
     browser: version, drawing, window: name, width, height, seed, tick: found.tick, now: shot.seen.now, alpha: ALPHA,
     ride: replay === null ? 'the page\'s own rider' : { actsOfTheForm: acts === null ? null : acts.length, replay: replay.path, sha256: createHash('sha256').update(replay.text).digest('hex'), steps: replayFile.steps, checkpoints: shot.held },
