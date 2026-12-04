@@ -62,6 +62,17 @@ export interface GiveWay {
   n: number;
   /** The radius of the solid's ground shape: the ramp over the foot is measured by it. */
   r: number;
+  /**
+   * What stands of the solid, as far as the scene can tell it from the rules' ground shape and the measured
+   * picture: from `footLeft` to `footRight` (the reach of its ground shape across the frame), and over each
+   * column's foot as high as `high`: how far the picture's top stands over the highest top of the foot.
+   * PICK (the scene knows a picture's box and not its outline; src/contracts/world.ts gives none): the solid
+   * is taken as its ground shape raised by that height, so the clear corners of a picture's box, beside the
+   * solid and over the low end of a wall painted askew, hide nothing and give way to nothing.
+   */
+  footLeft: number;
+  footRight: number;
+  high: number;
   /** For each column, the y of the foot's top (footTop): the picture from there down is never thinned. */
   line: number[];
   /**
@@ -92,7 +103,7 @@ export interface GiveWay {
 export type GivePart = 'under' | 'over';
 
 export function blankGive(id: number): GiveWay {
-  return { id, tick: -1, painted: false, pictures: 0, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
+  return { id, tick: -1, painted: false, pictures: 0, px: 0, py: 0, rot: 0, cos: 1, sin: 0, x0: 0, y0: 0, x1: 0, y1: 0, left: 0, width: 0, n: 0, r: 0, footLeft: 0, footRight: 0, high: 0, line: [], lossBefore: [], lossNow: [], overBefore: [], overNow: [], under: [], over: [], gives: false, covers: false };
 }
 
 /** Sets the frame of `g`: the ground turned by `rot` about (px, py). */
@@ -181,8 +192,22 @@ export function columnsOf(g: GiveWay, shape: SolidShape): boolean {
     while (list.length < n) list.push(0);
     list.length = n;
   }
-  for (let c = 0; c < n; c++) g.line[c] = footTopAcross(shape, g.left + c * width, g.left + (c + 1) * width);
+  let top = Infinity;
+  for (let c = 0; c < n; c++) {
+    const line = footTopAcross(shape, g.left + c * width, g.left + (c + 1) * width);
+    g.line[c] = line;
+    if (line < top) top = line;
+  }
+  const reach = shape.r + (shape.kind === 'capsule' ? Math.abs(shape.hx) : 0);
+  g.footLeft = Math.max(g.x0, shape.x - reach);
+  g.footRight = Math.min(g.x1, shape.x + reach);
+  g.high = Math.max(0, top - g.y0);
   return changed;
+}
+
+/** The top of what stands of the solid in the column `c`: the foot's top there less the solid's height, never over the picture's top. */
+export function standTop(g: GiveWay, c: number): number {
+  return Math.max(g.y0, g.line[c]! - g.high);
 }
 
 /** The first and the last column of `g` that the stretch from `xa` to `xb` reaches into; `to` under `from` where none. */

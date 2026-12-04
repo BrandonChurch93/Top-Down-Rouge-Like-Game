@@ -26,7 +26,7 @@ import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
 import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
-import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, stepGive, strengthsAt } from './give-way';
+import { blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, groundX, groundY, rampEnds, standTop, stepGive, strengthsAt } from './give-way';
 import type { GiveWay } from './give-way';
 import { inPaintedMark, markOutsetL } from './in-mark';
 import { wallCut } from './wall-clip';
@@ -198,18 +198,27 @@ function bodyReaches(g: GiveWay, x: number, y: number, r: number): boolean {
   return b.x1 > g.x0 && b.x0 < g.x1 && b.y1 > g.y0 && b.y0 < g.y1;
 }
 
+/** The columns in hand of bodyHidden. */
+const hiddenAcross = { from: 0, to: -1 };
+
 /**
- * Whether NO part of the picture of a body of the radius `r` whose feet stand at (x, y) shows beside the box
- * of a standing solid or over its top (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 3: "a living body
+ * Whether NO part of the picture of a body of the radius `r` whose feet stand at (x, y) shows beside a
+ * standing solid or over its top (the lead's ruling of Dec 4, 2026, 2:18 PM MT, point 3: "a living body
  * gives the solid way only when NO part of its picture shows beside the solid. ... A body half behind a
- * pillar reads as behind a pillar, which is what the pillar is for"): every corner of the body's picture,
- * as bodyBox takes it, lies in the solid's box. On return boxInFrame holds the body's box in the frame.
- * PICK (the scene knows a picture's box and not its outline): on the two boxes, so a solid may give way to a
- * body of which a strip shows past the solid's own outline inside its box.
+ * pillar reads as behind a pillar, which is what the pillar is for"): the body's picture, as bodyBox takes
+ * it, lies between the two sides of what stands of the solid (give-way.ts, GiveWay.footLeft, footRight) and,
+ * in every column it reaches into, under the top of what stands there (standTop). On return boxInFrame
+ * holds the body's box in the frame.
+ * PICK (the scene knows a picture's box and not its outline): the solid is its ground shape raised by its
+ * picture's height (GiveWay.high), so a solid may still give way to a body of which a strip shows past the
+ * solid's own outline, at a round shoulder.
  */
 function bodyHidden(g: GiveWay, x: number, y: number, r: number): boolean {
   const b = bodyBox(g, x, y, r);
-  return b.x0 >= g.x0 && b.x1 <= g.x1 && b.y0 >= g.y0 && b.y1 <= g.y1;
+  if (b.x0 < g.footLeft || b.x1 > g.footRight || b.y0 < g.y0 || b.y1 > g.y1) return false;
+  columnsAcross(g, b.x0, b.x1, hiddenAcross);
+  for (let c = hiddenAcross.from; c <= hiddenAcross.to; c++) if (b.y0 < standTop(g, c)) return false;
+  return true;
 }
 
 /**
@@ -1311,7 +1320,11 @@ export class SceneModel {
         for (const it of marks) {
           if (it.kind !== 'hazard' || !markUnder(it, g, g.x0, g.y0, g.x1, g.y1, this.markOutset)) continue;
           for (let c = 0; c < n; c++) {
-            if (wantLoss[c] === 0 && markUnder(it, g, g.left + c * g.width, g.y0, g.left + (c + 1) * g.width, g.line[c]!, this.markOutset)) wantLoss[c] = loss;
+            if (wantLoss[c] !== 0) continue;
+            // What stands in the column over its foot, between the solid's two sides.
+            const x0 = Math.max(g.left + c * g.width, g.footLeft);
+            const x1 = Math.min(g.left + (c + 1) * g.width, g.footRight);
+            if (markUnder(it, g, x0, standTop(g, c), x1, g.line[c]!, this.markOutset)) wantLoss[c] = loss;
           }
         }
         // (b) A living body of which nothing shows beside the solid: the columns its picture lies behind.
@@ -1325,9 +1338,10 @@ export class SceneModel {
         // (c) The knight behind it: the columns his picture lies behind.
         if (ry < anchor) {
           const b = inFrame(g, rx - MOUNT_HALF_LENGTH_L, ry - this.riderR, rx + MOUNT_HALF_LENGTH_L, ry + this.riderR);
-          if (b.y1 > g.y0 && b.y0 < g.y1 && b.x1 > g.x0 && b.x0 < g.x1) {
-            columnsAcross(g, b.x0, b.x1, across);
-            for (let c = across.from; c <= across.to; c++) wantOver[c] = 1;
+          if (b.y0 < g.y1 && b.x1 > g.footLeft && b.x0 < g.footRight) {
+            columnsAcross(g, Math.max(b.x0, g.footLeft), Math.min(b.x1, g.footRight), across);
+            // A column whose top he lies under: what stands there would lie on him.
+            for (let c = across.from; c <= across.to; c++) if (b.y1 > standTop(g, c)) wantOver[c] = 1;
           }
         }
         rampEnds(wantLoss, n, this.wantSpare);

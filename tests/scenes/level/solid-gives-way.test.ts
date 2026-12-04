@@ -246,9 +246,17 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
       // The test's picture holds a body's picture whole with room to spare, or it proves nothing.
       expect(drawnHeightL(half.radius)).toBeLessThan(WIDE * s.r);
       expect(drawnHeightL(half.radius)).toBeLessThan((HIGH - 2) * s.r);
+      // In the clear corner of its picture: its whole picture inside the picture's box, and beside what stands (the ground shape's width), so all of it shows.
+      const high = drawnHeightL(half.radius);
+      const corner = placeBody(b.state, spec, s.x + s.r + high / 2 + HAIR_L, s.y - s.r * 2);
+      expect(corner.pos.x + high / 2).toBeLessThan(x1);
+      // A mark in that corner, clear of what stands: nothing lies behind the solid.
+      mark(b.state, x1 - s.r / 2, s.y - HIGH * s.r / 2, s.r / 2 - OUTSET - HAIR_L);
+      expect(x1 - s.r / 2 - (s.r / 2 - HAIR_L)).toBeGreaterThan(s.x + s.r);
       settle(b);
       let list = listOf(b);
       expect(solidOf(list).gives).toBeUndefined();
+      b.state.hazards = [];
       // Behind it: north of the anchor, its whole picture inside the solid's.
       const behind: Enemy = placeBody(b.state, spec, s.x, s.y - s.r * 2);
       settle(b);
@@ -256,7 +264,7 @@ describe('BUILD-57, point 9, and the ruling of 2:18 PM: the solid gives way', ()
       const at = list.indexOf(solidOf(list));
       expect(underOf(list)).toEqual([SHARE]);
       // R93's order stands: the bodies behind under the solid, the body before it over it.
-      for (const e of [behind, half, beside]) expect(list.findIndex((it) => it.kind === 'enemy' && it.id === e.id)).toBeLessThan(at);
+      for (const e of [behind, half, beside, corner]) expect(list.findIndex((it) => it.kind === 'enemy' && it.id === e.id)).toBeLessThan(at);
       expect(list.findIndex((it) => it.kind === 'enemy' && it.id === before.id)).toBeGreaterThan(at);
     }
   }, TEST_MS);
