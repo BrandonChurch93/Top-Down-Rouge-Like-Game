@@ -3354,6 +3354,9 @@ const unsaid: BossModule = {
       openUntil: 0,
       own,
       role: fightRole(row.row),
+      // The stronger form, said where the fight is made (the contract, BossFight.stronger: "Absent = the plain
+      // form; never false"; ENEMIES-bosses.md l.202, l.96): the level's row says it.
+      ...(own.strong ? { stronger: true as const } : {}),
       pose: '',
       ringShown: { x: own.ringShown.x, y: own.ringShown.y },
       ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
