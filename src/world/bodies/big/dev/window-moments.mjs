@@ -117,12 +117,11 @@ try {
     const kept = existsSync(at(path)) ? JSON.parse(readFileSync(at(path), 'utf8')) : null;
     if (kept && kept.dataHash === data.hash && checkFile(rules, kept).equal) { replay = kept; console.log(`window moments: ${window}: the ride kept under out/ (recorded at ${String(kept.buildCommit).slice(0, 8)}) plays again equal on this tree`); }
     else {
-      const began = Date.now();
       replay = await recordRide(rules, io, { level: committed.start.level, rider: RIDER, seed: committed.seed, start, buildCommit: head });
       const again = checkFile(rules, replay);
       if (!again.equal) throw new Error(`The ride of ${window} does not play again from its file: ${differenceWords(again)}`);
       writeFileSync(at(path), JSON.stringify(replay));
-      console.log(`window moments: ${window}: the ride recorded and played again equal in ${((Date.now() - began) / 1000).toFixed(0)} s`);
+      console.log(`window moments: ${window}: the ride recorded and played again equal`);
     }
     if (replay.dataHash !== data.hash) throw new Error(`The ride ${path} is of data ${String(replay.dataHash).slice(0, 8)}, this tree's is ${data.hash.slice(0, 8)}`);
     console.log(`window moments: ${window}: ${path}, cap row ${replay.capRow}, family ${start.family}, start view ${r3(replay.start.view.w)} x ${r3(replay.start.view.h)} (hudTop ${r3(replay.start.view.hudTop)}), ${replay.steps} steps, end ${JSON.stringify(replay.end).slice(0, 120)}`);
@@ -209,7 +208,6 @@ if (a['no-stills'] === undefined) {
   for (const ride of rides) {
     for (const row of ride.rows) {
       const file = `${ride.name.replace(/\.json$/, '')}-s${row.step}-${ride.window}.png`;
-      const began = Date.now();
       if (made_[file] === ride.replay.sha256 && existsSync(at(OUT, 'stills', file))) {
         row.file = file;
         row.sha256 = sha(readFileSync(at(OUT, 'stills', file)));
@@ -222,7 +220,7 @@ if (a['no-stills'] === undefined) {
       row.sha256 = sha(readFileSync(at(OUT, 'stills', file)));
       made_[file] = ride.replay.sha256;
       writeFileSync(at(MADE), JSON.stringify(made_, null, 1));
-      console.log(`window moments: ${ride.window}: ${row.moment}: ${file}  ${row.sha256.slice(0, 12)}  ${((Date.now() - began) / 1000).toFixed(0)} s`);
+      console.log(`window moments: ${ride.window}: ${row.moment}: ${file}  ${row.sha256.slice(0, 12)}`);
     }
   }
 }
