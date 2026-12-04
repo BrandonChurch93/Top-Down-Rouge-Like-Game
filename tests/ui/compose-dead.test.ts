@@ -21,6 +21,7 @@ import rules from '../../src/data/ui/rules.json';
 import styles from '../../src/data/ui/styles.json';
 import { decodePng, isPng } from '../../tools/lib/png.mjs';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const ASKED = rules.contrast.disabled;
 const BYTE = 255;
@@ -158,5 +159,5 @@ describe('a dead control', () => {
     expect(labels).toBeGreaterThan(0);
     expect(children).toBeGreaterThan(0);
     console.log(`compose-dead: ${labels} dead labels and ${children} as_label children under one, over every carried file, each in the dead ink`);
-  });
+  }, patience('deadWords'));
 });

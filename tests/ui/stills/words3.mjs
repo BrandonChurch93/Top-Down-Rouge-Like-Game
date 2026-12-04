@@ -26,10 +26,13 @@ try {
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
     page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
-    await page.goto(site.url, { waitUntil: 'load' });
-    await page.evaluate(() => window.look);
-    await page.screenshot({ path: `${OUT}/words_${name}.png` });
-    console.log(`${OUT}/words_${name}.png${faults.length > 0 ? ` FAULTS ${faults.join(' | ')}` : ''}`);
+    // The dressed treatments; then the treatments in one colour with their shadow, at a made-up 3 px a layout unit.
+    for (const [look, query] of [['words', ''], ['plain', '?unit=3']]) {
+      await page.goto(site.url + query, { waitUntil: 'load' });
+      await page.evaluate(() => window.look);
+      await page.screenshot({ path: `${OUT}/${look}_${name}.png` });
+      console.log(`${OUT}/${look}_${name}.png${faults.length > 0 ? ` FAULTS ${faults.join(' | ')}` : ''}`);
+    }
     await context.close();
   }
 } finally {

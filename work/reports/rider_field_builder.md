@@ -2,6 +2,56 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 2:29 PM MT: the whole run on the trial t33d's tip + my head (the lead's order of 2:08 PM MT): green
+
+The tree: a never-pushed scratch (local tmp/scratch-t33d, affc6c36) = origin/trial/t33d's tip 50d5c2e4 (read, never merged into a pushed branch; it holds DV24, the scene's rev 6, ELITES 13 and J2's cure) + my head 4e612fa9 (code 227ba179). The merge was clean. Research layouts the tests read: 3,914 blobs, 0 missing before the run.
+
+MEASURED, one run alone (the processes looked at before the start), `nice -n 15 npm test`, 2:09:53 to about 2:29 PM MT (the clock read at 2:09:53 at the start and 2:29:06 after the end):
+- exit 0. The plan-values check: equal. `tsc --noEmit`: no error (and alone before the run: 0 errors).
+- vitest: 658 files, 658 passed, 0 failed; tests 10,134 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo (10,196); 1,139.67 s.
+- The one expected fail is the world's own red control, on main already and not mine: tests/world/effects/mutations.test.ts l.232, `it.fails('THE CONTROL: with every stamp laid whole ...')` (STATED: read in the file; the reporter prints no name for it).
+- No red, so no name to give. In it, green: tests/sim/field/keg-standard.test.ts (4), keg-part.test.ts (1), ground.test.ts (36), tests/sim/rider/contract3.test.ts.
+- `nice -n 15 npm run build` on the same tree, after it: exit 0.
+
+## Dec 3, 2026, 2:06 PM MT: B KEG PART 2 227ba179 (the manager's BUILD-33, point 5: the Chime-Staff under the Powder Keg; the field made to agree with contract 3A3); the merge of main 3717e06c
+
+The lead's mail of 1:58 PM MT with BUILD-33 and BUILD-33A; settled with the contract agent by one mail each way (mine; A's of 2:04 PM MT: "I READ IT AS YOU DO ... types.ts stands as it is: your file moves, mine does not").
+
+THE ANSWER: under the Powder Keg the Chime-Staff takes the ELITE's pair of keg_large_hit_by_class, one hit of min(the staff's own max health x the elite's share, the elite's cap), and is not killed. A boss's part (the Warchief's standard) keeps the boss's pair, a part whose hpClass is 'Lord' the lord's, as before.
+
+- fb97c536: the merge of origin/main 3717e06c (trailer; one file of the composer's, none of mine).
+- 2c48a7f6: `src/sim/field/index.ts` (usePickup, the keg): a part is sorted by its owner. Owner 'enemies': the elite's pair, on src/sim/contract/types.ts, EnemyForm 'part', 3A3: "an enemies' part is aimed at and hit like the elite that holds it" and "A reader that sorts by form reads `owner` beside it". Owner 'boss': as it was. The max health of the hit is the part's own in both (the elites' plant writes the staff's health on part.maxHp: STATED, read in ELITES 13 d80f173d, src/sim/enemies/elites/play.ts, plant). It is how src/sim/weapons/frame.ts sorts a part already (hardBody, isBig). The field's PICK there stands for the boss's part alone; the enemies' part is the contract's PICK, cited, not a new one of mine (lines with the word in field/index.ts: 35, as before).
+- `tests/sim/field/ground.test.ts`: the test of the part asks the two pairs side by side with stubbed enemies: a boss's part and an enemies' part of the same max health take different hits (the boss's share, the elite's share), an enemies' part over the elite's cap takes the cap, a lord's part the lord's cap; 227ba179: a named elite's part takes the elite's pair too (A's word).
+- `tests/sim/field/keg-part.test.ts`, new: the real field with the real enemies module: a part planted by enemies.spawn with its holder in `parent` (as tests/sim/enemies/part.test.ts plants one), the holder out of the view: one enemyHit on the part of the elite's pair on its own max health; no enemyKilled of it; the part not gone, its hp as it was; the holder's hp as it was; the ordinary twin on screen killed.
+
+MEASURED (the clock read 2:05:02, 2:05:36, 2:05:55 PM MT):
+- Red control, the field as it was (git stash of the one source file, then back): the two tests red (ground "a part on screen ...", keg-part), the other 35 of the two files green.
+- On a never-pushed merge (local tmp/scratch-t33, 670e82ed: this branch + DV24 f1ed3a93 + the scene's rev 6 08e5cea9 + J2's cure 2a21a346 + ELITES 13 d80f173d): `npx tsc --noEmit` 0 errors; the focused set (rider, field, contract/hazard-effect, engine-math, no-clock, data/addenda-settings, enemies/part, enemies/elites/chime-caller): 46 files, 817 passed, 0 failed; `nice -n 15 npm run build` exit 0.
+- On 227ba179 alone: red as the pair with DV24 must be (tests/sim/field: 7 of 17 files red at the missing setting, MEASURED on 2c48a7f6's tree before the commit; the two keg-part tests green there, they step no rider).
+- NOT RUN: the whole `npm test`.
+
+NOT DONE: the Caller's own staff under a keg in a ridden fight with every real module (ELITES 13 is not in main; the tests here plant a part by the module's spawn). No ride with L1's ridge laid as 'solid' and raised (on the main that holds Sand Ridges 3 64aea08d and the contract's R74 cd5e18b9, the lead's order of 1:58 PM MT).
+
+A FAULT OF MINE: my mail to A on point 5 carried the stamp 2:06 PM MT, typed and not read; A's clock had 2:02. The clock is read before a stamp is written.
+
+## Dec 3, 2026, 12:53 PM MT: B KEG ON THE STANDARD cd2b6a2a (the repo test owed on T32's main); the merge of main 470a8a74; a red of tsc where 3B meets T32's main
+
+The lead's mail of 12:48 PM MT (T32 LANDED, origin/main 470a8a74; T33 started on it with 0195e23f).
+
+- 8583ec04: the merge of origin/main 470a8a74 (no rebase, no force; it ends with the trailer; no file of my folders in it). Pushed 12:49 PM MT.
+- cd2b6a2a: `tests/sim/field/keg-standard.test.ts`, new, a test alone (no source changes). The real loop with every real module of the registry, on the Warchief's own level in both forms (fightOf: today LA1.6 plain, LA1.9 stronger), the bed's two seeds: four tests. The measure's hand, and nothing else: the wave's clock is put one tick before his fight and the fights before it are marked done (as J2's tests/sim/boss/warlord-ride.ts does); the knight rides at the standard (J2's AtTheStandard over the bed's EveryTickRider); at the first tick the standard is a target and stands, one keg is laid under the knight. Asked of each ride: the keg is taken on the step after it is laid; one keg hit on the standard's body, of min(max health x share, cap) by the boss's pair of keg_large_hit_by_class; the bar held more than the hit (so no topple is asked for by chance); no enemyKilled of that body through the step of the hit and the one after; the body is not gone; the role's standard is the same id and is not toppled; what the body and the role's bar lost is the hits sent on it, in their order, and nothing more. No number typed: the pair is found by the word 'boss' in the order of the pairs.
+- It reads, and writes nothing of, J2's tests/sim/boss/warlord-ride.ts and role-helpers.ts and src/sim/boss/warlord.ts.
+
+MEASURED, on a never-pushed merge of this branch with DV24 f1ed3a93 and the scene's rev 6 08e5cea9 (local tmp/scratch-t33, cdd19e4d), between 12:49 and 12:53 PM MT (the clock read at 12:48:51, 12:52:25 and 12:53:33):
+- `npx vitest run tests/sim/field/keg-standard.test.ts`: 1 file, 4 passed. The amounts seen in the scratch form of the same ride (console, before the test was cut down): plain LA1.6: the standard 352.044 of 352.044, the hit 17.6022, tick 242; stronger LA1.9: 496.188, the hit 24.8094, tick 242; both seeds the same.
+- Red controls (src/sim/field/index.ts changed and put back, never committed): a part is no boss to the keg (the PICK undone): 4 of 4 red; a part takes the elite's pair: 4 of 4 red.
+- The focused set (rider, field, contract/hazard-effect, engine-math, no-clock, data/addenda-settings): 43 files, 793 passed, 0 failed.
+- `npx tsc --noEmit`: 2 errors, both tests/sim/boss/warlord-ride.ts (l.182, l.187), J2's file, not mine: `onChief` is a `Set<DataId>` and CONTRACT 3B's enemyHit carries `weapon: DataId | null`. It is red on any tree that holds 3B 3619d19e and T32's main (the file came to main with T32); none of T33's 17 other revs I could read touches the file, and no branch of origin holds a cure (read between 12:49 and 12:53 PM MT). With `new Set<DataId | null>()` at l.177 in a local, never committed copy: tsc 0 errors. `npm run build` not run on this tree (it stops at that tsc).
+- On cd2b6a2a alone: red, as the pair with DV24 must be: tsc 5 errors (2 the name before DV24, 1 the scene's of 3B, 2 J2's above); the keg test 4 of 4 red at "setting rider_rear_hoof_back_L is not a number".
+- NOT RUN: the whole `npm test` on this tree (T33 is the judge of it).
+
+NOT DONE: no ride with L1's ridge laid as 'solid' and raised.
+
 ## Dec 3, 2026, 12:06 PM MT: B REAR HOOF b28eab51, the pair of DV24 f1ed3a93, for t33 (addendum 013, rule 1); the whole run on the scratch merge; L1's statement of the way out
 
 It stands on B SOLID 2 ae69026c (main 34a176cf, CONTRACT 3B 3619d19e). The lead's mail of 11:34 AM MT; the data's mails of 11:36 and 11:41 AM MT.

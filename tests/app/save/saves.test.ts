@@ -4,7 +4,7 @@
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
 import { describe, expect, it } from 'vitest';
-import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
+import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, ridesBegun, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
 import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
@@ -333,6 +333,111 @@ describe('SAVES 2: what the menu screens read of the save (exact-rules E3, F6, H
     expect((await three.confirmImport(other.exportCode())).ok).toBe(true);
     await three.changeAccount((draft) => { draft.pending.splice(1, 1); });
     expect(three.account().pending).toEqual([owed[0], owed[2]]);
+  });
+
+  // SAVES 12, the manager's ruling (BUILD-32 2 (e)): "Where they ever differ, earning wins: the list stays
+  // as it was earned, and no settle and no code is refused for its order alone."
+  it('a code whose Victories owed do not stand by the counts of their ids is taken as it stands, and the next Victory earned stands at its end (F6, l.89)', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    const ids: string[] = [];
+    for (let ride = 0; ride < 3; ride += 1) {
+      const seed = SEED + saves.rides();
+      ids.push(runIdOf(saves.rides(), seed));
+      await saves.beginRun(newRide(seed).saved());
+      await saves.settle(settlement(1, (draft, receipt) => { draft.pending.push({ run_id: receipt.run_id, mount: '', land: '', ending: true }); }));
+    }
+    expect(ids.map(rideOf)).toEqual([0, 1, 2]);
+    // The same account with its list in another order: the ride begun last named first. It is the list of
+    // a device that earned them so, and the code says nothing else of when.
+    const owed = [ids[2]!, ids[0]!, ids[1]!].map((run_id) => ({ run_id, mount: '', land: '', ending: true }));
+    const code = exportCode({ ...saves.account(), pending: owed }, rules);
+    const other = lastingStore();
+    const page = createSaves({ door: other.door(), rules });
+    await page.open();
+    expect(page.previewCode(code)).toMatchObject({ ok: true });
+    expect((await page.confirmImport(code)).ok).toBe(true);
+    expect(page.account().pending).toEqual(owed);
+    expect((await openAgain(other.door())).saves.account().pending).toEqual(owed);
+    expect(page.exportCode()).toBe(code);
+
+    // A Victory earned now stands at the end, whatever its id's count is beside the others.
+    const seed = SEED + page.rides();
+    const begun = await page.beginRun(newRide(seed).saved());
+    const paid = await page.settle(settlement(1, (draft, receipt) => { draft.pending.push({ run_id: receipt.run_id, mount: '', land: '', ending: true }); }));
+    expect(paid.paid).toBe(true);
+    const after = [...owed, { run_id: begun.runId, mount: '', land: '', ending: true }];
+    expect(page.account().pending).toEqual(after);
+    expect((await openAgain(other.door())).saves.account().pending).toEqual(after);
+    const third = createSaves({ door: memoryDoor(), rules });
+    await third.open();
+    expect((await third.confirmImport(page.exportCode())).ok).toBe(true);
+    expect(third.account().pending).toEqual(after);
+
+    // The list stays as it was earned: no change moves one that is owed, by its id's count or against it.
+    const kept = JSON.stringify(page.account());
+    expect(() => page.changeAccount((draft) => { draft.pending.sort((a, b) => rideOf(a.run_id)! - rideOf(b.run_id)!); })).toThrow(/oldest first/);
+    expect(() => page.changeAccount((draft) => { draft.pending.reverse(); })).toThrow(/oldest first/);
+    expect(JSON.stringify(page.account())).toBe(kept);
+    // A Victory earned is not put before one owed already, at a settle either: nothing of that settle is kept.
+    await page.beginRun(newRide(SEED + page.rides()).saved());
+    expect(() => page.settle(settlement(1, (draft, receipt) => { draft.pending.unshift({ run_id: receipt.run_id, mount: '', land: '', ending: true }); }))).toThrow(/oldest first/);
+    expect(page.account().pending).toEqual(after);
+    expect(page.account().gold).toBe(JSON.parse(kept).gold);
+    // Seen ones leave, from the front and from the middle; the rest keep their order.
+    await page.changeAccount((draft) => { draft.pending.shift(); });
+    await page.changeAccount((draft) => { draft.pending.splice(1, 1); });
+    expect(page.account().pending).toEqual([after[1], after[3]]);
+  });
+
+  it('a code that names fewer rides than it holds receipts of gives no new ride the id of a ride already paid: the ride is paid, and its Victory stands last (H5)', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    const ids: string[] = [];
+    for (let ride = 0; ride < 3; ride += 1) {
+      const begun = await saves.beginRun(newRide(SEED).saved());
+      ids.push(begun.runId);
+      await saves.settle(settlement(1, (draft, receipt) => { draft.pending.push({ run_id: receipt.run_id, mount: '', land: '', ending: true }); }));
+    }
+    expect(ids).toEqual([0, 1, 2].map((ride) => runIdOf(ride, SEED)));
+    const owed = saves.account().pending;
+    for (const low of [0, 1, 2]) {
+      // `rides` is held to a whole count and no more (account.ts): such a code is an account.
+      const code = exportCode({ ...saves.account(), rides: low }, rules);
+      const store = lastingStore();
+      const page = createSaves({ door: store.door(), rules });
+      await page.open();
+      expect((await page.confirmImport(code)).ok, String(low)).toBe(true);
+      // The code is kept as it came: the count is raised where it is read, and written by the first ride begun.
+      expect(page.exportCode()).toBe(code);
+      expect(page.account().rides).toBe(low);
+      expect(page.rides()).toBe(ids.length);
+      const gold = page.account().gold;
+      // The same seed as the rides paid: counted from `rides` alone this ride would bear the id of one of them.
+      const begun = await page.beginRun(newRide(SEED).saved());
+      expect(ids, String(low)).toContain(runIdOf(low, SEED));
+      expect(begun.runId).toBe(runIdOf(ids.length, SEED));
+      expect(Object.keys(page.account().receipts)).not.toContain(begun.runId);
+      expect(page.account().rides).toBe(ids.length + 1);
+      const paid = await page.settle(settlement(2, (draft, receipt) => { draft.pending.push({ run_id: receipt.run_id, mount: '', land: '', ending: true }); }));
+      expect(paid.paid, String(low)).toBe(true);
+      expect(paid.receipt.run_id).toBe(begun.runId);
+      expect(page.account().gold).toBe(gold + 2);
+      expect(Object.keys(page.account().receipts).sort()).toEqual([...ids, begun.runId].sort());
+      const after = [...owed, { run_id: begun.runId, mount: '', land: '', ending: true }];
+      expect(page.account().pending).toEqual(after);
+      const again = (await openAgain(store.door())).saves;
+      expect(again.account().pending).toEqual(after);
+      expect(again.account().gold).toBe(gold + 2);
+      expect(again.rides()).toBe(ids.length + 1);
+    }
+    // A receipt whose key is no id of a ride holds no count, and a count above every receipt stands as it is.
+    const plain = newAccount(rules);
+    expect(ridesBegun(plain)).toBe(0);
+    expect(ridesBegun({ rides: 0, receipts: { a_run: saves.account().receipts[ids[0]!]! } })).toBe(0);
+    expect(ridesBegun({ rides: 7, receipts: saves.account().receipts })).toBe(7);
+    expect(ridesBegun({ rides: 2, receipts: saves.account().receipts })).toBe(3);
   });
 
   it('a ride\'s id says how many rides the profile had begun before it, and a text that is no id says nothing', () => {

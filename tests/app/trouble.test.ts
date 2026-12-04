@@ -9,8 +9,8 @@ import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
-import { createSaves, memoryDoor, webClaim, webLine } from '../../src/app/save/index';
-import type { SaveDoor, SaveStatus, Saves, TabLine, WebChannel, WebLocks, WriterClaim } from '../../src/app/save/index';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import type { SaveStatus, Saves } from '../../src/app/save/index';
 import { bannerOf, GROUND_OF, NOTICE_DEED } from '../../src/app/trouble';
 import { emptyKept } from '../../src/ui/binders/g2/account';
 import { BANNERS } from '../../src/ui/binders/g2/trouble';
@@ -18,54 +18,11 @@ import { momentOf as mainMoment, READ_ONLY, SHUT_READ_ONLY, UNSAVED, viewOf as m
 import { GROUNDS, OFFERS, press as pressNotice, TROUBLES } from '../../src/ui/binders/save_notices';
 import { HELD, momentOf as titleMoment, STORAGE } from '../../src/ui/binders/title';
 import { composed, SEED, WINDOW_NAMES, windowOf } from './helpers';
+import { browser, shutDoor } from './stand-ins';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const live = (core: Core): string[] => composed(core).controls.filter((c) => c.enabled).map((c) => c.id);
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
-
-/** A store that refuses while `shut`: every ask is answered with a fault, as a browser with storage blocked answers. */
-function shutDoor(map: Map<string, string>): { door: SaveDoor; shut: boolean } {
-  const inner = memoryDoor(map);
-  const box = { shut: true, door: null as unknown as SaveDoor };
-  const through = <A extends unknown[], R>(ask: (...args: A) => Promise<R>) => (...args: A): Promise<R> => (box.shut ? Promise.reject(new Error('storage is blocked')) : ask(...args));
-  box.door = { read: through((key: string) => inner.read(key)), write: through((key: string, value: string) => inner.write(key, value)), remove: through((key: string) => inner.remove(key)) };
-  return box;
-}
-
-/** The locks and the channel of one browser, as its pages see them: one page holds the lock, the others wait or are told no. */
-function browser(): { tab(): { claim: WriterClaim; line: TabLine } } {
-  const NAME = 'trouble-test';
-  let held: object | null = null;
-  let waiting: Array<{ grant: () => void }> = [];
-  const ears: Array<{ page: number; listener: (event: { data: unknown }) => void }> = [];
-  let pages = 0;
-  return {
-    tab() {
-      const page = pages++;
-      const locks: WebLocks = {
-        request(_name, options, callback) {
-          return new Promise((resolve, reject) => {
-            const grant = (): void => {
-              const mine = {};
-              held = mine;
-              callback(mine).then(() => { if (held === mine) { held = null; waiting.shift()?.grant(); } resolve(undefined); }, reject);
-            };
-            if (held === null) return grant();
-            if (options.ifAvailable === true) return void callback(null).then(resolve, reject);
-            const ask = { grant };
-            waiting.push(ask);
-            options.signal?.addEventListener('abort', () => { if (waiting.includes(ask)) { waiting = waiting.filter((w) => w !== ask); reject(new Error('the wait was left')); } });
-          });
-        },
-      };
-      const channel: WebChannel = {
-        postMessage(message) { for (const ear of ears) if (ear.page !== page) setTimeout(() => ear.listener({ data: message }), 0); },
-        addEventListener(_type, listener) { ears.push({ page, listener }); },
-      };
-      return { claim: webClaim(locks, NAME), line: webLine(channel) };
-    },
-  };
-}
 
 describe('the table between the save and the banners', () => {
   it('each way the save stands is a banner the views and the notices know, or none', () => {

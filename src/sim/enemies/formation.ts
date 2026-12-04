@@ -22,6 +22,7 @@ import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { ruleCap } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
+import { onRuleLand } from './ruleland';
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 /** The rule's name, as the plan's table has it (l.515). */
@@ -32,6 +33,10 @@ export const FORMATION_RULE = CARD.split(',')[0]!.trim();
  * l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
  */
 export const FORMATION_CARRIERS = { file: 'Marble Acolyte', bolt: 'Choir Cantor', ram: 'Dawn Lancer' } as const;
+/** The three names as one list: what the rule's land is asked by (ruleland.ts). */
+const CARRIER_NAMES: readonly string[] = Object.values(FORMATION_CARRIERS);
+/** The land first: on a level of another land no call of the rule asks anything of a body. */
+const onLand = (state: State, ctx: Ctx): boolean => onRuleLand(state, ctx, CARRIER_NAMES);
 
 /**
  * The floor's axes, a quarter turn apart, in the order the player sees as clockwise (the contract's ground:
@@ -273,6 +278,7 @@ function pickAxis(e: Enemy, rider: Vec, plain: Vec, legal: (axis: Vec, along: nu
  * repositions for a valid preview", l.609); once taught: `plain`.
  */
 export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec): Vec | null {
+  if (!onLand(state, ctx)) return plain;
   const part = gridPart(ctx, e);
   if (part === null || part === 'file') return plain;
   // A body whose own pattern or shot is still in play starts nothing: the hand's own rule; nothing is noted.
@@ -353,6 +359,7 @@ function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
  * its last, of a body's radius. To undo: the shape below.
  */
 function tick(state: State, ctx: Ctx, _host: Host): void {
+  if (!onLand(state, ctx)) return;
   const files = new Map<number, Enemy[]>();
   for (const e of state.enemies) {
     if (e.gone) continue;
@@ -441,6 +448,7 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
  * footing is blocked"): the body moved what it could on this tick and chases from the next.
  */
 function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
+  if (!onLand(state, ctx)) return false;
   const id = marchingIn(e);
   if (id < 0) return false;
   const w = fileWord(e)!;
@@ -455,7 +463,8 @@ function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
 }
 
 /** A body was killed: "when any member is hit" (l.608): its file is let go. */
-function died(state: State, _ctx: Ctx, _host: Host, e: Enemy): void {
+function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
+  if (!onLand(state, ctx)) return;
   const w = fileWord(e);
   if (w) letGo(state, w.id, 'hit');
 }
