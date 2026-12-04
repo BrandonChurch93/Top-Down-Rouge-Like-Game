@@ -9,6 +9,7 @@ import type { KitCardCode } from '../../../src/data/index';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
+import { spend, tellSeconds } from '../../../src/sim/boss/role';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
 import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
@@ -1448,6 +1449,56 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(clouds[0]!.phase).toBe('tell');
     expect(clouds[0]!.liveAt - laidOn).toBe(f.ctx.ticks(extra(f)));
     expect(f.calls.wayOut.filter((c) => c.marks.length === 1 && c.marks[0]!.kind === 'circle' && c.marks[0]!.x === place().x && c.marks[0]!.y === place().y)).toHaveLength(1);
+  });
+
+  it('groundLaid (DOOR A4, B10): the signature is told of the ground it asked for on the tick the role answers it: laid, with the ids of its hazards in the order of its marks and the ticks it goes live and ends; not laid (no way out), with null; a hazard it spends by its id before it is live never goes live', () => {
+    for (const mode of ['laid', 'refused'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = (k: number) => at(middle(f), 2 + k, 1);
+      const marks = (): AnyShape[] => [0, 1].map((k) => ({ kind: 'circle' as const, x: place(k).x, y: place(k).y, r: 1 / 2 }));
+      const cloud = (): Ground => ({ name: 'a cloud', class: 'Graze', tellS: T.life, lifeS: T.life, once: false, marks: marks() });
+      const isCloud = (given: AnyShape[]) => JSON.stringify(given) === JSON.stringify(marks());
+      if (mode === 'refused') f.answer = (given) => (isCloud(given) ? false : undefined);
+      let askedOn = -1;
+      const heard: { on: number; ground: Ground; laid: { ids: number[]; liveAt: number; endAt: number } | null }[] = [];
+      seams.flown = () => {
+        if (askedOn >= 0) return null;
+        askedOn = f.state.clock.tick;
+        return cloud();
+      };
+      seams.groundLaid = (_s, _c, _f, body, ground, laid) => {
+        expect(body.id).toBe(f.body.id);
+        heard.push({ on: f.state.clock.tick, ground: structuredClone(ground), laid: laid === null ? null : structuredClone(laid) });
+      };
+      until(f, () => {
+        park(f);
+        return askedOn >= 0;
+      }, 'the end of a line that struck');
+      expect(heard).toHaveLength(1);
+      expect(heard[0]!.on).toBe(askedOn);
+      expect(heard[0]!.ground).toEqual(cloud());
+      const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
+      if (mode === 'refused') {
+        expect(heard[0]!.laid).toBeNull();
+        expect(clouds).toEqual([]);
+        continue;
+      }
+      const laid = heard[0]!.laid!;
+      expect(clouds).toHaveLength(2);
+      // The ids, in the order of the marks; the clock the role gave them.
+      expect(laid.ids).toEqual(clouds.map((h) => h.id));
+      expect(clouds.map((h) => h.shape)).toEqual(marks());
+      expect(laid.liveAt).toBe(clouds[0]!.liveAt);
+      expect(laid.endAt).toBe(clouds[0]!.endAt);
+      expect(laid.liveAt).toBe(askedOn + f.ctx.ticks(tellSeconds(f.data, own(f), T.life)));
+      expect(laid.liveAt).toBeGreaterThan(askedOn + 1);
+      // The right to spend one before it is live: it never goes live; its fellow does.
+      spend(f.state, laid.ids[0]!);
+      ticks(f, laid.liveAt - askedOn);
+      expect(clouds[0]!.phase).toBe('spent');
+      expect(clouds[1]!.phase).toBe('live');
+    }
   });
 
   it('flown: told when each line\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
