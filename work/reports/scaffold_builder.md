@@ -1,5 +1,22 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 4:40 AM MT, Dec 4: the hand-in for t39 on the landed main 20f1bbd5
+
+| branch | full sha | what it holds over main 20f1bbd5 |
+|---|---|---|
+| agent/signs-b | b7b0e05d00a900eee13601566ffaa7934a3e6eda | 80d35540 (O669: section 9 of tests/app/save/page-check.mjs), aea56260 (the save tests' LONG 240,000), 239732c3 (two tests of `account.first_ride`), 35f12e3c (a named 60,000 ms in account, export-code and context tests), this file. No file of src/. |
+| agent/signs-b-cards | 7434c780d6e5ae5923de8418335551a5a493e131 | 175ed94c (the flip's four lines: warlord-la8.ts `hurts`, three test files), ca2d7557 (warlord-la7-ride LONG 240,000), be763d23 (a named 60,000 ms in the fifteen fixture files; O1004). |
+
+Both are merges of origin/main 20f1bbd5 (no conflict, the trailer on each merge). Mailed to the lead at 4:40 AM MT; J2 holds 7434c780 in agent/boss-2 for the two roles' files.
+
+- MEASURED on b7b0e05d: tsc 0; tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 259 passed, 11.74 s.
+- MEASURED on 7434c780: tsc 0; tests/sim/boss, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound: 182 of 182 files, 3,168 passed, 10 skipped, 7 todo, 203.00 s.
+- MEASURED, the whole run on a scratch never pushed (dk-trial, scratch/union-main 336848b62dfde9c48bf76fa7b869c4bf4c676d6c = main 20f1bbd5 + b7b0e05d + 7434c780): `nice -n 15 npm test`, 4:14:59 to 4:39:24 AM MT, exit 0; 865 of 865 files; 12,873 passed, 6 expected fail, 52 skipped, 9 todo (12,940); 1,456.48 s. No time-limit red (tests/world/kit/ui_kit.icon.test.ts, the lead's point 9, green). ALONE: beside it I read text only (rg, sed, git show of three files).
+- The lead's count on the trial is 12,867 passed and 51 skipped. Seven tests are mine (five holed cases of warlord-la8.test.ts, two of first_ride in saves.test.ts). MEASURED from the run's own lines: the 52 skips stand in 15 files (run-away 9, run-wide 4, run-wide-block 4, run-wall 4, blight_curse.real 1, run-every-tick 4, run-purchases 4, ui/carry 2, bodies/top 4, ringspot 1, warlord-ride 8, crest-stays 1, ringshown 1, bodies/keys 4, tools/review 1), none of them mine. INFERRED, not measured: one test that passes on the lead's whole tree skips in my sparse clone (several of these say "skipped where ... is not on hand"). This is also what I can say of the old open line "52 against J2's 51".
+- Main moved since the landing to cdde0066 by three files of work/manager (BUILD-43, 44, 45): read by a search for my names and my files, no line of mine; not merged in.
+- DV31 is on main (src/data/settings.json holds `courtier.arch_mouth_L`, `arch_pass_s`, `arch_exit_behind_L`, `arch_wilt_s`): Follow Her Through reads its four numbers by their own names, and `named(PASS, ...)` of marksman-la7.test.ts runs as a test (the quick list's todo went 8 to 7 with no edit of mine). PICK (the lead's word of 9:02 PM MT, 3c, "namedOrNull until then"; marksman-la7.ts l.239 to l.243, marksman-la7.test.ts l.57 to l.62): the test's STAND_INS and the file's `namedOrNull` guard are dead on this data and are taken out with my next code rev, not in a rev of their own; until then they change nothing that runs.
+- NEXT: Crossfire (card 6), red first, on J2's door agent/boss-2 49c00c4e (`twin`, `blasted` with `Caught`; its mail of 4:35 AM MT) and J's `ai.shared` (landed with t38).
+
 ## 3:27 AM MT, Dec 4: a named limit in every test file of mine (the lead's word of 3:17 AM MT); the whole run on the scratch union with trial/t38, green
 
 For t39, handed in at t38's landing mail (the lead's wait rule of 1:53 AM MT), not before.
