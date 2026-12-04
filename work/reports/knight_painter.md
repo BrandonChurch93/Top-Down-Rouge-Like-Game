@@ -1,5 +1,35 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, BODIES 3: THE BRIGAND CROSSBOWMAN'S 23 KEYS, CUT (the lead's mail of 9:56 AM MT: `cut and go on to his other sheets, one take a sheet, without my word`). Branch `agent/bodies-q4`. No code of the game, no `part.json` (a `part.json.offer`).
+
+Written at 10:20 AM MT. Start of the bodies' work: 9:36 AM MT, Dec 4. Takes: 9 made in all (Crossbowman 7, one a sheet, all kept; Herald 2: take 1 the model for wind-up and strike, take 2 held for the lead's word), every one `gpt_image_2_6_flare` named in the call. One call more was REFUSED by the tool's moderation before a picture was made (the wind-up's first wording, 10:10 AM): no file, no take.
+
+### What it holds (all under `assets-src/body-la1-brigand-crossbowman/`)
+- `original/t1_idlehit.png`, `t1_arrival.png`, `t1_strike.png`, `t1_recovery.png`, `t1_death.png` (10:10 AM MT) and `t1_windup.png` (10:11 AM), each the tool's file untouched, its sha256 in `RECIPE.md` and in its row of `ASSETS.md`, its prompt in `original/prompts.json` (written BEFORE the take by `make-prompts.py`) and whole in `RECIPE.md`. Passed in to each: `passed-in/EN1-4-crop.png` first, `passed-in/look-figure-1.png` second.
+- `keys.json`, `cut-keys.py` (the bodies' builder's at efa69d11, names changed; figures parted by pieces of paint that hang together; keys set on the paint's weight), `keys/` (23 keys, 768x640, feet at 384, 600; `index.json`).
+- `quarrel.py`, `keys/quarrel.json`: the lead's test of the quarrel at each key's cut size, and the put-back.
+- `derive.py` (the bodies' builder's, pointed at `part.json.offer`), `edge/`, `flash/`, `marks.json`, `part.json.offer` (405 px for 0.70 L; 69 frames; look `enemy_la1_brigand_crossbowman`, regular).
+- `keys-sheet.py`, `keys-sheet.json`, the sheet under `proof/` (2058x3688, 2,088,645 B, quality 92) and `proof/keys-sheet.json`.
+
+### MEASURED
+- 23 keys, no two one picture, as keys and as drawn cells (the script stops otherwise). Read back from the drawn cells at the game's size (plan's length 56.0 px): move 56, 57, 55, 57; idle 57, 59; hit 60, 56; arrival 54, 54, 56; wind-up 47, 41, 38; strike 42, 46, 42; recovery 51, 56, 57; death 58, 43, 24 px tall. The legs' middle stands -4.6 to +3.9 px from the anchor's column.
+- The quarrel, at each key's cut size by the plan's `danger_check.py`: on the bow in 16 keys, 106 to 213 px in its box (the approved figure 106; half asked); the bow empty in 7 keys, at most 0.024 percent; outside the box at most 0.079 percent on every key (line 0.10). `quarrel.py`: 23 keys, 0 fail.
+- Put back by code: the quarrel's head on hit-2 (102 -> 106 px), arrival-3 (55 -> 108) and recovery-3 (161 -> 125), each cut by its sheet's right edge; on arrival-3, 75 px outside the box (0.102 percent) moved out of the window by the tool's own recolour (-> 0).
+- The sheets' factors (first figure against the approved 405 px): move 1.01504, idle and hit 0.88816, arrival 0.76705, wind-up 0.70928, strike 0.75701, recovery 0.7337, death 0.79568.
+- `node tools/marks.mjs`: all seven originals read with their block (model gpt-image-2.6-flare) and their row found; `npx vitest run tests/tools/marks.test.ts`: 1 file, 55 passed, 0 failed.
+- NOT RUN: the whole `npm test`, `tsc`, the build. No code of the game and no test changed.
+
+### PICKS
+- PICK (the lead's ruling of 9:32 AM names no death): the quarrel is on the bow in death-1, gone from death-2 on.
+- PICK (`game-plan/BALANCE-feel.md` l.236): the part's size is 405 px for 0.70 L.
+- PICK (the lead's ruling of 9:32 AM, `put back from the approved figure by code`): a head cut by a sheet's edge is the same fault as a repainted one and is put back the same way; no sheet was asked again for it.
+
+### What a fresh eye would fault: on the keys' sheet and in `RECIPE.md`, whole. In one line: death-1 holds three hands; the cloak is lost on the dark grass until the rim; windup-1 is already on the knee; windup-2 sits on both heels.
+
+### NOT DONE
+- The Herald's keys (take 2 waits for the lead's word; my pick is to cut it next). His keys seen in the painter: the bodies' builder's, once it has the offer.
+- The upper left corner still with the interface on, the lance's point for each facing (both after the larger trial lands); O366, O907.
+
 ## Dec 4, 2026, BODIES 2: THE HERALD'S WALK TAKEN AGAIN WITH THE HORN LOW (take 2), AND BOTH WALKS LAID AS LOOPS BEFORE A CUT (the lead's mail of 9:56 AM MT). Branch `agent/bodies-q4`. No key cut yet, no code of the game, no `part.json`.
 
 Written at 10:07 AM MT. Start of the bodies' work: 9:36 AM MT, Dec 4. Takes: 3 made in all (Crossbowman 1, Herald 2), every one `gpt_image_2_6_flare` named in the call; kept: the Crossbowman's take 1 as his walk (the lead's ruling); the Herald's take 1 as the model for wind-up and strike, his take 2 held. The tripwire of 12 with none kept: Herald 2 of 12.
