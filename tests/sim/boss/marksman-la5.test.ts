@@ -86,8 +86,12 @@ function lineFrom(f: F, impact: Vec, aim: number, length = long(f)) {
   const end = at(impact, aim, length);
   return { x0: impact.x, y0: impact.y, x1: end.x, y1: end.y, length };
 }
-/** Two shapes are one capsule, to the float's hair. */
-function expectCapsule(got: AnyShape, want: AnyShape): void {
+/**
+ * Two shapes are one capsule, to the float's hair. What is read off a hazard is whatever a hazard's shape may
+ * be (Hazard['shape'], the contract's HazardShape once it takes the hole): a shard's mark with a hole in it is
+ * no capsule, and fails here by its kind.
+ */
+function expectCapsule(got: Hazard['shape'], want: AnyShape): void {
   expect(got.kind).toBe('capsule');
   const a = got as Capsule;
   const b = want as Capsule;
@@ -296,7 +300,7 @@ describe('Happens (l.55): after the tell the two shards streak back along their 
   it('through the role, a loop: a shard\'s line is told whole to the tick it flies; from that tick it hurts where it is, the part it flies through on the tick (role.ts, flownPart), to its line\'s end in frostbow.shard_travel_s; the two of a pair are one hit', () => {
     const d = draugr();
     const f = d.f;
-    const seen: { id: number; tick: number; phase: string; shape: AnyShape; group: number | undefined; lane: ReturnType<typeof lineFrom>; pair: number; liveAt: number; endAt: number }[] = [];
+    const seen: { id: number; tick: number; phase: string; shape: Hazard['shape']; group: number | undefined; lane: ReturnType<typeof lineFrom>; pair: number; liveAt: number; endAt: number }[] = [];
     until(f, () => {
       for (const s of mine(f).shards) {
         const h = f.state.hazards.find((x) => x.id === s.hazard);
