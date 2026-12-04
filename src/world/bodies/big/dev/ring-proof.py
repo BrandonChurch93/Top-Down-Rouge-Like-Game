@@ -7,7 +7,7 @@ row at 100 percent and then at 400 percent.
 
 Laid by script from the page's own drawings; nothing is generated. Before it writes, the script PROVES the
 stills stand apart: in each strip the cell with the ring differs from the cell without it, the differing pixels
-lie round the body and not on it alone, and the dying cell differs from both; it stops where they do not.
+reach above the top of the body and its rim, and the dying cell differs from both; it stops where they do not.
 The sheet is written, JPEG at quality 92 (a side by side sheet), into the Captain's proof/.
 """
 import json
@@ -30,7 +30,7 @@ def cells(im, n):
 def differ(a, b):
     """How many pixels differ between two cells, and the box they lie in."""
     d = ImageChops.difference(a.convert('RGB'), b.convert('RGB')).convert('L').point(lambda v: 255 if v else 0)
-    return sum(1 for v in d.getdata() if v), d.getbbox()
+    return d.histogram()[255], d.getbbox()
 
 
 def main():
@@ -43,11 +43,11 @@ def main():
         n, box = differ(plain, ring)
         if n == 0:
             raise SystemExit(f"{s['file']}: the cell with the ring is the cell without it, pixel for pixel")
-        # the ring lies round the body: every differing pixel was ground or the rim's outer side before, so the
-        # box of the differing pixels is wider and taller than the body's own box of the plain cell
+        # the ring lies outside the body and its rim: its pixels reach above the highest pixel of the plain cell
+        # that is not ground (the rim's top; the shadow lies under the feet and is wider than the ring there)
         body = ImageChops.difference(plain, Image.new('RGB', plain.size, ground)).getbbox()
-        if not (box[0] < body[0] and box[1] < body[1] and box[2] > body[2] and box[3] >= body[3]):
-            raise SystemExit(f"{s['file']}: the ring's pixels {box} do not stand round the body's box {body}")
+        if not box[1] < body[1]:
+            raise SystemExit(f"{s['file']}: the ring's pixels {box} do not reach above the body's box {body}")
         n2, _ = differ(ring, dying)
         n3, _ = differ(plain, dying)
         if n2 == 0 or n3 == 0:
