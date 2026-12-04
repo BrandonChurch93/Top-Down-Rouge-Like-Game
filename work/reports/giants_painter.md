@@ -1,5 +1,56 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, THE HOUNDMASTER'S FIRST KEYS, THE GIANT MARSH LEECH'S LOOK AGAIN (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 10:56 AM MT of Dec 4 (1,944 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's mail of 9:56 AM MT (BUILD-55): the Houndmaster of land 1 "as the cards say (the whistle on its cord, the fist at the waist), with the THREE COLLARS HUNG CLEAR OF HIS OUTLINE IN EVERY KEY, all three seen, asked by name"; "the Captain's set (move 6, idle 3, arrival 4, two moves of 4 / 4 / 3, hit 3, death 4); the lash's taut chain and the summoned hounds are not painted on his keys"; "go on to his sheets without my word and mail the look with the first sheet".
+- The lead's mail of 10:30 AM MT: "the Leech's cut rim: YES, one retake of its look before its sheets"; and every branch merges main c4e49921194f085fe13acf34129f40f56903ac34.
+- The sheets' builder's mail of 10:39 AM MT: `npm run marks` named 5 takes of mine with no row of `ASSETS.md`.
+
+### What was made
+
+- `assets-src/body-la1-houndmaster/`: 21 sheets taken of 11 pieces (11 a first take; 8 a second with the collars asked ahead of his front boot; a third and a fourth of the Kennel Call's strike), 11 in use; 42 keys cut by script with their outline pairs, flashes and elite rims; `part.json` (pack la1, form namedElite); `collars-measure.py`, the count of the rings' holes a key shows at the game's size; `proof.py`, two sheets of the keys at the game's size on land 1's painted floor beside EN3-2; `RECIPE.md` with every prompt whole.
+- `tests/world/bodies/big/houndmaster.test.ts`: 6 tests on the part's files and the plan's column Elite.
+- NO CODE draws him yet: no `houndmaster.ts`, no line of `TOPS`, not in `keys.mjs`. The keys ride nothing.
+- `assets-src/body-la3-giant-marsh-leech/`: `original/t2_look.png`, the one retake; `look-proof.py` and its sheet of take 1 and take 2 beside the regular. `src/world/bodies/big/dev/prepare.py` takes a later take of a look with more words (`lookAgain`).
+- `ASSETS.md`: 36 rows at the end of table Pictures (21 sheets of the Houndmaster, the Leech's take 2, and 14 earlier takes of mine that had no row: the 5 the sheets' builder named and 9 more found by the same tool). The rows of the takes no longer in use say so.
+- Merged: main c4e49921194f085fe13acf34129f40f56903ac34 (cad0b51fe8bb1b2d74afc5e8e33b2c579b3c0f89).
+
+### MEASURED
+
+- The Houndmaster: 42 keys of 42 cut from 11 sheets; `part.json` 168 frames. The 39 keys in which he stands each show 3 holes or more of the collars' rings at the game's size (`proof/collars-keys.json`); the death's four show 3, 6, 1 and 2 (he lies on them in the last two).
+- His height at the game's size (64.92 px a L in the wide still): the approved pose 88 px against the plan's 87.6; the keys 75 to 104 px wide and 76 to 126 px high where an arm or the collars are raised (`proof/keys-measures-body.json`, `-moves.json`).
+- The Leech's take 2: 1536x1024 where 1:1 was asked; 0 solid pixels on a canvas edge (take 1: 25).
+- `npx tsc --noEmit -p .`: no line. `npx vitest run tests/world/bodies/big`: 12 files, 209 passed, 15 skipped. `npm run marks`: PASS, 517 pictures read, 517 named by a row, 0 with no row, 0 faults.
+- The whole run of e709760407bf31e28f2975b611e9bcf1a6fee376 (`npm test`, 10:19:55 AM to 10:47:48 AM MT; on the main BEFORE c4e49921; beside it ran picture calls, python scripts, tsc, small vitest runs, `npm run marks` and git): exit 1; 886 files, 885 passed, 1 failed; 13,309 tests passed, 1 failed, 6 expected fail, 66 skipped, 12 todo; 1,664.08 s. The one: `tests/world/sheets/held.test.ts` (my parts are in no pack of this tree; the packs are the sheets' builder's).
+- No whole run of this tree yet: it begins after this commit and its end goes in the mail.
+
+### Takes
+
+- The Houndmaster 23 made (the look 2; the sheets 21: a piece 1 or 2, the Kennel Call's strike 4), 11 sheets in use. The Giant Marsh Leech's look 2. No piece is at the tripwire.
+
+### PICKS
+
+- PICK (`game-plan/ENEMIES-elites.md` l.64 to l.90; the lead's word "the lash's taut chain … not painted on his keys"): the lash's strike keys carry the collars thrown ahead on chains of the approved picture's length; the long taut chain is the game's.
+- PICK (the same card, Kennel Call S3 "pulls chains back to waist", against the lead's "a key in which they are lost is a fault"): the Kennel Call's third and fourth strike keys hold the fist out from the body; at the waist the collars were lost on him in takes 1 to 3.
+- PICK (`game-plan/BALANCE-feel.md` l.239, Drawn length, row Elite): one scale for all keys, set by the height of each sheet's first figure, the approved pose asked again. Stance and ground line by eye.
+
+### For a fresh eye (kinds of `kit/FAULTS.md`)
+
+- one move against the other: `kennel-strike-3` (the jerk, the collars flung level with the fist) is close in silhouette to the lash's cast, `lash-strike-1` and `-2`.
+- the hung whistle reads as a small bell; some first figures carry a whistle and a bell.
+- `lash-recovery-1`: the collars are three small rings low at the toe of his front boot, the smallest of the 39.
+- sharpness: the run's keys are scaled up 1.328 and are softer than the rest; the idle's are scaled 0.777.
+- size from key to key: 76 to 126 px high with an arm or the collars raised; whether the loops read as one body is not judged in motion yet.
+- the Leech: take 2's mouth is turned a little more to the viewer than the regular's.
+
+### NOT DONE
+
+- The Houndmaster's code, his line of `TOPS`, his ride and his film; the ring on the Captain's line; the regular Rammer's wiring; land 3's sheets (after the lead's eye on the looks); land 2's still drawn by the game; lands 4 to 8; row O392.
+
 ## Dec 4, 2026, THE GIANT BATTERING RAMMER'S ONE RAM (branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 10:19 AM MT of Dec 4 (1,907 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
