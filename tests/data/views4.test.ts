@@ -10,6 +10,7 @@ import {
 import type { BossHelperRole, EnemyAttackCard, EnemyAttackMeasure, KitCardCode, ProseValueName, SettingName } from '../../src/data/index';
 
 import viewsProvenance from '../../src/data/provenance/views.json';
+import settingsProvenance from '../../src/data/provenance/settings.json';
 
 const numbersOf = (text: string): number[] => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
 
@@ -314,7 +315,14 @@ describe('what Reduce Motion changes, from the third column of the plan\'s list'
     expect(proseNumber('reduce_motion_screen_shake_pct')).toBeLessThan(settingNumber('screen_shake_pct'));
     expect(proseNumber('reduce_motion_rider_hit_jolt_L')).toBeLessThan(settingNumber('rider_hit_recoil_L'));
     expect(proseNumber('reduce_motion_camera_lead_s')).toBeLessThan(settingNumber('camera_lead_s'));
-    expect(proseNumber('reduce_motion_facing_flip_s')).toBeLessThan(settingNumber('facing_flip_s'));
+    // The flip: the still form is shorter than the plan's own flip. Where a line of pipeline/OVERRIDES.tsv lays
+    // every player's turn as the still form does, the plan's number is the one the line's record keeps, and
+    // the setting is then no longer than it and no shorter than the still form.
+    const flipRecord = (settingsProvenance as unknown as Record<string, { overridden?: { plan_value: string } } | undefined>).facing_flip_s;
+    const planFlip = flipRecord?.overridden ? Number(flipRecord.overridden.plan_value) : settingNumber('facing_flip_s');
+    expect(proseNumber('reduce_motion_facing_flip_s')).toBeLessThan(planFlip);
+    expect(settingNumber('facing_flip_s')).toBeLessThanOrEqual(planFlip);
+    expect(proseNumber('reduce_motion_facing_flip_s')).toBeLessThanOrEqual(settingNumber('facing_flip_s'));
     expect(proseNumber('reduce_motion_boss_camera_crossfade_s')).toBeLessThan(settingNumber('boss_camera_ease_s'));
     expect(proseNumber('reduce_motion_HitFlash_tint_s')).toBe(proseNumber('HitFlash_s'));
     expect(proseNumber('reduce_motion_mark_preview_fade_s')).toBe(settingNumber('mark_preview_close_s'));

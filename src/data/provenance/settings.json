@@ -5582,6 +5582,14 @@
     },
     "file": "game-plan/BALANCE-feel.md",
     "line": 520,
+    "overridden": {
+      "date": "2026-12-03",
+      "new_value": "0",
+      "overridesLine": 6,
+      "plan_value": "0.10",
+      "reason": "Brandon's words of Dec 3, 2026, 10:45 PM MT on the knight as built, through the manager: \"I didn't realize he was going to look like paper when he turned.\" and \"Let's continue with the painted look for our main protagonist.\"; the ruling: \"A turn narrows the rider by nothing. On the tick his facing changes he is laid mirrored, whole, whatever he rides.\" (the form game-plan/GAME-PLAN-settings.md l.102 gives under Reduce Motion, now for every player)",
+      "who_asked": "the Rougelite manager, mail BUILD-38 of Dec 3, 2026, 10:55 PM MT"
+    },
     "ownerBy": "a setting row that is not a mirror",
     "section": [
       "Dusk Knight: Camera, Feel, Bodies and World Numbers",
