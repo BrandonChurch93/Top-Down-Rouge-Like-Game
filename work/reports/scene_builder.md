@@ -45,7 +45,8 @@ that does not differ: 6 pairs of 6 differ). The lane's rectangle on the canvas i
 
    The pixels ahead that do not differ are the Moth's own disc over the lane (seen in the difference picture I
    made of the stand-in pairs: the rectangle whole, a round hole with spikes where he is); in the warning he is
-   not drawn over it. The painted mark's pixels behind the cut all lie within 0.454 L of it: the painter's
+   drawn over it see-through (the painted tell-middle still: a dim disc on the lane, the lane half filled from
+   its start), so the pixels under him differ there. The painted mark's pixels behind the cut all lie within 0.454 L of it: the painter's
    outset (mark_paint_outset_L, 0.47).
 
 SO: ahead of him the lane is drawn whole on the tick the strike goes live and at the middle of the dive. Behind
