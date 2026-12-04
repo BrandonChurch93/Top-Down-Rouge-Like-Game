@@ -3,6 +3,82 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## R88 before any build: how, memory, cost; and the Moth's lane (written Dec 4, 5:56 AM MT by my clock)
+
+NOTHING OF THIS IS ON A BRANCH. The numbers are from a trial of the method in a scratch (/tmp/r88-wt, at
+0eea9c62, never committed, never pushed), measured through the scene's own dev page by a script of the scratch
+(out/work/scene/r88/measure.mjs). No rev is handed in here.
+
+HOW (my pick): the dim is laid by the picture's stencil, with no layer of its own. Before the first listed part
+of a picture the scene writes one bit of the stencil (colour off) wherever a danger mark is painted and within
+shot_clear_radius_L of a drawn missile; each run of listed parts is then laid twice, once where the bit is not
+set at full strength and once where it is set at effect_in_mark_alpha. The order of the picture and the
+blending of each part stay as they are; two marks that lie over each other dim once; the mark is never touched.
+The wash gate's count keeps the low seven bits. Why not the lead's guess (the listed looks into one layer, the
+marks cut out of it, the layer laid): the listed looks stand at two places of the order (the ground looks under
+the bodies, the weapon shapes over them), so it takes a texture of the window for each (2 x 12.05 MB at
+1179x2556) and loses the parts' own blending against what lies between them.
+
+WHERE THE BIT IS SET, three ways, MEASURED against R87's answer (inPaintedMark, asked for every pixel of the
+upright phone's window, 3,013,524 px, 24 marks at the cap; a flat listed part laid over all as the probe):
+ (a) the marks' painter's own WASH parts, laid again into the stencil: 76,011 px that R87 answers inside are
+     not dimmed (14.6% of 519,964), 0 the other way. CAUSE, MEASURED: the wash stops inside the mark's edge
+     band; with the edge's parts added the difference goes (b).
+ (b) ALL of the marks' painter's parts (wash and edge), laid again into the stencil: 527 px R87-only, 16 px
+     stencil-only (0.10% of the marks' area, at the rims). The bit is then the mark as painted, by the painter's
+     own function called again; no shape of it is copied. MY PICK.
+ (c) the scene's own grown shape, a part a mark (in-mark.ts's shapes): NOT BUILT, not measured; fewest parts.
+
+MEMORY, MEASURED (the stores asked of the graphics card, read at the calls): with the dim on, ONE store more: a
+depth-and-stencil buffer of the ground looks' own texture, 512x512 on the bed (1,048,576 B at 4 B a pixel); at
+most the window's, 1179x2556 (12,054,096 B), where ground looks span it. The window's own picture asks nothing
+new (its stencil is there for the wash gate). A first try grew the ground looks' texture to the window (a
+texture and a buffer of 1179x2556 each); cured by leaving the stencil's parts out of the layer's bounds.
+
+COST, MEASURED on the bed (dev page, the cap row of the phone: the crowd at cap_event_phone with 24 hazards;
+1179x2556; packs entered; the weapon shapes of the ride LA1.1 seed 20261202 at tick 5,210, all taken as listed;
+draw and render, median of 3, each run ALONE but where said; THE BED DRAWS IN SOFTWARE (SwiftShader), so the
+milliseconds are a software rasteriser's and only the share and the counts carry):
+ - 4 weapon shapes (the ride's own), (a): 464.7 -> 500.3 ms a picture (+35.6, +7.7%); parts 2,352 -> 2,551.
+ - 4 weapon shapes, (b): 466.5 -> 526.8 ms (+60.3, +12.9%); parts 2,352 -> 3,871.
+ - 72 weapon shapes (the ride's, 18 times; the plan's estimate is 71 weapon bodies, BALANCE-weapons.md
+   l.1205), (a): 564.3 -> 687.8 ms (+123.5, +21.9%); parts 2,505 -> 2,857; pictures 1,754 -> 1,916.
+ - 72 weapon shapes, (b): 570.3 -> 737.9 ms (+167.6, +29.4%); this one run was made while I edited files and
+   searched beside it (no test, no build), so it is the weakest of the four.
+ - thrown away: the first run of (b) at 4 shapes (512.2 -> 605.9 ms), made while I checked out a worktree.
+ - draw calls of one picture (counted at the card's door, the same on any machine): 61 -> 71 at 4 shapes,
+   197 -> 343 at 72, the same for (a) and (b); indices at 4 shapes 68,298 -> 76,704 (a), -> 185,712 (b).
+ - the scene's own draw() without the render: 1.27 -> 1.41 ms (a), 1.29 -> 1.62 ms (b), at 4 shapes.
+ - the picture itself, dim on against off, the ride's 4 shapes: (a) 4,807 px differ, (b) 5,528 px differ, all
+   inside marks as R87 answers, 0 outside; the greatest step 49 of 255. LOOKED AT (out/work/scene/r88/
+   crop-cover.png and probe-crop-all.png): the censer's smoke inside the marks is fainter with the dim on, the
+   marks are as they were, nothing else moved; the probe's dimmed places are the marks' own round shapes, whole
+   to their dark rims.
+NOT MEASURED: a real graphics card (none on this machine); the cross-fade's ghost layer; a part of the kit laid
+under a Pixi mask at the same time (the trial skips the check the wash gate makes); (c).
+THE COST IS NOT SMALL IN SOFTWARE and UNKNOWN on a card. What it is made of: the listed pictures laid twice
+(any way of R88 pays that: +9 pictures at 4 shapes, +162 at 72) and the marks laid twice more into the stencil
+((b): +1,339 parts a target over (a)). My pick stays (b), with (c) as the cheaper way if the lead rules the
+cost too high: (c) costs a second description of the marks' shapes, which (b) does not.
+
+THE WORD: `dimInMark`. The contract has no place for it today: a painter is a bare function (src/contracts/
+world.ts l.421, A's) and the register takes kind, look, form and painter (src/world/index.ts l.41). My pick: an
+optional word on the painter itself (`WorldPainter & { dimInMark?: true }`, one line of A's at l.421), read by
+the scene where it asks lookFor; a stand-in is never listed. Until the line is there the scene reads the word
+through a cast and the build holds no list of weapons of its own.
+
+THE MOTH'S LANE (the lead's question of 5:24 AM, O1066; STATED from the code, not ridden on LA7.7): YES, the
+lane's mark stays drawn in its live look while he flies it, cleared behind him, until the hazard is spent or
+gone. The scene draws what the state's hazard carries: the Swoop's hazard carries a printed footprint
+(Hazard.mark, src/sim/boss/skylord.ts, laneMark: the whole lane's box, kind `stampede`, from the tell's first
+tick; its comment l.415 to l.421: "It stands whole through the strike, while the hazard's shape is the leading
+part that hurts and travels"). src/scenes/level/model.ts, hazard() (l.1776 to l.1800 at 6ea7523e), draws the
+printed lane, and while the hazard is live, no preview, and of a kind of footprint.ts l.38 (`lane`, `stampede`)
+cuts it behind the hurt shape, or behind the owner's body where that is farther on. THE PLAN'S LINE:
+game-plan/ENEMIES-animation.md l.113, "A travelling body keeps its speed ... the lane behind it is cleared";
+and the lead's rulings of Dec 3, 7:21 AM and 8:14 AM MT. A live hazard that carried no `mark` would be drawn
+as its hurt shape alone (the 0.9 L sweep where he is).
+
 ## SCENE 39 (R85), SCENE 40 (R87) and their whole run (written Dec 4, 5:17 AM MT by my clock)
 
 THE TWO REVS, each over the t39 candidate 59d588e7f7697ee6839e883f8090eee17d34c042 (so each sha carries SCENE 33
