@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, first note: rev 41 listed for t37; the four reports read; the lead's five rulings laid (Dec 3, 2026, 10:15 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`. Rev 42 is handed in after the tools agent's gate ends (near 1:05 AM MT by the lead's mail of 10:09 PM MT, STATED), with section 4.5's table from that gate, not before.
+
+- STATED by the lead (10:09 PM MT): OWED 41 95c6d2a9 is listed for t37, the doc alone, no whole run of mine asked; bced987f need not be merged for it.
+- MEASURED at 10:15 PM MT by `git ls-remote`: main is bced987f (the lead's update 22). Against 36e6bd11 it changes four files, `kit/CLOCK.json`, `kit/PROGRESS.md`, `work/lead/ledger-dec3.txt`, `work/lead/to-manager/mail-19.md` (MEASURED by `git diff --name-only`); none is mine. Not merged yet: it is merged before rev 42's hand-in with whatever main is then.
+- The four reports rev 41 left unread are read whole and laid in the store, every quoted piece checked against the report's text by the script: the riders' (as it moved at 9:56 PM MT), the giants' (GIANTS RUN), the screens' second helper's (ROWS 1), the screens' (rev H).
+- The lead's five rulings of 10:09 PM MT are laid. O886 is J's. O336 waits on its unit (Phase 4), the lead names the painter then. O359 waits on Phase 5, the lead names the builder then. O875 is the enemies agent's one line, after the second lords' agent's rev 12 is on main. O879 is split: the Rally closed on the lead's word, the Heavy Cleave's measure open with the elites agent. My pick on O879 was wrong: I read the plan's line as holding for the Rally.
+- A full fetch at 10:13 PM MT: 21 heads beside main and my two moved since 9:56 PM MT; 2 reports beside mine moved (the kit's, the second lords' agent's rev 14), both read whole and laid. The other moved heads carry commits whose owners' reports have no block yet: not laid.
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 579 open rows of 894 ids; 4 new since rev 41 (O891 to O894); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 247, the lead 143, another owner 119, not owed 31, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- A change of the scripts: each patch now reads every branch and main as they stood at the fetch it was written on, so a later fetch cannot turn a true line of an earlier patch false; the landing's pass alone reads the newest main.
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`); the reports that move after 10:13 PM MT; the merge of main; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 41: T36 landed; handed in for t37 (Dec 3, 2026, 10:06 PM MT, read from the clock)
 
 OWED 41 is `95c6d2a99d94f67f93a79b2b453bbe5ec6ccd7ba` on `agent/phase2-map`, pushed 10:05 PM MT and mailed to the lead; the list of t37 closes at 10:26 PM MT (the lead's mail of 9:56 PM MT, STATED).
