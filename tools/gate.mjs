@@ -448,6 +448,18 @@ export function pairFaults(faults, room = PLAY_FAULTS_ROOM) {
 }
 
 /**
+ * The time the play proof took, as its record says it (wallMs, tools/playproof.mjs: the time of the runs that
+ * made the record, added up), in whole seconds. It is said in the line PLAY and fails nothing: the limit of the
+ * play proof is the play proof's own, in the capture's file (the lead's ruling of Dec 3, 2026, 5:58 PM MT: "the
+ * gate says the record's wallMs"). A record that does not say it is said so.
+ * @param {unknown} wallMs
+ */
+const MS_IN_S = 1000;
+export function playTime(wallMs) {
+  return typeof wallMs === 'number' && Number.isFinite(wallMs) && wallMs >= 0 ? `${Math.round(wallMs / MS_IN_S)} s (the record's wallMs)` : 'not said in the record (no wallMs)';
+}
+
+/**
  * PLAY. PASS only if the record is of this commit's built site (its dist sum equals the fresh build's) and
  * holds the expected pairs, each passed, each of its routes with its replay equal, and a still kept.
  * NOT GREEN, with the command to run, when the record is missing or of another build; FAIL when the record is
@@ -536,6 +548,7 @@ export function readPlay(m) {
   const of = `the record ${m.path} is of this build (commit ${m.record.commit ?? 'not said'}${m.head && m.record.commit && !String(m.head).startsWith(String(m.record.commit)) && !String(m.record.commit).startsWith(String(m.head)) ? `, not this commit ${m.head}, with an equal site` : ''}${m.record.dirty ? ', made with uncommitted paths in the working tree' : ''}${m.phase !== undefined && m.record.phase !== undefined && String(m.record.phase) !== String(m.phase) ? `; it is the play proof's record of the gate of phase ${m.record.phase}, read here for phase ${m.phase}: the same pairs by the same play` : ''}): ${sum}`;
   const text = `${of}; ${passed.length} of ${m.expected.length} pairs passed from Main to the results with the headless replay equal and a still kept` +
     `${passed.length ? `: ${passed.join('; ')}` : ''}` +
+    `; the play proof's own time: ${playTime(m.record.wallMs)}` +
     `; the stills: ${stills.length ? `${stills.length} under ${commonFolder(stills)}${m.elsewhere ? ' of the machine that played it (the record was handed to this gate by --play-record: the stills are kept where it was played and not looked for here)' : ''}` : 'none'}` +
     `; the page's answers of an open reward that the rider never gave (answers.never): ` +
     `${never.measured === 0 ? 'not measured (no route of the record holds the count)' : never.total === 0 ? `0 on ${never.measured} route${never.measured === 1 ? '' : 's'}` : `${never.total} on ${never.measured} route${never.measured === 1 ? '' : 's'}: ${list(never.above, 9)}`}` +

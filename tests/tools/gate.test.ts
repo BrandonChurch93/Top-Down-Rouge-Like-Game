@@ -438,6 +438,23 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     expect(gate.pairFaults([first], gate.PLAY_FAULTS_ROOM)).toBe(`"${first}"`);
   });
 
+  it('says the play proof\'s own time as the record has it, in whole seconds, and fails nothing by it', () => {
+    // A made-up time: so many whole seconds, written in the record's unit, and a part of a second over.
+    const seconds = expected.length * expected.length;
+    const ms = Number(`${seconds}000`);
+    const timed = good();
+    timed.record!.wallMs = ms + 1;
+    const read = gate.readPlay(timed);
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`the play proof's own time: ${seconds} s (the record's wallMs)`);
+    expect(gate.playTime(ms)).toBe(`${seconds} s (the record's wallMs)`);
+    // A record of the tool before the field: said, not failed, and no time made up.
+    const untimed = gate.readPlay(good());
+    expect(untimed.state).toBe('PASS');
+    expect(untimed.text).toContain('the play proof\'s own time: not said in the record (no wallMs)');
+    for (const bad of [undefined, null, 'long', -1, Number.NaN]) expect(gate.playTime(bad)).toBe(gate.playTime(undefined));
+  });
+
   it('a pair with a second route passes when both are equal and one kept a still; a pair not asked is only named', () => {
     const m = good();
     m.record!.pairs[0].routes.push({ route: 'second', seed: 2, end: 'ended-well', steps: 5, hash: H2, checkpoints: 2, equal: true, stills: [] });
