@@ -4,7 +4,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
-## KIT 21: the two mouse icons of the lesson carried from the record; the XP well's short last row cut; a take keeps the icon's picked original (4:44 to 5:27 AM MT, Dec 4, 2026; written 5:30 AM MT)
+## KIT 21: the two mouse icons of the lesson carried from the record; the XP well's short last row cut; a take keeps the icon's picked original (4:44 to 5:27 AM MT, Dec 4, 2026; written 5:28 AM MT)
 
 The lead, 3:48 and 4:46 AM MT: rows O1019 and O1020, YES, red first, in KIT 21. No take, NOTHING GENERATED.
 
