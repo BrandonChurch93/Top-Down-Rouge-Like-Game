@@ -10,6 +10,9 @@ import { describe, expect, it } from 'vitest';
 import { ENDINGS, LICENCE_NAME, READER, licenceBeside, owed, readLedger, shipped, type LedgerRead, type Shipped } from '../../src/app/doorways/rights.mjs';
 
 const none: LedgerRead = { pictures: [], sounds: [] };
+// The test's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or pictures names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
 
 describe('the rights of what ships (game-plan/STORES.md section 4)', () => {
   // Green on real sheets since main d8ad8b5; of sounds and fonts none ships yet.
@@ -17,7 +20,7 @@ describe('the rights of what ships (game-plan/STORES.md section 4)', () => {
     const files = shipped();
     const faults = owed(files, await readLedger(files));
     expect(faults, `${files.length} files ship`).toEqual([]);
-  });
+  }, READ_MS);
 
   it('finds what ships under a root by its ending, and nothing else', () => {
     const root = mkdtempSync(join(tmpdir(), 'rights-'));
@@ -50,7 +53,7 @@ describe('the rights of what ships (game-plan/STORES.md section 4)', () => {
     expect(owed([sheet], part)).toEqual([`${sheet.file}: its original b.png has no row in ASSETS.md`]);
     const whole = { pictures: [{ file: sheet.file, originals: [{ path: 'a.png', row: 60 }] }], sounds: [] };
     expect(owed([sheet], whole)).toEqual([]);
-  });
+  }, READ_MS);
 
   it('owes a row for a sound and a licence file beside a font', () => {
     const sound: Shipped = { kind: 'sound', file: 'public/hit.ogg' };
@@ -60,12 +63,12 @@ describe('the rights of what ships (game-plan/STORES.md section 4)', () => {
     expect(owed([sound], { pictures: [], sounds: [{ file: sound.file, row: 53 }] })).toEqual([]);
     expect(owed([font], none, () => false)).toEqual([`${font.file}: a font that ships with no licence file beside it`]);
     expect(owed([font], none, () => true)).toEqual([]);
-  });
+  }, READ_MS);
 
   it('does not pass a picture or a sound it could not ask the ledger about', () => {
     const faults = owed([{ kind: 'picture', file: 'public/sheet.png' }, { kind: 'sound', file: 'public/hit.ogg' }], null, () => true);
     expect(faults.length).toBe(1);
     expect(faults[0]).toContain(READER);
     expect(owed([], null)).toEqual([]);
-  });
+  }, READ_MS);
 });

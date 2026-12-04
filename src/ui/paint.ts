@@ -25,7 +25,7 @@
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
+import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -61,7 +61,23 @@ export interface Kit {
    * gone. Gives the call that ends the watching.
    */
   watch?(redraw: () => void): () => void;
+  /**
+   * A picture that is no part of the register (an item's own file, src/ui/item-art.ts) is wanted by a screen:
+   * it is loaded once, and `texture` gives it and the count moves when it has come. A file that failed is named
+   * in `faults`; it is not fetched again at every drawing of a screen that asks for it (the HUD is drawn many
+   * times a second), but when the holding turns (`hold`: a ride begun or left), as a part's picture that failed
+   * is. Absent on a kit that loads nothing of its own.
+   * PICK (pipeline/art/PACK.md, The single pictures: "picture memory if all 54 are held at once ... this is the
+   * worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is
+   * measured"): a picture asked for is kept from then on, through a ride and after it, as the ledger counts it.
+   */
+  ask?(address: string): void;
+  /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
+  asked?(): Promise<void>;
 }
+
+/** A colour's channel at its whole (the white a tint leaves a picture as it is). */
+const WHITE_LEVEL = 0xff;
 
 /** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
 export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
@@ -165,19 +181,26 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     last = last.catch(() => undefined).then(async () => {
       if (io === null) return;
       const held = new Set(heldIn(register, word));
-      const gone = [...textures.keys()].filter((address) => !held.has(address));
+      const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
       if (gone.length > 0) {
         for (const address of gone) textures.delete(address);
         stamp += 1;
         for (const redraw of [...watchers]) redraw();
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       }
-      await Promise.all([...held].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+      await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
     });
     return last;
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch };
+  // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
+  const wanted = new Map<string, Promise<void>>();
+  const ask = (address: string): void => {
+    if (io === null || wanted.has(address)) return;
+    wanted.set(address, load(io, address));
+  };
+  const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch, ask, asked };
 }
 
 /**
@@ -214,12 +237,27 @@ const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.
  * 2026 on the record's proof of hud wave, upright phone: the page's words stood about a tenth of their size
  * lower than the proof's; by this box they stand where the page's own CSS lays them. With no face to measure
  * (`face` null: no canvas) the lines are the canvas's own box, as before.
+ *
+ * The page is laid in POINTS and shown larger (compose.py l.1583: the viewport in points, `device_scale_factor`
+ * the pixels of a point), and the browser lays a line in whole points: the face's rise and fall are whole at the
+ * word's size in points, and of what the line is taller than the two, half goes over the rise, FLOORED to a whole
+ * point. So where the face is told in points (`unit`) the baseline lies `(floor(half) + rise) * unit` under the
+ * line's top. MEASURED Dec 3, 2026 in the build's own browser with the kit's face: a 14 pt word in a 21 pt room at
+ * 3 px a point stands on rows 256 to 284, the same word at 42 px in a 63 px room on 258 to 286; the record's
+ * proof of hud wave, upright phone, has `624` on 256 to 284 and the page had it on 259 to 287.
  */
-export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number }
-export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: { rise: number; fall: number } | null): LineBox {
+export interface LineBox { top: number; height: number; /** What the canvas is wider than its letters, at their right: a shadow's reach. None where not given. */ spare?: number; /** The first line's baseline under the line's top, where the face was told in points: the browser puts a baseline on a whole point. */ base?: number; /** The pixels of a point, told with `base`. */ unit?: number }
+/** A face's rise and fall. With `unit` (the pixels of a point) the two are the face's at the word's size in points, whole as the browser rounds them. */
+export interface FaceLine { rise: number; fall: number; unit?: number }
+/** The browser's layout counts in this many parts of a point; a half that is a whole point but for the arithmetic's last digit stays whole. */
+const LAYOUT_PARTS = 64;
+export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: FaceLine | null): LineBox {
   const more = line * (Math.max(1, lines) - 1);
   if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
-  return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - (line + face.rise - face.fall) / 2, height: line + more };
+  const under = face.unit === undefined
+    ? (line + face.rise - face.fall) / 2
+    : (Math.floor(Math.round(((line / face.unit - (face.rise + face.fall)) / 2) * LAYOUT_PARTS) / LAYOUT_PARTS) + face.rise) * face.unit;
+  return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - under, height: line + more, ...(face.unit !== undefined ? { base: under, unit: face.unit } : {}) };
 }
 
 /** Where a word's canvas is put so its lines stand in the room as told: left, middle or right; top, middle or foot. `width` is the canvas's, drawn; `fit` the scale it is drawn at. */
@@ -227,7 +265,12 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
   const h = box.height * fit;
   const top = valign === 'top' ? rect.y : valign === 'bottom' ? rect.y + rect.height - h : rect.y + (rect.height - h) / 2;
   const x = align === 'left' ? rect.x : align === 'right' ? rect.x + rect.width - width : rect.x + (rect.width - width) / 2;
-  return { x: Math.round(x), y: Math.round(top - box.top * fit) };
+  // The browser puts a line's baseline on a whole POINT of its layout, then the letters on it: the same here, the baseline first, then the canvas.
+  // MEASURED Dec 3, 2026 in the build's browser, twelve words of 12 to 34 pt at 1, 2 and 3 px a point: each baseline on the row this gives.
+  const unit = box.unit ?? 1;
+  // The canvas draws its own letters on a whole row, a half going down (MEASURED the same day: filled at 60.5 the last row of ink is 60, at 60.375 it is 59).
+  const y = box.base === undefined ? Math.round(top - box.top * fit) : Math.round(Math.round((top + box.base * fit) / unit) * unit - Math.round(box.top + box.base) * fit);
+  return { x: Math.round(x), y };
 }
 
 /** How a word's lines are made and its letters spaced. */
@@ -410,6 +453,111 @@ export class Faded extends Container {
   }
 }
 
+/** The dots a side of a fading ground's picture: the painter's own fineness, not a number of the game. */
+export const GLOW_SIDE = 256;
+const BYTE_TOP = 0xff;
+const CHANNELS = 4;
+
+/**
+ * The picture of a ground that fades round a middle (compose.ts `Radial`), over the item's rect: a square of
+ * dots, each the gradient's colour at the dot's middle, as a page draws it (the colours are mixed with their
+ * strength laid in, so a clear stop pulls no colour of its own into the fade). The bytes carry the strength laid
+ * in; made of bytes, so it asks no canvas.
+ */
+export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): Uint8Array {
+  const bytes = new Uint8Array(side * side * CHANNELS);
+  const laid = glow.stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
+  const first = laid[0]!;
+  const last = laid[laid.length - 1]!;
+  for (let row = 0; row < side; row += 1) {
+    const y = (rect.y + ((row + 1 / 2) / side) * rect.height - glow.centre.y) / glow.radii.y;
+    for (let col = 0; col < side; col += 1) {
+      const x = (rect.x + ((col + 1 / 2) / side) * rect.width - glow.centre.x) / glow.radii.x;
+      const t = Math.hypot(x, y);
+      let from = first;
+      let to = first;
+      if (t >= last.at) { from = last; to = last; }
+      else if (t > first.at) for (let i = 1; i < laid.length; i += 1) if (t <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
+      const share = to.at > from.at ? (t - from.at) / (to.at - from.at) : 0;
+      const mix = (a: number, b: number): number => a + (b - a) * share;
+      const at = (row * side + col) * CHANNELS;
+      bytes[at] = Math.round(mix(from.r, to.r));
+      bytes[at + 1] = Math.round(mix(from.g, to.g));
+      bytes[at + 2] = Math.round(mix(from.b, to.b));
+      bytes[at + 3] = Math.round(mix(from.a, to.a) * BYTE_TOP);
+    }
+  }
+  return bytes;
+}
+
+type Laid4 = { at: number; a: number; r: number; g: number; b: number };
+const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
+
+/**
+ * The picture of a ground of fading layers (compose.ts `Wash`), over the item's rect: a square of dots as
+ * glowBytes makes, each the layers' colours at the dot's middle laid one over the other from the ground up, the
+ * file's first on top, as a page draws a fill of several. The bytes carry the strength laid in.
+ */
+export function washBytes(rect: Rect, wash: Wash, side: number = GLOW_SIDE): Uint8Array {
+  const bytes = new Uint8Array(side * side * CHANNELS);
+  // From the lowest layer up.
+  const layers = [...wash.layers].reverse().map((layer) => {
+    const laid = laidStops(layer.stops);
+    if ('radii' in layer) return { laid, t: (x: number, y: number): number => Math.hypot((x - layer.centre.x) / layer.radii.x, (y - layer.centre.y) / layer.radii.y) };
+    const dx = layer.to.x - layer.from.x;
+    const dy = layer.to.y - layer.from.y;
+    const long = dx * dx + dy * dy;
+    return { laid, t: (x: number, y: number): number => (long > 0 ? ((x - layer.from.x) * dx + (y - layer.from.y) * dy) / long : 0) };
+  });
+  const ground = wash.ground === null ? null : laidStops([{ at: 0, paint: wash.ground }])[0]!;
+  for (let row = 0; row < side; row += 1) {
+    const y = rect.y + ((row + 1 / 2) / side) * rect.height;
+    for (let col = 0; col < side; col += 1) {
+      const x = rect.x + ((col + 1 / 2) / side) * rect.width;
+      let r = ground?.r ?? 0;
+      let g = ground?.g ?? 0;
+      let b = ground?.b ?? 0;
+      let a = ground?.a ?? 0;
+      for (const { laid, t } of layers) {
+        const at = t(x, y);
+        const first = laid[0]!;
+        const last = laid[laid.length - 1]!;
+        let from = first;
+        let to = first;
+        if (at >= last.at) { from = last; to = last; }
+        else if (at > first.at) for (let i = 1; i < laid.length; i += 1) if (at <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
+        const share = to.at > from.at ? (at - from.at) / (to.at - from.at) : 0;
+        const over = from.a + (to.a - from.a) * share;
+        r = from.r + (to.r - from.r) * share + r * (1 - over);
+        g = from.g + (to.g - from.g) * share + g * (1 - over);
+        b = from.b + (to.b - from.b) * share + b * (1 - over);
+        a = over + a * (1 - over);
+      }
+      const dot = (row * side + col) * CHANNELS;
+      bytes[dot] = Math.round(r);
+      bytes[dot + 1] = Math.round(g);
+      bytes[dot + 2] = Math.round(b);
+      bytes[dot + 3] = Math.round(a * BYTE_TOP);
+    }
+  }
+  return bytes;
+}
+
+/**
+ * A fading ground as it lies in its own box, the box's corner at nothing and its far corner at one: two boxes
+ * with the same picture have the same words, wherever they stand and however a list has slid them.
+ */
+function inBox(rect: Rect, ground: Radial | Wash): string {
+  const DIGITS = 6;
+  const near = (n: number): number => Number(n.toFixed(DIGITS));
+  const px = (p: { x: number; y: number }) => [near((p.x - rect.x) / rect.width), near((p.y - rect.y) / rect.height)];
+  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops] : ['s', px(layer.from), px(layer.to), layer.stops]);
+  return JSON.stringify('layers' in ground ? [ground.layers.map(one), ground.ground] : one(ground));
+}
+
+/** The name a fading ground's picture goes by among what a painter has laid. */
+export const GLOW = 'glow';
+
 /** What a painter has laid, in its order, with the things a fading row's holder keeps in the holder's place. */
 export function laidOf(root: Container): Container[] {
   return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
@@ -422,6 +570,9 @@ export class ScreenPainter {
   /** The crops of the floors' pictures, by picture and crop; one not used by the screen shown is let go. */
   private crops = new Map<string, Texture>();
   private used = new Set<string>();
+  /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
+  private glows = new Map<string, Texture>();
+  private glowsUsed = new Set<string>();
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
 
@@ -462,6 +613,7 @@ export class ScreenPainter {
     };
     for (const child of this.root.removeChildren()) free(child);
     this.used.clear();
+    this.glowsUsed.clear();
     if (composed === null) { this.drain(); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
@@ -503,6 +655,12 @@ export class ScreenPainter {
       turn(item.fade);
       (row as Faded | null)?.keep(item);
       if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
+      // An item's own picture, where the kit has it: it stands for the item's plain plate.
+      const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
+      if (art !== null) { add(item, [art]); continue; }
+      // A ground that fades round a middle: its own picture, made of bytes.
+      if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
+      if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
@@ -518,6 +676,26 @@ export class ScreenPainter {
       shape(g, item);
     }
     turn(undefined);
+  }
+
+  /**
+   * An item's own picture (compose.ts `Art`): whole in the item's rect with its shape kept, in the middle
+   * (research/round7/compose/SCHEMA.md l.95, `contain`), at the item's strength, the layout's share of black
+   * laid over it as a tint, which leaves the clear of the picture clear (l.97). Null while the kit does not have
+   * the file: the kit is asked for it and the item's plate is drawn.
+   */
+  private art(item: Item, art: Art): Container | null {
+    const texture = this.kit.texture(art.address);
+    if (texture === undefined) { this.kit.ask?.(art.address); return null; }
+    const drawn = new Sprite(texture);
+    const scale = Math.min(item.rect.width / texture.width, item.rect.height / texture.height);
+    drawn.label = art.address;
+    drawn.setSize(texture.width * scale, texture.height * scale);
+    drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
+    drawn.alpha = item.alpha;
+    const level = Math.round((1 - art.darken) * WHITE_LEVEL);
+    drawn.tint = (level << 16) | (level << 8) | level;
+    return drawn;
   }
 
   /**
@@ -714,7 +892,30 @@ export class ScreenPainter {
     });
   }
 
+  /** A fading ground laid over its rect at the item's strength: one picture, stretched, smoothed by the page. */
+  private glow(rect: Rect, glow: Radial | Wash, alpha: number): Sprite {
+    const key = inBox(rect, glow);
+    let picture = this.glows.get(key);
+    if (picture === undefined) {
+      picture = new Texture({ source: new BufferImageSource({ resource: 'layers' in glow ? washBytes(rect, glow) : glowBytes(rect, glow), width: GLOW_SIDE, height: GLOW_SIDE, alphaMode: 'premultiplied-alpha', scaleMode: 'linear', addressMode: 'clamp-to-edge' }) });
+      this.glows.set(key, picture);
+    }
+    this.glowsUsed.add(key);
+    const drawn = new Sprite(picture);
+    drawn.label = GLOW;
+    drawn.position.set(rect.x, rect.y);
+    drawn.width = rect.width;
+    drawn.height = rect.height;
+    drawn.alpha = alpha;
+    return drawn;
+  }
+
   private drain(): void {
+    for (const [key, picture] of this.glows) {
+      if (this.glowsUsed.has(key)) continue;
+      picture.destroy(true);
+      this.glows.delete(key);
+    }
     for (const list of this.pool.values()) for (const t of list) t.destroy();
     this.pool.clear();
     for (const [key, crop] of this.crops) {
@@ -821,7 +1022,7 @@ export class ScreenPainter {
     const dress: Dress | null = treatmentDress(name);
     // A word of a treatment in one colour wears that row's shadow, its lengths the layout's (compose.py l.1513, `text-shadow`).
     const cast = dress === null && item.unit !== undefined ? softOf(treatmentShadow(name), item.unit) : null;
-    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing]);
+    const label = JSON.stringify([drawn, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face, cast, spacing, item.unit ?? 0]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       const style = new TextStyle({
@@ -830,7 +1031,10 @@ export class ScreenPainter {
       });
       // Measured before the shadow is told: the canvas counts a shadow's reach to the word's width and height.
       const laid = CanvasTextMetrics.measureText(drawn, style);
-      const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString)), ...(cast !== null ? { spare: cast.distance } : {}) };
+      // The face is asked at the word's size in points where the item tells the pixels of a point: the page's lines are laid in points.
+      const inPoints = item.unit !== undefined && item.unit > 0 ? faceOf(new TextStyle({ fontFamily: face, fontSize: Math.max(1, item.sizePx) / item.unit, fontWeight: String(item.weight) as '700' })._fontString) : null;
+      const faceLine: FaceLine | null = inPoints !== null ? { ...inPoints, unit: item.unit! } : faceOf(style._fontString);
+      const box: LineBox = { ...lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceLine), ...(cast !== null ? { spare: cast.distance } : {}) };
       if (cast !== null) { style.dropShadow = cast; style.padding = Math.ceil(cast.blur + cast.distance); }
       // The ramp runs down the word's lines as the page lays them.
       if (dress !== null && name !== undefined) style.fill = rampFill(name, dress, box, laid.lines.length);
@@ -854,6 +1058,7 @@ export class ScreenPainter {
     this.unwatch?.();
     this.shown = null;
     this.used.clear();
+    this.glowsUsed.clear();
     this.drain();
     this.root.destroy({ children: true });
   }

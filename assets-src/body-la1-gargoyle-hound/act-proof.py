@@ -33,6 +33,7 @@ FRAME, LIFT = 4.0, 0.3
 ZOOM = 3
 DARK = (20, 20, 20)
 # this body's own: its name, its approved key, the cut of it, and which side the plan's length is
+UPRIGHT = False
 NAME, KEY, REF, LONG = P.NAME, P.KEY, P.en1_2, lambda im: im.width
 
 
@@ -61,13 +62,18 @@ def main():
         raise SystemExit(f'ACT.json holds no still of {PART}: run still.mjs --act with --part {PART}')
     ref = REF(sys.argv[1])
     length, _ = P.plan_sizes()
-    rows = []
+    rows, got = [], {}
     for window in ('wide', 'ipad', 'phoneUpright', 'phoneSideways'):
         own = [s for s in stills if s['window'] == window]
         if not own:
             continue
-        k = length * own[0]['pxPerL'] / LONG(ref)
-        rows.append(row_of([ref.resize((max(1, round(ref.width * k)), max(1, round(ref.height * k))), Image.LANCZOS), *[cut(s, length, 1) for s in own]]))
+        tiles = [cut(s, length, 1) for s in own]
+        # the proof that the attack's stills are not one still again (body-common/differ.py): each differs from the one before
+        for i in range(1, len(tiles)):
+            lp.must_differ(tiles[i - 1], tiles[i], f'{NAME}, {window}: still {i} and still {i + 1} of the attack')
+        fig, px = lp.S.at_length(ref, length * own[0]['pxPerL'], UPRIGHT, DARK, f'{NAME}, {window}, {KEY}')
+        got[window] = (px, length * own[0]['pxPerL'])
+        rows.append(row_of([fig, *tiles]))
     big = [cut(s, length, ZOOM) for s in stills if s['window'] == 'wide' and s['painter'] == 'on']
     if big:
         rows.append(row_of(big))
@@ -77,7 +83,13 @@ def main():
         sheet.paste(r, (0, y))
         y += r.height
     first = stills[0]
-    lp.save(sheet, f"{NAME} plays its {first['card'].split(',')[0]} in the level as the rules say it, beside {KEY} at the game size, 100 percent and wide at 300, seed {act['seed']} from tick {first['since']}")
+    lp.save(sheet, f"{NAME} plays its {first['card'].split(',')[0]} in the level as the rules say it, beside {KEY} at the game size, 100 percent and wide at 300, seed {act['seed']} from tick {first['since']}", legend=[
+        lp.S.act_rows(stills, f"; under them the wide window's stills, painter on, again at {ZOOM}00 percent, nearest pixel"),
+        f"FIRST FIGURE OF EACH ROW AT 100 PERCENT, NOT BUILT: {KEY} of the approved picture EN1, cut to its paint and scaled so that its painted width, from its outermost painted pixel to its outermost, is the plan's drawn length {length} L in that window. MEASURED on the figure as it lies here: "
+        + ', '.join(f'{lp.S.WINDOWS[w]} {a} px for {b:.1f} px' for w, (a, b) in got.items()) + ". The built body's edges and shadow lie outside its own length.",
+        f"COLUMNS after the first figure, left to right: {lp.S.act_columns(stills)}. MEASURED before this sheet was written: in every row each still differs from the one before it (body-common/differ.py).",
+        lp.S.LEVEL,
+    ])
 
 
 if __name__ == '__main__':

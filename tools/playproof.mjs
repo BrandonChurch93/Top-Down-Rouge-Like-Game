@@ -37,6 +37,18 @@
 //                         health never falls under 1); such a ride says so in its file and its line, and its record is
 //                         out/work/playproof/lands-kept-alive.json, never the gate's.
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
+//   --frames [N]          only the real-frames leg (REAL_FRAMES, below), of its two pairs or of those of --pairs (N times each): the
+//                         page by its plain address, moved by its own frames; Ride pressed by the device; nothing
+//                         sent for the span. Red by a Pause the ride laid on itself in its first second or with no
+//                         frame over the plan's stall length before it. Under --gate the leg rides after its pair's
+//                         rides and stands in the pair's record as `frames`; it is in the pair's pass on a tree
+//                         that holds the screens' cure, and a named step ("red, the known pause") on one that does not.
+//                         Writes out/work/playproof/frames.json and out/work/playproof/frames/<pair>.png, -frames.json.
+//                         While the browser draws by software (no --gpu) what a frame's length makes (a Pause after a
+//                         frame over the stall length, a Pause not left) is counted and named, not red (REAL_FRAMES).
+//                         The line and the record then say that the first-second rule was NOT JUDGED: whether the
+//                         start's Pause is gone on a real machine is UNKNOWN by this leg (the lead's ruling, Dec 3, 9:56 PM MT).
+//       --throttle RATE   with --frames alone: the legs under the browser's own CPU throttle (the page's thread RATE times slower)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
 //                         first chest is collected), given as the contract's input 'options' through queueInputs
@@ -446,6 +458,145 @@ export function gateVerdict({ names, pairs, moved, wallMs, stoppedAt = null, lim
   return { pass, word: pastTime.length ? 'NOT GREEN' : pass ? 'PASS' : 'FAIL', missing, notPassed, pastTime, again };
 }
 
+/**
+ * THE REAL-FRAMES LEG (the lead's rulings of Dec 3, 2026, 6:25 PM and 6:32 PM MT). Every ride of this proof is
+ * stepped by the capture's clock (SEAM.url, advance), so a thing the page does only by its own frames is never
+ * met by it: the Pause the ride laid on itself with no press (the stall rule of game-plan/BALANCE-feel.md l.412
+ * taking the land's first pictures for a stall; the prober's probe, agent/packs b92f4a88). The leg is short and
+ * never a whole ride: the page by its plain address, as a person opens it, driven by its own frames; Ride
+ * pressed by the pair's device; then NOTHING is sent for the span, but a Resume where the plan's rule paused it.
+ *   RED     a Pause laid in the ride's first second (the fault the screens' rev E mends);
+ *   RED     a Pause laid with no frame over the stall length before it (a pause without cause), and a
+ *           `focusLost` or a `pause` among the rules' inputs that no Pause seen stands for;
+ *   counted a Pause laid in mid-ride right after a measured frame over the stall length: the plan's rule
+ *           working; the leg presses Resume by the device, as a player would, and rides on.
+ * `pairs`: the lead's two. `cure`: the file the screens' cure brought (rev E, agent/screens 45b4e7a3); a tree
+ * without it rides the leg as a named step that does not fail the gate ("red, the known pause"), a tree with it
+ * holds the leg in its pair's pass. The other numbers are times of this tool on a machine, none of the game's.
+ * `againS`: a Pause that still stands so long after a Resume is pressed on again (a stall in the very step of
+ * the Resume lays the Pause anew: the rule working twice, not a dead control).
+ * PICK (the ruling of 6:25 PM says "the first main that holds the cure" and not how the tool knows it): a tree
+ * holds the cure when the file `cure` stands in it; the easiest to undo, one word here.
+ * PICK (the ruling of 6:25 PM names "the named span" and leaves its length to this file): 20 s from the first
+ * picture of the land. Why: the span must hold the level's first view, where the known pause is laid (the
+ * prober measured it 1.35 to 6.12 s after the HUD was first laid, on this software card), and the ride's first
+ * second beyond it; 20 s is forty of the plan's stall lengths and thrice the latest pause he saw.
+ * PICK (the ruling of 6:32 PM says "the ride's first second" and not on which clock): the ride's own clock, the
+ * steps of one second (the data's stepHz); the known pause stands at step 7 or 8 whatever the card's speed.
+ * THE SOFTWARE CARD (the ruling of 6:32 PM: "If the software card makes the leg useless by that (more pauses than
+ * play), say so with the counts and I rule again"; said with the counts Dec 3, 9:35 PM MT; the lead's ruling of
+ * 9:56 PM MT: yes, with three bounds): while the browser draws by software (no --gpu) the leg is red only by what
+ * no frame's length makes: no ride begun, no step taken, a drive that is not the page's own clock, a page fault,
+ * an outside address, a Pause with no frame over the stall length before it, a `focusLost` or `pause` no Pause
+ * seen stands for. A Pause after a measured frame over the stall length, in the first second or later, and a
+ * Pause not left are counted and named in the record. Why: MEASURED on this card, the leg read the same on main
+ * and on the cure in every condition (alone, under load, under the browser's CPU throttle): its ordinary frames
+ * stand within a factor of two of the stall length. The bounds: (a) the leg's record (`firstSecond`) and its line
+ * say in words that the first-second rule was NOT JUDGED on a software card, never a bare green a reader could
+ * take for "the pause at the start is gone"; (b) what holds the cure is tests/app/frame-clock.test.ts, and
+ * whether the start's Pause is gone on a real machine is UNKNOWN by this leg until a real card rides it; (c) "red
+ * first by the known pause" was an order this machine can not give, and is taken back. On a real card (--gpu)
+ * the rulings of 6:25 and 6:32 PM stand whole. To undo: `software` false where the legs are ridden.
+ */
+export const REAL_FRAMES = { pairs: ['wide-keyboard', 'phoneUpright-touch'], cure: 'src/app/frame-clock.ts', spanS: 20, lookMs: 100, patienceS: 120, againS: 2, before: 2 };
+
+/**
+ * The script the leg's page runs before its own: it keeps every picture frame of the page as
+ * [time ms, gap to the frame before ms, the screen's id, the ride's steps (-1 with no run)]. It reads; it sends nothing.
+ */
+export function framesScript() {
+  return `(() => {
+    const seen = { frames: [] };
+    window.__proofFrames = seen;
+    let last = null;
+    const frame = (t) => {
+      requestAnimationFrame(frame);
+      let id = ''; let step = -1;
+      try {
+        const s = window.showcase;
+        if (s && typeof s.screen === 'function') { id = s.screen().id; const c = s.clock(); step = c === null ? -1 : c.step; }
+      } catch { id = ''; }
+      seen.frames.push([t, last === null ? 0 : t - last, id, step]);
+      last = t;
+    };
+    requestAnimationFrame(frame);
+  })();`;
+}
+
+/**
+ * The Pauses of a ride's frames, each with its cause. `frames` are the recorder's, from the first picture of
+ * the land on. A Pause is laid at the first frame that shows the Pause screen after one that did not; the frame
+ * that made it is one of the `before` frames ahead of that one (the recorder reads a frame before the page
+ * steps in it, so the stalled frame is the one before the first that shows Pause).
+ * @param {[number, number, string, number][]} frames
+ * @param {{ pauseId: string, stallMs: number, hz: number, before?: number, software?: boolean }} rules
+ * @returns {{ atMs: number, step: number, frameMs: number, early: boolean, cause: 'first' | 'stall' | 'none' }[]}
+ */
+export function framePauses(frames, { pauseId, stallMs, hz, before = REAL_FRAMES.before, software = false }) {
+  const pauses = [];
+  for (let i = 1; i < frames.length; i++) {
+    if (frames[i][2] !== pauseId || frames[i - 1][2] === pauseId) continue;
+    const frameMs = Math.max(...frames.slice(Math.max(0, i - before), i).map((f) => f[1]));
+    const step = frames[i][3];
+    const early = step < hz;
+    // On a software card (REAL_FRAMES, the software card) a frame over the stall length is the card's, in the first second too.
+    const cause = early && !(software && frameMs > stallMs) ? 'first' : frameMs > stallMs ? 'stall' : 'none';
+    pauses.push({ atMs: frames[i][0] - frames[0][0], step, frameMs, early, cause });
+  }
+  return pauses;
+}
+
+/** What a leg's record says of the first-second rule (REAL_FRAMES, the software card, bound a). */
+export const FIRST_SECOND = { judged: 'judged', notJudged: 'NOT JUDGED: a software card (no --gpu); whether the start\'s Pause is gone on a real machine is UNKNOWN by this leg' };
+/** The word of a leg, or of the legs together, that is not red: never a bare green where the first second was not judged. */
+export const framesGreen = (software) => (software ? 'GREEN BUT THE FIRST SECOND NOT JUDGED (a software card)' : 'GREEN');
+
+/**
+ * The leg's word. Red by a Pause of the ride's first second, by a Pause without cause, by an input of the rules
+ * the proof did not send and no Pause seen stands for, by a Resume that did not leave Pause, and by a span that
+ * did not hold the ride's first second (a leg that saw nothing says nothing). `known`: red by the first-second
+ * Pause alone, the fault of main before the screens' cure.
+ * On a software card (`software`, REAL_FRAMES, the software card) what a frame's length makes is counted and named, never red.
+ * @param {{ pauses: { atMs: number, step: number, frameMs: number, cause: string }[], inputs: { type: string }[], steps: number, hz: number, stallMs: number, stuck?: boolean, others?: string[], software?: boolean }} read
+ */
+export function framesVerdict({ pauses, inputs, steps, hz, stallMs, stuck = false, others = [], software = false }) {
+  const s = (ms) => (ms / 1000).toFixed(2);
+  const first = pauses.filter((p) => p.cause === 'first').map((p) => `Pause laid with no press in the ride's first second (${s(p.atMs)} s after the land's first picture, step ${p.step} of the second's ${hz}; the longest frame before it ${Math.round(p.frameMs)} ms)`);
+  const faults = [...others];
+  for (const p of pauses.filter((q) => q.cause === 'none')) faults.push(`Pause laid with no press and no frame over the stall length before it (${s(p.atMs)} s after the land's first picture, step ${p.step}; the longest frame before it ${Math.round(p.frameMs)} ms of the stall's ${Math.round(stallMs)} ms)`);
+  const unsent = { focusLost: inputs.filter((i) => i.type === 'focusLost').length, pause: inputs.filter((i) => i.type === 'pause').length };
+  if (unsent.pause > 0) faults.push(`the rules took ${unsent.pause} input(s) \`pause\` the proof did not send`);
+  if (unsent.focusLost > 0 && pauses.length === 0) faults.push(`the rules took ${unsent.focusLost} input(s) \`focusLost\` the proof did not send, and no Pause was seen`);
+  const counted = pauses.filter((p) => p.cause === 'stall');
+  // On a software card a Pause not left and a span the card's Pauses ate are the card's: named, never red.
+  const named = [];
+  const notLeft = 'Resume, pressed more than once by the device, did not leave Pause by the span\'s end';
+  if (stuck) (software ? named : faults).push(notLeft);
+  if (first.length === 0 && faults.length === 0 && steps < hz) (software && counted.length > 0 && steps > 0 ? named : faults).push(`the span did not hold the ride's first second (${steps} steps of ${hz}): the leg saw nothing`);
+  return { red: first.length + faults.length > 0, known: first.length > 0 && faults.length === 0, faults: [...first, ...faults], counted, named, unsent, firstSecond: software ? FIRST_SECOND.notJudged : FIRST_SECOND.judged };
+}
+
+/**
+ * What the gate's own line says of the legs its pairs hold: how many rode and how many are green, and where a
+ * software card rode them, that the first-second rule was NOT JUDGED (the lead's ruling of Dec 3, 9:56 PM MT,
+ * bound a: the gate's PASS is never read as "the pause at the start is gone"). Nothing where no pair holds a leg.
+ * @param {{ frames?: { red: boolean, firstSecond?: string } }[]} pairs
+ */
+export function framesOfGate(pairs) {
+  const legs = pairs.filter((p) => p.frames).map((p) => p.frames);
+  if (legs.length === 0) return '';
+  const notJudged = legs.filter((l) => l.firstSecond !== FIRST_SECOND.judged).length;
+  return `; the real-frames leg: ${legs.filter((l) => !l.red).length} of ${legs.length} green${notJudged ? `, the first-second rule ${FIRST_SECOND.notJudged}` : ''}`;
+}
+
+/** The leg's line of one pair. `joins`: the tree holds the cure, and the leg is in its pair's pass. */
+export function framesLine(leg, joins) {
+  const word = !leg.red ? framesGreen(leg.software === true) : joins ? 'RED' : leg.known ? 'red, the known pause' : 'red';
+  const s = (ms) => (ms / 1000).toFixed(1);
+  const rode = leg.frames === undefined ? '' : `: ${leg.steps} steps in ${leg.frames} frames over ${s(leg.rodeMs)} s (longest ${Math.round(leg.longestMs)} ms, ${leg.overStall} over the stall's ${Math.round(leg.stallMs)} ms), ${s(leg.pausedMs)} s of them in Pause; ${leg.counted.length} Pause(s) laid right after a frame over the stall length and pressed on${leg.counted.length ? ` (${leg.counted.map((p) => `${s(p.atMs)} s, step ${p.step}${p.early ? ', in the first second' : ''}, the frame ${Math.round(p.frameMs)} ms`).join('; ')})` : ''}, Resume pressed ${leg.resumes ?? 0} time(s) by the device; the rules' inputs the proof did not send: focusLost ${leg.unsent.focusLost}, pause ${leg.unsent.pause}`;
+  return `playproof: FRAMES ${word}  ${leg.pair}  the plain address by the page's own frames, Ride by the ${leg.input}, nothing sent for ${leg.spanS} s${leg.throttle ? ` (under the browser's CPU throttle of ${leg.throttle})` : ''}${rode}${leg.faults.length ? ` | ${leg.faults.join('; ')}` : ''}${leg.software ? ` | the first-second rule ${FIRST_SECOND.notJudged}; what the card's frames' length made is counted and named, not red${leg.named?.length ? ` (${leg.named.join('; ')})` : ''}` : ''}${leg.red && !joins ? ` | a named step: this tree does not hold the cure (${REAL_FRAMES.cure}), and the gate is not failed by it` : ''}`;
+}
+
 // ----------------------------------------------------------------------------------------------------------
 // The page.
 
@@ -514,7 +665,7 @@ function needControl(controls, id, what) {
  * controls) for every picture the proof draws, and a count of its events. `look` gives the screen and its
  * controls afresh; a press gives false when the control went or takes no press by the time the focus is there.
  */
-function driver(input, { page, cdp }, grid, zonePct) {
+function driver(input, { page, cdp }, grid, zonePct, settle = null) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
   // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
@@ -560,7 +711,8 @@ function driver(input, { page, cdp }, grid, zonePct) {
 
   if (input === 'keyboard') {
     let held = [];
-    const tap = async (code) => { await page.keyboard.press(code); used = true; sent.events += 2; };
+    // `settle`: on a page that moves by its own clock (the real-frames leg) a key is taken with the page's next picture.
+    const tap = async (code) => { await page.keyboard.press(code); if (settle) await settle(); used = true; sent.events += 2; };
     return {
       sent,
       saw,
@@ -1123,6 +1275,119 @@ function findRider(rules, named) {
 // ----------------------------------------------------------------------------------------------------------
 
 /** Closes a page and notes what it did wrong: an outside address asked for, a fault of the page. */
+/**
+ * One real-frames leg (REAL_FRAMES): the page by its plain address, moved by its own frames; Ride pressed by
+ * the device; nothing sent for the span but a Resume where a measured stall paused the ride. It reads the
+ * page (the recorder's frames, the screen, the rules' inputs); what it sends is the device's alone.
+ */
+async function realFrames(browser, baseUrl, window, input, rules, dir, { holder = {}, throttle = null, tag = '', software = false } = {}) {
+  const started = Date.now();
+  const stallMs = (await rules.load('src/data/index.ts')).frameStallPauseS() * 1000;
+  const hz = rules.data.stepHz;
+  const pair = `${window.name}-${input}`;
+  const leg = { pair, window: window.name, input, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
+  const context = await browser.newContext({
+    viewport: { width: window.width, height: window.height }, deviceScaleFactor: 1, hasTouch: window.touch || input === 'touch',
+    colorScheme: 'dark', reducedMotion: 'no-preference',
+  });
+  const outside = [];
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(baseUrl) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    outside.push(url);
+    return route.abort();
+  });
+  await context.addInitScript(framesScript());
+  const page = await context.newPage();
+  const pageFaults = [];
+  page.on('pageerror', (e) => pageFaults.push(String(e.message ?? e)));
+  page.on('console', (m) => { if (m.type() === 'error') pageFaults.push(m.text()); });
+  let closed = false;
+  // Closed once: a leg stopped at its time (withinTime) is closed from outside through `holder`.
+  const close = async () => { if (!closed) { closed = true; await context.close(); } };
+  holder.close = close;
+  const others = [];
+  try {
+    const until = async (test, given) => {
+      for (let left = REAL_FRAMES.patienceS * 1000; left > 0; left -= REAL_FRAMES.lookMs) {
+        if (await page.evaluate(test, given).catch(() => false)) return true;
+        await page.waitForTimeout(REAL_FRAMES.lookMs);
+      }
+      return false;
+    };
+    // The plain address: no word of the capture in it, so the page takes its own clock and its own window.
+    await page.goto(baseUrl, { waitUntil: 'load' });
+    const route = SEAM.routes.first;
+    const ride = SEAM.lead({ id: route.screen, moment: route.moment });
+    if (!(await until(([id, control]) => window.showcase !== undefined && typeof window.showcase.screen === 'function' && window.showcase.screen().id === id && window.showcase.controls().some((c) => c.id === control && c.enabled), [route.screen, ride]))) {
+      throw new Error(`the plain address did not come to the screen ${route.screen} with the control ${ride} in ${REAL_FRAMES.patienceS} s`);
+    }
+    // The page takes a key or a finger from when it is ready (its listeners are laid then), not from its first picture.
+    await page.evaluate(() => window.showcase.ready);
+    leg.drive = await page.evaluate(() => window.showcase.info().drive ?? null);
+    if (leg.drive !== 'clock') throw new Error(`the plain address is driven by "${leg.drive}", not by the page's own clock`);
+    const cdp = await context.newCDPSession(page);
+    // --throttle RATE: the browser's own CPU throttle (the page's thread RATE times slower), from before the Ride is pressed.
+    if (throttle !== null) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
+    const picture = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+    const device = driver(input, { page, cdp }, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'), picture);
+    const look = async () => ({ screen: await call(page, 'screen'), controls: await call(page, 'controls') });
+    const title = await look();
+    await device.press(needControl(title.controls, ride, 'the Ride of the Title'), title.controls, title.screen, look);
+    const runIds = [...SEAM.screens.run, SEAM.screens.pause];
+    if (!(await until((ids) => window.__proofFrames.frames.some((f) => ids.includes(f[2])), runIds))) throw new Error(`no ride began in ${REAL_FRAMES.patienceS} s after the Ride was pressed by the ${input} (the screen is ${(await call(page, 'screen')).id})`);
+    // From here on nothing is sent: the leg looks, and reads.
+    const read = () => page.evaluate((ids) => {
+      const all = window.__proofFrames.frames;
+      const frames = all.slice(all.findIndex((f) => ids.includes(f[2])));
+      return { frames, nowMs: performance.now() - frames[0][0] };
+    }, runIds);
+    const rulesOf = { pauseId: SEAM.screens.pause, stallMs, hz, software };
+    // A Pause the plan's rule laid after a measured stall: on, as a player would, by the device; and again
+    // where the Pause still stands a while after the press (a stall in the very step of the Resume lays it anew).
+    let presses = 0;
+    let pressesHere = 0;
+    let pressedAt = null;
+    let last = await read();
+    for (; last.nowMs < REAL_FRAMES.spanS * 1000; last = await read()) {
+      if (framePauses(last.frames, rulesOf).some((p) => p.cause !== 'stall')) break;
+      if (last.frames[last.frames.length - 1][2] !== SEAM.screens.pause) { pressedAt = null; pressesHere = 0; }
+      else if (pressedAt === null || last.nowMs - pressedAt >= REAL_FRAMES.againS * 1000) {
+        // The Pause screen gives its controls from its first picture on: a finger waits for them.
+        const controls = await call(page, 'controls');
+        if (input !== 'touch' || SEAM.controls.resume(controls) !== null) {
+          await device.resume(controls);
+          presses += 1; pressesHere += 1; pressedAt = last.nowMs;
+        }
+      }
+      await page.waitForTimeout(REAL_FRAMES.lookMs);
+    }
+    // Stuck: the span ended in a Pause that Resume was pressed on more than once and never left.
+    const stuck = last.frames[last.frames.length - 1][2] === SEAM.screens.pause && pressesHere > 1;
+    const replay = await call(page, 'gameReplay');
+    const clock = await call(page, 'clock');
+    const gaps = last.frames.slice(1).map((f) => f[1]);
+    Object.assign(leg, {
+      frames: last.frames.length, rodeMs: last.nowMs, steps: clock?.step ?? replay?.steps ?? 0, longestMs: Math.max(0, ...gaps), overStall: gaps.filter((g) => g > stallMs).length,
+      pausedMs: last.frames.slice(1).filter((f) => f[2] === SEAM.screens.pause).reduce((sum, f) => sum + f[1], 0), resumes: presses, screenAtEnd: (await call(page, 'screen')).id,
+      pauses: framePauses(last.frames, rulesOf), inputs: (replay?.inputs ?? []).map((i) => ({ tick: i.tick, type: i.input?.type ?? i.type })), stuck,
+    });
+    mkdirSync(at(dir), { recursive: true });
+    leg.still = `${dir}/${pair}${tag}.png`;
+    await page.screenshot({ path: at(leg.still) });
+    writeJson(`${dir}/${pair}${tag}-frames.json`, { pair, stallMs, hz, frames: last.frames, inputs: leg.inputs });
+  } catch (e) {
+    if (closed) throw e;
+    others.push(String(e.message ?? e).split('\n')[0]);
+  } finally {
+    await close();
+  }
+  if (outside.length) others.push(`the page asked for ${outside.length} outside address(es): ${outside.slice(0, 3).join(', ')}`);
+  others.push(...pageFaults.slice(0, 5));
+  const verdict = framesVerdict({ pauses: leg.pauses ?? [], inputs: leg.inputs ?? [], steps: leg.steps ?? 0, hz, stallMs, stuck: leg.stuck === true, others, software });
+  return { ...leg, ...verdict, wallMs: Date.now() - started };
+}
+
 async function closePage(opened, result) {
   if (opened.outside.length) { result.pass = false; result.faults.push(`the page asked for ${opened.outside.length} outside address(es): ${opened.outside.slice(0, 3).join(', ')}`); }
   if (opened.faults.length) { result.pass = false; result.faults.push(...opened.faults.slice(0, 5)); }
@@ -1328,12 +1593,14 @@ export async function main(a = args()) {
     }
     const byHand = (fake && typeof a.rider !== 'string') || Boolean(a['hand-rider']);
     // The state-reading rider needs no rider's file: the level and the seeds are named (--live --level ID --seeds a,b).
-    const noTape = Boolean(a.live) && !byHand && typeof a.rider !== 'string';
-    if (noTape && (typeof a.level !== 'string' || (typeof a.seeds !== 'string' && a.seed === undefined))) throw new Error('--live with no --rider FILE needs --level ID and --seeds a,b,c (or --seed N).');
+    // --frames alone sends nothing after the Ride: it needs no rider at all, of a file or alive.
+    const framesAlone = Boolean(a.frames) && gate === null;
+    const noTape = framesAlone || (Boolean(a.live) && !byHand && typeof a.rider !== 'string');
+    if (noTape && !framesAlone && (typeof a.level !== 'string' || (typeof a.seeds !== 'string' && a.seed === undefined))) throw new Error('--live with no --rider FILE needs --level ID and --seeds a,b,c (or --seed N).');
     const rider = noTape ? { path: null, replay: null } : byHand
       ? { path: `a HAND-MADE rider (tools/playproof.mjs, handRider) on ${fake ? 'the fake\'s modules' : 'the game\'s registry'}, no rider of bots/`, replay: handRider(rules, modules) }
       : findRider(rules, typeof a.rider === 'string' ? a.rider : null);
-    const tape = noTape ? { seed: Number(typeof a.seeds === 'string' ? a.seeds.split(',')[0] : a.seed), level: rules.data.level(a.level) && a.level, steps: 0, timed: [], picks: [], collects: 0, notTurned: {} } : tapeOf(rider.replay);
+    const tape = framesAlone ? { seed: null, level: null, steps: 0, timed: [], picks: [], collects: 0, notTurned: {} } : noTape ? { seed: Number(typeof a.seeds === 'string' ? a.seeds.split(',')[0] : a.seed), level: rules.data.level(a.level) && a.level, steps: 0, timed: [], picks: [], collects: 0, notTurned: {} } : tapeOf(rider.replay);
     // --seed N: another seed for the runs the routes start (the riders' seeds are the model's, from 0).
     if (a.seed !== undefined) tape.seed = Number(a.seed);
     const live = a.live ? await buildLiveRider(rules, tape.level) : null;
@@ -1364,7 +1631,8 @@ export async function main(a = args()) {
     const launched = await launch({ gpu: Boolean(a.gpu) });
     browser = launched.browser;
     console.log(`playproof: ${fake ? 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run' : 'the built site (dist/)'}; browser ${launched.version}, drawing by ${launched.drawing}`);
-    if (noTape) console.log(`playproof: no rider's file: level ${tape.level}, seeds ${a.seeds ?? a.seed}`);
+    if (framesAlone) console.log('playproof: no rider: the real-frames legs alone, nothing sent after the Ride');
+    else if (noTape) console.log(`playproof: no rider's file: level ${tape.level}, seeds ${a.seeds ?? a.seed}`);
     else console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
 
     if (live) console.log(`playproof: LIVE rider: bots/policy.ts (decide) reads the page's state before each step and its inputs go out as device events; a rider's file, when one is named, gives only the level and the first seed; a route counts as a whole level only when it ends at Clear`);
@@ -1382,6 +1650,32 @@ export async function main(a = args()) {
       return 0;
     }
 
+    // The real-frames leg (REAL_FRAMES): in its pair's pass on a tree that holds the screens' cure; a named step before it.
+    const joins = existsSync(at(REAL_FRAMES.cure));
+    const framesDir = `${OUT}/frames`;
+    if (a.frames && gate === null) {
+      // --frames N: each leg N times, for the counts of a card (one where no count is given).
+      const times = Number.isInteger(Number(a.frames)) && Number(a.frames) > 0 && a.frames !== true ? Number(a.frames) : 1;
+      // --throttle RATE: the legs under the browser's CPU throttle, for a card slower than this one (never under --gate).
+      const throttle = a.throttle === undefined ? null : Number(a.throttle);
+      if (throttle !== null && !(throttle >= 1)) throw new Error(`--throttle takes a rate of 1 or more, not "${a.throttle}".`);
+      const legs = [];
+      for (const window of windows) {
+        for (const input of inputs) {
+          const name = `${window.name}-${input}`;
+          if (!REAL_FRAMES.pairs.includes(name) || (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name))) continue;
+          for (let time = 0; time < times; time++) {
+            const leg = await realFrames(browser, server.url, window, input, rules, framesDir, { throttle, software: !a.gpu, tag: times > 1 ? `-${time + 1}` : '' });
+            legs.push(leg);
+            console.log(framesLine(leg, joins));
+          }
+        }
+      }
+      writeJson(`${OUT}/frames.json`, record({ made: mt(), browser: launched.version, drawing: launched.drawing, cure: REAL_FRAMES.cure, joins, spanS: REAL_FRAMES.spanS, firstSecond: a.gpu ? FIRST_SECOND.judged : FIRST_SECOND.notJudged, legs }));
+      const red = legs.filter((l) => l.red);
+      console.log(`playproof: FRAMES ${red.length === 0 ? framesGreen(!a.gpu) : joins ? 'RED' : red.every((l) => l.known) ? 'red, the known pause' : 'red'}  ${legs.length - red.length} of ${legs.length} leg(s) green${joins ? '' : `; this tree does not hold the cure (${REAL_FRAMES.cure}): a named step, and no gate is failed by it`}`);
+      return red.length && joins ? 1 : 0;
+    }
     const results = [];
     let saidStandIns = null;
     // The gate's time (GATE_TIME): the record of the same commit, tree and site is read before the rides, so the
@@ -1472,6 +1766,20 @@ export async function main(a = args()) {
         } finally {
           if (opened) await closePage(opened, result);
         }
+        if (gate !== null && REAL_FRAMES.pairs.includes(name)) {
+          // The pair's real-frames leg, after its rides: a ride of its own time, as each ride is.
+          try {
+            const holder = {};
+            const leg = await withinTime(realFrames(browser, server.url, window, input, rules, framesDir, { holder, software: !a.gpu }), limits.rideMs, () => holder.close?.());
+            result.frames = { ...leg, joins };
+            console.log(framesLine(leg, joins));
+            if (leg.red && joins) { result.pass = false; result.faults.push(`the real-frames leg: ${leg.faults.join('; ')}`); }
+          } catch (e) {
+            result.pass = false;
+            if (e instanceof PastTime) result.pastTime = true;
+            result.faults.push(`the real-frames leg: ${String(e.message ?? e).split('\n')[0]}`);
+          }
+        }
         if (gate !== null) {
           const notRidden = owed.filter((r) => !routes.includes(r));
           if (notRidden.length) { result.pass = false; result.faults.push(`not ridden, and owed to the gate: the ${notRidden.join(' and the ')} route (--routes ${a.routes})`); }
@@ -1499,6 +1807,7 @@ export async function main(a = args()) {
       const head = { commit: built.commit, tree: built.tree, dirty: dirtyPaths.length > 0, dist: built.dist };
       const pairs = results.map((r) => ({
         pair: `${r.window}-${r.input}`, window: r.window, input: r.input, pass: r.pass && !moved, ...(r.pastTime ? { pastTime: true } : {}), faults: r.faults,
+        ...(r.frames ? { frames: (({ inputs: _inputs, ...leg }) => leg)(r.frames) } : {}),
         routes: r.routes.map((x) => ({
           route: x.route, seed: x.seed, tried: x.tried, end: x.end?.route ?? null, cleared: x.end?.route === 'clear', steps: x.steps, tick: x.tick, hash: x.hash,
           checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, steers: x.steers, answers: x.answers, wallMs: x.wallMs,
@@ -1517,7 +1826,7 @@ export async function main(a = args()) {
         made: mt(), level: tape.level, seeds: String(a.seeds ?? a.seed), browser: launched.version, drawing: launched.drawing,
         standIns: saidStandIns ?? (same ? old.standIns : []), wallMs, pairs: merged,
       }));
-      console.log(`playproof: GATE ${gate} ${word}  ${merged.length - notPassed.length} of ${names.length} pairs passed${pastTime.length ? `; past its time: ${pastTime.join('; ')}; run: ${command}` : ''}${missing.length ? `; not played: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; commit ${String(head.commit).slice(0, 8)}${head.dirty ? ` with ${dirtyPaths.length} uncommitted path(s)` : ''}, dist ${head.dist.files} files, sum ${head.dist.sha256.slice(0, 16)}; this run ${Math.round((Date.now() - started) / 1000)} s, the record ${Math.round(wallMs / 1000)} s; record: ${file}`);
+      console.log(`playproof: GATE ${gate} ${word}  ${merged.length - notPassed.length} of ${names.length} pairs passed${framesOfGate(merged)}${pastTime.length ? `; past its time: ${pastTime.join('; ')}; run: ${command}` : ''}${missing.length ? `; not played: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; commit ${String(head.commit).slice(0, 8)}${head.dirty ? ` with ${dirtyPaths.length} uncommitted path(s)` : ''}, dist ${head.dist.files} files, sum ${head.dist.sha256.slice(0, 16)}; this run ${Math.round((Date.now() - started) / 1000)} s, the record ${Math.round(wallMs / 1000)} s; record: ${file}`);
       return pass ? 0 : 1;
     }
     return failed ? 1 : 0;

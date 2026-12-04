@@ -8,9 +8,8 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, levelId, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, waveDamageMult } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
-import { landMult } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -20,11 +19,13 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { shotsEnded, shotsNoted, shotsOver } from './skirmisher';
+import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
+import { blastsCleared } from './sapper';
+import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
+import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
@@ -602,6 +603,34 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
   freePlace(e);
 }
 
+/**
+ * The warning's clearing of a middle boss (ENEMIES-bosses.md l.60, "At 1.0 s: the field clears"; l.72, "Enemy
+ * shots and harmful ground marks still on screen vanish, and marks not yet released are dropped"): true from
+ * the tick the field clears to the warning's end. The boss takes the ordinary bodies on that tick, in its own
+ * move, after this module's; a body's marks go with it but for what outlives it (own.stays: a Toad's loosed
+ * glob and its pool, a Lingering Bile ring, a Cinder Fall pulse, a Splitter's brood that has not risen,
+ * a Sapper's live blast and a dead Sapper's pop), and those are this module's to drop (shotsCleared,
+ * effectsCleared, broodsCleared, blastsCleared; ENEMIES-behaviours.md l.697, "Drop their active and pending
+ * hazards"), at its move's end, so that none of them hurts on the clearing's own tick.
+ * PICK (ENEMIES-bosses.md l.72 says "still on screen"; l.69 removes the bodies off the screen, and a mark left
+ * with no body is nothing the plan keeps; the lead's ruling of Dec 3, 2026, 10:43 PM MT): the marks off the
+ * screen go as well. To undo: ask the view of each mark in the two calls.
+ * PICK (the contract's BossFight names `warningUntil` and no tick of the clearing, and only the contract's
+ * agent adds a key): the tick is counted back from the warning's end by the plan's two values, as the boss
+ * counts its own (src/sim/boss/kit.ts, warningS and clearAtS). To undo: read the fight's own tick when the
+ * contract names one.
+ * PICK (a lord's warning has its own length and its own clearing, ENEMIES-lords.md l.26, and its frame spends
+ * every hazard on the field at it): this is not asked in a lord's warning, which the contract tells by the
+ * body that stands from its first tick (BossFight.enemyId, "-1 during the warning ... in a lord's warning it
+ * is not -1").
+ */
+function fieldClears(state: State, ctx: Ctx): boolean {
+  const fight = state.boss;
+  if (!fight || fight.stage !== 'warning' || fight.enemyId >= 0) return false;
+  const began = fight.warningUntil - ctx.ticks(ctx.data.number('boss_warning_s'));
+  return state.clock.tick >= began + ctx.ticks(planNumber('boss_warning_field_clears_at_s'));
+}
+
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
   return ai.hz < 0 ? undefined : state.hazards.find((h) => h.id === ai.hz);
 }
@@ -689,26 +718,11 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
 }
 
 /**
- * What the damage of a wave enemy is multiplied by on this level (O737; BALANCE.md l.254: "lands 4 to 8 carry
- * one extra factor each ... Lands 1 to 3 are 1 in every row"; l.258 `wave_dmg_land_mult`, "Damage of wave
- * enemies, levels 1 to 9"; l.261 `lord_wave_dmg_land_mult`, "Damage of wave enemies in the lord level"). The
- * lord level is the level a lord fights on, as its length has it.
- * STAND-IN (the lead's rulings of Dec 3, 2026, 5:05 PM and 5:12 PM MT): the one function of the wave's
- * factor is to stand in one shared place, where the rider's classDamage (a body's touch, a hazard with no
- * raw: src/sim/rider/index.ts, waveDamageMult) and this file read it; a module imports no other module, so
- * until the contract holds it this is the enemies' own copy, read from the same two rows of the data. To
- * undo: call the shared one in rawOf.
- */
-export function waveLandFactor(state: State, ctx: Ctx): number {
-  const ref = state.meta.level;
-  const lord = ctx.data.level(levelId(ref)).fights.some((f) => f.row.lord === true);
-  return landMult(lord ? 'lord_wave_dmg_land_mult' : 'wave_dmg_land_mult', ref.land);
-}
-
-/**
  * The damage of a class on this level before armour (Hazard.raw): the class's number of land 1, level 1
  * (BALANCE.md l.83 to l.86) times the level's and the land's damage steps, times the land's factor on the
- * damage of the wave's enemies (waveLandFactor).
+ * damage of the wave's enemies (O737; BALANCE.md l.254 to l.261), which is read in ONE place, the contract's
+ * waveDamageMult (src/sim/contract/data.ts; the lead's rulings of Dec 3, 2026, 5:05 PM and 5:27 PM MT): the
+ * rider's classDamage and this line call it.
  * PICK (BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps level_dmg_step
  * and land_dmg_step and the land's factor of l.258 and l.261.
  * PICK (BALANCE.md l.258 says "wave enemies" and names no list): every hazard the module lays by this
@@ -717,7 +731,7 @@ export function waveLandFactor(state: State, ctx: Ctx): number {
  */
 function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
   const { land, level } = state.meta.level;
-  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveLandFactor(state, ctx);
+  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1)) * waveDamageMult(state, ctx);
 }
 
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
@@ -1826,6 +1840,13 @@ export const enemies: EnemiesModule = {
         // Contract 3, E4 (ENEMIES-behaviours.md l.163): the way the body faces, the one its guard is measured by.
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
+      }
+      // The warning's clearing, before the shots' ends are noted: what it takes did not end.
+      if (fieldClears(state, ctx)) {
+        shotsCleared(state);
+        effectsCleared(state);
+        broodsCleared(state);
+        blastsCleared(state);
       }
       // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
       shotsNoted(state, 'move');
