@@ -823,6 +823,8 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   let lever: IceLever | undefined = more.lay;
   const tallSaid: TallSaid[] = [];
   let saying = false;
+  /** While the room of a thaw's strip is measured: which way of the thaw is laid for the measure (with motion, then under Reduce Motion), whatever the still asks. */
+  let room: { reduce: boolean } | null = null;
   const paintInto = (x: number, y: number, as: IceMode, to: { add: (c: Call) => void; picture: WorldSink['picture'] }, n = 0, thawTick: number | null = null): { box: { cx: number; cy: number; w: number; h: number }; shapes: number } => {
     /** `more.ids`: the bodies' ids, place by place (the ice changes its pieces by the id; a pack of the scene's has the rules' ids): else the place's own count. */
     const id = more.ids?.[n] ?? n;
@@ -872,7 +874,7 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
       (as === 'built' ? painter : codePainter)(body, free);
       if (ice !== 0) throw new Error('a free body laid ice');
       // `more.thaw.bare`: the body alone on that tick, no item of the thaw after it: what a proof measures the thaw against
-      if (more.thaw?.bare !== true) thawMarkOf(as === 'built' ? frameInfo : codeFrames)({ ...body, kind: THAWED_ITEM.kind, look: THAWED_ITEM.look, form: THAWED_ITEM.form, x, y, x2: nowX, y2: y, t: thawTick / thawTimes().ticks, flags: more.thaw?.reduce === true ? FLAG.reduceMotion : 0 } as WorldItem, free);
+      if (room !== null || more.thaw?.bare !== true) thawMarkOf(as === 'built' ? frameInfo : codeFrames)({ ...body, kind: THAWED_ITEM.kind, look: THAWED_ITEM.look, form: THAWED_ITEM.form, x, y, x2: nowX, y2: y, t: thawTick / thawTimes().ticks, flags: (room !== null ? room.reduce : more.thaw?.reduce === true) ? FLAG.reduceMotion : 0 } as WorldItem, free);
       return { box: stood.box, shapes: ice };
     }
     // the painted piece: what the body's own painter lays is held back until the cluster behind it is laid
@@ -999,14 +1001,16 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
   // a thaw: the room of the held still and of every tick of the thaw, so that the stills of a strip are of one size with the body's first place at one place
   if (more.thaw !== undefined) {
     // (a mode that is no thaw's, `bare` for the hold's last picture without its ice: the room of the thaw as built)
-    const of: IceMode = mode === 'code' ? 'code' : 'built';
-    for (let tick = 0; tick <= thawTimes().ticks; tick++) for (let n = 0; n < count; n++) paintInto(spots[n]!.x, spots[n]!.y, of, {
+    // with motion AND under Reduce Motion, and the thaw laid even where the still asks the body bare: the three ways of a row are of one size (the sheet stopped on the ice of code, Dec 4, 2026, 2:51 PM MT: under Reduce Motion its crystals stand whole, higher than the foot's shards)
+    // and with the painted pieces AND with the ice of code: the body bare, which is shown once, is of the size of both
+    for (const of of ['built', 'code'] as const) for (const reduce of [false, true]) for (let tick = 0; tick <= thawTimes().ticks; tick++) for (let n = 0; n < count; n++) { room = { reduce }; paintInto(spots[n]!.x, spots[n]!.y, of, {
       add: (c) => reach(c.x, c.y, Math.hypot(c.sx, c.sy) * HALF_UNIT),
       picture: (_name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
         const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
         x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
       },
-    }, n, tick);
+    }, n, tick); }
+    room = null;
   }
   const w = Math.ceil((x1 - x0 + 2 * ICE_ROOM_L) * px), h = Math.ceil((y1 - y0 + 2 * ICE_ROOM_L) * px);
   // the body's place on a whole pixel of the still

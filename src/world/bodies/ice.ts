@@ -427,7 +427,7 @@ export function thawStands(book: IceBook | null | undefined): book is IceBook {
  * was held at), `t` of its life spent (0 at the thaw's own tick, 1 at its end: plan.ts, thawTimes().ticks).
  * `alpha`: the body's own. `reduce`: Reduce Motion is on. `back`: the side the body's back is on.
  * With the pieces in the book: the heap and one or two chunks; else the foot's shards of code. Under Reduce
- * Motion the ice as it stood (the lay GLASS, or the crystals), thinning: `stood` says which of it lay over the
+ * Motion the ice as it stood (the lay GLASS; of the ice of code the foot's shards alone), thinning: `stood` says which of it lay over the
  * body, the half `over` (a body that stood in its ice) or the `whole` (a body that wore it whole over it).
  * Says how many pictures and shapes it laid. It reads no clock and keeps nothing: the same body at the same
  * share gives the same picture.
@@ -440,8 +440,10 @@ export function layThaw(sink: WorldSink, book: IceBook | null, cx: number, cy: n
     if (!(left > 0)) return 0;
     const a = alpha * THAW.fadeFrom * left;
     if (glassStands(book)) return (stood === 'whole' ? layGlass(sink, book, cx, cy, w, h, id, a, 'behind', back) : 0) + layGlass(sink, book, cx, cy, w, h, id, a, 'before', back);
-    layCrystals(sink, cx, cy, w, h, id, a, ICE.shards, stood);
-    return stood === 'whole' ? ICE.parts : ICE.parts - ICE.under;
+    // the ice of code: the foot's shards as the moving thaw's first picture has them, still, thinning; never the tall crystal (over a body that has walked on, in its walking picture's box, it stood larger than the hold: the thaw's sheet stopped on it, Dec 4, 2026, 2:58 PM MT)
+    const { bw, bh, tones, shard } = iceGround(sink, cx, cy, w, h, id, a * THAW.seeHeap);
+    for (const [at, w0, long, lean, tone] of ICE.shards) shard(at * bw, bh * HALF, long * bh * THAW.low, w0 * bw, UP + lean * TURN, tones[tone]!, null);
+    return THAW.shapes;
   }
   const spent = age / times.breakTicks;
   if (!(spent < 1)) return 0;

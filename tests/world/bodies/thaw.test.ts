@@ -244,7 +244,7 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     expect(THAW.fadeFrom).toBeLessThan(1);
   });
 
-  it('THE ICE OF CODE (a pack made before the cut): the foot\'s shards alone, low and sinking, in the ice\'s own colours, never a picture; under Reduce Motion the crystals whole, still and thinning', () => {
+  it('THE ICE OF CODE (a pack made before the cut): the foot\'s shards alone, low and sinking, in the ice\'s own colours, never a picture; under Reduce Motion the same low shards, still and thinning (never the tall crystal: over a body that has walked on it stood larger than the hold)', () => {
     const ice = iceBlock();
     const first = thaw(0, 0, false, noIce);
     expect(first.pics).toHaveLength(0);
@@ -269,9 +269,16 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     expect(thaw(thawTimes().breakTicks / thawTimes().ticks, 0, false, noIce).laid).toBe(0);
     const calm = thaw(0, 0, true, noIce);
     expect(calm.pics).toHaveLength(0);
-    // the half that stood over the body alone; round a stand-in, whose ice lay whole over it, the whole
-    expect(calm.shapes).toHaveLength(ICE.parts - ICE.under);
-    expect(thaw(0, 0, true, noIce, 'whole').shapes).toHaveLength(ICE.parts);
+    // the foot's shards as the moving thaw's first picture has them, weaker by the fade's own start; the tall crystal is not laid, whichever way the ice stood (the sheet's gate, Dec 4, 2026, 2:58 PM MT)
+    for (const c of [calm, thaw(0, 0, true, noIce, 'whole')]) {
+      expect(c.shapes).toHaveLength(THAW.shapes);
+      expect(c.laid).toBe(THAW.shapes);
+      c.shapes.forEach((p, k) => {
+        expect([p.shape, p.x, p.y, p.sx, p.sy, p.colour]).toEqual([first.shapes[k]!.shape, first.shapes[k]!.x, first.shapes[k]!.y, first.shapes[k]!.sx, first.shapes[k]!.sy, first.shapes[k]!.colour]);
+        expect(p.alpha).toBeCloseTo(first.shapes[k]!.alpha * THAW.fadeFrom, 9);
+      });
+    }
+    expect(thaw(thawTimes().fadeTicks / thawTimes().ticks, 0, true, noIce).laid).toBe(0);
     const later = thaw(1 / thawTimes().ticks, 0, true, noIce);
     later.shapes.forEach((p, k) => {
       expect([p.shape, p.x, p.y, p.sx, p.sy]).toEqual([calm.shapes[k]!.shape, calm.shapes[k]!.x, calm.shapes[k]!.y, calm.shapes[k]!.sx, calm.shapes[k]!.sy]);
