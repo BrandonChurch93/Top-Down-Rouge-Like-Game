@@ -1,5 +1,61 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 46: O106's rest: a Twin Charge at a map's wall and at the Bridge's rail; the Runner's ring on the lattice; no giant on a walled field (Dec 4, 2026, 10:02 AM MT)
+
+agent/boss-39, over J 45 (d3634c6e). THE MEASURED CODE IS ec6a244a87fdd2d0e7984d9ab01931aa074da843; this
+report alone lies above it. origin/main is 5a9039bf, already in it. ONE TEST FILE ALONE moves,
+tests/sim/boss/field-walls.test.ts (6 tests to 9): NO RULE MOVED, no file of src/, src/data/MANIFEST.json
+not moved, no PICK. KEEPERS, green as written: the code as built holds them; no red but by a mutant.
+
+What it holds, a commit a thing:
+
+- 9ee9791f: three tests more.
+  1. A Twin Charge in a Courtyard's corner (card B4: ENEMIES-bosses.md l.289, l.292, l.296; the first
+     walled level with a stronger Breaker, LA2.9): the knight leads the Ogre off the wall, waits for the
+     Quake Stomp, then leans on the map's wall level with the ring's middle. READING: the ring's wall 1.65
+     L past the map's; the first run ends 0.000 L from the map's wall with its Wall Stun, the Ogre whole
+     inside the walls, ONE lane told (l.296: the second is cancelled before its lane shows). THE CONTROL,
+     in the test: with no wall in the list the same run ends 1.452 L PAST the bound.
+  2. The Bridge's rail (LA1.5, the stronger Breaker). A ring locked with the knight's edge on the rail has
+     ITS WALL ON THE RAIL'S LINE (0 L past: the ring holds him and does not pass the rail), so on the
+     Bridge the rail and the ring's wall are one line there. A first run into the rail: Wall Stun, the Ogre
+     whole inside, one lane told (it ends 0.197 L from the rail). A first run turned across the ring
+     stops short, the second lane is told at the knight who leans on the rail by then, and it ends 0.000 L
+     from the rail with its Wall Stun: two lanes told. No control without the walls here: the ring's wall
+     is the same line.
+  3. No level of the data with a map's wall holds a giant: 40 levels with a map's wall, 0 with a giant
+     (the giants stand on levels 1, 2 and 4, the walls on 3, 5, 6, 8 and 9). So a giant's lunge meets no
+     map wall today, and the test goes red the day one does.
+- ec6a244a: rule 9's lattice takes the Runner's own ring (`boss_arena_radius_runner_L`), through the
+  Runner's own lock, beside the Breaker's; the ring's radius is held to the fight's own at every place.
+  READINGS FOR THE MANAGER (places of a lattice of 1 L, NOT locks of rides):
+  Walled Courtyard, Runner (LA1.3), radius 9: 1,345 places; the walls and the 2 L both kept 899; the 2 L
+  yields 185; the walls yield 261; the ring slid 1,214; a prop makes a pocket at the lock 52.
+  Bridge, Runner (LA2.5), radius 9: 455 places; both kept 335; the 2 L yields 60; the walls yield 60; the
+  ring slid 447; a prop makes a pocket at the lock 86.
+  The Breaker's two rows are as in J 44 (1,345: 925, 188, 232, 1,054, 223; 320: 236, 42, 42, 226, 10).
+
+MEASURED
+
+- npx vitest run tests/sim/boss/field-walls.test.ts: 1 file, 9 passed; tsc 0.
+- Scratch mutants of src/sim/boss/index.ts under the two Twin tests (not in the repo): 4 of 4 red (a run
+  reads no map wall: both tests; a first run into a wall does not cancel the second: both; a run that a
+  solid ends has no Wall Stun: both; the second run is never told: the Bridge's).
+- THE WHOLE RUN, ALONE (only reads beside it, and this report drafted in /tmp), at ec6a244a on the union
+  with main 5a9039bf, 9:35:51 to 10:01:57 AM MT (/tmp/g60.log): npm test 0: 887 files passed, 0 failed;
+  13,257 tests passed, 0 failed, 6 expected fail, 52 skipped, 12 todo (13,327); tsc --noEmit 0; npm run build 0
+  (dist/ 3,493 files).
+- node tools/picks.mjs --check: NOT RUN.
+
+NOT DONE of O106
+
+- THE LOCKS OF RIDES BY CASE. MEASURED by grep: no file of bots/ reads the ring of a fight, so bots/out
+  carries no lock. It asks a ride of the real loop on the walled levels that reads the ring at each lock:
+  not begun; it is a test of 240,000 ms or more a level and waits on the lead's word.
+- A second run of a Twin Charge into a map's wall in a Courtyard's corner: the first run I laid for it
+  (scratch, LA2.9) ended in a Wall Stun 5.74 L inside the walls, at no wall of the map (what it met: NOT
+  READ); the Bridge's second run stands in its place.
+
 ## J 45: every giant at the speed class of its regular (BUILD-53 item 1); enemyHit carries source; a share of 0 (Dec 4, 2026, 9:29 AM MT)
 
 agent/boss-39, over J 44 (0229f554). THE MEASURED CODE IS de52904d593d30d022c664d873903bd0d945956e; this
