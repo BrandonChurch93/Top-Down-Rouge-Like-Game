@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, fourth note: the six reports that moved by 10:42 PM MT read and laid; 13 rows mended against t37's list (Dec 3, 2026, 10:51 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, which is first in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 10:51 PM MT by `git ls-remote`: main is bced987f; no `trial/t37` is on origin.
+- Read whole and laid since the third note (the fetch of 10:42 PM MT), every quoted piece checked against the report's text by the script: the kit's (KIT 17, its first whole run EXIT 1 by one worker ended, to be run again over the landed main), the marks' (MARKS 19 handed in, in t37's list), the second screens helper's (O83 built on its branch, for t38), the rider's (B CLIP WHOLE handed in, for t38), the knight painter's (RIDER 17, for t38), the scaffold's (SIGNS B handed in, in t37's list; four of its six cards on a branch of their own, for t38).
+- A fault of rev 41 found and mended in the store: 13 open rows named a commit and did not say it is in a rev of t37's list. Found by a search of every open row's commits against the 26 revs of the list (`git merge-base --is-ancestor`, MEASURED); each of the 13 now names the listed rev that holds its commit.
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 588 open rows of 903 ids; 13 new since rev 41 (O891 to O903); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 204, the lead 199, another owner 115, not owed 31, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- 62 open rows wait on "the lead: t37 and its landing" and name the listed rev that holds their commit (MEASURED by the script). At the landing each is placed anew against the landed main by ancestry; a row closes only where its owner's line or the lead's says nothing is left.
+- The one new row of this note: O903 (no owner named: a foe on the knight's place under the Revive prompt reads as a white shape; the knight painter's question, the lead names the owner).
+- Four heads moved at 10:42 PM MT with no new block in a report and are not laid (by their commits' subjects alone, STATED, not read): `agent/signs-a-cards` 8b9546f5, `agent/screens` d6e0b04c, `agent/capture` 5ea7e0c8, `agent/scene-32` 929365be.
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`); the merge of main (at the landing mail); the landing's pass; the reports pushed after 10:42 PM MT; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, third note: all 19 reports that moved by 10:28 PM MT read and laid; two mails to me laid (Dec 3, 2026, 10:42 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, which is first in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
