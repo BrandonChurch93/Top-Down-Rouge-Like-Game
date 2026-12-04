@@ -427,6 +427,45 @@ describe('Buck the Downdraft, through the role', () => {
     }
   });
 
+  // THE MANAGER, BUILD-37 9 (b) (Dec 3, 2026, 10:45 PM MT): "THE GREAT ROC does not hang beyond a map's wall
+  // (BALANCE-feel.md l.332 names the Skylord among the flyers blocked by outer map walls; the LA4 card l.129
+  // needs the rider within 1.8 L of his chest)." The takeoff's part of it: it sets him nowhere.
+  it('"beats its vast wings twice in place" (l.128): the takeoff moves it nowhere: its beat names no place to go, and through the role its middle stands tick for tick where the cry left it, a wall of the map beside it or none, bucked or whole', () => {
+    for (const walled of [false, true]) {
+      for (const bucks of [false, true]) {
+        const r = atDowndraft();
+        const stood = { ...r.f.body.pos };
+        // A wall of the map a hair beyond its body, on the side the cone blows to.
+        const u = at({ x: 0, y: 0 }, downdraftOwn(r.f.fight).dir, 1);
+        if (walled) {
+          r.f.state.field.bounds = {
+            x0: u.x < 0 ? stood.x - r.f.body.radius * (1 + NEAR) : null, x1: u.x < 0 ? null : stood.x + r.f.body.radius * (1 + NEAR), y0: null, y1: null,
+          };
+        }
+        if (bucks) {
+          rideTo(r.f, at(r.f.body.pos, downdraftOwn(r.f.fight).dir, r.f.kit.call.radiusL * (1 + NEAR)));
+          tick(r.f);
+          ridesUp(r, 0);
+        }
+        let ticks = 0;
+        until(r.f, () => {
+          if (!inBeat(r) && !r.f.fight.open) return true;
+          ticks += 1;
+          expect(r.f.body.pos, `walled ${walled}, bucked ${bucks}`).toEqual(stood);
+          return false;
+        }, 'the takeoff ends, and the Stall with it');
+        expect(ticks).toBeGreaterThan(0);
+        expect(downdraftOwn(r.f.fight).bucked).toBe(bucks);
+      }
+    }
+    // The beat itself: no place under the ground to come up at, no word that takes the body anywhere.
+    const set = blowing();
+    const beat = set.beat(set.afterCry())!;
+    expect(beat.under ?? null).toBeNull();
+    expect(beat.guardsTo ?? null).toBeNull();
+    expect(beat.instead).toBe(false);
+  });
+
   /** The Roc run to its cry's own recovery: the joint of the downdraft is next. */
   function atCryEnd(): Roc {
     const r = roc();
