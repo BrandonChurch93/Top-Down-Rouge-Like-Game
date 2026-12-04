@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, ninth note: the fetches of 11:59 PM and 12:10 AM MT laid (seven reports) (Dec 4, 2026, 12:13 AM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, Dec 3, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 12:13 AM MT by `git ls-remote`: main is c4b8418a (addendum 016 over bced987f; not t37's landing: no landing mail has come); `trial/t37` is on origin at 8bfbdb14 (not merged, not read). Not merged by me. Two new branches cut on that trial's head, by their subjects: `agent/riders-t37-rides` de183003 and `agent/riders-t37-table` b08b6494 (the stored rides and LA1.1's table made anew on the trial, by path).
+- Read whole and laid since the eighth note, every quoted piece checked against the report's text by the script: the kit's (KIT 17's whole run green on a scratch union with the trial: O813, O883, O894); the marks' (the ten proofs ride t38 by themselves, a whole run green on such a union: new row O913; O793); the sound's (a whole run of the maker's rows green on such a union: O868, O881); the screens' second helper's (the lead takes its O83 rev 1 for t38 through the screens' agent and its pick: O83, now another owner's); the effects' (the Censer's curls built as a rev, the first sheet withdrawn for a fault of its own: O718, now the painter's own; the three glints, a sheet before a rev: new row O914, the lead's); the screens' third helper's (a canvas a line ruled not built now: new row O915, the lead's; a question to the kit on `plate.row`'s band: new row O916; O640); the rider's (the hold under the strip built by addendum 016, the manager's three measures made, B CARRY's whole run on the union with two reds by time limits: O901, O906, O885, O912).
+- Rows that took a line from a head's commit subject alone, each saying so and that no report block stood at the fetch: O904, O820, O879, O860, O857.
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 601 open rows of 916 ids; 26 new since rev 41 (O891 to O916); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 207, the lead 202, another owner 121, not owed 32, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- 62 open rows wait on "the lead: t37 and its landing" (MEASURED by the script).
+- Not laid (heads that moved by 12:10 AM MT with no report block and no row of mine that their subject names): `agent/lords` 955d3128 (Sand Ridges 6), `agent/boss-38` 4caad849 (J DRUM: O679 is not moved by a subject alone), `agent/signs-a-told` 0b2422ac (the door ended), `agent/world-rider-17` 31f26077, `agent/helper-enemies` fac931de beyond O35 and O36, `agent/integration` 431b041f.
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`, which stands at 6546cfec); the merge of main (at the landing mail); the landing's pass for true; the reports pushed after 12:10 AM MT; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, eighth note: the fetches of 11:37 and 11:49 PM MT laid (six reports) (Dec 3, 2026, 11:51 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
