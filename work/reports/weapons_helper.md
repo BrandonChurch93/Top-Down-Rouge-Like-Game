@@ -2,6 +2,43 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## ON THE LARGER TRIAL'S HEAD (the lead's 11:58 AM; Dec 4, 2026, 12:41 PM MT)
+
+- a10abb5ee491ad762e39cd2fa1f0c97f629d03a8: `git merge --no-ff origin/trial/t39` of
+  0592589fb65cbc9928d859da74709862bbc6639e into my tip 19a5a9a2, by the lead's mail of 11:58 AM MT (the one
+  mail that lets a trial's branch into a handed-in branch). No conflict. ONE PATH SET BY HAND, said in the
+  merge's message: the trial holds my fall-back 5476535b, which took tests/sim/enemies/sapper-boss-wave.test.ts
+  out, so the merge would have taken it out here too; it is kept as this branch has it. Over the trial's
+  head this branch holds that one test file and this report, nothing else (`git diff --stat
+  origin/trial/t39 HEAD`: 2 files).
+- What the union moves of my hands (`git diff HEAD^1 HEAD`): burrower.ts (D's guard `length > 0` beside
+  mine, as D ruled at 8:38 AM), crow.ts (two type names, `AnyShape`); sapper.ts and flier.ts not at all.
+- THE WAVE TEST ON THE UNION: passes with its list as it is (seed 8, the list's first, still brings a
+  case). MEASURED by the scratch copy (never committed), seeds 0 to 15 on a10abb5e: a case on 2 (tick
+  13,874), 3 (13,191), 8 (13,135), 13 (13,897), 14 (15,306), each a Dead Fuse of a `helper`, hit 36.1248;
+  none on the other 11. The list is not changed.
+- MEASURED, red first on the union (sapper.ts of c4e49921 put in place, restored, byte for byte):
+  sapper-boss-wave, sapper-boss-ride, sapper-boss: 22 failed of 22. With my mend they pass (below).
+- MEASURED, whole run ALONE, `nice -n 15 npm test` on a10abb5e, 12:03:37 to 12:38:25 PM MT: exit 1.
+  986 files: 985 passed, 1 FAILED; 14,682 tests passed, 5 FAILED, 6 expected fail, 57 skipped, 13 todo
+  (/tmp/rows2e-whole.raw). THE ONE RED FILE: tests/bots/bar-view.test.ts, 5 of 17 ("the level told is a
+  lord's: its last bar is of another kind than its first"; "wide", "ipad", "phoneUpright", "phoneSideways:
+  the app tells the rules the same views at the same ticks as the ride held"): the red the lead's mail names
+  as the trial's own, the riders'; not read further and not touched. No other FAIL or × line. Mine in that
+  run: sapper-boss-wave 1 of 1 (16,264 ms), sapper-boss-ride 18 of 18, sapper-boss 3 of 3, flier-root-push
+  6 of 6, crow-root-push 6 of 6, burrower-root-push 2 of 2. Beside the run once, a second: `date; grep;
+  tail` of its log at 12:28:36 PM.
+- MEASURED on a10abb5e: tsc 0; the quick list alone, 11:59 AM to 12:00 PM: 124 of 124 files, 1,897 passed,
+  1 skipped; `npm run build`, 12:38 PM, alone: exit 0.
+- 39263760: `git merge --no-ff origin/main` of 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (BUILD-53 to 57,
+  addenda 024 and 025, Progress 25). Main over c4e49921 is 28 files under kit/ and work/ alone (`git diff
+  --name-only`): none under src/, tests/, bots/, tools/. No conflict. MEASURED on 39263760: tsc 0; the
+  quick list with tests/tools and tests/config.test.ts beside it (they read kit/), alone, 12:39 to 12:40 PM:
+  142 of 142 files, 2,265 passed, 2 skipped. NO WHOLE RUN on 39263760: the whole run is a10abb5e's, and
+  over it only those 28 files of kit/ and work/ moved.
+- `npm run replay`: NOT RUN on the head (the lead's mail: the nine stored rides are of the main before it
+  and are made anew by the capture). No test of mine reads replays/ or judged/.
+
 ## THE NINE STORED RIDES ON THE FINAL (Dec 4, 2026, 11:10 AM MT)
 
 - MEASURED: `nice -n 15 npm run replay` on f267cd52034958fcba35006de9de50443954b48f (the gates' main c4e49921
