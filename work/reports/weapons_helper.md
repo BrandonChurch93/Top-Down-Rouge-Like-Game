@@ -2,6 +2,34 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS rev 4, for t39: the Banner's comments cite the manager's ruling (Dec 4, 2026, 4:40 AM MT)
+
+It takes the place of rev 3 (30ef5d70) for t39 and holds all of it. Branch agent/helper-enemies; code
+3f34854220d7fb2051524b718cc0edd6fbfd6325 = rev 3, one commit of comments (1de44d0c), and origin/main
+cdde0066 merged in (the manager's BUILD-43, 44, 45 under work/manager/, three files, no conflict); the rev
+is the commit that adds this section.
+
+- banner.ts, comments alone. The manager's mail BUILD-43, Dec 4, 2026, 3:27 AM MT, item 8, rules the
+  Banner's four readings: three are the card's own words (the group; a linked regular still of the group;
+  no step that ends inside the rider's circle) and the fourth (the free direction where the way directly
+  away is blocked) stands as a pick. The three comments now cite that mail and no longer carry the word
+  PICK; the fourth keeps it and names the ruling. PICKS of mine in the file: 1 (l.151), where rev 3 had 4.
+
+MEASURED:
+- Comments alone: `git diff f0c8dbf1 1de44d0c --numstat` gives one file, 12 lines in, 9 out, and none of
+  them is other than a `//` line (`grep -cvE "^[+-]\s*//"` over the diff's own lines: 0). `npx esbuild
+  --loader=ts --format=esm` of banner.ts at f0c8dbf1 and at this rev: 7052 B each, the same sha256
+  (ea13053f...43b45c). So the whole run of rev 3 (4:12 to 4:36 AM MT, alone, on f0c8dbf1: 865 files passed;
+  12932 tests, 12865 passed, 0 failed, 52 skipped) stands for this code; no whole run was made on this rev.
+- On 3f348542: `npx tsc --noEmit` exit 0; quick list `npx vitest run tests/sim/enemies
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 104 files, 104 passed; 1669 tests, 1668 passed, 0
+  skipped, 1 todo (4:40 AM MT).
+- Over origin/main cdde0066 the rev differs in src/sim/enemies/banner.ts,
+  tests/sim/enemies/banner-seek.test.ts and this report (`git diff --name-only origin/main`).
+
+NOT MEASURED on this rev: `npm run build` (STATED: rev 3's stands, the module being byte-equal once
+transpiled).
+
 ## HELPER ROWS rev 3, for t39: the skip of the Banner's clauses comes out (Dec 4, 2026, 4:37 AM MT)
 
 Owed by the lead's ruling of 1:11 AM MT, Dec 4 (the mapper's O950). Branch agent/helper-enemies; code
