@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 35: two changes of t36's list; B WALLS CLIP; the lead's rulings of 6:48 PM MT; t35's one red so far (Dec 3, 2026, 6:54 PM MT, read from the clock)
+
+OWED rev 35 is `33111e1d` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:53 PM MT; MEASURED by `git ls-remote`: 33111e1d9222f2ae3ed9f7a7c3fe6ce442df2481). Main is still fc03d98d (MEASURED by a fetch at 6:53 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25. The lead's mail of 6:50 PM MT lists OWED 34 10c6d72c for t36.
+
+- Counts (MEASURED by the script): 569 open rows of 840 ids; 3 new (O838 to O840), 0 closed, 2 moves of a wait (O500, O807), 9 open rows changed. By wait: nothing 224, the lead 177, another owner 109, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 34 held 566 open: nothing 221, the lead 177, another owner 109.
+- Read for it: the lead's mail of 6:50 PM MT; the added lines of B's report between the fetches of 6:43 and 6:49 PM MT.
+- Section 2.2: the contract's sector 90b093df stands in 2a4a7f3e's place and B WALLS CLIP 129feddc in f38fff66's place (the lead, STATED). MEASURED by ancestry: 129feddc holds f38fff66, 90b093df and e7256452; 10c6d72c holds 8f3710e2; none of the three is on main.
+- B WALLS CLIP (B's report of 6:45 PM MT; code e3bda5e9, the tip 129feddc adds the report alone: MEASURED): O807 to the lead (t36's landing, then D2's cards); O777, O784, O737 (the stand-in `waveDamageMult` deleted), O814 noted. STATED by B on e3bda5e9: `npm test` exit 0, 718 files passed; 10,928 passed, 0 failed, 48 skipped; build exit 0. New O838 B (a laid shape carries no key and counts whole behind a wall; B's pick taken by the lead; another owner, none named).
+- The lead's rulings of 6:48 PM MT: O813 yes (plate.row names no band, Q8's own rev after KIT 14 is on main, with the seal's path); O500 laid on G3 (the kit builds nothing; the count is G3's test; `cap.trigger` the screens' to settle; nothing); O798 the 54 item icons a go (WORLD 15, t37); new O839 A (the contract writes `src/contracts/world.ts`, one rev, t37; nothing).
+- New O840 H (t35's one red so far: `tests/bots/run.test.ts`, 131,646 ms against the file's 120000, 64,176 ms in t34's run: STATED by the lead; the cause UNKNOWN; nothing: the riders measure it). Laid from the lead's word before the measure is read; asked of the lead whether it stands, my pick: it stands.
+- O775: the play proof's first route on t35's tip, 9 of 9 Clear (STATED by the capture agent to the lead).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (25 pieces of the rows and 4 of the generator's words, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT, mine, mended before the push: the store's script first named the fetch 6:51 PM MT; the clock read 6:49 PM MT at the fetch, and the file says 6:49.
+
+NOT DONE: Q8's mail of 6:52 PM MT (O402 done at 00a236d6) is for the next rev. BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:49 PM MT). Laid on no row of its own: B's table of the eight red controls. The contract's whole run on 90b093df is in no report I read.
+
 ## OWED rev 34: t36's list as it stands; SEAMS A, SOUND 20's acted rides, plate.row measured, WORLD 14's run (Dec 3, 2026, 6:49 PM MT, read from the clock)
 
 OWED rev 34 is `10c6d72c` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:48 PM MT; MEASURED by `git ls-remote`: 10c6d72c8d5ba3c69572234748a52aa118a817d8). The commit under it, 88a30575 (pushed 6:47 PM MT, never mailed), holds the same rows and counts with one paragraph of section 2.2 one place lower. Main is still fc03d98d (MEASURED by a fetch at 6:48 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
