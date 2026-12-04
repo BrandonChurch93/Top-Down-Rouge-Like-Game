@@ -157,7 +157,7 @@ function need(): Sim {
 
 /** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
 let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
-/** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (the scene of main lists no look `smite` yet). */
+/** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (a sheet's tool: the scene lists the look `smite` itself, src/scenes/level/model.ts). */
 const smiteAt = new Map<string, number>();
 const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
 /** `smites`: 'off', 'event' (the sparks of the hits whose event said smite) or 'all' (every plain spark: not the rules). */
@@ -195,7 +195,13 @@ type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; b
 const ringsAs = new Map<RingLook, RingLook>();
 /** For a sheet alone (`reduceRings`): every ring is painted from a copy of its item with the bit of Reduce Motion on it. */
 let ringsReduced = false;
+/** For a sheet alone (`stillRays`): the Smite's spark is painted from a copy of its item with the bit of Reduce Motion on it. */
+let raysStill = false;
 function reRing(): void {
+  if (raysStill) {
+    const rays = smiteSparkPainter(frameInfo);
+    register('spark', SMITE, ANY, (item, sink) => rays({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
+  }
   for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
   if (ringsReduced) {
     for (const look of RING_LOOKS) {
@@ -430,17 +436,28 @@ const effectsDev = {
   reviveAtLevel(on: boolean): boolean { reviveAtLevel = on; return reviveAtLevel; },
   /**
    * For a sheet alone: every ring is painted as under Reduce Motion (rings.ts, REDUCE_MOTION: the bit of
-   * WorldFlags.reduceMotion). The scene's rev 9 sets that bit on the rider's item only; the page lays it on a
-   * copy of each ring's item, as the scene is asked to. Nothing of the state changes.
+   * WorldFlags.reduceMotion). The page lays it on a copy of each ring's item, as the scene does itself while
+   * the option is on (model.ts, STILLED; sceneMotion below turns the scene's own option). Nothing of the state changes.
    */
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
-   * For a sheet alone: the Smite's rays where the scene of main lists a plain spark. 'event': the sparks of
-   * the hits whose event said smite and that no guard halved (what the scene's rev 8, not on main, lists with
-   * the look `smite`); 'big': the sparks of the hits no guard halved on an elite, a giant, a boss or a part,
+   * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
+   * the hits whose event said smite and that no guard halved (what the scene lists itself with the look
+   * `smite`, so this mode changes no picture of a scene that does; kept for a tree whose scene does not); 'big': the sparks of the hits no guard halved on an elite, a giant, a boss or a part,
    * the bodies a Smite acts on (not the rules: for a ride whose knight holds no weapon of the Smite's rank);
-   * 'all': every plain spark (not the rules: to see many at once); 'off': main as it is.
+   * 'all': every plain spark (not the rules: to see many at once); 'off': the scene as it is.
    */
+  /**
+   * For a sheet alone: the Smite's spark painted as under Reduce Motion (the bit of WorldFlags.reduceMotion on a
+   * copy of its item, as the scene lays it on every spark while the option is on: model.ts, STILLED). A painter
+   * that does not read the bit lays the same picture. Nothing of the state changes.
+   */
+  stillRays(on: boolean): boolean { raysStill = on; if (!on) installEffects(); reRing(); return raysStill; },
+  /**
+   * For a sheet alone: the scene's own side of the player's Reduce Motion and the word of his `flashing`, as
+   * the app hands them (src/scenes/level/view.ts, setReduceMotion, setFlashing; null: the setting's start).
+   */
+  sceneMotion(reduce: boolean, flashing: string | null): { reduce: boolean; flashing: string | null } { scene.setReduceMotion(reduce); if (!scene.setFlashing) throw new Error('This scene takes no word of flashing'); scene.setFlashing(flashing); return { reduce, flashing }; },
   smites(mode: 'off' | 'event' | 'big' | 'all'): string { smiteMode = mode; if (mode === 'off') installEffects(); reRing(); return smiteMode; },
   /**
    * MEASURED off the rules' state at this tick: the living bodies whose own act is in `strike`, all of them

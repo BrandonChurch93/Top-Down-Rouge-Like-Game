@@ -127,8 +127,9 @@ export type LordOwn = {
   shielded: boolean;
   /** The weapon of the blow that locked victory. */
   killer: string | null;
-  /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
+  /** The neutral marks that stand, each a hazard with the effect `none` named by its id (neutralMark, O126). */
   marks: LordMark[];
+  /** THE SEAM (seam.ts): what waits for CONTRACT 3. */
   props: LordProp[];
   owed: LordOwed[];
   /**
@@ -319,6 +320,70 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
 }
 
 /**
+ * The class a hazard that hurts nobody carries: "`class` is still written (the type asks one) and says
+ * nothing on such a hazard" (types.ts, Hazard.effect). The least word of the type, as the enemies' neutral
+ * cues carry it (src/sim/enemies/reads.ts, NEUTRAL_CLASS); no reader of a hazard with an effect reads it.
+ */
+const NO_CLASS: DamageClass = 'Graze';
+
+/**
+ * Lay a neutral mark of the card under way (O126): a helper's entry circle, "non-damaging" (l.41), a
+ * "broken neutral entry cue" (FX6, l.32). It is the contract's hazard that hurts nobody (CONTRACT 3, H4:
+ * `effect: 'none'`, "a mark on the ground only (a spawn circle, an entry circle ...)") under the neutral
+ * mark `spot` ("a neutral broken circle where a body will stand", R71), told from this tick (H6). It is
+ * no danger mark: it stands in `LordOwn.marks` by its id and never in `LordOwn.hazards`, so the way-out
+ * check, the one-hit cap and the beats (beats.ts) never read it. `own.effect` says the same in the bag, as
+ * the enemies' cues do, for a reader of the older stand-in. The card makes it live (`liveNeutral`) and ends
+ * it (`endNeutral`); a gate, the death and a Rise again end it with every other mark.
+ */
+export function neutralMark(c: CardCtx, card: LordCard, at: Vec, r: number, strikeAt: Tick, strikeTicks: number): Hazard {
+  const tick = c.state.clock.tick;
+  const shape = { kind: 'circle' as const, x: at.x, y: at.y, r };
+  const h = addHazard(c.state, {
+    ownerId: c.body.id,
+    owner: 'boss',
+    attack: card.name,
+    card: card.code,
+    class: NO_CLASS,
+    phase: 'tell',
+    shape,
+    liveAt: strikeAt,
+    endAt: strikeAt + strikeTicks,
+    once: false,
+    raw: 0,
+    effect: 'none',
+    tellAt: tick,
+    mark: { kind: 'spot', shape: { ...shape }, from: tick },
+    own: { card: card.code, effect: 'none' },
+  });
+  c.own.marks.push({ id: h.id, card: card.code, kind: 'entry', x: at.x, y: at.y, r, from: tick, until: strikeAt + strikeTicks });
+  return h;
+}
+
+/** The neutral marks of a card stand live: the strike they were told for has begun (the helpers step out in them). */
+export function liveNeutral(c: CardCtx, code: string): void {
+  for (const m of c.own.marks) {
+    if (m.card !== code) continue;
+    const h = c.state.hazards.find((x) => x.id === m.id);
+    if (h && h.phase === 'tell') h.phase = 'live';
+  }
+}
+
+/** The neutral marks of a card are ended, or with no code every neutral mark of his. */
+export function endNeutral(c: CardCtx, code?: string): void {
+  const keep: LordMark[] = [];
+  for (const m of c.own.marks) {
+    if (code !== undefined && m.card !== code) {
+      keep.push(m);
+      continue;
+    }
+    const h = c.state.hazards.find((x) => x.id === m.id);
+    if (h) h.phase = 'spent';
+  }
+  c.own.marks = keep;
+}
+
+/**
  * The paint of a lane: its card's rectangle, carried in the hazard's mark as the contract's box under the
  * family the card's Tell names (types.ts, HazardMark; "Charge lane" is 'lane', "Stampede" 'stampede', "Bolt
  * line" 'boltLine', "Fissure" 'fissure'). It is set at the tell and stays the whole rectangle while a moving
@@ -327,6 +392,16 @@ export function lay(c: CardCtx, card: LordCard, shape: AnyShape, strikeAt: Tick,
  */
 export function printLane(c: CardCtx, h: Hazard, family: DangerMarkKind, box: BoxShape): void {
   h.mark = { kind: family, shape: box, from: c.state.clock.tick };
+}
+
+/**
+ * True when a stretch of a lane gets a tick of its strike: "A rim-shortened lane takes proportionally less
+ * time" (V4, l.99), read to its end (O824, the lead's word of Dec 3, 2026, 7:56 PM MT): a stretch whose
+ * proportional time, its length over the card's pace, comes to no tick lays no hazard and plays no tell for
+ * it. The time is counted as every time of the game is (ctx.ticks, LR86); no measure is this file's.
+ */
+export function runs(c: CardCtx, length: number, pace: number): boolean {
+  return c.ctx.ticks(length / pace) > 0;
 }
 
 /**
@@ -978,6 +1053,15 @@ export function shield(c: CardCtx, on: boolean): void {
   if (c.own.step !== 'break' && c.own.step !== 'dying') c.body.targetable = !on;
 }
 
+/** "Take a harmless plain recovery" (l.30): the plain fallback's own recovery, with no tell and no strike before it. */
+function plainRecovery(c: CardCtx, card: LordCard): void {
+  const tick = c.state.clock.tick;
+  c.own.fallback = true;
+  c.own.step = 'recovery';
+  c.own.from = tick;
+  c.own.until = tick + c.ctx.ticks(card.recoveryS);
+}
+
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
 function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   const { state, ctx, own, body } = c;
@@ -996,6 +1080,10 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   if (card.fits && !card.fits(c)) {
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (card.code !== plain.code) return startTell(c, plain, true);
+    // The plain fallback itself has no placement at this lock (W1 against the wall, O824): "If even the plain
+    // fallback cannot be read safely, take a harmless plain recovery" (l.30). No mark is laid and no tell
+    // is played for it.
+    return plainRecovery(c, card);
   }
   const tellS = tellSOf(c, card);
   const tellTicks = ctx.ticks(tellS);
@@ -1006,7 +1094,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   // the locked rider has one placement; the mirror and the rotation are a card's own to try in its tell.
   if (!answerable(c, card)) {
     endHazards(c);
-    own.marks = [];
+    endNeutral(c);
     const plain = c.lord.cards[c.lord.section.fallback]!;
     if (heldMarks(c).length > 0) {
       // "If no safe layout exists, wait for the old area to expire, then try the plain fallback once" (l.33).
@@ -1019,11 +1107,7 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
       return;
     }
     if (card.code !== plain.code) return startTell(c, plain, true);
-    own.fallback = true;
-    own.step = 'recovery';
-    own.from = tick;
-    own.until = tick + ctx.ticks(card.recoveryS);
-    return;
+    return plainRecovery(c, card);
   }
   own.step = 'tell';
   own.from = tick;
@@ -1316,7 +1400,7 @@ function cancel(c: CardCtx, helpersSay: boolean): void {
   for (const h of state.hazards) if (h.owner === 'boss' || own.helpers.some((x) => x.id === h.ownerId)) h.phase = 'spent';
   removeHelpers(c, helpersSay);
   own.held = [];
-  own.marks = [];
+  endNeutral(c);
   sinkProps(c, () => true);
   own.mem = {};
   own.card = '';
@@ -1627,7 +1711,7 @@ function restLord(state: State, ctx: Ctx, seconds: number): void {
   for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
   closeWindow(c);
   own.held = [];
-  own.marks = [];
+  endNeutral(c);
   sinkProps(c, () => true);
   own.mem = {};
   // "Clear every attack in flight and its mark" (l.43): a card's shield goes with its card, and he is hittable in the rest.
