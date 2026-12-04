@@ -20,6 +20,7 @@ import { FOOT_FRAMES, RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, si
 import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
@@ -406,6 +407,49 @@ describe('the map wall is IN the game: the switch', () => {
     expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
     // no new piece: the lower run is cut into as many pieces as GATES 1 had
     expect(made.run_low.pieces.count).toBe(4);
+  });
+
+  it('no dark upright line stands on the upper wall\'s face beside its gate, nor on the lower\'s: the run\'s own stones pass under the piers, and the count on the pieces the game loads is 0', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 4:38 PM MT, on the still of gate G1 north in the game: "the dark hairlines where
+    // the wall's pieces join are a seam, a fault at every gate, and are mended with R116's rev ..., with a count that
+    // holds it". MEASURED before the mend: the line is no join of two pieces; it is the bay's dark line down the
+    // outer side of each pier of the upper wall, painted by make.py (gate_bay), at 1608 and 1938 px of the run.
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    type Joint = { columns_px: number };
+    const made = JSON.parse(readFileSync(join(dir, 'make.json'), 'utf8')) as Record<string, { gate: { joint?: Joint }; pieces: { count: number } }>;
+    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { size: { px: number; setting: SettingName } };
+    // (1) make.py's own reading of the made upper run (joint_facts), as the lower run's is held above.
+    const joint = made[WALL_FRAMES.run.y0]!.gate.joint;
+    expect(joint, 'make.json reads the upper run\'s joint back').toBeDefined();
+    expect(joint?.columns_px).toBe(0);
+    // (2) THE COUNT, on the px of the pieces the game loads, by this test's own reading: a column is a dark upright
+    // line where, on at least LINE_SHARE of the rows that are painted through in it and REACH px to each side, it is
+    // darker than DARK of the darker of those two. Outside the gate's own opening (the plan's width about the run's
+    // middle, and JAMB px for the jamb's line at the iron) there is none.
+    const REACH = 3, DARK = 0.6, LINE_SHARE = 0.7, ROWS_LEAST = 30, SOLID = 200, JAMB = 3;
+    const lum = (d: Uint8Array, i: number): number => 0.299 * d[i]! + 0.587 * d[i + 1]! + 0.114 * d[i + 2]!;
+    for (const run of [WALL_FRAMES.run.y0, WALL_FRAMES.run.y1]) {
+      const lines: number[] = [];
+      let x0 = 0;
+      const pieces = Array.from({ length: made[run]!.pieces.count }, (_, k) => decodePng(readFileSync(join(dir, `${run}_${k}.png`))) as { width: number; height: number; data: Uint8Array });
+      const width = pieces.reduce((n, p) => n + p.width, 0);
+      expect(width).toBe(part.size.px);
+      const half = (settingNumber('escape_gate_width_L') / 2) * (width / settingNumber(part.size.setting)) + JAMB;
+      for (const p of pieces) {
+        for (let x = REACH; x < p.width - REACH; x++) {
+          let rows = 0, dark = 0;
+          for (let y = 0; y < p.height; y++) {
+            const i = (y * p.width + x) * 4, l = i - REACH * 4, r = i + REACH * 4;
+            if (p.data[i + 3]! < SOLID || p.data[l + 3]! < SOLID || p.data[r + 3]! < SOLID) continue;
+            rows++;
+            if (lum(p.data, i) < DARK * Math.min(lum(p.data, l), lum(p.data, r))) dark++;
+          }
+          if (rows >= ROWS_LEAST && dark >= LINE_SHARE * rows && Math.abs(x0 + x + 0.5 - width / 2) > half) lines.push(x0 + x);
+        }
+        x0 += p.width;
+      }
+      expect(lines, `${run}: the dark upright lines outside the gate's opening, in px of the run`).toEqual([]);
+    }
   });
 
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
