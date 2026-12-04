@@ -930,3 +930,19 @@ MEASURED on the tree of this commit:
 - The new test asks a sector that opens toward the wall and one that opens away from it (the point is the origin, not a place of the arc), with an inner radius over zero: behind the wall cut, short of it and on the far side not, a pillar in the wall's place nothing, no key nothing.
 
 NOT DONE: the same as the section before: nothing reads the key yet.
+
+## The world's contract says a hazard's box and the walls' cut; the table reads the scene's own rows (`agent/integration`, on main `5c18b0b9`; Dec 3, 2026, 7:45 PM MT)
+
+Two things, both ordered by the lead (6:19 PM and 6:48 PM MT), handed in for t37.
+
+1. OWED O803 (`84381ec7`, `tests/sim/integration/box-readers.test.ts` alone). The measured part of the table made the scene's row of a box by hand (two ends and a half width), so a field the scene's model adds was never read. It now lays the box as a hazard in its tell on a bed's state and takes the rows from the scene's own model (`new SceneModel()`, `tick`, `list`, the rows whose `id` is the hazard's), and reads them with `inHazardItem` as they stand.
+
+2. `src/contracts/world.ts` (`cbbce414`, `82f1c2c8`, `060eb0c6`), lent by the lead by name for this one rev. `WorldItem.mark`'s doc says a footprint that is a box in the scene's words (F's mails of 6:32 PM and 6:50 PM MT): the capsule in it end to end and, with it, `size2` (half its length) and `angle`; a live run's lane from the cut. A new optional field `cut` (kind hazard; a circle, a ring or a sector whose hazard carries `Hazard.clip`): what the walls leave of the mark, as wedges about the item's `x`, `y`, in F's words whole. By the lead's word of 6:53 PM MT the docs of `size2` and of `angle` name the hazard's square lane, and `mark`'s doc says that a hazard's box is said by its two ends and a weapon's (kind shape) by its middle and the middle of one short side. One word is not F's: his sentence said "`shape` capsule"; the scene's model (rev 13 `922d02aa`, `src/scenes/level/model.ts` l.1571 `shape = 'capsule';`, l.1619 `it.look = hazardLook(shape, h.class);`) writes the capsule into the look, so the doc reads "its look's shape capsule (`look`, `capsule.<class>`)" (the lead, 6:59 PM MT: "the doc says what the code does").
+
+MEASURED:
+- A script took the comment marks off `world.ts` and found F's words whole: `mark`'s doc, and the six paragraphs of `cut`'s doc.
+- The table on main `5c18b0b9` (this branch's merge `2c2cbae4`; 9 passed, the private file 3 passed; the counts read from the JSON): rows (1) to (5) not right, each with the numbers of the section "The readers of a box with a length" above; row (2), now read through the model, 412 of 165,832 and 6,100 of 140,572 differ, the same as the hand-made row gave.
+- The table on a scratch never pushed (trial/t35 `5cf870e5` + `84381ec7` + the scene's rev 13 `922d02aa`): row (2) 0 differ of 165,832 and 0 of 140,572; rows (1), (3), (4), (5) as before.
+- On `060eb0c6` (before the merge of main): `npm test` exit 0, 710 files, 10,861 passed, 0 failed, 1 expected fail, 48 skipped, 13 todo; build exit 0; replay 7 of 7.
+
+NOT DONE: no code reads `cut` (the scene writes it, the marks' painter reads it: their revs). The table on trial/t36's tip.
