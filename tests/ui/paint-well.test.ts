@@ -1,8 +1,9 @@
 // A bar's fill cut to the shape of its track's well (research/round7/compose/SCHEMA.md l.544; G's ask of
 // Dec 3, 2026, 10:52 AM MT): the fill's item names its track (`well`: the track's piece and rect) and the
 // register gives the track the well's own shape as a picture (`well_mask`); the painter lays that picture as it
-// lays the track and shows the fill only inside it. The committed register gives no track a shape yet: the test
-// stands on a made one. The made-up sizes and boxes of this file are no number of the game.
+// lays the track and shows the fill only inside it. The laying is held on a made register; the committed
+// register's shapes are read as they stand. The made-up sizes and boxes of this file are no number of the game.
+import { existsSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { addressOf, addressesOf, COMMITTED, lay, readRegister, wellShape, type KitRegister, type Piece } from '../../src/ui/kit-register';
@@ -11,6 +12,12 @@ import type { Rect } from '../../src/ui/window-rule';
 
 const TRACK = 'made.track';
 const BARE = 'made.bare';
+const TURNED = 'made.turned';
+const TURNED_SHAPE_FILE = 'kit/made.turned.well.png';
+/** Where a PNG's header holds its width and its height (four bytes each, the big end first). */
+const PNG_WIDTH_AT = 16;
+const PNG_HEIGHT_AT = 20;
+const PNG_NAME = /\.png$/;
 const FILL = 'made.fill';
 const SHAPE_FILE = 'kit/made.track.well.webp';
 const read = readRegister({
@@ -19,6 +26,7 @@ const read = readRegister({
   parts: {
     [TRACK]: { file: 'kit/made.track.webp', size: [300, 40], kind: 'plate', caps: [30, 40], bleed: { left: 2, top: 1, right: 3, bottom: 4 }, well: [9, 9, 29, 11], well_mask: SHAPE_FILE },
     [BARE]: { file: 'kit/made.bare.webp', size: [300, 40], kind: 'plate', caps: [30, 40], well: [9, 9, 29, 11] },
+    [TURNED]: { file: 'kit/made.turned.webp', size: [40, 300], kind: 'plate', caps: [30, 40], turned: true, well: [9, 9, 29, 11], well_mask: TURNED_SHAPE_FILE },
   },
   by_code: { [FILL]: { kind: 'ramp', top: '#102030', bottom: '#405060', gloss: '#ffffff', gloss_strength: 0.5, gloss_h: 0.2, gloss_at: 0.3 } },
 });
@@ -34,6 +42,15 @@ describe('the shape of a track\'s well in the register', () => {
     const laid = lay(MADE, track(TRACK), BOX);
     expect(laid.kind).toBe('slices');
     expect(wellShape(MADE, track(TRACK), BOX)).toEqual({ ...laid, address: addressOf(SHAPE_FILE) });
+  });
+
+  it('of a turned track is turned as its track is: the track\'s own laying, read lying down, with the shape\'s picture', () => {
+    const laid = lay(MADE, track(TURNED), BOX);
+    expect(laid.kind).toBe('slices');
+    expect((laid as { turned?: true }).turned).toBe(true);
+    const shape = wellShape(MADE, track(TURNED), BOX);
+    expect(shape).toEqual({ ...laid, address: addressOf(TURNED_SHAPE_FILE) });
+    expect(shape?.turned).toBe(true);
   });
 
   it('is none for a track the register gives no shape, a part it does not hold, no piece', () => {
@@ -55,6 +72,19 @@ describe('the shape of a track\'s well in the register', () => {
     const shaped = wells.filter(([, row]) => row.well_mask !== undefined).map(([name]) => name);
     console.log(`well shape: the committed register holds ${wells.length} parts with a well (${wells.map(([name]) => name).sort().join(', ')}); ${shaped.length} with the well's shape`);
     for (const name of shaped) expect(wellShape(COMMITTED, track(name), BOX)).not.toBeNull();
+  });
+
+  it('the committed register: a shape\'s picture is as wide and as high as its track\'s picture as the file stands, so one laying fits both, turned or not', () => {
+    const shaped = Object.entries(COMMITTED.parts).filter(([, row]) => row.well_mask !== undefined);
+    let sized = 0;
+    for (const [name, row] of shaped) {
+      const file = `public/${addressOf(row.well_mask!)}`;
+      if (!existsSync(file) || !PNG_NAME.test(file)) continue;
+      const bytes = readFileSync(file);
+      expect([bytes.readUInt32BE(PNG_WIDTH_AT), bytes.readUInt32BE(PNG_HEIGHT_AT)], name).toEqual(row.size);
+      sized += 1;
+    }
+    console.log(`well shape: ${sized} of ${shaped.length} shapes' pictures read, each the size of its track's picture (turned: ${shaped.filter(([, row]) => row.turned === true).map(([name]) => name).join(', ') || 'none'})`);
   });
 });
 
