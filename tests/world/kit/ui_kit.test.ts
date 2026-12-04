@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, GLYPHS, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, STOOD_FOR, asksOf, build, check, faceOf, holdsOf, iconName, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -28,6 +28,8 @@ const files = made.files as Map<string, Uint8Array>;
 const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')).states).filter((k) => !k.startsWith('_'));
 /** Every screen whose layouts are carried (a folder of src/ui/layouts/). */
 const carried = readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+/** The ids of the plan's part list: what a path into the record's part pictures is read by (`iconName`). */
+const ids = new Set((JSON.parse(readFileSync(join(ROOT, BUILT_LIST), 'utf8')).parts as { id: string }[]).map((one) => one.id));
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
@@ -95,7 +97,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const names = new Map<string, Set<string>>();
     for (const screen of carried) for (const f of readdirSync(join(ROOT, LAYOUTS, screen)).filter((n) => n.endsWith('.json'))) {
       const walk = (e: { icon?: unknown; children?: unknown[] }) => {
-        if (typeof e.icon === 'string') names.set(e.icon, (names.get(e.icon) ?? new Set()).add(screen));
+        // By the kit's name of it: a part's own picture named by its path is that part (the test of the paths, below).
+        if (typeof e.icon === 'string') { const name = iconName(e.icon, ids); names.set(name, (names.get(name) ?? new Set()).add(screen)); }
         for (const c of e.children ?? []) walk(c as { icon?: unknown; children?: unknown[] });
       };
       for (const e of JSON.parse(readFileSync(join(ROOT, LAYOUTS, screen, f), 'utf8')).elements ?? []) walk(e);
@@ -112,6 +115,43 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     expect(unsaid).toEqual([]);
     // No name of the record's kind (`icon.` and a name) is lacking: what is listed is a layout that names a file's path.
     expect(register.lacking.filter((l) => l.what === 'icon' && !l.name.includes('/')).map((l) => l.name)).toEqual([]);
+  });
+
+  it('reads an icon named by a path into the record\'s part pictures as the part whose name leads the file\'s name', () => {
+    // research/round7/compose/SCHEMA.md l.121: a layout names an icon by "a part id `icon.<name>` or a picture path".
+    // The built site loads nothing of references/: the path of a part's own picture is that part (the lead's
+    // ruling of Dec 3, 2026, 6:48 PM MT: "the kit's own list reads the path of the seal's file as the row seal").
+    const paths = new Map<string, string[]>();
+    for (const screen of carried) {
+      for (const f of readdirSync(join(ROOT, LAYOUTS, screen)).filter((n) => n.endsWith('.json'))) {
+        const walk = (e: { icon?: unknown; children?: unknown[] }) => {
+          if (typeof e.icon === 'string' && e.icon.startsWith(KIT_FILES)) paths.set(e.icon, [...new Set([...(paths.get(e.icon) ?? []), screen])]);
+          for (const c of (e.children ?? []) as { icon?: unknown; children?: unknown[] }[]) walk(c);
+        };
+        for (const e of JSON.parse(readFileSync(join(ROOT, LAYOUTS, screen, f), 'utf8')).elements ?? []) walk(e);
+      }
+    }
+    expect(paths.size).toBeGreaterThan(0);
+    const asks = asksOf(ROOT);
+    const held = holdsOf(ROOT, register.parts) as { askedBy: Map<string, string[]> };
+    for (const [path, screens] of paths) {
+      const name = iconName(path, ids);
+      // Every such path of the carried layouts leads with a part of the plan's list, the longest such name.
+      expect(name, path).not.toBe(path);
+      expect(ids.has(name), path).toBe(true);
+      expect(path.slice(path.lastIndexOf('/') + 1).startsWith(`${name}.`), path).toBe(true);
+      // Asked by the part's name, with the screens that name the path; never by the path.
+      expect(asks.has(path), path).toBe(false);
+      for (const screen of screens) expect(asks.get(name)?.screens ?? [], path).toContain(screen);
+      // And the part is laid, so nothing is listed as lacking for it.
+      expect(register.parts[name], path).toBeDefined();
+      // The hold reads the path the same way: the part's file is asked by every screen that names the path.
+      for (const screen of screens) expect(held.askedBy.get((register.parts[name] as { file: string }).file) ?? [], path).toContain(screen);
+    }
+    expect(register.lacking.filter((l) => l.name.startsWith(KIT_FILES)).map((l) => l.name)).toEqual([]);
+    // Any other word is the name as it stands: an icon's id, and a path that leads with no part of the list.
+    expect(iconName('icon.close', ids)).toBe('icon.close');
+    expect(iconName(`${KIT_FILES}redraw/no.such.part.png`, ids)).toBe(`${KIT_FILES}redraw/no.such.part.png`);
   });
 
   it('lays the compose tool\'s glyphs by code with the record\'s own numbers: the arrow and the plus', () => {

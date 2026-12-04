@@ -4,6 +4,87 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O238, the sheet made again: the Giant Boar Raider in each window's OWN judged ride, on the landed main (10:00 to 10:07 PM MT, Dec 3, 2026)
+
+The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own window on the landed main, the file and the tick named on the sheet, and per panel whether a figure lies under a HUD piece. No take, nothing generated, no film.
+
+- THE TREE: agent/world-kit 2c040cc4, which is KIT 16 (79ab798a) with the landed main 36e6bd11 (T36) merged; the kit built by `node pipeline/art/ui_kit.mjs` (`--check` whole).
+- THE RIDES, the landed main's own files (blobs by `git ls-tree HEAD judged/`): wide 1f82fd29, iPad d71f978b, upright phone 83bb94a8, sideways phone a685c2b1.
+- THE STEPS, by `node tests/world/kit/field_steps.mjs --replay <ride> --form giant` (the Giant's largest blow with 0.25 to 0.8 of its health left, 6 steps on), MEASURED: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344 (the same four as the rehearsal on the tree before T36).
+- THE STILLS: `node tests/world/kit/field_stills.mjs --replay <ride> --steps <n> --window <its window> --bare`, four each (painted, stand-in, and both with the interface off); every one exit 0, 51 or 53 checkpoints met.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit field in a run, the Giant Boar Raider in each window's own judged ride, painted beside the stand-in in the four windows - 2480x2750.webp` (1,134,576 bytes). Each row names its ride's file and step. LOOKED AT.
+- PER PANEL, a figure under a HUD piece (MEASURED: the px of the figures and marks, found with the interface off, that the interface's own pixels cover):
+  - the wide window, `judged/la1-1-none-seed-20261202-wide.json`, step 21090: NOT SEEN. 0 of 4,154 px. The figure 1177 and the health mark stand over the Giant in the field's middle.
+  - the iPad, `judged/la1-1-none-seed-20261202-ipad.json`, step 21763: SEEN. 3,326 of 8,233 px lie under the interface: the figure 1435 stands under the boss bar's lower rail, its upper half hidden; the health mark below it is whole. The sheet shows the place a third time with the interface off.
+  - the upright phone, `judged/la1-1-none-seed-20261202-phone-upright.json`, step 20387: NOT SEEN. 0 of 8,352 px. The figure 855.
+  - the sideways phone, `judged/la1-1-none-seed-20261202-phone-sideways.json`, step 21344: NOT SEEN. 0 of 7,607 px. The figure 1233.
+- WHAT THIS IS NOT: one step a window is no search of the whole fight. That a figure is not under the interface at these four steps does not say it never is.
+- THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
+- NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
+
+## KIT 17: plate.row names no band; the seal's path is the row seal; the three old sheets out (10:09 to 10:11 PM MT, Dec 3, 2026)
+
+The lead's ruling of 6:48 PM MT (plate.row) and his word of 10:10 PM MT (the three old sheets out in this same rev; no remake now).
+
+- RED first (the rev before this one): `tests/world/kit/ui_kit.bands.test.ts` (plate.row's row carries no band; `frameIn` on it gives null) and `tests/world/kit/ui_kit.test.ts` (every icon a layout names is held; a path into the record's part pictures is read as its part). MEASURED: 4 failed, 80 passed of 84 in tests/world/kit; tsc 1 error (no `iconName`).
+- THE CURE: `assets-src/ui-kit/bands/make.py` `RULED_NONE` (names and words, no number) and `bands.json`; `pipeline/art/ui_kit.mjs` `iconName`, read in the asking (both walks) and in the hold. MEASURED: the bands 16 frames, 7 read, 9 not read, 8 of them name no band; the kit 188 parts, 6 by code, 0 lacking (was 1: `references/kit/parts/redraw/seal.seal.png` of main_menu), `--check` whole; the register's plate.row holds no `band_pt`; quick list 14 files, 160 passed; tsc 0.
+- NOT TOUCHED: the record's own row of plate.row; panel.frame's band (as drawn); src/ui (the screens').
+- THE THREE OLD SHEETS of `replays/la1-1-all-seed-0`, a computer's ride, whose iPad and phone panels claimed a window they were not made in, are out of `assets-src/ui-kit/proof/` in this rev. They have NO rows in ASSETS.md (a proof sheet made by code has none there; a row of a file that is not in the tree is a fault of `npm run marks`), so each is said here, with the commit that held it:
+  - `Dusk Knight - kit field in a run, an elite Boar Raider at step 12116, painted beside the stand-in in the four windows - 2846x2580.webp`: added in 0751a5a2, last held at 5678debf.
+  - `Dusk Knight - kit field in a run, an elite Gargoyle Hound at step 24350, painted beside the stand-in in the four windows - 2884x2580.webp`: added in 0751a5a2, last held at 5678debf.
+  - `Dusk Knight - kit field in a run, the Siege-Breaker Ogre at step 38794, painted beside the stand-in in the four windows - 2340x2580.webp`: added in 0751a5a2, last held at 5678debf.
+  - (The Giant's at step 19264: added in 0751a5a2, last held at 2c040cc4.) The sheet of step 34882 stays: it is the wide window in the wide window's own judged ride.
+- NO REMAKE of the three (the lead: only if the judged list's rows ask for the other bodies).
+
+## The Defeat working sheet as a JPEG under 3 MB (10:07 PM MT, Dec 3, 2026)
+
+The lead, 10:06 PM MT: the sheet's PNG of 5,398,326 bytes out of the tree at both places, a JPEG under 3,000,000 bytes in their place. Nothing composed again, nothing cut or painted for Defeat.
+
+- `python3 assets-src/ui-kit/proof_defeat_art.py --lighten 79ab798a` (a new way of that script, run once): it read the PNG from git (held to sha256 f557953d...), and wrote `... Defeat art, the four windows, cuts as drawn, no take - 4492x2344.jpg` at `references/working/` and at `assets-src/ui-kit/proof/`: MEASURED 4492 x 2344, JPEG quality 87 (the first of 95, 93, 91, 89, 87 under the limit), 2,817,668 bytes, sha256 cd642aa7e18d.... The two PNGs are out of the tree; they stand in the history at 79ab798a.
+- The row of ASSETS.md and the sheet's own RECIPE.md under references/working/ name the JPEG and say what it is made from. The wide window's PNG (2,792,331 bytes) stays as it is.
+- NOT RUN: the script's composing run (it would make the working sheet again from today's stills; nothing more is made for Defeat until Brandon's word). It still writes PNGs: a sheet made again by it would have to be lightened again.
+
+## KIT 16: the app's icon by LR159, the master and the exports, a WORKING PICTURE, NOT APPROVED (9:19 to 9:35 PM MT, Dec 3, 2026)
+
+The lead, 9:17 PM MT (for the gate's M12.14): the master by ONE edit of the clean UI9-4; tests red first; the exports of LR159's list by one script; a row of ASSETS.md and the register's part as a working picture; a sheet. Built before the damage-figure sheet because the landed-t36 mail was not in.
+
+- THE TAKE: 1 made, `app.icon` take 1, `assets-src/ui-kit/original/takes/app_icon_t1.png`, kept as a working picture, NOT APPROVED. STATED: the call named `gpt_image_2_6_sunburst` (the words in RECIPE.md, KIT 16, written 9:21 PM before the call). MEASURED by `npm run marks`: the file's block says `gpt-image` and no more, made 9:21:30 PM MT. The kit's count of takes: 9 made.
+- MEASURED: the model repainted the whole square (inside radius 490 px the take differs from the original by 9.1 levels on the mean), so the original is laid back by script: `assets-src/ui-kit/icon/make.py` takes the take in the grey wedges and the rim alone. The master `icon/master.png`: 1254 x 1254 RGB, sRGB chunk, 2,465,483 bytes; 1,439,172 px the original's, 32,598 mixed at the seam (none inside radius 490 px), 100,746 the take's.
+- THE TESTS (`tests/world/kit/ui_kit.icon.test.ts`, 7): RED in f7715806 (7 failed: no record); green now. They hold: the interior inside radius 490 px pixel for pixel the original's; no grey of `#797773` in the four corners nor on the rim; no transparent pixel; the 1024 px file 1024 x 1024, opaque, sRGB; the list whole with sizes, bytes and sha256; the adaptive layers; the .ico's three sizes; what ships and the register's part.
+- THE EXPORTS, by `python3 assets-src/ui-kit/icon/make.py` (MEASURED, the files' own bytes):
+  - `icon/store/app-icon-1024.png`: 1024 x 1024, 1,717,992 bytes; does not ship (the store build's)
+  - `icon/store/play-icon-512.png`: 512 x 512, 511,316 bytes; does not ship (the store build's)
+  - `icon/store/adaptive-foreground-432.png`: 432 x 432, 264,447 bytes; does not ship (the store build's)
+  - `icon/store/adaptive-background-432.png`: 432 x 432, 1,186 bytes; does not ship (the store build's)
+  - `icon/store/adaptive-monochrome-432.png`: 432 x 432, 2,092 bytes; does not ship (the store build's)
+  - `icon/web/icon-maskable-512.png`: 512 x 512, 454,285 bytes; ships as `assets/ui/icon/icon-maskable-512.png`
+  - `icon/web/icon-maskable-192.png`: 192 x 192, 70,966 bytes; ships as `assets/ui/icon/icon-maskable-192.png`
+  - `icon/web/icon-any-512.png`: 512 x 512, 454,285 bytes; ships as `assets/ui/icon/icon-any-512.png`
+  - `icon/web/icon-any-192.png`: 192 x 192, 70,966 bytes; ships as `assets/ui/icon/icon-any-192.png`
+  - `icon/web/apple-touch-icon.png`: 180 x 180, 63,049 bytes; ships as `assets/ui/icon/apple-touch-icon.png`
+  - `icon/web/favicon-32.png`: 32 x 32, 2,614 bytes; ships as `assets/ui/icon/favicon-32.png`
+  - `icon/web/favicon-16.png`: 16 x 16, 777 bytes; ships as `assets/ui/icon/favicon-16.png`
+  - `icon/web/favicon.ico`: 48 x 48, 9,040 bytes; ships as `assets/ui/icon/favicon.ico`
+- THE PATHS THE PAGE WOULD NAME (not wired by me; index.html and the manifest are the lead's to route): `assets/ui/icon/favicon.ico`, `assets/ui/icon/favicon-32.png`, `assets/ui/icon/favicon-16.png` (the tab); `assets/ui/icon/apple-touch-icon.png`; the manifest's four entries `assets/ui/icon/icon-any-192.png` and `icon-any-512.png` (purpose any), `icon-maskable-192.png` and `icon-maskable-512.png` (purpose maskable). The store build's files: `assets-src/ui-kit/icon/store/app-icon-1024.png` (Apple; the file M12.14 reads), `play-icon-512.png`, `adaptive-foreground-432.png`, `adaptive-background-432.png`, `adaptive-monochrome-432.png`.
+- THE KIT (`pipeline/art/ui_kit.mjs`): ships the eight web files byte for byte under `icon/`, each row of the pack traced to the take and the picked original; the register's part `app.icon` (`icon/icon-any-512.png`, kind piece, status `not approved`, hold `menus`). MEASURED: 188 parts, 188 files, 1 lacking as before; `--check` whole; `npm run marks` PASS, 0 faults (190 files under public/assets/ traced).
+- TWO TESTS OF THE KIT CHANGED, and why (`tests/world/kit/ui_kit.hold.test.ts`): "every picture of the pack has one of the two words" now leaves out the icon's files that no part names (the page's own, which no painter loads: they have no word); "no picture ships twice" leaves out the `maskable` files, which the plan's list asks beside the `any` ones and which are the same pixels.
+- THE LEDGER (`node src/app/doorways/picture-memory.mjs`, MEASURED: PASS, peak 184.5 MB of 300 MB): it counts every picture under public/, so the seven icon pictures no painter loads stand in its base, 1,478,208 bytes that the game never holds; the part's 512 px file stands with the menus, 1,048,576 bytes, and that one the painter does load (src/ui/kit-register.ts loads every part's file) though no screen shows it.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit app icon by LR159, the master beside the approved UI9-4, the four corners at 400 percent, and the 1024, 180, 32 and 16 px cuts - 5300x3510.webp` (1,863,138 bytes), by `assets-src/ui-kit/proof_app_icon.py`. It also shows the Android layers, which the order did not ask. LOOKED AT; the faults a fresh eye would name are in RECIPE.md, KIT 16 (the seam's faint arc in both right corners, a kink in the cloak's edge lower right, the dark band between the plume's locks upper left, the monochrome blob that does not read as a helmet, the 16 px smudge).
+- NOT DONE: index.html, the manifest, the store build (not mine). No second take (one was the order). The monochrome layer is not drawn.
+- QUESTIONS, each with my pick: (1) the monochrome silhouette by colour is poor; a drawn one needs a take or a hand: my pick, leave it until Brandon has seen the master. (2) the part `app.icon` makes the painter load a 512 px picture no screen shows: my pick, keep it as ordered, or name the part and let it carry no file if the register's reader allows a part without one (it does not today). (3) `maskable` and `any` as two files of the same pixels: my pick, two files, as the list reads.
+
+## O238, the correction: each window from its own ride (the tools, 9:02 to 9:11 PM MT, Dec 3, 2026; the sheet waits on the landed t36)
+
+The lead, 8:49 PM MT: the stored ride `replays/la1-1-all-seed-0` is a COMPUTER's ride (STATED by the scene's agent, measured on the built page: view 24 x 13.5 L); a phone window laid over it cuts its view, so the two phone panels of the sheet at step 19264 are no readings of a phone's play. Not a fault of the painting; a fault of what the panel claims. ORDER: the sheet again with each panel from the judged ride of its own window at the Giant's fight, the step under each panel, and per panel whether a figure lies under a HUD piece; after the landed-t36 mail.
+
+- WHAT IS BUILT NOW (no take, nothing generated, no code of the game):
+  - `tests/world/kit/field_steps.mjs --replay <file> --form <word>`: the step at which a body of that form takes its largest blow with 0.25 to 0.8 of its health left, and 6 steps on (the rule of the first sheets, which was a probe of mine and not committed; now a file). Played headless by the rules' own modules.
+  - `tests/world/kit/field_stills.mjs --bare`: each still once more with the interface off (the capture tool's own `interface: false`), the same page, step and pack.
+  - `assets-src/ui-kit/proof_field_run.py ... --own "<what>" <window>=<step>=<ride> ...`: one sheet, a row a window, the ride and the step in the row's line. The places are found on the bare pair (a figure under the interface is found whole); the interface's pixels are those where the still and its bare one differ; the row says how many px of the figures and marks lie under them, lines such a place red and adds the painted cut with the interface off.
+- MEASURED, A REHEARSAL on this branch's tree (T35's main under it; the sheet of it was looked at and thrown away, it is not the ordered sheet): the four judged rides `judged/la1-1-none-seed-20261202-<window>.json` are the same blobs on main 55509eee and on trial/t36 3e2a662d (2b554e17, 77da2d75, f84522b1, c6ee622b). The Giant Boar Raider's step by the rule: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344. 16 stills, every one "checkpoints met" (49, 51, 51, 53). Px of the figures and marks under the interface: wide 0, iPad 3,326 of 8,233, upright phone 0, sideways phone 0. SEEN on the iPad's row: the figure 1435 over the Giant lies under the HUD's boss bar (the Giant stands at the top of his ring, the bar over it); with the interface off the figure is whole.
+- NOT DONE: the ordered sheet (on the landed main, whose HUD is t36's). UNKNOWN until then whether the landed HUD moves the iPad's reading.
+- MEASURED: tests/world/kit, engine-math, no-clock, the rights and the marks' tool's test 13 files, 150 passed; tsc 0 errors.
+
 ## KIT 15: the Defeat art, cut B of the picked picture, built in as a working picture, NOT APPROVED (8:30 to 8:38 PM MT, Dec 3, 2026)
 
 The lead, 8:14 PM MT (the manager's word of BUILD-36B): "Cut B, the knight whole, stands as the working pick"; cut B of UI11-4 built in as the Defeat art's working picture in the four windows, registered not approved (a cut, no take, nothing repainted), through the sheets' painter (WORLD 16); the clean plate's one take STAYS HELD. The lead, 8:30 PM MT: the dead-beside-live sheet is taken; the dead Skip's fault is sent to the screens' agent.
