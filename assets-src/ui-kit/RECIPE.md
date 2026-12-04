@@ -668,6 +668,17 @@ THE 16 PX ICON, the manager's second fault ("AT 16 PX the icon is a smudge. Noth
 
 THE LIMITS (the lead's rule of 1:22 AM MT): every suite of the nine other test files of `tests/world/kit/` names `READS_MS = 60_000` (they read the built kit, carried files or decode pictures; none rides the loop), and a test of `ui_kit.test.ts` holds that every suite of the kit's test files names it and that no test stands outside a suite.
 
+### O864's rest: the XP bar's right end at a whole bar, the Pause's and the chest's bars, a sheet (3:44 AM MT, Dec 4, 2026)
+
+No take, nothing generated. Three tools make the stills, one script the sheet:
+
+- `node tests/world/kit/hud_steps.mjs --replay <judged ride> [--until <step>]` plays the ride headless and names the step at which the experience bar is fullest and the steps of a chest's stages.
+- `node tests/world/kit/field_stills.mjs --replay <ride> --steps <that step> --window <window> --out <dir>` stills the game's page there.
+- `node tests/world/kit/stills.mjs pause chest/chest_summary_one` stills the two screens; `node tests/world/kit/stills.mjs --whole bar.fill.cyan hud/hud_wave` stills the HUD with the XP fill at its whole amount: the page from the source by the pinned Vite, the layout's file answered with that one field changed. It is the tool's trial of the painter, NOT a moment of the game: no layout holds a whole bar, and a ride's bar is whole for no step.
+- `python3 assets-src/ui-kit/proof_hud_wells_rest.py <whole stills> <ride stills> <screens' stills> <tree's word> <window>:<ride>:<step>:<XP held>:<XP needed> ...` finds each fill by its colour (the sheet's own rules), cuts its end and says what it measured; it PROVES the whole bar's still and the ride's apart (not equal pixel for pixel; the whole fill's right end right of the ride's) before it writes, and stops where that does not hold.
+
+The sheet is under proof/; the report says what was seen.
+
 ## The kit through the door on WORLD 7 (the lead's standing order)
 
 Written Dec 3, 2026, 10:22 AM MT. No take, nothing generated. A thrown-away worktree of `agent/world-sheets` c53cf967 (Q1's WORLD 7, which holds KIT 5, KIT WELLS and KIT 6 rev 1 87d038f1) with Q1's own committed `public/assets/ui/`, nothing of this branch written into it but `tests/world/kit/stills.mjs` of this branch (for `<screen>/<moment>`): `rm -rf dist; node tests/world/kit/stills.mjs level_up/hand_standard hud/hud_wave`. MEASURED: the build exit 0; in each of the four windows \"the kit's 68 files answered\"; 8 stills made. Kept, the page's own canvas at the game's size, byte copies of the stills, no content credentials (MEASURED: a PNG with no `caBX` chunk; drawn by the page): `proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967 - 1920x1080.png` and `proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967, upright phone - 1179x2556.png`.
