@@ -3,6 +3,31 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## A FAULT OF THE LANDED MAIN, found by the marks' proof (Dec 4, 2026, 1:58 to 2:07 AM MT): the page does not meet the stored rides past the first boss
+
+Mailed to the lead (high, a blocker of every proof past the first boss) and to the capture's agent (low) at 2:06 AM MT.
+How it was found: `node src/world/marks/dev/proof.mjs --replay replays/la1-1-all-seed-0.json` into a scratch
+folder (out/work/marks-20, git-ignored), to run the sheets' tools with their new refusals in the whole proof.
+It ended at its stills: "the page does not meet the replay's checkpoints on the way to step 20810: 70 of 74 equal".
+MEASURED 1:59 to 2:05 AM MT with the repo's own tools, on 0ff0c2cc (main 43ae4af6; beside it only tests/,
+the report, the proofs and five dev files no page loads), the page built anew, drawn in software:
+- `node tools/replay.mjs replays/la1-1-all-seed-0.json` (headless): PASS, 129 of 129 checkpoints, the end equal.
+- `npm run view -- --replay replays/la1-1-all-seed-0.json --tick 19600`: PASS, 70 checkpoints met.
+  `--tick 19700`: FAIL, 70 of 71 equal. `--tick 20810`: FAIL, 70 of 74. The file's 66th checkpoint is
+  `bossDeath` (gate tick 19477, tick 19015); the 67th to the 70th are two hands (ticks 19015 and 19016); the
+  71st, the first that differs, is `beforeChest` (gate tick 19691, tick 19188).
+- `npm run view -- --replay replays/la1-1-none-seed-0.json --tick 41000`: FAIL, 64 of 115 equal; its 65th is
+  `livePlay` (gate tick 20987, tick 20583), the first after the boss's chest (ticks 19979 to 19983).
+  `la1-1-none-seed-3.json --tick 13400`, no boss before it: PASS, 46 met.
+- The same count in each of five runs of the first ride to step 20810 (still.mjs with the packs, without
+  them, with the interface and without it; npm run view): 70 of 74.
+- On main 36e6bd11 (10:20 PM MT, Dec 3) the then stored ride passed in the page to step 38341 (the ten proofs).
+UNKNOWN: the cause. I read none of the capture's, the scene's or the rules' code for it. The three stored
+rides say buildCommit 8bfbdb14d (t37's union).
+WHAT IT BLOCKS FOR Q6: no still of the Breaker's lane, circle or sector nor of the landing rings can be made
+on this main from the stored ride; proof.mjs was not run whole with the new refusals (its tools were
+measured one by one on last night's stills, section below).
+
 ## MARKS 20 for t39 (Dec 4, 2026, 1:25 to 1:58 AM MT): the tests' named limits, the sheets' proof that stills differ, the flip of Hazard.shape
 
 NOT HANDED IN YET: by the lead's wait rule (1:53 AM MT) the candidate makes its whole run on a scratch union
