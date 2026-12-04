@@ -273,6 +273,22 @@ describe('a word stands where the page lays its lines', () => {
     expect(paint.lineBox(line, 3, laid, face)).toEqual({ top: box.top, height: line * 3 });
   });
 
+  it('a face told in the layout\'s points: the baseline lies where the browser lays it in points, shown larger: half of what the line is taller than the rise and fall, floored to a whole point, and the rise, times the pixels of a point', () => {
+    // Made up: 2 px a point; at the word's size in points the face rises 15 and falls 8, both whole (the browser rounds them).
+    const inPoints = { rise: 15, fall: 8, unit: 2 };
+    const under = (lineHigh: number): number => (Math.floor((lineHigh / inPoints.unit - (inPoints.rise + inPoints.fall)) / 2) + inPoints.rise) * inPoints.unit;
+    const box = paint.lineBox(line, 1, laid, inPoints);
+    expect(box.top + under(line)).toBe(laid.ascent);
+    expect(box.height).toBe(line);
+    // Not the face centred to the fraction of a pixel: that baseline lies lower.
+    expect(under(line)).toBeLessThan(line / 2 + ((inPoints.rise - inPoints.fall) * inPoints.unit) / 2);
+    // A line taller than the letters: the canvas centres its letters on the line, the baseline lower by half the rest.
+    const tall = 60;
+    expect(paint.lineBox(tall, 1, laid, inPoints).top + under(tall)).toBe(laid.ascent + (tall - laid.content) / 2);
+    // More lines: the same first line, each line one more height.
+    expect(paint.lineBox(line, 3, laid, inPoints)).toEqual({ top: box.top, height: line * 3 });
+  });
+
   it('with no face to measure the lines are the canvas\'s own box, from its top', () => {
     expect(paint.lineBox(line, 1, laid, null)).toEqual({ top: 0, height: laid.content });
     expect(paint.lineBox(line, 2, laid, null)).toEqual({ top: 0, height: laid.content + line });
