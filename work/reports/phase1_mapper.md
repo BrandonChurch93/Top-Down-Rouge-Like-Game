@@ -1,5 +1,27 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, eleventh note: the fetches of 12:28 and 12:37 AM MT laid (eight reports); the lead's row of 12:30 AM MT is O918; main moved by the reference chat alone (Dec 4, 2026, 12:41 AM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, Dec 3, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 12:41 AM MT by `git ls-remote`: main is fa1b9c26 ("Round 6: land 25 M5c Phase 24 WebP takes via /dev/shm plumbing (Landing 34a, v11)", pushed 12:38:58 AM MT by its commit's own time, one parent c4b8418a; 25 files, all under references/drafts/round-6/extra, none under src/data: MEASURED by `git diff --name-only`). It is not t37's landing: `trial/t37` 8bfbdb14 is no ancestor of it (MEASURED), and no landing mail has come. `trial/t37` is on origin at 8bfbdb14 (not merged, not read); `agent/gate` stands at 6546cfec (no new gate block). Not merged by me.
+- The lead's mail of 12:30 AM MT gave one row the id O891 (the enemy's turn hold, a typed number in the scene, allowed for the one trial t38). O891 is taken here (the riders' row of M5's table, named in my notes since the first note of 10:15 PM MT, Dec 3), so by the lead's order the row is O918; the lead and the scene were told at 12:31 AM MT. A fault of mine in that mail to the lead: it said "since 9:56 PM"; the first note that names O891 is the one of 10:15 PM MT.
+- Read whole and laid since the tenth note, every quoted piece checked against the report's text by the script. The fetch of 12:28 AM MT:
+- the scene's (SCENE 32 rev 1 with SCENE FLIP rev 2; its whole run on a scratch union has five reds, all the rider painter's): new rows O918 (the turn hold; waits on the data), O919 (the walls from the bounds, a stand-in; waits on the field and the contract), O920 (the app's hand on `cuedBodies` and the Guide arrows; the screens'), O921 (an elite's going; the lead's word on the scene's pick), O922 (an elite's bar in air over his head; the scene's own); O773, O722, O910, O825, O781, O869;
+- the capture's (JUDGED T38, 27 of 70 views on its branch; a correction of its own): O97, now the capture's own;
+- the riders' (t37's stored rides and LA1.1's table made on the trial ahead of the landing): O89;
+- the boss roles' (nine doors after hook 2, for hook 3, no whole run): new row O923; O857, O859, O860, O896;
+- the screens' third helper's (O83's binder built; O753's two measures made): O83, O753, O81.
+- The fetch of 12:37 AM MT:
+- the elites' (ELITES 20: the Heavy Cleave begins only with its whole painted fan in sight; before 15 tells of 230 out of sight, after 0 of 212; its whole run red by one time limit of the kit's test): O879; new rows O924 (one tell left under the relics' slots; the lead's pick between two mends, one an ask of the contract), O925 (the hand's other cards; the lead's ruling), O926 (the page's fixed place of the stick; the screens'); O901;
+- the weapons' (WEAPONS 15 and 16, whole runs green on scratch unions): new row O927 (the stone at the ridge); O424 (the Unbroken Charge's tells built, now the weapons' own); O19;
+- the sheets' (WORLD 17 in the wait, green on a scratch union; an elite's tell through the door found): O363, O663, O890, O907, O897, O813, O883, O894.
+- The landing's pass was tried once more as a dry run after the fetch of 12:28 AM MT (MEASURED 12:33 AM MT, with every listed rev taken as landed): 26 of 26, exit 0, no row left speaking of t37 as to come; then the store was laid back. The dry run named in the tenth note ended at 12:14 AM MT by its log's time, not 12:15.
+- The store now (MEASURED by the script, on the reports as laid, not a pushed rev): 612 open rows of 927 ids; 37 new since rev 41 (O891 to O927); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 214, the lead 203, another owner 124, not owed 32, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- 62 open rows wait on "the lead: t37 and its landing" (MEASURED by the script).
+- Not laid (heads that moved by 12:37 AM MT with no report block that names them): `agent/rider-field` 7382682f, `agent/rider-field-walls` 4c0c5fbc, `agent/scene-32` e5d63234, `agent/screens-icons` 450cdc61, `agent/helper-enemies` 095739ef, `agent/signs-b-cards` b2451e19.
+- NOT DONE: an ask in `work/CONTRACT-3-ASKS.md` for row O924 (with rev 42); section 4.5's table (waits for the gate's block); the merge of main (at the landing mail); the landing's pass for true; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, tenth note: the fetch of 12:20 AM MT laid (the data's DV33); five reports of the fetch of 12:28 AM MT read, not yet laid (Dec 4, 2026, 12:29 AM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, Dec 3, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
