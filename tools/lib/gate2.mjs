@@ -390,6 +390,7 @@ export function capsOfData(settings, rows = CAP_ROWS, kinds = CAP_KINDS) {
 export function capsSeen(record, from) {
   const out = [];
   for (const c of Array.isArray(record?.caps) ? record.caps : []) {
+    /** @type {{ row: any, kind: any, highest: any, cap: any, level: any, from: any, laid?: any, laidLevel?: any, ofBoss?: any, parts?: any }} */
     const seen = { row: c?.row, kind: c?.kind, highest: c?.highest, cap: c?.cap, level: c?.level ?? null, from };
     // The bodies the director lays: carried only by a record that has the field (null there: no step of the kind).
     // PICK (the riders' mail of Dec 4, 2026, 1:45 AM MT: the record of main 43ae4af6 holds the same count as
@@ -397,6 +398,9 @@ export function capsSeen(record, from) {
     // reads both records"): `director` is read where the row has no `laid`, until the riders' rev lands.
     if (c && Object.hasOwn(c, 'laid')) Object.assign(seen, { laid: c.laid, laidLevel: c.laidLevel ?? null });
     else if (c && Object.hasOwn(c, 'director')) Object.assign(seen, { laid: c.director, laidLevel: c.directorLevel ?? null });
+    // Of `highest`, the bodies of the boss and the parts, where the record says them (addendum 017, rules 2 and 3).
+    if (c && Object.hasOwn(c, 'ofBoss')) seen.ofBoss = c.ofBoss;
+    if (c && Object.hasOwn(c, 'parts')) seen.parts = c.parts;
     out.push(seen);
   }
   return out;
@@ -418,7 +422,13 @@ export function capsSeen(record, from) {
  * until the riders say theirs; while no record carries `laid` the line reads NOT BUILT, owed by the riders,
  * with all bodies printed and nothing judged by them; once one record carries it, a row and kind without it is
  * not measured and red. A `laid` over the `highest` of its own record is a fault of the record.
- * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number | null, laid?: number | null, laidLevel?: string | null, cap: number, level: string | null, from: string }[] }} m
+ * kit/addenda/017-the-bodies-a-cap-counts.md, rule 4, says the same: "M6 is read of the director's count. The
+ * gate and the riders' table print both counts, the director's and every body alive, and judge the director's."
+ * PICK (the same addendum, rule 4: all bodies over the cap are "no fault of M6 where rules 2 and 3 account for
+ * all of what is over"; the record names of its highest count the bodies of the boss, `ofBoss`, and the parts,
+ * `parts`, and no helper apart): where all bodies pass the cap the line says by how many and prints the two
+ * numbers the record gives; the reader judges nothing by them, the account is read by a person.
+ * @param {{ scene: { ok: boolean, text: string }, caps: Record<string, Record<string, number | null>>, seen: { row: string, kind: string, highest: number | null, laid?: number | null, laidLevel?: string | null, ofBoss?: number | null, parts?: number | null, cap: number, level: string | null, from: string }[] }} m
  */
 export function readM6(m) {
   const faults = [];
@@ -426,6 +436,10 @@ export function readM6(m) {
   const unmeasured = [];
   const at = (level) => (level ? ` (${level})` : '');
   const carried = m.seen.some((s) => s.laid !== undefined);
+  // All bodies over the cap: by how many, and what the record says of them (the boss's bodies, the parts).
+  const over = (top, cap) => (top.highest > cap
+    ? `, ${top.highest - cap} over the cap${isCount(top.ofBoss) && isCount(top.parts) ? `, of them the boss's ${top.ofBoss} and parts ${top.parts}` : ''}`
+    : '');
   if (!m.scene.ok) faults.push('the test scene does not hold its cap');
   for (const row of Object.keys(m.caps)) {
     for (const kind of Object.keys(m.caps[row])) {
@@ -451,7 +465,7 @@ export function readM6(m) {
       const topLaid = lays.reduce((a, b) => (b.laid > a.laid ? b : a));
       const laidAt = topLaid.laidLevel ?? topLaid.level;
       if (topLaid.laid > cap) faults.push(`${row} ${kind}: ${topLaid.laid} laid by the director passes ${name} ${cap}${laidAt ? ` (level ${laidAt})` : ''}`);
-      parts.push(`${row} ${kind}: the director's ${topLaid.laid} of ${cap}${at(laidAt)}; all bodies ${top.highest}${at(top.level)}`);
+      parts.push(`${row} ${kind}: the director's ${topLaid.laid} of ${cap}${at(laidAt)}; all bodies ${top.highest}${at(top.level)}${over(top, cap)}`);
     }
   }
   const text = `${m.scene.text}; the riders, a row and a kind of cap: the highest count of the bodies the director lays beside the cap, which is judged, and of all bodies alive, which is judged by nothing: ${parts.length ? parts.join(' | ') : 'none measured'}` +

@@ -5,12 +5,20 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { crc32, pictureFacts } from '../../tools/lib/png.mjs';
 import * as g from '../../tools/lib/gate2.mjs';
 import * as gate from '../../tools/gate.mjs';
 import { faultsOf, lay, ledgerLines, listRows, OPEN, toTsv } from '../../tools/known-items.mjs';
 import { PACKS, testFiles, verdict } from '../../tools/packs.mjs';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
@@ -170,6 +178,19 @@ describe('M6, the highest count beside the cap, a row and a kind', () => {
     // A count of the director's with no level of its own stands with the level of the row.
     const noLevel = g.readM6({ scene, caps, seen: all().map(({ laidLevel: _none, ...s }) => s) });
     expect(noLevel.text).toContain(`computer ordinary: the director's ${cap - 1} of ${cap} (L1); all bodies ${cap - 1} (L1)`);
+  });
+  it('says what all bodies over the cap hold where the record says it (addendum 017, rules 2 to 4)', () => {
+    const cap = caps.computer.ordinary!;
+    // The riders' record names, of its highest count, the bodies of the boss and the parts: printed where all bodies pass the cap.
+    const told = g.capsSeen({ caps: all(3, 1).map((s) => ({ ...s, ofBoss: 1, parts: 1 })) }, 'levels.json');
+    expect(told[0]!.ofBoss).toBe(1);
+    expect(told[0]!.parts).toBe(1);
+    const read = g.readM6({ scene, caps, seen: told });
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`computer ordinary: the director's ${cap} of ${cap} (L2); all bodies ${cap + 2} (L1), 2 over the cap, of them the boss's 1 and parts 1`);
+    // Under the cap, or with no such words in the record, nothing is added.
+    expect(g.readM6({ scene, caps, seen: g.capsSeen({ caps: all(0, 0).map((s) => ({ ...s, ofBoss: 1, parts: 1 })) }, 'levels.json') }).text).not.toContain('over the cap');
+    expect(g.readM6({ scene, caps, seen: all(3, 1) }).text).toContain(`all bodies ${cap + 2} (L1), 2 over the cap |`);
   });
   it('is not built, and judges nothing by all bodies, while no record carries the director\'s count', () => {
     // The record of today: all bodies alone, and one of them over its cap. No verdict by the letter: not built, owed by the riders.
