@@ -1,6 +1,26 @@
 # Report of core_math_builder (newest on top)
 
-## SOUND 21, for t38 (on agent/sound, NOT handed in: it waits on t37's landing), Dec 3, 2026, Mountain Time (written 11:45 PM MT)
+## SOUND 21, HANDED IN for t38: fcdc73a115761a005b7b0d887283d84a0a26a3ae (mailed 1:24 AM MT, Dec 4, 2026; this section written 1:47 AM MT)
+
+### The hand-in, over the landed main (43ae4af6, merged at 3586e722)
+
+- fcdc73a1 holds what is told below (the maker's two rows, owed.json, the glamour's ride) and, new at the merge:
+  - src/sound/pairing-ahead.json remade by the tool on the merge: 2 ahead of the data (B093, B171).
+  - tests/sound/owed.json: 104 lines as merged, green as merged (owed.test.ts 6 passed); no tool run was needed.
+  - HIS RULING (the lead, 1:22 AM MT, rule 1): tests/sound/limits.ts names SOUND_TEST_LIMIT_MS (240,000) and every
+    test file of tests/sound takes it by vi.setConfig; matriarch.test.ts's two limits of 120,000 are raised to it.
+  - git config gc.auto 0 in my clone (rule 3).
+- MEASURED on fcdc73a1's tree, 1:23 AM MT: `nice -n 15 npx tsc --noEmit` exit 0; the quick list
+  (`npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`) 13 files, 106 passed, 0 failed.
+- MEASURED, the WHOLE run on fcdc73a1, niced (nice -n 15) and ALONE (nothing beside it on my machine), 1:23:55 to
+  1:46:09 AM MT: `npm test` exit 0, 808 files of 808, 12,111 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo
+  (1,328.17 s); then `npm run build` exit 0 (dist: 3,485 files, 99,156,285 bytes); then `npx tsc --noEmit` exit 0.
+- PICKS: 31 marked (STATED, SOUND 18's count); 0 new since SOUND 20 (MEASURED: `git diff 6def551c fcdc73a1 --
+  src/sound tests/sound | rg "^\+.*PICK"` gives one line, a comment that names the PICK that stands).
+- NOT DONE: no sender of B093 nor of B171; B302's stop by B303 (O880); acted rides for the signature cards not on
+  main; the Huntsman's own L078 line.
+
+## SOUND 21, as it was written while t37 ran, Dec 3, 2026, Mountain Time (written 11:45 PM MT)
 
 ### What it holds
 
