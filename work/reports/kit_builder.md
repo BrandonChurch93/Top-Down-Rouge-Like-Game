@@ -4,6 +4,14 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 24 HANDED IN (6c74ca18), and the sheet of the field's states after it (9:16 to 9:52 AM MT, Dec 4, 2026; written 9:52 AM MT)
+
+- The merge: main 5a9039bf into the branch at 9:16 AM MT, no conflict; kit rebuilt (203 parts on 197 pictures, 202 files, 28,030,910 bytes, whole); quick list on the merge 19/19 files, 211 passed, 1 expected fail (27.15 s); tsc 0; pushed.
+- THE WHOLE RUN, ALONE, MEASURED: a clean worktree of 6c74ca18f2230421a981fdf4cd00925527aa240f at /tmp/wt-24 with a node_modules of its own (a copy, a real folder, no link); `npm run art`, `npm run kit`, `node src/app/doorways/picture-memory.mjs`, each exit 0; `npm test` 9:20:01 to 9:45:53 AM MT, exit 0: 882 files passed of 882, 13,226 tests passed, 0 failed, 51 skipped, 6 expected fail, 12 todo (1,536.40 s), plan-values --check and tsc inside it; `npm run build` 9:45:53 to 9:46:04 AM MT, exit 0: dist 3,507 files, 103,823,151 bytes. Nothing ran beside it on this machine: I only read its log. `tests/world/kit/ui_kit.icon.test.ts` did not red.
+- Handed in by mail after the run's end (9:46 AM MT) to the lead (KIT 24, the full sha) and to the sheets' builder (for WORLD 22). The open chest's box for one body scale (430 x 355 on the wide window) said again in that mail. The worktree removed.
+- AFTER THE HAND-IN (not in 6c74ca18): `tests/world/kit/stills.mjs --line-of <word>` (a frame takes its line from its child of that name), `proof_looks.py states`, and the sheet `assets-src/ui-kit/proof/Dusk Knight - The picture field's states chosen and locked as nine slices, by the game's painter - 3321x2972.webp` (500,340 bytes). What it measured and what is seen on it: RECIPE.md, KIT 24, THE SHEET.
+- FOUND, not built: the Outfitter's and five more screens' WIDE tile by code is one more stand-in for the field (`STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice`, 357 elements READ); `OFFERED` does not name that note yet, so `well.art.field` does not say the Outfitter waits for it.
+
 ## KIT 24, THE FIELD'S STATES chosen and locked as nine slices; the lead's order to hand in now (9:05 to 9:13 AM MT, Dec 4, 2026; written 9:13 AM MT)
 
 The lead, 9:11 AM MT: the lid sheet looked at and TAKEN as the working look of the open chest, point 11 (a) paid, rivets NO; "do not wait for the landing mail ... Merge main 5a9039bf, whole run and build ALONE now, then KIT 24 with a full sha to me and to the sheets' builder".
