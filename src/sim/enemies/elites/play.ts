@@ -936,6 +936,73 @@ function inSight(state: State, e: Enemy, card: Card): boolean {
   return openTo(wallsOf(state, shots), e.pos.x, e.pos.y, dx / d, dy / d, d) >= d;
 }
 
+/**
+ * The box round a shape, sides along the axes: the least and the most of its x and of its y. Exact for each
+ * kind the contract holds: a sector's is its apex (its inner arc's ends when it has an inner radius), its
+ * outer arc's two ends, and the arc's own farthest point along each axis that the arc spans.
+ */
+function boxRound(s: AnyShape): { x0: number; y0: number; x1: number; y1: number } {
+  if (s.kind === 'circle') return { x0: s.x - s.r, y0: s.y - s.r, x1: s.x + s.r, y1: s.y + s.r };
+  if (s.kind === 'ring') return { x0: s.x - s.rOuter, y0: s.y - s.rOuter, x1: s.x + s.rOuter, y1: s.y + s.rOuter };
+  if (s.kind === 'capsule') return { x0: Math.min(s.x0, s.x1) - s.r, y0: Math.min(s.y0, s.y1) - s.r, x1: Math.max(s.x0, s.x1) + s.r, y1: Math.max(s.y0, s.y1) + s.r };
+  if (s.kind === 'box') {
+    // The corners: the middle plus and minus the half length, plus and minus the unit normal times the half width.
+    const len = hypot(s.hx, s.hy);
+    const nx = len > 0 ? (-s.hy / len) * s.w : 0;
+    const ny = len > 0 ? (s.hx / len) * s.w : s.w;
+    const ax = Math.abs(s.hx) + Math.abs(nx);
+    const ay = Math.abs(s.hy) + Math.abs(ny);
+    return { x0: s.x - ax, y0: s.y - ay, x1: s.x + ax, y1: s.y + ay };
+  }
+  const ux = cos(s.dir);
+  const uy = sin(s.dir);
+  const within = cos(s.halfAngle);
+  const xs: number[] = [];
+  const ys: number[] = [];
+  const at = (r: number, cx: number, cy: number): void => {
+    xs.push(s.x + r * cx);
+    ys.push(s.y + r * cy);
+  };
+  for (const side of [-1, 1]) {
+    const a = s.dir + side * s.halfAngle;
+    at(s.rOuter, cos(a), sin(a));
+    at(s.rInner, cos(a), sin(a));
+  }
+  // The arc reaches farthest along an axis where it crosses it: the axis lies in the sector when its bearing
+  // is within the half angle of the sector's own.
+  for (const [cx, cy] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) if (cx * ux + cy * uy >= within) at(s.rOuter, cx, cy);
+  return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+}
+
+/**
+ * "A tell starts only when the full hurt shape is readable ... Attack attempts blocked by walls, obscured by
+ * UI, or denied room do not enter wind-up" (ENEMIES-behaviours.md l.37), for a card that is bound to it
+ * (./cards.ts `whole`: the Heavy Cleave, by the lead's ruling of Dec 3, 2026, 10:09 PM MT on the mapper's row
+ * O879 b: "how many Heavy Cleave tells BEGIN with any part of the fan outside the window or under the
+ * interface (the top strip, the boss bar, the stick) ... the mend in the rule that starts the tell"). Every
+ * shape of the act that hurts, as it would lie were it laid on this tick (`askedOf`), lies whole in the
+ * rectangle shown (State.view) and below the top strip's lower edge (work/CAMERA.md: base.hudTop is the
+ * strip's height at 1.00x, so times the zoom on the ground; up is the lesser y; the director's ring reads it
+ * so, ../../director/index.ts ringMark).
+ * PICK (the ruling names "the top strip, the boss bar, the stick"; the rules hold one line of the interface,
+ * State.view.base.hudTop, which work/CAMERA.md lays as the strip with the boss's block whether a boss stands
+ * or not): the fan keeps clear of that whole height, so it is clear of the top strip and of a boss's bar. The
+ * rules hold no place of the stick (LR338: it is drawn where the thumb lands), so no rule can ask it; the
+ * contract lacks it. To undo: the line of `top`.
+ * PICK (l.37 and the ruling name no margin): the shape's own outline, with no margin: a fan that touches the
+ * edge from inside begins.
+ */
+function inFull(state: State, card: Card, act: Act, lock: Lock): boolean {
+  if (!card.whole) return true;
+  const v = state.view;
+  const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+  for (const asked of askedOf(state, act, lock, state.clock.tick)) {
+    const b = boxRound(asked.shape);
+    if (b.x0 < v.x - v.w / 2 || b.x1 > v.x + v.w / 2 || b.y0 < top || b.y1 > v.y + v.h / 2) return false;
+  }
+  return true;
+}
+
 function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
   if (act.rush <= 0) return true;
   // The host's share of a way: 1 when nothing stands in it (../frame.ts).
@@ -1577,7 +1644,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       // "... and `EscapeGap` 2.1 L from real landed feet" (l.108); a trim's "safe route passes" (l.24).
       // "before Orb 2 and Orb 3 lock, re-check sightline, range and `EscapeGap` 2.1 L (abort remaining orbs if
       // blocked ...)" (l.404): the sight of a card that asks one is asked again before each of its later acts.
-      if (lock && clearLane(e, host, next, lock) && inSight(state, e, card) && hasRoom(host, e, askedOf(state, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
+      if (lock && clearLane(e, host, next, lock) && inSight(state, e, card) && inFull(state, card, next, lock) && hasRoom(host, e, askedOf(state, next, lock, tick))) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
       else {
         // What the card leaves once its last strike is done was put off for the act that does not come
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
@@ -1633,7 +1700,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     for (let at = 0; at < cards.length; at++) {
       if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
       const lock = cards[at]!.when(look);
-      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!)) continue;
+      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!) || !inFull(state, cards[at]!, cards[at]!.acts[0]!, lock)) continue;
       // "With valid open ground ahead of rider's heading" (l.217): the rings are clamped on the tick of the
       // lock, and a card none of whose places is clear ground with a way out sideways does not begin.
       const clear = cards[at]!.clear;

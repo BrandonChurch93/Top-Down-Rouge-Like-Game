@@ -348,6 +348,14 @@ export interface Card {
    * rider (./play.ts, inSight; the manager's BUILD-31, item 7c).
    */
   sight: boolean;
+  /**
+   * "A tell starts only when the full hurt shape is readable ... Attack attempts ... obscured by UI ... do not
+   * enter wind-up" (ENEMIES-behaviours.md l.37; the mapper's row O879 b, bound by the lead's ruling of Dec 3,
+   * 2026, 10:09 PM MT: "THE HEAVY CLEAVE IS BOUND (a hurt shape ...)"): a tell of this card, its first and
+   * each later act's, begins only while every shape of it that hurts lies whole in the rectangle shown and
+   * clear of the top strip (./play.ts, inFull).
+   */
+  whole: boolean;
   /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
   rest: number;
   recovery: number;
@@ -523,6 +531,7 @@ interface CardInit {
   snaps?: boolean;
   stays?: number;
   sight?: boolean;
+  whole?: boolean;
   when(look: Look): Lock | null;
   again?(look: Look): Lock | null;
   chain?: { to: number; rest: number; within: number };
@@ -553,7 +562,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
-      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
@@ -589,10 +598,10 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // The forms shared by more than one card.
 
   /** A cone at the body's feet. */
-  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string): void => {
+  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string, whole = false): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
-      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, ...(trim === undefined ? {} : { trim }),
+      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, whole, ...(trim === undefined ? {} : { trim }),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
@@ -672,7 +681,13 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
       marks: [mark({ form: 'cone', cls: trimCls(hc, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimCone_deg')), motion: STAND }) })],
     }] : [];
-    coneCard(hc, 51, -1, true, [], true, backhand, t?.name);
+    // The Heavy Cleave is bound to the window (the lead's ruling of Dec 3, 2026, 10:09 PM MT, row O879 b;
+    // ENEMIES-behaviours.md l.37): no fan of it begins with a part outside the rectangle shown or under the
+    // top strip. MEASURED before this line, 40 rides of LA1.1 to LA1.10 in the four windows: 15 of 230 tells
+    // began so, all at the field's top edge (work/reports/elites_builder.md, ELITES 20).
+    // PICK (the row binds the Heavy Cleave; l.37 speaks of every tell): this card alone, its backhand with it,
+    // until the lead rules on the hand's other cards. To undo or to widen: `whole` on a card.
+    coneCard(hc, 51, -1, true, [], true, backhand, t?.name, true);
   }
 
   // 2. Houndmaster (l.64).
