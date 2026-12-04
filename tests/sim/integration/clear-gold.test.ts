@@ -9,6 +9,9 @@ import { landGoldFactor } from '../../../src/sim/field/index';
 import { buildModules, checkReplay, createSim, ticksOf } from '../../../src/sim/index';
 import type { Modules, RunStart, Sim, SimEvent } from '../../../src/sim/index';
 import { BED_SEEDS, data, start } from './bed';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const DROP = 1;
 const CLEAR = DROP + 1;
