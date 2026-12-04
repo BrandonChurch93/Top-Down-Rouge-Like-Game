@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, hudFoot, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -422,11 +422,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
   // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too. Up and down
-  // it is the HUD-clear rectangle that stops: the strip of this tick's zoom, one value always.
+  // it is the rectangle under the HUD that stops: under the lower of the strip's foot and the tray's (R96,
+  // hudFoot), at this tick's zoom, one value always. The stand and the keeping above read the strip alone.
   const ground = state.field.bounds;
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
-    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, strip);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, hudFoot(state) * zoom);
   }
   view.x = x;
   view.y = y;
@@ -460,6 +461,17 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * The hold is the last word on the rectangle in a ring fight too, over the keeping of l.176 ((f) of the
  * rule). A ring that lies inside the bounds and fits the HUD-clear rectangle is cut by this hold on no
  * side ((g); tests/sim/rider/camera-clear-hold.test.ts): no ring is placed with the strip in mind.
+ * R96 (the lead's ruling of Dec 4, 2026, 8:58 AM MT on the manager's BUILD-53 point 3: "at a wall no part
+ * of the painted knight lies under any piece of the top interface, the weapons' tray included"): where the
+ * window has a tray that hangs lower than its strip, `strip` is the tray's foot and not the strip's, across
+ * the whole width (the contract's hudFoot times the zoom): the wall's inner face stands the overscan under
+ * the tray, and the window stands higher at a top wall by the tray's hang. It is this hold's alone: the
+ * ring's fit, its zoom, its stand and the keeping of l.176 read the strip's foot as before, so the hold is
+ * only ever looser by it and no ring that fits is cut (tests/sim/rider/camera-tray.test.ts).
+ * PICK (the ruling names "the hold at a top wall" and not the middle line of the pick above; kit/REQUESTS.md
+ * R96): the rectangle that stands on the map's middle line where it is larger than the map and the overscan
+ * on both sides is the one under the same foot, the tray's where there is one. To undo: hand the strip's
+ * foot to the middle line alone.
  */
 function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
@@ -1656,7 +1668,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
     if (ground !== null) {
       state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, base.hudTop);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, hudFoot(state));
     }
   },
 
