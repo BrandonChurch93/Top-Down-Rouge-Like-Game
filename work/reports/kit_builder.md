@@ -4,6 +4,71 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## plate.row with no band, measured on a scratch; and O500, the list of the 25 (6:42 PM MT, Dec 3, 2026). Nothing built, no kit rev.
+
+The lead's mail of 6:30 PM MT: "MEASURE FIRST, on a scratch never pushed"; "O500: YES, send the list of the 25 ... as a proposal with what the record holds for each; nothing built before my yes."
+
+### plate.row: which line is the band (MEASURED on `assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp`, 2040 x 478 px; 101 px are 11 pt, 1 pt is 9.18 px)
+
+- On the middle column and the middle row, px from the edge: a gold line to px 11 or 12; inside it a brown rim, drawn all round and following the cut corners, to px 24 to 26 (it stands 29 to 34 off the face in colour, of 255); the face (23, 19, 17) from px 25 to 27.
+- The record's 1.44 pt is 13.2 px: the gold line's inner edge. The colour reading's 24 26 25 26 px (2.61 2.83 2.72 2.83 pt) is where the face begins. At T 40 the reading falls inside the rim (the rim is only 29 to 34 off the face), which is why it moved there and not at T 24 or 32.
+- So neither misreads its px. By the meaning every read frame has (the reach to the clear or the face), the record's 1.44 is not the band as drawn. UNKNOWN: how the record came to 1.44. plaque.land's record (4) does reach its face.
+- The picture (not committed, mailed to the lead at 6:29 PM MT): `out/work/kit-looks/Dusk Knight - plate.row as drawn at 400 percent, the record's band and the colour reading - 3856x2270.png`.
+
+### plate.row naming no band: what moves (MEASURED on scratch 1990a800, never pushed, now removed: the screens' rev D2 3b2b07e3, which holds main fc03d98d, merged with KIT 14 f4f49551)
+
+- BEFORE, KIT 14's register as built there (`node pipeline/art/ui_kit.mjs`; plate.row `band_pt` [1.44 x 4], `band_from` "record"): `npx vitest run tests/ui`, niced, alone, 6:33 to 6:35 PM MT: 103 files, 103 passed; 1,159 tests passed, 0 failed, 2 skipped. This holds `tests/ui/own-words.test.ts`, `tests/ui/binders/codex_bestiary.test.ts` and `tests/ui/paint-kit.test.ts`. (So own-words and the Bestiary's tests are green on rev D2 with KIT 14's register: MEASURED by me, 6:35 PM MT.)
+- AFTER, the same tree with plate.row's row of `bands.json` set to `band_pt` null, `from` "none" (scratch only) and the kit built again: the register differs in the one row plate.row and in nothing else (`band_pt` and `band_from` gone; `band_px` was already null); 23,021,595 bytes where it was 23,021,707. `npx vitest run tests/ui`, 6:35 to 6:37 PM MT: 103 files, 103 passed; 1,159 passed, 0 failed, 2 skipped. The same.
+- DRAWN, before and after, 15 stills (`tests/world/kit/stills.mjs`, the build made anew each time): settings/scrolled_list (iPad, both phones), settings/group_display, defeat/defeat_weapon_revealed and upgrades/short_gold in the four windows. 15 of 15 are the same bytes; 0 px differ. Seen: the Settings and the Upgrades stills do hold their rows (5 and 10 on the two I opened).
+- WHY nothing moves (MEASURED by reading rev D2): `band_pt` is read by one function, `frameIn` (src/ui/kit-register.ts l.583), and `frameIn` is called from one place, the Bestiary's `frameOf` (src/ui/binders/codex_bestiary.ts l.718) inside `reachHead` (src/ui/own-words.ts l.334), for a panel that holds the head word `entry panel head word`. Over the 140 layouts of codex_bestiary 108 panels hold it, all `panel.frame`, none `plate.row`. plate.row is named by 5,837 elements in 1,055 layouts of 20 screens (the most: upgrades 1,839, stable 1,248, settings 511, remap_keys 477, codex_achievements 378); 0 of them reach `frameIn`.
+- WHAT THE READER DOES WITH NO BAND THERE: plate.row has no `floor_inset_pt` in the record, so `frameIn` would give null for it ("a frame with neither"), and `reachHead` then holds a head word as composed (`least === null`: held, not built). Today no head word stands on a plate.row, so that road is not walked: 0 elements, 0 screens, 0 px.
+- So the cure costs nothing today, and the day a reader does ask plate.row's band it gets "none" instead of a number that is the gold line.
+
+### O500: the 25 of G3's count, each with what the record holds (MEASURED with `PRINT_LACKING=1 npx vitest run tests/ui/kit_lacking.test.ts` on KIT 14's register; and by reading `assets-src/ui-kit/kit.json`, the register and `src/data/ui/styles.json`)
+
+G3's test counts a part as lacking where `register.parts` has no row of its name, and a state as lacking where the part's row names no part for it under `states`. 137,553 elements name a part; 135,695 are drawn by a row; 1,858 are counted as not; 21 pairs (3,941 elements) are counted as a state with no part.
+
+THE 4 PARTS: none is a lack. Each is a row the record draws BY CODE, and the register carries it under `by_code` (6 rows: these four, `icon.arrow`, `icon.plus`); the painter draws it from there (src/ui/paint.ts l.400; src/ui/kit-register.ts l.329).
+
+| part | elements, screens | what the record holds | in the register |
+|---|---|---|---|
+| bar.fill.red | 770, 24 | kind ramp, by code, not judged; no picture | `by_code` |
+| bar.fill.cyan | 650, 23 | kind ramp, flat with a gloss band, by code (P2C-41 (g)), not judged; no picture | `by_code` |
+| bar.fill.gold | 390, 1 (codex_achievements) | kind ramp, by code, colours a PROPOSAL of the record ("UI17-1 shows no gold fill"), not judged; no picture | `by_code` |
+| button.tool.spent | 48, 2 (level_up, chest) | kind dashed, by code (RULINGS-G2 P2C-131 (c)), painted as disabled, not judged; no picture | `by_code` |
+
+THE 21 PAIRS: none is a lack. In every pair the state is one of the styles' own states (`src/data/ui/styles.json`, `states`: made by code by a filter or an effect on the part's own picture, LR239), and the record holds no picture of that state for that part (MEASURED: `kit.json` has no row of states for any of the 16 parts but path.dash, whose one state picture is `travelled`). The painter's `rowOf` draws the part's own row in the state's look (src/ui/kit-register.ts l.264).
+
+| part and state | elements, screens | the styles' state | what the record holds |
+|---|---|---|---|
+| slot, filled | 901, 6 | `filled`: no change | no picture of the state |
+| button.disabled, disabled | 783, 12 | `disabled`: grey and dark | the part is painted as disabled (`painted_as`); the filter is not laid twice |
+| path.dash, ahead | 606, 1 | `ahead`: the travelled dash through a filter (P2C-67 (c)) | one picture, `path.dash.travelled`; none of ahead, by ruling |
+| button.iconbox.pause, dimmed | 407, 15 | `dimmed`: half bright, whole | no picture of the state |
+| key.square, empty | 342, 1 | `empty`: dark and pale | no picture of the state |
+| plate.row, selected | 276, 6 | `selected`: soft gold glow | no picture of the state |
+| button.dock, locked | 216, 1 | `locked`: grey, dark, padlock | no picture of the state |
+| slot, ready | 96, 1 | `ready`: gold glow | no picture of the state |
+| plaque.land, selected | 78, 1 | `selected` | no picture of the state |
+| card.frame.default, selected | 66, 3 | `selected` | no picture of the state |
+| button.small.gold, armed | 36, 2 | `armed`: red glow | no picture of the state |
+| field.text, error | 36, 1 | `error`: red glow | no picture of the state |
+| button.disabled.run970, disabled | 24, 2 | `disabled` | painted as disabled; not laid twice |
+| panel.gold, disabled | 24, 2 | `disabled` | no picture of the state |
+| button.small.gold, selected | 12, 1 | `selected` | no picture of the state |
+| card.frame.default, held | 12, 1 | `held`: soft gold glow | no picture of the state |
+| card.frame.gold, selected | 8, 1 | `selected` | no picture of the state |
+| cap.round, listening | 6, 1 | `listening`: cyan glow | no picture of the state |
+| key.square, listening | 6, 1 | `listening` | no picture of the state |
+| button.iron, locked | 3, 1 | `locked` | no picture of the state |
+| plate.row, disabled | 3, 1 | `disabled` | no picture of the state |
+
+THE PROPOSAL: build nothing in the kit for the 25. No picture is lacking: the record holds none, by its own rulings, and the build draws all 25 by code already. What is off is the count: G3's test (the screens', not mine) reads `register.parts` and `row.states` only. Its cure, if the lead wants the number to read 0, is one line for `kit/REQUESTS.md` to the third screens agent: count a part as drawn where `register.by_code` holds it, and a state as drawn where the styles' `states` hold it.
+
+THE KIT'S OWN LIST says "LACKING (1)": `references/kit/parts/redraw/seal.seal.png`, an icon the 12 layouts of main_menu's `view_victory` name by its file's path. It is the kit's own `seal` (the record's row `seal`, source that very file), and the register holds `seal`. SEEN on the scratch (rev D2): the seal is drawn on VIEW VICTORY (the screens' src/ui/compose.ts l.351 reads a path under `references/kit/parts/` as the part whose file it is). On main fc03d98d that line is not there: what main draws there I did not see, UNKNOWN. PROPOSAL, small, for the next KIT rev that is cut anyway: the kit's script reads an icon named by a record's source path as that row, so its list says 0 lacking. Red test first.
+
+O500 can then close as "nothing lacking of the kit's": the lead's to say.
+
 ## O796 (a): the working sheet of the Defeat art, no take; and the colour reading at T 24, 32, 40 (6:22 PM MT, Dec 3, 2026)
 
 The lead's three answers of 6:12 PM MT. (1) KIT 14 f4f49551 was said to the sheets' painter with the lead's two conditions. (2) and (3) below. Nothing of the kit's code or pictures changed in this rev: the kit is KIT 14's.
