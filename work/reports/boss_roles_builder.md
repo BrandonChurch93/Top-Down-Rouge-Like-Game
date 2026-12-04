@@ -70,7 +70,7 @@ SHA: the Skylord says 'air' while its bag's `air` is 'air', 'out' while it is 'o
 `Beat.under` says 'under' from the tick the body goes under to the tick it comes up, and then what the body
 said before. A signature never writes `Enemy.pose`.
 
-## AFTER THE SECOND SHA: taken; the list for the data's check (Dec 4, 2026, 4:02 PM MT)
+## AFTER THE SECOND SHA: taken; the list for the data's check (Dec 4, 2026, 4:00 PM MT)
 
 No line of src or tests moves in this commit: the report alone.
 
@@ -78,7 +78,8 @@ No line of src or tests moves in this commit: the report alone.
   place of 8bc59882. Q1 YES (the Skylord out of the view says 'out'). Q2 YES (the Marksman's unseen leap
   says no pose). The three new picks stand. STATED by the lead: the pipeline's DV42 (`bd54999a`) lays the
   bounds on the five shares.
-- By his word I mailed the pipeline's builder at 4:01 PM MT the counts read as a loop's bound and the
+- By his word I mailed the pipeline's builder (clock read 4:00:15 PM MT before it; the mail's own
+  first line says 4:01, written ahead of the clock) the counts read as a loop's bound and the
   divisors, one line each with its bound (by reading on 514490ea; none run at a bad value): the kit cards'
   counts M1, M2, M3, R1, R2, W1 Tell, S3 Strike, Bo1 (whole, at least 1, finite); boss_helper_cap of each
   role; the Runner cards' `.spill.pouches`, `.spill.coins` and every coins setting handed to its spill
