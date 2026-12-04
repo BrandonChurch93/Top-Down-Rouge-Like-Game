@@ -1,5 +1,60 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 1:15 PM MT. D GRACE 1, NOT HANDED IN (agent/enemies-grace, over D LINE 1 4fb4ba10): the arrival grace stands in a Freeze (BUILD-57 10 (c)); eight cases of the land rules' glamour.test.ts stand against it
+
+MANIFEST NOT MOVED. The manager's BUILD-57, point 10 (c) (work/manager/BUILD-57.md l.62 on main 204ce03a, read
+whole before the build): "the plan's letter is against the pick ... Its builder's reason in one line, or the
+plan's line is built, red first." I hold no reason that stands against LR80; the plan's line is built.
+
+1. THE RULE. "When a regular or an elite freezes, its body and all its clocks stop ... At the thaw the body,
+   clocks and marks resume from the same point" (BALANCE-build.md l.94, LR80); the grace "starts on first
+   visible entry" and "While it runs, an enemy cannot attack or harm by touch" (ENEMIES-behaviours.md l.29).
+   A tick the body is held inside its arrival grace is no tick of the grace: at the thaw as much of it is
+   left as when the Freeze took the body. A Freeze after the grace has ended lengthens nothing.
+2. RED 7274f819 (tests/sim/enemies/grace-freeze.test.ts, new, three cases on the module's own bed; 2 red, the
+   guard green): a Skirmisher frozen half way through its grace for the grace's whole length told on the tick
+   it thawed (tick 37 for 49) and touched on that tick.
+   MEND db06e855 (src/sim/enemies/index.ts alone): `standStill` counts the ticks a body is held inside its
+   grace in the body's own bag (`graceHeld`, with `graceOf`, the Enemy.onScreenTick they are of, so that a
+   grace that counts anew, the Burrower's pop-up and an elite's return, has none); `graceOver` adds them.
+   Enemy.onScreenTick is NOT moved: it stays "the tick it first came on screen" as the contract's comment has
+   it, and its other readers (the scene's `since`, the director's file answers, the Glamour's order) read
+   what they read. The old PICK over graceOver is gone (169 in 23 files).
+3. HOLDS FOR: every regular and every elite of the module's frame, by the one function (graceOver is asked
+   by the cooldowns' resume, the touch, the hands' mayStart and the frame's own start). A stun holds a body
+   by the same field (Enemy.stunUntil) and the same function, so its grace stands in a stun too. STATED, no
+   test of an elite's own card or of a stun.
+4. NOT MINE, one line each for their owners:
+   - src/sim/enemies/formation.ts l.385 keeps a copy of graceOver that reads Enemy.onScreenTick alone (the
+     land rules' file): a file's body frozen inside its grace is read there on live time.
+   - a Summoner's child has a grace of its card (`childGrace_s`, ENEMIES-behaviours.md l.369; summoner.ts,
+     mine): its card's cooldowns already stand in a Freeze (they are the frame's), its touch grace
+     (`graceUntil`) runs on live time. QUESTION with my pick: by the same letter of LR80 it stands too; not
+     built, one clause more, red first, on the lead's word.
+5. MEASURED:
+   - tsc: 0.
+   - WHOLE RUN `nice -n 15 npm test` on db06e855, 12:41:05 PM to 1:13:22 PM MT (1,937.04 s), nothing beside
+     it: 993 files, 990 passed, 3 failed; 15,926 passed, 15 failed, 6 expected fail, 57 skipped, 13 todo.
+     `npm run build` after it: exit 0.
+   - THE THREE RED FILES: the riders' tests/bots/bar-view.test.ts (5 of 17, the trial's known red);
+     tests/sim/enemies/lesson.test.ts (2, MINE); tests/sim/enemies/glamour.test.ts (8 of 61, the land
+     rules').
+   - lesson.test.ts, MENDED c2404585: its two rides held a body by Enemy.stunUntil from its first tick, as
+     a means to have it ready late; under the plan's line that hold stops the grace. The hold now begins as
+     the grace ends (one ride) and is dropped (the other: both bodies are ready on the tick their grace
+     ends). No expect moved. MEASURED after it: lesson 10/10, grace-freeze 3/3.
+   - glamour.test.ts, NOT MINE, NOT TOUCHED: eight cases hold a carrier by `stunUntil` from its first tick
+     (five through `heldAt` and l.1038 with Number.MAX_SAFE_INTEGER; l.382, l.412, l.932) and then wait for
+     its grace to end so that the copy is laid. Under LR80 a body frozen from its first tick never ends its
+     grace, and no copy is laid: "Error: no whole copy" five times, and three expects of a copy.
+     MEASURED in a scratch copy of the file, restored, not committed: with `e.slowMult = 0;
+     bed.step(graceTicks(bed)); e.slowMult = 1;` laid before the hold in `heldAt` and at l.1038 (the body
+     stands through its grace by a root's zero speed, and is held from the grace's end), five of the eight
+     are green; the other three (l.382, l.412, l.932) need the same turn by their owner.
+   - SO: NO HAND-IN. This rev is red until the land rules' owner turns those eight; then one more whole
+     run on the union. No whole run was made on c2404585.
+6. NOT DONE: as D LINE 1; the child's touch grace (point 4).
+
 ## Dec 4, 2026, 12:36 PM MT. D LINE 1 ON THE TRIAL'S HEAD (agent/enemies-summon): the one line merged with origin/trial/t39 0592589f; the Wisp's wait (O1029, O1099); the Flier's last step
 
 MANIFEST NOT MOVED by me (the merge brings the trial's). The lead's order of 11:58 AM MT: the base of the next
