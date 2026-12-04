@@ -98,6 +98,8 @@ describe('a mark\'s cover with its own body left out', () => {
     expect(m.seen.covered).toBeGreaterThan(0);
     expect(m.owner).toBe(false);
     expect(m.others).toEqual(m.seen);
+    // The maker's own pictures, for a sheet that says where the maker is drawn: none where it is no body listed.
+    expect(m.own).toEqual([]);
   });
   it('the mark\'s own body covers it for all and not for the others', () => {
     const m = read(BARE, () => null, one(true)).marks[0]!;
@@ -106,6 +108,9 @@ describe('a mark\'s cover with its own body left out', () => {
     expect(m.others.places).toBe(m.seen.places);
     expect(m.others.covered).toBe(0);
     expect(m.others.boxed).toBe(0);
+    // The maker's pictures as its painter laid them: each a frame of the pack at a place on the ground.
+    expect(m.own.length).toBeGreaterThan(0);
+    for (const p of m.own) { expect(typeof p.frame).toBe('string'); expect(p.sx).not.toBe(0); expect(p.sy).not.toBe(0); }
   });
   it('in the densest pack, with one body of it the mark\'s owner, the others cover no more than all do', () => {
     const got = read({ ...BARE, pack: 'free' }, () => null, (state) => { state.hazards[0]!.ownerId = state.enemies[0]!.id; });

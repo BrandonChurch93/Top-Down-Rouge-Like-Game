@@ -96,7 +96,7 @@ function said(list, what) {
   if (list.length === 0) return `no ${what}`;
   const worst = list.reduce((p, q) => (q.share > p.share ? q : p));
   const over = (key, least) => list.filter((t) => t[key] > least).length;
-  return `${list.length} ${what}; under the bodies' opaque pixels: median ${pct(median(list.map((t) => t.share)))}, the worst ${pct(worst.share)} (tick ${worst.tick}, the replay's step ${worst.step}, ${worst.places} places), `
+  return `${list.length} ${what}; under the bodies' opaque pixels: median ${pct(median(list.map((t) => t.share)))}, the worst ${pct(worst.share)} (tick ${worst.tick}, after ${worst.step} steps of the replay, ${worst.places} places), `
     + `more than half on ${over('share', HALF)} of ${list.length}, more than nine tenths on ${over('share', NINE_TENTHS)} of ${list.length}; `
     + `inside the bodies' drawn boxes: median ${pct(median(list.map((t) => t.boxed)))}, more than half on ${over('boxed', HALF)}, more than nine tenths on ${over('boxed', NINE_TENTHS)}; `
     + `THE MARK'S OWN BODY LEFT OUT (it is among the bodies on ${list.filter((t) => t.owned > 0).length} of ${list.length}), under the others' opaque pixels: median ${pct(median(list.map((t) => t.others)))}, `
@@ -196,12 +196,18 @@ try {
           const covered = marks.reduce((n, m) => n + m.seen.covered, 0);
           const boxed = marks.reduce((n, m) => n + m.seen.boxed, 0);
           const others = marks.reduce((n, m) => n + m.others.covered, 0);
-          ticks[phase].push({ tick: state.clock.tick, step: s, places, share: covered / places, boxed: boxed / places, others: others / places, owned: marks.filter((m) => m.owner).length, marks: marks.length, bodies: got.bodies });
+          ticks[phase].push({ tick: state.clock.tick, step: s + 1, cam: { x: model.camera.x, y: model.camera.y, w: model.camera.w, h: model.camera.h }, places, share: covered / places, boxed: boxed / places, others: others / places, owned: marks.filter((m) => m.owner).length, marks: marks.length, bodies: got.bodies });
           for (const m of marks) {
             if (m.seen.places < LEAST || m.seen.places < MOSTLY * m.whole) continue;
-            const row = { tick: state.clock.tick, step: s, places: m.seen.places, share: m.seen.covered / m.seen.places, boxed: m.seen.boxed / m.seen.places, others: m.others.covered / m.seen.places, owned: m.owner ? 1 : 0 };
-            each[phase].push(row);
             const h = state.hazards.find((x) => x.id === m.id);
+            // The mark's maker as the rules have it at this tick (its place and its body's radius), for a sheet
+            // that says where on a still the maker stands; null where it is not among the bodies.
+            const maker = h && m.owner ? state.enemies.find((e) => e.id === h.ownerId) : undefined;
+            const row = {
+              tick: state.clock.tick, step: s + 1, places: m.seen.places, share: m.seen.covered / m.seen.places, boxed: m.seen.boxed / m.seen.places, others: m.others.covered / m.seen.places, owned: m.owner ? 1 : 0,
+              maker: maker ? { x: maker.pos.x, y: maker.pos.y, r: maker.radius, body: maker.body, pictures: m.own } : null, shape: h ? h.shape : null,
+            };
+            each[phase].push(row);
             const key = `${h ? `${h.owner} ${h.attack}` : 'unknown'} (${m.look}${m.mark ? `, ${m.mark}` : ''}) ${phase}`;
             if (!byAttack.has(key)) byAttack.set(key, []);
             byAttack.get(key).push(row);

@@ -42,6 +42,8 @@ export interface MarkCover {
   owner: boolean;
   /** The same count with that body's own pictures left out: what the OTHER bodies cover. `seen` where it is not listed. */
   others: Cover;
+  /** That body's own pictures as its painter laid them (none where it is not listed): where the maker is drawn. */
+  own: Picture[];
 }
 /** What a tick holds: its marks, the bodies listed, and how many of them no painter answered for. */
 export interface TickCover { marks: MarkCover[]; bodies: number; standIns: number }
@@ -92,7 +94,7 @@ export function tickCover(model: SceneModel, state: State, masks: Masks, step: n
       const others = own
         ? coverOf(m.parts, pictures.filter((p) => !own.pictures.has(p)), discs.filter((d) => !own.discs.has(d)), masks, step, view)
         : seen;
-      return { id: m.id, phase: m.phase, look: m.look, mark: m.mark, whole: coverOf(m.parts, [], [], none, step).places, seen, owner: own !== undefined, others };
+      return { id: m.id, phase: m.phase, look: m.look, mark: m.mark, whole: coverOf(m.parts, [], [], none, step).places, seen, owner: own !== undefined, others, own: own ? [...own.pictures] : [] };
     }),
   };
 }

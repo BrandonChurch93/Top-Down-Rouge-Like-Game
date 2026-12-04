@@ -51,9 +51,11 @@ UNKNOWN: how much of a boss's mark its own boss covers (not split); the same spl
   and the pale inner edge. PICK (the order says "at most two widths" and names none; GAME-PLAN-settings.md
   section 3 names the two edges and no third): the two lines are the mark's own two, no new number.
 - `dev/rim-over.ts`: on a dev page the row `hazard` is painted as built and kept, and the knight's painter
-  first lays the kept rims, then the knight. The line lies above every body, its status marks, the health
-  marks and a take's rings, and under the knight and what is listed after him. PICK (the order says "above
-  the bodies" and names no place among what lies over them): right under the knight. Not on the sheet: the
+  first lays the kept rims, then the knight. CHANGED 4:20 PM MT, before any sheet was made: the first
+  health mark of the picture lays them (the knight where there is none). The line lies above every body
+  and its status marks and ice, and UNDER the health marks, a take's rings, the knight and what is listed
+  after him. PICK (the order says "above the bodies" and names no place among what lies over them): right
+  above the last body, so that the line crosses no health mark and never the knight. Not on the sheet: the
   danger marks of the row `warning`, a holed mark, a circle that is a shot.
 - `dev/install-rim.ts`, `dev/still.mjs --rim pale|whole`: the same over a stored ride's still.
 - `dev/pack.ts`, `dev/pack-still.mjs --lines pale,whole`: the same on the pack's page; a still that asks
@@ -63,6 +65,90 @@ UNKNOWN: how much of a boss's mark its own boss covers (not split); the same spl
   no layout).
 MEASURED 4:08 PM MT: `npx tsc --noEmit` no line; `npx vitest run tests/world/marks
 tests/scenes/level/standins.test.ts` 19 files, 19 passed, 799 passed, 0 failed. No whole run on this tree.
+
+### THE CURE'S SHEET (made 4:20 to 4:30 PM MT; mailed to the lead; nothing built into the game)
+Six sheets under `assets-src/marks/proof/`, `Dusk Knight - Marks cure sheet ...` (how each was made:
+MADE.txt there). Three columns on every sheet: AS BUILT | the PALE line | the WHOLE rim. All at 100%; the
+maker's box and a thin pack's bodies are shown once more under their row at 200%.
+- RED FIRST, MEASURED 4:16 PM MT: `tests/world/marks/tick-cover.test.ts` 2 failed, 7 passed (a mark's
+  cover carries `own`, its maker's pictures as laid); with the code 9 passed.
+- `dev/rides-cover.mjs`: a row carries `step` (the capture's `--steps` number: the state after that many
+  steps), the tick's camera, and on a mark its maker's place and pictures and the mark's shape.
+- `dev/cure-sheet.py`: the sheets and the measure; it ends with a fault and writes no sheet where two cuts
+  of a row are one picture. MEASURED: 66 pairs of cuts proved to differ on the six sheets, the fewest by
+  376 px (the pale line on the thin ring, wide).
+- A TICK IS NO STEP (MEASURED at the lane's first live tick): wide ride, tick 37845 = step 38370, tick
+  37844 = step 38369; upright phone's ride, tick 38122 = step 38689, tick 31270 = step 31654.
+
+THE LINE AS DRAWN (MEASURED on the stills: the thin page's ring on the bare floor, the row through its
+middle): pale #FF9EB5, dark #240812. Wide (80 px to the L): the pale line 2 px; the whole rim 7 px (5 dark
+and 2 pale). Upright phone (96.44 px to the L): 3 px; 9 px (6 and 3). Both are the mark's own two edges;
+no number is new.
+
+(1) THE RIDES (the stored ride judged 20261202; the mark is the Crossing Pair's lane, its maker the elite
+Gargoyle Hound; the cover is STATED by the rides' measure, the rest MEASURED on the stills):
+| window, tick | covered, maker counted | maker left out | pale-coloured px of the cut: as built | pale line | whole rim | maker's box | changed by the pale line | by the whole rim |
+|---|---|---|---|---|---|---|---|---|
+| wide, strike 37845 | 94.3% | 76.2% | 7 | 731 | 2,239 | 13,110 px | 444 (3.4%) | 1,364 (10.4%) |
+| wide, tell 37844 | 65.9% | 56.2% | 256 | 1,203 | 1,203 | 12,382 px | 316 (2.6%) | 895 (7.2%) |
+| phone, strike 38122 | 91.4% | 70.6% | 130 | 1,157 | 3,368 | 17,982 px | 654 (3.6%) | 2,006 (11.2%) |
+| phone, tell 31270 | 61.8% | 51.7% | 809 | 2,006 | 2,006 | 17,088 px | 583 (3.4%) | 1,485 (8.7%) |
+The maker's box is STATED (the place its painter lays its pictures, by the rules' state and the scene's
+camera); other bodies stand in that box too, so the count is of the box, not of the maker alone.
+ON THE STRIKE'S FIRST TICK THE MARK IS A SMALL OVAL ABOUT ITS OWN MAKER (the capsule has no length yet:
+both ends at one place, radius 0.047 L by the rules, painted grown by `mark_paint_outset_L`). So the worst
+strike tick is the runner standing on its own mark, and the line runs across the runner twice and across
+its wing. On that tick the dark edge wears the rim's accent: the whole rim is one pale band 7 px (wide) or
+9 px (phone) across the maker.
+The health mark: the line is laid before the first health mark (the code's order). On the wide tell tick
+none of the bar's 379 red px changed with either line; no still here shows a line crossing a bar, so that
+the line passes UNDER a bar is STATED by the order, not proved on a picture.
+
+(2) THE DENSE PACK over the smallest mark (the Raking Pair's cone; 300 Boar Raiders wide, 150 phone):
+| window, row | pale-coloured px: as built | with the pale line | bodies' px under the pale line | under the whole rim |
+|---|---|---|---|---|
+| wide: tell free, live free | 23 | 904 | 0.7% | 2.2% |
+| wide: live held | 0 | 904 | 0.7% | 2.3% |
+| phone: tell free, live free | 15 | 1,314 | 0.9% | 2.9% |
+| phone: live held | 0 | 1,314 | 0.9% | 2.9% |
+With the line, the tell's picture and the strike's under the free pack differ in 714 of 124,956 px (wide)
+and 947 of 144,391 px (phone): the line says where, not which.
+
+(3) THE THIN PACK (four Gargoyle Hounds on the ring's painted line, four on the lane's; the strike):
+a body's pixels under the line, body by body. Wide (a body 1,777 to 1,894 px): the pale line 68 to 137 px
+(3.8% to 7.7%), the whole rim 253 to 374 px (14.0% to 20.9%). Upright phone (2,577 to 2,766 px): 86 to
+197 px (3.3% to 7.6%); 281 to 545 px (10.6% to 21.1%). The tell's sheets were made too and are not
+committed: the same counts body for body (the bodies and the line are the same; only the fill differs).
+
+WHAT A FRESH EYE FAULTS (kinds of kit/FAULTS.md; no picture gets a number):
+- parts pass through each other: both lines cut every body they cross in two. The whole rim hides a strip
+  of a body (a tenth to a fifth of a hound in the thin pack) and the body's own outline is broken where it
+  enters and leaves; the pale line hides little but still draws a stroke through the inside of a silhouette.
+  kit/03-METHOD.md l.33 ("silhouettes are never dimmed and never thinned"): the whole rim thins a silhouette;
+  the pale line does not thin its outer shape but marks its inside.
+- the maker's own picture (the lead's point of 4:11 PM): on the worst strike tick the line is a small loop
+  ON the runner: across its neck and its hindquarters and over its wing; with the whole rim a solid pale
+  band, which reads as a collar or a hoop about the hound, not as ground under it.
+- one thing reads as another: a floor mark's edge drawn over standing bodies reads as a ring in the air
+  (a hoop, a snare, a selection ring), and under a dense pack the tell and the strike read the same.
+- visible seam or edge: the line stops where the knight, a health mark or a weapon's shape lies over it
+  (the strike row: it ends at the knight's blue ring), so a loop is seen with a gap.
+- flicker or pop: UNKNOWN from stills. STATED from the frames: the whole rim turns from dark to all pale
+  for the strike's first tick, a broad pale band popping on over the bodies.
+- does not match the approved picture: addendum 025 rule 1 has a danger mark drawn under the bodies; a
+  part of it is above them here.
+- In the dense pack the pale line is seen but weak among the bodies' own pale outlines (this tree's bodies
+  still wear the standing pale line ruled away at 2:47 PM: UNKNOWN how the pale line reads once it is gone);
+  the whole rim is plainly seen there.
+MY PICK (the lead rules by eye): the pale line, and never across the mark's own maker; a mark whose maker
+stands on it would get the line only above the other bodies. A hazard's item carries no owner today
+(src/contracts/world.ts), so that needs the scene to hand the maker's id: one line for kit/REQUESTS.md if
+ruled so. The whole rim: no.
+NOT DONE: `dev/rim-over.ts`'s order has no test of its own (the stills' counts hold it: a still that asks
+the line counts one rim a mark, or the run fails); no still of a line crossing a health mark; the tell of
+the thin pack not committed; no whole run on this tree (it is no hand-in).
+MEASURED 4:29 PM MT: `npx tsc --noEmit` no line; `npx vitest run tests/world/marks
+tests/scenes/level/standins.test.ts` 19 files, 19 passed, 799 passed, 0 failed.
 
 ## MARKS ICE 6: the share of a hurting mark under the bodies in the stored rides, on trial/t41's head (Dec 4, 2026, 2:39 to 3:52 PM MT). HANDED IN: the commit of this report over b2cc36cf1903180f0952033f493eed08f2fc3883 (the measured code)
 
