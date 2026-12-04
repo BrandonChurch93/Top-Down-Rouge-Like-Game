@@ -1,17 +1,29 @@
-// The binder of the resting card of an evolution or a fusion (game-plan/SCREENS-run.md, the evolution's resting
-// card): the weapon the open chest has just made, what it does and what it used. See src/ui/bind.ts for a
-// binder's shape. The change is the first place of the open chest that is an evolution or a fusion: the rules
-// write a change into the chest's first place (exact-rules D2 to D4), and its item is the id of what is made.
-// The rules' state holds no moment of its own for this screen: it is shown when the screen is opened by its
-// id while such a chest stands open; with no such chest the file is left as it stands.
-import type { State } from '../../sim/contract/index';
-import { bindHud, each, find } from '../bind';
+// The binder of an evolution's reveal (game-plan/SCREENS-run.md, the evolution's four moments, l.618 to l.621;
+// Skip, CONTINUE and Back, l.633, LR495): the weapon and the relic used, the weapon the open chest has just
+// made, what it does and what it used. See src/ui/bind.ts for a binder's shape. The change is the first place
+// of the open chest that is an evolution or a fusion: the rules write a change into the chest's first place
+// (exact-rules D2 to D4), and its item is the id of what is made.
+// The reveal itself is no state of the rules (exact-rules D7: "Continue from the reveal is visual only"): how
+// far it has come is the app's (RunFacts.reveal, as the fusion's, src/ui/binders/fusion.ts), and the moments
+// 1 to 3 pass by themselves, each for its setting's length (kit/addenda/012 rule 9; src/app/core.ts counts).
+// Opened by its id with no reveal held, the file is bound as it stands; with no such chest it is left.
+import type { DataId, State } from '../../sim/contract/index';
+import { bindHud, each, find, kids, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
-import { chestOf } from './chest';
-import { bindChange, changeOf } from './evolve_fuse_choice';
+import type { RunUiFacts } from '../run-moments';
+import { nameOf } from '../words';
+import { chestOf, itemName } from './chest';
+import { bindChange, changeName, changeOf } from './evolve_fuse_choice';
 import type { Change } from './evolve_fuse_choice';
 
 export const screens = ['evolution'] as const;
+
+/** The reveal's moments in their order (SCREENS-run.md l.618 to l.621); the last is the card at rest. */
+export const MOMENTS = ['evolution_m1', 'evolution_m2', 'evolution_m3', 'evolution_m4'] as const;
+const LAST = MOMENTS.length - 1;
+export const KEY_RECIPE = 'run.evolve.recipe';
+/** A thing used, as the first moments name its group. */
+const PART = /^part \d+$/;
 
 const TITLE = /^run\.(evolve|fuse)\.title$/;
 
@@ -21,20 +33,56 @@ export function madeChange(state: State): Change | null {
   return place === undefined || place.item === null ? null : changeOf(place.item);
 }
 
+/** The evolution the open chest has made; null when it has made none (a fusion is the other screen's). */
+export function evolutionOf(state: State): Change | null {
+  const change = madeChange(state);
+  return change !== null && change.kind === 'evolve' ? change : null;
+}
+
+/**
+ * The moment that shows now, or null: the reveal the app holds, while the chest it is of stands open on its
+ * summary with an evolution made and nothing stands over it. With no reveal given the screen does not show.
+ */
+export function momentOf(state: State, ui: RunUiFacts): string | null {
+  const { run } = state;
+  if (run.end !== null || run.pause !== null || ui.controllerLost) return null;
+  const overlay = chestOf(state);
+  const reveal = ui.reveal ?? null;
+  if (overlay === null || overlay.stage !== 'summary' || reveal === null || reveal.chestId !== overlay.chestId) return null;
+  if (evolutionOf(state) === null) return null;
+  return MOMENTS[Math.max(0, Math.min(reveal.step, LAST))]!;
+}
+
 /** The banner's key: the word of the kind of change (game-plan/GAME-PLAN-text.md, run.evolve.title, run.fuse.title). */
 export function bannerKey(change: Change): string {
   return change.kind === 'fuse' ? 'run.fuse.title' : 'run.evolve.title';
 }
+
+const withPicture = (el: { picture?: string }, id: DataId): void => { if (el.picture !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.\w+$)/, id); };
 
 export const bind: Binder = (elements, { state }) => {
   if (state === null) return;
   bindHud(elements, state);
   const change = madeChange(state);
   if (change === null) return;
-  for (const el of each(elements)) {
-    if (el.text_key !== undefined && TITLE.test(el.text_key)) el.text_key = bannerKey(change);
-    // The card: its picture, its name, what it does and what it used, as on the card of the choice; the
-    // mount's cue is taken off there as here (STAND-IN ui.mount-cue).
-    if (el.name.startsWith('card ') && find(el.children ?? [], (k) => k.name_id !== undefined) !== null) bindChange(el, change, state, []);
+  const [a, b] = change.from as [DataId, DataId];
+  // The recipe under the new card (Moment 3): the weapon and its relic, as "Uses ..." names them on the card at rest.
+  if (change.kind === 'evolve') setVars(elements, KEY_RECIPE, { base_weapon: nameOf(a), relic: itemName(b) });
+  for (const el of each(elements)) if (el.text_key !== undefined && TITLE.test(el.text_key)) el.text_key = bannerKey(change);
+  let part = 0;
+  for (const el of elements) {
+    // The name of the weapon made, where it stands alone under the banner (Moments 1 and 2).
+    if (el.name_id !== undefined) { setText(el, changeName(change)); continue; }
+    // A thing used: the weapon, then its relic, in the data's order, as the file lays them.
+    if (PART.test(el.name)) {
+      const id = change.from[part++];
+      if (id !== undefined) for (const k of each(kids(el))) { withPicture(k, id); if (k.name_id !== undefined) k.name_id = id; }
+      continue;
+    }
+    // The card of the weapon made: its picture, its name, what it does and what it used, as on the card of the
+    // choice; the mount's cue is taken off there as here (STAND-IN ui.mount-cue).
+    for (const card of each([el])) {
+      if (card.name.startsWith('card ') && find(kids(card), (k) => k.name_id !== undefined) !== null) bindChange(card, change, state, []);
+    }
   }
 };

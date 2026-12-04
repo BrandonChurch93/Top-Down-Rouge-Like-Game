@@ -13,11 +13,14 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { sizeAt } from '../../src/ui/text-size';
+import { linesTold } from '../../src/ui/line-break';
+import { widths } from '../../src/ui/own-words';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
+import { patience } from './fit/patience';
 
 const st = styles as unknown as {
-  styles: Record<string, { treatment: string }>;
+  styles: Record<string, { treatment: string; tracking_em?: number }>;
   treatments: Record<string, { color?: string; fill?: string; halo?: boolean }>;
   states: Record<string, { label?: string } | string>;
 };
@@ -59,6 +62,44 @@ function sample(): { file: LayoutFile; el: LayoutElement } {
   throw new Error('No carried file holds a plain word among its own elements.');
 }
 
+// The record's line ends (the lead's ruling of Dec 3, 2026, 12:14 PM MT; G3's port src/ui/line-break.ts and its
+// seam, turned at 12:48 PM MT: the lines ride beside `text` as a list; the painter does not wrap). The composer calls
+// the breaker where the text item is made; that the lines are the record's is G3's test (tests/ui/line-break.test.ts).
+describe('a word carries the record\'s line ends', () => {
+  it('a word the breaker breaks is told its lines as a list beside its text, which stays the words as given; a word on one line says nothing', async () => {
+    await widths();
+    let told = 0;
+    let wrapped = 0;
+    let files = 0;
+    let shown: { el: LayoutElement; file: LayoutFile; lines: string[] } | null = null;
+    for (const screen of screenFolders()) for (const { file } of layoutsOf(screen)) {
+      files += 1;
+      for (const word of wordsOf(composed(file))) {
+        if (word.told !== undefined) { told += 1; expect(word.told.length).toBeGreaterThan(0); } else { wrapped += 1; expect('told' in word).toBe(false); }
+        expect(word.text.includes('\n')).toBe(false);
+      }
+      if (shown !== null) continue;
+      // A word of the file, wherever it stands in it, laid alone at its own box: no state of a parent, no window that cuts it.
+      for (const { el } of everyElement(file)) {
+        if (el.text === undefined || el.children !== undefined || el.hidden === true || el.icon !== undefined || el.state !== undefined) continue;
+        const lines = linesTold(el, file, el.text);
+        if (lines !== null && lines.length > 1 && wordsOf(composed({ ...file, elements: [el] })).length === 1) { shown = { el, file, lines }; break; }
+      }
+    }
+    expect(told).toBeGreaterThan(0);
+    expect(shown).not.toBeNull();
+    const { el, file, lines } = shown!;
+    const [word] = wordsOf(composed({ ...file, elements: [el] }));
+    expect(word!.told).toEqual(lines);
+    expect(word!.text.includes('\n')).toBe(false);
+    // The same words set on one line by the file (and at the first Text size): the breaker is not asked, nothing is told.
+    const [flat] = wordsOf(composed({ ...file, text_scale: 1, elements: [{ ...el, lines: 1 }] }));
+    expect('told' in flat!).toBe(false);
+    expect(flat!.text).toBe(word!.text);
+    console.log(`compose-treatment: ${files} files, ${told} words told their lines by the record's breaker, ${wrapped} left to the painter; shown on "${el.name}": ${JSON.stringify(lines)}`);
+  }, patience('treatmentLinesTold'));
+});
+
 describe('a word names its treatment', () => {
   it('in every carried file: each word that is drawn names the treatment the file asks of it, and its colour is that row\'s', () => {
     const seen: Record<string, number> = {};
@@ -89,7 +130,7 @@ describe('a word names its treatment', () => {
     expect(drawn).toBeGreaterThan(0);
     // The outline the page did not draw (the HUD's numerals): its words are among the drawn ones and name it.
     expect(halo).toBeGreaterThan(0);
-  });
+  }, patience('treatmentEveryWord'));
 
   it('every style of styles.json, on a word of a carried file: the word names the style\'s treatment', () => {
     const { file, el } = sample();
@@ -105,6 +146,29 @@ describe('a word names its treatment', () => {
     const [bare] = wordsOf(composed({ ...file, elements: [{ ...el, style: `${names.join('')}?` }] }));
     expect(bare).toBeDefined();
     expect('treatment' in bare!).toBe(false);
+  });
+
+  // G3's find of Dec 3, 2026, 12:24 PM MT: "the page draws no letter spacing; the record writes
+  // letter-spacing:<tracking_em>em (compose.py l.943)". The word tells it; the painter (G3's) draws it.
+  it('a word tells the room between its letters: its style\'s `tracking_em`, or its element\'s own; no field where none is given', () => {
+    const { file, el } = sample();
+    const names = Object.keys(st.styles);
+    const spaced = names.filter((n) => st.styles[n]!.tracking_em !== undefined);
+    expect(spaced.length).toBeGreaterThan(0);
+    expect(spaced.length).toBeLessThan(names.length);
+    for (const style of names) {
+      const [word] = wordsOf(composed({ ...file, elements: [{ ...el, style }] }));
+      const row = st.styles[style]!.tracking_em;
+      if (row === undefined) expect('tracking' in word!, `style "${style}"`).toBe(false);
+      else expect(word!.tracking, `style "${style}"`).toBe(row);
+    }
+    // The element's own wins over its style's: here the sum of every style's, which is no style's own.
+    const own = spaced.reduce((sum, n) => sum + st.styles[n]!.tracking_em!, 0);
+    for (const style of [spaced[0]!, names.find((n) => !spaced.includes(n))!]) {
+      const [word] = wordsOf(composed({ ...file, elements: [{ ...el, style, tracking_em: own }] }));
+      expect(word!.tracking, `style "${style}"`).toBe(own);
+    }
+    console.log(`compose-treatment: ${spaced.length} of ${names.length} styles give a tracking_em: ${spaced.join(', ')}`);
   });
 
   it('a dim state: the word names the dead label\'s treatment, its own and the label of a dead control; a control a binder turned off the same', () => {
@@ -185,5 +249,5 @@ describe('a word names its treatment', () => {
     };
     const [one, two] = [at(1), at(1 + 1)];
     expect(near(two.unit!, one.unit! + one.unit!), `${one.unit} and ${two.unit}`).toBe(true);
-  });
+  }, patience('treatmentUnit'));
 });
