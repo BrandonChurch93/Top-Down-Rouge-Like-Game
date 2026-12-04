@@ -85,7 +85,9 @@
 //   an older page writes there afterwards changes nothing.
 //   PICK (rule 1 and rule 7 together): a page that reads only, beside a holder whose own name holds no
 //   account while the store holds none under any token name, shows the plain name's: that holder is an
-//   older build's page, and the plain name is where it writes.
+//   older build's page, and the plain name is where it writes. Where the store does hold one under a token
+//   name (that older page took the claim from a page of this build), it shows the account a taking would
+//   bring, and no first launch (`accountShown`; the lead's ruling of 9:01 AM MT, Dec 4).
 // - With no claim between pages (one writer: rule 10 there, rule 11 of addendum 015) the name is `account`
 //   alone, as it was.
 // - NOT STOPPED (rule 9): the token's own write, above. With the account under a token name it costs this:
@@ -391,15 +393,20 @@ export function createSaves(options: SavesOptions): Saves {
 
   /**
    * The account a page shows (addendum 021, rule 1): the one under the name the store's token names. This
-   * page's own name where it holds the claim. Beside another holder whose name holds nothing, while the
-   * store keeps no account under any token name: the plain name's (the header's PICK: an older build's page).
+   * page's own name where it holds the claim. Beside another holder whose name holds nothing (an older
+   * build's page: it writes no account under its token's name): the account a taking by this page would
+   * bring (`accountBefore`), so that a page that reads shows what its Take over gives, and no first launch
+   * while the store holds an account. Nothing is written here.
+   * PICK (kit/addenda/021-the-account-at-a-taking.md, rule 1, names the account "that counts" by the
+   * store's token alone and has no line on a holder whose name holds none; the lead's ruling of 9:01 AM MT,
+   * Dec 4, on A7 of tests/app/save/old-build-check.mjs): the taking's own choice, by the taking's own code.
    */
   async function accountShown(holder: string | null): Promise<{ kept: Kept | null; torn: boolean }> {
     const at = await accountUnder(accountName(holder));
     const none = at.kept === null && at.torn.length === 0;
-    if (!none || tabs === undefined || holder === token || accountName(holder) === KEY.account || (await accountTokens()).length > 0) return { kept: at.kept, torn: at.torn.length > 0 };
-    const plain = await accountUnder(KEY.account);
-    return { kept: plain.kept, torn: plain.torn.length > 0 };
+    if (!none || tabs === undefined || holder === token || accountName(holder) === KEY.account) return { kept: at.kept, torn: at.torn.length > 0 };
+    const would = await accountBefore(holder, takingCount(holder));
+    return { kept: would.kept, torn: would.torn.length > 0 };
   }
 
   /**
@@ -538,6 +545,9 @@ export function createSaves(options: SavesOptions): Saves {
     return (ride.kept === null ? null : ride.kept.body) !== (runKept === null ? null : runKept.body);
   }
 
+  /** The count of this page's token at a taking from `before`: one more than the highest it knows. */
+  const takingCount = (before: string | null): number => Math.max(countOf(before) ?? -1, counted) + 1;
+
   /**
    * The taking (addendum 015, rules 3 to 5; addendum 021, rules 1 to 3 and 7; addendum 012, rule 5: "writes
    * the new token"): the browser's claim was just given to this page. First the wait for the holder
@@ -551,7 +561,7 @@ export function createSaves(options: SavesOptions): Saves {
     const claim = tabs!.claim;
     if (!(await claim.holds())) return null;
     const before = await door.read(KEY.claim);
-    const count = Math.max(countOf(before) ?? -1, counted) + 1;
+    const count = takingCount(before);
     const mine = String(count) + TOKEN_MARK + (await claim.self());
     // 0. The wait (addendum 021, rule 3).
     await shown(before);

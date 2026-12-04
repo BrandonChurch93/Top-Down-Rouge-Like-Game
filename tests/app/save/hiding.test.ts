@@ -24,6 +24,8 @@ const namesOf = (kept: Map<string, string>, token: string): string[] => [...kept
 const RIDE = 'run.';
 /** The keys of an account under a holder's token begin so; the plain name's are `PLAIN` and a place. */
 const ACCOUNT = 'account.';
+/** The name of the store's check before a launch reads (src/app/save/saves.ts, `KEY.probe`). */
+const PROBE_KEY = 'probe';
 const PLAIN = ['account.a', 'account.b'];
 /** The keys of a store that hold an account under a holder's token. */
 const accountsOf = (kept: Map<string, string>, token: string): string[] => [...kept.keys()].filter((key) => key.startsWith(`${ACCOUNT}${token}.`)).sort();
@@ -1279,7 +1281,8 @@ describe('addendum 021, rule 7: the old name of the account', () => {
     expect(page.saves.account().gold).toBe(9);
     expect(offered(seen)).toBe(saved);
     expect((await page.saves.changeAccount((draft) => { draft.gold = 5; })).saved).toBe(false);
-    expect(door.keys()).toEqual([]);
+    // The one name it writes is the store's own check (its probe, written and removed); the store stands letter for letter.
+    expect(door.keys().filter((key) => key !== PROBE_KEY)).toEqual([]);
     expect(whole(store.kept)).toEqual(before);
   }, LONG);
 

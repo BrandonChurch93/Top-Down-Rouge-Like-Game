@@ -197,7 +197,10 @@ try {
   seen(`A6, the storage ${(await letters(o1.page)) === held6 ? 'stands letter for letter' : 'moved'} after the older page's two deeds; rides now ${JSON.stringify(rideNames(r6).map(short))}`);
 
   const n1Reader = await reopen(n1.page);
-  seen(`A7, the new page loaded again beside the older page that holds the claim shows: ${brief(n1Reader)}, wallet ${(await state(n1.page)).gold} (the store's wallet is ${G2})`);
+  const held7 = await letters(n1.page);
+  const n1Reads = await state(n1.page);
+  say(n1Reader.status === 'elsewhere' && n1Reader.local === 'loaded' && n1Reads.gold === G2 && n1Reader.run.kind === 'ready' && n1Reader.hash === n1Lost.hash && held7 === held6,
+    `A7, the new page loaded again beside the older page that holds the claim: it reads (${JSON.stringify(n1Reader.status)}) and shows no first launch: the wallet a new page last wrote (${n1Reads.gold}) and the ride as the new page gave it when it was asked to let go (hash ${n1Reader.hash}), what a Take over brings (A8); it writes nothing`);
 
   const back = await timed(() => n1.page.evaluate(() => window.saveCheck.takeOver()));
   const r8 = await records(n1.page);
