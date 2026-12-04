@@ -1,0 +1,171 @@
+{
+  "made": "python3 assets-src/walls-la1/proof5.py",
+  "tree": "6f91aab017da621d0f4f6696c0069c8217a1fcf6",
+  "tree_words": "a scratch union, never pushed: the trial's tree trial/tw bc913752 with the scene's fill 6ea7523e and the contract's 3e02cd6c, and the floors' a041da21c94166699233a3e38d09396c2fd09a71, which holds main 878347f4",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2 --near 0.3 --seconds 40 --seed 20261202 --gate",
+  "windows": {
+    "wide": {
+      "stand_in_first_row_px": 960,
+      "stand_in_ground_rgb": [
+        61,
+        90,
+        52
+      ],
+      "wall_first_row_px": 960,
+      "dark_share_on_it": 0.949,
+      "wall_last_stone_row_px": 1045,
+      "wall_rows_px": 86,
+      "rows_under_it_px": 34,
+      "window_px": [
+        1920,
+        1080
+      ],
+      "px_that_differ_from_the_stand_ins_still": 2073600,
+      "of": 2073600,
+      "sha256": "19765aacd043d40f2c1dc22cc636ebabcf1f82a9bede9a7191d0af5d2f62aeae",
+      "stand_ins_sha256": "68e1af44fcff7c17aa4e980963146f67de2d11eb7aaec9b7638b1f26007e16e7",
+      "tick": 238,
+      "clockS": 3.966666666666667,
+      "rider": {
+        "x": 0,
+        "y": 15.722666666666631
+      },
+      "level": "LA1.3",
+      "seed": 20261202,
+      "bounds": {
+        "x0": -18,
+        "y0": -18,
+        "x1": 18,
+        "y1": 18
+      },
+      "walls": 1,
+      "carried": 1,
+      "pictures": 217,
+      "standIns": 6
+    },
+    "phoneUpright": {
+      "stand_in_first_row_px": 2411,
+      "stand_in_ground_rgb": [
+        61,
+        90,
+        52
+      ],
+      "wall_first_row_px": 2411,
+      "dark_share_on_it": 0.955,
+      "wall_last_stone_row_px": 2516,
+      "wall_rows_px": 106,
+      "rows_under_it_px": 39,
+      "window_px": [
+        1179,
+        2556
+      ],
+      "px_that_differ_from_the_stand_ins_still": 3013524,
+      "of": 3013524,
+      "sha256": "27f0342feefc729452cc1cd4d3ff24d4107e6b53645d41b85c7e4ce508fcfa5d",
+      "stand_ins_sha256": "63fc203c1c9ced3b3537ccc54cc499eb3fd8d0b08e41fbed0783c619b680f775",
+      "tick": 238,
+      "clockS": 3.966666666666667,
+      "rider": {
+        "x": 0,
+        "y": 15.733333333333297
+      },
+      "level": "LA1.3",
+      "seed": 20261202,
+      "bounds": {
+        "x0": -18,
+        "y0": -18,
+        "x1": 18,
+        "y1": 18
+      },
+      "walls": 1,
+      "carried": 1,
+      "pictures": 213,
+      "standIns": 6
+    }
+  },
+  "made_by_script": {
+    "px": [
+      3547,
+      161
+    ],
+    "wall_px": [
+      3547,
+      111
+    ],
+    "walk_L": 0.3509,
+    "depth_L": 1.1266,
+    "shown_past_bound_L": 1.5,
+    "ground_shown_L": 0.3734,
+    "rows_src_px": {
+      "low_course_top": 32,
+      "parapet_foot": 65,
+      "ledge_top": 93,
+      "flags": 28,
+      "walk": 60,
+      "face": 99
+    },
+    "pick": {
+      "in_part": false,
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "walk_bands": 2,
+      "walk_moves": [
+        0.43,
+        0.17
+      ],
+      "face_more": false,
+      "ground_least_L": 0.25,
+      "lip_px": 3,
+      "drop_salt": "walls-la1 run_low",
+      "wear_salt": "low"
+    }
+  },
+  "corners": {
+    "corner_ll": {
+      "px": [
+        214,
+        356
+      ],
+      "tower_px": [
+        177,
+        274
+      ],
+      "anchor_px": [
+        140.5,
+        0.0
+      ]
+    },
+    "corner_lr": {
+      "px": [
+        214,
+        354
+      ],
+      "tower_px": [
+        177,
+        273
+      ],
+      "anchor_px": [
+        36.5,
+        0.0
+      ]
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - map wall fifth sheet, the lower wall - 3767x2942.jpg",
+    "bytes": 2977671,
+    "quality": 92,
+    "size": [
+      3767,
+      2942
+    ],
+    "upright_rows_shown": [
+      1000,
+      2556
+    ]
+  }
+}
