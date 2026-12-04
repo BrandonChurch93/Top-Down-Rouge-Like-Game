@@ -18,7 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, BossStage, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { restSite, ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
+import { restSite, ruleCap, ruleInPlay, siteFree } from '../../../../src/sim/enemies/landrule';
 import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
 import { RIDGE, RIDGE_RULE, atBoundary } from '../../../../src/sim/enemies/ridges';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../../../src/sim/field/barriers';
@@ -435,5 +435,97 @@ describe('Horn-Toss Fissure: the elite\'s ridge and the rule\'s are one count un
     expect(cap - 2).toBeGreaterThanOrEqual(0);
     expect(second(cap - 2)).toBe(1);
     expect(second(cap - 1)).toBe(0);
+  }, LIMIT_MS);
+});
+
+// Row O1093. The rest of the site of a rule's effect a hand laid itself is the module's mark of it (../../../../
+// src/sim/enemies/frame.ts Host.rest; ENEMIES-behaviours.md l.523, "use `LandRule.SiteRest` 1.50 s from the end
+// of the live phase before the same footprint may host another instance (any intersection of shapes counts as
+// the same site)"), so that every rule's read of a free site sees it: the land's own ridges' and every hand's.
+// The elite's ridge names the land's rule (ENEMIES-elites.md l.26, l.243, l.254) and rested in its hand's own
+// list, which the rule's read (../../../../src/sim/enemies/landrule.ts siteFree) does not see.
+describe('the rest of the elite\'s ridge\'s site is the module\'s mark of it (Host.rest; ENEMIES-behaviours.md l.523)', () => {
+  /** A bed whose host rests a site as the frame's own does (../../../../src/sim/enemies/index.ts, its `rest`). */
+  const resting = (heading: string): EliteBed => {
+    const bed = bedFor(heading);
+    bed.host.rest = (e, h): void => {
+      const rule = h.own['rule'];
+      if (typeof rule === 'string') restSite(bed.state, bed.ctx, e, rule, h.card, h.shape, h.endAt, h.id);
+    };
+    return bed;
+  };
+  const restsOf = (bed: EliteBed): Hazard[] => bed.state.hazards.filter((h) => h.own['rest'] === true && h.phase !== 'spent');
+
+  for (const heading of [LANCE, TOSS]) {
+    const name = heading.slice(0, heading.indexOf(','));
+    const n = num(heading);
+
+    it(`${name}: its site rests as the module's mark from the tick it is laid: the rule's read holds the footprint through the solid's time and the rest, and frees it on the tick the rest ends`, () => {
+      const bed = resting(heading);
+      const rest = bed.ctx.ticks(n('ridgeSiteRest_s'));
+      let mark: Hazard | null = null;
+      let shape: Hazard['shape'] | null = null;
+      let end = NEVER;
+      const held: boolean[] = [];
+      const out = ride(bed, heading, {
+        each: (r) => {
+          if (mark === null) {
+            if (r.seen.length === 0) return;
+            mark = r.seen[0]!.h;
+            shape = { ...mark.shape };
+            end = r.seen[0]!.endAt;
+            // On the tick the ridge is laid: one mark of its rest, in the module's words, and none in the hand's list.
+            const rests = restsOf(bed);
+            expect(rests.length).toBe(1);
+            expect(rests[0]!.own['rule']).toBe(RIDGE_RULE);
+            expect(rests[0]!.own['of']).toBe(mark.id);
+            expect(rests[0]!.own['site']).toEqual(shape);
+            expect(rests[0]!.endAt).toBe(end + rest);
+            expect(bed.bag().sites ?? []).toEqual([]);
+          }
+          if (bed.state.clock.tick < end + rest) held.push(siteFree(bed.state, shape!));
+        },
+        until: () => bed.state.clock.tick >= end + rest,
+      });
+      expect(out.crestTicks).toBe(bed.ctx.ticks(n('ridgeSolid_s')));
+      // The ridge is over and its site rests on: held on every tick read before the rest's end, free on it.
+      expect(marksOf(bed).length).toBe(0);
+      expect(held.length).toBeGreaterThan(rest);
+      expect(held.every((free) => !free)).toBe(true);
+      expect(bed.state.clock.tick).toBe(end + rest);
+      expect(siteFree(bed.state, shape!)).toBe(true);
+      expect(restsOf(bed).length).toBe(0);
+    }, LIMIT_MS);
+
+    // "from the end of the live phase" (l.523): a ridge that crumbled stood no tick and had none. The land's
+    // own ridge ends the rest of a site no crest stood on with its crumble (../../../../src/sim/enemies/ridges.ts,
+    // crumble); the elite's does the same, in the module's mark and in a bed's list alike.
+    it(`${name}: a ridge that crumbles leaves no site at rest: the footprint is free on that tick, with the module's rest and with a hand's own list`, () => {
+      const mid = middleOf(heading);
+      for (const bed of [resting(heading), bedFor(heading)]) {
+        let shape: Hazard['shape'] | null = null;
+        const out = ride(bed, heading, {
+          each: (r) => {
+            if (r.seen.length === 0 || shape !== null) return;
+            shape = { ...r.seen[0]!.h.shape };
+            bed.rider(mid.x, mid.y);
+          },
+        });
+        expect(out.seen.length).toBe(1);
+        expect(out.crestTicks).toBe(0);
+        expect(marksOf(bed).length).toBe(0);
+        expect(restsOf(bed).length).toBe(0);
+        expect(siteFree(bed.state, shape!)).toBe(true);
+        expect((bed.bag().sites ?? []).filter((s) => bed.state.clock.tick < s.until)).toEqual([]);
+      }
+    }, LIMIT_MS);
+  }
+
+  it('a bed with no Host.rest keeps the rest in the hand\'s own list, as before: one site, until the solid\'s end and the rest', () => {
+    const bed = bedFor(TOSS);
+    const n = num(TOSS);
+    const out = ride(bed, TOSS, { until: (r) => r.seen.length > 0 });
+    expect(restsOf(bed).length).toBe(0);
+    expect((bed.bag().sites ?? []).map((s) => s.until)).toEqual([out.seen[0]!.endAt + bed.ctx.ticks(n('ridgeSiteRest_s'))]);
   }, LIMIT_MS);
 });
