@@ -48,6 +48,30 @@ tests/sound/gen/pairing-gen.ts is mended and src/sound/pairing-ahead.json remade
   `nice -n 15 npm run build` exit 0 (3,428 files, 95,430,656 bytes in dist/); `nice -n 15 npx tsc --noEmit` exit 0.
 - These are the scratches' numbers, not the hand-in's: the hand-in sha is made over the landed main.
 
+### Told to me while SOUND 20 waits on t36 (noted 9:49 PM MT; none of it built in SOUND 20, all for SOUND 21)
+
+All STATED from the senders' mails; none of these revs is on main or read by me yet.
+
+- SIGNS LA1 (weapons_helper, 8:53 PM MT, agent/signs-la1 2be1d7ef): B024, B033, B034, B540 by sayMoment, not hooked;
+  B023 (Fan Volley recovery) is silent in a jam that takes the recovery's place.
+- SIGNS B (8:57 PM MT, agent/signs-b 7ac8b716): the Moth's B314 and its end `cloudGone` are sent; owed fell by one.
+- SIGNS B (9:21 PM MT, agent/signs-b-mb ed1acd0d): B254; B302, B303, B305. Reads for acted rides: slagGrooveOwn,
+  grooveOf; trampleOwn. ITS QUESTION: B302 "stopped at once if the bud is crushed" (cues.tsv l.614). My answer: no
+  new word; B303 is said on the crush's tick and is the moment to stop B302 by, on the sound's side. NOT DONE: the
+  ends are made for loops only and B302 is a one-shot; a bossBeat names no bud, so one crush would stop every B302
+  of the body (up to three). To be built and marked PICK in SOUND 21.
+- SIGNS B (9:48 PM MT, agent/signs-b-mb 29aa2276): B369, B370, off until DV31 names arbiter.bearing_step_deg. Reads:
+  fixedAnglesOwn, haloOf.
+- SIGNS A (9:32 PM MT, agent/signs-a-mb 5987249d): B086 (sayBeat 'Thorn Stakes' tell), B087, B094, B130, B134, B556.
+  Reads: thornOwn, bloomOwn, bloomClouds, acidOwn, acidPool, mooringsOwn. ITS FACT, to weigh with the data: B093
+  (cues.tsv l.405 "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft
+  Bloom") is keyed "enemy_la2_rotcap_sporemother|Keg Lob|strike", every bulb's strike; the hazard 'Backdraft
+  Bloom' has a tell on the last ring only. UNKNOWN until read: whether the maker should key B093 there.
+- SIGNS A (8:33 PM MT) and my YES of 8:32 PM MT by my clock: B632's sender is the boss agent's, by sayBeat(ctx,
+  boss, 'Crossed Graft', 'none', 'tell', ...) on the tick the seam is locked (the mapper's row O851).
+- The data (9:22 PM MT): DV29 6b52e6a0 (E087, L078) and DV30 cfeba6d6 (B145, B632, B643) are handed in for t37;
+  order SOUND 20, DV30, J2. When each is on main its rows leave pairing-ahead.json by a remake.
+
 ### What it holds
 
 - tests/sound/acts.ts (new): eleven acts, each named by its cue, its boss found by the body the pairing keys that
