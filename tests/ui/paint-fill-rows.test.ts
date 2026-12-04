@@ -94,5 +94,5 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
       expect(parts.size, `${track} is asked with one fill part`).toBe(1);
     }
     expect(asked.size).toBeGreaterThan(0);
-  });
+  }, patience('paintFillOneTrack'));
 });

@@ -49,6 +49,41 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## HOOK 3 ON THE LANDED MAIN, AND THE BUILDS OF BUILD-41B (Dec 4, 2026, 1:54 AM MT)
+
+**Rides t38** (the lead's list of 1:53 AM MT, place 10): b3cc67e541ef4c9756445f61dd5510c21be79715 = hook 3
+(8ae826ad) merged with the landed main 43ae4af6 (t37). One conflict, tests/sound/owed.json: main's side
+taken whole, then the sound's own write; the file differs from main's by sixteen cues gone (hook 2's
+fifteen: B024 B033 B034 B540 B086 B087 B094 B134 B556 B254 B302 B303 B376 B377 B378; hook 3's B298).
+MEASURED whole run on b3cc67e5, niced, alone (beside it: reads of its log, one git show of a file), 1:22:04
+to 1:44:45 AM MT: plan-values ok, tsc clean, vitest 818 files of 818 passed; 12,411 passed, 1 expected fail,
+51 skipped, 10 todo; 1,352.97 s; build exit 0.
+
+**For t39**, commits on `agent/boss-2` over the merge of b3cc67e5 (8ef9c29f), beside the two of the section below:
+
+| What | By | Red, mend | What it is |
+| --- | --- | --- | --- |
+| B643 on the card's own last key | BUILD-41B 1 (b), the lead's YES of 1:52 AM MT | 38240253, 04610c6e | runner-la2.ts `tick`: the share (tell_last_key_share) is of the CARD'S OWN tell ticks (R1, Tell, read by name), in a first loop too: the extra is in the hold (ENEMIES-animation.md l.51; LA2-blackwood-weald.md l.6). MEASURED red: expected [ 53 ] to deeply equal [ 44 ]. |
+| The Hot Slab's square | BUILD-41B 1 (e); the contract's word of 1:52 AM MT | c4fdb469 | No box of a body on the contract today (STATED by its owner: a box moves every reader of `radius`/`hurtRadius`, a rev of C's as much as the contract's; it lays none without the lead's order). The target stays the circle of half the slab's side, inside the square: a PICK at skylord.ts lieBlock (LA6-ashen-citadel.md l.106, l.107; BALANCE-feel.md l.373), and a test marked todo names the four corners (beat.test.ts). If ordered, the word would be `hurtBox?: { hx, hy }` on Enemy; not written to until the contract mails a sha. |
+| SIGNS A's b426a124 merged | SIGNS A, 1:06 AM MT | the merge | a comment alone in bombardier-la3.ts. |
+
+BUILD-41B, the lines asked (mailed to the lead 1:50 AM MT, STATED by reading main 43ae4af6):
+- 1 (b): the picture reaches its last key at tick 44 in a first loop and holds it to 66 (src/world/bodies/big/big.ts,
+  attackPose: the keys run on the card's own tell, the extra is spent in the last key).
+- 1 (c): O819: nothing sounds twice (skylord-la4.ts names no B183; the data keys B183 to `Rookery Call|recovery`). Closed.
+- 2: each role reads its helper cap by name (bossHelperCap) and counts only bodies of form 'helper'. The one
+  UNKNOWN, read since: no card file lays a helper beside the role's beat but bombardier-la7.ts (Trample the
+  Buds), and it asks `alive(state) < cap` of the same cap before `frame.helper`. No fault found.
+
+MEASURED on c4fdb469 (1:53 to 1:56 AM MT, alone): tests/sim/boss + engine-math + no-clock + tests/sound: 176 files
+of 176 passed; 3,125 passed, 10 skipped, 9 todo; 189.13 s; tsc clean; owed.json unmoved by the sound's write.
+MEASURED on 8ef9c29f (1:46 to 1:49 AM MT): the same list, 176 of 176; 3,125 passed, 10 skipped, 8 todo.
+NOT MEASURED: a whole run with the commits after b3cc67e5 (owed on a scratch union with origin/trial/t38).
+The lead's word of 1:58 AM MT: the slab's square is NOT built for t39; the pick stands and goes to the manager.
+
+A stamp I got wrong: my one-line ask to the contract's owner is headed "1:58 AM MT" and left about 1:51 AM MT
+(its answer is stamped 1:52 AM MT). That hour was not read off the clock.
+
 ## AFTER HOOK 3 (Dec 4, 2026, 12:57 AM MT): for t39
 
 Commits over 8ae826ad (hook 3's frozen lineage); none of this is in hook 3's hand-in.

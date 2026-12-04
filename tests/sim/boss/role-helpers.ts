@@ -11,8 +11,8 @@
 // settings, a helper as the stub of the enemies puts it. No number of the game is typed here.
 import { expect } from 'vitest';
 import { levels, rosters } from '../../../src/data/index';
-import { addEnemy, makeFixture, shapeBox, stubModules } from '../../../src/sim/contract/index';
-import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import { addEnemy, isHoled, makeFixture, shapeBox, stubModules, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, HazardShape, LevelId, Modules, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
 import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
@@ -57,8 +57,12 @@ export function fightOf(role: RoleName, strong: boolean, inLand?: number): { lev
 // ---------------------------------------------------------------------------------------------------
 // The test's frame
 
-/** How far a place is from a shape's edge: nothing or less inside it. */
-export function awayFrom(s: AnyShape, p: Vec): number {
+/**
+ * How far a place is from a shape's edge: nothing or less inside it. It reads how far the shape reaches:
+ * a holed shape is read whole, its hole filled (wholeOf); `inside` is the one that tests the hole.
+ */
+export function awayFrom(shape: HazardShape, p: Vec): number {
+  const s = wholeOf(shape);
   switch (s.kind) {
     case 'box': {
       // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
@@ -286,13 +290,17 @@ export function toldOfLane(lane: LaneOf): LaneOf {
   return { kind: 'capsule', x0: lane.x0 + ux * lane.r, y0: lane.y0 + uy * lane.r, x1: lane.x1 - ux * lane.r, y1: lane.y1 - uy * lane.r, r: lane.r };
 }
 /** Whether two capsules are the same to nine places (a shape built twice by different sums). */
-export function sameCapsule(a: AnyShape, b: LaneOf): boolean {
+export function sameCapsule(shape: HazardShape, b: LaneOf): boolean {
+  // What the shape is: a holed one is read whole (wholeOf).
+  const a = wholeOf(shape);
   if (a.kind !== 'capsule') return false;
   const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
   return near(a.x0, b.x0) && near(a.y0, b.y0) && near(a.x1, b.x1) && near(a.y1, b.y1) && near(a.r, b.r);
 }
 /** How far along a lane's way, from its start, a shape reaches: its back and its front (a capsule, either way it lies). */
-export function reachAlong(lane: LaneOf, s: AnyShape): { back: number; front: number; aside: number } {
+export function reachAlong(lane: LaneOf, shape: HazardShape): { back: number; front: number; aside: number } {
+  // A reach: a holed shape is read whole (wholeOf).
+  const s = wholeOf(shape);
   if (s.kind !== 'capsule') throw new Error(`reachAlong: a ${s.kind}`);
   const length = Math.sqrt((lane.x1 - lane.x0) * (lane.x1 - lane.x0) + (lane.y1 - lane.y0) * (lane.y1 - lane.y0));
   const ux = (lane.x1 - lane.x0) / length;
@@ -365,8 +373,12 @@ export function events(f: RoleFixture, type: SimEvent['type']): SimEvent[] {
   return f.ctx.events.filter((e) => e.type === type);
 }
 
-/** True when a point lies in a shape, read the way step 10 reads it (as helpers.ts). */
-export function inside(s: AnyShape, p: Vec): boolean {
+/**
+ * True when a point lies in a shape, read the way step 10 reads it (as helpers.ts). "Does this place
+ * hurt" tests the hole: a place in a holed shape's hole is not inside it (touchesHoled, a body of no size).
+ */
+export function inside(s: HazardShape, p: Vec): boolean {
+  if (isHoled(s)) return touchesHoled(s, p.x, p.y, 0, (whole) => inside(whole, p));
   switch (s.kind) {
     case 'box':
     case 'circle':

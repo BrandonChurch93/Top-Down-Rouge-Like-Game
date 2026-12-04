@@ -906,6 +906,10 @@ describe('the Skylord\'s own seams', () => {
     expect(slabs(h)).toEqual([]);
   });
 
+  // The manager's BUILD-41B 1 (e): what is hit of the Hot Slab is the square of BALANCE-feel.md l.373. The
+  // contract's body is a circle today (its word of Dec 4, 2026, 1:52 AM MT); the PICK is at skylord.ts, lieBlock.
+  it.todo('landed with a `target`: a weapon that reaches one of the four corners of the slab\'s square (BALANCE-feel.md l.373, 1.00 x 1.00), beyond the circle of half its side, hits the block (waits for the contract\'s box of a body)');
+
   it('before: asked when an attack\'s tell would start; with a place it lands there, open, and then that attack starts with its full tell, asked once; with a block\'s number the block is taken off the floor', () => {
     const asked: string[] = [];
     let mode: 'stand' | 'take' = 'stand';
