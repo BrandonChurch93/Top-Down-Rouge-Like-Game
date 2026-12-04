@@ -41,6 +41,141 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## LANES: nothing of a lane hurts beyond its card's rectangle (BUILD-36; Dec 3, 2026, 5:47 PM MT)
+
+Revs on `agent/boss-2`, cut from main fc03d98d: **94843f4d** (the red tests alone, 10 of 10 red on the
+code of 910c0fe4: MEASURED before the mend) and **c889fb69** (the mend and the older tests' readings).
+The rulings mended by: the lead's mails of 5:25 PM (the three faults), 5:27 PM (the STAND-IN, the box in
+the mark) and 5:31 PM MT (YES to my three picks). The table of the faults as they stood is the section
+below this one.
+
+### The STAND-IN (named so in the code: `rg STAND-IN src/sim/boss`)
+
+No hazard that hurts is laid as a box. What hurts, what is told and what the way-out asks is a capsule as
+wide as the lane, drawn in at both ends so that it reaches past neither end of the card; its four corners
+are short of the card's rectangle. It is one function, `bandOn(lane, wide, back, front)` in
+`src/sim/boss/role.ts`, and three names on it:
+
+| Name (role.ts) | What it gives | Who calls it |
+| --- | --- | --- |
+| `laneTold(lane, wide)` | a whole lane as told and checked: rims on the card's two ends | S1, S4, the drum's lane, M1, M2, M4, R2, R3, Bo2 |
+| `leadingBand(lane, wide, deep, front)` | a travelling body's band, cut at the lane's start (ruling 1) | S1, S4, R3, Bo2 |
+| `flownPart(lane, wide, was, is)` | what flew or rolled in a tick, half a width before and behind, cut at both ends (ruling 2) | M1, M2, M4, R2, the drum |
+| `laneBox(lane, wide)` | the card's rectangle, a `BoxShape` for the paint only | the marks below |
+
+Where the part of the lane is at least as long as the lane is wide the capsule lies along the lane with the
+lane's half width as its radius; a shorter part (a band on the travel's first ticks, the drum where it
+landed) lies across the lane with half its length as its radius. To undo when the lead mails that every
+reader takes a box: `bandOn` gives the box of the same four numbers, and the three names follow.
+
+### The card's rectangle in the mark (for the paint; BUILD-36 1 (e))
+
+| Card | Hazard's `mark` | Before |
+| --- | --- | --- |
+| S1 Swoop, S4 Cross Swoop (both dives; the second's `preview: true` kept) | `{ kind: 'stampede', shape: box, from }` | the same kind, a capsule |
+| The drum's lane (land 4, LA4-scorched-wastes.md l.123) | `{ kind: 'lane', shape: box, from }` | no mark |
+| R3 Wheel and Gore | `{ kind: 'lane', shape: box, from }` | no mark |
+| Bo2 Fuse Roll's lane | `{ kind: 'lane', shape: box, from }` | no mark |
+| M1, M2, M4 bolts, R2 knives | no mark (a Bolt's track is painted with round ends: rulings/LR490.md l.45) | no mark |
+| W4 Muster Line's two told sides | no mark, shapes as they were (the lead's YES of 5:31 PM MT) | the same |
+
+The scene reads a box in a mark already (`src/scenes/level/footprint.ts` l.67 to l.77, STATED from reading
+it; its tests are in the whole run).
+
+### The three faults, each by its ruling
+
+1. **The leading band behind a lane's start** (S1 l.434, S4 l.465, R3 l.578, Bo2 l.386; shared rule
+   ENEMIES-bosses.md l.155). `leadingBand` is `bandOn(lane, wide, front - deep, front)`: cut at the lane's
+   start, so on the travel's first ticks the band is as deep as the way its front has gone; its depth, its
+   width and its place at the front are otherwise untouched. J cuts the frame's Charge the same way (J's
+   mail of 5:28 PM MT); no helper is shared.
+2. **Round ends beyond both ends of a line** (M1 l.315, M2 l.328, M4 l.349, R2 l.568; the drum,
+   LA4-scorched-wastes.md l.123). Told: `laneTold`. In flight: `flownPart`. The Marksman's shot bag gains
+   `wideL` (the card's width of its line; JSON-safe), so that the flight is cut from the line and not from
+   the hazard's last shape. The drum where it landed is no longer a circle on the ring's middle: it is the
+   half of its body that lies on the lane.
+3. **The Muster row beyond the ring's wall** (W4 l.522, l.524). `rowOf` in `warlord.ts`: the band is cut
+   along the march at both walls, and across the march its far round end touches the wall from inside.
+   Where the wall leaves less room beside the aisle than the band is deep it is the largest disc that
+   touches the aisle's edge and the wall; where the side has no floor on that tick it is a point without
+   size on the aisle's edge at or beyond the wall (a capsule of radius 0). STATED from reading, not
+   measured in a fight: the rider's middle is held `rider_body_radius_L` inside the wall
+   (src/sim/rider/index.ts l.1160) and what is hit is his circle of `rider_hurt_radius_L`, the lesser of
+   the two in today's data, so that point is out of his reach; were the hurt radius the greater, a rider
+   at the wall on the aisle's edge could touch it.
+
+### PICKS of this rev (2; `node tools/picks.mjs` lists them)
+
+- `src/sim/boss/role.ts` l.866 (ENEMIES-bosses.md l.155 "a band as wide as the lane" names no shape, and
+  no reader of a hazard's shape takes a box yet): the capsule inside the rectangle, along or across as
+  above. It replaces the PICK that stood on `leadingBand`.
+- `src/sim/boss/warlord.ts` l.763 (ENEMIES-bosses.md l.522, l.524 name no shape of the row's end at a
+  round wall): the STAND-IN's round end touching the wall from inside, the disc and the point as in 3.
+
+A standing PICK whose words were brought up to date, not new: `runner.ts` l.696 (the Gore's lane).
+
+### The proof: `tests/sim/boss/lane-ends.test.ts` (10 tests, one a card)
+
+Each rides a role alone for 9000 ticks and, of every hazard of the card, on every tick it is told or
+hurts, takes the farthest any point of its shape lies behind its line's start, beyond its end and beside
+it; the line is read from the role's bag. Asked: each no more than NEAR (1/1000 L) outside the card, told
+and live; some hazard was laid and some tick was live; a lane's mark carries the card's box end to end on
+every tick, a track's none. W4: nothing of a row beyond the ring's wall or in the aisle.
+MEASURED: 10 red on 94843f4d (the code of 910c0fe4), 10 green on c889fb69.
+
+### The older tests' readings (mended with their reasons at their places; no expect loosened)
+
+30 tests of 10 files went red on the mend because they read the fault as the rule, or read a lane's ends
+off the told capsule's middles. New helpers in `tests/sim/boss/role-helpers.ts`: `cardLane(hazard)` (the
+card's lane end to end: the box in the mark, else the STAND-IN's two rims), `toldOfLane`, `boxOfLane`,
+`sameCapsule`, `reachAlong`.
+
+| File | Tests | What was read wrong | Now |
+| --- | --- | --- | --- |
+| skylord.test.ts | 7 | the lane's ends as the told capsule's middles; the band's back behind the start on the first ticks | `cardLane`; told is `toldOfLane`, the mark its box; back = max(0, front less leading), and nothing hurts behind the start |
+| skylord-la1.test.ts (mine: a2846e8d) | 5 | the same ends; `endOf` added the radius | `cardLane`; the told shape and the check's mark compared as they locked |
+| skylord-roll.test.ts | 4 | the drum's lane off the capsule; a circle where it landed | the bag's line; told `toldOfLane`, mark the box; reach along the line |
+| skylord-log.test.ts | 1 | the lane's length off the capsule (two of its tests passed by chance of the numbers) | `cardLane` |
+| marksman.test.ts | 6 | a line's ends off the capsule | the bag's line; every call in a tell asks that the hazard is `toldOfLane` of it |
+| runner.test.ts | 3 | the same; the Gore's band behind its start | `cardLane`, `reachAlong`; back = max(0, front less depth) |
+| bombardier.test.ts | 1 | the keg's band behind its start | the same; the lane's mark asked as the box |
+| warlord.test.ts | 1 | places of the row beyond the wall asked to hurt | asked to hurt where on the floor half the band's depth inside the wall, asked not to beyond it; the test counts that it asked |
+| role-solids.test.ts | 1 | a bolt's end off the capsule | `cardLane` |
+| beat.test.ts | 1 | `laneOf`'s lane off the capsule | the mark's box and `toldOfLane` of the answer's lane |
+
+### MEASURED (each on the sha named)
+
+- The quick list (`npx vitest run tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts`) on the
+  tree of c889fb69: 137 files, 2462 passed, 0 failed, 10 skipped, 9 todo. `npx tsc --noEmit`: clean.
+- The whole run (`nice -n 15 npm test`) on c889fb69 in a worktree, 5:46 to 6:04 PM MT: plan-values and
+  tsc passed; vitest 710 files, 709 passed, **1 failed**; 10,922 tests: 10,861 passed, **1 failed**, 1
+  expected fail, 46 skipped, 13 todo. `npm run build`: exit 0.
+
+### THE ONE RED (not my file; asked of F at 6:07 PM MT)
+
+`tests/scenes/level/stampede.test.ts` l.88, "the cross's second lane: whole as a preview and through its
+own tell, then kept from the herd's back to its far end": `expect(start).toBeGreaterThanOrEqual(startBefore)`
+fails at "tick 1073: expected 0 to be greater than or equal to 1.1102230246251565e-16" (MEASURED).
+The cause is ruling 1: the herd's band is cut at the lane's start, so on the dive's first ticks the back of
+what hurts stands at the start where before it moved on every tick. The test's `start` on those ticks is 0
+by sum, read through a turned lane, and comes out 0 on one tick and 1.1e-16 on another; the exact `>=`
+reads that rounding as a lane that grows back. The picture is not changed by it (the scene's `keptLane`
+clamps the same sum at 0 or a hair).
+MEASURED by a scratch edit of that one line (`startBefore - 1e-9`), put back: the file 2 of 2 passed.
+Not mended from my side: the band's place on those ticks is what the ruling says, and a back set a hair
+behind the start to quiet the sum would be a number tuned to hide it. The file is the scene's.
+
+### NOT DONE
+
+- The box readers of my files (the lead's table of 5:27 PM MT, point 5 and the 22 lines): `ownShape`
+  role.ts l.366 gives null on a box; `Frame.wayOut` role.ts l.42 and `BeatMark.shape` beat.ts l.24 are
+  typed `Shape`; my `kind === 'capsule'` lines in marksman.ts and skylord.ts. The rev after this one, red
+  test first, the opening of `Frame.wayOut` agreed with J first (the lead's YES 1 of 5:31 PM MT).
+- W4's told sides reach beyond the ring's walls along the march and into no aisle; they stay until the box
+  or a form the manager names (the lead's YES 3).
+- The STAND-IN's four corners: a place in a corner of a card's rectangle is neither told nor hurt. UNKNOWN
+  how it looks beside the box the paint draws; nothing of it was looked at in the game.
+
 ## BUILD-36: the lanes of the five roles, measured against their cards (Dec 3, 2026, 5:24 PM MT)
 
 The lead's mail of 5:01 PM MT. MEASURED 5:21 to 5:23 PM MT on my tip 9dc01bf5 (the merge of main fc03d98d
