@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 10:57 PM MT: B CARRY, the rider's side of the door that moves the knight (O885); not yet on the landed main
+## Dec 3, 2026, 10:55 PM MT: B CARRY, the rider's side of the door that moves the knight (O885); not yet on the landed main
 
 The order: the lead's mail of 10:33 PM MT (the door, rulings (a) (b) (c)), the contract's words at agent/integration 18918e446757b0da6e67b0f3b441e98b1f28222b, the lead's rulings of 10:48 PM MT ("the door's free place is YOUR freeAt"; "wayOut while a carry stands: NULL ... a PICK of the lead") and of 10:51 PM MT ("hand it in for t38 as a rev that holds 18918e44... by a merge, listed after the CONTRACT's rev, with its own whole run on the landed main after my landing mail").
 
