@@ -22,14 +22,19 @@ export function isHoled(shape: HazardShape): shape is HoledShape {
  * it over an edge, its rim on an edge counting as inside. No angle is worked: the box carries its half
  * length as a vector. Which end of the box was handed first to shapeBox makes no difference: the box has a
  * middle and a half vector, no first end, and a box laid from its far end holds the same bodies.
- * PICK (types.ts, BoxShape: a box whose half length is zero has no normal, and so no width to lie along):
- * such a box holds no body. To undo: the one `if` below.
+ * A box whose half length is zero has no normal, and so no way for its width to lie (types.ts, BoxShape). It
+ * is read as the rider's readers read it (src/sim/rider/geometry.ts, boxTouchesRider and the three beside
+ * it): its middle point alone, with no width. So it holds a body only where that body has no radius and
+ * stands on the very point; a body with a radius is never wholly inside it.
+ * RULED (the lead's order of Dec 3, 2026, 4:12 PM MT, on BUILD-32B 3 (c): "V1's box with no length: yes, if
+ * every reader of the box reads it so"). Until then the pick here was that such a box holds no body at
+ * all, which differed from the rider's reading for the one body of no radius on the point.
  */
 export function bodyInBox(box: BoxShape, x: number, y: number, r: number): boolean {
   const len = hypot(box.hx, box.hy);
-  if (len === 0) return false;
   const dx = x - box.x;
   const dy = y - box.y;
+  if (len === 0) return hypot(dx, dy) + r <= 0;
   const along = (dx * box.hx + dy * box.hy) / len;
   const across = (dy * box.hx - dx * box.hy) / len;
   return Math.abs(along) + r <= len && Math.abs(across) + r <= box.w;
