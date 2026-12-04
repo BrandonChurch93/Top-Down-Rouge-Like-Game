@@ -2,6 +2,7 @@
 // at "3 of 80" looked done). The composer cuts a fill to its `amount` (tests/ui/bar-amount.test.ts, the HUD's);
 // this file holds it for the bars this package's binder fills: a task of the achievements with nothing done, with
 // a share done and done whole, in the four judged windows. The targets are the catalogue's, by name.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../../../src/ui/compose';
 import { rowsOf, shownView, show, targetOf } from '../../../src/ui/binders/codex_achievements';

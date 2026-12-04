@@ -1,6 +1,7 @@
 // The four lessons: a test a lesson of when it is due (the rule lessonNow on a state of the rules), and the
 // binder of teach_captions over every file as carried. No number of the game and no word is typed: the ride's
 // time is read from the plan's table, the keys are the binder's own names of the plan's text keys.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import type { State } from '../../../src/sim/contract/types';
@@ -15,6 +16,7 @@ import type { LessonFacts, RideDevice } from '../../../src/ui/binders/teach_capt
 import type { LayoutFile } from '../../../src/ui/layouts';
 import { newAccountLessons } from '../../../src/ui/binders/fixtures/account';
 import { hasWords, words } from '../../../src/ui/words';
+import { READS_FILES_MS } from '../fit/patience';
 import { runState, warn } from './boss_helpers';
 import { laid } from './g2-kit';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, wordFaults } from './screens3_helpers';
@@ -23,9 +25,9 @@ const SCREEN = screens[0];
 /**
  * The time limit of each test here that reads the carried or the laid files, in ms: its own, by name (the lead's
  * rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes
- * pictures; none stands on vitest's own"). A number of the tests' patience, none of the game's.
+ * pictures; none stands on vitest's own"): the least of a test that reads files, by G's name of it.
  */
-const CARRIED_FILES_LIMIT_MS = 60_000;
+const CARRIED_FILES_LIMIT_MS = READS_FILES_MS;
 const LESSONS = [RIDE, RIDE_POINT, FIRST_CARD, CARD_TOOLS, FIRST_CHEST, CHEST_COLLECT, FIRST_BOSS, FIRST_BOSS_ALT];
 const facts = (over: Partial<LessonFacts> = {}): LessonFacts => ({ seen: newAccountLessons(), device: 'touch', paletteDefault: true, firstHandHoldsTools: true, ...over });
 /** A run just begun, the rider not yet steered. */
