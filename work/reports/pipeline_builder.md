@@ -2,6 +2,65 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 3, 2026, 10:45 PM MT: DV31, thirty values of the plan's words as settings (O173 and two orders of the lead) and the view cardOverrides
+
+**MOVES src/data/MANIFEST.json.** Data set `52abcb1ae6bfd30c55f5649a43638bd41c11510c07344e64d0481ac4168705a9` (DV30: `882170ab...31b181`). It holds DV30 (cfeba6d6), so it is merged after SOUND 20 and DV30, in that order.
+
+### What it holds (additive: 1,240 to 1,270 settings, one view more, 47 to 48; no entry, shape or export changed)
+
+Thirty rows of `pipeline/settings.prose.tsv`, each reading the plan's own words (the make stops by name when the words no longer stand once in the file; no number or colour is typed) and each marked as a pick of the NAME, which the plan does not give; the values are the plan's.
+
+| name | value read (MEASURED in settings.json) | plan's line |
+|---|---|---|
+| elite_rim_gold_px, elite_rim_gold_rgb, elite_rim_dark_px, elite_rim_dark_rgb | 2 px, #D9A441, 1 px, #1A1410 | game-plan/LEAD-RULINGS.md l.232 (LR175) |
+| elite_rim_proof_desktop_px, elite_rim_proof_phone_px | 108, 130 | LEAD-RULINGS.md l.232 |
+| veteran_ring_light_px, veteran_ring_light_rgb, veteran_ring_dark_px, veteran_ring_dark_rgb | 2 px, #F2EBDD, 1 px, #1A1410 | LEAD-RULINGS.md l.259 (LR202) |
+| veteran_ring_phone_width_px | 1179 | LEAD-RULINGS.md l.259 |
+| ice_rgb | #A6E9FF | game-plan/GAME-PLAN-settings.md l.121 |
+| sunarcher.mirror_offset_L, sunarcher.mirror_width_L, sunarcher.mirror_thick_L, sunarcher.mirror_angle_deg, sunarcher.mirror_wall_clear_L | 3.5 L, 1.0 L, 0.3 L, 45, 2.0 L | game-plan/boss-cards/LA4-scorched-wastes.md l.70 |
+| dungroller.chain_radius_L, dungroller.chain_beat_s | 1.0 L, 0.15 s | LA4-scorched-wastes.md l.99, l.100 |
+| frostbow.shard_length_L, frostbow.shard_width_L, frostbow.shard_angle_deg | 2.30 L, 0.18 L, 35 | game-plan/boss-cards/LA5-frostpeak-pass.md l.54 |
+| frostbow.shard_travel_s | 0.50 s | LA5-frostpeak-pass.md l.55 |
+| mortarman.spike_across_L | 1.0 L | LA5-frostpeak-pass.md l.80 |
+| courtier.arch_mouth_L, courtier.arch_pass_s, courtier.arch_exit_behind_L | 0.5 L, 0.25 s, 1.0 L | game-plan/boss-cards/LA7-gloaming-glade.md l.82 |
+| courtier.arch_wilt_s | 0.25 s | LA7-gloaming-glade.md l.84 |
+| duchess.wilt_buds_min | 2 (the plan's word "two") | LA7-gloaming-glade.md l.110 |
+| arbiter.bearing_step_deg | 45 | game-plan/boss-cards/LA8-dawnreach-terrace.md l.78 |
+
+- Whose names: the first twelve are the working names of the painted bodies' owner (its mail Q3, O173; its test holds "where the name stands in src/data its value equals the line's", green before and after, its mail of 8:40 PM MT). The next twelve are the SIGNS A agent's (the lead's order of 8:42 PM MT). The last six are agreed with the scaffold agent (the lead's order of 9:02 PM MT; `duchess.wilt_buds_min` is its own ask of 9:06 PM MT).
+- The Arbiter's row is l.78 of LA8-dawnreach-terrace.md (my mail of 9:06 PM MT to the scaffold agent said l.70: wrong).
+- `courtier.arch_exit_behind_L`: the card says "1.0 L behind her" three times (l.82 twice, l.84); the row reads the first ("his exit point, 1.0 L behind her, is drawn"). The other two are not held against it (STATED: they say the same today).
+- A new mark of the rows, `<anycolour>`: another colour of the same words that the row does not read (as `<any>` for a number).
+- Also said by the plan, not read by a row: game-plan/BALANCE-feel.md l.362 (PR15-1) gives the sun-mirrors as 1.00 by 0.30, centres 3.50 either side; LA4-scorched-wastes.md l.53 (the picture's words) and l.296 repeat the width, the thickness and the ring's 1.0 L. They agree with the rows today (MEASURED by reading); nothing holds them equal.
+
+**The view `cardOverrides`** (`views.cardOverrides`, accessor `cardOverride(body, kitCard, name)`, null where there is none): every pair of a name in code marks and a value in the cell "Overrides" of a row of a boss card's table of attacks. MEASURED: 192 rows have the cell, 171 open with "none" (121 "none", 46 "None.", 2 "none; ...", 2 "none (...)"), 21 cells hold 35 pairs of 15 bodies. Key `<body>|<kit card>|<name>`; each pair has the land, the shown name, the attack, the kit card's code, the plan's own name, the value (number with its unit where it reads as one, else the cell's words up to a semicolon, a comma or a bracket), `isSetting`, `inPlaceOfSetting`, file and line.
+
+- Two pairs stand in place of a setting, which keeps the kit's value in settings.json: `enemy_la8_arbiter_of_rays|M1|marksman.fan.angle_deg` = 180 (the kit's 40, ENEMIES-bosses.md l.315; card l.78) and `enemy_la7_deaths_head_moth|S2|skylord.block_life_s` = 0 (the kit's 6.0, BALANCE.md l.1091; card LA7-gloaming-glade.md l.132).
+- 24 pairs are numbers the card names itself, equal to their setting; 9 are words for names the settings do not hold (`marksman.burst.line_shape` = arc, `marksman.fallback.travel` = through the arches, `breaker.quake.gaps` = four, `marksman.burst.aim` = nearest compass bearing, `bombardier.fuse_roll.return_leg` = haul-back, `bombardier.powder_ring.orientation` = compass, `skylord.swoop.aim`, `skylord.cross.aim`, `runner.fishtail.source` = chest light). A word is carried as the cell writes it; nothing reads its meaning.
+- Reader `pipeline/lib/cardoverrides.mjs`; header words and the empty word in `pipeline/card-overrides.where.tsv`. It stops by name when a cell neither opens with the empty word nor holds a pair, when it does both, when a value is empty, when the kit card's cell opens with no code, when the boss is no body of its land's Bestiary, when a key stands twice, or when the row's line no longer holds the cell.
+- Tests: `pipeline/tests/cardoverrides.test.mjs` (3), `pipeline/tests/owntables.test.mjs` (+2 for the mark), `tests/data/card-overrides.test.ts` (2). `pipeline/README.md`: two paragraphs.
+
+### MEASURED
+
+- On b62348d17fddcc5db22cfb9e4690b2ff58250659 (the work e5f6bf3e over DV30 78c89596, which holds main bced987f): `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 168 pipeline tests pass, 0 fail; data set as above; working tree clean after it.
+- On the never-pushed tree 5204b2949180b2160fac3dd21818e56f0dc88f26 = b62348d1 merged with SOUND 20 6def551ce17a3c37ef35fdb241678cfa2dd75c21 (agent/sound), whole run niced, started 10:22 PM MT: `npm run data:check`, `node tools/plan-values.mjs --check`, `node src/app/doorways/touch-wordings.mjs --check`, `npx tsc --noEmit` each exit 0; whole `npm test` exit 0: 777 files passed of 777, 11,689 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,751); 1,267.73 s; `npm run build` exit 0; hostcheck PASS (largest committed file 11.55 MiB).
+- Before the landing of T36, on the never-pushed tree edfbd5cc (the same work over main 495c7a3d and agent/sound 9b23c263): whole `npm test` exit 0: 749 files, 11,275 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; 1,128.95 s; build 0; hostcheck PASS.
+- The thirty values of the table above and the 35 pairs: read from the made `src/data/settings.json`, `provenance/settings.json` and `views.json` by a script, not by eye alone.
+- PICKS: 0 new lines of work/PICKS.md are expected (the thirty names are picks of rows of `pipeline/settings.prose.tsv`, a table the picks tool does not list; `tests/tools/picks.test.ts` passed in the whole run).
+
+### STATED
+
+- SOUND 20 is 6def551c (the sound agent's mail of 10:20 PM MT); DV30 78c89596 is listed for t37 after it (the lead's mail of 9:56 PM MT). DV31 alone over a main without SOUND 20 would be red in the three tests of tests/sound that DV30 is red in.
+- The bodies' reading of the twelve names and the two sign agents' reading of the eighteen are their revs', not in this one.
+
+### NOT DONE
+
+- No row holds the three places of "1.0 L behind her" equal, nor BALANCE-feel.md's PR15-1 against the card.
+- The words of the nine word-valued pairs are not parsed into kinds (arc, compass, ...): the agents that read them hold their own meaning.
+- B171 (Sun-Mirror Flank keyed `Tracking Burst|tell`) stays as noted in the block below.
+- Older, unchanged: clauses l.647 to l.649 of the minute pattern; other schema defaults (lines, pad, gap); `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; the forms table.
+- Asked after the run, not in this rev: the view `roleCaps` (ENEMIES-behaviours.md l.649; the enemies agent's yes of 10:41 PM MT) and a word of the data for the knight's pass through the Courtier's arches (the scaffold agent's mail of 10:41 PM MT, O885). Both are for the hand-in of t38 with this rev, as one move of the data set.
+
 ## Dec 3, 2026, 10:21 PM MT: DV30 over the landed main (T36, 36e6bd11), for t37
 
 **Does not move the data set:** `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181`, as DV30 cfeba6d6 (MEASURED by `npm run data` on the merge). The rev is this report over two merges of origin/main into DV30 cfeba6d6a1cc59f5ba351391643d954898ef8115: 473e735a45ee50652701984bca38312951f50e8d (main 36e6bd111462ccba22b83b48fbf73dcf288da059, T36 landed) and aea5208a8337d817e9805e30273396430c550732 (main bced987f00cf72a2933b56e8ecf0bf4cfaaf3038, progress update 22: kit/CLOCK.json, kit/PROGRESS.md and two files of work/lead/, nothing else, MEASURED by the names of the diff). Nothing of the work changed; what it holds is in the block below.
