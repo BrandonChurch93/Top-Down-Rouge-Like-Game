@@ -56,15 +56,18 @@ if (typeof a.masks === 'string') MASKS = a.masks;
 /** The masks of a pack's body frames (dev/frame-masks.py), refused where they were cut from other sheets. */
 function masksOf(packs) {
   const book = new Map();
+  const cuts = new Set();
   for (const pack of packs) {
     const index = JSON.parse(fs.readFileSync(at(`${MASKS}/${pack}.json`), 'utf8'));
+    cuts.add(index.opaque);
     const json = JSON.parse(fs.readFileSync(at(`${ASSETS}/${pack}/pack.json`), 'utf8'));
     const named = json.sheets.map((s) => s.sha256).join(' ');
     if (named !== index.sheets.join(' ')) throw new Error(`rides cover: the masks of ${pack} were cut from other sheets than ${ASSETS}/${pack} holds: run dev/frame-masks.py again`);
     const bin = fs.readFileSync(at(`${MASKS}/${pack}.bin`));
     for (const [name, [from, w, h]] of Object.entries(index.frames)) book.set(name, { bin, from, w, h, bits: null });
   }
-  return (frame) => {
+  if (cuts.size !== 1) throw new Error(`rides cover: the masks of ${packs.join(', ')} were cut at more than one strength (${[...cuts].join(', ')}): run dev/frame-masks.py again`);
+  const read = (frame) => {
     const m = book.get(frame);
     if (!m) return null;
     if (!m.bits) {
@@ -73,6 +76,7 @@ function masksOf(packs) {
     }
     return m;
   };
+  return { read, opaque: [...cuts][0] };
 }
 
 const median = (list) => {
@@ -101,7 +105,7 @@ try {
   const rule = await rules.load('src/ui/window-rule.ts');
   const packs = ['common', 'la1'];
   const named = cover.standBodies(packs.map((p) => JSON.parse(fs.readFileSync(at(`${ASSETS}/${p}/pack.json`), 'utf8'))));
-  const masks = masksOf(packs);
+  const { read: masks, opaque } = masksOf(packs);
   const windows = JSON.parse(fs.readFileSync(at('config/showcase.json'), 'utf8')).windows;
   /** The window whose shape a view of the rules has: its name and the length of one point in L. */
   const windowOf = (view) => {
@@ -113,7 +117,7 @@ try {
     }
     throw new Error(`rides cover: no window of config/showcase.json has the shape of the view ${view.w} by ${view.h}`);
   };
-  console.log(`rides cover: ${named} painters of bodies named from ${packs.join(', ')}; the lattice's step ${step} L; a tick and a mark are judged from ${LEAST} places up`);
+  console.log(`rides cover: ${named} painters of bodies named from ${packs.join(', ')}; a pixel of a body's frame is opaque from alpha ${opaque} of 255 up (${MASKS}); the lattice's step ${step} L; a tick and a mark are judged from ${LEAST} places up`);
 
   if (typeof a.dense === 'string') {
     // The geometry held against the page's drawn stills.

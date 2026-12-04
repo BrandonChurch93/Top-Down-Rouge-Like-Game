@@ -3,7 +3,7 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
-## MARKS ICE 5: the tool for the rides' measure, built ahead of the landing (Dec 4, 2026, 1:24 to 1:38 PM MT). NOT HANDED IN, NO NUMBER OF THE RIDES YET
+## MARKS ICE 5: the tool for the rides' measure, built ahead of the landing (Dec 4, 2026, 1:24 to 1:37 PM MT). NOT HANDED IN, NO NUMBER OF THE RIDES YET
 
 The lead, 1:19 PM MT: "after the landing mail, from the stored rides (read only), for every tick on which a
 hurting mark is live: the share of the mark that bodies' pictures cover; say the median, the worst tick, and
@@ -39,7 +39,9 @@ geometry of the drawn boxes or by stills, your pick, and say which."
   pixels no longer differ under the free pack. So the measure at 128 reads about 2 points MORE covered than
   the stills and the one at 250 about 4 points LESS: the stills lie between, and the difference is the soft
   rim of a body (alpha 128 to 249), which thins a mark and does not hide it whole. NOT PROVED beyond that:
-  one layout, one kind of body, one mark. The rides' lines will carry both cuts.
+  one layout, one kind of body, one mark. The rides' lines will carry both cuts. (the runner twice, the second
+  time on `--masks` of `frame-masks.py --opaque 250`; its first line names the cut it reads; MEASURED 1:36 PM
+  MT on the dense state: 96.3% at 128, 90.5% at 250, step 0.04 L).
 - A TRIAL OF THE RUNNER, UNPROVED AND NO NUMBER OF THE RIDES (MEASURED 1:32 PM MT, 9 s for 6,000 steps):
   on this tree (the trial's head with my revs) THE RULES REFUSE ALL NINE STORED RIDES: they were made on the
   data set 95cd29a31726, the data here is 716636919da3. Nothing mended, as ordered; the landing remakes them
