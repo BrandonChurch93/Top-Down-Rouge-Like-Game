@@ -45,8 +45,18 @@ the director's or the crowd's; whether it should stand a hair inside is its call
 
 ### MEASURED on this commit's tree (alone)
 
-See the mail's counts: tsc and the quick list are run on the commit under this report; the stored ride is
-the one red expected there.
+On 0ef4d8a8 (the entry, main 878347f4, the test's mend; no other agent's rev), 8:37 to 8:43 AM MT: tsc 0;
+the quick list 141 of 143 files, 2,191 passed, 2 failed, 3 skipped, 2 todo. The two reds:
+
+1. `tests/sim/director/walls-ride.test.ts`, the stored ride of LA1.1: EXPECTED (the lane's mark).
+2. `tests/sim/enemies/land-rules-ride.test.ts` (the lords' file), "O771: on no tick does a crest stand with no
+   live ridge of its footprint and its end under it": 120 of 1200 crest ticks. RED ONLY WITHOUT ITS PAIR: with
+   the entry the ride of LA4.1 is another one and an ELITE lays a ridge in it, which main's test counts as
+   nobody's. MEASURED, that describe alone: t39 without the entry with main (04ac525a) passes (no elite's
+   ridge in that ride); the entry with LORD 29 alone (1cf68f52) is red ("of an elite 0, of nobody 120", and
+   the cap's test); the whole run's union, which holds LORD 29 AND ELITES 24, passes: "under a live ridge of
+   the rule 1080, of an elite 120, of nobody 0". So the entry rides only with ELITES 24 and LORD 29, as the
+   list has it.
 
 ### NOT DONE
 
