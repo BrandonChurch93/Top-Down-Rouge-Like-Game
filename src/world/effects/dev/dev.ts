@@ -189,7 +189,7 @@ function need(): Sim {
 }
 
 /** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
-let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
+let seen: { type: string; tick: number; x: number; y: number; guarded: boolean; body?: string; form?: string }[] = [];
 /** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (a sheet's tool: the scene lists the look `smite` itself, src/scenes/level/model.ts). */
 const smiteAt = new Map<string, number>();
 const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
@@ -395,7 +395,7 @@ const effectsDev = {
       const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
         if (e.type === 'enemyKilled') {
-          seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+          seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false, body: wasOf.get(e.id)?.body ?? '', form: e.form });
           if (rotMode !== 'off') { const was = wasOf.get(e.id); rotAt.set(placeKey(e.pos.x, e.pos.y), { tick: e.tick, x: e.pos.x, y: e.pos.y, body: was?.body ?? '', form: e.form, r: was?.r ?? 0 }); spreads.push({ x: e.pos.x, y: e.pos.y }); }
         }
         else if (e.type === 'enemyHit') {
@@ -978,12 +978,12 @@ const effectsDev = {
     return { begun, turns, mutation: { ...need().state.build.mutation }, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
   },
   /** What was seen since the last call, with each place as a point of this window. */
-  deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
+  deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean; body?: string; form?: string }[] {
     const v = need().state.view;
     const k = Math.max(width / v.w, height / v.h);
     const out = seen.map((s) => {
       const px = width / 2 + (s.x - v.x) * k, py = height / 2 + (s.y - v.y) * k;
-      return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height };
+      return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height, ...(s.body !== undefined ? { body: s.body, form: s.form ?? '' } : {}) };
     });
     seen = [];
     return out;

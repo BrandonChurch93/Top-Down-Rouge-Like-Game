@@ -456,6 +456,52 @@ try {
   // drawn picture in a square of six length units about the knight (the floor there, with what lies on it), whether a
   // Censer's smoke is listed and at what radius, and the bodies; into <out>/floor-<window>.json. For a sheet that wants
   // the darkest and the palest floor a ride reaches with its Censer; the still says what it shows.
+  if (typeof a.rotfind === 'string') {
+    // --rotfind 600,24000[,6]: rides the window's run and, every few ticks, reads the floor about each death of those ticks that lies well inside
+    // the window (the median brightness of the still in a square about its place): where a still of the rot at a death is best taken on a pale and on a dark floor
+    const [from, to, step = 6] = a.rotfind.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      await w.page.evaluate(() => window.effectsDev.deaths());
+      const found = [];
+      let last = null;
+      for (let t = from + step; t <= to; t += step) {
+        const got = await w.page.evaluate(([x]) => {
+          const g = window.effectsDev.rideToTick(x);
+          const d = window.effectsDev.deaths().filter((k) => k.type === 'kill');
+          if (!d.length || g.end !== 'reached') return { g, d: [] };
+          window.effectsDev.show(0);
+          const c = document.querySelector('canvas');
+          const pad = document.createElement('canvas');
+          pad.width = c.width; pad.height = c.height;
+          const ctx = pad.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(c, 0, 0);
+          const half = Math.round(g.pxPerL * 1.5);
+          const out = [];
+          for (const k of d) {
+            if (k.px < 2 * half || k.px >= c.width - 2 * half || k.py < 2 * half || k.py >= c.height - 2 * half) continue;
+            const px = ctx.getImageData(k.px - half, k.py - half, 2 * half, 2 * half).data;
+            const hist = new Uint32Array(256);
+            for (let i = 0; i < px.length; i += 4) hist[Math.round(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2])]++;
+            let n = 0, median = 0;
+            for (; median < 256; median++) { n += hist[median]; if (n * 2 >= px.length / 4) break; }
+            out.push({ ...k, floor: median });
+          }
+          return { g, d: out };
+        }, [t]);
+        last = got.g;
+        for (const d of got.d) found.push({ at: t, ...d });
+        if (got.g.end !== 'reached') break;
+      }
+      const file = `${OUT}/rotfind-${name}.json`;
+      writeFileSync(at(file), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, from, to, step, endedAt: last, found }, null, 1));
+      const by = [...found].sort((x, y) => x.floor - y.floor);
+      console.log(`effects still: ${file}: ${found.length} deaths well inside the window; the darkest floors: ${by.slice(0, 6).map((d) => `${d.tick} ${d.body} ${d.form} (${d.floor})`).join(', ')}; the palest: ${by.slice(-6).map((d) => `${d.tick} ${d.body} ${d.form} (${d.floor})`).join(', ')}`);
+      await w.context.close();
+    }
+  }
   if (typeof a.floor === 'string') {
     const [from, to, step] = a.floor.split(',').map(Number);
     for (const name of names) {

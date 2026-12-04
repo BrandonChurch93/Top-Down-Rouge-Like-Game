@@ -34,6 +34,13 @@ that fails stops it and no sheet is written:
      and at 25 under 50;
   6. FLASHING OFF, the claim "the cross stays": on every tick the cross is laid as it is, it is laid with flashing
      off, its box within TIP pixels of the same.
+  7. THE HIT AS THE PLAYER SEES IT (the manager's BUILD-49, FX 27 (b), by the lead's mail of Dec 4, 2026, 6:26 AM MT:
+     "Of the hit as the player sees it, it is the other way round"; the lead's ask: line (1) set right by my own
+     count on my own stills): THE BRIGHT PIXELS of the whole still, cross and body and all, in the cut of CUT px
+     about the hit that the sheet shows, on the tick of the hit and the two after: those whose brightness
+     (0.2126 R + 0.7152 G + 0.0722 B of the PNG, not of this sheet's JPEG) is over BRIGHT of 255. The sheet's
+     claim, checked here: on each of the three ticks the count under Reduce Motion and the count with Flashing off
+     are under the count as it is.
 """
 import json, os, sys
 import numpy as np
@@ -53,6 +60,8 @@ SHOWN = 9           # the tick of the hit and the eight after it
 SQUARE = 420        # the two stills of a pair are equal outside a square of this many pixels a side about the hit
 TIP = 3             # two boxes are one within this many pixels a side (a tip is hair-thin and fades)
 CUT = 236           # a cut's side at 100 percent
+BRIGHT = 230        # of 255: a pixel brighter than this is counted as the hit's light (the manager's threshold of BUILD-49)
+FIRST = 3           # the tick of the hit and the two after it: the ticks the body's white flash lies on
 ROWS = (
     ('asis', 'AS IT IS: effect brightness 100, flashing on, no Reduce Motion', (100, None, None)),
     ('reduce', 'REDUCE MOTION (the scene\'s Reduce Motion on, flashing reduced, as the app hands them: game-plan/GAME-PLAN-settings.md l.96)', (100, True, 'reduced')),
@@ -129,7 +138,15 @@ def main():
         assert off[i] is not None and abs(off[i]['w'] - asis[i]['w']) <= TIP and abs(off[i]['h'] - asis[i]['h']) <= TIP, ('with flashing off the cross is not as it is', i, off[i], asis[i])
     cx = round((min(c['x0'] for c in red if c) + max(c['x1'] for c in red if c)) / 2)
     cy = round((min(c['y0'] for c in red if c) + max(c['y1'] for c in red if c)) / 2)
-    numbers = {'whole_w': whole_w, 'whole_h': whole_h, 'red0_w': red[0]['w'], 'red0_h': red[0]['h'], 'as0_w': asis[0]['w'], 'as0_h': asis[0]['h'], 'as_w': as_w, 'as_h': as_h,
+    # 7. the hit as the player sees it: the bright pixels of the whole still in the sheet's own cut
+    def bright(key, i):
+        cut = np.asarray(about(got[key]['a'][i]['im'], cx, cy, CUT, CUT)).astype(float)
+        return int(((0.2126 * cut[..., 0] + 0.7152 * cut[..., 1] + 0.0722 * cut[..., 2]) > BRIGHT).sum())
+    lit = {key: [bright(key, i) for i in range(FIRST)] for key in ('asis', 'reduce', 'off')}
+    for i in range(FIRST):
+        assert lit['reduce'][i] < lit['asis'][i] and lit['off'][i] < lit['asis'][i], ('the hit is not less bright under the setting', i, lit)
+    said = lambda key: ', '.join(f'{n:,}' for n in lit[key])  # noqa: E731
+    numbers = {'lit_asis': said('asis'), 'lit_reduce': said('reduce'), 'lit_off': said('off'), 'bright': BRIGHT, 'cut': CUT, 'whole_w': whole_w, 'whole_h': whole_h, 'red0_w': red[0]['w'], 'red0_h': red[0]['h'], 'as0_w': asis[0]['w'], 'as0_h': asis[0]['h'], 'as_w': as_w, 'as_h': as_h,
                'last': laid[-1], 'gone': 'none' if len(laid) == SHOWN else f'+{laid[-1] + 1}',
                'b50': ', '.join(f'{(got["b50"]["cross"][i] or {"weight": 0})["weight"] / asis[i]["weight"]:.2f}' for i in laid),
                'b25': ', '.join(f'{(got["b25"]["cross"][i] or {"weight": 0})["weight"] / asis[i]["weight"]:.2f}' for i in laid),
@@ -158,7 +175,7 @@ def main():
     names = write_sheet(sheet, os.path.join(HERE, 'proof'), 'Dusk Knight - The Smite cross as built under Reduce Motion flashing off and effect brightness 50 and 25 measured against the same still without it wide 100 and 300 percent')
     for n in names:
         print(n, os.path.getsize(os.path.join(HERE, 'proof', n)))
-    print(json.dumps({'numbers': numbers, 'cross': {k: [None if c is None else (c['w'], c['h'], c['n'], round(c['weight'])) for c in got[k]['cross']] for k in got}, 'unlike': unlike}))
+    print(json.dumps({'lit': lit, 'numbers': numbers, 'cross': {k: [None if c is None else (c['w'], c['h'], c['n'], round(c['weight'])) for c in got[k]['cross']] for k in got}, 'unlike': unlike}))
 
 
 if __name__ == '__main__':
