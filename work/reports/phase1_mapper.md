@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 51 pushed: the lead's mail of 3:40 AM MT (O1009 to O1011 ruled; R82 to R84), the reports to my fetch of 3:41 AM MT; no landing yet (Dec 4, 2026, 3:46 AM MT, read from the clock)
+
+OWED 51 is `agent/phase2-map` 4a4e8dcbf069899f47cb59de85b913366df278bf, over rev 50's 689bff7362adb4bf581f8d5257a8d09d95642c18; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. Main is 1a9f40bc as at rev 50 (MEASURED at my fetch of 3:41 AM MT); no landing.
+
+- COUNTS (MEASURED by the script that writes the file): 666 open rows of 1,014 ids; 3 new (O1012 to O1014); 0 closed; 4 rows under another wait than in rev 50 (O1009, O1010 and O1011, the lead to nothing; O995, the lead to Brandon); 14 rows of rev 50 changed.
+- BY WAIT (MEASURED, the same script): nothing 238, the lead 205, another owner 137, Brandon 40, not owed 35, CONTRACT 4 8, the data 3, CONTRACT 3 0, UNKNOWN 0.
+- THE LEAD'S MAIL OF 3:40 AM MT (STATED, laid in rev 51): O1009 yes as S1 picks (S1's own, t39); O1010 yes, R83, written by the contract (the row is A's now; its line is on origin, cc734eb0, by its subject alone); O1011 yes, R84, the scene lists `mutation_blight` with the ground looks (the row is F's now); R82, a new row; O856 built on G's amended functions in t39; WALLS 1 80dffe56 does not ride t39 until the manager confirms the next sheet (O995 under Brandon); OWED 50 is taken for t39 in OWED 48's and 49's place; the landing mail comes about 4:05 to 4:10 AM MT.
+- NEW ROWS: O1012 R82, the rectangles of the HUD's parts over the field, per window (A first, then G and D; nothing; its gate line UNKNOWN: the mail does not say what asked for it); O1013 `effect_in_mark_alpha` built for no weapon (Q7; nothing); O1014 two builds of 43ae4af6 with one count of files and two sums (T1 with the capture; nothing; the gate's PLAY line).
+- ROWS CHANGED BY THE REPORTS: O643 the Huntsman's Fae Glamour, both sides of the pair on origin (L2's 4a202bae and its tip, D2's 83c757ce), for t39; O548 glamour's side of `LandRule.keep` kept as a patch; O984 the kit's icon test fell on vitest's own limit in L2's whole run over `trial/t38` (STATED by L2: 1 failed of 865 files, green again alone); O981 G3's candidate b8b2da25 with a green whole run on its union. By their subjects alone: O1002 (the `hole`, 4f8615a4), O977 (`--flashing` on the new `agent/capture-t39`), O1000, O824, O952 (the lords).
+- NOT IN THIS REV: BUILD-43 and BUILD-44 (on no ref I hold; laid from the files when main has them, by the lead's order). NOT LAID, a third time: BUILD-41C and BUILD-42 (read whole); update 23's Decisions 238 to 240.
+- PARTS: not measured again for this block; no file of `parts/`, `pipeline/parts.mjs` or `tests/tools/parts*` is changed since b2517582. Not a hand-in: both branches are handed in again at the landing mail with the landed main merged.
+- MAILS SENT AFTER THE PUSH: the lead (OWED 51, the full sha); the owners of the rows newly under nothing, once each (S1 for O1009; A for O1010 and O1012; F for O1011; Q7 for O1013; T1 for O1014, and the capture for its half of it).
+- NOT DONE: the landing pass (written, tried dry); BUILD-41C's lines laid into rows; the hand-in of both branches at the landing mail.
+
 ## OWED rev 50 pushed: the reports to my fetch of 3:32 AM MT; three new rows, each a question an owner asks of the lead; no landing yet (Dec 4, 2026, 3:39 AM MT, read from the clock)
 
 OWED 50 is `agent/phase2-map` 689bff7362adb4bf581f8d5257a8d09d95642c18, over rev 49's 219c647c0dd4ee535646996becfe444bce07dbf8; it changes `work/OWED.md` alone (MEASURED by `git diff --stat`). `src/data/MANIFEST.json` is not moved. Main is 1a9f40bc as at rev 49 (MEASURED at my fetch of 3:32 AM MT); no landing; no mail came to me since rev 49.
