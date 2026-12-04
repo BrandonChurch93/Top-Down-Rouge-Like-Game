@@ -1,6 +1,7 @@
 // The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/, assets-src/body-la1-siege-breaker-ogre/,
 // assets-src/body-la1-ironclad-captain/, assets-src/body-la1-giant-gargoyle-hound/,
-// assets-src/body-la1-giant-battering-rammer/): what the pack is handed is whole,
+// assets-src/body-la1-giant-battering-rammer/, and land 2's three giants, assets-src/body-la2-giant-briar-thrall/,
+// assets-src/body-la2-giant-dire-wolf/, assets-src/body-la2-giant-barkskin-treant/): what the pack is handed is whole,
 // comes from the tool's untouched files, and is sized by the plan and not by a typed number.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -21,6 +22,9 @@ const BODIES = [
   { name: 'Ironclad Captain', part: 'body-la1-ironclad-captain', look: 'enemy_la1_ironclad_captain', form: 'namedElite', className: 'Elite', over: ['edge-', 'flash-', 'rim-'] },
   { name: 'Giant Gargoyle Hound', part: 'body-la1-giant-gargoyle-hound', look: 'enemy_la1_giant_gargoyle_hound', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
   { name: 'Giant Battering Rammer', part: 'body-la1-giant-battering-rammer', look: 'enemy_la1_giant_battering_rammer', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Briar Thrall', part: 'body-la2-giant-briar-thrall', look: 'enemy_la2_giant_briar_thrall', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Dire Wolf', part: 'body-la2-giant-dire-wolf', look: 'enemy_la2_giant_dire_wolf', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
+  { name: 'Giant Barkskin Treant', part: 'body-la2-giant-barkskin-treant', look: 'enemy_la2_giant_barkskin_treant', form: 'giant', className: 'Giant', over: ['edge-', 'flash-'] },
 ] as const;
 
 interface Part {

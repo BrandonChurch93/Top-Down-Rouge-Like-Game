@@ -100,6 +100,66 @@
     "breaker-strike": 2,
     "death": 3
    }
+  },
+  "body-la2-giant-briar-thrall": {
+   "pack": "la2",
+   "look": "enemy_la2_giant_briar_thrall",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-tell": 4,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-tell": 4,
+    "cry-strike": 2,
+    "cry-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la2-giant-dire-wolf": {
+   "pack": "la2",
+   "look": "enemy_la2_giant_dire_wolf",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "cutin-tell": 4,
+    "cutin-strike": 3,
+    "cutin-recovery": 3,
+    "pounce-tell": 4,
+    "pounce-strike": 3,
+    "pounce-travel": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la2-giant-barkskin-treant": {
+   "pack": "la2",
+   "look": "enemy_la2_giant_barkskin_treant",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "shove-tell": 4,
+    "shove-strike": 3,
+    "shove-recovery": 3,
+    "slam-tell": 4,
+    "slam-recovery": 3,
+    "death": 3,
+    "slam-strike": 2
+   }
   }
  }
 }

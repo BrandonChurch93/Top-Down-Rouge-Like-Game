@@ -11,7 +11,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const OUT = 'src/world/bodies/big/keys.json';
 /** The parts of the big bodies, in the order they are painted (work/SAMPLE-MAP.md, P9). */
-export const PARTS = ['body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre', 'body-la1-ironclad-captain', 'body-la1-giant-gargoyle-hound', 'body-la1-giant-battering-rammer'];
+export const PARTS = [
+  'body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre', 'body-la1-ironclad-captain', 'body-la1-giant-gargoyle-hound', 'body-la1-giant-battering-rammer',
+  'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf', 'body-la2-giant-barkskin-treant',
+];
 
 export function read(root = ROOT) {
   const parts = {};

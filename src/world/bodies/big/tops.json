@@ -60,6 +60,42 @@
    "topL": 2.250833,
    "sideL": 1.641875,
    "framesSha256": "f16eab18eca9f71f6a86155e25f808c9ee654a542b4f00f15612bce1efac4f1b"
+  },
+  "body-la2-giant-briar-thrall": {
+   "look": "enemy_la2_giant_briar_thrall",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 640,
+   "topFrame": "edge-hook-tell-4",
+   "sidePx": 383,
+   "sideFrame": "edge-death-3",
+   "topL": 2.229755,
+   "sideL": 1.334369,
+   "framesSha256": "abcb3eb7bc0616a66d2d6d7e7ac69d57606ad7179d2f06975f1949c463a82ce2"
+  },
+  "body-la2-giant-dire-wolf": {
+   "look": "enemy_la2_giant_dire_wolf",
+   "form": "giant",
+   "frames": 126,
+   "topPx": 385,
+   "topFrame": "edge-rest-3",
+   "sidePx": 369,
+   "sideFrame": "edge-pounce-travel-1",
+   "topL": 1.331308,
+   "sideL": 1.275981,
+   "framesSha256": "5af8502b092682a470d3669a9b168de22419543296a32a8aeaff32366d81a042"
+  },
+  "body-la2-giant-barkskin-treant": {
+   "look": "enemy_la2_giant_barkskin_treant",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 586,
+   "topFrame": "edge-slam-tell-4",
+   "sidePx": 288,
+   "sideFrame": "edge-shove-strike-1",
+   "topL": 2.815844,
+   "sideL": 1.383896,
+   "framesSha256": "7afeed73a0848f20ebffa8d45baed510ab6b061daea9ff3c8da045e0ce5c1a63"
   }
  }
 }
