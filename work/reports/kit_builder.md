@@ -3,6 +3,72 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## THE NINE PICTURES WIDER THAN 2048 PX: measured and a pick, NOTHING BUILT (the lead's ask of 2:58 PM MT, Dec 4, 2026; answered 3:04 PM MT; written 3:04 PM MT)
+
+- THE ASK: nine single pictures of the kit under public/assets/ui/kit/ are 2,056 to 2,083 px wide (found by the screens' app builder); for each, where the game draws it widest and whether over 2048 px on screen; a pick how they come to at most 2048 px with no seam and no blur a player can see; a guard.
+- THE NINE FILES, MEASURED (PIL, the built kit of this branch): bar.boss.track.png and bar.boss.track.well.png 2074 by 94 (caps 79, 79); bar.xp.track.webp and bar.xp.track.well.png 2056 by 52 (72, 72); box.block.webp 2078 by 229 (the rows box.block, a frame, slice 40, and plate.stat, caps 54, 54); button.disabled.png 2083 by 210 (44, 44); button.disabled.run970.webp 2080 by 214 (178, 178); section.strip.iron.webp 2078 by 214 (165, 165; the rows section.strip and section.strip.iron); stepper.plate.webp 2080 by 236 (57, 57).
+- HOW MEASURED: a probe test of my own, not committed (it stood in tests/world/kit/ for the run and is removed; its rows are /tmp/wide_probe.json): every layout of every folder of src/ui/layouts/ composed by the game's compose() in its family's reference window (referenceSize: the four judged windows), each item with a piece laid by the game's lay() on the built register; kept where the laid part is one of the nine. 2,970 drawings, no fault. `scale` is screen px per painted px (a plate's by its box's height, a frame's by its band).
+
+| part | family | drawings | widest on screen, px | where | scale there | largest scale |
+|---|---|---|---|---|---|---|
+| bar.boss.track | computer | 36 | 625 by 38 of 1920 | boss_bar/bar_giant_computer.json | 0.404 | 0.404 |
+| bar.boss.track | ipad | 36 | 800 by 48 of 2048 | boss_bar/bar_giant_ipad.json | 0.511 | 0.511 |
+| bar.boss.track | sideways_phone | 36 | 888 by 48 of 2556 | boss_bar/bar_giant_sideways_phone.json | 0.511 | 0.511 |
+| bar.boss.track | upright_phone | 36 | 969 by 48 of 1179 | defeat/defeat_boss_ring_upright_phone.json | 0.511 | 0.511 |
+| bar.xp.track | computer | 219 | 1880 by 27 of 1920 | banish_confirm/banish_carried_computer.json | 0.519 | 0.519 |
+| bar.xp.track | ipad | 219 | 1864 by 34 of 2048 | banish_confirm/banish_carried_ipad.json | 0.654 | 0.654 |
+| bar.xp.track | sideways_phone | 138 | 2034 by 30 of 2556 | boss_bar/bar_dread_sideways_phone.json | 0.577 | 0.577 |
+| bar.xp.track | upright_phone | 212 | 927 by 30 of 1179 | banish_confirm/banish_carried_upright_phone.json | 0.577 | 0.577 |
+| box.block | computer | 121 | 1024 by 712 of 1920 | outfitter/focus_tab_grid_computer.json | 0.125 | 0.125 |
+| box.block | ipad | 116 | 1100 by 942 of 2048 | outfitter/focus_tab_grid_ipad.json | 0.250 | 0.250 |
+| box.block | sideways_phone | 81 | 1548 by 204 of 2556 | abandon_confirm/abandon_and_ride_sideways_phone.json | 0.375 | 0.375 |
+| box.block | upright_phone | 64 | 1083 by 696 of 1179 | outfitter/focus_tab_grid_upright_phone.json | 0.375 | 0.375 |
+| button.disabled | computer | 177 | 796 by 118 of 1920 | main_menu/other_tab_not_approved_computer.json | 0.562 | 0.771 |
+| button.disabled | ipad | 198 | 1256 by 136 of 2048 | save_notices/other_tab_ipad.json | 0.648 | 0.952 |
+| button.disabled | sideways_phone | 195 | 999 by 156 of 2556 | store/banners_item_short_gold_not_approved_sideways_phone_t125.json | 0.743 | 0.914 |
+| button.disabled | upright_phone | 196 | 1035 by 168 of 1179 | store/banners_item_short_gold_not_approved_upright_phone.json | 0.800 | 1.229 |
+| button.disabled.run970 | computer | 24 | 960 by 90 of 1920 | save_notices/other_tab_computer.json | 0.421 | 0.421 |
+| plate.stat | computer | 78 | 595 by 84 of 1920 | codex_bestiary/land_filter_selected_lord_entry_not_approved_computer.json | 0.369 | 1.303 |
+| plate.stat | ipad | 75 | 616 by 112 of 2048 | victory/victory_first_clear_ipad_t125.json | 0.489 | 1.672 |
+| plate.stat | sideways_phone | 113 | 1191 by 207 of 2556 | controller_lost/ctrl_lost_over_overlay_sideways_phone_t150.json | 0.904 | 1.186 |
+| plate.stat | upright_phone | 83 | 969 by 168 of 1179 | controller_lost/ctrl_lost_over_overlay_upright_phone.json | 0.734 | 1.972 |
+| section.strip.iron | computer | 55 | 549 by 80 of 1920 | chest/chest_overflow_computer_t150.json | 0.371 | 0.371 |
+| section.strip.iron | ipad | 60 | 626 by 93 of 2048 | chest/chest_overflow_ipad_t150.json | 0.435 | 0.435 |
+| section.strip.iron | sideways_phone | 15 | 681 by 82 of 2556 | chest/chest_overflow_sideways_phone.json | 0.386 | 0.386 |
+| section.strip.iron | upright_phone | 45 | 1083 by 96 of 1179 | chest/chest_overflow_upright_phone_t125.json | 0.449 | 0.652 |
+| stepper.plate | computer | 96 | 593 by 59 of 1920 | stable/earned_mount_stepper_not_approved_computer_t150.json | 0.250 | 0.250 |
+| stepper.plate | ipad | 141 | 802 by 88 of 2048 | stable/earned_mount_stepper_not_approved_ipad_t150.json | 0.373 | 0.373 |
+| stepper.plate | sideways_phone | 45 | 948 by 120 of 2556 | stable/earned_mount_stepper_not_approved_sideways_phone_t150.json | 0.508 | 0.508 |
+| stepper.plate | upright_phone | 60 | 957 by 120 of 1179 | stable/earned_mount_stepper_not_approved_upright_phone_t150.json | 0.508 | 0.508 |
+
+- READ: no window draws any of the nine wider than 2048 px on screen (the most: bar.xp.track 2,034 px on the sideways phone). All nine are laid as slices: the run between the caps is always stretched by the painter to the box, so the picture's width is not the width on screen. Drawn larger than painted only: plate.stat (to 1.972) and button.disabled (to 1.229).
+- THE RUNS, MEASURED: the two wells' masks hold only equal columns in their run (largest step between neighbour columns 0); the seven painted pictures hold no two equal neighbour columns (largest step 6 to 255 levels): a crop would be a seam, a squeeze is none.
+- THE PICK: baked narrower, the run alone squeezed (Lanczos) so the file is 2048 px wide, caps pixel for pixel, the height the same; the masks' runs cut. Over by: bar.xp 8 px (0.42% of its run), bar.boss 26 (1.36%), box.block 30 (1.52%), stepper.plate 32 (1.63%), section.strip.iron 30 (1.72%), button.disabled 35 (1.75%), run970 32 (1.86%).
+- MEASURED by my own model of the lay (PIL, caps and run resized bilinear to the screen's px; NOT the game's painter), today's picture against the narrowed one, at each picture's widest drawing and at its largest scale, the difference of the premultiplied colours: largest 4 of 255 levels (button.disabled on the iPad), mean 0.11 to 0.37, 0 px over 8 levels in all fourteen cases.
+- STATED: Khronos, OpenGL ES 3.0 glGet (https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glGet.xhtml): GL_MAX_TEXTURE_SIZE "The value must be at least 2048"; the WebGL 2.0 specification "conforms closely to the OpenGL ES 3.0 API" (https://registry.khronos.org/webgl/specs/latest/2.0/). UNKNOWN: which device stops at 2048.
+- THE GUARD proposed: a fault of build() in pipeline/art/ui_kit.mjs that names any kit picture over the side, and tests/world/kit/ui_kit.side.test.ts that reads the header of every PNG and WebP under public/assets/ui/. QUESTION to the lead: the side's name (src/data/settings.json holds sprite_sheet_side_max_px = 4096 alone); my pick a marked PICK constant until the data holds a setting.
+- NOT DONE: all of it; I build on the lead's word, over trial/t41's head 19c2c122.
+
+## THE SHEETS' REGISTER READ AGAINST HOLDS: EQUAL; MAIN MERGED (2:29 to 2:43 PM MT, Dec 4, 2026; written 2:43 PM MT)
+
+- THE SHEETS' BUILDER, 2:29 PM MT: the round's packs on trial/t41 aff077ff handed in as 7f227947ca04788d752f806870da76222e316014 (origin/agent/world-sheets-t41). MEASURED by me in a worktree of that sha (removed after): KIT 26 c3d54c58 is its ancestor; pipeline/art/ui_kit.mjs, assets-src/ui-kit and tests/world/kit do not differ from it; `node pipeline/art/ui_kit.mjs --check` whole, 203 parts on 197 pictures, 202 files, 28,030,975 bytes; holdsOf on that tree against the committed files: 0 faults, 203 rows and 191 sheets with a word, 0 differ (run 101, over 35, menus 55); `over_screens` equals asksOver over both halves' screens (nine); the kit built there equals the committed pack.json row for row and register.json byte for byte. Against my build of c3d54c58: every file's word the same, only register.json's bytes differ (the screens' two mouse lessons), no picture's. Mailed to the lead, one line and its measure, 2:41 PM MT.
+- THE LEAD, 2:39 PM MT, the landing mail: main a54155291fac91162d53f0ffaf8e611070722d58 since 2:35 PM MT; this round is trial/t41 aff077ff, closed; the round after wants one sha that holds main by a merge and a whole run alone on its union with trial/t41's head.
+- MERGED main a5415529 into the branch = 4f35dffce6e85531929bc63f2c7d0624bfc64c07 (no conflict). MEASURED on it, 2:42 PM MT: tsc 0; the kit built 203 parts on 197 pictures, 202 files, 28,031,023 bytes; quick list 19 of 19 files, 216 passed, 1 expected fail (29.71 s). `--check` against main's committed pack faults ("not what the sources give now") until the sheets' pack of this round lands: main's pack is older than KIT 26. NOT a hand-in: no whole run on it, nothing new in it.
+- IN HAND: nothing of the kit waits. A part or a row asked by name is answered; no new picture.
+
+## KIT 26 TAKEN (the lead, 2:01 PM MT, Dec 4, 2026; written 2:01 PM MT)
+
+- THE LEAD: c3d54c58 TAKEN for the round after, one sha, in d951a479's place. STATED by it: d951a479, 0592589f and the packs' 236a9d36 are its ancestors; it lies clean on the round's tree after 29 others (the sheets' builder's held.json with its new word beside HOLDS, no clash). THE TWO PICKS: YES both (RIDE_OVER; the save notices stay `run`).
+- NEXT, the lead's: nothing new before the landing mail. When the sheets' builder hands its commit of the pack on the round's sha, I read its register against my HOLDS and mail one line: equal, or what differs.
+
+## KIT 26 HANDED IN: c3d54c58f309dad99fab7396e467beef9e363f0f (the whole run 1:21:55 to 1:56:55 PM MT, Dec 4, 2026; written 1:58 PM MT)
+
+- WHAT IT HOLDS: the hold's third word `over` (HOLDS run, over, menus; RIDE_OVER victory, defeat; the save notices `in_a_ride`, of a run); `asksOver(screen)` and the register's `over_screens` (nine screens); the packs' ledger 236a9d36 merged by its builder's word (handed in by it at 1:50 PM MT, its own whole run 985 files, 984 passed); over trial/t39 0592589f with KIT 25. No take, no picture, no bind, no size changed.
+- THE WHOLE RUN, ALONE, MEASURED (clean worktree /tmp/wt-26 of c3d54c58, node_modules a real copy, niced; nothing beside it on my machine but the waiting; announced to the lead at 1:20 PM MT): `npm run art`, `npm run kit`, `node src/app/doorways/picture-memory.mjs` each exit 0; `npm test` exit 1: 985 files, 984 passed, 1 failed; 14,689 tests passed, 5 failed, 56 skipped, 6 expected fail, 13 todo (1,976.26 s); the one red file is tests/bots/bar-view.test.ts, 5 of 17, the lead's known one of 12:31 PM MT, not mine; tsc inside npm test, and 0 by itself on the tree at 1:17 PM MT; `npm run build` exit 0, dist 3,649 files, 112,759,705 bytes.
+- MEASURED in that run: kit 203 parts on 197 pictures, 7 by code, 0 lacking, 202 files, 28,031,023 bytes; the ledger PASS, peak 274.4 MB of 300 (the base 123.8 MB, the kept bytes of the let-go files 12.1 MB, the pictures marked over 27.7 MB, LA1 110.8 MB; the menus 55 pictures, 28.2 MB). Decoded: run 101 files 72,542,788 B, over 35 files 27,691,176 B, menus 55 files 28,179,928 B.
+- STATED by the others, not measured by me: the loader lets `over` go and awaits it back in its own rev (the third screens' agent); the ride's asked list and the reading of `over_screens` are the screens' builder's; `asked` on the items' 54 rows is the sheets' builder's.
+- NOT DONE: nothing of the order. The pack under public/assets/ is the sheets' builder's to commit.
+
 ## KIT 26: the screens that ask `over`, and the ledger merged (1:13 to 1:19 PM MT, Dec 4, 2026; written 1:19 PM MT). NOT HANDED IN YET
 
 - THE FOUR YES: the loader's agent 1:14 PM MT (its side: heldIn by address, the bytes of what is let go kept, the word read from the row's `hold` alone); the packs' builder 1:16 PM MT, "THE WORD STANDS, four YES in"; the sheets' builder 1:17 PM MT (it does not pack before the hand-in mail).

@@ -23,8 +23,8 @@ import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, 
  * suite of the kit's tests names it. */
 const READS_MS = 60_000;
 
-type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
-type El = { part?: string; state?: string; icon?: string; children?: El[] };
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number; floor?: string; fixed?: boolean };
+type El = { part?: string; state?: string; icon?: string; floor?: string | false; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
 const made = build(ROOT);
@@ -59,6 +59,13 @@ function filesAsked(screen: string, moments?: string[]): Set<string> {
         const row = to && parts[to] ? parts[to]! : parts[name]!;
         out.add(row.file);
         if (row.well_mask) out.add(row.well_mask);
+        // A frame draws its floor behind it: another row's picture, named by the element or by the frame's row
+        // (src/ui/kit-register.ts `floorOf`; the third screens agent's fault of Dec 4, 2026, 3:10 PM MT). Not a
+        // hollow frame (`floor: false` on the element), nor a frame of a fixed size.
+        if (name === e.part && row.kind === 'frame' && row.fixed !== true && e.floor !== false) {
+          const floor = typeof e.floor === 'string' ? e.floor : row.floor;
+          if (typeof floor === 'string' && parts[floor]) out.add(parts[floor]!.file);
+        }
       }
       for (const c of e.children ?? []) walk(c);
     };
@@ -359,6 +366,42 @@ describe('the working out of the hold, on a made tree', { timeout: READS_MS }, (
         'kit/shared.png': OVER, // two screens over a land, none of a going ride
         'kit/waited.png': OVER, // awaited by a screen of a ride that is over
       });
+    } finally { t.done(); }
+  });
+
+  it('a frame\'s floor goes with its frame: a ride\'s screen that draws the frame draws the floor behind it, the row\'s or the element\'s own; not behind a hollow frame, nor a frame of a fixed size', () => {
+    const t = tree();
+    try {
+      const put = (screen: string, file: string, els: El[]) => writeFileSync(join(t.root, LAYOUTS, screen, file), layout('wide', els));
+      // A going ride draws four frames: one with its row's floor, one hollow, one of a fixed size, one whose element names a floor of its own.
+      put('a_run', 'f_wide.json', [{ part: 'frame' }, { part: 'hollow', floor: false }, { part: 'fixed' }, { part: 'frame2', floor: 'tiles' }, { part: 'card', state: 'gold' }]);
+      // The screen of a ride that is over names two of the floors by themselves, and draws a frame of its own.
+      put([...ENDED][0]!, 'f_wide.json', [{ part: 'flagstone' }, { part: 'boards' }, { part: 'late' }]);
+      const frame = (file: string, more: Partial<Part> = {}): Part => row(file, { kind: 'frame', ...more });
+      const held = holdsOf(t.root, {
+        ...made(),
+        frame: frame('kit/frame.png', { floor: 'flagstone' }),
+        hollow: frame('kit/hollow.png', { floor: 'boards' }),
+        fixed: frame('kit/fixed.png', { floor: 'slate', fixed: true }),
+        frame2: frame('kit/frame2.png', { floor: 'slate' }),
+        card: frame('kit/card.png', { states: { gold: 'card.gold' } }),
+        'card.gold': frame('kit/card.gold.png', { floor: 'gilt' }),
+        late: frame('kit/late.png', { floor: 'ash' }),
+        flagstone: row('kit/flagstone.png'),
+        boards: row('kit/boards.png'),
+        slate: row('kit/slate.png'),
+        tiles: row('kit/tiles.png'),
+        gilt: row('kit/gilt.png'),
+        ash: row('kit/ash.png'),
+      }) as { holds: Map<string, string>; faults: string[] };
+      expect(held.faults).toEqual([]);
+      const word = (f: string) => held.holds.get(f);
+      expect(word('kit/flagstone.png'), 'the floor of a frame a going ride draws').toBe(RUN);
+      expect(word('kit/boards.png'), 'the floor of a frame the ride draws hollow: only the ended screen names it').toBe(OVER);
+      expect(word('kit/slate.png'), 'the floor of a frame of a fixed size, and of a frame whose element names another').toBe(MENUS);
+      expect(word('kit/tiles.png'), 'the floor an element names for itself').toBe(RUN);
+      expect(word('kit/gilt.png'), 'the floor of the state\'s row').toBe(RUN);
+      expect(word('kit/ash.png'), 'the floor of a frame of a screen of a ride that is over').toBe(OVER);
     } finally { t.done(); }
   });
 
