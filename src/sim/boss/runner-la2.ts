@@ -45,7 +45,7 @@
 // - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`) and lays no
 //   barrier of the contract yet, so the wall stops nobody until the role does (runner.ts, its own WAITS).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
-import { firstHit, placeFree, solidsOf } from '../contract/index';
+import { firstHit, placeFree, solidsOf, wholeOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import { dist, laySignOwn, signOwn, unitOf } from './role';
@@ -125,7 +125,8 @@ function gapOf(state: State, ctx: Ctx, fight: BossFight, hart: Vec, rings: { x: 
   const keep = ctx.data.number('way_out_solid_L') - half;
   for (const hazard of state.hazards) {
     if (hazard.phase === 'spent') continue;
-    const mark = reachOf(hazard.shape);
+    // A reach fills a hole (the contract's wholeOf): the circle holds the whole mark, its hole with it.
+    const mark = reachOf(wholeOf(hazard.shape));
     if (dist(gap, mark.at) - mark.r < keep) return { end: at, gap: null };
   }
   return { end: at, gap };
