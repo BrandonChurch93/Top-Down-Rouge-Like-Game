@@ -1,7 +1,7 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
 import { settingNumber, weapons } from '../../data/index';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
-import type { HandCard } from '../../sim/contract/index';
+import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, kids, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -202,7 +202,7 @@ function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], 
   card.children = [...kids(card).filter((k) => !places.includes(k)), ...made];
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm): void {
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found = false): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
   const lines = bodyLines(c.kind, c.item, c.rank, land);
@@ -245,8 +245,19 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   }
   if (fallback) for (const pip of p.pips) pip.hidden = true; else setPips(p.pips, c.rank);
   // The tags: what the card is, then `New` and `Held` where they hold; no tag of the sample's stays on a card it does not tell of.
-  bindTags(card, p.badges, [fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, ...(c.isNew && !fallback ? ['run.card.badge_new'] : []), ...(c.held ? ['run.card.badge_held'] : [])], form);
+  // The loan of a found weapon reads `Found` where a new item reads `New` (game-plan/SCREENS-run.md l.408, "with a
+  // `Found` badge"; exact-rules l.69, E2; SEEN: the Round 6 picture UI58-1_m3, `Weapon` then `Found` on the light
+  // plate of `New`, and no `New` in the row).
+  bindTags(card, p.badges, [fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, ...(c.isNew && !fallback ? [found ? FOUND : 'run.card.badge_new'] : []), ...(c.held ? ['run.card.badge_held'] : [])], form);
 }
+
+/** The tag of a found weapon's loan (game-plan/GAME-PLAN-text.md l.142). */
+export const FOUND = 'run.card.badge_found';
+/**
+ * The card is the ride's loan of a found weapon (the contract's meta.start.loan; exact-rules l.69, E2: "a
+ * guaranteed legal new-weapon choice, with FOUND"; l.71, E3: "use FOUND to mark the trial"), not yet carried.
+ */
+const isLoan = (state: State, c: HandCard): boolean => c.item !== null && c.isNew && c.item === state.meta.start.loan;
 
 const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
 
@@ -281,7 +292,7 @@ function bindHand(elements: LayoutElement[], { state, file }: BindContext & { st
   const cards = [...each(elements)].filter(isCard);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form); });
+  cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c)); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
   if (state.xp.handQueue.length === 0) for (const el of byKey(elements, 'run.card.queue')) el.hidden = true;
@@ -303,7 +314,7 @@ function bindBanish(elements: LayoutElement[], { state, file }: BindContext & { 
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file));
+  if (card) bindCard(card, c, state.meta.level.land, formOf([card], file), isLoan(state, c));
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;

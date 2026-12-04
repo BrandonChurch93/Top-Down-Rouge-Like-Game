@@ -2,6 +2,181 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 3, 2026, 10:21 PM MT: DV30 over the landed main (T36, 36e6bd11), for t37
+
+**Does not move the data set:** `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181`, as DV30 cfeba6d6 (MEASURED by `npm run data` on the merge). The rev is this report over two merges of origin/main into DV30 cfeba6d6a1cc59f5ba351391643d954898ef8115: 473e735a45ee50652701984bca38312951f50e8d (main 36e6bd111462ccba22b83b48fbf73dcf288da059, T36 landed) and aea5208a8337d817e9805e30273396430c550732 (main bced987f00cf72a2933b56e8ecf0bf4cfaaf3038, progress update 22: kit/CLOCK.json, kit/PROGRESS.md and two files of work/lead/, nothing else, MEASURED by the names of the diff). Nothing of the work changed; what it holds is in the block below.
+
+**ORDER, unchanged:** SOUND 20, then this rev, then the roles' B643. Without SOUND 20 this rev is red in `tests/sound/pairing.test.ts` (2) and `tests/sound/owed.test.ts` (1), by design (MEASURED on the tree before the landing, the block below; not run again on this one).
+
+### MEASURED
+
+- On 473e735a: `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 165 pipeline tests pass, 0 fail; working tree clean after it.
+- On the never-pushed tree 3a101f8a889b8456f560396f2709c615ec91a62e = 473e735a merged with agent/sound 1280240228e1a6a1803b3b125eae67e9dc493b6a ("SOUND 20: the owed list lowered by the tool over the landed main", which holds main 36e6bd11), whole run niced, started 9:58 PM MT: data:check 0, plan-values 0, touch-wordings 0, tsc 0; whole `npm test` exit 0: 776 files passed of 776; 11,687 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,749); 1,282.78 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- On aea5208a (after main moved to bced987f at the end of that run): `npm run data:check` OK; `npx vitest run tests/tools tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 57 files passed, 524 tests passed, 1 skipped, 0 failed. The whole run was not made again on it.
+- PICKS: 0 new.
+
+### STATED
+
+- T36 landed, main 36e6bd11 (the lead's mail of 9:56 PM MT; MEASURED here only that origin/main reads so by fetch). That 12802402 is the sha the sound agent hands in for SOUND 20 is not told to me by its mail yet; it was the tip of agent/sound at 9:57 PM MT (MEASURED by fetch).
+
+### NOT DONE
+
+- DV31 (thirty settings of the plan's words and the view `cardOverrides`) is made and green on a tree before the landing (never-pushed edfbd5cc: whole `npm test` exit 0, 749 files, 11,275 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; build 0; hostcheck PASS); it is for t38 and is not in this rev.
+- CORRECTIONS of the block below, both MEASURED since: the Arbiter's row is l.78 of LA8-dawnreach-terrace.md, not l.70; nine pairs of the cells "Overrides" are words for names the settings do not hold, not ten (24 are numbers equal to their setting, 2 stand in place of a setting).
+
+## Dec 3, 2026, 9:19 PM MT: DV30, B145, B632 and B643 keyed at the plan's moment (O818, O819), to be merged after SOUND 20
+
+**MOVES src/data/MANIFEST.json.** Data set `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181` (DV29: `0c23e682...70cf73`). Rev: this report's commit (the sha is in the mail), over the merge 1a18bee29bdb1d79feebdc1adfee45316b15cb65 of origin/main 55509eeefacaa0ca86f3ff6dae4f57fe4351e706 into the work c9573473a930a310beeb56147a943adb1a3c0495, which sits on DV29 6b52e6a0).
+
+**ORDER OF MERGING (MEASURED, both ways):** DV30 alone over main is red in `tests/sound/pairing.test.ts` (2 tests) and `tests/sound/owed.test.ts` (1 test), because the sound's maker on main still makes the three cues at the old keys. It is green over the sound agent's tree that holds eb6a0dcef723304e00725a25eb684657a1f99e8b (the maker's three rows in `src/sound/pairing-ahead.json`, the three lines of `tests/sound/owed.json`). So: SOUND 20 first, then DV30, then J2's B643 sender (agent/boss-2; STATED by the lead: its `beats.test.ts` l.577 is red without my pair).
+
+### What it holds (three lines of `src/data/sound-triggers.json` change their key, none is added: 2,186 lines stay; the counts move by one, attackBeat 618 to 617, bossBeat 136 to 137, loose 124 to 125, B643 joins the loose list; no shape, no export changes)
+
+The three were faults of the view by the lead's ruling of Dec 3, 2026, 7:56 PM MT (the view keyed each at the tell of the kit attack named beside the signature, not at the signature's own moment):
+
+| cue | plan's line | DV29 | DV30 |
+|---|---|---|---|
+| B145 | game-plan/sound/cues.tsv l.457 "tell of the signature Empty-Bank Clapper, after W2" | attackBeat `enemy_la3_drowned_bell_captain\|Rallying Roar\|tell` | attackBeat `enemy_la3_drowned_bell_captain\|Empty-Bank Clapper\|tell` |
+| B632 | cues.tsv l.934 "tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery)" | attackBeat `enemy_la2_hollow_sentinel\|Quake Stomp\|tell` | attackBeat `enemy_la2_hollow_sentinel\|Crossed Graft\|tell` |
+| B643 | cues.tsv l.945 "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" | attackBeat `enemy_la2_reliquary_hart\|Caltrop Spill\|tell` | bossBeat `enemy_la2_reliquary_hart\|B643` |
+
+- **The pair `enemy_la2_reliquary_hart|B643` as a bossBeat is in**, with B145 (`Empty-Bank Clapper|tell`) and B632 (`Crossed Graft|tell`). B643's moment by the lead's ruling: the tick the last key of the tell is reached (`tell_last_key_share` times the tell's ticks, rounded up); its sender is J2's, in runner-la2.ts; B632's sender is the SIGNS A agent's (O851), in breaker-la2.ts. The view names the moment; it sends nothing.
+- Two rules of the reader `pipeline/lib/soundtriggers.mjs`: boss words that open "tell of (the) signature <name>" key the signature (a kit card after the name says when it comes, it is not the key); a row whose words say "last beat of (the) ... tell" names a later moment than the tell's start and is keyed by the cue itself as a `bossBeat <body>|<cue id>`.
+- Tests: `pipeline/tests/soundtriggers.test.mjs` +1 (165 pipeline tests), `tests/data/sound-triggers.test.ts` +1 block.
+- O819 (Empty-Bank Clapper) closes with the same line as B145.
+
+### MEASURED
+
+- On 1a18bee2 (this rev's tree less the report): `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 165 pipeline tests pass, 0 fail; data set as above; working tree clean after it. `npm run data:check`: OK. `node tools/plan-values.mjs --check`: exit 0. `node src/app/doorways/touch-wordings.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- On the never-pushed tree 9df905cb7363572814f594093a3a811bdaaa53ca = 1a18bee2 merged with agent/sound 9b23c2630d5ea6c5b26f184da0e247ace0761553 (it holds eb6a0dce; over main 55509eee), whole run niced, started 9:00 PM MT: data:check 0 (OK), plan-values 0, touch 0, tsc 0; whole `npm test` exit 0: 748 files passed of 748; 11,273 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,334); 1,125.26 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- Before it, on the never-pushed tree bf388347c1263a06a65a104cc92ef3ec8f235d6e = the work c9573473 merged with agent/sound 422e78b9 (over main 7a5b39ce), whole run niced, started 8:37 PM MT: data:check 0, plan-values 0, touch 0, tsc 0; whole `npm test` exit 0: 748 files passed of 748; 11,273 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,334); 1,129.54 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- PICKS: 0 new.
+
+### STATED
+
+- SOUND 20's hand-in sha is the sound agent's to mail (its mail of 8:02 PM MT: "a later one that holds this"); agent/sound stood at 9b23c263 at 8:59 PM MT (MEASURED by fetch).
+
+### NOT DONE, and what comes next (DV31, for t38, no sooner than an hour after this push)
+
+- Made, not pushed (local 188573ef): 24 settings of the plan's words, each a row of `pipeline/settings.prose.tsv` marked as a pick of a name: the painted bodies' twelve (O173; LEAD-RULINGS.md l.232, l.259, GAME-PLAN-settings.md l.121) and the SIGNS A agent's twelve card numbers (LA4-scorched-wastes.md l.70, l.99, l.100; LA5-frostpeak-pass.md l.54, l.55, l.80), by the lead's order of 8:42 PM MT.
+- Ordered at 9:02 PM MT, names agreed with the scaffold agent (its mail of 9:06 PM MT), not made: courtier.arch_mouth_L, courtier.arch_pass_s, courtier.arch_exit_behind_L, courtier.arch_wilt_s (LA7-gloaming-glade.md l.82, l.84), arbiter.bearing_step_deg (LA8-dawnreach-terrace.md l.70), duchess.wilt_buds_min (LA7 l.110, its ask), and the Arbiter's Fan of 180 by the view below.
+- **How the data carries a card's override of a kit number today (MEASURED on this tree):** only as the cell's raw words: `boss-cards.json` holds each card's attack table, and the row's `Overrides.raw` is the cell (192 attack rows; 171 say "none"; 21 cells hold 35 pairs of a name in code marks and a value). The card's `settings` list names `marksman.fan.angle_deg`, whose one value is the kit's 40 (ENEMIES-bosses.md l.315). No view reads a pair. Two pairs override a kit number that has a value of its own: the Arbiter's `marksman.fan.angle_deg` = 180 (40) and the Death's-Head Moth's `skylord.block_life_s` = 0 (6.0); the other numbers are the cards' own names with the same value as their setting, and ten pairs are words for names with no setting. My pick: a view of its own, `cardOverrides`, one line a pair (body, attack, kit card, the plan's name, the value, file and line), not a second setting under a made-up name.
+- B171 ("start of the tell of Sun-Mirror Flank (third shot of M2)") is still keyed `Tracking Burst|tell`: noted, not ordered, not mended.
+
+## Dec 3, 2026, 8:21 PM MT: DV29, E087 and L078 as the sound's maker makes them (O738); the three key moves of O818 wait for the maker
+
+**MOVES src/data/MANIFEST.json.** Data set `0c23e682495918b6c709d9c3db6564651f5bd190a0dc00b0bd5038bc3870cf73` (DV28: `6bdb4e7a...627d63`). Rev 074512ff0e8711748e80740300f2a03afba0fa40 (the work), over my 5c59e0ea, which holds main 7a5b39ce; this report is the commit after it and changes this file only.
+
+### What it holds (additive: seven lines more in `src/data/sound-triggers.json`, 2,179 to 2,186; no line changed, no shape, no export)
+
+- **E087** ("A banner bearer falls and its links snap", cues.tsv l.213): after its ten `enemyKilled.body` lines, four `enemyBeat <elite>|linksSnap` lines: Ironclad Captain, Coven Mire-Witch, Sun-Priestess, Chime Caller. Ground: the plan's map lays those four as members of the cue in another group than the cue's own (game-plan/sound/coverage.tsv l.1531 to l.1534; their links are cut while the caster lives, ENEMIES-elites.md l.37 and l.57), and the beat is named by one `beat` row of `pipeline/sound-triggers.where.tsv` (l.333). The reader stops with a named fault when the row is there and the map lays no member in another group.
+- **L078** ("Huntsman of the Glade: Glamour copy steps", cues.tsv l.309): after the Huntsman's `enemyBeat ...|copyStep`, the same beat of the three bodies the map lays as members of the cue: Gloam Hound, Will-o'-Wisp, Glamour Changeling (coverage.tsv l.1454 to l.1456; game-plan/SOUND.md l.1934). No new hand row: the beat is the cue's own `beat` row (l.334), the bodies are the map's.
+- Both sets are, line for line and in order, what `src/sound/pairing-ahead.json` on main says the maker is ahead by (E087 14 lines, L078 4 lines). `linksSnap` and `copyStep` are beats of the contract already (src/sim/contract/events.ts l.26).
+- Tests: `pipeline/tests/soundtriggers.test.mjs` +2 (164 pipeline tests), `tests/data/sound-triggers.test.ts` +2.
+
+### MEASURED on 074512ff (Dec 3, 2026, whole run niced, started 8:01 PM MT)
+
+- `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 164 pipeline tests pass, 0 fail.
+- `npm run data:check`: src/data equals a fresh build, 99 files. `node tools/plan-values.mjs --check`: exit 0. `node src/app/doorways/touch-wordings.mjs --check`: exit 0 (text.json is not touched). `npx tsc --noEmit`: exit 0.
+- whole `npm test`, exit 0: 747 files passed of 747; 11,269 tests passed, 0 failed, 1 expected fail, 51 skipped, 9 todo (11,330); 1,139.22 s.
+- `npm run build`: exit 0. `npm run hostcheck`: PASS, largest committed file 11.55 MiB.
+- PICKS: 0 new (no comment of this rev opens a sentence with the word).
+
+### NOT in DV29: the three key moves of O818 (they are made, on a branch that is not pushed)
+
+The mend of B145 and B643 is written (two rules of the reader: boss words that open "tell of (the) signature <name>" key the signature, and a kit code after the name says when; a row "tell of <attack>: ..., last beat of ... tell" is a moment of the card's own, keyed by the cue). MEASURED on the scratch: it moves three cues, the third by the same fault as B145:
+
+| cue | plan's line | today | mended |
+|---|---|---|---|
+| B145 | cues.tsv l.457 "tell of the signature Empty-Bank Clapper, after W2" | attackBeat `enemy_la3_drowned_bell_captain\|Rallying Roar\|tell` | attackBeat `enemy_la3_drowned_bell_captain\|Empty-Bank Clapper\|tell` |
+| B632 | cues.tsv l.934 "tell of the signature Crossed Graft (1.4 s, once a loop after B3 recovery)" | attackBeat `enemy_la2_hollow_sentinel\|Quake Stomp\|tell` | attackBeat `enemy_la2_hollow_sentinel\|Crossed Graft\|tell` |
+| B643 | cues.tsv l.945 "tell of R1: Bramble Cutoff, last beat of the linked R1 tell" | attackBeat `enemy_la2_reliquary_hart\|Caltrop Spill\|tell` | bossBeat `enemy_la2_reliquary_hart\|B643` (joins the loose list, as B644) |
+
+Why it is not in this rev: MEASURED, with the mend `tests/sound/pairing.test.ts` (2 tests) and `tests/sound/owed.test.ts` (1 test) are red: the three lines are not in the maker's `pairing-ahead.json`, and no ride sends them ("no line outside the owed list is silent"). The sound's maker must lead (the lead's ruling of 7:56 PM); S1 was mailed the moves at 7:54 PM and 8:02 PM and answered at 8:02 PM (STATED by S1): the three are in its `pairing-ahead.json` and `tests/sound/owed.json` at agent/sound eb6a0dce, a rev in work; its hand-in sha for t37 comes after t36 is on main. The lead's ruling on B643's tick (the tick the last key is reached, `tell_last_key_share` x the tell's ticks, sent by the roles' agent) needs nothing of the view but the key. They come as DV30 over S1's rev.
+
+Seen and left as it is (STATED, not searched further): B171 "start of the tell of Sun-Mirror Flank (third shot of M2)" (cues.tsv) is keyed `Tracking Burst|tell`; B170 beside it holds `Sun-Mirror Flank|tell`. The words do not open with "signature", so the mend does not move it; whether it should is the sound's owner's.
+
+## Dec 3, 2026, 7:53 PM MT: the tells of one tick (the lead's order of 7:43 PM, O814), and my lines for O818 and O819
+
+Nothing is built in this block: a search and five answers. The script is not committed (the order: "nothing built, a table by mail"); it is described here so it can be run again. It reads the made data only (`src/data/*.json` and `src/data/provenance/*.json`) on the tree 13598a97 (my branch with origin/main 5c18b0b9 merged in; MEASURED on it: `npm run data` 0 settings differ, 162 pipeline tests pass, data set `6bdb4e7aedb45edcd28b4827a24b256886cc842098379c8ef8bc987e41627d63` (unchanged from DV28), `data:check` 99 files equal, tsc 0; no whole `npm test` on it, so it is no hand-in).
+
+### How a tell was counted in ticks
+
+MEASURED: `sim_step_hz` = 60 (game-plan/BALANCE-feel.md l.553), one tick = 1/60 s. Ticks of a time by LR86 as `src/sim/contract/ticks.ts` has it: `floor((round(s*1000)*hz + 999)/1000)`. "One tick long" = 1 tick or fewer (a time of 0.016 s or less; 0.017 s is already two ticks).
+
+### What was searched (MEASURED, counts by the script)
+
+- every card of `enemy-cards.json` that has a field Tell: 128 (41 of the twelve behaviours and the land rules, 32 of the 16 named elites, 55 of the eight lords); every time in seconds in that field (not only the first), and every setting in seconds the field names; each set beside every body of the rosters that plays it: 377 rows;
+- the 28 kit cards of `kit-cards.json` (B, M, Bo, S, W, R, G), every time of the field Tell and every named time, beside each of the 72 bosses (48 bosses, 24 giants) whose attack plays the card: 628 rows;
+- every setting whose name says "tell" and whose value is seconds: 40;
+- every setting in seconds that a boss's own card names, whatever its name (the times of the signatures): 114;
+- every number of `views.json` whose name says "tell" and ends in `_s` (`tell_s`, `poolTell_s`, `trimTell_s`, `trimWave1Tell_s`, `finalityTell_s`, the kit numbers): 104;
+- beside these, all 323 settings in seconds, whatever their name, for a value of one tick or less.
+- Bodies named by a row: 176 = 96 of the rosters (every body of every land), 72 bosses and giants, 8 lords. No body of the rosters and no boss is without a row. Lands one to eight: 128, 143, 143, 148, 137, 142, 145, 146 rows; 131 rows belong to no single land (settings and views). 1,263 rows in all.
+
+### The result
+
+MEASURED: **no attack of the data has a tell of one tick.** Not one row of the cards, the kit or the tell settings is 1 tick or fewer.
+
+The six rows of 1 tick or fewer are no tells:
+
+| value | what | plan's file and line | is it a tell |
+|---|---|---|---|
+| 0.00 s, 0 ticks | `views.attackSpeeds` class "Gait: Slow / Walk / Run / Sprint", column "Tell (s)" | game-plan/BALANCE-feel.md l.109 | no: the plan's row for walking in ("Ordinary walk-in", need "n/a"); no attack |
+| 0 s, 0 ticks | `fox.unreachable_max_s`, `sled.unreachable_max_s`, `tithe_rider.unreachable_max_s`, `horsethief.unreachable_max_s`, `chariot.unreachable_max_s` | boss-cards LA1 l.181, LA5 l.164, LA6 l.163, LA7 l.198, LA8 l.203 | no: the longest time a plunderer is out of reach ("the Fox is always hittable") |
+
+Of all 323 settings in seconds the ones of one tick or less are those five, `hart.unreachable_max_s`, `smuggler.unreachable_max_s` (both 0) and `knight_regen_per_s` (0): none is a tell.
+
+The shortest times the search met, with what the plan's line says they are:
+
+| s | ticks | attack | body, land | plan's file and line | what the line says |
+|---|---|---|---|---|---|
+| 0.10 | 6 | Dead Fuse (chain link) | every Sapper, LA1 to LA8 | ENEMIES-behaviours.md l.303 | not a tell to the rider: "No danger mark and no wait for the first blast"; the 0.10 s is the delay of a chain link; the strike is "Heavy to enemies only" (l.305), so nothing here can hurt the rider |
+| 0.15 | 9 | `ferryman.pocket_beat_s`, `smuggler.hop.impact_s` | Marsh-Gas Ferryman, Toadback Smuggler, LA3 | boss-cards/LA3-blighted-mire.md l.86, l.169 | the length of the strike, not of the tell |
+| 0.20, 0.22 | 12, 14 | Glamour Spear-Vault | Huntsman of the Glade, LA7 | ENEMIES-elites.md l.440 | times of the copy's step; the tell is "0.95 s" in the same line |
+| 0.20 | 12 | `boss_first_loop_extra_tell_s`, `lord_first_loop_tell_bonus_s` | every boss, every lord | ENEMIES-bosses.md l.146, ENEMIES-lords.md l.33 | time added to a tell, never a tell |
+| 0.22, 0.25 | 14, 15 | Fae Glamour | the LA7 Flanker, Skirmisher, Splitter | ENEMIES-behaviours.md l.595 | the copy forms (`GlamourAppear` 0.25 s); "Copy has no danger mark"; the attack is the parent card's with its own tell |
+| 0.30 | 18 | G2. Mirror Court | The Gloaming Queen, LA7 | ENEMIES-lords.md l.576 | the copies are held 0.30 s; the tell is "1.55 s" |
+| 0.35 | 21 | `boss_tell_pose_every_s`, `tell_key_every_s` | - | ENEMIES-bosses.md l.216, ENEMIES-animation.md l.46 | the pace of poses and keys inside a tell |
+| 0.40 | 24 | Keg Lob (Bo1) | eight bosses | ENEMIES-bosses.md l.375 | "throws are 0.4 s apart"; each ring's tell is `bombardier.lob.tell_s` 1.0 s |
+| 0.45 | 27 | Pounce Chain (G2); Tri-Orb Barrage | eight giants; Brimstone Warlock LA6 | ENEMIES-bosses.md l.638; ENEMIES-elites.md l.405 | the gap between one lane (orb) and the next; each tell is 0.9 s (0.85 s, 0.80 s) |
+
+The shortest tell of each set, by the one tell number of `attack-cards.json` (128 of its 156 cards have one):
+
+| set | cards | shortest | card | plan's line |
+|---|---|---|---|---|
+| behaviours | 34 | 0.60 s = 36 ticks | Split, Splitter on death ("No red danger cue or harm") | ENEMIES-behaviours.md l.341 |
+| elites | 20 | 0.85 s = 51 ticks | Chain-Collar Lash, Houndmaster | ENEMIES-elites.md l.86 |
+| kit | 19 | 0.80 s = 48 ticks | Bo4 Great Barrel | ENEMIES-bosses.md l.409 |
+| lords | 55 | 0.90 s = 54 ticks | R7. Hinge Line, The Dawn Archon | ENEMIES-lords.md l.731 |
+
+The 28 cards with no one tell number (their times are in the rows above all the same, by every time of the field): 13 whose first sentence holds no time (9 calls of named elites and Rally, which do no damage; Crow Sweep, an event warned by `ev_stampede_warn_s`; Dead Fuse; Fae Glamour), 6 whose first sentence holds two or three tells (Turnback Ram 1.00 and 0.90 s, Backlog Brood 0.60 and 0.75 s, Double Break 1.10 and 0.90 s, Triple Briar Lunge, Mire Grasp, Tri-Orb Barrage), 9 kit cards whose tell is a named time or a setting (B3, B4, M2, M4, Bo1, S4, W4, G2, G4).
+
+So for O814: the plan sets no tell shorter than 36 ticks on anything that can hurt the rider; the one place it writes "no wait" (Dead Fuse) hurts enemies only. A box that begins to hurt on the tick after it is asked is not in the plan.
+
+### The five of O818 and O819
+
+| attack | body | land | tell | first loop (+`boss_first_loop_extra_tell_s` 0.2) | set by | does the plan's line say a tell of one tick |
+|---|---|---|---|---|---|---|
+| Empty-Bank Clapper (B145) | Drowned Bell-Captain | LA3 | 1.2 s = 72 ticks | 1.40 s = 84 ticks | `bellcaptain.bank.tell_s`, boss-cards/LA3-blighted-mire.md l.140 | no |
+| Bramble Cutoff, the linked R1 tell (B643) | Reliquary Hart | LA2 | 0.9 s = 54 ticks | 1.10 s = 66 ticks | the kit card R1's tell, ENEMIES-bosses.md l.557; "Same 0.9 s kit tell plus first-loop extension", boss-cards/LA2-blackwood-weald.md l.167 | no |
+| Cut Loose (the release ring) | Draugr Sled-Robber | LA5 | 0.9 s = 54 ticks | 1.10 s = 66 ticks | `sled.cut_loose_tell_s`, boss-cards/LA5-frostpeak-pass.md l.159 | no |
+| Buck the Downdraft (the takeoff) | Great Roc | LA4 | 1.2 s = 72 ticks | 1.40 s = 84 ticks | `greatroc.gust_s`, boss-cards/LA4-scorched-wastes.md l.124 and l.128 (game-plan/SOUND.md l.766 agrees) | no |
+
+"The last beat" of B643: the plan gives no time for it by name. The nearest the data holds: the last key of a tell is reached at `tell_last_key_share` 0.8 of it (ENEMIES-animation.md l.47): of R1's 0.9 s that is 0.72 s = tick 44, ten ticks before the tell ends. STATED, not a ruling: which tick "the last beat" is stays the card's owner's.
+
+### O818: B145 and B643 are keyed at another moment than the plan's. A FAULT OF THE VIEW, both.
+
+- **B145.** The plan: game-plan/sound/cues.tsv l.457, "tell of the signature Empty-Bank Clapper, after W2". The view: `attackBeat enemy_la3_drowned_bell_captain|Rallying Roar|tell`. Why: `attacksIn` (pipeline/lib/soundtriggers.mjs l.179 to l.200) finds the kit code W2 in the cue's words before it looks for the signature's name, and W2 on this body is Rallying Roar. The mend: `attackBeat enemy_la3_drowned_bell_captain|Empty-Bank Clapper|tell`, the name the signature's own file holds (MEASURED: src/sim/boss/warlord-la3.ts l.61, `EMPTY_BANK_CLAPPER`).
+- **B643.** The plan: cues.tsv l.945, "tell of R1: Bramble Cutoff, last beat of the linked R1 tell". The view: `attackBeat enemy_la2_reliquary_hart|Caltrop Spill|tell`, the first tick of every R1 of this body, the same line as B105. Why: the reader reads "tell of R1" before the colon and nothing after it. The mend: `bossBeat enemy_la2_reliquary_hart|B643`, a moment of the card's own that the cue's id keys, as B644 beside it.
+- The mending rev is DV29. It is not made yet: S1's pairing test (tests/sound/pairing.test.ts over src/sound/pairing-ahead.json) holds my view's lines equal to S1's, so S1's maker leads and my rev follows in the same trial. NOT DONE.
+
+### O819: three tells no line of the data keys
+
+- **Empty-Bank Clapper:** the same fault as B145; its mend gives the line.
+- **Cut Loose:** THE PLAN'S OWN WORDING. cues.tsv has no cue at the start of the 0.9 s release ring: l.551 (B239) is the panting loop before Cut Loose and the trace-snap "at the slash that ends the 0.9 s release ring"; the card's own "Sounds needed" (boss-cards/LA5-frostpeak-pass.md l.166) names "wolf-team panting and trace-snap", which is B239, and none for the ring's start. The plan's cue: B239, keyed `bossBeat enemy_la5_draugr_sled_robber|B239`.
+- **Buck the Downdraft:** THE PLAN'S OWN WORDING. Its sound is B183, written "recovery of S3, the instant the 3 L ring finishes: the two takeoff wingbeats" (cues.tsv l.495), keyed `attackBeat enemy_la4_great_roc|Rookery Call|recovery`. A second line for the takeoff would sound it twice.
+
 ## DV28 (the minute pattern inside a level), written Dec 3, 2026, 5:40 PM MT
 
 One ask: the lead's order of 4:57 PM MT ("a new view ... the minute pattern inside a level, game-plan/ENEMIES-behaviours.md l.641 to l.668"), the shape by the enemies' agent's mail of 5:05 PM MT. Branch agent/data-views: 86074bf9 (the work), e9252fda (the merge of origin/main fc03d98d), then this report.
