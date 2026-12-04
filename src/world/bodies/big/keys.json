@@ -178,6 +178,66 @@
     "hit": 3,
     "death": 4
    }
+  },
+  "body-la3-giant-bog-drowned": {
+   "pack": "la3",
+   "look": "enemy_la3_giant_bog_drowned",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "hook-tell": 4,
+    "hook-strike": 3,
+    "hook-recovery": 3,
+    "cry-tell": 4,
+    "cry-strike": 2,
+    "cry-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la3-giant-marsh-leech": {
+   "pack": "la3",
+   "look": "enemy_la3_giant_marsh_leech",
+   "form": "giant",
+   "clips": {
+    "move": 3,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "cutin-tell": 4,
+    "cutin-strike": 3,
+    "cutin-recovery": 3,
+    "pounce-tell": 4,
+    "pounce-strike": 3,
+    "pounce-travel": 1,
+    "pounce-crouch": 1,
+    "pounce-recovery": 3,
+    "death": 3
+   }
+  },
+  "body-la3-giant-mire-troll": {
+   "pack": "la3",
+   "look": "enemy_la3_giant_mire_troll",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 2,
+    "flinch": 3,
+    "shove-tell": 4,
+    "shove-strike": 3,
+    "shove-recovery": 3,
+    "slam-tell": 4,
+    "slam-strike": 2,
+    "slam-recovery": 3,
+    "death": 3
+   }
   }
  }
 }

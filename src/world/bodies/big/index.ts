@@ -1,7 +1,8 @@
 // The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider, the Siege-Breaker Ogre, the
 // Ironclad Captain, and the land's two further giants, the Giant Gargoyle Hound and the Giant Battering Rammer;
-// land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; and land 1's
-// second named elite, the Houndmaster.
+// land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; land 1's
+// second named elite, the Houndmaster; and land 3's three giants: the Giant Bog Drowned, the Giant Marsh Leech and
+// the Giant Mire Troll.
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -14,9 +15,9 @@ import { CAPTAIN_PART, captainBody } from './captain';
 import { GIANT_RAMMER_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { elitePainter } from './elite';
-import { GIANT_HOUND_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
-import { GIANT_BOAR_PART, GIANT_THRALL_PART, giantBody } from './giant';
-import { GIANT_TREANT_PART, heavyGiantBody } from './heavy';
+import { GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
 import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
@@ -64,6 +65,9 @@ function once(make: () => BigBody): () => BigBody {
 const thrallOnce = once(() => giantBody(GIANT_THRALL_PART));
 const wolfOnce = once(() => flankerGiantBody(GIANT_WOLF_PART));
 const treantOnce = once(() => heavyGiantBody(GIANT_TREANT_PART));
+const drownedOnce = once(() => giantBody(GIANT_DROWNED_PART));
+const leechOnce = once(() => flankerGiantBody(GIANT_LEECH_PART));
+const trollOnce = once(() => heavyGiantBody(GIANT_TROLL_PART));
 
 let houndmaster: EliteBody | null = null;
 function houndmasterOnce(): EliteBody {
@@ -80,6 +84,9 @@ const THRALL = partKeys(GIANT_THRALL_PART);
 const WOLF = partKeys(GIANT_WOLF_PART);
 const TREANT = partKeys(GIANT_TREANT_PART);
 const HOUNDMASTER = partKeys(HOUNDMASTER_PART);
+const DROWNED = partKeys(GIANT_DROWNED_PART);
+const LEECH = partKeys(GIANT_LEECH_PART);
+const TROLL = partKeys(GIANT_TROLL_PART);
 
 export const BODIES: readonly BodyLine[] = [
   { pack: GIANT.pack, look: GIANT.look, form: GIANT.form, painter: (frames: FrameBook) => bigPainter(giantOnce(), frames) },
@@ -91,6 +98,9 @@ export const BODIES: readonly BodyLine[] = [
   { pack: WOLF.pack, look: WOLF.look, form: WOLF.form, painter: (frames: FrameBook) => bigPainter(wolfOnce(), frames) },
   { pack: TREANT.pack, look: TREANT.look, form: TREANT.form, painter: (frames: FrameBook) => bigPainter(treantOnce(), frames) },
   { pack: HOUNDMASTER.pack, look: HOUNDMASTER.look, form: HOUNDMASTER.form, painter: (frames: FrameBook) => elitePainter(houndmasterOnce(), frames) },
+  { pack: DROWNED.pack, look: DROWNED.look, form: DROWNED.form, painter: (frames: FrameBook) => bigPainter(drownedOnce(), frames) },
+  { pack: LEECH.pack, look: LEECH.look, form: LEECH.form, painter: (frames: FrameBook) => bigPainter(leechOnce(), frames) },
+  { pack: TROLL.pack, look: TROLL.look, form: TROLL.form, painter: (frames: FrameBook) => bigPainter(trollOnce(), frames) },
 ];
 
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
@@ -106,6 +116,9 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_WOLF_PART, keys: WOLF, radiusL: () => wolfOnce().radiusL },
   { part: GIANT_TREANT_PART, keys: TREANT, radiusL: () => treantOnce().radiusL },
   { part: HOUNDMASTER_PART, keys: HOUNDMASTER, radiusL: () => houndmasterOnce().radiusL },
+  { part: GIANT_DROWNED_PART, keys: DROWNED, radiusL: () => drownedOnce().radiusL },
+  { part: GIANT_LEECH_PART, keys: LEECH, radiusL: () => leechOnce().radiusL },
+  { part: GIANT_TROLL_PART, keys: TROLL, radiusL: () => trollOnce().radiusL },
 ];
 
 /**
@@ -137,14 +150,14 @@ export function installBig(): number {
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
 export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
 export { namedEliteBody } from './named';
 export type { CardPrefix } from './named';
-export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART } from './flanker';
-export { heavyGiantBody, GIANT_TREANT_PART } from './heavy';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART } from './flanker';
+export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART } from './heavy';
 export { chargerGiantBody, GIANT_RAMMER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';

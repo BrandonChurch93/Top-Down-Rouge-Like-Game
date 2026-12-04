@@ -7,5 +7,113 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the boathook in both hands, the shackle and its broken chain, no red. MEASURED: 1254x1254; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the walk, the card's gait; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2068x760 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hooktell",
+  "piece": "hook-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2168x725 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookstrike",
+  "piece": "hook-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_hookrecovery",
+  "piece": "hook-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2124x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crytell",
+  "piece": "cry-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: in the last two keys the head is thrown far back (the neck stretched, the face up and then tipped over backward), the boathook stood upright; he still faces right. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_crystrike",
+  "piece": "cry-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the release of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: the coat flares wide in the last key and the shackled hand is thrown out behind him. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cryrecovery",
+  "piece": "cry-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  }
 ]
