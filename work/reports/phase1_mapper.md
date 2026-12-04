@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 91, PUSHED, not handed in: the other seven reports of the fetch of 12:42 PM laid (Dec 4, 2026, 1:50 PM MT)
+
+- `agent/phase2-map` fd1f3534f02f2bb28c7ac5bf190eb53b4975d58f (OWED rev 91, written 1:46 PM MT, one commit over rev 90 b203f9ee9bd4bfef02a98bfb9d0387c2878214c5). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:50 PM MT). No fetch since rev 84's.
+- COUNTS (MEASURED by the script that writes the file): 814 open rows of 1,232 ids; 0 new; 0 closed; 20 rows of rev 90 changed; 3 rows under another wait than in rev 90.
+- BY WAIT (MEASURED, the same script): the lead 331, nothing 223, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- SEVEN REPORTS LAID: whole in their newest sections, C's, L1's, Q3's; in part, D's, K1's, Q2's, Q1's. With rev 90 all 16 reports of that fetch are laid from their newest sections. Every whole run named is its owner's (STATED; none run by me).
+- MOVED: O1196 (the lead to another owner: the weapons' side of a tick under ground is kept by four tests, 9d14d078; the tick does not land until the enemies' side is overturned, row O1203); O1132 (nothing to the lead: the bodies' hand-in 2cb7b12c with the Ogre-Knight, to take); O1099 (nothing to the lead: the Wisp's wait built red first in D LINE 1, code a96daf14, to take).
+- TOUCHED: O1195 (the Blightborn mend rides the larger trial in C's final 58cd7663), O1229, O1226, O1227, O1222, O1211 (C's lines on BUILD-57), O547 (L1's hand-in 7bd8fe39 and what stood beside its run, in L1's words), O1143, O1216, O1191, O1203, O1205, O619, O1225, O1139, O1199, O1190.
+- UNKNOWN: whether D's and C's unions were handed in to the lead by mail; whether the lead's ruling of 12:57 PM MT on a part that is an object has come to C (C's section is of 12:36 PM MT).
+- NOT DONE: the older sections of L1's, D's, K1's, Q3's and Q1's that the fetch brought, and the rest of the reports read in part; the lead's ledger and its mails 32 to 45 to the manager; a fetch after the hand-ins' hour; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 90, PUSHED, not handed in: L1's mail and nine reports of the fetch of 12:42 PM laid (Dec 4, 2026, 1:44 PM MT)
 
 - `agent/phase2-map` b203f9ee9bd4bfef02a98bfb9d0387c2878214c5 (OWED rev 90, written 1:40 PM MT, one commit over rev 89 777eb104ee540131b2ecb275dd1ed896b44c642c). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:44 PM MT). No fetch since rev 84's; heads named newer than that fetch are MEASURED by `git ls-remote` alone and their trees are not read.
