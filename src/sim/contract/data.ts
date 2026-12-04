@@ -5,8 +5,9 @@ import {
   rosters, settingColumns, settingFlag, settingNumber, settingNumbers, settingWord, settings, strings, weapons,
 } from '../../data/index';
 import type { Fight, LandLevel, SettingName } from '../../data/index';
+import type { Ctx } from './modules';
 import { stepHz } from './ticks';
-import type { CapRow, CapRowName, LevelId, LevelRef } from './types';
+import type { CapRow, CapRowName, LevelId, LevelRef, State } from './types';
 
 /** Seconds in a minute: a unit of time, not a number of the game. */
 const S_PER_MIN = 60;
@@ -93,6 +94,29 @@ export function parseLevelId(id: string): LevelRef {
   const m = /^LA(\d+)\.(\d+)$/.exec(id);
   if (!m) throw new Error(`"${id}" is no level id: a level is the land id, a full stop and the level's number, as in LA1.1`);
   return { land: Number(m[1]), level: Number(m[2]) };
+}
+
+/**
+ * A factor that multiplies nothing. PICK (game-plan/BALANCE.md l.254, "Lands 1 to 3 are 1 in every row"): the
+ * data holds no cell for a land the plan's table writes no column for, so the factor of such a land is the one
+ * that changes no product, held here by name and typed nowhere else.
+ */
+const NO_FACTOR = 1;
+
+/**
+ * What a wave enemy's damage is multiplied by on the level of the run (game-plan/BALANCE.md l.254 to l.261):
+ * the land's cell of `lord_wave_dmg_land_mult` on the level a lord fights on ("Damage of wave enemies in the
+ * lord level"), of `wave_dmg_land_mult` on every other ("Damage of wave enemies, levels 1 to 9"), and no
+ * factor in a land the table writes no column for. The one reading of the two rows (the lead's ruling of
+ * Dec 3, 2026, 5:05 PM MT on OWED O737): the rider's classDamage and the boss's rawOf both call it here. It
+ * is not for a boss's or a lord's own strike, which `boss_hit_land_mult` and `lord_hit_land_mult` hold. Pure:
+ * it reads `state.meta.level` and the data, and changes nothing.
+ */
+export function waveDamageMult(state: State, ctx: Ctx): number {
+  const ref = state.meta.level;
+  const lordLevel = ctx.data.level(levelId(ref)).fights.some((f) => f.row.lord === true);
+  const cell = ctx.data.columns(lordLevel ? 'lord_wave_dmg_land_mult' : 'wave_dmg_land_mult')[`Land ${ref.land}`];
+  return typeof cell === 'number' ? cell : NO_FACTOR;
 }
 
 /** Clocks written m:ss in a text, in seconds. */
