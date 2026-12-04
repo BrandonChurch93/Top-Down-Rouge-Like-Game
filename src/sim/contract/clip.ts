@@ -20,13 +20,17 @@ export function isHazardClip(word: unknown): word is HazardClip {
 /**
  * The point a clipped shape is shadowed from: a circle's or a ring's own middle, as the elites' line names
  * them ("the shape's centre (a circle's or a ring's x, y)"; the lead's pick, named to the manager: the
- * Troll's belly for l.188, the ring's own middle for l.390 and l.479). Null for every other shape.
- * PICK (game-plan/ENEMIES-elites.md l.20, "danger marks ... clip strictly at solid boundary walls"): the line
- * names no centre for a sector, a capsule or a box, so none is taken for them: the key on such a shape cuts
- * nothing (it reads as no key) and the guard clipStrays says so. Opening one more shape is one case here.
+ * Troll's belly for l.188, the ring's own middle for l.390 and l.479), and a sector's own origin (the
+ * manager's BUILD-36A of Dec 3, 2026, 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc "takes
+ * the key as the disk and the ring do", cut from "the planted staff's place", and "the point is one for the
+ * whole tell and the pulse"; the sector's x, y is that place whatever its inner radius). Null for a capsule
+ * and a box.
+ * PICK (game-plan/ENEMIES-elites.md l.20, "danger marks ... clip strictly at solid boundary walls"): no word
+ * names a centre for a capsule or a box, so none is taken for them: the key on such a shape cuts nothing (it
+ * reads as no key) and the guard clipStrays says so. Opening one more shape is one case here.
  */
 export function clipCentre(shape: AnyShape): Vec | null {
-  return shape.kind === 'circle' || shape.kind === 'ring' ? { x: shape.x, y: shape.y } : null;
+  return shape.kind === 'circle' || shape.kind === 'ring' || shape.kind === 'sector' ? { x: shape.x, y: shape.y } : null;
 }
 
 /**

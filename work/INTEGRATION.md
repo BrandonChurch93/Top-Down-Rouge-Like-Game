@@ -916,3 +916,17 @@ MEASURED on the tree of this commit:
 - `npx tsc --noEmit -p .` exit 0. The quick list (`tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`): 44 files, 563 passed, 30 skipped.
 
 NOT DONE: no whole run on this commit (the order: its sha goes to the three readers before any whole run); the rider does not read the key yet, so a hazard with the key hurts as one without it until the rider's rev; the scene does not cut the picture yet; no card writes the key.
+
+## The walls' clip on a sector: cut from the sector's own origin (`agent/integration`, on `2a4a7f3e`; Dec 3, 2026, 6:16 PM MT)
+
+The manager's BUILD-36A (6:07 PM MT, in the lead's mail of 6:12 PM MT) on game-plan/ENEMIES-elites.md l.541 to l.543 (the Chime Caller's Bell-Arc: "2.60 L outer radius centred on the planted Chime-Staff", "clipped at solid boundary walls only, never at field pillars"): the arc "takes the key as the disk and the ring do", cut from "the planted staff's place", "the point is one for the whole tell and the pulse", and the veteran's second wedge is cut from the same staff. So `clipCentre` of `src/sim/contract/clip.ts` gives a sector its own `x`, `y`, and the key on a sector no longer strays. The same one function (`clippedAt`; `clipWalls` and `clipCuts`). A capsule and a box still cut nothing, and the PICK of `clipCentre` now names those two alone.
+
+Files: `src/sim/contract/clip.ts` (one case and its words), `src/sim/contract/types.ts` (the words of `Hazard.clip`), `src/sim/contract/README.md`, `tests/sim/contract/clip.test.ts` (one test new, one turned: 16 tests).
+
+MEASURED on the tree of this commit:
+- Red first, the two tests on `clip.ts` as it was: 2 failed, 14 passed ("expected null to deeply equal" the origin; the sector strayed). With the case: 16 passed.
+- Red by hand, put back and compared with the kept copy: a box given its middle as a centre, 1 fails.
+- `npx tsc --noEmit -p .` exit 0.
+- The new test asks a sector that opens toward the wall and one that opens away from it (the point is the origin, not a place of the arc), with an inner radius over zero: behind the wall cut, short of it and on the far side not, a pillar in the wall's place nothing, no key nothing.
+
+NOT DONE: the same as the section before: nothing reads the key yet.
