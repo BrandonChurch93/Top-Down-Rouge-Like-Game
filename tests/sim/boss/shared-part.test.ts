@@ -8,18 +8,23 @@
 //
 // The tests the lead asked for by letter: (a) the damage is counted once, whichever body is struck; (b) the
 // kill is counted once and the fight ends once; (c) an overkill on the shared part takes the bar to 0 and no
-// lower; (d) no fight of the data takes the branch today.
+// lower; (d) which fights of the data take the branch: the Bombardier of Crossfire's land alone, with its one
+// Hammer Warden (bombardier-la6.ts, J2's HOOK 5 of Dec 4, 2026), and no other.
 //
-// The second body is the test's own (no role lays one yet): its place and its size are the boss's own body's,
-// no number of the game.
+// The second body of (a) to (c) is the test's own: its place and its size are the boss's own body's, no
+// number of the game.
 import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
-import { addPart, isPart } from '../../../src/sim/boss/role';
+import { HAMMER, crossfire } from '../../../src/sim/boss/bombardier-la6';
+import { addPart, isPart, partName } from '../../../src/sim/boss/role';
 import type { Enemy, EnemyHit, LevelId, SimEvent } from '../../../src/sim/contract/index';
 import { TEST_WEAPON, bossFixture, enter, own, tick } from './helpers';
 import type { BossFixture } from './helpers';
 import { fightOf } from './role-helpers';
+
+/** The time the test that rides every middle boss's fight may take: a test's own clock, no number of the game. */
+const EVERY_FIGHT_MS = 120_000;
 
 type HitSaid = Extract<SimEvent, { type: 'enemyHit' }>;
 
@@ -176,10 +181,13 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
     expect('enemyIds' in fight).toBe(false);
   });
 
-  it('(d) no fight of the data lays a part that shares the bar today: every middle boss, two loops of each fight, the rider standing', () => {
+  it('(d) the one fight of the data that lays a part sharing the bar is the Bombardier of Crossfire\'s land, with one such part, the Hammer Warden; every other middle boss lays none and names no second body: two loops of each fight, the rider standing', () => {
+    // The land and the role of the card that lays the second body (bombardier-la6.ts): read off the card, not typed.
+    const card = crossfire();
     const seen = new Set<string>();
     let fights = 0;
     let parts = 0;
+    let twins = 0;
     for (const land of levels) {
       for (const lv of land.levels) {
         lv.fights.forEach((x, fight) => {
@@ -188,6 +196,8 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
           if (seen.has(key)) return;
           seen.add(key);
           const level: LevelId = `LA${land.number}.${lv.level}`;
+          const who = `${x.who} of ${level}`;
+          const pairs = land.number === card.land && x.role === card.role;
           const f = bossFixture({ level });
           const body = enter(f, fight);
           const limit = f.ctx.ticks(f.data.number('level_length_s'));
@@ -195,20 +205,51 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
             const bag = Object.values(f.state.boss?.own ?? {}).find((b) => typeof b === 'object' && b !== null && 'phase' in b && 'loop' in b) as { loop: number } | undefined;
             return own(f).kind === 'role' ? bag?.loop ?? 0 : own(f).loop;
           };
+          // The id of the part that shares the bar, once it stands: it is one body from then on.
+          let twin = -1;
+          let stood = 0;
           for (let i = 0; i < limit && f.state.boss && f.state.boss.stage === 'fight' && !body.gone && loops() < [0, 1].length; i++) {
             tick(f);
+            const fightNow = f.state.boss;
+            const sharing: Enemy[] = [];
             for (const e of f.state.enemies) {
-              if (e.owner !== 'boss' || e.id === body.id) continue;
+              if (e.owner !== 'boss' || e.id === body.id || e.gone) continue;
               if (e.form === 'part') parts += 1;
-              expect(e.ai['shared'], `${x.who} of ${level}: a body of the boss's that shares its bar`).toBeUndefined();
+              if (e.ai['shared'] !== undefined) sharing.push(e);
             }
-            expect(f.state.boss !== null && 'enemyIds' in f.state.boss, `${x.who} of ${level}: the fight names more bodies than its one`).toBe(false);
+            if (!pairs) {
+              expect(sharing.map((e) => e.id), `${who}: a body of the boss's that shares its bar`).toEqual([]);
+              expect(fightNow !== null && 'enemyIds' in fightNow, `${who}: the fight names more bodies than its one`).toBe(false);
+              continue;
+            }
+            if (sharing.length === 0) {
+              // Not laid yet: the fight is the one body's, and none was laid before.
+              expect(twin, `${who}: the sharing part is gone before the death`).toBe(-1);
+              expect(fightNow !== null && 'enemyIds' in fightNow, `${who}: a second body named before it stands`).toBe(false);
+              continue;
+            }
+            expect(sharing, `${who}: the parts that share the bar`).toHaveLength(1);
+            const part = sharing[0]!;
+            if (twin < 0) twin = part.id;
+            expect(part.id, `${who}: the sharing part is one body`).toBe(twin);
+            expect(part.ai['shared'], who).toBe(true);
+            expect(partName(part), who).toBe(HAMMER);
+            expect(isPart(fightNow!, part), who).toBe(true);
+            // Both bodies, in id order, on every tick it stands, the tick it is laid on among them; one bar.
+            expect(fightNow!.enemyIds, `${who}: the bodies of the one bar`).toEqual([body.id, part.id].sort((p, q) => p - q));
+            expect([part.hp, part.maxHp], `${who}: the part's bar is the boss's`).toEqual([body.hp, body.maxHp]);
+            stood += 1;
+          }
+          if (pairs) {
+            expect(stood, `${who}: the ticks its sharing part stood`).toBeGreaterThan(0);
+            twins += 1;
           }
           fights += 1;
         });
       }
     }
-    console.log(`READING shared parts: ${fights} fights of middle bosses ridden two loops; ticks a part stood: ${parts}; none shares its boss's bar`);
-    expect(fights).toBeGreaterThan(0);
-  }, 120_000);
+    console.log(`READING shared parts: ${fights} fights of middle bosses ridden two loops; ticks a part stood: ${parts}; fights with a part that shares its boss's bar: ${twins}, each the ${card.role} of land ${card.land} with its ${HAMMER}`);
+    expect(twins).toBeGreaterThan(0);
+    expect(fights).toBeGreaterThan(twins);
+  }, EVERY_FIGHT_MS);
 });
