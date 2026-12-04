@@ -13,12 +13,13 @@
 // a test here sets that row's count to the bodies that stand and the room it speaks of, so the rule is read of
 // the room whatever the row's own count is.
 import { describe, expect, it } from 'vitest';
-import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
+import type { DataId, Enemy, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { idByName, NEVER, PLAYS } from './bed';
+import { half, idByName, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
+import type { EliteBed } from './bed';
 
 /** A test that rides the real loop has its own limit (the lead's three rules of Dec 4, 2026, 1:22 AM MT). */
 const LIMIT_MS = 240_000;
@@ -37,14 +38,23 @@ const leave = (bed: Bed, room: number): void => {
 
 interface Cast { bed: Bed; e: Enemy; began: boolean; told: number; born: number; beats: number }
 
-/** The card's elite with the rider where the card's "When" has him, the card due and its other cards held. */
+/** Where the card's "When" has the rider, from the body (./bed, PLAYS: as in the card's own test). */
+const whereOf = (card: Card): { x: number; y: number } => PLAYS.find((p) => p.heading === card.heading)!.rider((key) => eliteNumber(card.heading, key));
+
+/** The card's elite with the rider where the card's "When" has him. */
 const field = (card: Card): { bed: Bed; e: Enemy; at: number } => {
-  const play = PLAYS.find((p) => p.heading === card.heading)!;
-  const where = play.rider((key) => eliteNumber(card.heading, key));
+  const where = whereOf(card);
   const bed = makeBed();
   const rider = bed.state.rider.pos;
   const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x - where.x, y: rider.y - where.y });
   return { bed, e, at: all.filter((c) => c.elite === card.elite).indexOf(card) };
+};
+
+/** The rider stands where the card's "When" has him from where the body is now (a body that waits walks). */
+const stand = (card: Card, bed: Bed, e: Enemy): void => {
+  const where = whereOf(card);
+  bed.state.rider.pos = { x: e.pos.x + where.x, y: e.pos.y + where.y };
+  bed.state.rider.prev = { ...bed.state.rider.pos };
 };
 
 /**
@@ -117,12 +127,130 @@ describe('a summon at the device\'s cap, in the real module (BUILD-53, 10; ENEMI
       expect(full.told).toBe(0);
       expect(full.born).toBe(0);
       expect(full.beats).toBe(0);
-      // The same field, the row its own again: the card that was skipped is cast.
+      // The same field, the row its own again and the rider where the "When" has him: the card that was skipped is cast.
       bed.state.meta.capRow = row;
+      stand(card, bed, e);
       const open = ride(card, bed, e, at);
       expect(open.began).toBe(true);
       expect(open.told).toBeGreaterThan(0);
       expect(open.born).toBe(open.told);
     }, LIMIT_MS);
   });
+});
+
+// The hand alone, in its own bed (./bed: a host that notes what is asked of it). The two words are the frame's
+// (src/sim/enemies/frame.ts, Host.births: "It asks, and takes nothing"; Host.promise: "The same answer as
+// `births`, taken"); the bed's host lends none of its own, so a test here lends the two it speaks of.
+describe('a summon in the hand\'s own bed: what it asks of the frame\'s two words (Host.births, Host.promise)', () => {
+  const HEADING = 'Kennel Call, Houndmaster';
+  const n = (key: string): number => eliteNumber(HEADING, key);
+  const card = all.find((c) => c.heading === HEADING)!;
+
+  interface Asked { word: 'births' | 'promise'; tick: number; child: DataId; sent: Vec[]; said: Vec[] }
+  /** The bed's host lends the two words: `legal` is the frame's answer to the sites it is sent; every ask is noted. */
+  const lend = (bed: EliteBed, legal: (sites: readonly Vec[]) => Vec[], taken: (sites: readonly Vec[]) => Vec[] = legal): Asked[] => {
+    const asked: Asked[] = [];
+    const word = (name: Asked['word'], answer: (sites: readonly Vec[]) => Vec[]) => (_e: Enemy, child: DataId, sites: readonly Vec[]): Vec[] => {
+      const said = answer(sites);
+      asked.push({ word: name, tick: bed.state.clock.tick, child, sent: [...sites], said });
+      return said;
+    };
+    bed.host.births = word('births', legal);
+    bed.host.promise = word('promise', taken);
+    return asked;
+  };
+  const made = (): EliteBed => {
+    const bed = makeEliteBed(card.elite);
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    return bed;
+  };
+  /** The neutral spawn circles on the list now, by their centres. */
+  const circles = (bed: EliteBed): Vec[] => bed.hazards()
+    .filter((h) => h.own['form'] === 'mark' && h.own['harm'] === false && h.shape.kind === 'circle' && h.shape.r === card.summon!.markR)
+    .map((h) => (h.shape.kind === 'circle' ? { x: h.shape.x, y: h.shape.y } : { x: NaN, y: NaN }));
+  const places = (bodies: readonly Enemy[]): Vec[] => bodies.map((b) => ({ x: b.pos.x, y: b.pos.y }));
+  const all3 = (sites: readonly Vec[]): Vec[] => [...sites];
+
+  it('a host that lends neither word: the card plays as it did, the batch told and the batch born', () => {
+    const bed = made();
+    const at = start(bed, HEADING);
+    expect(circles(bed).length).toBe(n('batch'));
+    runOut(bed, at);
+    expect(bed.children.length).toBe(n('batch'));
+  }, LIMIT_MS);
+
+  it('the "When" and the tell ask `births` of every site clear of the rider, the tell promises the batch of the answer, the circles lie on the promise, and the promise is ended once the births are made', () => {
+    const bed = made();
+    const asked = lend(bed, all3);
+    const at = start(bed, HEADING);
+    const tell = bed.state.clock.tick;
+    const asks = asked.filter((a) => a.word === 'births');
+    expect(asks.length).toBeGreaterThan(0);
+    // Not clamped by the hand: more sites are sent than the cap of live children would leave with all but one alive.
+    for (const a of asks) expect(a.sent).toEqual(asks[0]!.sent);
+    const promised = asked.filter((a) => a.word === 'promise');
+    expect(promised.map((a) => a.tick)).toEqual([tell]);
+    expect(promised[0]!.sent).toEqual(asks[0]!.sent.slice(0, n('batch')));
+    expect(circles(bed)).toEqual(promised[0]!.said);
+    // The child is the card's, by its shown name in the elite's land.
+    expect(promised[0]!.child).toBe(idByName(card.summon!.child).id);
+    const told = circles(bed);
+    runOut(bed, at);
+    expect(places(bed.children)).toEqual(told);
+    const all = asked.filter((a) => a.word === 'promise');
+    expect(all.length).toBe(promised.length + 1);
+    expect(all[all.length - 1]!.sent).toEqual([]);
+    expect(all[all.length - 1]!.tick).toBe(tell + card.acts[0]!.tell);
+  }, LIMIT_MS);
+
+  it('a site that is not legal costs no legal site behind it: with one place left under the cap of live children, the second site is told and born (l.21, the min of the three terms)', () => {
+    const bed = made();
+    // Calls until the cap of live children is full, then one child falls: one place is left.
+    for (let calls = 0; bed.children.length < n('liveAdds'); calls++) {
+      expect(calls).toBeLessThan(n('liveAdds'));
+      runOut(bed, start(bed, HEADING));
+    }
+    bed.children[0]!.gone = true;
+    // The hand counts its live children at the end of its tick: one tick, and the place is free.
+    bed.step();
+    const before = bed.children.length;
+    // The frame's answer leaves the first of the card's sites out (a solid stands on it); what is promised
+    // after it holds no such site and is answered whole.
+    const asked = lend(bed, (sites) => sites.slice(1), all3);
+    const at = start(bed, HEADING);
+    const sent = asked.find((a) => a.word === 'births')!.sent;
+    expect(sent.length).toBeGreaterThan(1);
+    expect(circles(bed)).toEqual([sent[1]!]);
+    runOut(bed, at);
+    expect(places(bed.children.slice(before))).toEqual([sent[1]!]);
+  }, LIMIT_MS);
+
+  it('the circles are laid on the promise\'s answer and not on what was sent: a promise of one site of the batch, one circle and one birth', () => {
+    const bed = made();
+    const asked = lend(bed, all3, (sites) => sites.slice(0, 1));
+    const at = start(bed, HEADING);
+    const promised = asked.find((a) => a.word === 'promise')!;
+    expect(promised.sent.length).toBe(n('batch'));
+    expect(circles(bed)).toEqual(promised.said);
+    expect(promised.said.length).toBe(1);
+    runOut(bed, at);
+    expect(places(bed.children)).toEqual(promised.said);
+  }, LIMIT_MS);
+
+  it('`births` answers none: the card does not begin, and nothing is promised (BUILD-53, 10 a)', () => {
+    const bed = made();
+    const asked = lend(bed, () => []);
+    const bag = bed.bag();
+    const at = bed.cards.findIndex((c) => c.heading === HEADING);
+    bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
+    bed.step();
+    expect(asked.some((a) => a.word === 'births')).toBe(true);
+    expect(bag.card).toBe(-1);
+    expect(bed.hazards().length).toBe(0);
+    expect(asked.some((a) => a.word === 'promise')).toBe(false);
+    // The frame has room again: the card begins.
+    lend(bed, all3);
+    bed.step();
+    expect(bag.card).toBe(at);
+  }, LIMIT_MS);
 });
