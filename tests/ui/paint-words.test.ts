@@ -17,8 +17,8 @@ const BOX: Rect = { x: 10, y: 20, width: 64, height: 64 };
 const INK = { color: 0x112233, alpha: 1 };
 const word = (text: string): Item => ({ kind: 'text', rect: BOX, text, color: INK, sizePx: 20, weight: 700, align: 'left', valign: 'top', lines: 1, lineHeight: 1, alpha: 1 });
 const screen = (...words: string[]): { items: Item[]; controls: never[]; scrolls: never[] } => ({ items: words.map(word), controls: [], scrolls: [] });
-/** The sizes of made-up words, in pixels. */
-const [SMALL, WIDE]: [number, number][] = [[100, 20], [300, 40]];
+/** The sizes of made-up words and of another user's texture, in pixels: no two of one size of the pool, so none is given for another. */
+const [SMALL, WIDE, OTHER]: [number, number][] = [[100, 20], [300, 40], [600, 80]];
 /** A colour's channels of a pixel, a byte each. */
 const CHANNELS = 4;
 
@@ -55,9 +55,9 @@ describe('the textures of words: counted, capped between two turns, let go at a 
   /** A texture of a destroyed word, lying in the library's pool. */
   const idleWord = (size: [number, number] = SMALL): Tex => givenBack(taken(size));
   /** A texture another user of the library's pool gave back (a filter's). */
-  const idleOther = (size: [number, number] = WIDE): Tex => { const made = taken(size); pixi.TexturePool.returnTexture(made); return made; };
-  /** A word texture heavier than the cap alone. */
-  const heavy = (): [number, number] => { const side = Math.ceil(Math.sqrt(paint.IDLE_WORDS_BYTES / CHANNELS)) + 1; return [side, side]; };
+  const idleOther = (size: [number, number] = OTHER): Tex => { const made = taken(size); pixi.TexturePool.returnTexture(made); return made; };
+  /** A size heavier than the cap alone; `twice`, another such, of another size of the pool. */
+  const heavy = (twice = false): [number, number] => { const side = Math.ceil(Math.sqrt(paint.IDLE_WORDS_BYTES / CHANNELS)) + 1; return [side * (twice ? 1 + 1 : 1), side]; };
 
   it('the idle textures of words are counted, by their pixels; a texture of another user of the pool is none of them', () => {
     expect(paint.idleWords()).toEqual({ textures: 0, bytes: 0 });
@@ -81,7 +81,7 @@ describe('the textures of words: counted, capped between two turns, let go at a 
     expect([a.destroyed, b.destroyed, other.destroyed]).toEqual([true, true, false]);
     expect(paint.idleWords()).toEqual({ textures: 0, bytes: 0 });
     // The pool gives the other user's texture again, and a new one for a word.
-    expect(taken(WIDE)).toBe(other);
+    expect(taken(OTHER)).toBe(other);
     expect(taken(SMALL).destroyed).toBe(false);
   });
 
@@ -127,7 +127,7 @@ describe('the textures of words: counted, capped between two turns, let go at a 
 
     it('between two turns a new screen lets the idle word textures go once they are heavier than the cap, and no other user\'s', () => {
       const painter = new Painter(kitOf());
-      const [a, other] = [idleWord(), idleOther(heavy())];
+      const [a, other] = [idleWord(), idleOther(heavy(true))];
       painter.show(screen('a'), null, null);
       expect([a.destroyed, other.destroyed]).toEqual([false, false]);
       const b = idleWord(heavy());
@@ -146,7 +146,7 @@ describe('the textures of words: counted, capped between two turns, let go at a 
       expect(texts.length).toBe(1 + 1 + 1);
       // The library draws two words of one text and style from one texture; each is noted on its word once it is drawn.
       const [shared, own] = [taken(SMALL), taken(SMALL)];
-      const drawn = (text: InstanceType<Pixi['Text']>, texture: Tex): void => { (text._gpuData as Record<number, unknown>)[1] = { texture }; };
+      const drawn = (text: InstanceType<Pixi['Text']>, texture: Tex): void => { (text._gpuData as Record<number, unknown>)[1] = { texture, destroy: () => undefined }; };
       drawn(texts[0]!, shared);
       drawn(texts[1]!, shared);
       drawn(texts[2]!, own);

@@ -25,7 +25,7 @@
 // LIT (the record's `hl`, src/ui/lit.ts): a word in one colour whose item carries `hl` is drawn twice at one
 // place, in its own colour and in the `hl` colour, and each is shown where its letters are (`LitWord`): no
 // letter moves, each letter is drawn in one colour as any word is, and the shadow is the word's.
-import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix , TexturePool } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
@@ -53,12 +53,23 @@ export interface Kit {
   /** The addresses that did not load (each part of them stays its stand-in). */
   faults(): readonly string[];
   /**
-   * The pictures held from now: `run` at a ride's beginning lets go every picture only the menus draw (the
-   * register's rows of hold "menus"; `heldIn`), `menus` at its end loads them again. Settles when the letting go
-   * and the loading are done; a part asked meanwhile is its stand-in. One call follows another in their order,
-   * the first after the kit is ready. Absent on a kit that loads nothing of its own (a test's).
+   * The pictures held from now, by the word of the register's rows (`heldIn`): `run` at a land's load lets go
+   * every picture a ride never draws while it goes or stands still (the rows of hold "menus" and "over");
+   * `over` (the ride is over, or a screen behind its pause is opened) loads those of "over" again; `menus` at
+   * the ride's end loads all. Settles when the letting go and the loading are done: the caller waits for it
+   * before the first frame of a screen of that time, so no part of it is its stand-in (a part asked meanwhile
+   * is). One call follows another in their order, the first after the kit is ready. Absent on a kit that loads
+   * nothing of its own (a test's).
+   * `asked`, with `run`: the single pictures this ride can show (`ask`), by their addresses. They have come
+   * when the call settles (NO WAIT INSIDE A RIDE, the lead's order of Dec 4, 2026, 12:57 PM MT: nothing a ride
+   * can show is loaded at its first showing), and every other single picture held is let go. With no list the
+   * single pictures stay as they are.
    */
-  hold?(word: Hold): Promise<void>;
+  hold?(word: Hold, asked?: readonly string[]): Promise<void>;
+  /** How many times the holding has turned: a word told that was not the word before. A painter lets its idle words go by it. */
+  turn?(): number;
+  /** The textures of words held now, idle and on a stage (`wordsHeld`): for the page and the picture ledger. */
+  words?(): Words;
   /**
    * `redraw` is called when pictures are about to be let go, after `texture` has stopped giving them and before
    * they are destroyed: a painter draws its screen again then, so no sprite on the stage keeps a picture that is
@@ -71,14 +82,21 @@ export interface Kit {
    * in `faults`; it is not fetched again at every drawing of a screen that asks for it (the HUD is drawn many
    * times a second), but when the holding turns (`hold`: a ride begun or left), as a part's picture that failed
    * is. Absent on a kit that loads nothing of its own.
+   * A picture asked for is kept until the next ride is told with its list (`hold`): over a ride and in the
+   * menus it stays. One asked for in a ride that is not of the ride's list is loaded all the same (the screen
+   * is not left bare; the played check counts it), and goes at the next ride's telling.
    * PICK (pipeline/art/PACK.md, The single pictures: "picture memory if all 54 are held at once ... this is the
    * worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is
-   * measured"): a picture asked for is kept from then on, through a ride and after it, as the ledger counts it.
+   * measured"): a ride told with no list keeps every picture asked for, through the ride and after it, as the
+   * ledger counted it; the list is the app's to give.
    */
   ask?(address: string): void;
   /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
   asked?(): Promise<void>;
 }
+
+/** The word of a ride: the time its list of single pictures is told with. */
+const RIDE: Hold = 'run';
 
 /** A colour's channel at its whole (the white a tint leaves a picture as it is). */
 const WHITE_LEVEL = 0xff;
@@ -142,6 +160,83 @@ export function keptIo(keep: (address: string) => boolean, bytes: KitBytes = BRO
   };
 }
 
+/** The bytes of a pixel of a texture: a colour's four channels, a byte each. */
+const PIXEL_BYTES = 4;
+
+/** Textures counted: how many, and the bytes of their pixels. */
+export interface Words { textures: number; bytes: number }
+
+/**
+ * THE WORDS' POOL (the lead's order of Dec 4, 2026, 12:57 PM MT: "the textures the page makes itself (the
+ * lettering ...) are counted, pooled and let go like pictures"). READ in pixi.js 8.23.0: the texture of a word
+ * that is destroyed is given back to the library's one pool (`TexturePool`, AbstractTextSystem.returnTexture)
+ * and lies there for the next word of its size; the pool never lets a texture go by itself, so after every
+ * screen was shown the page held the lettering of all of them (MEASURED by the prober, the iPad: 52.9 MB in
+ * 188 textures). Here the idle textures are counted (`idleWords`, `wordsHeld`), let go all at a turn of the
+ * holding (`Kit.hold`, and a painter's first new screen after it), and between two turns once those of words
+ * weigh more than `IDLE_WORDS_BYTES` (`spillWords`). A word's texture is made by the library in the frame the
+ * word is first drawn; none is made ahead.
+ * The pool as this file reads it: `_buckets`, its idle textures by size, and `_dropTextures`, its own letting
+ * go (both private there; tests/ui/paint-words.test.ts holds them to the library's own doing).
+ */
+interface IdlePool { _buckets?: Map<number, Texture[]>; _dropTextures?(textures: Texture[], destroy: boolean): void }
+const POOL = TexturePool as unknown as IdlePool;
+/** A texture a word gave back wears the mark the library sets then (AbstractTextSystem.returnTexture); a filter's does not. */
+const isWords = (texture: Texture): boolean => texture.source.alphaMode === 'no-premultiply-alpha';
+const pixelBytes = (texture: Texture): number => texture.source.pixelWidth * texture.source.pixelHeight * PIXEL_BYTES;
+const idleLists = (): Texture[][] => (POOL._buckets instanceof Map ? [...POOL._buckets.values()] : []);
+
+/**
+ * The most bytes of idle word textures kept between two turns of the holding: the pool spares the making of a
+ * texture for a word that changes (a count of the HUD), and holds no more than this.
+ * PICK (game-plan/STORES.md l.175, "A written ledger of picture memory, with a danger line at about 300 MB",
+ * gives the line and no share of it to the lettering): eight of the ledger's megabytes, the painter's own
+ * number and none of the game's.
+ */
+export const IDLE_WORDS_BYTES = 8_000_000;
+
+/** The textures of destroyed words that lie idle in the library's pool. */
+export function idleWords(): Words {
+  const idle = idleLists().flat().filter(isWords);
+  return { textures: idle.length, bytes: idle.reduce((sum, texture) => sum + pixelBytes(texture), 0) };
+}
+
+/** Lets every idle word texture go where they weigh more than `most` bytes together; gives what was let go. Another user's idle texture (a filter's) stays. */
+export function spillWords(most: number): Words {
+  const idle = idleWords();
+  if (idle.bytes <= most || POOL._dropTextures === undefined) return { textures: 0, bytes: 0 };
+  for (const list of idleLists()) {
+    const gone = list.filter(isWords);
+    if (gone.length === 0) continue;
+    const stay = list.filter((texture) => !isWords(texture));
+    list.length = 0;
+    list.push(...stay);
+    POOL._dropTextures(gone, true);
+  }
+  return idle;
+}
+
+/** Lets every idle texture of the library's pool go, a word's and a filter's: at a turn of the holding, when what is drawn changes whole. */
+function spillAll(): void {
+  TexturePool.clear();
+}
+
+/** The painters that stand, for the count of the words on their stages. */
+const PAINTERS = new Set<{ root: Container }>();
+
+/** The textures of words held now: those idle in the pool and those of the words on a painter's stage, each texture once. */
+export function wordsHeld(): Words {
+  const shown = new Set<Texture>();
+  const walk = (holder: Container): void => {
+    // The library notes a word's texture on the word once it has drawn it, a renderer a note.
+    if (holder instanceof Text) for (const drawn of Object.values(holder._gpuData as Record<number, { texture?: Texture } | undefined>)) if (drawn?.texture) shown.add(drawn.texture);
+    for (const child of holder.children) walk(child);
+  };
+  for (const painter of PAINTERS) walk(painter.root);
+  const idle = idleWords();
+  return { textures: idle.textures + shown.size, bytes: idle.bytes + [...shown].reduce((sum, texture) => sum + pixelBytes(texture), 0) };
+}
+
 /** A quarter of a full turn, in the canvas's angles. */
 const QUARTER_TURN = Math.PI / 2;
 
@@ -159,12 +254,24 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const waits: Promise<void>[] = [];
   const faults: string[] = [];
   const watchers = new Set<() => void>();
-  const load = (from: KitIo, address: string): Promise<void> => from.load(address).then((texture) => {
-    textures.set(address, texture);
-    stamp += 1;
-    const failed = faults.indexOf(address);
-    if (failed >= 0) faults.splice(failed, 1);
-  }, () => { if (!faults.includes(address)) faults.push(address); });
+  const own = new Set(addressesOf(register));
+  // The pictures on their way, each once: a picture asked again while it comes is that same coming.
+  const coming = new Map<string, Promise<void>>();
+  const load = (from: KitIo, address: string): Promise<void> => {
+    const going = coming.get(address);
+    if (going !== undefined) return going;
+    const comes = from.load(address).then((texture) => {
+      coming.delete(address);
+      // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
+      if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
+      textures.set(address, texture);
+      stamp += 1;
+      const failed = faults.indexOf(address);
+      if (failed >= 0) faults.splice(failed, 1);
+    }, () => { coming.delete(address); if (!faults.includes(address)) faults.push(address); });
+    coming.set(address, comes);
+    return comes;
+  };
   if (io !== null) for (const address of addressesOf(register)) waits.push(load(io, address));
   if (typeof document !== 'undefined') {
     const display = register.fonts.display;
@@ -180,11 +287,22 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   }
   const ready: Promise<void> = Promise.all(waits).then(() => undefined);
   let last = ready;
-  const hold = (word: Hold): Promise<void> => {
+  let at: Hold | null = null;
+  let turns = 0;
+  const hold = (word: Hold, asked?: readonly string[]): Promise<void> => {
     // A call that failed (a loader that threw) does not stop the calls after it.
     last = last.catch(() => undefined).then(async () => {
-      if (io === null) return;
+      const turned = word !== at;
+      at = word;
+      if (turned) turns += 1;
+      if (io === null) { if (turned) spillAll(); return; }
       const held = new Set(heldIn(register, word));
+      // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
+      if (word === RIDE && asked !== undefined) {
+        const list = new Set(asked);
+        for (const address of [...wanted.keys()]) if (!list.has(address)) wanted.delete(address);
+        for (const address of list) if (!wanted.has(address)) wanted.set(address, load(io, address));
+      }
       const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
       if (gone.length > 0) {
         for (const address of gone) textures.delete(address);
@@ -192,6 +310,8 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         for (const redraw of [...watchers]) redraw();
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       }
+      // The words of the time before go with its pictures, before the pictures of this time are made.
+      if (turned) spillAll();
       await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
     });
     return last;
@@ -204,12 +324,12 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     wanted.set(address, load(io, address));
   };
   const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch, ask, asked };
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, turn: () => turns, words: wordsHeld, watch, ask, asked };
 }
 
 /**
  * A browser's loader for a register: the bytes of the pictures a ride lets go (the register's rows of hold
- * "menus": every address `heldIn` does not hold in a ride) are kept, so the menus come back with no network.
+ * "menus" and "over", and every single picture asked for: every address `heldIn` does not hold in a ride) are kept, so the menus come back with no network.
  * A register that lets nothing go keeps nothing and is loaded by the canvas's own loader, as before.
  */
 function browserIo(register: KitRegister): KitIo {
@@ -625,8 +745,26 @@ export class ScreenPainter {
   private shown: [Composed | null, Rect | null, { color: number; width: number } | null, readonly Item[]] | null = null;
   private readonly unwatch: (() => void) | undefined;
 
+  /** The turn of the kit's holding this painter last let its idle words go at, and the screen it last laid (without the kit's count). */
+  private turn: number;
+  private laid = '';
+
   constructor(private readonly kit: Kit = committedKit()) {
     this.unwatch = kit.watch?.(() => { if (this.shown !== null) this.show(...this.shown); });
+    this.turn = kit.turn?.() ?? 0;
+    PAINTERS.add(this);
+  }
+
+  /**
+   * The idle textures after a screen was laid: the first new screen after a turn of the holding lets every one
+   * go (the words of the screen that stood at the turn lie idle only now); any other lets the words' go once
+   * they weigh more than the cap.
+   */
+  private spill(laid: string): void {
+    const turn = this.kit.turn?.() ?? this.turn;
+    const fresh = laid !== this.laid;
+    this.laid = laid;
+    if (turn !== this.turn && fresh) { this.turn = turn; spillAll(); } else spillWords(IDLE_WORDS_BYTES);
   }
 
   /**
@@ -638,7 +776,8 @@ export class ScreenPainter {
    */
   show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
     this.shown = [composed, focus, ring, over];
-    const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length, this.kit.stamp()]);
+    const laid = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
+    const key = composed === null ? '' : JSON.stringify([laid, this.kit.stamp()]);
     if (key === this.key) return;
     this.key = key;
     const put = (child: Container): void => {
@@ -661,7 +800,7 @@ export class ScreenPainter {
     for (const child of this.root.removeChildren()) free(child);
     this.used.clear();
     this.glowsUsed.clear();
-    if (composed === null) { this.drain(); return; }
+    if (composed === null) { this.drain(); this.spill(laid); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
       const f = new Graphics();
@@ -670,6 +809,7 @@ export class ScreenPainter {
       this.lay(over);
     }
     this.drain();
+    this.spill(laid);
   }
 
   /**
@@ -1141,6 +1281,7 @@ export class ScreenPainter {
 
   destroy(): void {
     this.unwatch?.();
+    PAINTERS.delete(this);
     this.shown = null;
     this.used.clear();
     this.glowsUsed.clear();
