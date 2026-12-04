@@ -1,0 +1,356 @@
+{
+ "rank": 1,
+ "differBy": 6,
+ "proofReachL": 1.6,
+ "windows": {
+  "wide": {
+   "name": "wide screen",
+   "width": 1920,
+   "height": 1080,
+   "pxPerL": 80,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "states": {
+    "halt": {
+     "step": 90,
+     "pixelsThatDiffer": 95,
+     "boxPx": [
+      11,
+      15
+     ],
+     "box": [
+      988,
+      522,
+      999,
+      537
+     ],
+     "middleFromRiderL": [
+      0.41,
+      -0.683
+     ],
+     "furthestFromRiderL": 0.877
+    },
+    "gallop": {
+     "step": 7021,
+     "pixelsThatDiffer": 104,
+     "boxPx": [
+      11,
+      14
+     ],
+     "box": [
+      989,
+      553,
+      1000,
+      567
+     ],
+     "middleFromRiderL": [
+      0.46,
+      -0.514
+     ],
+     "furthestFromRiderL": 0.776
+    },
+    "hit": {
+     "step": 6981,
+     "pixelsThatDiffer": 128,
+     "boxPx": [
+      19,
+      22
+     ],
+     "box": [
+      1006,
+      560,
+      1025,
+      582
+     ],
+     "middleFromRiderL": [
+      0.62,
+      -0.338
+     ],
+     "furthestFromRiderL": 0.823
+    },
+    "down": {
+     "step": 7519,
+     "pixelsThatDiffer": 32,
+     "boxPx": [
+      9,
+      13
+     ],
+     "box": [
+      963,
+      500,
+      972,
+      513
+     ],
+     "middleFromRiderL": [
+      0.101,
+      -0.986
+     ],
+     "furthestFromRiderL": 1.043
+    }
+   }
+  },
+  "phoneUpright": {
+   "name": "upright phone",
+   "width": 1179,
+   "height": 2556,
+   "pxPerL": 96.44169222903548,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "states": {
+    "halt": {
+     "step": 90,
+     "pixelsThatDiffer": 138,
+     "boxPx": [
+      14,
+      18
+     ],
+     "box": [
+      623,
+      1128,
+      637,
+      1146
+     ],
+     "middleFromRiderL": [
+      0.409,
+      -0.677
+     ],
+     "furthestFromRiderL": 0.875
+    },
+    "gallop": {
+     "step": 601,
+     "pixelsThatDiffer": 206,
+     "boxPx": [
+      21,
+      23
+     ],
+     "box": [
+      609,
+      1155,
+      630,
+      1178
+     ],
+     "middleFromRiderL": [
+      0.537,
+      -0.386
+     ],
+     "furthestFromRiderL": 0.776
+    },
+    "hit": {
+     "step": 561,
+     "pixelsThatDiffer": 182,
+     "boxPx": [
+      21,
+      28
+     ],
+     "box": [
+      535,
+      1123,
+      556,
+      1151
+     ],
+     "middleFromRiderL": [
+      -0.599,
+      -0.639
+     ],
+     "furthestFromRiderL": 1.021
+    },
+    "down": {
+     "step": 6868,
+     "pixelsThatDiffer": 56,
+     "boxPx": [
+      12,
+      16
+     ],
+     "box": [
+      578,
+      1090,
+      590,
+      1106
+     ],
+     "middleFromRiderL": [
+      -0.048,
+      -1.102
+     ],
+     "furthestFromRiderL": 1.158
+    }
+   }
+  },
+  "ipad": {
+   "name": "iPad",
+   "width": 2048,
+   "height": 1536,
+   "pxPerL": 98.53444594169613,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "states": {
+    "halt": {
+     "step": 90,
+     "pixelsThatDiffer": 136,
+     "boxPx": [
+      14,
+      17
+     ],
+     "box": [
+      1058,
+      755,
+      1072,
+      772
+     ],
+     "middleFromRiderL": [
+      0.41,
+      -0.681
+     ],
+     "furthestFromRiderL": 0.883
+    },
+    "gallop": {
+     "step": 306,
+     "pixelsThatDiffer": 157,
+     "boxPx": [
+      14,
+      18
+     ],
+     "box": [
+      1049,
+      744,
+      1063,
+      762
+     ],
+     "middleFromRiderL": [
+      0.433,
+      -0.584
+     ],
+     "furthestFromRiderL": 0.811
+    },
+    "hit": {
+     "step": 266,
+     "pixelsThatDiffer": 143,
+     "boxPx": [
+      19,
+      26
+     ],
+     "box": [
+      1062,
+      775,
+      1081,
+      801
+     ],
+     "middleFromRiderL": [
+      0.506,
+      -0.647
+     ],
+     "furthestFromRiderL": 0.944
+    },
+    "down": {
+     "step": 5441,
+     "pixelsThatDiffer": 59,
+     "boxPx": [
+      11,
+      17
+     ],
+     "box": [
+      1058,
+      717,
+      1069,
+      734
+     ],
+     "middleFromRiderL": [
+      0.412,
+      -1.082
+     ],
+     "furthestFromRiderL": 1.201
+    }
+   }
+  },
+  "phoneSideways": {
+   "name": "sideways phone",
+   "width": 2556,
+   "height": 1179,
+   "pxPerL": 96.44169222903547,
+   "replay": "replays/la1-1-none-seed-0.json",
+   "treeData": "716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5",
+   "states": {
+    "halt": {
+     "step": 90,
+     "pixelsThatDiffer": 142,
+     "boxPx": [
+      14,
+      18
+     ],
+     "box": [
+      1311,
+      563,
+      1325,
+      581
+     ],
+     "middleFromRiderL": [
+      0.409,
+      -0.68
+     ],
+     "furthestFromRiderL": 0.881
+    },
+    "gallop": {
+     "step": 562,
+     "pixelsThatDiffer": 182,
+     "boxPx": [
+      22,
+      27
+     ],
+     "box": [
+      1247,
+      547,
+      1269,
+      574
+     ],
+     "middleFromRiderL": [
+      -0.352,
+      -0.765
+     ],
+     "furthestFromRiderL": 0.998
+    },
+    "hit": {
+     "step": 522,
+     "pixelsThatDiffer": 183,
+     "boxPx": [
+      23,
+      27
+     ],
+     "box": [
+      1277,
+      590,
+      1300,
+      617
+     ],
+     "middleFromRiderL": [
+      0.311,
+      -0.526
+     ],
+     "furthestFromRiderL": 0.771
+    },
+    "down": {
+     "step": 8305,
+     "pixelsThatDiffer": 53,
+     "boxPx": [
+      11,
+      16
+     ],
+     "box": [
+      1250,
+      510,
+      1261,
+      526
+     ],
+     "middleFromRiderL": [
+      -0.25,
+      -1.26
+     ],
+     "furthestFromRiderL": 1.333
+    }
+   }
+  }
+ },
+ "sheet": {
+  "file": "proof/Dusk Knight - The Destrier, frost rank 1 in the game, cut frames, the rank said by the proof page - 1874x1663.jpg",
+  "bytes": 1087348,
+  "jpegQuality": 92
+ }
+}
