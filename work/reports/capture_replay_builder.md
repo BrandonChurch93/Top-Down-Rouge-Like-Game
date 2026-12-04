@@ -1,6 +1,6 @@
 # capture_replay_builder (agent I): reports, newest on top
 
-## BOTS/OUT (second child of trial/tw), THE WHOLE RUN OF 465a0288, BUILD-53 7 f, written Dec 4, 2026, 9:19 AM MT (sandbox clock, TZ=America/Boise date)
+## BOTS/OUT (second child of trial/tw), THE WHOLE RUN OF 465a0288, BUILD-53 7 f, written Dec 4, 2026, 9:18 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mails of 6:31 and 8:04 AM MT (bots/out/ as a SECOND child of bc913752 when both tables stand and the tests that read them are green, alone), 8:47 and 8:53 AM (BUILD-53 7 f), 8:55 AM (the T39 rev is held until the gates' main).
 
