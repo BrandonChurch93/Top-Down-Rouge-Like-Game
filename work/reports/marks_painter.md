@@ -3,6 +3,69 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## MARKS 20 for t39 (Dec 4, 2026, 1:25 to 1:58 AM MT): the tests' named limits, the sheets' proof that stills differ, the flip of Hazard.shape
+
+NOT HANDED IN YET: by the lead's wait rule (1:53 AM MT) the candidate makes its whole run on a scratch union
+with origin/trial/t38 once the trial pushes it, and is handed in at t38's landing mail over the landed main.
+The code's sha: f0d71fab5b2bf916ffa3202178d44ed8203ffb74 (this report's commit lies on top of it, words alone).
+
+WHAT IT HOLDS, a line a thing:
+- A TEST'S TIME LIMIT IS A NAMED NUMBER OF ITS OWN (the lead's rule 1 of 1:22 AM MT). `tests/world/marks/limits.ts`:
+  `READ_LIMIT_MS` = the least the lead names for a test that reads a pack, a carried file or decodes pictures
+  (60,000) and `RIDE_LIMIT_MS` = the least for one that rides the real loop (240,000). Each of the eleven
+  test files of the folder sets its own by name (`vi.setConfig({ testTimeout: <NAME> })`); role-lanes, which
+  rides the roles' loop (rideTo of tests/sim/boss/role-helpers), the ride's. `limits.test.ts` holds every
+  file of the folder to it, and to no bare number as a single test's limit. Red first: 53539d88 (9 of 12 red).
+  STATED, why all files and not only those that read files: marks.test.ts counts paint place by place and
+  took 39.2 s for 184 tests under the loaded whole run; a limit that falls there is the test's fault.
+- THE SHEETS PROVE THEIR STILLS DIFFER (the lead's rule of Dec 3, 11:33 PM MT). `src/world/marks/dev/differ.py`:
+  `refuse_equal` ends pairs.py, sheet.py (windows, beside, accent, field) and rows.py BEFORE a sheet is
+  written where two of the pictures it sets side by side are one and the same, pixel for pixel, and prints
+  for each two how they differ. By hand: `differ.py stills` (every two differ, in the whole or in a box),
+  `shape` (a mark's own rectangle and its corners' gaps: where a sheet claims a size or a shape) and `colour`
+  (count and span: where it claims a place). pairs.py and sheet.py run main() only as a tool.
+  `tests/world/marks/differ.test.ts` (8 tests; they run where python3 answers with Pillow and numpy, as
+  tests/world/kit/ui_kit.proof.test.ts does): red first 0778b629 (the test alone), 8 of 8 red.
+- THE FLIP OF Hazard.shape TO HazardShape (the contract's mail of 1:55 AM MT, by the lead's order of 1:41 AM):
+  my 4 lines, all in tests/world/marks/role-lanes.test.ts. endsOf and rimOf read a holed shape whole (wholeOf);
+  cardLine hands on to endsOf; `hurts` tests the hole (touchesHoled, a place has no radius). Two tests with a
+  holed lane of the test's own, since no role lays one yet. No painter of src/world/marks reads Hazard.shape.
+
+MEASURED:
+- THE CONTRACT'S PROBE (the flip in src/sim/contract/types.ts, interface Hazard, and modules.ts, interface
+  LaidShape; never committed, restored by `git checkout src/sim/contract`): BEFORE the mend 4 lines of
+  tests/world (all role-lanes.test.ts: l.194, l.204, l.239, l.250; 604 error lines in the whole tree);
+  AFTER it 0 lines of tests/world, 0 of src/world/marks (600 in others' folders). `tsc --noEmit` unflipped: exit 0.
+- THE TOOLS AGAINST LAST NIGHT'S HAND MEASURES (the same stills, out/work/marks-19): `differ.py stills` of
+  the before and now stills: 2,011,714 of 2,073,600 px differ; `shape`: before 713.2 x 168.2 px with corner
+  gaps 1.5, 2.4, 3.0, 7.5 px, now 604.9 x 171.0 px with 10.7, 11.5, 12.7, 16.1 px; `colour 240812 --within 6`
+  in the cut: 11 px at step 38284, 5,653 at 38285, 2,557 at 38341. Each equal to the number mailed at 11:55 PM.
+- THE SHEETS UNCHANGED, byte for byte (cmp): pairs.py's pair of the three moments against the stored
+  pair-0.png; sheet.py windows against windows.png, accent against accent.png; beside and field against the
+  tool of 8e40fde2 on the same stills. REFUSED, exit 1 and no file written: pairs.py with one still in two
+  rows; sheet.py field and accent with a still beside itself; differ.py stills with a still and itself.
+- A WHOLE RUN on 9b7043fc (the limits and the sheets' proof; main 43ae4af6 in it; before the flip's mend),
+  1:31 to 1:55 AM MT, niced (nice -n 15), ALONE: nothing of mine beside it but the wait and one read of its
+  log at 1:52 AM. `npm test` exit 0: 809 files of 809; 12,126 passed, 0 failed, 1 expected fail, 51 skipped,
+  9 todo; 1,415.53 s. `npm run build` exit 0 (dist 3,485 files, 99,157,478 bytes). Under it my slowest file:
+  marks.test.ts 39,233 ms for 184 tests. This run is NOT the candidate's: the flip's mend came after it.
+- THE QUICK LIST on 9b7043fc (1:30 AM MT): plan-values exit 0; tsc exit 0; tests/world/marks 11 files of 11,
+  384 passed. On f0d71fab, role-lanes and limits alone: 2 files, 20 passed; the whole quick list and the
+  candidate's whole run come on the scratch union, and are written over this line.
+
+TAKES: 0 made, 0 kept (a code part). PICKS: 25 in all, none new: the two limits are the lead's own numbers.
+
+NOT DONE: no whole run of proof.mjs with the new refusals (9 minutes; its tools were measured one by one on
+the stored stills, and the run ends where a tool refuses); the floor check's LA1 pair (not until the lead
+says); the walls' `cut` (no order); the Clamp box has no maker.
+
+THE MAPPER'S ROWS (its mail of 1:32 AM MT): O913 is done (8e40fde2 in t38). O866 stands: no order.
+O802 (the marks' fill of a lane read from the row's `size2` and `angle`): nothing of it is left with me.
+MEASURED on main 43ae4af6 (MARKS 19 0b9ef20b is on it): src/world/marks/paint.ts l.97 to l.105 reads the
+row's `size2` (half the rectangle's length) and `angle` (its way) where `size2 > 0`, and
+tests/world/marks/box-row.test.ts (36 tests, green in the quick list of 1:30 AM MT) holds the fill of the
+scene's own row of a box to the box, both ways a rule hands it. The scene's side of the row is the scene's.
+
 ## MARKS PROOFS 19 HANDED IN for t38 (Dec 4, 2026, 1:20 to 1:25 AM MT): the landed main 43ae4af6 merged
 
 The lead's mail of 1:22 AM MT (T37 landed as it stood, main 43ae4af65b8599bed82c3db995d1442215cdc460; MARKS 19
@@ -20,6 +83,10 @@ your folder on the merge, push, and mail me the FULL sha with both counts"; t38'
   machine's load was 5 to 6 on 2 cores (others' work); no test of it fell. Said so in the mail.
   THE QUICK LIST, on the handed sha (the landed merge): `node tools/plan-values.mjs --check`, `tsc --noEmit`
   and `vitest run tests/world/marks`; the counts are in the mail and under this line once measured.
+  MEASURED 1:22 to 1:23 AM MT on 8e40fde2 (written here with MARKS 20's commit, the line above owed it):
+  `node tools/plan-values.mjs --check` exit 0; `tsc --noEmit` exit 0; `vitest run tests/world/marks` 9 files
+  of 9, 363 passed, 0 failed. The lead's mail of 1:29 AM MT: 8e40fde2 is in t38's list in 4b2b67e3's place,
+  and the whole run of 11:30 PM stands. t38 started 1:53 AM MT on main f7132890 with MARKS19 8e40fde2 as its 21st rev.
 - gc is off in this clone (`git config gc.auto 0`; rule 3). 8.0 G free.
 - A correction: the section under this one said "to 11:56 PM MT"; the clock read 11:55. Mended here.
 
