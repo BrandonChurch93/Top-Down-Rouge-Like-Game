@@ -1124,3 +1124,23 @@ MEASURED:
 PICK, new in the round: `tests/sim/integration/stored-rides.test.ts`: where no stored ride is of the tree's data set the one play is skipped by name (on the head the nine are of the main before it, so it is among the 58 skipped); it runs again when the capture's builder has made them anew.
 
 NOT DONE: the nine stored rides on the head (they are of another data set there, and the loop refuses them); H13's sentence over `enemyHit` and the two comments of BUILD-55 point 5 (BUILD-53 to 56 are not on the head); R110 and R111, the rev after this one.
+
+## For the round after the larger trial, one rev more: F3's wait and a lord's gate (`agent/contract-wait`, over the round's hand-in `1a85d219`; Dec 4, 2026, 1:19 PM MT)
+
+Two words of the lead's BUILD-57 (the letter is not on the head yet: STATED from the lead's mails of 12:17, 12:24 and 12:30 PM MT), each written red first (tsc: 17 lines of the two tests before the words). Both are in `src/sim/contract/README.md` under their own headings.
+
+| Row | The word | Where | Who writes, who reads | Held by |
+|---|---|---|---|---|
+| R110 | `state.boss.regenHeld?: true`, `isRegenHeld(state)` | `types.ts` (BossFight), `state.ts` | the lords write it in the Winter Sovereign's F3 wait; the rider reads it in `rider.regen` | `tests/sim/contract/boss-regen-held.test.ts` (3) |
+| R111 | `WeaponsModule.endDots?(state, ctx, enemyId)` | `modules.ts` | the weapons fill it; the lords' frame calls it in its gate | `tests/sim/contract/weapons-end-dots.test.ts` (3) |
+
+MEASURED on `20c8e6c2` (the code of this hand-in):
+- `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 47 files, 441 passed, 0 failed.
+- The whole run, ALONE, niced, 12:46:37 to 1:19:16 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 993 files: 992 passed, 1 failed; 14,811 tests: 14,729 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (1,951.48 s). The one red file is `tests/bots/bar-view.test.ts`, 5 of 17: the riders', red on the head itself, mended in `eeb09f67`. Beside the run: one clock read.
+- `npm run build`, 1:19:22 to 1:19:35 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative 0; outside addresses 0.
+
+No PICK in this rev: where the key sits and its name are the lead's order to the contract; the call's shape is its asker's row.
+
+NOT MEASURED: the nine stored rides on this tree (they are of another data set on the head). Neither word is written or called by any module yet: no ride can move by this rev alone.
+
+NOT DONE, the rev after: R113 (`enemyHit`'s `from`), the doc lines of `src/contracts/world.ts` for R106 and R105, `flies` on Enemy (the scene's row for BUILD-57 9 (e)); H13's sentence and BUILD-55 point 5's two comments.
