@@ -1,5 +1,48 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: card 3 of the six, Fixed Angles (LA8 Marksman, the Arbiter of Rays) (2026-12-03 9:47 PM MT)
+
+Branch `agent/signs-b-mb`, 29aa2276e39c75e9b946298bffb2169bf4b5972d (holds 0b74a2ba and ed1acd0d; the cards
+alone). Card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.83 to l.88; the land table's rows l.78 to l.81.
+
+Files: `src/sim/boss/marksman-la8.ts` (the maker `fixedAngles()`, no frame taken; key `marksman.la8`;
+`fixedAnglesOwn(fight)` = shot, tries, bearing, sidesteps, jams, skipped, cancelled; `haloOf(fight)` =
+turns, grinds or jammed) and `tests/sim/boss/marksman-la8.test.ts` (23 tests and 1 todo; the tests call the
+maker themselves, as the lead's rule of 8:39 PM MT asks). Red first: the test file was written and run red
+(no module) before the source.
+
+The role's seams used (marksman.ts, MarksmanSeams; none edited): `begin`, `before`, `lines`, `locked`.
+No hazard and no ground mark is laid by this card (my M9 line gains nothing from it), and nobody is moved
+by its own hand: the role walks the body to the place `before` gives.
+
+MEASURED on 29aa2276: tsc exit 0. The file alone: 23 passed, 1 todo. With marksman-la6, bombardier-la7,
+engine-math and no-clock: 5 files, 75 passed, 1 todo. 30 mutation controls of the source, each red.
+Focused (`tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts tests/sound`, 168.88 s): 154
+files: 152 passed, 2 failed; 2,722 passed, 9 failed, 10 skipped, 9 todo. The 9 reds are the hook's and no
+other: tests/sim/boss/roles-table.test.ts (5: the folder's roles, the list of the not built, and one line
+for each of the three files) and tests/sim/boss/roles-wired.test.ts (4: the watch list, and one line a
+file). NOT MEASURED: a whole `npm test` over 29aa2276 (the hook rev's).
+
+WAITS, each named in the file's head:
+- `arbiter.bearing_step_deg` (DV31, the data's agent; agreed by mail). Read `namedOrNull`: while the data
+  names none the WHOLE CARD IS OFF and the plain kit is played. The tests overlay the name with the data's
+  own value once it names one, else a whole turn over the count of the Compass's bearings.
+- The role's door B8 (`before` answering `waitS`, a stand that is not open; the roles' agent's list). The
+  sidestep's answer carries `waitS` = what is left of `arbiter.realign_s` after the walk. STATED: until the
+  role reads it the walk alone is played, so a sidestep whose place is near ends before 0.9 s. The role's
+  side is the one `it.todo` of the file.
+
+PICKs (each beside its code):
+- The sidestep's place (l.85 gives the speed and the time, not the place): the foot of the body on the
+  nearest bearing's line through the knight, cut to `arbiter.realign_s` of Walk and to the ring.
+- A later Bearing Shot of a burst with no bearing in tolerance (l.85 says "when one of those tells would
+  start"; the role asks `before` once an attack, the roles' agent's Q-B4): answered `lines: []`, which
+  cancels that line and those after. No sidestep inside a burst.
+- A Fan of an even count (the data's is five; the code holds for any): the centre is the lower middle.
+
+SOUND (named to the sound agent by mail): B369 on the tick a sidestep begins; B370 on the tick the halo
+jams. Both through the boss agent's `sayMoment`, so neither is said where the data pairs no body with it.
+
 ## SIGNS B: the first two of the six cards (Slag-Fused Groove, Trample the Buds), and the whole run on the rows (2026-12-03 9:21 PM MT)
 
 ### The whole run on the rows and the cloud pair (before t36 lands)
