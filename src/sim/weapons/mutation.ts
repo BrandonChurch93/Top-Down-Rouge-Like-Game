@@ -10,7 +10,7 @@
 // The walls cut the lines' areas (BLD l.142; `cut` below). The rear hoof point is the rider's (contract 3,
 // W5: Rider.rearHoof), and the rider's place while he has not written it.
 import { fusions, weapons as weaponRows } from '../../data/index';
-import { firstHit, shapeBox, solidsOf, stepSeconds } from '../contract/index';
+import { clipWalls, firstHit, shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
@@ -100,16 +100,14 @@ interface M {
  * The solids an area of a line is cut by (game-plan/BALANCE-build.md l.142, "area effects clip against
  * impassable terrain, travel does not go through walls"; l.172, "Retain ... any view/terrain clipping").
  * The reading is the contract's ONE reading of a clip (the lead's order of Dec 3, 2026, 8:30 PM MT;
- * src/sim/contract/clip.ts of trial/t36, clipWalls): the solids of class 'wall' that stand, never a pillar, a
- * prop, a gate or a barrier.
+ * src/sim/contract/clip.ts, clipWalls): the solids of class 'wall' that stand, never a pillar, a prop, a
+ * gate or a barrier.
  * PICK (BLD l.142 says "impassable terrain" and names no class of solid): the walls alone, as the enemies'
  * danger marks are cut (game-plan/ENEMIES-elites.md l.20, "never at field pillars"). To undo: another list
  * here.
- * STAND-IN: this function and `cut` are clipWalls and cutFrom of clip.ts to the bit (the contract agent's
- * mail of Dec 3, 2026, 8:33 PM MT); they are swapped for those two calls when clip.ts is on this tree.
  */
 function wallsOf(m: M): readonly Solid[] {
-  return (m.walls ??= solidsOf(m.state).filter((s) => s.class === 'wall'));
+  return (m.walls ??= clipWalls(m.state));
 }
 
 /**
@@ -119,6 +117,10 @@ function wallsOf(m: M): readonly Solid[] {
  * area's own: a circle's middle and a sector's origin, as the contract's clipCentre names them; where the
  * shape is a box or a capsule the point is a PICK at its line. The shape said to the scene stays whole: the
  * contract has no cut form of a weapon's shape.
+ * STAND-IN, named: the line below is the contract's door `cutFrom(walls, x0, y0, x, y)` of
+ * src/sim/contract/clip.ts place for place (the contract agent's mails of Dec 3, 2026, 8:33 and 8:56 PM MT;
+ * its commit 2990d68b on agent/integration, not on main yet). That door takes this line's place in the first
+ * rev after it is on main.
  */
 function cut(m: M, x: number, y: number, e: Enemy): boolean {
   const walls = wallsOf(m);
