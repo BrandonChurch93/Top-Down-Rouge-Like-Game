@@ -20,6 +20,12 @@ import { laid } from './g2-kit';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, wordFaults } from './screens3_helpers';
 
 const SCREEN = screens[0];
+/**
+ * The time limit of each test here that reads the carried or the laid files, in ms: its own, by name (the lead's
+ * rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes
+ * pictures; none stands on vitest's own"). A number of the tests' patience, none of the game's.
+ */
+const CARRIED_FILES_LIMIT_MS = 60_000;
 const LESSONS = [RIDE, RIDE_POINT, FIRST_CARD, CARD_TOOLS, FIRST_CHEST, CHEST_COLLECT, FIRST_BOSS, FIRST_BOSS_ALT];
 const facts = (over: Partial<LessonFacts> = {}): LessonFacts => ({ seen: newAccountLessons(), device: 'touch', paletteDefault: true, firstHandHoldsTools: true, ...over });
 /** A run just begun, the rider not yet steered. */
@@ -104,7 +110,7 @@ describe('the ride\'s lesson', () => {
       if (worn.size !== [device].length) faults.push(`${device}: ${[...worn].map(([icon, where]) => `${icon} in ${where.join(' ')}`).join(' | ')}`);
     }
     expect(faults).toEqual([]);
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('goes as soon as the rider steers', () => {
     const state = fresh();
     expect(hasSteered(state)).toBe(false);
@@ -230,7 +236,7 @@ describe('the binder of the lessons', () => {
       expect(held.length).toBeGreaterThan(0);
       for (const key of held) expect(LESSONS).toContain(key);
     }
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('on the state of its moment shows the lessons due, each on a plate of the file, and no other', () => {
     for (const { moment, file } of files) {
       const make = stateOf[moment];
@@ -246,10 +252,10 @@ describe('the binder of the lessons', () => {
       expect(wordFaults(elements)).toEqual([]);
       expect(JSON.stringify(file)).toBe(before);
     }
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('the moments the rule names and the binder was given: every carried moment has a state', () => {
     for (const moment of momentsOf(SCREEN)) expect(stateOf[moment], moment).toBeDefined();
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('hides every lesson once its moment is past or it was seen', () => {
     for (const { file } of files) {
       const state = fresh();
@@ -261,7 +267,7 @@ describe('the binder of the lessons', () => {
       show(elements, { moment: file.screen, keys: lessonsOf(file.elements) });
       expect(shownKeys(elements).sort()).toEqual(lessonsOf(file.elements).sort());
     }
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('shows the run\'s own readings round the lesson', () => {
     for (const { moment, file } of files) {
       const make = stateOf[moment];
@@ -271,15 +277,15 @@ describe('the binder of the lessons', () => {
       if (health === null || health.text_key === undefined) continue;
       expect(words(health.text_key, health.vars)).toBe(words('run.hud.health', healthVars(state.rider)));
     }
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('leaves a moment opened with no run as its file has it', () => {
     for (const { file } of files) expect(boundBy(bind, SCREEN, file, null)).toEqual(file.elements);
-  });
+  }, CARRIED_FILES_LIMIT_MS);
   it('is laid in the four windows with its lesson among the items', () => {
     for (const window of WINDOWS) for (const moment of momentsOf(SCREEN)) {
       const laid = inWindow(bind, SCREEN, moment, window, stateOf[moment]!());
       expect(laid, `${moment} ${window}`).not.toBeNull();
       expect(laid!.items.length).toBeGreaterThan(0);
     }
-  });
+  }, CARRIED_FILES_LIMIT_MS);
 });
