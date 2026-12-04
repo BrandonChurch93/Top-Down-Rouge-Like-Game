@@ -2,6 +2,65 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 5:52 AM MT: the gates' rev on the walls' trial (origin/trial/tw bc913752), its whole run alone on the union of the three gates' revs (the lead's order of 5:19 AM)
+
+**What stands.** `agent/rider-field-gates` d6cfe3d35a18def89c83f439ab22a441e3802b75 = 3c39527c + a merge of
+origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b (clean; no file of mine in conflict). This entry's
+commit lies on top of it and holds this file alone.
+
+**The union the whole run rode** (dk-run, never pushed): 10e0357ee5e9f27e35b7a8c19e62f7eb19626bab =
+d6cfe3d3 + A's agent/contract-gate 8a2a5d2ed91327c51fd86bd811a0e8a0408058f4 (clean) + D's agent/enemies-gate
+868d2bcf4219db0c9cb15787f8f5234d786ea3fe. D's tip did not merge clean over trial/tw: one conflict,
+src/sim/enemies/plunderer.ts, the head comment alone (l.2 to l.15). In the scratch alone I kept both comment
+blocks; no line of code was touched. D was told in one line (5:25 AM) and has settled it on its own branch.
+
+**Tips that moved while it ran.** A's tip is now ec907f99 (8a2a5d2e + trial/tw); D's is e5b47251 (868d2bcf +
+trial/tw, the comment by hand, and D's report). MEASURED 5:49 AM: the union of d6cfe3d3 with those two tips,
+fe9f5ce333bbc946cf0d8ae6aeefee252c9fc56a (dk-run, never pushed), differs from 10e0357e under src/ and tests/
+in the head comment of src/sim/enemies/plunderer.ts alone (`git diff --stat scratch/gates-tw HEAD`: that file
+and work/reports/enemies_builder.md). The whole run was not ridden again on fe9f5ce3: tsc and the quick list
+were (below).
+
+**MEASURED.**
+- On d6cfe3d3 (5:20 to 5:21 AM): `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`:
+  56 files passed; 1,112 passed, 4 expected fail, 1 todo.
+- THE WHOLE RUN, ALONE, on 10e0357e: `nice -n 15 npm test`, 5:22:32 to 5:48:34 AM MT, EXIT 0: 885 files passed
+  of 885; 13,252 passed, 6 expected fail, 52 skipped, 13 todo (13,323); 1,556.24 s. `npm run build` after it,
+  EXIT 0 (5:48:48 AM). Beside it on my machine: reading with git and rg, one mail, no test, no tsc, no build.
+- No test that reads the stored rides went red on this union (the lead named them as allowed reds until the
+  capture's commit stands: none came).
+- On fe9f5ce3 (5:49:17 to 5:49:58 AM, alone): tsc 0; `npx vitest run tests/sim/rider tests/sim/field
+  tests/sim/integration/gates.test.ts tests/sim/contract/gate.test.ts tests/sim/enemies/plunderer`: 60 files
+  passed; 1,139 passed, 4 expected fail, 2 todo. The same counts as on 10e0357e (5:21 to 5:22 AM).
+
+**O1023 (the four red tests of tests/sim/rider/walls-clip.test.ts against the contract's gates).** Mended by
+fbb7aaa5 and held by every tip after it. MEASURED: A's run of 4:00 AM on 39417e77 (22 passed, 1 todo: A's
+measure, STATED by me); my whole run of 4:44 to 5:08 AM on 60ad7105 (876 of 876); this whole run (885 of 885).
+The row closes when the gates land.
+
+**The lead's two lines.**
+1. Is a rev of another owner needed in the gates' trial beside the three? `clipsMark(solid)` is the
+   contract's: src/sim/contract/solids.ts l.113 (A's, in agent/contract-gate), true for a map's wall and for a
+   gate (SOLID_STOPS, l.74 and l.75). src/scenes/level/wall-clip.ts is the scene's (F's); on trial/tw and on
+   this union its l.95 still reads `solid.class !== 'wall'` by hand, so the picture of a clipped mark is not
+   cut at a gate while the game's reading (clipCuts of the contract's clip.ts) is. MEASURED 5:50 AM: `rg -n
+   "clipsMark|stopsShot\(" src` finds no reader outside src/sim/contract/, and `git grep clipsMark` finds none
+   under src/scenes on any origin/agent/scene* or capture branch. So the one line at l.95 is owed by the scene
+   and stands on no branch. No test is red for it (the whole run is green): the difference is a picture's, on
+   a walled level, where a clipped mark reaches over a gate (the picture shows the mark beyond the gate, the
+   game does not hurt there). STATED, the enemies' too: src/sim/enemies/elites/play.ts l.332 and
+   src/sim/enemies/shards.ts l.62 ask `class === 'wall'` by hand, so an elite's shot is not ended at a gate
+   (it leaves the field through the gap); D's to rule.
+2. Does my gates' rev move a stored ride? STATED: no. The nine stored rides are LA1.1, an Open Field: no wall
+   and no gate stands on it, and the gates' rev changes the solids of walled fields alone (Courtyard and
+   Bridge levels). MEASURED in so far as the whole run above, which reads the stored rides, is green with it.
+
+**PICKS.** None new.
+
+**NOT DONE.** The merge of the landed main (at the landing mail: tsc and the quick list alone, the final sha
+in one line). The flip (agent/rider-field-flip d39165de): its merge of this tip and of t39's main, its whole
+run, its hand-in. BUILD-42 (a): nothing built.
+
 ## Dec 4, 2026, 5:09 AM MT: 019 rides the walls' trial; its whole run on the union with the landed main; B GATES 1 on top of it, the gates' whole run
 
 Orders: the lead's mails of 4:10 AM (t38 landed, main 20f1bbd5; the walls' close 4:40 AM; then the gates' trial with "B's gates fbb7aaa5 or its successor", then t39) and 4:21 AM (RULED: addendum 019 rides the walls' trial as agent/rider-field-hold 32295f08 in 5ecc1377's place; 09656e93 is not needed, "run nothing on it"); the contract's mails of 2:54 AM (agent/contract-gate cfc6ca20: the bed's gates; "NOT measured on a field that hands gates on: yours to say on your merge"), 4:04 AM and 4:41 AM (its word on the two bed tests went to the lead).
