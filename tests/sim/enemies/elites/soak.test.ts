@@ -10,7 +10,7 @@ import { hashState } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { idByName, walkerOf } from './bed';
+import { idByName, rulesOf, walkerOf } from './bed';
 
 const probe = makeBed();
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -63,7 +63,7 @@ function ride(name: string, freeze: boolean): Ride {
       // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest):
       // no mark of the hand, and it rests for a land's rule one of the cards lays.
       if (h.own['rest'] === true) {
-        expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), `${name}: a rest of ${h.attack}`).toContain(h.attack);
+        expect(rulesOf(cards), `${name}: a rest of ${h.attack}`).toContain(h.attack);
         continue;
       }
       laid.add(h.attack);

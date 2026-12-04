@@ -71,7 +71,8 @@ export interface EliteBag {
   part?: { id: number; hp: number } | null;
 }
 
-interface Site { x: number; y: number; r: number; until: number }
+/** `of`: the hazard whose site it is, when the site's rest may end with that hazard (a ridge that crumbles). */
+interface Site { x: number; y: number; r: number; until: number; of?: number }
 
 /** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
 interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean; names: string[] | null }
@@ -1039,8 +1040,8 @@ function poolsInPlay(state: State, pool: Pool): number {
  * module's mark of a site at rest (`own.rest`, ../landrule.ts restSite) is read by the footprint it carries
  * (`own.site`), not by its own shape of no size.
  * PICK (l.523 `LandRule.SiteRest`: the state keeps nothing of a hazard that ended): the sites of an elite's
- * own things (a pool, a ridge, the glyph) rest in the bag of the body that laid them, and go with it. The
- * site of a land's rule (the snag) rests with the module (../frame.ts, Host.rest; `seedPatch` below).
+ * own things (a pool, the glyph) rest in the bag of the body that laid them, and go with it. The site of a
+ * land's rule (the snag, the ridge) rests with the module (../frame.ts, Host.rest; `seedPatch`, `seedRidge`).
  */
 function siteFree(state: State, ctx: Ctx, bag: EliteBag, p: Vec, r: number): boolean {
   const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
@@ -1167,7 +1168,7 @@ function landBoundary(state: State): boolean {
  * cast of several alone), and the body's count of its cards is no hazard's number, so two ridges could
  * share it and be counted one.
  */
-function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
+function seedRidge(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
   if (bag.halt !== 0) return;
   if (ruleInPlay(state, RIDGES) >= ruleCap(state, ctx, 'LandRule.SandRidgesCap')) return;
   const tick = state.clock.tick;
@@ -1204,8 +1205,27 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
     own: { elite: true, form: 'ridge', harm: false, g: 0, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body, rule: RIDGES },
   });
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
-  // The site rests from the solid's end, whether or not it packs.
-  bag.sites.push({ x: mid.x, y: mid.y, r: ridge.long / 2, until: at + ridge.solid + ridge.rest });
+  // The site rests from the solid's end (l.523). The ridge is the land's rule (own.rule), so its site rests
+  // with the module (../frame.ts, Host.rest: the hazard's own footprint as the module's mark, where the land's
+  // own ridges' read of a free site and every hand's sees it; row O1093). A host with no `rest` (a bed of one
+  // hand) has the hand keep it in its own list, as the frame words the snag's. A ridge that crumbles ends its
+  // rest with it (`unrest`).
+  if (host.rest) host.rest(e, h);
+  else bag.sites.push({ x: mid.x, y: mid.y, r: ridge.long / 2, until: at + ridge.solid + ridge.rest, of: h.id });
+}
+
+/**
+ * The rest of a crumbled ridge's site ends with it.
+ * PICK (ENEMIES-behaviours.md l.523, "use `LandRule.SiteRest` 1.50 s from the end of the live phase", names no
+ * rest for a ridge that never stood; l.564, "go straight to harmless crumble"): a ridge that crumbles had no
+ * live phase, and its site hosts the next at once, as the land's own ridge's does (../ridges.ts, crumble: "the
+ * rest of a site no crest stood on with it"). The module's mark of the rest names the ridge (`own.of`); a
+ * bed's list names it too (Site.of). To undo: the call of this in `packRidges`.
+ */
+function unrest(state: State, h: Hazard): void {
+  for (const rest of state.hazards) if (rest.own['rest'] === true && rest.own['rule'] === RIDGES && rest.own['of'] === h.id) rest.phase = 'spent';
+  const bag = enemyById(state, h.ownerId)?.ai['elite'] as unknown as EliteBag | undefined;
+  if (bag?.sites) bag.sites = bag.sites.filter((s) => s.of !== h.id);
 }
 
 /**
@@ -1406,8 +1426,9 @@ function packRidges(state: State, ctx: Ctx): void {
       ? undefined
       : ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
     if (crest === undefined) {
-      // The harmless crumble: over on the tick it would have stood from.
+      // The harmless crumble: over on the tick it would have stood from, and its site's rest with it.
       h.phase = 'spent';
+      unrest(state, h);
       continue;
     }
     h.own['crest'] = crest;
@@ -1692,7 +1713,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       const more = next !== undefined && bag.lock !== null && (next.gate ? next.gate(look, bag.lock) : card.again(look)) !== null;
       // What the card leaves along its wake, once its last strike is done.
       if (!more && card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
-      if (!more && card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
+      if (!more && card.ridge && bag.lock) seedRidge(state, ctx, e, host, bag, card, card.ridge, bag.lock);
       if (!more && card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, host, bag, card, card.patch, bag.lock);
       if (more) {
         // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
@@ -1724,7 +1745,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         // What the card leaves once its last strike is done was put off for the act that does not come
         // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
         if (card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
-        if (card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
+        if (card.ridge && bag.lock) seedRidge(state, ctx, e, host, bag, card, card.ridge, bag.lock);
         if (card.patch && card.patch.at === 'stop' && bag.lock) seedPatch(state, ctx, e, host, bag, card, card.patch, bag.lock);
         recover(state, ctx, e, host, bag, card, tick);
       }
