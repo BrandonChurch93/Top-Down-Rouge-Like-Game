@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 618,
+      "attackBeat": 617,
       "auraEnded": 1,
-      "bossBeat": 136,
+      "bossBeat": 137,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -52,7 +52,7 @@
       "eliteArrived.veteran": 1,
       "eliteReturned": 1,
       "eliteWithdrawn": 1,
-      "enemyBeat": 13,
+      "enemyBeat": 14,
       "enemyHit.body": 39,
       "enemyHit.crit": 1,
       "enemyHit.form": 1,
@@ -104,8 +104,8 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2179,
-    "loose": 124,
+    "lines": 2186,
+    "loose": 125,
     "mapMemberRows": 2650,
     "mapRows": 4248,
     "mapRowsWithoutCue": 153,
@@ -1737,7 +1737,7 @@
     ],
     "B145": [
       {
-        "key": "enemy_la3_drowned_bell_captain|Rallying Roar|tell",
+        "key": "enemy_la3_drowned_bell_captain|Empty-Bank Clapper|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -5155,7 +5155,7 @@
     ],
     "B632": [
       {
-        "key": "enemy_la2_hollow_sentinel|Quake Stomp|tell",
+        "key": "enemy_la2_hollow_sentinel|Crossed Graft|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -5221,8 +5221,8 @@
     ],
     "B643": [
       {
-        "key": "enemy_la2_reliquary_hart|Caltrop Spill|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la2_reliquary_hart|B643",
+        "trigger": "bossBeat"
       }
     ],
     "B644": [
@@ -9039,6 +9039,22 @@
       {
         "key": "enemy_la8_chime_caller",
         "trigger": "enemyKilled.body"
+      },
+      {
+        "key": "enemy_la1_ironclad_captain|linksSnap",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la3_coven_mire_witch|linksSnap",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la4_sun_priestess|linksSnap",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la8_chime_caller|linksSnap",
+        "trigger": "enemyBeat"
       }
     ],
     "E088": [
@@ -9718,6 +9734,18 @@
     "L078": [
       {
         "key": "enemy_la7_huntsman_of_the_glade|copyStep",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la7_gloam_hound|copyStep",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la7_will_o_wisp|copyStep",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la7_glamour_changeling|copyStep",
         "trigger": "enemyBeat"
       }
     ],
@@ -11660,6 +11688,7 @@
     "B613",
     "B633",
     "B642",
+    "B643",
     "B644",
     "B650",
     "B652",

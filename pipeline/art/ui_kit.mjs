@@ -94,6 +94,19 @@ export const AHEAD = [
 export const BUILT = ['knob.round', 'stepper.plate', 'icon.step_left', 'icon.step_right'];
 export const BUILT_AS = { 'icon.step_left': 'step left', 'icon.step_right': 'step right' };
 export const BUILT_LIST = 'src/data/ui/kit_parts.json';
+/**
+ * Names a layout does not ask yet, where it still holds the box as a placeholder: the placeholder's own name
+ * (an element with no `part`) is read as the asking of the part that will stand there, so the register holds
+ * the picture before the layout names it and after. The Defeat art (the lead's order of Dec 3, 2026, 8:14 PM
+ * MT, on the manager's word of BUILD-36B: "Cut B, the knight whole, stands as the working pick"): the box
+ * beside the panel of the wide window, the iPad and the sideways phone, and the band above the panel of the
+ * upright phone (src/ui/layouts/defeat/). Both pictures are cuts of the picture Brandon picked, bound in
+ * binds.json, NOT APPROVED. An element that names the part itself is read as every other.
+ */
+export const STOOD_FOR = {
+  'PLACEHOLDER Defeat art': 'art.defeat.knight.sword',
+  'PLACEHOLDER Defeat background: the knight here': 'art.defeat.knight',
+};
 export const LAYOUTS = 'src/ui/layouts';
 /**
  * THE HOLD OF A PICTURE (the lead's ruling of Dec 3, 2026, 12:03 PM MT; the shape agreed by mail with the
@@ -331,6 +344,7 @@ export function asksOf(root = ROOT) {
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const walk = (e) => {
         if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
+        else if (typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name)) add(STOOD_FOR[e.name], 'part', undefined, screen);
         if (typeof e.icon === 'string') add(e.icon, 'icon', undefined, screen);
         for (const c of e.children ?? []) walk(c);
       };
@@ -480,6 +494,9 @@ export function take(root = ROOT, rev = 'origin/main') {
       bytes = readFileSync(join(dir0, b.piece));
       row.original = b.piece;
       row.take = b.take;
+      // A piece cut from a picture of the planning record that is no part of the kit (`take_from`, the Defeat
+      // art): that picture is taken like every other, byte for byte, to the place `take` names under original/.
+      if (typeof b.take_from === 'string') { files.set(b.take, recordFile(root, rev, b.take_from)); row.take_from = b.take_from; }
       // The take is the marked original the shipped file is traced to (tools/marks.mjs, rule 3): its sha256 is held beside the piece's.
       // (Or, of a mirrored piece, the kit's own picture it is the mirror of: a file of this take.)
       row.take_sha256 = sha256(files.get(b.take) ?? readFileSync(join(dir0, b.take)));
@@ -552,7 +569,9 @@ export function holdsOf(root, parts) {
       const moment = at > 0 ? stem.slice(0, at) : stem;
       const stands = runScreens.has(screen) || (over.has(screen) && (over.get(screen) === null || over.get(screen).includes(moment)));
       const walk = (e) => {
-        for (const [name, state] of [[e.part, e.state], [e.icon, undefined]]) {
+        // A placeholder that stands for a part (STOOD_FOR) holds that part's picture where it stands, as the part will.
+        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name) ? STOOD_FOR[e.name] : e.part;
+        for (const [name, state] of [[stood, e.state], [e.icon, undefined]]) {
           if (typeof name !== 'string' || !parts[name]) continue;
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
