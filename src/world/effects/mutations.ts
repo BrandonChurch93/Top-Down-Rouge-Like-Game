@@ -645,15 +645,21 @@ export const PULSE = {
   leftOut: 0.1,
   /** The wave's opacity is 1 less this share of the cube of its share of life: it ends seen, at its whole reach. */
   fade: 0.6,
+  /** The streaks' bright end lies this share of a pushed body's radius short of the body's middle, on the knight's side (the look the lead saw, assets-src/fx-pulse/take2_proof.py, NEAR). */
+  streakNear: 0.6,
+  /** The streaks' bundle is at the least this share of the body across (the same file, TALL); as painted it is about a fifth of its length. */
+  streakTall: 0.5,
 } as const;
 
 /**
  * The steel line's pulse from its crescents (the part fx-pulse). It reads: x, y = the wave's middle (the
  * knight); size = the radius of its front NOW (`pulseOf` runs it out); t = the share of the wave's shown life.
- * `radiusL`: the radius the crescents' brightest round was laid for (part.json's size: the pulse's radius of the
- * plan). Every crescent is laid about the knight's place with its brightest round on the front, all turned
- * together by `PULSE.turn` of a turn over the life: a broken ring that turns, never a closed loop (a closed
- * loop on the floor is danger's alone, game-plan/LEAD-RULINGS.md l.377). Paint, once; no light is added, and
+ * `radiusL`: the radius the crescents' FARTHEST PAINT was laid for (part.json's size: the pulse's radius of the
+ * plan), so no paint of the pulse lies beyond the front. Every crescent is laid about the knight's place, all
+ * turned together by `PULSE.turn` of a turn over the life: four blades with four empty wedges between them
+ * on every tick (assets-src/fx-pulse/cut.py MEASURES the wedges on the keys; RULED by the lead, Dec 4, 2026,
+ * 1:14 PM MT), a broken ring that turns, never a closed loop (a closed loop on the floor is danger's alone,
+ * game-plan/LEAD-RULINGS.md l.377). Paint, once; no light is added, and
  * no spark: the pulse deals no damage (game-plan/BALANCE-build.md l.148). In the pieces' own colour, which is
  * the take's brought half way to steel white (RULED, the same mail). `wave`: what is laid where the book does
  * not hold the part (the Iron Bulwark's wave, as before).
@@ -671,6 +677,36 @@ export function steelPulse(book: FrameBook, settings: SettingsOf, radiusL: numbe
     const k = item.size / radiusL;
     const rot = PULSE.turn * TURN * t;
     frames.forEach((f, i) => { if (f) sink.picture(names[i] as string, item.x, item.y, f.wL * k, f.hL * k, rot, WHITE, alpha, f.ax, f.ay, false); });
+  };
+}
+
+/**
+ * The streaks by a body the steel line's pulse pushed (the part fx-pulse, the key `streak`: take 2's bundle;
+ * the manager's BUILD-55: "every body the pulse pushes is seen to be pushed"; the lead, Dec 4, 2026, 1:14 PM
+ * MT: "one bundle under every pushed body for the ticks of its push"). It reads an item of the look on the
+ * shape `capsule`: x, y = the knight's place on the pulse's tick; x2, y2 = the body's place; size = the body's
+ * radius; t = the share of the pulse's shown life. ONE bundle a body, along the line from the knight through
+ * the body, its bright end toward the body and `PULSE.streakNear` of the body's radius short of its middle, as
+ * long as `pushL` (the plan's requested push, `mutation_steel_ironclad`, the third number), as tall as painted
+ * and never under `PULSE.streakTall` of the body. Paint, once; no light, no spark; as strong as the crescents
+ * at the same share of life. Nothing where the book does not hold the key.
+ * WHO LISTS THE ITEM: nobody yet (asked: kit/REQUESTS.md, R114); a painter sees no body of its own accord.
+ */
+export function pushStreak(book: FrameBook, settings: SettingsOf, pushL: number): WorldPainter {
+  const name = `${PULSE_PART}/streak`;
+  return (item: WorldItem, sink: WorldSink): void => {
+    const f = book(name);
+    if (!f || !(f.wL > 0) || !(item.size > 0) || !(pushL > 0)) return;
+    const t = clamp01(item.t);
+    if (t >= 1) return;
+    const dx = item.x2 - item.x, dy = item.y2 - item.y;
+    const far = Math.hypot(dx, dy);
+    if (!(far > 0)) return;
+    const alpha = (1 - PULSE.fade * t * t * t) * clamp01(settings(sink).brightness);
+    if (!(alpha > 0)) return;
+    const ux = dx / far, uy = dy / far;
+    const tall = Math.max((pushL * f.hL) / f.wL, 2 * item.size * PULSE.streakTall);
+    sink.picture(name, item.x2 - ux * item.size * PULSE.streakNear, item.y2 - uy * item.size * PULSE.streakNear, pushL, tall, Math.atan2(uy, ux), WHITE, alpha, f.ax, f.ay, false);
   };
 }
 
@@ -789,6 +825,17 @@ export interface MutationPainters {
   sparks(settings: SettingsOf): WorldPainter;
   wing(settings: SettingsOf): WorldPainter;
   puff(settings: SettingsOf): WorldPainter;
+  /** The streaks by a body the steel line's pulse pushed (pushStreak), on the look's capsule; a fit without it lays nothing there. */
+  streak?(settings: SettingsOf): WorldPainter;
+}
+
+/** A capsule of ONE tick under a painter that reads its two ends, its size and `t`: its `t` counted as `flashT` says. */
+export function pushOf(painter: WorldPainter, facts: MutationFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'capsule') return;
+    const t = flashT(item, sink, facts);
+    if (t >= 0) painter({ ...item, t }, sink);
+  };
 }
 
 /** A circle of ONE tick under a painter that reads x, y, size and `t`: its `t` counted as `flashT` says. */
@@ -803,10 +850,11 @@ export function flashOf(painter: WorldPainter, facts: MutationFacts): WorldPaint
 /** The lines of the register: the six mutations' shapes (the lines of mutation.ts that lay one), in every form. */
 export function mutationShapeLines(of: MutationPainters, settings: SettingsOf, facts: MutationFacts): { look: string; painter: WorldPainter }[] {
   const trail = of.trail(settings);
+  const pulse = pulseOf(of.wave(settings), facts), streak = of.streak ? pushOf(of.streak(settings), facts) : null;
   return [
     { look: MUTATION_FIRE, painter: (item, sink): void => { if (item.shape === 'capsule') trail(item, sink); } },
     { look: MUTATION_FROST, painter: breathOf(of.gust(settings), facts) },
-    { look: MUTATION_STEEL, painter: pulseOf(of.wave(settings), facts) },
+    { look: MUTATION_STEEL, painter: streak ? (item, sink): void => { if (item.shape === 'capsule') streak(item, sink); else pulse(item, sink); } : pulse },
     { look: MUTATION_STORM, painter: flashOf(of.sparks(settings), facts) },
     { look: MUTATION_HOLY, painter: wingsOf(of.wing(settings), facts) },
     { look: MUTATION_BLIGHT, painter: flashOf(of.puff(settings), facts) },

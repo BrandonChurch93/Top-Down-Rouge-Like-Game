@@ -11,8 +11,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import settings from '../../../src/data/settings.json';
-import { frostStagesOfTheData, mutationLines, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
-import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
+import { frostStagesOfTheData, mutationLines, pulsePushL, pulseRadiusL, sunderLifeTicks } from '../../../src/world/effects/index';
+import { FLASH, FROST, FROST_PART, FROST_PLACES, MUTATION_BLIGHT, MUTATION_FROST, MUTATION_STEEL, PUFF, PULSE, PULSE_PART, ROT_BURST, ROT_KEYS, ROT_PART, frostBreath, pushStreak, rotBurst, sporePuff, steelPulse } from '../../../src/world/effects/mutations';
 import type { BodyBox } from '../../../src/world/effects/mutations';
 import { CENSER_PART, CENSER_PART_SETTING, CURSE_PART } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook, FrameFacts } from '../../../src/world/effects/steel';
@@ -92,15 +92,33 @@ describe('the three parts of the keys', () => {
     expect(sha(`assets-src/${PULSE_PART}/${pulsePieces.take}`)).toBe(pulsePieces.sha256);
     expect(sha(`assets-src/${FROST_PART}/${frostPieces.take}`)).toBe(frostPieces.sha256);
   });
-  it('the pulse: the brightest round its cut script measured stands for the pulse\'s radius of the plan, and the crescents are as many as the painter lays', () => {
+  it('the pulse: take 2\'s crescents made round; their farthest paint stands for the pulse\'s radius of the plan; the crescents are as many as the painter lays, with the streaks as a key of their own', () => {
     const radius = settingNumbers('mutation_steel_ironclad')[1]!;
+    expect(pulsePieces.take).toBe('original/t2_pulse.png');
     expect(pulsePart.size.L).toBe(radius);
     expect(pulsePieces.radiusL).toBe(radius);
     expect(pulseRadiusL()).toBe(radius);
     expect(pulsePart.size.px).toBe(pulsePieces.radiusPx);
-    expect(pulsePart.anchor).toEqual(pulsePieces.anchor);
-    expect(pulsePart.frames.map((f) => f.name)).toEqual(Array.from({ length: PULSE.crescents }, (_, i) => `crescent-${i + 1}`));
+    expect(pulsePart.frames.map((f) => f.name)).toEqual([...Array.from({ length: PULSE.crescents }, (_, i) => `crescent-${i + 1}`), 'streak']);
+    for (const f of pulsePart.frames) expect(sha(`assets-src/${PULSE_PART}/${f.file}`)).toBe((pulsePieces.pieces as Record<string, { sha256: string }>)[f.name]!.sha256);
     for (const f of pulsePart.frames) expect(book(`${PULSE_PART}/${f.name}`)).not.toBeNull();
+    // the streaks: longer than tall, their anchor the middle of their bright end (the right side)
+    const streak = book(`${PULSE_PART}/streak`)!;
+    expect(streak.wL).toBeGreaterThan(streak.hL * 2);
+    expect(streak.ax).toBeCloseTo(1, 6);
+    expect(streak.ay).toBeCloseTo(0.5, 6);
+    // RULED (the lead, Dec 4, 2026, 9:21 AM and 1:14 PM MT): in the offer's colour, the take's brought half way to steel white
+    expect(pulsePieces.shares.steel).toBe(0.5);
+    expect(pulsePieces.blueOverRed.pieces).toBeCloseTo(pulsePieces.blueOverRed.take * (1 - pulsePieces.shares.steel), 0);
+  });
+  it('THE OUTCOME (the lead, Dec 4, 2026, 1:14 PM MT): "the four parted so that four wedges stand empty on every tick": MEASURED by the cut script on the crescents as written, all four as one: four wedges without one painted pixel, the least of them said, and all turn together, so they stand on every tick', () => {
+    /** Degrees: a wedge narrower than this would not read as a break at the game's size (a paint's measure, no number of the game). */
+    const LEAST_WEDGE_DEG = 20;
+    expect(pulsePieces.wedgesDeg.length).toBe(PULSE.crescents);
+    expect(pulsePieces.leastWedgeDeg).toBe(Math.min(...pulsePieces.wedgesDeg.map((w) => w[1]!)));
+    expect(pulsePieces.leastWedgeDeg).toBeGreaterThanOrEqual(LEAST_WEDGE_DEG);
+    // no closed loop (game-plan/LEAD-RULINGS.md l.377: a closed loop on the floor is danger's alone), and a crescent is longer than a wedge
+    expect(pulsePieces.wedgesDeg.reduce((a, w) => a + w[1]!, 0)).toBeLessThan(180);
   });
   it('the frost: the keys\' size stands for the longest breath of the plan, and there are four keys for each stage of the data, named by its angle: the cone\'s three from the knight\'s place and the fall from the muzzle', () => {
     const stages = (['mutation_frost_frost_breath', 'mutation_frost_rime_horns', 'mutation_frost_winter_crown'] as const).map((k) => ({ lengthL: settingNumbers(k)[1]!, deg: settingNumbers(k)[2]! }));
@@ -360,7 +378,7 @@ describe('the steel line\'s pulse, from its crescents', () => {
   const radius = pulseRadiusL();
   const wave: WorldPainter = (it0, sink) => sink.picture('the-wave-of-before', it0.x, it0.y, 1, 1, 0, WHITE, 1);
   const pulse = (t: number, size = radius): WorldItem => item({ look: MUTATION_STEEL, shape: 'circle', id: 3, x: 6, y: -4, size, t });
-  it('lays every crescent of the part about the knight\'s place, paint and no light, their brightest round on the front, turned a quarter turn clockwise over the wave\'s life, and nothing in its first tenth', () => {
+  it('lays every crescent of the part about the knight\'s place, paint and no light, their farthest paint on the front, turned a quarter turn clockwise over the wave\'s life, and nothing in its first tenth', () => {
     const painter = steelPulse(book, bright, radius, wave);
     for (const t of SHARES) {
       for (const size of [radius, radius * 0.5]) {
@@ -384,9 +402,12 @@ describe('the steel line\'s pulse, from its crescents', () => {
     expect(PULSE.turn).toBe(0.25);
     expect(PULSE.leftOut).toBe(0.1);
   });
-  it('no pixel of a crescent, as the pack holds it, lies beyond the front by more than the take\'s soft edge', () => {
+  it('no pixel of a crescent, as the pack holds it, lies beyond the front: the farthest paint IS the front', () => {
     // the farthest corner of a frame's box is no measure of its paint; the cut script measured the paint (pieces/index.json, farthestPx)
-    for (const p of Object.values(pulsePieces.pieces)) expect(p.farthestPx / pulsePieces.radiusPx).toBeLessThanOrEqual(1 + pulsePieces.shares.feather + 0.01);
+    const crescents = Object.entries(pulsePieces.pieces as Record<string, { farthestPx?: number }>).filter(([k]) => k.startsWith('crescent-'));
+    expect(crescents.length).toBe(PULSE.crescents);
+    for (const [, p] of crescents) expect(p.farthestPx! / pulsePieces.radiusPx).toBeLessThanOrEqual(1 + 1e-9);
+    expect(Math.max(...crescents.map(([, p]) => p.farthestPx!))).toBeCloseTo(pulsePieces.radiusPx, 0);
   });
   it('obeys the slider, and never over the whole', () => {
     const t = 0.5;
@@ -409,6 +430,64 @@ describe('the steel line\'s pulse, from its crescents', () => {
     expect(mid[0]!.sx).toBeCloseTo(f.wL * (FLASH.pulseFrom + (1 - FLASH.pulseFrom) * (1 - u * u * u)), 12);
     expect(mid[0]!.sx).toBeLessThanOrEqual(f.wL + 1e-12);
     expect(run(painter, it0, 200 + LIFE)).toEqual([]);
+  });
+});
+
+describe('the steel line\'s streaks by a pushed body, from take 2\'s bundle', () => {
+  const push = pulsePushL();
+  const wave: WorldPainter = () => undefined;
+  /** The scene's item for a pushed body (asked, R114): a capsule from the knight's place (x, y) to the body's (x2, y2), size the body's radius. */
+  const pushed = (t: number, o: Partial<WorldItem> = {}): WorldItem => item({ look: MUTATION_STEEL, shape: 'capsule', id: 9, x: 1, y: 2, x2: 2.2, y2: 2.9, size: 0.3, t, ...o });
+  it('the push is the plan\'s, read by name', () => {
+    expect(push).toBe(settingNumbers('mutation_steel_ironclad')[2]);
+    expect(push).toBeGreaterThan(0);
+  });
+  it('BUILD-55 ("every body the pulse pushes is seen to be pushed"): ONE bundle a body, paint and no light, in its own colours, along the line from the knight through the body, its bright end toward the body and PULSE.streakNear of the body\'s radius short of its middle, as long as the plan\'s push, as tall as painted and never under PULSE.streakTall of the body', () => {
+    const painter = pushStreak(book, bright, push);
+    const f = book(`${PULSE_PART}/streak`)!;
+    for (const [bx, by, r] of [[2.2, 2.9, 0.3], [-0.5, 2, 0.25], [1, -1, 0.9], [0.2, 2.6, 0.12]] as const) {
+      for (const t of SHARES.filter((x) => x < 1)) {
+        const laid = run(painter, pushed(t, { x2: bx, y2: by, size: r }));
+        expect(laid.length).toBe(1);
+        const p = laid[0]!;
+        expect(p.frame).toBe(`${PULSE_PART}/streak`);
+        expect(p.add).toBe(false);
+        expect(p.tint).toBe(WHITE);
+        const far = Math.hypot(bx - 1, by - 2), ux = (bx - 1) / far, uy = (by - 2) / far;
+        expect(p.rot).toBeCloseTo(Math.atan2(uy, ux), 12);
+        expect(p.x).toBeCloseTo(bx - ux * r * PULSE.streakNear, 12);
+        expect(p.y).toBeCloseTo(by - uy * r * PULSE.streakNear, 12);
+        expect([p.ax, p.ay]).toEqual([f.ax, f.ay]);
+        expect(p.sx).toBeCloseTo(push, 12);
+        expect(p.sy).toBeCloseTo(Math.max((push * f.hL) / f.wL, 2 * r * PULSE.streakTall), 12);
+        expect(p.alpha).toBeCloseTo(1 - PULSE.fade * t * t * t, 12);
+        expect(p.alpha).toBeGreaterThan(0);
+      }
+    }
+    expect(0 < PULSE.streakNear && PULSE.streakNear <= 1).toBe(true);
+    expect(0 < PULSE.streakTall && PULSE.streakTall <= 1).toBe(true);
+  });
+  it('obeys the slider; nothing at the end of its life, without a body\'s radius, where the body stands on the knight\'s place, without a push, or until the pack carries the key', () => {
+    const full = run(pushStreak(book, bright, push), pushed(0.5)), half = run(pushStreak(book, dim, push), pushed(0.5)), more = run(pushStreak(book, over, push), pushed(0.5));
+    expect(half[0]!.alpha).toBeCloseTo(full[0]!.alpha / 2, 12);
+    expect(more).toEqual(full);
+    expect(run(pushStreak(book, bright, push), pushed(1))).toEqual([]);
+    expect(run(pushStreak(book, bright, push), pushed(0.5, { size: 0 }))).toEqual([]);
+    expect(run(pushStreak(book, bright, push), pushed(0.5, { x2: 1, y2: 2 }))).toEqual([]);
+    expect(run(pushStreak(book, bright, 0), pushed(0.5))).toEqual([]);
+    expect(run(pushStreak(book, () => ({ blood: true, brightness: 0 }), push), pushed(0.5))).toEqual([]);
+    expect(run(pushStreak(bookBefore, bright, push), pushed(0.5))).toEqual([]);
+    void wave;
+  });
+  it('in the register: the steel line answers its circle with the crescents and a capsule with the streaks, each counted over the shortest hit\'s time from the tick it was laid; the scene of today lists no capsule of the look', () => {
+    const painter = mutationLines(book).find((l) => l.look === MUTATION_STEEL)!.painter;
+    const it0 = pushed(1, { stateSince: 200, until: 200 });
+    expect(run(painter, it0, 200).map((p) => p.frame)).toEqual([`${PULSE_PART}/streak`]);
+    expect(run(painter, it0, 200)[0]!.alpha).toBeCloseTo(1, 12);
+    expect(run(painter, it0, 200 + LIFE - 1).map((p) => p.frame)).toEqual([`${PULSE_PART}/streak`]);
+    expect(run(painter, it0, 200 + LIFE)).toEqual([]);
+    const circle = item({ look: MUTATION_STEEL, shape: 'circle', id: 3, x: 1, y: 1, size: pulseRadiusL(), stateSince: 200, until: 200, t: 1 });
+    expect(run(painter, circle, 200 + LIFE - 1).map((p) => p.frame)).toEqual(Array.from({ length: PULSE.crescents }, (_, i) => `${PULSE_PART}/crescent-${i + 1}`));
   });
 });
 
