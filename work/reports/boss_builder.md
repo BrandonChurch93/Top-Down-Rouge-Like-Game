@@ -1,5 +1,122 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 48: the three things before J 47 is merged: (a) the Bridge's 6.80 s was a fault of J 47 against the gates, mended; (b) the scan of all lands is a keeper; (c) a lunge that a solid stops ends on the solid's rim (Dec 4, 2026, 12:58 PM MT)
+
+agent/boss-39, over J 47 (301414f8). THE MEASURED CODE IS 10f0619f8e1652a7df9e877f5cc5290b43d6b356 (= the five
+commits below + the trial's head origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, a merge with the
+trailer, no conflict); this report alone lies above it. src/data/MANIFEST.json not moved by me (the trial's
+head brings its own). ONE FILE OF src/ moves against J 47: src/sim/boss/index.ts (endOnRim, one line of the
+lunge, leansOnWall). A RULE MOVER in two places: the giant's lunge that a solid stops, and the Ogre's rest at
+a gate in a wall's line.
+
+What it holds, a commit a thing:
+
+- 6d27bfa6, RED FIRST (c): tests/sim/boss/run-stop.test.ts. A giant's lunge and the Breaker's Charge that a
+  prop stops: the body's gap to the prop on the run's last tick. MEASURED red on that tree: -9.313e-10 L in
+  the prop, both.
+- db7235a0, the mend (c): `endOnRim` (the contract's moveRound with no step, as every walk of the body ends)
+  on a run's last tick. The cause, MEASURED: lungeFrom asks the lunge's end by the body's radius less the
+  arithmetic's own width, so a stopped body lay in the prop by that width; a next lunge from there, asked the
+  same way, began in the prop where the rounding fell so, had no length and was rested for, for ever where a
+  knight against the body's other side kept it from walking (the giant of LA2.1, the knight at (-6, 2):
+  1 bare place, 19.33 s in J 47's scan; 0 bare, 2.00 s now).
+- da8e5a04, (b) THE KEEPERS: tests/sim/boss/still-knight-measure.ts (the measure, moved out of
+  still-knight.test.ts and shared), still-knight-giants.test.ts (the giants of every land after the first on
+  their own fields, the whole lattice of 1 L, 21 fights), still-knight-lands.test.ts (the Breakers of every
+  land after the first on their walled fields, the walls' band of 1 L, 20 fights: faults 0 and nothing mute
+  held everywhere; bare 0 held in lands 2 to 7; land 8's drum printed and not held). And
+  RED FIRST for (a): in still-knight.test.ts, "a gate reads as the wall it stands in".
+- 01968be2, the mend (a): `leansOnWall` reads the class `wall` or `gate` (BALANCE-feel.md l.307, read: a
+  walls' gate is "passable only by an escaping Plunderer").
+- 4994c935: the Charge's rim TAKEN OUT again; its test is a todo. Built in db7235a0, it moved 2 of the 9
+  stored rides (below). The lunge's rim stays.
+- 10f0619f: the merge of the trial's head.
+
+### (a) Why the merge of main moved the Bridge's reading (the line the lead will not land without)
+
+A GATE'S SOLID, NOT THE RUNNER'S RING. Main's gates (c4e49921) cut each wall at a gate and lay the gate there
+as one solid of class `gate`. J 47's `leansOnWall` read the class `wall` alone. So an Ogre whose Charge had no
+run because a gate stood in its lane did not give ground, rested where it stood and told nothing but what
+needs no run: 6.80 s at the knight at (-1.00, -10.64), which is the north rail's gate at x = 0. 6.80 s WAS A
+FAULT of J 47 against the gates, and is mended: with a gate read as the wall it stands in, MEASURED on the
+union: LA1.5 Bridge 3.60 s, LA1.8 Bridge 5.20 s (both as before the merge), LA1.3 Courtyard 4.80 s (5.20 s
+before the gates' mend; its gates stand in its sides).
+
+### (b) The scan, MEASURED on the union 10f0619f (the boss's folder alone, 12:07:50 to 12:17:35 PM MT)
+
+`nice -n 15 npx vitest run tests/sim/boss`: 191 files, 3,368 passed, 0 failed, 10 skipped, 8 todo, 583 s.
+The two new files add about 404 s of two cores to every whole run (MEASURED alone on db7235a0).
+
+| What | Fights | Places a fight | Bare | Faults | Longest between two attacks |
+|---|---|---|---|---|---|
+| Giants, lands 1 to 8, Open Field, whole lattice | 24 | 169 | 0 | 0 | 2.00 to 2.80 s |
+| Breakers, land 1, whole lattice | 3 | 1,345 / 295 / 296 | 0 | 0 | 4.80 / 3.60 / 5.20 s |
+| Breakers, lands 2 to 7, walls' band of 1 L | 16 | 280 a Courtyard, 52 a Bridge | 0 | 0 | 3.20 to 6.40 s (6.40 s: LA3.8, Bridge) |
+| Breakers, land 8, walls' band (the drum) | 4 | 280 / 52 | LA8.3 and LA8.6 74; LA8.9 2; LA8.8 0 | 0 | 7.85 s; 10.05 s; 7.50 s |
+
+So 24 of 24 giants (J 47 said 23 of 24: LA2.1 is the mended one). The whole lattice of the Breakers of lands
+2 to 8 was MEASURED only as a scratch: before the merge on J 47 (in J 47's section), and again on 01968be2 for
+12 of the 20 fights before I stopped it for the whole run (0 bare, 0 faults, longest 3.27 to 6.40 s; that tree
+still held the Charge's rim). On the final code the walls' band is the keeper; the inner places of lands 2 to
+8 are NOT MEASURED on it.
+
+### (c) The rim, and what was taken out
+
+The lunge: `if (tick + 1 >= own.until) endOnRim(solidsOf(state), boss);`. A body clear of every solid stands
+where it stood, bit for bit.
+The Charge: its rim was built and is OUT. MEASURED, `node tools/replay.mjs` on 01968be2 (with it): 7 of 9;
+FAIL judged/la1-1-none-seed-20261202-ipad.json from checkpoint 119 of 123 and
+judged/la1-1-none-seed-20261203-phone-upright.json from 124 of 126 (LA1.1's last fight is the Breaker); with
+that one line off, both PASS. On 4994c935 (without it, the final code before the trial's merge), 12:00:56 to
+12:07:00 PM MT: 9 of 9 PASS (a scan ran beside it: its times are no measure; --twice and --all-rates NOT RUN).
+So J 48 MOVES NO STORED RIDE as measured plain on the old main's rides; on the union NOT RUN (the head's
+stored rides are of the main before it, the lead's 11:58 AM mail).
+
+### MEASURED, the whole run on the union
+
+`nice -n 15 npm test; nice -n 15 npx tsc --noEmit -p .; nice -n 15 npm run build` in /tmp/wedge/tree4 at
+10f0619f, 12:17:45 to 12:56:25 PM MT, ALONE (beside it on my machine: reading files, one git fetch and mail;
+no other run): 993 files, 992 passed, 1 FAILED; 14,758 tests passed, 5 failed, 6 expected fail, 57 skipped,
+14 todo; 2,292.54 s. tsc 0. build 0.
+THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 failed: the riders' own, red on the trial's head
+0592589f by the lead's mails of 11:58 AM and 12:31 PM (mended in eeb09f67, which I do not merge: this rev
+touches nothing of tests/bots). Counted without it: 992 of 992 files green.
+tests/world/kit/ui_kit.icon.test.ts green this time (4,750 ms). No test that reads replays/ or judged/ is red
+on the head. The new files in the whole run: still-knight-giants 141 s, still-knight 155 s,
+still-knight-lands 513 s, run-stop 0.2 s.
+
+### Mutants (index.ts, the final code)
+
+`python3 /tmp/mut48.py` on 10f0619f, 12:56:40 to 12:58:16 PM MT (after the whole run, alone; the tree clean
+again after it): 20 of 20 RED. Among them: the lunge's rim taken out (run-stop.test.ts red), a gate not read
+(`wall` alone: 2 tests red), a gate alone read (4 red), leansOnWall false and true. The two mutants of the
+Charge's rim are gone with their line.
+
+### PICKS
+
+No new PICK. `endOnRim` stands under lungeFrom's PICK of a run's end; the gate read as the wall stands under
+giveGround's PICK and BALANCE-feel.md l.307. `node tools/picks.mjs --check` (on 01968be2): "picks:
+work/PICKS.md is not what a fresh writing gives (1709 picks in 353 files). Run npm run picks.", exit 1: the
+lead's file, not written by me. On the union 10f0619f, 12:58 PM MT: "picks: work/PICKS.md is not what a fresh
+writing gives (1827 picks in 375 files). Run npm run picks.", exit 1.
+
+### NOT DONE
+
+- The Breaker's Charge that a prop stops leaves the Ogre in the prop by 9.3e-10 L (run-stop.test.ts, the
+  todo). No place measured where the Ogre tells nothing for it.
+- Land 8's drum: the lead's mail of 12:48 PM MT rules "the Titan's drum at the wall stands as built", which I
+  read as this one; still-knight-lands.test.ts prints its counts and holds faults 0 there, as before.
+- The inner places of lands 2 to 8 on the final code; --twice and --all-rates of the replays; the bots'
+  levels before and after on walled levels (NOT RUN).
+- BUILD-57: the lock of a Runner's ring (1 (c)) and the frame's half of 3 (d): after this rev, red first.
+- As before: the locks of rides by case, the Courtyard's second Twin run, O376's seam, openIds/clearAt, the
+  rest of O1061, 12 (c), B613, O1072.
+
+### QUESTION, with my pick
+
+The Charge's rim moves 2 of 9 stored rides and mends no place I could measure. My pick: it stays out until the
+rides are made anew for another reason, and goes in with that round.
+
 ## J 47: the knight who stands still (BUILD-55, point 3): a boss that rests in an attack's place gives ground, A RULE MOVER with one PICK; the keeper of giant_hp_share above 0 (Dec 4, 2026, 11:33 AM MT)
 
 agent/boss-39, over J 46 (b514597f). THE MEASURED CODE IS a64741c923eabddbfb4567d0d5dc796e61fa5cd1 (= the
