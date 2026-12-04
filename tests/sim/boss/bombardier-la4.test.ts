@@ -41,6 +41,7 @@ function roller(strong = false) {
     burst: (attack: BombardierAttack, nth: number) => seams.burst!(f.state, f.ctx, f.fight, f.body, { attack, nth, x: 0, y: 0, r: f.kit.lob.radiusL, hit: false, self: false, fell: [] }),
     tick: () => seams.tick!(f.state, f.ctx, f.fight, f.body),
     staggers: () => seams.staggers!(f.state, f.ctx, f.fight, f.body),
+    staggersInStand: () => seams.staggersInStand!(f.state, f.ctx, f.fight, f.body),
   };
 }
 type Roller = ReturnType<typeof roller>;
@@ -338,7 +339,7 @@ describe('Happens (l.100): at the tell\'s end the husk bursts; with him in its r
     expect(r.staggers()).toEqual({ openS: n(f, 'dungroller.overturn_open_s'), blast: true });
     expect(r.staggers()).toBeNull();
     expect(said(f, FLIP)).toEqual([ring.liveAt]);
-    // Not asked while the burst was live (he stood open already: WAITS): no flip after it.
+    // Not asked while the burst was live (the kit's opening, a beat of the walk in): no flip after it.
     const g = roller();
     const b = skitterer(g.f, at(g.f.body.pos, inward(g.f), radius(g.f)));
     const second = ignite(g, b);
@@ -351,6 +352,65 @@ describe('Happens (l.100): at the tell\'s end the husk bursts; with him in its r
     g.tick();
     expect(g.staggers()).toBeNull();
     expect(said(g.f, FLIP)).toEqual([]);
+  });
+
+  it('"overriding the kit\'s 1.5 s self-blast stun" (l.100), through the role, the card\'s own case (l.101): the keg that lights the Skitterer under him catches him too; the husk bursts while he stands in the kit\'s stun: he takes the share a second time, the flip is said, and he stands open dungroller.overturn_open_s from the burst, never shorter than the stand he stood in', () => {
+    const r = roller();
+    const f = r.f;
+    const lob = f.kit.lob.radiusL;
+    // The keg lands where its ring reaches him by a hair; the Skitterer in it stands by him.
+    const s = lobbed(r, lob + f.body.hurtRadius - NEAR, 0);
+    s.husk.pos = at(f.body.pos, inward(f), radius(f) + f.body.hurtRadius - NEAR);
+    expect(Math.hypot(s.husk.pos.x - s.ring.shape.x, s.husk.pos.y - s.ring.shape.y)).toBeLessThan(lob + SIZE);
+    to(f, s.ring.hazard.endAt);
+    // The kit's own rule: the share once, and its stun, open.
+    expect(own(f).blasted).toBe(1);
+    expect(f.fight.open).toBe(true);
+    const kitEnd = f.fight.openUntil;
+    const h = chains(f)[0]!;
+    // The husk bursts within the kit's stun.
+    expect(h.liveAt).toBeLessThan(kitEnd);
+    to(f, h.liveAt - 1);
+    expect(f.fight.open).toBe(true);
+    expect(own(f).blasted).toBe(1);
+    expect(said(f, FLIP)).toEqual([]);
+    const before = f.body.hp;
+    tick(f);
+    expect(said(f, POP)).toEqual([h.liveAt]);
+    expect(said(f, FLIP)).toEqual([h.liveAt]);
+    expect(own(f).blasted).toBe(2);
+    expect(f.body.hp).toBeCloseTo(before - f.body.maxHp * n(f, 'bombardier.self_blast_share'), 9);
+    expect(mine(f).flipBy).toBe(0);
+    const flipEnd = h.liveAt + f.ctx.ticks(n(f, 'dungroller.overturn_open_s'));
+    // The overturn is the longer here, so the card's seconds run from the burst.
+    expect(flipEnd).toBeGreaterThan(kitEnd);
+    expect(f.fight.open).toBe(true);
+    expect(f.fight.openUntil).toBe(flipEnd);
+    to(f, flipEnd - 1);
+    expect(f.fight.open).toBe(true);
+    to(f, flipEnd + 1);
+    expect(f.fight.open).toBe(false);
+    // Flipped once, the share twice: the keg's and the husk's.
+    expect(said(f, FLIP)).toEqual([h.liveAt]);
+    expect(own(f).blasted).toBe(2);
+  });
+
+  it('asked in a stand as out of one, the one reckoning: the flip with the share while the burst is live, once; whichever of the two is asked first has it', () => {
+    for (const first of ['staggersInStand', 'staggers'] as const) {
+      const r = roller();
+      const f = r.f;
+      const a = skitterer(f, at(f.body.pos, inward(f), radius(f)));
+      const { ring } = ignite(r, a);
+      f.state.clock.tick = ring.liveAt - 1;
+      r.tick();
+      expect(r.staggersInStand()).toBeNull();
+      f.state.clock.tick = ring.liveAt;
+      r.tick();
+      expect(r[first]()).toEqual({ openS: n(f, 'dungroller.overturn_open_s'), blast: true });
+      expect(r.staggersInStand()).toBeNull();
+      expect(r.staggers()).toBeNull();
+      expect(said(f, FLIP)).toEqual([ring.liveAt]);
+    }
   });
 
   it('one hop: a Skitterer the husk\'s burst reaches dies as ash on that tick and is no husk, with no ring of its own; one a hair beyond lives; another husk in the ring keeps its own ring and clock', () => {
