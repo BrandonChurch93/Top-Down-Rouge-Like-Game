@@ -1023,7 +1023,8 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
     expect(f.state.clock.tick).toBe(longer);
     expect(f.fight.open).toBe(false);
     expect(own(f)).toMatchObject({ phase: 'tell', attack: 'roll', step: 1 });
-    expect(asked.map((a) => a.on)).toEqual(Array.from({ length: longer - began - 1 }, (_, k) => began + 1 + k));
+    // From the tick the stand began (the blast that began it is judged before the question) to its last.
+    expect(asked.map((a) => a.on)).toEqual(Array.from({ length: longer - began + 1 }, (_, k) => began + k));
     expect(asked.every((a) => a.phase === 'beat' && a.part === 'stand' && a.open)).toBe(true);
     const count = asked.length;
     ticks(f, 4);
