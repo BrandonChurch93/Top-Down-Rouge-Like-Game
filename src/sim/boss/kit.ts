@@ -67,8 +67,10 @@ export interface Kit {
   reviveRestS: number;
   /** Walk, in L a second, and the leading edge of a travelling body. */
   walkLs: number;
-  /** The gaits a giant's card can name (giantGait), each in L a second: `speed_slow`, `speed_walk`, `speed_run` of the riding speed. */
+  /** The gaits a giant can go at, each in L a second: `speed_slow`, `speed_walk`, `speed_run` of the riding speed. */
   gaitLs: Record<Gait, number>;
+  /** Each giant's gait: the speed class of its regular (giantGait). */
+  giantGait: Record<GiantOf, Gait>;
   /** A ground body's feelers (BALANCE-feel.md l.331): how far ahead they run, in L, and how many they are. */
   feelerAheadL: number;
   feelerRays: number;
@@ -328,6 +330,12 @@ export function kitOf(data: SimData, land: number): Kit {
       walk: n('speed_walk') * n('knight_ride_speed_L_s'),
       run: n('speed_run') * n('knight_ride_speed_L_s'),
     },
+    giantGait: {
+      Swarmer: giantGait(data, 'Swarmer'),
+      'Pack Flanker': giantGait(data, 'Pack Flanker'),
+      Charger: giantGait(data, 'Charger'),
+      Heavy: giantGait(data, 'Heavy'),
+    },
     feelerAheadL: proseNumber('ground_enemy_feeler_ahead_L'),
     feelerRays: proseNumber('ground_enemy_feeler_rays'),
     leadingEdgeL: n('boss_leading_edge_L'),
@@ -483,43 +491,37 @@ export function bodyIdOf(data: SimData, land: number, name: string): DataId {
 export const GIANTS = ['Swarmer', 'Pack Flanker', 'Charger', 'Heavy'] as const;
 export type GiantOf = (typeof GIANTS)[number];
 
-/** A gait a giant's card names: the plan's Slow, Walk and Run (`speed_slow`, `speed_walk`, `speed_run`). */
+/** A gait a giant goes at: the plan's Slow, Walk and Run (`speed_slow`, `speed_walk`, `speed_run`). */
 export type Gait = 'slow' | 'walk' | 'run';
+const GIANT_GAIT_WORDS: readonly Gait[] = ['slow', 'walk', 'run'];
 
 /**
- * The gait each giant's card names, by land and by the regular the giant is made of (the lead's ruling of
- * Dec 4, 2026, 5:42 AM MT, point 5: "The card's gait where a card names one (LA4 l.246 the Golem at Slow,
- * l.225 the Jackal at Run, l.204 the Skitterer at Walk); where a card names none, Walk as today"; the
- * manager's BUILD-48). A word of the card, no number: its line of body and gait in game-plan/boss-cards/.
- * Which cards name one, the lead's ruling of Dec 4, 2026, 7:17 AM MT: "a card names a gait where its
- * body-and-gait line carries one of the four gait words, in small letters as in capitals. So lands 2, 3 and 4
- * as you read them; in land 1 the Giant Gargoyle Hound (LA1 l.201, runs at the rider in a crouched lope)
- * takes Run and the two that walk stay at Walk; in land 7 the giant of l.220 takes Run and the two that walk
- * stay at Walk; land 8 stays at Walk; lands 5 and 6 name none and stay at Walk as today."
- * tests/sim/boss/giant-gait.test.ts reads every giant's card and holds this table to the cards.
+ * The regular each giant is made of, by its behaviour's whole name as BALANCE.md's table of the behaviours
+ * and the rosters write it (ENEMIES-bosses.md l.604: "its Swarmer, its Pack Flanker, and its Telegraphed
+ * Charger if it has one, otherwise its Heavy Shieldbearer"). Names of the plan, no number.
  */
-const GIANT_GAITS: Partial<Record<number, Partial<Record<GiantOf, Gait>>>> = {
-  // LA1-borderland-keep.md l.188 "Walks at the rider", l.201 "runs at the rider in a crouched lope", l.214
-  // "Walks heavily".
-  1: { Swarmer: 'walk', 'Pack Flanker': 'run', Charger: 'walk' },
-  // LA2-blackwood-weald.md l.186 "jerky Walk", l.196 "wide Run arcs", l.205 "Slow shuffling square steps".
-  2: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
-  // LA3-blighted-mire.md l.187 "shuffling Walk", l.196 "Run by drawing tail to mouth", l.206 "Slow wade".
-  3: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
-  // LA4-scorched-wastes.md l.204 "Travels at Walk", l.225 "Travels at Run", l.246 "Travels at Slow".
-  4: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
-  // LA5-frostpeak-pass.md l.173, l.187, l.201 and LA6-ashen-citadel.md l.172, l.186, l.200 name none.
-  // LA7-gloaming-glade.md l.207 "Walks at the rider", l.220 "runs in a low springing lope", l.234 "Walks at
-  // the rider".
-  7: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'walk' },
-  // LA8-dawnreach-terrace.md l.212 "Walks at the rider", l.239 "it walks with the lance braced"; l.226, the
-  // Giant Brazen Eye-Wheel, "rolls upright at the rider" and names none.
-  8: { Swarmer: 'walk', Charger: 'walk' },
+const GIANT_REGULAR: Record<GiantOf, string> = {
+  Swarmer: 'Swarmer', 'Pack Flanker': 'Pack Flanker', Charger: 'Telegraphed Charger', Heavy: 'Heavy Shieldbearer',
 };
 
-/** The gait a giant's card names; Walk where its card names none. */
-export function giantGait(land: number, giant: GiantOf): Gait {
-  return GIANT_GAITS[land]?.[giant] ?? 'walk';
+/**
+ * The gait of a giant: the speed class of its regular (the manager's BUILD-53, item 1, Dec 4, 2026, 8:25 AM
+ * MT: "EVERY GIANT GOES AT THE SPEED CLASS OF ITS REGULAR (LR74; game-plan/ENEMIES-bosses.md l.612;
+ * game-plan/BALANCE.md l.186 to l.189: Swarmer Walk 2.4, Pack Flanker Run 3.2, Heavy Shieldbearer Slow 1.8,
+ * Charger Walk 2.4)"; it stands over the lead's rulings of 5:42 and 7:17 AM MT of that day, which read the
+ * gait from the card's own line of body and gait). Read from the data's copy of that table, its columns
+ * Behaviour and Speed: the first word of the regular's Speed ("Walk 2.4; Ram travel per its card ..., not a
+ * gait" is Walk). Nothing is typed here, and a class this file holds no gait for throws.
+ */
+export function giantGait(data: SimData, giant: GiantOf): Gait {
+  const table = data.tables.firstRun['enemies']?.tables.find((t) => t.header.includes('Behaviour') && t.header.includes('Speed'));
+  if (!table) throw new Error('The data holds no table of the behaviours with a Speed (BALANCE.md l.184)');
+  const regular = GIANT_REGULAR[giant];
+  const speed = table.rows.find((r) => r['Behaviour']?.raw === regular)?.['Speed']?.raw;
+  const word = speed?.match(/^[A-Za-z]+/)?.[0].toLowerCase();
+  const gait = GIANT_GAIT_WORDS.find((g) => g === word);
+  if (gait === undefined) throw new Error(`The table of the behaviours gives the ${regular} no gait a giant goes at: "${speed ?? ''}"`);
+  return gait;
 }
 
 /** Which giant a row of a level names: the first of its roles that is built; null where none is. */
