@@ -2999,6 +2999,10 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number, guarded =
     // hit no weapon of the rider dealt says so, copied from the request whatever `weapon` holds; the key is
     // absent on every other.
     ...(hit.source === 'enemy' ? { source: 'enemy' as const } : {}),
+    // R113 (events.ts, `enemyHit`: "`from` is the place a FOE'S blow came from, on a hit that says `source:
+    // 'enemy'` alone ... copied by whoever lands the hit into a place of the event's own (never the request's
+    // object)"): absent on a hit with no place of its own and on every hit whose source is not an enemy.
+    ...(hit.source === 'enemy' && hit.from !== undefined ? { from: { x: hit.from.x, y: hit.from.y } } : {}),
   });
 }
 
