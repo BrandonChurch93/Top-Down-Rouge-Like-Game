@@ -3,6 +3,46 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## BOX LANES; LA4.9 ON MAIN; THE LEVELS' TABLE HELD FOR T35'S TIP (Dec 3, 2026, 5:53 PM MT)
+
+THE REV: agent/riders 48780836 = cf2e8c59 (da741d50 merged with main fc03d98d) + one commit, RIDERS BOX LANES.
+It holds one test and three lines of comment; no rule of the rider moves (bots/policy.ts differs in comment
+lines alone, so no ride of the gate moves by it: STATED, by reading the diff).
+
+THE LEAD'S ORDER (5:27 PM, the 22 lines that know a lane by `kind === 'capsule'`; mine is `threatShape`,
+bots/policy.ts l.289): the line draws on a SHOT along its own flight, and the contract words a shot as a
+capsule (types.ts, Shape: a shot is a capsule from where it was to where it is). A box is no shot, so it falls
+through that line and is given back as it lies, told or live, once or not; `shapeDistance` measures it by
+`boxDistance` (l.267), the two the lead's lattice measured with 0 places differing (work/INTEGRATION.md l.876,
+STATED). The other lines of bots/ that name a capsule: `shapeDistance` l.269 (the box's branch stands before
+it), l.291 (it makes the drawn-on shot), and bots/solids.ts l.50, which reads a SolidShape (a solid, a circle or
+a capsule by the contract's type), never a hazard's lane. If a box is ever laid as a flying shot (`once`, live,
+moved each step), the rider would judge it where it lies and not ahead of it: that is the one case a box could
+reach wrongly, and no maker lays it (STATED).
+- The test (tests/bots/policy.test.ts, "takes a lane laid as a box"): a lane longer than wide, all its sizes in
+  look aheads of the rider; `threatShape` gives the box back as it is for a told box, a live one and a live
+  `once` one; standing inside it he steers out across its short side and the place after the steer is outside
+  it; the tally counts the tell met and reacted; the same lane turned a quarter is left across x.
+- RED FIRST, MEASURED: with the box's line of `shapeDistance` made to answer a far number, `npx vitest run
+  tests/bots/policy.test.ts -t "lane laid as a box"`: 1 failed ("expected 1000000000 to be less than 0"); the
+  line put back: tests/bots/policy.test.ts 34 passed of 34.
+- THE HOLED SHAPE (`wholeOf` in threatShape, work/INTEGRATION.md l.690) is the contract's later cut (THE FLIP),
+  not in this rev. NOT DONE.
+
+WHOLE RUN, MEASURED on 48780836 itself in the full clone, niced, alone (5:33 to 5:52 PM): `npm test` exit 0:
+707 files passed of 707; 10,835 passed, 0 failed, 47 skipped, 1 expected fail, 13 todo; 1,140.57 s.
+`npx tsc --noEmit` exit 0, 0 lines. `npm run build` exit 0, 0 outside addresses that could be loaded.
+
+LA4.9 ON MAIN fc03d98d AS IT IS (MEASURED 5:25 PM, the lead's O725): the kept-alive rider, `node bots/levels.mjs
+--levels LA4.9 --windows wide --seeds 20`, 4 side by side: PASS, 20 of 20 clear, 0 threw; steps least 41,806,
+median 47,633.5, most 53,478; seed 8 clear at step 44,132. The same numbers as t34's tree with 5e001e6f's
+policy (the section below): main's rules are t34's.
+
+THE LEVELS' TABLE OF MAIN fc03d98d: NOT DONE, by my choice. The ride (320 rides, 3 side by side) was started
+5:25 PM and stopped by me at 5:32 PM (exit 143, nothing written): it would have ended about 7:10 PM on a main
+that t35 has by then replaced, and the cores were wanted for this rev's whole run before t35's tip. The levels'
+table is ridden once, on t35's pushed tip, by path, after the replays and LA1.1's table.
+
 ## LA4.9's 20 SEEDS ON T34'S DATA (Dec 3, 2026, 4:52 PM MT)
 
 MEASURED on a scratch never pushed (7ccfed30 = 10ab6d8a + agent/riders 48280eaf; data 850ac3a4f170), the
