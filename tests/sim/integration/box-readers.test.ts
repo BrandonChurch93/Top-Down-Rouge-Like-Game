@@ -17,12 +17,12 @@ import { boxDistance, shapeDistance } from '../../../bots/policy';
 import { settingNumber } from '../../../src/data/index';
 import { inHazardItem } from '../../../src/scenes/level/in-mark';
 import { keptLane, laneOf } from '../../../src/scenes/level/footprint';
-import { hazardLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { placeOf } from '../../../src/sim/boss/lords/beats';
 import { inShape, ownShape as lordsOwnShape } from '../../../src/sim/boss/lords/geometry';
 import { ownShape as roleOwnShape } from '../../../src/sim/boss/role';
-import { bodyInBox, shapeBox } from '../../../src/sim/contract/index';
+import { addHazard, bodyInBox, makeFixture, shapeBox } from '../../../src/sim/contract/index';
 import type { AnyShape, BoxShape, State } from '../../../src/sim/contract/index';
 import { shapeTouches } from '../../../src/sim/enemies/hand';
 import { siteFree } from '../../../src/sim/enemies/landrule';
@@ -150,11 +150,26 @@ function painted(b: BoxShape): BoxShape | null {
 }
 const paint = (b: BoxShape, p: { x: number; y: number }): boolean => { const q = painted(b); return q !== null && ref(q, p, 0); };
 
-/** The scene's item of a box is a capsule (model.ts l.1432), and in-mark.ts reads the item so. */
-function item(b: BoxShape): DrawItem {
-  const lane = laneOf(b)!;
-  return { kind: 'hazard', look: hazardLook('capsule', 'Hit'), x: lane.x0, y: lane.y0, x2: lane.x1, y2: lane.y1, size: lane.r } as unknown as DrawItem;
+/**
+ * The scene's own rows of a hazard whose shape is the box, taken from the scene's model whole (OWED O803: the
+ * item is the model's, not made here, so a field the model adds to it is read): a hazard in its tell on a
+ * state of the bed, one tick and one list. in-mark.ts reads the rows.
+ */
+const ROWS = new Map<BoxShape, DrawItem[]>();
+function rows(b: BoxShape): DrawItem[] {
+  const kept = ROWS.get(b);
+  if (kept) return kept;
+  const f = makeFixture();
+  const tick = f.state.clock.tick;
+  const span = f.ctx.ticks(1);
+  const h = addHazard(f.state, { ownerId: -1, owner: 'boss', attack: 'a test', class: 'Hit', phase: 'tell', shape: b, liveAt: tick + span, endAt: tick + span + span, once: false, own: {} });
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const made = model.list(f.state, 0).filter((it) => (it.kind === 'hazard' || it.kind === 'warning') && it.id === h.id).map((it) => ({ ...it }));
+  ROWS.set(b, made);
+  return made;
 }
+const inRows = (b: BoxShape, p: { x: number; y: number }): boolean => rows(b).some((it) => inHazardItem(it, p.x, p.y));
 
 /** Where the table is written, when a run asks for it. */
 const OUT = process.env['BOX_READERS_OUT'];
@@ -272,8 +287,8 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
     hold('scene laneOf + marks fill squared, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
     hold('scene laneOf + marks fill squared, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
     hold('scene laneOf + marks fill squared, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
-    hold('scene inHazardItem of the box\'s item, boxes longer than wide (in-mark.ts l.44)', (b, p) => inHazardItem(item(b), p.x, p.y), { radii: [0], only: (a) => a.half > a.box.w });
-    hold('scene inHazardItem of the box\'s item, boxes not longer than wide', (b, p) => inHazardItem(item(b), p.x, p.y), { radii: [0], only: (a) => a.half <= a.box.w });
+    hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.43)', inRows, { radii: [0], only: (a) => a.half > a.box.w });
+    hold('scene inHazardItem of the model\'s rows of the box, boxes not longer than wide', inRows, { radii: [0], only: (a) => a.half <= a.box.w });
   });
 
   it('the scene: keptLane cuts a lane at the box\'s hindmost corner', () => {
