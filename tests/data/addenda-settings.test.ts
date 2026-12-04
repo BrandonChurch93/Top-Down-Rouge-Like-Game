@@ -11,6 +11,9 @@ import manifest from '../../src/data/MANIFEST.json';
 const prov = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; heading?: string }>;
 const laid = (Object.keys(settings) as SettingName[]).filter((n) => prov[n]!.source === 'addendum');
 const files = [...new Set(laid.map((n) => prov[n]!.file))];
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file names its own time limit, and none
+// stands on vitest's 5,000 ms. These read the addenda and the where file from the disk.
+const READS_CARRIED_FILES_MS = 60_000;
 
 describe('the settings of the kit\'s addenda', () => {
   it('holds every line of the addendum\'s list as one number, by the addendum\'s own name, with its file and line', () => {
@@ -34,7 +37,7 @@ describe('the settings of the kit\'s addenda', () => {
       }
     }
     expect(lines).toBe(laid.length);
-  });
+  }, READS_CARRIED_FILES_MS);
   // A row of the where file whose addendum has no setting in the made data would not be seen above (the files
   // there are the ones the data's settings name): so every row is held here, by the row's own file and heading.
   it('holds every row of pipeline/addenda.where.tsv: its addendum is read, and each line of its list stands in the made data at the addendum\'s number', () => {
@@ -60,7 +63,7 @@ describe('the settings of the kit\'s addenda', () => {
       expect(lines, `${file!}: the lines under ${heading!}`).toBeGreaterThan(0);
     }
     expect(rows.length).toBe(files.length);
-  });
+  }, READS_CARRIED_FILES_MS);
   it('names each addendum as a source of the data set, and no setting of an addendum is a setting of the plan', () => {
     const sources = manifest.sources as Record<string, { sha256: string }>;
     for (const file of files) expect(sources[file]?.sha256, file).toMatch(/^[0-9a-f]{64}$/);
@@ -68,5 +71,5 @@ describe('the settings of the kit\'s addenda', () => {
     const dir = (manifest.counts as unknown as { addendaRead: string[] }).addendaRead;
     expect([...dir].sort()).toEqual([...files].sort());
     for (const n of laid) expect(prov[n]!.file.startsWith('game-plan/'), n).toBe(false);
-  });
+  }, READS_CARRIED_FILES_MS);
 });
