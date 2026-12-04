@@ -20,6 +20,7 @@ import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
+import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, rooted, strikeClass } from './hand';
@@ -607,12 +608,10 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
  * shots and harmful ground marks still on screen vanish, and marks not yet released are dropped"): true from
  * the tick the field clears to the warning's end. The boss takes the ordinary bodies on that tick, in its own
  * move, after this module's; a body's marks go with it but for what outlives it (own.stays: a Toad's loosed
- * glob and its pool, a Lingering Bile ring, a Cinder Fall pulse, a Splitter's brood that has not risen), and
- * those are this module's to drop (shotsCleared, effectsCleared, broodsCleared; ENEMIES-behaviours.md l.697,
- * "Drop their active and pending hazards"), at its move's end, so that none of them hurts on the clearing's
- * own tick.
- * NOT BUILT: a Sapper's live blast and a dead Sapper's fuse (sapper.ts) are not dropped here; the fuse hurts
- * enemies alone, the blast is live for its own short window.
+ * glob and its pool, a Lingering Bile ring, a Cinder Fall pulse, a Splitter's brood that has not risen,
+ * a Sapper's live blast and a dead Sapper's pop), and those are this module's to drop (shotsCleared,
+ * effectsCleared, broodsCleared, blastsCleared; ENEMIES-behaviours.md l.697, "Drop their active and pending
+ * hazards"), at its move's end, so that none of them hurts on the clearing's own tick.
  * PICK (ENEMIES-bosses.md l.72 says "still on screen"; l.69 removes the bodies off the screen, and a mark left
  * with no body is nothing the plan keeps; the lead's ruling of Dec 3, 2026, 10:43 PM MT): the marks off the
  * screen go as well. To undo: ask the view of each mark in the two calls.
@@ -1847,6 +1846,7 @@ export const enemies: EnemiesModule = {
         shotsCleared(state);
         effectsCleared(state);
         broodsCleared(state);
+        blastsCleared(state);
       }
       // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
       shotsNoted(state, 'move');

@@ -190,6 +190,44 @@ describe('the warning\'s clearing drops what outlives its body (ENEMIES-bosses.m
     }
   });
 
+  it('a Sapper\'s blast that goes live on the clearing\'s tick is spent in that move, and a dead Sapper\'s pop goes (ENEMIES-behaviours.md l.697)', () => {
+    const LIT = 'Lit Fuse, Sapper';
+    const blasts = (b: Bed): Hazard[] => b.state.hazards.filter((h) => h.own['hand'] === 'sapper.blast');
+    const pops = (b: Bed): Hazard[] => b.state.hazards.filter((h) => h.own['hand'] === 'sapper.dead' && h.phase !== 'spent');
+    const wait = (b: Bed): number => b.ctx.ticks(proseNumber('boss_warning_field_clears_at_s'));
+    const bed = makeBed();
+    const e = bed.put(bodyId(bed.data, 'LA1', 'Siege Sapper'), 'regular', near(bed, num(LIT, 'range_L') / 2));
+    for (let n = 0; n < bed.ctx.ticks(num(LIT, 'tell_s')) && blasts(bed).length === 0; n++) bed.step();
+    const [ring] = blasts(bed);
+    expect(ring, 'the fuse is lit').toBeDefined();
+    // The fuse burns longer than the wait for the clearing: the warning begins so that the two fall on one tick.
+    expect(ring!.liveAt - bed.state.clock.tick).toBeGreaterThanOrEqual(wait(bed));
+    while (bed.state.clock.tick < ring!.liveAt - wait(bed)) bed.step();
+    const clearAt = warn(bed);
+    expect(clearAt).toBe(ring!.liveAt);
+    while (bed.state.clock.tick < clearAt - 1) tick(bed);
+    expect(ring!.phase).toBe('tell');
+    tick(bed, () => {
+      expect(ring!.phase).toBe('spent');
+      takeBodies(bed);
+    });
+    expect(e.gone).toBe(true);
+    expect(blasts(bed)).toEqual([]);
+
+    // A Sapper killed before the clearing leaves its pop, which waits with no body: it goes too.
+    const late = makeBed();
+    const clearLate = warned(late);
+    const dead = late.put(bodyId(late.data, 'LA1', 'Siege Sapper'), 'regular', near(late, num(LIT, 'range_L') * 4));
+    dead.slowMult = 0;
+    while (late.state.clock.tick < clearLate - 1) tick(late);
+    kill(late, dead);
+    expect(pops(late).length, 'the pop is laid').toBe(1);
+    expect(pops(late)[0]!.endAt).toBeGreaterThan(clearLate);
+    tick(late);
+    expect(late.state.clock.tick).toBe(clearLate);
+    expect(pops(late)).toEqual([]);
+  });
+
   it('neither mark hurts on the clearing\'s own tick: each is spent in the enemies\' move, before the boss takes the bodies', () => {
     const bed = makeBed();
     const clearAt = warned(bed);
