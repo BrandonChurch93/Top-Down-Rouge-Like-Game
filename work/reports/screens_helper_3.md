@@ -2,6 +2,28 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## HAND-IN OVER THE LANDED t36: 57fcd618f (Dec 3, 2026, 10:19 PM MT). RIDES t38 THROUGH G
+
+Head 57fcd618f95ca842f1c386720e4d0d714001b585: the landed main 36e6bd111 and origin/agent/screens 1c9addbdd
+merged (no conflict, never rebased). G did not take it into its t37 rev (G's mail of 10:00 PM MT: its whole run
+began 9:58 PM on 5d1e4c9a), so it rides t38 through G; told to the lead at 10:13 PM MT.
+WHAT IT HOLDS OF MINE that is not on main (the sections below tell each):
+- PAINT 61e9cb27c (red 7c73467b5): a word's baseline where the browser lays it in the layout's points; the
+  hud's 3 px (O640) cured. `src/ui/paint.ts`, `tests/ui/paint-treatment.test.ts` (26 of 26).
+- LINE BREAKS bf8ef0233 (red 70bf3e7a2): the two lists read from `views.lineBreakRules` (O655);
+  `src/ui/line-break-rules.json` ended.
+- `tests/ui/paint-well.test.ts` a35b973dc: two tests of `scroll.track`'s turned well (O640).
+- O500 2e96139e (in G's rev F already). This report.
+MEASURED on 57fcd618f:
+- the whole `npm test` (9:55 to 10:16 PM MT, niced, alone of mine; the machine loaded by other agents' runs):
+  exit 0; 778 files passed, 0 failed; 11,726 passed, 1 expected fail, 51 skipped, 9 todo. tsc is of that run.
+- build 0 (3,428 files, 95,437,722 bytes); hostcheck PASS.
+- tests/ui on a never-pushed scratch with `public/assets/ui/kit` of origin/agent/world-sheets 39007fc5e laid
+  over (10:17 to 10:19 PM MT): 104 files, 1,190 passed, 2 skipped, exit 0.
+MANIFEST.json not moved. PICKS: 0 new. NOT DONE: the later lines of a word of many lines (1 to 3 px low on a
+phone, cause told below, not cured); 20 of 359 words measured off the proof's row by 1 or 2 px (list below);
+the clock's foot rows; a window that is none of the four has no proof; the costs on a phone (UNKNOWN).
+
 ## THE SCREENS' REV H HELD; A WORD OF MANY LINES, WHY ITS LATER LINES STAND 1 TO 3 PX LOW (Dec 3, 2026, 9:41 PM MT)
 
 Tip f6db367ae = bf8ef0233 + a merge of origin/agent/screens 69ef419da (rev H, code 3c67e654); no conflict;
