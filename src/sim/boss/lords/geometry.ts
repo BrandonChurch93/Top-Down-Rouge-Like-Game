@@ -71,17 +71,19 @@ export function fan(at: Vec, dir: number, halfAngle: number, reach: number): Sha
  * PICK (ENEMIES-lords.md l.28 "a band or lane by full width"; the contract has no rectangle, asked for
  * CONTRACT 3 as `box`): the capsule's round ends lie inside the stated length, so the mark reaches no farther
  * than the card says; its two far corners are rounded off by half the width.
- * BUILD-36 ("nothing of a lane hurts beyond its card's rectangle"): that holds at every length. A STAND-IN
- * where the stretch is shorter than the lane is wide (a lane the wall cuts short): the capsule is then a
- * circle of the stretch's own length, so it reaches past neither end and covers less of the width than the
- * card's rectangle does. To undo: the contract's box, once every reader of a hazard's shape takes it.
+ * BUILD-36 ("nothing of a lane hurts beyond its card's rectangle") and the STAND-IN of the lead's rule of
+ * Dec 3, 2026, 5:27 PM MT ("a capsule as wide as the lane, drawn in at both ends so it reaches past neither
+ * end of the card (the four corners short)"): that holds at every length. It is the lane's front at its
+ * whole depth (`head`): from one width up a capsule along the lane, as before; a stretch shorter than the
+ * lane is wide (a lane the wall cuts short) is a capsule across it, as round as the stretch is long, so that
+ * it reaches past neither end and is told as wide as its front hurts.
+ * PICK (the same l.28; types.ts, BoxShape: "a box of no length is its middle alone"): a lane of no length is
+ * its start alone, a place with no width. To undo all of it: the contract's box, once every reader of a
+ * hazard's shape takes it; the card's rectangle rides in the hazard's mark until then (frame.ts, layLane).
  */
 export function lane(from: Vec, aim: number, length: number, wide: number): Shape & { kind: 'capsule' } {
   const long = Math.max(0, length);
-  const r = Math.min(wide, long) / 2;
-  const a = along(from, aim, r);
-  const b = along(from, aim, long - r);
-  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+  return head(from, aim, long, wide, long, long);
 }
 
 /**
@@ -138,7 +140,8 @@ export function boxRound(from: Vec, aim: number, wide: number, parts: readonly (
  * PICK (the same lack of a rectangle): a head at least as deep as it is wide is a capsule along the lane,
  * inside its own depth; a head wider than it is deep is a capsule across the lane, its round ends inside the
  * lane's width. Either way its front edge is at `front`, it reaches no farther than the lane's end and no
- * farther back than its start; only its corners are rounded off.
+ * farther back than its start; only its corners are rounded off. A head of no depth (a front that has not
+ * left the lane's start; a lane of no length) is that one place, with no width, as a lane of no length is.
  */
 export function head(from: Vec, aim: number, length: number, wide: number, depth: number, front: number): Shape & { kind: 'capsule' } {
   const f = Math.min(length, Math.max(0, front));
@@ -152,7 +155,7 @@ export function head(from: Vec, aim: number, length: number, wide: number, depth
   }
   const r = deep / 2;
   const mid = along(from, aim, f - r);
-  const half = wide / 2 - r;
+  const half = deep > 0 ? wide / 2 - r : 0;
   const a = along(mid, aim + TURN / 4, -half);
   const b = along(mid, aim + TURN / 4, half);
   return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };

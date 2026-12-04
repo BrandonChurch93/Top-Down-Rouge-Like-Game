@@ -145,6 +145,9 @@ function onArc(at: Vec, aim: number, side: number, turn: number, over: number, s
   return { p: along(along(at, aim, forth), aim + TURN / 4, aside), dir: aim + side * a };
 }
 
+/** A straight piece of a wake: its capsule, and the line it lies along, a point and a heading. */
+type Piece = { shape: Shape & { kind: 'capsule' }; at: Vec; dir: number };
+
 /**
  * B4 Undertow Mooring (l.250 to l.259): two curved wakes from his flukes that turn away from each other, a dry
  * pocket between them; only each wake's moving front hurts.
@@ -190,28 +193,31 @@ function undertowMooring(code: string, heading: string): LordCard {
     return lo;
   };
   /**
-   * The `i`th straight piece of a wake `length` long: its round ends lie inside the wake's stated length, as a
-   * lane's do (geometry.ts, lane), at every length: a wake the wall cuts shorter than it is wide is told as
-   * round as it is long and no rounder (BUILD-36; a STAND-IN as the short lane's is).
+   * The `i`th straight piece of a wake `length` long, and the line it lies along (a point and a heading). Its
+   * round ends lie inside the wake's stated length, as a lane's do (geometry.ts, lane), at every length: a
+   * wake the wall cuts shorter than it is wide is one stretch across its heading, as round as it is long and
+   * as wide as the wake, and each piece is that stretch (BUILD-36 and the STAND-IN, as the short lane's is).
    */
-  const pieceOf = (c: CardCtx, at: Vec, side: number, turn: number, length: number, i: number): Shape & { kind: 'capsule' } => {
-    const inset = Math.min(wide / 2, length / 2);
+  const pieceOf = (c: CardCtx, at: Vec, side: number, turn: number, length: number, i: number): Piece => {
+    if (length < wide) {
+      const dir = onArc(at, c.own.aim, side, turn, over, length / 2).dir;
+      return { shape: lane(at, dir, length, wide), at, dir };
+    }
+    const inset = wide / 2;
     const point = (k: number): Vec => onArc(at, c.own.aim, side, turn, over, inset + ((length - inset - inset) * k) / pieces).p;
     const a = point(i);
     const b = point(i + 1);
-    return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: inset };
+    return { shape: { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r: inset }, at: a, dir: bearing(a, b) };
   };
   /**
-   * The paint of a piece (the lead's rule of Dec 3, 2026, 5:27 PM MT: the card's rectangle rides in the mark
+   * PICK (l.253 "Two curved Undertow Stampede lanes"; the contract's box is straight, types.ts BoxShape): the
+   * paint of a piece (the lead's rule of Dec 3, 2026, 5:27 PM MT: the card's rectangle rides in the mark
    * as a box): the rectangle along the piece, the wake's width across, that holds the piece end to end, and
    * with it the front while the piece carries it (the front is as deep as a piece is long or deeper, and lies
    * along the wake where it is, so it reaches back out of its piece): the paint at no time shows less than
    * what hurts, and the picture cuts a live Stampede behind what hurts by itself.
    */
-  const printOf = (piece: Shape & { kind: 'capsule' }, crest?: Shape & { kind: 'capsule' }): BoxShape => {
-    const a = { x: piece.x0, y: piece.y0 };
-    return boxRound(a, bearing(a, { x: piece.x1, y: piece.y1 }), wide, crest ? [piece, crest] : [piece]);
-  };
+  const printOf = (piece: Piece, crest?: Shape & { kind: 'capsule' }): BoxShape => boxRound(piece.at, piece.dir, wide, crest ? [piece.shape, crest] : [piece.shape]);
   const place = (c: CardCtx, card: LordCard, strikeAt: number, mirror: boolean): number => {
     // PICK (l.252 "starting at the flukes on the locked rider bearing" names no point for the flukes, and
     // l.254 has him set them down before him: "Sets flukes down; sinks to hips"): both wakes leave one
@@ -230,7 +236,7 @@ function undertowMooring(code: string, heading: string): LordCard {
       // The wake's mark, laid in straight pieces (pieceOf).
       for (let i = 0; i < pieces; i++) {
         const piece = pieceOf(c, at, side, turn, length, i);
-        const h = lay(c, card, piece, strikeAt, of);
+        const h = lay(c, card, piece.shape, strikeAt, of);
         // "Tell: Two curved Undertow Stampede lanes" (l.253): the piece's rectangle is its mark, a stampede's.
         printLane(c, h, 'stampede', printOf(piece));
         h.own['side'] = side;

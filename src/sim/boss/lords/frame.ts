@@ -393,10 +393,11 @@ export function spend(c: CardCtx, h: Hazard): void {
 /**
  * A card stands a thing in the ring for a while (V3's upright pikes). A solid one is laid with the field as a
  * barrier (contract 3, S1: `field.raise?`), which "blocks and never hurts": a round-ended row shape of a card
- * (geometry.ts `lane`) is the barrier's capsule point for point. A solid prop that is a box is laid as the
- * STAND-IN of a lane (the contract's SolidShape holds a circle and a capsule, no box): the capsule that lies
- * in it, as wide as the box and drawn in at both ends, as round as the box is long where it is shorter than
- * wide; the prop keeps the box for the picture. `passUntilClear`: "If the rider occupies a
+ * (geometry.ts `lane`) is the barrier's capsule point for point.
+ * PICK (types.ts, SolidShape holds a circle and a capsule and no box; ENEMIES-lords.md l.28 "a band or lane
+ * by full width"): a solid prop that is a box is laid as the STAND-IN of a lane, the capsule that lies in it,
+ * as wide as the box and drawn in at both ends, as round as the box is long where it is shorter than wide;
+ * the prop keeps the box for the picture. No lord stands a box today. To undo: a box among the solids. `passUntilClear`: "If the rider occupies a
  * pike segment as it locks, do not move or pin the rider: that segment stays non-solid to the rider until
  * they leave its footprint once" (ENEMIES-lords.md, V3's Strike). A field with no `raise` lays nothing and
  * the prop stands for the picture alone.

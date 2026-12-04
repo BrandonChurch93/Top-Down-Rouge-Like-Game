@@ -6,8 +6,8 @@
 // the game.
 import { describe, expect, it } from 'vitest';
 import type { Shape } from '../../../../src/sim/contract/index';
-import { boxRound, lane, laneBox } from '../../../../src/sim/boss/lords/geometry';
-import { NEAR, at, enter, hazards, inside, lordBody, lordFixture, own, rideTo, tick, toGate, toPhase, until } from './helpers';
+import { boxRound, head, lane, laneBox } from '../../../../src/sim/boss/lords/geometry';
+import { NEAR, at, enter, hazards, inside, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
 import { toTell } from './lord-suite';
 import { take } from './plan-lords';
@@ -67,17 +67,33 @@ describe('a lane reaches past neither end of its stretch (BUILD-36)', () => {
         const ux = Math.cos(aim);
         const uy = Math.sin(aim);
         const c = lane(from, aim, length, wide!);
-        for (const b of [laneBox(from, aim, length, wide!), boxRound(from, aim, wide!, [c])]) {
+        const boxes = [laneBox(from, aim, length, wide!), boxRound(from, aim, wide!, [c])];
+        // The card's rectangle is as long as the card says, to a part in a thousand million; the box round a
+        // capsule is as long as the capsule's own places are, which are rounded where they lie.
+        expect(Math.abs(Math.hypot(boxes[0]!.hx, boxes[0]!.hy) - length / 2), `length ${length}`).toBeLessThanOrEqual(length * EPS);
+        for (const b of boxes) {
           const half = Math.hypot(b.hx, b.hy);
-          expect(Math.abs(half - length / 2), `length ${length}`).toBeLessThanOrEqual(length * EPS);
+          expect(Math.abs(half - length / 2), `length ${length}`).toBeLessThanOrEqual(EPS);
           expect(b.w).toBeCloseTo(wide! / 2);
           // Its long side lies along the aim: nothing of its half vector across it, to a part in a thousand million.
           expect(Math.abs(b.hx * uy - b.hy * ux), `length ${length}, aim ${i}`).toBeLessThanOrEqual(half * EPS);
-          expect(b.hx * ux + b.hy * uy).toBeGreaterThan(0);
+          expect(b.hx * ux + b.hy * uy).toBeGreaterThanOrEqual(0);
           // Its middle is the stretch's.
           expect(b.x).toBeCloseTo(from.x + (ux * length) / 2);
           expect(b.y).toBeCloseTo(from.y + (uy * length) / 2);
         }
+      }
+    }
+  });
+
+  it(`geometry.head with no depth, at ${AIMS} aims: a front that has not left the lane's start, or a lane of no length, is that one place and no line across it`, () => {
+    const from = { x: wide! / 3, y: -wide! / 7 };
+    for (let i = 0; i < AIMS; i++) {
+      const aim = (TURN * i) / AIMS;
+      for (const c of [head(from, aim, wide! * 2, wide!, wide! / 2, 0), head(from, aim, 0, wide!, wide! / 2, wide!)]) {
+        expect(c.r).toBe(0);
+        expect(Math.hypot(c.x0 - from.x, c.y0 - from.y)).toBeCloseTo(0);
+        expect(Math.hypot(c.x1 - from.x, c.y1 - from.y)).toBeCloseTo(0);
       }
     }
   });
@@ -97,8 +113,19 @@ describe('a lane reaches past neither end of its stretch (BUILD-36)', () => {
         // End to end it is the stretch asked for, short or long.
         expect(s.back).toBeCloseTo(0);
         expect(s.front).toBeCloseTo(length);
-        // As wide as the card from one width up; a shorter stretch as round as it is long (the STAND-IN).
+        // Its round is half the width from one width up; a shorter stretch is as round as it is long.
         expect(c.r).toBeCloseTo(Math.min(wide!, length) / 2);
+        // As wide as the card at every length but none (the lead's rule of Dec 3, 2026, 5:27 PM MT: "a capsule
+        // as wide as the lane"); a lane of no length is its start alone, as a box of no length is its middle.
+        expect(s.side, `length ${length}, its width`).toBeCloseTo(length > 0 ? wide! / 2 : 0);
+        // What is told is no narrower and no shorter than what hurts: the front, a half width deep here, at
+        // its launch, at each quarter of the stretch and at its end, lies within the told lane's reach and width.
+        for (let q = 0; q <= 4; q++) {
+          const front = span(head(from, aim, length, wide!, wide! / 2, (length * q) / 4), from, aim);
+          expect(front.back, `length ${length}, the front at ${q} quarters`).toBeGreaterThanOrEqual(s.back - EPS);
+          expect(front.front, `length ${length}, the front at ${q} quarters`).toBeLessThanOrEqual(s.front + EPS);
+          expect(front.side, `length ${length}, the front at ${q} quarters`).toBeLessThanOrEqual(s.side + EPS);
+        }
         if (length < wide!) short += 1;
       }
     }
@@ -130,6 +157,8 @@ describe('a lane reaches past neither end of its stretch (BUILD-36)', () => {
     const told = span(marks[0]!.shape as Capsule, foot, aim);
     expect(told.front).toBeLessThanOrEqual(travel + EPS);
     expect(told.back).toBeGreaterThanOrEqual(-EPS);
+    // Told as wide as the card, short as the run is: the front that hurts is no wider than what was told.
+    expect(told.side).toBeCloseTo(wide! / 2);
     expect(inside(marks[0]!.shape, at(foot, aim, travel + NEAR))).toBe(false);
     // The paint: the card's rectangle to the run's end, the plan's width across, from his front foot on his aim.
     const print = marks[0]!.mark!;
@@ -146,14 +175,17 @@ describe('a lane reaches past neither end of its stretch (BUILD-36)', () => {
       for (const h of hazards(f)) {
         if (h.phase !== 'live') continue;
         live += 1;
-        expect(span(h.shape as Capsule, foot, aim).front).toBeLessThanOrEqual(travel + EPS);
+        const hurts = span(h.shape as Capsule, foot, aim);
+        expect(hurts.front).toBeLessThanOrEqual(travel + EPS);
+        expect(hurts.back).toBeGreaterThanOrEqual(-EPS);
+        expect(hurts.side).toBeLessThanOrEqual(told.side + EPS);
       }
     }
     expect(live).toBeGreaterThan(0);
   });
 
   it('B4 Undertow Mooring with the Baron against the wall and the rider at the wall a little round from him: a wake the wall cuts shorter than it is wide is told no rounder than it is long', () => {
-    const [wakeWide] = take(B4, 'When', 'Lock two NUM L constant-curvature wake lanes');
+    const [wakeWide, leftDeg, over, rightDeg] = take(B4, 'When', 'Lock two NUM L constant-curvature wake lanes starting at the flukes on the locked rider bearing: the left arc changes heading by NUM degrees over NUM L and the right by NUM degrees');
     const f = lordFixture({ land: 3 });
     enter(f);
     // B4 is the first tell of Phase II (ENEMIES-lords.md l.211): through the break before it the Baron is held against the wall and
@@ -169,16 +201,48 @@ describe('a lane reaches past neither end of its stretch (BUILD-36)', () => {
       const c = h.shape as Capsule;
       expect(c.kind).toBe('capsule');
       expect(c.r + c.r).toBeLessThanOrEqual(Math.min(wakeWide!, travel) + EPS);
-      // The paint of a piece: a box along the piece, the wake's width across, that holds it end to end.
+      // The paint of a piece: a box along the wake there, the wake's width across, that holds the piece end
+      // to end; and the piece is told as wide as the wake, short as the wake is.
       const print = h.mark!;
       expect(print.kind).toBe('stampede');
       if (print.shape.kind !== 'box') throw new Error(`the mark is a ${print.shape.kind}`);
-      expect(print.shape.w * 2).toBeCloseTo(wakeWide!);
-      expect(Math.hypot(print.shape.hx, print.shape.hy) * 2).toBeCloseTo(Math.hypot(c.x1 - c.x0, c.y1 - c.y0) + c.r + c.r);
-      expect(print.shape.x).toBeCloseTo((c.x0 + c.x1) / 2);
-      expect(print.shape.y).toBeCloseTo((c.y0 + c.y1) / 2);
+      const b = print.shape;
+      const half = Math.hypot(b.hx, b.hy);
+      expect(b.w * 2).toBeCloseTo(wakeWide!);
+      expect(half).toBeGreaterThan(0);
+      const told = span(c, { x: b.x, y: b.y }, Math.atan2(b.hy, b.hx));
+      expect(told.back).toBeCloseTo(-half);
+      expect(told.front).toBeCloseTo(half);
+      expect(told.side).toBeCloseTo(wakeWide! / 2);
+      if (travel < wakeWide!) {
+        expect(half * 2).toBeCloseTo(travel);
+        // A short wake's one stretch lies along the wake's own heading at its middle: off the locked bearing
+        // by its side's turn over half its length, the left's or the right's.
+        const off = Math.abs(Math.atan2(Math.sin(Math.atan2(b.hy, b.hx) - own(f).aim), Math.cos(Math.atan2(b.hy, b.hx) - own(f).aim)));
+        const turns = [leftDeg!, rightDeg!].map((deg) => (radians(deg) * travel) / 2 / over!);
+        expect(Math.min(...turns.map((t) => Math.abs(off - t))), `off the bearing by ${off}, the turns ${turns.join(' and ')}`).toBeLessThan(EPS);
+      }
       if (travel < wakeWide!) short += 1;
     }
     expect(short).toBeGreaterThan(0);
+    // Through the strike: a front that hurts lies inside its piece's mark, which is still the wake's width
+    // and a bend's breadth more at the most, and no front of a short wake reaches past the wake's end.
+    let live = 0;
+    while (own(f).card === 'B4' && own(f).step !== 'recovery') {
+      tick(f);
+      for (const h of hazards(f)) {
+        if (h.phase !== 'live') continue;
+        if ((h.own['travel'] as number) < wakeWide!) live += 1;
+        const print = h.mark!.shape;
+        if (print.kind !== 'box') throw new Error(`the mark is a ${print.kind}`);
+        const half = Math.hypot(print.hx, print.hy);
+        const hurts = span(h.shape as Capsule, { x: print.x, y: print.y }, Math.atan2(print.hy, print.hx));
+        expect(hurts.back).toBeGreaterThanOrEqual(-half - EPS);
+        expect(hurts.front).toBeLessThanOrEqual(half + EPS);
+        expect(hurts.side).toBeLessThanOrEqual(print.w + EPS);
+        expect(print.w).toBeLessThanOrEqual((wakeWide! / 2) * (1 + Math.sin(radians(Math.max(leftDeg!, rightDeg!)))));
+      }
+    }
+    expect(live).toBeGreaterThan(0);
   });
 });
