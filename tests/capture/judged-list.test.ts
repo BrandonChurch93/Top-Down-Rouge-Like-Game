@@ -95,6 +95,10 @@ describe('a view of the judged list', () => {
     expect(rowCells(plain)[at]).toBe(still.shows);
     expect(rowCells(ended)[at]).toBe(`the Results. ${endWords('Defeat')}`);
     expect(endWords('Victory')).toContain('Victory');
+    // A view whose ride shows less than the table's words says the limit after them, and after the end where both stand.
+    const less = judgedRows(oneUnit({ still1: { ...still, limit: 'A LIMIT: two.' }, still4: { ...still, shows: 'the Results', end: 'Defeat', limit: 'A LIMIT: two.' } }), { windows, find: () => found });
+    expect(less.rows.map((r) => rowCells(r)[at])).toEqual([`${still.shows}. A LIMIT: two.`, `the Results. ${endWords('Defeat')} A LIMIT: two.`]);
+    expect(plain.limit).toBeNull();
     // A view that is not set says no end, whatever the config holds.
     const waits = judgedRows(oneUnit({ still4: { ...still, seed: null, end: 'Defeat' } }), { windows, files: [] });
     expect(rowCells(waits.rows[0]!)[at]).toBe(still.shows);

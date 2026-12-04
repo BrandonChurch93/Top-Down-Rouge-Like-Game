@@ -32,7 +32,7 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
 import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { endScreen, firstMomentOf, keptAlive, recordRide, replayName, rideReadings, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { endScreen, firstMomentOf, keptAlive, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -60,6 +60,18 @@ const SECOND_PLACES = 3;
  * last fight; "Level up" of the run's screens is the ride's last hand (the first is the game's still 2); "Chest"
  * is the first chest's summary; "Results" is the end of the ride in the sideways phone. "Main" and "Loadout" are
  * each the screen at the first moment the plan's list gives it (src/data/ui/screens_menus.json).
+ * PICK (kit/07-QUALITY-BAR.md l.104 and l.107 name "the Stable with a mount shown", "World map" and "Store" and
+ * no moment of each; the three waited on the screens being composed, and src/ui/layouts/ holds them now): each
+ * is the screen at the first moment the plan's list gives it, as "Main" and "Loadout" are; the Stable's first
+ * moment names a mount and shows it (its keys menu.stable.mount_name and menu.stable.preview).
+ * PICK (kit/07-QUALITY-BAR.md l.104 to l.106 name six views of the weapons' and the chests' work and l.97 leaves
+ * each second and each clip's length to the Builder; the lead's word of Dec 3, 2026, 10:42 PM MT: "A and B as
+ * JUDGED T38"): the six are found in the same rides of the first level (tools/lib/judged-find.mjs says each
+ * rule). The three clips are 20 seconds, as the sample's is: the mutation's last rise and the chest that opens
+ * into an evolution each lie in the middle of theirs, and the weapon's road "across a replay" is as long as
+ * the road is, with the 20 seconds on. "Several" evolved weapons are three where a ride holds three at once,
+ * else two with the count said as a limit (the same word of the lead). The fusion (arsenal still 2) is not
+ * set: no fusion comes on the kit's seed, with the rider who has bought nothing or the one who has bought all.
  */
 export const PLAN = {
   sample: {
@@ -72,10 +84,14 @@ export const PLAN = {
     views: { still1: 'firstScreen', still2: 'firstHand', still3: 'firstBossMarks', still4: 'results', clip: 'opening' },
     clipSeconds: 120,
   },
-  rider: { rider: 'none', views: { still1: 'gallopInCrowd' } },
-  arsenal: { rider: 'none', views: { still4: 'oneWeaponFewEnemies' } },
-  'screens-run': { rider: 'none', views: { still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results' } },
-  'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still3: 'screen:loadout' } },
+  rider: { rider: 'none', views: { still1: 'gallopInCrowd', still2: 'screen:stable', still3: 'mutationFinalStage', clip: 'mutationRising' }, clipSeconds: 20 },
+  arsenal: { rider: 'none', views: { still1: 'evolvedInCrowd', still3: 'pickupsAndStatuses', still4: 'oneWeaponFewEnemies', clip: 'firstWeaponEvolves' }, clipSeconds: 20 },
+  'screens-run': {
+    rider: 'none',
+    views: { still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution' },
+    clipSeconds: 20,
+  },
+  'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still2: 'screen:world_map', still3: 'screen:loadout', still4: 'screen:store' } },
 };
 /** The rule that is no moment of a ride: the screen the game's page opens on, read from the page itself. */
 export const FIRST_SCREEN = 'firstScreen';
@@ -91,6 +107,12 @@ const roundSecond = (step, hz) => {
   if (stepOfSecond(second, hz) !== step) throw new Error(`Step ${step} has no second of ${SECOND_PLACES} places at ${hz} steps a second that names it alone.`);
   return second;
 };
+
+/** A length of steps in seconds, to the places a second is written with. */
+const lengthOf = (steps, hz) => Number(secondOfStep(steps, hz).toFixed(SECOND_PLACES));
+
+/** What a unit's rules are asked with: the length of its clip in steps, where the plan gives the unit one. */
+export const askOf = (unit, hz) => (PLAN[unit].clipSeconds > 0 ? { clipSteps: stepOfSecond(PLAN[unit].clipSeconds, hz) } : {});
 
 /** The window of each planned view of a unit: the config's, or the unit's first still's where the config leaves it open. */
 export function windowsOfUnit(unit, cfg) {
@@ -149,6 +171,7 @@ async function ride(units, cfg, rules, ask) {
   // The first level of the first land, as the data gives a new save's first Ride.
   const level = rules.sim.firstRideStart(rules.data).level;
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
+  const measures = await traceMeasures(rules);
   // What each window must show, over the units: [{ unit, view, rule }].
   const wanted = new Map();
   const windows = {};
@@ -178,12 +201,12 @@ async function ride(units, cfg, rules, ask) {
       const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit });
       const again = checkFile(rules, replay);
       if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
-      const { trace, state } = traceOf(rules, replay);
+      const { trace, state } = traceOf(rules, replay, measures);
       const end = await endScreen(rules, io, state);
       const wayOut = await wayOutOf(rules, io, state);
       const moments = [];
       for (const want of list) {
-        try { moments.push({ ...want, ...findMoment(want.rule, trace) }); } catch (e) { lacks = `${window}: ${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
+        try { moments.push({ ...want, ...findMoment(want.rule, trace, askOf(want.unit, hz)) }); } catch (e) { lacks = `${window}: ${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
       }
       const seconds = Number(process.hrtime.bigint() - began) / 1e9;
       const how = `${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), the screen ${end.title}`;
@@ -207,7 +230,7 @@ async function ride(units, cfg, rules, ask) {
   for (const kept of rides) {
     kept.passedOver = passed;
     for (const m of kept.moments) {
-      found[m.unit][m.view] = { window: kept.window, seed: kept.seed, level, step: m.step, second: roundSecond(m.step, hz), words: m.atEnd ? `${m.words}: the screen ${kept.end.title}` : m.words, rule: m.rule, ride: kept, ...(m.atEnd ? { end: kept.end.title } : {}) };
+      found[m.unit][m.view] = { window: kept.window, seed: kept.seed, level, step: m.step, second: roundSecond(m.step, hz), ...(Number.isInteger(m.lengthSteps) ? { lengthSeconds: lengthOf(m.lengthSteps, hz) } : {}), ...(typeof m.limit === 'string' ? { limit: m.limit } : {}), words: m.atEnd ? `${m.words}: the screen ${kept.end.title}` : m.words, rule: m.rule, ride: kept, ...(m.atEnd ? { end: kept.end.title } : {}) };
     }
   }
   for (const unit of units) {
@@ -221,7 +244,7 @@ async function ride(units, cfg, rules, ask) {
 }
 
 /** The fields of a view that a setting can move, in the order they are said. */
-export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'end', 'screen', 'moment', 'replay'];
+export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'end', 'limit', 'screen', 'moment', 'replay'];
 
 /**
  * The views of a unit that moved between two settings, a line a view: `still1: second 1 to 2`. A view that was
@@ -268,11 +291,11 @@ export function viewsSet(unit, cfg, found, folder) {
   for (const [name, view] of Object.entries(cfg.units[unit].views)) {
     const f = found[name];
     if (!f) { out[name] = view; continue; }
-    // `end` is of the ride that was: it is written anew below where the view is a ride's end.
-    const { waitsOn: _gone, end: _was, ...kept } = view;
+    // `end` and `limit` are of the ride that was: each is written anew below where this ride gives it.
+    const { waitsOn: _gone, end: _was, limit: _less, ...kept } = view;
     if (isScreenRule(f.rule)) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
     else {
-      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: PLAN[unit].clipSeconds } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), replay: `${folder}/${f.ride.name}` };
+      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: f.lengthSeconds ?? PLAN[unit].clipSeconds } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), ...(typeof f.limit === 'string' ? { limit: f.limit } : {}), replay: `${folder}/${f.ride.name}` };
     }
   }
   return out;
@@ -398,6 +421,7 @@ async function check() {
   const hz = rules.data.stepHz;
   const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const traces = new Map();
+  const measures = await traceMeasures(rules);
   const faults = [];
   let held = 0;
   try {
@@ -413,12 +437,17 @@ async function check() {
             // screen", names no judged view): a judged view shows a run as a screen starts it, so a replay that says
             // `keptAlive` in its start is no judged view. The setter never asks for the switch.
             if (keptAlive(file)) throw new Error(`${view.replay} is a test's ride with the knight kept alive (start.keptAlive), and no run started from a screen is one`);
-            traces.set(view.replay, traceOf(rules, file));
+            traces.set(view.replay, traceOf(rules, file, measures));
           }
           const played = traces.get(view.replay);
-          const found = findMoment(rule, played.trace);
+          const found = findMoment(rule, played.trace, askOf(unit, hz));
           const second = roundSecond(found.step, hz);
           if (second !== view.second) throw new Error(`the config holds second ${view.second}, and ${rule} finds second ${second} (step ${found.step}: ${found.words}) in ${view.replay}`);
+          if (kindOf(name) === 'clip') {
+            const length = Number.isInteger(found.lengthSteps) ? lengthOf(found.lengthSteps, hz) : plan.clipSeconds;
+            if (length !== view.lengthSeconds) throw new Error(`the config holds a clip of ${view.lengthSeconds} s, and ${rule} gives ${length} s in ${view.replay}`);
+          }
+          if ((found.limit ?? null) !== (view.limit ?? null)) throw new Error(`the config says of the view's limit "${view.limit ?? 'none'}", and ${rule} says "${found.limit ?? 'none'}" in ${view.replay}`);
           if (found.atEnd) {
             const end = await endScreen(rules, io, played.state);
             if (view.end !== end.title) throw new Error(`the config says the ride ends on ${view.end === undefined ? 'no screen' : `the screen ${view.end}`}, and ${view.replay} ends on the screen ${end.title} (${end.route})`);

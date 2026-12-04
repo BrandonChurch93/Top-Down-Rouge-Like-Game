@@ -5,9 +5,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, askOf, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
-import { SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { FINAL_STAGE, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -28,21 +28,20 @@ const level = sim.firstRideStart(data).level;
 const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
-const WHOLE = ['sample', 'game'];
+const WHOLE = ['sample', 'game', 'screens-run'];
 /**
- * The units it sets in part (the eight views that waited on the capture alone), each with the views it does
- * not plan: those wait on another agent's part, and the config says of each who that is (`waitsOn`).
+ * The units it sets in part, each with the views it does not plan: those wait on another agent's part or on a
+ * ruling, and the config says of each on what (`waitsOn`).
  */
 const WAITS: Record<string, string[]> = {
-  rider: ['still2', 'still3', 'still4', CLIP],
-  arsenal: ['still1', 'still2', 'still3', CLIP],
-  'screens-run': [CLIP],
-  'screens-menus': ['still2', 'still4', CLIP],
+  rider: ['still4'],
+  arsenal: ['still2'],
+  'screens-menus': [CLIP],
 };
 
 describe('the plan of the units this command sets', () => {
   it('plans the units set whole and the units set in part, and no other', () => {
-    expect(Object.keys(plan)).toEqual([...WHOLE, ...Object.keys(WAITS)]);
+    expect(Object.keys(plan).sort()).toEqual([...WHOLE, ...Object.keys(WAITS)].sort());
   });
 
   it('plans every view of the config for a unit set whole, and its one clip with a length', () => {
@@ -69,9 +68,9 @@ describe('the plan of the units this command sets', () => {
         expect(ofConfig[view]!.screen, `${unit}.${view}`).toBeUndefined();
       }
       expect(Object.keys(p.views), unit).toEqual(Object.keys(ofConfig).filter((view) => !waits.includes(view)));
-      // The clip of each of these units waits, so none plans a clip's length.
-      expect(waits, unit).toContain(CLIP);
-      expect(p.clipSeconds, unit).toBeUndefined();
+      // A clip's length is planned where the clip is, and nowhere else.
+      if (waits.includes(CLIP)) expect(p.clipSeconds, unit).toBeUndefined();
+      else expect(p.clipSeconds, unit).toBeGreaterThan(0);
     }
   });
 
@@ -151,6 +150,32 @@ describe('a unit\'s views once set', () => {
       }
       expect([view.seed, view.level, view.second, view.replay], name).toEqual([cfg.seed, level, found[name]!.second, `${FOLDER}/${ride.name}`]);
       expect(view.lengthSeconds, name).toBe(kindOf(name) === 'clip' ? plan[unit]!.clipSeconds : undefined);
+    }
+  });
+
+  it('writes a limit on a view whose rule gives one, and takes an earlier ride\'s limit off a view that has none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN) as [string];
+    const withLimit = viewsSet(unit, cfg, { [first]: { ...found[first]!, limit: 'A LIMIT: less.' } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(withLimit[first]!.limit).toBe('A LIMIT: less.');
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = withLimit;
+    const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(Object.hasOwn(again[first]!, 'limit')).toBe(false);
+  });
+
+  it('takes a clip\'s length from the rule that finds one, and the plan\'s else', () => {
+    const clip = Object.keys(found).find((name) => kindOf(name) === 'clip')!;
+    const longer = (plan[unit]!.clipSeconds ?? 0) + 1 / data.stepHz;
+    const withLength = viewsSet(unit, cfg, { [clip]: { ...found[clip]!, lengthSeconds: longer } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(withLength[clip]!.lengthSeconds).toBe(longer);
+    expect(set[clip]!.lengthSeconds).toBe(plan[unit]!.clipSeconds);
+  });
+
+  it('asks a unit\'s rules with its clip\'s length in steps, and with none where the plan gives no clip', () => {
+    for (const [name, p] of Object.entries(plan)) {
+      const ask = askOf(name, data.stepHz) as { clipSteps?: number };
+      if (p.clipSeconds === undefined) expect(ask, name).toEqual({});
+      else expect(ask.clipSteps! / data.stepHz, name).toBe(p.clipSeconds);
     }
   });
 
@@ -297,13 +322,32 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '' });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0 });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
     const facts = factsOf(state({ boss: { fight: 1, last: true, stage: 'fight', more: 1 }, run: { overlay: { kind: 'chest', stage: 'reveal' }, pause: { since: 3 }, end: { route: 'clear' } } }), 0);
     expect(facts).toMatchObject({ overlay: 'chest', stage: 'reveal', paused: true, ended: true, boss: { fight: 1, last: true, stage: 'fight' } });
     expect(factsOf(state({ run: { overlay: { kind: 'hand' }, pause: null, end: null } }), 0)).toMatchObject({ overlay: 'hand', stage: null });
+  });
+  it('gives the mount\'s mutation with the elements at the last stage apart, the pickups in the view and the enemies in it that show a status', () => {
+    const build = { derived: { mountSpeed: 1 }, weapons: [], mutation: { Iron: 1, Light: 3, Frost: 2 } };
+    const more = {
+      build,
+      enemies: [{ ...enemy(0, 0), shown: ['burn', 'slow'] }, { ...enemy(1, 0), shown: [] }, enemy(-1, 0), { ...enemy(9, 9), shown: ['burn'] }, { ...enemy(1.5, 0.5), shown: ['rot'] }],
+      field: { pickups: [{ pos: { x: 0, y: 0 } }, { pos: { x: 2, y: 1 } }, { pos: { x: 2.1, y: 0 } }, { pos: { x: 0, y: -1.1 } }] },
+    };
+    expect(factsOf(state(more), 0, { finalStage: 3 })).toMatchObject({ inView: 4, statusInView: 2, pickupsInView: 2, mutation: 'Iron:1,Light:3,Frost:2', mutationFinal: 'Light' });
+    expect(factsOf(state(more), 0, { finalStage: 2 }).mutationFinal).toBe('Light,Frost');
+    // The stages above are this test's own; the data's last stage is read below.
+    // With no measure of the data no element is said to stand at the last stage.
+    expect(factsOf(state(more), 0)).toMatchObject({ mutation: 'Iron:1,Light:3,Frost:2', mutationFinal: '' });
+  });
+  it('reads a mutation\'s last stage from the data\'s view, and refuses a tree whose data gives none', async () => {
+    const measures = await traceMeasures({ load: async () => dataIndex });
+    expect(measures).toEqual({ finalStage: (dataIndex as unknown as { proseNumber: (name: string) => number }).proseNumber(FINAL_STAGE) });
+    expect(measures.finalStage).toBeGreaterThan(0);
+    await expect(traceMeasures({ load: async () => ({ proseNumber: () => 0 }) })).rejects.toThrow(/no last stage of a mutation/);
   });
 });
 

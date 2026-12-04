@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 11:31 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set sample`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build too (181b2a8c); every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -612,15 +612,16 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "G2 (the screens helper): the Stable composed"
+          "screen": "stable",
+          "moment": "stall_save_a"
         },
         "still3": {
           "window": "phoneUpright",
           "shows": "upright phone: a mutation at its third stage in play",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "C (the weapons, who hold the mutations): a mutation that reaches its third stage in a ride"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 646.233,
+          "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still4": {
           "window": "wide",
@@ -628,20 +629,19 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "B1 (the mounts) and the land it rides in: the drake in play"
+          "waitsOn": "a ride whose start holds the drake (RunStart.loadout.mount, mount_wingless_drake) in a level of another land that rides to its end: the four judged rides start on mount_destrier in LA1.1, the sample's level"
         },
         "clip": {
-          "window": null,
+          "window": "wide",
           "shows": "a ride in which a mutation rises through its stages",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "C: a mutation that rises through its stages in one ride"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 550.95,
+          "lengthSeconds": 20,
+          "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 11:31 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set rider`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build too (181b2a8c); every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -652,10 +652,11 @@
         "still1": {
           "window": "wide",
           "shows": "wide screen: several evolved weapons firing in a crowd",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "C1 and C2 (the weapons): several evolved weapons in one ride"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 698.383,
+          "replay": "judged/la1-1-none-seed-20261202-wide.json",
+          "limit": "A LIMIT: the kit's word is several (kit/02-SUBJECT.md l.151) and this ride shows 2 evolved weapons at once, never 3."
         },
         "still2": {
           "window": "phoneUpright",
@@ -663,15 +664,15 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "C3 (the fusions): a fusion that fires in a ride"
+          "waitsOn": "the manager's word on the seed: no fusion comes on the kit's seed 20261202 in LA1.1, with the rider none or the rider all, in any window (MEASURED Dec 3, 2026, 10:44 to 10:52 PM MT); the first seed that fuses is 20261203 with the rider all in the upright phone (comet_flail). The lead's pick until that word: the view is taken from that ride; nothing is built on it before the word"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: pickups and statuses in view",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "B1 (the pickups) and the statuses: both in view in one ride"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 646.233,
+          "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
           "window": "phoneUpright",
@@ -682,17 +683,16 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "clip": {
-          "window": null,
+          "window": "wide",
           "shows": "one weapon from its first level to its evolved form across a replay",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "C1 and E1 (the chests): one weapon from its first level to its evolved form in one ride"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 18.733,
+          "lengthSeconds": 562.2,
+          "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 11:31 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set arsenal`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build too (181b2a8c); views moved: still1: limit none to A LIMIT: the kit's word is several (kit/02-SUBJECT.md l.151) and this ride shows 2 evolved weapons at once, never 3.. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -734,17 +734,16 @@
           "end": "Victory"
         },
         "clip": {
-          "window": null,
+          "window": "wide",
           "shows": "a chest opening into an evolution",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "E1 (the chests) and C: a chest that opens into an evolution in a ride"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 550.417,
+          "lengthSeconds": 20,
+          "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 11:31 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-run`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build too (181b2a8c); every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -767,7 +766,8 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "G2 (the screens helper): the World map composed"
+          "screen": "world_map",
+          "moment": "realm_save_a"
         },
         "still3": {
           "window": "ipad",
@@ -784,7 +784,8 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "G2 (the screens helper): the Store composed"
+          "screen": "store",
+          "moment": "tab_weapons"
         },
         "clip": {
           "window": null,
@@ -794,10 +795,10 @@
           "second": null,
           "lengthSeconds": null,
           "replay": null,
-          "waitsOn": "G1 (the app's road from Main through the World map and the Land view) and the capture agent (a clip of the menus is not built)"
+          "waitsOn": "the capture agent: the view tool draws a clip from a replay alone, and a clip of the menus (from Main through the World map and the Land view into a level) is not built"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 11:31 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",
@@ -849,7 +850,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 3, 2026, 8:26 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set game`, recorded again: the data set moved from 4477112bf688 to 6bdb4e7aedb4, the build moved from 5cf870e5 to 3e2a662d; views moved: still4: second 750.867 to 749.5. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 3, 2026, 11:31 PM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set game`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build too (181b2a8c); every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",

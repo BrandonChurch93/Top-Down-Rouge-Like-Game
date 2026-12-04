@@ -2,10 +2,10 @@
 // where the step it must find is known by how the trace was made. No rules of the game are run here, and no
 // number of the game stands here: the counts below are of this file's own traces.
 import { describe, expect, it } from 'vitest';
-import { FINDERS, findMoment } from '../../tools/lib/judged-find.mjs';
+import { FINDERS, SEVERAL, SEVERAL_LEAST, SEVERAL_SAID, findMoment } from '../../tools/lib/judged-find.mjs';
 
 type Boss = { fight: number; last: boolean; stage: string };
-type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string };
+type Step = { step: number; inView: number; overlay: string | null; stage: string | null; paused: boolean; boss: Boss | null; bossMarks: number; ended: boolean; pace: number; held: string; mutation?: string; mutationFinal?: string; pickupsInView?: number; statusInView?: number };
 type Part = Partial<Omit<Step, 'step'>>;
 
 /** A trace from its parts in order: `[count, part]` is that many following steps alike. */
@@ -172,5 +172,115 @@ describe('the last hand of a ride', () => {
     const trace = traceOf([2, {}], [2, hand], [3, {}], [3, hand], [1, { ...hand, paused: true }], [2, {}]);
     expect(findMoment('lastHand', trace)).toEqual({ step: 9, words: 'the last hand of the ride, hand 2 of 2 (steps 7 to 9)' });
     expect(() => findMoment('lastHand', traceOf([3, {}]))).toThrow(/never opens a hand/);
+  });
+});
+
+describe('a mutation at its last stage in play', () => {
+  const low: Part = { mutation: 'Iron:1,Light:2', mutationFinal: '' };
+  const top: Part = { mutation: 'Iron:1,Light:9', mutationFinal: 'Light' };
+
+  it('is the most enemies in the view while the world moves and a mutation stands at its last stage', () => {
+    const trace = traceOf([3, { ...low, inView: 50 }], [2, { ...top, inView: 4, ...hand }], [2, { ...top, inView: 6 }], [1, { ...top, inView: 8 }], [2, { ...top, inView: 8 }]);
+    expect(findMoment('mutationFinalStage', trace)).toEqual({ step: 7, words: '8 enemies in the view, the most while a mutation stands at its last stage (Light)' });
+  });
+
+  it('says what the ride lacks', () => {
+    expect(() => findMoment('mutationFinalStage', traceOf([4, { ...low, inView: 5 }]))).toThrow(/no mutation reaches its last stage/);
+    expect(() => findMoment('mutationFinalStage', traceOf([4, { inView: 5 }]))).toThrow(/no mutation reaches its last stage/);
+    expect(() => findMoment('mutationFinalStage', traceOf([2, { ...low, inView: 5 }], [3, top]))).toThrow(/no enemy comes into the view/);
+  });
+});
+
+describe('a mutation rising through its stages', () => {
+  const stage = (light: number, top = false): Part => ({ mutation: `Iron:1,Light:${light}`, mutationFinal: top ? 'Light' : '' });
+
+  it('lays the first rise to a last stage in the middle of the clip, and says the rises before it', () => {
+    const trace = traceOf([4, { mutation: 'Iron:1', mutationFinal: '' }], [6, stage(1)], [10, stage(2)], [5, stage(3, true)]);
+    // The rise is at step 20; a clip of 9 steps has 8 left over, 4 of them before it.
+    expect(findMoment('mutationRising', trace, { clipSteps: 9 })).toEqual({ step: 16, words: 'the mutation Light rises to its last stage at step 20, in the middle of the clip (stage 1 at step 4, stage 2 at step 10, stage 3 at step 20)' });
+    // A clip longer than the ride before the rise begins at the ride's start.
+    expect(findMoment('mutationRising', trace, { clipSteps: 100 }).step).toBe(0);
+  });
+
+  it('asks for the clip\'s length, and says so when no mutation reaches its last stage', () => {
+    const trace = traceOf([4, stage(1)], [4, stage(2, true)]);
+    expect(() => findMoment('mutationRising', trace)).toThrow(/asked with no length of the clip/);
+    expect(() => findMoment('mutationRising', trace, { clipSteps: 0 })).toThrow(/asked with no length of the clip/);
+    expect(() => findMoment('mutationRising', traceOf([4, stage(1)]), { clipSteps: 4 })).toThrow(/no mutation reaches its last stage/);
+  });
+});
+
+describe('several evolved weapons in a crowd', () => {
+  const held = (...forms: string[]): Part => ({ held: forms.map((form, n) => `w${n}:5:${form}`).join(',') });
+
+  it('is the most enemies in the view while the knight holds the most evolved weapons of the ride at once', () => {
+    const three = held(...Array.from({ length: SEVERAL }, () => 'evolved'), 'base', 'fusion');
+    const trace = traceOf([2, { ...held('evolved', 'base'), inView: 90 }], [2, { ...three, inView: 5, ...hand }], [2, { ...three, inView: 3 }], [2, { ...three, inView: 7 }]);
+    const found = findMoment('evolvedInCrowd', trace);
+    expect(found.step).toBe(6);
+    expect(Object.hasOwn(found, 'limit')).toBe(false);
+    expect(found.words).toBe(`7 enemies in the view, the most while the knight holds ${SEVERAL} evolved weapons (${Array.from({ length: SEVERAL }, (_, n) => `w${n}`).join(', ')}), the most of the ride at once`);
+  });
+
+  it('says the count as a limit under SEVERAL, and refuses a ride under SEVERAL_LEAST', () => {
+    expect(SEVERAL_LEAST).toBeLessThan(SEVERAL);
+    const few = held(...Array.from({ length: SEVERAL_LEAST }, () => 'evolved'), 'base');
+    const found = findMoment('evolvedInCrowd', traceOf([2, { ...few, inView: 2 }]));
+    expect(found.words).toContain(`holds ${SEVERAL_LEAST} evolved weapons`);
+    const limit = (found as { limit?: string }).limit;
+    expect(limit).toBe(`A LIMIT: the kit's word is several (${SEVERAL_SAID}) and this ride shows ${SEVERAL_LEAST} evolved weapons at once, never ${SEVERAL}.`);
+    expect(found.words.endsWith(`; ${limit}`)).toBe(true);
+    const under = held(...Array.from({ length: SEVERAL_LEAST - 1 }, () => 'evolved'), 'base', 'fusion');
+    expect(() => findMoment('evolvedInCrowd', traceOf([3, { ...under, inView: 9 }]))).toThrow(new RegExp(`never holds ${SEVERAL_LEAST} evolved weapons at once`));
+    expect(() => findMoment('evolvedInCrowd', traceOf([3, few]))).toThrow(/no enemy comes into the view/);
+  });
+});
+
+describe('pickups and statuses in view', () => {
+  it('is the most pickups in the view beside a status, and among those the most enemies that show one', () => {
+    const trace = traceOf(
+      [2, { pickupsInView: 9 }], [2, { statusInView: 9 }], [1, { pickupsInView: 3, statusInView: 9, ...hand }],
+      [2, { pickupsInView: 1, statusInView: 8 }], [2, { pickupsInView: 2, statusInView: 1 }], [2, { pickupsInView: 2, statusInView: 4 }], [1, { pickupsInView: 2, statusInView: 4 }],
+    );
+    expect(findMoment('pickupsAndStatuses', trace)).toEqual({ step: 9, words: '2 pickups in the view, the most beside a status, and 4 enemies that show a status, the most beside them' });
+  });
+
+  it('says so when the two never stand in the view at once', () => {
+    expect(() => findMoment('pickupsAndStatuses', traceOf([2, { pickupsInView: 2 }], [2, { statusInView: 3 }], [2, {}]))).toThrow(/never has a pickup and an enemy that shows a status/);
+  });
+});
+
+describe('one weapon from its first level to its evolved form', () => {
+  it('runs from the step the knight first holds the first weapon to evolve to the clip\'s length after it has evolved', () => {
+    const trace = traceOf([3, {}], [4, { held: `${ONE},a_bow:1:base` }], [5, { held: `${ONE},a_bow:4:base,a_horn:1:base` }], [6, { held: `${ONE},a_bow:5:evolved,a_horn:2:base` }], [9, { held: 'a_sword:5:evolved,a_bow:5:evolved' }]);
+    expect(findMoment('firstWeaponEvolves', trace, { clipSteps: 4 })).toEqual({ step: 3, lengthSteps: 13, words: 'a_bow from the step the knight first holds it (step 3, rank 1) to its evolved form (step 12) and on to step 16' });
+    // The ride's end stops the clip.
+    expect(findMoment('firstWeaponEvolves', trace, { clipSteps: 100 })).toMatchObject({ step: 3, lengthSteps: 23 });
+  });
+
+  it('asks for the clip\'s length, and says so when no weapon evolves', () => {
+    expect(() => findMoment('firstWeaponEvolves', traceOf([3, { held: 'a_bow:5:evolved' }]))).toThrow(/asked with no length of the clip/);
+    expect(() => findMoment('firstWeaponEvolves', traceOf([3, { held: `${ONE},a_bow:5:fusion` }]), { clipSteps: 4 })).toThrow(/no weapon evolves/);
+  });
+});
+
+describe('a chest opening into an evolution', () => {
+  const chest: Part = { overlay: 'chest', stage: 'summary' };
+  const grown = 'a_sword:5:evolved';
+
+  it('lays the first chest over which a weapon evolves in the middle of the clip', () => {
+    // Chest 1 gives ranks; chest 2 (steps 9 to 12) is taken with the form made on the step after it.
+    const trace = traceOf([2, {}], [3, chest], [4, { held: 'a_sword:5:base' }], [4, { ...chest, held: 'a_sword:5:base' }], [5, { held: grown }], [2, { ...chest, held: grown }], [2, { held: grown }]);
+    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 10 })).toEqual({ step: 6, words: 'chest 2 of 3 (steps 9 to 12) opens into the evolved form of a_sword, in the middle of the clip' });
+    // A clip shorter than the chest begins with it.
+    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 2 }).step).toBe(9);
+  });
+
+  it('reads a form made on the chest\'s own last step, and says what the ride lacks', () => {
+    const trace = traceOf([2, {}], [2, chest], [1, { ...chest, held: grown }]);
+    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 3 }).step).toBe(2);
+    expect(() => findMoment('chestIntoEvolution', trace)).toThrow(/asked with no length of the clip/);
+    expect(() => findMoment('chestIntoEvolution', traceOf([4, {}]), { clipSteps: 3 })).toThrow(/never opens a chest/);
+    expect(() => findMoment('chestIntoEvolution', traceOf([2, {}], [3, chest], [2, {}]), { clipSteps: 3 })).toThrow(/no chest of the ride opens into an evolution/);
   });
 });
