@@ -481,8 +481,23 @@ export interface WorldSink {
   inMark?(x: number, y: number): boolean;
 }
 
-/** Lays the parts of one thing. The same shape as a row of the scene's draw table. */
-export type WorldPainter = (item: WorldItem, sink: WorldSink) => void;
+/**
+ * Lays the parts of one thing. The same shape as a row of the scene's draw table: a function, and a bare
+ * function is a painter as before.
+ */
+export interface WorldPainter {
+  (item: WorldItem, sink: WorldSink): void;
+  /**
+   * True on the painter of a look that is dimmed inside an enemy danger mark (kit/REQUESTS.md R88, the
+   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1206, the weapons that "must
+   * hold their brightness down inside a mark", and l.1208, "inside an enemy danger mark, the listed weapons
+   * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
+   * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
+   * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
+   * listed says nothing.
+   */
+  readonly dimInMark?: true;
+}
 
 /**
  * The painter of a kind, a look and a form, or null where none is registered (the scene then lays its
