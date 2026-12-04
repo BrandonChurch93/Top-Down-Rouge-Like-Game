@@ -1,7 +1,7 @@
 // Settings the plan states only in its words, with no name in code marks: the sizes of game-plan/STORES.md
 // that the host check holds the built site against, the wallet's bound of the exact rules. A row of
 // pipeline/settings.prose.tsv gives the name (a PICK, said in the row's last column with why), the plan file
-// and the plan's own words with <n> where the number stands (<w> where the plan writes the number as a word, <c> where the value is a colour; <any> for a number of the same words that the row does not read). The words must stand once in the file; the
+// and the plan's own words with <n> where the number stands (<w> where the plan writes the number as a word, <c> where the value is a colour; <any> for a number and <anycolour> for a colour of the same words that the row does not read). The words must stand once in the file; the
 // number is never typed here. A name the plan already gives as a setting is a fault: the plan's own stands.
 import { parseValue } from './value.mjs';
 import { parseTsv } from './util.mjs';
@@ -48,7 +48,8 @@ export function readProseSettings(byPath, planDir, settings, where) {
     const file = `${planDir}/${planFile}`, md = byPath.get(file);
     if (!md) throw new ProseSettingError(`${at}: the plan file ${file} is not read`);
     const escOne = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const esc = (t) => t.split('<any>').map(escOne).join(`(?:${NUM})`);
+    // <anycolour>: another colour of the same words that this row does not read (so no colour is typed to get past it).
+    const esc = (t) => t.split('<anycolour>').map((part) => part.split('<any>').map(escOne).join(`(?:${NUM})`)).join('(?:#[0-9A-Fa-f]{6}(?![0-9A-Fa-f]))');
     const words = Object.keys(WORD_NUMBERS).filter((w) => Number.isInteger(WORD_NUMBERS[w])).flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]);
     const re = new RegExp(`${esc(places[0])}(${byWord ? `(?<![A-Za-z])(?:${words.join('|')})(?![A-Za-z])` : byColour ? '#[0-9A-Fa-f]{6}(?![0-9A-Fa-f])' : byName ? '(?<![A-Za-z])[A-Z][a-z]+(?![A-Za-z])' : byCode ? '[a-z]+(?:_[a-z]+)*' : NUM})${esc(places[1])}`, 'g');
     const hits = [];

@@ -1551,6 +1551,44 @@
     "raw": "0.5",
     "value": 0.5
   },
+  "elite_rim_dark_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1 px",
+    "unitInValue": "px",
+    "value": 1
+  },
+  "elite_rim_dark_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#1A1410",
+    "value": "#1A1410"
+  },
+  "elite_rim_gold_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 px",
+    "unitInValue": "px",
+    "value": 2
+  },
+  "elite_rim_gold_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#D9A441",
+    "value": "#D9A441"
+  },
+  "elite_rim_proof_desktop_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "108",
+    "value": 108
+  },
+  "elite_rim_proof_phone_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "130",
+    "value": 130
+  },
   "elite_times_s": {
     "kind": "text",
     "numbers": [
@@ -3243,6 +3281,12 @@
     "parsed": true,
     "raw": "0.2",
     "value": 0.2
+  },
+  "ice_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#A6E9FF",
+    "value": "#A6E9FF"
   },
   "keg_field_cap": {
     "kind": "number",
@@ -6488,6 +6532,38 @@
     "parsed": true,
     "raw": "0.75",
     "value": 0.75
+  },
+  "veteran_ring_dark_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1 px",
+    "unitInValue": "px",
+    "value": 1
+  },
+  "veteran_ring_dark_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#1A1410",
+    "value": "#1A1410"
+  },
+  "veteran_ring_light_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 px",
+    "unitInValue": "px",
+    "value": 2
+  },
+  "veteran_ring_light_rgb": {
+    "kind": "colour",
+    "parsed": true,
+    "raw": "#F2EBDD",
+    "value": "#F2EBDD"
+  },
+  "veteran_ring_phone_width_px": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1179",
+    "value": 1179
   },
   "vfx_brightness_pct": {
     "kind": "number",
