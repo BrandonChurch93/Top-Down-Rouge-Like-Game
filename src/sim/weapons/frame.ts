@@ -561,7 +561,7 @@ export function bossSteps(e: Enemy, hp: number = e.hp): number {
  * 2026, 8:05 PM MT): a body the boss module owns whose form is 'boss' or 'giant'. A body, or its record in
  * state.departed.
  */
-export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
+export function stepped(e: Pick<Enemy, 'form' | 'owner'> & { id?: number }, _state?: State): boolean {
   return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant' || e.form === 'part');
 }
 
@@ -570,8 +570,8 @@ export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
  * or a giant (stepped) one for each step its health went past since `before` (its death is the last of
  * those steps, not one more).
  */
-export function killEffects(e: Enemy, before: number, killed: boolean): number {
-  if (!stepped(e)) return killed ? 1 : 0;
+export function killEffects(e: Enemy, before: number, killed: boolean, state?: State): number {
+  if (!stepped(e, state)) return killed ? 1 : 0;
   return bossSteps(e) - bossSteps(e, before);
 }
 
