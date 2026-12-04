@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
+import type { HazardShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -196,9 +196,13 @@ export interface ShoveWay {
  * are laid here, word for word B's of src/sim/rider/way-out.ts (agent/rider-field 2806a947), and the rider
  * reads them from here. B's `Laid` is `LaidShape` here, beside LaidStatus a word of its own; the fields are
  * the same, so B's own type fits until he turns his import. To undo: nothing.
+ * THE FLIP (this branch alone; the lead's pick of Dec 4, 2026, 1:41 AM MT, on LA7-gloaming-glade.md l.54,
+ * "the strip behind it stays safe"): the shape is a HazardShape, so a holed Quake is asked with its hole and
+ * the strip counts as his way out; the rider's way out TESTS the hole ("an attack denied where the plan
+ * leaves a way is a fault").
  */
 export interface LaidShape {
-  shape: AnyShape;
+  shape: HazardShape;
   from: Tick;
   to: Tick;
 }
