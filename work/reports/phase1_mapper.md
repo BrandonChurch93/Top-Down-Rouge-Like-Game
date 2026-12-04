@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 41: T36 landed; handed in for t37 (Dec 3, 2026, 10:06 PM MT, read from the clock)
+
+OWED 41 is `95c6d2a99d94f67f93a79b2b453bbe5ec6ccd7ba` on `agent/phase2-map`, pushed 10:05 PM MT and mailed to the lead; the list of t37 closes at 10:26 PM MT (the lead's mail of 9:56 PM MT, STATED).
+
+- MEASURED: main is 36e6bd11 at my fetch of 9:56 PM MT; all 18 revs of t36's list are its ancestors; `trial/t36` 3e2a662d is not, and is merged into no branch of mine. Main is merged into `agent/phase2-map` as 9d57a0f6 and into `agent/parts` as fe22fa00, each a merge with the trailer once. `src/data/MANIFEST.json` moved by the merge alone.
+- MEASURED by the script that wrote the file: 580 open rows of 890 ids; 38 new since rev 40 (O853 to O890); 25 closed (O87, O130, O191, O215, O259, O292, O304, O462, O552, O553, O564, O648, O650, O715, O716, O717, O750, O774, O782, O786, O800, O806, O809, O830, O841). By what a row waits on: nothing 259, the lead 133, another owner 116, not owed 31, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 2 (O336, O359).
+- MEASURED: the three by-path revs equal main on their paths (`git diff --name-only <rev> 36e6bd11 -- <paths>`, no line): 18f716d4 on `replays/`, d9b39203 on `judged/` and `config/showcase.json`, 736410d6 on `bots/out/`. None is an ancestor of main.
+- STATED, not measured by me: the lead's whole run of the landed tree (775 files; 11,682 passed, 1 expected fail, 51 skipped, 9 todo; replay PASS 7 of 7). No npm test, tsc or build of mine on rev 41: it changes `work/OWED.md` alone over the merge.
+- The lead's eight new rows of 9:56 PM MT are O883 to O890, laid from the mail's words; five of them name no file and say UNKNOWN for it (O883, O885, O886, O887, O889). O886 is read by me as J's, not J2's: asked of the lead.
+- A fault of mine, caught before a push: at 9:55 PM MT a fifth note was written that said main stood at 495c7a3d; the script's own check of `git ls-remote` stopped it, since main had moved a minute before. Nothing false was pushed.
+- A change of the scripts at the landing: the patches written before it read main as it stood when they were written (495c7a3d), so their checks that a rev is not on main still hold; the landing's pass alone reads the landed main.
+- NOT DONE: four reports are not read in rev 41: the giants', the screens' and the screens' second helper's as they moved at the fetch of 9:52 PM MT, and the riders' as it moved at 9:56 PM MT (273 added lines). Section 4.5 still carries the gate of T31's main as its table; the tools agent's gate of T34's main stands above it in words. Both are rev 42's. The owners' mails for rows newly their own are not sent yet at this writing.
+
 ## OWED rev 41 in work, fourth note: main moved to 495c7a3d (not t36's landing); the fetch of 9:23 PM MT read into the store (Dec 3, 2026, 9:30 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 40 `9f12556b`; rev 41 is held for t36's landing by the lead's word of 8:26 PM MT.
