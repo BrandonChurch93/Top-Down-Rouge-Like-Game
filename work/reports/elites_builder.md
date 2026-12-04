@@ -2,6 +2,52 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 21, the flip of Hazard.shape to HazardShape: the elites' readers fill (Dec 4, 2026, 2:42 AM MT), branch agent/elites, code rev 549b4cf9e78bf9a82aaab01165c4d239b83386ce (on main f7132890; a candidate for t39, handed in at t38's landing)
+
+The contract's mail of 1:55 AM MT, by the lead's order of 1:41 AM MT: `Hazard.shape` and `LaidShape.shape` become
+`HazardShape` (a shape, or a shape with a hole) in t39; every owner mends its own lines; no owner flips; "WHO
+TESTS THE HOLE: not you, as the plan stands; your readers FILL (wholeOf)."
+
+WHAT IT HOLDS (five lines of code in four files; each compiles before the flip and after it; no rule moves,
+since no card of the elites lays a holed shape and `wholeOf` of a whole shape is that shape):
+- `src/sim/enemies/elites/play.ts` `placeOf` (l.267): the place of a shape is its whole shape's (`wholeOf`).
+- `play.ts` `inFull` (l.1009; the Heavy Cleave's window of ELITES 20): the box is round `wholeOf(asked.shape)`.
+  This line is red only once D's `Laid.shape` is `HazardShape` (D's agent/enemies-t39), not on the flip alone.
+- `tests/sim/enemies/elites/machine.test.ts` `farOf`, `trims-marks.test.ts` `first`, `patches.test.ts` `disk`
+  (a test's own shape is an `AnyShape`): the tests' own readers.
+
+MEASURED, the probe (the contract's two words flipped in my working tree, `npx tsc --noEmit -p .`, the contract
+taken back by `git checkout`; never committed):
+- on d2af362b (ELITES 20 + main f7132890), before any mend: 604 lines in all, 29 under enemies/elites.
+- on 549b4cf9: 596 in all, 21 under enemies/elites, each a call of another owner's helper: 9 of D's
+  `shapeTouches` (play.ts), 2 of D's `Laid` (bed.ts l.256, l.257), 3 of D's `siteFree` (module.test.ts), 6 of
+  B's `shapeTouchesRider` (bed.ts l.369; lanes.test.ts l.68, l.70; trims-marks.test.ts l.59, l.832, l.833), 1
+  of the contract's `clipCentre` (walls-clip.test.ts l.89). By the contract's rule they are mended at the
+  helper, not at its calls, so I changed none of them.
+- on 549b4cf9 with those five parameters widened by hand as well (D's three, B's one, the contract's one;
+  taken back, never committed): 0 lines under enemies/elites.
+- on a scratch of 549b4cf9 merged with D's agent/enemies-t39 a1000e55 (never pushed, deleted), the two words
+  flipped: 7 lines under enemies/elites, 0 in src: the 6 calls of B's `shapeTouchesRider` and the 1 of the
+  contract's `clipCentre`. So the folder reads 0 when B's and the contract's helpers take a `HazardShape`
+  (STATED by the contract: B widens the one; `clipCentre` is widened on its flip branch).
+- the same scratch unflipped, tests/sim/enemies with my four files outside it: 106 files, 1710 passed, 0
+  failed, 1 todo. So no test of mine moves with D's top-edge rev (BUILD-41B 6 (a)); told to D at 2:10 AM MT.
+
+MEASURED, on 549b4cf9: `tsc --noEmit` exit 0; the quick list 102 files, 1651 passed, 0 failed, 1 todo.
+MEASURED, the whole run, alone and niced, on the scratch e568d051 = 549b4cf9 + origin/trial/t38 aeaaa6a4 (never
+pushed, deleted), begun 2:14:29 AM MT, ended 2:39:11 AM MT: `npm test` exit 0: 865 files passed of 865, 12,867
+tests passed, 0 failed, 6 expected fail, 51 skipped, 9 todo (1452.74 s); `npm run build` exit 0. Beside it
+on the machine: one `tail` of its log and one `pgrep` at 2:35 AM MT, nothing else.
+
+PICKS: 71 as before (play.ts 44, cards.ts 26, reads.ts 1); none new.
+
+NOT DONE: the 7 lines above wait on B's and the contract's helpers. Nothing is built on Q1 (the relics' slots),
+Q2 (the other 31 cards) or the Shield-Wall Rally under the strip before the manager's word.
+
+O971 (the mapper's mail of 2:12 AM MT; Q3's finding that the built elite's rim reads wider than EN27's gold
+line): answered to the mapper at 2:15 AM MT: no line of src/sim/enemies/elites/ draws the rim or holds its
+width (STATED by what my package names); it is a question of the picture against the plan's width.
+
 ## O942, does an elite Boar Raider say its tell on the four judged rides; ELITES 20 handed in (Dec 4, 2026, 1:48 AM MT), branch agent/elites, the hand-in ae1f677a (this commit over it holds the report and one measure script, no rule and no test)
 
 ELITES 20, THE HAND-IN (the section below holds the rev). The lead's landing mail of 1:22 AM MT: T37 landed as it
