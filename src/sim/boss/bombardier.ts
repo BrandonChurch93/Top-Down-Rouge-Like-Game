@@ -35,7 +35,7 @@
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, leftOf, rightOf } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
@@ -262,7 +262,7 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   blasts: Fuse[];
   /** A signature's marks that locked with rings: their hazards, and the neutral ones for the drawing. */
   also: { id: number; liveAt: Tick; endAt: Tick }[];
-  neutral: Shape[];
+  neutral: AnyShape[];
   /** A Keg Lob under way: the tick of its first throw, the kegs thrown, whether a failed check cancelled the rest, and the tick the last thrown ring ends. */
   lob: { began: Tick; thrown: number; cancelled: boolean; ends: Tick };
   /** The rolling keg of a Fuse Roll: its hazard (-1 when none rolls or waits), its lane from the front edge of the body to the lane's end, the tick it starts to roll and the tick it comes to the end. */
@@ -379,7 +379,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const changed = seams?.rings?.(state, ctx, fight, body, attack, nth, kitRings) ?? null;
     const rings = changed?.rings ?? kitRings;
     const also = changed?.also ?? [];
-    const marks: Shape[] = [...with_, ...rings.map(circle)];
+    const marks: AnyShape[] = [...with_, ...rings.map(circle)];
     for (const m of also) if (m.class !== null) marks.push(m.shape);
     if (marks.length === 0) return false;
     for (const b of own.blasts) if (!b.lit) marks.push(circle(b));
