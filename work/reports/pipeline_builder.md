@@ -2,6 +2,12 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 6:02 AM MT: DV37's whole run on its own hand-in tree (f4c4c575, main 94be93b7), green; the lead's rulings of 5:41 AM MT
+
+- MEASURED: f4c4c5751e63c63cf891a5a5be0b9fc615ae33d8 (DV35 + DV36 + DV37 with main 94be93b7; no scratch), 5:38:13 to 6:01:47 AM MT, ALONE (nothing else on the machine; HEAD the same sha before and after; not ended from outside). npm test exit 0: 866 files of 866; 12,871 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; 1,377.75 s; data:check 0; plan-values 0; touch-wordings 0; tsc 0; build 0; hostcheck PASS. Output kept at /tmp/h37y-whole-f4c4c575.txt (this machine only).
+- STATED (the lead, 5:41 AM MT): f4c4c575 is taken for t39 in the place of 37eecbdb; the half of O873 not built stands not built, for the reason given (a kind would be a word no line of the plan gives); the node tests of pipeline/tests name no time limit (O1051 closed); a run ended from outside is told at once in one line with its minute.
+- NOT DONE: nothing of the hand-in. The older list stands (the block of Dec 3 below, without the two lines DV37 and the lead's ruling close).
+
 ## Dec 4, 2026, 5:37 AM MT: DV37, the other places of a boss card's own length are held equal to its setting (the mapper's O873); addenda 020 and 021 read (no setting)
 
 - **MOVES src/data/MANIFEST.json.** Data set `dbc0afcfee885f00f75ce70b28565e4f922849c6ad3d3efeccbd097623cb666f`. One commit, 6ad9cb0d0f713dcee5fd823996ee338405ef4862, over f33b32bb (DV35 + DV36 with main 0062a2f9); then main 94be93b7 merged, 8ec3459b.
