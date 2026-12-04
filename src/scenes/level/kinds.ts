@@ -138,7 +138,10 @@ export interface DrawItem {
    * legal ground, its four edges in L, null where the way is open (kit/REQUESTS.md R80; the lead's ruling of
    * Dec 4, 2026, 2:56 AM MT: "the state's own field.bounds ... read and not kept, as lordRing is on the
    * ground's item"). The rules' own object: a painter reads it at the picture and keeps none of it.
-   * Undefined on every other item, and on a wall drawn as it lies among the solids of a state with no bounds.
+   * kind ground, and kind solid of the look MAP_GATE (kit/REQUESTS.md R106, the floors' painter's asks): the
+   * same object, so the floor's painter knows the legal ground and a gate's painter the wall it stands in.
+   * Undefined on every other item, and on every item of a state with no bounds (a wall drawn as it lies
+   * among the solids too).
    */
   bounds: Bounds | undefined;
   /**
