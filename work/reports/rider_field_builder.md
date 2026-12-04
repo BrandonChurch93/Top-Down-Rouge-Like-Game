@@ -2,6 +2,55 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 5:03 PM MT: B PRESSED bd908ca6 (holds main f7c9f80a): OWED O447, ruled (a) by the lead at 4:05 PM MT
+
+The ruling, word for word: "the probe starts where his step will put him, straight out to the body's rim, first travel by his bare body; null only where the rim's place is not free. With your 3 tests and a red control each, and one more: a knight who steers at a giant's middle through a whole tell is asked for as a knight beside the giant is (no hand's asking shut by the overlap alone). The narrow door stands."
+
+WHAT IT HOLDS (src/sim/rider/way-out.ts, one function `startOf`, two lines of `wayOut`, a `keep` on `inWalls`):
+- Where he lies over a body that blocks (a giant's, a boss's, a lord's: stand.ts) deeper than the arithmetic is wide, the probe starts on the body's rim, straight out along the line of the two middles; on the body's very middle, by his facing. Both are the shove's of his own step (index.ts, shoveOff). The bodies in the order of the state's list, once each, as the shove takes them.
+- The first travel is swept by his bare body: nothing new, the rim's place is within the pad of the body and the `leaning` rule of rev 1 takes it.
+- Null where the place the start ends on is not free for his bare body: a solid of the field, another body that blocks, a wall of the map, the ring's wall.
+- Nothing laid: he is where he is, as before (his own place, not the rim's). The state is not written (the start is a copy).
+- A knight beside a body, or in it by less than the hair, is not moved: every test of tests/sim/rider/way-out.test.ts is as it was (85 tests, green).
+- 1 new PICK (ENEMIES-behaviours.md l.39; the lead's ruling), way-out.ts now 9. To undo: `startOf` returns his place, not moved.
+
+WHERE IT DIFFERS FROM "where his step will put him", STATED for the lead (read in index.ts, shoveOff; not run): the shove of one tick moves him by the lesser of his depth and the body's pace of the tick, so a knight deep in a body may be on its rim only after more ticks than one; the probe starts on the rim at once, as the ruling says ("straight out to the body's rim"). How many ticks the shove takes at a depth: UNKNOWN, not measured.
+
+MEASURED before the build (the source of 85ddd0a8 with the new test file): 8 of 12 red. A knight over the giant who had to ride was answered null; one who need not move was answered already (the disk's middle is put out of the body); a wall on the rim's place did not shut him.
+
+THE TESTS (tests/sim/rider/way-out-pressed.test.ts, 12; no number of the game typed) and the red control of each rule (MEASURED: the source copied aside, one line changed, the file run, the source put back and compared equal):
+| Control (one change to way-out.ts) | Red | Which |
+|---|---|---|
+| 0. the source before | 8 of 12 | every depth and bearing; moves nothing (its first line asks a way); the solid, the second body, the two walls on the rim's place; the very middle; the giant that walks at him |
+| A. no free check | 4 | the solid, the second body, the map's wall, the ring's wall |
+| A1. the free check without the walls | 2 | the map's wall, the ring's wall |
+| A2. the free check without the solids | 2 | the solid, the second body |
+| A3. the free check padded, not his bare body | 9 | all that ask a way from the rim |
+| B. the start is his own place, not a copy | 2 | moves nothing (place and hash); nothing laid |
+| D. nothing laid answers the rim's place | 1 | nothing laid |
+| E. a body that is gone still moves him | 1 | the second body (gone: a way out) |
+| F. on the very middle he is not moved | 1 | the very middle |
+| G. on the very middle always toward +x | 1 | the very middle (both facings) |
+
+The lead's test, MEASURED: the knight steers at the giant's middle each tick for a whole tell (the probe's steps times its bearings: 96 ticks), the pool laid about where he began to hurt at the tell's end; asked each tick after his step.
+- The giant stands: his own step ends on its rim, he lies in it by no more than the hair on every tick, and he is not moved by the function (each asking is the asking at his own place).
+- The giant walks at him, half his stride a tick, after his step and before the asking (the enemies' step, by the test's hand): he lay in it on 94 of the 96 askings, 0.033 L deep at most; a knight on the rim had a way out on all 94, and each of the 94 answers equals that knight's to the last digit. Before: null on those ticks.
+
+A thing the tests showed, for the lead (no question; my pick stands in the code): with two bodies over him he is put out of each once, in the list's order. Where the second puts him back into the first, null; where it does not (the second beside him), he is asked for as a knight on that place. Both are in the test "a second body that blocks stands on the rim's place".
+
+MEASURED, whole runs (niced, alone, one after the other):
+- On bd908ca6 (main f7c9f80a + mine), 4:24 to 4:43 PM MT: `nice -n 15 npm test` exit 0; 663 files passed, 0 failed; 10,169 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo; 1,117 s. `npm run build` exit 0. tsc clean. Focused set (rider, field, hazard-effect, engine-math, no-clock, addenda-settings): 49 files, 829 passed.
+- On a scratch never pushed, 3ae38db8 (parents trial/t34 5e001e6f and bd908ca6), 4:44 to 5:02 PM MT: `nice -n 15 npm test` exit 0; 712 files passed, 0 failed; 10,866 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo; 1,090 s. tsc clean before it; `npm run build` exit 0.
+- The earlier scratch 998a9ddb (trial/t34 5e001e6f + 85ddd0a8), 3:57 to 4:16 PM MT: exit 0; 711 files passed; 10,854 passed, 1 expected fail, 47 skipped, 13 todo; 1,112 s; build exit 0 (mailed 4:27 PM MT).
+
+WHO READS IT (STATED by rg, not changed): src/sim/enemies/index.ts (askWay, followUp), src/sim/enemies/ridges.ts; the bosses and the lords ask their own frame.wayOut. So a wave's hand that was shut while a giant pressed him is now asked as beside the giant: it changes which warned attacks a pressed knight is given (the lead takes it to the manager as its pick).
+
+NOT DONE: no ride (none ordered). The cost of a call is not measured again (one loop over the enemies more, and one placeFree where he was moved).
+
+### BUILD-32B, my two lines (mailed 4:27 PM MT, no rev)
+- 2 (e) 5c: as built. The 1 ms is no line of the plan or the kit (MEASURED by rg over game-plan/*.md and kit/); it was my own budget in B WAY OUT c3de0b13 (7:39 AM MT) and the lead's order took it up (7:41 AM MT, "bring it under 1 ms if it costs no rule").
+- 4 (h) D.8: the pillar under the class 'pillar' keeps the Small solid's radius (MEASURED: tests/sim/field/pillars.test.ts, "every Courtyard level holds exactly courtyard_pillar_count pillars ..."); blocks_ground_bodies for the knight MEASURED ("a pillar stops the knight as a Small solid does ..."); no shot stops at one: STATED by rg (the shot readers stop on 'wall' or a barrier with stopsShots); fliers, ground enemies and bosses at a 'pillar': UNKNOWN to me, their owners'.
+
 ## Dec 3, 2026, 3:56 PM MT: B OWED 15, code 7729f78f (holds main f7c9f80a): the lead's order of 2:51 PM MT, its six points
 
 Four commits over 4b8cbd42: d5c81c99 (B CORNER), 052caf5a (B LANDS RIDE), 791c6fac (the merge of main f7c9f80a, T33D LANDED; no conflict), 7729f78f (B RIDES). This entry is the commit after them and moves no code.
