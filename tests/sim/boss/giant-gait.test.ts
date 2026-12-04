@@ -1,27 +1,24 @@
-// A giant's gait (the lead's ruling of Dec 4, 2026, 5:42 AM MT, point 5; the manager's BUILD-48, 6:12 AM MT):
-// "The card's gait where a card names one (LA4 l.246 the Golem at Slow, l.225 the Jackal at Run, l.204 the
-// Skitterer at Walk); where a card names none, Walk as today." And of a rest: "A giant runs the bosses' rules,
-// ENEMIES-bosses.md l.601, and of a rest l.135 says \"The boss stands or walks at Walk and does not attack\".
-// So in a rest a giant stands or walks at Walk, and never faster than its card's gait: the Golem rests at
-// Slow."
-// Which cards name one, the lead's ruling of Dec 4, 2026, 7:17 AM MT: "a card names a gait where its
-// body-and-gait line carries one of the four gait words, in small letters as in capitals. So lands 2, 3 and 4
-// as you read them; in land 1 the Giant Gargoyle Hound (LA1 l.201, runs at the rider in a crouched lope)
-// takes Run and the two that walk stay at Walk; in land 7 the giant of l.220 takes Run and the two that walk
-// stay at Walk; land 8 stays at Walk; lands 5 and 6 name none and stay at Walk as today."
-// The gait a card names is read here from the card itself, game-plan/boss-cards/LA<n>-*.md: the giant's card
-// by its heading "(giant of ...)", its line of body and gait, and in it (a) the name of a gait as the plan
-// writes the gaits, Slow, Walk, Run or Sprint, a whole word with its capital; or, where the line holds no
-// such name, (b) the gait's word as what the body does, "walks", "runs" or "sprints", in small letters or in
-// capitals ("Walks at the rider", "runs in a low springing lope"). A line with neither names none. Two lines
-// hold a gait's word beside the one they name, and the ruling's own words settle both: LA4 l.246 "Travels at
-// Slow ... while walking or winding up" is Slow (the ruling of 5:42 AM), and LA8 l.212 "a slow processional
-// walker ... Walks at the rider" is Walk ("land 8 stays at Walk"). Nothing is typed: the speeds are the
-// data's `speed_slow`, `speed_walk`, `speed_run`, `speed_sprint` of `knight_ride_speed_L_s`.
+// A giant's gait. THE MANAGER'S BUILD-53, item 1 (Dec 4, 2026, 8:25 AM MT, in the lead's words of 8:47 AM MT):
+// "EVERY GIANT GOES AT THE SPEED CLASS OF ITS REGULAR (LR74; game-plan/ENEMIES-bosses.md l.612;
+// game-plan/BALANCE.md l.186 to l.189: Swarmer Walk 2.4, Pack Flanker Run 3.2, Heavy Shieldbearer Slow 1.8,
+// Charger Walk 2.4). FOUR CHANGE against your J 43: the Giant Snow Stalker (LA5) Run, the Giant Hellhound
+// (LA6) Run, the Giant Brazen Eye-Wheel (LA8) Run, the Giant Blackthorn Knight (LA7) Slow. The rest rule
+// stands (a giant at rest stands, or walks at Walk, never faster than its own gait). The test reads the
+// class from the data, not from the card's verb." It stands over the lead's rulings of 5:42 and 7:17 AM MT,
+// which read the gait from the card's line of body and gait.
+// The class is read here from the data's copy of BALANCE.md's table of the behaviours (its columns Behaviour
+// and Speed, the first word of the Speed): the row of the regular the giant's card says it is made of
+// (ENEMIES-bosses.md l.604: "its Swarmer, its Pack Flanker, and its Telegraphed Charger if it has one,
+// otherwise its Heavy Shieldbearer"). The land's own roster is read beside it (the body of that behaviour,
+// its Stats' speed or gait class) and the two must agree. The cards of game-plan/boss-cards/LA<n>-*.md give
+// each giant's name, its line, and what its line of body and gait says (a gait's name with its capital, or
+// else "walks", "runs", "sprints"): that verb judges nothing now and stands in the READING alone, where it
+// differs from the class. Nothing is typed: the speeds are the data's `speed_slow`, `speed_walk`,
+// `speed_run`, `speed_sprint` of `knight_ride_speed_L_s`.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { levels } from '../../../src/data/index';
+import { levels, rosters } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import type { LevelId } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, own, rideTo, tick } from './helpers';
@@ -42,6 +39,28 @@ const GAITS: Record<string, SettingName> = { Slow: 'speed_slow', Walk: 'speed_wa
 /** The regular a giant's card says it is made of, in the word the levels' rows write for it. */
 const MADE_OF: Record<string, string> = { Swarmer: 'Swarmer', 'Pack Flanker': 'Pack Flanker', 'Telegraphed Charger': 'Charger', Heavy: 'Heavy' };
 
+/** The same regular by its behaviour's whole name, as BALANCE.md's table and the rosters write it (ENEMIES-bosses.md l.604). */
+const BEHAVIOUR: Record<string, string> = { Swarmer: 'Swarmer', 'Pack Flanker': 'Pack Flanker', Charger: 'Telegraphed Charger', Heavy: 'Heavy Shieldbearer' };
+
+const DATA = bossFixture().data;
+
+/** The speed class of a behaviour in the data's copy of BALANCE.md's table of the behaviours: the first word of its Speed. */
+function classOf(behaviour: string): string {
+  const table = DATA.tables.firstRun['enemies']!.tables.find((t) => t.header.includes('Behaviour') && t.header.includes('Speed'));
+  if (!table) throw new Error('the data holds no table of the behaviours with a Speed (BALANCE.md l.184)');
+  const row = table.rows.find((r) => r['Behaviour']?.raw === behaviour);
+  const word = row?.['Speed']?.raw.match(/^[A-Za-z]+/)?.[0];
+  if (word === undefined) throw new Error(`the table of the behaviours holds no Speed for ${behaviour}`);
+  return word;
+}
+
+/** The speed class the land's roster gives its regular of a behaviour (its Stats: "Walk speed", "Walk gait"); null where the land has none. */
+function rosterClass(land: number, behaviour: string): string | null {
+  const body = rosters.find((l) => l.number === land)?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+  const classes = body?.fields['Stats']?.classes;
+  return (classes?.['speed'] ?? classes?.['gait'])?.class ?? null;
+}
+
 /** A gait's word as what a body does, with the gait it is. */
 const DOES: Record<string, string> = { walks: 'Walk', runs: 'Run', sprints: 'Sprint' };
 
@@ -51,11 +70,13 @@ interface Card {
   name: string;
   file: string;
   line: number;
-  /** The gait the card names; null where its line of body and gait holds no gait's name. */
-  gait: string | null;
+  /** What the card's line of body and gait says; null where it holds no gait's name. It judges nothing (BUILD-53). */
+  verb: string | null;
+  /** The speed class of its regular, from the data: its gait. */
+  gait: string;
 }
 
-/** Every giant's card of the plan, with the gait its line of body and gait names. */
+/** Every giant's card of the plan, with the speed class of its regular and what its line of body and gait says. */
 function cards(): Card[] {
   const folder = join(ROOT, 'game-plan', 'boss-cards');
   const out: Card[] = [];
@@ -80,7 +101,8 @@ function cards(): Card[] {
       const does = [...new Set((words.match(/\b(walks|runs|sprints)\b/gi) ?? []).map((w) => DOES[w.toLowerCase()]!))];
       const named = byName.length > 0 ? byName : does;
       if (named.length > 1) throw new Error(`${file} l.${at + 1}: ${head[1]} names ${named.join(' and ')}`);
-      out.push({ land: Number(land[1]), giant: MADE_OF[head[2]!]!, name: head[1]!, file, line: at + 1, gait: named[0] ?? null });
+      const giant = MADE_OF[head[2]!]!;
+      out.push({ land: Number(land[1]), giant, name: head[1]!, file, line: at + 1, verb: named[0] ?? null, gait: classOf(BEHAVIOUR[giant]!) });
     });
   }
   return out;
@@ -147,26 +169,25 @@ function steps(where: { level: LevelId; fight: number }, phase: 'approach' | 're
 /** Steps of a test: enough to be a walk and not one tick; no number of the game. */
 const STEPS = 8;
 
-describe('a giant\'s gait is its card\'s', () => {
-  it('every giant of the levels has one card, and cards name a gait: the reading', () => {
+describe('a giant\'s gait is the speed class of its regular (BUILD-53)', () => {
+  it('every giant of the levels has one card and a speed class of its regular, the same in the table of the behaviours and in its land\'s roster: the reading', () => {
     const all = cards();
     for (const x of fights()) {
       expect(all.filter((c) => c.land === x.land && c.giant === x.giant).length, `land ${x.land}, the giant of the ${x.giant}`).toBe(1);
     }
-    const named = all.filter((c) => c.gait !== null);
-    expect(named.length).toBeGreaterThan(0);
-    // The three the ruling names by line stand among them.
-    const la4 = all.filter((c) => c.land === 4).map((c) => `${c.name} l.${c.line} ${c.gait}`);
-    expect(la4).toEqual(['Giant Sand Skitterer l.204 Walk', 'Giant Jackal Raider l.225 Run', 'Giant Sandstone Golem l.246 Slow']);
-    // The ruling's two hounds that "run" in small letters, and a card of each land it names.
-    const said = (land: number, line: number): string | null | undefined => all.find((c) => c.land === land && c.line === line)?.gait;
-    expect([said(1, 201), said(7, 220)]).toEqual(['Run', 'Run']);
-    expect(all.filter((c) => c.land === 8).map((c) => c.gait ?? 'Walk')).toEqual(['Walk', 'Walk', 'Walk']);
-    expect(all.filter((c) => c.land === 5 || c.land === 6).map((c) => c.gait)).toEqual([null, null, null, null, null, null]);
-    console.log(`READING giants' gaits: ${all.length} cards; a gait named: ${named.map((c) => `LA${c.land} ${c.name} l.${c.line} ${c.gait}`).join('; ')}; none named: ${all.filter((c) => c.gait === null).map((c) => `LA${c.land} ${c.name} l.${c.line}`).join('; ')}`);
+    for (const c of all) {
+      expect(Object.keys(GAITS), `${c.name}: its class is a gait`).toContain(c.gait);
+      expect(rosterClass(c.land, BEHAVIOUR[c.giant]!), `${c.name}: the roster of land ${c.land} gives its regular the table's class`).toBe(c.gait);
+    }
+    // BUILD-53's own words: the classes of the four regulars, and the four giants that change against J 43.
+    expect(Object.fromEntries(Object.entries(BEHAVIOUR).map(([giant, behaviour]) => [giant, classOf(behaviour)]))).toEqual({ Swarmer: 'Walk', 'Pack Flanker': 'Run', Charger: 'Walk', Heavy: 'Slow' });
+    const said = (name: string): string | undefined => all.find((c) => c.name === name)?.gait;
+    expect([said('Giant Snow Stalker'), said('Giant Hellhound'), said('Giant Brazen Eye-Wheel'), said('Giant Blackthorn Knight')]).toEqual(['Run', 'Run', 'Run', 'Slow']);
+    const differ = all.filter((c) => c.verb !== c.gait);
+    console.log(`READING giants' gaits: ${all.length} cards; by the class of the regular: ${all.map((c) => `LA${c.land} ${c.name} ${c.gait}`).join('; ')}; the card's own line says another or none: ${differ.map((c) => `LA${c.land} ${c.name} l.${c.line} ${c.verb ?? 'none'}, class ${c.gait}`).join('; ')}`);
   });
 
-  it('it comes at the rider at the gait its card names, and at Walk where its card names none', () => {
+  it('it comes at the rider at the speed class of its regular', () => {
     const all = cards();
     let other = 0;
     for (const x of fights()) {
@@ -174,15 +195,15 @@ describe('a giant\'s gait is its card\'s', () => {
       const got = steps(x, 'approach', STEPS);
       expect(got.length, `${card.name}: steps of its coming`).toBe(STEPS);
       const f = bossFixture({ level: x.level });
-      const want = stride(f, card.gait ?? 'Walk');
+      const want = stride(f, card.gait);
       if (want !== stride(f, 'Walk')) other += 1;
-      for (const step of got) expect(Math.abs(step - want), `${card.name} (${card.file} l.${card.line}, ${card.gait ?? 'no gait named'}): a step of ${step} L, its gait's ${want} L`).toBeLessThan(want * NEAR);
+      for (const step of got) expect(Math.abs(step - want), `${card.name} (${card.file} l.${card.line}, ${card.gait}): a step of ${step} L, its gait's ${want} L`).toBeLessThan(want * NEAR);
     }
     // The test judges something: a giant's gait that is not Walk.
     expect(other).toBeGreaterThan(0);
   });
 
-  it('in a rest it walks at Walk and never faster than its card\'s gait', () => {
+  it('in a rest it walks at Walk and never faster than its own gait', () => {
     const all = cards();
     let slower = 0;
     for (const x of fights()) {
@@ -191,9 +212,9 @@ describe('a giant\'s gait is its card\'s', () => {
       expect(got.length, `${card.name}: steps of its rest`).toBe(STEPS);
       const f = bossFixture({ level: x.level });
       const walk = stride(f, 'Walk');
-      const want = Math.min(walk, stride(f, card.gait ?? 'Walk'));
+      const want = Math.min(walk, stride(f, card.gait));
       if (want < walk) slower += 1;
-      for (const step of got) expect(Math.abs(step - want), `${card.name} (${card.file} l.${card.line}, ${card.gait ?? 'no gait named'}): a step of ${step} L in a rest, ${want} L`).toBeLessThan(want * NEAR);
+      for (const step of got) expect(Math.abs(step - want), `${card.name} (${card.file} l.${card.line}, ${card.gait}): a step of ${step} L in a rest, ${want} L`).toBeLessThan(want * NEAR);
     }
     expect(slower).toBeGreaterThan(0);
   });
