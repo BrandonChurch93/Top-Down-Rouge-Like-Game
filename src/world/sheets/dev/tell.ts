@@ -59,6 +59,8 @@ const ownFrame = (b: Seen): string => b.frames.find((f) => !/shadow|\/(edge|flas
 const clipOf = (frame: string): string => (frame.split('/').pop() ?? '').replace(/-\d+$/, '');
 
 const sheetsTell = {
+  /** Why the last `find` gave up, null where it found: the run's end (`runOver`), the page's step cap, or the clock asked for; and how many bodies of the teller's form were seen at its looks. */
+  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number } | null,
   /**
    * Stand between the scene and the painters of `look` in each of `forms`, and the ground's of the first of
    * `grounds` that has one. After the door has entered: before it there is no painter to stand before.
@@ -110,13 +112,18 @@ const sheetsTell = {
     const MARGIN = 6, APART = 5, CLEAR = clearRadii;
     const inside = (b: Seen): boolean => b.px !== null && b.py !== null && b.rPx !== null && b.px > MARGIN * b.rPx && b.px < width - MARGIN * b.rPx && b.py > MARGIN * b.rPx && b.py < height - MARGIN * b.rPx;
     let tick = 0, passed = -1, last = 0;
+    const ofForm = new Set<number>();
+    const stop = (end: string, clockS: number): null => { sheetsTell.stopped = { end, tick, clockS, tellerForm, ofForm: ofForm.size }; return null; };
+    sheetsTell.stopped = null;
     for (;;) {
       const went = window.sheetsLevel.rideTo((tick + 1) / hz);
-      if (went.end !== 'reached') return null;
+      // the run is over (the knight fell, or the level ended), or the page's step cap: not the clock asked for
+      if (went.end !== 'reached') return stop(went.end, went.clockS);
       tick = went.tick;
-      if (tick / hz > toSeconds) return null;
+      if (tick / hz > toSeconds) return stop('clock', tick / hz);
       if (tick % stride !== 0 && passed < 0) continue;
       const got = sheetsTell.look(alpha);
+      for (const b of got.bodies) if (tellerForm !== '' && b.form === tellerForm) ofForm.add(b.id);
       const tellers = got.bodies.filter((b) => b.state === state && inside(b) && (tellerForm === '' || b.form === tellerForm));
       // The rules write no act while a body moves (src/sim/enemies/index.ts, setAct), so a walker's item says no
       // state; neither does a dying one's. The walker is told from it by the clip its painter laid.

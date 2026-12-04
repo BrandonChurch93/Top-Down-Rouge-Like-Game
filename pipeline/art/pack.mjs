@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
+import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
@@ -131,11 +132,12 @@ export function readPart(dir, root = ROOT) {
       if (f.alone) say(`the frame ${f.name}: "alone" is for one "file", not for a "sheet"`);
     }
     if (f.lossy !== undefined && !(f.alone && f.opaque && Number.isInteger(f.lossy) && f.lossy >= 1 && f.lossy <= 100)) say(`the frame ${f.name}: "lossy" is a quality from 1 to 100, for an "alone", "opaque" file only`);
+    if (f.repeat !== undefined && !(f.repeat === true && f.alone && f.opaque)) say(`the frame ${f.name}: "repeat" is true, for an "alone", "opaque" file only (a tile that joins itself: its sheet is drawn as one repeating picture)`);
     const names = f.sheet ? Array.from({ length: cols * rows }, (_, i) => `${f.name}_${i}`) : [f.name];
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
     const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;
     if (m.made !== 'code' && !from.length) say(`the frame ${f.name} names no "from": the tool's untouched file it was made from (e.g. "original/take.png"), on the frame or on the part; a part made by code says "made": "code"`);
-    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0 });
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -230,7 +232,7 @@ export function buildPart(part, target, root = ROOT) {
       const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
       const out = clearHidden(resize(c.img, w, h));
       if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
-      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+      frames.push({ from: f.from.map((o) => posix(relative(root, join(part.dir, o)))), key, img: out, alone: f.alone, lossy: f.lossy, repeat: f.repeat, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
     });
   }
   return { frames, sources, originals, warnings, pxPerL: want };
@@ -266,11 +268,11 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       for (const f of built.frames) (f.alone ? alone : packed).push(f);
     }
     const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay), ...(f.from.length ? { from: f.from } : {}) }; };
-    const addSheet = (img, lossy = 0) => {
+    const addSheet = (img, lossy = 0, repeat = false) => {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
       files.set(file, bytes);
-      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}) });
+      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat: true } : {}) });
       return json.sheets.length - 1;
     };
     try {
@@ -284,7 +286,7 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       }
       for (const f of alone.sort((a, b) => (a.key < b.key ? -1 : 1))) {
         if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
-        info(f, addSheet(f.img, f.lossy), 0, 0);
+        info(f, addSheet(f.img, f.lossy, f.repeat), 0, 0);
       }
     } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
     json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
@@ -448,12 +450,18 @@ function main() {
     for (const n of r.notes) console.warn(`pack --check: NOTE ${n}`);
     for (const f of r.faults) console.error(`pack --check: ${f}`);
     console.log(`pack --check: ${r.parts} parts, ${r.packs} packs, ${r.sheets} sheets, ${r.frames} frames, ${r.bytes} bytes: ${r.faults.length ? `${r.faults.length} faults` : 'whole'}`);
-    process.exit(r.faults.length ? 1 : 0);
+    // the single pictures (pipeline/art/items.mjs) are the game's own folder's: held with the game's list
+    const it = list !== null ? checkItems() : { faults: [], files: 0, bytes: 0 };
+    for (const f of it.faults) console.error(`pack --check: ${f}`);
+    if (list !== null) console.log(`pack --check: ${ITEMS.out}: ${it.files} single pictures, ${it.bytes} bytes: ${it.faults.length ? `${it.faults.length} faults` : 'whole'}`);
+    process.exit(r.faults.length || it.faults.length ? 1 : 0);
   }
   if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
   const r = buildAll({ src, format });
   for (const w of r.warnings) console.warn(`pack: ${w}`);
   r.faults.push(...foreign(out, r.packs.keys()));
+  const items = list !== null ? buildItems() : null;
+  if (items) r.faults.push(...items.faults);
   if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
   writeAll(out, r.packs);
   if (list !== null) writeFileSync(list, listText(r.packs.keys()));
@@ -463,6 +471,10 @@ function main() {
     console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes in files, ${json.memoryBytes} bytes of picture memory once loaded`);
   }
   if (!r.packs.size) console.log('pack: no part.json was found; nothing to pack');
+  if (items) {
+    writeItems(join(out, ITEMS.folder), items);
+    console.log(`pack: ${ITEMS.out}: ${items.facts.length} single pictures of at most ${items.json.maxPx} px, ${items.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${items.json.memoryBytes} bytes of picture memory if all are held at once (${items.json.status})`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main();

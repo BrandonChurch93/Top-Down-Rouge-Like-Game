@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import redraw_proof as R  # noqa: E402
 from redraw_proof import about, big, row  # noqa: E402
+from sheet_file import write_sheet  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1])
 TREE = sys.argv[2]
@@ -50,12 +51,7 @@ def save(part, what, rows):
         y += r.height
     folder = os.path.join(ASSETS, part, 'proof')
     os.makedirs(folder, exist_ok=True)
-    for old in os.listdir(folder):
-        if old.startswith(f'Dusk Knight - {what} - '):
-            os.remove(os.path.join(folder, old))
-    path = os.path.join(folder, f'Dusk Knight - {what} - {sheet.width}x{sheet.height}.png')
-    sheet.save(path, optimize=True)
-    print(path, os.path.getsize(path))
+    write_sheet(sheet, folder, f'Dusk Knight - {what}')   # JPEG of quality 92, at most 3 MB a file
 
 
 def head(title):
