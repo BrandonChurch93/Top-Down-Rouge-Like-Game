@@ -110,6 +110,36 @@ export interface RingFit {
   /** Whether the outer ring fits at that zoom, side to side and top to bottom. */
   fitsX: boolean;
   fitsY: boolean;
+  /** The knight's room asked above a ring that fits (knightRoom): 0 where the data makes no such setting. */
+  room: number;
+}
+
+/**
+ * The plan's setting of the knight's room, by its name (the manager's ruling BUILD-41A, in the lead's
+ * mail of Dec 4, 2026, 12:44 AM MT, (iii): the setting rider_picture_reach_up_L is "how far the knight's
+ * standing or riding picture reaches above his place. It is one number for every mount"). No number of it
+ * is typed here.
+ * STAND-IN (the lead's order of 12:44 AM MT: "The setting is read BY ITS NAME from the made data (the
+ * data's agent makes rider_picture_reach_up_L when addendum 018 is on main ...); until then your branch may
+ * ... carry it in the TEST alone, never typed in src/"): the name is not yet one of the data's names, so it
+ * is cast to one here.
+ * PICK (that order says not what the rules do while the data holds no such name): where the data's
+ * settings hold none, the room is 0 and the lock stands as it was built, so that no fight of a ride throws
+ * and no stored view moves before the setting is made. To undo, the day the data makes it: drop the cast
+ * and `made`, and read the number plainly; a data set without the name then throws.
+ */
+const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
+
+/**
+ * The knight's room above a ring that fits (BUILD-41A (i)): "The room is the new setting less the ring's
+ * band less rider_body_radius_L": at the top of the ring's floor his place stands his body under the
+ * floor's edge and the band under the outer edge, so with the room above the outer edge his picture is
+ * whole under the strip's lower side. Never under 0.
+ */
+function knightRoom(data: Ctx['data']): number {
+  const made = (data.tables.settings as Record<string, unknown>)[REACH_UP] !== undefined;
+  if (!made) return 0;
+  return Math.max(0, data.number(REACH_UP) - proseNumber('boss_arena_band_L') - data.number('rider_body_radius_L'));
 }
 
 /**
@@ -117,18 +147,30 @@ export interface RingFit {
  * need = max(1, outer / clear width, outer / clear height), the HUD-clear rectangle being the window less its
  * top strip; the cap is boss_camera_phone_portrait_max_zoom_out in a window taller than wide, else
  * boss_camera_max_zoom_out. For the camera below, and for the table of the windows in its test.
+ *
+ * THE KNIGHT'S ROOM (the manager's ruling BUILD-41A, in the lead's mail of Dec 4, 2026, 12:44 AM MT):
+ *  (i) "Where a ring fits, the lock frames one box: the outer ring and, above it on the strip's side, the
+ *      knight's room. ... The zoom is the least that holds the box in the HUD-clear rectangle": the height
+ *      asked is the outer ring and the room.
+ *  (ii) "whether a ring fits is judged as today, by the outer ring alone, at no more than the window's cap
+ *      ... A window that locks today locks still. Where the cap stops the zoom short of the box, the lock
+ *      stands at the cap with the outer ring whole": the box is asked only where `need` is within the cap,
+ *      and the zoom never passes the cap. A ring that does not fit zooms as before.
  */
 export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): RingFit {
   // The stake and wall band outside the ring's floor, on each side (BALANCE-feel.md l.132: "a `0.40 L`
   // outer stake/wall band on each side"): the data's view boss_arena_band_L.
   const band = proseNumber('boss_arena_band_L');
   const outer = (ringR + band) + (ringR + band);
+  const clearH = base.h - base.hudTop;
   const needX = outer / base.w;
-  const needY = outer / (base.h - base.hudTop);
+  const needY = outer / clearH;
   const need = Math.max(ZOOM_NONE, needX, needY);
   const cap = data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
-  const zoom = data.word('boss_camera_fit') === 'on' ? Math.min(need, cap) : ZOOM_NONE;
-  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom };
+  const room = knightRoom(data);
+  const asked = need <= cap ? Math.max(need, (outer + room) / clearH) : need;
+  const zoom = data.word('boss_camera_fit') === 'on' ? Math.min(asked, cap) : ZOOM_NONE;
+  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom, room };
 }
 
 /**
@@ -149,7 +191,8 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    Open Field and the rules' state holds no wall of a map.
  *
  * AT A RING:
- *  - The zoom (rule 2): ringFit above. With boss_camera_fit on it goes to min(need, cap).
+ *  - The zoom (rule 2): ringFit above. With boss_camera_fit on it goes to min(need, cap); where the ring
+ *    fits and the data makes the knight's room, to the least that holds the box, never past the cap.
  *  - The ease (rule 3): from the first tick of the warning, over boss_camera_ease_s, by the smooth step
  *    t x t x (3 - 2t): the first step of the warning is the ease's first, and after boss_camera_ease_s
  *    of steps the zoom stands at its end.
@@ -157,6 +200,9 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the warning the
  *    ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the move up eases
  *    in with the zoom; at the lock the ring is where he stood and nothing jumps.
+ *    With the knight's room (BUILD-41A, at ringFit above and at the spot below) it is the box, the outer
+ *    ring and the room above it, that stands in the rectangle: the ring's centre lies under the rectangle's
+ *    by half the room shown.
  *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
  *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
  *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it: the shown
@@ -222,12 +268,15 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   let zoomTo = ZOOM_NONE;
   let onXTo = 0;
   let onYTo = 0;
+  /** The ring's fit where the ring fits whole: the lock frames the box (BUILD-41A (i)). */
+  let boxed: RingFit | null = null;
   if (ring !== null) {
     const fit = ringFit(ctx.data, base, ring.r);
     zoomTo = fit.zoom;
     if (fit.fitsX && fit.fitsY) {
       onXTo = 1;
       onYTo = 1;
+      boxed = fit;
     } else if (base.h <= base.w) {
       const ringShare = 1 - ctx.data.number('camera_ring_follow_weight');
       onXTo = fit.fitsX ? 1 : ringShare;
@@ -265,6 +314,20 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const onY = t >= 1 ? cam.onYTo : still ? cam.onY : cam.onYFrom + (cam.onYTo - cam.onYFrom) * share;
   const w = base.w * zoom;
   const h = base.h * zoom;
+  // THE KNIGHT'S ROOM (BUILD-41A (i), (ii)): where the ring fits, the spot the window stands on lies above
+  // the ring's middle by half the room this tick's zoom gives over the outer ring, so the outer ring's
+  // lower edge lies on the lower edge of the HUD-clear rectangle and the room above the ring: all of it at
+  // the box's zoom, "what room there is" at the cap, none while the zoom still holds no more than the ring.
+  // It is laid into the spot (cam.ay), which is set anew on every tick of a ring and stands after it: so it
+  // grows with the ease in by no jump and goes out with the ease back as the spot does.
+  // PICK (the ruling speaks of a fit by the height; where the window holds the box with height to spare,
+  // as at a zoom of 1.00x in a tall window, it says not where the box lies): the room above the ring is
+  // the room asked and no more, and the rest of the spare is shared above the box and below it, as the
+  // ring's spare was shared before the room. To undo: lay the whole spare above (Math.min gone).
+  if (ring !== null && boxed !== null) {
+    const spare = (base.h - base.hudTop) * zoom - boxed.outer;
+    cam.ay -= Math.max(0, Math.min(boxed.room, spare)) / 2;
+  }
   const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
