@@ -3,6 +3,88 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 37 (R84), SCENE 38 (R81), the merge of the landed main and the whole run for t39 (written Dec 4, 4:40 AM MT by my clock)
+
+THE CANDIDATE FOR T39: agent/scene-32 59d588e7f7697ee6839e883f8090eee17d34c042, the merge of main
+20f1bbd537436b05142e0382ac900c2ad0f3337e (t38 landed) over 7d8ee32b448771568ff470b161916bf6929bc28a. It holds
+SCENE 33 b896f0be (the limits' audit), SCENE 34 66b5868a (the readers of HazardShape), SCENE 35 ae70074c (the
+take's rings; the going in cuedBodies), SCENE 36 a12e5224 (R80), SCENE 37 5f7a0ae9 (R84), SCENE 38 7d8ee32b
+(R81). The commit over it holds this file alone.
+
+MEASURED, THE WHOLE RUN ON THAT UNION (59d588e7, my clone, real node_modules, started 4:13 AM MT, ALONE: I
+waited on it and ran nothing beside it): `nice -n 15 npm test > /tmp/whole39.log`, exit 0: plan-values check
+passed, tsc 0, vitest 869 files passed of 869; 12,879 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo
+(12,946); 1,383.55 s. `nice -n 15 npm run build` after it, alone: exit 0 (0 paths not relative, 0 outside
+addresses that could be loaded). `npx tsc --noEmit -p .` on 59d588e7 before the run: 0 lines (the two lines
+of src/world/bodies/plan.ts are gone with t38).
+THROWN AWAY: a whole run on a scratch f9f0fee9 (7d8ee32b + trial/t38), started 3:55 AM, stopped by me at 4:11 AM
+at the lead's landing mail ("a whole run on a union with THIS main"): it was not on this main. No count of it
+is claimed.
+THE EARLIER RUNS (below) stand as what they were: on trial/t38, not on this main.
+
+### SCENE 37, R84: the blight's shape is a ground look (5f7a0ae9d629a6d6999a3a8e4cd2892342bb54a3)
+
+THE ORDER: the lead, 3:40 AM: "mutation_blight is listed with the ground looks in src/scenes/level/kinds.ts ...
+Red first, for t39". The mapper's O1011.
+WHAT IT HOLDS: kinds.ts GROUND_SHAPE_LOOKS = mutation_fire, censer, mutation_holy, mutation_blight. Every
+reader goes by that list (isGroundShape): the blight's puff is now in the ground's one capped layer, under
+the bodies and the knight. No other line of the scene moved.
+MEASURED red first: tests/scenes/level/weapon-shapes.test.ts 1 failed of 7 before the word; after it the six
+ground tests (weapon-shapes, ground-layer, ground-cap, wash, revive-floor, land-ground): 6 files, 38 passed.
+A LIST ANOTHER PART READS: src/world/effects/dev/dev.ts reads GROUND_SHAPE_LOOKS: told to the effects' painter
+(mail of 3:54 AM, the sha named).
+NOT MEASURED: no opacity on a picture; the effects' painter's sheet is the judge.
+
+### SCENE 38, R81: a hazard's and a warning's item carries its hole (7d8ee32b448771568ff470b161916bf6929bc28a)
+
+THE ORDER: the lead, 3:17 AM: "an optional `hole` on the hazard's WorldItem ... you fill it in model.ts
+hazard() and your stand-in reads it". The contract's word: agent/contract-t39
+4f8615a48c922dfab581414a71c8341a964db621 (WorldItem.hole on the kinds hazard and warning).
+WHAT IT HOLDS: kinds.ts DrawItem.hole (the same seven fields, said as the contract says them) and its reset in
+blankItem; model.ts holeOf(shape: HazardShape): undefined on a whole shape, else laneOf(shape.hole): x, y and
+x2, y2 the two ends, size the half width, size2 the half length, angle the way; a hole with no length is its
+middle with 0, 0, 0. It takes HazardShape, so it compiles before Hazard.shape flips and after. The item's own
+places stay the whole mark's. table.ts holeEdge: the stand-in lines the hole's four sides thin and pale
+(COLOUR.warning's line, never the danger's colour: LA7-gloaming-glade.md l.53) over the mark.
+MEASURED red first: tests/scenes/level/holed.test.ts with the field declared and not filled: 3 failed, 2
+passed; filled: 5 passed. The scene's folder and no-clock on 7d8ee32b: 62 files, 388 passed, 0 failed
+(out/work/scene/limits/level5.json). Over the contract's word, on a scratch never pushed (c39ede7a =
+trial/t38 + 7d8ee32b + 4f8615a4, no conflict): tsc 0 lines; holed, wall-bounds, seam-18 and the contract's
+world-hole and world-bounds tests: 5 files, 22 passed.
+PICK (1, table.ts l.527): the stand-in still FILLS the hole and only lines it; its parts are whole shapes laid
+over each other and none cuts another. The marks' painter is the one that leaves it unfilled.
+STATED: no rule lays a holed shape today, so no item of a real run carries a hole yet; the tests make the
+hazard by hand, with every number read from the data.
+Mailed 3:54 AM: the contract's agent and the marks' painter (the fill's sha and how the hole is said).
+
+### R80, the three revs of one trial
+
+Mine a12e5224cdb5b4da10940160fdec7b78c7a4ba2 (in 59d588e7); the contract's 63d9779693a8615d922f3cb40a664cc123063307
+(under 4f8615a4 and 30e4cfbf on agent/contract-t39); the floors' reading at agent/world-floors
+7e6651b837f918056efa2fa5f08722007b1b3e6f (STATED by its mail of 3:23 AM; not run by me).
+
+### R85 (the safety ring's item), R86, R87 and the enemy's turn: NOT DONE, in this order
+
+- R85: my line to the lead (3:47 AM): a second item of kind rider breaks no reader of src/; it breaks 25
+  lines in 16 of my test files (20 that find the first item of kind rider, 3 that take the first body, 2
+  counts) and one stand-in row; all go through one named helper in the rev. The contract's word is R86:
+  agent/contract-knight bc45d6bae098f685f77fccaa7fefab58ec541be4 (RiderItemForm). Rides the knight's trial.
+- R87 (the lead, 4:18 AM): inMark answers by the mark as painted (grown by mark_paint_outset_L); a rev of its
+  own, red first, its sha to the effects' painter and the lead.
+- The enemy's turn hold (O918): bodies.ts l.79, l.186, model.ts l.429, dev/dev.ts l.270, l.305, l.333 move to
+  pickNumber('enemy_turn_hold_s') once DV35 (37eecbdbc187af960e3f4ea46a03d6daebf39702) is on main: a rev that
+  reads the pick is red alone before it.
+- Addendum 019's stills (B, 3:54 AM): the capture makes the app's stills with the bar, the film and the clip;
+  I make the field's twin at the same steps from its replay file (agreed 3:58 AM). Not started.
+- Still owed from before: a still of the take's ring; the gate's rev (wall-clip.ts l.95); BossFight.openIds
+  once it is filled; O722, O865, O922, O959.
+
+PICKS: 105 lines of work/PICKS.md name a file of src/scenes/level or tests/scenes/level (MEASURED:
+`node tools/picks.mjs`, then `rg -c`, the file put back); it was 104 at SCENE 36: the one more is the hole's.
+
+A CORRECTION to my answer to the bodies' builder (earlier this night): zoom 1.00 on the sideways phone is
+95.54 px a L; tick 24,738 lies in neither span I named; the table holds no 96.4.
+
 ## SCENE 36 (R80: a map's wall carries the legal ground) and the whole run that replaces the one below (written Dec 4, 3:23 AM MT by my clock)
 
 THE ORDER. The lead's mail of 2:56 AM: "R80 ... on the MAP_WALL item a field bounds = the state's own
