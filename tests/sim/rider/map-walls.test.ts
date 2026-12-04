@@ -79,12 +79,13 @@ describe('step 5 on a walled map: the bounds hold him, and no solid of class wal
   });
 
   for (const cls of OF_MAP) {
-    it(`on a map with no wall a solid of class ${cls} holds him as any solid does`, () => {
+    it(`with no bounds in the state a solid of class ${cls} holds him no more: the bounds are the one thing read`, () => {
       const f = bed();
       const s = inTheWay(f, cls);
+      expect(f.state.field.bounds).toBeUndefined();
       steer(f, STEER_GRID, 0);
       tick(f, RIDE);
-      expect(f.state.rider.pos.x).toBeLessThanOrEqual(s.shape.x - s.shape.r - BODY + Number.EPSILON * FAR);
+      expect(f.state.rider.pos.x).toBeGreaterThan(s.shape.x + s.shape.r + BODY);
     });
   }
 });
