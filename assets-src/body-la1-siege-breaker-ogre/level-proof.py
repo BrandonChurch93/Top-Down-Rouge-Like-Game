@@ -44,6 +44,11 @@ LABEL = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phone
 PROVED = 'wide'
 
 
+# The proof rule's most a sheet (STATED by the sheets' painter, Dec 3, 2026, 7:15 PM MT: 3 MB a file; the floors'
+# proof scripts hold the same line): a sheet over it is made again of fewer pixels, never at a lower quality.
+MOST = 3_000_000
+
+
 def save(im, what, kind='jpg'):
     name = f'Dusk Knight - {what} - {im.width}x{im.height}.{kind}'
     for old in os.listdir(PROOF):
@@ -54,8 +59,32 @@ def save(im, what, kind='jpg'):
         im.convert('RGB').save(path, quality=92)  # a side by side sheet (the lead's rule of Dec 3, 1:03 AM MT)
     else:
         im.save(path, optimize=True)
-    print(f'{name}  {os.path.getsize(path)} bytes')
+    size = os.path.getsize(path)
+    print(f'{name}  {size} bytes{"  OVER 3 MB" if size > MOST else ""}')
     return path
+
+
+def save_rows(sheet, what, rows, tall):
+    """A sheet of `rows` rows, each `tall` pixels with PAD above, as the fewest sheets of whole rows that are each
+    at most MOST bytes at quality 92: one where the whole fits, else `what, sheet 1 of n` and so on, the rows
+    shared as evenly as they go. Every sheet keeps the size its pictures were laid at."""
+    for old in os.listdir(PROOF):
+        if old.startswith(f'Dusk Knight - {what} - ') or old.startswith(f'Dusk Knight - {what}, sheet '):
+            os.remove(os.path.join(PROOF, old))
+    for n in range(1, rows + 1):
+        per = -(-rows // n)
+        cuts = [sheet.crop((0, i * (tall + PAD), sheet.width, min(i + per, rows) * (tall + PAD) + PAD)) for i in range(0, rows, per)]
+        if n == rows or all(len(jpeg(c)) <= MOST for c in cuts):
+            break
+    for i, c in enumerate(cuts):
+        save(c, what if len(cuts) == 1 else f'{what}, sheet {i + 1} of {len(cuts)}')
+
+
+def jpeg(im):
+    import io
+    b = io.BytesIO()
+    im.convert('RGB').save(b, 'JPEG', quality=92)
+    return b.getvalue()
 
 
 def ground_of(im):
@@ -182,7 +211,7 @@ def main():
             b = box_about({**wide, **at} if at else wide, part, w, h)
             im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
             sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
-        save(sheet, f'{BODY} {attack} from tell to recovery every third tick at 200 percent')
+        save_rows(sheet, f'{BODY} {attack} from tell to recovery every third tick at 200 percent', rows, h * 2)
         mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} {attack} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(f['perSecond']), '-i', os.path.join(ROOT, f['clip'], '%04d.png'),
                         '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], check=True)

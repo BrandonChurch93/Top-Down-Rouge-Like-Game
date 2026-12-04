@@ -8,8 +8,10 @@ shows: the lead's ruling of Dec 3, 2026, 5:21 PM MT). Each still is of a ride BE
 The folder holds the capture agent's stills and its table GIANTS-STILLS.md (its mail of Dec 3, 2026, 5:51 PM MT;
 under out/, never committed: the stills are 141 MB). This script (1) reads the table: of every still its file, the
 first hex of its sha256, the step, the view shown, the body's place; (2) refuses a still whose bytes are not the
-table's; (3) lays, a body and a moment, the three windows' stills side by side, whole and untouched, at their own
-size, on black, JPEG at quality 92 (a side by side sheet), into the part's proof/; (4) says of every still how far
+table's; (3) lays, a body and a moment, the three windows' stills side by side, whole, on black, JPEG at quality 92 (a
+side by side sheet), into the part's proof/: at their own size where that sheet is at most 3 MB (the proof rule's
+most a file, STATED by the sheets' painter, Dec 3, 2026, 7:15 PM MT), else all three made smaller alike (Lanczos)
+by the largest of SHARES that fits, never at a lower quality, and the sheet's name says the percent; (4) says of every still how far
 the body stands from the view's middle and whether the body as painted (tops.json: its frames' farthest top and
 side) stands whole inside the window and under the top strip (the strip's share of the height is the table's own,
 of each ride's start view).
@@ -17,6 +19,7 @@ of each ride's start view).
 No size is typed: every length is the table's, the part's or tops.json's.
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -27,6 +30,9 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', '..'))
 SRC = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else 'out/work/giants/capture')
 PAD = 16
+MOST = 3_000_000
+# The sizes tried, in order, in percent of the stills' own: the first whose sheet is at most MOST bytes is kept.
+SHARES = [100, 90, 80, 70, 60, 50]
 WINDOWS = [('ipad', 'the iPad'), ('phoneUpright', 'the upright phone'), ('phoneSideways', 'the sideways phone')]
 # The table's moments: the words a moment's row begins with, the part, the body's name and the sheet's words.
 MOMENTS = [
@@ -95,19 +101,26 @@ def main():
             stills.append(im)
         if not stills:
             continue
-        sheet = Image.new('RGB', (PAD + sum(s.width + PAD for s in stills), PAD * 2 + max(s.height for s in stills)), (0, 0, 0))
-        x = PAD
-        for s in stills:
-            sheet.paste(s, (x, PAD))
-            x += s.width + PAD
         proof = os.path.join(ROOT, 'assets-src', part, 'proof')
-        what = f'{body} {words} in the iPad, the upright phone and the sideways phone, a ride begun in each'
+        words_of = lambda share: f'{body} {words} in the iPad, the upright phone and the sideways phone, a ride begun in each' + ('' if share == 100 else f', at {share} percent of their size')
         for old in os.listdir(proof):
-            if old.startswith(f'Dusk Knight - {what} - '):
+            if any(old.startswith(f'Dusk Knight - {words_of(share)} - ') for share in SHARES):
                 os.remove(os.path.join(proof, old))
-        name = f'Dusk Knight - {what} - {sheet.width}x{sheet.height}.jpg'
-        sheet.save(os.path.join(proof, name), quality=92)
-        print(f'window proof: {name}  {os.path.getsize(os.path.join(proof, name))} bytes')
+        for share in SHARES:
+            laid = stills if share == 100 else [s.resize((round(s.width * share / 100), round(s.height * share / 100)), Image.LANCZOS) for s in stills]
+            sheet = Image.new('RGB', (PAD + sum(s.width + PAD for s in laid), PAD * 2 + max(s.height for s in laid)), (0, 0, 0))
+            x = PAD
+            for s in laid:
+                sheet.paste(s, (x, PAD))
+                x += s.width + PAD
+            held = io.BytesIO()
+            sheet.save(held, 'JPEG', quality=92)
+            if held.tell() <= MOST or share == SHARES[-1]:
+                break
+        name = f'Dusk Knight - {words_of(share)} - {sheet.width}x{sheet.height}.jpg'
+        with open(os.path.join(proof, name), 'wb') as f:
+            f.write(held.getvalue())
+        print(f'window proof: {name}  {held.tell()} bytes, the stills at {share} percent of their own size{"  OVER 3 MB" if held.tell() > MOST else ""}')
     sys.exit(1 if failed else 0)
 
 
