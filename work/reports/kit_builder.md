@@ -22,6 +22,16 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
 - NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
+## KIT 18: every test of tests/world/kit/ui_kit.test.ts stands under a named limit; a control at one ms goes red (12:45 to 12:49 AM MT, Dec 4, 2026)
+
+The lead's order of 12:44 AM MT (two tests of the file fell on the runner's own 5,000 ms in three agents' loaded whole runs; "a NAMED limit of its own, at least 60,000 ms ... a control that shows the limit is read (a limit of 1 ms goes red); nothing else moves").
+
+- WHAT MOVED: `tests/world/kit/ui_kit.test.ts` alone. `READS_MS` (60,000, the runner's ms, with the order's words) is named once and given to the file's one suite (`describe(..., { timeout: READS_MS }, ...)`), so every test of the file stands under it, not only the two that fell: all of them read the built kit, and a test added later cannot stand without it.
+- TWO TESTS MORE: (1) "stands, every test of it, under the limit the suite names, but for the control under its own": reads each test's limit from the runner's own task (`task.suite.tasks`, `timeout`) and holds it to `READS_MS`. (2) THE CONTROL, `it.fails` under `CONTROL_MS` (1 ms): the kit built again; nothing in it can fail but the limit, so it is counted as 1 expected fail in every run from now (the whole run's count of expected fails rises by one).
+- RED first, e660cb80: 1 failed of 25 (the tests stood on the runner's own limit), the control 1 expected fail.
+- MEASURED on the green rev: the file alone 24 passed, 1 expected fail, 0 failed, 10.55 s; tsc 0. THE CONTROL'S CONTROL (not committed): with `CONTROL_MS` set to 60,000 the control is red (its body passes), so the one ms is what fells it.
+- NOT MOVED: no test was made faster; the other files of tests/world/kit keep the runner's own limit (not ordered; none was named as fallen).
+
 ## KIT 17's whole run in the wait, on a scratch union with trial/t37: GREEN (11:30 to 11:55 PM MT, Dec 3, 2026)
 
 The lead's rule of 11:29 PM MT: the whole run on a scratch merge of `trial/t37` 8bfbdb14d115e61cd6af693e800b2eae98264f90 with my candidate, never pushed and never handed in. The scratch: 619319b9 = my tip 7d30beaacacb5769731b11bbaf88586aed3b523b with trial/t37 merged in (no conflict; ASSETS.md merged by git), in a thrown-away worktree, removed after.

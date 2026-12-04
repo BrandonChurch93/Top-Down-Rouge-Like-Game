@@ -45,7 +45,7 @@ const OWN_LIMIT = new Map([['THE CONTROL: a limit is read: the kit built again u
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause', () => {
+describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause', { timeout: READS_MS }, () => {
   it('builds with no fault and lays parts', () => {
     expect(made.faults).toEqual([]);
     expect(Object.keys(register.parts).length).toBeGreaterThan(0);
