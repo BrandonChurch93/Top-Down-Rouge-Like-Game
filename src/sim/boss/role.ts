@@ -25,7 +25,7 @@ import { TAU, atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -74,7 +74,13 @@ export interface Role<K extends RoleKit = RoleKit> {
   begin(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   move(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
-  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void;
+  /**
+   * A hit that lowered the health of a body of the fight (the boss's own, or a part's) and left the boss
+   * alive. `hit`: the hit as boss.damage was handed it, where the frame hands it (BUILD-57 point 4): a role
+   * reads there whether it is a weapon's own hit or a tick of a status (`isTick`). Left out: read as a
+   * weapon's own hit, as every hit was before.
+   */
+  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, hit?: EnemyHit): void;
   died?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /**
    * The kit card a word of the role's loop belongs to (a joint's `next`, Interlude.next): the code of the
@@ -1303,6 +1309,15 @@ export const PART_FORM: EnemyForm = 'part';
 export function partName(e: Enemy): string | null {
   const name = e.ai['part'];
   return e.owner === 'boss' && typeof name === 'string' ? name : null;
+}
+
+/**
+ * True for a tick of a status (a Bleed, a Burn and the like): damage, and never a hit (BUILD-57 point 4,
+ * "Where a card counts hits, or asks for a hit made from a place, a status tick is none"). A hit that names
+ * no kind, or none handed, is a weapon's own.
+ */
+export function isTick(hit: EnemyHit | undefined): boolean {
+  return hit?.kind === 'status';
 }
 
 /** True for a part of this fight's boss. */
