@@ -35,7 +35,10 @@ export const FLAG = {
   leaving: 1024,
   /** A named elite in veteran trim (veteranFromLevel; kit/REQUESTS.md R46). */
   veteran: 2048,
-  /** Reduce Motion is on: on the rider's item, in every picture drawn while the option is on (kit/REQUESTS.md R63). */
+  /**
+   * Reduce Motion is on: on the rider's item (kit/REQUESTS.md R63) and on every item of the kinds spark, ring
+   * and burst (the lead's order of Dec 3, 2026, 6:12 PM MT, O817), in every picture drawn while the option is on.
+   */
   reduceMotion: 4096,
   /**
    * The knight's capped pulse of a hit, where the flashes are reduced (kit/REQUESTS.md R75; the name and the
