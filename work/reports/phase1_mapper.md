@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 83, PUSHED on the trial's head; its whole run on the union begins after this push; the lead's mail of 11:58 AM MT laid (Dec 4, 2026, 12:07 PM MT)
+
+- `agent/phase2-map` 37050b17b7e9468939a4570f82aa7912cf0d1a9b (OWED rev 83, written 12:04 PM MT, one commit over the merge 6eb9ee2ff3eff78aff3f6523db47690803dd6e09 of `trial/t39` 0592589fb65cbc9928d859da74709862bbc6639e into rev 82 e365cddeaea490e4830ec0a082f3d85f055aadd8; it differs from the trial's head by `work/OWED.md` alone, MEASURED by `git diff --name-only`). `agent/parts` holds the trial's head by the merge 18b59053a414262ea5cf3c1c95ff9deaf50073d3 and differs from it by this report alone. Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 12:07 PM MT).
+- PICK (the lead's mail to all of 11:58 AM MT, Dec 4: "Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that union, and hand in ONE sha"): the OWED file is my hand-in for the round after, so I merged the trial's head into both my branches, though the standing word was that my branch merges main only; the newer mail names the head as the base. To undo: nothing is forced; the lead takes rev 78, which is under the trial already, and leaves this sha.
+- PICK: the one sha I hand in is `agent/phase2-map`'s; the whole run is made on that very sha, checked out detached in the clone that holds the modules. `agent/parts` is named beside it as words alone.
+- COUNTS (MEASURED by the script that writes the file): 793 open rows of 1,210 ids; 2 new (O1209, O1210); 0 closed; 13 rows under another wait than in rev 82.
+- BY WAIT (MEASURED, the same script): the lead 322, nothing 218, another owner 139, not owed 49, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- THE MAIL LAID: one red file in the trial, the riders' `tests/bots/bar-view.test.ts` (new row O1209, H with G); a second pass; the landing at about 2:45 PM MT; the base of the next round is `trial/t39` 0592589f; hand-ins on it by 2:15 PM MT (row O1201); the next pack of land 1 on the head (new row O1210, Q1).
+- MOVED (13), each from the lead to nothing, the owner's own now by that mail (the union with the head, its whole run, one sha): O106, O1071, O1170 (J), O1133 (F), O1166 (V1), O1186 (J2), O1188 (Q8), O1200 (DATA), O1202 (Q6), O1203 (D), O192 (C2), O1183 (Q3), O1206 (A). PICK: the move is my reading of the mail; each row keeps the row as it stood. Under nothing already and given the same line: O1208 (Q7), O1181 (Q3B), O1191 (D). Kept under the lead with the same line, a word of the lead's being asked beside the rev: O1192, O1205, O1194, O1118, O1163, O1097.
+- PICK: no low mail to an owner for these rows under nothing: each owner has the lead's own mail to all, which says the same.
+- MEASURED at the fetch of 11:52 AM MT: no head on origin but `trial/t39` held 0592589f. No fetch was made for this rev.
+- FAULT of rev 82's words: it says no mail since rev 81; the lead's mail of 11:58 AM MT came between its writing (11:56 AM MT) and its push (12:00 PM MT). Said in rev 83.
+- NOT DONE: the whole run, tsc and the build on this sha (they begin after this push, niced and alone; the hand-in goes by mail with their numbers); BUILD-53 to BUILD-56 and addenda 024, 025 are not on main (row O1190); section 2.4 has no column for the trial.
+
 ## OWED rev 82, PUSHED, NOT HANDED IN: D's line after the trial, the contract's new round, J 47 and four painters' reports laid; the trial not landed (Dec 4, 2026, 12:00 PM MT)
 
 - `agent/phase2-map` e365cddeaea490e4830ec0a082f3d85f055aadd8 (OWED rev 82, written 11:56 AM MT, one commit over rev 81 1f52d158017890d8d24f6c63705207dc0d7b7344; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 12:00 PM MT).
