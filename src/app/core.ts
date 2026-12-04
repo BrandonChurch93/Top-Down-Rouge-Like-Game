@@ -13,7 +13,8 @@ import { freshRunUi, runScreen } from '../ui/flow';
 import { layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import type { RunUiFacts } from '../ui/run-moments';
-import { hudTopShare } from '../ui/hud-top';
+import { barKindAhead, hudTopShare } from '../ui/hud-top';
+import type { BarKind } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
@@ -329,9 +330,22 @@ export function createCore(options: CoreOptions): Core {
     if (lay.family === 'computer') return 'computer';
     return lay.family === 'ipad' ? 'ipad' : 'phone';
   }
+  /**
+   * The kind of the boss's bar the rules are told the strip of (src/ui/hud-top.ts; the lead's ruling C of
+   * Dec 3, 2026, 5:46 PM MT: "ONE number per window per kind of bar, constant for as long as that bar shows
+   * ..., so the camera never moves in mid-fight"), and the clock's tick from which another kind is owed.
+   * PICK (the ruling names the number, not how the rules come to it; game-plan/SCREENS-run.md l.997): the
+   * app tells it as it tells a window, by the input `view`: at the start the number of the level's first
+   * fight's bar; when a fight is over and the next has another kind of bar, the next one's number, once the
+   * camera's way back is over (boss_camera_ease_s) and never with a fight on hand.
+   */
+  let barTold: BarKind = 'bar';
+  let barOwedSince: number | null = null;
+  /** The kind of the bar that shows or shows next in a level's run. */
+  const barAhead = (level: RunStart['level'], onHand: number | null, done: readonly number[]): BarKind => barKindAhead(data.level(level).fights, onHand, done);
   /** The window's view at 1.00x with the top HUD strip of a ring fight (work/CAMERA.md: hudTop, at the start and in every input view). */
-  function viewNow(): ViewSize {
-    return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct()));
+  function viewNow(kind: BarKind = barTold): ViewSize {
+    return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct(), kind));
   }
   /** The input view: thousandths of L, whole numbers. */
   function viewInput(): InputBody {
@@ -397,6 +411,8 @@ export function createCore(options: CoreOptions): Core {
     carry = 0;
     relay = null;
     skipOwed = false;
+    barTold = barAhead(start.level, null, []);
+    barOwedSince = null;
     cues.reset();
     store.countRun();
     sounds.runBegins(start);
@@ -410,8 +426,11 @@ export function createCore(options: CoreOptions): Core {
     // Ruling O1: the level's id is text. The screen names the level, the starter and the mount (the deed `ride`,
     // src/ui/binders/g2/ride.ts); a ride asked with none (Retry of the first ride's results) is the first ride's.
     const base = firstRideStart(data);
-    const start = asked === undefined ? newSaveStart(base.level, base.loadout, viewNow())
-      : newSaveStart(String(asked.level) as RunStart['level'], { starter: String(asked.starter), mount: String(asked.mount) }, viewNow());
+    const level = asked === undefined ? base.level : String(asked.level) as RunStart['level'];
+    // The strip of the level's first bar (begin holds the same kind as told).
+    const view = viewNow(barAhead(level, null, []));
+    const start = asked === undefined ? newSaveStart(level, base.loadout, view)
+      : newSaveStart(level, { starter: String(asked.starter), mount: String(asked.mount) }, view);
     // Ruling O10: a run started from a screen never has the model's way on; newSaveStart leaves it off.
     start.firstRun = first;
     // The options as they stand at the start (CONTRACT OPTIONS: "fill RunStart.options at the start"): both keys, so the log holds them.
@@ -1044,6 +1063,20 @@ export function createCore(options: CoreOptions): Core {
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
+    }
+    // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
+    // camera's way back from the last one is over, so the view moves in no fight (see barTold).
+    if (!playback) {
+      const ahead = barAhead(state.meta.start.level, state.boss === null ? null : state.boss.fight, state.fightsDone);
+      if (ahead === barTold || state.boss !== null) barOwedSince = null;
+      else {
+        barOwedSince ??= state.clock.tick;
+        if (state.clock.tick - barOwedSince > ticksOf(data.number('boss_camera_ease_s'))) {
+          barTold = ahead;
+          barOwedSince = null;
+          held.push(viewInput());
+        }
+      }
     }
     bodies.push(...held);
     held = [];
