@@ -5,12 +5,15 @@
 // dive's start, W076 at the arrows' start, and W077 stays on `land`". The names: `fire` for the dive, `volley`
 // for the arrows (CONTRACT 3B, src/sim/contract/events.ts, WEAPON_BEATS; the lead's mail of 10:41 AM MT).
 // What a dive's start and a volley are is read from the weapon's shapes, not from its events (tests/sound/hunt.ts).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { KEY_JOIN, cuesOf, newMemory, signalsOf } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { HUNT, huntRide, start } from './hunt';
 import type { HuntRide } from './hunt';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 /** The two cues of the ruling, by the plan's ids (game-plan/SOUND.md l.318, l.350). */
 const DIVE = 'W044';

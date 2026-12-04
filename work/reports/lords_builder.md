@@ -3,6 +3,149 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 25, SAND RIDGES 6: R74's WATCH IN EVERY RIDGE TEST, THE LAND RULES RIDDEN ON THE REAL LOOP, branch agent/lords a77f46434a67f657b8e41ebff25fbc6cf01a85f6 (the code; this section is the commit above it), Dec 4, 2026, 1:25 AM MT
+
+NO RULE MOVES. No line of code under src/ is changed: ridges.ts has one comment put back above its
+function. Three new files of tests and two imports. MANIFEST as on main. No hash of a state moves.
+
+THE ORDERS: the lead's mails of Dec 3, 10:28 PM ("keep working on your next rows") and 11:29 PM MT (use
+the wait: the whole run on a scratch union with trial/t37, never pushed; at the landing mail the landed
+main merged, tsc and the quick list there, both counts named for their trees); the mapper's OWED 41 (O547:
+"Left: Sand Ridges 5 ... and the row's NOT DONE"; O771 closed on the bed, not on the real loop).
+
+WHY THIS REV: the rows of mine that wait on nothing were empty after LORD 24 (below, THE ROWS). What was
+never measured of my two land rules is the game laying them: every test of ridges.ts and shards.ts lays a
+ridge or a fan by hand in a bed. R74's watch (a live hazard of effect solid has a barrier under it) ran
+over the integration rides only, none of which is of land 4.
+
+WHAT IT HOLDS (commit 955d3128 above LORD 24's report bfc703c4):
+1. tests/sim/enemies/ridges-bed.ts (new): the enemies' bed (driver.ts, D's, imported and not changed) with
+   the contract's watch of a solid to be (tests/sim/integration/solid-to-be.ts: newSolidWatch,
+   solidFaults) held after every tick of every bed. sand-ridges.test.ts and sand-ridges-arena.test.ts
+   take `makeBed` from it (one import line each; no expect of theirs moved). A ridge that is live with no
+   crest under it is now red in any of their 56 tests, at the step it happens on. Each file prints its
+   count at its end. MEASURED: sand-ridges 104 beds, 6,044 ticks, hazards of effect solid 71, stood live
+   51, live with no barrier 0; sand-ridges-arena 15 beds, 1,372 ticks, 9, 8, 0.
+   tests/sim/enemies/ridges-bed.test.ts (new, 2 tests): the watch lets a standing ridge through to its
+   end; a ridge whose barrier another hand took off the field is red at the next step. CONTROL: with the
+   expect of the bed off, the second test is red (1 failed, 1 passed).
+2. tests/sim/enemies/land-rules-ride.test.ts (new, 11 tests, about 40 s alone): createSim with
+   buildModules() (the real rider, field, weapons, enemies, director, cards, chests, boss), seed
+   20261203, the integration bed's riders, the knight's health filled before every tick (the test's hand;
+   his hits are real and counted). One ride a land, kept for all its tests.
+   SAND RIDGES, the whole of LA4.1 (600 s of the level, 36,000 ticks; AwayRider 'far'), 7 tests:
+   - ridges are laid and some stand (the counts printed);
+   - R74 on every tick: no fault, and the watch saw live ridges;
+   - O771 on the real loop: on no tick an enemies' barrier with no live ridge of its footprint and end;
+   - every ridge told for `ridgeMeasures().tell`, to stand `ridgeMeasures().solid`; one that crumbled is
+     gone on the tick its tell ends;
+   - never more in play than `ruleCap(..., 'LandRule.SandRidgesCap')`;
+   - on no tick the knight's circle or a ground body's inside a crest (the test's hair 1e-9 L for the
+     float sum of a body resting at the face: MEASURED deepest -8.7e-15 L);
+   - the ridge carries the neutral class and raw 0, and no hit of the knight's names it.
+   SHATTER SHARDS, the first fifth of LA5.1 (120 s; ScriptedRider, who dodges nothing), 4 tests: casts of
+   no more than the plan's three rays (l.573) and at least one whole; every ray told for
+   `shardMeasures().tell` and flying no longer than `.flight`; the cap by 'LandRule.ShatterShardsCap';
+   every ray of its card's class, and no solid raised.
+   MEASURED, the lines the file prints:
+     LA4.1: ridges told 39, stood as a crest 9 (1 dropped before its time), crumbled at the tell's end 30;
+     most in play 1 of the cap 1; ticks a crest stood 1,065, with no live ridge under it 0; ticks the
+     knight inside a crest 0, a ground body 0; the knight's hits: Cut-in 1, contact 1; R74: hazards of
+     effect solid 39, stood live 9, live with no barrier 0.
+     LA5.1: casts 20 (20 of all 3 rays), rays 60, flown 60, laid short by solid ground 0; most casts in
+     play 1 of the cap 1; the knight's hits by the shards 0; all his hits: contact 10.
+   CONTROLS, by hand (/tmp/faults_ride.py: a fault in the working tree, the file run, the file put back;
+   tree clean after), 10 of 11 red, each on the test that names it:
+     F1 the ridge's tell one tick long: the tell's test. F2 the solid one tick long: the same test.
+     F4 a spent ridge never lowers its crest: O771's test. F5 a live ridge with no barrier raised: R74's
+     test and O771's. F6 the cap not asked in layRule: both caps' tests. F7 the ridge with a class and a
+     raw: the harmless test. F8 the shards' tell one tick long, F9 their flight one tick long: the rays'
+     test. F10 a fourth ray: the casts' test. F11 a barrier no solid to who moves (contract's solidsOf):
+     the inside-a-crest test.
+     NOT RED, said plainly: F3, the recheck of the bodies at the tell's end taken off (ridges.ts
+     `overlapped`): all 11 green, for the field's raise moves what lies under a barrier, so nobody is
+     found inside it. That recheck is held by the rule's own tests in the bed (sand-ridges.test.ts), not
+     by this ride.
+   WHAT THE RIDE DOES NOT HOLD: a hit of the shards (none fell on either rider tried: AwayRider 9 casts,
+   ScriptedRider 20 casts, 0 hits; the hit is in shatter-shards' own tests); a ridge that stops a shot;
+   a ridge in a last fight (O547's rest: none can stand there today); lands and levels other than LA4.1
+   and LA5.1's first fifth; one seed each.
+3. src/sim/enemies/ridges.ts: Sand Ridges 5 had left the comment of `crumble` above `isRidge`'s; it is
+   back above `function crumble`. `git diff bfc703c4 955d3128 -- src` is those five lines moved.
+
+THE FINDING, for the manager's reading (QUESTION 1 of the mail): IN A REAL RIDE FEW RIDGES STAND, AND THE
+BODY THAT LAYS A RIDGE IS WHAT CRUMBLES IT.
+MEASURED on bfc703c4's tree with a scratch counter in ridges.ts's tick (put back; not committed), Dec 3,
+between the lead's mail of 11:29 PM and 11:43 PM MT (the clock read after them):
+  LA4.1, 600 s, seed 20261203: 39 ridges told, 9 stood, 30 crumbled at the tell's end. All 30 by a ground
+  body over the footprint; none by the rider, the solids, the tips or the way out. The source itself
+  was over it in 23 of 30 (the source alone 5, the source and others 18, others only 7). Bodies over, by
+  kind: the source Jackal Raider 23, other Jackal Raiders 57, Sand Skitterers 13.
+  LA4.5, 398 s: 34 told, 5 stood, 29 crumbled (the source alone 2, the source and others 10, others 17).
+THE PLAN'S LINES (game-plan/ENEMIES-behaviours.md): l.561 the near face "one source body radius plus 0.05
+L forward of the stopped feet"; l.562 the tell 0.70 s; l.564 "At tell end recheck no rider or ground body
+overlaps ... If either fails, go straight to harmless crumble; do not delay or displace anything"; l.134
+Cut-in's Recovery "0.45 s ... R3 head turns toward its next goal". So the Raider is free 0.25 s before
+the tell ends, the bracket lies a hair before its feet, and it walks into it; the pack about it does the
+rest. Built as worded: the source is a ground body, and l.564 excepts nobody.
+MY PICK: LEAVE IT as the plan words it; no number typed, no body excepted. It is a measure for the
+manager: if the rule is to be seen in play more than about once a minute, the plan must say that the
+source (or the carriers) do not count at the recheck, or hold the source to the tell's end.
+
+THE ROWS OF MINE, read in OWED 41 (95c6d2a9):
+- O397 (the remaining placed reads) STILL WAITS ON THE DATA, MEASURED: the `measure(heading, field, unit,
+  nth)` calls left are numbers.ts 5, cards.ts 3, vane.ts 2, warden.ts 11 lines, baron.ts 12, pharaoh.ts
+  17; src/data/enemy-card-measures.json (last changed a383c577) names none of them (W1 Tell names time_s
+  alone; W5 Strike, V6 When, D7 Keys name nothing).
+- O823 (the corners): ruled to wait.
+- O547's rest: a ridge that stood in a last fight is never crumbled by the rule: none can stand there
+  today (Rev 24, atBoundary); no test can be written of a thing that cannot be laid.
+- O771: closed by the mapper on the bed; this rev holds it on the real loop too (item 2).
+
+A CORRECTION TO REV 24's BLOCK: its three control scripts were rerun on bfc703c4's tree after the hand-in
+(Dec 3, about 10:22 PM MT): faults_sr5 6 of 6 red, faults_o824 6 of 6 red, faults_o126 12 of 12 red; the
+tree clean after.
+
+MEASURED, EACH NAMED FOR ITS TREE:
+- THE WHOLE RUN, on a scratch union never pushed: origin/trial/t37 8bfbdb14 (main bced987f, t37's 26
+  revs, the sound's owed lines) merged with 955d3128, niced 15, alone: npm test (plan-values --check,
+  tsc --noEmit, vitest) exit 0; Test Files 809 passed (809); Tests 12,118 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo (12,179); 1,392.08 s (started 11:58 PM MT, Dec 3). Output /tmp/l25_scratch_npmtest.out.
+  tsc --noEmit exit 0; npm run build exit 0 (on the same scratch union, niced).
+- ON THE LANDED MERGE a77f46434a67f657b8e41ebff25fbc6cf01a85f6 (origin/main 43ae4af65b8599bed82c3db995d1442215cdc460 merged into agent/lords): tsc --noEmit exit 0;
+  the quick list (tests/sim/boss/lords, tests/sim/enemies, tests/engine-math.test.ts,
+  tests/no-clock.test.ts): 157 files of 157, 2,427 tests passed, 0 failed, 1 todo (2,428), exit 0, 107.80 s, nothing beside it.
+  THE FIRST RUN OF THAT LIST ON THE MERGE WAS THROWN AWAY, both named: 156 files of 157 passed, 2,415 tests
+  passed, 0 failed, exit 1 by one unhandled error: the worker of tests/sim/boss/lords/ride-la5-10.test.ts
+  (L2's file) "exited unexpectedly with signal SIGTERM"; I read files with two searches beside that run.
+  Run again with nothing beside it: the count above, that file green. UNKNOWN what sent the signal.
+- Before the merge, on 955d3128 alone: the quick list 155 files, 2,397 passed, 0 failed (103 s).
+
+PICKS: none new. (The test's hands, no numbers of the game: seed 20261203, the level ids, the fifth of
+LA5.1, the hair 1e-9 L, the ride's time limit; the count three of l.573 is the plan's word, read in the
+test as a count.)
+
+THE LEAD'S ASK OF 1:12 AM MT, Dec 4 (BUILD-41B 2: is each lord's per-phase live cap held as built, and by
+which test), for lands 1 to 4, read and not run anew beyond the quick list above:
+- Vane, "cap two" (ENEMIES-lords.md l.57): held. cards.ts calls `max(0, cap - helpersAlive)`, frame.ts
+  steps none out past the cap. Tests: vane-cards.test.ts "calls none at the cap, removes a helper at the
+  end of its life, and counts no kill for it" (counts the state's bodies of form 'helper');
+  ride-la1-10.test.ts by ride-suite.ts "never more helpers stand than his cap" (on the real loop; it
+  counts the lord's own list `own.helpers`).
+- The Warden, "Two base Dire Wolves at once" (l.135): held the same way. Tests: warden-fight.test.ts "W4
+  at the cap summons none and still shows its pose; a helper lives lord_helper_lifetime_s";
+  ride-la2-10.test.ts by the same line of ride-suite.ts.
+- The Baron and the Pharaoh: "Helpers: None" (l.213, l.291); the same line of ride-suite.ts holds 0.
+- The cap is read from the data's view of the Helpers line (numbers.ts `lordHelpers`), no number typed.
+  NOT HELD BY A TEST: that the count on the real loop is of the state's bodies and not of the lord's own
+  list; the two agree in the card tests.
+
+O824, THE PICK WITH ITS LINE (BUILD-41B 1a; as built in Rev 24): V4 with no tick gives its slot to the
+phase's plain fallback V2; W1, the plain fallback itself, plays the harmless plain recovery; both by
+ENEMIES-lords.md l.30.
+
+NOT DONE: a hit of the shards on the real loop; other levels and seeds; O397, O823 (both wait, above).
+
 ## Rev 24, O824 A LANE OF NO TICK, O126 THE ENTRY MARKS ARE HAZARDS, SAND RIDGES 5 (LandRule.spent), branch agent/lords ee479c2fe96da9b12fa396736428167e30e47a2d (the code; this section is the commit above it), Dec 3, 2026, 10:21 PM MT
 
 TWO RULE MOVERS, both narrow. (a) O824: a run of Vane's V4 or of the Warden's W1 that the wall cuts to no
