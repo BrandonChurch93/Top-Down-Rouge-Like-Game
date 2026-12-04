@@ -18,6 +18,9 @@
  *  - l.144 ("by a path clear of the ring wall, map walls, solid blocks"): no way out is counted on a place
  *    nearer a map's wall than half of way_out_clear_L;
  *  - rule 9: the locks counted by the cases of rule 5, through the fight's own lock from a lattice of places.
+ *  - card B4 (l.289, l.292, l.296): a run of the stronger Breaker's Twin Charge into a map's wall, in a
+ *    Courtyard's corner and at the Bridge's rail, ends there with its Wall Stun, the Ogre whole inside;
+ *  - no level with a map's wall holds a giant today (the data), so a giant's lunge meets none.
  *
  * Every number of the game is read by name; the grains and the tolerance are the test's.
  */
@@ -313,5 +316,120 @@ describe('addendum 007, rule 9: the locks on the walled fields, counted by the c
       expect(count.wallsYield).toBeGreaterThan(0);
       console.log(`READING locks by rule 5's cases, ${w.shape} (${w.level}, a lattice of ${GRAIN_L} L, the fight's own lock, radius ${r}): ${count.places} places; the walls and the 2 L both kept ${count.both}; the 2 L yields ${count.keepYields}; the walls yield ${count.wallsYield}; the ring slid ${count.slid}; a prop makes a pocket at the lock ${count.pocket}`);
     }
+  });
+});
+
+/** The first level of a walled shape whose Breaker is of the stronger form (the Twin Charge is its alone: card B4, l.289). */
+function strong(courtyard: boolean): Walled {
+  for (const land of levels) for (const lv of land.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && x.strongerForm === true);
+    if (fight < 0) continue;
+    const level: LevelId = `LA${land.number}.${lv.level}`;
+    const f = bossFixture({ level });
+    const bounds = boundsOf(f.state, f.ctx);
+    if (bounds === null || (bounds.x1 !== null) !== courtyard) continue;
+    return { shape: mapShape(f.state), level, bounds, fights: [{ fight, kind: 'Breaker' }] };
+  }
+  throw new Error('the data holds no stronger Breaker on such a field');
+}
+
+/** A twelfth of a turn is a sixth of pi: the test's own angle, no number of the game. */
+const TWELFTH = 6;
+
+/** What a ride of a Twin Charge at a map's wall gave. */
+interface TwinRide { told: number[]; stunned: boolean; boss: Vec; radius: number; ringWallPast: number; phases: string[] }
+
+/**
+ * The stronger Breaker's fight locked with the knight's edge on the map's wall (a Courtyard's corner; the
+ * Bridge's rail). The knight leads the Ogre off the wall and waits for the Quake Stomp; the Twin Charge
+ * follows it (card B4, l.289). `second` false: he leans on the wall from the Quake on, level with the ring's
+ * middle, so the first run is aimed into the wall. `second` true: he stands a little past the ring's middle
+ * through the first run's tell and leans on the wall once it runs, so the second lane is aimed into the wall.
+ */
+function twinAtTheWall(w: Walled, second: boolean, walls: boolean): TwinRide {
+  const fight = w.fights[0]!.fight;
+  const yard = w.bounds.x1 !== null;
+  const wall = yard ? w.bounds.x1! : w.bounds.y1!;
+  const f = lockAt(w, fight, yard ? cornerOf(w.bounds) : { x: 0, y: wall - BODY }, walls);
+  const ring = f.state.boss!.ring!;
+  const b = bossBody(f);
+  // A place by how far it lies along the way to the wall from the ring's middle.
+  const along = (d: number): Vec => (yard ? { x: ring.x + d, y: ring.y } : { x: ring.x, y: ring.y + d });
+  const toWall = (p: Vec): number => (yard ? p.x - ring.x : p.y - ring.y);
+  const atWall = along(wall - BODY - (yard ? ring.x : ring.y));
+  const told: number[] = [];
+  const phases: string[] = [];
+  const play = (holds: () => boolean, what: string): void => {
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit; i++) {
+      const word = `${own(f).attack} ${own(f).phase} ${own(f).run}`;
+      if (phases[phases.length - 1] !== word) phases.push(word);
+      if (own(f).attack === 'twin' && own(f).phase === 'tell' && !told.includes(own(f).run)) told.push(own(f).run);
+      if (holds()) return;
+      step(f, walls);
+    }
+    throw new Error(`never reached: ${what}; ${phases.slice(-12).join(', ')}`);
+  };
+  rideTo(f, along(second ? BODY - ring.r : -ring.r / 2));
+  play(() => own(f).attack === 'quake' && own(f).phase === 'recovery' && toWall(b.pos) < 0, 'the Quake Stomp over, the Ogre off the wall');
+  // The first run of `second`: across the ring, turned a twelfth of a turn off the way to the wall, so that it
+  // stops short of every wall (the run is shorter than that chord of the ring).
+  const turn = Math.PI / TWELFTH;
+  const dir: Vec = yard ? { x: Math.cos(turn), y: -Math.sin(turn) } : { x: -Math.sin(turn), y: Math.cos(turn) };
+  rideTo(f, second ? { x: b.pos.x + dir.x * ring.r / 2, y: b.pos.y + dir.y * ring.r / 2 } : atWall);
+  play(() => own(f).attack === 'twin' && own(f).phase === 'tell', 'the Twin Charge told');
+  if (second) {
+    play(() => own(f).attack === 'twin' && own(f).phase === 'strike', 'the first run');
+    rideTo(f, atWall);
+  }
+  play(() => own(f).attack !== 'twin' || (own(f).phase !== 'tell' && own(f).phase !== 'strike'), 'the Twin Charge over');
+  return { told, stunned: own(f).phase === 'wallStun', boss: { ...b.pos }, radius: b.radius, ringWallPast: (yard ? ring.x : ring.y) + ring.r - wall, phases };
+}
+
+describe('a Twin Charge at a map\'s wall (card B4: ENEMIES-bosses.md l.289, l.292, l.296)', () => {
+  it('in a Courtyard\'s corner the first run ends at the map\'s wall that stands inside the ring: Wall Stun, the Ogre whole inside the walls, no second lane; with no wall in the list the same run passes the bound', () => {
+    const w = strong(true);
+    const got = twinAtTheWall(w, false, true);
+    expect(got.ringWallPast).toBeGreaterThan(0);
+    expect(got.told, 'l.296: the second run is cancelled before its lane shows').toEqual([0]);
+    expect(got.stunned, 'a Wall Stun follows the first run').toBe(true);
+    expect(insideWalls(w.bounds, got.boss), 'the Ogre\'s whole body is inside the walls').toBeGreaterThanOrEqual(got.radius - EPS_L);
+    const stride = DATA.number('breaker.charge.pace_L_per_s') / DATA.stepHz;
+    expect(insideWalls(w.bounds, got.boss) - got.radius, 'its edge at the wall').toBeLessThanOrEqual(stride);
+    const bare = twinAtTheWall(w, false, false);
+    expect(insideWalls(w.bounds, bare.boss), 'with no wall in the list the Ogre\'s body passes the bound').toBeLessThan(bare.radius - EPS_L);
+    console.log(`READING a Twin Charge at a map's wall inside the ring (${w.level}, ${w.shape}): the ring's wall ${got.ringWallPast.toFixed(2)} L past the map's; the first run ends ${(insideWalls(w.bounds, got.boss) - got.radius).toFixed(3)} L from the wall, Wall Stun ${got.stunned}, lanes told ${got.told.length}; with no wall in the list it ends ${(bare.radius - insideWalls(w.bounds, bare.boss)).toFixed(3)} L past the bound`);
+  });
+
+  it('on the Bridge a ring locked with the knight\'s edge on the rail has its wall on the rail, and a run of the Twin Charge into the rail, the first or the second, ends there with its Wall Stun, the Ogre whole inside the rail', () => {
+    const w = strong(false);
+    const read: string[] = [];
+    for (const second of [false, true]) {
+      const got = twinAtTheWall(w, second, true);
+      // The ring holds the knight whose edge is on the rail and does not pass it: its wall is on the rail's line.
+      expect(Math.abs(got.ringWallPast), 'the ring\'s wall on the rail').toBeLessThanOrEqual(EPS_L);
+      expect(got.told, second ? 'the first run stops short and the second lane is told' : 'l.296: no second lane after a first run into the wall').toEqual(second ? [0, 1] : [0]);
+      expect(got.stunned, 'a Wall Stun follows the run into the rail').toBe(true);
+      expect(insideWalls(w.bounds, got.boss), 'the Ogre\'s whole body is inside the rail').toBeGreaterThanOrEqual(got.radius - EPS_L);
+      read.push(`${second ? 'the second run' : 'the first run'} ends ${(insideWalls(w.bounds, got.boss) - got.radius).toFixed(3)} L from the rail, lanes told ${got.told.length}`);
+    }
+    console.log(`READING a Twin Charge at the Bridge's rail (${w.level}): the ring's wall on the rail; ${read.join('; ')}`);
+  });
+});
+
+describe('a giant at a map\'s wall', () => {
+  it('no level of the data with a map\'s wall holds a giant: a giant\'s lunge meets no map wall today (a giant that comes to a walled field takes its test with it)', () => {
+    const met: string[] = [];
+    let walled = 0;
+    for (const land of levels) for (const lv of land.levels) {
+      const level: LevelId = `LA${land.number}.${lv.level}`;
+      const f = bossFixture({ level });
+      if (boundsOf(f.state, f.ctx) === null) continue;
+      walled += 1;
+      if (lv.fights.some((x) => x.giantOf !== undefined)) met.push(level);
+    }
+    expect(walled).toBeGreaterThan(0);
+    expect(met).toEqual([]);
+    console.log(`READING giants on walled fields: ${walled} levels with a map's wall, ${met.length} of them with a giant`);
   });
 });
