@@ -14,7 +14,7 @@ import { NEUTRAL_CLASS, marksOf, num } from '../../../src/sim/enemies/reads';
 import { wayOut } from '../../../src/sim/rider/way-out';
 import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, carriesRidges, clearOfSolids, ridgeAt, ridgeMeasures, ridgeOf, ridgeSolid, ridges } from '../../../src/sim/enemies/ridges';
 import type { Ridge } from '../../../src/sim/enemies/ridges';
-import { makeBed } from './driver';
+import { makeBed } from './ridges-bed';
 import type { Bed } from './driver';
 
 const CARD = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';

@@ -2,6 +2,99 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS rev 2: rev 1 merged with the landed main 43ae4af6 (T37) (Dec 4, 2026, 1:24 AM MT)
+
+Code 05ced64b0984b5aecb2758e3e872f1c8024922e1 = rev 1 (47b8f49d) merged with origin/main 43ae4af6, no
+conflict; the rev is the commit that adds this section. The merge moved none of my five files (MEASURED
+`git diff --stat 47b8f49d 05ced64b -- <the five>`: empty) and 11 other files of src/sim/enemies and
+tests/sim/enemies (the landing's). Over the landed main the branch differs in my five files alone
+(MEASURED `git diff --name-only origin/main 05ced64b`).
+
+MEASURED on 05ced64b: `npx tsc --noEmit` exit 0; quick list `npx vitest run tests/sim/enemies
+tests/engine-math.test.ts tests/no-clock.test.ts`: 100 files, 100 passed; 1597 tests, 1579 passed, 17
+skipped (the clauses of l.410, the data naming neither measure), 1 todo.
+MEASURED on a scratch tree never pushed (53d3515e = 05ced64b + DV33 4fc5848f), the same quick list: 100
+files, 100 passed; 1597 tests, 1596 passed, 0 skipped, 1 todo: the 17 run there and are green.
+No whole run on the merge: the lead's word of 1:11 AM MT (the whole run of 12:46 to 1:08 AM MT on 095739ef
+stands for the code where the merge moves no file of mine). That run was alone on this machine; so was the
+union's of 12:23 to 12:45 AM MT. The hand-patched scratch run of 11:57 PM to 12:19 AM MT was worked beside
+(my quick runs): by the lead's rule of 1:22 AM MT it is thrown away, and "no stored ride moved" stands on
+the union's run alone (812 files, the 8 reds all of facing_flip_s).
+
+The lead's rulings of 1:11 AM MT: QUESTION 1, the skip stays for t38 behind DV33; OWED FOR T39 on t38's
+landed main: the skip comes out, red control shown. QUESTION 2: my pick stands. The four picks go to the
+manager. `fac931de` in t38's list is an ancestor of this rev, not a rev of its own.
+
+## HELPER ROWS rev 1: O36, the War Banner's seeking; of O35, the Back Kick's way out (Dec 4, 2026, 1:10 AM MT)
+
+Branch agent/helper-enemies over main c4b8418a. Code 095739eff08dee561e675bcef6184b02dbb445ac; the rev is the
+commit that adds this section (this file alone over it). The two rows were named by the enemies' agent
+(its mails of 10:41 and 10:48 PM MT, Dec 3). Four files beside this one (MEASURED `git diff --name-only
+origin/main 095739ef`): src/sim/enemies/banner.ts, src/sim/enemies/plunderer.ts,
+tests/sim/enemies/banner-seek.test.ts, tests/sim/enemies/plunderer-wayout.test.ts.
+
+ROW 1, O36 (game-plan/ENEMIES-behaviours.md l.410), in banner.ts, `seek`, the hand's way between two casts:
+- A cast that may begin begins first, as before. Else, inside the rider's circle: one Slow stride directly
+  away from him; where a solid or an ally's body stands in that step, sideways by the body's own side, then
+  by the other; with none free it stands.
+- Else, with a group (the regulars of the kind a rally links within the range of the Banner, one or more):
+  one Slow stride toward the mean of their places, never past it; no step that ends inside the rider's
+  circle (it stands where the next would).
+- Else "follows the rider at Slow": the module's pursuit ('free') while a stride would not end inside the
+  circle; there it stands.
+- The two measures are read by name from the body's own card, `seekWithin_L` and `riderCircle_L`: the data's
+  DV33 lays them on both cards (agent/data-views 4fc5848fc7b2c81487b8129cf2ace9efb06bd88a, the data's
+  agent's mail of 12:18 AM MT; not landed, NOT merged here). I typed neither number. Where the data names
+  neither, the Banner is the module's to move, as on main.
+- Tests: banner-seek.test.ts, 18. Seventeen are a clause each and are SKIPPED BY THE DATA'S OWN WORD
+  (`describe.skipIf(!NAMED)`, has() of both names on both cards) in a tree without DV33; they run by
+  themselves in a tree with it. One always runs: the two names stand on both cards or on neither, and
+  with neither the hand says 'free'. Red first: c95843d2 (the tests alone), then 62eb0eb2 (the hand).
+
+ROW 2, of O35 only l.492 ("If the safe escape for the rider is not clear, continue running"): plunderer.ts
+ALREADY asked the rider's way out of Host.place with the cone it would lay (ENEMIES 8, 111e3505: STATED,
+read); no test held it, and the file's header still said NOT BUILT. This rev: the header's comment (no
+code), and plunderer-wayout.test.ts, 5 tests on a bed whose host has a door of its own. Not red first:
+the code stood. Their teeth, MEASURED by three mutations of plunderer.ts, each undone (`npx vitest run
+tests/sim/enemies/plunderer-wayout.test.ts`): the cone not handed to the door, 1 red; the door asked
+before the kick's own conditions, 2 red; a refusal that spends the kick and stands, 4 red. No gate is laid
+or read (the enemies' agent's word of 10:48 PM MT). plunderer.ts goes back to the enemies' agent now
+(my line to the lead, 12:20 AM MT).
+
+MEASURED:
+- On 095739ef (main c4b8418a + my rows, the data naming neither measure): `npx tsc --noEmit` exit 0;
+  `npm run build`: "dist/ holds 3428 files, 95429915 bytes"; whole `nice -n 15 npm test`, 12:46 to 1:08 AM
+  MT (1313.25 s): 777 files, 777 passed, 0 failed; 11766 tests, 11687 passed, 0 failed, 1 expected fail,
+  69 skipped, 9 todo. The 69 skipped are main's 52 in my sparse clone and my 17.
+- On a scratch union, never pushed, 0699c86e1ba65908b518c2a33788f5ea7778fad6 = trial/t37 8bfbdb14 + DV33
+  4fc5848f + the bodies' mend a8312ce7 (without it the union fails tsc at src/world/bodies/plan.ts l.35,
+  l.41) + 095739ef: tsc 0; whole `nice -n 15 npm test`, 12:23 to 12:45 AM MT (1340.01 s): 812 files, 806
+  passed, 6 failed; 12195 tests, 12125 passed, 8 failed, 1 expected fail, 52 skipped, 9 todo. There
+  banner-seek.test.ts ran all 18, green (the log's line "tests/sim/enemies/banner-seek.test.ts (18
+  tests)"), m9.test.ts 38 green. The 8 failed all name facing_flip_s and are DV32's, none in a file of
+  mine: tests/scenes/level/seam-bodies.test.ts 1, seam-rider.test.ts 1, tests/sim/contract/ticks.test.ts 1,
+  tests/world/rider/double-turn.test.ts 1, painter.test.ts 3, reduce-motion.test.ts 1. The data's agent
+  names their mends (its mail of 12:49 AM MT: 431b041f, 95c055dd, RIDER 18).
+- No stored ride, owed list or table by path moves with the seeking: MEASURED on a second scratch tree,
+  never committed (3dc4587d + the two numbers laid by hand into a copy of views.json, to see what moves
+  before DV33 was pushed; the copy is deleted): whole run 11:57 PM to 12:19 AM MT, 777 files, 1 failed,
+  tests/data/behaviour-numbers.test.ts alone (the hand-laid copy had no provenance: the scratch's own
+  fault); 11765 tests, 1 failed.
+
+PICKS: 4 new, all in src/sim/enemies/banner.ts, each with ENEMIES-behaviours.md l.410; ROW 2 has none.
+Each changes what a player meets.
+- l.153, "a free direction": directly away first, then sideways by its side, then the other, else stand; a
+  way is free when the whole step is open and ends in no ally's body.
+- l.163, "the nearest group ... within 3.50 L": the group is every regular of the rally's kind within that
+  length of the Banner, one or more; its middle is the mean of their places.
+- l.166, "eligible regulars" (l.410) against "An eligible unbuffed ally" (l.414): a linked regular is still
+  of the group, so the Banner stays with the pack it has rallied.
+- l.185, "Stop outside the rider's 1.25 L circle if allies block retreat": it takes no step that ends inside
+  the circle, blocked or not.
+
+NOT DONE: the octagon skin and the refresh's pulse (l.415, l.428: pictures, not this row); the Plunderer's
+gates (l.488: the enemies' agent's, behind the seam).
+
 ## SIGNS LA1 rev 2: the landed main 36e6bd11 (T36) merged, one test more (Dec 3, 2026, 10:23 PM MT)
 
 Code 7a950ade33aba5b7f471dbba1193a3021924a901 = rev 1 (04ae1f55), one commit (905692eb: a test) and the

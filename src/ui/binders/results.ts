@@ -5,6 +5,7 @@ import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
+import { showItem, shownItem } from '../item-art';
 import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
 import { ITEMS } from './store';
@@ -81,6 +82,8 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
       if (/^damage name /.test(k.name)) setText(k, nameOf(item));
       else if (k.text_key === 'run.result.damage_dps') { if (heldS > 0) k.vars = { dps: count(damage / heldS) }; else k.hidden = true; }
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, count(damage));
+      // The row's picture is its weapon's own, in the form it was held in (the place's is its sample's).
+      else showItem(k, shownItem(slot ?? { item }));
     }
   });
   // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health (exact-rules G7).
@@ -108,6 +111,18 @@ function bindResults(elements: LayoutElement[], state: State, ui: RunUi): void {
 }
 /** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
 const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
+/** The word a layout puts before the name of a thing whose painting is owed. */
+const OWED_WORD = /^PLACEHOLDER /;
+/**
+ * The placeholders that stand for a part of the kit, by the name the layout gives each: the kit's own list
+ * (pipeline/art/ui_kit.mjs, STOOD_FOR, by which the register and the hold are built; the pipeline is no source of
+ * the page, so the two names are said again here and tests/app/defeat-art.test.ts holds the two lists equal).
+ * The tall box takes the knight with his sword, the upright phone's lying band the knight (KIT 15).
+ */
+export const ART_OF: Readonly<Record<string, string>> = {
+  'PLACEHOLDER Defeat art': 'art.defeat.knight.sword',
+  'PLACEHOLDER Defeat background: the knight here': 'art.defeat.knight',
+};
 /** The dim Victory's layout lays over the field (src/data/ui/styles.json, `dim_layer_victory`, P2-14). */
 const FIELD_DIM = 'victory';
 export const bind: Binder = (elements, { state, ui }) => {
@@ -121,8 +136,18 @@ export const bind: Binder = (elements, { state, ui }) => {
   // drawn over the ended run; the stilled field shows dimmed under the panel.
   // PICK (game-plan/SCREENS-run.md l.850, "Dimmed moody Borderland Keep field", gives the dim no strength): the
   // dim is Victory's own, the one layer of the record laid over an ended field; the first owed ground is its place.
+  // The Defeat art is no longer owed (the lead's order of Dec 3, 2026, 8:14 PM MT; KIT 15, WORLD 16): its
+  // placeholder is the kit's piece, in the placeholder's box (a piece is laid whole, contained and centred,
+  // src/ui/kit-register.ts), over the dimmed field. The layout's bytes are the composed files' and keep the
+  // placeholder, which the kit reads as the asking; the part is laid here.
   let dimmed = false;
   for (const el of elements) {
+    if (Object.hasOwn(ART_OF, el.name)) {
+      el.part = ART_OF[el.name]!;
+      el.name = el.name.replace(OWED_WORD, '');
+      delete el.fill; delete el.stroke; delete el.stroke_w; delete el.children;
+      continue;
+    }
     if (el.bleed !== true || !OWED_GROUND.test(el.name)) continue;
     if (dimmed || el.name === 'backdrop') { el.hidden = true; continue; }
     delete el.fill; delete el.stroke; delete el.children;
