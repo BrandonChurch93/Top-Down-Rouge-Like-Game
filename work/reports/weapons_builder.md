@@ -2,6 +2,41 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 14, the code before the merge of the landed t36 (Dec 3, 2026, 8:47 PM MT): O19, the walls cut the areas of the mount's lines
+
+OWED 40 row O19 (game-plan/BALANCE-build.md l.142, "area effects clip against impassable terrain, travel does not go through walls"; l.172, "Retain target-side caps and any view/terrain clipping"), by the lead's order of 8:26 PM MT and its change of 8:30 PM MT: no second meaning of a clip; the contract's ONE reading (src/sim/contract/clip.ts of trial/t36 3e2a662d, read only, never merged).
+
+What it holds (src/sim/weapons/mutation.ts, tests/sim/weapons/mutation.test.ts):
+- `wallsOf(m)`: the solids of class 'wall' that stand (solidsOf), taken once a tick by the first effect that asks. `cut(m, x, y, body)`: true when the line of no width from the area's point to the body's place meets a wall (firstHit, radius 0). A cut body is out of the area: no hit, no status, no push, and a search that takes the nearest passes it by and takes the next.
+- The areas cut, and the point each is cut from: Steel 3's pulse (the knight); Fire's trail (the nearest point of the piece's spine; a cut piece does not count as entered, so an older open piece under the body still does); Storm 1's sparks (the knight; a cut body's rearm is not spent); Storm 2's arc (the knight); Storm 3's jumps (the body the jump leaves); Frost's breath (the knight, the sector's origin); Holy 2's wings (the knight, where the box begins); Blight 2's puff (the knight); Blight 3's spread (the corpse).
+- Not cut, and why: Steel's and Blight's touch (real mount-body contact, BLD l.172); Holy 3's flash (the on-screen target search, l.172; it has no place on the ground); Halo (a heal "at any distance", l.160); Blight 3's "Max corpse distance from rider" (a centre-to-centre range that says whether the spread happens, l.163, not an area that reaches bodies).
+- The shapes said to the scene stay whole (the circle, the sector, the box, the capsule): the contract has no cut form of a weapon's shape. STATED.
+- The stand-in comment of mutation.ts ("terrain clips nothing") is ended.
+
+STAND-IN, named: clip.ts is not on main yet (it is in trial/t36), so `wallsOf` and `cut` are written here and are clipWalls and the contract agent's coming `cutFrom(walls, x0, y0, x, y)` to the bit (the contract agent's mail of 8:33 PM MT, STATED: "your pick is the same reading to the bit ... swap the call when I mail the sha"). After the merge of the landed t36 `wallsOf` calls clipWalls; `cut` calls cutFrom once that is on main (the contract agent hands it in for t37, so not before t37 lands).
+
+PICKS, 3 new (102 marks in 28 files; MEASURED by `rg -c "PICK \(" src/sim/weapons tests/sim/weapons`):
+1. mutation.ts, `wallsOf` (BLD l.142 says "impassable terrain" and names no class of solid): the walls alone, never a pillar, a prop, a gate or a barrier, as the enemies' danger marks are cut (ENEMIES-elites.md l.20) and as the lead ordered. To undo: another list in that one function.
+2. mutation.ts, `cutFromSpine` (the contract's clipCentre names no point for a capsule): the Fire trail is cut from the nearest point of the piece's spine to the body. To undo: the piece's newer end, or no cut of the trail.
+3. mutation.ts, the wings (clipCentre names no point for a box): a wing is cut from the knight's place, where its box begins. To undo: drop `open` at that line.
+Also by the same reading and not a pick of mine: the body's place is its centre, as clipCuts asks the rider's place; a big body whose rim is in an area and whose centre is behind a wall is cut.
+
+Tests, red first (MEASURED, 8:33 to 8:36 PM MT): the describe "the walls cut the areas of the lines (O19)", 10 tests, one clause each. Each of nine lays its scene twice, with a wall and with a pillar of the same shape at the same place, and expects the pillar to cut nothing; the tenth is a wall that does not stand between. On b4795f12's mutation.ts: 9 failed, 37 passed. With the change: 46 passed. With the change taken out again (HEAD's mutation.ts): the same 9 failed.
+
+A FAULT OF MY OWN TEST, cured here: mutation.test.ts, "Blight ... stage 3: the death of a Rotted body near the knight marks the nearest living round its corpse, at the raised bonus" proved nothing since it was written. Its body was killed by the test's own call of enemies.damage after the fire of the tick, which notes no kill of the frame, so no spread ever ran, and its one expect on the marks was `every` over an empty list. Found by the wall test's pillar control, which stayed false. Now the body stands in the path of the line's own weapon (found by a ride against a row of bodies: `struckWithin`), is Rotted by its hit, and dies to its next hit inside the fire; the expect is the list of the other body's marks equal to one mark of the raised bonus. The test is stronger, not weaker; the rule was right all along (MEASURED: it passes on b4795f12's mutation.ts).
+
+MEASURED (on b4795f12 + this change, before the commit):
+- tsc --noEmit: 0 errors.
+- `npx vitest run tests/sim/weapons --exclude "**/*.real.test.ts"`: 43 files, 1,334 passed, 0 failed (1,324 + the 10).
+- `RIDE_FACTS=/tmp/f14.txt npx vitest run tests/sim/weapons/*.real.test.ts` (8:36 to 8:43 PM MT): 17 files, 66 passed, 0 failed, 1 skipped; 30 facts lines.
+- The facts and O19: 27 of the 30 lines are WEAPONS 12's; three differ (cinder_hatchets base and storm_falcons base: the rider's health 60.0 for 55.0; plague_mire base: dealt 5264.3 for 5265.2, health 40.0 for 45.0). Those three files run again on b4795f12's own mutation.ts give the same 6 lines to the letter as with the change (`grep -Fxc`: 6 of 6). So the three lines moved with main between f7c9f80a and 7a5b39ce (t34, t35), not with O19, and O19 moves no line of the 30.
+- Why it moves none: no module lays a solid of class 'wall' today. `git grep "class: 'wall'" 3e2a662d -- src/sim src/scene` gives nothing, and the one place of the field that names the class is a comment (src/sim/field/solids.ts l.166). So on LA1.1 as it stands no stored ride and no replay moves by this rev; they move on the first map that lays walls.
+
+NOT DONE:
+- The swap of `cut` for the contract's cutFrom (waits on its landing).
+- The cut of the shapes shown (no form for it in the contract; named above).
+- O424 (the Unbroken Charge's tells: waits on the manager), O693 (the per-body read in showStatuses: the lead's ruling of 8:30 PM MT, NOT BUILT), the ridge's four picks.
+
 ## WEAPONS 13 (Dec 3, 2026, 4:04 PM MT): the helper's fire_beat.test.ts through this branch, main f7c9f80a merged; and the riders' own rides of the evolved Snares
 
 The code of the rev is 504a0670 (WEAPONS 12 27f3970b + the Snares' report 8b9de1bb + the helper's test file f71c3732 + the merge of main f7c9f80a). The commit that adds this section holds this report alone.
