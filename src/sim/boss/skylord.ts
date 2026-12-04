@@ -484,13 +484,24 @@ function startAlong(lane: Lane, inside: number, bounds: Bounds | null): number {
  * as on the ground.
  * PICK (BALANCE-feel.md l.332 "Flyers (Crows, Bats, Skylord)", "blocked only by outer map walls on Walled
  * Courtyard and Bridge and by active arena rings", names no measure of the block; the manager's BUILD-37
- * 9 (b)): its middle is inside the walls on every tick, the measure its perch has had since the lead's word
- * of Dec 3, 2026, 2:49 PM MT (perchAlong), so that it lands where it flew and nothing steps. Its body's edge
- * may lie over the wall's line by its radius or less. It is held by the bounds and reads no wall as a solid
+ * 9 (b); the manager's BUILD-55 point 3, "a body is held by its circle, his wings are paint and may lie
+ * over a wall", and the lead's word of Dec 4, 2026, 11:07 AM MT): its body's circle, of the radius `r`, is
+ * inside the walls on every tick. It was its middle alone until then. Every place it is set on is held so
+ * on the tick it is set (act's last lines), so it lands where it flew and nothing steps. Where a lane's own
+ * place for it (onLane: the dive's start, the dive, the perch) would lay its circle over a wall, it is at
+ * the nearest place inside, off its lane's axis by no more than its radius along each wall; the lane's
+ * mark and what hurts run the lane as the card says. It is held by the bounds and reads no wall as a solid
  * (the contract's walls' seam: "by the solid or by the bounds, never by both").
+ * Between two facing walls nearer each other than its body is wide it is held at the middle between them.
  */
-function inWalls(state: State, at: Vec): Vec {
-  return inBounds(state.field.bounds ?? null, 0, at);
+function inWalls(state: State, at: Vec, r: number): Vec {
+  const bounds = state.field.bounds ?? null;
+  if (bounds === null) return at;
+  const held = inBounds(bounds, r, at);
+  const x = bounds.x0 !== null && bounds.x1 !== null && bounds.x1 - bounds.x0 < r + r ? (bounds.x0 + bounds.x1) / 2 : held.x;
+  const y = bounds.y0 !== null && bounds.y1 !== null && bounds.y1 - bounds.y0 < r + r ? (bounds.y0 + bounds.y1) / 2 : held.y;
+  if (x === at.x && y === at.y) return at;
+  return x === held.x && y === held.y ? held : { x, y };
 }
 
 /** The part of a lane inside a map's walls, from `from` to `to` along it; null with no wall, or no part inside. */
@@ -872,7 +883,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.dive = 0;
     own.lane = lane;
     own.stop = stop;
-    climb(own, body, onLane(lane, kit.insideL, startAlong(lane, kit.insideL, state.field.bounds ?? null)));
+    climb(own, body, inWalls(state, onLane(lane, kit.insideL, startAlong(lane, kit.insideL, state.field.bounds ?? null)), body.radius));
     const liveAt = tick + ctx.ticks(tellS);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: s.name, class: s.class, phase: 'tell', shape: mark,
@@ -916,7 +927,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.second = second;
     own.stop = stop;
     own.secondStop = secondStop;
-    climb(own, body, onLane(first, kit.insideL, startAlong(first, kit.insideL, state.field.bounds ?? null)));
+    climb(own, body, inWalls(state, onLane(first, kit.insideL, startAlong(first, kit.insideL, state.field.bounds ?? null)), body.radius));
     const raw = frame.raw(state, ctx, c.class);
     const liveAt = tick + ctx.ticks(tellS);
     const endAt = liveAt + diveTicks(ctx, kit, first);
@@ -1028,7 +1039,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       own.from = state.clock.tick;
       own.until = state.clock.tick;
       // The ring's middle, or the place inside the map's walls nearest it (inWalls).
-      own.goal = { ...inWalls(state, { x: fight.ring!.x, y: fight.ring!.y }) };
+      own.goal = { ...inWalls(state, { x: fight.ring!.x, y: fight.ring!.y }, body.radius) };
       own.air = 'air';
       return;
     }
@@ -1042,7 +1053,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       own.asked = true;
       bt.cut(state, ctx, fight, body);
       // The stand's place is held inside the map's walls (inWalls): it flies to a place it can come to.
-      return bt.stand(state, ctx, fight, body, before.openS, inWalls(state, before.at), attack, false);
+      return bt.stand(state, ctx, fight, body, before.openS, inWalls(state, before.at, body.radius), attack, false);
     }
     switch (attack) {
       case 'drop': return startDrop(state, ctx, fight, body);
@@ -1156,7 +1167,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.from = tick;
     own.until = tick + ctx.ticks(kitFor(state, ctx).drop.flightS);
     // The place of the ring's wall, or the place inside the map's walls nearest it (inWalls).
-    own.goal = { ...inWalls(state, wallNear(fight, body, own.aim)) };
+    own.goal = { ...inWalls(state, wallNear(fight, body, own.aim), body.radius) };
   }
 
   /** The phase ends: what follows it. */
@@ -1234,7 +1245,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             own.lane = own.second;
             own.stop = own.secondStop;
             own.secondStop = -1;
-            climb(own, body, onLane(own.second, kit.insideL, startAlong(own.second, kit.insideL, state.field.bounds ?? null)));
+            climb(own, body, inWalls(state, onLane(own.second, kit.insideL, startAlong(own.second, kit.insideL, state.field.bounds ?? null)), body.radius));
             own.phase = 'tell';
             own.from = tick;
             own.until = second.liveAt;
@@ -1343,7 +1354,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     holdInRing(ring, body);
     // Inside the map's walls, aloft as on the ground (inWalls; BUILD-37 9 (b)): where the ring's wall and a
     // wall of the map cross, the map's holds (the contract's walls' seam).
-    const at = inWalls(state, body.pos);
+    const at = inWalls(state, body.pos, body.radius);
     if (at !== body.pos) {
       body.pos.x = at.x;
       body.pos.y = at.y;
@@ -1410,7 +1421,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         // The land's signature may stagger it; a strike under way is never broken.
         if (own.phase !== 'start' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
-          if (stagger) bt.stand(state, ctx, fight, body, stagger.openS, stagger.at ? inWalls(state, stagger.at) : null, bt.cut(state, ctx, fight, body), true);
+          if (stagger) bt.stand(state, ctx, fight, body, stagger.openS, stagger.at ? inWalls(state, stagger.at, body.radius) : null, bt.cut(state, ctx, fight, body), true);
         }
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'toMiddle' && tick >= own.until) next(state, ctx, fight, body);

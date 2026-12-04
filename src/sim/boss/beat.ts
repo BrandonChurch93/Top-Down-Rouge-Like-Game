@@ -755,7 +755,7 @@ export function beats(host: BeatHost) {
       if (it.part === 'come') {
         const round = host.round?.(fight);
         const stride = host.stride(state, ctx, fight, body);
-        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round) : stepToward(body, it.to, stride))) return;
+        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round, true) : stepToward(body, it.to, stride))) return;
         settle(state, ctx, fight, body, it);
         return;
       }

@@ -1043,21 +1043,25 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
     const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
-      // It rides for the gate (l.542) and is through it when its body stands at the wall there.
+      // It rides for the gate (l.542) and is through it when its body stands at the wall there: where a
+      // prop leaves it no room there, at the nearest free place to its gate that it can come to (role.ts,
+      // freeSpot, nearestFree, reachOf; tests/sim/boss/runner-gate-prop.test.ts).
       /**
        * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
        * names no rule of the steering): it rounds the block as every ground body does (ENEMIES-behaviours.md
        * l.25: along the block's own edge, on its nearer free side, until its way to the gate opens), and
        * where the ring's wall shuts that side it takes the other. The other reading, a ride along the ring's
        * wall to the gate, is not built: a prop may stand way_out_clear_L from that wall, which is less than
-       * the boar is wide.
+       * the boar is wide. It keeps to the block's edge itself (rideToward, `hug`): MEASURED in THE FINE
+       * SWEEP of tests/sim/boss/runner-gate-prop.test.ts, a feeler's length off a long prop the ring's wall
+       * held it on the prop's open side, it took that side for shut and stood for ever on the other.
        */
       const out = ring.r - body.radius;
       const at = { x: ring.x + ((own.gate.x - ring.x) / ring.r) * out, y: ring.y + ((own.gate.y - ring.y) / ring.r) * out };
       const stood = { x: body.pos.x, y: body.pos.y };
       const footing = footingOf(state);
       const straight = angleTo(stood, at, own.head);
-      const through = rideToward(footing, ring, body, at, stride, own.round);
+      const through = rideToward(footing, ring, body, at, stride, own.round, true);
       // It heads the way it rode: straight for the gate where no prop is about.
       own.head = (footing.solids.length === 0 ? straight : angleTo(stood, body.pos, straight)) + 0;
       if (through) {
