@@ -3,6 +3,33 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS 21 TAKEN FOR T39; the walls' main merged (Dec 4, 2026, 5:54 to 7:22 AM MT)
+
+The lead, 5:54 AM MT: MARKS 21 012b4f47 is taken for t39 (it starts after the gates land, so the rider's
+walls-clip.test.ts is green under it). The four picks RULED as picked: (1) the line inside the hole is the
+plan's thin ivory (LA7 l.53), never the danger colour; (2) a neutral mark is cut and carries no line; (3) the
+line for kit/REQUESTS.md after t39, below; (4) MARKS 21 rides t39 after the gates. 7:17 AM MT: the four
+sheets PASS by the lead's eye as a working look for t39. The fill's single pixels stay NOT DONE.
+
+THE LINE FOR kit/REQUESTS.md, AFTER T39 (asked of the lead, who writes that file; the lead's yes of 5:54 AM MT):
+"Q6 asks of the scene (src/scenes/): a door of the world's sink that lays a shape of many corners (or, at
+the least, a triangle of three free corners) as ONE part, with colour and strength as `add` and `wash` take
+them. Why: a holed mark's see-through fill is laid today as many hard-edged triangles side by side, and
+where a corner meets a side a pixel is painted twice or not at all (MARKS 21: at least 35 to 83 single
+pixels a still, src/world/marks/dev/hole-specks.py); a lap cannot cure a fill the floor shows through. It
+also brings the holed mark's part count down. The marks' painter then lays each cut region as one part,
+red first."
+
+THE WALLS' MAIN (the lead's mail of 7:17 AM MT, main 878347f4): fetched and merged by `git merge --no-ff
+origin/main`. One conflict, in work/INTEGRATION.md (the contract's file, which this branch holds as A's
+4f8615a4 has it): both sides kept, A's t39 section and after it the walls' trial's section, the order of A's
+own merge 0f82a6af (MEASURED: my file differs from 0f82a6af's only by the 14 lines A wrote after 4f8615a4).
+MEASURED on the merge ae41ce68, 7:19 to 7:22 AM MT: `npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks`:
+12 files, 720 passed, 0 failed, 0 skipped; 56.04 s; `node tools/plan-values.mjs --check` exit 0. No whole run (the lead: "no third whole run"). The lead's question of 7:17 AM MT, point 10:
+no picture of this branch was cut or converted from a file of references/ or research/ since 4:41 AM MT (the
+four hole sheets are cut from the game's own page); agent/world-kit 78b3b5b8 is not in this branch (MEASURED
+by ancestry).
+
 ## MARKS 21 (R81: the hole of a mark), Dec 4, 2026, 3:17 to 5:56 AM MT
 
 Branch `agent/world-marks-hole`. It holds MARKS 20 (9d94e9c5) whole, A's contract rev 4f8615a4 (the field
