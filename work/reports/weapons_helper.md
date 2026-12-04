@@ -2,6 +2,51 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## O192 ON A REAL BOSS IN THE REAL LOOP (the lead's 8:21 AM; Dec 4, 2026, 9:25 AM MT)
+
+CODE 5e6cde59bd0f45b390dd974d266914986259069b on agent/helper-rows2: one new test file,
+tests/sim/enemies/sapper-boss-ride.test.ts (8 tests, each with RIDE_LIMIT_MS). No file the game loads
+moves; src/data/MANIFEST.json does not move; no pick added.
+
+What it asks (every module the real one: `createSim(begin, seed, 'computer', buildModules())`, the bed's
+EveryTickRider; the level's first fight begun as the director asks for it, `state.due.bossWarning = 0`):
+- A made case, said so in the file: the test puts a regular Siege Sapper on the line from the boss's body
+  to the knight (the field is cleared at the warning and these fights' own waves bring none), and keeps the
+  knight whole (rider.hp = maxHp before each step). From there the Sapper is the module's.
+- Lit Fuse, four fights (LA1.1 the Giant Boar Raider; LA1.3 the Siege-Breaker Ogre; LA1.7 the Battlement
+  Gargoyle, a role's; LA1.10 the Skull-Banner Warchief, a role's): on the tick the Sapper strikes with the
+  boss's body in its disk before and after the step, one `enemyHit` of the boss's id with `weapon: null`,
+  its amount the ring's own Hazard.raw (not less when the boss is open), and the boss's health down by the
+  sum of that tick's hits on it. A blast with the body outside the disk on both sides: no such event.
+- Dead Fuse, the same four: the Sapper killed through `enemies.damage` with the knight's first weapon pops
+  at once; the boss's health is down by the pop's Hazard.raw before any step, and the next step's events
+  hold the one `enemyHit` of no weapon.
+
+MEASURED
+- Red first: with src/sim/enemies/sapper.ts of main 878347f4 (`git show 878347f4:... > sapper.ts`, then
+  restored and compared byte for byte), `npx vitest run tests/sim/enemies/sapper-boss-ride.test.ts`:
+  8 failed of 8. With my mend: 8 passed of 8.
+- Whole run ALONE (nothing beside it on the machine), `nice -n 15 npm test` on 5e6cde59, 8:57:38 to
+  9:24:04 AM MT: 886 of 886 files passed, 13,234 passed, 0 failed, 6 expected fail, 52 skipped, 12 todo;
+  0 lines of FAIL or × in the log (/tmp/rows2b-whole.log). The exit code my line wrote is sed's, not
+  npm's: the count above is the measure.
+- `npx tsc --noEmit`: 0. Quick list alone (tests/sim/enemies, engine-math, no-clock), 8:56 AM: 110 files,
+  1,708 passed, 1 todo. `npm run build`, 9:24 AM, alone: exit 0.
+- `npm run replay`: NOT RUN on this rev (no file the game loads moves; 9 of 9 on 24d918f0 stands).
+
+FOUND ON THE WAY (MEASURED by a scratch probe, never committed; seeds 20261202 and 7, 3,000 steps of fight)
+- The boss of LA1.4 (the Brigand Quarrelmaster, the Marksman) never comes within 4.68 L of this rider; a
+  Lit Fuse (range 1.35 L by its card's range_L, blast radius by radius_L) cannot hold with it in the disk.
+  It is no case of the Lit Fuse test. LA1.5 and LA1.6: the fight ended before a blast caught the body.
+- LA1.8 (the Warchief, where the card's tougher radius holds): 14 blasts in a whole level's length, the body
+  0 times in the disk (it stood 3.47 to 5.05 L from the Sapper at each blast). No fault: the same boss is
+  struck on LA1.10. The Dead Fuse test passed on every level tried (LA1.1 to LA1.8, LA1.10).
+
+NOT DONE
+- An elite's Deep Fuse on a real boss (its two zones are asked on the module's bed, sapper-boss.test.ts).
+- A Sapper the wave itself brings into a fight: none came on these rides; the put is the test's.
+- BUILD-53 point 7 (a) to (e): no row has come from the weapons' builder yet.
+
 ## WHICH REV OF T38 MOVED THE SEVEN RIDES (the lead's item 3 of 5:34 AM; Dec 4, 2026, 8:48 AM MT)
 
 No file of the game moved; nothing committed but this section. The UNKNOWN of the section "BUILD-46" below
