@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE GATES LANDED: THE FINAL FOR THE LARGER TRIAL ON A SIDE BRANCH; MAIN MERGED HERE (Dec 4, 2026, 10:43 AM MT)
+## THE GATES LANDED: THE FINAL FOR THE LARGER TRIAL ON A SIDE BRANCH; MAIN MERGED HERE (Dec 4, 2026, 10:42 AM MT)
 
 THE LEAD, 10:30 AM MT: main = c4e49921 (the gates); every owner of a listed rev merges it, tsc, the quick list
 alone, and mails the final full sha by 11:15 AM with a line on the stored rides. My listed rev is 499bb7735.
