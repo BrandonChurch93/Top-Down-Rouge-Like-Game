@@ -138,6 +138,72 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
       expect(f.anchor[1], f.name).toBeLessThanOrEqual(all[3]!);
     }
   });
+
+  // The manager's BUILD-32, 2 (b) (Dec 3, 2026, 2:35 PM MT): "the plan's edge stands (BALANCE.md l.352 `3 device
+  // px wide on the upright phone`, `2 px at computer size`). The painted width is held against those numbers and
+  // not by the eye." The line above this test holds the script's own word (`edge_px_of_this_file`); this one
+  // reads the frame's pixels and nothing of the script. The edge is every pixel of the plan's colour; the gem's
+  // own colour is every solid pixel of another colour. Where the edge goes soft at its outer rim, each soft
+  // pixel says where the edge is half gone: its distance from the middle of the nearest pixel of the gem's
+  // colour, moved by its own alpha (an edge that falls over one pixel); from that, half a pixel is the colour's
+  // own last pixel, from its middle to its outer face. What is left is the edge's width.
+  it('paints each gem\'s dark edge as wide as the plan says for the upright phone, read from the pixels', () => {
+    const filePxPerL = part.size.px / (part.size.times * (setting(part.size.setting).value as number));
+    const edge = (setting('gem_edge_rgb').value as string).toLowerCase();
+    const rgb = [1, 3, 5].map((i) => parseInt(edge.slice(i, i + 2), 16));
+    const plan = setting('gem_edge_px').value as number;
+    // the plan's own cell, as the data holds it: its two numbers
+    const cell = /dark outer edge (\d+) device px wide on the upright phone \(1 pt at 3x; (\d+) px at computer size\)/.exec(readFileSync(join(ROOT, 'src', 'data', 'plan-tables', 'BALANCE.json'), 'utf8'))!;
+    expect(Number(cell[1])).toBe(plan);
+    const atComputer = Number(cell[2]);
+    const phone = layouts.layouts['phoneUpright-far-high'].pxPerL, sideways = layouts.layouts['phoneSideways-far-high'].pxPerL;
+    const wide = layouts.layouts['wide-far-high'].pxPerL;
+    const HALF = 0.5, FULL = 255, SOLID_FROM = 128;
+    // PICKS of this test (no plan line gives a tolerance): a tenth of a device pixel on the phone for the edge
+    // as a whole; a quarter for any one place on its rim.
+    const WHOLE = 0.1, ANY = 0.25;
+    for (const f of framesOf('gem')) {
+      const img = decodePng(readFileSync(join(SRC, f.file)));
+      const at = (x: number, y: number): number => (y * img.width + x) * 4;
+      const isEdge = (i: number): boolean => img.data[i + 3]! > 0 && img.data[i] === rgb[0] && img.data[i + 1] === rgb[1] && img.data[i + 2] === rgb[2];
+      const colour: [number, number][] = [];
+      const soft: [number, number, number][] = [];
+      let dark = 0;
+      for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+        const i = at(x, y), a = img.data[i + 3]!;
+        if (isEdge(i)) { dark++; if (a < FULL) soft.push([x, y, a / FULL]); }
+        else if (a >= SOLID_FROM) colour.push([x, y]);
+        // nothing else is painted: no pixel of another colour that is not solid (no rim of the tool's own outline)
+        else expect(a, `${f.name} at ${x},${y}`).toBe(0);
+      }
+      expect(colour.length, f.name).toBeGreaterThan(0);
+      expect(soft.length, f.name).toBeGreaterThan(0);
+      expect(dark, f.name).toBeGreaterThan(soft.length);
+      const widths = soft.map(([x, y, a]) => {
+        let least = Infinity;
+        for (const [cx, cy] of colour) { const d = (cx - x) * (cx - x) + (cy - y) * (cy - y); if (d < least) least = d; }
+        return Math.sqrt(least) + a - HALF - HALF;
+      }).sort((p, q) => p - q);
+      const middle = widths[Math.floor(widths.length / 2)]!;
+      const onPhone = middle / filePxPerL * phone;
+      // the plan's number, on the upright phone and on the same phone held sideways
+      expect(Math.abs(onPhone - plan), `${f.name}: ${onPhone} device px on the upright phone`).toBeLessThanOrEqual(WHOLE);
+      expect(Math.abs(middle / filePxPerL * sideways - plan), f.name).toBeLessThanOrEqual(WHOLE);
+      // and all round the gem: no place of its rim reads another width
+      expect(Math.abs(widths[0]! / filePxPerL * phone - plan), f.name).toBeLessThanOrEqual(ANY);
+      expect(Math.abs(widths[widths.length - 1]! / filePxPerL * phone - plan), f.name).toBeLessThanOrEqual(ANY);
+      // The wide window. One sprite at one width in L cannot read the plan's two numbers: the phone draws
+      // 96.44 px a L and the wide window 80, so the phone's 3 px are 2.49 px there, where the plan's cell says 2
+      // (they would ask 0.0311 L and 0.0250 L). MEASURED, and told to the lead on Dec 3, 2026 (FLOOR 8): the
+      // painter is not told the window (src/contracts/world.ts), so it cannot lay another frame there. What
+      // holds: at computer size the edge is the phone's by the two views' scales, never under the plan's
+      // number for computer size and never over the phone's.
+      const onWide = middle / filePxPerL * wide;
+      expect(onWide, f.name).toBeCloseTo(onPhone * wide / phone, 9);
+      expect(onWide, f.name).toBeGreaterThanOrEqual(atComputer);
+      expect(onWide, f.name).toBeLessThan(plan);
+    }
+  });
 });
 
 describe('the painter of the things (src/world/floors/things.ts)', () => {
