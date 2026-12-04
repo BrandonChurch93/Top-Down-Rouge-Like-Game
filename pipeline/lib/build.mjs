@@ -120,6 +120,12 @@ export function buildData(root, opt = {}) {
   const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
   Object.assign(settings, proseSettings.values);
   Object.assign(settingsProv, proseSettings.provenance);
+  // A line of the overrides that names one of them is laid now, as a line of a setting the plan names is: against
+  // the file and line the setting was read from and the value as the plan's words write it (figures, or the word
+  // where the plan writes the number as a word). The provenance keeps the plan's words and the line's record.
+  const overProse = proseOverrides.filter((o) => Object.hasOwn(proseSettings.values, o.setting));
+  applyOverrides(settings, settingsProv, overProse, overridesName);
+  for (const o of overProse) proseOverrides.splice(proseOverrides.indexOf(o), 1);
 
   // The settings an addendum of the kit lays (the plan asks for them and gives no number): one place for all of them,
   // pipeline/addenda.where.tsv. An addendum that is read is a source of the manifest beside the plan's files.
