@@ -85,7 +85,7 @@ and `land_rules` were run again after two cures of `lay.py` (a third root of the
 | hud | 174 | 150 | 24 | 0 |
 | kit_swatch | 3 | 3 | 0 | 0 |
 | land_rules | 84 | 84 | 0 | 0 |
-| land_view | 142 | 82 | 0 | 60 |
+| land_view | 142 | 142 | 0 | 0 |
 | leave_prompt | 24 | 24 | 0 | 0 |
 | level_up | 228 | 168 | 60 | 0 |
 | mount_won | 48 | 24 | 24 | 0 |
@@ -100,16 +100,17 @@ and `land_rules` were run again after two cures of `lay.py` (a third root of the
 | upgrades | 108 | 108 | 0 | 0 |
 | victory | 72 | 72 | 0 | 0 |
 | world_map | 78 | 54 | 24 | 0 |
-| all 35 | 2256 | 1764 | 432 | 60 |
+| all 35 | 2256 | 1824 | 432 | 0 |
 
-`land_view`, 60 differ: in each, the `ref` line alone (MEASURED line by line). The module names its reference
-`/tmp/land_view_ref/UI71-3_m1_c.webp` (screens/land_view.py l.36) and main's files name
-`references/drafts/round-6/clean/...`: the planning's module and the planning's files disagree on main, and no
-root maps one to the other, so the gate says differ and exits 1 for this module. UNKNOWN: by what step the
-planning's files took that form. Nothing of `research/` is changed for it.
+`land_view`, measured again Dec 3, 2026 against origin/main 3717e06c (the module mended on main, `screens/land_view.py`),
+with a copy of the composer whose every file equals main's by hash: 142 files, 142 byte-equal, 0 differ, exit 0
+(the prove began 2:43 PM MT, READ from the output folder's file time). The row above is that count. The other rows
+and the two sums below are the measure of the earlier main and were not run again: on that main `land_view` was
+82 equal and 60 differ, in each the `ref` line alone (the module named `/tmp/land_view_ref/UI71-3_m1_c.webp`, main's
+files `references/drafts/round-6/clean/...`).
 
-Both gates together: 49 modules, 3913 files rebuilt, 3253 byte-equal, 600 equal but for the
-root of a path, 60 differ (the `ref` line of `land_view`), 0 not on origin/main.
+Both gates together, on the earlier main: 49 modules, 3913 files rebuilt, 3253 byte-equal, 600 equal but for the
+root of a path, 60 differ (the `ref` line of `land_view`, since mended: see above), 0 not on origin/main.
 
 The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 368 are equal to
 `research/round7/compose/art/CACHE-SHA256.txt` (807 listed), 0 differ, 0 are not listed there.
@@ -131,3 +132,7 @@ The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 
 | buy_confirm | `look_dyes_not_approved`, `look_banners_not_approved`, `look_card_frames_not_approved`, `look_horse_cloth_not_approved` | 48 | The planning's `look` (a look bought on the Armour tab) over each other tab of looks: the state of `look` with the parent that tab's own moment of the Store (`tab_<name>`) and the thing it has picked. Without them the prompt for a dye, a banner, a card frame or a horse cloth stands over the Armour tab's stock |
 | outfitter | `locked_look_lord_not_approved` | 9 | The planning's `locked_look_lord` (a look under a lord not beaten: the lord's line and the place's line in the foot bar, M50), which the list lays for the upright phone only, in the other three windows (computer, iPad, sideways phone), in the same state. Without it those windows have `locked_look`, whose foot holds one line: the lord and not the place |
 | stable | `locked_mount_stepper_not_approved`, `earned_mount_stepper_not_approved`, `mutation_preview_stepper_not_approved` | 36 | The cloth's stepper (M64: two cloths owned) beside a mount under its lord, a mount won and not ridden, and a line previewed: each of those moments of the list with the `cloths` of the module's own fixture `horse_cloth_stepper`. Without them the stepper stands only beside the mount ridden with no line previewed; elsewhere the row is the fact row and the cloth cannot be changed |
+| remap_keys | each of the planning's nine moments as `<moment>_not_approved`: `list`, `capture`, `capture_pad`, `swap`, `after_reset`, `key_caps`, `controller_caps`, `controller_caps_playstation`, `controller_caps_nintendo` | 54 | Remap keys on the two phones, where the planning laid none (GAME-PLAN-settings.md l.55: the row that opens the view is shown by what is attached, not by the shape). The sideways phone: the module's own build; with a controller the read-only row `Button prompts` stands on the tabs' line at its right (MEASURED on the module's build: the list's window was 54 pt at 100% and 17 at 150%, a row 56). The upright phone: this build's own (`moments/remap_keys.py` `upright()`), Settings' form there: one tall panel with Back in its head, a plate per action, each slot on its own line under the action's name with its column word at the left (the word over its slot at 150%); the controller's one slot beside the name, under it at 150%. FINDING for the composer's owner: in 323 pt the tab widget lays KEYBOARD and CONTROLLER unequal (the rivets' reach beside a label) and the composer's test asks them equal (16 beside a label); this build changes neither and takes the tabs 2 pt in at each side, where both read the row alike |
+| settings | `group_controls_computer_not_approved` | 6 | The Controls group on the two phones with a keyboard attached: the four touch stick rows, then REMAP KEYS (the phone's twin of `group_controls_computer`; l.55) |
+| settings | `group_controls_touch_remap_not_approved` | 9 | The Controls group on the three touch shapes with a controller attached and the row shown (l.55: "or a controller, while the controller list of Section 4 stays"): the four touch stick rows, the four controller rows, REMAP KEYS. The planning's `group_controls_touch` holds the eight and not the row |
+| settings | `focus_group_tab_forced_zero_not_approved`, `focus_rail_and_row_forced_zero_not_approved` | 18 | The two controller moments of Display with Reduce motion on, on the three touch shapes (the lead's mail of Dec 3, 2026, stamped 2:45 PM MT): the list over the key legend with the forced row of Screen shake, `0 (Reduce Motion)` (l.93). `slider_forced_zero` holds the forced row in the list of `group_display`, which is another list there |

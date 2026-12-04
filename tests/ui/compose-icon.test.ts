@@ -3,8 +3,9 @@
 // research/round7/compose/SCHEMA.md l.122 to l.124 and l.136, compose.py l.1373 to l.1396: the icon and the words
 // are one group; the painter, who alone knows the words' drawn width, places both, so the icon rides on its word.
 import { describe, expect, it } from 'vitest';
+import kitParts from '../../src/data/ui/kit_parts.json';
 import rules from '../../src/data/ui/rules.json';
-import { compose } from '../../src/ui/compose';
+import { compose, iconPart, STEPPER_ICONS } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import { STROKED_ICONS } from '../../src/ui/icon-strokes';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -42,7 +43,7 @@ describe('an icon beside words', () => {
         if (cuts(el) || outer.some(cuts) || el.dim !== undefined) whole = false;
         const word = wordOf(el);
         if (el.icon === undefined || word === null || el.size === undefined) continue;
-        const key = `${el.icon}\n${word}`;
+        const key = `${iconPart(el.icon)}\n${word}`;
         if (!want.has(key)) want.set(key, []);
         want.get(key)!.push({ h: el.icon_h ?? (el.box?.[3] ?? 0) / 2, gap: el.gap ?? INSET, side: el.icon_side !== undefined && SIDES.includes(el.icon_side) ? el.icon_side : 'left' });
         if (el.gap === undefined) noGap += 1;
@@ -82,7 +83,9 @@ describe('an icon beside words', () => {
       for (const { el, outer } of everyElement(file)) {
         if (!shown(el, outer)) continue;
         if (cuts(el) || outer.some(cuts) || el.dim !== undefined) whole = false;
-        if (el.icon !== undefined && wordOf(el) === null) icons.add(el.icon);
+        if (el.icon !== undefined && wordOf(el) === null) icons.add(iconPart(el.icon));
+        // A stepper's two arrows are icons alone too, each in its end cell (src/ui/compose.ts, STEPPER_ICONS).
+        if (el.role === 'stepper') for (const icon of STEPPER_ICONS) icons.add(icon);
         if (el.part === undefined || el.flip === undefined) continue;
         const key = `${el.part}\n${el.flip}`;
         want.set(key, (want.get(key) ?? 0) + 1);
@@ -146,4 +149,30 @@ describe('an icon beside words', () => {
     expect(whole).toBeGreaterThan(0);
     console.log(`compose-icon: ${whole} parts in a dim state are told whole where the kit has their picture`);
   }, patience('iconDimState'));
+});
+
+describe('an icon a layout names by a picture of the kit', () => {
+  it('is asked of the kit by its part: no composed piece names a path, and each such icon of a carried file is a part of the kit\'s data', () => {
+    const ids = new Set((kitParts.parts as unknown as { id: string }[]).map((one) => one.id));
+    const byPath = new Map<string, number>();
+    let files = 0;
+    for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
+      const paths = everyElement(file).map(({ el }) => el.icon).filter((icon): icon is string => icon !== undefined && icon.includes('/'));
+      for (const path of paths) byPath.set(path, (byPath.get(path) ?? 0) + 1);
+      if (paths.length === 0) continue;
+      files += 1;
+      for (const path of paths) expect(ids.has(iconPart(path)), `${screen}/${name}: ${path} read as ${iconPart(path)}`).toBe(true);
+      // Nothing composed asks the kit for a path: a piece alone, or one that rides on its word.
+      const asked = composed(file).flatMap((item) => [item.kind !== 'text' ? item.piece?.part : item.icon?.piece.part]).filter((part): part is string => part !== undefined);
+      expect(asked.filter((part) => part.includes('/')), `${screen}/${name}`).toEqual([]);
+      for (const path of paths) expect(asked, `${screen}/${name}`).toContain(iconPart(path));
+    }
+    console.log(`compose-icon: ${files} carried files name an icon by a picture path (${[...byPath].map(([path, n]) => `${path} ${n}`).join(', ')}); each is asked by its part's name`);
+    expect(files).toBeGreaterThan(0);
+    // A name stays the name; a path whose file leads with no part of the kit stays as it is (the stand-in is drawn).
+    for (const id of ids) expect(iconPart(id)).toBe(id);
+    const first = [...byPath.keys()][0]!;
+    const folder = first.slice(0, first.lastIndexOf('/') + 1);
+    expect(iconPart(`${folder}no such part.png`)).toBe(`${folder}no such part.png`);
+  }, patience('iconByPath'));
 });

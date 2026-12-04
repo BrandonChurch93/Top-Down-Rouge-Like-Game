@@ -11,7 +11,9 @@ import type { LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+
 
 function composed(file: LayoutFile): { items: Item[]; scale: number } {
   const family = file.shape as Family;
@@ -75,7 +77,7 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
     });
     console.log(`fills by the register's rows: ${drawn} drawn fills in the carried files, ${byRow} in a well and drawn by their part's row; a track, its fills: ${lines.join('; ')}`);
     expect(drawn).toBeGreaterThan(0);
-  });
+  }, patience('paintFillRows'));
 
   it('one track, one fill part where the kit has the track\'s picture: no bar is asked in two colours', () => {
     const asked = new Map<string, Set<string>>();

@@ -9,7 +9,9 @@ import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { NEXT } from '../../src/ui/binders/results';
 import { landCode } from '../../src/app/save/index';
 import showcase from '../../config/showcase.json';
-import { WINDOW_NAMES, composed, makeCore, quietField } from './helpers';
+import { compose } from '../../src/ui/compose';
+import { nameOf, words } from '../../src/ui/words';
+import { WINDOW_NAMES, composed, layoutFile, makeCore, quietField } from './helpers';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 
@@ -124,6 +126,28 @@ describe('the Defeat', () => {
       // The run under it is as it ended, and Main Menu still leaves it.
       expect(core.act('run.result.main_menu'), window).toBe('screen');
       expect(core.screen().id, window).toBe('main_menu');
+    }
+  });
+  // The layout's ground is a plain floor under placeholders of a painting the build does not hold
+  // (game-plan/SCREENS-run.md l.856, LR75); the ended run stands under the screen, as under the Victory. The
+  // lead's ruling of Dec 3, 2026, 5:46 PM MT (E): no row named PLACEHOLDER is drawn over the ended run; the
+  // stilled field shows dimmed under the panel.
+  it('lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window', () => {
+    for (const window of WINDOWS) {
+      const core = defeated(window);
+      expect(core.screen().id, window).toBe('defeat');
+      const lay = core.layout();
+      const whole = composed(core).items.filter((item) => 'rect' in item && item.rect.width >= lay.widthPx && item.rect.height >= lay.heightPx);
+      // Victory's own dim, as its layout lays it over the field (styles.json `dim_layer_victory`).
+      const victory = layoutFile('victory', 'victory_first_clear', lay.family);
+      const won = compose({ ...victory, elements: victory.elements.filter((el) => el.dim !== undefined) }, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
+      expect(won.items.length, window).toBe(1);
+      expect(whole, window).toEqual(won.items);
+      expect(composed(core).items.flatMap((item) => ('text' in item && /^(Defeat art|Defeat background)/.test(String(item.text)) ? [item.text] : [])), window).toEqual([]);
+      // No word of the Defeat stands on the field: each lies inside the panel's frame, so the ground under a word is the kit's, as measured.
+      const panel = composed(core).items.find((item) => item.kind === 'rect' && item.piece?.part === 'panel.frame')!.rect;
+      const out = composed(core).items.flatMap((item) => (item.kind === 'text' && (item.rect.x < panel.x || item.rect.y < panel.y || item.rect.x + item.rect.width > panel.x + panel.width || item.rect.y + item.rect.height > panel.y + panel.height) ? [item.text] : []));
+      expect(out, window).toEqual([]);
     }
   });
   it('has no Next (game-plan/GAME-PLAN-exact-rules.md l.110)', () => {

@@ -12,6 +12,7 @@ import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
+import { patience } from '../fit/patience';
 import { FAMILIES, everyFile, said, showing, wordFaults } from './screens3_helpers';
 
 await widths();
@@ -19,8 +20,6 @@ await widths();
 const SCREEN = 'codex_bestiary';
 const HALF = 1 / 2; // the layout's half unit, not a number of the game
 const HAIR = 1e-6;
-/** The longest the many pages may take to show on a machine under load: a tool's limit, no number of the game. */
-const SHOW_MS = 120_000;
 const LOCK_LINE = 'menu.codex.unmet_enemy';
 const files = everyFile(SCREEN);
 const a = shownView();
@@ -170,7 +169,7 @@ describe('the Bestiary\'s page of a body not met (the lock\'s detail; the build\
     }
     expect(shown).toBeGreaterThan(plain.length);
     console.log(`bestiary unmet: the lock's detail laid ${shown} times on ${plain.length} files (${[...byFamily].map(([k, n]) => `${k} ${n}`).join(', ')})`);
-  }, SHOW_MS);
+  }, patience('bestiaryUnmetEveryFile'));
 
   it('refuses a body not met on the page of an elite, a lord or a land\'s rule: its attacks, phases and rule are not told', () => {
     for (const { file, moment, family } of files) {
