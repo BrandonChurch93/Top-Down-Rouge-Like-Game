@@ -2,6 +2,71 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE t39 HAND-IN IS d5c407762 ON THE LANDED MAIN; O640 AND O655 FOR THE MAPPER (Dec 4, 2026, 4:44 AM MT)
+
+Handed in to the lead at 4:43 AM MT: d5c407762b3e5f0c2172556266c52d3d6d26be29. It is the candidate b8b2da259
+(the section below) with three merges of origin/main over it and no other commit: c3614010d (the landed main
+20f1bbd53, T38), 40b2e610e (main cdde00669) and d5c407762 (main 0062a2f93). It holds origin/agent/screens
+ca3228f60 (G's TEACH FLOW), so it rides behind G's own hand-in; G's 7463b135a holds b8b2da259 (MEASURED by
+ancestry, 4:42 AM MT). MANIFEST.json not moved.
+
+MEASURED, each by its tree, alone on the machine (nothing beside it), niced:
+- The WHOLE `npm test` on c3614010d, 4:14:11 to 4:38:01 AM MT: exit 0; 871 files passed, 0 failed; 12,920
+  passed, 6 expected fail, 51 skipped, 9 todo; tsc is of that run. `tests/world/kit/ui_kit.icon.test.ts` (the
+  lead's known one) did not red.
+- The quick list on c3614010d, 4:09:50 to 4:13:47 AM MT, and again on 40b2e610e, 4:38:36 to 4:42:42 AM MT, the
+  same both times: tsc 0; 174 files, 1,899 passed, 2 skipped; build 0 (3,538 files, 100,683,299 bytes);
+  hostcheck PASS.
+- d5c407762 differs from c3614010d by `work/manager/BUILD-43.md`, `BUILD-44.md`, `BUILD-45.md` and
+  `BUILD-46.md` alone, and from 40b2e610e by `BUILD-46.md` alone (`git diff --name-only`): the manager's mails
+  laid on main after the landing. No run was made on d5c407762 itself; it holds no code that was not measured.
+
+The lead's mail of 4:10 AM MT says my own lines of BUILD-43 to 45 went to me at 3:36 AM MT: no mail of 3:36
+reached me (asked of the lead in the hand-in, my pick: build nothing until it says). READ on main: BUILD-43
+point 6, 8 (c): O472, the build stands, the three names at Text 150 percent go on Brandon's list as a thing
+to see and not as a fault. BUILD-44, 8: the lessons no real ride shows are a fault and G's order for t39 is
+right; the two new looks of `teach_captions` stay not approved until Brandon has seen their sheets. BUILD-45
+and BUILD-46 name nothing of mine (searched by name, not read whole).
+
+### O640 (where a word stands, top to foot): what is left of the row
+
+Cured and held by tests, on main with T38: the clock's numerals, the one-colour treatments' shadow, the well's
+shape, the hud's 3 px. LEFT, three things, none of them waiting on me:
+- 20 of 359 words stand 1 or 2 px off the proof's row (the list is in this file under THE HUD'S 3 PX, 9:10 PM
+  MT, Dec 3). Not looked into; not re-measured since c2fcfc80: UNKNOWN on today's tree.
+- The later lines of a word of many lines, 1 to 3 px low on a phone: this is the canvas-a-line row, ruled NOT
+  BUILT NOW by the lead (11:59 PM MT, Dec 3), an owed line of the quality phase. It is that row's, not O640's.
+- A dim dressed word draws each copy at the item's alpha, and a dressed word is three canvases: STATED, and
+  the cost on a phone is UNKNOWN until a device is in Brandon's hand.
+My word for the mapper: O640 can close on its cured part; the first and third lines want a row of their own
+or stay here as its rest. The mapper closes rows, not I.
+
+### O655 (the page breaks a text's lines as the record does): the row's open lines, one by one
+
+- `LINE_HEIGHT` in two files: CLOSED. MEASURED on d5c407762: it is defined once, `src/ui/own-words.ts` l.41;
+  `src/ui/compose.ts` l.13 imports it and l.462 hands the same name on. G's change, not mine.
+- The two lists of the rule in `src/ui/`: CLOSED at 9:34 PM MT, Dec 3 (they are read from `views.lineBreakRules`).
+- The 3 words beside an icon that break otherwise, and the 18 told words wider than their room by less than a
+  pixel: measured on 77eebbac (Dec 3) by a scratch count that is in no tree. Not re-measured: UNKNOWN on
+  today's tree. No tolerance is built (it would be a PICK and is not asked).
+- The letter spacing against the proof's CSS, pixel for pixel: not compared. UNKNOWN still.
+- An `hl` word's colour: STILL NOT DRAWN, and it is a fault a player would see. MEASURED on d5c407762 by a
+  search: an element's `hl` is read by `src/ui/line-break.ts` alone (to keep the words whole on a line);
+  `compose.ts` and `paint.ts` read it nowhere, and `styles.json`'s `hl_color` (l.62) is read by `compose.ts`
+  only as the stand-in face of a gold part (l.385). The carried layouts hold `hl` on 12 elements, all in
+  `found_banner` (12 files, one a file), each naming the sample weapon: so on the Found-weapon banner
+  (SCREENS-run.md l.917, Screen 16) the weapon's name is drawn in the sentence's own colour and not in the
+  record's highlight. Not seen on a still by me; read from the code. Whose: the composer hands a word its
+  colour (`compose.ts`, G's) and the binder of `found_banner` says which words (G's); the painter's half is
+  mine once a word carries its highlighted runs. One line mailed to G with my pick: `compose.ts` hands the
+  `hl` strings and `hl_color` on the word, and I draw the runs in the painter, red first.
+
+### Read, no answer owed
+
+Q8's mail of 4:43 AM MT on O756: `frameIn(` has one caller, `src/ui/binders/codex_bestiary.ts` l.718, and no
+other line of `src/` reads `band_pt` (MEASURED by Q8 on its tree and on trial/t38): no other screen's box
+moves by a frame's band today.
+
 ## THE t39 CANDIDATE IS NOW b8b2da259: MY LESSON TESTS MEET G'S CARRY OF THE FOLDER (Dec 4, 2026, 3:40 AM MT)
 
 Candidate: b8b2da259b43a51c2852efffff531b3661216bc1 on agent/screens-3 (pushed 3:15 AM MT; mailed to G 3:15 AM
