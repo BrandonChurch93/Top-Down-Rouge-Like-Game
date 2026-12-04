@@ -2,6 +2,85 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## MOUSE: with Mouse control set to Steer the knight rides toward the pointer; Hold click to steer; the ride's two mouse lessons. On the next round's base, origin/trial/t39 0592589f. Dec 4, 2026, 1:49 PM MT
+
+Ordered by the lead (BUILD-55 A, the ruling of Dec 4, 2026, 9:56 AM MT, on agent/screens-mouse, red first, for the round after the larger trial): the mouse's steer goes in as the input `steer`, as a stick's; the mount is rider.pos; the ramp between the plan's two ends is a marked pick; "a press on a control of the interface never steers"; the rider's own step makes the least speed. FACE (the side) is not in this rev: it is built red first on the contract's R101 (origin/agent/contract-round 1a85d219, named to me at 12:43 PM MT) as the rev after.
+
+Rev: the commit that adds this section, on `agent/screens-mouse` = the merge 9b90b48a8c07a04cd1359e4a5a96b243ac92142d (the tree the whole run below rode; this section is the one file after it, no code) = G3's agent/screens-3 4d1d05b0e (BESIDE and its two rows over my MOUSE LESSONS 71a536523) + rev O + 5ee69a0be (red) + c79407f71 (green) + agent/screens-landrule fd2111b1 (the land's rule, taken by the lead at 1:09 PM MT; it holds origin/trial/t39 0592589f). IT CHANGES src/ui/layouts: the six carried files of `teach_ride_mouse_hold` and `teach_ride_mouse_point` (the computer's family) and CARRY.json. Named to the sheets' painter at 1:06 PM MT for the pack made anew (section 3).
+
+### 1. What the rev holds
+
+- `src/app/inputs/mouse.ts` (new): `groundOf` (a point of the window on the ground, by the view's rectangle), `mouseRamp` (the three numbers, the data's own: `mouse_steer_deadzone_L`, `mouse_steer_full_L`, `steer_full_tilt`), `mouseSteer` (the steer on the contract's grid: none at the dead zone and inside it, the tilt in a line to the full tilt at the full distance, there beyond it; rounded up to the grid, never down). The settings' names are read from the Settings' binder (`NEEDS`), not typed.
+- `src/app/game.ts`: the mouse's place and whether its left button is held ON THE FIELD (a press on a control or on a list of the interface is not held: it never steers); `steerFromMouse` at every step, after the keys' and the touch's; the ride's device told `mouse_hold` or `mouse_point`, so the ride's lesson draws the mouse's own icon; the held button let go with every other held input (focus lost, the page hidden).
+- `tests/app/mouse-steer.test.ts` (new, in `npm test`; the loop's test at 240,000 ms by name): the ramp's two ends and its line, the pointer on the ground at the view's middle and corners, and on the real loop: no ride at the dead zone or inside it, the full speed at the full distance and beyond, slower between. MEASURED red before the mend (5ee69a0be): 2 failed, 2 passed. Green: 4 of 4.
+- `tests/app/page-check.mjs only=mouse` (not in `npm test`; the built live page, the computer's window, real presses and moves of a mouse and nothing else): the route by the mouse alone (the Title's gear, Controls, Mouse control to Steer, the second time Hold click to steer, Back, Ride); the knight stands with the pointer on him and rides at the full speed with the pointer beyond the full distance; with Hold click to steer he rides only while the button is held on the field; a press on Pause opens the Pause and steers nothing.
+- The ride's two mouse lessons (71a536523, G3's 4d1d05b0e): carried, bound, and now on a road: with Mouse control at Steer the lesson of the ride shows the mouse's icon.
+
+### 2. WHOLE RUN, MEASURED
+
+ALONE on my machine (nothing beside it but the waiting loop and file reads: the save's files, the layouts, this report's draft), 1:05:43 to 1:49:22 PM MT, Dec 4, 2026, on the merge 9b90b48a8c07a04cd1359e4a5a96b243ac92142d (pushed; the trial's own pack). `npx tsc --noEmit` 0 (1:05 PM, and again inside `npm test`). `npm test`: 989 files, 987 passed, 2 failed; 14,695 tests passed, 6 failed, 6 expected fail, 55 skipped, 13 todo (14,775); 1,986.86 s; exit 1 by those two files. THE TWO RED FILES: `tests/bots/bar-view.test.ts`, 5 of 17, the riders', the trial's known red (the lead's mail of 12:31 PM MT; not merged here as ordered); and `tests/world/kit/ui_kit.test.ts`, 1 test, the pack (section 3). `npm run build` 0. hostcheck: "PASS: no outside address, every loaded path relative and in the site, no size line failed." page-check on the built page, 0 FAIL in every one: live 40, fresh 3, bar 7, menus 4, map 32, teach 33, fights 140, landrule 180, mouse 50 PASS (14 of them the mouse's own lines, 36 the page's boot in the four windows).
+
+MEASURED on the built page, wide (`out/work/page-mouse.log`): the route by clicks alone ends with the settings `{"mode":"steer","hold":"off"}` and the ride begun; the pointer on the knight (inside 0.5 L): steer 0, 0 and speed 0; the pointer 2.5 L to his right (the full distance is 1.5 L): steer 850, 1 on the grid and speed 4.000000000000001 of a full 4; a press on Pause opens it. With Hold click to steer: the lesson is `teach_ride_mouse_hold`; no button held, no steer; the left button held on the field, steer 850, -1 and the full speed; let go, he stands; a press on Pause opens it and steers nothing (he stands where he stood). Page faults 0. The numbers 0.5, 1.5 and 4 are the data's, read by the check, typed nowhere.
+
+### 3. THE ONE RED THAT WAITS FOR THE SHEETS' PACK
+
+`tests/world/kit/ui_kit.test.ts`, 1 of its tests: "holds what lies in public/assets/ui/, where it lies t..." (public/assets/ui/kit/register.json and pack.json are not what the sources give now). The six carried files of the two mouse lessons name pictures the trial's pack was not made over; the pack is the sheets' painter's to make anew (public/assets is never mine to commit). MEASURED the same by G3 on its own union with the trial's head (12:34 PM MT: the sixth red is this test; on BESIDE alone, without the mouse's files, the file is green). The lead's word: "the mouse rev's one red ... waits for the sheets' next pack". Named to the sheets' painter with the sha at 1:06 PM MT.
+
+### 4. PICKS (2)
+
+- `src/app/inputs/mouse.ts`, `mouseSteer` (game-plan/BALANCE-feel.md l.282 gives the two ends and no curve between them; the lead's ruling of 9:56 AM MT lets it stand as marked): the TILT rises in a line from 0 at the dead zone's edge to `steer_full_tilt` at the full distance. To undo: the one line of the share.
+- `src/app/game.ts`, the press (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns it back"): a pointer pressed in a window of touch is the touch; in a window with none it is a mouse, the ride's device only while Mouse control is Steer; with Mouse control off it steers nothing and the device stays.
+
+### 5. NOT DONE
+
+- FACE (Mouse control set to Face: the side by the pointer; the right stick likewise): the next rev, red first, on the contract's R101.
+- The mouse on a window of touch with a mouse attached (an iPad with a pointer) is not ridden on the page.
+- The frame's pointer outside the window: the pointer's last place stands (no leave is read); under Hold click the button's lift outside the window is heard by the window's own pointerup.
+
+
+## LAND RULE: the land's rule is told on a real ride (Screen 19). On the next round's base, origin/trial/t39 0592589f. Dec 4, 2026, 1:03 PM MT
+
+Ordered by the lead at 10:30 AM MT, Dec 4, 2026: "(3) The land's rule told on a ride (agent/screens-landrule 5b5d815f): good; its whole run and hand-in now, for the round after the larger trial"; and at 11:58 AM MT: "The base of the next round is the trial's head: origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e ... Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that union, and hand in ONE sha with the run's numbers by 2:15 PM."
+
+Rev: the commit that adds this section, on `agent/screens-landrule` = rev O final 276f980c6b8f5a234d2b1c42c6216020c9391cf5 + e01ddeada (red) + 5b5d815fb (green) + 9c75f110c (the built page's check) + the merge of origin/trial/t39 0592589f (cd03548a0804181b147564e1b8a7f44522baa8b2: the tree the whole run below rode; this section is the one file after it, no code). Against the trial's head it changes five files and no other: `src/app/core.ts`, `src/app/game.ts`, `src/ui/binders/land_rules.ts`, `tests/app/land-rule-ride.test.ts` (new), `tests/app/page-check.mjs`. It changes no layout, no file of the kit, no row of the data: nothing for the sheets' painter to repack. It moves no stored ride: the rules are sent nothing new.
+
+### 1. What was found
+
+THE LAND'S RULE WAS NEVER TOLD ON A RIDE. Screen 19 (game-plan/SCREENS-run.md l.1026: "Shown once on the player's first meeting with that land's rule") had its layouts, its binder (`src/ui/binders/land_rules.ts`) and its place in the flow, and the binder reads `RunUiFacts.landRuleMetAt`; the app never wrote it. The rules say the meeting by the event `landRuleMet`, which is gone after its step, and the app kept no tick of it, so on a real ride the notice of no land ever stood. Held before by the binder's test alone, which hands the tick in.
+
+### 2. What the rev holds
+
+- `src/app/core.ts`, `ruleStep` (after every step, with the lessons' step): the tick of `landRuleMet` is kept for the run (`ruleMetAt`, src/ui/run-moments.ts, as it stood); a notice that stood and whose stay ran out is kept with the lessons shown out (`keepLessons`), so the land's next ride tells none; a new run begins with nothing stood.
+- `src/ui/binders/land_rules.ts`: `stayTicks()` and `stayOver(tick, met)`, the stay read once from the setting `land_rule_caption_s`; `shareAt` and `momentOf` read them (no change of what they give).
+- `src/app/game.ts`: `ruleLands()`, for a check alone: each land with a rule to tell, its first level, the notice's moment, its key, the ticks of its stay.
+- `tests/app/land-rule-ride.test.ts` (new, in `npm test`, on the app's core with no page; each test's limit 240,000 ms by name): every land that has a rule is ridden on its first level: the notice stands from the tick the rules say the rule was met for the setting's stay of the world's clock, then the HUD; its key is among the lessons seen and the land's next ride shows none; every window holds the notice of every land at every Text size; the key is written among the account's flags once, and a page opened later on the same store tells nothing. MEASURED red before the mend (e01ddeada): 3 of 3 failed. Green (5b5d815fb): 3 of 3.
+- `tests/app/page-check.mjs only=landrule [window=<name>]` (not in `npm test`; it needs the built page): the first level of each land with a rule ridden on the built page in the four windows, the notice read back from the canvas at the meeting's tick and gone after its stay.
+- MEASURED on the built page in run 3 (`out/work/page-landrule.log`; a knight no one steers, kept alive by the rules' test switch, wide): the rule is met at tick 268 in LA2, 3,832 in LA3, 3,971 in LA4, 3,858 in LA5, 3,970 in LA6, 3,640 in LA7, 81 in LA8; LA1 has no rule to tell. The stay is 270 ticks (the setting's, read, not typed).
+- STILLS (not committed): `out/work/screens/landrule--wide--la<N>--tick-<T>.png`, two a land (the meeting's tick and the last of the stay). SEEN by me, one of them (LA2 at tick 268, wide): the plate with the land's two lines ("Root patches slow your horse. They do not hurt. Ride a clean path.") under the clock, right of the weapons' tray, the ride going on behind it. The others are read back by the check, not looked at.
+
+### 3. WHOLE RUNS, MEASURED
+
+- RUN 3, THE ONE THIS HAND-IN STANDS ON. ALONE on my machine (nothing beside it but the waiting loop and file reads), 12:14:46 to 12:57:33 PM MT, Dec 4, 2026, on the merge cd03548a0804181b147564e1b8a7f44522baa8b2 (agent/screens-landrule c5b316540c7578252d39e45002a085ba76ec83d8 + origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e; the trial's own pack). `npx tsc --noEmit` 0 (12:14 PM, and again inside `npm test`). `npm test`: 986 files, 985 passed, 1 failed; 14,686 tests passed, 5 failed, 6 expected fail, 55 skipped, 13 todo (14,765); 1,983.23 s; exit 1 by that one file. THE ONE RED FILE IS NOT MINE: `tests/bots/bar-view.test.ts`, 5 of 17, the trial's known red (the lead's mail of 12:31 PM MT: "it is not yours; name it in your hand-in and count the rest"; mended by the riders in eeb09f67, not merged here as ordered). `npm run build` 0. hostcheck: "PASS: no outside address, every loaded path relative and in the site, no size line failed." page-check on the built page: live 40, fresh 3, bar 7, menus 4, map 32, teach 33, landrule 180 PASS, 0 FAIL; fights 136 PASS, 4 FAIL (section 3a).
+- RUN 2, ALONE, 11:25:11 AM to 12:01:56 PM MT, on a local union (never pushed) e720d76d74768646b6e7fd93c115e6bcdee0e3f0 = agent/screens-landrule c5b316540c7578252d39e45002a085ba76ec83d8 + the sheets' WORLD 22 821aa678b + SCENE 44 aec9c50d + the scene's 0eea9c62: `npm test` 914 files passed, 0 failed; 13,554 tests passed, 6 expected fail, 50 skipped, 13 todo; 1,614.00 s; exit 0. `npm run build` 0. hostcheck PASS. page-check live 40, fresh 3, bar 7, menus 4, map 32, teach 33, fights 140, landrule 180 PASS, 0 FAIL.
+- RUN 1, THROWN AWAY, 10:47 to 11:23 AM MT, on a union without the scene's fill of R80: 906 of 907 files, the one red `tests/world/floors/walls.test.ts` (the floors' test of R80, not mine; told to the lead at 11:25 AM MT).
+
+### 3a. THE FIGHTS' CHECK OF REV O WAS STALE ON THE TRIAL'S HEAD: mended in this rev, one file
+
+- FOUND by run 3: `page-check only=fights`, 4 FAIL, one a window, all the same line: "the Twins' bar stands through 4040 steps of their fight (no end is reached by a knight no one steers): victory/victory_first_clear". On the trial's head the Twins' fight ENDS under the knight no one steers (MEASURED, wide, LA6.1: `bar_twin` at tick 181, their stage `dead` and `bar_level_clear` at 3,969, `victory/victory_first_clear` at 4,041). On the union of run 2 (before the trial's other revs) their one health stood whole and the check said so. The app shows the right thing; the check's sentence was what no longer held. What ends them is not read by this check (not mine to judge).
+- MENDED, `tests/app/page-check.mjs` alone (9 lines): the Twins' ride ends when their fight is over, as the plain bar's does, and the line now holds that their one bar stands to the fight's end, then the clear's caption, and no other bar between.
+- MEASURED after the mend, 12:58 to 1:02 PM MT (beside it only a five-page probe of the save's banner for the lead's question, 1 minute): `node tests/app/page-check.mjs only=fights`: 140 PASS, 0 FAIL, exit 0; the four Twins' lines: `{"ended":"end clear","steps":4040,"bars":["bar_twin","bar_level_clear"]}`.
+- SAID PLAINLY: the whole `npm test` of run 3 rode the tree BEFORE this change. The file is a Node script that `npm test` does not run and no test loads (READ: the tests that name it name it in comments). No file under src/ changed after run 3.
+
+### 4. PICKS (1)
+
+- `src/app/core.ts`, `ruleStep` (game-plan/SCREENS-run.md l.1026 says once and names no place in the save, and nothing of a notice the run ended under or that another screen covered for its whole stay): the key is kept with the lessons' keys (the account's flags of the First Ride); a notice never drawn, or cut short by the ride's end, is not marked and is told at the land's next meeting, as a lesson is; a ride played back keeps no tick. To undo: the function and its one call.
+
+### 5. NOT DONE
+
+- The notice under Reduce Motion and at the longest strings is held by the binder's own test and the carried files, not by this ride.
+- A notice covered for its whole stay by another screen (a chest opened on the meeting's tick) is not ridden: no ride of the seven met one.
+
+
 ## Rev O: FIGHTS (a fight of each kind of the boss's bar ridden on the real loop and on the built page; two faults of rev N's bar found by the ride and mended). Dec 4, 2026, 9:36 AM MT
 
 Ordered by the lead at 8:21 AM MT, Dec 4, 2026: "Next as you say: the two mouse lessons, then a fight of each kind ridden on the page." The mouse lessons are a rev of their own (below, MOUSE: with G3's two rows, for the trial after the larger one).

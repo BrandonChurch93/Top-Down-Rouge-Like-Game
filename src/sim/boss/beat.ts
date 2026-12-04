@@ -15,8 +15,8 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, State, Tick, Vec } from '../contract/index';
-import { dist, flownPart, footingOf, freeSpot, holdInRing, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
+import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -755,7 +755,7 @@ export function beats(host: BeatHost) {
       if (it.part === 'come') {
         const round = host.round?.(fight);
         const stride = host.stride(state, ctx, fight, body);
-        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round) : stepToward(body, it.to, stride))) return;
+        if (it.to && !(round ? rideToward(footingOf(state), fight.ring, body, it.to, stride, round, true) : stepToward(body, it.to, stride))) return;
         settle(state, ctx, fight, body, it);
         return;
       }
@@ -817,9 +817,17 @@ export function beats(host: BeatHost) {
     },
 
     /** A hit on the role's own body that left it alive. */
-    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void {
+    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, hit?: EnemyHit): void {
       const seam = host.seams(state)?.hit;
       if (!seam) return;
+      /**
+       * PICK (BUILD-57 point 4, "Where a card counts hits, or asks for a hit made from a place, a status
+       * tick is none", is headed THE PARTS and names no body): a tick of a status on the boss's own body
+       * is told to no signature's `hit` either. Every signature that answers one reads where the rider
+       * stands as it lands, and a tick lands wherever he is. The health it took is the signature's by its
+       * `beat`, asked at every joint.
+       */
+      if (isTick(hit)) return;
       const own = host.bag(fight);
       const answer = seam(state, ctx, fight, body, dealt, nowOf(own));
       if (!answer) return;

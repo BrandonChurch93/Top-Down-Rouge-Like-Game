@@ -10,7 +10,7 @@ import { ANY, frameInfo, paint, register, unregister } from '../index';
 import { SOLID_SHADOW, WALL_LOOK } from './look';
 import made from './solids.json';
 import { shadowOf } from './things';
-import { MAP_WALL_CLASS, groundOf, mapWall } from './walls';
+import { MAP_GATE_CLASS, MAP_WALL_CLASS, groundOf, mapGate, mapWall } from './walls';
 
 /** One row of solids.json (assets-src/floor-la1/solids.py). */
 export interface SolidRow {
@@ -123,6 +123,7 @@ export function plainWall(item: WorldItem, sink: WorldSink): void {
  * walled map's edge, as the scene lists it) is handed to the map wall's painter (walls.ts); every other solid
  * of the class, and every other class, is laid from its rows as before. The walls' class has a painter even
  * where no row of the land is of it: the map's edge is no row.
+ * A gate of the map's edge (the scene lists each gate of the rules as its own item) has the gates' painter.
  */
 function painters(): ReadonlyMap<string, WorldPainter> {
   const out = new Map<string, WorldPainter>();
@@ -133,6 +134,10 @@ function painters(): ReadonlyMap<string, WorldPainter> {
     else if (field) field(item, sink);
     else plainWall(item, sink);
   });
+  // A gate of the rules in a walled map's edge: the wall's run holds its painted gate, and where none does a
+  // dark opening with bars is laid (walls.ts, gatePainter). Without it the scene's stand-in lies over the
+  // painted gate.
+  out.set(MAP_GATE_CLASS, mapGate);
   return out;
 }
 

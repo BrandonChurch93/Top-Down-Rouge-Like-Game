@@ -43,6 +43,8 @@ const walk = typeof a.walk === 'string' ? a.walk : 'move';
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const share = num(a.share, 0.5), to = num(a.to, 240), stride = num(a.stride, 6), skip = num(a.skip, 0), clear = num(a.clear, 6);
 const self = Boolean(a.self), lead = num(a.lead, 4);
+// the walkers whose seen pixels are counted before one is shown (the nearest to the teller first)
+const MEASURED = 12;
 const margin = num(a.margin, 6);
 const movingToo = typeof a.moving === 'string' ? a.moving.split(',') : [];
 const replay = typeof a.replay === 'string' ? { path: a.replay, text: readFileSync(at(a.replay)) } : null;
@@ -105,6 +107,19 @@ try {
     writeFileSync(at(without), pngBytes(out));
     return { bytes, without };
   };
+  /** How many pixels of the picture now drawn change when the body `id` alone is left out (counted in the page, on the two pictures themselves). */
+  const seenPx = async ([al, id]) => {
+    const load = (u) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('a still did not decode')); im.src = u; });
+    const withIt = window.sheetsLevel.png(al);
+    window.sheetsTell.leaveOut(id);
+    const withoutIt = window.sheetsLevel.png(al);
+    window.sheetsTell.leaveOut(null);
+    const data = (im) => { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData(0, 0, im.width, im.height).data; };
+    const [p, q] = (await Promise.all([load(withIt), load(withoutIt)])).map(data);
+    let n = 0;
+    for (let k = 0; k < p.length; k += 4) if (p[k] !== q[k] || p[k + 1] !== q[k + 1] || p[k + 2] !== q[k + 2]) n++;
+    return n;
+  };
   const { page, door, watch } = await open();
   const hz = await page.evaluate(() => window.sheetsTell.hz());
   // a replay and a teller's form: the file is played once with no picture for the spans that form is in the state, and the ride looks only there
@@ -135,9 +150,16 @@ try {
   const bytes = first.bytes;
   without.teller = first.without;
   let walker, walkStill = null, walkRide = null;
+  const shown = [];
   if (!self) {
-    walker = shot.seen.bodies.find((b) => b.id === found.walker.id);
+    // of the walkers far enough from the teller, the one that shows most of itself: each of the nearest is left out
+    // in turn and the pixels that change are counted on the picture itself (a walker under a crowd shows a third)
+    const ids = [found.walker.id, ...(found.others ?? [])].slice(0, MEASURED);
+    for (const id of ids) shown.push({ id, px: await page.evaluate(seenPx, [ALPHA, id]) });
+    const most = shown.reduce((m, x) => (x.px > m.px ? x : m), shown[0]);
+    walker = shot.seen.bodies.find((b) => b.id === most.id);
     if (!walker) throw new Error('the walker is not in the picture taken');
+    console.log(`tell: the walker shown is body ${most.id}, which shows most of itself of the ${shown.length} measured (${shown.map((x) => `${x.id}: ${x.px} px`).join(', ')})`);
     without.walker = (await stills(page, walker.id, 'walker')).without;
   } else {
     // the teller itself, walking: the ride is ridden a second time, on a page of its own, to the tick of that look
@@ -170,6 +192,7 @@ try {
     browser: version, drawing, window: name, width, height, seed, tick: found.tick, now: shot.seen.now, alpha: ALPHA,
     ride: replay === null ? 'the page\'s own rider' : { actsOfTheForm: acts === null ? null : acts.length, replay: replay.path, sha256: createHash('sha256').update(replay.text).digest('hex'), steps: replayFile.steps, checkpoints: shot.held },
     door, watch, counts: shot.counts, tellClip, walkClip, tellersInWindow: found.tellers, walkersInWindow: found.walkers, teller, walker,
+    ...(shown.length ? { walkersMeasured: shown } : {}),
     ...(self ? { self: true, walk: walkRide } : {}),
     file: still, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), outside: outside.length, errors,
   };
