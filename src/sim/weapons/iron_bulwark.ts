@@ -55,7 +55,18 @@ function tick(f: Fire): void {
   const waves = ownList<Wave>(f.own, 'waves');
   for (const w of waves) {
     const into = f.now - (w.at + from);
-    if (into < 0 || into >= span) continue;
+    if (into < 0) {
+      // For the scene (contract 3, W1; src/sim/contract/types.ts, WeaponShape.phase: "'tell' before it can
+      // hit"): the wind-up of this wave, from the tick it was called to the tick before it starts to grow.
+      // PICK (game-plan/BALANCE-weapons.md l.133, "The wave grows from 0.3 L to its radius between 0.10 and
+      // 0.40 s"): the plan names the wind-up's time and gives it no place of its own, so the tell is the
+      // whole circle the wave will reach, round the knight on this tick. It is a shape of its own beside the
+      // wave (`tell@`, phase `tell` for its whole life), so the wave keeps its start at its first live tick.
+      // To undo: this one `show`.
+      show(f, `tell@${w.at}`, { kind: 'circle', x: at.x, y: at.y, r: radius }, { from: w.at, until: w.at + from - 1, phase: 'tell' });
+      continue;
+    }
+    if (into >= span) continue;
     // "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s" (BALANCE-weapons.md l.133): the 0.3 L
     // is the data's view w_bulwark_wave_from_L; the two times are the row's own wind-up and hit span. The
     // wave is the whole disc inside its front; the front grows evenly from that start to the row's radius

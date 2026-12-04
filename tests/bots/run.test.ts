@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
-import { CAP_ROW, GATE_LEVEL, GATE_SEEDS, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_NAME, comparable, parseArgs, replayPath, runCommand, runRecordOf, runRecordPath, tableDifference, tablePath } from '../../bots/command';
+import { CAP_ROW, GATE_LEVEL, GATE_SEEDS, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_NAME, comparable, parseArgs, replayPath, runCommand, runRecordOf, runRecordPath, tableDifference, tablePath, unlockNote, withUnlocks } from '../../bots/command';
 import type { CommandIo, SimApi } from '../../bots/command';
 import { GIANT_LEVERS } from '../../bots/manager';
 import { BALANCE_FILE, FEEL_FILE, RIDER_NAMES, readTopHudShare, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
@@ -327,6 +327,54 @@ describe('the command', () => {
     expect(() => parseArgs(['--level', LEVEL_ID, '--rider', 'some'])).toThrow(/none, expected or all/);
     expect(() => parseArgs(['--level', 'first'])).toThrow(/level id/);
     expect(() => parseArgs(['--level', LEVEL_ID, '--pause'])).toThrow(/no word of this command/);
+  });
+
+  it('--unlock puts an item into the pool of every start, and into no start of a ride without the word (the lead, Dec 3, 2026, 4:12 PM MT)', () => {
+    // An item of the armoury that a new save's first Ride does not hold: read from the data, not typed.
+    const first = riderStart('none', { level: LEVEL_ID, view, modelWay: false, data });
+    const items = Object.values(weaponIdsByName(data)).filter((id) => id !== first.loadout.starter && !first.poolUnlocks.includes(id));
+    const [item, other] = [items[0]!, items[1]!];
+    const gate = parseArgs([]);
+    expect(parseArgs(['--unlock', item])).toEqual({ ...gate, unlock: [item] });
+    expect(parseArgs(['--unlock', item, '--unlock', other, '--unlock', item]).unlock).toEqual([item, other]);
+    // No ride of the gate holds it: the gate's words give no such field, and the word is refused beside --check.
+    expect('unlock' in gate).toBe(false);
+    expect('unlock' in parseArgs(['--check'])).toBe(false);
+    expect(() => parseArgs(['--unlock', item, '--check'])).toThrow(/no ride of the gate/);
+    expect(() => parseArgs(['--check', '--unlock', item])).toThrow(/no ride of the gate/);
+    expect(() => parseArgs(['--unlock'])).toThrow(/needs a value/);
+    expect(() => parseArgs(['--unlock', 'Not An Id'])).toThrow(/the id of an item/);
+
+    const ride = (words: string[]) => {
+      const starts: RunStart[] = [];
+      const result = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', ...words]), api((start, seed, capRow, d) => {
+        starts.push(start);
+        return new DoubleSim(start, seed, capRow, script('clear'), d);
+      }), io().made, 'abc');
+      return { starts, result };
+    };
+    const plain = ride([]);
+    const unlocked = ride(['--unlock', item]);
+    expect(unlocked.result.failures).toEqual([]);
+    expect(unlocked.starts.length).toBe(plain.starts.length);
+    expect(plain.starts.length).toBeGreaterThan(0);
+    // Without the word every start is the rider's own, whole: a new save's first Ride.
+    for (const start of plain.starts) expect(RIDER_NAMES.some((rider) => JSON.stringify(start) === JSON.stringify(riderStart(rider, { level: LEVEL_ID, view: start.view, modelWay: false, data })))).toBe(true);
+    for (const start of plain.starts) expect(start.poolUnlocks).toEqual(first.poolUnlocks);
+    // With it every start holds the item, and differs from the plain start in its pool alone.
+    unlocked.starts.forEach((start, i) => {
+      expect(start.poolUnlocks).toEqual([...first.poolUnlocks, item]);
+      expect({ ...start, poolUnlocks: plain.starts[i]!.poolUnlocks }).toEqual(plain.starts[i]);
+    });
+    // The table says in its head that it is no ride of the gate; a plain table has no such line.
+    expect(unlocked.result.text).toContain(unlockNote([item]));
+    expect(unlockNote([item])).toContain(item);
+    expect(plain.result.text).not.toContain('NO RIDE OF THE GATE');
+    expect(unlockNote(undefined)).toBe('');
+    expect(withUnlocks(first, undefined)).toBe(first);
+    expect(withUnlocks(withUnlocks(first, [item]), [item]).poolUnlocks).toEqual([...first.poolUnlocks, item]);
+    // An id the catalogue's armoury does not hold is refused before a run is played.
+    expect(() => ride(['--unlock', 'no_such_item_of_the_armoury'])).toThrow(/no id of the catalogue/);
   });
 
   it('plays every seed of every rider, writes each replay under out/work/bots/ and the table where asked', () => {
