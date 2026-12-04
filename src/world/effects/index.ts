@@ -24,7 +24,7 @@ import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath 
 import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
-import { hookSwing } from './swing';
+import { SWING_KIND, hookSwing } from './swing';
 import type { HookLook, SwingFacts } from './swing';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
@@ -308,9 +308,8 @@ export function swingFacts(): SwingFacts {
   return { card: (heading) => (heading === HOOK_CARD ? hook : null), pieceArcDeg: wingArcDeg(), pieceRadiusL: swingPaintedForL(), untargetableShare: statusFacts().untargetableShare };
 }
 /**
- * The painter of a regular's Hook over a frame book (kit/REQUESTS.md R72). `installEffects()` does not name
- * it: the scene lists no `swing` yet, and nothing of it lands before the lead has ruled on its sheet. The dev
- * page lays it after the body's own painter, with the facts the seam will carry.
+ * The painter of a regular's Hook over a frame book (kit/REQUESTS.md R72). `installEffects()` names it for the
+ * scene's kind `swing` (SCENE 29 rev 9); the dev page lays it itself on a tree whose scene lists none.
  */
 export function hookSwingPainter(book: FrameBook, look?: HookLook): WorldPainter {
   return look ? hookSwing(book, swingFacts(), look) : hookSwing(book, swingFacts());
@@ -353,12 +352,16 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
   // now and each is painted on its shape, so the line is laid no more.
   paint(PACK, 'trace', any, any, noTrace);
-  // The field's small lights. The ring of a hit on the rider (`riderHit`) is the marks' painter's.
+  // The field's small lights.
   for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
   // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
   // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
   for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length;
+  // The swing of a regular's close strike (kit/REQUESTS.md R72; the lead's ruling of Dec 3, 2026, 1:52 PM MT:
+  // it lands as a working picture, under the knight). The kind is a word of the contract from SCENE 29 rev 9
+  // on; on a tree before it no item of the kind is listed and the line answers nothing.
+  paint(PACK, SWING_KIND as WorldKind, any, any, hookSwing(frameInfo, swingFacts()));
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length + 1;
 }
 
 export { PART };

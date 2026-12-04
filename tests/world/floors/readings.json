@@ -1,16 +1,16 @@
 {
  "made_by": "tests/world/floors/floor_pixels.py",
- "layouts_sha256": "75247ab275c0a2ddfc7a46dc1b2c2efa1e730d5e5b86da1aaeac80254ddb1ba7",
+ "layouts_sha256": "4259f4768cd36de90ae7bc008c95ed0f31493549d920d973c83c101ce887a1cc",
  "frames_sha256": {
   "base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
   "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
   "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
-  "paving_a.png": "66b3400b4912dd196cb41707c7959efdbbd170aafd2cf06e9254669180e8fee6",
-  "paving_b.png": "faa3f1ca4f929f62cda54099608c606ac870ab5723ee38c8820c4951bc9ac8ec",
-  "paving_c.png": "733e178fae01f2f5b5437024a0377b528200c0a187abdfbe79218d13669f56d2",
-  "paving_d.png": "289870c6d7eaa7c7b3261db0eba49cf3b0bebf9fe8aab339b5ce673b01c8fc10",
-  "paving_e.png": "1ba457c659bab8167dfb4e9e165bf0d5b210bc9f8d3fb5e4d69b5bccc9ad2a1c",
-  "paving_f.png": "2515035f19599cfcdc9f5ac7cbd2e57e83246df47ae61278398a3a3fdb54bdc2",
+  "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
+  "paving_b.png": "92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa",
+  "paving_c.png": "c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987",
+  "paving_d.png": "f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d",
+  "paving_e.png": "f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba",
+  "paving_f.png": "cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488",
   "solid_long_a.png": "c2d00e8b13396147123f8ff22c0595dfa9e6b839b435ed315f21a31f8eae18d1",
   "solid_long_b.png": "8f411d50e0b060c9be64649c38e3b93541588580e99ea1964e1348e836bdc244",
   "solid_long_c.png": "bb0bc8db9207bbf3e8377ef43d5e3abc5568fe7ca1ee37e40cb6c800af1bd98e",
@@ -28,11 +28,11 @@
   "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
   "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
   "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
-  "wear_a.png": "2fc1a573a7b7575a4657637957d8ad235bce7306eadb6ae93137846334011d95",
-  "wear_b.png": "2231446948ce4e4d5c744d9cf79de1e0a52b3927759500a6dd0d45fa06ea8074",
-  "wear_c.png": "e28529bad5a13175adbde8b3359c56b7649fd3ff44e799cc44a2ce7d5d659221",
-  "wear_d.png": "1214c9f2647547c4f27579c1f9361b24377ff422f1d5245fae8afc30d9845077",
-  "wear_e.png": "f7e16763e087e591f609a9b3cb18e2f654ffb7be72487f910f289bfdb31e4775"
+  "wear_a.png": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
+  "wear_b.png": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
+  "wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
+  "wear_d.png": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759",
+  "wear_e.png": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854"
  },
  "tolerances": {
   "seam_rank": 0.99,
@@ -101,48 +101,195 @@
     {
      "axis": "x",
      "at": 72,
-     "fine": 2.822,
-     "fine_rank": 0.9453,
-     "fine_bound": 2.992,
-     "coarse": 0.371,
-     "coarse_rank": 0.3696,
-     "coarse_bound": 0.659,
+     "fine": 2.606,
+     "fine_rank": 0.7419,
+     "fine_bound": 2.998,
+     "coarse": 0.328,
+     "coarse_rank": 0.2371,
+     "coarse_bound": 0.512,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.45,
-     "fine_rank": 0.4332,
-     "fine_bound": 2.992,
-     "coarse": 0.326,
-     "coarse_rank": 0.1251,
-     "coarse_bound": 0.659,
+     "fine": 2.554,
+     "fine_rank": 0.6498,
+     "fine_bound": 2.998,
+     "coarse": 0.337,
+     "coarse_rank": 0.2771,
+     "coarse_bound": 0.512,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1848,
-     "fine": 2.755,
-     "fine_rank": 0.9033,
-     "fine_bound": 2.992,
-     "coarse": 0.391,
-     "coarse_rank": 0.4427,
-     "coarse_bound": 0.659,
+     "fine": 2.504,
+     "fine_rank": 0.5426,
+     "fine_bound": 2.998,
+     "coarse": 0.316,
+     "coarse_rank": 0.1903,
+     "coarse_bound": 0.512,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.312,
-     "fine_rank": 0.0292,
-     "fine_bound": 3.148,
-     "coarse": 0.47,
-     "coarse_rank": 0.4322,
-     "coarse_bound": 0.615,
+     "fine": 2.172,
+     "fine_rank": 0.0009,
+     "fine_bound": 3.189,
+     "coarse": 0.462,
+     "coarse_rank": 0.7279,
+     "coarse_bound": 0.581,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 72,
+     "read": true,
+     "step": 1.428,
+     "bound": 1.65,
+     "middle": 1.349,
+     "rank": 0.7903,
+     "columns_read": 0.992,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "read": true,
+     "step": 1.34,
+     "bound": 1.65,
+     "middle": 1.349,
+     "rank": 0.4703,
+     "columns_read": 0.992,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1848,
+     "read": true,
+     "step": 1.368,
+     "bound": 1.65,
+     "middle": 1.349,
+     "rank": 0.5837,
+     "columns_read": 0.992,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "read": true,
+     "step": 1.169,
+     "bound": 1.712,
+     "middle": 1.445,
+     "rank": 0.0009,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 888,
+    "x": {
+     "strip_px": [
+      1032,
+      1080
+     ],
+     "second_strip_from_px": 888,
+     "blade": {
+      "one_tile_apart": 0.4,
+      "any_other_two_most": 0.004,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.34,
+      "any_other_two_most": 0.016,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.019,
+      "any_other_two_most": 0.067,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      1920,
+      192
+     ],
+     "second_strip_from_px": 888,
+     "blade": {
+      "one_tile_apart": 0.421,
+      "any_other_two_most": 0.005,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.346,
+      "any_other_two_most": 0.047,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.131,
+      "any_other_two_most": 0.091,
+      "others": 29,
+      "found": true
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      960
+     ],
+     "elsewhere": 16,
+     "blade": {
+      "folded_at_a_tile_line": 0.003,
+      "folded_anywhere_else_most": 0.007,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.009,
+      "folded_anywhere_else_most": 0.058,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": -0.029,
+      "folded_anywhere_else_most": 0.297,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      540
+     ],
+     "elsewhere": 8,
+     "blade": {
+      "folded_at_a_tile_line": 0.004,
+      "folded_anywhere_else_most": 0.015,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.02,
+      "folded_anywhere_else_most": 0.089,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.133,
+      "folded_anywhere_else_most": 0.538,
+      "found": false
+     }
+    }
+   }
   },
   "wide-corner-medium": {
    "seam_base_alone": {
@@ -203,45 +350,95 @@
     {
      "axis": "x",
      "at": 72,
-     "fine": 2.712,
-     "fine_rank": 0.918,
-     "fine_bound": 2.898,
-     "coarse": 0.29,
-     "coarse_rank": 0.0237,
-     "coarse_bound": 0.599,
+     "fine": 2.605,
+     "fine_rank": 0.786,
+     "fine_bound": 2.928,
+     "coarse": 0.306,
+     "coarse_rank": 0.2639,
+     "coarse_bound": 0.491,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.45,
-     "fine_rank": 0.4401,
-     "fine_bound": 2.898,
-     "coarse": 0.332,
-     "coarse_rank": 0.2597,
-     "coarse_bound": 0.599,
+     "fine": 2.448,
+     "fine_rank": 0.4432,
+     "fine_bound": 2.928,
+     "coarse": 0.325,
+     "coarse_rank": 0.4006,
+     "coarse_bound": 0.491,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1848,
-     "fine": 2.382,
-     "fine_rank": 0.285,
-     "fine_bound": 2.898,
-     "coarse": 0.42,
-     "coarse_rank": 0.7461,
-     "coarse_bound": 0.599,
+     "fine": 2.442,
+     "fine_rank": 0.4295,
+     "fine_bound": 2.928,
+     "coarse": 0.32,
+     "coarse_rank": 0.3523,
+     "coarse_bound": 0.491,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.312,
-     "fine_rank": 0.0179,
-     "fine_bound": 3.088,
-     "coarse": 0.471,
-     "coarse_rank": 0.533,
-     "coarse_bound": 0.579,
+     "fine": 2.143,
+     "fine_rank": 0.0009,
+     "fine_bound": 3.157,
+     "coarse": 0.463,
+     "coarse_rank": 0.791,
+     "coarse_bound": 0.548,
+     "pass": true
+    }
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 72,
+     "read": true,
+     "step": 1.428,
+     "bound": 1.618,
+     "middle": 1.341,
+     "rank": 0.8372,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "read": true,
+     "step": 1.325,
+     "bound": 1.618,
+     "middle": 1.341,
+     "rank": 0.437,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1848,
+     "read": true,
+     "step": 1.328,
+     "bound": 1.618,
+     "middle": 1.341,
+     "rank": 0.4559,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "read": true,
+     "step": 1.157,
+     "bound": 1.706,
+     "middle": 1.435,
+     "rank": 0.0009,
+     "columns_read": 1.0,
      "pass": true
     }
    ]
@@ -305,45 +502,95 @@
     {
      "axis": "x",
      "at": 72,
-     "fine": 2.683,
-     "fine_rank": 0.9353,
-     "fine_bound": 2.806,
-     "coarse": 0.29,
-     "coarse_rank": 0.225,
-     "coarse_bound": 0.5,
+     "fine": 2.593,
+     "fine_rank": 0.7876,
+     "fine_bound": 2.841,
+     "coarse": 0.268,
+     "coarse_rank": 0.2035,
+     "coarse_bound": 0.446,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.53,
-     "fine_rank": 0.6709,
-     "fine_bound": 2.806,
-     "coarse": 0.325,
-     "coarse_rank": 0.4711,
-     "coarse_bound": 0.5,
+     "fine": 2.55,
+     "fine_rank": 0.705,
+     "fine_bound": 2.841,
+     "coarse": 0.312,
+     "coarse_rank": 0.5142,
+     "coarse_bound": 0.446,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1848,
      "fine": 2.479,
-     "fine_rank": 0.5552,
-     "fine_bound": 2.806,
+     "fine_rank": 0.5447,
+     "fine_bound": 2.841,
      "coarse": 0.261,
-     "coarse_rank": 0.0889,
-     "coarse_bound": 0.5,
+     "coarse_rank": 0.1577,
+     "coarse_bound": 0.446,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.298,
-     "fine_rank": 0.0085,
-     "fine_bound": 3.114,
-     "coarse": 0.413,
-     "coarse_rank": 0.3945,
-     "coarse_bound": 0.583,
+     "fine": 2.334,
+     "fine_rank": 0.0188,
+     "fine_bound": 3.143,
+     "coarse": 0.408,
+     "coarse_rank": 0.5019,
+     "coarse_bound": 0.535,
+     "pass": true
+    }
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 72,
+     "read": true,
+     "step": 1.427,
+     "bound": 1.536,
+     "middle": 1.336,
+     "rank": 0.8645,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "read": true,
+     "step": 1.373,
+     "bound": 1.536,
+     "middle": 1.336,
+     "rank": 0.6859,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1848,
+     "read": true,
+     "step": 1.35,
+     "bound": 1.536,
+     "middle": 1.336,
+     "rank": 0.5798,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "read": true,
+     "step": 1.163,
+     "bound": 1.69,
+     "middle": 1.433,
+     "rank": 0.0009,
+     "columns_read": 1.0,
      "pass": true
     }
    ]
@@ -396,37 +643,174 @@
     {
      "axis": "x",
      "at": 696,
-     "fine": 2.774,
-     "fine_rank": 0.9054,
-     "fine_bound": 3.299,
-     "coarse": 0.406,
-     "coarse_rank": 0.3785,
-     "coarse_bound": 0.63,
+     "fine": 2.33,
+     "fine_rank": 0.1893,
+     "fine_bound": 3.061,
+     "coarse": 0.329,
+     "coarse_rank": 0.2408,
+     "coarse_bound": 0.511,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1584,
-     "fine": 2.579,
-     "fine_rank": 0.6798,
-     "fine_bound": 3.299,
-     "coarse": 0.481,
-     "coarse_rank": 0.6667,
-     "coarse_bound": 0.63,
+     "fine": 2.3,
+     "fine_rank": 0.1446,
+     "fine_bound": 3.061,
+     "coarse": 0.392,
+     "coarse_rank": 0.6309,
+     "coarse_bound": 0.511,
      "pass": true
     },
     {
      "axis": "y",
      "at": 868,
-     "fine": 2.136,
-     "fine_rank": 0.0056,
-     "fine_bound": 3.236,
-     "coarse": 0.497,
-     "coarse_rank": 0.6168,
-     "coarse_bound": 0.678,
+     "fine": 2.58,
+     "fine_rank": 0.3183,
+     "fine_bound": 3.173,
+     "coarse": 0.426,
+     "coarse_rank": 0.4661,
+     "coarse_bound": 0.551,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 3
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 696,
+     "read": true,
+     "step": 1.333,
+     "bound": 1.643,
+     "middle": 1.352,
+     "rank": 0.4159,
+     "columns_read": 0.977,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1584,
+     "read": true,
+     "step": 1.222,
+     "bound": 1.643,
+     "middle": 1.352,
+     "rank": 0.094,
+     "columns_read": 0.977,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 868,
+     "read": true,
+     "step": 1.428,
+     "bound": 1.72,
+     "middle": 1.437,
+     "rank": 0.4545,
+     "columns_read": 0.991,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 888,
+    "x": {
+     "strip_px": [
+      1032,
+      1080
+     ],
+     "second_strip_from_px": 888,
+     "blade": {
+      "one_tile_apart": 0.352,
+      "any_other_two_most": 0.005,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.305,
+      "any_other_two_most": 0.039,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.153,
+      "any_other_two_most": 0.15,
+      "others": 29,
+      "found": true
+     }
+    },
+    "y": {
+     "strip_px": [
+      1920,
+      192
+     ],
+     "second_strip_from_px": 888,
+     "blade": {
+      "one_tile_apart": 0.306,
+      "any_other_two_most": 0.011,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.283,
+      "any_other_two_most": 0.071,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.006,
+      "any_other_two_most": 0.103,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      696,
+      1584
+     ],
+     "elsewhere": 15,
+     "blade": {
+      "folded_at_a_tile_line": 0.002,
+      "folded_anywhere_else_most": 0.007,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.022,
+      "folded_anywhere_else_most": 0.158,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.155,
+      "folded_anywhere_else_most": 0.463,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      868
+     ],
+     "elsewhere": 8,
+     "blade": {
+      "folded_at_a_tile_line": 0.001,
+      "folded_anywhere_else_most": 0.009,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.018,
+      "folded_anywhere_else_most": 0.057,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.264,
+      "folded_anywhere_else_most": 0.443,
+      "found": false
+     }
+    }
+   }
   },
   "ipad-corner-high": {
    "seam_base_alone": {
@@ -465,26 +849,151 @@
     {
      "axis": "x",
      "at": 1024,
-     "fine": 2.771,
-     "fine_rank": 0.8365,
-     "fine_bound": 3.048,
-     "coarse": 0.355,
-     "coarse_rank": 0.1901,
-     "coarse_bound": 0.645,
+     "fine": 2.778,
+     "fine_rank": 0.831,
+     "fine_bound": 3.085,
+     "coarse": 0.395,
+     "coarse_rank": 0.468,
+     "coarse_bound": 0.525,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
-     "fine": 2.406,
-     "fine_rank": 0.0296,
-     "fine_bound": 3.251,
-     "coarse": 0.477,
-     "coarse_rank": 0.2839,
-     "coarse_bound": 0.693,
+     "fine": 2.062,
+     "fine_rank": 0.0007,
+     "fine_bound": 3.295,
+     "coarse": 0.507,
+     "coarse_rank": 0.6344,
+     "coarse_bound": 0.657,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 2
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 1024,
+     "read": true,
+     "step": 1.469,
+     "bound": 1.685,
+     "middle": 1.401,
+     "rank": 0.7567,
+     "columns_read": 0.989,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 768,
+     "read": true,
+     "step": 1.184,
+     "bound": 1.775,
+     "middle": 1.479,
+     "rank": 0.0007,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 1094,
+    "x": {
+     "strip_px": [
+      954,
+      1536
+     ],
+     "second_strip_from_px": 1094,
+     "blade": {
+      "one_tile_apart": 0.42,
+      "any_other_two_most": 0.004,
+      "others": 28,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.337,
+      "any_other_two_most": 0.011,
+      "others": 28,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.044,
+      "any_other_two_most": 0.125,
+      "others": 28,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      2048,
+      442
+     ],
+     "second_strip_from_px": 1094,
+     "blade": {
+      "one_tile_apart": 0.442,
+      "any_other_two_most": 0.006,
+      "others": 28,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.362,
+      "any_other_two_most": 0.034,
+      "others": 28,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.074,
+      "any_other_two_most": 0.15,
+      "others": 28,
+      "found": false
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      1024
+     ],
+     "elsewhere": 15,
+     "blade": {
+      "folded_at_a_tile_line": 0.004,
+      "folded_anywhere_else_most": 0.015,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.005,
+      "folded_anywhere_else_most": 0.076,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": -0.033,
+      "folded_anywhere_else_most": 0.259,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      768
+     ],
+     "elsewhere": 10,
+     "blade": {
+      "folded_at_a_tile_line": 0.005,
+      "folded_anywhere_else_most": 0.008,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.02,
+      "folded_anywhere_else_most": 0.044,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.143,
+      "folded_anywhere_else_most": 0.484,
+      "found": false
+     }
+    }
+   }
   },
   "ipad-far-high": {
    "seam_base_alone": {
@@ -545,48 +1054,196 @@
     {
      "axis": "x",
      "at": 699,
-     "fine": 2.932,
-     "fine_rank": 0.9867,
-     "fine_bound": 2.987,
-     "coarse": 0.44,
-     "coarse_rank": 0.4911,
-     "coarse_bound": 0.6,
+     "fine": 2.523,
+     "fine_rank": 0.5744,
+     "fine_bound": 2.935,
+     "coarse": 0.362,
+     "coarse_rank": 0.2478,
+     "coarse_bound": 0.514,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1793,
-     "fine": 2.789,
-     "fine_rank": 0.9507,
-     "fine_bound": 2.987,
-     "coarse": 0.464,
-     "coarse_rank": 0.6138,
-     "coarse_bound": 0.6,
+     "fine": 2.315,
+     "fine_rank": 0.1493,
+     "fine_bound": 2.935,
+     "coarse": 0.385,
+     "coarse_rank": 0.4517,
+     "coarse_bound": 0.514,
      "pass": true
     },
     {
      "axis": "y",
      "at": 78,
-     "fine": 2.46,
-     "fine_rank": 0.1357,
-     "fine_bound": 3.252,
-     "coarse": 0.565,
-     "coarse_rank": 0.805,
-     "coarse_bound": 0.732,
+     "fine": 2.279,
+     "fine_rank": 0.0158,
+     "fine_bound": 3.283,
+     "coarse": 0.409,
+     "coarse_rank": 0.0705,
+     "coarse_bound": 0.63,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
-     "fine": 2.158,
-     "fine_rank": 0.0059,
-     "fine_bound": 3.252,
-     "coarse": 0.562,
-     "coarse_rank": 0.7925,
-     "coarse_bound": 0.732,
+     "fine": 2.672,
+     "fine_rank": 0.4651,
+     "fine_bound": 3.283,
+     "coarse": 0.486,
+     "coarse_rank": 0.5105,
+     "coarse_bound": 0.63,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 699,
+     "read": true,
+     "step": 1.393,
+     "bound": 1.571,
+     "middle": 1.336,
+     "rank": 0.7318,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1793,
+     "read": true,
+     "step": 1.314,
+     "bound": 1.571,
+     "middle": 1.336,
+     "rank": 0.4173,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 78,
+     "read": true,
+     "step": 1.222,
+     "bound": 1.764,
+     "middle": 1.443,
+     "rank": 0.0153,
+     "columns_read": 0.986,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1172,
+     "read": true,
+     "step": 1.485,
+     "bound": 1.764,
+     "middle": 1.443,
+     "rank": 0.6511,
+     "columns_read": 0.986,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 1094,
+    "x": {
+     "strip_px": [
+      954,
+      1536
+     ],
+     "second_strip_from_px": 1094,
+     "blade": {
+      "one_tile_apart": 0.41,
+      "any_other_two_most": 0.006,
+      "others": 28,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.342,
+      "any_other_two_most": 0.025,
+      "others": 28,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.188,
+      "any_other_two_most": 0.218,
+      "others": 28,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      2048,
+      442
+     ],
+     "second_strip_from_px": 1094,
+     "blade": {
+      "one_tile_apart": 0.332,
+      "any_other_two_most": 0.009,
+      "others": 28,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.276,
+      "any_other_two_most": 0.046,
+      "others": 28,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.054,
+      "any_other_two_most": 0.054,
+      "others": 28,
+      "found": true
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      699,
+      1793
+     ],
+     "elsewhere": 12,
+     "blade": {
+      "folded_at_a_tile_line": 0.004,
+      "folded_anywhere_else_most": 0.013,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.054,
+      "folded_anywhere_else_most": 0.07,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.247,
+      "folded_anywhere_else_most": 0.42,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      1172
+     ],
+     "elsewhere": 8,
+     "blade": {
+      "folded_at_a_tile_line": 0.001,
+      "folded_anywhere_else_most": 0.008,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.012,
+      "folded_anywhere_else_most": 0.05,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.253,
+      "folded_anywhere_else_most": 0.384,
+      "found": false
+     }
+    }
+   }
   },
   "phoneUpright-corner-high": {
    "seam_base_alone": {
@@ -647,48 +1304,197 @@
     {
      "axis": "x",
      "at": 590,
-     "fine": 2.643,
-     "fine_rank": 0.9182,
-     "fine_bound": 2.809,
-     "coarse": 0.362,
-     "coarse_rank": 0.1542,
-     "coarse_bound": 0.58,
+     "fine": 2.663,
+     "fine_rank": 0.9414,
+     "fine_bound": 2.908,
+     "coarse": 0.369,
+     "coarse_rank": 0.3196,
+     "coarse_bound": 0.505,
      "pass": true
     },
     {
      "axis": "y",
      "at": 207,
-     "fine": 2.531,
-     "fine_rank": 0.3751,
-     "fine_bound": 3.243,
-     "coarse": 0.433,
-     "coarse_rank": 0.1564,
-     "coarse_bound": 0.723,
+     "fine": 2.146,
+     "fine_rank": 0.0102,
+     "fine_bound": 3.188,
+     "coarse": 0.53,
+     "coarse_rank": 0.7656,
+     "coarse_bound": 0.688,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
-     "fine": 2.419,
-     "fine_rank": 0.2006,
-     "fine_bound": 3.243,
-     "coarse": 0.421,
-     "coarse_rank": 0.1178,
-     "coarse_bound": 0.723,
+     "fine": 1.931,
+     "fine_rank": 0.0004,
+     "fine_bound": 3.188,
+     "coarse": 0.379,
+     "coarse_rank": 0.102,
+     "coarse_bound": 0.688,
      "pass": true
     },
     {
      "axis": "y",
      "at": 2349,
-     "fine": 2.406,
-     "fine_rank": 0.1793,
-     "fine_bound": 3.243,
-     "coarse": 0.454,
-     "coarse_rank": 0.2522,
-     "coarse_bound": 0.723,
+     "fine": 2.247,
+     "fine_rank": 0.0343,
+     "fine_bound": 3.188,
+     "coarse": 0.481,
+     "coarse_rank": 0.5477,
+     "coarse_bound": 0.688,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 590,
+     "read": true,
+     "step": 1.425,
+     "bound": 1.555,
+     "middle": 1.294,
+     "rank": 0.9295,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 207,
+     "read": true,
+     "step": 1.115,
+     "bound": 1.708,
+     "middle": 1.387,
+     "rank": 0.0047,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1278,
+     "read": true,
+     "step": 1.082,
+     "bound": 1.708,
+     "middle": 1.387,
+     "rank": 0.0016,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 2349,
+     "read": true,
+     "step": 1.214,
+     "bound": 1.708,
+     "middle": 1.387,
+     "rank": 0.0555,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 1071,
+    "x": {
+     "strip_px": [
+      108,
+      2556
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.368,
+      "any_other_two_most": 0.015,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.292,
+      "any_other_two_most": 0.064,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.008,
+      "any_other_two_most": 0.109,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      1179,
+      1485
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.402,
+      "any_other_two_most": 0.005,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.327,
+      "any_other_two_most": 0.029,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.101,
+      "any_other_two_most": 0.099,
+      "others": 29,
+      "found": true
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      590
+     ],
+     "elsewhere": 7,
+     "blade": {
+      "folded_at_a_tile_line": 0.003,
+      "folded_anywhere_else_most": 0.015,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.019,
+      "folded_anywhere_else_most": 0.115,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.036,
+      "folded_anywhere_else_most": 0.416,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      207,
+      1278,
+      2349
+     ],
+     "elsewhere": 14,
+     "blade": {
+      "folded_at_a_tile_line": 0.004,
+      "folded_anywhere_else_most": 0.005,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.031,
+      "folded_anywhere_else_most": 0.019,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.174,
+      "folded_anywhere_else_most": 0.323,
+      "found": false
+     }
+    }
+   }
   },
   "phoneUpright-far-high": {
    "seam_base_alone": {
@@ -738,37 +1544,174 @@
     {
      "axis": "x",
      "at": 271,
-     "fine": 2.654,
-     "fine_rank": 0.9139,
-     "fine_bound": 2.801,
-     "coarse": 0.421,
-     "coarse_rank": 0.4332,
-     "coarse_bound": 0.537,
+     "fine": 2.371,
+     "fine_rank": 0.3609,
+     "fine_bound": 2.815,
+     "coarse": 0.352,
+     "coarse_rank": 0.1197,
+     "coarse_bound": 0.521,
      "pass": true
     },
     {
      "axis": "y",
      "at": 603,
-     "fine": 2.66,
-     "fine_rank": 0.5646,
-     "fine_bound": 3.255,
-     "coarse": 0.536,
-     "coarse_rank": 0.621,
-     "coarse_bound": 0.76,
+     "fine": 2.345,
+     "fine_rank": 0.1328,
+     "fine_bound": 3.328,
+     "coarse": 0.409,
+     "coarse_rank": 0.1139,
+     "coarse_bound": 0.683,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
-     "fine": 2.226,
-     "fine_rank": 0.0457,
-     "fine_bound": 3.255,
-     "coarse": 0.571,
-     "coarse_rank": 0.7581,
-     "coarse_bound": 0.76,
+     "fine": 2.788,
+     "fine_rank": 0.7396,
+     "fine_bound": 3.328,
+     "coarse": 0.409,
+     "coarse_rank": 0.1135,
+     "coarse_bound": 0.683,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 3
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 271,
+     "read": true,
+     "step": 1.268,
+     "bound": 1.516,
+     "middle": 1.3,
+     "rank": 0.3457,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 603,
+     "read": true,
+     "step": 1.279,
+     "bound": 1.764,
+     "middle": 1.404,
+     "rank": 0.1739,
+     "columns_read": 0.949,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1673,
+     "read": true,
+     "step": 1.46,
+     "bound": 1.764,
+     "middle": 1.404,
+     "rank": 0.6577,
+     "columns_read": 0.949,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 1071,
+    "x": {
+     "strip_px": [
+      108,
+      2556
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.496,
+      "any_other_two_most": 0.009,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.466,
+      "any_other_two_most": 0.048,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.041,
+      "any_other_two_most": 0.056,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      1179,
+      1485
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.352,
+      "any_other_two_most": 0.004,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.308,
+      "any_other_two_most": 0.022,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.0,
+      "any_other_two_most": 0.106,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      271
+     ],
+     "elsewhere": 7,
+     "blade": {
+      "folded_at_a_tile_line": 0.006,
+      "folded_anywhere_else_most": 0.006,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.07,
+      "folded_anywhere_else_most": 0.069,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.215,
+      "folded_anywhere_else_most": 0.226,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      603,
+      1673
+     ],
+     "elsewhere": 17,
+     "blade": {
+      "folded_at_a_tile_line": 0.001,
+      "folded_anywhere_else_most": 0.017,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.013,
+      "folded_anywhere_else_most": 0.063,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.18,
+      "folded_anywhere_else_most": 0.391,
+      "found": false
+     }
+    }
+   }
   },
   "phoneSideways-corner-high": {
    "seam_base_alone": {
@@ -829,48 +1772,197 @@
     {
      "axis": "x",
      "at": 207,
-     "fine": 2.897,
-     "fine_rank": 0.9803,
-     "fine_bound": 3.001,
-     "coarse": 0.412,
-     "coarse_rank": 0.4894,
-     "coarse_bound": 0.682,
+     "fine": 2.543,
+     "fine_rank": 0.723,
+     "fine_bound": 2.998,
+     "coarse": 0.367,
+     "coarse_rank": 0.3191,
+     "coarse_bound": 0.551,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1278,
-     "fine": 2.555,
-     "fine_rank": 0.7277,
-     "fine_bound": 3.001,
-     "coarse": 0.326,
-     "coarse_rank": 0.0993,
-     "coarse_bound": 0.682,
+     "fine": 2.736,
+     "fine_rank": 0.9255,
+     "fine_bound": 2.998,
+     "coarse": 0.372,
+     "coarse_rank": 0.3471,
+     "coarse_bound": 0.551,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2349,
-     "fine": 2.809,
-     "fine_rank": 0.9559,
-     "fine_bound": 3.001,
-     "coarse": 0.386,
-     "coarse_rank": 0.3814,
-     "coarse_bound": 0.682,
+     "fine": 2.431,
+     "fine_rank": 0.4835,
+     "fine_bound": 2.998,
+     "coarse": 0.329,
+     "coarse_rank": 0.1753,
+     "coarse_bound": 0.551,
      "pass": true
     },
     {
      "axis": "y",
      "at": 590,
-     "fine": 2.285,
-     "fine_rank": 0.05,
-     "fine_bound": 3.109,
-     "coarse": 0.512,
-     "coarse_rank": 0.4866,
-     "coarse_bound": 0.666,
+     "fine": 2.02,
+     "fine_rank": 0.0009,
+     "fine_bound": 3.078,
+     "coarse": 0.481,
+     "coarse_rank": 0.5314,
+     "coarse_bound": 0.591,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 207,
+     "read": true,
+     "step": 1.402,
+     "bound": 1.608,
+     "middle": 1.305,
+     "rank": 0.8168,
+     "columns_read": 0.999,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1278,
+     "read": true,
+     "step": 1.423,
+     "bound": 1.608,
+     "middle": 1.305,
+     "rank": 0.8597,
+     "columns_read": 0.999,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 2349,
+     "read": true,
+     "step": 1.341,
+     "bound": 1.608,
+     "middle": 1.305,
+     "rank": 0.6363,
+     "columns_read": 0.999,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 590,
+     "read": true,
+     "step": 1.074,
+     "bound": 1.668,
+     "middle": 1.386,
+     "rank": 0.0009,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 1071,
+    "x": {
+     "strip_px": [
+      1485,
+      1179
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.406,
+      "any_other_two_most": 0.004,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.354,
+      "any_other_two_most": 0.019,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.012,
+      "any_other_two_most": 0.052,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      2556,
+      108
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.423,
+      "any_other_two_most": 0.011,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.334,
+      "any_other_two_most": 0.078,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.01,
+      "any_other_two_most": 0.185,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      207,
+      1278,
+      2349
+     ],
+     "elsewhere": 14,
+     "blade": {
+      "folded_at_a_tile_line": 0.002,
+      "folded_anywhere_else_most": 0.008,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.05,
+      "folded_anywhere_else_most": 0.042,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.162,
+      "folded_anywhere_else_most": 0.234,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      590
+     ],
+     "elsewhere": 7,
+     "blade": {
+      "folded_at_a_tile_line": 0.004,
+      "folded_anywhere_else_most": 0.011,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.026,
+      "folded_anywhere_else_most": 0.061,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.051,
+      "folded_anywhere_else_most": 0.475,
+      "found": false
+     }
+    }
+   }
   },
   "phoneSideways-far-high": {
    "seam_base_alone": {
@@ -920,37 +2012,174 @@
     {
      "axis": "x",
      "at": 960,
-     "fine": 2.893,
-     "fine_rank": 0.9594,
-     "fine_bound": 3.245,
-     "coarse": 0.422,
-     "coarse_rank": 0.4448,
-     "coarse_bound": 0.675,
+     "fine": 2.398,
+     "fine_rank": 0.3601,
+     "fine_bound": 3.071,
+     "coarse": 0.365,
+     "coarse_rank": 0.3373,
+     "coarse_bound": 0.54,
      "pass": true
     },
     {
      "axis": "x",
      "at": 2031,
-     "fine": 2.863,
-     "fine_rank": 0.9504,
-     "fine_bound": 3.245,
-     "coarse": 0.485,
-     "coarse_rank": 0.6978,
-     "coarse_bound": 0.675,
+     "fine": 2.398,
+     "fine_rank": 0.3597,
+     "fine_bound": 3.071,
+     "coarse": 0.386,
+     "coarse_rank": 0.4618,
+     "coarse_bound": 0.54,
      "pass": true
     },
     {
      "axis": "y",
      "at": 985,
-     "fine": 2.165,
-     "fine_rank": 0.0069,
-     "fine_bound": 3.169,
-     "coarse": 0.522,
-     "coarse_rank": 0.6029,
-     "coarse_bound": 0.686,
+     "fine": 2.607,
+     "fine_rank": 0.503,
+     "fine_bound": 3.121,
+     "coarse": 0.47,
+     "coarse_rank": 0.441,
+     "coarse_bound": 0.611,
      "pass": true
     }
-   ]
+   ],
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 3
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 960,
+     "read": true,
+     "step": 1.304,
+     "bound": 1.631,
+     "middle": 1.319,
+     "rank": 0.4471,
+     "columns_read": 0.961,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 2031,
+     "read": true,
+     "step": 1.313,
+     "bound": 1.631,
+     "middle": 1.319,
+     "rank": 0.4762,
+     "columns_read": 0.961,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 985,
+     "read": true,
+     "step": 1.45,
+     "bound": 1.689,
+     "middle": 1.387,
+     "rank": 0.7075,
+     "columns_read": 0.991,
+     "pass": true
+    }
+   ],
+   "strips_with_decals": {
+    "period_px": 1071,
+    "x": {
+     "strip_px": [
+      1485,
+      1179
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.359,
+      "any_other_two_most": 0.004,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.308,
+      "any_other_two_most": 0.036,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.15,
+      "any_other_two_most": 0.145,
+      "others": 29,
+      "found": true
+     }
+    },
+    "y": {
+     "strip_px": [
+      2556,
+      108
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.32,
+      "any_other_two_most": 0.012,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.287,
+      "any_other_two_most": 0.077,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.027,
+      "any_other_two_most": 0.18,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "fold_with_decals": {
+    "x": {
+     "lines_px": [
+      960,
+      2031
+     ],
+     "elsewhere": 18,
+     "blade": {
+      "folded_at_a_tile_line": 0.002,
+      "folded_anywhere_else_most": 0.013,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.03,
+      "folded_anywhere_else_most": 0.071,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.09,
+      "folded_anywhere_else_most": 0.335,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      985
+     ],
+     "elsewhere": 8,
+     "blade": {
+      "folded_at_a_tile_line": -0.002,
+      "folded_anywhere_else_most": 0.005,
+      "found": false
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.005,
+      "folded_anywhere_else_most": 0.066,
+      "found": false
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.33,
+      "folded_anywhere_else_most": 0.26,
+      "found": true
+     }
+    }
+   }
   }
  },
  "tile": {
@@ -1049,6 +2278,307 @@
   "the kept tile with one spot 1 L wide made 12 of 100 darker: a repeat must be found": {
    "found": true,
    "largest": 5.177
+  },
+  "a hard seam under the decals, in each of the four windows (the tool's take 9 laid plainly without its join; a slope): every reader must find it": {
+   "found": true,
+   "windows": {
+    "wide-corner-high": {
+     "take 9 without its join, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 960,
+        "read": true,
+        "step": 2.194,
+        "bound": 1.721,
+        "middle": 1.423,
+        "rank": 1.0,
+        "columns_read": 0.992,
+        "pass": false
+       }
+      ]
+     },
+     "take 9 without its join, the strips": {
+      "found": true,
+      "strips": {
+       "period_px": 1018,
+       "x": {
+        "strip_px": [
+         902,
+         1080
+        ],
+        "second_strip_from_px": 1018,
+        "blade": {
+         "one_tile_apart": 0.445,
+         "any_other_two_most": 0.007,
+         "others": 35,
+         "found": true
+        },
+        "tuft": {
+         "one_tile_apart": 0.36,
+         "any_other_two_most": 0.021,
+         "others": 35,
+         "found": true
+        },
+        "landmark": {
+         "one_tile_apart": -0.058,
+         "any_other_two_most": 0.09,
+         "others": 35,
+         "found": false
+        }
+       }
+      }
+     },
+     "a slope, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 72,
+        "read": true,
+        "step": 12.928,
+        "bound": 1.699,
+        "middle": 0.075,
+        "rank": 1.0,
+        "columns_read": 0.992,
+        "pass": false
+       }
+      ]
+     }
+    },
+    "ipad-corner-high": {
+     "take 9 without its join, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 1024,
+        "read": true,
+        "step": 2.254,
+        "bound": 1.786,
+        "middle": 1.477,
+        "rank": 1.0,
+        "columns_read": 0.989,
+        "pass": false
+       }
+      ]
+     },
+     "take 9 without its join, the strips": {
+      "found": true,
+      "strips": {
+       "period_px": 1254,
+       "x": {
+        "strip_px": [
+         794,
+         1536
+        ],
+        "second_strip_from_px": 1254,
+        "blade": {
+         "one_tile_apart": 0.465,
+         "any_other_two_most": 0.004,
+         "others": 35,
+         "found": true
+        },
+        "tuft": {
+         "one_tile_apart": 0.348,
+         "any_other_two_most": 0.03,
+         "others": 35,
+         "found": true
+        },
+        "landmark": {
+         "one_tile_apart": -0.016,
+         "any_other_two_most": 0.15,
+         "others": 35,
+         "found": false
+        }
+       },
+       "y": {
+        "strip_px": [
+         2048,
+         282
+        ],
+        "second_strip_from_px": 1254,
+        "blade": {
+         "one_tile_apart": 0.5,
+         "any_other_two_most": 0.009,
+         "others": 35,
+         "found": true
+        },
+        "tuft": {
+         "one_tile_apart": 0.396,
+         "any_other_two_most": 0.053,
+         "others": 35,
+         "found": true
+        },
+        "landmark": {
+         "one_tile_apart": 0.294,
+         "any_other_two_most": 0.277,
+         "others": 35,
+         "found": true
+        }
+       }
+      }
+     },
+     "a slope, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 1024,
+        "read": true,
+        "step": 12.928,
+        "bound": 0.088,
+        "middle": 0.05,
+        "rank": 1.0,
+        "columns_read": 0.989,
+        "pass": false
+       }
+      ]
+     }
+    },
+    "phoneUpright-corner-high": {
+     "take 9 without its join, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 590,
+        "read": true,
+        "step": 2.298,
+        "bound": 1.596,
+        "middle": 1.376,
+        "rank": 1.0,
+        "columns_read": 1.0,
+        "pass": false
+       }
+      ]
+     },
+     "take 9 without its join, the strips": {
+      "found": true,
+      "strips": {
+       "period_px": 1227,
+       "y": {
+        "strip_px": [
+         1179,
+         1329
+        ],
+        "second_strip_from_px": 1227,
+        "blade": {
+         "one_tile_apart": 0.439,
+         "any_other_two_most": 0.004,
+         "others": 36,
+         "found": true
+        },
+        "tuft": {
+         "one_tile_apart": 0.36,
+         "any_other_two_most": 0.026,
+         "others": 36,
+         "found": true
+        },
+        "landmark": {
+         "one_tile_apart": -0.024,
+         "any_other_two_most": 0.263,
+         "others": 36,
+         "found": false
+        }
+       }
+      }
+     },
+     "a slope, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 590,
+        "read": true,
+        "step": 12.893,
+        "bound": 0.088,
+        "middle": 0.05,
+        "rank": 1.0,
+        "columns_read": 1.0,
+        "pass": false
+       }
+      ]
+     }
+    },
+    "phoneSideways-corner-high": {
+     "take 9 without its join, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 51,
+        "read": true,
+        "step": 2.02,
+        "bound": 1.663,
+        "middle": 1.385,
+        "rank": 0.9976,
+        "columns_read": 0.999,
+        "pass": false
+       },
+       {
+        "axis": "x",
+        "at": 1278,
+        "read": true,
+        "step": 2.302,
+        "bound": 1.663,
+        "middle": 1.385,
+        "rank": 1.0,
+        "columns_read": 0.999,
+        "pass": false
+       }
+      ]
+     },
+     "take 9 without its join, the strips": {
+      "found": true,
+      "strips": {
+       "period_px": 1227,
+       "x": {
+        "strip_px": [
+         1329,
+         1179
+        ],
+        "second_strip_from_px": 1227,
+        "blade": {
+         "one_tile_apart": 0.443,
+         "any_other_two_most": 0.004,
+         "others": 36,
+         "found": true
+        },
+        "tuft": {
+         "one_tile_apart": 0.378,
+         "any_other_two_most": 0.024,
+         "others": 36,
+         "found": true
+        },
+        "landmark": {
+         "one_tile_apart": -0.031,
+         "any_other_two_most": 0.024,
+         "others": 36,
+         "found": false
+        }
+       }
+      }
+     },
+     "a slope, the second seam meter": {
+      "found": true,
+      "lines": [
+       {
+        "axis": "x",
+        "at": 207,
+        "read": true,
+        "step": 12.929,
+        "bound": 0.088,
+        "middle": 0.052,
+        "rank": 1.0,
+        "columns_read": 0.999,
+        "pass": false
+       }
+      ]
+     }
+    }
+   }
   }
  },
  "calibration": {
@@ -1060,31 +2590,698 @@
  },
  "with_decals_reading": {
   "the tool's take 9 laid plainly without its join, with the decals on, read where the base shows (a reading, no test)": {
-   "found": false,
+   "found": true,
    "lines": [
     {
      "axis": "x",
      "at": 960,
-     "fine": 3.177,
-     "fine_rank": 0.98,
-     "fine_bound": 3.295,
-     "coarse": 0.381,
-     "coarse_rank": 0.6945,
-     "coarse_bound": 0.521,
+     "fine": 3.527,
+     "fine_rank": 0.9984,
+     "fine_bound": 3.15,
+     "coarse": 0.324,
+     "coarse_rank": 0.5216,
+     "coarse_bound": 0.44,
+     "pass": false
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "fine": 2.561,
+     "fine_rank": 0.0706,
+     "fine_bound": 3.395,
+     "coarse": 0.334,
+     "coarse_rank": 0.0772,
+     "coarse_bound": 0.516,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "mirrored_reading": {
+  "wide-corner-high": {
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 72,
+     "read": true,
+     "step": 1.284,
+     "bound": 1.681,
+     "middle": 1.357,
+     "rank": 0.2786,
+     "columns_read": 0.992,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "read": true,
+     "step": 1.061,
+     "bound": 1.681,
+     "middle": 1.357,
+     "rank": 0.0048,
+     "columns_read": 0.992,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1848,
+     "read": true,
+     "step": 1.367,
+     "bound": 1.681,
+     "middle": 1.357,
+     "rank": 0.5376,
+     "columns_read": 0.992,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 2.772,
-     "fine_rank": 0.3522,
-     "fine_bound": 3.393,
-     "coarse": 0.415,
-     "coarse_rank": 0.4077,
-     "coarse_bound": 0.552,
+     "read": true,
+     "step": 1.003,
+     "bound": 1.777,
+     "middle": 1.45,
+     "rank": 0.0009,
+     "columns_read": 1.0,
      "pass": true
     }
-   ]
+   ],
+   "strips_one_tile_apart": {
+    "period_px": 888,
+    "x": {
+     "strip_px": [
+      1032,
+      1080
+     ],
+     "second_strip_from_px": 888,
+     "blade": {
+      "one_tile_apart": 0.002,
+      "any_other_two_most": 0.006,
+      "others": 29,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": 0.012,
+      "any_other_two_most": 0.023,
+      "others": 29,
+      "found": false
+     },
+     "landmark": {
+      "one_tile_apart": -0.052,
+      "any_other_two_most": 0.061,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      1920,
+      192
+     ],
+     "second_strip_from_px": 888,
+     "blade": {
+      "one_tile_apart": 0.007,
+      "any_other_two_most": 0.009,
+      "others": 29,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": 0.029,
+      "any_other_two_most": 0.028,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": 0.085,
+      "any_other_two_most": 0.093,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "strips_two_tiles_apart": {
+    "period_px": 1776,
+    "x": {
+     "strip_px": [
+      144,
+      1080
+     ],
+     "second_strip_from_px": 1776,
+     "blade": {
+      "one_tile_apart": 0.471,
+      "any_other_two_most": 0.019,
+      "others": 73,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.423,
+      "any_other_two_most": 0.09,
+      "others": 73,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.267,
+      "any_other_two_most": 0.524,
+      "others": 73,
+      "found": false
+     }
+    }
+   },
+   "fold": {
+    "x": {
+     "lines_px": [
+      960
+     ],
+     "elsewhere": 16,
+     "blade": {
+      "folded_at_a_tile_line": 0.396,
+      "folded_anywhere_else_most": 0.006,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.339,
+      "folded_anywhere_else_most": 0.063,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.002,
+      "folded_anywhere_else_most": 0.292,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      540
+     ],
+     "elsewhere": 8,
+     "blade": {
+      "folded_at_a_tile_line": 0.416,
+      "folded_anywhere_else_most": 0.022,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.374,
+      "folded_anywhere_else_most": 0.083,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.158,
+      "folded_anywhere_else_most": 0.546,
+      "found": false
+     }
+    }
+   }
+  },
+  "ipad-corner-high": {
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 2
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 1024,
+     "read": true,
+     "step": 1.152,
+     "bound": 1.711,
+     "middle": 1.402,
+     "rank": 0.0055,
+     "columns_read": 0.989,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 768,
+     "read": true,
+     "step": 0.978,
+     "bound": 1.793,
+     "middle": 1.484,
+     "rank": 0.0007,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_one_tile_apart": {
+    "period_px": 1094,
+    "x": {
+     "strip_px": [
+      954,
+      1536
+     ],
+     "second_strip_from_px": 1094,
+     "blade": {
+      "one_tile_apart": 0.002,
+      "any_other_two_most": 0.008,
+      "others": 28,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": -0.003,
+      "any_other_two_most": 0.019,
+      "others": 28,
+      "found": false
+     },
+     "landmark": {
+      "one_tile_apart": -0.069,
+      "any_other_two_most": 0.12,
+      "others": 28,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      2048,
+      442
+     ],
+     "second_strip_from_px": 1094,
+     "blade": {
+      "one_tile_apart": 0.004,
+      "any_other_two_most": 0.006,
+      "others": 28,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": 0.017,
+      "any_other_two_most": 0.048,
+      "others": 28,
+      "found": false
+     },
+     "landmark": {
+      "one_tile_apart": 0.042,
+      "any_other_two_most": 0.152,
+      "others": 28,
+      "found": false
+     }
+    }
+   },
+   "strips_two_tiles_apart": {
+    "period_px": 2188
+   },
+   "fold": {
+    "x": {
+     "lines_px": [
+      1024
+     ],
+     "elsewhere": 15,
+     "blade": {
+      "folded_at_a_tile_line": 0.43,
+      "folded_anywhere_else_most": 0.013,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.347,
+      "folded_anywhere_else_most": 0.066,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": -0.0,
+      "folded_anywhere_else_most": 0.249,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      768
+     ],
+     "elsewhere": 10,
+     "blade": {
+      "folded_at_a_tile_line": 0.437,
+      "folded_anywhere_else_most": 0.008,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.371,
+      "folded_anywhere_else_most": 0.051,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.172,
+      "folded_anywhere_else_most": 0.487,
+      "found": false
+     }
+    }
+   }
+  },
+  "phoneUpright-corner-high": {
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 590,
+     "read": true,
+     "step": 1.095,
+     "bound": 1.504,
+     "middle": 1.296,
+     "rank": 0.0095,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 207,
+     "read": true,
+     "step": 0.942,
+     "bound": 1.766,
+     "middle": 1.393,
+     "rank": 0.0012,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1278,
+     "read": true,
+     "step": 0.929,
+     "bound": 1.766,
+     "middle": 1.393,
+     "rank": 0.0008,
+     "columns_read": 1.0,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 2349,
+     "read": true,
+     "step": 0.92,
+     "bound": 1.766,
+     "middle": 1.393,
+     "rank": 0.0004,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_one_tile_apart": {
+    "period_px": 1071,
+    "x": {
+     "strip_px": [
+      108,
+      2556
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.004,
+      "any_other_two_most": 0.013,
+      "others": 29,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": 0.046,
+      "any_other_two_most": 0.073,
+      "others": 29,
+      "found": false
+     },
+     "landmark": {
+      "one_tile_apart": -0.013,
+      "any_other_two_most": 0.135,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      1179,
+      1485
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": -0.001,
+      "any_other_two_most": 0.006,
+      "others": 29,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": -0.006,
+      "any_other_two_most": 0.024,
+      "others": 29,
+      "found": false
+     },
+     "landmark": {
+      "one_tile_apart": 0.068,
+      "any_other_two_most": 0.104,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "strips_two_tiles_apart": {
+    "period_px": 2142,
+    "y": {
+     "strip_px": [
+      1179,
+      414
+     ],
+     "second_strip_from_px": 2142,
+     "blade": {
+      "one_tile_apart": 0.369,
+      "any_other_two_most": 0.01,
+      "others": 74,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.309,
+      "any_other_two_most": 0.055,
+      "others": 74,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.085,
+      "any_other_two_most": 0.43,
+      "others": 74,
+      "found": false
+     }
+    }
+   },
+   "fold": {
+    "x": {
+     "lines_px": [
+      590
+     ],
+     "elsewhere": 7,
+     "blade": {
+      "folded_at_a_tile_line": 0.332,
+      "folded_anywhere_else_most": 0.013,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.351,
+      "folded_anywhere_else_most": 0.097,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.071,
+      "folded_anywhere_else_most": 0.426,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      207,
+      1278,
+      2349
+     ],
+     "elsewhere": 14,
+     "blade": {
+      "folded_at_a_tile_line": 0.413,
+      "folded_anywhere_else_most": 0.005,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.402,
+      "folded_anywhere_else_most": 0.035,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.214,
+      "folded_anywhere_else_most": 0.327,
+      "found": false
+     }
+    }
+   }
+  },
+  "phoneSideways-corner-high": {
+   "seam_with_decals_local": {
+    "pass": true,
+    "lines": 4
+   },
+   "seam_with_decals_local_lines": [
+    {
+     "axis": "x",
+     "at": 207,
+     "read": true,
+     "step": 1.19,
+     "bound": 1.653,
+     "middle": 1.317,
+     "rank": 0.1119,
+     "columns_read": 0.999,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1278,
+     "read": true,
+     "step": 1.106,
+     "bound": 1.653,
+     "middle": 1.317,
+     "rank": 0.0201,
+     "columns_read": 0.999,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 2349,
+     "read": true,
+     "step": 1.254,
+     "bound": 1.653,
+     "middle": 1.317,
+     "rank": 0.2821,
+     "columns_read": 0.999,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 590,
+     "read": true,
+     "step": 1.04,
+     "bound": 1.638,
+     "middle": 1.385,
+     "rank": 0.0009,
+     "columns_read": 1.0,
+     "pass": true
+    }
+   ],
+   "strips_one_tile_apart": {
+    "period_px": 1071,
+    "x": {
+     "strip_px": [
+      1485,
+      1179
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": -0.001,
+      "any_other_two_most": 0.006,
+      "others": 29,
+      "found": false
+     },
+     "tuft": {
+      "one_tile_apart": 0.018,
+      "any_other_two_most": 0.03,
+      "others": 29,
+      "found": false
+     },
+     "landmark": {
+      "one_tile_apart": -0.015,
+      "any_other_two_most": 0.048,
+      "others": 29,
+      "found": false
+     }
+    },
+    "y": {
+     "strip_px": [
+      2556,
+      108
+     ],
+     "second_strip_from_px": 1071,
+     "blade": {
+      "one_tile_apart": 0.012,
+      "any_other_two_most": 0.009,
+      "others": 29,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.08,
+      "any_other_two_most": 0.061,
+      "others": 29,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.023,
+      "any_other_two_most": 0.16,
+      "others": 29,
+      "found": false
+     }
+    }
+   },
+   "strips_two_tiles_apart": {
+    "period_px": 2142,
+    "x": {
+     "strip_px": [
+      414,
+      1179
+     ],
+     "second_strip_from_px": 2142,
+     "blade": {
+      "one_tile_apart": 0.394,
+      "any_other_two_most": 0.011,
+      "others": 74,
+      "found": true
+     },
+     "tuft": {
+      "one_tile_apart": 0.353,
+      "any_other_two_most": 0.047,
+      "others": 74,
+      "found": true
+     },
+     "landmark": {
+      "one_tile_apart": -0.27,
+      "any_other_two_most": 0.365,
+      "others": 74,
+      "found": false
+     }
+    }
+   },
+   "fold": {
+    "x": {
+     "lines_px": [
+      207,
+      1278,
+      2349
+     ],
+     "elsewhere": 14,
+     "blade": {
+      "folded_at_a_tile_line": 0.451,
+      "folded_anywhere_else_most": 0.007,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.445,
+      "folded_anywhere_else_most": 0.05,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.19,
+      "folded_anywhere_else_most": 0.232,
+      "found": false
+     }
+    },
+    "y": {
+     "lines_px": [
+      590
+     ],
+     "elsewhere": 7,
+     "blade": {
+      "folded_at_a_tile_line": 0.339,
+      "folded_anywhere_else_most": 0.01,
+      "found": true
+     },
+     "tuft": {
+      "folded_at_a_tile_line": 0.374,
+      "folded_anywhere_else_most": 0.027,
+      "found": true
+     },
+     "landmark": {
+      "folded_at_a_tile_line": 0.072,
+      "folded_anywhere_else_most": 0.465,
+      "found": false
+     }
+    }
+   }
   }
  },
  "pass": true

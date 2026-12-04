@@ -19,7 +19,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { shotsEnded } from './skirmisher';
+import { shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
@@ -195,6 +195,8 @@ function landsAt(h: Hazard): Vec {
  */
 function sendBeat(state: State, ctx: Ctx, e: Enemy, stage: 'tell' | 'strike' | 'recover', heading: string, own: CardDef | undefined, until: number): void {
   const h = hazardOf(state, aiOf(e));
+  // A hazard with an effect never hurts (contract H4, H5), a 'solid' among them (3B: "It never hurts and never
+  // slows"): the beat of an attack that lays one carries the class 'none'.
   const neutral = h !== undefined && (h.effect !== undefined || h.own['effect'] === 'none');
   const cls: DamageClass | 'none' = neutral ? 'none' : h ? h.class : own ? own.class : classOrNone(heading);
   const pos = stage === 'strike' && h ? landsAt(h) : { x: e.pos.x, y: e.pos.y };
@@ -585,6 +587,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
   }
   for (const h of state.hazards) {
     if (h.owner !== 'enemies' || h.ownerId !== e.id || (h.phase !== 'tell' && h.phase !== 'live')) continue;
+    // A mark of the body's own that hurts keeps its place of the land's ceiling. One with an effect hurts
+    // nothing and keeps none: 'none', 'slow', and 'solid' as well (3B: a wall to be is no attack on the rider).
     if (h.effect === undefined && h.own['effect'] !== 'none') return;
   }
   freePlace(e);
@@ -702,10 +706,13 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  * has zero movement"; ENEMIES-behaviours.md l.84, "heel planted", "Feet do not lunge"; l.171, "without moving
  * the feet anchor"): the cone lies where it was laid and the body stays under it. The Recovery is no such
  * pose (l.85, "Ordinary knockback and no extra damage").
- * PICK (BUILD-31 item 7 (f) reads the wind-up by l.83, "W1 halts lead foot", as not planted, with the table's
- * push; l.36 says "the body stays planted for the tell", and the manager's BUILD-26 point 3 built it so): the
- * tell stays planted, as l.36 and the code had it; the lead put l.36 against l.83 to the manager (12:37 PM
- * MT). To undo: `ai.st === 'strike'` on the last line.
+ * The tell is planted by ruling (the manager's BUILD-34, point 2, Dec 3, 2026, 2:20 PM MT: "a push moves no
+ * regular through the tell and the strike of the moves l.36 names, the close strikes and the shots whose
+ * wind-up is the warning"; "l.83's `W1 halts lead foot` draws that planting; it is no leave to move"; her
+ * sentence of BUILD-31 7 (f) that the wind-up keeps the table's push is withdrawn). The cards of the module's
+ * own code are of those moves, each of them (Hook, Cut-in, Shield Shove); a hand says its own (Hand.planted),
+ * and a hand that says nothing keeps the class's push in its tell (tests/sim/enemies/tell-planted.test.ts
+ * names every body of the rosters on either side).
  */
 function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
@@ -1725,6 +1732,8 @@ export const enemies: EnemiesModule = {
     book = openBook(state, ctx);
     try {
       const tick = state.clock.tick;
+      // A shot a step that is not this module's spent since the last clean-up, before any of this move's ends.
+      shotsNoted(state, 'other');
       for (const h of state.hazards) {
         if (h.owner !== 'enemies') continue;
         if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
@@ -1776,6 +1785,8 @@ export const enemies: EnemiesModule = {
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
+      // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
+      shotsNoted(state, 'move');
     } finally {
       book = null;
     }
@@ -1829,6 +1840,8 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.own['snag'] === true && h.phase === 'spent')) snagsWhereShotsEnd(state, ctx, hostOf(state, ctx));
     // The land rules of the list: a Skirmisher's shot that ended on this tick, before the spent leave.
     if (anyRuleEnds()) shotsEnded(state, ctx, hostOf(state, ctx));
+    // The word of a shot's end (hazardEnded), before the spent leave.
+    shotsOver(state, ctx);
     stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
