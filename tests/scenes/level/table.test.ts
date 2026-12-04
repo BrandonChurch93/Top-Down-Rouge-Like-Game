@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, WARNING_NEUTRAL, WARNING_SOLID, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PLAIN_FORMS, PROP_LOOKS, RING_LOOKS, RING_REVIVE, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -58,7 +58,8 @@ describe('the draw table of a level\'s scene', () => {
     const ids = new Set(STAND_INS.map((s) => s.id));
     const used = new Set<string>();
     for (const kind of ITEM_KINDS) {
-      expect(rowOf(kind).standIns.length).toBeGreaterThan(0);
+      // The swing has no stand-in (swing.test.ts): every other row names one.
+      expect(rowOf(kind).standIns.length > 0, kind).toBe(kind !== 'swing');
       for (const id of rowOf(kind).standIns) {
         expect(ids.has(id), `the row ${kind} names the stand-in ${id}`).toBe(true);
         used.add(id);
@@ -76,6 +77,11 @@ describe('the draw table of a level\'s scene', () => {
         for (const it of copy(model.list(dev.state, alpha))) {
           // A mark at the very end of its life has faded to nothing; all else draws.
           if (it.t >= 1 && ['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) continue;
+          // The swing and a revive's item over the knight have no stand-in (swing.test.ts, revive-floor.test.ts).
+          if (it.kind === 'swing' || (it.kind === 'ring' && it.look === RING_REVIVE)) {
+            expect(partsOf(it), `${it.kind} ${it.look}`).toEqual([]);
+            continue;
+          }
           sound(partsOf(it), `${it.kind} ${it.id} (${it.look}) in ${name}`);
         }
       }
@@ -116,7 +122,9 @@ describe('the draw table of a level\'s scene', () => {
     // Every form is its own picture on one body, and a form with a health mark shows the share left.
     const body = PHASE_1_BODIES[0].body;
     const byForm = ENEMY_FORMS.map((form) => picture(partsOf(item('enemy', { look: body, form, value: 1 })), blankItem()));
-    expect(new Set(byForm).size).toBe(ENEMY_FORMS.length);
+    // A child and a boss's part are drawn as the regular body, with no mark of a form (PLAIN_FORMS).
+    expect(new Set(byForm).size).toBe(ENEMY_FORMS.length - PLAIN_FORMS.length + 1);
+    for (const form of PLAIN_FORMS) expect(byForm[ENEMY_FORMS.indexOf(form)]).toBe(byForm[ENEMY_FORMS.indexOf(PLAIN_FORMS[0]!)]);
     for (const form of FORMS_WITH_HEALTH) {
       // The health mark's own row (R38): the share left changes its picture, and nothing of the body's.
       const full = picture(partsOf(item('health', { look: body, form, value: 1 })), blankItem());
@@ -264,7 +272,8 @@ describe('the draw table of a level\'s scene', () => {
       ['pickup', PICKUP_LOOKS.map((look) => item('pickup', { look }))],
       ['chest', [...CHEST_SOURCES.map((form) => item('chest', { form })), item('chest', { form: CHEST_SOURCES[0], flags: FLAG.set })]],
       ['prop', PROP_LOOKS.map((look) => item('prop', { look }))],
-      ['ring', RING_LOOKS.map((look) => item('ring', { look, t: 0.5 }))],
+      // A revive's stand-in is its floor item's (revive-floor.test.ts): the item over the knight lays nothing.
+      ['ring', RING_LOOKS.filter((look) => look !== RING_REVIVE).map((look) => item('ring', { look, t: 0.5 }))],
     ];
     for (const [name, items] of groups) {
       const pictures = items.map((it) => {

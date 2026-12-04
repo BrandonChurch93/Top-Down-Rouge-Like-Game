@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { LevelId } from '../../../src/sim/contract/index';
 import { levels } from '../../../src/data/index';
 import { OWN_ROLES } from '../../../src/sim/enemies/bodies';
-import { makeBed, mine } from './driver';
+import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
 
 const IDS = levels.flatMap((land) => land.levels.map((l) => `LA${land.number}.${l.level}` as LevelId));
 
@@ -34,7 +34,7 @@ describe('the first minute of every level', () => {
       expect(run).not.toThrow();
       expect(bed.state.clock.minute, `${id}: the wave clock entered its next minute`).toBeGreaterThan(0);
       expect(seen, `${id}: bodies on the field`).toBeGreaterThan(0);
-    });
+    }, RIDE_LIMIT_MS);
   }
 
   it('saw bodies of the module\'s own roles', () => {
@@ -45,7 +45,8 @@ describe('the first minute of every level', () => {
   // the ride that threw is played on until a body of a hand is on the field, and then on for as long again,
   // so that the body plays (it may leave the field in that time). One ride in three tests, each a part of
   // it, so that each stays well under the runner's own limit on a loaded machine (the mapper's O696: as one
-  // test it took 3,769 ms alone and 5,230 ms beside a whole run); no limit is lifted.
+  // test it took 3,769 ms alone and 5,230 ms beside a whole run); each part names the folder's limit of a ride
+  // beside (the lead's rule of Dec 3, 2026, 2:59 PM MT; ./driver.ts).
   describe('LA1.6 plays on until a body of a hand is on the field, and as long again, with no throw', () => {
     const id = 'LA1.6' as LevelId;
     const bed = makeBed({ start: { level: id } });
@@ -61,16 +62,16 @@ describe('the first minute of every level', () => {
       expect(run).not.toThrow();
       expect(ofHand()).toBe(true);
       again = bed.state.clock.tick;
-    });
+    }, RIDE_LIMIT_MS);
 
     it('on for half as long again', () => {
       expect(again).toBeGreaterThan(0);
       expect(() => bed.steps(Math.floor(again / 2))).not.toThrow();
-    });
+    }, RIDE_LIMIT_MS);
 
     it('and on for the rest of as long again', () => {
       expect(again).toBeGreaterThan(0);
       expect(() => bed.steps(again - Math.floor(again / 2))).not.toThrow();
-    });
+    }, RIDE_LIMIT_MS);
   });
 });
