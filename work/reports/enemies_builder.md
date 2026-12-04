@@ -1,5 +1,70 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 11:49 AM MT. D GRID 2 (agent/enemies-summon, on top of D HURT 1 3c03fea7): the grid rides every land; the readers of enemyHit
+
+MANIFEST NOT MOVED. One commit of a test and a comment (e26eae32) and this report; no rule moved. The tree
+holds main 878347f4 as the line does.
+
+1. THE GRID OF THE CONTROLS, LANDS 2 TO 8 (the lead's 10:30 AM, point 2). The catalogue holds eight lands
+   (src/data rosters: LA1 to LA8), not twelve. tests/sim/enemies/control-grid.test.ts now rides each behaviour
+   of each land's roster that is no elite by its class, on the land's first level, so the land's own rule rides
+   with its carriers: 1,210 cells = 242 states of 80 behaviours by 5 controls (land 1: 145 cells, unmoved).
+   New behaviours beside land 1's: Splitter, Summoner, Burrower. The Burrower gives the two states land 1
+   could not: `under ground` (the control lands in the middle of its way under the soil) and `untargetable`
+   (above the soil in the first key of its tell, ENEMIES-behaviours.md l.468). So each state of the ruling's
+   list is in the grid; the test now asks that. NOT REACHED by a made ride beside a standing rider: a
+   travelling strike of a Burrower (it has none), and the states of an elite (D2's cards, not in this grid).
+   THE FIRST RUN of lands 2 to 8 (11:38 AM): 30 red of 1,210. TRUE REDS OF THE RULE: NONE. All 30 were the
+   test's own:
+   - 16: a push and a pull on a Burrower under the soil (4 lands by 2 controls by 2 cells): the oracle asked
+     the class's share; the lead's ruling of 8:21 AM is none. The oracle now asks none there.
+   - 13: a Freeze on a carrier of a land's rule in its recovery or while it walks (LA2 Briar Snags: Briar
+     Thrall, Thorn Archer twice, Bramble Pod; LA3 Lingering Bile: Marsh Leech, Venom Toad twice; LA4 Sand
+     Ridges: Jackal Raider, Sandstone Golem, Dune Scorpion; LA5 Shatter Shards: Snow Stalker, Rime Javelineer
+     twice): the rule's effect the body had laid (a snag, a pool, a ridge, the shard rays, and each one's
+     rest) went on filling while the body stood frozen. READING 5 below.
+   - 1: the Snow Stalker's root in its Cut-in: the shard rays, laid from where the body in fact stopped
+     (l.517, "using actual clipped travel"), reach the place the strike would have ended at. The oracle's
+     "the part of its mark it has not reached" now reads the strike's own mark, not the land's effect.
+   READING 5 (PICK in the test and in src/sim/enemies/landrule.ts, layRule; a QUESTION to the lead): LR80
+   (BALANCE-build.md l.94) stops the frozen body's "danger marks"; l.517 says a placed effect is dropped "on an
+   arena boundary or stage end, not merely because their source gets hit" and nothing of a Freeze. As built:
+   a land rule's effect, once placed, is the land's and fills on while the body that laid it is frozen, as a
+   shot already loosed flies on. What a player sees: he freezes the Briar Thrall that just struck, and the
+   snag it left still springs on its own time. To undo: hold the hazards whose own.rule is set in standStill.
+   The two kinds of root (one that lands in a travelling strike; one that still holds when a tell ends and
+   the travel would begin): green in every land that has a travelling strike (Flanker, Charger, Flier, crow).
+
+2. THE READERS OF enemyHit (the lead's 11:37 AM; owed with the hand-in of the line).
+READERS OF enemyHit OUTSIDE THE ENEMIES' FILES, and what each does with `weapon: null, source: 'enemy'`
+(on 3c03fea7, the tree of main 878347f4; MEASURED = a scratch feed of the reader, not committed; READ = the line):
+1. The results' and the pause's sums by weapon (state.stats.damageByWeapon; src/ui/binders/results.ts l.74,
+   pause.ts l.94; the field's summary l.642): READ: written by src/sim/weapons/frame.ts l.578 (credit) from the
+   weapons' own call alone, never from the event. A Sapper's blast on a foe is summed under no head.
+2. The scene (src/scenes/level/model.ts l.648 to l.665): it reads no `source`. MEASURED on the demo scene:
+   the struck body flashes; a plain spark at it; a `trace` item from the knight's place to the struck body
+   with the look of slot 0 (null is no slot, and no slot reads as 0), as for a hit of the first weapon.
+   READ: the effects' pack paints no trace (src/world/effects/index.ts l.354, noTrace); the stand-in has one.
+   READ l.661: the screen's small jolt of a light hit (the low end). NUMBER: with damage_numbers `big_hits`
+   (the data's word) MEASURED none on a regular or an elite (a boss's or a giant's body would show one, and
+   Host.hurt lands on no body of the boss's); with `all` READ l.873: a number, the amount, over the foe.
+3. The sound (src/sound/signals.ts l.132 to l.147): MEASURED: the struck body's own cues (enemyHit.body,
+   enemyHit.form); no enemyHit.weapon, no crit, no weaponCarried (also tests/sound/contract3.test.ts l.66).
+4. The bots (bots/levels-ride.ts l.462): READ: a count of events by type; the row enemyHit rises by one for
+   each such hit. No table of the bots sums hits by weapon from the event.
+5. The effects' dev page (src/world/effects/dev/dev.ts l.323): READ: lists a `hit` at the place; no weapon read.
+6. The mapper's tool (work/check_sample_map.mjs l.73): READ: a head `hitBy:null`.
+FOR THE MANAGER (not mine to pick): a Sapper's blast on a foe now flashes that foe, sparks, sounds the foe's
+hit cue, gives the screen the small jolt of a light weapon hit, lists a trace from the knight to it, and
+shows a number where the player set damage numbers to `all`.
+
+MEASURED, alone on this machine (nothing beside it), 11:43 to 11:49 AM MT on e26eae32: tsc exit 0 before it;
+the quick list: 153 files, 152 passed, 1 failed; 3,451 passed, 1 failed, 3 skipped (D2's), 2 todo. The red
+is the known stored ride of walls-ride (la1-1-none-seed-3). The grid alone: 1,211 of 1,211 in 22 s.
+PICKS: 163 in 23 files (one new: landrule.ts, reading 5).
+NOT DONE: no whole run, no build on this rev. The weapons' own grid (who may lay a control, immunity, an
+elite's share). The elites' states (D2's).
+
 ## Dec 4, 2026, 11:33 AM MT. D HURT 1 (agent/enemies-summon, on top of D UNDER 1 3e37b560): Host.hurt tells the hit it lands
 
 MANIFEST NOT MOVED. Three commits over 3e37b560 (red 1b46c5eb, code fafdff57, this report with one line
