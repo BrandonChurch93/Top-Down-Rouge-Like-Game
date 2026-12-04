@@ -2,6 +2,28 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 9:33 AM MT: the lead's question on the gates' landing (LA6.5 seed 3, tick 20,524): no hole; the test rider's input parts, the rules hold the knight alike
+
+The lead's mail of 9:21 AM: on the trial's tree the weapons' builder's ride (LA6.5 seed 3, rider all, evolved Snares from tick 0) first parts at tick 20,524 with my merge (ccb478aa, of 3e54b684): the knight along the parapet at y -10.64, x about -23.4. Asked: what stands there, what halved his stride on main, why not with my rev, planned or a hole. Answered by mail at 9:32 AM. No code of the repo moved; nothing but this entry is committed. The probes are throwaway files under /tmp/o-box (probe.mjs to probe5.mjs, the trees tm and tg), never committed.
+
+MEASURED (two scratch trees of main 878347f4 and of my 3e54b684, node_modules linked: probes, no proof and no gate; the rides between 9:24 and 9:31 AM by the clock, two side by side at a time; the weapons' builder's script handed by its mail of 9:27 AM, ridden through the loader of tools/load-ts.mjs with the rider's input and his reading printed at ticks 20,518 to 20,540):
+
+- The ride is the weapons' builder's to the digit: main x -23.41238226 at tick 20,524; mine -23.43723727, and -23.57501682 at tick 20,527; y -10.64 on both throughout; every number equal through tick 20,523.
+- What stands there: the Bridge's north parapet (the state's -y, face at y -11; he rides touching it, the face plus rider_body_radius_L) at the gate N-1 (middle x -24, opening -25 to -23). On main the list holds two wall stretches of half-length 12 joined at x -24 (ids 4 and 11). On mine it holds one solid of class gate (id 13, spine -25.75 to -22.25) and the wall's two pieces of half-length 10.25 ending where it begins.
+- What halved the stride: the test rider's stick. Through tick 20,522 his velocity is (-3.2527, 0) L/s at mountSpeed 4.6: a heading 45 degrees into the wall, slid along it by the tangent rule (BALANCE-feel.md l.330), so 0.0542 L a tick was not the whole stride (0.0767). Then one input, steer (-383, -924), 67.5 degrees into the wall: velocity (-1.7614, 0), 0.02936 L a tick. Main sends it at tick 20,523, mine at tick 20,526; no other input on either tree in ticks 20,518 to 20,540.
+- Why three ticks apart: his look ahead (bots/solids.ts, slideTo: each tried place put out of each solid in turn). At tick 20,523 the places of the headings into the wall end at x -25.5316, -25.1094, -24.4073 on main (headings 9, 10, 11) and at -25.4849, -25.0094, -24.2632 on mine: over main's joint of two round ends the reckoned slide is longer than along one flat face. His goal lay 0.03 L beside him (wanted (-23.3618, -10.6272), he at (-23.3830, -10.64)), so the headings' costs are near each other. With my rev the same joints lie at x -22.25 and -25.75 (headings 13 and 14 there: -22.8047 and -21.8971 on mine, -22.5029 and -21.7567 on main).
+- The rules: the knight reads neither wall nor gate on a level with bounds (src/sim/rider/index.ts, solidsAbout and heldByBounds; tests/sim/rider/map-walls.test.ts l.184). On a ride of my own (LA6.5 seed 3, rider all, no Snares; main ends `clear` at tick 42,165 after 43,380 steps) main's inputs played again on my tree give the same knight (x, y, health) to the last digit for 10,846 steps.
+- In that replay an enemy parts first, at step 10,774 (tick 10,453): the Hellhound id 979, radius 0.24, at (21.259, -10.491) on main and (21.267, -10.463) on mine; over the next two steps it goes on toward the parapet on main (y -10.519, -10.547) and rides along it on mine (y -10.463). It passes no wall on either tree.
+- The same ride by the rider's own mind (no replay) parts at step 7,912 by his input: steer (924, -383) on main, (707, -707) on mine, at x 21.19 beside the gate N1.
+
+STATED: the cut is the planned one (BALANCE-feel.md l.307; the lead's order of Dec 4, 12:18 AM MT; held by tests/sim/field/gates.test.ts l.187, l.244 and l.275, and tests/sim/integration/gates.test.ts l.58).
+
+UNKNOWN: the line by which the Hellhound chooses differently. My reading, not run: the enemies' own way round a solid (src/sim/enemies/index.ts l.879 to l.914: firstHit ahead, the nearer free side) reads the parapet's pieces, whose ends moved. The enemies' builder's to confirm.
+
+Since the last entry, STATED: the lead's ruling of 8:58 AM took the tray's way as I wrote it (R96, for the contract round after the larger trial; nothing built). The screens' name `hudTray` (9:02 AM) and the contract's shape with the one reader `hudFoot(state)` (its mail, answered yes at 9:14 AM with one ask: that it read state.view.base alone).
+
+My fault: a low mail to the weapons' builder was headed 9:33 AM without a clock read; the clock stood at 9:32.
+
 ## Dec 4, 2026, 8:57 AM MT: B REACH 1's whole run (one red, the sheets', known); the plume at the tray (BUILD-53 point 3): the way picked
 
 **THE WHOLE RUN of B REACH 1, ALONE** (beside it on my machine: files read with rg and sed, three mails; no
