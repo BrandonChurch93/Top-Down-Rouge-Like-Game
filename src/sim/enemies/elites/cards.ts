@@ -1102,7 +1102,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const death: Death | null = t ? { cls: trimCls(x, t), r: t.n('finalityRadius_L'), tell: ticks(t.n('finalityTell_s')), live: ticks(t.n('finalityStrike_s')), clip: WALLS } : null;
     add({
       heading: x, line: 381, form: 'cone', forms: t ? 'cone x2, one to each side; a ring where he is killed' : 'cone x2, one to each side', ...(t ? { trim: t.name } : {}), ...(death ? { death } : {}),
-      waits: t ? ['the ring\'s skip on an arena clear (l.390): no rule of the contract says the arena is clear on the lethal tick'] : [],
+      waits: t ? ['the ring\'s skip on an arena clear (l.390)'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });
