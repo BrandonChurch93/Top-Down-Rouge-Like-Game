@@ -8,6 +8,7 @@ import { levelFactsOf } from '../../bots/command';
 import { BALANCE_FILE, RIDER_NAMES, parseBand, readTargets, tablesOf } from '../../bots/plan';
 import type { RiderName } from '../../bots/plan';
 import { balanceText, data, level } from './files';
+import { PACK_MS } from './limits';
 
 const everyLevel: LevelId[] = data.tables.levels.flatMap((land) => land.levels.map((l) => levelId({ land: land.number, level: l.level })));
 const facts = (id: LevelId) => levelFactsOf(id, data);
@@ -24,7 +25,7 @@ const rowOf = (form: keyof typeof BAND_FORMS) => {
 describe('the band forms the reader of plan.ts refuses', () => {
   it('finds each form in the targets table of the plan', () => {
     for (const form of BAND_FORM_NAMES) expect(rowOf(form).row.line).toBeGreaterThan(0);
-  });
+  }, PACK_MS);
 
   it('reads the targets of every level of the data, where the reader of plan.ts alone refuses some', () => {
     const thrown: string[] = [];
@@ -44,7 +45,7 @@ describe('the band forms the reader of plan.ts refuses', () => {
     expect(thrown).toEqual([]);
     // The old reader refuses a lord level and a later land's first level: the forms are not read by it.
     expect(refused).toBeGreaterThan(0);
-  });
+  }, PACK_MS);
 
   it('reads a level the reader of plan.ts reads as that reader does', () => {
     expect(readTargetsMore(balanceText, level)).toEqual(readTargets(balanceText, level));
@@ -60,7 +61,7 @@ describe('the band forms the reader of plan.ts refuses', () => {
       same++;
     }
     expect(same).toBeGreaterThan(0);
-  });
+  }, PACK_MS);
 
   it('reads "may be near" as a band with no edge, with the plan\'s own words, on the first level of a later land', () => {
     const { row, rider, cell } = rowOf('nearZero');
@@ -79,7 +80,7 @@ describe('the band forms the reader of plan.ts refuses', () => {
     expect(parseBandMore(cell, facts(first))).toEqual(parseBand(cell.slice(0, words.index), facts(first)));
     expect(parseBandMore(cell, facts(first)).kind).toBe('range');
     expect(() => parseBand(cell, facts(id))).toThrow(/no form this reader knows/);
-  });
+  }, PACK_MS);
 
   it('reads "reported, no target" as a row no measure of the riders answers, on every lord level', () => {
     const { row, rider, cell } = rowOf('reported');
@@ -97,7 +98,7 @@ describe('the band forms the reader of plan.ts refuses', () => {
     // A level with no lord does not hold the row, and reads as before.
     const plain = everyLevel.find((id) => !facts(id).lord)!;
     expect(readTargetsMore(balanceText, facts(plain)).find((r) => r.line === row.line)!.holds).toBe(false);
-  });
+  }, PACK_MS);
 
   it('reads the list by land as the land\'s own number, the "within" to each side', () => {
     const { row, rider, cell } = rowOf('byLand');
@@ -113,7 +114,7 @@ describe('the band forms the reader of plan.ts refuses', () => {
     });
     // A land the list does not reach is said, not guessed.
     expect(() => parseBandMore(cell, { ...facts(lords[0]!), land: each.length + 1 })).toThrow(/none for land/);
-  });
+  }, PACK_MS);
 
   it('reads a number alone as that number, and "Many or never" as a band with no edge', () => {
     const exact = rowOf('exact');
@@ -124,17 +125,17 @@ describe('the band forms the reader of plan.ts refuses', () => {
     const n = Number(exact.cell.trim());
     expect(read.bands[exact.rider]).toMatchObject({ kind: 'range', lo: n, hi: n, text: exact.cell.trim() });
     expect(read.bands[many.rider]).toMatchObject({ kind: 'about', lo: null, hi: null, text: many.cell.trim() });
-  });
+  }, PACK_MS);
 
   it('leaves none of its own words in a band of any level', () => {
     for (const id of everyLevel) {
       for (const row of readTargetsMore(balanceText, facts(id))) for (const rider of RIDER_NAMES) expect(row.bands[rider].text).not.toContain('bots/bands.ts');
     }
-  });
+  }, PACK_MS);
 
   it('knows no other words for one of the forms', () => {
     expect(bandFormOf('about two minutes')).toBeNull();
     expect(bandFormOf('never')).toBeNull();
     expect(bandFormOf('')).toBeNull();
-  });
+  }, PACK_MS);
 });

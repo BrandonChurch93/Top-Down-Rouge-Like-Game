@@ -15,6 +15,10 @@ import rules from '../../src/data/ui/rules.json';
 const lineOf = (key: TextKey): number => (textProvenance as unknown as Record<string, { file: string; line: number }>)[key]!.line;
 const sharesIn = (text: string): number[] => [...text.matchAll(/(\d+(?:\.\d+)?)x\b/g)].map((m) => Number(m[1]));
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the card lines of a relic in the order of the plan\'s rows', () => {
   it('gives every relic its description and its tag lines, each a string of the text file, in rising plan lines', () => {
     expect(views.relicCardLines.order).toEqual(relics.order);
@@ -26,7 +30,7 @@ describe('the card lines of a relic in the order of the plan\'s rows', () => {
       expect(at, id).toEqual([...at].sort((a, b) => a - b));
       expect(lines).not.toContain(desc);
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('holds the plan\'s order where the alphabet gives another, and every key of a relic\'s card that text.json holds', () => {
     const other = relics.order.filter((id) => relicCardLineKeys(id).join() !== [...relicCardLineKeys(id)].sort().join());
     expect(other.length).toBeGreaterThan(0);
@@ -35,7 +39,7 @@ describe('the card lines of a relic in the order of the plan\'s rows', () => {
       const mine = (Object.keys(strings) as TextKey[]).filter((k) => k.startsWith(stem) && k !== relicCardDescKey(id));
       expect([...relicCardLineKeys(id)].sort(), id).toEqual(mine.sort());
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('gives a fresh list each time, and throws for a name that is no relic', () => {
     const id = relics.order[0] as RelicId;
     const a = relicCardLineKeys(id);
@@ -43,7 +47,7 @@ describe('the card lines of a relic in the order of the plan\'s rows', () => {
     expect(relicCardLineKeys(id)).not.toContain(relicCardDescKey(id));
     expect(() => relicCardLineKeys('relic_of_no_plan' as RelicId)).toThrow();
     expect(() => relicCardDescKey('relic_of_no_plan' as RelicId)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the push share a named elite\'s card gives for its recovery', () => {
@@ -58,17 +62,17 @@ describe('the push share a named elite\'s card gives for its recovery', () => {
       expect(enemyAttackNumber(c, NAME)).toBeGreaterThanOrEqual(0);
       expect(enemyAttackNumber(c, NAME)).toBeLessThanOrEqual(1);
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('is under the class table\'s share on one card at least, so the lower of the two is not always the table\'s', () => {
     const table = proseNumber('named_elite_push_share_named_recovery');
     expect(cards.some((c) => enemyAttackNumber(c, NAME) < table)).toBe(true);
     expect(cards.every((c) => Math.min(enemyAttackNumber(c, NAME), table) <= table)).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('throws for a card whose Recovery names none', () => {
     const none = views.enemyAttacks.order.filter((c) => !enemyAttackHas(c, NAME));
     expect(none.length).toBeGreaterThan(0);
     for (const c of none) expect(() => enemyAttackNumber(c, NAME)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
   it('gives the cards that split the share by side as the plan writes them: each name one number of the Recovery line, in the order of its words', () => {
     const names = (Object.keys(views.prose) as ProseValueName[]).filter((n) => n.includes('_recovery_push_share_'));
     const prov = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number; how: string }> } }).prose.values;
@@ -84,7 +88,7 @@ describe('the push share a named elite\'s card gives for its recovery', () => {
       expect(card, raw).toBeDefined();
       expect(views.enemyAttacks.order as string[]).not.toContain(card!.heading);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the two sizes of a number in the field', () => {
@@ -99,13 +103,13 @@ describe('the two sizes of a number in the field', () => {
       expect(families.map((fam) => fieldNumberSize(face, fam)), face).toEqual(cells.slice(1, -1).map(Number));
       for (const fam of families) expect(fieldNumberSize(face, fam)).toBeGreaterThan(0);
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('stays as it is when the player changes Text size, and the first is nowhere larger than the second', () => {
     for (const face of faces) expect(views.fieldNumberSizes.faces[face].growsWithTextSize, face).toBe(false);
     const [plain, big] = faces as [FieldNumberFace, FieldNumberFace];
     for (const fam of families) expect(fieldNumberSize(plain, fam), fam).toBeLessThanOrEqual(fieldNumberSize(big, fam));
     expect(families.some((fam) => fieldNumberSize(plain, fam) < fieldNumberSize(big, fam))).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('names the unit of each family as its column does, and throws for a name or a family that is not there', () => {
     for (const fam of families) {
       const own = /\(([a-z]+)\)$/.exec(views.fieldNumberSizes.columns[fam])?.[1];
@@ -116,7 +120,7 @@ describe('the two sizes of a number in the field', () => {
     expect(() => fieldNumberSize('of_no_plan' as FieldNumberFace, families[0] as FieldNumberFamily)).toThrow();
     expect(() => fieldNumberSize(faces[0] as FieldNumberFace, 'a_wider_window' as FieldNumberFamily)).toThrow();
     expect(() => fieldNumberUnit('a_wider_window' as FieldNumberFamily)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the guard of the Heavy Shieldbearer', () => {
@@ -130,11 +134,11 @@ describe('the guard of the Heavy Shieldbearer', () => {
       expect(proseNumber(n)).toBeGreaterThan(0);
       expect(proseNumber(n)).toBeLessThan(360);
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('gives the multiplier under the plan\'s own name, a share under one, from the line of the body\'s arc', () => {
     const prov = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number }> } }).prose.values;
     expect(proseNumber('GuardMultiplier')).toBeGreaterThan(0);
     expect(proseNumber('GuardMultiplier')).toBeLessThan(1);
     expect(arcs.filter((n) => prov[n]!.file === prov.GuardMultiplier!.file && prov[n]!.line === prov.GuardMultiplier!.line).length).toBe(1);
-  });
+  }, READS_MADE_DATA_MS);
 });

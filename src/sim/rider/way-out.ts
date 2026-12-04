@@ -203,7 +203,10 @@ function ringOf(state: State): Ground['ring'] {
  */
 function solidsAbout(state: State, ctx: Ctx, at: Vec, reach: number): readonly Solid[] {
   const near = ctx.modules.field.solidsNear?.(state, ctx, at, reach) ?? solidsOf(state);
-  const solids: Solid[] = near.filter((s) => !passed(s));
+  // On a walled map the map's own walls and gates are held off him by the bounds (inWalls, and the disk's
+  // own reading of them), as in his step 5 (index.ts, heldByBounds): none is read twice here.
+  const edge = state.field.bounds !== undefined && state.field.bounds !== null;
+  const solids: Solid[] = near.filter((s) => !passed(s) && !(edge && (s.class === 'wall' || s.class === 'gate')));
   let id = 0;
   for (const e of state.enemies) {
     if (e.gone || standOf(state, e) !== 'solid') continue;

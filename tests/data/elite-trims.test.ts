@@ -5,11 +5,15 @@ import { attackCards, eliteTrim, eliteTrimClasses, eliteTrimOfCard, settingNumbe
 
 const view = views.eliteTrims;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the named elites\' veteran trims', () => {
   it('starts the trims on the level of the setting', () => {
     expect(view.fromLevel).toBe(settingNumber('elite_veteran_from_level'));
     expect(Number.isInteger(view.fromLevel)).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
   it('gives each elite its trim by name, on one card of its own', () => {
     expect(view.order.length).toBeGreaterThan(0);
     for (const name of view.order) {
@@ -21,13 +25,13 @@ describe('the named elites\' veteran trims', () => {
       expect(view.verbs).toContain(t.verb);
     }
     expect(() => eliteTrim('No Such Elite')).toThrow(/No Such Elite/);
-  });
+  }, READS_MADE_DATA_MS);
   it('says of every other card of a named elite that it bears none, and throws for a heading that is no such card', () => {
     const bare = Object.keys(view.cards).filter((h) => view.cards[h] === null);
     expect(bare.length + view.order.length).toBe(Object.keys(view.cards).length);
     for (const h of bare) expect(eliteTrimOfCard(h)).toBeNull();
     expect(() => eliteTrimOfCard('No Such Card')).toThrow(/No Such Card/);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the classes a veteran trim writes', () => {
@@ -43,5 +47,5 @@ describe('the classes a veteran trim writes', () => {
     }
     expect(some).toBeGreaterThan(0);
     expect(() => eliteTrimClasses('no elite')).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 });
