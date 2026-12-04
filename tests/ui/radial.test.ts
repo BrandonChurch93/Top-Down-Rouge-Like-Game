@@ -5,8 +5,8 @@
 // gradient as its first solid colour: the FALLEN prompt's red edge was a flat red wash over the whole window and
 // the dim behind it a hard black box (SEEN on the built page of main 36e6bd11). Held here: the composer tells the
 // painter the ellipse and the stops the file's own words give; the painter lays one picture made of bytes, clear
-// where the file says clear; the fog's ellipses and the fills of several gradients stay as they were (ruled: after
-// a still). The boxes of the made-up files are made up; every share is read from the file it stands in.
+// where the file says clear; the fog's ellipses and the fills of several gradients are no such ground (they are
+// told as layers since the rev after: tests/ui/fog.test.ts). The boxes of the made-up files are made up; every share is read from the file it stands in.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, radialOf } from '../../src/ui/compose';
 import type { Composed, Item, Radial } from '../../src/ui/compose';
@@ -81,7 +81,7 @@ describe('a radial gradient of a carried layout, as the composer tells it', () =
     for (const screen of DRAWN) expect(perScreen[screen] ?? 0, screen).toBeGreaterThan(0);
   });
 
-  it('every other screen composes no such ground: an ellipse of a gradient and a fill of several gradients stay their first solid colour (ruled: after a still)', () => {
+  it('every other screen composes no such ground: an ellipse of a gradient and a fill of several gradients are no `glow` (the fog\'s forms are told as layers, tests/ui/fog.test.ts)', () => {
     const flat: Record<string, number> = {};
     for (const screen of screenFolders().filter((s) => !DRAWN.includes(s))) for (const { name, file } of layoutsOf(screen)) {
       const radial = everyElement(file).filter((e) => e.el.hidden !== true && e.el.part === undefined && typeof e.el.fill === 'string' && e.el.fill.includes(RADIAL)).length;
@@ -89,7 +89,7 @@ describe('a radial gradient of a carried layout, as the composer tells it', () =
       flat[screen] = (flat[screen] ?? 0) + radial;
       expect(glows(composed(file).items).length, `${screen}/${name}`).toBe(0);
     }
-    console.log(`radial: left flat: ${JSON.stringify(flat)}`);
+    console.log(`radial: other radial gradients, no glow: ${JSON.stringify(flat)}`);
     expect(Object.keys(flat).length).toBeGreaterThan(0);
   });
 });

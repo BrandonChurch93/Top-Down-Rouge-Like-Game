@@ -25,7 +25,7 @@
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial } from './compose';
+import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial, type Sweep, type Wash } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -490,6 +490,71 @@ export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): U
   return bytes;
 }
 
+type Laid4 = { at: number; a: number; r: number; g: number; b: number };
+const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
+
+/**
+ * The picture of a ground of fading layers (compose.ts `Wash`), over the item's rect: a square of dots as
+ * glowBytes makes, each the layers' colours at the dot's middle laid one over the other from the ground up, the
+ * file's first on top, as a page draws a fill of several. The bytes carry the strength laid in.
+ */
+export function washBytes(rect: Rect, wash: Wash, side: number = GLOW_SIDE): Uint8Array {
+  const bytes = new Uint8Array(side * side * CHANNELS);
+  // From the lowest layer up.
+  const layers = [...wash.layers].reverse().map((layer) => {
+    const laid = laidStops(layer.stops);
+    if ('radii' in layer) return { laid, t: (x: number, y: number): number => Math.hypot((x - layer.centre.x) / layer.radii.x, (y - layer.centre.y) / layer.radii.y) };
+    const dx = layer.to.x - layer.from.x;
+    const dy = layer.to.y - layer.from.y;
+    const long = dx * dx + dy * dy;
+    return { laid, t: (x: number, y: number): number => (long > 0 ? ((x - layer.from.x) * dx + (y - layer.from.y) * dy) / long : 0) };
+  });
+  const ground = wash.ground === null ? null : laidStops([{ at: 0, paint: wash.ground }])[0]!;
+  for (let row = 0; row < side; row += 1) {
+    const y = rect.y + ((row + 1 / 2) / side) * rect.height;
+    for (let col = 0; col < side; col += 1) {
+      const x = rect.x + ((col + 1 / 2) / side) * rect.width;
+      let r = ground?.r ?? 0;
+      let g = ground?.g ?? 0;
+      let b = ground?.b ?? 0;
+      let a = ground?.a ?? 0;
+      for (const { laid, t } of layers) {
+        const at = t(x, y);
+        const first = laid[0]!;
+        const last = laid[laid.length - 1]!;
+        let from = first;
+        let to = first;
+        if (at >= last.at) { from = last; to = last; }
+        else if (at > first.at) for (let i = 1; i < laid.length; i += 1) if (at <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
+        const share = to.at > from.at ? (at - from.at) / (to.at - from.at) : 0;
+        const over = from.a + (to.a - from.a) * share;
+        r = from.r + (to.r - from.r) * share + r * (1 - over);
+        g = from.g + (to.g - from.g) * share + g * (1 - over);
+        b = from.b + (to.b - from.b) * share + b * (1 - over);
+        a = over + a * (1 - over);
+      }
+      const dot = (row * side + col) * CHANNELS;
+      bytes[dot] = Math.round(r);
+      bytes[dot + 1] = Math.round(g);
+      bytes[dot + 2] = Math.round(b);
+      bytes[dot + 3] = Math.round(a * BYTE_TOP);
+    }
+  }
+  return bytes;
+}
+
+/**
+ * A fading ground as it lies in its own box, the box's corner at nothing and its far corner at one: two boxes
+ * with the same picture have the same words, wherever they stand and however a list has slid them.
+ */
+function inBox(rect: Rect, ground: Radial | Wash): string {
+  const DIGITS = 6;
+  const near = (n: number): number => Number(n.toFixed(DIGITS));
+  const px = (p: { x: number; y: number }) => [near((p.x - rect.x) / rect.width), near((p.y - rect.y) / rect.height)];
+  const one = (layer: Radial | Sweep) => ('radii' in layer ? ['r', px(layer.centre), near(layer.radii.x / rect.width), near(layer.radii.y / rect.height), layer.stops] : ['s', px(layer.from), px(layer.to), layer.stops]);
+  return JSON.stringify('layers' in ground ? [ground.layers.map(one), ground.ground] : one(ground));
+}
+
 /** The name a fading ground's picture goes by among what a painter has laid. */
 export const GLOW = 'glow';
 
@@ -595,6 +660,7 @@ export class ScreenPainter {
       if (art !== null) { add(item, [art]); continue; }
       // A ground that fades round a middle: its own picture, made of bytes.
       if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
+      if ((item.kind === 'rect' || item.kind === 'ellipse') && item.wash !== undefined) { add(item, [this.glow(item.rect, item.wash, item.alpha)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
@@ -827,11 +893,11 @@ export class ScreenPainter {
   }
 
   /** A fading ground laid over its rect at the item's strength: one picture, stretched, smoothed by the page. */
-  private glow(rect: Rect, glow: Radial, alpha: number): Sprite {
-    const key = JSON.stringify([rect, glow]);
+  private glow(rect: Rect, glow: Radial | Wash, alpha: number): Sprite {
+    const key = inBox(rect, glow);
     let picture = this.glows.get(key);
     if (picture === undefined) {
-      picture = new Texture({ source: new BufferImageSource({ resource: glowBytes(rect, glow), width: GLOW_SIDE, height: GLOW_SIDE, alphaMode: 'premultiplied-alpha', scaleMode: 'linear', addressMode: 'clamp-to-edge' }) });
+      picture = new Texture({ source: new BufferImageSource({ resource: 'layers' in glow ? washBytes(rect, glow) : glowBytes(rect, glow), width: GLOW_SIDE, height: GLOW_SIDE, alphaMode: 'premultiplied-alpha', scaleMode: 'linear', addressMode: 'clamp-to-edge' }) });
       this.glows.set(key, picture);
     }
     this.glowsUsed.add(key);
