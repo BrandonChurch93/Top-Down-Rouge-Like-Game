@@ -63,10 +63,8 @@
 // - The rider's door (O885): read guarded. Where the rider has no `carry` the knight who rides into the
 //   mouth is moved by nobody and the near arch wilts shut in front of him (modules.ts, carryFree's own
 //   words: "an asker that gets `undefined` moves nobody (the card's arch wilts)").
-// - The role's door B5 (the roles' agent's list: a leap that is not seen, "she vanishes into the near arch
-//   and comes out of the far one", l.77; `marksman.fallback.travel` = through the arches): the answer to
-//   `leaps` says `unseen` where the arches formed (`Unseen`, a STAND-IN of the door's own shape). Until the
-//   role reads it she is seen leaping. Nothing of this file changes when the door opens.
+// (The role's door B5 stands, agent/boss-2 2d76efd8: `leaps` answering `{ unseen: true }` has her no target
+// through that leap, "she vanishes into the near arch and comes out of the far one", l.77.)
 import { TAU, cos, hypot, sin } from '../../core/math';
 import { bossSignature } from '../../data/index';
 import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/index';
@@ -148,10 +146,7 @@ export type FollowOwn = {
  */
 export type Arches = { state: Exclude<ArchState, ''> | 'travels'; near: Vec; far: Vec; exit: Vec | null; until: Tick };
 
-/**
- * The answer to the role's `leaps` where the arches formed.
- * STAND-IN for the role's door B5: the role reads nothing of it today and `unseen` with its door.
- */
+/** The answer to the role's `leaps` where the arches formed: she is not seen through that leap (marksman.ts, MarksmanSeams.leaps). */
 export type Unseen = { unseen: true };
 
 /**
@@ -438,8 +433,6 @@ function watch(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
 
 /** The signature, for the role's table (roles.ts, the roles' agent's). */
 export function followHerThrough(): Signature<MarksmanSeams> {
-  // The role's `leaps` answers nothing today: the answer is the stand-in of its door B5 (`Unseen`).
-  const leaps: (state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap) => Unseen | null = forming;
   return {
     land: LAND,
     role: 'Marksman',
@@ -457,7 +450,7 @@ export function followHerThrough(): Signature<MarksmanSeams> {
 
       tick: watch,
 
-      leaps,
+      leaps: forming,
 
       /**
        * "She is caught: she whirls, her mask slips, and she stands open for `courtier.caught_open_s`"

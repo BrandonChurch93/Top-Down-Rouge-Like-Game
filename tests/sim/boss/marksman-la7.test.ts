@@ -287,22 +287,45 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
 
   // "She steps into the near arch and out of the far one" (l.82); the table's row (l.77): "she vanishes into
   // the near arch and comes out of the far one 0.4 s later".
-  it('Sees: through her leap she travels in the arches, and on the tick she is out the near arch stands; the role is answered `unseen` for the leap (the stand-in of its door B5), and nothing where no arches form', () => {
+  it('Sees: through her leap she travels in the arches, unseen (no target of a weapon), and on the tick she is out the near arch stands and she is a target again; the role is answered `unseen` for the leap, and nothing where no arches form', () => {
     const f = courtier();
     door(f);
     lock(f);
+    // Through her tell she stands in the near arch, a target as ever.
+    expect(f.body.targetable).toBe(true);
     rideTo(f, middle(f));
-    until(f, () => own(f).phase === 'strike', 'her leap');
+    until(f, () => {
+      if (own(f).phase === 'strike') return true;
+      expect(f.body.targetable).toBe(true);
+      return false;
+    }, 'her leap');
     const outAt = own(f).until;
     while (now(f) < outAt - [f].length) {
       expect(arches(f)!.state).toBe('travels');
+      expect(f.body.targetable).toBe(false);
       tick(f);
     }
     expect(arches(f)!.state).toBe('travels');
+    expect(f.body.targetable).toBe(false);
     tick(f);
     expect(now(f)).toBe(outAt);
     expect(own(f).phase).toBe('recovery');
     expect(arches(f)!.state).toBe('stands');
+    expect(f.body.targetable).toBe(true);
+    // Where no arches form (the rider's door takes no place of his) she leaps the kit's plain leap, seen.
+    const p = courtier();
+    door(p, { free: () => false });
+    lock(p);
+    rideTo(p, middle(p));
+    let leapt = [].length;
+    until(p, () => {
+      if (own(p).phase === 'recovery') return true;
+      if (own(p).phase === 'strike') leapt += [p].length;
+      expect(p.body.targetable).toBe(true);
+      return false;
+    }, 'her coming out of the plain leap');
+    expect(leapt).toBeGreaterThan([].length);
+    expect(sign(p).plain).toBe([p].length);
     // The answer itself, asked as the role asks it.
     const leaps = followHerThrough().seams.leaps! as unknown as (...args: unknown[]) => unknown;
     const g = courtier();
