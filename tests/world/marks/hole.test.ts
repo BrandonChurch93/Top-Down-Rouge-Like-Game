@@ -1,0 +1,305 @@
+// A holed mark (R81; the lead's ruling of Dec 4, 2026, 3:17 AM MT; the contract's word of 3:37 AM MT, rev
+// 4f8615a4: src/contracts/world.ts, WorldItem.hole). The plan lays one hole, the strip behind the Boggart's
+// standing stone (game-plan/boss-cards/LA7-gloaming-glade.md l.49: "clipped by the planted stone so the strip
+// behind it stays unfilled"; l.53: "The strip's edges are drawn with a thin ivory line, never the danger
+// colour"). The item says the whole shape as before and, in `hole`, the rules' box cut out of it.
+// Held here, of every shape a mark has, in its tell and in its strike:
+//   - nothing of the mark is painted inside the hole's rectangle;
+//   - outside it the mark is painted as the whole mark is, place by place and paint by paint;
+//   - the hole's two long sides carry a thin ivory line where the mark is painted beside them, and no other;
+//   - with no hole, with one that has no length, and with one that does not reach the mark, the parts laid
+//     are the whole mark's own, number for number.
+// The sizes and places here are the test's own and reach no picture of the game.
+import { describe, expect, it, vi } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingWord } from '../../../src/data/index';
+import { cardOf, paintNumbers, widths, type Card } from '../../../src/world/marks/index';
+import { laneFrame } from '../../../src/world/marks/shapes';
+import { hazard, warning } from '../../../src/world/marks/paint';
+import { item, outside, reader, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
+
+const n = paintNumbers();
+const o = n.outsetL;
+const w = widths(n, 0, true, 0);
+/** The plan's ivory (game-plan/BALANCE-feel.md l.222, "the ivory companion, `#E7E6E1`"), by its name of the data. */
+const IVORY = parseInt(settingWord('edge_ivory_rgb').slice(1), 16);
+/** How wide the strip's line is: the mark's own thin pale edge. */
+const LINE = w.pale;
+
+// The test's own lengths, in L: how far from a side a place must lie to be asked, how close the places are.
+const EPS = 0.004;
+const STEP = 0.067;
+const PAST = 0.3;
+// How far the paint of a piece cut beside the hole may part from a circle of the whole mark: a round rim
+// there is laid in straight pieces under the mark's own lines (src/world/marks/hole.ts).
+const ARC = w.pale / 2;
+
+type Hole = NonNullable<WorldItem['hole']>;
+
+/** A hole by its middle, half its length, half its width and the way of its length, as the contract says a box. */
+function holeBox(mx: number, my: number, half: number, wide: number, way: number): Hole {
+  const run = Math.max(half - wide, 0);
+  const ux = Math.cos(way);
+  const uy = Math.sin(way);
+  return { x: mx - ux * run, y: my - uy * run, x2: mx + ux * run, y2: my + uy * run, size: wide, size2: half, angle: way };
+}
+
+/** A place in the hole's own frame: along its length and across it, from its middle. */
+function frame(h: Hole, x: number, y: number): [number, number] {
+  const dx = x - (h.x + h.x2) / 2;
+  const dy = y - (h.y + h.y2) / 2;
+  const ux = Math.cos(h.angle);
+  const uy = Math.sin(h.angle);
+  return [dx * ux + dy * uy, -dx * uy + dy * ux];
+}
+
+/** The strip behind a stone: from `from` to `to` away from a place along the way `way`, `wide` to each side. */
+function strip(x: number, y: number, way: number, from: number, to: number, wide: number): Hole {
+  const mid = (from + to) / 2;
+  return holeBox(x + Math.cos(way) * mid, y + Math.sin(way) * mid, (to - from) / 2, wide, way);
+}
+
+const AT = { x: 10.3, y: 8.1 } as const;
+const MARKS: Record<string, WorldItem> = {
+  'a ring': item('hazard', { look: 'ring.Heavy', ...AT, size: 6.2, size2: 1.1 }),
+  'a ring with its gap': item('hazard', { look: 'sector.Heavy', ...AT, size: 6.2, size2: 1.1, angle: 2.2, arc: 2.75 }),
+  'a disk': item('hazard', { look: 'circle.Hit', ...AT, size: 3.4 }),
+  'a cone': item('hazard', { look: 'sector.Hit', ...AT, size: 5.1, angle: 0.5, arc: 0.6 }),
+  'a lane with square ends': item('hazard', { look: 'capsule.Heavy', ...AT, x2: AT.x + 5.2, y2: AT.y + 1.9, size: 0.8 }),
+  'a lane with round ends': { ...item('hazard', { look: 'capsule.Hit', ...AT, x2: AT.x + 5.2, y2: AT.y + 1.9, size: 0.8 }), mark: 'boltLine' } as WorldItem,
+  "an event's ring with its gap": item('warning', { look: 'ring', ...AT, size: 5.4, size2: 4.6, angle: 1, arc: 0.4 }),
+};
+
+const HOLES: Record<string, Hole> = {
+  'the strip behind a stone': strip(AT.x, AT.y, 0.37, 2.6, 9.5, 1.05),
+  'a strip that passes the middle by': holeBox(AT.x + 1.4, AT.y - 2.1, 5.5, 0.8, -1.9),
+  'a box over the middle': holeBox(AT.x + 0.3, AT.y + 0.2, 1.9, 1.3, 2.4),
+  'a box inside the paint': holeBox(AT.x + 2.9, AT.y + 1.2, 0.9, 0.5, 1.1),
+  'a box not longer than wide': holeBox(AT.x - 1.2, AT.y + 2.3, 0.7, 0.7, 0.2),
+};
+
+const FORMS = [
+  { name: 'early in its tell', form: 'tell', t: 0.15 },
+  { name: 'late in its tell', form: 'tell', t: 0.8 },
+  { name: 'in its strike', form: 'live', t: 1 },
+] as const;
+
+function paint(it: WorldItem, extra: Partial<WorldSink> = {}): Part[] {
+  const r = recorder(0, 0);
+  const sink = { ...r.sink, ...extra } as WorldSink;
+  if (it.kind === 'warning') warning(it, sink);
+  else hazard(it, sink);
+  return r.parts;
+}
+
+/** The parts of one paint: one colour at one strength. */
+function byPaint(parts: readonly Part[]): Map<string, Part[]> {
+  const out = new Map<string, Part[]>();
+  for (const p of parts) {
+    const key = `${p.colour.toString(16)} at ${p.alpha}`;
+    const list = out.get(key);
+    if (list) list.push(p);
+    else out.set(key, [p]);
+  }
+  return out;
+}
+
+/** True where a place lies no farther than `ARC` from a circle of a round part of the whole mark. */
+function byACircle(parts: readonly Part[], x: number, y: number): boolean {
+  for (const p of parts) {
+    if (p.shape === 'box' || p.shape === 'tri') continue;
+    const d = Math.hypot(x - p.x, y - p.y);
+    if (Math.abs(d - p.sx) <= ARC) return true;
+    const inner = p.shape === 'annulus' ? p.p0 : p.shape === 'sector' ? p.p1 : 0;
+    if (inner > 0 && Math.abs(d - p.sx * inner) <= ARC) return true;
+  }
+  return false;
+}
+
+/** How far a place lies outside a card as the paint grows it: a lane with square ends is its rectangle. */
+function away(card: Card, x: number, y: number): number {
+  if (card.kind !== 'lane' || !card.square) return outside(card, x, y);
+  const { len, turn, reach } = laneFrame(card);
+  const dx = x - (card.x + card.x2) / 2;
+  const dy = y - (card.y + card.y2) / 2;
+  const along = Math.abs(dx * Math.cos(turn) + dy * Math.sin(turn)) - (len / 2 + reach);
+  const across = Math.abs(-dx * Math.sin(turn) + dy * Math.cos(turn)) - card.r;
+  return Math.hypot(Math.max(along, 0), Math.max(across, 0));
+}
+
+function bounds(card: Card): [number, number, number, number] {
+  const r = card.r + o + PAST;
+  const x2 = card.kind === 'lane' ? card.x2 : card.x;
+  const y2 = card.kind === 'lane' ? card.y2 : card.y;
+  return [Math.min(card.x, x2) - r, Math.min(card.y, y2) - r, Math.max(card.x, x2) + r, Math.max(card.y, y2) + r];
+}
+
+describe('a holed mark (R81)', () => {
+  for (const [markName, mark] of Object.entries(MARKS)) {
+    for (const [holeName, hole] of Object.entries(HOLES)) {
+      for (const f of FORMS) {
+        const whole = { ...mark, form: f.form, t: f.t } as WorldItem;
+        const holed = { ...whole, hole } as WorldItem;
+        const card = cardOf(whole);
+
+        it(`${markName}, ${holeName}, ${f.name}: nothing of the mark is painted inside the hole`, () => {
+          const parts = paint(holed);
+          const marks = reader(parts.filter((p) => p.colour !== IVORY));
+          const ivory = reader(parts.filter((p) => p.colour === IVORY));
+          const faults: string[] = [];
+          for (let u = -hole.size2 + EPS; u <= hole.size2 - EPS; u += STEP / 2) {
+            for (let v = -hole.size + EPS; v <= hole.size - EPS; v += STEP / 2) {
+              const x = (hole.x + hole.x2) / 2 + Math.cos(hole.angle) * u - Math.sin(hole.angle) * v;
+              const y = (hole.y + hole.y2) / 2 + Math.sin(hole.angle) * u + Math.cos(hole.angle) * v;
+              if (marks(x, y) > 0) faults.push(`the mark's paint at ${u.toFixed(3)} along, ${v.toFixed(3)} across`);
+              // The line lies along a long side, as thin as the mark's pale edge, and nowhere else in the hole.
+              if (ivory(x, y) > 0 && hole.size - Math.abs(v) > LINE + EPS) faults.push(`the line's paint at ${u.toFixed(3)} along, ${v.toFixed(3)} across`);
+            }
+          }
+          expect(faults.slice(0, 5)).toEqual([]);
+        });
+
+        it(`${markName}, ${holeName}, ${f.name}: outside the hole it is painted as the whole mark`, () => {
+          const was = paint(whole);
+          const now = paint(holed);
+          const before = byPaint(was);
+          const after = byPaint(now.filter((p) => p.colour !== IVORY));
+          const keys = new Set([...before.keys(), ...after.keys()]);
+          const [x0, y0, x1, y1] = bounds(card);
+          const faults: string[] = [];
+          let asked = 0;
+          let byCircle = 0;
+          for (const key of keys) {
+            const a = reader(before.get(key) ?? []);
+            const b = reader(after.get(key) ?? []);
+            // A paint at full strength may lie on itself; a thinner one is laid once on every place.
+            const full = (before.get(key) ?? after.get(key))![0]!.alpha >= 1;
+            for (let y = y0; y <= y1; y += STEP) {
+              for (let x = x0; x <= x1; x += STEP) {
+                const [u, v] = frame(hole, x, y);
+                // Not inside the hole, and not on its side.
+                if (Math.abs(u) <= hole.size2 + EPS && Math.abs(v) <= hole.size + EPS) continue;
+                asked++;
+                const ca = a(x, y);
+                const cb = b(x, y);
+                if (full ? ca > 0 === cb > 0 : ca === cb) continue;
+                if (byACircle(was, x, y)) byCircle++;
+                else faults.push(`${key} at ${x.toFixed(3)}, ${y.toFixed(3)}: ${ca} of the whole mark, ${cb} of the holed one`);
+              }
+            }
+          }
+          expect(faults.slice(0, 5)).toEqual([]);
+          // What parts from the whole mark beside a circle is next to nothing of the places asked.
+          expect(byCircle / asked).toBeLessThan(0.002);
+        });
+
+        it(`${markName}, ${holeName}, ${f.name}: each long side carries the ivory line where the mark is painted beside it`, () => {
+          const ivory = reader(paint(holed).filter((p) => p.colour === IVORY));
+          const ux = Math.cos(hole.angle);
+          const uy = Math.sin(hole.angle);
+          const mx = (hole.x + hole.x2) / 2;
+          const my = (hole.y + hole.y2) / 2;
+          const faults: string[] = [];
+          let on = 0;
+          for (const side of [-1, 1]) {
+            for (let u = -hole.size2 + EPS; u <= hole.size2 - EPS; u += STEP / 4) {
+              // On the side itself, and in the middle of the line, which lies inside the hole along it.
+              const sx = mx + ux * u - uy * hole.size * side;
+              const sy = my + uy * u + ux * hole.size * side;
+              const lx = mx + ux * u - uy * (hole.size - LINE / 2) * side;
+              const ly = my + uy * u + ux * (hole.size - LINE / 2) * side;
+              const d = away(card, sx, sy);
+              const laid = ivory(lx, ly) > 0;
+              if (d <= o - EPS * 2) {
+                on++;
+                if (!laid) faults.push(`no line at ${u.toFixed(3)} along the side ${side}, ${(o - d).toFixed(3)} inside the paint`);
+              } else if (d > o + EPS * 2 && laid) faults.push(`a line at ${u.toFixed(3)} along the side ${side}, ${(d - o).toFixed(3)} outside the paint`);
+            }
+          }
+          expect(faults.slice(0, 5)).toEqual([]);
+          // The plan's own case, the strip through a ring, does have paint beside its sides: the line is asked for.
+          if (markName === 'a ring' && holeName === 'the strip behind a stone') expect(on).toBeGreaterThan(0);
+        });
+      }
+    }
+  }
+
+  const ring = { ...MARKS['a ring']!, form: 'tell', t: 0.5 } as WorldItem;
+  const SAME: Record<string, Hole | undefined> = {
+    'no hole': undefined,
+    'a hole with no length (its middle alone)': { x: AT.x + 2, y: AT.y, x2: AT.x + 2, y2: AT.y, size: 0, size2: 0, angle: 0 },
+    'a hole that does not reach the mark': holeBox(AT.x + 30, AT.y + 4, 3, 1, 0.3),
+    'a hole whose numbers are no numbers': { x: Number.NaN, y: AT.y, x2: AT.x, y2: AT.y, size: 1, size2: 2, angle: 0 },
+  };
+  for (const [name, hole] of Object.entries(SAME)) {
+    it(`${name}: the parts laid are the whole mark's own`, () => {
+      for (const mark of Object.values(MARKS)) {
+        const whole = { ...mark, form: 'tell', t: 0.5 } as WorldItem;
+        expect(paint({ ...whole, hole } as WorldItem)).toEqual(paint(whole));
+      }
+    });
+  }
+
+  it('the line is the plan\'s ivory and no colour of a danger mark', () => {
+    const p = n.palette;
+    expect([p.fill, p.core, p.bright, n.edge]).not.toContain(IVORY);
+    const parts = paint({ ...ring, hole: HOLES['the strip behind a stone'] } as WorldItem);
+    expect(parts.some((q) => q.colour === IVORY)).toBe(true);
+    for (const q of parts) if (q.colour === IVORY) expect(q.alpha).toBe(1);
+  });
+
+  it('a mark that hurts nobody is cut by its hole and carries no line', () => {
+    const hole = HOLES['the strip behind a stone']!;
+    for (const look of ['neutral', 'solid']) {
+      const whole = item('warning', { look, shape: 'ring', ...AT, size: 6.2, size2: 1.1, form: 'tell', t: 0.5 });
+      const was = paint(whole);
+      const now = paint({ ...whole, hole } as WorldItem);
+      expect(now.some((p) => p.colour === IVORY)).toBe(false);
+      const read = reader(now);
+      const before = reader(was);
+      let cut = 0;
+      for (let u = -hole.size2 + EPS; u <= hole.size2 - EPS; u += STEP / 2) {
+        for (let v = -hole.size + EPS; v <= hole.size - EPS; v += STEP / 2) {
+          const x = (hole.x + hole.x2) / 2 + Math.cos(hole.angle) * u - Math.sin(hole.angle) * v;
+          const y = (hole.y + hole.y2) / 2 + Math.sin(hole.angle) * u + Math.cos(hole.angle) * v;
+          expect(read(x, y)).toBe(0);
+          if (before(x, y) > 0) cut++;
+        }
+      }
+      // The whole mark does have paint there: the hole cut something.
+      expect(cut).toBeGreaterThan(0);
+    }
+  });
+
+  it('the wash of a holed mark goes through the sink\'s wash, cut as the rest', () => {
+    const hole = HOLES['the strip behind a stone']!;
+    const washes: Part[] = [];
+    const wash: WorldSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+    const parts = paint({ ...ring, hole } as WorldItem, { wash });
+    expect(washes.length).toBeGreaterThan(0);
+    expect(parts.every((p) => p.colour !== n.palette.fill || p.alpha >= 1)).toBe(true);
+    const read = reader(washes);
+    for (let u = -hole.size2 + EPS; u <= hole.size2 - EPS; u += STEP / 2) {
+      for (let v = -hole.size + EPS; v <= hole.size - EPS; v += STEP / 2) {
+        const x = (hole.x + hole.x2) / 2 + Math.cos(hole.angle) * u - Math.sin(hole.angle) * v;
+        const y = (hole.y + hole.y2) / 2 + Math.sin(hole.angle) * u + Math.cos(hole.angle) * v;
+        expect(read(x, y)).toBe(0);
+      }
+    }
+  });
+
+  it('a holed mark is laid in no more parts than a picture can carry', () => {
+    // The test's own ceiling, to be told when a change of the cutting lays many times more.
+    const MOST = 2500;
+    for (const [markName, mark] of Object.entries(MARKS)) {
+      for (const [holeName, hole] of Object.entries(HOLES)) {
+        const count = paint({ ...mark, form: 'tell', t: 0.8, hole } as WorldItem).length;
+        expect(count, `${markName}, ${holeName}`).toBeLessThan(MOST);
+      }
+    }
+  });
+});
