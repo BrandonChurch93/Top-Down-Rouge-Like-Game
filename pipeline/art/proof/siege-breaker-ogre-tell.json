@@ -1,7 +1,7 @@
 {
-  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_siege_breaker_ogre --what \"Siege-Breaker Ogre\" --replay judged/la1-1-none-seed-20261202-wide.json --teller boss --forms boss --self --card \"B1\" --margin 2 --moving strike --to 760 --clear 2",
-  "tree": "f6385f0998a055e6ee21de155ffc02582849f100",
-  "head": "f6385f0998a055e6ee21de155ffc02582849f100",
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_siege_breaker_ogre --what \"Siege-Breaker Ogre\" --replay judged/la1-1-none-seed-20261202-wide.json --teller boss --forms boss --self --card \"B1\" --margin 2 --moving strike --walk charge-strike --lead 50 --to 760 --clear 2",
+  "tree": "8db067dfe5ab17d6bafcf8b1b9ddb44b60805b1f",
+  "head": "8db067dfe5ab17d6bafcf8b1b9ddb44b60805b1f",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
