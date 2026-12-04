@@ -36,7 +36,7 @@ export interface SolidStops {
   ground: boolean;
   /** A body that flies: a Crow, a Bat, a boss aloft. */
   fliers: boolean;
-  /** An enemy's shot (it ends at the solid's near edge) and a mark that carries `Hazard.clip` (clip.ts). */
+  /** An enemy's shot: it ends at the solid's near edge. */
   shots: boolean;
 }
 
@@ -56,12 +56,14 @@ export interface SolidStops {
  *    knight and ordinary enemies, passable only by an escaping Plunderer" and nothing of a flier, a shot or
  *    a mark): the reading is the wall's row, else 2.0 L of the perimeter leaks a shot, a Crow and a mark's
  *    picture. No gate is laid in this cut (the wall runs whole through a gate's place until the Plunderer's
- *    escape is built), so nothing reads the row yet. To undo: the row of a prop.
+ *    escape is built), so nothing reads the row yet; the clip of a mark (clip.ts) still reads the class
+ *    'wall' alone and comes to the gate in the gate's rev, with the rider's own test of it
+ *    (tests/sim/rider/walls-clip.test.ts holds a gate as no wall today). To undo: the row of a prop.
  *  - barrier: a ground body; a shot by the barrier's OWN word alone (`Barrier.stopsShots`, the Sand Ridge of
  *    ENEMIES-behaviours.md l.564), which stopsShot reads; never a mark's clip.
  * A MARK is stopped by no flag: only a hazard that carries `Hazard.clip` is cut, by the cards' own words
- * (ENEMIES-elites.md l.20), at the classes whose row says `shots`. A weapon of the player is stopped by
- * none: no card names a wall for one.
+ * (ENEMIES-elites.md l.20), at a wall (clip.ts). A weapon of the player is stopped by none: no card names
+ * a wall for one.
  */
 export const SOLID_STOPS = {
   small: { ground: true, fliers: false, shots: false },

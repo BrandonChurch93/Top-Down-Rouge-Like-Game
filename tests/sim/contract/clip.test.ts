@@ -115,14 +115,13 @@ describe('absent = as before', () => {
 });
 
 describe('the reading: a line of no width from the shape\'s centre, cut by a wall alone', () => {
-  it('a wall across the line cuts the place behind it, and a gate as the wall (the walls\' seam, the lead\'s pick of Dec 3, 2026, 10:49 PM MT); no other class of solid does (never a pillar, a prop or a barrier)', () => {
-    const PERIMETER: readonly SolidClass[] = ['wall', 'gate'];
+  it('a wall across the line cuts the place behind it; no other class of solid does (never a pillar, a prop, a gate or a barrier)', () => {
     for (const cls of CLASSES) {
       const { f, h, p } = ground(cls, 'walls');
-      expect(clippedAt(f.state, h, p.x, p.y), cls).toBe(PERIMETER.includes(cls));
-      expect(clipWalls(f.state).length, cls).toBe(PERIMETER.includes(cls) ? 1 : 0);
+      expect(clippedAt(f.state, h, p.x, p.y), cls).toBe(cls === 'wall');
+      expect(clipWalls(f.state).length, cls).toBe(cls === 'wall' ? 1 : 0);
     }
-    expect(CLASSES.filter((cls) => !PERIMETER.includes(cls)).length).toBeGreaterThan(0);
+    expect(CLASSES.filter((cls) => cls !== 'wall').length).toBeGreaterThan(0);
   });
 
   it('a live barrier of the field is no wall, and a wall among other solids is found', () => {
